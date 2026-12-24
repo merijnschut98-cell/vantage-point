@@ -5582,6 +5582,116 @@
       "slot",
       "long",
       "short"
+    ],
+    "speak.pressure.visible": [
+      "inside",
+      "wait",
+      "them",
+      "excuse",
+      "say"
+    ],
+    "speak.pressure.start": [
+      "sentence",
+      "stand",
+      "wobble",
+      "round",
+      "say"
+    ],
+    "speak.pressure.blank": [
+      "back",
+      "core",
+      "open",
+      "choose",
+      "reply"
+    ],
+    "speak.pressure.longday": [
+      "weigh",
+      "fixed",
+      "close",
+      "repair",
+      "switch",
+      "three"
+    ],
+    "speak.pressure.choice": [
+      "choose",
+      "reason",
+      "enough",
+      "round"
+    ],
+    "speak.pressure.holding": [
+      "silence",
+      "core",
+      "praise",
+      "theirs",
+      "reply"
+    ],
+    "speak.pressure.hanger": [
+      "word",
+      "two",
+      "leave",
+      "round",
+      "again"
+    ],
+    "speak.pressure.impromptu": [
+      "yours",
+      "person",
+      "wish",
+      "stop",
+      "say"
+    ],
+    "speak.pressure.abc": [
+      "hear",
+      "answer",
+      "check",
+      "round"
+    ],
+    "speak.pressure.floor": [
+      "finish",
+      "give",
+      "back",
+      "third",
+      "round",
+      "reply"
+    ],
+    "speak.pressure.loaded": [
+      "spot",
+      "fair",
+      "dodge",
+      "round",
+      "reply"
+    ],
+    "speak.pressure.dontknow": [
+      "split",
+      "row",
+      "trust",
+      "promise",
+      "reply"
+    ],
+    "speak.pressure.claim": [
+      "three",
+      "proof",
+      "listener",
+      "say"
+    ],
+    "speak.pressure.both": [
+      "nod",
+      "strong",
+      "weak",
+      "round"
+    ],
+    "speak.pressure.concede": [
+      "which",
+      "grant",
+      "answer",
+      "keep",
+      "reply"
+    ],
+    "speak.pressure.yield": [
+      "before",
+      "public",
+      "bend",
+      "truth",
+      "reply"
     ]
   }
 }

@@ -12,18 +12,18 @@ import { pickableModules, addEvent } from '../src/core/realweek.js';
 
 const SPEAK = ['speak.words', 'speak.voice', 'speak.structure', 'speak.talk', 'speak.pressure'];
 
-test('speak is a course subject with five modules in three tracks, three open', () => {
+test('speak is a course subject with five modules in three tracks', () => {
   assert.ok(SUBJECTS.includes('speak'));
   assert.deepEqual(TRACKS.speak, ['core', 'use', 'pressure']);
   const own = MODULES.filter((m) => m.subject === 'speak');
   assert.deepEqual(own.map((m) => m.id), SPEAK);
-  assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.words', 'speak.voice', 'speak.structure']);
+  assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.words', 'speak.voice', 'speak.structure', 'speak.pressure']);
   assert.deepEqual(own.map((m) => [m.id, m.track, m.level]), [['speak.words', 'core', 1], ['speak.voice', 'core', 1], ['speak.structure', 'use', 2], ['speak.talk', 'use', 2], ['speak.pressure', 'pressure', 3]]);
   assert.deepEqual(metaOf('speak.voice').topics.map((t) => t.id), ['pace', 'pitch', 'breath', 'clarity']);
   assert.equal((metaOf('speak.voice').comingTopics || []).length, 0, 'all four voice topics are written, so none is listed as coming');
   assert.equal(lessonTotal(metaOf('speak.voice')), 16);
   assert.equal(lessonTotal(metaOf('speak.words')), 16);
-  assert.equal(lessonTotal(metaOf('speak.structure')), 16);
+  for (const m of own) assert.equal(lessonTotal(m), 16, m.id);
 });
 
 test('a field and a map hold the five modules', () => {

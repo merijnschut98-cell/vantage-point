@@ -82,6 +82,28 @@ export default {
     4: { nl: 'Het overleg loopt uit en je krijgt nog maar de helft van je tijd. Op Expert beslis je ter plekke wat blijft en wat je nastuurt. Sneller praten helpt dan niet.', en: 'The meeting runs over and you get only half your time. At Expert you decide on the spot what stays and what you send afterwards. Talking faster does not help then.' },
   },
   // end of speak.structure
+  // speak.pressure: scripts/speakwire.mjs
+  'speak.pressure/nerves': {
+    2: { nl: 'Beginnen is vaak het spannendst. Op Werkkennis leg je twee zinnen klaar en een paar kleine handelingen ervoor. Je oefent ook wat je doet als iemand je meteen onderbreekt.', en: 'Starting is often the most nerve-racking part. At Working knowledge you get two sentences ready, and a few small actions before them. You also practise what to do when someone interrupts you right away.' },
+    3: { nl: 'Iedereen is weleens midden in een zin de draad kwijt. Op Gevorderd leer je drie wegen terug, en welke bij de zaal past. Daarna haalt iemand je hardop uit je verhaal en vind je de weg terug.', en: 'Everyone loses the thread in the middle of a sentence sometimes. At Advanced you learn three ways back, and which one suits the room. Then someone pulls you out of your story, out loud, and you find your way back.' },
+    4: { nl: 'Soms zitten er drie grote momenten in één dag. Op Expert kies je waar je voorbereiding naartoe gaat en sluit je het ene moment af voor het volgende begint. Ook als het eerste slecht ging.', en: 'Sometimes one day holds three big moments. At Expert you choose where your preparation goes, and you close one moment before the next begins. Also when the first one went badly.' },
+  },
+  'speak.pressure/quick': {
+    2: { nl: 'Soms heb je een paar tellen nodig voor je antwoord. Op Werkkennis vraag je die tijd eerlijk, met een korte stilte of met de kern van de vraag. Een compliment voor de vraag heb je dan niet nodig.', en: 'Sometimes you need a few seconds before you answer. At Working knowledge you take that time honestly, with a short silence or with the core of the question. You don’t need a compliment about the question for that.' },
+    3: { nl: 'Een antwoord met een vorm is makkelijker te volgen, ook als je het ter plekke bedenkt. Op Gevorderd kies je die vorm bij één woord uit de vraag. Past hij halverwege niet meer, dan laat je hem los.', en: 'An answer with a shape is easier to follow, also when you make it up on the spot. At Advanced you choose that shape by one word in the question. If it stops fitting halfway, you let it go.' },
+    4: { nl: 'Op een borrel kijkt ineens iedereen naar jou. Op Expert leer je een kort praatje te houden dat je niet had voorbereid. Je vraagt je eerst af of dit wel jouw moment is.', en: 'At a farewell drink everyone suddenly looks at you. At Expert you learn to give a short talk that you had not prepared. First you ask yourself whether this is your moment at all.' },
+  },
+  'speak.pressure/hard': {
+    2: { nl: 'Niet elke onderbreking vraagt om een antwoord. Op Werkkennis leer je rustig je zin af te maken, of het woord met opzet weg te geven en het daarna terug te nemen. In de laatste oefening komt er echt iemand tussen.', en: 'Not every interruption needs an answer. At Working knowledge you learn to finish your sentence calmly, or to give the floor away on purpose and take it back afterwards. In the last exercise someone really does cut in.' },
+    3: { nl: 'In sommige vragen zit al een oordeel. Op Gevorderd hoor je wat een vraag voor waar aanneemt, en zeg je dat zonder te ontwijken. Wat klopt, geef je gewoon toe.', en: 'Some questions already hold a verdict. At Advanced you hear what a question takes for granted, and you say so without dodging. What is true, you simply grant.' },
+    4: { nl: 'Je staat voor een volle zaal en weet het antwoord niet. Op Expert zeg je wat je weet, wat je denkt en wat je nog niet weet. Je leert ook horen wanneer een vraag eigenlijk over vertrouwen gaat.', en: 'You stand in front of a full room and don’t know the answer. At Expert you say what you know, what you think and what you don’t know yet. You also learn to hear when a question is really about trust.' },
+  },
+  'speak.pressure/defend': {
+    2: { nl: 'Wie alleen zijn eigen kant kent, schrikt van een goed tegenargument. Op Werkkennis vertel je de andere kant zo goed dat een tegenstander zou knikken. Daarna zoek je de zwakke plek in je eigen verhaal.', en: 'If you only know your own side, a good counterargument catches you out. At Working knowledge you tell the other side so well that an opponent would nod. Then you look for the weak spot in your own case.' },
+    3: { nl: 'Sommige bezwaren kloppen gewoon. Op Gevorderd kies je welk punt je toegeeft en welk je weerlegt. Daarna kom je terug bij wat jij vindt.', en: 'Some objections are simply right. At Advanced you choose which point you grant and which you answer. After that you come back to what you think.' },
+    4: { nl: 'Je bent het oneens met iemand die hoger zit dan jij. Op Expert bepaal je vooraf waardoor je van gedachten zou veranderen, en je laat de ander zijn gezicht houden. Een bevinding die waar is, geef je niet weg.', en: 'You disagree with someone who ranks above you. At Expert you decide beforehand what would change your mind, and you let the other person save face. A finding that is true, you don’t give away.' },
+  },
+  // end of speak.pressure
   'speak.voice/pace': {
     2: {
       nl: 'Op Werkkennis ga je van weten naar doen. Je oefent stilte in plaats van het eh, en je zet haar op de plek waar het ertoe doet. Daarna hoor je het zelf terug.',

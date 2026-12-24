@@ -284,6 +284,12 @@ export default {
     en: ['Often you know what you want to say, but not where to begin. In this module you learn a few fixed orders, and also when to leave them out. Each lesson explains one small idea and then has you do it aloud. What you record in a lesson stays on your phone. Some lessons start a drill with speech recognition; it says there what happens to your voice.', 'You begin with Answer first. Then Explaining, to someone who does not know your field. Next Stories with a point. Last A short talk, also for when your time suddenly shrinks.'],
   },
   // end of speak.structure
+  // speak.pressure: scripts/speakwire.mjs
+  'speak.pressure': {
+    nl: ['Je hart bonst, iemand praat door je zin heen, of je weet het antwoord niet. Deze module gaat over wat je op zo’n moment doet. Elke les legt een klein stuk uit en laat het je daarna hardop doen. Wat je in een les opneemt, blijft op je telefoon. Een deel van de lessen start een oefening met spraakherkenning; daar staat bij wat er met je stem gebeurt.', 'Je begint met Zenuwen en kalmte. Dan Snel denken, voor als je nog geen antwoord hebt. Daarna Onderbrekingen en lastige vragen. Tot slot Je standpunt verdedigen, en weten wanneer je beter kunt buigen.'],
+    en: ['Your heart is pounding, someone talks through your sentence, or you don’t know the answer. This module is about what you do at such a moment. Each lesson explains one small idea and then has you do it aloud. What you record in a lesson stays on your phone. Some lessons start a drill with speech recognition; it says there what happens to your voice.', 'You begin with Nerves and calm. Then Thinking fast, for when you have no answer yet. Next Interruptions and hard questions. Last Defending your point, and knowing when it is better to give way.'],
+  },
+  // end of speak.pressure
   'speak.voice': {
     nl: ['Hoe je iets zegt bepaalt mee of mensen je volgen en geloven. Je stem kun je trainen als een instrument: in deze module neem je jezelf op, kijkt en luistert terug en probeert het opnieuw. Je opnames blijven op je telefoon.',
       'Je begint met Tempo en de pauze: rustiger praten, pauzes op de goede plek en stilte durven laten vallen. Daarna volgen Toonhoogte en melodie, Adem, steun en warming-up, en Volume, klank en articulatie.'],
