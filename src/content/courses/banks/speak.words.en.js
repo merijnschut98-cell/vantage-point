@@ -301,7 +301,7 @@ export default {
       source: {"lesson":"speak.words.swap","quote":"A plain verb: “I was kind of hoping to suggest” becomes “I suggest”."},
       kind: "mc",
       q: "In a meeting you said: “I was kind of thinking whether we couldn’t maybe start on Monday.” You get to say it again. With which sentence do you really make a proposal?",
-      options: ["“I’m hoping we can start on Monday.”","“I think Monday might well work.”","“My advice is to start on Monday.”","“I was wondering about Monday.”"],
+      options: ["“I’m hoping we can start on Monday.”","“I think Monday might well work.”","“My advice is to start on Monday.”","“I was wondering if Monday is an option.”"],
       answer: "“My advice is to start on Monday.”",
       why: "The other person can say yes or no to advice. Hoping, thinking and wondering tell them what goes on in your head, and leave them to guess whether you are proposing anything.",
       hint: "Which sentence can the other person simply answer with yes or no?",

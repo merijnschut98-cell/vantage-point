@@ -217,7 +217,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.negotiate.scope', quote: 'A sharp question: “What would you drop to make room for this?”' },
       q: 'The client’s operations director asks you to add one more analysis to a fixed-price project that is already full. Which question helps them make the choice themselves?',
-      options: ['“Why was this analysis not part of the original request when we started?”', '“Do you realise that this falls outside the agreed scope of the project?”', '“Could your own team do the extra analysis instead of us?”', '“What would you drop from the current plan to make room for this?”'],
+      options: ['“Why was this analysis not part of the original request when we started?”', '“Do you realise that this falls outside the agreed scope of the project?”', '“Could your own team do the extra analysis, now that we are full?”', '“What would you drop from the current plan to make room for this?”'],
       answer: '“What would you drop from the current plan to make room for this?”',
       why: 'The project is full, so something has to come out. With this question the director chooses what matters most. ‘Out of scope’ and ‘why was this not in it’ sound like a reproach. Asking whether their own team can do it pushes the work back without a choice.',
     },

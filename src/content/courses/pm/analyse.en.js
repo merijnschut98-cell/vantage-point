@@ -1943,7 +1943,7 @@ export default {
             "Facts: it was counted and you know the source",
             "Theories: it is a statement about how the process runs",
             "Open questions: the system may have made a mistake",
-            "No list yet: it does not say why requests are late"
+            "Not on any of the three: it does not yet say why requests are late"
           ],
           "answer": "Facts: it was counted and you know the source",
           "why": "A counted number with a source is a fact, even if it names no cause yet. It is with facts like these that you will test your theories. Whether the system counts correctly you check before you use the number."

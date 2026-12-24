@@ -347,7 +347,7 @@ export default {
       source: { lesson: 'pm.approach.toolcost', quote: 'there are four boards and nobody knows which is the plan' },
       kind: 'all',
       q: 'A client says: “Bring your own tools.” What do you look at before you do that? Tick all that apply.',
-      options: ['The number of places where work will sit (tool sprawl)', 'Where client data sits and who may access it (data residency)', 'Retyping between tools (double entry)', 'Who maintains and pays for it after you leave', 'The number of functions the supplier advertises', 'How good the tool looks to the sponsor'],
+      options: ['The number of places where work will sit (tool sprawl)', 'Where client data sits and who may access it (data residency)', 'Retyping between tools (double entry)', 'Who maintains and pays for it after you leave', 'The number of functions in the latest version', 'How good the tool looks to the sponsor'],
       answers: ['The number of places where work will sit (tool sprawl)', 'Where client data sits and who may access it (data residency)', 'Retyping between tools (double entry)', 'Who maintains and pays for it after you leave'],
       why: 'Every extra tool is an extra place where someone has to look and sometimes retype something. If you put client data in it, that has to be allowed. And once you are gone, someone must maintain it and pay for it. Many functions or a nice screen do not solve those problems.',
     },

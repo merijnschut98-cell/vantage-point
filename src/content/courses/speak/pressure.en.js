@@ -371,7 +371,7 @@ export default {
       "“Sorry, let me start again. I’m still warming up.”",
       "“What I mean is: today is about the new roster.”",
       "“By four o’clock the new roster is on the wall.”",
-      "“Anyway, you know what I mean by four o’clock.”"
+      "“Anyway, I’m sure you know what I mean.”"
      ],
      "answer": "“By four o’clock the new roster is on the wall.”",
      "why": "A short silence, and then the whole sentence. That’s all they need. “Sorry, let me start again” is polite, but then your second start is about what went wrong. And “today is about the new roster” turns your good sentence into a subject."
@@ -1765,7 +1765,7 @@ export default {
      "options": [
       "“Wim always stays calm, whatever happens.”",
       "“Last Tuesday Wim stayed at the machine until I got it.”",
-      "“Wim is good at looking after people.”",
+      "“Wim has built up a lot of knowledge over the years.”",
       "“On Friday Wim let me start the oven up myself.”",
       "“Wim is someone you can build on.”"
      ],

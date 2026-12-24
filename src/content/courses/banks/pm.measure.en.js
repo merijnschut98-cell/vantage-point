@@ -67,7 +67,7 @@ export default {
       "options": [
         "The responsibilities of the departments as the procedure describes them",
         "How it really runs, with the waits and rework the procedure leaves out",
-        "The improvements the team will choose in the Improve phase",
+        "The improvements the team will choose in the Improve phase, and their order",
         "The average lead time of the process over the last year"
       ],
       "answer": "How it really runs, with the waits and rework the procedure leaves out",
@@ -671,7 +671,7 @@ export default {
       },
       "q": "Your project will leave less stock lying around, and the sponsor wants to claim that as a saving. What do you ask the controller first, before you fix the baseline for good?",
       "options": [
-        "How many extra planners the project may hire next quarter",
+        "How many extra planners the project may hire to meet the lead time",
         "Whether the project may keep the savings in its own budget",
         "Whether the promise to the customer can be extended by one day",
         "What you count as a saving, and what less stock is worth per year"

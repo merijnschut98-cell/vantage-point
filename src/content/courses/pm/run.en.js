@@ -1006,7 +1006,7 @@ export default {
       pre: [
         {
           q: 'The project manager may approve changes up to two days alone; above five days in total the sponsor decides. In a month they approve four changes of two days each. What do you watch?',
-          options: ['Nothing, because their authority of two days was not exceeded', 'The end date: the sponsor has to decide when that moves', 'The change log, whether the four changes were recorded', 'The total: eight days is above the sponsor’s limit'],
+          options: ['Nothing, because their authority of two days was not exceeded', 'The end date: the sponsor has to decide when that moves', 'The change log, whether the four changes were recorded with number and date', 'The total: eight days is above the sponsor’s limit'],
           answer: 'The total: eight days is above the sponsor’s limit',
           why: 'Small changes add up. What falls within the authority separately may together need a decision from the sponsor.',
         },
@@ -1432,7 +1432,7 @@ export default {
         },
         {
           q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor in private?',
-          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent, and on which parts?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
+          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
           answer: '“Would we start this project today, knowing what we know now?”',
           why: 'That question looks only at the future, without the weight of earlier choices. The spending or expanding the team keep the focus on the past or on carrying on.',
         },

@@ -2126,7 +2126,7 @@ export default {
         {
           "q": "An expert does work whose content you cannot judge. What do you check instead?",
           "options": [
-            "The expert’s CV and the references from his previous projects",
+            "The expert’s CV and the references from his last three projects",
             "Nothing more; trust is enough with a good expert",
             "The results, and that a qualified second person checked them",
             "The work itself, step by step, as far as you can follow it"

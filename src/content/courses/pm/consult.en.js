@@ -2466,10 +2466,10 @@ export default {
           options: [
             'Subcontracting is not allowed by law',
             'You would work for a large firm instead of a small one',
-            'Together that is 160 days; you can bill 120 to 140',
+            'Together that is 160 days, more than the 120 to 140 you can bill',
             'Days as a subcontractor cannot be billed',
           ],
-          answer: 'Together that is 160 days; you can bill 120 to 140',
+          answer: 'Together that is 160 days, more than the 120 to 140 you can bill',
           why: 'You also need days to find clients, do your admin and learn. With 160 paid days, all of that moves to your evenings, and next year you have no new client. So ask whether it can also be done in fewer days.',
         },
       ],

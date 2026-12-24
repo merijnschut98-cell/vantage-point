@@ -318,7 +318,7 @@ export default {
             '“Sorry, let me start again. I’m still warming up.”',
             '“What I mean is: today is about the new roster.”',
             '“By four o’clock the new roster is on the wall.”',
-            '“Anyway, you know what I mean by four o’clock.”',
+            '“Anyway, I’m sure you know what I mean.”',
           ],
           answer: '“By four o’clock the new roster is on the wall.”',
           why: 'A short silence, and then the whole sentence. That’s all they need. “Sorry, let me start again” is polite, but then your second start is about what went wrong. And “today is about the new roster” turns your good sentence into a subject.',

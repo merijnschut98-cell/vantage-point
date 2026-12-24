@@ -301,7 +301,7 @@ export default {
         {
           q: 'Where does a pause fit well? Pick every correct answer.',
           kind: 'all',
-          options: ['Right before your key point', 'In the middle of a word', 'Between single words of a sentence', 'Directly after your key point'],
+          options: ['Right before your key point', 'In the middle of a word in your key point', 'Between single words of a sentence', 'Directly after your key point'],
           answers: ['Right before your key point', 'Directly after your key point'],
           why: 'A pause sets the key point apart, and you place it at the ends of phrases. In the middle of a word or between single words it breaks the sentence.',
         },
@@ -421,7 +421,7 @@ export default {
             'Start straight away at a brisk pace, to sound sure',
             'Stay quiet for a count of two and then answer',
             'Repeat the question without adding anything to it',
-            'First say that it is a good question, to buy a moment',
+            'First say that it is a good question',
           ],
           answer: 'Stay quiet for a count of two and then answer',
           why: 'A count of two is enough to choose what you say, and to the other person it sounds as if you are thinking it through. “Good question” or repeating the question gives you time too, but then you are talking while you want to think.',
@@ -459,7 +459,7 @@ export default {
           q: 'You ask the team: “Who sees a risk?” and nobody reacts straight away. What do you do best?',
           options: [
             'Stay quiet for three seconds and look around calmly',
-            'Reword the question straight away, using simpler words',
+            'Reword the question straight away',
             'Name a risk yourself to get the discussion started',
             'Move on to the next point after a short moment',
           ],
