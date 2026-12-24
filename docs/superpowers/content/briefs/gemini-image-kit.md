@@ -4,11 +4,16 @@ Only what still has to be painted. Finished sets move to `gemini-image-kit-done.
 
 ## Start here
 
-1. Open a new Gemini chat and attach the wolf picture: [wolf-sit.png](../../specs/look-and-feel/wolf-sit.png).
-2. Paste the **primer**. Wait for "Ready".
-3. Paste the **scene line**, together with the first request.
-4. Send the requests of one set, one at a time. **Next set: perf.data.**
-5. Send me the pictures. The order does not matter.
+There are two primers. Use a separate Gemini chat for each.
+
+**Paintings without Ken (everything on this list):**
+
+1. Open a new Gemini chat and paste **primer 1**. You do not need the wolf picture. Optional: attach [one earlier painting](../../specs/look-and-feel/scenes/eng.process.scheduling.jpg), so the style stays the same.
+2. Wait for "Ready".
+3. Send the requests of one set, one at a time. **Next set: perf.data.**
+4. Send me the pictures. The order does not matter.
+
+**Pictures of Ken** (none needed now): use **primer 2** in its own chat, with [wolf-sit.png](../../specs/look-and-feel/wolf-sit.png) attached.
 
 | Set | Paintings |
 |---|---|
@@ -21,7 +26,23 @@ Only what still has to be painted. Finished sets move to `gemini-image-kit-done.
 | world.money | 16 |
 | Read-card pictures | 4 |
 
-## Primer (paste first, attach the wolf picture)
+## Primer 1: paintings without Ken
+
+> You are the illustrator for Vantage Point Academy, a calm learning app. For the rest of this chat, every image you make follows these rules, unless I explicitly say otherwise.
+>
+> Style: opaque gouache on warm paper, painted by a skilled landscape painter, in the manner of a natural history field guide. Realistic proportions, realistic light and atmospheric depth. Visible but restrained brushwork, soft edges in the distance and firmer edges up close. A muted palette of grey-green, slate and warm grey. No cartoon or vector look, no digital gloss.
+>
+> Format: landscape 3:2. A scene, not a portrait. The subject sits in the lower two thirds. The top third is calm sky, wall or empty paper, so text can sit near it. The scene fades out at the edges, with a soft, irregular painted edge, into plain warm off-white paper (close to #F4F1EA). The paper fills the whole image, with no frame, border or vignette.
+>
+> Never include: people, animals (unless I ask for one), readable text, letters, numbers, logos or a signature. Screens, labels, signs and papers stay blank.
+>
+> If I attach an earlier painting, match its style, light and palette, not its subject.
+>
+> I will now ask for pictures one at a time, each named "Scene – <name>" or "Picture – <name>". Make exactly one image per request. If a request would break these rules, follow the rules and tell me what you changed. Reply "Ready" and wait for the first request.
+
+**Check each picture:** no people, no readable text or numbers, the top third calm, the same paper and colours as the earlier ones.
+
+## Primer 2: Ken (attach the wolf picture)
 
 > You are the illustrator for Vantage Point Academy, a calm learning app. For the rest of this chat, every image you make follows these rules, unless I explicitly say otherwise.
 >
@@ -33,15 +54,11 @@ Only what still has to be painted. Finished sets move to `gemini-image-kit-done.
 >
 > I will now ask for pictures one at a time, each named "Ken – <pose>". Make exactly one image per request. If a request would break these rules, follow the rules and tell me what you changed. Reply "Ready" and wait for the first request.
 
-## Scene line (once, with the first request)
-
-> "From now on until I say otherwise: no Ken. Landscape 3:2. A scene, not a portrait: the subject sits in the lower two thirds, the top third is calm sky or wall so text can sit near it. Same style rules as before; no legible text or numbers anywhere."
-
-Then one request per lesson, named "Scene – <lesson id>".
-
-**Check each picture:** no people, no readable text or numbers, the top third calm, the same paper and colours as the earlier ones.
+**Check each picture:** the same wolf as the reference, four legs and one tail, plain background, nothing cropped.
 
 ## Paintings to make
+
+All with primer 1. Name each one "Scene – <set>.<lesson>", for example "Scene – perf.data.record".
 
 ### perf.data (16 lessons)
 
@@ -192,7 +209,7 @@ Then one request per lesson, named "Scene – <lesson id>".
 
 ## Read-card pictures (one-offs)
 
-Same chat and the same scene line as the lesson paintings (no Ken, 3:2). These sit inside a lesson on a read card, not on the home stack. Name each "Picture – <id>".
+Same chat and primer as the lesson paintings (primer 1). These sit inside a lesson on a read card, not on the home stack. Name each "Picture – <id>".
 
 | Picture | Request |
 |---|---|
