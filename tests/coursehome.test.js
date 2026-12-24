@@ -11,8 +11,8 @@ import { FIELDS, MODULES } from '../src/content/courses/index.js';
 import { STRINGS } from '../src/i18n.js';
 
 test('homeOrder: "Your next step" is the first block, directly below the Andon, with or without a map (12 Dec)', () => {
-  assert.deepEqual(homeOrder('pm', true), ['next', 'map', 'quick', 'due', 'tracks']);
-  assert.deepEqual(homeOrder('eng', false), ['next', 'quick', 'due', 'tracks']);
+  assert.deepEqual(homeOrder('pm', true), ['next', 'map', 'quick', 'due', 'tracks', 'cases']);
+  assert.deepEqual(homeOrder('eng', false), ['next', 'quick', 'due', 'tracks', 'cases']);
 });
 test('homeOrder: no second list of fields below the due card; the field cards (tracks) are the only list', () => {
   for (const hasMap of [true, false]) {

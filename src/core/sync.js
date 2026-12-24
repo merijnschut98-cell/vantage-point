@@ -9,6 +9,7 @@ import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakM
 import { isObject as isObj, obj, UNSAFE_KEYS, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle, isDay, validProgramme } from './joins.js';
 import { DRILLS } from './progress.js';
 import { cleanLevelChecks, mergeLevelChecks } from './known.js';
+import { cleanCases, mergeCases } from './caserecord.js';
 import { foldAliases } from './idalias.js';
 import { cleanEvents } from './realweek.js';
 import { cleanFriendAsks, cleanFriendRatings } from './friend.js';
@@ -111,6 +112,9 @@ function mergeCourses(a, b) {
     // "Dit ken ik al": the attempts of the level checks (known.js).
     delete out.levelChecks;
     if ('levelChecks' in cx || 'levelChecks' in cy) out.levelChecks = mergeLevelChecks(cx.levelChecks, cy.levelChecks);
+    // The hard cases: the records of both sides (caserecord.js).
+    delete out.cases;
+    if ('cases' in cx || 'cases' in cy) out.cases = mergeCases(cx.cases, cy.cases);
     // v18 F3: the day he skipped the reviews; the later day wins, a malformed one is dropped.
     delete out.dueSkip;
     const ds = [cx.dueSkip, cy.dueSkip].filter((v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().pop();
@@ -212,10 +216,11 @@ function clean(row, eventsCap) {
   if (isObj(r.courses)) {
     out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => {
       if (!isObj(c)) return [k, c];
-      const { folded, title, levelChecks, spoken, ...rest } = c;
+      const { folded, title, levelChecks, cases, spoken, ...rest } = c;
       const ct = 'title' in c ? cleanCourseTitle(title) : null;
       return [k, { ...rest, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests),
         ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}),
+        ...('cases' in c ? { cases: cleanCases(cases) } : {}),
         ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...('spoken' in c ? { spoken: cleanSpoken(spoken) } : {}), ...(ct ? { title: ct } : {}) }];
     }));
   }

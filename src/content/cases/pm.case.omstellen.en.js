@@ -1,6 +1,8 @@
-// Hard case draft (en). Same ids, tiers, flags and structure as pm.case.omstellen.nl.js.
+// Hard case (en), loaded only on demand (index.js). Checked by ../courses/validatecases.js.
+// Truth table, sources and review: docs/superpowers/content/drafts/cases/pm.case.omstellen/.
 export default {
   id: 'pm.case.omstellen',
+  v: 1,
   title: 'The changeover project that stalls',
   opening: {
     scene: 'For the past eight weeks you, a Lean consultant, have been leading a changeover project at a plant in the south of the Netherlands that moulds plastic packaging, 180 people. The charter, signed by operations manager Hans: cut changeover time on line 4 from an average of 90 to 45 minutes in twelve weeks. The baseline is done: 92 minutes on average over 20 changeovers, from 70 to 140. Two of the last four workshops were cancelled. Hans stops you in the corridor.',
@@ -26,7 +28,7 @@ export default {
       id: 's1',
       kind: 'choose',
       scene: 'Week 8, in the corridor.',
-      said: [{ who: 'hans', line: 'We\'ve got a big customer audit in six weeks, and that needs all our attention. Shall we park the changeover work until after the summer? I need Anouk and Wim anyway.' }],
+      said: [{ who: 'hans', line: 'We\'ve got a big customer audit in six weeks, and that needs all our attention. Shall we park the changeover work until after the summer? I need Anouk and Wim from your team for it anyway.' }],
       q: 'What do you say?',
       options: [
         { id: 'a', tier: 'risky', sets: ['geparkeerd'],
@@ -64,7 +66,7 @@ export default {
           answer: '"Bas says his people can\'t take it on top. He\'s seen three projects like this come and go here."' },
         { id: 'a', tier: 'best', text: '"What has changed since we started this?"',
           why: 'An open question about the change brings up the reason he has not named yet. Without that reason you adapt the project to the wrong pressure.',
-          answer: 'Hans: "Marloes has to save 300,000 euros this year. The new moulds have been scrapped. Whatever doesn\'t pay quickly is under fire."' },
+          answer: 'Hans: "Marloes has to save 300,000 euros this year. The new moulds have been cancelled. Whatever doesn\'t pay quickly is under fire."' },
         { id: 'd', tier: 'risky', text: '"You still want the project, don\'t you?"',
           why: 'A closed question that asks for a yes gets a yes you can do nothing with. Afterwards you know no more than before.',
           answer: '"Yes, of course. As long as it pays off."' },
@@ -118,7 +120,7 @@ export default {
           then: 'Bas nods. His shift does what is asked, and not one step more.' },
         { id: 'c', tier: 'ok', sets: [],
           text: 'Let Dennis explain what he did differently, and ask the shift what they think is still wrong with it.',
-          why: 'A colleague convinces more than a consultant and the shift may criticise, that is strong. Some experienced consultants start exactly here. But in the group Bas keeps up his stance, and why he is against it does not come out this way.',
+          why: 'A colleague convinces more than a consultant and the shift may criticise, that is strong. Some experienced consultants start exactly here. But in front of his shift Bas will not give in, and why he is against it does not come out this way.',
           then: 'Two operators start on about the tool cart. Bas looks at his phone.' },
         { id: 'd', tier: 'risky', sets: ['bas'],
           text: 'Carry on with the afternoon shift, whose leader is keen, and let Bas join later once there is proof.',
@@ -165,18 +167,18 @@ export default {
   ],
   ending: {
     variants: [
-      { flag: 'belofte', text: 'At the year-end close, "changeover time line 4" stands at 200,000 euros in Marloes\'s plan, still in red. Hans no longer brings it up.' },
-      { flag: 'omheen', text: 'The project gets finished, but for the next one Hans asks another firm. "I don\'t want people who go behind my back."' },
-      { flag: 'beste', text: 'Planning works with 50 minutes and overruns every week. "Those 50 minutes" becomes a canteen joke. From now on Peter asks for the raw figures first.' },
-      { flag: 'bas', text: 'Outside the morning shift it still takes about 55 minutes. Bas\'s people are back at 85. The Saturday shift simply carries on.' },
-      { flag: 'papier', text: 'In the quarterly report Peter writes "cannot be traced" next to your figure. From now on Marloes does not want to see a number that has not been past him.' },
-      { flag: 'charter', text: 'Hans signs off the project and thanks you politely. "Then I have my people back," he says. Nobody asks you about line 2, where changeovers take even longer.' },
+      { flag: 'belofte', month: 8, text: 'At the year-end close, "changeover time line 4" stands at 200,000 euros in Marloes\'s plan, still in red. Hans no longer brings it up.' },
+      { flag: 'omheen', month: 6, text: 'The project gets finished, but for the next one Hans asks another firm. "I don\'t want people who go behind my back."' },
+      { flag: 'beste', month: 2, text: 'Planning works with 50 minutes and overruns every week. "Those 50 minutes" becomes a canteen joke. From now on Peter asks for the raw figures first.' },
+      { flag: 'bas', month: 3, text: 'Outside the morning shift it still takes about 55 minutes. Bas\'s people are back at 85. The Saturday shift simply carries on.' },
+      { flag: 'papier', month: 4, text: 'In the quarterly report Peter writes "cannot be traced" next to your figure. From now on Marloes does not want to see a number that has not been past him.' },
+      { flag: 'charter', month: 1, text: 'Hans signs off the project and thanks you politely. "Then I have my people back," he says. Nobody asks you about line 2, where changeovers take even longer.' },
     ],
     default: 'In autumn Marloes drops the Saturday shift on line 4, for two months at first. The morning shift works with the new standard on its own. Hans asks if you would come and look at line 2.',
   },
   debrief: {
     steps: {
-      s1: 'When a sponsor changes priority, something has changed that you do not know yet. Do not argue on the spot and do not give in on the spot: ask for a talk. Tell your own project lead too. Going over the sponsor\'s head may save the project and cost you the working relationship.',
+      s1: 'When a sponsor changes priority, something has changed that you do not know yet. Do not argue on the spot and do not give in on the spot: ask for a talk. Talk it over with an experienced colleague at your own firm too. Going over the sponsor\'s head may save the project and cost you the working relationship.',
       s2: 'Asking what has changed brings up the real reason: money. Asking who the audit needs shows how many people are left. The reason given and the real reason are often not the same.',
       s3: 'The strongest proposal fits what the sponsor needs now, makes the work smaller and builds in a decision moment. Stopping properly is a real option. Promising an amount you do not know is the most tempting mistake here.',
       s4: 'Bas is not an opponent but someone with a history and a full schedule. First one to one, then a role that is his. Dennis can tell his story in the group after that; one does not rule out the other. You can still escalate, and then you tell Bas first.',
@@ -202,5 +204,5 @@ export default {
       { text: 'Freed hours are only money after a decision.', lessons: ['pm.land.savings', 'pm.land.benefits'] },
     ],
   },
-  sources: ['See sources.md in this folder.'],
+  sources: ['docs/superpowers/content/drafts/cases/pm.case.omstellen/sources.md'],
 };

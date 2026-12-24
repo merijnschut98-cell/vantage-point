@@ -1,7 +1,8 @@
-// Hard case draft (nl). Format: docs/superpowers/specs/2026-12-18-hard-cases-design.md 9.1.
-// No review questions (Merijn, 23 Dec, D7 = c). Truth table and sources: ./truth.md, ./sources.md.
+// Hard case (nl), loaded only on demand (index.js). Checked by ../courses/validatecases.js.
+// Truth table, sources and review: docs/superpowers/content/drafts/cases/pm.case.omstellen/.
 export default {
   id: 'pm.case.omstellen',
+  v: 1,
   title: 'Het omstelproject dat stil valt',
   opening: {
     scene: 'Je leidt als Lean-consultant sinds acht weken een omstelproject bij een spuitgieterij van kunststof verpakkingen in Noord-Brabant, 180 mensen. Het charter, getekend door operationsmanager Hans: de omsteltijd op lijn 4 in twaalf weken van gemiddeld 90 naar 45 minuten. De nulmeting is klaar: gemiddeld 92 minuten over 20 omstellingen, van 70 tot 140. Van de laatste vier workshops gingen er twee niet door. Op de gang houdt Hans je staande.',
@@ -27,7 +28,7 @@ export default {
       id: 's1',
       kind: 'choose',
       scene: 'Week 8, op de gang.',
-      said: [{ who: 'hans', line: 'Over zes weken hebben we een grote klantaudit, daar moet alle aandacht naartoe. Zullen we het omstellen parkeren tot na de zomer? Anouk en Wim heb ik sowieso nodig.' }],
+      said: [{ who: 'hans', line: 'Over zes weken hebben we een grote klantaudit, daar moet alle aandacht naartoe. Zullen we het omstellen parkeren tot na de zomer? Anouk en Wim uit jouw team heb ik daar sowieso voor nodig.' }],
       q: 'Wat zeg je?',
       options: [
         { id: 'a', tier: 'risky', sets: ['geparkeerd'],
@@ -119,7 +120,7 @@ export default {
           then: 'Bas knikt. Zijn ploeg doet wat er gevraagd wordt, en geen stap meer.' },
         { id: 'c', tier: 'ok', sets: [],
           text: 'Dennis laten vertellen wat hij anders deed, en de ploeg vragen wat er volgens hen nog niet aan klopt.',
-          why: 'Een collega overtuigt meer dan een adviseur en de ploeg mag kritiek geven, dat is sterk. Sommige ervaren adviseurs beginnen precies zo. Maar in de groep houdt Bas zijn houding, en waarom hij tegen is, komt zo niet op tafel.',
+          why: 'Een collega overtuigt meer dan een adviseur en de ploeg mag kritiek geven, dat is sterk. Sommige ervaren adviseurs beginnen precies zo. Maar waar zijn ploeg bij is, geeft Bas niet toe, en waarom hij tegen is, komt zo niet op tafel.',
           then: 'Twee operators beginnen over de gereedschapskar. Bas kijkt op zijn telefoon.' },
         { id: 'd', tier: 'risky', sets: ['bas'],
           text: 'Verder met de middagploeg, waar de ploegleider wel wil, en Bas later laten aansluiten op het bewijs.',
@@ -166,18 +167,18 @@ export default {
   ],
   ending: {
     variants: [
-      { flag: 'belofte', text: 'Bij de jaarafsluiting staat "omsteltijd lijn 4" voor 200.000 euro in het plan van Marloes, nog steeds op rood. Hans begint er niet meer over.' },
-      { flag: 'omheen', text: 'Het project wordt afgerond, maar bij het volgende vraagt Hans een ander bureau. "Ik wil geen mensen die achter mijn rug om naar boven gaan."' },
-      { flag: 'beste', text: 'De planning rekent met 50 minuten en loopt elke week uit. "Die 50 minuten" wordt een grap in de kantine. Peter vraagt voortaan eerst de ruwe cijfers.' },
-      { flag: 'bas', text: 'Buiten de ochtendploeg lukt het nog in zo\'n 55 minuten. Bas\' mensen zitten weer op 85. De zaterdagdienst draait gewoon door.' },
-      { flag: 'papier', text: 'In het kwartaalrapport zet Peter achter jouw bedrag: "niet terug te vinden". Marloes wil voortaan geen cijfer meer zien dat niet langs hem is geweest.' },
-      { flag: 'charter', text: 'Hans tekent de afsluiting en bedankt je netjes. "Dan heb ik mijn mensen weer terug", zegt hij. Naar lijn 2, waar het omstellen nog langer duurt, vraagt niemand.' },
+      { flag: 'belofte', month: 8, text: 'Bij de jaarafsluiting staat "omsteltijd lijn 4" voor 200.000 euro in het plan van Marloes, nog steeds op rood. Hans begint er niet meer over.' },
+      { flag: 'omheen', month: 6, text: 'Het project wordt afgerond, maar bij het volgende vraagt Hans een ander bureau. "Ik wil geen mensen die achter mijn rug om naar boven gaan."' },
+      { flag: 'beste', month: 2, text: 'De planning rekent met 50 minuten en loopt elke week uit. "Die 50 minuten" wordt een grap in de kantine. Peter vraagt voortaan eerst de ruwe cijfers.' },
+      { flag: 'bas', month: 3, text: 'Buiten de ochtendploeg lukt het nog in zo\'n 55 minuten. Bas\' mensen zitten weer op 85. De zaterdagdienst draait gewoon door.' },
+      { flag: 'papier', month: 4, text: 'In het kwartaalrapport zet Peter achter jouw bedrag: "niet terug te vinden". Marloes wil voortaan geen cijfer meer zien dat niet langs hem is geweest.' },
+      { flag: 'charter', month: 1, text: 'Hans tekent de afsluiting en bedankt je netjes. "Dan heb ik mijn mensen weer terug", zegt hij. Naar lijn 2, waar het omstellen nog langer duurt, vraagt niemand.' },
     ],
     default: 'In het najaar schrapt Marloes de zaterdagdienst op lijn 4, eerst voor twee maanden. De ochtendploeg werkt zelf met de nieuwe standaard. Hans vraagt of je eens op lijn 2 komt kijken.',
   },
   debrief: {
     steps: {
-      s1: 'Als een sponsor van prioriteit wisselt, is er iets veranderd dat jij nog niet weet. Niet meteen tegenspreken en niet meteen slikken, maar een gesprek vragen. Bespreek het ook even met je eigen projectleider. Over de sponsor heen gaan kan het project redden en de samenwerking kosten.',
+      s1: 'Als een sponsor van prioriteit wisselt, is er iets veranderd dat jij nog niet weet. Niet meteen tegenspreken en niet meteen slikken, maar een gesprek vragen. Bespreek het ook even met een ervaren collega van je eigen bureau. Over de sponsor heen gaan kan het project redden en de samenwerking kosten.',
       s2: 'De vraag wat er veranderd is, haalt de echte reden boven: geld. De vraag wie de audit nodig heeft, laat zien hoeveel mensen er over zijn. De genoemde reden en de echte reden zijn vaak niet dezelfde.',
       s3: 'Het sterkste voorstel sluit aan op wat de sponsor nu nodig heeft, maakt het werk kleiner en zet er een besluitmoment in. Netjes stoppen is een echte optie. Een bedrag beloven dat je niet kent, is hier de verleidelijkste fout.',
       s4: 'Bas is geen tegenstander maar iemand met een geschiedenis en een vol rooster. Eerst onder vier ogen, en dan een rol die van hem is. Dennis kan daarna in de groep zijn verhaal doen; het een sluit het ander niet uit. Escaleren kan altijd nog, en dan zeg je het Bas eerst.',
@@ -203,5 +204,5 @@ export default {
       { text: 'Vrije uren zijn pas geld na een besluit.', lessons: ['pm.land.savings', 'pm.land.benefits'] },
     ],
   },
-  sources: ['See sources.md in this folder.'],
+  sources: ['docs/superpowers/content/drafts/cases/pm.case.omstellen/sources.md'],
 };

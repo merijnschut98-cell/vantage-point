@@ -24,6 +24,7 @@ export const BADGES = [
   open('flawless'), open('comeback'), open('summit'), open('fullMoon'),
   { id: 'bilingual', kind: 'secret', source: 'badge' },
   { id: 'curious', kind: 'secret', source: 'badge' },
+  open('caseFirst'), open('caseStrong'), // the hard cases (caseplay.js): the first one played, and a strong first try
   ...MILESTONES.map((m) => open(m.id, 'milestone')),
 ];
 const IDS = new Set(BADGES.map((b) => b.id));

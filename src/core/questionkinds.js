@@ -66,6 +66,8 @@ function hash(s) {
 
 // A stable shuffle (same seed, same order), never the input order itself when
 // there is more than one item, so a puzzle is never shown already solved.
+// Give it texts, not ids: items of the same few characters (up to about 5) come out in one and the same order for
+// every seed. The puzzles in the lessons and banks are long enough (tests/puzzleorder.test.js measures it).
 export function shuffled(items, seed = '') {
   const list = items.map((v, i) => ({ v, i, k: hash(`${seed}|${i}|${v}`) })).sort((a, b) => a.k - b.k || a.i - b.i);
   const out = list.map((x) => x.v);

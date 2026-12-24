@@ -53,6 +53,8 @@ test('Focus 4: a locked card does not move, shows the hint and calls nothing els
   assert.equal(hint.getAttribute('aria-live'), 'polite');
   assert.equal(hint.textContent, 'Beantwoord eerst de vraag');
   pager.lock(1, false);
+  assert.equal(hint.textContent, '', 'answered: the hint is gone at once, not over what the card says now');
+  assert.ok(!pager.el.querySelectorAll('.reel-card')[1].classList.contains('reel-blocked'));
   pager.next();
   assert.equal(pager.index(), 2);
   pager.destroy();

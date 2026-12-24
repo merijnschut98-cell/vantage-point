@@ -604,6 +604,20 @@ test('lessonQuiz: a term whose definition names it is never asked; distractors c
   for (const q of tq) assert.equal(new Set(q.options).size, 4);
 });
 
+// The three wrong terms are the ones with the lowest hash; ordered by that same hash, the answer came last in
+// about half of the questions of a lesson with six terms.
+test('lessonQuiz: the answer of a term question stands in every place about equally often', () => {
+  const at = [0, 0, 0, 0];
+  for (let i = 0; i < 400; i++) {
+    const words = ['takt', 'buffer', 'kanban', 'cycle time', 'bottleneck', 'flow'].map((w, k) => `${w} ${(i * 7 + k * 13) % 101}`);
+    const l = qLesson(`eng.x.l${i}`, 0, { recall: [], pre: [], terms: words.map((w, k) => term(w, `meaning ${k}`)) });
+    for (const q of lessonQuiz(l, { level: 4, ask })) at[q.options.indexOf(q.answer)] += 1;
+  }
+  const total = at.reduce((a, b) => a + b, 0);
+  assert.equal(total, 2400);
+  for (const n of at) assert.ok(n > 0.2 * total && n < 0.3 * total, JSON.stringify(at));
+});
+
 test('lessonQuiz: short of the size, recall from the earlier levels of the topic fills it, nearest level first; never invented', () => {
   const l = qLesson('eng.x.c', 0);
   const b = { id: 'eng.x.b', recall: [choice('p'), choice('q')] };

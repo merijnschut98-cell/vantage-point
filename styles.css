@@ -1190,7 +1190,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
    screen while a long card scrolls. A long word breaks rather than push the card wide. */
 .reel-card { padding-bottom: 0; scroll-padding-bottom: 56px; overflow-wrap: anywhere; }
 .reel-card .match-item, .reel-card .order-slot { overflow-wrap: anywhere; min-width: 44px; }
-.reel-card > .reel-row { position: sticky; bottom: 0; flex: none; display: flex; align-items: flex-end; height: 40px; margin: auto -8px 0; background: var(--card); z-index: 1; }
+.reel-card > .reel-row { position: sticky; bottom: 0; flex: none; display: flex; align-items: flex-end; height: 40px; margin: auto -8px 0; background: var(--card); outline: 1px solid var(--card); z-index: 1; } /* the outline: no sliver of text under the row at a fractional pixel ratio */
 .reel-card > .reel-row .btn { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; min-height: 44px; margin: -4px 0 0; padding: 0; color: var(--muted); }
 .reel-card > .reel-row .btn[hidden] { display: none; }
 .reel-card > .reel-row .btn .ico { width: 18px; height: 18px; }
@@ -1214,6 +1214,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .reel-strip p { margin: 0; }
 .reel-hint { position: absolute; left: 16px; right: 16px; bottom: 56px; margin: 0; padding: 8px 12px; text-align: center; background: var(--primary); color: var(--on-primary); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease-standard); }
 .reel-hint:not(:empty) { opacity: 1; }
+.reel-hint:empty { visibility: hidden; transition: none; } /* gone at once: an empty bar must not fade out over the text */
 @media (prefers-reduced-motion: reduce) {
   .reel-track { transition: none; }
   .reel-hint { transition: none; }
@@ -2103,6 +2104,53 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }
 .account-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
 .account-choice .btn { white-space: normal; }
+
+/* The hard cases (src/ui/casescreen.js, caseblock.js): the lesson's card stack. A choice is marked with a border and
+   a word, never by colour alone, and says nothing about right or wrong until the review. */
+.case-card { line-height: 1.45; }
+.case-card > * { margin: 0; flex: none; }
+.case-card > .reel-row { margin: auto -8px 0; }
+.case-head { font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; color: var(--heading); }
+.case-sub { font-size: var(--text-sm); font-weight: 600; color: var(--heading); margin: 4px 0 0; }
+.case-list { padding-left: 20px; }
+.case-list li + li { margin-top: 4px; }
+.case-card p { margin: 0; }
+.case-person p + p { margin-top: 4px; }
+.case-after { background: var(--tint); border-radius: var(--radius-sm); padding: 8px 12px; }
+.case-answer + .case-answer { margin-top: 8px; }
+.case-asked { margin-bottom: 4px; }
+.case-said { padding-left: 16px; }
+.case-if { font-style: italic; }
+.case-dossier summary, .case-rest summary { min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--accent-dark); cursor: pointer; }
+.case-rest > * + * { margin-top: 12px; }
+.case-opt { display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
+.case-opt.case-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--tint); }
+.case-opt:disabled { cursor: default; color: var(--ink); }
+.quiz-opts .case-opt:disabled:not(.case-on) { color: var(--muted); }
+.case-mine { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--accent-dark); }
+.case-mine:empty { display: none; }
+.case-mine .ico, .case-mark .ico, .case-harm .ico { width: 16px; height: 16px; flex: none; }
+.case-card > .reel-row > .case-hint { flex: 1; align-self: center; margin: 0 4px; padding: 4px 0; text-align: center; color: var(--muted); }
+.reel-card.case-step-card > .reel-row { height: auto; min-height: 40px; }
+.case-how { border-top: 1px solid var(--hairline); padding-top: 12px; }
+.case-band { font-family: var(--font-display); font-size: var(--text-xl); color: var(--heading); }
+.case-harm { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid var(--bad); border-radius: var(--radius-sm); color: var(--bad); font-weight: 600; }
+.case-marks { list-style: none; padding: 0; }
+.case-marks li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--hairline); }
+.case-mark { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.case-mark-harm { color: var(--bad); }
+.case-choice { border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 12px; }
+.case-choice > p + p { margin-top: 4px; }
+.case-choice.case-picked { border-color: var(--accent); }
+.case-choice.case-choice-harm { border: 2px solid var(--bad); }
+.case-choice-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.case-takeaway { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.case-takeaway + .case-takeaway { border-top: 1px solid var(--hairline); padding-top: 12px; }
+.case-takeaway .case-lesson { min-height: 44px; padding: 8px 0; text-align: left; }
+.case-end { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.case-block { display: flex; flex-direction: column; gap: 8px; }
+.case-block .card-title { margin: 0; }
+.case-locked { display: flex; align-items: center; gap: 12px; padding: 8px 12px; min-height: 48px; color: var(--muted); }
 
 /* A lesson part that starts a drill (ui/drillround.js): its buttons in the middle, as on the reply card. */
 .drill-part { display: flex; flex-direction: column; }

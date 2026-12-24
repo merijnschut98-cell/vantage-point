@@ -1,7 +1,8 @@
-// Hard case draft (nl). Format: docs/superpowers/specs/2026-12-18-hard-cases-design.md 9.1.
-// No review questions (Merijn, 23 Dec, D7 = c). Truth table and sources: ./truth.md, ./sources.md.
+// Hard case (nl), loaded only on demand (index.js). Checked by ../courses/validatecases.js.
+// Truth table, sources and review: docs/superpowers/content/drafts/cases/eng.case.pomphuis/.
 export default {
   id: 'eng.case.pomphuis',
+  v: 1,
   title: 'Lekkende pomphuizen',
   opening: {
     scene: 'Je werkt sinds twee weken als Lean-consultant bij een fabrikant van hydraulische tandwielpompen in Overijssel, voor een doorstroomproject op lijn 3. Maandag 7:45, productieoverleg. Sinds vorige week dinsdag keurt de lektest ongeveer 3 procent van de pompen af. Normaal is dat 0,4 procent. Vrijdag moeten er 900 pompen naar de grootste klant, een bouwer van landbouwmachines. Ruud, de productieleider, kijkt jou aan: "Jij loopt toch de hele dag langs die lijn. Wat vind jij?"',
@@ -28,7 +29,7 @@ export default {
       kind: 'choose',
       scene: 'Maandag 7:45. Sandra is tot 10:00 bij een klant.',
       said: [
-        { who: 'lisa', line: 'Ze slaan af, maar als ik ze nog een keer test, is de helft gewoon goed.' },
+        { who: 'lisa', line: 'Ze worden afgekeurd, maar als ik ze nog een keer test, is de helft gewoon goed.' },
         { who: 'ruud', line: 'Vrijdag 900 pompen. Ik zit niet te wachten op gedoe.' },
       ],
       q: 'Wat stel je voor?',
@@ -191,13 +192,13 @@ export default {
   ],
   ending: {
     variants: [
-      { flag: 'zwijg', text: 'In januari lekken er machines bij boeren. De klant vraagt op welke datum jullie van de ruwe vlakken wisten. Vanaf dat antwoord wil hij elke levering zelf keuren.' },
-      { flag: 'oring', text: 'Bij de klantaudit in het voorjaar vindt de auditor een O-ring die niet op de tekening staat. Niemand kan laten zien wie de wijziging heeft beoordeeld. Het wordt een zware afwijking.' },
-      { flag: 'herkeur', text: 'In januari komt een lekkende pomp terug. In de testlog staat: eerst afgekeurd, tweede keer goed. De klant wil weten hoe zo\'n pomp de deur uit kon.' },
-      { flag: 'geschrapt', text: 'Een half jaar later zijn de afdichtvlakken weer te ruw, nu na nieuw gereedschap, weer niet gemeld. In de beoordeling staat de leverancier op "uitstekend". Niemand legt het verband.' },
-      { flag: 'ruw', text: 'In januari komen drie pompen uit de vrijdaglevering lekkend terug. Alle drie in één keer door de test, alle drie met een ruw vlak. De klant vraagt waarom jullie die vrijdag toch leverden.' },
-      { flag: 'laat', text: 'Een deel van de verdachte pompen zat bij de eerste melding al in machines bij dealers. De klant stuurt de rekening voor het nalopen en vraagt waarom hij het niet eerder hoorde.' },
-      { flag: 'straf', text: 'Het contract is afgelopen en jullie losse orders staan achteraan. In februari komen de huizen twee weken te laat, en de tweede leverancier is nog niet vrijgegeven.' },
+      { flag: 'zwijg', month: 3, text: 'In januari lekken er machines bij boeren. De klant vraagt op welke datum jullie van de ruwe vlakken wisten. Vanaf dat antwoord wil hij elke levering zelf keuren.' },
+      { flag: 'oring', month: 6, text: 'Bij de klantaudit in het voorjaar vindt de auditor een O-ring die niet op de tekening staat. Niemand kan laten zien wie de wijziging heeft beoordeeld. Het wordt een zware afwijking.' },
+      { flag: 'herkeur', month: 3, text: 'In januari komt een lekkende pomp terug. In de testlog staat: eerst afgekeurd, tweede keer goed. De klant wil weten hoe zo\'n pomp de deur uit kon.' },
+      { flag: 'geschrapt', month: 7, text: 'Een half jaar later zijn de afdichtvlakken weer te ruw, nu na nieuw gereedschap, weer niet gemeld. In de beoordeling staat de leverancier op "uitstekend". Niemand legt het verband.' },
+      { flag: 'ruw', month: 3, text: 'In januari komen drie pompen uit de vrijdaglevering lekkend terug. Alle drie in één keer door de test, alle drie met een ruw vlak. De klant vraagt waarom jullie die vrijdag toch leverden.' },
+      { flag: 'laat', month: 1, text: 'Een deel van de verdachte pompen zat bij de eerste melding al in machines bij dealers. De klant stuurt de rekening voor het nalopen en vraagt waarom hij het niet eerder hoorde.' },
+      { flag: 'straf', month: 4, text: 'Het contract is afgelopen en jullie losse orders staan achteraan. In februari komen de huizen twee weken te laat, en de tweede leverancier is nog niet vrijgegeven.' },
     ],
     default: 'De uitval blijft rond 0,4 procent. In februari stuurt de leverancier uit zichzelf een wijzigingsmelding voor een nieuwe gietvorm. Sandra stuurt je er een foto van, zonder tekst.',
   },
@@ -230,5 +231,5 @@ export default {
       { text: '"Training" als oorzaak verklaart zelden een meting. Sluit pas als het effect bewezen is.', lessons: ['eng.improve.verify', 'eng.quality.eightd'] },
     ],
   },
-  sources: ['See sources.md in this folder.'],
+  sources: ['docs/superpowers/content/drafts/cases/eng.case.pomphuis/sources.md'],
 };

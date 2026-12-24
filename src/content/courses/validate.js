@@ -1106,6 +1106,9 @@ export async function runAll() {
     const openers = (await import(`./openers.${subject}.js`)).default;
     report(`openers ${subject} (${Object.keys(openers).length} topics)`, checkOpeners(MODULES.filter((m) => m.subject === subject), openers));
   }
+  const cases = await (await import('./validatecases.js')).caseProblems();
+  report('hard cases', cases.errors);
+  cases.warnings.forEach((w) => console.log(`  warning: ${w}`));
   // "Wereld nu": the live packs. One that has expired is a warning: the app hides it by itself.
   const news = await (await import('./validatenow.js')).nowProblems(root, new Date().toLocaleDateString('sv-SE'));
   report('world now', news.problems);

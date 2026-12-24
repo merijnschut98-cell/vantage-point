@@ -137,16 +137,18 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
     showTip();
   }
 
+  function unblock() {
+    if (!blockTimer) return;
+    clearTimeout(blockTimer);
+    blockTimer = null;
+    for (const c of cards) c.classList.remove('reel-blocked');
+    hint.textContent = '';
+  }
   function block() {
-    const card = cards[cur];
-    if (blockTimer) clearTimeout(blockTimer);
-    card.classList.add('reel-blocked');
+    unblock();
+    cards[cur].classList.add('reel-blocked');
     hint.textContent = t('reelAnswerFirst');
-    blockTimer = setTimeout(() => {
-      blockTimer = null;
-      card.classList.remove('reel-blocked');
-      hint.textContent = '';
-    }, BLOCK_MS);
+    blockTimer = setTimeout(unblock, BLOCK_MS);
   }
 
   // The button's way on (the caller's Verder): the lock holds, nothing else is asked.
@@ -350,7 +352,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
     go,
     index: () => cur,
     count: () => cards.length,
-    lock(i, on = true) { if (on) locked.add(i); else locked.delete(i); if (i === cur && cards.length) showTip(); },
+    lock(i, on = true) { if (on) locked.add(i); else { locked.delete(i); if (i === cur) unblock(); } if (i === cur && cards.length) showTip(); },
     next,
     prev,
     destroy() {

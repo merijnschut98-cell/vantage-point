@@ -20,6 +20,7 @@ import { moduleTier, trackProgress, openTrack } from '../core/layout.js';
 import { reelOn } from '../core/reel.js';
 import { isDone, showsKnown } from '../core/known.js';
 import { stackCard, shelf, shelfItems } from './deckhome.js';
+import { caseBlock } from './caseblock.js';
 import { nowCard } from './nowpack.js';
 import { dueCourseQuestions, dueCount } from '../core/coursereview.js';
 
@@ -349,8 +350,8 @@ export function mapProgress(state, subject, map, t, modules = MODULES) {
 // list is one row ("All modules as a list"); without one the tracks are folds. A field's film lives in its modules' screens.
 // The XP left for the daily goal is Ken's line in the greeting above these.
 export const homeOrder = (subject, hasMap) => (hasMap
-  ? ['next', 'map', 'quick', 'due', 'tracks']
-  : ['next', 'quick', 'due', 'tracks']);
+  ? ['next', 'map', 'quick', 'due', 'tracks', 'cases']
+  : ['next', 'quick', 'due', 'tracks', 'cases']);
 
 // The drawn map in a card; every place opens its module screen. The place of
 // "Your next step" is marked, and each place and zone shows what is passed (UI phase 5).
@@ -424,6 +425,8 @@ export function courseHome(app, subject) {
         : null;
       return [shelf(app, items), restCard, skip];
     },
+    // The hard cases sit under the modules (D1); null for a subject without any.
+    cases: () => caseBlock(app, subject),
     tracks: () => [...tracks, tracks.some(Boolean) ? null : h('p', { class: 'note' }, t('courseEmpty'))],
   };
   return h('main', { class: `screen home course-home course-${subject}` },

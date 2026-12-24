@@ -52,6 +52,7 @@ import { renderLevelCheck } from './ui/levelcheck.js';
 import { renderBadges } from './ui/badges.js';
 import { routeLeave, inRound, stayHome, resumeAtBoot, startSayItDrill } from './ui/drillround.js';
 import { watchBack } from './ui/backnav.js';
+import { loadCaseScreen } from './ui/caseloader.js';
 import { renderNow } from './ui/nowpack.js';
 
 const SCREENS = {
@@ -78,6 +79,7 @@ const SCREENS = {
   listenback: renderListenback,
   module: renderModule,
   badges: renderBadges,
+  case: loadCaseScreen,
   now: renderNow,
 };
 
