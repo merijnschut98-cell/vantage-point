@@ -619,7 +619,7 @@ export default {
         'Het water is kouder dan het doel, dus het haalt geen 95 °C; het kan voorverwarmen, en stoom moet de laatste graden leveren'
       ],
       answer: 'Het water is kouder dan het doel, dus het haalt geen 95 °C; het kan voorverwarmen, en stoom moet de laatste graden leveren',
-      why: 'Warmte stroomt alleen van warm naar koud, dus een product kan niet tot de temperatuur van het medium of erboven worden verwarmd, en in de praktijk heeft het een marge eronder nodig. Water van 90 °C kan het product voorverwarmen, een goed gebruik van teruggewonnen warmte, maar de laatste graden vragen een heetere bron zoals stoom. Stoom draagt bovendien veel meer warmte per kilogram, omdat het grootste deel latente warmte is die bij een vaste temperatuur vrijkomt, terwijl water alleen afgeeft wat het afkoelt.'
+      why: 'Warmte stroomt alleen van warm naar koud, dus een product kan niet tot de temperatuur van het medium of erboven worden verwarmd, en in de praktijk heeft het een marge eronder nodig. Water van 90 °C kan het product voorverwarmen, een goed gebruik van teruggewonnen warmte, maar de laatste graden vragen een hetere bron zoals stoom. Stoom draagt bovendien veel meer warmte per kilogram, omdat het grootste deel latente warmte is die bij een vaste temperatuur vrijkomt, terwijl water alleen afgeeft wat het afkoelt.'
     },
     {
       id: 'b33',
