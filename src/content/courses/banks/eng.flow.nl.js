@@ -210,9 +210,9 @@ export default {
       level: 4,
       source: { lesson: "eng.flow.throughput", quote: "Het werkt alleen als de bottleneck echt vol zit met werk dat verkocht is." },
       kind: "all",
-      q: "In welke situaties levert een extra uur op de bottleneck de fabriek weinig of niets op? Kies alles wat past.",
-      options: ["Het orderboek is niet vol: de markt is de beperking","Het extra uur wordt gebruikt voor een product dat al onverkocht op voorraad ligt","De machine is niet de echte bottleneck: een ander station draait continu","De bottleneck zit vol verkochte orders en het uur gaat naar het product dat per minuut het meest oplevert","De verkochte orders op de bottleneck passen al in de normale uren, met ruimte over"],
-      answers: ["Het orderboek is niet vol: de markt is de beperking","Het extra uur wordt gebruikt voor een product dat al onverkocht op voorraad ligt","De machine is niet de echte bottleneck: een ander station draait continu","De verkochte orders op de bottleneck passen al in de normale uren, met ruimte over"],
+      q: "Een fabriek overweegt een uur extra te draaien op de machine die iedereen de bottleneck noemt. In welke situaties levert dat uur weinig of niets op? Kies alles wat past.",
+      options: ["Het orderboek is niet vol: er is te weinig vraag","Het extra uur wordt gebruikt voor een product dat al onverkocht op voorraad ligt","De machine blijkt niet de echte bottleneck: een ander station houdt de fabriek op","De machine zit vol verkochte orders en het uur gaat naar het product dat per minuut het meest oplevert","De verkochte orders op deze machine passen al in de normale uren, met ruimte over"],
+      answers: ["Het orderboek is niet vol: er is te weinig vraag","Het extra uur wordt gebruikt voor een product dat al onverkocht op voorraad ligt","De machine blijkt niet de echte bottleneck: een ander station houdt de fabriek op","De verkochte orders op deze machine passen al in de normale uren, met ruimte over"],
       why: "Een extra uur levert alleen iets op als er een verkochte order door eerder de deur uit gaat. Dat is niet zo als er te weinig orders zijn, als ze al in de gewone uren passen, als het product onverkocht in het magazijn belandt of als een andere stap de fabriek eigenlijk ophoudt.",
     },
     // ---- oee ----

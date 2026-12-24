@@ -210,9 +210,9 @@ export default {
       level: 4,
       source: { lesson: "eng.flow.throughput", quote: "It only works if the bottleneck really is full of work that has been sold." },
       kind: "all",
-      q: "On which occasions does an extra hour on the bottleneck bring the plant little or nothing? Tick all that apply.",
-      options: ["The order book is not full: the market is the constraint","The extra hour is used to make a product that already sits unsold in stock","The machine is not the real bottleneck: another station runs continuously","The bottleneck is full of sold orders and the hour goes to the product that earns the most per minute","The sold orders on the bottleneck already fit in the normal hours, with room to spare"],
-      answers: ["The order book is not full: the market is the constraint","The extra hour is used to make a product that already sits unsold in stock","The machine is not the real bottleneck: another station runs continuously","The sold orders on the bottleneck already fit in the normal hours, with room to spare"],
+      q: "A plant is thinking of running an extra hour on the machine that everyone calls the bottleneck. In which situations does that hour bring little or nothing? Tick all that apply.",
+      options: ["The order book is not full: there is too little demand","The extra hour is used to make a product that already sits unsold in stock","The machine turns out not to be the real bottleneck: another station holds the plant back","The machine is full of sold orders and the hour goes to the product that earns the most per minute","The sold orders on this machine already fit in the normal hours, with room to spare"],
+      answers: ["The order book is not full: there is too little demand","The extra hour is used to make a product that already sits unsold in stock","The machine turns out not to be the real bottleneck: another station holds the plant back","The sold orders on this machine already fit in the normal hours, with room to spare"],
       why: "An extra hour only pays if it gets a sold order out of the door sooner. That is not so when there are too few orders, when they already fit in the normal hours, when the product ends up unsold in the warehouse or when another step is what really holds the plant back.",
     },
     // ---- oee ----
