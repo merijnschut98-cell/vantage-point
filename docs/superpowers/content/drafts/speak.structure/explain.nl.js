@@ -27,7 +27,7 @@ export default {
             'Fatma vraagt waarom jullie in kleinere series willen werken. Jij zegt: “Dan daalt de doorlooptijd.” Ze knikt beleefd.\n\nBegin liever bij iets wat ze kent: “Stel je een pont voor die pas vaart als hij vol is. Wie als eerste oprijdt, wacht het langst. Bij ons wachten onderdelen zo op de rest van hun serie.”\n\nZo’n bekend plaatje noem je het beeld. Kies er een uit haar leven, niet uit het jouwe.',
           ],
           why: [
-            'Iets nieuws onthoud je makkelijker als je het aan iets ouds kunt hangen. Dat is ervaring uit het uitleggen, hier niet gemeten.',
+            'Iets nieuws onthoud je makkelijker als je het aan iets ouds kunt hangen.',
           ],
           ask: ['r0'],
         },
@@ -78,20 +78,19 @@ export default {
           options: [
             '“Denk aan rekeningen die je hebt voorgeschoten en nog niet terug hebt.”',
             '“Dat is al het werk waaraan we begonnen zijn en wat nog niet klaar is.”',
-            '“Het is een van de verspillingen die we in ons vak onderscheiden.”',
-            '“Bij ons liggen op dit moment een stuk of veertig halve orders in de hal.”',
+            '“Dat is een van de verspillingen uit Lean, net als wachten en voorraad.”',
+            '“Bij ons ligt voorraad in de hal: een stuk of veertig halve orders.”',
           ],
           answer: '“Denk aan rekeningen die je hebt voorgeschoten en nog niet terug hebt.”',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'Voorschieten en wachten op je geld kent zij. De veertig orders zijn goed om daarna te noemen, maar ze zegt dan nog niet waarom dat erg is.',
         },
         {
-          q: 'Je hebt met de pont uitgelegd waarom een volle serie wachten kost, en de ander knikt. Wat doe je nu met het woord “serie”?',
+          q: 'Je hebt met een pitstop uitgelegd waarom de lijn stilstaat tussen twee producten, en de ander knikt. Wat doe je nu met het woord “omstellen”?',
           hint: 'Waar komt deze collega dat woord deze week nog tegen?',
           options: [
-            'Je laat het weg, want het beeld van de pont was al genoeg',
-            'Je noemt ook ‘batch’ en ‘lot’, zodat hij de drie leert kennen',
-            'Je legt eerst uit waar het woord vandaan komt en wie het bedacht',
+            'Je laat het weg, want het beeld van de pitstop was al genoeg',
+            'Je noemt ook ‘ombouwen’ en ‘changeover’, zodat hij de drie leert kennen',
+            'Je legt eerst uit welke soorten omstellen er in je vak bestaan',
             'Je noemt het erbij en blijft daarna hetzelfde woord gebruiken',
           ],
           answer: 'Je noemt het erbij en blijft daarna hetzelfde woord gebruiken',
@@ -120,12 +119,12 @@ export default {
             '“De OTIF moet omhoog voordat we aan de SLA komen.”',
             '“De klant wil dat het op de afgesproken dag aankomt.”',
           ],
+          lintOk: 'offtopic: the jargon he cannot follow is the point of these options',
           answers: [
             '“We zoeken uit waarom deze onderdelen zijn afgekeurd.”',
             '“Hier ben je nu vaak tien minuten aan het zoeken.”',
             '“De klant wil dat het op de afgesproken dag aankomt.”',
           ],
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'Afkeuren, zoeken en op tijd komen kent iedereen. In de andere twee zit een afkorting of een Engelse term die hij op dag één niet heeft.',
         },
         {
@@ -134,11 +133,10 @@ export default {
           options: [
             'Je legt die twee termen er ook bij uit, een voor een',
             'Je vervangt die twee door iets wat de ander al kent',
-            'Je praat wat langzamer, zodat hij kan meedenken',
+            'Je zegt die vakwoorden langzamer, zodat hij kan meedenken',
             'Je zet de uitleg van die twee woorden helemaal vooraan',
           ],
           answer: 'Je vervangt die twee door iets wat de ander al kent',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'Twee nieuwe woorden uitleggen om een derde uit te leggen kost tijd en maakt het drie keer zo moeilijk. Langzamer helpt niet als hij de woorden niet kent.',
         },
       ],
@@ -205,7 +203,7 @@ export default {
           id: 'today',
           title: 'Wat verandert er vandaag',
           teach: [
-            'Snapt hij het, dan komt de vraag die hij niet hardop zegt: en ik?\n\nZeg één ding dat hij vandaag doet: “Zet een nieuwe pallet achteraan, niet vooraan.”\n\nVerandert er niets voor hem, zeg dat dan ook gewoon: “Voor jou blijft alles gelijk, de heftruck zet ze anders neer.” Dan weet hij dat hij niets hoeft.',
+            'Snapt hij het, dan komt de vraag die hij niet hardop zegt: en ik?\n\nZeg één ding dat hij vandaag doet: “Zet een nieuwe pallet achteraan, niet vooraan.”\n\nVerandert er niets voor hem, zeg dat dan ook gewoon: “Voor jou blijft alles gelijk, het magazijn zet ze anders neer.” Dan weet hij dat hij niets hoeft.',
           ],
           why: [
             'Een uitleg zonder gevolg hoor je als nieuws. Met één handeling erbij wordt het iets wat hij kan doen of weigeren.',
@@ -346,8 +344,8 @@ export default {
       title: 'Wat weet hij al?',
       pre: [
         {
-          q: 'Fatma, R&D-engineer, wijst naar jouw regelkaart: “Wat zijn die twee lijnen?” Wat zeg je het eerst?',
-          hint: 'Je weet nog niet waar haar kennis begint.',
+          q: 'Fatma, R&D-engineer, wijst naar jouw regelkaart: “Wat zijn die twee lijnen? Ik wil het echt snappen.” Jij kent haar nog niet. Wat zeg je het eerst?',
+          hint: 'Stel dat ze er alles van weet. En stel dat ze er niets van weet. Welke zin past bij allebei?',
           options: [
             '“Die lijnen liggen op drie standaardafwijkingen van het gemiddelde.”',
             '“Daar kom ik zo op, eerst even wat een regelkaart in het algemeen is.”',
@@ -355,7 +353,7 @@ export default {
             '“Het zijn de grenzen waarbinnen het proces normaal gesproken blijft.”',
           ],
           answer: '“Heb je vaker met zo’n kaart gewerkt, of is dit de eerste keer?”',
-          why: 'Haar antwoord bepaalt waar je begint. De derde en de vierde zin klinken netjes, maar de eerste gaat over wat jij wilt vertellen en de tweede over haar standaardafwijkingen, die je niet kent.',
+          why: 'Haar antwoord bepaalt waar je begint. “Het zijn de grenzen” is een goed antwoord als één zin genoeg is, maar zij wil het echt snappen. En of ze iets met standaardafwijkingen kan, weet je nog niet.',
         },
       ],
       parts: [
@@ -363,7 +361,7 @@ export default {
           id: 'ask',
           title: 'Vraag eerst',
           teach: [
-            'Fatma vraagt wat de lijnen op je regelkaart zijn. Ze kan net zo goed statistiek hebben gedaan als nooit.\n\nStel eerst één vraag die laat zien waar je moet beginnen: “Heb je vaker met zo’n kaart gewerkt?” of “Wat lees jij er nu in?” Dit is de instapvraag.\n\nLuister echt naar het antwoord. Vraag je het alleen voor de vorm, dan krijg je je oude verhaal.',
+            'Fatma vraagt wat de lijnen op je regelkaart zijn. Wil ze alleen een antwoord, geef dat dan in je eerste zin. Wil ze het snappen, dan moet je weten wat ze al kent.\n\nStel dan eerst één vraag: “Heb je vaker met zo’n kaart gewerkt?” of “Wat lees jij er nu in?” Dit is de instapvraag.\n\nLuister echt naar het antwoord. Vraag je het alleen voor de vorm, dan vertel je toch weer je oude verhaal.',
           ],
           why: [
             'Met één vraag weet je of je kunt overslaan of moet opbouwen. Zonder vraag gok je, en dat gaat meestal richting je eigen niveau.',
@@ -413,7 +411,7 @@ export default {
           id: 'reply',
           title: 'Zij vraagt, jij legt uit',
           teach: [
-            'Nu hardop. Dit weet je: op je grafiek staan het vulgewicht per zak en twee lijnen, op 247 en 253 gram, berekend uit de metingen van vorige maand. De klant eist 245 tot 255.\n\nLeg het Fatma uit en eindig met een vraag waarin ze het moet gebruiken. Daarna reageert ze nog een keer.',
+            'Nu hardop. Op je grafiek staan het vulgewicht per zak en twee lijnen. De klant eist ook iets, en dat is wat anders. De getallen noemt Fatma zelf.\n\nOnthoud één ding, want deze kaart zie je straks niet: de lijnen zijn berekend uit de metingen van vorige maand.\n\nLeg het haar uit en eindig met een vraag waarin ze het moet gebruiken. Daarna reageert ze nog een keer.',
           ],
           why: [
             'In je hoofd leg je dit vlot uit. Hardop merk je waar je zin begint te zweven, en of je nog een vraag over hebt.',
@@ -421,8 +419,8 @@ export default {
           voice: {
             kind: 'reply',
             lines: [
-              'Die grafiek van het vulgewicht, met twee lijnen: leg eens uit. Met statistiek werk ik dagelijks, maar zo’n kaart ken ik niet.',
-              'Oké. Maar onze eis is 245 tot 255 gram. Dan zijn die lijnen toch gewoon de eis?',
+              'Je grafiek van het vulgewicht heeft twee lijnen, op 247 en 253 gram. Leg eens uit? Statistiek doe ik elke dag, maar zo’n kaart ken ik niet.',
+              'Oké. Maar de klant eist 245 tot 255 gram. Dan zijn die lijnen toch gewoon de eis?',
             ],
             seconds: 90,
             measure: ['pauses', 'pace'],
@@ -442,24 +440,22 @@ export default {
             '“Hoe regel je nu zelf dat er op tijd wordt bijbesteld?”',
             '“Heb je weleens van een kanbanbord gehoord of niet?”',
             '“Is het goed als ik bij het allereerste begin begin?”',
-            '“Ken je het principe van voorraad en bijbestellen al?”',
+            '“Weet je al hoe je met kaartjes kunt bijbestellen?”',
           ],
           answer: '“Hoe regel je nu zelf dat er op tijd wordt bijbesteld?”',
           close: '“Heb je weleens van een kanbanbord gehoord of niet?”',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
-          why: 'Zijn antwoord laat horen wat hij al doet en welke woorden hij gebruikt. Na een ja op de tweede vraag weet je nog niet wat hij ervan kent.',
+          why: 'Zijn antwoord laat horen wat hij al doet en welke woorden hij gebruikt. Zegt hij ja op “heb je er weleens van gehoord”, dan weet je nog niet wat hij ervan kent.',
         },
         {
           q: 'Wouter zegt: “Voorraad is mijn dagelijks werk, maar die kaartjes ken ik niet.” Waar begin je?',
           hint: 'Wat hoef je hem niet meer te leren?',
           options: [
             'Bij wat voorraad kost, zodat de basis goed vastligt',
-            'Bij de geschiedenis van het systeem, voor houvast',
+            'Bij een bedrijf waar het goed werkt, als voorbeeld',
             'Bij wat een kaartje anders doet dan zijn bestellijst',
             'Bij een oefening met kaartjes, de uitleg volgt wel',
           ],
           answer: 'Bij wat een kaartje anders doet dan zijn bestellijst',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'Voorraad kent hij beter dan jij. Het nieuwe is wat de kaartjes veranderen, dus begin je daar.',
         },
         {
@@ -486,12 +482,12 @@ export default {
           options: [
             '“Nee, dat klopt niet, de lijn en de eis zijn twee andere dingen.”',
             '“Kijk nog even naar de eis, die staat ergens anders op het blad.”',
-            '“Dat mag je doen als je wilt, al kost het ons wel veel uitval.”',
+            '“Bijna. Doe dat pas bij twee punten achter elkaar boven de lijn.”',
             '“Dan zei ik het niet goed: de lijn zegt dat er iets veranderde.”',
           ],
           answer: '“Dan zei ik het niet goed: de lijn zegt dat er iets veranderde.”',
           close: '“Nee, dat klopt niet, de lijn en de eis zijn twee andere dingen.”',
-          why: 'Je houdt het bij jouw uitleg en geeft haar de goede gedachte. Het tweede antwoord klopt ook, maar ze hoort dan vooral dat ze het fout had.',
+          why: 'Je houdt het bij jouw uitleg en geeft haar de goede gedachte. “Nee, dat klopt niet” is ook waar, maar dan hoort ze vooral dat ze het fout had.',
         },
         {
           q: 'Een vriend die alleen voetbal kent vraagt langs de lijn wat een strafcorner is. Je zegt: “Zoiets als een corner, vanaf de achterlijn.” Wat voeg je toe, omdat het anders is dan bij voetbal?',
@@ -502,8 +498,8 @@ export default {
             '“De verdedigers staan met zijn vijven op de kop van de cirkel.”',
             '“Je mag de bal meteen zo hard en hoog op doel slaan als je wilt.”',
           ],
+          lintOk: 'offtopic: the wrong options are hockey rules, the one question about his team',
           answer: '“Je mag pas scoren als de bal eerst buiten de cirkel is geweest.”',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'Bij een voetbalcorner kan er direct gescoord worden, hier niet. De aanvallers wachten buiten de cirkel, de vijf verdedigers staan achter de achterlijn, en een hoge harde klap als eerste schot mag niet.',
         },
         {
@@ -526,8 +522,8 @@ export default {
           hint: 'Wat doe je in het echt wel, maar niet in je beeld?',
           pairs: [
             ['“Een werkinstructie is als een recept.”', '“Stiekem iets anders doen mag niet, je stelt het voor.”'],
-            ['“Een dashboard is als in je auto.”', '“Je kijkt er niet elke seconde op en stuurt er niet mee.”'],
-            ['“Een regelkaart is als je reistijd.”', '“Hoe laat je er moet zijn, staat er niet op.”'],
+            ['“Een dashboard is als in je auto.”', '“In de auto kijk je elke minuut, hier één keer per week.”'],
+            ['“Een bottleneck is als een smalle brug.”', '“De brug blijft op zijn plek, een bottleneck kan verschuiven.”'],
           ],
           why: 'Elk beeld helpt een stuk, en de zin erbij houdt tegen dat de ander het verder trekt.',
         },
@@ -643,13 +639,13 @@ export default {
           q: 'Je vergelijkt twee onderhoudssystemen. De directeur let op kosten per jaar en op trainingstijd. Welke zin vergelijkt ze eerlijk?',
           hint: 'Krijgen beide systemen dezelfde twee vragen?',
           options: [
-            '“A is met 20.000 per jaar goedkoop, en B heeft een heel prettig scherm.”',
-            '“A vraagt twee dagen training, terwijl B vooral bekendstaat als betrouwbaar.”',
-            '“B kost meer, maar het wordt door andere afdelingen al een tijd gebruikt.”',
+            '“A kost 20.000 per jaar, en B vraagt maar een halve dag aan training.”',
+            '“A vraagt twee dagen training en B een halve dag, en B is ook betrouwbaar.”',
+            '“A kost 20.000 per jaar en B 35.000, en B heeft een prettiger scherm.”',
             '“A kost 20.000 per jaar en twee dagen training, B 35.000 en een halve dag.”',
           ],
           answer: '“A kost 20.000 per jaar en twee dagen training, B 35.000 en een halve dag.”',
-          why: 'Beide systemen krijgen dezelfde twee punten. In de andere zinnen wint elk systeem op iets waar het andere niet over bevraagd is.',
+          why: 'Beide systemen krijgen dezelfde twee punten. In de andere zinnen ontbreekt steeds iets waar de directeur op let: de kosten, de training, of een van de twee per systeem.',
         },
         {
           q: 'De directeur zei vorige week: “Ik wil geen klant meer die vier uur zonder stroom zit.” Je vergelijkt één ploeg met twee. Welke maatstaf kun je het beste voorop zetten?',
@@ -707,7 +703,7 @@ export default {
           ],
           answer: '“Ik adviseer twee ploegen: meer kosten, maar eerder bij de klant.”',
           close: '“Er zijn twee opties, en beide hebben duidelijke voor- en nadelen.”',
-          why: 'Hij krijgt het advies met de prijs erbij. De tweede zin is eerlijk, maar hij weet daarna nog niet wat je wilt.',
+          why: 'Hij krijgt het advies met de prijs erbij. Dat beide opties voor- en nadelen hebben is eerlijk, maar hij weet daarna nog niet wat je wilt.',
         },
         {
           q: 'Je luistert je ronde terug. Voor je eigen optie noem je drie voordelen, voor de andere twee nadelen. Wat doe je de tweede keer?',

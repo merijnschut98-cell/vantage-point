@@ -27,7 +27,7 @@ export default {
             'Fatma asks why you want to work in smaller batches. You say: “It brings the lead time down.” She nods politely.\n\nStart with something she knows: “Picture a ferry that only leaves when it is full. Whoever drives on first waits longest. Our parts wait like that for the rest of their batch.”\n\nThat familiar thing is your picture. Take one from her life, not from yours.',
           ],
           why: [
-            'Something new is easier to keep when you can hang it on something old. That is experience from explaining, not something measured here.',
+            'Something new is easier to keep when you can hang it on something old.',
           ],
           ask: ['r0'],
         },
@@ -78,20 +78,19 @@ export default {
           options: [
             '“Think of bills you have paid up front and not been paid back for.”',
             '“That is the work we have started on and not yet finished.”',
-            '“It is one of the kinds of waste we tell apart in our line of work.”',
+            '“That is one of the wastes in Lean, just like waiting and inventory.”',
             '“We have about forty half-finished orders lying in the hall right now.”',
           ],
           answer: '“Think of bills you have paid up front and not been paid back for.”',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'Paying up front and waiting for your money is her world. The forty orders are good to mention next, but they don’t yet say why that is bad.',
         },
         {
-          q: 'You used the ferry to show why waiting for a full batch costs time, and he nods. What do you do with the word “batch”?',
+          q: 'You used a pit stop to show why the line stands still between two products, and he nods. What do you do with the word “changeover”?',
           hint: 'Where will this colleague run into that word this week?',
           options: [
-            'Leave it out, because the ferry picture was already enough',
-            'Add “lot” and “run” too, so he gets to know the three words',
-            'First explain where the word comes from and who coined it',
+            'Leave it out, because the pit stop was already enough for him',
+            'Add “set-up” and “retooling” too, so he gets to know the three',
+            'First explain which kinds of changeover your trade knows',
             'Say it once with the picture and keep using that same word',
           ],
           answer: 'Say it once with the picture and keep using that same word',
@@ -120,12 +119,12 @@ export default {
             '“The OTIF has to go up before we meet the SLA.”',
             '“The customer wants it to arrive on the agreed day.”',
           ],
+          lintOk: 'offtopic: the jargon he cannot follow is the point of these options',
           answers: [
             '“We are working out why these parts were rejected.”',
             '“You now often spend ten minutes searching here.”',
             '“The customer wants it to arrive on the agreed day.”',
           ],
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'Rejecting, searching and arriving on time are things anyone knows. The other two hold an abbreviation or a term he doesn’t have on day one.',
         },
         {
@@ -138,7 +137,6 @@ export default {
             'Move the explanation of those two right to the front',
           ],
           answer: 'Swap those two for something the other person knows',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'Explaining two new words to explain a third costs time and makes it three times as hard. Slowing down doesn’t help if he doesn’t know the words.',
         },
       ],
@@ -183,10 +181,9 @@ export default {
             '“It stands for first in, first out, a rule for how to manage your stock.”',
             '“What arrived first goes out first. Look, that pallet over there.”',
             '“The point is to stop beans from sitting on the shelves for too long.”',
-            '“We gave an explanation about that last month, do you remember?”',
+            '“We explained that on the floor last month, do you remember?”',
           ],
           answer: '“What arrived first goes out first. Look, that pallet over there.”',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'He is standing next to the pallets and can look along. Spelling out the letters gives him three words, not what to do with the pallet.',
         },
       ],
@@ -206,7 +203,7 @@ export default {
           id: 'today',
           title: 'What changes today',
           teach: [
-            'When he gets it, the question comes that he doesn’t say out loud: and me?\n\nName one thing he does today: “Put a new pallet at the back, not at the front.”\n\nIf nothing changes for him, just say so: “Nothing changes for you, the forklift puts them down differently.” Then he knows he doesn’t have to do anything.',
+            'When he gets it, the question comes that he doesn’t say out loud: and me?\n\nName one thing he does today: “Put a new pallet at the back, not at the front.”\n\nIf nothing changes for him, just say so: “Nothing changes for you, the warehouse puts them down differently.” Then he knows he doesn’t have to do anything.',
           ],
           why: [
             'An explanation without a consequence sounds like news. With one action in it, it becomes something he can do or turn down.',
@@ -263,11 +260,10 @@ export default {
             '“We are going to see which reasons come up most often and why that is.”',
             '“It helps us get fewer rejected bags, and that is the aim.”',
             '“From now on, tick the reason on this sheet for each rejected bag.”',
-            '“In the end this will give you much less hassle with complaints.”',
+            '“In the end this changes a lot for you: fewer complaints to handle.”',
           ],
           answer: '“From now on, tick the reason on this sheet for each rejected bag.”',
           close: '“It helps us get fewer rejected bags, and that is the aim.”',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'His question is about his hands, so he gets an action. The aim is a good second sentence if he asks why he should do it.',
         },
         {
@@ -287,7 +283,7 @@ export default {
           kind: 'all',
           hint: 'For each sentence, ask: is this what, where or today?',
           options: [
-            '“I did a week-long course on this myself two years ago, by the way.”',
+            '“I did a week-long course on changeovers myself two years ago.”',
             '“A changeover is the time from the last good part to the first new one.”',
             '“The method has a four letter English name, you will hear it later.”',
             '“For you it is that half hour you spend lugging the mould around.”',
@@ -298,7 +294,6 @@ export default {
             '“For you it is that half hour you spend lugging the mould around.”',
             '“Today I will film one changeover, and you work as you always do.”',
           ],
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'Those are what, where and today. The name of the method and your course don’t help him with his mould.',
         },
         {
@@ -349,8 +344,8 @@ export default {
       title: 'What do they know already?',
       pre: [
         {
-          q: 'Fatma, an R&D engineer, points at your control chart: “What are those two lines?” What do you say first?',
-          hint: 'You don’t know yet where her knowledge begins.',
+          q: 'Fatma, an R&D engineer, points at your control chart: “What are those two lines? I really want to understand it.” You don’t know her yet. What do you say first?',
+          hint: 'Suppose she knows all about it. Now suppose she knows nothing. Which sentence suits both?',
           options: [
             '“Those lines sit three standard deviations either side of the mean.”',
             '“I’ll get to that, first what a control chart is in general terms.”',
@@ -358,7 +353,7 @@ export default {
             '“They are the limits that the process normally stays inside.”',
           ],
           answer: '“Have you worked with a chart like this before, or is it your first?”',
-          why: 'Her answer decides where you begin. The third and fourth sentence sound tidy, but one is about what you want to tell and the other assumes what she can follow.',
+          why: 'Her answer decides where you begin. “They are the limits” is a good answer when one sentence will do, but she really wants to understand it. And you don’t know yet if standard deviations mean anything to her.',
         },
       ],
       parts: [
@@ -366,7 +361,7 @@ export default {
           id: 'ask',
           title: 'Ask first',
           teach: [
-            'Fatma asks what the lines on your control chart are. She may have done plenty of statistics or none at all.\n\nAsk one question first that shows where to begin: “Have you worked with a chart like this?” or “What do you read in it now?” That is the opening question.\n\nReally listen to the answer. Ask it only for form and you end up giving your old speech.',
+            'Fatma asks what the lines on your control chart are. If she just wants an answer, give it in your first sentence. If she wants to understand it, you need to know what she knows already.\n\nThen ask one question first: “Have you worked with a chart like this?” or “What do you read in it now?” That is the opening question.\n\nReally listen to the answer. Ask it only for form and you end up giving your old speech.',
           ],
           why: [
             'One question tells you whether to skip or to build up. Without it you guess, and the guess usually drifts to your own level.',
@@ -416,7 +411,7 @@ export default {
           id: 'reply',
           title: 'She asks, you explain',
           teach: [
-            'Now out loud. This is what you know: your chart shows the fill weight per bag and two lines, at 247 and 253 grams, worked out from last month’s measurements. The customer requires 245 to 255.\n\nExplain it to Fatma and end with a question where she has to use it. After that she responds once more.',
+            'Now out loud. Your chart shows the fill weight per bag and two lines. The customer has a requirement too, and that is something else. Fatma gives you the numbers herself.\n\nRemember one thing, because you won’t see this card in a moment: the lines were worked out from last month’s measurements.\n\nExplain it to her and end with a question where she has to use it. After that she responds once more.',
           ],
           why: [
             'In your head you explain it smoothly. Out loud you find out where your sentence starts to drift, and whether you still have a question left.',
@@ -424,8 +419,8 @@ export default {
           voice: {
             kind: 'reply',
             lines: [
-              'That fill-weight chart with two lines: explain it to me. I work with statistics every day, but I don’t know this kind of chart.',
-              'Right. But our requirement is 245 to 255 grams. So those lines are just the requirement, aren’t they?',
+              'Your fill-weight chart has two lines, at 247 and 253 grams. Can you explain? I do statistics every day, but I don’t know this kind of chart.',
+              'Right. But the customer requires 245 to 255 grams. So those lines are just the requirement, aren’t they?',
             ],
             seconds: 90,
             measure: ['pauses', 'pace'],
@@ -445,24 +440,22 @@ export default {
             '“How do you make sure things get reordered in time right now?”',
             '“Have you ever heard of a kanban board before, or not yet?”',
             '“Is it fine with you if I start right from the very beginning?”',
-            '“Do you already know the idea behind stock and reordering?”',
+            '“Do you already know how you can reorder with cards?”',
           ],
           answer: '“How do you make sure things get reordered in time right now?”',
           close: '“Have you ever heard of a kanban board before, or not yet?”',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
-          why: 'His answer shows what he does already and which words he uses. After a yes to the second question you still don’t know what he knows about it.',
+          why: 'His answer shows what he does already and which words he uses. If he says yes to “have you ever heard of it”, you still don’t know what he knows about it.',
         },
         {
           q: 'Wouter says: “Stock is my daily work, but I don’t know those cards.” Where do you begin?',
           hint: 'What do you no longer have to teach him?',
           options: [
             'At what stock costs, so the basics are in place',
-            'At the history of the system, to give him a hold',
+            'At a company where it works well, as an example',
             'At what a card does that his order list doesn’t',
             'At an exercise with cards, explaining it later',
           ],
           answer: 'At what a card does that his order list doesn’t',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'He knows stock better than you do. What is new is what the cards change, so begin there.',
         },
         {
@@ -489,12 +482,12 @@ export default {
           options: [
             '“No, that is not right, the line and the requirement differ.”',
             '“Have another look at the requirement, it is on the other sheet.”',
-            '“You can do that if you like, though it will cost us a lot of scrap.”',
+            '“Nearly. Wait until two points in a row are above that line.”',
             '“Then I put it badly: the line says that something changed.”',
           ],
           answer: '“Then I put it badly: the line says that something changed.”',
           close: '“No, that is not right, the line and the requirement differ.”',
-          why: 'You keep it about your explanation and give her the right idea. The second answer is also true, but what she mostly hears is that she was wrong.',
+          why: 'You keep it about your explanation and give her the right idea. “No, that is not right” is also true, but what she mostly hears is that she was wrong.',
         },
         {
           q: 'A friend who only knows football asks what a penalty corner is. You say: “Something like a corner, from the back line.” What do you add because it differs from football?',
@@ -505,8 +498,8 @@ export default {
             '“The defenders all five stand at the top of the circle to block it.”',
             '“You may hit it at goal right away, as hard and high as you like.”',
           ],
+          lintOk: 'offtopic: the wrong options are hockey rules, the one question about his team',
           answer: '“You can only score once the ball has been outside the circle first.”',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'A football corner can go straight in, this one can’t. The attackers wait outside the circle, the five defenders are behind the back line, and a high hard hit as first shot is not allowed.',
         },
         {
@@ -529,8 +522,8 @@ export default {
           hint: 'What do you do in real life that your picture leaves out?',
           pairs: [
             ['“A work instruction is like a recipe.”', '“Quietly doing it differently is not allowed, you propose it.”'],
-            ['“A dashboard is like the one in a car.”', '“You don’t glance at it every second or steer by it.”'],
-            ['“A control chart is like your drive.”', '“The time you have to be there isn’t on it.”'],
+            ['“A dashboard is like the one in a car.”', '“In the car you look every minute, here once a week.”'],
+            ['“A bottleneck is like a narrow bridge.”', '“The bridge stays where it is, a bottleneck can move.”'],
           ],
           why: 'Each picture helps part of the way, and the extra sentence stops the other person stretching it.',
         },
@@ -646,13 +639,13 @@ export default {
           q: 'You compare two maintenance systems. The director cares about cost per year and training time. Which sentence compares them fairly?',
           hint: 'Do both systems get the same two questions?',
           options: [
-            '“A is cheap at 20,000 a year, and B has a very pleasant screen to work on.”',
-            '“A needs two days of training, while B is mostly known for its reliability.”',
-            '“B costs more, but other departments have been using it for quite a while.”',
+            '“A costs 20,000 a year, and B needs just half a day of training for staff.”',
+            '“A needs two days of training and B half a day, and B is reliable too.”',
+            '“A costs 20,000 a year and B 35,000, and B has a more pleasant screen.”',
             '“A costs 20,000 a year and two days of training, B 35,000 and half a day.”',
           ],
           answer: '“A costs 20,000 a year and two days of training, B 35,000 and half a day.”',
-          why: 'Both systems get the same two points. In the other sentences each system wins on something the other was never asked about.',
+          why: 'Both systems get the same two points. Each of the other sentences leaves out something the director cares about: the cost, the training, or one of the two for each system.',
         },
         {
           q: 'The director said last week: “I don’t want another customer without power for four hours.” You compare one crew with two. Which measure is best to put first?',
@@ -710,7 +703,7 @@ export default {
           ],
           answer: '“I advise two crews: more cost, but sooner at the customer.”',
           close: '“There are two options, and both have clear pros and cons.”',
-          why: 'He gets the advice with the price attached. The second sentence is honest, but afterwards he still doesn’t know what you want.',
+          why: 'He gets the advice with the price attached. That both options have pros and cons is honest, but afterwards he still doesn’t know what you want.',
         },
         {
           q: 'You listen back to your round. You named three upsides for your own option and two downsides for the other. What do you do the second time?',
@@ -731,10 +724,9 @@ export default {
             '“So: both sides have their advantages and disadvantages.”',
             '“Do you have any questions about either of the two options?”',
             '“May I start rostering two crews from the first of March?”',
-            '“It could of course be done differently, you’re the boss.”',
+            '“The choice could of course also be different, you’re the boss.”',
           ],
           answer: '“May I start rostering two crews from the first of March?”',
-          lintOk: 'offtopic: the wrong option is meant to use other words than the lesson',
           why: 'He can say yes or no to that. A summary or a request for questions sounds tidy, but he still doesn’t know which decision you need.',
         },
       ],
