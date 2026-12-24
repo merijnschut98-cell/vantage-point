@@ -589,10 +589,10 @@ export default {
           why: 'Die bewijst dat de acties uit de risicobespreking klaar zijn voordat mensen in de nieuwe situatie werken.',
         },
         {
-          lintOk: 'A board for the shift handover is a real lean change; it adds a record and removes no informal barrier by itself.', q: 'Welke verandering in een slankere organisatie kan een barrière weghalen die nooit op papier stond?',
-          options: ['Het materiaal met kanban bij de lijn laten bijvullen', 'De ploegoverdracht vastleggen op een magneetbord', 'De chef schrappen die de vergrendelingen controleerde', 'Het gereedschap op schaduwborden aan de lijn hangen'],
+          lintOk: 'The permit signature is a barrier that is on paper, the near miss of the question.', q: 'Welke verandering in een slankere organisatie kan een barrière weghalen die nooit op papier stond?',
+          options: ['De tweede handtekening op de werkvergunning schrappen', 'De controleronde uit het onderhoudsplan halen', 'De chef schrappen die de vergrendelingen controleerde', 'Het gereedschap op schaduwborden aan de lijn hangen'],
           answer: 'De chef schrappen die de vergrendelingen controleerde',
-          why: 'Mensen werken vaak als barrière zonder dat het ergens staat. Veranderingen in bezetting horen in de wijzigingstoets.',
+          why: 'Mensen werken vaak als barrière zonder dat het ergens staat, dus niemand mist die als de rol verdwijnt. Een handtekening of ronde staat wel op papier. Toets beide soorten wijzigingen vooraf.',
         },
         {
           q: 'Een teamleider wil een gehuurde pomp voor een proef met een tijdelijke slang aansluiten, “maar twee weken”. Wat vraag je?',
@@ -730,10 +730,10 @@ export default {
           why: 'Als de druk wegvalt of een klep verschuift, valt de stoter. Die moet je mechanisch blokkeren en drukloos maken.',
         },
         {
-          q: 'Wat is de stap nadat je de energie hebt gescheiden en de opgeslagen energie hebt ontladen?',
-          options: ['Beginnen met het werk en het meten later doen', 'Energieloos controleren: starten proberen en meters lezen', 'De sloten eraf halen zodat de ploeg vrij kan bewegen', 'Het logboek tekenen, zodat de volgende ploeg het ook weet'],
+          q: 'Je hebt de energie gescheiden, vergrendeld en gelabeld, en de opgeslagen energie ontladen. Wat is de volgende stap?',
+          options: ['Beginnen met het werk, want de bronnen zitten op slot', 'Energieloos controleren: starten proberen en meters lezen', 'De sleutel van je slot aan de teamleider geven', 'Het logboek tekenen, zodat de volgende ploeg het ook weet'],
           answer: 'Energieloos controleren: starten proberen en meters lezen',
-          why: 'Je bewijst dat hij dood is in plaats van het aan te nemen. Een verkeerde schakelaar of een tweede bron komt hier boven.',
+          why: 'Je bewijst dat hij dood is in plaats van het aan te nemen. Een verkeerde schakelaar of een tweede bron komt hier boven, ook als er sloten hangen. De sleutel van je eigen slot houd je zelf.',
         },
         {
           lintOk: '"The team leader is responsible, so he locks" is the real misconception that personal locks are meant to prevent.', q: 'Vier mensen werken aan een lijn die met een groepsslotkast is vergrendeld. Wie hangt er een persoonlijk slot op de slotkast?',
@@ -987,10 +987,10 @@ export default {
       title: 'De werkvergunning',
       pre: [
         {
-          lintOk: 'Moving a pallet with a reach truck is a risky routine job: it tests that a permit is for non-routine work.', q: 'Voor welke klus in een fabriek is het meest waarschijnlijk een schriftelijke werkvergunning nodig?',
-          options: ['Lassen naast een tank waar brandbare vloeistof in zat', 'Het vloeistofpeil van een machine controleren tijdens de ronde', 'Met een gast in bezoekershesje over de vloer lopen', 'Een pallet verplaatsen met de reachtruck op de vaste route'],
+          lintOk: 'A heavy mould change is risky but routine work: it tests that a permit is for non-routine work.', q: 'Voor welke klus in een fabriek is het meest waarschijnlijk een schriftelijke werkvergunning nodig?',
+          options: ['Lassen naast een tank waar brandbare vloeistof in zat', 'Een zware matrijs wisselen volgens de vaste werkwijze', 'Een vastloper op de band verhelpen met slot en label', 'Een pallet verplaatsen met de reachtruck op de vaste route'],
           answer: 'Lassen naast een tank waar brandbare vloeistof in zat',
-          why: 'Heet werk bij brandbare resten is niet-routinematig en kan brand of een explosie veroorzaken, en daar zijn vergunningen precies voor.',
+          why: 'Heet werk bij brandbare resten is niet-routinematig en kan brand of een explosie veroorzaken, en daar zijn vergunningen precies voor. Een vaste wissel en een vastloper zijn ook niet zonder risico, maar hebben een eigen vaste procedure.',
         },
       ],
       parts: [
@@ -1157,9 +1157,9 @@ export default {
       pre: [
         {
           lintOk: 'A thicker suit is the measure most people reach for; it protects the person and leaves the energy unchanged.', q: 'Welke verandering verlaagt de invallende energie van een mogelijke vlamboog bij een veld het meest?',
-          options: ['Een dikker brandwerend pak voor de bediener', 'Een groter, feller waarschuwingsbord op de deur', 'Een tweede bediener die vanuit de deur meekijkt', 'Snellere beveiliging die eerder afschakelt'],
+          options: ['Een dikker brandwerend pak voor de bediener', 'Een isolerende mat voor de bediener', 'Een kortere klus bij het open veld', 'Snellere beveiliging die eerder afschakelt'],
           answer: 'Snellere beveiliging die eerder afschakelt',
-          why: 'Een pak beschermt de persoon, maar laat de energie zoals hij is. Een kortere boogduur betekent minder vrijkomende energie.',
+          why: 'Een pak beschermt de persoon, maar laat de energie zoals hij is. Een mat helpt tegen een schok, en een kortere klus verkleint alleen de kans. Een kortere boogduur betekent minder vrijkomende energie.',
         },
       ],
       parts: [
@@ -1401,10 +1401,10 @@ export default {
           why: 'Beide handen van die persoon zitten op de knoppen. Iedereen anders bij de pers heeft andere afscherming nodig.',
         },
         {
-          lintOk: 'The question asks for a name: validating a safety function is a neighbouring safety term.', q: 'Een lichtscherm slaat steeds aan, en iemand zet een brug in de kast zodat het de machine niet meer stopt. Hoe heet dit?',
-          options: ['Een beveiliging omzeilen', 'Een veiligheidsfunctie valideren', 'Muting volgens ontwerp', 'Resetten na een stop'],
+          lintOk: 'Muting is the permitted pause that is easily taken for a bridge; the why explains the difference.', q: 'Een lichtscherm slaat steeds aan, en iemand zet een brug in de kast zodat het de machine niet meer stopt. Hoe heet dit?',
+          options: ['Een beveiliging omzeilen', 'Een storing tijdelijk repareren', 'Muting volgens ontwerp', 'Resetten na een stop'],
           answer: 'Een beveiliging omzeilen',
-          why: 'Muting is een ontworpen, gecontroleerde pauze van een lichtscherm voor een vaste situatie; een brug in de kast is omzeilen.',
+          why: 'Muting is een ontworpen, gecontroleerde pauze van een lichtscherm voor een vaste situatie. Een brug in de kast is omzeilen, geen reparatie: de oorzaak blijft, en de machine stopt niet meer voor een hand.',
         },
         {
           q: 'Wat vertelt een omzeilde afscherming je meestal?',
@@ -2048,9 +2048,9 @@ export default {
         {
           lintOk: 'A breakdown that stops production is the other unwanted event people report, mixed up with a near miss.', q: 'Wat is een bijna-ongeval?',
           hint: 'Kijk naar het woord bijna. Wat is er wel gebeurd, en wat net niet?',
-          options: ['Een ongeval met licht letsel, zoals een snijwond', 'Iets wat schade had kunnen doen, maar dat niet deed', 'Een inspectie zonder bevindingen', 'Een storing die de productie een uur stilzette'],
+          options: ['Een ongeval met licht letsel, zoals een snijwond', 'Iets wat schade had kunnen doen, maar dat niet deed', 'Een ongeval met schade aan spullen, maar zonder letsel', 'Een storing die de productie een uur stilzette'],
           answer: 'Iets wat schade had kunnen doen, maar dat niet deed',
-          why: 'Het bevat dezelfde lessen als een ongeval, zonder dat er iemand gewond raakt.',
+          why: 'Het bevat dezelfde lessen als een ongeval, zonder dat er iemand gewond raakt of iets kapotgaat. Is er al schade aan spullen, dan was het een ongeval.',
         },
         {
           q: 'Waarom bewijzen lage cijfers voor licht letsel niet dat er geen ernstige ongevallen gaan gebeuren?',
@@ -2224,11 +2224,11 @@ export default {
           why: 'Die verandert de machine, dus hij werkt wat mensen ook doen. Training en posters zijn zwakker; schuld is geen oplossing.',
         },
         {
-          q: 'Waarom maak je een tijdlijn voordat je naar oorzaken zoekt?',
+          lintOk: 'Looking for who left the procedure is the blame reflex the lesson warns about.', q: 'Waarom maak je een tijdlijn voordat je naar oorzaken zoekt?',
           hint: 'Een oorzaak moet passen bij wat er wanneer gebeurde. Wat heb je nodig om dat te zien?',
-          options: ['De inspectie eist een vast sjabloon voor het rapport', 'Het maakt het rapport langer en daardoor vollediger', 'Het laat per minuut zien wie de schuld had', 'Het toont wat mensen zagen en wisten, op volgorde'],
+          options: ['De inspectie eist een vast sjabloon voor het rapport', 'Het wijst de laatste gebeurtenis aan als de oorzaak', 'Het laat zien wie van de procedure afweek, en wanneer', 'Het toont wat mensen zagen en wisten, op volgorde'],
           answer: 'Het toont wat mensen zagen en wisten, op volgorde',
-          why: 'Oorzaken snap je pas tegen wat mensen op elk moment wisten, niet tegen wat jij nu weet.',
+          why: 'Oorzaken snap je pas tegen wat mensen op elk moment wisten, niet tegen wat jij nu weet. Zoek je wie er afweek of stop je bij de laatste gebeurtenis, dan mis je waarom het logisch leek.',
         },
         {
           q: 'Na een ernstig ongeval wil de fabriek de plek snel opruimen om door te kunnen produceren. Wat moet vastliggen voordat de plek wordt vrijgegeven?',
