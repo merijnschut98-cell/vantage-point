@@ -809,7 +809,7 @@ export default {
           hint: 'Who speaks if you say nothing now?',
           options: [
             '“Right, then let’s just carry on with it again.”',
-            '“Any other points about the crates that someone wants to raise?”',
+            '“Are there any other points someone wants to raise?”',
             '“Evelien, which crate has to leave first, and why?”',
             '“Well, that was about it, I think, or wasn’t it?”',
           ],

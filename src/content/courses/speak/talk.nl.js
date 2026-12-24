@@ -864,7 +864,7 @@ export default {
      "why": "Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet, dus aan Loes valt er niets te vertellen. En vraag je de groep om een klacht, dan moet hij de enige zijn die er een heeft."
     },
     {
-     "q": "Een projectgroep praat een half uur over nieuwe stellingen. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat doe je?",
+     "q": "Een projectgroep praat een half uur over nieuwe stellingen. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat is het beste?",
      "hint": "Wie moet dit horen, en wie hoeft daar niet bij te zijn?",
      "options": [
       "Je zegt het nu, dan hoort iedereen het tegelijk",
@@ -873,7 +873,7 @@ export default {
       "Je vraagt de groep of de datum voor iedereen goed is"
      ],
      "answer": "Je loopt na afloop met hem mee en noemt de week",
-     "why": "Er is tijd, dus hij kan het rustig horen en zelf herstellen. De groep vragen of de datum goed is, lijkt netjes. Maar iedereen weet wie hem koos, dus je hoort vooral “ja hoor”. In een verslag leest hij eroverheen, of net te laat."
+     "why": "Er is tijd, dus hij kan het rustig horen en zelf herstellen. Nu zeggen is goed als er vandaag besloten wordt. De groep vragen lijkt netjes, maar iedereen weet wie de week koos, dus je hoort vooral “ja hoor”. In een verslag leest hij eroverheen."
     },
     {
      "q": "Een ploeg bespreekt waarom pakketten te laat weggaan. Het gaat steeds over de lift. Jij zag dat de telling van vier uur elke dag een uur kost, en die noemt niemand. Niemand van de aanwezigen heeft die telling bedacht. Wat zeg je?",
@@ -914,7 +914,7 @@ export default {
      "why": "Jij hebt de eerste fout al op tafel gelegd, en de vraag ligt weer bij hen. “Iedereen maakt fouten” klopt, maar niemand ziet er een van jou. Met die tape geef je zelf het antwoord. En “wie durft er?” maakt van praten een heldendaad."
     },
     {
-     "q": "Na een lange stilte zegt een uitzendkracht, met de hele ploeg erbij: “Ik weet vaak niet waar ik moet beginnen. Maar dat zal wel aan mij liggen.” Wat zeg je?",
+     "q": "Na een lange stilte zegt een uitzendkracht, met de hele ploeg erbij: “Ik weet vaak niet waar ik moet beginnen. Maar dat zal wel aan mij liggen.” Wat kun je het best zeggen?",
      "hint": "Waar kijken de anderen naar na jouw zin: naar hem, of naar het werk?",
      "options": [
       "“Dat ligt echt niet aan jou, joh. Je doet het hartstikke goed.”",
@@ -1878,7 +1878,7 @@ export default {
       "Stel één vraag en wees dan stil",
       "Herhaal wat je wel hoorde en vraag de rest of een moment"
      ],
-     "why": "Eerst de plek, want daar hangt het antwoord van af. Dan de reden, dan de vraag, en pas na de stilte wat je met haar antwoord doet."
+     "why": "Eerst de plek, want daar hangt het antwoord van af. Dan de reden, dan de vraag, en pas na de stilte wat je met het antwoord doet."
     }
    ],
    "practice": [
@@ -2587,7 +2587,7 @@ export default {
      "why": "Ze weet wie je bent en mag nee zeggen. De machine is een aardig onderwerp, maar ze weet nog niet wie het vraagt. “Verspilling zoeken” klinkt als een controle, en “niet schrikken” ook, op zijn eigen manier."
     },
     {
-     "q": "De directeur vraagt bij de lift: “En, wat zeggen ze beneden?” Eén operator vertelde je dat hij baalt van het nieuwe rooster. Verder sprak je niemand. Wat zeg je?",
+     "q": "De directeur vraagt bij de lift: “En, wat zeggen ze beneden?” Eén operator vertelde je dat hij baalt van het nieuwe rooster. Verder sprak je niemand. Wat kun je het best zeggen?",
      "hint": "Van wie is dat verhaal, en weet hij dat jij hier staat?",
      "options": [
       "“Eén van hen baalt van het nieuwe rooster, ik zeg niet wie.”",

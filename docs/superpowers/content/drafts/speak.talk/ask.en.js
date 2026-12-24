@@ -777,7 +777,7 @@ export default {
             'Ask one question and then go quiet',
             'Repeat what you did hear and ask for the rest or a time',
           ],
-          why: 'The place first, because the answer depends on it. Then the reason, then the question, and only after the silence what you do with her answer.',
+          why: 'The place first, because the answer depends on it. Then the reason, then the question, and only after the silence what you do with the answer.',
         },
       ],
       practice: [

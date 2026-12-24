@@ -864,7 +864,7 @@ export default {
      "why": "Precisely because he always talks, his silence stands out. What it is, you do not know yet, so there is nothing to tell Loes. And if you ask the group for a complaint, he has to be the one person who has one."
     },
     {
-     "q": "A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What do you do?",
+     "q": "A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?",
      "hint": "Who has to hear this, and who does not need to be there?",
      "options": [
       "You say it now, so that everyone hears it at once",
@@ -873,7 +873,7 @@ export default {
       "You ask the group whether the date suits everyone"
      ],
      "answer": "You walk along with him afterwards and mention the week",
-     "why": "There is time, so he can hear it calmly and put it right himself. Asking the group whether the date suits looks proper. But everyone knows who chose it, so you mostly hear “sure”. In the minutes he reads past it, or just too late."
+     "why": "There is time, so he can hear it calmly and put it right himself. Saying it now is right if the decision is taken today. Asking the group looks proper, but everyone knows who chose the week, so you mostly hear “sure”. In the minutes he reads past it."
     },
     {
      "q": "A crew discusses why parcels leave too late. It keeps being about the lift. You saw that the four o’clock count costs an hour every day, and nobody mentions it. None of the people there came up with that count. What do you say?",
@@ -914,7 +914,7 @@ export default {
      "why": "You have already put the first mistake on the table, and the question is back with them. “Everybody makes mistakes” is true, but nobody sees one of yours. With the tape you give the answer yourself. And “who dares to?” turns talking into a heroic deed."
     },
     {
-     "q": "After a long silence a temp says, with the whole crew there: “I often don’t know where to start. But that’s probably just me.” What do you say?",
+     "q": "After a long silence a temp says, with the whole crew there: “I often don’t know where to start. But that’s probably just me.” What is the best thing to say?",
      "hint": "What do the others look at after your sentence: at him, or at the work?",
      "options": [
       "“It really isn’t you, you know. You’re doing a great job here.”",
@@ -1877,7 +1877,7 @@ export default {
       "Ask one question and then go quiet",
       "Repeat what you did hear and ask for the rest or a time"
      ],
-     "why": "The place first, because the answer depends on it. Then the reason, then the question, and only after the silence what you do with her answer."
+     "why": "The place first, because the answer depends on it. Then the reason, then the question, and only after the silence what you do with the answer."
     }
    ],
    "practice": [
@@ -2583,7 +2583,7 @@ export default {
      "why": "She knows who you are and may say no. The machine is a nice subject, but she does not yet know who is asking. “Looking for waste” sounds like an audit, and so does “don’t panic”, in its own way."
     },
     {
-     "q": "The director asks by the lift: “So, what are they saying downstairs?” One operator told you he is fed up with the new roster. You spoke to nobody else. What do you say?",
+     "q": "The director asks by the lift: “So, what are they saying downstairs?” One operator told you he is fed up with the new roster. You spoke to nobody else. What is the best thing to say?",
      "hint": "Whose story is that, and does he know you are standing here?",
      "options": [
       "“One of them is fed up with the new roster, I won’t say who.”",
@@ -3825,7 +3825,7 @@ export default {
      "hint": "Who speaks if you say nothing now?",
      "options": [
       "“Right, then let’s just carry on with it again.”",
-      "“Any other points about the crates that someone wants to raise?”",
+      "“Are there any other points someone wants to raise?”",
       "“Evelien, which crate has to leave first, and why?”",
       "“Well, that was about it, I think, or wasn’t it?”"
      ],

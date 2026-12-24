@@ -743,7 +743,7 @@ export default {
           why: 'Precisely because he always talks, his silence stands out. What it is, you do not know yet, so there is nothing to tell Loes. And if you ask the group for a complaint, he has to be the one person who has one.',
         },
         {
-          q: 'A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What do you do?',
+          q: 'A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?',
           hint: 'Who has to hear this, and who does not need to be there?',
           options: [
             'You say it now, so that everyone hears it at once',
@@ -752,7 +752,7 @@ export default {
             'You ask the group whether the date suits everyone',
           ],
           answer: 'You walk along with him afterwards and mention the week',
-          why: 'There is time, so he can hear it calmly and put it right himself. Asking the group whether the date suits looks proper. But everyone knows who chose it, so you mostly hear “sure”. In the minutes he reads past it, or just too late.',
+          why: 'There is time, so he can hear it calmly and put it right himself. Saying it now is right if the decision is taken today. Asking the group looks proper, but everyone knows who chose the week, so you mostly hear “sure”. In the minutes he reads past it.',
         },
         {
           q: 'A crew discusses why parcels leave too late. It keeps being about the lift. You saw that the four o’clock count costs an hour every day, and nobody mentions it. None of the people there came up with that count. What do you say?',
@@ -793,7 +793,7 @@ export default {
           why: 'You have already put the first mistake on the table, and the question is back with them. “Everybody makes mistakes” is true, but nobody sees one of yours. With the tape you give the answer yourself. And “who dares to?” turns talking into a heroic deed.',
         },
         {
-          q: 'After a long silence a temp says, with the whole crew there: “I often don’t know where to start. But that’s probably just me.” What do you say?',
+          q: 'After a long silence a temp says, with the whole crew there: “I often don’t know where to start. But that’s probably just me.” What is the best thing to say?',
           hint: 'What do the others look at after your sentence: at him, or at the work?',
           options: [
             '“It really isn’t you, you know. You’re doing a great job here.”',

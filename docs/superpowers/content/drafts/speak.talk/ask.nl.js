@@ -778,7 +778,7 @@ export default {
             'Stel één vraag en wees dan stil',
             'Herhaal wat je wel hoorde en vraag de rest of een moment',
           ],
-          why: 'Eerst de plek, want daar hangt het antwoord van af. Dan de reden, dan de vraag, en pas na de stilte wat je met haar antwoord doet.',
+          why: 'Eerst de plek, want daar hangt het antwoord van af. Dan de reden, dan de vraag, en pas na de stilte wat je met het antwoord doet.',
         },
       ],
       practice: [

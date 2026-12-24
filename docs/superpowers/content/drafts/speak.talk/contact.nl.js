@@ -585,7 +585,7 @@ export default {
           why: 'Ze weet wie je bent en mag nee zeggen. De machine is een aardig onderwerp, maar ze weet nog niet wie het vraagt. “Verspilling zoeken” klinkt als een controle, en “niet schrikken” ook, op zijn eigen manier.',
         },
         {
-          q: 'De directeur vraagt bij de lift: “En, wat zeggen ze beneden?” Eén operator vertelde je dat hij baalt van het nieuwe rooster. Verder sprak je niemand. Wat zeg je?',
+          q: 'De directeur vraagt bij de lift: “En, wat zeggen ze beneden?” Eén operator vertelde je dat hij baalt van het nieuwe rooster. Verder sprak je niemand. Wat kun je het best zeggen?',
           hint: 'Van wie is dat verhaal, en weet hij dat jij hier staat?',
           options: [
             '“Eén van hen baalt van het nieuwe rooster, ik zeg niet wie.”',

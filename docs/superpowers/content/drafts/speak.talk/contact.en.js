@@ -582,7 +582,7 @@ export default {
           why: 'She knows who you are and may say no. The machine is a nice subject, but she does not yet know who is asking. “Looking for waste” sounds like an audit, and so does “don’t panic”, in its own way.',
         },
         {
-          q: 'The director asks by the lift: “So, what are they saying downstairs?” One operator told you he is fed up with the new roster. You spoke to nobody else. What do you say?',
+          q: 'The director asks by the lift: “So, what are they saying downstairs?” One operator told you he is fed up with the new roster. You spoke to nobody else. What is the best thing to say?',
           hint: 'Whose story is that, and does he know you are standing here?',
           options: [
             '“One of them is fed up with the new roster, I won’t say who.”',
