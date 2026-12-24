@@ -53,7 +53,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Dit voorbeeld is verzonnen. Je zegt: “Retouren liggen nu vier dagen voor ze zijn gecontroleerd.”\n\nGijs, de ploegleider van het magazijn, valt in: “Wij hebben ’s ochtends geen tijd voor die retouren, hoor.”\n\nJij: “De ochtend, ja. Daarom staat de tweede controletafel ’s middags. Helpt dat?”\n\nGijs: “En wie zit er dan aan die tafel?”\n\nJij: “Eén van jouw mensen, twee uur per dag. Is dat genoeg voor nu?”\n\nHij knikt. “Goed,” zeg je. “Dan wat het oplevert.”',
+            text: 'Dit voorbeeld is verzonnen. Je zegt: “Retouren liggen nu vier dagen voor ze zijn gecontroleerd.”\n\nGijs, de ploegleider van het magazijn, valt in: “Wij hebben ’s ochtends geen tijd voor die retouren, hoor.”\n\nJij: “De ochtend, ja. Daarom staat de tweede controletafel ’s middags. Helpt dat?”\n\nGijs: “En waar moet die tafel komen te staan?”\n\nJij: “Naast de laaddeur, daar is plek. Is dat genoeg voor nu?”\n\nHij knikt. “Goed,” zeg je. “Dan wat het oplevert.”',
           },
           ask: ['r2', 'r3'],
         },
@@ -108,10 +108,10 @@ export default {
           options: [
             '“Duidelijk zo? Mooi, dan ga ik door met de retouren.”',
             '“Snap je wat ik bedoel met die twee uur per middag?”',
-            '“Is dat genoeg voor nu, of mis je nog iets daaraan?”',
+            '“Heb je zo je antwoord, of zit er nog iets achter?”',
             '“Ik leg die twee uur per middag nog eens uitgebreider uit.”',
           ],
-          answer: '“Is dat genoeg voor nu, of mis je nog iets daaraan?”',
+          answer: '“Heb je zo je antwoord, of zit er nog iets achter?”',
           why: 'Hij mag zeggen wat er nog zit. “Duidelijk zo? Mooi” beantwoordt zichzelf, en “Snap je” legt het bij hem. Nog meer uitleg kan verkeerd gokken: je weet niet wat hem dwarszit.',
         },
         {
@@ -121,11 +121,11 @@ export default {
           options: [
             '“Nee hoor, ik zei toen ongeveer drie. Dat is wel iets anders.”',
             '“Snap ik. Na afloop stuur ik je de cijfers van beide weken.”',
-            '“Klopt. Toen nam ik een stille week, nu de maand: vier.”',
+            '“Klopt. Toen keek ik naar een stille week, de maand geeft vier.”',
             '“Klopt, drie was een rustige week. De maand is vier. Helpt dat?”',
           ],
           answer: '“Klopt, drie was een rustige week. De maand is vier. Helpt dat?”',
-          close: '“Klopt. Toen nam ik een stille week, nu de maand: vier.”',
+          close: '“Klopt. Toen keek ik naar een stille week, de maand geeft vier.”',
           why: 'Ze had gelijk dat je drie zei, dus “klopt” past. Zonder “Helpt dat?” is het antwoord goed, maar weet je niet of ze je cijfers nu vertrouwt. Dan zit ze misschien nog bij drie terwijl jij al verder bent.',
         },
         {
@@ -231,7 +231,7 @@ export default {
           id: 'third',
           title: 'De derde keer',
           teach: [
-            'Gijs komt voor de derde keer. Een scheidsrechter fluit dan niet harder, hij pakt een kaart. Jij hebt geen kaarten, wel iets anders dan de vorige twee keer.\n\nBenoem wat er speelt, zonder verwijt, en doe een voorstel: “Gijs, dit zit je hoog. Vertel het helemaal, dan maak ik daarna mijn verhaal af.” Is er een voorzitter, dan kun je het ook aan haar vragen.\n\nEn bel hem na afloop even.',
+            'Gijs komt voor de derde keer. Nog een keer dezelfde zin, of harder praten, helpt nu weinig.\n\nZeg hardop dat je merkt dat het hem hoog zit, zonder verwijt. Stel voor dat hij eerst alles vertelt en dat jij daarna je verhaal afmaakt. Is er een voorzitter, dan kun je haar ook vragen om jou twee minuten te geven.\n\nEn zoek hem na afloop even op.',
           ],
           why: [
             'Drie keer hetzelfde punt betekent meestal dat hij denkt dat niemand het meeneemt. Dat los je niet op door je zin beter te verdedigen.',
@@ -280,12 +280,12 @@ export default {
           q: 'Je zegt net dat de platen te laat klaar zijn, en Gijs roept: “En de inkt dan!” Je zin is bijna af. Wat zeg je?',
           hint: 'Wat krijgt hij met jouw zin te horen over wat er zo gaat gebeuren?',
           options: [
-            '“Ik maak mijn zin even af, Gijs. Dan de inkt.”',
+            '“Nog vijf woorden, Gijs, en dan de inkt.”',
             '“Gijs, nu praat je door mij heen. Dat is lastig.”',
             '“Ik vertel eerst mijn verhaal, daarna de vragen.”',
             '“Sorry, de inkt. Zeg maar, ik wacht wel even.”',
           ],
-          answer: '“Ik maak mijn zin even af, Gijs. Dan de inkt.”',
+          answer: '“Nog vijf woorden, Gijs, en dan de inkt.”',
           why: 'Hij weet dat jij nog even praat en dat de inkt daarna komt. Zeggen dat hij door je heen praat klopt, maar dan gaat het over hem. “Eerst mijn verhaal” vraagt veel meer dan een zin, en hij wacht dat niet af.',
         },
         {
@@ -293,30 +293,30 @@ export default {
           kind: 'all',
           hint: 'Stel bij elk geval: kan dit wachten tot je zin af is?',
           options: [
-            'Gijs zegt dat de plaatmachine sinds gisteren stuk is, nieuw voor jou',
+            'Gijs zegt dat de nieuwe inkt sinds gisteren niet droogt, nieuw voor jou',
             'Gijs wil even kwijt dat het dinsdag ook erg druk was',
             'Carla vraagt of dit de klant van aanstaande vrijdag raakt',
             'Een collega maakt een grapje over de koffie uit de automaat',
             'Een drukker zegt fel dat zijn ploeg de schuld krijgt',
           ],
           answers: [
-            'Gijs zegt dat de plaatmachine sinds gisteren stuk is, nieuw voor jou',
+            'Gijs zegt dat de nieuwe inkt sinds gisteren niet droogt, nieuw voor jou',
             'Carla vraagt of dit de klant van aanstaande vrijdag raakt',
             'Een drukker zegt fel dat zijn ploeg de schuld krijgt',
           ],
           why: 'Een nieuw feit, een vraag van de directeur en iemand die boos is, gaan voor. De drukke dinsdag kan na je zin, en een grapje over de koffie vraagt hooguit een glimlach.',
         },
         {
-          q: 'Gijs is klaar over de haperende machine. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin neem je het woord terug?',
+          q: 'Gijs is klaar over een zieke drukker. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin neem je het woord terug?',
           hint: 'Wat hoort Gijs over zijn punt, en wat hoort de rest over waar je bent?',
           options: [
             '“Zoals ik al aan het zeggen was: de bestanden komen laat.”',
-            '“Die machine neem ik mee. Dan oorzaak twee: de bestanden.”',
+            '“Die zieke drukker noteer ik. Terug naar oorzaak twee: de bestanden.”',
             '“Ben je klaar? Dan kan ik nu eindelijk naar de bestanden.”',
             '“Sterk punt. Misschien moeten we daar maar eerst over praten.”',
           ],
-          answer: '“Die machine neem ik mee. Dan oorzaak twee: de bestanden.”',
-          why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de machine te praten, geeft het hele verhaal weg.',
+          answer: '“Die zieke drukker noteer ik. Terug naar oorzaak twee: de bestanden.”',
+          why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de zieke te praten, geeft het hele verhaal weg.',
         },
         {
           q: 'Gijs onderbreekt je voor de derde keer, weer over de machine. Carla is net de gang op gelopen voor een telefoontje. Wat is het beste?',
@@ -422,7 +422,7 @@ export default {
           id: 'spot',
           title: 'Wat neemt de vraag aan?',
           teach: [
-            'Op de veiling vraagt Gijs, ploegleider: “Waarom is die nieuwe route van jullie zo traag?” Wie begint met uitleggen, heeft al toegegeven dat hij traag is. Misschien is dat niet eens gemeten.\n\nWat een vraag stilletjes voor waar houdt, heet hier de aanname. Zit er iets in waar je last van krijgt, dan zit er een addertje onder.\n\nNiet elke scherpe vraag heeft er een. “Hoe lang duurt de scan?” is gewoon een vraag.',
+            'Op de veiling vraagt Gijs, ploegleider: “Waarom duurt die nieuwe scan van jullie zo lang?” Wie begint met uitleggen, heeft al toegegeven dat hij lang duurt. Misschien is dat niet eens gemeten.\n\nWat een vraag stilletjes voor waar houdt, heet hier de aanname. Zit er iets in waar je last van krijgt, dan zit er een addertje onder.\n\nNiet elke scherpe vraag heeft er een. “Waar staat de scanner?” is gewoon een vraag.',
           ],
           why: [
             'Een aanname hoor je slecht, omdat ze niet als bewering klinkt. Zet er in je hoofd “is dat zo?” achter, en ze komt boven.',
@@ -433,7 +433,7 @@ export default {
           id: 'fair',
           title: 'Geef toe wat klopt',
           teach: [
-            'Drie stappen. Eerst wat terecht is: “Dinsdag stonden de karren lang, dat klopt.” Dan de aanname, rustig en zonder zijn woord te herhalen: “Of dat door de route komt, weet ik nog niet.” Dan antwoord: “Woensdag meet ik beide routes.”\n\nZeg niet “we zijn niet traag”. Dan hangt het woord ‘traag’ nog een keer in de zaal, nu met jouw stem.',
+            'Drie stappen. Eerst wat terecht is: “Vanochtend was het druk bij de poort, dat klopt.” Dan de aanname, rustig en zonder zijn woord te herhalen: “Of dat door de scan komt, weet ik nog niet.” Dan antwoord: “Morgen klok ik met en zonder.”\n\nZeg niet “het is niet druk”. Dan hangt het woord ‘druk’ nog een keer in de zaal, nu met jouw stem.',
           ],
           why: [
             'Een handleiding voor presentaties van Northern Illinois University raadt aan niet terug aan te vallen: haal de terechte kritiek uit de aanval en geef daar antwoord op. Dat is advies, geen proef.',
@@ -444,7 +444,7 @@ export default {
           id: 'dodge',
           title: 'Niet ontwijken',
           teach: [
-            'Na de aanname komt er een antwoord. Ontwijken kan op drie manieren: over iets anders beginnen, een vraag terugwerpen, of alleen zeggen dat de aanname niet klopt en dan stoppen.\n\n“Zo zit het niet” is geen antwoord. “Zo zit het niet: we schuiven de volgorde, de mensen blijven” wel.\n\nKlopt de aanname gewoon? Sla het rechtzetten dan over en antwoord.',
+            'Na de aanname komt er een antwoord. Ontwijken kan op drie manieren: over iets anders beginnen, een vraag terugwerpen, of alleen zeggen dat de aanname niet klopt en dan stoppen.\n\n“Zo zit het niet” is geen antwoord. “Zo zit het niet: de oude scanner blijft er tot april naast staan” wel.\n\nKlopt de aanname gewoon? Sla het rechtzetten dan over en antwoord.',
           ],
           why: [
             'Wie iets vraagt en niets terugkrijgt, denkt al snel dat er iets te verbergen is. De mensen eromheen denken dat ook.',
@@ -500,7 +500,7 @@ export default {
           kind: 'all',
           hint: 'Zet achter elke vraag “is dat zo?” en kijk bij welke dat iets betekent.',
           options: [
-            '“Hoe lang duurt die nieuwe scan per kar eigenlijk?”',
+            '“Hoeveel karren gaan er op een ochtend door de poort?”',
             '“Sinds wanneer mogen consultants onze planning overhoop gooien?”',
             '“Wie van jullie is er morgenochtend om zes uur bij?”',
             '“Waarom moet mijn ploeg jullie fouten weer oplossen?”',
@@ -511,7 +511,7 @@ export default {
             '“Waarom moet mijn ploeg jullie fouten weer oplossen?”',
             '“Stoppen jullie er straks ook weer halverwege mee?”',
           ],
-          why: 'Overhoop gooien, jullie fouten en weer halverwege stoppen staan al vast in de vraag. Hoe lang de scan duurt en wie er om zes uur is, vraagt gewoon om een antwoord.',
+          why: 'Overhoop gooien, jullie fouten en weer halverwege stoppen staan al vast in de vraag. Hoeveel karren er gaan en wie er om zes uur is, vraagt gewoon om een antwoord.',
         },
         {
           q: 'Gijs zegt: “Die route van jullie heeft dinsdag alles vertraagd.” Dinsdag liep het traag, maar er stond ook een lift stil. Wat is het beste antwoord?',
@@ -672,7 +672,7 @@ export default {
           id: 'promise',
           title: 'Wat je voor iedereen belooft',
           teach: [
-            'In een volle zaal belooft het snel. Beloof alleen wat jij zelf kunt leveren, met een dag, en noem wie je erbij nodig hebt.\n\nNiet: “Vrijdag weten we waar het lek zit.” Wel: “Vrijdag hoor je van mij of de meter klopt. Gijs, kun jij donderdag meekijken?”\n\nWat je niet in de hand hebt, beloof je niet. Zeg wel wat de volgende stap is.',
+            'In een volle zaal belooft het snel. Beloof alleen wat jij zelf kunt leveren, met een dag, en noem wie je erbij nodig hebt.\n\nNiet: “Voor de zomer zijn de oude leidingen vervangen.” Wel: “Woensdag heb je van mij een lijst van de oudste leidingen. Daar heb ik iemand van het archief bij nodig.”\n\nWat je niet in de hand hebt, beloof je niet. Zeg wel wat de volgende stap is.',
           ],
           why: [
             'Een belofte voor twintig mensen onthoudt iedereen. Haal je haar niet, dan twijfelen ze ook aan de meting die wel klopte.',
@@ -756,16 +756,16 @@ export default {
           why: 'Zijn derde keer gaat om vertrouwen: je zegt hoe je het weet en laat hem meekijken. Drie gelijke nachten zegt iets, maar een meter die fout staat, staat ook drie nachten fout.',
         },
         {
-          q: 'Carla vraagt voor iedereen: “Wanneer weten we waar het lek zit?” Gijs kan donderdag de meter testen. Het zoeken plant een andere afdeling. Wat beloof je?',
+          q: 'Carla vraagt voor iedereen: “Wanneer weten we hoeveel water we kwijt zijn?” Gijs kan maandag twee meters vergelijken. Het rekenwerk plant een andere afdeling. Wat beloof je?',
           hint: 'Wat heb jij zelf in de hand, en wanneer?',
           options: [
-            '“Vrijdag weten we waar het lek zit. Daar zorg ik voor.”',
-            '“Vrijdag hoor je of de meter klopt. Gijs, help jij me daarbij?”',
+            '“Dinsdag weten we hoeveel er weglekt. Daar zorg ik voor.”',
+            '“Dinsdag hoor je wat de twee meters zeggen. Gijs, doe jij mee?”',
             '“Zo snel als het kan. We gaan er hard mee aan de slag.”',
-            '“Gijs test donderdag. Zodra er nieuws is, hoor je het.”',
+            '“Gijs kijkt maandag. Zodra er nieuws is, hoor je het.”',
           ],
-          answer: '“Vrijdag hoor je of de meter klopt. Gijs, help jij me daarbij?”',
-          why: 'Een dag, iets wat je kunt leveren, en de naam van wie je nodig hebt. De plek van het lek heb je niet in de hand. “Zodra er nieuws is” heeft geen dag, dus niemand weet wanneer hij mag vragen.',
+          answer: '“Dinsdag hoor je wat de twee meters zeggen. Gijs, doe jij mee?”',
+          why: 'Een dag, iets wat je kunt leveren, en de naam van wie je nodig hebt. Het aantal liters heb je niet in de hand. “Zodra er nieuws is” heeft geen dag, dus niemand weet wanneer hij mag vragen.',
         },
         {
           q: 'Na drie vragen zegt Carla: “Dus eigenlijk weten jullie niks.” Je hebt de meterstanden, een vermoeden en de test van donderdag. Wat zeg je?',
@@ -799,7 +799,7 @@ export default {
           items: [
             '“Ook dat weet ik niet.”',
             '“Wat wel staat: West gebruikt ’s nachts meer.”',
-            '“Vrijdag hoor je van mij of de meter klopt.”',
+            '“Dinsdag hoor je van mij wat de meting zegt.”',
           ],
           why: 'Eerst eerlijk over de vraag, dan wat overeind staat, dan wat jij doet. Eindig je met het gat, dan is dat wat de zaal mee naar huis neemt.',
         },
