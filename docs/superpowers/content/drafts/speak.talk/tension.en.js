@@ -689,7 +689,7 @@ export default {
           id: 'honour',
           title: 'Honour the point',
           teach: [
-            'If it is a side track, interrupt like this: say their name first, wait for a breath, and don’t get louder.\n\nThen honour the point itself, not in general: “Jeroen, that roller door that sticks, it costs you time every day.” Not “good point, but”.\n\nIn “Finishing your sentence” you took the floor back. Here you first give someone credit for what they said, and only then the limit.',
+            'If it is a side track, interrupt like this: say their name first, wait for a breath, and don’t get louder.\n\nThen honour the point itself, not in general: “Jeroen, that roller door that sticks, it costs you time every day.” Not “good point, but”.\n\nWhen someone interrupts you, you mostly want to finish your own sentence. Here you first give someone credit for what they said, and only then the limit.',
           ],
           why: [
             'Acknowledging in their own words costs you five seconds. A general “good point” is heard as: now I cut you off.',

@@ -3688,7 +3688,7 @@ export default {
      "id": "honour",
      "title": "Erken het punt",
      "teach": [
-      "Is het een zijspoor, onderbreek dan zo: eerst zijn naam, wacht op een ademhaling, en praat niet harder.\n\nErken daarna het punt zelf, niet in het algemeen: “Jeroen, die rolpoort die hapert, dat kost je elke dag tijd.” Niet “goed punt, maar”.\n\nIn “Je zin afmaken” nam je het woord terug. Hier geef je iemand eerst krediet voor wat hij zei, dan pas de grens."
+      "Is het een zijspoor, onderbreek dan zo: eerst zijn naam, wacht op een ademhaling, en praat niet harder.\n\nErken daarna het punt zelf, niet in het algemeen: “Jeroen, die rolpoort die hapert, dat kost je elke dag tijd.” Niet “goed punt, maar”.\n\nWord je zelf onderbroken, dan wil je vooral je eigen zin afmaken. Hier geef je iemand eerst krediet voor wat hij zei, dan pas de grens."
      ],
      "why": [
       "Een erkenning met zijn eigen woorden kost je vijf tellen. Een algemeen “goed punt” hoort hij als: nu kap ik je af."

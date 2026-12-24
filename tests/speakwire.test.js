@@ -209,3 +209,11 @@ test('the three optional fields of a Reply are used where the contracts say so',
   const ear = ['talk.summary', 'talk.feeling', 'talk.worry', 'talk.room', 'talk.hook', 'talk.upward', 'talk.business', 'talk.build'];
   assert.deepEqual(with_, { cutIn: ['pressure.blank', 'pressure.floor', 'pressure.loaded'], earFirst: ear, after: [...ear, 'talk.cool', 'talk.steer'] });
 });
+
+test('Gesprek en luisteren comes before Onder druk, so it names no lesson of it: either can open or be withdrawn alone', async () => {
+  for (const lang of ['nl', 'en']) {
+    const [talk, pressure] = await Promise.all(['talk', 'pressure'].map(async (m) => (await import(`../src/content/courses/speak/${m}.${lang}.js`)).default));
+    const text = JSON.stringify(talk);
+    assert.deepEqual(pressure.lessons.map((l) => l.title).filter((x) => text.includes(`“${x}”`)), [], lang);
+  }
+});
