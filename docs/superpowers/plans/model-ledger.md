@@ -1194,3 +1194,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Compact card layout, two variants | opus | 61 | 48 min | 298k | read cards that fit at 412 px: 69 to 97 percent; waits for the choice |
 | 2026-12-24 | "Structuren" practice test, second blind check | sonnet | - | - | - | common sense 21, about 11 after repair; accepted |
 | 2026-12-24 | Blind test of six live practice tests (120 items) | sonnet | - | - | - | 101 of 120 right on common sense or a tell |
+| 2026-12-24 | "Onder druk": contract and first topic | opus | - | - | - | pattern for three writers |
