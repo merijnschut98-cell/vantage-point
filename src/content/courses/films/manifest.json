@@ -2660,6 +2660,35 @@
         ],
         "vtt": "src/content/courses/films/eng.transformers.principle.en.vtt"
       }
+    },
+    "eng.switchgear.devices": {
+      "poster": "src/content/courses/films/eng.switchgear.devices.jpg",
+      "nl": {
+        "dur": 196.4,
+        "bytes": 3275765,
+        "scenes": [
+          0,
+          13.58,
+          43.41,
+          75.15,
+          112.87,
+          168.51
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.devices.nl.vtt"
+      },
+      "en": {
+        "dur": 200.2,
+        "bytes": 3291050,
+        "scenes": [
+          0,
+          13.42,
+          44.85,
+          77.61,
+          116.82,
+          175.9
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.devices.en.vtt"
+      }
     }
   }
 }
