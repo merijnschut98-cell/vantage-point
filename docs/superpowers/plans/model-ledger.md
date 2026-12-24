@@ -1210,3 +1210,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Gesprek" topic contact | sonnet | 44 | 18 min | 283k | draft |
 | 2026-12-24 | "Gesprek" topic tension | sonnet | - | - | - | draft |
 | 2026-12-24 | "Gesprek" topic ask | sonnet | - | - | - | draft; module review started |
+| 2026-12-24 | "Gesprek" practice test, 40 items | opus | - | - | - | draft; blind review follows |
