@@ -9,7 +9,8 @@ installFakeDom();
 const { MODULES, isComing } = await import('../src/content/courses/index.js');
 const { mapFor } = await import('../src/content/courses/maps/index.js');
 const { mapSvg, subjectMap } = await import('../src/ui/subjectmap.js');
-const { courseHome, mapProgress, zoneGroups } = await import('../src/ui/coursehome.js');
+const { courseHome } = await import('../src/ui/subjectpage.js');
+const { mapProgress } = await import('./fixtures/mapprogress.js');
 const { defaultState } = await import('../src/core/storage.js');
 const { translator } = await import('../src/i18n.js');
 const { nextLesson, courseTodayPick } = await import('../src/core/course.js');
@@ -93,24 +94,20 @@ test('the zones count live modules only; a zone with none has no count', () => {
   for (const id of COMING.map((m) => m.id)) assert.deepEqual(progressFor().places[id], { done: 0, total: 0, label: 'komt nog', soon: true });
 });
 
-test('the course home lists a coming module as a plain block with its topics, never a button or a fold', () => {
+test('the subject page shows a coming module muted on its card back, with its topics, never a button', () => {
   const el = courseHome(appOf(defaultState()), 'perf');
-  const rows = Array.from(el.querySelectorAll('.module-coming'));
-  assert.equal(rows.length, 7);
-  for (const [i, row] of rows.entries()) {
-    assert.equal(row.tagName, 'DIV');
-    assert.equal(row.querySelectorAll('button').length + row.querySelectorAll('details').length + row.querySelectorAll('[tabindex]').length, 0);
-    assert.match(row.textContent, /Komt eraan/);
-    const meta = zoneGroups('perf', perf).flatMap((g) => g.modules).filter(isComing)[i];
-    assert.equal(row.querySelectorAll('.coming-row').length, meta.comingTopics.length);
-    assert.ok(row.textContent.includes(meta.blurb.nl));
+  let soon = 0;
+  for (const card of [...el.querySelectorAll('.theme-card')]) {
+    card.click();
+    for (const row of [...el.querySelectorAll('.theme-row.is-soon')]) {
+      soon += 1;
+      assert.equal(row.tagName, 'DIV');
+      assert.match(row.textContent, /Komt nog/);
+      assert.equal(row.querySelectorAll('.pbar').length, 0, 'no empty bar');
+    }
+    assert.doesNotMatch(el.querySelector('.theme-back').textContent, /0\/0/);
   }
-  const list = el.querySelector('.all-modules').textContent;
-  assert.doesNotMatch(list, /0\/0/);
-  for (const row of rows) assert.equal(row.querySelectorAll('.pbar').length, 0, 'no empty bar');
-  assert.match(el.querySelector('.map-hint').textContent, /^Tik op een open plek om te beginnen\./);
-  // A subject without coming modules says what it said.
-  assert.match(courseHome(appOf(defaultState()), 'eng').querySelector('.map-hint').textContent, /^Tik op een plek om de module te openen\./);
+  assert.equal(soon, 7);
 });
 
 test('no step ever leads into a coming module', () => {

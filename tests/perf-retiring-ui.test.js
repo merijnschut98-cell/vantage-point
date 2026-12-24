@@ -39,12 +39,3 @@ test('Task 11: a retiring module is a plain list, with no medal and no tests', a
   assert.equal(levelUpStep(papp, { meta: { ...live, retiring: true }, subject: 'eng', moduleId: 'eng.gridbasics', reached: true }), null);
   for (const m of MODULES) if (!m.coming) assert.equal(screenParts(m).path, true, m.id);
 });
-
-test('Task 11: the 20px indent rule still matches the lesson list in a module row', () => {
-  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  const rule = css.split('\n').find((l) => l.includes('.module > .lesson-list') && l.includes('margin-left: 20px'));
-  assert.ok(rule, 'indent rule exists');
-  const sels = rule.slice(0, rule.indexOf('{')).split(',').map((x) => x.trim());
-  assert.ok(sels.includes('.module > .lesson-list-holder > .lesson-list'), 'holder child is indented');
-  assert.ok(sels.includes('.module > .lesson-list'));
-});

@@ -68,7 +68,6 @@ test('no dashed borders on locked test chips; a locked item is not a button', ()
 
 test('glosses are upright, not italic', () => {
   assert.doesNotMatch(rule('.term-en'), /italic/);
-  assert.doesNotMatch(rule('.module-row .module-en-line'), /italic/);
 });
 
 test('progress bars scale, they do not animate width', () => {

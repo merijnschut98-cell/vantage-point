@@ -228,6 +228,16 @@ test('skipped today: the quiet line says so and offers to do them anyway', () =>
   assert.ok(el.querySelector('.due-redo'));
 });
 
+const used = (s, n) => ({ ...s, courses: { ...s.courses, eng: { ...s.courses.eng, sessions: [{ kind: 'due', day: TODAY, total: n }] } } });
+test('at the daily limit only the quiet "waiting" line shows, and no module offers its reviews', () => {
+  const app = mkApp(used({ ...defaultState(), settings: { ...defaultState().settings, reviewCap: 10 }, courseReviews: reviews(3) }, 10), 'eng');
+  const el = courseHome(app, 'eng');
+  assert.ok(el.querySelector('.due-quiet'));
+  assert.equal(el.querySelector('.due-card'), null);
+  cardsOf(el)[themesOf('eng').findIndex((x) => x.modules.some((m) => m.id === 'eng.gridbasics'))].click();
+  assert.equal(el.querySelector('.theme-due'), null, 'it would open an empty session');
+});
+
 test('a stored plan is put in as text, and the page writes no progress by itself', () => {
   const app = mkApp();
   for (const s of ['pm', 'eng', 'perf']) courseHome(app, s);

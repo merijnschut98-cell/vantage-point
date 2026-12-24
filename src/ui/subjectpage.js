@@ -121,20 +121,20 @@ function themePicture(key) {
   return h('span', { class: 'theme-pic', 'aria-hidden': 'true' }, ico(p.icon), img);
 }
 
-function cardFace(app, key, name, { done, total, soon }) {
+function cardFace(app, key, name, { done, total, soon }, medal = null) {
   const t = app.t;
   return [themePicture(key),
     h('span', { class: 'theme-text' },
       h('span', { class: 'theme-name' }, name),
       progressBar(total ? done / total : 0),
       soon ? h('span', { class: 'theme-count' }, t('themeSoon'))
-        : h('span', { class: 'theme-count' }, h('span', { 'aria-hidden': 'true' }, t('partLine', done, total)), h('span', { class: 'sr' }, t('subjectCountSr', done, total))))];
+        : h('span', { class: 'theme-count' }, h('span', { 'aria-hidden': 'true' }, t('partLine', done, total)), h('span', { class: 'sr' }, t('subjectCountSr', done, total)), medal))];
 }
 
 // Speaking's cards: a module each, straight to its page. One still to come is muted and has nothing to open.
 export function moduleCard(app, meta) {
   const soon = isComing(meta);
-  const face = cardFace(app, meta.id, titleOf(app, meta), countOf(app.state, [meta]));
+  const face = cardFace(app, meta.id, titleOf(app, meta), countOf(app.state, [meta]), soon ? null : metaSeal(app.t, app.state, meta));
   return soon ? h('div', { class: 'theme-card is-soon', 'data-module': meta.id }, face)
     : h('button', { type: 'button', class: 'theme-card', 'data-module': meta.id, onclick: () => app.go('module', { subject: meta.subject, moduleId: meta.id }) }, face);
 }
