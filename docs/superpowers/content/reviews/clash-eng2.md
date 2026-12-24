@@ -23,3 +23,5 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | **eng.gridops** | | | | |
 | promise, example | 40 percent of the promised dates are met | "a promise you almost never keep" | 1 | Done: "usually do not keep" |
 | fieldlean, quote | "half acht" (7:30) | "half seven" (6:30) | 5 | Done in English: half past seven |
+| cmbasics, text and recall 2 | "Most companies do not take part themselves but through a CSP" | gridplanning, flex: a CSP is mandatory for redispatch | 1 | Done, nl and en: bidding only goes through a recognised CSP (source: RVO) |
+| bank b37 | The question names no percentage of delivery | The explanation counted with 80% | 3 | Done, nl and en: "keeps delivering only a part" |

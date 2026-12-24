@@ -404,7 +404,7 @@ export default {
       q: 'The forecast for tomorrow 17:00 to 19:00 is 3 MW above the limit of a station. For three weeks the real load at that hour has been above the forecast, and customer A, who can be called off here, delivered only part of what was ordered each time. How does the desk plan?',
       options: ['Call off exactly 3 MW, because forecast and order are the best information it has', 'Call off nothing, since the forecast may be too high as often as too low', 'Correct the forecast for its known bias and order more than 3 MW, counting on only part of what customer A delivers', 'Wait for the evening and see what the control room measures, because acting on a forecast costs money if it turns out wrong'],
       answer: 'Correct the forecast for its known bias and order more than 3 MW, counting on only part of what customer A delivers',
-      why: 'A forecast that has been too low for weeks has a bias, and a customer that delivers 80% should be counted at 80%. Planning on the raw forecast and the full order leaves the station over its limit. Too low a forecast overloads the station, too high costs flexibility that was not needed, so the desk measures both and corrects.',
+      why: 'A forecast that has been too low for weeks has a bias, and a customer that keeps delivering only a part should be counted for that part only. Planning on the raw forecast and the full order leaves the station over its limit. Too low a forecast overloads the station, too high costs flexibility that was not needed, so the desk measures both and corrects.',
     },
     {
       id: 'b38',

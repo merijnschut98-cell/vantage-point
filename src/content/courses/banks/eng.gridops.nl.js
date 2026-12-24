@@ -404,7 +404,7 @@ export default {
       q: 'De prognose voor morgen 17:00 tot 19:00 ligt 3 MW boven de grens van een station. Al drie weken ligt de echte belasting op dat uur boven de prognose, en klant A, die hier kan worden afgeroepen, leverde elke keer maar een deel van wat was besteld. Hoe plant de desk?',
       options: ['Niet meer dan 3 MW afroepen, want prognose en bestelling zijn de beste informatie die de desk heeft', 'Niets afroepen, want de prognose kan net zo vaak te hoog als te laag zijn', 'De prognose corrigeren voor de bekende afwijking en meer dan 3 MW bestellen, rekenend op maar een deel van wat klant A levert', 'Wachten tot de avond en kijken wat het bedrijfsvoeringscentrum meet, want handelen op een prognose kost geld als die onjuist blijkt'],
       answer: 'De prognose corrigeren voor de bekende afwijking en meer dan 3 MW bestellen, rekenend op maar een deel van wat klant A levert',
-      why: 'Een prognose die weken te laag zit heeft een afwijking, en een klant die 80% levert moet voor 80% meetellen. Plannen op de kale prognose en de volle bestelling laat het station boven zijn grens. Te laag overbelast het station, te hoog kost flexibiliteit die niet nodig was, dus de desk meet beide en corrigeert.',
+      why: 'Een prognose die weken te laag zit heeft een afwijking, en een klant die steeds maar een deel levert, moet ook maar voor dat deel meetellen. Plannen op de kale prognose en de volle bestelling laat het station boven zijn grens. Te laag overbelast het station, te hoog kost flexibiliteit die niet nodig was, dus de desk meet beide en corrigeert.',
     },
     {
       id: 'b38',

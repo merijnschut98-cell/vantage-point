@@ -1962,7 +1962,7 @@ export default {
           id: 'contract',
           title: 'CSP en capaciteitscontract',
           teach: [
-            'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. De meeste bedrijven doen niet zelf mee, maar via een CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; het capaciteitssturingscontract (CSC) bouwt daarop voort. Dat is zekerder dan hopen op biedingen.',
+            'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. Bieden mag alleen via een erkende CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; het capaciteitssturingscontract (CSC) bouwt daarop voort. Dat is zekerder dan hopen op biedingen.',
           ],
           why: [
             'Bij een contract staan hoeveelheid, grens en afroeptijd vooraf vast, en is de vergoeding afgesproken. De netbeheerder hoeft dus niet te hopen dat er op het juiste moment iemand een bod doet.',
@@ -2024,7 +2024,7 @@ export default {
           hint: 'CSP staat voor congestion service provider. Bedenk voor wie zo’n dienstverlener werkt, en wat hij op de markt doet.',
           options: ['Het bundelt het flexibele vermogen van klanten en biedt het aan', 'Het koppelt een order in het gebied aan een order erbuiten', 'Het keurt de biedingen goed namens de toezichthouder ACM', 'Het voorspelt voor de netbeheerder de belasting per station'],
           answer: 'Het bundelt het flexibele vermogen van klanten en biedt het aan',
-          why: 'De meeste bedrijven handelen niet zelf; een CSP doet dat voor ze, ook op GOPACS.',
+          why: 'Voor redispatch is een CSP verplicht: die zet de biedingen van klanten op GOPACS.',
         },
         {
           q: 'Wat is het voordeel van een capaciteitsbeperkingscontract boven alleen redispatch?',

@@ -1962,7 +1962,7 @@ export default {
           id: 'contract',
           title: 'CSP and capacity contract',
           teach: [
-            'The operator pays the price difference between those two orders, the spread. Most businesses do not take part themselves but through a CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; the capacity steering contract (CSC) builds on it. That is surer than hoping for bids.',
+            'The operator pays the price difference between those two orders, the spread. Bids are only allowed through a recognised CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; the capacity steering contract (CSC) builds on it. That is surer than hoping for bids.',
           ],
           why: [
             'In a contract the volume, limit and call time are fixed in advance, and the compensation is agreed. The operator does not have to hope that someone makes a bid at the right moment.',
@@ -2024,7 +2024,7 @@ export default {
           hint: 'CSP stands for congestion service provider. Think about who such a provider works for, and what it does in the market.',
           options: ['It pools customers’ flexible capacity and offers it', 'It matches an order inside the area with one outside', 'It approves the bids on behalf of the regulator ACM', 'It forecasts the load per substation for the operator'],
           answer: 'It pools customers’ flexible capacity and offers it',
-          why: 'Most businesses do not trade themselves; a CSP does it for them, including on GOPACS.',
+          why: 'For redispatch a CSP is required: it places customers’ bids on GOPACS.',
         },
         {
           q: 'What is the advantage of a capacity-limiting contract over redispatch alone?',
