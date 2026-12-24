@@ -1045,7 +1045,7 @@ export default {
         {
           q: 'An IT specialist manages the planning system. He can slow your project a lot, but almost nothing changes in his own work. How do you involve him?',
           options: [
-            'Have him work along in the weekly work sessions',
+            'Have him join the weekly work sessions',
             'Keep him satisfied with short updates in his own terms',
             'Inform him at length and let him talk about the details',
             'Follow him from a distance and respond when he asks something',
@@ -1529,7 +1529,7 @@ export default {
           why: 'Responsibility is fifty-fifty: the change has to be carried by the client’s own people. If the consultant does it alone, nothing changes when he leaves.',
         },
         {
-          q: 'At the start of a project you go “contracting” with the sponsor, as consultant Peter Block calls it. What do you do in that talk? Select all that apply.',
+          q: 'At the start of a project you do “contracting” with the sponsor, as consultant Peter Block calls it. What do you do in that talk? Select all that apply.',
           kind: 'all',
           options: [
             'You have the sponsor sign your quote',
@@ -1541,24 +1541,24 @@ export default {
           why: 'Contracting is about the work and about the cooperation, and you come back to it later when something changes. A quote with a signature settles the price, not how you deal with each other.',
         },
         {
-          q: 'You are a junior at a large consultancy. A partner, one of the owners, sells the project. Who then makes the agreements with the client about your work? Select all that apply.',
+          q: 'You are a junior at a large consultancy. A partner, one of the owners, has sold a project that you will do. Who should make the agreements with the client about your work? Select all that apply.',
           kind: 'all',
           options: [
             'According to consultant Peter Block you do that yourself, with your own contact',
             'In a large firm the junior arranges the whole contract with the client',
-            'A middle road is that you discuss it with your manager and your contact',
+            'If you cannot do that yourself, you discuss it with your manager and your contact',
             'The partner agrees it; you do not need to know about it',
           ],
           answers: [
             'According to consultant Peter Block you do that yourself, with your own contact',
-            'A middle road is that you discuss it with your manager and your contact',
+            'If you cannot do that yourself, you discuss it with your manager and your contact',
           ],
           why: 'According to Block you make agreements with the person you work with. In a large firm that is not always possible, and then you discuss your wishes and offer with your manager and your contact. If you know of nothing, you do not feel bound either.',
         },
       ],
       practice: [
         {
-          q: 'You are going to agree with the sponsor how you will do a project together. Put the steps of that talk in the right order.',
+          q: 'You are going to agree with the sponsor how you will do a project together. You start with your own side of the agreement. Put the steps of that talk in the right order.',
           kind: 'order',
           items: [
             'Say what you need from the client',
@@ -1989,13 +1989,13 @@ export default {
           why: 'Out of scope go the things people will probably bring up: other lines, a new system, the rosters. The stop log of line 3 is the work itself.',
         },
         {
-          q: 'Put the things you fix at the start of a project in the right order.',
+          q: 'At the start you fix when a project is done. You first complete the goal with its numbers, then you arrange the rest. Put these in the right order.',
           kind: 'order',
           items: [
-            'The goal in one sentence: from X to Y by when, measured how',
-            'A baseline, so you have a starting number',
-            'What is in and out of scope',
-            'Who accepts or rejects the result and on what evidence',
+            'Write the goal in one sentence: from X to Y by when, measured how',
+            'Measure what X is now, so that the sentence has a starting number',
+            'Write down what is in and out of scope',
+            'Agree who accepts or rejects the result, and on what evidence',
           ],
           why: 'First the goal, then the starting number you measure against, then the borders of the work, and last who signs and on what evidence. That is the order in which you decide them together.',
         },
@@ -2424,7 +2424,7 @@ export default {
             'Ask the customer directly, preferably as something you can measure',
             'Have the department write it down, because it often talks to customers',
             'Read the complaints and derive from them what the customer would want',
-            'Take over the sponsor’s wish, because the sponsor pays for the project',
+            'Adopt the sponsor’s wish, because the sponsor pays for the project',
           ],
           answer: 'Ask the customer directly, preferably as something you can measure',
           why: 'What a department thinks the customer wants is often wrong. Perhaps they want a fixed delivery day. That answer decides what your project steers by, so get it at the source. Complaints show what went wrong, not what someone needs.',
@@ -2638,7 +2638,7 @@ export default {
           why: 'A go/no-go is more than a checkpoint: the sponsor chooses again whether continuing is worth the money and time, with three things attached: what we know, what the next step costs and what it yields.',
         },
         {
-          q: 'A project phase has a budget of €50,000 and may go 10% over it. You now expect to spend €52,000. An approved change of €1,500 is already in that. How much can still be added before you must go to the sponsor?',
+          q: 'A project phase has a budget of €50,000 and may go 10% over it. You now expect to spend €52,000, including an approved change of €1,500. The budget was not raised for it. How much can still be added before you must go to the sponsor?',
           options: [
             '€3,000',
             '€1,500',
@@ -2905,7 +2905,7 @@ export default {
           why: 'You pay a consultant once, a licence runs on. You get no invoice for the hours of your own operators, but in that time they make no product. That is why you count them.',
         },
         {
-          q: 'Put the steps of the payback period in the right order.',
+          q: 'You work out after how many months a project pays for itself. You start with what you spend once and end with the number of months. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Add up the one-off costs',
@@ -3342,12 +3342,12 @@ export default {
         {
           q: 'The sponsor wants to improve all production lines in three months, but has no planner free. You think it will not work like this. Which answer helps him most?',
           options: [
-            '“The lines in three months without a planner is not feasible. Let us talk about it again later on.”',
+            'All lines in three months without a planner is not feasible. Let us talk about it again later on.',
             '“Our method needs a planner. Without a planner we do not start, that is simply how we work here.”',
-            '“We will do our best, but we cannot promise it. We will see after three months how far the lines are.”',
-            '“You want all lines better fast. Without a planner it stays a report. Shall we do line 2 in six weeks?”',
+            'We will do our best, but we cannot promise it. We will see after three months how far we are.',
+            'You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?',
           ],
-          answer: '“You want all lines better fast. Without a planner it stays a report. Shall we do line 2 in six weeks?”',
+          answer: 'You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?',
           why: 'This answer starts with his goal, names the risk and offers something that can be done. He can say yes to that. Just “that is not possible”, your method as an excuse or a vague promise give him nothing to decide on.',
         },
         {
@@ -3378,9 +3378,9 @@ export default {
           why: 'A fixed conclusion, a skipped department and an avoided question are the traces of a reason other than the stated one. Sending data on time says nothing about this.',
         },
         {
-          q: 'The client wants something that cannot succeed as it stands and you push back. Put the steps in the right order.',
+          q: 'A team leader wants to bring in a new handover form on all shifts on Monday, without a trial. You find that too risky and say three things. Put them in a good order.',
           kind: 'order',
-          items: ['Start from the client’s goal', 'Name the risk', 'Offer an option'],
+          items: ['“You want nothing to be left behind at the shift change.”', '“If the form is wrong, it goes wrong everywhere at once.”', '“Shall we first try it on one shift for a week?”'],
           why: 'First the goal, so you stand on the same side, then the risk, and then an option. That turns a refusal into a next step.',
         },
       ],
@@ -3614,7 +3614,7 @@ export default {
           items: [
             'Work through what a setback in the benefits does',
             'Say what the payback becomes then',
-            'Say it depends mainly on those benefits',
+            'Say that the outcome therefore depends mainly on those benefits',
             'Propose to start small and measure',
           ],
           why: 'First the number for the bad case, then what it means, then what is decisive, and last a small step that removes the uncertainty.',

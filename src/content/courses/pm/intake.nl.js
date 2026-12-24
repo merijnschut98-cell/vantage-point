@@ -1536,24 +1536,24 @@ export default {
           why: 'Contracteren gaat over het werk én over de samenwerking, en je komt er later op terug als er iets verandert. Een offerte met een handtekening regelt de prijs, niet hoe jullie met elkaar omgaan.',
         },
         {
-          q: 'Je bent junior bij een groot adviesbureau. Een partner, een van de eigenaren, verkoopt het project. Wie maakt dan met de klant de afspraken over jouw werk? Kies alle juiste antwoorden.',
+          q: 'Je bent junior bij een groot adviesbureau. Een partner, een van de eigenaren, heeft een project verkocht dat jij gaat doen. Wie hoort met de klant af te spreken over jouw werk? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Volgens adviseur Peter Block doe je dat zelf, met je eigen contactpersoon',
             'In een groot bureau regelt de junior het hele contract met de klant',
-            'Een tussenweg is dat je het met je manager én je contactpersoon bespreekt',
+            'Kun je dat niet zelf, dan bespreek je het met je manager én je contactpersoon',
             'De partner spreekt het af; jij hoeft daar niets van te weten',
           ],
           answers: [
             'Volgens adviseur Peter Block doe je dat zelf, met je eigen contactpersoon',
-            'Een tussenweg is dat je het met je manager én je contactpersoon bespreekt',
+            'Kun je dat niet zelf, dan bespreek je het met je manager én je contactpersoon',
           ],
           why: 'Volgens Block maak je afspraken met de persoon met wie je werkt. In een groot bureau lukt dat niet altijd, en dan bespreek je je wensen en aanbod met je manager en je contactpersoon. Weet je van niets, dan voel je je ook niet gebonden.',
         },
       ],
       practice: [
         {
-          q: 'Je gaat met de sponsor afspreken hoe jullie samen een project doen. Zet de stappen van dat gesprek in de goede volgorde.',
+          q: 'Je gaat met de sponsor afspreken hoe jullie samen een project doen. Je begint met je eigen kant van de afspraak. Zet de stappen van dat gesprek in de goede volgorde.',
           kind: 'order',
           items: [
             'Zeg wat je van de klant nodig hebt',
@@ -1987,13 +1987,13 @@ export default {
           why: 'Buiten scope staat wat mensen waarschijnlijk gaan inbrengen: andere lijnen, een nieuw systeem, de roosters. De stilstandmeting op lijn 3 is juist het werk zelf.',
         },
         {
-          q: 'Zet de dingen die je bij de start van een project vastlegt in de juiste volgorde.',
+          q: 'Bij de start leg je vast wanneer een project klaar is. Je maakt eerst het doel met zijn getallen compleet, daarna regel je de rest. Zet in de goede volgorde.',
           kind: 'order',
           items: [
-            'Het doel in één zin: van X naar Y voor wanneer, gemeten hoe',
-            'Een nulmeting, zodat je een startgetal hebt',
-            'Wat binnen en buiten scope valt',
-            'Wie het resultaat afkeurt of goedkeurt en op welk bewijs',
+            'Het doel in één zin opschrijven: van X naar Y voor wanneer, gemeten hoe',
+            'Meten wat X nu is, zodat de zin een startgetal heeft',
+            'Opschrijven wat binnen en buiten scope valt',
+            'Afspreken wie het resultaat goed- of afkeurt, op welk bewijs',
           ],
           why: 'Eerst het doel, dan het startgetal waartegen je meet, dan de grenzen van het werk, en als laatste wie tekent en op welk bewijs. Dat is de volgorde waarin je ze samen bepaalt.',
         },
@@ -2635,7 +2635,7 @@ export default {
           why: 'Een go/no-go is meer dan een checkpoint: de sponsor kiest opnieuw of doorgaan het geld en de tijd waard is, met drie dingen erbij: wat we weten, wat het vervolg kost en wat het oplevert.',
         },
         {
-          q: 'Een projectfase heeft een budget van €50.000 en mag daar 10% overheen. Je verwacht nu €52.000 uit te geven. Een goedgekeurde wijziging van €1.500 zit daar al in. Hoeveel kan er nog bij voordat je naar de sponsor moet?',
+          q: 'Een projectfase heeft een budget van €50.000 en mag daar 10% overheen. Je verwacht nu €52.000 uit te geven, inclusief een goedgekeurde wijziging van €1.500. Het budget is daarvoor niet verhoogd. Hoeveel kan er nog bij voordat je naar de sponsor moet?',
           options: [
             '€3.000',
             '€1.500',
@@ -2905,7 +2905,7 @@ export default {
           why: 'Een consultant betaal je één keer, een licentie loopt door. Voor de uren van je eigen operators krijg je geen factuur, maar in die tijd maken ze geen product. Daarom tel je ze mee.',
         },
         {
-          q: 'Zet de stappen van de terugverdientijd in de juiste volgorde.',
+          q: 'Je rekent uit na hoeveel maanden een project zichzelf terugbetaalt. Je begint bij wat je één keer uitgeeft en eindigt bij het aantal maanden. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Tel de eenmalige kosten op',
@@ -3383,9 +3383,9 @@ export default {
           why: 'Een vaste conclusie, een gemeden afdeling en een ontweken vraag zijn de sporen van een andere reden dan de genoemde. Data op tijd sturen zegt hierover niets.',
         },
         {
-          q: 'De klant wil iets dat zo niet kan slagen en jij geeft tegengas. Zet de stappen in de goede volgorde.',
+          q: 'Een teamleider wil een nieuw overdrachtsformulier maandag in alle ploegen invoeren, zonder proef. Jij vindt dat te riskant en zegt drie dingen. Zet ze in een goede volgorde.',
           kind: 'order',
-          items: ['Begin bij het doel van de klant', 'Benoem het risico', 'Bied een optie aan'],
+          items: ['“Je wilt dat er bij de wissel niets meer blijft liggen.”', '“Klopt het formulier niet, dan gaat het overal tegelijk mis.”', '“Zullen we het eerst een week in één ploeg proberen?”'],
           why: 'Eerst het doel, zodat je aan dezelfde kant staat, dan het risico, en dan een optie. Zo wordt een weigering een volgende stap.',
         },
       ],
@@ -3619,7 +3619,7 @@ export default {
           items: [
             'Reken door wat een tegenvaller van de baten doet',
             'Zeg wat de terugverdientijd dan wordt',
-            'Zeg dat het vooral van die baten afhangt',
+            'Zeg dat de uitkomst dus vooral van die baten afhangt',
             'Stel voor klein te beginnen en te meten',
           ],
           why: 'Eerst het getal voor het slechte geval, dan wat het betekent, dan wat bepalend is, en als laatste een kleine stap die de onzekerheid wegneemt.',
