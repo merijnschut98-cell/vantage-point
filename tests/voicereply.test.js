@@ -613,6 +613,27 @@ test('earFirst: the voice fails, or this phone has no voice in his language: the
   } finally { window.speechSynthesis.getVoices = voices; }
 });
 
+test('earFirst: "Record again" starts afresh: the line is hidden and Start reads it again', async () => {
+  reset();
+  env.samples = quiet(6); tone(env.samples, 0.5, 5);
+  const vp = withVoice({ earFirst: true }, LINES.slice(0, 1));
+  btn(vp, t('replyHear')).click();
+  await readOut();
+  await wait(ECHO_TAIL_MS + 50);
+  btn(vp, t('replyStart')).click();
+  await wait(10);
+  btn(vp, t('replyEnd')).click();
+  await wait(40);
+  assert.deepEqual(shown(vp), [LINES[0]], 'after the take he can read it');
+  btn(vp, t('voiceAgain')).click();
+  assert.deepEqual(shown(vp), []);
+  btn(vp, t('replyStart')).click();
+  await wait(20);
+  assert.equal(env.synth.length, 2);
+  assert.equal(env.tracks.at(-1).enabled, false);
+  vp.cleanup();
+});
+
 test('earFirst without a microphone: hear, answer, hear; "Lees mee" is there; after the last answer all is on screen, with what was in it', async () => {
   reset();
   env.deny = true;

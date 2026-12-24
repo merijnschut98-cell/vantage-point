@@ -389,7 +389,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
         h('ul', { class: 'voice-facts' }, cmp.map((c) => h('li', {}, t(`voice_cmp_${c.key}_${c.change}`))))));
       else if (v.compare !== 'none') kids.push(h('p', { class: 'muted small' }, t('voiceFirstTake')));
       if (url) kids.push(h('audio', { class: 'voice-audio', controls: true, src: url, 'aria-label': t('voiceListen') }));
-      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', 'data-f': 'again', onclick: () => { analysis = null; if (reply) { if (speaking) { stopVoice(); settle(sayNo); } turn = 0; peek = -1; said = false; } if (piece) { said = false; for (const id of Object.keys(answers)) delete answers[id]; } dropUrl(); changed(); } }, t('voiceAgain')));
+      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', 'data-f': 'again', onclick: () => { analysis = null; if (reply) { if (speaking) { stopVoice(); settle(sayNo); } turn = 0; peek = -1; heard = -1; said = false; } if (piece) { said = false; for (const id of Object.keys(answers)) delete answers[id]; } dropUrl(); changed(); } }, t('voiceAgain')));
       // Too little voice to count (a quiet mic, a far phone): say so, and let him go on by saying it aloud.
       if (!voiceDone(analysis, said)) {
         kids.push(h('p', { class: 'notice', role: 'status' }, t('voiceTooQuiet')),

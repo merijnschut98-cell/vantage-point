@@ -1385,7 +1385,10 @@ const replyExtraSection = (which, { scheme = 'light', width = 412 } = {}) => asy
       await page.waitForFunction(() => window.__tracks[0].enabled, null, { timeout: 5000 });
       await page.waitForTimeout(2500);
       await btn('Klaar').click();
-      await page.locator('.voice-after').waitFor({ timeout: 10000 });
+      await page.locator('.take-strip').waitFor({ timeout: 10000 });
+      // the beeps of the fake microphone may be less than three seconds of voice: then he says he said it aloud
+      if (await btn('Ik zei het hardop').count()) { check(await page.locator('.voice-after').count() === 0, 'what was in it waits for a real answer'); await btn('Ik zei het hardop').click(); }
+      await page.locator('.voice-after').waitFor({ timeout: 5000 });
       check((await shown()).length === lines.length, 'afterwards every line can be read');
       await page.locator('.voice-after').scrollIntoViewIfNeeded();
       await shot('after');
