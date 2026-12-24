@@ -3425,11 +3425,11 @@ export default {
           hint: 'Think about what people would tell you if they feared for their job.',
           options: [
             '“How do we make sure this employee pays more attention?”',
-            '“What made that button so easy to confuse?”',
+            '“What made that button so easy to confuse with another one?”',
             '“How do we keep the employee’s name out of the report?”',
             '“What can the supplier of the system pay towards this?”',
           ],
-          answer: '“What made that button so easy to confuse?”',
+          answer: '“What made that button so easy to confuse with another one?”',
           why: 'Tomorrow somebody else will be behind that button. If two buttons look alike, it will happen again. So you look for what made the mistake possible. That does not mean anything goes: a person who knowingly breaks a rule is spoken to.',
         },
         {

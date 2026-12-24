@@ -3425,11 +3425,11 @@ export default {
           hint: 'Bedenk wat mensen je zouden vertellen als ze voor hun baan vreesden.',
           options: [
             '“Hoe zorgen we dat deze medewerker voortaan beter oplet?”',
-            '“Waardoor was die knop te verwarren?”',
+            '“Waardoor kon iemand die knop met een andere verwarren?”',
             '“Hoe houden we de naam van de medewerker uit het verslag?”',
-            '“Wat kan de leverancier hieraan betalen?”',
+            '“Wat kan de leverancier van het systeem hieraan betalen?”',
           ],
-          answer: '“Waardoor was die knop te verwarren?”',
+          answer: '“Waardoor kon iemand die knop met een andere verwarren?”',
           why: 'Morgen zit er iemand anders achter die knop. Lijken twee knoppen op elkaar, dan gebeurt het weer. Je zoekt dus wat de vergissing mogelijk maakte. Dat betekent niet dat alles mag: wie bewust een regel overtreedt, spreek je wel aan.',
         },
         {

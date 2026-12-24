@@ -2299,7 +2299,7 @@ export default {
           options: [
             'De software van de besturing, die tot het laatst bijgewerkt wordt',
             'De planning van de monteurs, die per wijk gemaakt wordt',
-            'De handleiding van het station, waar het team na de tests aan begint',
+            'De handleiding van het station, geschreven na de weken met tests',
             'De apparatuur in de kast, die maanden vooraf besteld wordt',
           ],
           answer: 'De apparatuur in de kast, die maanden vooraf besteld wordt',
