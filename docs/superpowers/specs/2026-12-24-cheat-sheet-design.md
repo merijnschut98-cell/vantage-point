@@ -97,7 +97,7 @@ Every line names the lesson (`lesson`, its gist) or micro lesson (`lesson#part`)
 How a line stays true, all checked by the validator before every push:
 
 1. Each line has `src`: a lesson id (its gist) or `lesson#part` (that micro lesson's teaching text), from Basis or Werkkennis of the same topic.
-2. Each line has `at`: a stamp of the source text in both languages. When the lesson text changes, the stamp no longer matches and the validator says which line to read again and which stamp to set. Roughly one micro lesson in twenty carries a sheet line, so most lesson edits never meet this.
+2. Each line has `at`: a stamp of the source text in both languages. When the lesson text changes, the stamp no longer matches and the validator says which line to read again and which stamp to set. About one micro lesson in six carries a sheet line (some 12 of a module's 77), so most lesson edits never meet this, and one that does costs one line to read again.
 3. Every number in a line occurs in its source, in the same language.
 4. A quoted question occurs word for word in its source.
 5. A word and its meaning equal the lesson's own term, in both languages.
