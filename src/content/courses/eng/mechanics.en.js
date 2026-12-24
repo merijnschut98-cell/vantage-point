@@ -986,11 +986,11 @@ export default {
           q: 'A supplier writes that a hoist frame has a safety factor of 2 and calls it safe on that basis. Which question do you ask first?',
           options: [
             'Whether the steel grade is named on the drawing, and which mill supplied the steel',
-            'Whether it counts from the start of bending or from breaking, and on which load',
+            'Whether it counts from the start of lasting bend or from breaking, and on which load',
             'Whether the plate is thick enough, and whether the welds have been ground smooth',
             'Whether it lies above the values usual in the trade, and by what margin',
           ],
-          answer: 'Whether it counts from the start of bending or from breaking, and on which load',
+          answer: 'Whether it counts from the start of lasting bend or from breaking, and on which load',
           hint: 'A number alone says little: what has to go with it?',
           why: 'A factor means little until you know what it is measured against (the start of permanent bending or the break) and on which load (the static weight or the dynamic load).',
         },
