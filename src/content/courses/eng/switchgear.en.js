@@ -140,14 +140,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of the fault in the example in order, first to last.',
+          q: 'Something goes wrong with a cable of a medium-voltage ring. Put what happens in order, from first to last.',
           kind: 'order',
           items: [
             'A digger hits the ring cable',
             'The relay sees the fault current and gives the order to open',
             'The circuit breaker interrupts the fault',
-            'A technician opens the load-break switches around the damaged section',
-            'The circuit breaker closes again and feeds the rest of the ring',
+            'A technician opens the load-break switches on both sides of the damage',
+            'The damaged section is cut off, so the circuit breaker closes again',
           ],
           why: 'First the relay sees the fault and the circuit breaker interrupts it. Only when the panel is dead do technicians open the load-break switches around the damaged section, and then the circuit breaker closes again.',
         },
@@ -292,7 +292,7 @@ export default {
           why: 'The fault ratings must be at least the fault level at that spot; otherwise the panel is not proven for the fault it may see.',
         },
         {
-          q: 'Match each rating or class to what it means.',
+          q: 'The documents of a switchgear installation give four ratings and classes. What does each one mean?',
           kind: 'match',
           pairs: [
             ['Rated voltage', 'The highest system voltage the equipment is built for, for example 12 kV on a 10 kV network'],
@@ -305,7 +305,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which ratings of a panel must you compare with the fault level at its location? Pick all that apply.',
+          q: 'You check whether a switchgear panel is strong enough for a short circuit at that spot, the fault level. Which ratings of the panel do you compare with it? Select all that apply.',
           kind: 'all',
           options: ['The peak withstand current', 'The rated current of 630 A', 'The breaking capacity of the circuit breaker', 'The short-time withstand current'],
           answers: ['The peak withstand current', 'The breaking capacity of the circuit breaker', 'The short-time withstand current'],
@@ -443,7 +443,7 @@ export default {
           why: 'M1 covers 2,000 operations; M2 is for frequent switching, 10,000 operations.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'An engineer explains how a switch interrupts a current. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Current zero', 'The moment, 100 times a second at 50 Hz, when alternating current passes through zero and an arc can die out'],
@@ -612,7 +612,7 @@ export default {
           why: 'The grid operator calculates and informs; the owner of an installation is responsible for it. Who pays for measures is a separate question.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'The current in a short circuit is getting too large for old switchgear. Four terms come up in the meeting about it. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Type test', 'A test in a high-power laboratory that proves a design at full ratings'],
@@ -777,7 +777,7 @@ export default {
           why: 'Vacuum interrupters handle the arc; air or solid materials provide insulation.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A technician shows you the switchgear in a distribution substation. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Panel', 'One cabinet in switchgear, for one cable or transformer'],
@@ -942,7 +942,7 @@ export default {
           why: 'The system runs the switching steps itself instead of an operator.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A grid operator wants to get customers back on supply faster after a cable fault. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Remote-controlled switch', 'Load-break switch with a motor drive that the control room opens and closes remotely'],
@@ -955,7 +955,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of a self-healing ring in order.',
+          q: 'A grid operator has a ring that restores itself after a cable fault. Put what the system does in order.',
           kind: 'order',
           items: [
             'The system finds the fault',
@@ -1084,7 +1084,7 @@ export default {
           why: 'Relays, trip coils and remote control run on the battery. It is sized for hours of quiescent current plus the trip pulses at the end, so the protection works when the AC supply is gone.',
         },
         {
-          q: 'A substation has a coupler between its busbars that is closed. What does that coupler do?',
+          q: 'In a substation the coupler in the middle of the busbar is switched on. What does that coupler do then?',
           options: ['It splits the busbar so a fault there is fed by fewer sources', 'It earths the busbar section so crews can do maintenance on it', 'It joins two busbar sections, so the transformers share the load', 'It measures the current going into the substation from the HV side'],
           answer: 'It joins two busbar sections, so the transformers share the load',
           why: 'Closed, both sections and their transformers work together; the price is a higher fault level.',
@@ -1104,7 +1104,7 @@ export default {
           why: 'A broken trip circuit shows nothing in normal service; supervision makes it visible before a fault does.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'You walk through a substation with an engineer. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Busbar', 'The thick conductor that all incoming and outgoing circuits connect to'],
@@ -1123,13 +1123,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the failure chain of the quiet fault in order, first to last.',
+          q: 'A substation has a defect that nobody sees until something goes wrong. Put what happens in order.',
           kind: 'order',
           items: [
-            'The battery is flat or the trip circuit is quietly broken',
-            'A fault occurs on a feeder panel',
-            'The feeder breaker does not open',
-            'The backup protection trips the transformer incomer',
+            'The battery runs flat or the trip circuit breaks without anyone noticing',
+            'Later a fault occurs on a feeder panel',
+            'Because of that the breaker of that panel does not open',
+            'The backup protection now trips the transformer incomer',
             'A whole busbar section is down instead of one panel',
           ],
           why: 'A quiet fault in the battery or trip circuit shows nothing in normal operation. Only at a fault does the feeder breaker not open, and the backup protection higher up takes out a whole busbar section.',
@@ -1273,7 +1273,7 @@ export default {
           why: 'Installed units may stay; topping up and servicing then use recovered and cleaned gas, with narrow exceptions.',
         },
         {
-          q: 'Match each rule or term to what it means.',
+          q: 'A grid operator reads the European rules for F-gases, such as SF6, in switchgear. What goes with what?',
           kind: 'match',
           pairs: [
             ['Above 24 up to 52 kV', 'New switchgear with F-gases banned from 1 January 2030'],
@@ -1436,7 +1436,7 @@ export default {
           why: 'A voltage transformer scales the network voltage down to a safe standard value, so relays and the people around them do not come into contact with 10 kV.',
         },
         {
-          q: 'Where must the lower overcurrent setting lie?',
+          q: 'A relay protects an outgoing cable. You choose above which current it trips after a short delay, the lower overcurrent setting. Where do you put it?',
           options: ['Just below the normal load current, to be on the safe side', 'Above the highest normal load and below the lowest fault current', 'At the cable rating, the current the cable can carry', 'Above the highest fault current, so that it does not trip by mistake, not even briefly'],
           answer: 'Above the highest normal load and below the lowest fault current',
           why: 'Otherwise it either trips on normal load or misses real faults. On a drawing this often shows as 50/51: not a fraction but two function numbers, 50 for instant and 51 for delayed.',
@@ -1454,7 +1454,7 @@ export default {
           why: 'New sources change fault currents and can make existing settings wrong.',
         },
         {
-          q: 'Match each part or term to what it does.',
+          q: 'You are learning how the protection in a substation works. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Current transformer', 'Scales high currents down to 1 or 5 A for relays and meters'],
@@ -1467,13 +1467,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the path of a protection in order, from measurement to trip.',
+          q: 'Far too much current suddenly flows in a medium-voltage cable. Put in order how the protection goes from measuring to tripping.',
           kind: 'order',
           items: [
-            'The current transformer scales the cable current down',
-            'The relay compares the value with its settings',
-            'The relay gives the trip signal',
-            'The circuit breaker opens',
+            'The current transformer turns the cable current into a small measuring current',
+            'The relay compares that measuring current with its settings',
+            'The value is too high, so the relay gives a trip signal',
+            'On that signal the circuit breaker opens',
           ],
           why: 'A protection has three parts: instrument transformers scale down, the relay compares with its settings and gives the trip signal, and the circuit breaker opens.',
         },
@@ -1606,7 +1606,7 @@ export default {
           why: 'The upstream relay is set slightly slower, so it acts as backup. It is a backup for clearing the fault, not for supplying customers.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A grid operator wants as few customers as possible to lose power when there is a fault. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Selectivity', 'Only the protection closest to the fault trips'],
@@ -1768,7 +1768,7 @@ export default {
           why: 'More impedance between source and fault means less current: Ohm’s law.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'An engineer calculates how large the current in a short circuit gets. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['IEC 60909', 'International standard for calculating short-circuit currents in three-phase AC grids'],
@@ -1921,7 +1921,7 @@ export default {
           why: 'A dip from a distant fault and the start of an island can look alike; settings must separate them.',
         },
         {
-          q: 'Match each effect to what happens.',
+          q: 'A solar park is coming onto an outgoing cable (feeder). Four terms come up in the study of the protection. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Blinding', 'A generator on the feeder supplies part of the fault current, so the relay sees too little'],
@@ -1934,12 +1934,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the events of the sympathetic tripping in order.',
+          q: 'A solar park sits on an outgoing cable (feeder) of a substation. That cable is switched off although nothing is wrong with it. Put in order how that happens.',
           kind: 'order',
           items: [
-            'A cable fault occurs on another feeder of the substation',
-            'The park feeds current backwards through its own feeder to the busbar',
-            'The non-directional relay on the park’s feeder sees that current',
+            'A fault occurs on another feeder of the same substation',
+            'The park now feeds current backwards through its own feeder to the busbar',
+            'The relay on the park’s feeder sees that current, but not its direction',
             'The park’s healthy feeder trips unnecessarily',
           ],
           why: 'During the fault elsewhere the park feeds current backwards through its own feeder. A non-directional relay sees that current and trips a healthy feeder.',
@@ -2079,7 +2079,7 @@ export default {
           why: 'If voltage returns, the earth carries it away and the protection trips.',
         },
         {
-          q: 'Match each role or term to what it means.',
+          q: 'A contractor is going to work in a medium-voltage switch room. Which explanation goes with which abbreviation or term?',
           kind: 'match',
           pairs: [
             ['IV', 'Installation responsible person: gives permission for work and is responsible for safe operation'],
@@ -2241,7 +2241,7 @@ export default {
           why: 'A long dead cable next to live ones can pick up voltage; earths at both ends keep it at earth potential.',
         },
         {
-          q: 'Match each tool to what it does.',
+          q: 'In safe work on a medium-voltage cable you hear these four terms. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Voltage detecting system', 'Built-in capacitive sensors per phase, with test sockets or lamps at the front'],
@@ -2260,7 +2260,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the crew’s steps in the example in order, first to last.',
+          q: 'A crew is going to repair a medium-voltage cable in a trench; it comes from a ring main unit in a distribution substation. Put the steps in order.',
           kind: 'order',
           items: [
             'Open and lock the cable switch',
@@ -2398,19 +2398,19 @@ export default {
           why: 'Racking out an MV breaker can go dangerously wrong; pressing a push button on a control desk is not such an action. Reading a position or a pressure operates nothing.',
         },
         {
-          q: 'Before work starts, the IV hands the work site over to the WV in writing. What does that handover contain?',
+          q: 'Before work starts, the person responsible for the installation (IV) hands the work site over in writing to the person who leads the job (WV). What does that handover contain?',
           options: ['The name of the technician repairing the cable and the planning of the job', 'What is switched off, where the locks and earths are and where the safe area ends', 'The switching plan of the whole network and the result of the last inspection', 'The voltage values the control room measures at that moment'],
           answer: 'What is switched off, where the locks and earths are and where the safe area ends',
           why: 'The handover records what has been made safe: what is switched off, where the locks and earths are and where the safe area ends.',
         },
         {
-          q: 'Why does NEN 3840 ask to split the IV role only where it is needed?',
+          q: 'The standard for high voltage (NEN 3840) says to split the role of installation responsible person (IV) over more people only where needed. Why?',
           options: ['Because more IVs cost more consultation, which makes operations dearer', 'Because a split role does not fit the appointment by the employer', 'Because the operator then has to keep track of more appointments', 'Because every boundary between IVs is a gap risk'],
           answer: 'Because every boundary between IVs is a gap risk',
           why: 'Where two people share responsibility for one installation, something can fall between them.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A contractor who works in medium-voltage substations gets to hear these four terms. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['BEI-BHS', 'Shared rules of the grid operators for high voltage, MV and above, built on NEN 3840'],
@@ -2423,11 +2423,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of a job from handover to switching back on in order.',
+          q: 'Work is done on a medium-voltage installation. The IV is responsible for the installation, the WV leads the job. Put the steps in order.',
           kind: 'order',
           items: [
             'The IV or the control room makes the work area safe',
-            'The IV hands the work area over to the WV in writing',
+            'The IV hands the work area, now safe, over to the WV in writing',
             'The crew does the work',
             'The WV reports back: everyone clear, working earths removed',
             'The IV switches back on',
@@ -2561,7 +2561,7 @@ export default {
           why: 'The connection agreement sets the boundary; behind it the customer owns the installation and is responsible for it.',
         },
         {
-          q: 'Under NEN 3840, against which safety level does the IV judge an old MV installation at inspection?',
+          q: 'A factory’s installation responsible person (IV) inspects its old medium-voltage installation. Under the standard (NEN 3840), against which safety level does he judge it?',
           options: ['The level of the year it was built', 'The level in the manufacturer’s manual', 'The level the grid operator uses on its side', 'Today’s state of the art'],
           answer: 'Today’s state of the art',
           why: 'NEN 3840 judges the installation against today’s level; a deviation is a defect whose risk the IV judges.',
@@ -2573,7 +2573,7 @@ export default {
           why: 'At least a yearly visual check; the IV decides whether measurements such as thermography or partial discharge are needed too.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A factory with its own medium-voltage installation talks with the grid operator. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Customer station', 'A large customer’s own MV installation, behind the grid connection'],
@@ -2592,13 +2592,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the factory’s actions in the example in order, first to last.',
+          q: 'A factory has its own old 10 kV installation. The person responsible (IV) knows too little about it, the breakers are too weak and the relays old. Put the approach in order, most urgent first.',
           kind: 'order',
           items: [
-            'Appoint a competent IV',
-            'Deal with the urgent defect: the breakers that sit below the fault level',
-            'Check the old relay settings against the grid operator’s time step',
-            'Draw up an inspection to the state of the art and a maintenance plan',
+            'Appoint an IV who does know medium voltage',
+            'Have that IV deal with the breakers that cannot handle a heavy fault',
+            'Check that the relays trip in time, before the grid operator’s do',
+            'Plan a full inspection and a maintenance plan for the years after',
           ],
           why: 'First the role, because without a competent IV you cannot judge the risks. Then the urgent defect, then the main protection, and finally inspection and maintenance plan.',
         },
