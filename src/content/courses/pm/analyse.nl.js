@@ -1913,7 +1913,7 @@ export default {
             "Papier- en e-mailaanvragen zijn vaker te laat dan online, doordat ze onvolledig binnenkomen"
           ],
           "answer": "Papier- en e-mailaanvragen zijn vaker te laat dan online, doordat ze onvolledig binnenkomen",
-          "why": "Alleen de eerste noemt een groep, een maat en een richting die data kunnen bevestigen of weerleggen. De andere drie zijn een oordeel, een vaststelling zonder oorzaak en een oplossing."
+          "why": "Alleen de uitspraak over papier en e-mail noemt een groep, een maat en een richting die data kunnen bevestigen of weerleggen. De andere drie zijn een oordeel, een vaststelling zonder oorzaak en een oplossing."
         },
         {
           "q": "De theorie is: ontwerp is onderbezet, dus de wachttijd groeit met de rij. Wat zou je zien als dit niet waar is?",

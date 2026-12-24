@@ -3399,7 +3399,7 @@ export default {
             'The time from start to finish of one item',
           ],
           answer: 'The time from start to finish of one item',
-          why: 'The first option is Lean cycle time at a station, the third is lead time, which includes waiting before work starts. Agree the definition in every conversation.',
+          why: 'Time per unit at one station is Lean cycle time. Time from the customer’s request to delivery is lead time, which includes waiting before work starts. Agree the definition in every conversation.',
         },
         {
           q: 'An item on the board has been in progress for twelve days and is not done yet. Which description fits the work item age of that item?',

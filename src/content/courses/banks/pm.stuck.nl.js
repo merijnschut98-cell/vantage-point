@@ -121,7 +121,7 @@ export default {
       options: ['We zoeken het nog uit en ik kom bij je terug zodra ik meer weet over wat er gebeurd is.', 'De export mist lijn 3 tot en met 6. Ik check met IT of het een instelling is, en om 11:00 heb je een update.', 'De export mist lijn 3 tot en met 6, waarschijnlijk door de systeemupdate van vannacht. Ik los het op en laat het je weten.', 'De export heeft een hapering die wordt opgelost, dus je hoeft je geen zorgen te maken over de nulmeting.'],
       answer: 'De export mist lijn 3 tot en met 6. Ik check met IT of het een instelling is, en om 11:00 heb je een update.',
       close: 'De export mist lijn 3 tot en met 6, waarschijnlijk door de systeemupdate van vannacht. Ik los het op en laat het je weten.',
-      why: 'Een tussenbericht zegt wat je weet, wat je nu doet en wanneer je terugkomt, zonder een oorzaak die je niet hebt bevestigd. Het derde antwoord noemt een oorzaak die mis kan blijken en heeft geen moment; het eerste heeft geen feit en geen moment; het vierde stelt gerust zonder een feit te geven.',
+      why: 'Een tussenbericht zegt wat je weet, wat je nu doet en wanneer je terugkomt, zonder onbevestigde oorzaak. De systeemupdate noemen kan mis blijken en er staat geen moment bij. “We zoeken het nog uit” geeft geen feit en geen moment, en “geen zorgen” stelt gerust zonder feit.',
     },
     {
       id: 'b12',
@@ -162,7 +162,7 @@ export default {
       q: 'Een onderhoudsteam bij het spoor wil weten of een nieuwe dagstart het herstelwerk verlaagt. Welke test is het degelijkst?',
       options: ['Het hele netwerk start de dagstart en een nieuw herstelformulier tegelijk, en vergelijkt met vorig kwartaal', 'Het depot dat het graagst wil, doet het met extra begeleiding en vergelijkt met de andere depots', 'Twee ploegen doen het drie weken terwijl de rest doorwerkt, met een vooraf afgesproken stopregel', 'De ploegen proberen het een week, en de teamleider beslist daarna of het gewerkt heeft'],
       answer: 'Twee ploegen doen het drie weken terwijl de rest doorwerkt, met een vooraf afgesproken stopregel',
-      why: 'Een kleine test met een vaste duur, een vergelijkingsgroep en een vooraf afgesproken stopcriterium laat zien of het werkt. Bij twee veranderingen tegelijk weet je niet welke het deed. Bij een graag willend depot met extra begeleiding kan de aandacht het verschil maken. Een oordeel achteraf, zonder vergelijking, is een mening.',
+      why: 'Een kleine test met een vaste duur, een vergelijkingsgroep en een vooraf afgesproken stopcriterium laat zien of het werkt. Bij twee veranderingen tegelijk weet je niet welke het deed. Wil een depot graag en krijgt het extra begeleiding, dan kan de aandacht het verschil maken. Een oordeel achteraf, zonder vergelijking, is een mening.',
     },
     {
       id: 'b16',
@@ -347,7 +347,7 @@ export default {
       options: ['Hoi, een korte update voor donderdag: het gaat redelijk goed, met een paar punten die we kunnen bespreken.', 'Voortgang: twee omstellingen zijn korter en het bord is live. Risico: het pilotdistrict is niet gekozen. Een keuze zou helpen.', 'Besluit gevraagd: pilotdistrict A of B, voor vrijdag. Mijn advies is A. Zonder keuze loopt de pilot een week uit.', 'Naar aanleiding van ons vorige gesprek: het team heeft het bord en de omstelkaart afgerond en ik wil graag de volgende stappen bespreken.'],
       answer: 'Besluit gevraagd: pilotdistrict A of B, voor vrijdag. Mijn advies is A. Zonder keuze loopt de pilot een week uit.',
       close: 'Voortgang: twee omstellingen zijn korter en het bord is live. Risico: het pilotdistrict is niet gekozen. Een keuze zou helpen.',
-      why: 'Beginnen met het besluit dat je vraagt, met je advies en wat het losmaakt, laat de sponsor handelen ook als hij alleen de eerste regel leest. Het tweede concept begraaft de vraag onder voortgang en een risico, en de andere twee geven hem niets om te beslissen.',
+      why: 'Beginnen met het besluit dat je vraagt, met je advies en wat het losmaakt, laat de sponsor handelen ook als hij alleen de eerste regel leest. De voortgangsmelding begraaft de vraag onder voortgang en een risico, en de korte update en de terugblik geven hem niets om te beslissen.',
     },
     {
       id: 'b33',

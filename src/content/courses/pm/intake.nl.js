@@ -477,7 +477,7 @@ export default {
             'Lijn 2 presteert dit jaar slecht en de directie vindt dat het dagplan echt beter moet worden',
           ],
           answer: 'Lijn 2 haalde in mei op 8 van de 20 werkdagen het dagplan niet; vorig jaar was dat 2 van de 20',
-          why: 'Alleen de derde zegt wat, waar, wanneer en hoeveel, met een vergelijking. De andere hebben een oorzaak (training), een oplossing (systeem) of een oordeel zonder getal.',
+          why: 'Alleen de zin over mei zegt wat, waar, wanneer en hoeveel, met een vergelijking. De andere hebben een oorzaak (training), een oplossing (systeem) of een oordeel zonder getal.',
         },
       ],
       parts: [

@@ -67,7 +67,7 @@ export default {
       ],
       answer: 'By 2028 a picker in our warehouses sees on the handheld where an article is, and nobody walks the aisles to ask',
       close: 'By 2028 we cut stock holding costs by 12% and raise the pick rate by 8% across the three warehouses, as the board asked',
-      why: 'A vision is a short picture of the future, written for the people who will live with it. The first gives a picker something to recognise. The 12% and 8% are targets for the board, not a picture. The slogan could describe any company, and the migration order is a plan.',
+      why: 'A vision is a short picture of the future, written for the people who will live with it. The handheld in 2028 gives a picker something to recognise. The 12% and 8% are targets for the board, not a picture. The slogan could describe any company, and the migration order is a plan.',
     },
     {
       id: 'b5',
@@ -432,7 +432,7 @@ export default {
       ],
       answer: 'Without a decision by 30 June the supplier’s summer slot lapses and next year’s repair quote of €210k applies',
       close: 'There is a risk that the washers will fail at some point in the coming year, which could affect the production',
-      why: 'The part on not deciding should say what happens, by when and at what cost. The first sentence gives a date, a consequence and a euro figure. The other three are vague: a risk without a date or a number, a request to take note, and an opinion.',
+      why: 'The part on not deciding should say what happens, by when and at what cost. The sentence with 30 June gives a date, a consequence and a euro figure. The other three are vague: a risk without a date or a number, a request to take note, and an opinion.',
     },
     {
       id: 'b27',

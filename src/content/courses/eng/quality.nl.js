@@ -321,7 +321,7 @@ export default {
           title: "Voorbeeld: de bus op Ø30",
           example: {
             kind: "worked",
-            text: "Een bus (een kort metalen buisje) heeft een buitendiameter van Ø30 ±0,015 mm: een tolerantieveld van 0,030 mm. Vuistregel van tien: je hebt een resolutie van 0,003 mm of fijner nodig. De schuifmaat (0,01 mm) valt af; een micrometer van 25 tot 50 mm (0,001 mm) past.\n\nDe operator meet direct uit de machine, terwijl het deel zo’n 8 graden warmer is dan 20 °C. Het deel meet daardoor bijna 0,0028 mm te groot: bijna een tiende van het tolerantieveld. Afspraak: het deel eerst laten afkoelen tot werkplaatstemperatuur, bijvoorbeeld tien minuten op een stalen plaat in de meetkamer, en dan meten.",
+            text: "Een bus (een kort metalen buisje) heeft een buitendiameter van Ø30 ±0,015 mm: een tolerantieveld van 0,030 mm. Vuistregel van tien: je hebt een resolutie van 0,003 mm of fijner nodig. De schuifmaat (0,01 mm) valt af; een micrometer van 25 tot 50 mm (0,001 mm) past.\n\nDe operator meet direct uit de machine, terwijl het deel zo’n 8 graden warmer is dan 20 °C. Het deel meet daardoor ongeveer 0,0028 mm te groot: bijna een tiende van het tolerantieveld. Afspraak: het deel eerst laten afkoelen tot werkplaatstemperatuur, bijvoorbeeld tien minuten op een stalen plaat in de meetkamer, en dan meten.",
           },
           ask: ["r5"],
         },

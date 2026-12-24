@@ -220,7 +220,7 @@ export default {
       q: 'An activity has total float of 3 weeks and free float of 0. Which statement is true?',
       options: ['A slip moves the end at once, the next task after 3 weeks', 'The task is on the critical path and may not slip a single day', 'A slip affects neither the next task nor the end, for up to 3 weeks', 'A slip moves the next task at once, the end after 3 weeks'],
       answer: 'A slip moves the next task at once, the end after 3 weeks',
-      why: 'Total float protects the end date; free float protects the next task. With free float 0 the next task starts later at any slip, but the end moves only once the 3 weeks of total float are used. The first option swaps the two; the task is critical only at total float 0.',
+      why: 'Total float protects the end date; free float protects the next task. With free float 0 the next task starts later at any slip, but the end moves only once the 3 weeks of total float are used. “The end moves at once” swaps the two; the task is critical only at total float 0.',
     },
     {
       id: 'b20',

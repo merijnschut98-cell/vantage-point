@@ -41,9 +41,9 @@ export default {
       source: { lesson: 'pm.agile.principles', quote: 'Working software means something a user can use now, not “the code is done, just testing left”.' },
       kind: 'best',
       q: 'The steering committee of a bottling plant asks how far a new traceability tool is. Which update is, by the principles, the best measure of progress?',
-      options: ['The code for the screens is written and reviewed by the lead developer; testing still has to be done', 'Eighty percent of the planned hours have been spent, and the budget is still on track for the quarter', 'Since Monday the operators on line 2 scan crates with the tool; line 3 follows next week', 'The 46 tasks in the project plan are marked as started'],
+      options: ['The code for the screens is written and reviewed by the lead developer; testing and integration still have to be done', 'Eighty percent of the planned hours have been spent, and the budget is still on track for the quarter', 'Since Monday the operators on line 2 scan crates with the tool; line 3 follows next week', 'The 46 tasks in the project plan are marked as started'],
       answer: 'Since Monday the operators on line 2 scan crates with the tool; line 3 follows next week',
-      close: 'The code for the screens is written and reviewed by the lead developer; testing still has to be done',
+      close: 'The code for the screens is written and reviewed by the lead developer; testing and integration still have to be done',
       why: 'Working software is the primary measure of progress: something a user can use now. Code that is written but untested comes close, but it is not usable yet. Hours spent and tasks started say how much activity there was, not what a user can do today.',
     },
     {

@@ -146,7 +146,7 @@ export default {
       options: ['Ask them to recall the last migration that went wrong, their own or a colleague’s: what happened?', 'Ask them to send the checklist they normally use, so that you can see the steps are covered', 'Note the risk as low and ask the next expert the same question', 'Ask the tester next door the same question, and use whichever of the two answers is more cautious'],
       answer: 'Ask them to recall the last migration that went wrong, their own or a colleague’s: what happened?',
       close: 'Ask them to send the checklist they normally use, so that you can see the steps are covered',
-      why: 'The first answer is usually the comfortable one. Asking for a concrete case from experience gets past “standard job” to what really went wrong before. A checklist shows what is planned, not what has failed. Noting the risk as low accepts the comfortable answer, and picking the more cautious of two answers shops for an opinion instead of understanding it.',
+      why: 'What they say first is usually the comfortable answer. Asking for a concrete case from experience gets past “standard job” to what really went wrong before. A checklist shows what is planned, not what has failed. Noting the risk as low accepts the comfortable answer, and picking the more cautious of two answers shops for an opinion instead of understanding it.',
     },
     {
       id: 'b14',
@@ -255,7 +255,7 @@ export default {
       source: { lesson: 'pm.outside.disagree', quote: 'A fact can be checked: "the transformer is 42 years old".' },
       kind: 'all',
       q: 'Two experts disagree on whether to host a new booking platform in the cloud or on the company’s own servers. Which of these statements are facts that can be checked, rather than judgements? Select all that apply.',
-      options: ['The cloud will be cheaper over five years', 'The current servers are seven years old', 'Own servers will be safer', 'There were three outages of more than an hour last year', 'The hosting contract can be ended with six months’ notice', 'The migration will take about four months'],
+      options: ['The cloud will be cheaper over five years', 'The current servers are seven years old', 'Own servers are safer', 'There were three outages of more than an hour last year', 'The hosting contract can be ended with six months’ notice', 'The migration will take about four months'],
       answers: ['The current servers are seven years old', 'There were three outages of more than an hour last year', 'The hosting contract can be ended with six months’ notice'],
       why: 'The age of the servers, the number of outages and the notice period can be looked up. Which option is cheaper over five years, which is safer and how long a migration will take are assessments about the future, and that is where such disagreements usually sit.',
     },

@@ -478,7 +478,7 @@ export default {
             'Line 2 is performing badly this year and management thinks the daily plan really has to improve',
           ],
           answer: 'In May line 2 missed the daily plan on 8 of 20 working days; last year it was 2 of 20',
-          why: 'Only the third says what, where, when and how much, with a comparison. The others hold a cause (training), a solution (system) or a judgement without a number.',
+          why: 'Only the sentence about May says what, where, when and how much, with a comparison. The others hold a cause (training), a solution (system) or a judgement without a number.',
         },
       ],
       parts: [

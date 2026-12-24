@@ -321,7 +321,7 @@ export default {
           title: "Example: the Ø30 bushing",
           example: {
             kind: "worked",
-            text: "A bushing (a short metal tube) has an outside diameter of Ø30 ±0.015 mm: a tolerance band of 0.030 mm. Rule of ten: you need a resolution of 0.003 mm or finer. The caliper (0.01 mm) is out; a micrometer of 25 to 50 mm (0.001 mm) fits.\n\nThe operator measures straight from the machine, when the part is about 8 degrees warmer than 20 °C. The part therefore measures almost 0.0028 mm too big: almost a tenth of the tolerance band. Agreement: let the part cool to shop temperature first, say ten minutes on a steel plate in the measuring room, and then measure.",
+            text: "A bushing (a short metal tube) has an outside diameter of Ø30 ±0.015 mm: a tolerance band of 0.030 mm. Rule of ten: you need a resolution of 0.003 mm or finer. The caliper (0.01 mm) is out; a micrometer of 25 to 50 mm (0.001 mm) fits.\n\nThe operator measures straight from the machine, when the part is about 8 degrees warmer than 20 °C. The part therefore measures about 0.0028 mm too big: almost a tenth of the tolerance band. Agreement: let the part cool to shop temperature first, say ten minutes on a steel plate in the measuring room, and then measure.",
           },
           ask: ["r5"],
         },

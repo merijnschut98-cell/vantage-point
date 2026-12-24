@@ -146,7 +146,7 @@ export default {
       options: ['Vragen naar de laatste migratie die misging, zijn eigen of die van een collega: wat gebeurde daar?', 'Vragen of hij de checklist die hij normaal gebruikt wil sturen, zodat je ziet dat de stappen gedekt zijn', 'Het risico als laag noteren en dezelfde vraag aan de volgende expert stellen', 'Dezelfde vraag aan de tester naast hem stellen en het voorzichtigste antwoord gebruiken'],
       answer: 'Vragen naar de laatste migratie die misging, zijn eigen of die van een collega: wat gebeurde daar?',
       close: 'Vragen of hij de checklist die hij normaal gebruikt wil sturen, zodat je ziet dat de stappen gedekt zijn',
-      why: 'Het eerste antwoord is meestal het comfortabele. Om een concreet geval uit ervaring vragen brengt je voorbij “standaardwerk” bij wat eerder echt misging. Een checklist toont wat gepland is, niet wat is mislukt. Het risico als laag noteren neemt het comfortabele antwoord over, en het voorzichtigste van twee antwoorden kiezen is een mening zoeken in plaats van begrijpen.',
+      why: 'Wat hij als eerste zegt, is meestal het comfortabele. Om een concreet geval uit ervaring vragen brengt je voorbij “standaardwerk” bij wat eerder echt misging. Een checklist toont wat gepland is, niet wat is mislukt. Het risico als laag noteren neemt het comfortabele antwoord over, en het voorzichtigste van twee antwoorden kiezen is een mening zoeken in plaats van begrijpen.',
     },
     {
       id: 'b14',

@@ -1913,7 +1913,7 @@ export default {
             "Paper and e-mail requests are late more often than online ones, because they arrive incomplete"
           ],
           "answer": "Paper and e-mail requests are late more often than online ones, because they arrive incomplete",
-          "why": "Only the first names a group, a measure and a direction that data can confirm or refute. The other three are a judgement, a finding without a cause and a solution."
+          "why": "Only the statement about paper and e-mail requests names a group, a measure and a direction that data can confirm or refute. The other three are a judgement, a finding without a cause and a solution."
         },
         {
           "q": "The theory is: design is understaffed, so the wait grows with the queue. What would you see if it is not true?",

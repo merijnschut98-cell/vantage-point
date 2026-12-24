@@ -220,7 +220,7 @@ export default {
       q: 'Een activiteit heeft totale speling 3 weken en vrije speling 0. Welke uitspraak klopt?',
       options: ['Uitloop schuift het eind meteen, de volgende taak pas na 3 weken', 'De taak ligt op het kritieke pad en mag geen dag uitlopen', 'Uitloop raakt de volgende taak noch het eind, tot 3 weken lang', 'Uitloop schuift de volgende taak meteen, het eind pas na 3 weken'],
       answer: 'Uitloop schuift de volgende taak meteen, het eind pas na 3 weken',
-      why: 'Totale speling beschermt de einddatum; vrije speling beschermt de volgende taak. Met vrije speling 0 start de volgende taak bij elke uitloop later, maar het eind schuift pas als de 3 weken totale speling op zijn. De eerste optie draait de twee om; kritiek is de taak pas bij totale speling 0.',
+      why: 'Totale speling beschermt de einddatum; vrije speling beschermt de volgende taak. Met vrije speling 0 start de volgende taak bij elke uitloop later, maar het eind schuift pas als de 3 weken totale speling op zijn. “Het eind schuift meteen” draait de twee om; kritiek is de taak pas bij totale speling 0.',
     },
     {
       id: 'b20',

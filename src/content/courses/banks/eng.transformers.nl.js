@@ -214,7 +214,7 @@ export default {
       options: ['De index werkt: eenheden boven 7 vallen duidelijk vaker uit dan de rest, dus de vervangingen kunnen vanaf nu op de index worden gerangschikt', 'De index klopt niet, want de 48 storingen van de andere groep zijn meer dan de 12 van de topgroep', 'De index scheidt het risico ongeveer even goed als leeftijd, dus vraag wat de overige invoer toevoegt voordat de directie erop vertrouwt', 'De index zegt niets, want 12 storingen bij 1.000 eenheden zijn te weinig om met iets te vergelijken'],
       answer: 'De index scheidt het risico ongeveer even goed als leeftijd, dus vraag wat de overige invoer toevoegt voordat de directie erop vertrouwt',
       close: 'De index werkt: eenheden boven 7 vallen duidelijk vaker uit dan de rest, dus de vervangingen kunnen vanaf nu op de index worden gerangschikt',
-      why: 'Vergelijk percentages, geen aantallen: de topgroep valt met 1,2% per jaar uit, de rest met 0,44%, dus de index scheidt ze wel. Maar de 1.000 oudste eenheden vallen met 1,1% uit, bijna even vaak als de topgroep: leeftijd alleen doet bijna hetzelfde werk. Een gekalibreerde index hoort leeftijd te verslaan, dus de extra invoer heeft zijn waarde nog niet bewezen. Aantallen in plaats van percentages vergelijken is de fout in de derde optie.',
+      why: 'Vergelijk percentages, geen aantallen: de topgroep valt met 1,2% per jaar uit, de rest met 0,44%, dus de index scheidt ze wel. Maar de 1.000 oudste eenheden halen 1,1%, bijna evenveel: leeftijd alleen doet bijna hetzelfde werk. Een gekalibreerde index hoort leeftijd te verslaan. De extra invoer heeft zijn waarde dus nog niet bewezen.',
     },
     {
       id: 'b20',
