@@ -26,3 +26,52 @@ Rewritten wrong options were not looked up in outside sources; they rest on the 
 8. eng.machining.tools#r1 new "Een stillere snede": short, and easy to strike out.
 9. eng.lines.stoppages#r3 new "true picture of the causes": the near miss of "data is unreliable"; check the tone.
 10. eng.moulding.newmould#r5 new "lower than the previous one": a manager does ask this; "who pays for the corrections" must stay clearly better.
+
+## Review (24 December)
+
+The 150 findings sit in 108 questions. All 108 were answered blind first: Dutch, options shuffled, no key, no lesson, no `lintOk` text. Score 108 of 108, so the wrong options did not hold anyone back. Per question, the wrong options that an intelligent colleague strikes out at once:
+
+| Strikes | Questions | Of which kept with `lintOk` only |
+|---|---|---|
+| 0 | 33 | 31 |
+| 1 | 48 | 35 |
+| 2 | 22 | 16 |
+| 3 | 5 | 5 |
+
+The 27 questions with two or three strikes got new wrong options, and so did three that were weak or could be defended. After the change each has at most one easy option left, in the reviewer's own judgement (not blind).
+
+| Module | Questions | New options in | Options replaced | Only the explanation | Left as it was | Still `lintOk` |
+|---|---|---|---|---|---|---|
+| eng.machining | 30 | 6 | 10 | 1 | 23 | 23 |
+| eng.lines | 21 | 8 | 13 | 1 | 12 | 16 |
+| eng.safety | 20 | 7 | 12 | 0 | 13 | 19 |
+| eng.moulding | 20 | 7 | 12 | 0 | 13 | 15 |
+| eng.mechanics | 17 | 2 | 4 | 0 | 15 | 15 |
+
+"Left as it was" includes two questions (`lines.autobasics#r3` en, `mechanics.weldfatigue#r2` nl) where only the `lintOk` reason was corrected: it called an easy option believable. With every `lintOk` in these questions taken away, only the rule `offtopic` fires, so none of them hides another finding. A `lintOk` that no longer had a finding is gone.
+
+Question texts changed in six: `lines.stoppages#r3` ("meestal"), `machining.processes#p0` (from a rough bar, so a grinder is not a second answer), `moulding.tooling#r2` (preventive maintenance), `moulding.newmould#r5` (which question shows what the mould will really cost), `safety.loto#r2` (energy is also locked and tagged, which the old text left out), and the hint of `lines.linechange#p0` (it struck out the new option).
+
+### Options that could be defended or were not true
+
+- `moulding.newmould#r5`: a manager may well ask for the steel or compare the quote; the question now asks for the real cost.
+- `machining.capable#r1`: a shift change can move the average, so "de operator" could be right. Now "de stukken zijn onderling meer gaan verschillen", which contradicts the equal spread.
+- `safety.loto#r2`: the old text skipped locking, so the next step in the lesson's order was the lock.
+- `safety.change#r3`: see below.
+
+### The ten doubts
+
+1. `safety.guarding#r2`: validating is gone; "een storing tijdelijk repareren" is what a colleague would say. The explanation says why it is no repair.
+2. `safety.incidents#r0`: the inspection is gone; an accident with damage but no injury is Bird's middle layer, which the lesson keeps apart from near misses. The OSHA wording agrees ("no property was damaged and no personal injury was sustained", as quoted on en.wikipedia.org/wiki/Near_miss_(safety), opened 24 Dec 2026). The breakdown stays.
+3. `safety.change#r3`: a board can indeed replace a spoken handover, so it is gone. The new options drop a barrier that is on paper (the second signature on a permit, a round in the maintenance plan); the explanation says both kinds go through the change screen.
+4. `lines.oee_auto#r3`: stays; a stop booked under another heading is a believable wrong guess.
+5. `lines.risk#p0`: the cobot stays; its speed is already in the payback time, and the explanation now says so.
+6. `machining.deephole#r3`: true. Sandvik gives at most 10 x the bar diameter for damped steel bars and 14 x for damped carbide reinforced bars (sandvik.coromant.com/en-us/tools/silent-tools/turning-silent-tools, opened 24 Dec 2026). The explanation now names it.
+7. `machining.capable#r1`: replaced, see above.
+8. `machining.tools#r1`: the quieter cut is gone; "een langere cyclustijd bij hetzelfde programma" is wrong because the feed is fixed in the program.
+9. `lines.stoppages#r3`: the tone is fine; it is the mistake the lesson warns about.
+10. `moulding.newmould#r5`: replaced, see above.
+
+Other fact added from outside the lesson: `lines.linechange#p0`, Shingo's shares of setup time, about 50% for trial runs and adjustments and 5% for removing and mounting (nraoiekc.blogspot.com/2012/06/smed-system-shigeo-shingos-explanation.html, a summary of his book, opened 24 Dec 2026).
+
+Seen, not changed: in `machining.toolbasics#c1` the English options 3 and 4 (price, speed) stand in the other order than the Dutch ones. That was so before this work, both are wrong options, and answers are judged by text.
