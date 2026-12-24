@@ -62,13 +62,13 @@ export default {
           id: 'disconnector',
           title: 'Disconnector and earthing switch',
           teach: [
-            'A disconnector may only be operated without current. Its job is to create a safe, reliable gap, so people can work behind it.\n\nAn earthing switch connects a dead section to earth, so that if voltage comes back by mistake, the current flows to earth and not through a person. In modern units these functions are often combined in one switch, with mechanical interlocks that block the wrong sequence, such as earthing a cable that is still live.',
+            'A disconnector may only be operated without current. Its job is to create a safe, reliable gap, so people can work behind it.\n\nAn earthing switch connects a dead section to earth, so that unexpected voltage flows to earth and not through a person. In modern units these functions are often in one switch, with interlocks: it can only go to earth once it is open.\n\nThe interlock does not know whether the cable is dead: voltage can still come from the far end. So always test first.',
           ],
           why: [
-            'A disconnector has no arc-quenching system: opened under current, its arc does not go out. An earthing switch gives stray voltage a safe path to ground. An interlock sees only its own switch, not the far cable end: test first.',
+            'A disconnector has no arc-quenching system: opened under current, its arc does not go out. An earthing switch gives stray voltage a safe path to ground. An interlock sees only its own switch, not the cable voltage.',
           ],
           simpler: [
-            'Think of a drawbridge. You only raise it when no traffic is crossing, and then it stands clearly open. A disconnector works like that: it makes a safe separation when no current flows. A lock stops anyone raising the bridge while traffic is still coming.',
+            'Think of a drawbridge. You only raise it when no traffic is crossing, and then it stands clearly open. A disconnector works like that: it makes a safe separation when no current flows. The lock only watches the barrier on your side. Is someone coming from the far side? You check that yourself.',
           ],
           ask: ['r1'],
         },
@@ -169,7 +169,7 @@ export default {
         { term: 'Load-break switch', def: 'Switches normal load and can close onto a fault, but cannot interrupt a short circuit.' },
         { term: 'Fuse', def: 'Interrupts a fault by melting, once; then it must be replaced.' },
         { term: 'Disconnector', def: 'Operated without current to create a safe gap for work.' },
-        { term: 'Earthing switch', def: 'Connects a dead section to earth, so returning voltage flows to earth instead of through a person.' },
+        { term: 'Earthing switch', def: 'Connects a section to earth after a test has shown it is dead, so returning voltage flows to earth instead of through a person.' },
       ],
     },
     {
@@ -722,7 +722,7 @@ export default {
           id: 'arc',
           title: 'Mimic diagram and internal arc',
           teach: [
-            'On site you see a mimic diagram on the front of the switchgear: a line drawing of the circuit with indicators that show which switch is open, closed or earthed. A pressure gauge shows the gas is still in. Interlocks and padlocks block wrong operations.\n\nThe main risk is an internal arc, a fault inside the cabinet. Good switchgear is tested for it (internal arc classification), so the blast is vented away from the operator.',
+            'On site you see a mimic diagram on the front of the switchgear: a line drawing of the circuit with indicators that show which switch is open, closed or earthed. A pressure gauge shows the gas is still in. Interlocks and padlocks block many wrong operations, but do not test for voltage.\n\nThe main risk is an internal arc, a fault inside the cabinet. Good switchgear is tested for it (internal arc classification), so the blast is vented away from the operator.',
           ],
           why: [
             'In a closed cabinet the arc has nowhere to go: the heat pressurises the gas at lightning speed. Without an outlet the cabinet can burst. A tested installation channels that pressure along a known route, away from the operator.',
@@ -2172,7 +2172,7 @@ export default {
             'Then rule 4. In a modern RMU the earthing switch does it: interlocked with the load-break switch, so it can only close when the cable switch is open. Earthing switches with a making capacity (class E1 or E2 in IEC 62271-102) can close onto a live cable a few times; class E0 cannot.\n\nAt the work location itself, such as an opened cable in a trench, the crew adds an earthing set: portable clamps and cables that connect all three phases to each other and to earth, visible on site.',
           ],
           why: [
-            'The earthing switch shorts the cable to earth, so that voltage which still gets in finds a path of very low resistance. Because of the interlock it can only close when the cable switch is open.',
+            'The earthing switch shorts the cable to earth, so voltage that still gets in finds a path of very low resistance. It can only close when the cable switch is open; the interlock does not see far-end voltage.',
           ],
           simpler: [
             'A lightning rod gives the discharge a thick, short route to the ground, so it does not search through the roof and walls. Earthing does that for unexpected voltage: the current takes the path of least resistance.',

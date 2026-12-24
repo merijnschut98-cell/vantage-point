@@ -198,6 +198,7 @@ const STAGE = (() => {
   }
   function dsLock(a, blocked) {
     return op(a, rect(462, 252, 150, 62, 'mf-accf', 6) + txt(474, 278, tr('vergrendeling', 'interlock'), 20, 'start', 'mf-on') + txt(474, 302, blocked ? tr('geblokkeerd', 'blocked') : tr('volgorde klopt', 'order is right'), 20, 'start', 'mf-txt'))
+      + op(a * (blocked ? 1 : 0), txt(474, 338, tr('meet eerst!', 'test first!'), 22, 'start', 'mf-on'))
       + op(a * (blocked ? 1 : 0), cross(SP.ex - 60, SP.ey - 20, 'mf-accl'));
   }
   function dsFlash(a, clockS) {

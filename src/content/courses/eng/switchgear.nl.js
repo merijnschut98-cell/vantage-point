@@ -62,13 +62,13 @@ export default {
           id: 'disconnector',
           title: 'Scheider en aardingsschakelaar',
           teach: [
-            'Een scheider mag alleen stroomloos bediend worden. Zijn taak is een veilige, betrouwbare scheiding maken, zodat er achter gewerkt kan worden.\n\nEen aardingsschakelaar verbindt een spanningsloos deel met aarde, zodat als er per ongeluk weer spanning op komt, de stroom naar aarde gaat en niet door een mens. In moderne installaties zitten die functies vaak in één schakelaar, met mechanische vergrendelingen (interlocks) die de verkeerde volgorde blokkeren, zoals een kabel aarden die nog onder spanning staat.',
+            'Een scheider mag alleen stroomloos bediend worden. Zijn taak is een veilige, betrouwbare scheiding maken, zodat er achter gewerkt kan worden.\n\nEen aardingsschakelaar verbindt een spanningsloos deel met aarde, zodat bij onverwachte spanning de stroom naar aarde gaat en niet door een mens. In moderne installaties zitten die functies vaak in één schakelaar, met vergrendelingen (interlocks): aarden kan pas als die schakelaar open is.\n\nOf de kabel spanningsloos is, weet de vergrendeling niet: er kan nog spanning van het andere kabeleind komen. Meet dus altijd eerst.',
           ],
           why: [
-            'Een scheider heeft geen blussysteem: openen onder stroom trekt een boog die niet dooft. Een aardingsschakelaar geeft verdwaalde spanning een veilige weg naar aarde. Een vergrendeling ziet alleen de eigen schakelaar, niet spanning van het andere kabeleind: meet altijd eerst.',
+            'Een scheider heeft geen blussysteem: openen onder stroom trekt een boog die niet dooft. Een aardingsschakelaar geeft verdwaalde spanning een veilige weg naar aarde. Een vergrendeling ziet alleen de stand van de eigen schakelaar, niet de spanning op de kabel.',
           ],
           simpler: [
-            'Denk aan een ophaalbrug. Je zet hem pas open als er geen verkeer meer overheen rijdt, en dan staat hij duidelijk open. Een scheider werkt zo: hij maakt een veilige scheiding als er geen stroom loopt. Een slot voorkomt dat iemand de brug opent terwijl er nog verkeer aankomt.',
+            'Denk aan een ophaalbrug. Je zet hem pas open als er geen verkeer meer overheen rijdt, en dan staat hij duidelijk open. Een scheider werkt zo: hij maakt een veilige scheiding als er geen stroom loopt. Het slot let alleen op de slagboom aan jouw kant. Komt er iemand van de overkant? Dat kijk je zelf na.',
           ],
           ask: ['r1'],
         },
@@ -169,7 +169,7 @@ export default {
         { term: 'Lastscheider', def: 'Schakelt normale belasting en kan inschakelen op een fout, maar kan geen kortsluiting onderbreken.' },
         { term: 'Zekering', def: 'Onderbreekt een fout door te smelten, één keer; daarna moet hij vervangen worden.' },
         { term: 'Scheider', def: 'Wordt stroomloos bediend om een veilige scheiding te maken voor werk.' },
-        { term: 'Aardingsschakelaar', def: 'Verbindt een spanningsloos deel met aarde, zodat terugkerende spanning naar aarde gaat en niet door een mens.' },
+        { term: 'Aardingsschakelaar', def: 'Verbindt een deel met aarde nadat is gemeten dat het spanningsloos is, zodat terugkerende spanning naar aarde gaat en niet door een mens.' },
       ],
     },
     {
@@ -722,7 +722,7 @@ export default {
           id: 'arc',
           title: 'Blindschema en interne boog',
           teach: [
-            'Ter plaatse zie je een blindschema (mimic diagram) op de voorkant van de installatie: een lijntekening van het circuit met standaanwijzers die laten zien welke schakelaar open, dicht of geaard is. Een drukmeter laat zien of het gas er nog in zit. Vergrendelingen en hangsloten blokkeren verkeerde handelingen.\n\nHet grootste risico is een interne boog, een fout binnen in de kast. Goede installaties zijn daarop beproefd (internal arc classification), zodat de klap weg van de bediener wordt afgevoerd.',
+            'Ter plaatse zie je een blindschema (mimic diagram) op de voorkant van de installatie: een lijntekening van het circuit met standaanwijzers die laten zien welke schakelaar open, dicht of geaard is. Een drukmeter laat zien of het gas er nog in zit. Vergrendelingen en hangsloten blokkeren veel verkeerde handelingen, maar meten geen spanning.\n\nHet grootste risico is een interne boog, een fout binnen in de kast. Goede installaties zijn daarop beproefd (internal arc classification), zodat de klap weg van de bediener wordt afgevoerd.',
           ],
           why: [
             'In een gesloten kast heeft de boog nergens heen: de hitte zet het gas razendsnel onder druk. Zonder uitweg kan de kast openbarsten. Een geteste installatie leidt die druk langs een bekende route, weg van de bediener.',
@@ -2178,7 +2178,7 @@ export default {
             'Dan regel 4. In een moderne RMU doet de aardingsschakelaar het: vergrendeld met de lastscheider, zodat hij alleen dicht kan als de kabelschakelaar open is. Aardingsschakelaars met een inschakelvermogen (klasse E1 of E2 in IEC 62271-102) kunnen een paar keer op een kabel onder spanning inschakelen; klasse E0 niet.\n\nOp de werkplek zelf, zoals een geopende kabel in een sleuf, plaatst de ploeg een aardgarnituur (earthing set): draagbare klemmen en kabels die alle drie de fasen met elkaar en met aarde verbinden, zichtbaar ter plaatse.',
           ],
           why: [
-            'De aardingsschakelaar sluit de kabel kort naar aarde, zodat spanning die toch binnenkomt een weg met zeer lage weerstand vindt. Door de vergrendeling kan hij alleen dicht als de kabelschakelaar open is.',
+            'De aardingsschakelaar sluit de kabel kort naar aarde, zodat spanning die toch binnenkomt een weg met zeer lage weerstand vindt. Door de vergrendeling kan hij alleen dicht als de kabelschakelaar open is. Spanning van het andere eind ziet die niet.',
           ],
           simpler: [
             'Een bliksemafleider geeft de ontlading een dikke, korte route naar de grond, zodat ze niet door het dak en de muren zoekt. Een aarding doet dat voor onverwachte spanning: de stroom kiest de weg met de minste weerstand.',

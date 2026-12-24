@@ -65,7 +65,7 @@ const spec = {
     scene(4, DEV, 1, {
       0: { points: ['t4.1'] },
       1: { points: ['t4.2'] },
-      2: { points: ['t4.2'] },
+      2: { points: ['t4.2', 't4.3'] },
       3: { points: ['t5.1'], say: {
         nl: 'Een scheider onder belasting bedienen, of inschakelen op een fout die de schakelaar niet aankan, kan een vlamboog geven. Dat is een klap van hitte, licht en druk die de bediener verbrandt. Goede schakelinstallaties zijn beproefd op een interne boog, en de klap gaat weg van de bediener. Weten wat elk apparaat kan is basisveiligheid, geen weetje.',
         en: 'Operating a disconnector under load, or closing a switch onto a fault it cannot handle, can cause an arc flash. That is a blast of heat, light and pressure that can burn the operator. Good switchgear is tested against an internal arc and vents the blast away from the operator. Knowing what each device can do is basic safety, not trivia.' } },
