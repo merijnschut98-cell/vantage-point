@@ -100,6 +100,68 @@ test('skipping: the next question comes unturned; the last one skipped leads to 
   c.run.stop();
 });
 
+test('looking back: every turned card of this run, then on to the open one, which keeps its state; a skipped one is not among them', () => {
+  const q = (n) => ({ id: `a#r${n}`, q: `Vraag ${n}`, options: ['goed', 'fout', 'x'], answer: 'goed', why: 'w' });
+  const c = make({ lookBack: true, skippable: true, questions: [q(0), q(1), q(2), q(3)] });
+  const at = () => [c.top().querySelector('.fc-back') ? 'back' : 'front', (c.top().querySelector('.quiz-q') || c.top().querySelector('.fc-q')).textContent];
+  c.run.open(c.given);
+  assert.equal(c.prev().hidden, true, 'nothing behind the first card');
+  c.key('ArrowLeft');
+  assert.deepEqual(at(), ['front', 'Vraag 0']);
+  c.tap('goed'); c.next().click();
+  c.top().querySelector('.quiz-skip').click();
+  c.tap('fout'); c.tap('goed'); c.next().click();
+  c.tap('fout');
+  assert.equal(c.next().hidden, true);
+  c.key('ArrowLeft');
+  assert.deepEqual(at(), ['back', 'Vraag 2']);
+  assert.ok(!c.top().classList.contains('fc-petrol'));
+  assert.equal(c.run.skip(), false, 'a card he looks back at cannot be skipped');
+  c.prev().click();
+  assert.deepEqual(at(), ['back', 'Vraag 0']);
+  assert.ok(c.top().classList.contains('fc-petrol'));
+  assert.equal(c.prev().hidden, true);
+  c.key('ArrowRight'); c.next().click();
+  assert.deepEqual(at(), ['front', 'Vraag 3']);
+  assert.ok(c.top().querySelector('.fc-wrong'), 'the wrong try is still on it');
+  assert.equal(c.next().hidden, true, 'and it is still locked');
+  c.key('ArrowRight');
+  assert.deepEqual(at(), ['front', 'Vraag 3']);
+  c.key('ArrowLeft'); c.key('ArrowRight');
+  c.tap('goed');
+  assert.deepEqual(c.log.filter((x) => x[0] === 'done'), [['done', { 'a#r0': true, 'a#r2': false, 'a#r3': false }]]);
+  c.key('ArrowLeft'); c.key('ArrowRight');
+  assert.deepEqual(at(), ['back', 'Vraag 3']);
+  c.key('ArrowRight');
+  assert.equal(c.log.at(-1), 'result');
+  c.run.stop();
+});
+
+test('looking back after the last question was skipped: from the result to the last card that turned, and on again', () => {
+  const c = make({ lookBack: true, skippable: true });
+  c.run.open(c.given);
+  c.tap('goed'); c.next().click();
+  c.top().querySelector('.quiz-skip').click();
+  assert.ok(c.top().classList.contains('run-done'));
+  c.prev().click();
+  assert.equal(c.top().querySelector('.fc-q').textContent, 'Vraag 0');
+  c.next().click();
+  assert.ok(c.top().classList.contains('run-done'), 'not the skipped question');
+  c.key('ArrowLeft'); c.key('ArrowRight');
+  assert.equal(c.log.filter((x) => x === 'result').length, 1);
+  c.run.stop();
+});
+
+test('without lookBack a swipe back leaves the questions, as in the level check', () => {
+  const c = make({ intro: { name: 'Begin', nodes: [] } });
+  c.run.open(c.given);
+  c.next().click();
+  c.tap('goed'); c.next().click();
+  c.key('ArrowLeft');
+  assert.equal(c.top().getAttribute('aria-label'), 'Begin');
+  c.run.stop();
+});
+
 test('a quiet button of the caller sits on both sides, and can pass the question', () => {
   const c = make({ quiet: (x, face) => h('button', { class: 'mine', 'data-face': face, onclick: () => c.run.skip() }, 'Klopt niet') });
   c.run.open(c.given);

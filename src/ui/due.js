@@ -60,7 +60,7 @@ export function renderDue(app, { subject, questionIds = null, maintenance = fals
 
   // The phone may end an app in the background without a word, so that counts as leaving too.
   const onHide = () => { if (document.visibilityState === 'hidden') save(false); };
-  document.addEventListener('visibilitychange', onHide);
+  document.addEventListener('visibilitychange', onHide, true); // before the app's own listener, which sends what is not synced yet
 
   function result(el) {
     el.classList.add('due-done');
@@ -84,7 +84,7 @@ export function renderDue(app, { subject, questionIds = null, maintenance = fals
       h('p', { class: 'xp-line xp-rise' }, `+${got.xp} XP`),
       ...c.nodes.slice(1),
       got.owned > 0 ? h('p', { class: 'muted' }, t('dueOwned', got.owned)) : null,
-      skipped > 0 ? h('p', { class: 'muted small' }, t('dueSkippedLeft', skipped)) : null,
+      skipped > 0 ? h('p', { class: 'muted' }, t('dueSkippedLeft', skipped)) : null,
       back,
     ].filter(Boolean));
     return title;
@@ -113,6 +113,7 @@ export function renderDue(app, { subject, questionIds = null, maintenance = fals
       questions,
       termsOf: (q) => (lessons.find((l) => l.id === lessonOf(q.id)) || {}).terms || [],
       stakeOf: () => 'none',
+      lookBack: true,
       skippable: true, // v18: a skipped question stays due
       onFirst: ({ q, ok, sure: s }) => { first[q.id] = ok; sure[q.id] = s; },
       onDone: () => save(true),
@@ -120,7 +121,7 @@ export function renderDue(app, { subject, questionIds = null, maintenance = fals
   });
 
   return () => {
-    document.removeEventListener('visibilitychange', onHide);
+    document.removeEventListener('visibilitychange', onHide, true);
     save(false);
     if (deck) deck.stop();
   };

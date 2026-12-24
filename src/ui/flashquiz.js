@@ -7,6 +7,8 @@
 // skippable: a quiet "Overslaan" under a question he has not tried yet; the next card comes, nothing is answered.
 // quiet(q, face): a quiet button of the caller, on the front beside the hint and on the back below the why, or null.
 // onFirst({ q, ok, sure }): his first try on a question, when he makes it; sure = without a hint. onSkip({ q, last }).
+// The returned next() and prev(): prev shows the cards he turned before, one by one, exactly as they were; next goes
+// forward through them and then back to the open card, which keeps what he had filled in. Looking changes no result.
 // No innerHTML: every content string goes in as a text node. Runs on the fake DOM (one selector per call).
 import { h } from './dom.js';
 import { ico } from './icons.js';
@@ -38,6 +40,9 @@ export function renderFlashQuiz(app, {
   let doneFired = false;
   let live = null;
   let host = null;
+  const turned = []; // the backs he has seen: { face, first, index }
+  let look = -1; // the one of them on screen, or -1: the card he is at
+  let held = null; // the card he is at, while he looks back
 
   // Saying the same text twice must still be announced: alternate a trailing no-break space.
   const say = (s) => {
@@ -114,6 +119,7 @@ export function renderFlashQuiz(app, {
         if (!attached() || myIndex !== index) return;
         showing = 'back';
         flipping = false;
+        turned.push({ face: back, first, index: myIndex });
         const title = back.querySelector('.fc-title');
         const chip = back.querySelector('.fc-xp');
         if (focused) say('');
@@ -247,25 +253,42 @@ export function renderFlashQuiz(app, {
       quietBtns.length ? h('div', { class: 'quiet-row' }, quietBtns) : null);
   }
 
-  function draw() {
-    const face = front();
+  function draw(face = front(), motion = 'card-rise') {
     host.replaceChildren(face);
     for (const sel of ['.reel-card', '.reel']) { const n = typeof host.closest === 'function' ? host.closest(sel) : null; if (n) n.scrollTop = 0; }
     host.classList.remove('card-rise');
+    host.classList.remove('card-return');
     void host.offsetWidth;
-    host.classList.add('card-rise');
+    host.classList.add(motion);
   }
 
   // Verder is hidden or gone with the old card: a keyboard or screen reader user would be on the page body.
   // Focus that sits on something still there is left alone.
   function focusQuestion() {
     const a = typeof document !== 'undefined' ? document.activeElement : null;
-    if (a && a !== document.body && a.isConnected && !(typeof a.closest === 'function' && a.closest('[hidden]'))) return;
-    const q = host.querySelector('.quiz-q');
-    if (!q || typeof q.focus !== 'function') return;
+    if (a && a !== document.body && a.isConnected && !(typeof a.closest === 'function' && a.closest('[hidden]'))) return false;
+    const q = host.querySelector('.quiz-q') || host.querySelector('.fc-title');
+    if (!q || typeof q.focus !== 'function') return false;
     q.setAttribute('tabindex', '-1');
     q.focus({ preventScroll: true });
+    return true;
   }
+
+  // Looking back: `to` is a place in `turned`; past the last one is the card he is at.
+  function lookAt(to, motion) {
+    if (look < 0) held = host.children[0];
+    const past = turned[to];
+    look = past && past.face !== held ? to : -1;
+    const face = look < 0 ? held : past.face;
+    face.classList.remove('fc-in'); // the turn is not played again
+    face.classList.remove('fc-fade');
+    draw(face, motion);
+    say('');
+    fire(onFace, look < 0 && showing === 'front' ? { face: 'front' } : { face: 'back', first: past.first, index: past.index, last: past.index === total - 1 });
+    if (!focusQuestion()) { const head = face.querySelector('.fc-title') || face.querySelector('.quiz-q'); say(head ? head.textContent : ''); }
+  }
+  // How many turned cards lie before the one on screen.
+  const before = () => (look >= 0 ? look : turned.length - (showing === 'back' ? 1 : 0));
 
   function toNext() {
     index += 1;
@@ -277,7 +300,7 @@ export function renderFlashQuiz(app, {
 
   // Past an open question: it is not an answer, so it is in no result.
   function skip() {
-    if (flipping || showing !== 'front' || card.done) return false;
+    if (look >= 0 || flipping || showing !== 'front' || card.done) return false;
     const q = questions[index];
     const last = index === total - 1;
     if (last) { showing = 'none'; finish(); } else toNext();
@@ -287,7 +310,7 @@ export function renderFlashQuiz(app, {
 
   if (!total) {
     fire(onDone, { firstTry: {}, sure: {}, cards: [] });
-    return { next: () => false, skip: () => false };
+    return { next: () => false, prev: () => false, before: () => 0, skip: () => false };
   }
 
   host = h('div', { class: 'fc' });
@@ -298,10 +321,22 @@ export function renderFlashQuiz(app, {
   return {
     next() {
       if (flipping) return true;
+      if (look >= 0) {
+        if (showing === 'none' && look === turned.length - 1) return false; // the last question was skipped: nothing lies behind
+        lookAt(look + 1, 'card-rise');
+        return true;
+      }
       if (showing !== 'back' || index >= total - 1) return false;
       toNext();
       return true;
     },
+    prev() {
+      if (flipping) return true;
+      if (before() < 1) return false;
+      lookAt(before() - 1, 'card-return');
+      return true;
+    },
+    before,
     skip,
   };
 }

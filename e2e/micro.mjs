@@ -1638,6 +1638,21 @@ export const dueSection = (width, { scheme = 'light', reduced = false, big = fal
     await page.locator(`${top} .kind-all`).waitFor();
     check(await page.evaluate((sel) => { const a = document.activeElement; const c = document.querySelector(sel); return a === c || c.contains(a); }, top), 'the focus is not on the new card');
     await shot('all');
+    // back to the card he turned, and on again: the open question is still there
+    const swipeBack = async () => { const b = await page.locator(top).boundingBox(); const y = b.y + 40; await page.mouse.move(b.x + 40, y); await page.mouse.down(); await page.mouse.move(b.x + b.width * 0.5, y, { steps: 4 }); await page.mouse.move(b.x + b.width - 20, y, { steps: 4 }); await page.mouse.up(); };
+    await swipeBack();
+    await page.locator(`${top} .fc-back`).waitFor();
+    check(await page.evaluate((sel) => document.querySelector(sel).contains(document.activeElement), top), 'looking back: the focus is not on the card');
+    check(await page.locator(`${top} .reel-prev:visible`).count() === 0, 'an arrow back on the first card');
+    await noOverflow(page, where, check);
+    await shot('look-back');
+    await swipe();
+    await page.locator(`${top} .kind-all`).waitFor();
+    // the quiet buttons of a long question can be scrolled to and tapped
+    await page.locator(`${top} .quiz-skip`).scrollIntoViewIfNeeded();
+    await tall(`${top} .quiz-skip`);
+    check(await page.locator(`${top} .quiz-skip`).evaluate((b) => { const r = b.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b; }), 'Overslaan lies under something');
+    await shot('all-end');
     await answer(1);
     await page.locator(`${top} .reel-next`).click();
     await page.locator(`${top} .kind-order`).waitFor();

@@ -36,8 +36,9 @@ const NOT_QUESTIONS = ['home.js', 'progress.js', 'settings.js', 'welcome.js', 't
 // What the questions themselves are drawn with. quiz.js holds the old list and goes in step 13.
 const PARTS = ['quiz.js', 'flashquiz.js', 'quizkinds.js', 'cardrun.js'];
 
-// The marks of a question on screen: the old quiz, the body of a question, answer buttons, the question's own text.
-const ASKS = /renderQuiz\(|kindBody\(|quiz-opts|quiz-q\b|class: ['`]opt\b/;
+// The marks of a question on screen: the old quiz, the body of a question, answer buttons, the question's own text. And
+// whatever it looks like: a screen that asks has to read a question's options or answer, or the code that grades it.
+const ASKS = /renderQuiz\(|kindBody\(|quiz-opts|quiz-q\b|class: ['`][^'`]*\bopt\b|\.(options|answer|answers|accept)\b|\/(questionkinds|core\/cards)\.js'/;
 const asks = (f) => ASKS.test(read(f));
 
 test('every screen of the app has its place: cards, still to do, or no questions', () => {
@@ -57,6 +58,11 @@ test('every screen of the app has its place: cards, still to do, or no questions
 test('nothing outside the lists draws a question', () => {
   const ok = [...Object.keys(TODO), ...CARDS, ...PARTS];
   assert.deepEqual(files.filter((f) => asks(f) && !ok.includes(f)), [], 'questions go in cards: ui/cardrun.js');
+});
+
+test('the marks catch a question in a new dress, and leave a form or an overview alone', () => {
+  for (const s of ["list.map((o) => h('button', { class: 'btn opt' }, o))", "q.options.map((o) => h('label', {}, o))", "if (v === q.answer) ok()", "import { grade } from '../core/questionkinds.js';"]) assert.match(s, ASKS);
+  for (const s of ["h('div', { class: 'option-row' })", "h('input', { type: 'radio' })", "t('answers')", 'optional(x)']) assert.doesNotMatch(s, ASKS);
 });
 
 test('a screen in cards uses the stack and draws no question of its own', () => {

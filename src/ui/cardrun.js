@@ -10,6 +10,7 @@
 //     result   (el) => heading: fills the result card once, when he gets there; the heading takes the focus
 //   run.open({ questions, ...options of renderFlashQuiz, onStart })   the questions are there: the way on opens. onDone is
 //            called with the last answer, before the result is on screen, so whatever it stores is safe when he leaves then
+//            lookBack: a swipe back goes through the cards he turned in this run before it leaves the questions
 //   run.skip()       past the open question without an answer (a quiet button of the caller, see `quiet` in flashquiz.js)
 //   run.close(exit)  what the cross does: a result that waits behind the last card is shown first, else exit()
 //   run.stop()       the screen's cleanup.    run.cards  { intro, quiz, result }: the card elements
@@ -37,15 +38,17 @@ export function cardRun(app, { root, main, name, intro = null, result }) {
   let quiz = null;
   let waiting = false; // the result waits behind the last card
   let passed = false; // the last question was skipped: there is no turned card to go back to
+  let skippedLast = false; // the same, but an earlier one was turned: back from the result shows that one
   let heading = null;
 
   function build() {
     if (quiz || !opts) return;
-    const { onStart, onDone, onFace, onSkip, ...rest } = opts;
+    const { onStart, onDone, onFace, onSkip, lookBack = false, ...rest } = opts;
     if (onStart) onStart();
     const box = h('div', { class: 'quiz-box' });
     const next = arrow('next', () => { if (!quiz.next()) pager.next(); }, true);
-    cards.quiz.replaceChildren(box, row(cards.intro ? arrow('prev', () => pager.prev()) : null, next));
+    const prev = cards.intro || lookBack ? arrow('prev', () => { if (!lookBack || !quiz.prev()) pager.prev(); }, !cards.intro) : null;
+    cards.quiz.replaceChildren(box, row(prev, next));
     quiz = renderFlashQuiz(app, {
       ...rest,
       onDone: (r) => {
@@ -57,11 +60,15 @@ export function cardRun(app, { root, main, name, intro = null, result }) {
       onFace: (f) => {
         cards.quiz.classList.toggle('fc-petrol', f.face === 'back' && !!f.first);
         next.hidden = f.face === 'front';
+        if (lookBack && !cards.intro) prev.hidden = quiz.before() < 1;
         if (onFace) onFace(f);
       },
       onSkip: (s) => {
         if (onSkip) onSkip(s);
-        if (s.last) { passed = true; pager.go(RESULT); }
+        if (!s.last) return;
+        skippedLast = !!lookBack && quiz.before() > 0;
+        passed = !skippedLast;
+        pager.go(RESULT);
       },
     }, box);
   }
@@ -81,8 +88,10 @@ export function cardRun(app, { root, main, name, intro = null, result }) {
     skip: (i) => i === QUIZ && passed,
     // still loading: a swipe waits; on a turned card it brings the next question, as in a lesson
     beforeNext: (i) => (i < QUIZ ? !opts : i === QUIZ && !!quiz && quiz.next()),
+    beforePrev: (i) => i === QUIZ && !!quiz && !!opts.lookBack && quiz.prev(),
     onEnter(i) {
       if (i === QUIZ) build();
+      if (i === QUIZ && skippedLast) { skippedLast = false; quiz.prev(); }
       if (i === RESULT) finish();
       els[i].scrollTop = 0;
       const to = (i === RESULT && heading) || els[i];

@@ -1253,6 +1253,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .sheet.up { transform: translateY(0); }
 .card-off { transform: translateX(-440px) rotate(-14deg); opacity: 0; animation: deck-card-off 450ms cubic-bezier(.2,.8,.2,1); }
 .card-rise { animation: deck-card-rise 450ms cubic-bezier(.2,.8,.2,1); }
+.card-return { animation: deck-pg-back 450ms cubic-bezier(.2,.8,.2,1); }
 .draw { stroke-dashoffset: 0; animation: deck-draw 1200ms cubic-bezier(.2,.8,.2,1); }
 .pulse2 { transform: scale(1.5); opacity: 0; transform-box: fill-box; transform-origin: center; animation: deck-beat 1200ms cubic-bezier(.2,.8,.2,1) 2; }
 .flame { display: inline-flex; align-items: center; gap: 4px; transform-origin: center; }
