@@ -81,12 +81,12 @@ try {
   await page.waitForTimeout(500);
   await app(() => window.scrollTo(0, 320));
   const spot = () => app(() => ({ open: [...document.querySelectorAll('.topic-row')].findIndex((c) => c.classList.contains('is-open')), top: Math.round(document.querySelectorAll('.topic-row')[2].getBoundingClientRect().top), y: window.scrollY }));
-  const before = await spot();
+  const spotLeft = await spot();
   await tap('.topic-row:nth-child(3) .ls-row');
   await page.locator('.trail-go').waitFor();
   await back();
-  const after = await spot();
-  check(before.y > 0 && before.open === 2 && after.open === 2 && Math.abs(after.top - before.top) <= 2, `back from a lesson: ${JSON.stringify(before)} became ${JSON.stringify(after)}`);
+  const spotBack = await spot();
+  check(spotLeft.y > 0 && spotLeft.open === 2 && spotBack.open === 2 && Math.abs(spotBack.top - spotLeft.top) <= 2, `back from a lesson: ${JSON.stringify(spotLeft)} became ${JSON.stringify(spotBack)}`);
   await app(() => window.scrollTo(0, 0));
   await tap('.lesson-back');
   await app(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.gridbasics' }));
