@@ -110,7 +110,7 @@ export default {
           options: ['Geen spanning: de wikkelingen zitten niet aan elkaar vast, dus er komt niets over', 'Geen spanning: een gelijkstroom geeft een stilstaand veld dat niets opwekt', 'Een lagere spanning: de wikkelverhouding werkt net zo goed bij gelijkstroom', 'Een lagere spanning: het veld blijft in de kern en voedt zo de tweede wikkeling'],
           answer: 'Geen spanning: een gelijkstroom geeft een stilstaand veld dat niets opwekt',
           hint: 'Bedenk wat er in de kern moet gebeuren voordat de tweede wikkeling spanning krijgt.',
-          why: 'Een wikkeling krijgt spanning van een magnetisch veld dat verandert. De wisselstroom uit het net houdt het veld in beweging; de stroom uit een accu loopt naar een vaste waarde, dus de andere wikkeling geeft niets.',
+          why: 'Een wikkeling krijgt spanning van een magnetisch veld dat verandert. De stroom uit een accu loopt naar een vaste waarde, dus de andere wikkeling geeft niets. Doe dit niet na: die gelijkstroom kan hoog oplopen en de wikkeling verhitten, en bij het losmaken kan een gevaarlijke spanningspiek ontstaan.',
         },
         {
           q: 'Op het typeplaatje van een transformator staat dat de koeling ONAN is. Wat betekent dat?',
@@ -948,7 +948,7 @@ export default {
         },
         {
           q: 'Een transformator in een wijk wordt elke dag een paar uur zwaar belast, wat normaal is. De belastingsgids (richtlijn) begrenst dan het heetste punt in de wikkeling. Wat begrenst hij nog meer?',
-          options: ['Niets anders: stroom en olietemperatuur zijn vrij', 'De leeftijd van de unit en het aantal aftakstappen per jaar', 'De belastingstroom, tot 1,5 keer nominaal, en de topolietemperatuur', 'De omgevingstemperatuur en het vochtgehalte in de kiosk'],
+          options: ['Niets anders: stroom en olietemperatuur zijn vrij', 'De leeftijd van de unit en het aantal aftakstappen per jaar', 'De belastingstroom, tot 1,5 keer nominaal, en de topolietemperatuur', 'De omgevingstemperatuur en het vochtgehalte van de lucht in de kiosk'],
           answer: 'De belastingstroom, tot 1,5 keer nominaal, en de topolietemperatuur',
           hint: 'De gids begrenst meer dan één waarde.',
           why: 'Bij normale cyclische belasting van een distributietransformator begrenst de gids de stroom op 1,5 keer nominaal en de topolie op 105 °C, naast de hotspot van 120 °C. Bij noodbelasting liggen de grenzen hoger.',
@@ -1320,8 +1320,8 @@ export default {
         {
           q: 'Een netbeheerder geeft elke transformator een score voor hoe waarschijnlijk hij binnenkort faalt (health index). Wat kun je daarmee doen, behalve vervangen of laten staan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Bij een score boven 5 meteen een nieuwe transformator bestellen', 'Een zwaar belaste en een licht belaste transformator verwisselen', 'De belastingdata uit de index weglaten, omdat die al leeftijd heeft', 'Oudste transformatoren eerst vervangen waar een straat toch verzwaard wordt', 'Een grote onderstationtransformator reviseren: olie drogen, pakkingen vernieuwen'],
-          answers: ['Een zwaar belaste en een licht belaste transformator verwisselen', 'Oudste transformatoren eerst vervangen waar een straat toch verzwaard wordt', 'Een grote onderstationtransformator reviseren: olie drogen, pakkingen vernieuwen'],
+          options: ['Bij een score boven 5 meteen een nieuwe transformator bestellen', 'Een zwaar belaste en een licht belaste transformator verwisselen', 'De belastingdata uit de index weglaten, omdat die al leeftijd heeft', 'De oudste transformator eerst vervangen waar een straat toch verzwaard wordt', 'Een grote onderstationtransformator reviseren: olie drogen, pakkingen vernieuwen'],
+          answers: ['Een zwaar belaste en een licht belaste transformator verwisselen', 'De oudste transformator eerst vervangen waar een straat toch verzwaard wordt', 'Een grote onderstationtransformator reviseren: olie drogen, pakkingen vernieuwen'],
           why: 'Omwisselen, de oudste units vervangen bij verzwaring en grote units reviseren zijn gebruiken van de index naast vervangen of laten staan. Bestellen op een score zonder kalibratie, of de belastingdata weglaten, maakt de index zwakker.',
         },
         {
@@ -1847,7 +1847,7 @@ export default {
             'Zet de testspanning op vanuit de meetwagen',
             'Lees af wat de test zegt over ontladingen en de isolatie',
           ],
-          why: 'Zonder toestemming van de IV begint er niets. Daarna gaat de kabel los, het bedrijfsvoeringscentrum hoort het vlak voordat de testspanning erop gaat, en de PD- en tan delta-uitkomsten komen uit de test zelf.',
+          why: 'Zonder toestemming van de IV begint er niets. De melding komt vlak voor de testspanning, als er niemand meer bij de kabeleinden is. De test zelf geeft de uitkomsten. Een kabel houdt daarna nog lading vast: hij wordt eerst ontladen en weer geaard voordat iemand hem aanraakt.',
         },
         {
           q: 'Een netbeheerder meet jaarlijks partiële ontlading op zijn oude kabels. Welke van deze dingen is een typische fout in zo’n programma?',
@@ -1991,7 +1991,7 @@ export default {
         },
         {
           q: 'Een zwaar belaste kabel ligt in zand. Na een lange droge zomer is vooral de grond vlak om de kabel uitgedroogd. Hoe komt dat?',
-          hint: 'Het woord is de aanwijzing: wat droogt er uit, en wat op deze plek kan dat doen?',
+          hint: 'Het droogt vooral vlak om de kabel uit. Wat is daar anders dan verderop in het zand?',
           options: ['Vocht trekt uit de eigen isolatie van de kabel', 'De warme kabel duwt het vocht van zich af', 'Water loopt weg nadat de sleuf is gedicht', 'Olie uit een oude GPLK-kabel verdringt het water'],
           answer: 'De warme kabel duwt het vocht van zich af',
           why: 'De uitgedroogde grond geleidt warmte slechter, dus de kabel wordt nog heter.',

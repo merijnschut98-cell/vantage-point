@@ -110,7 +110,7 @@ export default {
           options: ['No voltage: the windings are not wired together, so nothing can get across', 'No voltage: a steady current gives a field that sits still and induces nothing', 'A lower voltage: the turns ratio works just as well on a steady current', 'A lower voltage: the field stays in the core and so keeps feeding the second winding'],
           answer: 'No voltage: a steady current gives a field that sits still and induces nothing',
           hint: 'Think about what has to happen in the core before the second winding gets a voltage.',
-          why: 'A winding gets a voltage from a magnetic field that changes. The grid’s alternating current keeps the field changing; a battery’s current settles to a fixed value, so the other winding gives nothing.',
+          why: 'A winding gets a voltage from a magnetic field that changes. A battery’s current settles to a fixed value, so the other winding gives nothing. Do not try this: the direct current can rise high and heat the winding, and disconnecting it can cause a dangerous voltage spike.',
         },
         {
           q: 'The nameplate of a transformer says its cooling is ONAN. What does that mean?',
@@ -478,8 +478,8 @@ export default {
         {
           q: 'A colleague compares offers for transformers. He adds the losses to the price: with A those in the core (no-load), with B those from the load. Which things are then mistakes? Select all that apply.',
           kind: 'all',
-          options: ['Awarding on the purchase price alone', 'Pricing the no-load loss over the 8,760 hours of a year', 'Using an A value nobody has updated since energy was cheap', 'Checking whether the winner also wins at a higher or lower energy price', 'Setting B as high as A, so load losses count too much'],
-          answers: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much'],
+          options: ['Awarding on the purchase price, without looking at the losses', 'Pricing the no-load loss over the 8,760 hours of a year', 'Using an A value nobody has updated since energy was cheap', 'Checking whether the winner also wins at a higher or lower energy price', 'Setting B as high as A, so load losses count too much'],
+          answers: ['Awarding on the purchase price, without looking at the losses', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much'],
           why: 'A price-only award, an old A value and a B as high as A are the typical mistakes. Pricing the no-load loss over the whole year is correct, and testing the ranking at a second energy price is good practice.',
         },
       ],
@@ -947,7 +947,7 @@ export default {
         },
         {
           q: 'A transformer in a neighbourhood is loaded heavily for a few hours every day, which is normal. The loading guide then limits the hottest point in the winding. What else does it limit?',
-          options: ['Nothing else: current and oil temperature are free', 'The age of the unit and the number of tap changes a year', 'The load current, up to 1.5 times rated, and the top-oil temperature', 'The ambient temperature and the humidity in the kiosk'],
+          options: ['Nothing else: current and oil temperature are free', 'The age of the unit and the number of tap changes a year', 'The load current, up to 1.5 times rated, and the top-oil temperature', 'The ambient temperature and the humidity of the air in the kiosk'],
           answer: 'The load current, up to 1.5 times rated, and the top-oil temperature',
           hint: 'The guide sets limits on more than one value.',
           why: 'For normal cyclic loading of a distribution transformer the guide limits the current to 1.5 times rated and the top-oil temperature to 105 °C, next to the 120 °C hot spot. For emergency loading the limits are higher.',
@@ -1844,7 +1844,7 @@ export default {
             'Put the test voltage on from the test van',
             'Read off what the test says about discharges and the insulation',
           ],
-          why: 'Nothing starts without permission from the IV. Then the cable is disconnected, the control room hears it just before the test voltage goes on, and the PD and tan delta results come out of the test itself.',
+          why: 'Nothing starts without permission from the IV. The call comes just before the test voltage, when nobody is near the cable ends any more. The test itself gives the results. A cable still holds charge afterwards: it is discharged and earthed again before anyone touches it.',
         },
         {
           q: 'An operator measures partial discharge on its old cables once a year. Which of these is a typical mistake in such a programme?',
@@ -1988,7 +1988,7 @@ export default {
         },
         {
           q: 'A heavily loaded cable lies in sand. After a long dry summer it is mainly the soil close around the cable that has dried out. Why is that?',
-          hint: 'The word is the clue: what gets dry, and what in this spot could make it so?',
+          hint: 'It is mainly dry close around the cable. What is different there from further away in the sand?',
           options: ['Moisture leaves the cable’s own insulation', 'The warm cable pushes the moisture away', 'Water drains off after the trench is filled', 'Oil from an old PILC cable drives out the water'],
           answer: 'The warm cable pushes the moisture away',
           why: 'The dried soil conducts heat worse, so the cable gets hotter still.',
