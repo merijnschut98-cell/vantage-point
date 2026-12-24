@@ -837,7 +837,7 @@ export default {
           options: [
             "Goed: 0,19 mm speling ligt dicht genoeg bij de eis",
             "Goed: het slechtste geval komt in het echt niet voor",
-            "Goed: met een extra veiligheidsfactor kom je wel op 0,2 mm",
+            "Goed: met een veiligheidsfactor houd je wel genoeg speling over",
             "Niet goed: met geen van beide methodes haal je 0,2 mm",
           ],
           answer: "Niet goed: met geen van beide methodes haal je 0,2 mm",
