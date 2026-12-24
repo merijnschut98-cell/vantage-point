@@ -115,7 +115,7 @@ Measured 24 December, by one reader, in Dutch. "To repair" is S plus V.
 | pm.measure | 116 | 70 | 8 | done, 70 rewritten |
 | pm.plan | 131 | 53 | 5 | done, 53 rewritten |
 | pm.formats | 134 | 30 | 5 | done, 30 rewritten |
-| pm.run | 127 | 20 | 1 | done, 20 rewritten |
+| pm.run | 127 | 20 | 0 | done, 20 rewritten |
 
 To do, in this order (number of questions):
 
