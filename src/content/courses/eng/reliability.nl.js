@@ -127,13 +127,13 @@ export default {
         {
           q: 'Een onderdeel kan op verschillende manieren stukgaan, bijvoorbeeld door slijtage of overbelasting. Waarom doet die manier ertoe als je een onderhoudstaak kiest?',
           options: [
-            'Het bepaalt of falen waarschuwt en van de leeftijd afhangt',
-            'Het laat zien wie de storing in de eerste plaats veroorzaakte',
-            'Het bepaalt of de storing onder garantie valt',
+            'Het bepaalt of je het ziet aankomen en of leeftijd telt',
+            'Het laat zien welke persoon de storing heeft veroorzaakt',
+            'Het bepaalt of de fabrikant de storing moet vergoeden',
             'Het bepaalt hoe snel de storing gerepareerd moet worden',
           ],
-          answer: 'Het bepaalt of falen waarschuwt en van de leeftijd afhangt',
-          why: 'Degradatie is te meten en hangt vaak af van leeftijd; overbelasting zie je niet aankomen. Dat bepaalt de keuze tussen inspecteren, gepland vervangen en herontwerpen.',
+          answer: 'Het bepaalt of je het ziet aankomen en of leeftijd telt',
+          why: 'Slijtage zie je aankomen: je kunt meten of op tijd vervangen. Een plotselinge overbelasting niet, en een nieuw onderdeel breekt dan net zo goed. Daar helpt alleen het ontwerp of het gebruik veranderen. Hetzelfde onderhoud voor beide werkt dus niet.',
         },
         {
           q: 'Een monteur meldt: “Het lager is kapot, nieuw lager erin.” Wat is de beste vervolgvraag?',
@@ -329,15 +329,15 @@ export default {
           why: 'Kleppen kunnen slijten terwijl afdichtingen juist vroeg uitvallen. Op één hoop middelt dat uit en lijkt het toeval. Per soort zie je wel een patroon, en elke soort vraagt zijn eigen onderhoud.',
         },
         {
-          q: 'Waarom neem je suspensies (units die zijn weggehaald of nog draaien zonder dat ze uitvielen) mee in de analyse?',
+          q: 'Je berekent hoe lang een onderdeel meegaat. Van de vijftig zijn er tien kapotgegaan; de andere veertig draaien nog. Waarom neem je die veertig ook mee in de berekening?',
           options: [
-            'Zonder suspensies komt de levensduur te kort uit',
-            'Ze verlagen de èta van het onderdeel',
-            'Anders klopt het aantal units in de onderhoudssoftware niet met de analyse',
-            'Ze laten zien welke units binnenkort uitvallen',
+            'Anders lijkt het onderdeel korter mee te gaan dan het doet',
+            'Dan komt de levensduur wat lager en dus veiliger uit',
+            'Anders klopt het aantal in de onderhoudssoftware niet meer',
+            'Zij laten zien welke onderdelen er binnenkort uitvallen',
           ],
-          answer: 'Zonder suspensies komt de levensduur te kort uit',
-          why: 'Als je de units die het overleefden negeert, tel je alleen de storingen en schat je de levensduur te laag.',
+          answer: 'Anders lijkt het onderdeel korter mee te gaan dan het doet',
+          why: 'Kijk je alleen naar de tien, dan tel je juist de zwakste. De veertig die nog draaien hebben laten zien dat ze langer meegaan, ook al weet je niet hoeveel langer. In een Weibull-analyse heten ze suspensies.',
         },
         {
           q: 'Je onderzoekt of een onderdeel door slijtage uitvalt. Je hebt maar acht storingen. De berekening wijst op slijtage. Wat is een eerlijke conclusie?',
@@ -551,7 +551,7 @@ export default {
             'De werkorder lezen is genoeg, want het lager vertelt weinig',
           ],
           answer: 'Het lager labelen, fotograferen en het logboek veiligstellen',
-          why: 'Het onderdeel is je beste getuige. Schoonmaken of weggooien wist het verhaal, dus je bewaart het, legt het vast en neemt de data erbij.',
+          why: 'Aan het lager kun je zien hoe het stukging: groefjes, roest, verkleuring. Morgen kan het bij het oud ijzer liggen, en poetsen veegt de sporen weg. Het logboek laat zien wat er vlak daarvoor gebeurde, zoals een hoge temperatuur.',
         },
         {
           q: 'Een lager is stuk en je gaat uitzoeken waarom. In welke volgorde werk je?',
@@ -567,14 +567,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke situatie aan het niveau van oorzaak.',
+          q: 'Een lager ging stuk. Een oorzaak kan fysiek zijn (wat er met het materiaal gebeurde), menselijk (wat iemand deed) of latent (wat er in de organisatie ontbrak). Wat voor oorzaak is elk van deze?',
           kind: 'match',
           pairs: [
-            ['De smeerfilm brak en metaal sleet metaal', 'Fysieke oorzaak'],
+            ['Het vet hield het metaal niet meer uit elkaar, dus het sleet', 'Fysieke oorzaak'],
             ['De monteur vulde het vet aan op gevoel', 'Menselijke oorzaak'],
             ['Er is geen gereedschap en niemand controleert de smeerronde', 'Latente oorzaak'],
           ],
-          why: 'De fysieke oorzaak zegt wat er met het materiaal gebeurde, de menselijke wat iemand deed of naliet. De latente oorzaak maakte dat mogelijk. Pak vooral die laatste aan: met goed gereedschap en een controle gaat het bij de volgende monteur ook goed.',
+          why: 'Pak vooral de latente oorzaak aan. Een nieuw lager lost het fysieke op tot de volgende keer, en een gesprek met de monteur helpt alleen bij hem. Met goed gereedschap en een controle gaat het bij iedereen goed.',
         },
       ],
       situation: {
@@ -921,14 +921,14 @@ export default {
           why: 'Stel: veiligheid scoort 5 en vier andere punten scoren 1. Een andere machine scoort overal 2. Tel je op, dan lijkt die bijna even erg, terwijl daar niemand gewond raakt. Met de hoogste score blijft het ergste gevolg de doorslag geven.',
         },
         {
-          q: 'Twee identieke machines draaien parallel en één kan de volle output aan. Wat gebeurt er met hun productiekritikaliteit?',
+          q: 'Je geeft machines een score voor hoe erg het voor de productie is als ze uitvallen. Twee gelijke machines draaien naast elkaar, en één kan al het werk aan. Wat doet dat met hun score?',
           options: [
-            'Die verdubbelt, want er zijn nu twee machines',
-            'Die blijft gelijk aan die van één machine',
-            'Die daalt: één storing stopt niets',
-            'Die is niet te scoren met een gewone risicomatrix',
+            'Die verdubbelt, want er kunnen nu twee machines uitvallen',
+            'Die blijft gelijk, want de machines zelf veranderen niet',
+            'Die daalt, want bij een storing draait de productie door',
+            'Die vervalt, want je kunt een tweetal niet samen scoren',
           ],
-          answer: 'Die daalt: één storing stopt niets',
+          answer: 'Die daalt, want bij een storing draait de productie door',
           why: 'Valt er één uit, dan draait de andere door en merkt de productie niets. Het gevolg van een storing is dus klein. Let wel op dingen die ze delen, zoals stroom of koelwater: valt dat uit, dan staan ze allebei stil.',
         },
         {
@@ -952,7 +952,7 @@ export default {
             'Ze krijgen een snelle responstijd bij storing',
           ],
           answers: ['Ze krijgen een controle op reservedelen', 'Ze krijgen een vaste meetronde', 'Ze krijgen een snelle responstijd bij storing'],
-          why: 'A-assets krijgen een reservedelencheck, een meetronde en een responstijd. Laten draaien tot ze stukgaan hoort bij C-assets.',
+          why: 'De ranking is er om tijd en geld te richten. Valt een A-machine uit, dan doet dat veel pijn, dus wil je haar slijtage volgen, delen klaar hebben liggen en snel een monteur sturen. Laten draaien tot ze stukgaat past bij machines waar een storing weinig kost.',
         },
         {
           q: 'Een ranking noemt een compressor “kritiek”, zonder uitleg. Welke vraag legt bloot of dat klopt?',
@@ -963,7 +963,7 @@ export default {
             'Welke afdeling heeft de compressor aangevraagd, en in welk jaar?',
           ],
           answer: 'Wat gebeurt er als hij vannacht uitvalt, en hoe snel doet het pijn?',
-          why: 'Kritikaliteit gaat over het gevolg van uitval. De vraag naar vannacht dwingt tot een antwoord over reserve, buffer en bottleneck, in plaats van leeftijd of prijs.',
+          why: 'Kritiek is een machine als haar uitval veel pijn doet, en dat hoor je met deze vraag. Is er een reserve, een voorraadje of een andere route, dan valt het mee. Leeftijd en prijs zeggen niets over wat er morgenochtend stilstaat.',
         },
       ],
       practice: [
@@ -1131,15 +1131,15 @@ export default {
           why: 'De C staat voor criticality. Een tabel heeft al snel tientallen regels, en je kunt ze niet allemaal tegelijk aanpakken. Met een score zet je de zwaarste bovenaan en begin je daar.',
         },
         {
-          q: 'Hoe ver moet een machine-FMEA een asset opdelen?',
+          q: 'Je maakt een tabel van hoe een machine kan falen (een FMEA), om er onderhoud bij te kiezen. Je kunt een regel schrijven voor de hele machine, of voor elk boutje. Tot hoe ver splits je?',
           options: [
-            'Tot de afzonderlijke bout, ring en afdichting op de asset',
-            'Tot de machine als geheel, om het kort te houden',
-            'Tot de delen die vorig jaar uitvielen',
-            'Tot waar je een taak plant of een deel op voorraad legt',
+            'Tot de losse bouten, ringen en afdichtingen van de machine',
+            'Tot de machine als geheel, dan blijft de tabel lekker kort',
+            'Tot de delen die het afgelopen jaar zijn uitgevallen',
+            'Tot het deel dat je controleert, vervangt of op voorraad legt',
           ],
-          answer: 'Tot waar je een taak plant of een deel op voorraad legt',
-          why: 'Je vult de tabel in om te weten wat je moet doen. Bij “de machine” weet je dat niet. Bij elk boutje apart krijg je honderden regels waar niemand iets mee doet. Stop dus bij het deel dat je controleert, vervangt of op voorraad legt.',
+          answer: 'Tot het deel dat je controleert, vervangt of op voorraad legt',
+          why: 'Je vult de tabel in om te weten wat je moet doen. Bij “de machine” weet je dat niet, en bij elk boutje krijg je honderden regels waar niemand iets mee doet. Kijk je alleen naar vorig jaar, dan mis je wat nog kan komen.',
         },
         {
           q: 'Een team schreef 32 manieren op waarop een pomp kan falen. Voor maar een klein deel daarvan staat een taak in het onderhoudsplan. Wat is een goede reactie?',
@@ -1326,18 +1326,18 @@ export default {
             'Gelijk aan het gemiddelde van de vier stations',
           ],
           answer: 'Lager: de stilstanden van alle stations tellen op',
-          why: 'In serie stopt elk stilstaand station de lijn, dus alle stilstanden tellen mee en de lijn ligt onder het slechtste station.',
+          why: 'De lijn draait alleen als alle vier de stations draaien. Staat het beste station een uur stil, dan staat de lijn dat uur ook stil, bovenop de uren van het slechtste. Een buffer tussen de stations vangt korte stops op.',
         },
         {
-          q: 'Een noodstroomaggregaat wordt eens per jaar getest. Het testinterval gaat naar eens per half jaar en verder verandert er niets. Wat gebeurt er met zijn gemiddelde onbeschikbaarheid?',
+          q: 'Een noodstroomaggregaat staat stil tot de stroom uitvalt. Gaat het stuk, dan merkt niemand dat tot de volgende test. Je test voortaan elk half jaar in plaats van elk jaar. Wat gebeurt er met het deel van de tijd dat het ongemerkt stuk is?',
           options: [
-            'Ze halveert: de onbeschikbaarheid gaat mee met het testinterval',
-            'Ze blijft gelijk: het testinterval maakt niet uit, de MTBF beslist',
-            'Ze daalt naar een kwart: ze gaat mee met het interval in het kwadraat',
-            'Ze daalt naar nul, omdat storingen dan op tijd worden gevonden',
+            'Het halveert, want een storing blijft half zo lang verborgen',
+            'Het blijft gelijk, want het aggregaat gaat even vaak stuk',
+            'Het daalt naar een kwart, want je test twee keer zo vaak',
+            'Het daalt naar nul, want je vindt een storing op tijd',
           ],
-          answer: 'Ze halveert: de onbeschikbaarheid gaat mee met het testinterval',
-          why: 'Een aggregaat dat stuk is, merk je pas bij de volgende test. Test je twee keer zo vaak, dan blijft een storing gemiddeld half zo lang verborgen. Helemaal weg is ze niet, want er kan altijd iets kapotgaan vlak na een test.',
+          answer: 'Het halveert, want een storing blijft half zo lang verborgen',
+          why: 'Een storing blijft gemiddeld de halve tijd tussen twee tests verborgen. Bij een jaar is dat zes maanden, bij een half jaar drie. Helemaal weg is het niet, want er kan altijd iets stukgaan vlak na een test.',
         },
         {
           q: 'Twee pompen staan parallel, zodat er altijd één kan draaien. Welke van deze is de grootste bedreiging voor dat paar?',
@@ -1360,7 +1360,7 @@ export default {
             'Dat een kabel na een storing binnen een uur gerepareerd is',
           ],
           answer: 'Dat de levering doorgaat als één component uitvalt',
-          why: 'N-1 betekent dat het net één willekeurig component kan missen, een kabel of een trafo, en toch iedereen blijft leveren.',
+          why: 'De N staat voor alle onderdelen van het net, de 1 voor het ene dat uitvalt. Een kabel kan altijd stukgaan, dus moet er een andere weg voor de stroom zijn. Zo kun je ook een onderdeel uitzetten voor onderhoud.',
         },
         {
           q: 'Een installatie heeft vier gelijkrichters, waarvan er drie nodig zijn voor de volle belasting. Wat voor opzet is dat?',
@@ -1542,7 +1542,7 @@ export default {
             'De jaarkosten van de ingreep en de levensduur',
           ],
           answer: 'De kans op falen per jaar en het gevolg in euro’s',
-          why: 'Risico in euro’s per jaar is de kans op falen per jaar maal het gevolg in euro’s. Zo wordt een zeldzame grote storing vergelijkbaar met een vaak voorkomende kleine.',
+          why: 'Een machine met 1% kans per jaar en €2 miljoen schade kost gemiddeld €20.000 per jaar. Zo kun je een zeldzame ramp vergelijken met een klein probleem dat vaak terugkomt. Wat de ingreep kost, vergelijk je pas daarna.',
         },
         {
           q: 'Een netbeheerder weegt of hij een kabelsectie zal aanpakken, door het risico in euro’s te rekenen. Welke twee getallen vergelijkt hij dan?',
@@ -1553,7 +1553,7 @@ export default {
             'Het gevolg van één storing met de equivalente jaarkosten',
           ],
           answer: 'Het risico dat per jaar wegvalt met de jaarkosten van de ingreep',
-          why: 'Grijp in als het risico dat per jaar wegvalt groter is dan de jaarkosten van de ingreep, met de prijs over de levensduur gespreid als equivalente jaarkosten.',
+          why: 'De ingreep levert niet het hele risico op, maar alleen het deel dat verdwijnt. En risico telt per jaar, terwijl je de prijs in één keer betaalt. Smeer die dus uit over de jaren dat de ingreep werkt. Is het verdwenen risico hoger, dan loont het.',
         },
         {
           q: 'Een veiligheidsrisico op een installatie is hoger dan het bedrijf wil. Wat vraagt het ALARP-principe dat het bedrijf doet?',
@@ -1565,14 +1565,14 @@ export default {
             'Een risico verlagen tot de kosten grof onevenredig zijn aan de winst',
           ],
           answer: 'Een risico verlagen tot de kosten grof onevenredig zijn aan de winst',
-          why: 'ALARP, as low as reasonably practicable, legt de lat bij grove onevenredigheid tussen kosten en winst, niet bij nul risico en niet bij een gewone business case.',
+          why: 'Bij veiligheid stop je niet zodra een maatregel meer kost dan hij oplevert. Je gaat door tot de kosten echt buiten verhouding staan. Nul risico hoeft niet, want dat kan bijna nooit. ALARP staat voor “as low as reasonably practicable”: zo laag als redelijkerwijs kan.',
         },
         {
           q: 'Een transformator krijgt een health index op basis van olietests en leeftijd. Risico is kans op uitval maal gevolg. Waarvoor gebruik je die score vooral?',
           hint: 'Risico bestaat uit kans en gevolg. Over welk van die twee zeggen olie en leeftijd iets?',
-          options: ['Het gevolg in euro’s van een storing', 'Het aantal klanten op de asset', 'De kans dat de asset uitvalt', 'De kosten van de ingreep'],
-          answer: 'De kans dat de asset uitvalt',
-          why: 'De health index scoort de conditie, en die stuurt de kans op falen; het gevolg komt uit wat de asset voedt en waar.',
+          options: ['Het gevolg in euro’s van een storing', 'Het aantal klanten dat de transformator voedt', 'De kans dat de transformator uitvalt', 'De kosten van de ingreep'],
+          answer: 'De kans dat de transformator uitvalt',
+          why: 'Olietests en leeftijd zeggen hoe versleten de transformator is, en dus hoe groot de kans is dat hij het begeeft. Wat een storing kost, hangt af van iets anders: hoeveel klanten eraan hangen en of een andere het kan overnemen.',
         },
         {
           q: 'Je beslist met risico in euro’s of een ingreep aan een asset loont. In welke volgorde reken je?',
@@ -1651,7 +1651,7 @@ export default {
       title: 'Functies: wat moet de asset doen?',
       pre: [
         {
-          q: 'Welke van deze is een goed geschreven functie voor de persluchtvoorziening van een fabriek?',
+          q: 'Voordat je onderhoud kiest, schrijf je per installatie op wat ze moet doen. Zo weet je later wanneer ze faalt. Wat schrijf je op voor de persluchtvoorziening van een fabriek?',
           options: [
             'Altijd genoeg perslucht maken voor alle machines in de fabriek',
             'Betrouwbaar draaien, zonder storingen of onverwachte stops',
@@ -1659,7 +1659,7 @@ export default {
             'Een modern, zuinig en goed onderhouden systeem zijn',
           ],
           answer: 'Minstens 6,5 bar leveren bij elke machine, tot 900 m³/h',
-          why: 'Een functie zegt wat de asset moet doen, voor wie, en volgens welke eis. Alleen met het getal kun je zien of hij werkt.',
+          why: 'Meet je bij een machine 5,8 bar, dan zie je meteen dat de installatie tekortschiet. Bij “genoeg”, “betrouwbaar” of “modern” kan iedereen iets anders bedenken, en weet je nooit zeker of er iets mis is.',
         },
       ],
       parts: [
@@ -1757,31 +1757,31 @@ export default {
             'Een functionele storing: de pomp haalt de eis niet',
           ],
           answer: 'Een functionele storing: de pomp haalt de eis niet',
-          why: 'Falen wordt gemeten tegen de eis van de gebruikers, niet tegen “hij draait”. Gedeeltelijk functieverlies telt mee.',
+          why: 'Of een pomp faalt, hangt af van wat de gebruikers nodig hebben, niet van of hij draait. Hij komt 30 m³ per uur tekort, dus het proces erachter heeft er last van. Zo merk je een probleem al voordat de pomp helemaal stilvalt.',
         },
         {
-          q: 'Welke van deze is een nevenfunctie van een pomp die zuur verpompt?',
+          q: 'De hoofdfunctie van een machine is de reden dat je haar koopt. Een nevenfunctie is wat ze daarnaast ook moet kunnen. Een pomp verpompt zuur. Welke van deze is een nevenfunctie?',
           hint: 'Verpompen is de hoofdzaak. Wat verwacht je daarnaast, juist omdat het om zuur gaat?',
           options: [
-            'Zuur verpompen naar de reactor, 40 m³/h',
-            'Geen zuur laten lekken',
+            'Per uur 40 m³ zuur naar de reactor brengen',
+            'Het zuur binnen houden, zonder lekkage',
             'Dag en nacht draaien in drie diensten',
             'Een reservepomp hebben die de pomp overneemt',
           ],
-          answer: 'Geen zuur laten lekken',
-          why: 'De vloeistof insluiten is een nevenfunctie; 40 m³/h naar de reactor verpompen is de hoofdfunctie. Verlies van insluiting kan zwaarder wegen dan verlies van debiet.',
+          answer: 'Het zuur binnen houden, zonder lekkage',
+          why: 'Je koopt de pomp om zuur te verplaatsen, maar het zuur moet wel binnen blijven. Een pomp die genoeg levert en toch lekt, faalt dus ook, en dat kan gevaarlijker zijn dan te weinig zuur. Draaien in ploegen of een reserve ernaast beschrijft de situatie, geen taak van deze pomp.',
         },
         {
-          q: 'Welke van deze horen bij de operationele context van een pomp? Selecteer alles wat past.',
+          q: 'Twee gelijke pompen kunnen heel ander onderhoud nodig hebben, omdat ze in een andere situatie draaien. Wat hoort bij die situatie, de operationele context? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De aanschafprijs van de pomp',
-            'Zonder of met een reservepomp draaien',
-            'Dag en nacht of in één dienst draaien',
-            'Op schoon water of op slurry draaien',
+            'Of er een reservepomp naast staat',
+            'Of de pomp dag en nacht draait of één dienst',
+            'Of er schoon water of water met zand doorheen gaat',
           ],
-          answers: ['Zonder of met een reservepomp draaien', 'Dag en nacht of in één dienst draaien', 'Op schoon water of op slurry draaien'],
-          why: 'De context is de omstandigheid waarin de pomp werkt: reserve of niet, draaiuren en medium. De aanschafprijs verandert niet wat een storing betekent.',
+          answers: ['Of er een reservepomp naast staat', 'Of de pomp dag en nacht draait of één dienst', 'Of er schoon water of water met zand doorheen gaat'],
+          why: 'Water met zand slijt een pomp veel sneller. Wie dag en nacht draait, heeft geen stil moment voor een reparatie. En zonder reserve legt een storing alles stil. De aanschafprijs verandert niets aan hoe de pomp slijt of wat een storing doet.',
         },
         {
           q: 'Een persluchtinstallatie levert druk en debiet nog netjes. Welke storing ziet een team over het hoofd dat alleen naar de hoofdfunctie kijkt?',
@@ -1954,7 +1954,7 @@ export default {
       said: 'Wat engineers zeggen: “Dat is een verborgen storing. Dat de reservepomp niet start, merk je pas op de dag dat je hem nodig hebt.”',
       recall: [
         {
-          q: 'Welke van deze is een goed geformuleerde faalwijze?',
+          q: 'In een onderhoudsanalyse schrijf je op hoe een pomp kan falen, zodat je er een taak bij kunt kiezen. Welke regel is daarvoor bruikbaar?',
           options: [
             'Pomp kapot tijdens de nachtdienst',
             'Pomp heeft weer een probleem met de lagers',
@@ -2007,7 +2007,7 @@ export default {
             'Het onderdeel jaarlijks vervangen',
           ],
           answer: 'Laten draaien tot de asset faalt en dan repareren',
-          why: 'Als geen taak loont en het gevolg alleen kosten zijn, is laten draaien tot storing (run to failure) een geldige keuze.',
+          why: 'Onderhoud moet meer opleveren dan het kost. Hier lukt dat niet, en niemand loopt gevaar, dus wachten tot het stukgaat is de goedkoopste keuze. Leg wel een onderdeel klaar als het vaak nodig is. Bij een veiligheidsrisico mag je dit niet kiezen.',
         },
         {
           q: 'RCM is een methode die met zeven vragen bepaalt welk onderhoud een machine nodig heeft. Welke van deze vragen horen daarbij? Selecteer alles wat past.',
@@ -2024,13 +2024,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke taak aan de situatie waarvoor ze bedoeld is.',
+          q: 'Je kiest voor vier onderdelen van een fabriek de onderhoudstaak die het best past. Welke situatie hoort bij welke taak?',
           kind: 'match',
           pairs: [
-            ['Failure-finding-test', 'Een reservepomp die nooit hoeft te draaien'],
-            ['Trillingsmeting', 'Lagerschade die weken van tevoren zichtbaar wordt'],
-            ['Gepland vervangen', 'Een onderdeel met een duidelijke slijtageleeftijd'],
-            ['Herontwerp', 'Een veiligheidsrisico waar geen taak voor loont'],
+            ['Af en toe testen of het nog werkt', 'Een reservepomp die nooit hoeft te draaien'],
+            ['De trillingen volgen', 'Lagerschade die weken van tevoren zichtbaar wordt'],
+            ['Op een vaste leeftijd vervangen', 'Een onderdeel met een duidelijke slijtageleeftijd'],
+            ['Het ontwerp aanpassen', 'Een gevaar dat met geen enkele taak klein genoeg wordt'],
           ],
           why: 'Een kapotte reservepomp merk je pas bij een test. Lagerschade kondigt zich aan, dus die kun je volgen. Bij slijtage op een vaste leeftijd ben je de storing voor. Helpt geen enkele taak tegen gevaar, dan moet het ontwerp anders.',
         },
@@ -2077,13 +2077,13 @@ export default {
         {
           q: 'Een fabriek wil een betrouwbaarheidsprogramma starten: een blijvende inspanning om machines minder te laten uitvallen. Waar loopt het meestal als eerste op vast?',
           options: [
-            'Op het ontbreken van een softwareplatform voor predictive maintenance',
+            'Op te weinig software die storingen vooraf voorspelt',
             'Op te weinig sensoren op de kritieke machines',
-            'Op slechte storingsdata en storingen die alle tijd opslokken',
+            'Op slechte storingsdata en storingen die de tijd opslokken',
             'Op een tekort aan budget voor nieuwe machines',
           ],
-          answer: 'Op slechte storingsdata en storingen die alle tijd opslokken',
-          why: 'De meeste programma’s sterven in de reactieve val: geen tijd om te voorkomen, want iedereen is aan het repareren.',
+          answer: 'Op slechte storingsdata en storingen die de tijd opslokken',
+          why: 'Wie de hele dag repareert, heeft geen uur over om storingen te voorkomen. En zonder goede gegevens weet niemand welke storing het vaakst terugkomt. Sensoren en software lossen dat niet op: ook daar moet iemand tijd voor hebben. Begin dus klein, met de paar ergste machines.',
         },
       ],
       parts: [
@@ -2188,23 +2188,23 @@ export default {
           options: [
             'Wachten tot de data beter zijn voordat je iets analyseert',
             'De lijst inkorten tot een dozijn codes die monteurs mee kiezen',
-            'Een predictive-platform kopen dat de data voor je opschoont',
+            'Software kopen die de slechte data voor je opschoont',
             'De monteurs opnieuw trainen op de bestaande codelijst',
           ],
           answer: 'De lijst inkorten tot een dozijn codes die monteurs mee kiezen',
-          why: 'Een korte lijst waar monteurs aan meewerkten, wordt gebruikt, dus toekomstige data worden bruikbaar.',
+          why: 'Bij negentig codes zoekt niemand met vieze handen de juiste op. Uit een korte lijst in hun eigen woorden kiezen monteurs wel goed, zeker als ze zelf meedachten. De oude data wordt er niet beter van, maar na een paar maanden kun je de nieuwe vertrouwen.',
         },
         {
-          q: 'Welke van deze is een voorlopende indicator (leading indicator) voor een betrouwbaarheidsprogramma?',
+          q: 'Een fabriek werkt aan minder storingen. Ze wil een cijfer dat deze maand al laat zien of ze op de goede weg is, voordat het aantal storingen daalt. Welk cijfer past?',
           hint: 'Welke maat kun je deze maand al zien bewegen, voordat er minder storingen zijn?',
           options: [
-            'Stilstanduren op de lijn vorig kwartaal',
-            'MTBF van de bottleneckmachine dit jaar',
-            'Onderhoudskosten per jaar voor de site',
-            'Aandeel gepland werk in de planning',
+            'De uren stilstand op de lijn vorig kwartaal',
+            'De tijd tussen storingen over dit jaar',
+            'De onderhoudskosten per jaar voor de site',
+            'Het deel van het werk dat vooraf is gepland',
           ],
-          answer: 'Aandeel gepland werk in de planning',
-          why: 'Een voorlopende indicator verandert eerder dan het resultaat. Plan je meer werk vooraf, dan zie je dat deze maand al. Minder stilstand en lagere kosten volgen pas maanden later. Zo kun je bijsturen voordat het te laat is.',
+          answer: 'Het deel van het werk dat vooraf is gepland',
+          why: 'Wie meer werk vooraf plant, ziet dat meteen in dit cijfer. Minder stilstand en lagere kosten volgen pas maanden later. Zo kun je bijsturen voordat het te laat is. Een cijfer dat vooruitloopt op het resultaat heet een voorlopende indicator (leading indicator).',
         },
         {
           q: 'Je hebt uitgezocht welke storing elke onderhoudstaak moet voorkomen. Bij één controle is er geen enkele te vinden, en ze is ook niet verplicht. Wat doe je ermee?',
@@ -2218,16 +2218,16 @@ export default {
           why: 'De controle kost elke keer tijd en levert niets op. Ze kan zelfs schade geven: een deksel dat vaak opengaat, laat vuil binnen. Die uren kun je beter besteden aan een storing die wel voorkomt.',
         },
         {
-          q: 'Wanneer is een storing een herhaalstoring die om een grondoorzaakanalyse vraagt?',
+          q: 'Voor elke storing de diepere oorzaak uitzoeken kost te veel tijd. Een fabriek doet het daarom bij een herhaalstoring. Welke storing hoort daarbij?',
           hint: 'Een analyse kost tijd. Denk aan wat er gelijk moet zijn, en aan hoe vaak het terug moet komen.',
           options: [
-            'Bij dezelfde asset en faalwijze, 3 keer of vaker per jaar',
-            'Bij een storing met de langste stilstand van het jaar',
-            'Bij een storing die een monteur zelf niet kon verhelpen',
-            'Bij een storing in de eerste maand na een revisie',
+            'Dezelfde storing aan dezelfde machine, drie keer in een jaar',
+            'De storing met de langste stilstand van het hele jaar',
+            'Een storing die een monteur zelf niet kon verhelpen',
+            'Een storing in de eerste maand na een grote revisie',
           ],
-          answer: 'Bij dezelfde asset en faalwijze, 3 keer of vaker per jaar',
-          why: 'Een herhaling op dezelfde asset en faalwijze laat zien dat de vorige oplossing de oorzaak niet wegnam.',
+          answer: 'Dezelfde storing aan dezelfde machine, drie keer in een jaar',
+          why: 'Gaat hetzelfde onderdeel op dezelfde manier weer stuk, dan nam de reparatie de oorzaak niet weg. De volgende komt dus ook. Drie keer per jaar is een gangbare grens. Een lange stop is ook een onderzoek waard, maar is nog geen herhaling.',
         },
         {
           q: 'Een programma om machines minder te laten uitvallen draait als een kringloop. In welke volgorde begin je?',
@@ -2417,7 +2417,7 @@ export default {
             'De steekproef kleiner maken zodat de uitkomst beter wordt',
           ],
           answer: 'Dat werk doorlichten: schrappen of aan een doel koppelen',
-          why: 'Werk dat niet naar een doel te herleiden is, verbreekt de line of sight. Doorlichten haalt werk weg dat niets dient of geeft het een doel; een procedure daarover verandert het werk zelf niet.',
+          why: 'Werk dat aan geen enkel doel bijdraagt, kost uren die elders nodig zijn. Soms is er wel een goede reden, maar kent niemand die meer: schrijf die dan op. Een kleinere steekproef of een procedure verandert niets aan het werk zelf.',
         },
         {
           q: 'Finance, productie en onderhoud houden elk hun eigen budget zo laag mogelijk. Wat betekent dat voor het bedrijf als geheel?',
@@ -2437,15 +2437,15 @@ export default {
           why: 'Een certificaat krijg je als je aan eisen voldoet, en die staan in ISO 55001. ISO 55000 legt de begrippen uit en ISO 55002 helpt bij de uitvoering. NTA 8120 stelt wel eisen, maar is voor netbeheerders gemaakt.',
         },
         {
-          q: 'Waarom zijn netbeheerders het schoolvoorbeeld van assetmanagement, ook voor andere organisaties zoals fabrikanten?',
+          q: 'Assetmanagement is bewust kiezen wanneer je machines en installaties onderhoudt of vervangt. Netbeheerders, die stroom- en gasnetten beheren, zijn daar het bekendste voorbeeld van. Waarom juist zij?',
           options: [
-            'Ze hebben weinig assets met een korte levensduur',
-            'Ze zijn de enige organisaties die een ISO 55001-certificaat halen',
-            'Ze hebben veel langlevende assets en een toezichthouder',
-            'Hun onderhoud heeft niets met bedrijfsdoelen te maken',
+            'Ze hebben weinig installaties, en die gaan maar kort mee',
+            'Ze zijn de enige bedrijven die een certificaat kunnen halen',
+            'Ze hebben veel dat lang meegaat, en een toezichthouder',
+            'Ze hoeven hun onderhoud niet aan doelen te koppelen',
           ],
-          answer: 'Ze hebben veel langlevende assets en een toezichthouder',
-          why: 'Veel assets, lange levensduren en toezicht maken een vast besluitsysteem nodig. Fabrikanten kunnen ook certificeren.',
+          answer: 'Ze hebben veel dat lang meegaat, en een toezichthouder',
+          why: 'Een kabel ligt er tientallen jaren, dus een keuze van nu werkt lang door. Een netbeheerder heeft er duizenden en kan niet alles tegelijk vervangen. En de toezichthouder vraagt waarom hij wat kiest. Dan heb je vaste regels nodig. Andere bedrijven kunnen dat net zo doen.',
         },
         {
           q: 'Elk werk aan een asset moet terug te voeren zijn op een doel (line of sight). Zet die keten van boven naar beneden.',
@@ -2613,7 +2613,7 @@ export default {
             'Deel de unitjaren door de kosten van de storingen',
           ],
           answer: 'Deel de storingen door de unitjaren die de afsluiters draaiden',
-          why: 'De faalkans is storingen gedeeld door de unitjaren die de afsluiters samen draaiden. De leeftijd van één afsluiter zegt niets over de draaitijd van het park.',
+          why: 'Vijfhonderd afsluiters die een jaar draaien geven samen 500 draaijaren. Vallen er 5 uit, dan is de kans 5 op 500: 1% per jaar. De leeftijd van de oudste zegt niets over wat de andere 499 deden. Reparaties en kosten zijn andere vragen.',
         },
         {
           q: 'Een soort motor valt willekeurig uit, met een gemiddelde tijd tussen storingen (MTBF) van 10 jaar. Elk jaar valt dus ongeveer 1 op de 10 motoren uit die nog draaien. Welke uitspraak klopt het best?',
@@ -2652,7 +2652,7 @@ export default {
             'Na een jaar is 5% van de storingsoorzaken opgelost',
           ],
           answer: 'Na een jaar is naar verwachting ongeveer 5% van het park uitgevallen',
-          why: 'R is de kans dat een unit na een jaar nog werkt. Dus draait ongeveer 95% van een groot park het jaar zonder storing en valt de andere 5% uit.',
+          why: 'De R staat voor reliability: de kans dat één unit het jaar zonder storing doorkomt. Bij duizend units draaien er na een jaar dus nog zo’n 950. Hoe lang een unit gemiddeld meegaat, zegt dit getal niet.',
         },
         {
           q: 'Een fabrikant noemt een MTBF van 100 jaar voor een kabelsoort. Wat zegt dat getal?',
@@ -2668,9 +2668,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen om uit parkdata een MTBF te krijgen in volgorde.',
+          q: 'Een fabriek heeft honderden gelijke kleppen en telt hoeveel er per jaar uitvallen. Daaruit wil je de MTBF halen: de gemiddelde tijd tussen twee storingen van één klep. Zet de stappen op volgorde.',
           kind: 'order',
-          items: ['De unitjaren van het park optellen', 'De storingen delen door de unitjaren', 'Eén delen door die faalkans'],
+          items: ['Tel van alle kleppen de draaijaren bij elkaar op', 'Deel het aantal storingen door dat totaal aan jaren', 'Deel 1 door die uitkomst, de kans op uitval per jaar'],
           why: 'Vijfhonderd kleppen die elk een jaar draaien geven 500 unitjaren. Vallen er 5 uit, dan is de kans 5 gedeeld door 500: 1% per jaar. Eén gedeeld door 1% geeft een MTBF van 100 jaar. Elke stap heeft het getal van de vorige nodig.',
         },
         {
@@ -2824,16 +2824,16 @@ export default {
       said: 'Wat engineers zeggen: “De reparatie duurde een uur. De andere vier waren de wandeling naar het magazijn en het zoeken naar de sleutel.”',
       recall: [
         {
-          q: 'Welke twee dingen bepalen de operationele beschikbaarheid van een machine?',
+          q: 'Je wilt weten welk deel van de tijd een machine echt kan draaien, met al het wachten na een storing meegerekend. Dat heet de operationele beschikbaarheid. Welke twee dingen heb je daarvoor nodig?',
           hint: 'Teken een week als tijdlijn met blokken draaien en blokken stilstand. Waardoor verandert het beeld van die lijn?',
           options: [
             'De aanschafprijs van de machine en hoe oud die is',
             'Het aantal bedieners van de machine en hun ploegen',
             'De tijd tussen inspecties en hoe lang elke inspectie duurt',
-            'De tijd tussen storingen en de duur van elke hele stop',
+            'De tijd tussen storingen en hoe lang elke stop duurt',
           ],
-          answer: 'De tijd tussen storingen en de duur van elke hele stop',
-          why: 'Beschikbaarheid is MTBF ÷ (MTBF + MTTR): de draaitijd tussen storingen afgezet tegen de hele stop van elke storing. Prijs, leeftijd en ploegenrooster komen er niet in voor.',
+          answer: 'De tijd tussen storingen en hoe lang elke stop duurt',
+          why: 'Draait een machine steeds 90 uur en staat ze dan 10 uur stil, dan kan ze 90% van de tijd draaien. Je verbetert dat dus op twee manieren: minder vaak storing, of korter stil. De prijs en het aantal bedieners veranderen die uren niet.',
         },
         {
           q: 'Een pers is geen bottleneck: de lijn erachter heeft ruimte over. Hoe tel je de kosten per uur van de stilstand van de pers?',
@@ -2844,7 +2844,7 @@ export default {
             'Tegen het uurtarief van de monteur voor de reparatie',
           ],
           answer: 'Als overwerk om in te halen, niet als gemiste marge',
-          why: 'De kosten per uur zijn alleen gemiste marge waar echt productie verloren gaat. Elders is het vooral overwerk om in te halen.',
+          why: 'De lijn erachter kan het verloren uur later inhalen, dus er gaat geen verkoop verloren. Je betaalt wel extra uren om bij te komen. Bij een bottleneck is dat anders: wat je daar mist, haal je nergens meer in, en dan telt de volle marge.',
         },
         {
           q: 'Een machine stond 24 uur stil: 4 uur sleutelen en 20 uur wachten. De inherente beschikbaarheid laat zien wat de machine zelf kan, de operationele wat de fabriek echt merkt. Welk deel van deze stop telt in de operationele mee en in de inherente niet?',
@@ -2889,13 +2889,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het meet.',
+          q: 'Een machine staat stil na een storing. Je wilt weten hoeveel van die tijd echt sleutelen was en hoeveel wachten. Wat meet elk begrip?',
           kind: 'match',
           pairs: [
-            ['Inherente beschikbaarheid', 'Telt alleen de actieve reparatietijd'],
-            ['Operationele beschikbaarheid', 'Telt de hele stop, ook het wachten'],
-            ['Actieve reparatietijd', 'Het echte sleutelwerk aan de storing'],
-            ['Logistieke wachttijd', 'Wachten tot onderdelen bij de klus zijn'],
+            ['Inherente beschikbaarheid', 'Het deel van de tijd dat de machine kan draaien, zonder wachttijd mee te tellen'],
+            ['Operationele beschikbaarheid', 'Het deel van de tijd dat de machine kan draaien, met alle wachttijd erbij'],
+            ['Actieve reparatietijd', 'De tijd dat een monteur echt aan de storing werkt'],
+            ['Logistieke wachttijd', 'De tijd dat het werk stilligt tot de onderdelen er zijn'],
           ],
           why: 'Zijn de twee beschikbaarheden bijna gelijk, dan wacht je weinig en moet je de machine zelf verbeteren. Ligt de operationele veel lager, dan zit het verlies in wachten: op een monteur, een onderdeel of een vergunning.',
         },
@@ -3033,15 +3033,15 @@ export default {
       said: 'Wat engineers zeggen: “Die reductor is een verzekering. Een verzekering beoordeel je niet op hoe vaak je claimt.”',
       recall: [
         {
-          q: 'Hoe bepaal je de verwachte tekortkosten per jaar als een kritiek reservedeel ontbreekt?',
+          q: 'Je twijfelt of je een duur reservedeel op voorraad legt. Je schat eerst wat het per jaar kost om het niet te hebben. Hoe reken je dat uit?',
           options: [
-            'De aanschafprijs van het deel maal de kans op uitval',
-            'De jaarlijkse voorraadkosten gedeeld door de levertijd',
-            'Kans op uitval per jaar maal stilstandkosten in de levertijd',
-            'De stilstandkosten per uur maal het aantal uren in een heel jaar',
+            'De prijs van het deel maal de kans op een storing per jaar',
+            'De kosten van bewaren gedeeld door de levertijd van het deel',
+            'De kans op een storing per jaar maal de schade tijdens het wachten',
+            'De schade per uur stilstand maal de 8.760 uren van een jaar',
           ],
-          answer: 'Kans op uitval per jaar maal stilstandkosten in de levertijd',
-          why: 'Een tekort kost pas geld als er een storing komt en het deel ontbreekt. Je weegt de stilstandkosten tijdens de levertijd dus met de kans op uitval per jaar.',
+          answer: 'De kans op een storing per jaar maal de schade tijdens het wachten',
+          why: 'Zonder reserve sta je bij een storing stil tot het nieuwe deel er is. Is de kans op zo’n storing 5% per jaar en kost het wachten €400.000, dan is dat €20.000 per jaar. Vergelijk dat met wat bewaren per jaar kost.',
         },
         {
           q: 'Een reservedeel op de plank kost elk jaar geld: rente, ruimte, verzekering en waardeverlies. Hoeveel is dat volgens de vuistregel samen per jaar?',
@@ -3050,7 +3050,7 @@ export default {
           why: 'Alleen de rente en de ruimte kosten al een flink deel; veroudering en verzekering komen erbij. Een reductor van €80.000 kost je zo €12.000 tot €20.000 per jaar. Zet dat naast de stilstand die hij voorkomt.',
         },
         {
-          q: 'Een fabriek heeft een dure reservereductor liggen, omdat een nieuwe maanden levertijd heeft. Door welke verandering kan ze die reserve het vaakst missen?',
+          q: 'Een fabriek heeft voor €80.000 een reservereductor liggen, omdat een nieuwe negen maanden levertijd heeft. Door welke verandering kan ze zonder die reserve?',
           options: [
             'Een nieuwe reductor bestellen zodra er een wordt gebruikt',
             'Een bedrijf vinden dat er binnen een paar dagen een levert',
@@ -3073,24 +3073,24 @@ export default {
         },
         {
           q: 'Motoren en pompen die voor revisie naar een werkplaats gaan en terugkomen: tot welke groep reservedelen horen ze?',
-          options: ['Verbruiksdelen', 'Revisiedelen', 'Verzekeringsdelen', 'Dode voorraad'],
-          answer: 'Revisiedelen',
-          why: 'Revisiedelen gaan naar een werkplaats en komen terug. Verbruiksdelen gebruik je op, verzekeringsdelen bewaar je tegen risico.',
+          options: ['Verbruiksdelen: die gebruik je op en bestel je weer bij', 'Revisiedelen: die laat je opknappen en gebruik je opnieuw', 'Verzekeringsdelen: die liggen klaar voor een zeldzame ramp', 'Dode voorraad: die ligt er zonder dat iemand ze nodig heeft'],
+          answer: 'Revisiedelen: die laat je opknappen en gebruik je opnieuw',
+          why: 'Een motor opknappen is veel goedkoper dan een nieuwe kopen. Hij gaat dus steeds rond: van de machine naar de werkplaats en terug op de plank. Zorg dat er een klaarligt terwijl de andere weg is.',
         },
         {
-          q: 'Welke van deze horen bij dode voorraad? Selecteer alles wat past.',
+          q: 'In een magazijn ligt vaak dode voorraad: delen die geld en ruimte kosten en waar niemand nog iets aan heeft. Welke van deze horen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Een kritiek reservedeel dat al jaren ongebruikt ligt',
+            'Een duur deel dat klaarligt voor een kritieke machine',
             'Delen voor een machine die jaren geleden is gesloopt',
-            'Hetzelfde deel onder drie artikelnummers',
-            'Een filter dat bij het bestelpunt wordt nabesteld',
+            'Dubbele delen, omdat ze onder drie nummers zijn besteld',
+            'Een filter dat je nabestelt als er nog vijf liggen',
           ],
           answers: [
             'Delen voor een machine die jaren geleden is gesloopt',
-            'Hetzelfde deel onder drie artikelnummers',
+            'Dubbele delen, omdat ze onder drie nummers zijn besteld',
           ],
-          why: 'Dode voorraad is voorraad zonder bestemming of zonder zicht erop. Een kritiek reservedeel dat nooit gebruikt is, kan juist goed bewaard geld zijn, en een bestelpunt is gewone voorraadsturing.',
+          why: 'Voor een gesloopte machine heb je geen delen meer nodig. En staat hetzelfde deel onder drie nummers, dan koop je het telkens opnieuw terwijl er nog twee liggen. Een kritiek deel dat ongebruikt blijft is iets anders: dat is een verzekering tegen lange stilstand.',
         },
         {
           q: 'Een filter is een verbruiksdeel: de voorraad raakt langzaam op. Op welk moment bestel je opnieuw?',
@@ -3273,7 +3273,7 @@ export default {
           why: 'De €120.000 krijg je met geen enkele keuze terug. Vergelijk alleen wat repareren en vervangen vanaf nu kosten. Zulk uitgegeven geld heet sunk cost, en het voelt als een reden om door te gaan terwijl het dat niet is.',
         },
         {
-          q: 'Een repareren-of-vervangen-case waardeert stilstand op €3.000 per uur voor een machine aan een lijn met overcapaciteit. Welke vraag stel je eerst?',
+          q: 'Je moet kiezen: een machine repareren of een nieuwe kopen. In de berekening staat dat elk uur stilstand €3.000 aan gemiste verkoop kost. De lijn heeft ruimte over. Welke vraag stel je eerst?',
           options: [
             'Wat kostte de machine toen hij werd gekocht, en hoe oud is hij?',
             'Welke leverancier bouwt de nieuwe machine, en wat kost die?',
@@ -3281,7 +3281,7 @@ export default {
             'Waar komt dit bedrag vandaan, en verliezen we echt de verkoop?',
           ],
           answer: 'Waar komt dit bedrag vandaan, en verliezen we echt de verkoop?',
-          why: 'Een bedrag per uur stilstand is een aanname over gemiste verkoop. Bij overcapaciteit is de productie vaak in te halen, dus de kosten zijn mogelijk alleen overuren.',
+          why: 'Een lijn met ruimte over kan het verloren uur later inhalen. Dan mis je geen verkoop en betaal je misschien alleen overwerk. Met een te hoog bedrag lijkt een nieuwe machine al snel voordelig. Controleer dus eerst het getal dat de uitkomst bepaalt.',
         },
         {
           q: 'Je vergelijkt twee pompen op levensduurkosten (LCC) voor een investeringsvoorstel. Wat heeft die vergelijking vooral nodig om eerlijk te zijn?',
@@ -3293,19 +3293,19 @@ export default {
             'De kosten die de leverancier in de offerte noemt',
           ],
           answer: 'Dezelfde periode en alle kosten voor elke optie',
-          why: 'Verschillende periodes of ontbrekende kostensoorten kantelen de vergelijking al voordat je begint.',
+          why: 'Reken je de ene pomp over 5 jaar en de andere over 10, dan lijkt de eerste goedkoop omdat er jaren ontbreken. Vergeet je de stroom, dan wint de goedkoopste aankoop, terwijl stroom bij een pomp vaak het meeste kost.',
         },
         {
-          q: 'Welke van deze horen bij de levensduurkosten van een asset? Selecteer alles wat past.',
+          q: 'Je vergelijkt twee machines op levensduurkosten: alles wat een machine je kost van aankoop tot sloop. Welke van deze tellen mee? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'De verkoopwinst op wat de asset maakt',
-            'Energie over de hele levensduur',
+            'De winst op wat de machine maakt',
+            'De energie over al haar draaijaren',
             'Stilstand door storingen',
             'Afvoer aan het einde van het leven',
           ],
-          answers: ['Energie over de hele levensduur', 'Stilstand door storingen', 'Afvoer aan het einde van het leven'],
-          why: 'Levensduurkosten tellen aanschaf, installatie, energie, bediening, onderhoud, stilstand en afvoer. De verkoopwinst is opbrengst, geen kost.',
+          answers: ['De energie over al haar draaijaren', 'Stilstand door storingen', 'Afvoer aan het einde van het leven'],
+          why: 'Een goedkope machine die veel stroom vraagt of vaak stilstaat, is over tien jaar vaak de duurste. Daarom tel je alles wat ze kost bij elkaar. De winst op je producten is geen kostenpost, en is bij beide machines meestal gelijk.',
         },
         {
           q: 'Een bedrijf koopt een nieuwe machine zodra een reparatie meer dan de helft van de nieuwprijs kost. Wat voor regel is dat?',
@@ -3319,16 +3319,16 @@ export default {
           why: 'De regel kijkt naar de prijzen van vandaag. Een nieuwe machine kan veel minder stroom en onderhoud vragen, of de oude kan na de reparatie nog tien jaar mee. Gebruik de regel als begin en reken grote keuzes uit.',
         },
         {
-          q: 'Waarom reken je bij een besluit over repareren of vervangen equivalente jaarkosten uit?',
+          q: 'Repareren kost €10.000 en geeft een machine nog 5 jaar. Een nieuwe kost €15.000 en gaat 10 jaar mee. Je rekent beide om naar een bedrag per jaar, de equivalente jaarkosten. Waarom?',
           hint: 'Een bedrag per jaar maakt iets vergelijkbaar dat als totaal niet vergelijkbaar was. Wat kan er tussen twee opties verschillen, behalve de prijs?',
           options: [
-            'Om de aanschafprijs uit de vergelijking te halen',
-            'Om de energiekosten uit de vergelijking van de opties te halen',
-            'Om opties met een verschillende levensduur te vergelijken',
-            'Om de discontovoet niet te hoeven kiezen',
+            'Dan telt de aanschafprijs van de nieuwe machine niet meer mee',
+            'Dan hoef je de energiekosten van de twee niet te vergelijken',
+            'Dan kun je ze vergelijken, ook al gaan ze niet even lang mee',
+            'Dan hoef je geen rente per jaar te kiezen voor de berekening',
           ],
-          answer: 'Om opties met een verschillende levensduur te vergelijken',
-          why: 'Een pomp van €10.000 die 5 jaar meegaat lijkt goedkoper dan een van €15.000 die 10 jaar meegaat. Per jaar is het andersom. Door elke optie naar een jaarbedrag om te rekenen, vergelijk je eerlijk.',
+          answer: 'Dan kun je ze vergelijken, ook al gaan ze niet even lang mee',
+          why: 'Het totaalbedrag misleidt: repareren lijkt goedkoper, maar kost zo’n €2.000 per jaar en nieuw zo’n €1.500. Per jaar vergelijk je eerlijk. Energie en onderhoud tel je daar nog bij, en je kiest nog steeds een rentepercentage.',
         },
       ],
       practice: [

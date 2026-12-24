@@ -127,13 +127,13 @@ export default {
         {
           q: 'A part can fail in different ways, such as wear or overload. Why does that way of failing matter when you choose a maintenance task?',
           options: [
-            'It decides whether failure warns and depends on age',
-            'It shows which person caused the failure in the first place',
-            'It decides whether the failure falls under warranty',
+            'It decides whether you see it coming and whether age counts',
+            'It shows which person caused the failure',
+            'It decides whether the maker must pay for the failure',
             'It decides how fast the failure must be repaired',
           ],
-          answer: 'It decides whether failure warns and depends on age',
-          why: 'Degradation can be measured and often depends on age; an overload cannot be seen coming. That decides between inspection, planned replacement and redesign.',
+          answer: 'It decides whether you see it coming and whether age counts',
+          why: 'You see wear coming: you can measure it or replace in time. A sudden overload you cannot, and a new part breaks just as easily. There only a change in design or use helps. So the same maintenance for both does not work.',
         },
         {
           q: 'A technician reports: “The bearing is broken, new bearing in.” What is the best follow-up question?',
@@ -329,15 +329,15 @@ export default {
           why: 'Valves may wear out while seals fail early. In one pile that averages out and looks like chance. Per type you do see a pattern, and each type needs its own maintenance.',
         },
         {
-          q: 'Why do you include suspensions (units that were removed or are still running without having failed) in the analysis?',
+          q: 'You are working out how long a part lasts. Of the fifty, ten have failed; the other forty are still running. Why do you include those forty in the calculation too?',
           options: [
-            'Without suspensions the life comes out too short',
-            'They lower the eta of the part',
-            'Otherwise the number of units in the maintenance software does not match the analysis',
-            'They show which units will fail soon',
+            'Otherwise the part seems to have a shorter life than it has',
+            'Then the life comes out a bit lower and so safer',
+            'Otherwise the number in the maintenance software is wrong',
+            'They show which of the parts are going to fail soon',
           ],
-          answer: 'Without suspensions the life comes out too short',
-          why: 'If you ignore the units that survived, you count only failures and underestimate the life.',
+          answer: 'Otherwise the part seems to have a shorter life than it has',
+          why: 'If you look only at the ten, you count just the weakest. The forty still running have shown that they last longer, even if you do not know how much longer. In a Weibull analysis they are called suspensions.',
         },
         {
           q: 'You investigate whether a part fails through wear. You have just eight failures. The calculation points to wear. What is a fair conclusion?',
@@ -551,7 +551,7 @@ export default {
             'Reading the work order is enough, as the bearing says little',
           ],
           answer: 'Keep it tagged and photographed, and secure the machine log',
-          why: 'The part is your best witness. Cleaning or discarding wipes the story out, so you keep it, record it and add the data.',
+          why: 'The bearing shows how it failed: grooves, rust, discolouration. Tomorrow it may be gone with the scrap, and cleaning wipes the traces away. The log shows what happened just before, such as a high temperature.',
         },
         {
           q: 'A bearing has failed and you are going to find out why. In what order do you work?',
@@ -562,14 +562,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each situation to the level of root.',
+          q: 'A bearing failed. A cause can be physical (what happened to the material), human (what someone did) or latent (what was missing in the organisation). What kind of cause is each of these?',
           kind: 'match',
           pairs: [
-            ['The lubricant film broke and metal wore metal', 'Physical root'],
+            ['The grease no longer kept the metal apart, so it wore', 'Physical root'],
             ['The fitter topped up the grease by feel', 'Human root'],
             ['There is no tool, and nobody checks the greasing round', 'Latent root'],
           ],
-          why: 'The physical cause says what happened to the material, the human one what someone did or failed to do. The latent cause made that possible. Tackle that last one above all: with proper tools and a check, the next technician gets it right too.',
+          why: 'Tackle the latent cause above all. A new bearing solves the physical one until the next time, and a talk with the technician helps only him. With proper tools and a check, everyone gets it right.',
         },
       ],
       situation: {
@@ -916,14 +916,14 @@ export default {
           why: 'Suppose safety scores 5 and four other points score 1. Another machine scores 2 everywhere. If you add up, that one looks nearly as bad, although nobody gets hurt there. With the highest score the worst consequence keeps deciding.',
         },
         {
-          q: 'Two identical machines run in parallel and one can carry the full output. What happens to their production criticality?',
+          q: 'You give machines a score for how bad it is for production when they fail. Two identical machines run side by side, and one can handle all the work. What does that do to their score?',
           options: [
-            'It doubles, as there are now two machines',
-            'It stays equal to that of one machine',
-            'It falls: one failure stops nothing',
-            'It cannot be scored with an ordinary risk matrix',
+            'It doubles, because two machines can now fail',
+            'It stays the same, because the machines do not change',
+            'It falls, because production carries on after a failure',
+            'It lapses, because you cannot score a pair together',
           ],
-          answer: 'It falls: one failure stops nothing',
+          answer: 'It falls, because production carries on after a failure',
           why: 'If one fails, the other carries on and production notices nothing. So the consequence of a failure is small. Do watch for things they share, such as power or cooling water: if that fails, both stand still.',
         },
         {
@@ -947,7 +947,7 @@ export default {
             'They get a fast response time when they fail',
           ],
           answers: ['They get a check on spare parts', 'They get a fixed measurement round', 'They get a fast response time when they fail'],
-          why: 'A assets get a spares check, a measurement round and a response time. Running to failure belongs to C assets.',
+          why: 'The ranking is there to direct time and money. If an A machine fails it hurts a lot, so you want to follow its wear, have parts ready and send a technician fast. Running until it breaks suits machines where a failure costs little.',
         },
         {
           q: 'A ranking calls a compressor “critical”, with no explanation. Which question shows whether that is right?',
@@ -958,7 +958,7 @@ export default {
             'Which department asked for the compressor?',
           ],
           answer: 'What happens if it fails tonight, and how soon does it hurt?',
-          why: 'Criticality is about the consequence of failure. The question about tonight forces an answer about backup, buffer and bottleneck, instead of age or price.',
+          why: 'A machine is critical if its failure hurts a lot, and this question brings that out. If there is a spare, some stock or another route, it is not so bad. Age and price say nothing about what stands still tomorrow morning.',
         },
       ],
       practice: [
@@ -1126,15 +1126,15 @@ export default {
           why: 'The C stands for criticality. A table soon has dozens of lines, and you cannot tackle them all at once. With a score you put the heaviest at the top and start there.',
         },
         {
-          q: 'How far down should an equipment FMEA break an asset?',
+          q: 'You make a table of how a machine can fail (an FMEA), to choose maintenance from it. You can write a line for the whole machine, or for every bolt. How far down do you split?',
           options: [
-            'To the single bolt, ring and seal on the asset',
-            'To the machine as a whole, to keep it short',
-            'To the parts that failed last year',
-            'To where you plan a task or stock a spare',
+            'Down to the single bolts, rings and seals of the machine',
+            'Down to the machine as a whole, so the table stays short',
+            'Down to the parts that failed in the past year',
+            'Down to the part you check, replace or keep in stock',
           ],
-          answer: 'To where you plan a task or stock a spare',
-          why: 'You fill in the table to know what to do. At “the machine” you do not know that. With every bolt apart you get hundreds of lines nobody uses. So stop at the item you check, replace or keep in stock.',
+          answer: 'Down to the part you check, replace or keep in stock',
+          why: 'You fill in the table to know what to do. At “the machine” you do not know that, and with every bolt you get hundreds of lines nobody uses. If you look only at last year, you miss what may still come.',
         },
         {
           q: 'A team wrote down 32 ways in which a pump can fail. For just a small share of them there is a task in the maintenance plan. What is a good reaction?',
@@ -1321,18 +1321,18 @@ export default {
             'Equal to the average of the four stations',
           ],
           answer: 'Lower: the downtime of all the stations adds up',
-          why: 'In series every stopped station stops the line, so all the downtime counts and the line sits below the worst station.',
+          why: 'The line runs only when all four stations run. If the best station stops for an hour, the line stops for that hour too, on top of the hours of the worst one. A buffer between the stations absorbs short stops.',
         },
         {
-          q: 'An emergency generator is tested once a year. The test interval goes to once every six months and nothing else changes. What happens to its average unavailability?',
+          q: 'An emergency generator stands idle until the power fails. If it breaks, nobody notices until the next test. From now on you test every six months instead of every year. What happens to the share of the time that it is broken unnoticed?',
           options: [
-            'It halves: unavailability goes with the test interval',
-            'It stays the same: the test interval does not matter, the MTBF decides',
-            'It falls to a quarter: it goes with the interval squared',
-            'It falls to zero, because failures are then found in time',
+            'It halves, because a failure stays hidden half as long',
+            'It stays the same, because the generator breaks as often',
+            'It falls to a quarter, because you test twice as often',
+            'It falls to zero, because you find a failure in time',
           ],
-          answer: 'It halves: unavailability goes with the test interval',
-          why: 'You only notice that a generator is broken at the next test. If you test twice as often, a failure stays hidden half as long on average. It is not gone altogether, because something can always break just after a test.',
+          answer: 'It halves, because a failure stays hidden half as long',
+          why: 'On average a failure stays hidden for half the time between two tests. With a year that is six months, with half a year three. It is not gone altogether, because something can always break just after a test.',
         },
         {
           q: 'Two pumps are in parallel, so one can always run. Which of these is the biggest threat to that pair?',
@@ -1355,7 +1355,7 @@ export default {
             'That a cable is repaired within an hour after a fault',
           ],
           answer: 'That supply continues if one component fails',
-          why: 'N-1 means the grid can lose any one component, a cable or a transformer, and still supply everybody.',
+          why: 'The N stands for all the parts of the grid, the 1 for the one that fails. A cable can always break, so there must be another route for the power. That also lets you switch off a part for maintenance.',
         },
         {
           q: 'An installation has four rectifiers, of which three are needed for the full load. What kind of set-up is that?',
@@ -1537,7 +1537,7 @@ export default {
             'The annual cost of the intervention and the life',
           ],
           answer: 'Yearly failure probability and consequence in euros',
-          why: 'Risk in euros per year is the probability of failure per year times the consequence in euros. That makes a rare big failure comparable with a frequent small one.',
+          why: 'A machine with a 1% chance a year and €2 million of damage costs €20,000 a year on average. That way you can compare a rare disaster with a small problem that keeps coming back. What the intervention costs, you compare after that.',
         },
         {
           q: 'A grid operator weighs whether to tackle a cable section, working out the risk in euros. Which two numbers does it compare?',
@@ -1548,7 +1548,7 @@ export default {
             'The consequence of one failure with the equivalent annual cost',
           ],
           answer: 'The risk removed per year with the annual cost of the intervention',
-          why: 'Act if the risk removed per year is larger than the annual cost of the intervention, with the price spread over the life as an equivalent annual cost.',
+          why: 'The intervention does not bring in the whole risk, just the part that disappears. And risk counts per year, while you pay the price at once. So spread that price over the years the intervention works. If the risk removed is higher, it pays off.',
         },
         {
           q: 'A safety risk on an installation is higher than the company wants. What does the ALARP principle ask the company to do?',
@@ -1560,19 +1560,19 @@ export default {
             'Lower the risk until the cost grossly outweighs the gain',
           ],
           answer: 'Lower the risk until the cost grossly outweighs the gain',
-          why: 'ALARP, as low as reasonably practicable, sets the bar at gross disproportion between cost and gain, not at zero risk and not at an ordinary business case.',
+          why: 'With safety you do not stop as soon as a measure costs more than it brings in. You carry on until the cost is truly out of proportion. Zero risk is not required, because it is hardly ever possible. ALARP stands for “as low as reasonably practicable”.',
         },
         {
           q: 'A transformer gets a health index based on oil tests and age. Risk is chance of failure times consequence. What is that score mainly used for?',
           hint: 'Risk is made of probability and consequence. Which of those two do oil and age say something about?',
           options: [
             'The consequence in euros of a failure',
-            'The number of customers on the asset',
-            'The probability that the asset fails',
+            'The number of customers the transformer feeds',
+            'The probability that the transformer fails',
             'The cost of the intervention',
           ],
-          answer: 'The probability that the asset fails',
-          why: 'The health index scores the condition, and that drives the probability of failure; the consequence comes from what the asset feeds and where.',
+          answer: 'The probability that the transformer fails',
+          why: 'Oil tests and age say how worn the transformer is, and so how likely it is to give up. What a failure costs depends on something else: how many customers hang on it and whether another can take over.',
         },
         {
           q: 'You use risk in euros to decide whether an intervention on an asset pays off. In what order do you work it out?',
@@ -1651,7 +1651,7 @@ export default {
       title: 'Functions: what must the asset do?',
       pre: [
         {
-          q: 'Which of these is a properly written function for a plant’s compressed-air system?',
+          q: 'Before you choose maintenance, you write down for each installation what it must do. That way you know later when it is failing. What do you write down for the compressed-air system of a plant?',
           options: [
             'Make enough compressed air for the whole plant, always',
             'Run reliably, without any breakdowns or unplanned stops',
@@ -1659,7 +1659,7 @@ export default {
             'Be a modern, energy-efficient and well-maintained system',
           ],
           answer: 'Supply at least 6.5 bar at each machine, up to 900 m³/h',
-          why: 'A function says what the asset must do, for whom, and to what standard. Only with the number can you tell whether it is working.',
+          why: 'If you measure 5.8 bar at a machine, you see at once that the system falls short. With “enough”, “reliably” or “modern” everyone can think of something different, and you never know for sure whether something is wrong.',
         },
       ],
       parts: [
@@ -1757,31 +1757,31 @@ export default {
             'A functional failure: the pump misses the users’ standard',
           ],
           answer: 'A functional failure: the pump misses the users’ standard',
-          why: 'Failure is defined against the users’ standard, not against “running”. Partial loss of function counts.',
+          why: 'Whether a pump fails depends on what the users need, not on whether it runs. It is 30 m³ an hour short, so the process behind it suffers. That way you notice a problem before the pump stops altogether.',
         },
         {
-          q: 'Which of these is a secondary function of a pump that moves acid?',
+          q: 'The primary function of a machine is the reason you buy it. A secondary function is what else it must be able to do. A pump moves acid. Which of these is a secondary function?',
           hint: 'Pumping is the main job. What else do you expect, precisely because this is acid?',
           options: [
-            'Pump 40 m³/h of acid to the reactor',
-            'Keep the acid in, without leaks',
+            'Bring 40 m³ of acid an hour to the reactor',
+            'Keep the acid inside, without leaking',
             'Run around the clock in three shifts',
             'Have a standby pump that takes over',
           ],
-          answer: 'Keep the acid in, without leaks',
-          why: 'Containing the liquid is a secondary function; moving 40 m³/h to the reactor is the primary one. Losing containment can matter more than losing flow.',
+          answer: 'Keep the acid inside, without leaking',
+          why: 'You buy the pump to move acid, but the acid must stay inside. So a pump that delivers enough and still leaks is failing too, and that can be more dangerous than too little acid. Running in shifts or a spare beside it describes the situation, not a task of this pump.',
         },
         {
-          q: 'Which of these belong to the operating context of a pump? Select all that apply.',
+          q: 'Two identical pumps may need very different maintenance, because they run in different situations. What belongs to that situation, the operating context? Select all that apply.',
           kind: 'all',
           options: [
             'The purchase price of the pump',
-            'Running alone or with a standby pump',
-            'Running around the clock or in one shift',
-            'Running on clean water or on slurry',
+            'Whether there is a standby pump beside it',
+            'Whether the pump runs day and night or one shift',
+            'Whether clean water or water with sand goes through it',
           ],
-          answers: ['Running alone or with a standby pump', 'Running around the clock or in one shift', 'Running on clean water or on slurry'],
-          why: 'The context is the circumstance the pump works in: standby or not, running hours and medium. The purchase price does not change what a failure means.',
+          answers: ['Whether there is a standby pump beside it', 'Whether the pump runs day and night or one shift', 'Whether clean water or water with sand goes through it'],
+          why: 'Water with sand wears a pump much faster. If you run day and night, there is no quiet moment for a repair. And without a spare a failure stops everything. The purchase price changes nothing about how the pump wears or what a failure does.',
         },
         {
           q: 'A compressed-air plant still delivers pressure and flow nicely. Which failure does a team miss that looks only at the primary function?',
@@ -1949,7 +1949,7 @@ export default {
       said: 'What engineers say: “That’s a hidden failure. You find out the standby doesn’t start on the day you need it.”',
       recall: [
         {
-          q: 'Which of these is a properly stated failure mode?',
+          q: 'In a maintenance analysis you write down how a pump can fail, so that you can choose a task for it. Which line is useful for that?',
           options: [
             'Pump fails during the night shift',
             'Pump has a problem with its bearings again',
@@ -2002,7 +2002,7 @@ export default {
             'Plan a yearly replacement of the part',
           ],
           answer: 'Run it to failure and fix it when it breaks',
-          why: 'When no task is worth doing and the consequence is only cost, running to failure is a valid choice.',
+          why: 'Maintenance must bring in more than it costs. Here it does not, and nobody is at risk, so waiting until it breaks is the cheapest choice. Do keep a part ready if you need it often. With a safety risk you may not choose this.',
         },
         {
           q: 'RCM is a method that decides with seven questions what maintenance a machine needs. Which of these questions belong to it? Select all that apply.',
@@ -2019,13 +2019,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each task to the situation it is meant for.',
+          q: 'For four parts of a plant you choose the maintenance task that fits best. Which situation goes with which task?',
           kind: 'match',
           pairs: [
-            ['Failure-finding test', 'A standby pump that never has to run'],
-            ['Vibration measurement', 'Bearing damage visible weeks ahead'],
-            ['Scheduled replacement', 'A part with a clear wear-out age'],
-            ['Redesign', 'A safety risk no task is worth'],
+            ['Test now and then whether it still works', 'A standby pump that never has to run'],
+            ['Follow the vibrations', 'Bearing damage visible weeks ahead'],
+            ['Replace it at a fixed age', 'A part with a clear wear-out age'],
+            ['Change the design', 'A danger that no task makes small enough'],
           ],
           why: 'You only notice a dead standby pump when you test it. Bearing damage announces itself, so you can follow it. With wear at a fixed age you get ahead of the failure. If no task helps against a danger, the design has to change.',
         },
@@ -2072,13 +2072,13 @@ export default {
         {
           q: 'A plant wants to start a reliability programme: a lasting effort to make machines fail less. What usually stalls it first?',
           options: [
-            'The lack of a predictive maintenance software platform',
+            'Too little software that predicts failures beforehand',
             'Too few sensors fitted on the critical machines',
             'Poor failure data and breakdowns eating all the time',
             'A shortage of budget for new machines',
           ],
           answer: 'Poor failure data and breakdowns eating all the time',
-          why: 'Most programmes die in the reactive trap: no time to prevent, because everyone is busy fixing.',
+          why: 'If you repair all day, you have no hour left to prevent failures. And without good records nobody knows which failure comes back most. Sensors and software do not solve that: someone needs time for those too. So start small, with the few worst machines.',
         },
       ],
       parts: [
@@ -2179,23 +2179,23 @@ export default {
           options: [
             'Wait until the data are better before analysing anything',
             'Cut the list to a dozen codes chosen with technicians',
-            'Buy a predictive platform that cleans the data for you',
+            'Buy software that cleans up the bad data for you',
             'Retrain the technicians on the existing code list',
           ],
           answer: 'Cut the list to a dozen codes chosen with technicians',
-          why: 'A short list that technicians helped choose gets used, so future data become usable.',
+          why: 'With ninety codes nobody with dirty hands looks up the right one. From a short list in their own words technicians do choose well, certainly if they helped make it. The old data gets no better, but after a few months you can trust the new.',
         },
         {
-          q: 'Which of these is a leading indicator for a reliability programme?',
+          q: 'A plant is working on fewer failures. It wants a figure that shows this very month whether it is on the right track, before the number of failures falls. Which figure fits?',
           hint: 'Which measure can you already see moving this month, before there are fewer failures?',
           options: [
-            'Downtime hours on the line last quarter',
-            'MTBF of the bottleneck machine this year',
-            'Maintenance cost per year for the site',
-            'Share of planned work in the schedule',
+            'The hours of downtime on the line last quarter',
+            'The time between failures over this year',
+            'The maintenance cost per year for the site',
+            'The share of the work that was planned ahead',
           ],
-          answer: 'Share of planned work in the schedule',
-          why: 'A leading indicator changes before the result does. If you plan more work beforehand, you see it this very month. Less downtime and lower costs follow only months later. That way you can adjust before it is too late.',
+          answer: 'The share of the work that was planned ahead',
+          why: 'If you plan more work beforehand, you see it in this figure at once. Less downtime and lower costs follow only months later. That way you can adjust before it is too late. A figure that runs ahead of the result is called a leading indicator.',
         },
         {
           q: 'You worked out which failure each maintenance task should prevent. For one check there is none to be found, and it is not compulsory either. What do you do with it?',
@@ -2209,16 +2209,16 @@ export default {
           why: 'The check costs time on every round and brings nothing. It can even do harm: a cover that is opened often lets dirt in. Those hours are better spent on a failure that does occur.',
         },
         {
-          q: 'When is a failure a repeat failure that calls for a root-cause analysis?',
+          q: 'Finding the deeper cause of every failure takes too much time. So a plant does it for a repeat failure. Which failure is one?',
           hint: 'An analysis costs time. Think about what has to be the same, and how often it has to come back.',
           options: [
-            'Same asset and mode, three times or more in a year',
-            'A failure with the longest downtime of the year',
-            'A failure a technician could not fix on their own',
-            'A failure in the first month after an overhaul',
+            'The same failure on the same machine, three times in a year',
+            'The failure with the longest downtime of the whole year',
+            'A failure that a technician could not fix on their own',
+            'A failure in the first month after a major overhaul',
           ],
-          answer: 'Same asset and mode, three times or more in a year',
-          why: 'A repeat on the same asset and failure mode shows that the last fix did not remove the cause.',
+          answer: 'The same failure on the same machine, three times in a year',
+          why: 'If the same part fails in the same way again, the repair did not remove the cause. So the next one is coming too. Three times a year is a common limit. A long stop also deserves a look, but it is not yet a repeat.',
         },
         {
           q: 'A programme to make machines fail less runs as a loop. In what order do you start?',
@@ -2408,7 +2408,7 @@ export default {
             'Make the sample smaller so the result looks better',
           ],
           answer: 'Review that work: drop it or link it to an objective',
-          why: 'Work that cannot be traced to an objective breaks the line of sight. A review removes work that serves nothing or gives it a goal; a procedure about it leaves the work itself unchanged.',
+          why: 'Work that serves no objective costs hours needed elsewhere. Sometimes there is a good reason, but nobody remembers it: then write it down. A smaller sample or a procedure changes nothing about the work itself.',
         },
         {
           q: 'Finance, operations and maintenance each keep their own budget as low as possible. What does that mean for the company as a whole?',
@@ -2428,15 +2428,15 @@ export default {
           why: 'You get a certificate when you meet requirements, and those are in ISO 55001. ISO 55000 explains the terms and ISO 55002 helps with putting it into practice. NTA 8120 does set requirements, but it was made for grid operators.',
         },
         {
-          q: 'Why are grid operators the textbook case of asset management, even for other organisations such as manufacturers?',
+          q: 'Asset management is choosing deliberately when you maintain or replace machines and installations. Grid operators, who run power and gas networks, are its best-known example. Why them?',
           options: [
-            'They have few assets with short lives',
-            'They are the sole organisations that get an ISO 55001 certificate',
-            'They have many assets with long lives and a regulator watching',
-            'Their maintenance has nothing to do with company objectives',
+            'They have few installations, and those do not last long',
+            'They are the sole companies that can get a certificate',
+            'They have many things that last long, and a regulator',
+            'They need not link their maintenance to objectives',
           ],
-          answer: 'They have many assets with long lives and a regulator watching',
-          why: 'Many assets, long lives and oversight call for a fixed decision system. Manufacturers can certify too.',
+          answer: 'They have many things that last long, and a regulator',
+          why: 'A cable lies there for decades, so a choice made now has a long effect. A grid operator has thousands of them and cannot replace everything at once. And the regulator asks why it chooses what. Then you need fixed rules. Other companies can do the same.',
         },
         {
           q: 'Every job on an asset should trace back to an objective (line of sight). Put that chain from top to bottom.',
@@ -2604,7 +2604,7 @@ export default {
             'Divide the unit-years by the cost of the failures',
           ],
           answer: 'Divide the failures by the unit-years the valves ran',
-          why: 'The failure rate is failures divided by the unit-years the valves ran together. The age of one valve says nothing about the running time of the fleet.',
+          why: 'Five hundred valves running for a year give 500 running years together. If 5 fail, the rate is 5 in 500: 1% a year. The age of the oldest says nothing about what the other 499 did. Repairs and cost are different questions.',
         },
         {
           q: 'A type of motor fails at random, with a mean time between failures (MTBF) of 10 years. So each year about 1 in 10 of the motors still running fails. Which statement fits best?',
@@ -2643,7 +2643,7 @@ export default {
             'After a year 5% of the failure causes have been solved',
           ],
           answer: 'After a year about 5% of the fleet is expected to have failed',
-          why: 'R is the chance that a unit still works after a year. So about 95% of a big fleet runs the year without failing and the other 5% fails.',
+          why: 'The R stands for reliability: the chance that one unit gets through the year without a failure. So with a thousand units, about 950 are still running after a year. This number does not say how long a unit lasts on average.',
         },
         {
           q: 'A maker quotes an MTBF of 100 years for a type of cable. What does that figure say?',
@@ -2659,9 +2659,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps to get an MTBF from fleet data in order.',
+          q: 'A plant has hundreds of identical valves and counts how many fail each year. From that you want the MTBF: the mean time between two failures of one valve. Put the steps in order.',
           kind: 'order',
-          items: ['Add up the unit-years of the fleet', 'Divide the failures by the unit-years', 'Divide one by that failure rate'],
+          items: ['Add up the running years of all the valves', 'Divide the number of failures by that total of years', 'Divide 1 by that result, the chance of failure per year'],
           why: 'Five hundred valves that each run for a year give 500 unit-years. If 5 fail, the rate is 5 divided by 500: 1% a year. One divided by 1% gives an MTBF of 100 years. Each step needs the number from the step before.',
         },
         {
@@ -2811,16 +2811,16 @@ export default {
       said: 'What engineers say: “The repair took an hour. The other four were the walk to the store and the search for the key.”',
       recall: [
         {
-          q: 'Which two things set the operational availability of a machine?',
+          q: 'You want to know what share of the time a machine can really run, counting all the waiting after a failure. That is called operational availability. Which two things do you need for it?',
           hint: 'Draw a week as a timeline with blocks of running and blocks of standstill. What changes the look of that line?',
           options: [
             'The purchase price of the machine and how old it is',
             'The number of operators of the machine and their shifts',
             'The interval between inspections and how long each one takes',
-            'The time between failures and the length of each whole stop',
+            'The time between failures and how long each stop lasts',
           ],
-          answer: 'The time between failures and the length of each whole stop',
-          why: 'Availability is MTBF ÷ (MTBF + MTTR): the running time between failures set against the whole stop of each failure. Price, age and shift pattern do not appear in it.',
+          answer: 'The time between failures and how long each stop lasts',
+          why: 'If a machine keeps running for 90 hours and then stands still for 10, it can run 90% of the time. So you improve it in two ways: fewer failures, or shorter stops. The price and the number of operators do not change those hours.',
         },
         {
           q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of the press’s downtime?',
@@ -2831,7 +2831,7 @@ export default {
             'At the technician’s hourly rate for the repair',
           ],
           answer: 'As overtime to catch up, not as lost margin',
-          why: 'The cost per hour is lost margin only where output is really lost. Elsewhere it is mostly overtime to catch up.',
+          why: 'The line behind it can make up the lost hour later, so no sales are lost. You do pay extra hours to catch up. With a bottleneck that is different: what you miss there you cannot make up anywhere, and then the full margin counts.',
         },
         {
           q: 'A machine stood still for 24 hours: 4 hours of repair and 20 hours of waiting. Inherent availability shows what the machine itself can do, operational availability what the plant really notices. What counts in the operational figure but not in the inherent one?',
@@ -2876,13 +2876,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it measures.',
+          q: 'A machine stands still after a failure. You want to know how much of that time was real repair and how much was waiting. What does each term measure?',
           kind: 'match',
           pairs: [
-            ['Inherent availability', 'Counts only the active repair time'],
-            ['Operational availability', 'Counts the whole stop, waiting included'],
-            ['Active repair time', 'The hands-on work of fixing the failure'],
-            ['Logistic delay', 'Waiting until parts are at the job'],
+            ['Inherent availability', 'The share of time the machine can run, leaving out the waiting'],
+            ['Operational availability', 'The share of time the machine can run, with all the waiting included'],
+            ['Active repair time', 'The time a technician is really working on the failure'],
+            ['Logistic delay', 'The time the job stands still until the parts are there'],
           ],
           why: 'If the two availabilities are almost equal, you wait little and have to improve the machine itself. If the operational one is much lower, the loss is in waiting: for a technician, a part or a permit.',
         },
@@ -3018,15 +3018,15 @@ export default {
       said: 'What engineers say: “That gearbox is insurance. You don’t judge insurance by how often you claim.”',
       recall: [
         {
-          q: 'How do you work out the expected shortage cost per year when a critical spare is missing?',
+          q: 'You are not sure whether to stock an expensive spare part. First you estimate what it costs per year not to have it. How do you work that out?',
           options: [
-            'The purchase price of the part times the chance of failure',
-            'The yearly holding cost divided by the lead time',
-            'Chance of failure per year times downtime cost in the lead time',
-            'The downtime cost per hour times the number of hours in a full year',
+            'The price of the part times the chance of a failure per year',
+            'The cost of keeping it divided by the lead time of the part',
+            'The chance of a failure per year times the damage while you wait',
+            'The damage per hour of downtime times the 8,760 hours of a year',
           ],
-          answer: 'Chance of failure per year times downtime cost in the lead time',
-          why: 'A shortage only costs money when a failure comes and the part is missing. So you weigh the downtime cost during the lead time by the chance of failure per year.',
+          answer: 'The chance of a failure per year times the damage while you wait',
+          why: 'Without a spare a failure stops you until the new part arrives. If the chance of such a failure is 5% a year and the wait costs €400,000, that is €20,000 a year. Compare that with what keeping it costs per year.',
         },
         {
           q: 'A spare part on the shelf costs money every year: interest, space, insurance and loss of value. How much is that together per year, by rule of thumb?',
@@ -3035,7 +3035,7 @@ export default {
           why: 'Interest and space alone take a good part; ageing and insurance come on top. A gearbox of €80,000 costs you €12,000 to €20,000 a year that way. Put that next to the downtime it prevents.',
         },
         {
-          q: 'A plant keeps an expensive spare gearbox, because a new one takes months to arrive. Which change most often lets it do without that spare?',
+          q: 'A plant keeps an €80,000 spare gearbox, because a new one takes nine months to arrive. Which change lets it do without that spare?',
           options: [
             'Ordering a new gearbox as soon as one is used',
             'Finding a company that delivers one within a few days',
@@ -3058,21 +3058,21 @@ export default {
         },
         {
           q: 'Motors and pumps that go to a workshop for overhaul and come back: which group of spares do they belong to?',
-          options: ['Consumables', 'Repairables', 'Insurance spares', 'Dead stock'],
-          answer: 'Repairables',
-          why: 'Repairables go to a workshop and come back. Consumables are used up; insurance spares are held against risk.',
+          options: ['Consumables: you use them up and order them again', 'Repairables: you have them overhauled and use them again', 'Insurance spares: they lie ready for a rare disaster', 'Dead stock: it lies there without anyone needing it'],
+          answer: 'Repairables: you have them overhauled and use them again',
+          why: 'Overhauling a motor is much cheaper than buying a new one. So it keeps going round: from the machine to the workshop and back on the shelf. Make sure one is ready while the other is away.',
         },
         {
-          q: 'Which of these belong to dead stock? Select all that apply.',
+          q: 'A store often holds dead stock: parts that cost money and space and are no use to anyone any more. Which of these belong to it? Select all that apply.',
           kind: 'all',
           options: [
-            'A critical spare that has lain unused for years',
+            'An expensive part kept ready for a critical machine',
             'Spares for a machine scrapped years ago',
-            'The same part under three part numbers',
-            'A filter that is reordered at its reorder point',
+            'Duplicate parts, because they were ordered under three numbers',
+            'A filter that you reorder when five are left',
           ],
-          answers: ['Spares for a machine scrapped years ago', 'The same part under three part numbers'],
-          why: 'Dead stock is stock with no purpose or no one watching. A critical spare that was never used can be money well kept, and a reorder point is normal stock control.',
+          answers: ['Spares for a machine scrapped years ago', 'Duplicate parts, because they were ordered under three numbers'],
+          why: 'You no longer need parts for a scrapped machine. And if the same part is listed under three numbers, you keep buying it while two still lie there. A critical part that stays unused is different: that is insurance against long downtime.',
         },
         {
           q: 'A filter is a consumable: the stock slowly runs out. When do you order again?',
@@ -3248,7 +3248,7 @@ export default {
           why: 'No choice gets you the €120,000 back. Compare only what repairing and replacing cost from now on. Money already spent like this is called a sunk cost, and it feels like a reason to carry on when it is not.',
         },
         {
-          q: 'A repair-or-replace case values downtime at €3,000 an hour for a machine on a line with spare capacity. Which question do you ask first?',
+          q: 'You must choose: repair a machine or buy a new one. The calculation says every hour of downtime costs €3,000 in lost sales. The line has capacity to spare. Which question do you ask first?',
           options: [
             'What did the machine cost when it was bought, and how old is it?',
             'Which supplier builds the new machine, and what is its price?',
@@ -3256,7 +3256,7 @@ export default {
             'Where does this figure come from, do we really lose the sale?',
           ],
           answer: 'Where does this figure come from, do we really lose the sale?',
-          why: 'An hourly downtime figure is an assumption about lost sales. With spare capacity the output can often be made up, so the cost may only be overtime.',
+          why: 'A line with capacity to spare can make up the lost hour later. Then you lose no sales and may just pay overtime. With too high a figure a new machine soon looks attractive. So first check the number that decides the result.',
         },
         {
           q: 'You compare two pumps on life-cycle cost (LCC) for an investment proposal. What does that comparison need most to be fair?',
@@ -3268,14 +3268,14 @@ export default {
             'The costs the supplier names in the quote',
           ],
           answer: 'The same period and all the costs for each option',
-          why: 'Different periods or missing cost types tip the comparison before you start.',
+          why: 'If you count one pump over 5 years and the other over 10, the first looks cheap because years are missing. If you leave out power, the cheapest purchase wins, while power is often the biggest cost of a pump.',
         },
         {
-          q: 'Which of these belong to the life-cycle cost of an asset? Select all that apply.',
+          q: 'You compare two machines on life-cycle cost: everything a machine costs you from purchase to scrapping. Which of these count? Select all that apply.',
           kind: 'all',
-          options: ['The sales profit on what the asset makes', 'Energy over its whole life', 'Downtime from failures', 'Disposal at the end of its life'],
-          answers: ['Energy over its whole life', 'Downtime from failures', 'Disposal at the end of its life'],
-          why: 'Life-cycle cost counts purchase, installation, energy, operation, maintenance, downtime and disposal. Sales profit is income, not cost.',
+          options: ['The profit on what the machine makes', 'The energy over all its running years', 'Downtime from failures', 'Disposal at the end of its life'],
+          answers: ['The energy over all its running years', 'Downtime from failures', 'Disposal at the end of its life'],
+          why: 'A cheap machine that needs a lot of power or often stands still is often the dearest after ten years. So you add up everything it costs. The profit on your products is not a cost, and is usually the same for both machines.',
         },
         {
           q: 'A company buys a new machine as soon as a repair costs more than half the price of a new one. What kind of rule is that?',
@@ -3289,16 +3289,16 @@ export default {
           why: 'The rule looks at today’s prices. A new machine may need far less power and maintenance, or the old one may last another ten years after the repair. Use the rule as a start and work out big choices properly.',
         },
         {
-          q: 'Why do you work out equivalent annual cost when you decide on repair or replacement?',
+          q: 'A repair costs €10,000 and gives a machine another 5 years. A new one costs €15,000 and lasts 10 years. You convert both to an amount per year, the equivalent annual cost. Why?',
           hint: 'An amount per year makes comparable what was not comparable as a total. What can differ between two options, apart from the price?',
           options: [
-            'To take the purchase price out of the comparison',
-            'To take the energy out of the comparison',
-            'To compare options with different lives',
-            'To avoid having to choose a discount rate',
+            'Then the purchase price of the new machine no longer counts',
+            'Then you need not compare the energy cost of the two',
+            'Then you can compare them, though they do not last equally long',
+            'Then you need not choose a yearly interest rate for the sum',
           ],
-          answer: 'To compare options with different lives',
-          why: 'A pump of €10,000 that lasts 5 years looks cheaper than one of €15,000 that lasts 10 years. Per year it is the other way round. By converting each option to a yearly amount you compare fairly.',
+          answer: 'Then you can compare them, though they do not last equally long',
+          why: 'The total misleads: the repair looks cheaper, but costs about €2,000 a year and new about €1,500. Per year you compare fairly. You still add energy and maintenance, and you still choose an interest rate.',
         },
       ],
       practice: [
