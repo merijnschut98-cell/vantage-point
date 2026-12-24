@@ -931,10 +931,10 @@ export default {
           why: 'You do not block; you show what you give up to get something else, and the sponsor chooses. Deciding on scope yourself is not something you do alone.',
         },
         {
-          q: 'Your project is green, but you are working on in the evenings. Which sign points most strongly to scope creep?',
-          options: ['The sponsor asks critical questions about progress', 'The team discusses the project risks weekly in its team meeting', 'A supplier delivers a week later than agreed', 'New people join your meetings and the goal sentence shifts'],
-          answer: 'New people join your meetings and the goal sentence shifts',
-          why: 'New stakeholders bring new wishes, and a shifting goal shows the project is changing. Critical questions or weekly risks belong to a healthy project, and a late delivery is an issue, not growth of the scope.',
+          q: 'According to the plan your project is on schedule, but every week you are hours short. You suspect scope creep: work that nobody agreed to is slipping in unnoticed. What points to that most strongly?',
+          options: ['The sponsor asks critical questions about progress', 'The team discusses the project risks weekly in its team meeting', 'A supplier delivers a week later than agreed', 'New people join in with wishes, and the goal gets broader'],
+          answer: 'New people join in with wishes, and the goal gets broader',
+          why: 'Every new wish costs hours, and when the goal gets broader, the work grows along without anyone deciding so. Critical questions and discussing risks every week belong to a healthy project. A late delivery is annoying, but it does not make your project bigger.',
         },
         {
           q: 'Your team builds an extra report into the dashboard because it looks good. Nobody asked for it. What is this?',
