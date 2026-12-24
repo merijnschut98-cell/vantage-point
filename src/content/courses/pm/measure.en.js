@@ -1203,7 +1203,7 @@ export default {
           q: 'A sponsor wants a shorter lead time without more people. What does Little’s law suggest?',
           options: ['Lower the work in progress: start fewer items until the pile shrinks', 'Raise the work in progress, so that nobody waits for work', 'Speed up the steps by 10%, since the lead time follows the speed', 'Add buffers between the steps, so that waiting is absorbed'],
           answer: 'Lower the work in progress: start fewer items until the pile shrinks',
-          why: 'At the same throughput, lead time falls only when the pile falls. A bigger pile or more buffers lengthen the wait, and a 10% faster step shortens the process time but not the pile.',
+          why: 'At the same throughput, lead time falls only when the pile falls. A bigger pile or more buffers lengthen the wait, and a 10% faster step shortens the process time but not the pile. Little’s law works beside your bed too: with ten unread books, one added and one finished a month, a book waits ten months on average.',
         },
         {
           q: 'A request has 6 hours of process time and a lead time of 15 working days of 8 hours. What is the process cycle efficiency?',

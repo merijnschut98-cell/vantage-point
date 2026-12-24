@@ -1943,7 +1943,7 @@ export default {
             "Neither the cost nor the cash shows up until the product has been delivered",
           ],
           answer: "Cash goes out in March, but the cost shows in the P&L when the product is sold",
-          why: "Material is paid when bought but booked as cost when the product is sold, so cash and the P&L move in different months.",
+          why: "Material is paid when bought but booked as cost when the product is sold, so cash and the P&L move in different months. Your holiday allowance shows the gap the other way round: you earn it every month and your employer books it as a cost then, but for most people it only reaches the bank in May or June.",
         },
         {
           hint: 'Think of your own money: which spending is used up once paid, and which leaves you with a thing you own?',

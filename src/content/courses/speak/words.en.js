@@ -309,7 +309,7 @@ export default {
             'Record what is left',
             'Listen back for anything the listener now misses',
           ],
-          why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording.',
+          why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording. Cutting takes time. More than 350 years ago Blaise Pascal wrote that he had only made a letter so long because he had no time to make it shorter. So cut before the stand-up, not during it.',
           hint: 'Which step has to wait until another is finished?',
         },
         {

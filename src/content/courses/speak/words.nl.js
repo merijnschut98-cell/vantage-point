@@ -306,7 +306,7 @@ export default {
             'Neem op wat er overblijft',
             'Luister terug of de ander nu iets mist',
           ],
-          why: 'Eerst gaat weg wat de luisteraar niets kost, dan pas inhoud. Of je te veel schrapte, hoor je pas in de opname.',
+          why: 'Eerst gaat weg wat de luisteraar niets kost, dan pas inhoud. Of je te veel schrapte, hoor je pas in de opname. Inkorten kost tijd. Blaise Pascal schreef al, ruim 350 jaar geleden, dat hij een brief alleen zo lang had gemaakt omdat hij geen tijd had om hem korter te maken. Schrap dus vóór de stand-up, niet tijdens.',
           hint: 'Welke stap kun je pas doen als een andere klaar is?',
         },
         {

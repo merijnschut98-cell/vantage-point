@@ -115,7 +115,7 @@ export default {
             'Dat de training voor nog meer mensen herhaald moet worden',
           ],
           answer: 'Dat de instructie of de training beter moet',
-          why: 'Een fout die veel mensen delen wijst naar het systeem: de instructie of de training. Onoplettendheid of verzet verklaart geen patroon van acht van twaalf.',
+          why: 'Een fout die veel mensen delen wijst naar het systeem: de instructie of de training. Onoplettendheid of verzet verklaart geen patroon van acht van twaalf. Op het hockeyveld ook: rennen bij het druk zetten acht spelers de verkeerde kant op, dan zet je geen acht man op de bank. Je legt het drukzetten opnieuw uit.',
         },
         {
           q: 'De nieuwe omstelchecklist gaat over zes weken live. Wanneer geef je de training aan de operators?',

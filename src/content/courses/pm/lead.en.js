@@ -3484,7 +3484,7 @@ export default {
               'The team ends and people need a proper close',
             ],
           ],
-          why: 'Each stage has its own mark, and the end of a team needs a proper close.',
+          why: 'Each stage has its own mark, and the end of a team needs a proper close. A hockey season ends with an evening at the clubhouse, a project often with one email. Adjourning asks for a bit more: thank people by name.',
         },
         {
           kind: 'all',

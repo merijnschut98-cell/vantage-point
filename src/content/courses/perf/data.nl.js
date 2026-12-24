@@ -2984,7 +2984,7 @@ export default {
       "Of er orders bij zijn die veel langer hebben geduurd"
      ],
      "answer": "Of er orders bij zijn die veel langer hebben geduurd",
-     "why": "Het gemiddelde vat de gevallen samen. Uitschieters kunnen erin verstopt zitten; je ziet ze alleen bij de losse gevallen."
+     "why": "Het gemiddelde vat de gevallen samen. Uitschieters kunnen erin verstopt zitten; je ziet ze alleen bij de losse gevallen. Een gemiddelde kan zelfs niemand beschrijven: van 4.063 man vliegend personeel van de Amerikaanse luchtmacht (1952) zat niet één bij alle tien lichaamsmaten rond het gemiddelde."
     },
     {
      "q": "Een ploeg doet vier reparaties in ongeveer 10 dagen en vier in ongeveer 30. Het gemiddelde is 20. Wat vertel je een klant?",

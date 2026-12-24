@@ -1757,7 +1757,7 @@ export default {
           q: 'Where do you keep a client’s data during the project?',
           options: ['On your own laptop, so you can keep working offline', 'In a free cloud tool that is easy to share with the client', 'In an e-mail folder, sorted per client', 'Where agreed, such as on the client’s own systems'],
           answer: 'Where agreed, such as on the client’s own systems',
-          why: 'The processor agreement or NDA sets where data may live; private tools are a common leak.',
+          why: 'The processor agreement or NDA sets where data may live; private tools are a common leak. Your voice can leak too: name the client and their numbers out loud on the train and the whole carriage hears it, and you never even sent a file.',
         },
         {
           q: 'Which term goes with which description?',

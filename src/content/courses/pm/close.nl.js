@@ -3675,7 +3675,7 @@ export default {
             "Niet, want de NPS kijkt naar de uitersten van de schaal en niet naar het midden"
           ],
           "answer": "Als passief: hij telt mee in het aantal antwoorden, maar niet in de aftreksom",
-          "why": "Een 8 is passief: tevreden, maar niet enthousiast. Passieven tellen in het totaal mee en niet in de aftreksom van promotors min critici."
+          "why": "Een 8 is passief: tevreden, maar niet enthousiast. Passieven tellen in het totaal mee en niet in de aftreksom van promotors min critici. Op een Nederlandse school is een 8 iets om thuis te vertellen. In deze score levert hij je geen punt op. Vraag dus wat er een 9 van had gemaakt."
         },
         {
           "q": "Je bureau heeft dit jaar twaalf klantevaluaties. De partners willen de NPS vergelijken met vorig jaar. Waar haal je het meeste uit?",

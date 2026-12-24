@@ -587,7 +587,7 @@ export default {
           ],
           answer: 'Twee tellen stil zijn en dan rustig antwoorden',
           close: 'Meteen antwoorden, zodat je zeker en krachtig klinkt',
-          why: 'Een korte stilte geeft je ruimte om te kiezen en klinkt overwogen. Meteen antwoorden lijkt zeker, maar vergroot de kans op een gejaagd antwoord.',
+          why: 'Een korte stilte geeft je ruimte om te kiezen en klinkt overwogen. Meteen antwoorden lijkt zeker, maar vergroot de kans op een gejaagd antwoord. Bij ja-neevragen in tien talen kwam zelfs in het traagste, Deens, het antwoord gemiddeld na een halve seconde. Twee tellen is veel langer. Geen wonder dat het voor jou eeuwig duurt.',
         },
         {
           q: 'Je spreekt voor een internationaal team in een videogesprek. Wat helpt? Kies alle juiste antwoorden.',

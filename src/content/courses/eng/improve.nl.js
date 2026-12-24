@@ -515,7 +515,7 @@ export default {
             "Omdat operators veranderingen van die datum beter onthouden dan oude",
           ],
           answer: "Omdat een probleem dat op een datum begint meestal een trigger heeft",
-          why: "Gereedschap, programma’s, leveranciers, mensen en onderhoudsklussen zijn de gebruikelijke triggers.",
+          why: "Gereedschap, programma’s, leveranciers, mensen en onderhoudsklussen zijn de gebruikelijke triggers. Thuis net zo: “niemand is eraan geweest” betekent meestal dat iemand eraan is geweest. Vraag wat er veranderde, niet wie het deed.",
         },
         {
           q: "Een tegelpers maakt geglazuurde vloertegels. Koppel elke notitie bij het probleem aan de lijn van de is/is-niet-tabel waar die thuishoort.",

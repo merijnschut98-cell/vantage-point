@@ -899,7 +899,7 @@ export default {
           kind: 'all',
           options: ['What the job costs the customer', 'Which switch, in which station', 'Whether it has to be open or closed', 'What to check afterwards'],
           answers: ['Which switch, in which station', 'Whether it has to be open or closed', 'What to check afterwards'],
-          why: 'Each step names the switch and the station, open or close, by whom and in what order, and what to check afterwards. The cost to the customer is not in the switching plan.',
+          why: 'Each step names the switch and the station, open or close, by whom and in what order, and what to check afterwards. The cost to the customer is not in the switching plan. If the time moves, check again. In 2006 a German 380 kV line went off over three hours early for the cruise ship Norwegian Pearl: more than 15 million European households without power.',
         },
       ],
       practice: [

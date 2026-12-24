@@ -795,7 +795,7 @@ export default {
           q: 'Why is a one-hour peak of 120% usually less harmful than weeks at 120%?',
           options: ['The oil cools faster during short peaks', 'A transformer heats up slowly, over hours', 'Peaks mostly happen at night, when it is cool', 'The tap changer absorbs the extra current'],
           answer: 'A transformer heats up slowly, over hours',
-          why: 'Its thermal inertia means a short peak never reaches the full temperature.',
+          why: 'Its thermal inertia means a short peak never reaches the full temperature. Compare it with sport: a ten-second sprint is fine, that pace for two full halves is not. A transformer, too, can take more for a short while than for hours.',
         },
         {
           q: 'Why are secondary substation transformers rarely oil-sampled?',

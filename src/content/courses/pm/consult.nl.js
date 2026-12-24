@@ -1790,7 +1790,7 @@ export default {
           q: 'Waar bewaar je de data van een klant tijdens het project?',
           options: ['Op je eigen laptop, zodat je ook offline kunt werken', 'In een gratis cloudtool die makkelijk te delen is', 'In een mailmap, gesorteerd per klant', 'Waar afgesproken, bijvoorbeeld in de systemen van de klant'],
           answer: 'Waar afgesproken, bijvoorbeeld in de systemen van de klant',
-          why: 'De verwerkersovereenkomst of NDA bepaalt waar data mag staan; privétools zijn een bekend lek.',
+          why: 'De verwerkersovereenkomst of NDA bepaalt waar data mag staan; privétools zijn een bekend lek. En je stem is ook een lek: noem je in de trein hardop de klant en zijn cijfers, dan luistert de hele coupé mee, en je hebt niet eens een bestand verstuurd.',
         },
         {
           q: 'Welk begrip hoort bij welke beschrijving?',

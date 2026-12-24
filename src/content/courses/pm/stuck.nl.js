@@ -1078,7 +1078,7 @@ export default {
             "Je legt het schriftelijk vast en niet telefonisch"
           ],
           "answer": "Je noemt een concreet moment en houdt je eraan",
-          "why": "Een nagekomen belofte bouwt vertrouwen; een vage klinkt als ontwijken."
+          "why": "Een nagekomen belofte bouwt vertrouwen; een vage klinkt als ontwijken. “We moeten snel eens koffie doen” is een belofte die niemand hoeft na te komen. “Donderdag om tien uur” wel."
         },
         {
           "q": "Een leverancier meldt dat de levering van morgen niet komt en je weet nog niet waarom. Wat zet je in je eerste bericht aan de klant?",
@@ -2638,7 +2638,7 @@ export default {
             "Een manager die zelf een datum en een naam noemt bij het besluit in de zaal"
           ],
           "answer": "Een toezegging zonder naam en datum, met nieuwe vragen erachteraan",
-          "why": "Een vage toezegging laat iemand ja zeggen zonder iets te hoeven doen. De nieuwe vragen houden het besluit open."
+          "why": "Een vage toezegging laat iemand ja zeggen zonder iets te hoeven doen. De nieuwe vragen houden het besluit open. De term pocket veto komt uit de Amerikaanse politiek: gaat het Congres uiteen voor de tien tekendagen om zijn, dan stopt de president een wet door niet te tekenen. Daar valt niet eens over te stemmen."
         },
         {
           "q": "Iemand knikt in de stuurgroep, maar je vermoedt dat de eigen baas er anders over denkt. Welke vraag aan die persoon helpt het meest?",

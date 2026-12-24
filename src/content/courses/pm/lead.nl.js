@@ -3484,7 +3484,7 @@ export default {
               'Het team stopt en mensen hebben een goede afsluiting nodig',
             ],
           ],
-          why: 'Elke fase heeft een eigen kenmerk, en het einde van een team vraagt een afsluiting.',
+          why: 'Elke fase heeft een eigen kenmerk, en het einde van een team vraagt een afsluiting. Een hockeyseizoen sluit je af met een avond in het clubhuis, een project vaak met één mailtje. Adjourning vraagt iets meer: bedank mensen bij naam.',
         },
         {
           kind: 'all',
