@@ -4,9 +4,12 @@
 // Loaded with the first lesson that has one (lesson.js), like the drawings and the cards themselves.
 import { h } from './dom.js';
 import { flipTo } from './flashcard.js';
-import { modelSvg, turnSign, SHAPE_NAMES } from './modelshapes.js';
+import { modelSvg, turnSign, drawing } from './modelshapes.js';
 
-export const canDraw = (model) => !!model && SHAPE_NAMES.includes(model.shape);
+// Drawn once to be sure: a card that this version cannot draw is left out, and the lesson runs without it.
+export function canDraw(model) {
+  try { return drawing(model, 'nl')[0].length > 0; } catch { return false; }
+}
 
 // A click on one of these is theirs, never a turn.
 const OWN = ['button', 'a', 'summary', 'input'];

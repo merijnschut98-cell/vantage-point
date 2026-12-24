@@ -216,13 +216,14 @@ test('one hint at a time: tap first, the swipe after the first turn, and never a
 
 test('without the card file the lesson runs as before', async () => {
   const counts = [];
-  for (const extra of [{}, { loadModels: async () => { throw new Error('offline'); } }, { loadModels: async () => ({ 'eng.maintenance.failure.bathtub': { shape: 'later' } }) }]) {
+  for (const extra of [{}, { loadModels: async () => { throw new Error('offline'); } }, { loadModels: async () => ({ 'eng.maintenance.failure.bathtub': { shape: 'later' } }) }, { loadModels: async () => ({ 'eng.maintenance.failure.bathtub': { shape: 'curve', draw: { later: 1 } } }) }]) {
     const { root } = await open({ state: seen(), extra });
     counts.push([...root.querySelectorAll('.reel-card')].length);
     stops.pop()();
   }
   assert.equal(counts[1], counts[0] - 1);
   assert.equal(counts[2], counts[0] - 1, 'a drawing this version does not know');
+  assert.equal(counts[3], counts[0] - 1, 'data this version cannot draw');
 });
 
 test('only the value true of the hint mark survives in storage', () => {
