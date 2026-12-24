@@ -105,7 +105,7 @@ export default {
       q: 'Je verbeterproject op drie lijnen loopt. Welke van deze tekenen wijzen op een politiek gevecht eromheen? Vink alle juiste aan.',
       options: ['Een planner vraagt of hij je analyse een week eerder mag inzien', 'Je pilotdatum wordt verschoven in een overleg waar je niet bij was', 'Een ploegleider stelt in de workshop scherpe vragen over je methode', 'Eén afdeling, financiën, betwist je cijfers; de andere nemen ze aan', 'Het maandelijkse fabrieksoverleg loopt alweer een kwartier uit', 'Je sponsor, die je wekelijks sprak, heeft ineens geen tijd meer voor je'],
       answers: ['Je pilotdatum wordt verschoven in een overleg waar je niet bij was', 'Eén afdeling, financiën, betwist je cijfers; de andere nemen ze aan', 'Je sponsor, die je wekelijks sprak, heeft ineens geen tijd meer voor je'],
-      why: 'Besluiten in overleggen waar je niet bij was, data die maar één afdeling betwist en een sponsor die ineens geen tijd heeft zijn de tekenen die de les noemt. Eerder je analyse willen zien, kritische vragen in een workshop en een overleg dat uitloopt horen bij gewoon projectleven, niet bij politiek.',
+      why: 'Besluiten in overleggen waar je niet bij was, data die maar één afdeling betwist en een sponsor die ineens geen tijd heeft wijzen op zo’n gevecht. Eerder je analyse willen zien, kritische vragen in een workshop en een overleg dat uitloopt horen bij gewoon projectleven, niet bij politiek.',
     },
     {
       id: 'b11',
@@ -316,9 +316,9 @@ export default {
       source: { lesson: 'pm.lead.situational', quote: 'GROW past bij losse vragen, zoals een collega die vastzit op een klantkwestie; Toyota Kata past bij dagelijks oefenen op één proces.' },
       kind: 'best',
       q: 'Een teamleider wil de omstelltijd op één pers dagelijks stap voor stap verbeteren, met jou als coach. Welke aanpak past het beste?',
-      options: ['Toyota Kata: een storyboard en dagelijks een korte coachingscyclus bij het bord', 'De verbetering aan hem delegeren en afspreken dat hij problemen bij jou meldt', 'Stap voor stap opschrijven wat hij moet doen, zodat hij het kan uitvoeren', 'Een wekelijks GROW-gesprek over de omstelltijd, met een nieuwe vraag om goed over na te denken'],
-      answer: 'Toyota Kata: een storyboard en dagelijks een korte coachingscyclus bij het bord',
-      close: 'Een wekelijks GROW-gesprek over de omstelltijd, met een nieuwe vraag om goed over na te denken',
+      options: ['Toyota Kata: een bord met het doel en de proeven, en elke dag een kort vragengesprek erbij', 'De verbetering aan hem delegeren en afspreken dat hij problemen bij jou meldt', 'Stap voor stap opschrijven wat hij moet doen, zodat hij het kan uitvoeren', 'Een wekelijks gesprek over de omstelltijd langs doel, werkelijkheid, opties en wil (GROW)'],
+      answer: 'Toyota Kata: een bord met het doel en de proeven, en elke dag een kort vragengesprek erbij',
+      close: 'Een wekelijks gesprek over de omstelltijd langs doel, werkelijkheid, opties en wil (GROW)',
       why: 'Dagelijks oefenen op één proces is waar Toyota Kata voor is. GROW is ook coachen en wint bij losse vragen, maar bouwt geen dagelijkse gewoonte op. Instrueren past bij iemand zonder ervaring, en delegeren is te vroeg voor iemand die het nog moet leren.',
     },
     {

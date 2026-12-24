@@ -537,7 +537,7 @@ export default {
       level: 2,
       source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Build it backwards. Start at the goal and ask: by which benefit will we see that we are there?' },
       kind: 'mc',
-      q: 'An airline wants to cut late departures. In the first workshop for the benefits map, one participant starts with a list of features of the new planning software. Which question should the facilitator ask instead?',
+      q: 'An airline wants to cut late departures. In the first workshop on what the programme should deliver, one participant starts with a list of features of the new planning software. Which question should the facilitator ask instead?',
       options: [
         'Which supplier has the most complete planning software for departures?',
         'Which features of the planning software can we build first with the budget we have?',

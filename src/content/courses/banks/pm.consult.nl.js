@@ -130,7 +130,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'De kans op een risico maal de extra dagen die het zou kosten.' },
       kind: 'mc',
-      q: 'Je maakt twee offertes met een vaste prijs en reserveert extra dagen voor risico’s. Opdracht 1: 30% kans op 12 extra dagen. Opdracht 2: 25% kans op 8, 50% kans op 3 en 10% kans op 15 extra dagen. Voor welke opdracht reserveer je meer, en hoeveel dagen meer?',
+      q: 'Je maakt twee offertes met een vaste prijs en telt voor risico’s per opdracht de extra dagen op die je gemiddeld kunt verwachten. Opdracht 1: 30% kans op 12 dagen. Opdracht 2: 25% kans op 8, 50% kans op 3 en 10% kans op 15 dagen. Voor welke opdracht reken je meer extra dagen, en hoeveel meer?',
       options: [
         'Opdracht 1, 3,6 dagen meer',
         'Opdracht 2, 14 dagen meer',
@@ -244,7 +244,7 @@ export default {
       topic: 'advisor',
       level: 2,
       source: { lesson: 'pm.consult.roles', quote: 'Een helper die de klant helpt zijn eigen probleem te zien en op te lossen (Schein).' },
-      q: 'De directeur van een ziekenhuis vraagt je om te “kijken waarom ontslag zo lang duurt”. In het eerste uur merk je dat de verpleegkundigen en de artsen het probleem heel verschillend omschrijven. Welke volgende stap is de beste voor een procesadviseur?',
+      q: 'De directeur van een ziekenhuis vraagt je te kijken waarom ontslag zo lang duurt. De verpleegkundigen en de artsen omschrijven het probleem heel verschillend. Welke volgende stap is de beste voor een procesadviseur, die de klant helpt het zelf op te lossen?',
       options: [
         'Een week lang zelf de ontslagdata bestuderen en dan de directeur je diagnose presenteren van welke groep de vertraging veroorzaakt',
         'De verpleegkundigen en de artsen elk de ontslagstappen laten tekenen zoals zij ze zien, en de tekeningen samen vergelijken',

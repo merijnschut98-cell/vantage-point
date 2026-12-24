@@ -135,7 +135,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'The chance of a risk times the extra days it would cost.' },
       kind: 'mc',
-      q: 'You are writing two fixed-price bids and set aside extra days for risks. Job 1: a 30% chance of 12 extra days. Job 2: a 25% chance of 8, a 50% chance of 3 and a 10% chance of 15 extra days. For which job do you set aside more, and how many days more?',
+      q: 'You are writing two fixed-price bids and add, for each job, the extra days for risks that you can expect on average. Job 1: a 30% chance of 12 days. Job 2: a 25% chance of 8, a 50% chance of 3 and a 10% chance of 15 days. For which job do you count more extra days, and how many more?',
       options: [
         'Job 1, 3.6 days more',
         'Job 2, 14 days more',
@@ -252,7 +252,7 @@ export default {
       topic: 'advisor',
       level: 2,
       source: { lesson: 'pm.consult.roles', quote: 'A helper who helps the client see and solve his own problem (Schein).' },
-      q: 'A hospital director asks you to “look at why discharge takes so long”. In the first hour you notice that the ward nurses and the doctors describe the problem very differently. Which next step fits a process consultant best?',
+      q: 'A hospital director asks you to look at why discharge takes so long. The ward nurses and the doctors describe the problem very differently. Which next step is best for a process consultant, who helps the client solve it themselves?',
       options: [
         'Study a week of discharge data on your own, and then present the director with your diagnosis of which group causes the delay',
         'Ask the nurses and the doctors to each draw the discharge steps as they see them, and compare the drawings together',

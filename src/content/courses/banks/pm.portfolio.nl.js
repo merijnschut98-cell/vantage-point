@@ -538,7 +538,7 @@ export default {
       level: 2,
       source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Bouw hem achterstevoren. Begin bij het doel en vraag: aan welke baat zien we dat we er zijn?' },
       kind: 'mc',
-      q: 'Een luchtvaartmaatschappij wil minder vertraagde vertrekken. In de eerste workshop voor de batenkaart begint een deelnemer met een lijst van functies van de nieuwe planningssoftware. Welke vraag moet de gespreksleider in plaats daarvan stellen?',
+      q: 'Een luchtvaartmaatschappij wil minder vertraagde vertrekken. In de eerste workshop over wat het programma moet opleveren begint een deelnemer met een lijst functies van de nieuwe planningssoftware. Welke vraag moet de gespreksleider in plaats daarvan stellen?',
       options: [
         'Welke leverancier heeft de beste planningssoftware voor vertrekken?',
         'Welke functies van de planningssoftware kunnen we met het budget dat we hebben eerst bouwen?',

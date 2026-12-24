@@ -105,7 +105,7 @@ export default {
       q: 'Your improvement project on three lines is running. Which of these signs point to a political fight around it? Tick all that apply.',
       options: ['A planner asks whether they can see your analysis a week earlier', 'Your pilot date is moved in a meeting you were not invited to', 'A shift leader asks sharp questions about your method in the workshop', 'One department, finance, keeps questioning your figures; the others accept them', 'The monthly plant meeting runs a quarter of an hour over time again', 'Your sponsor, who met you weekly, suddenly has no time for you'],
       answers: ['Your pilot date is moved in a meeting you were not invited to', 'One department, finance, keeps questioning your figures; the others accept them', 'Your sponsor, who met you weekly, suddenly has no time for you'],
-      why: 'Decisions taken in meetings you were not in, your data questioned by only one department and a sponsor who suddenly has no time are the signs the lesson names. Wanting to see the analysis early, critical questions in a workshop and a meeting that runs over are ordinary project life, not politics.',
+      why: 'Decisions taken in meetings you were not in, your data questioned by only one department and a sponsor who suddenly has no time point to such a fight. Wanting to see the analysis early, critical questions in a workshop and a meeting that runs over are ordinary project life, not politics.',
     },
     {
       id: 'b11',
@@ -315,9 +315,9 @@ export default {
       source: { lesson: 'pm.lead.situational', quote: 'GROW fits one-off questions, such as a colleague stuck on a client issue; Toyota Kata fits daily practice on one process.' },
       kind: 'best',
       q: 'A team leader wants to improve the changeover time on one press step by step every day, with you as coach. Which approach fits best?',
-      options: ['Toyota Kata: a storyboard and a short daily coaching cycle at their board', 'Delegate the improvement to them, and agree that they come to you with problems', 'Write down step by step what they have to do, so they can carry it out', 'A weekly GROW conversation about the changeover time, with a fresh question to think about'],
-      answer: 'Toyota Kata: a storyboard and a short daily coaching cycle at their board',
-      close: 'A weekly GROW conversation about the changeover time, with a fresh question to think about',
+      options: ['Toyota Kata: a board with the goal and the experiments, and a short round of questions at it daily', 'Delegate the improvement to them, and agree that they come to you with problems', 'Write down step by step what they have to do, so they can carry it out', 'A weekly talk about the changeover time along goal, reality, options and will (GROW)'],
+      answer: 'Toyota Kata: a board with the goal and the experiments, and a short round of questions at it daily',
+      close: 'A weekly talk about the changeover time along goal, reality, options and will (GROW)',
       why: 'Practising daily on one process is what Toyota Kata is for. GROW is also coaching and wins for single questions, but does not build a daily habit. Directing fits someone without experience, and delegating is too early for someone who still has to learn it.',
     },
     {
