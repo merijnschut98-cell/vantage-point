@@ -1482,7 +1482,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
    The ring in the page colour keeps it apart from what passes under it. */
 .btn-chunky.trail-go, .btn.opener-begin { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
 .trail-stop { scroll-margin-bottom: 84px; }
-/* v18 T2: the topic test's stop under the flag, and the level test rows. */
+/* v18 T2: the practice test rows. */
 .tests { display: flex; flex-direction: column; gap: 8px; }
 .tests .topic-title { margin: 0; }
 .test-rows { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
@@ -1699,14 +1699,14 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .module-names { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
 .module-done { flex: none; margin: 0; min-height: 44px; display: flex; align-items: center; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .module-side, .module-book { display: flex; flex-direction: column; min-width: 0; }
-.module-next { display: block; width: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
+.module-next { display: flex; flex-direction: column; min-height: calc(120px + 10em); width: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
 button.module-next { cursor: pointer; transition: border-color var(--motion-fast) var(--ease-standard); }
 @media (hover: hover) { button.module-next:hover { border-color: var(--accent); } }
 .module-next:focus-visible, .ch-head:focus-visible, .ls-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.next-scene { display: block; width: 100%; height: 140px; object-fit: cover; background: var(--line); }
-/* Room for a title of two lines, so the page does not move when the title comes in; the same for a lesson's row. */
+.next-scene { flex: 1 0 auto; display: block; width: 100%; height: 120px; object-fit: cover; background: var(--line); }
+/* The card keeps its height and the painting takes what the text leaves, so nothing under it moves when the title
+   comes in and no strip stays empty. A lesson's row keeps room for a title of two lines. */
 .next-text { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; }
-.next-lesson .next-text { min-height: 8.75em; }
 .next-label, .next-line { font-size: var(--text-sm); line-height: 1.4; color: var(--muted); }
 .next-title { min-height: 1.25em; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.25; letter-spacing: var(--tracking-tight); color: var(--heading); overflow-wrap: anywhere; }
 .next-review { align-self: center; }
@@ -1747,11 +1747,12 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
 .about-body > * { margin: 0; }
 /* Under the chapters: quiet, one below the other. */
 .module-book > :not(.chapter):not(.chapters) { margin: 0; padding: 16px 4px; border-top: 1px solid var(--border-subtle); }
-.module-book .test-chip { padding: 8px 0; margin-right: 12px; border: 0; background: none; color: var(--accent-dark); text-align: left; white-space: normal; }
+/* The level tests two by two, the topic tests one below the other; the tick stands behind the name. */
+.module-book .test-chip { width: 100%; justify-content: flex-start; padding: 8px 0; border: 0; background: none; color: var(--accent-dark); text-align: left; white-space: normal; }
 .module-book .test-chip.locked { color: var(--muted); }
-.module-book .test-rows { gap: 0 8px; }
-.module-book .test-chip { min-width: 44px; }
-.module-book .topic-tests { flex-direction: column; }
+.module-book .test-chip .ico { order: 1; }
+.module-book .test-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.module-book .topic-tests { grid-template-columns: minmax(0, 1fr); }
 /* The check's button comes when its questions are counted: its room is kept. */
 .module-book .known-item:empty { display: block; min-height: 44px; }
 
@@ -1795,7 +1796,7 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
   .screen.module-screen { max-width: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 40px; align-items: start; align-content: start; }
   .module-screen > .module-head { grid-column: 1 / -1; }
   .module-side { position: sticky; top: 24px; }
-  .next-scene { height: 280px; }
+  .module-next { min-height: calc(240px + 10em); }
   .ls-row { min-height: 4em; }
 }
 /* the kernzin (17 Nov): the lesson in one line, above the reading or the film */
@@ -1952,13 +1953,11 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* End of charts */
 .film-end { margin: 16px 0 0; }
 .film-end .film-btn { width: auto; font-size: var(--text-sm); }
-/* A topic path with four levels, the flag and a test stop is 20 px too wide at 320 px: trim the cells and lines there. */
 
 /* ---- Micro lessons (a lesson in 3 to 8 short parts) ----
    Rendered at the end state; the animation only runs from the start values, so reduced motion
    (which kills animation above) loses nothing. */
 
-/* The path stop with some, not all, micro lessons done: a thin ring and "3/6" under the level. */
 .lesson-parts { margin-left: auto; }
 /* Film cleanup (10 Dec): the text introduction of a module without an intro film. */
 .module-intro-p { margin: 0 0 8px; line-height: 1.55; }
