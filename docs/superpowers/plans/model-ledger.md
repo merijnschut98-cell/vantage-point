@@ -1245,3 +1245,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Hard cases: plan for nine, first two written | sonnet | - | - | - | validator 0 errors; blind review started |
 | 2026-12-24 | Contradictions, 9 grid and IT modules | opus | - | - | - | 27 rows repaired; one safety sentence also stands in the switchgear lesson and film; review plus repair started |
 | 2026-12-24 | Merge and review of 43 Projecten repairs; lint byplace rewritten | opus | 71 | 28 min | 353k | merged into dev; question lint total 0 |
+| 2026-12-24 | Final review, two Speaking modules opened | opus | 78 | 150 min | 147k | merged into dev for v801 |
+| 2026-12-24 | Blind review of cases ovenlager and golive | opus | 52 | 19 min | 246k | good after repairs; 8 rewritten options need a blind check |
