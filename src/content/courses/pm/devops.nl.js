@@ -842,11 +842,11 @@ export default {
           options: [
             'Hij maakt validatie overbodig, want alles is automatisch',
             'Hij legt elke test en versie vast als bewijs voor de auditor',
-            'Hij is in de farmaceutische industrie niet toegestaan',
-            'Hij vervangt de kwaliteitsafdeling bij de validatie',
+            'Hij laat de auditor elke versie goedkeuren voordat die live gaat',
+            'Hij test zo vaak dat documentatie per versie niet meer nodig is',
           ],
           answer: 'Hij legt elke test en versie vast als bewijs voor de auditor',
-          why: 'Validatie vraagt aantoonbaar testen met documentatie. Een pipeline levert dat automatisch, waar handwerk fouten maakt.',
+          why: 'Validatie vraagt aantoonbaar testen met documentatie. Een pipeline levert dat automatisch, waar handwerk fouten maakt. De auditor bekijkt het bewijs achteraf en keurt geen versies goed.',
         },
         {
           kind: 'match',

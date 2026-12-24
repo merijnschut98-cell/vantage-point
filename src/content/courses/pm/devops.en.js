@@ -842,11 +842,11 @@ export default {
           options: [
             'It makes validation unnecessary, since everything is automatic',
             'It records every test and version as evidence for the auditor',
-            'It is not permitted in the pharmaceutical industry',
-            'It replaces the quality department in the validation',
+            'It has the auditor approve every version before it goes live',
+            'It tests so often that documentation per version is no longer needed',
           ],
           answer: 'It records every test and version as evidence for the auditor',
-          why: 'Validation asks for demonstrable testing with documentation. A pipeline delivers that automatically, where manual work makes errors.',
+          why: 'Validation asks for demonstrable testing with documentation. A pipeline delivers that automatically, where manual work makes errors. The auditor reviews the evidence afterwards and does not approve versions.',
         },
         {
           kind: 'match',

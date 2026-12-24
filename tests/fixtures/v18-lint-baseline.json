@@ -42,9 +42,7 @@
   "pm.portfolio": {},
   "pm.consult": {},
   "pm.agile": {},
-  "pm.devops": {
-    "offtopic": 1
-  },
+  "pm.devops": {},
   "pm.itproject": {
     "absolute": 0,
     "offtopic": 0,
