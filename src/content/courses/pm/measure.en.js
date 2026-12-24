@@ -973,7 +973,7 @@ export default {
           q: 'Next week you will sit in with a team. You want to know how many percent more requests they finish while you watch than normally. You record what is normal beforehand. Put the steps in order.',
           kind: 'order',
           items: ['Take the weekly average from the system for earlier weeks', 'Count the weekly average in the weeks you sit in', 'Subtract the system average from the observed average', 'Divide the difference by the system average'],
-          why: 'First you record the normal level, then you count while sitting in, then you take the difference and divide it by the normal level. With 40 normally and 47 while you watch, that is 7 of 40: 17.5%.',
+          why: 'Without the usual number you have nothing to compare with. You divide the difference by that usual number, because you want to know how much faster it went than normal. From 40 to 47 is 7 out of 40: 17.5%.',
         },
       ],
       situation: {

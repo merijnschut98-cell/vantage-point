@@ -973,7 +973,7 @@ export default {
           q: 'Volgende week ga je meekijken bij een team. Je wilt weten hoeveel procent meer aanvragen ze tijdens het meekijken afronden dan normaal. Wat normaal is, leg je vooraf vast. Zet de stappen in volgorde.',
           kind: 'order',
           items: ['Neem het weekgemiddelde uit het systeem van eerdere weken', 'Tel het weekgemiddelde in de weken dat je meekijkt', 'Trek het systeemgemiddelde af van het geobserveerde gemiddelde', 'Deel het verschil door het systeemgemiddelde'],
-          why: 'Eerst leg je het gewone niveau vast, dan tel je tijdens het meekijken, dan neem je het verschil en deel je dat door het gewone. Bij 40 normaal en 47 tijdens het meekijken is dat 7 van 40: 17,5%.',
+          why: 'Zonder het gewone aantal heb je niets om mee te vergelijken. Het verschil deel je door dat gewone aantal, want je wilt weten hoeveel sneller het ging dan normaal. Van 40 naar 47 is 7 op 40: 17,5%.',
         },
       ],
       situation: {
