@@ -42,9 +42,7 @@
   "eng.transformers": {
     "offtopic": 15
   },
-  "eng.switchgear": {
-    "offtopic": 23
-  },
+  "eng.switchgear": {},
   "eng.gridplanning": {
     "offtopic": 17
   },
