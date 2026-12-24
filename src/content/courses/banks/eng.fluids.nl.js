@@ -110,7 +110,7 @@ export default {
           'Roest en aanslag hebben de wand ruwer en de doorsnede nauwer gemaakt'
         ],
         [
-          'Een korte skid met veel bochten en afsluiters verliest veel meer druk dan zijn lengte doet vermoeden',
+          'Een korte unit op een frame met veel bochten en afsluiters verliest veel meer druk dan zijn lengte doet vermoeden',
           'De onderdelen geven elk een eigen verlies, gelijk aan een stuk rechte buis'
         ],
         [
@@ -164,14 +164,14 @@ export default {
         lesson: 'eng.fluids.sizing',
         quote: 'Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat.'
       },
-      q: 'Een ontwerper dimensioneert een nieuwe leiding voor een afschuifverdunnende verf met de ontwerpsnelheden voor water, 1 tot 3 m/s, en kiest een pomp op de drukval die voor water wordt verwacht. De verf stroomt bij het geplande debiet langzaam en in lagen. Wat vraag je?',
+      q: 'Een ontwerper dimensioneert een nieuwe leiding voor een verf die dunner wordt als je hem roert (afschuifverdunnend), met de ontwerpsnelheden voor water, 1 tot 3 m/s, en kiest een pomp op de drukval die voor water wordt verwacht. De verf stroomt bij het geplande debiet langzaam en in lagen. Wat vraag je?',
       options: [
         'Vraag om een ruwere leidingwand, zodat de verf beter mengt en de stroming meteen turbulent wordt',
-        'Vraag om de reologie van de verf en een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
+        'Vraag hoe de verf stroomt (haar reologie) en om een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
         'Vraag om de dichtheid van de verf, want de dichtheid bepaalt de wrijving van een dik product',
         'Vraag nergens om: de waterregels zitten aan de veilige kant, want een dikkere vloeistof verliest minder druk dan water doet in een leiding'
       ],
-      answer: 'Vraag om de reologie van de verf en een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
+      answer: 'Vraag hoe de verf stroomt (haar reologie) en om een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
       why: 'Dikke producten zoals verf, sauzen en yoghurt zijn vaak afschuifverdunnend: ze worden dunner naarmate ze sneller geschoven worden, dus de viscositeit is niet één getal. Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat, dus de waterregels voor snelheid en drukval gaan niet op. Voor het dimensioneren heb je reologiedata nodig en meestal een verdringerpomp. Een ruwere wand maakt een dik product niet turbulent, en een dikkere vloeistof verliest meer druk, niet minder.'
     },
     {
@@ -330,7 +330,7 @@ export default {
         lesson: 'eng.fluids.cavitation',
         quote: 'Boven het ontwerpdebiet draaien verhoogt NPSHr.'
       },
-      q: 'Een koelwaterpomp draait vandaag rustig, met een bescheiden NPSH-marge. De productie wil 30% meer debiet door dezelfde pomp en dezelfde zuigleiding. Wat vraag je de procesengineer als eerste?',
+      q: 'Een koelwaterpomp draait vandaag rustig, met een kleine reserve tegen dampbellen bij de pompinlaat (de NPSH-marge). De productie wil 30% meer debiet door dezelfde pomp en dezelfde zuigleiding. Wat vraag je de procesengineer als eerste?',
       options: [
         'Of de persleiding wijd genoeg is voor het nieuwe debiet, want cavitatie begint aan de perszijde van een pomp',
         'Of de motor vermogen over heeft, want de grootte van de motor bepaalt of een pomp caviteert',
@@ -348,7 +348,7 @@ export default {
         lesson: 'eng.fluids.cavitation',
         quote: 'NPSHa (available, beschikbaar) volgt uit de installatie: de druk op het vloeistofoppervlak als opvoerhoogte, plus de vloeistofhoogte boven de pompinlaat, min de wrijving in de zuigleiding (de leiding van tank naar pomp), min de dampspanning als opvoerhoogte.'
       },
-      q: 'Een transferpomp zuigt water aan dat kookt in een vat onder vacuüm, en caviteert. De druk op het vloeistofoppervlak is gelijk aan de dampspanning. De operators willen het met één wijziging verhelpen. Welke wijziging doet dat?',
+      q: 'Een transferpomp zuigt water aan dat kookt in een vat onder vacuüm, en caviteert: in de pomp vormen zich dampbellen. De druk op het vloeistofoppervlak is gelijk aan de dampspanning. De operators willen het met één wijziging verhelpen. Welke wijziging doet dat?',
       options: [
         'Een dieper vacuüm op het vat trekken, zodat de vloeistof bij een lagere temperatuur kookt',
         'Een grotere waaier plaatsen, want meer opvoerhoogte aan de perszijde geeft meer beschikbare NPSH aan de zuigzijde',
@@ -486,7 +486,7 @@ export default {
       },
       q: 'Een productkoeler koelt normaal 4.000 kg per uur product van 70 naar 30 °C en verwarmt zijn koelwater van 15 naar 28 °C. Vandaag verlaat het product de koeler op 35 °C en het koelwater op 33 °C. Productdebiet, producttemperatuur aan de ingang en de ingangstemperatuur van het koelwater (15 °C) zijn niet veranderd. Waar kijk je eerst?',
       options: [
-        'Naar vervuiling op de platen: een lagere U verklaart waarom het product warmer uitkomt, wat vaak voorkomt',
+        'Naar vervuiling op de platen: een lagere warmteoverdracht (U) verklaart waarom het product warmer uitkomt, wat vaak voorkomt',
         'Naar de productpomp: een lager productdebiet zou het warmere product verklaren',
         'Naar de koelwatertemperatuur: een warmere ingang zou de warmere uitgang verklaren',
         'Naar de koelwatertoevoer: het water warmt meer op terwijl het minder warmte opneemt, dus zijn debiet is gedaald'
@@ -516,7 +516,7 @@ export default {
         lesson: 'eng.fluids.lmtd',
         quote: 'Vervuiling (fouling) voegt een weerstand toe, de vervuilingsweerstand (fouling resistance): 1 / U vuil = 1 / U schoon + vervuilingsweerstand, in m² °C per W.'
       },
-      q: 'Een leverancier biedt een compacte platenwisselaar aan voor een melkkoeler en heeft hem zonder vervuilingsmarge gedimensioneerd: “de schone U is zo hoog dat een dun laagje aanslag niet uitmaakt.” Wat antwoord je?',
+      q: 'Een leverancier biedt een compacte platenwisselaar aan voor een melkkoeler en heeft hem zonder vervuilingsmarge gedimensioneerd: “de warmteoverdracht van schone platen (U) is zo hoog dat een dun laagje aanslag niet uitmaakt.” Wat antwoord je?',
       options: [
         'Ga akkoord: een hoge schone U betekent dat er geen aanslag op de platen kan ontstaan, dus een vervuilingsmarge is niet nodig',
         'Vraag om een vervuilingsweerstand en extra oppervlak: bij een hoge U kost dezelfde aanslag een groter deel van U',
@@ -534,7 +534,7 @@ export default {
         lesson: 'eng.fluids.lmtd',
         quote: 'Een krappe naderingstemperatuur verkleint de LMTD, dus het oppervlak moet groeien.'
       },
-      q: 'Een warmteterugwinwisselaar is te koop met drie plaatpakketten. Een krappe nadering wint meer warmte terug maar vraagt veel meer plaatoppervlak. De leverancier geeft de eenvoudige terugverdientijd van elke stap: van de ruimste naar de middelste nadering 2 jaar, van de middelste naar de krapste nadering 10 jaar. De fabriek accepteert stappen die zichzelf binnen 5 jaar terugbetalen, zoals de Nederlandse energiebesparingsplicht vraagt, en de wisselaar gaat minstens 15 jaar mee. Wat is de beste keuze?',
+      q: 'Een warmteterugwinwisselaar is te koop met drie plaatpakketten. Een krappe nadering, waarbij de twee stromen bijna elkaars temperatuur halen, wint meer warmte terug maar vraagt veel meer plaatoppervlak. De leverancier geeft de eenvoudige terugverdientijd van elke stap: van de ruimste naar de middelste nadering 2 jaar, van de middelste naar de krapste nadering 10 jaar. De fabriek accepteert stappen die zichzelf binnen 5 jaar terugbetalen, zoals de Nederlandse energiebesparingsplicht vraagt, en de wisselaar gaat minstens 15 jaar mee. Wat is de beste keuze?',
       options: [
         'Het ruimste pakket: het heeft het kleinste oppervlak, en extra platen zijn hun prijs niet waard, ook niet de eerste',
         'Het krapste pakket: het wint de meeste warmte terug en de wisselaar gaat minstens 15 jaar mee',
@@ -644,7 +644,7 @@ export default {
         quote: 'Een toren kan alleen koelen richting de natteboltemperatuur: de laagste temperatuur die verdamping in de buitenlucht kan halen.'
       },
       kind: 'all',
-      q: 'Op de heetste ontwerpdag is de lucht 35 °C (drogebol) en 22 °C (natteboltemperatuur). Een proces heeft koelwater van 28 °C nodig. Welke opties kunnen dat op die dag leveren? Kies alle juiste.',
+      q: 'Op de heetste ontwerpdag is de lucht 35 °C. De natteboltemperatuur, die een natte thermometer in de wind aangeeft, is 22 °C. Een proces heeft koelwater van 28 °C nodig. Welke opties kunnen dat op die dag leveren? Kies alle juiste.',
       options: [
         'Een open koeltoren die tot een paar graden boven de natte bol koelt',
         'Een droge koeler met vinnenbuizen en een heel groot oppervlak',
@@ -738,7 +738,7 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Voorkom dubbeltellingen tussen projecten die dezelfde kWh claimen.'
       },
-      q: 'Een compressorhuis gebruikt 1.000.000 kWh per jaar. Project A herstelt lekken en is uitgeschreven als 20% besparing. Project B plaatst een toerengeregelde compressor en is uitgeschreven als 15% besparing, ook op het huidige verbruik. De energiemanager telt ze op en meldt 35% besparing. Wat is het beste oordeel?',
+      q: 'Een compressorhuis gebruikt 1.000.000 kWh per jaar. Project A herstelt lekken en is op papier gezet als 20% besparing. Project B plaatst een toerengeregelde compressor en is op papier gezet als 15% besparing, ook op het huidige verbruik. De energiemanager telt ze op en meldt 35% besparing. Wat is het beste oordeel?',
       options: [
         'Te hoog: project B bespaart 15% van wat er na project A nog over is, dus het echte totaal ligt onder de twee claims opgeteld',
         'Klopt: beide claims zijn een percentage van hetzelfde jaarverbruik, dus ze mogen gewoon worden opgeteld tot een besparing van 35%',

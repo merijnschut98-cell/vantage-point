@@ -110,7 +110,7 @@ export default {
           'Rust and scale have made the wall rougher and the bore narrower'
         ],
         [
-          'A short skid with many elbows and valves loses far more pressure than its length suggests',
+          'A short unit on a frame with many elbows and valves loses far more pressure than its length suggests',
           'The fittings add their own losses, each worth a stretch of straight pipe'
         ],
         [
@@ -164,14 +164,14 @@ export default {
         lesson: 'eng.fluids.sizing',
         quote: 'They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square.'
       },
-      q: 'A designer sizes a new line for a shear-thinning paint with the design velocities for water, 1 to 3 m/s, and picks a pump on the pressure drop expected for water. The paint will flow slowly and in layers at the planned flow. What do you ask?',
+      q: 'A designer sizes a new line for a paint that gets thinner when stirred (shear-thinning), with the design velocities for water, 1 to 3 m/s, and picks a pump on the pressure drop expected for water. The paint will flow slowly and in layers at the planned flow. What do you ask?',
       options: [
         'Ask for a rougher pipe wall, so that the paint mixes better and the flow turns turbulent at once',
-        'Ask for the rheology of the paint and a pump for thick products, since the water rules do not hold for laminar flow',
+        'Ask how the paint flows (its rheology) and for a pump for thick products, since the water rules do not hold for laminar flow',
         'Ask for the density of the paint, since the density alone sets the friction of a thick product',
         'Ask for nothing: the water rules are on the safe side, because a thicker liquid loses less pressure than water does in a pipe'
       ],
-      answer: 'Ask for the rheology of the paint and a pump for thick products, since the water rules do not hold for laminar flow',
+      answer: 'Ask how the paint flows (its rheology) and for a pump for thick products, since the water rules do not hold for laminar flow',
       why: 'Thick products such as paint, sauces and yoghurt are often shear-thinning: they get thinner the faster they are sheared, so the viscosity is not one number. They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square, so the water rules for velocity and pressure drop do not carry over. Sizing needs rheology data and usually a positive displacement pump. A rougher wall does not make a thick product turbulent, and a thicker liquid loses more pressure, not less.'
     },
     {
@@ -330,7 +330,7 @@ export default {
         lesson: 'eng.fluids.cavitation',
         quote: 'Running above design flow raises NPSHr.'
       },
-      q: 'A cooling water pump runs quietly today, with a modest NPSH margin. Production wants 30% more flow through the same pump and the same suction line. What do you ask the process engineer first?',
+      q: 'A cooling water pump runs quietly today, with a modest reserve against vapour bubbles at the pump inlet (the NPSH margin). Production wants 30% more flow through the same pump and the same suction line. What do you ask the process engineer first?',
       options: [
         'Whether the discharge pipe is wide enough for the new flow, since cavitation starts on the discharge side of a pump',
         'Whether the motor has spare power, since the size of the motor decides if a pump cavitates',
@@ -348,7 +348,7 @@ export default {
         lesson: 'eng.fluids.cavitation',
         quote: 'NPSHa (available) comes from the installation: the pressure on the liquid surface as head, plus the liquid height above the pump inlet, minus friction in the suction line (the pipe from tank to pump), minus the vapour pressure as head.'
       },
-      q: 'A transfer pump draws water that is boiling in a vessel under vacuum, and it cavitates. The surface pressure on the liquid equals its vapour pressure. Operators want to cure it with one change. Which change does the job?',
+      q: 'A transfer pump draws water that is boiling in a vessel under vacuum, and it cavitates: vapour bubbles form in the pump. The surface pressure on the liquid equals its vapour pressure. Operators want to cure it with one change. Which change does the job?',
       options: [
         'Draw a deeper vacuum on the vessel, so that the liquid boils at a lower temperature',
         'Fit a larger impeller, since more discharge head gives more NPSH available on the suction side',
@@ -486,7 +486,7 @@ export default {
       },
       q: 'A product cooler normally cools 4,000 kg per hour of product from 70 to 30 °C and warms its cooling water from 15 to 28 °C. Today the product leaves at 35 °C and the cooling water leaves at 33 °C. Product flow, product inlet temperature and cooling water inlet temperature (15 °C) are unchanged. Where do you look first?',
       options: [
-        'At fouling on the plates: a lower U explains why the product leaves warmer',
+        'At fouling on the plates: a lower heat transfer value (U) explains why the product leaves warmer',
         'At the product pump: a lower product flow would explain the warmer product',
         'At the cooling water temperature: a warmer inlet would explain the warmer outlet',
         'At the cooling water supply: it warms more although it takes less heat, so its flow has dropped'
@@ -516,7 +516,7 @@ export default {
         lesson: 'eng.fluids.lmtd',
         quote: 'Fouling adds a resistance: 1 / U dirty = 1 / U clean + fouling resistance, in m² °C per W.'
       },
-      q: 'A supplier offers a compact plate exchanger for a milk cooler and has sized it with no fouling margin: “the clean U is so high that a thin film of deposit will not matter.” What do you answer?',
+      q: 'A supplier offers a compact plate exchanger for a milk cooler and has sized it with no fouling margin: “the heat transfer of clean plates (U) is so high that a thin film of deposit will not matter.” What do you answer?',
       options: [
         'Accept: a high clean U means deposits cannot build up on the plates, so a fouling margin is not needed',
         'Ask for a fouling resistance and extra area: with a high U the same deposit costs a larger share of U',
@@ -534,7 +534,7 @@ export default {
         lesson: 'eng.fluids.lmtd',
         quote: 'A tight approach shrinks the LMTD, so the area must grow.'
       },
-      q: 'A heat recovery exchanger can be bought with three plate packs. A tight approach recovers more heat but needs much more plate area. The supplier gives the simple payback of each step: from the loosest to the middle approach it is 2 years, from the middle to the tightest approach 10 years. The plant accepts steps that pay back within 5 years, as the Dutch energy-saving obligation asks, and the exchanger will run for at least 15 years. Which pack is the best choice?',
+      q: 'A heat recovery exchanger can be bought with three plate packs. A tight approach, where the two streams come close to each other’s temperature, recovers more heat but needs much more plate area. The supplier gives the simple payback of each step: from the loosest to the middle approach it is 2 years, from the middle to the tightest approach 10 years. The plant accepts steps that pay back within 5 years, as the Dutch energy-saving obligation asks, and the exchanger will run for at least 15 years. Which pack is the best choice?',
       options: [
         'The loosest pack: it has the smallest area, and extra plates are not worth their price',
         'The tightest pack: it recovers the most heat and the exchanger runs for at least 15 years',
@@ -644,7 +644,7 @@ export default {
         quote: 'A tower can only cool towards the wet-bulb temperature: the lowest temperature evaporation can reach in the outside air.'
       },
       kind: 'all',
-      q: 'On the hottest design day the air is 35 °C (dry bulb) and 22 °C (wet bulb). A process needs cooling water of 28 °C. Which options can deliver it on that day? Tick all that apply.',
+      q: 'On the hottest design day the air is 35 °C. The wet bulb temperature, read by a wet thermometer in moving air, is 22 °C. A process needs cooling water of 28 °C. Which options can deliver it on that day? Tick all that apply.',
       options: [
         'An open cooling tower that cools to a few degrees above the wet bulb',
         'A dry cooler with finned coils and a very large surface',
