@@ -163,7 +163,7 @@ export default {
               "Looking at interests instead of fighting over positions"
             ]
           ],
-          "why": "The position is the demand, the interest the reason behind it. A package deal makes trading possible, and principled negotiation is the approach that focuses on interests."
+          "why": "To a demand you can say little more than yes or no. If you know why someone wants something, there are often more ways to help him. If you put several points on the table at once, each side can get what counts most for them."
         },
         {
           "q": "The other side states a demand. Put your steps in the order in which you turn it into a good agreement.",
@@ -238,7 +238,7 @@ export default {
             "The other party’s budget, as far as you have been able to find out"
           ],
           "answer": "What you will actually do if you can’t reach a deal",
-          "why": "Best Alternative To a Negotiated Agreement. It sets how strong you are, because it decides when walking away is better."
+          "why": "BATNA stands for Best Alternative To a Negotiated Agreement: your best other choice if no agreement comes. If you already have another job, you don’t have to accept a poor offer. If you have nothing, you are weaker. So know this before you start talking."
         }
       ],
       "parts": [
@@ -411,7 +411,7 @@ export default {
               "What it costs to change partner"
             ]
           ],
-          "why": "Your BATNA is your alternative, and your walk-away point follows from it. The ZOPA lies between the limits of both sides, and switching costs decide how strong an alternative really is."
+          "why": "You start with what you do if it comes to nothing. That tells you what you need to get at least. If the client’s highest amount is above that, there is room for an agreement. If switching costs him a lot of time and money, he can walk away less easily than he says."
         }
       ],
       "situation": {
@@ -626,21 +626,21 @@ export default {
           "why": "Each line says something different: the issues are what you talk about, the target where you want to go, the walk-away point where you stop and your BATNA what you do then."
         },
         {
-          "q": "Before a negotiation you look for things to give that cost you little and are worth a lot to the client. Which of these fit? Select all that apply.",
+          "q": "You are preparing a negotiation. You look for something to give away: it should cost you little and be worth a lot to the client. What is suitable for that? Select all that apply.",
           "kind": "all",
           "options": [
-            "Lowering your bottom line",
-            "A shorter final report, as they have little time to read",
-            "A flexible start date",
-            "Extra days of work with no invoice",
-            "A handover to their planner"
+            "Agreeing to less than your lowest price",
+            "A shorter final report, as they have little time",
+            "Moving the start date to suit their busy weeks",
+            "Working a few extra days with no invoice",
+            "Taking an hour to show their planner how your plan works"
           ],
           "answers": [
-            "A shorter final report, as they have little time to read",
-            "A flexible start date",
-            "A handover to their planner"
+            "A shorter final report, as they have little time",
+            "Moving the start date to suit their busy weeks",
+            "Taking an hour to show their planner how your plan works"
           ],
-          "why": "A shorter report, a flexible start and a handover cost you little and help them. Your bottom line and free days cost you a lot."
+          "why": "A shorter report even saves you work, and an hour of explaining or another start date costs you little. The client is really helped by it, so you can ask for something in return. Free days and a price below your limit cost you money straight away."
         }
       ],
       "situation": {
@@ -1049,7 +1049,7 @@ export default {
             "Split the difference right away so the talk can move on"
           ],
           "answer": "Ask how they got there, then give your basis and your own number",
-          "why": "Countering close to their number or arguing about it keeps their anchor at the centre."
+          "why": "If you ask how they got there, it sometimes turns out there is nothing behind it. After that the talk is about your number and your reason. If you offer just above their figure, or split the difference, their number stays the starting point and you end up too low."
         },
         {
           "q": "A support contract of 24 weeks costs €10,800 in total. You want to frame it per week. Which amount do you put in your sentence?",
@@ -1086,7 +1086,7 @@ export default {
               "Your reply with a number of your own to the other side’s number"
             ]
           ],
-          "why": "The anchor is the first number, framing is the packaging of a fact, loss aversion explains why a loss lands harder and a counteroffer is the reply with a number of your own."
+          "why": "These things steer a talk without you noticing. If you hear a low number first, your price soon seems high. So name a number of your own, with a reason. And if you say what someone loses without you, that affects him more than the same gain would."
         },
         {
           "q": "You are planning your concessions for a fee talk. Which of these make your position stronger? Select all that apply.",
@@ -1553,7 +1553,7 @@ export default {
               "Two or three packages equally valuable to you, offered at once"
             ]
           ],
-          "why": "Distributive is about dividing a fixed amount, integrative about making it bigger. Logrolling is the engine of that and a MESO is the form in which you offer packages at once."
+          "why": "If it is about one point, such as the price, one side loses what the other gains. If more points come in, you can trade: you start earlier, he pays a better rate. If you put a few packages forward at once, his choice shows you what matters to him."
         },
         {
           "q": "You want to offer a client a few packages that are equally good for you. Put the steps in the right order.",
@@ -1777,7 +1777,7 @@ export default {
               "Going to the balcony"
             ]
           ],
-          "why": "Mirroring repeats the last words, labelling names the feeling, a calibrated question starts with what or how, and going to the balcony is taking distance."
+          "why": "They give the other person room to tell you more. If you repeat his words or say what you notice, he often explains by himself what is going on. A question that starts with what or how makes him think along. If you feel yourself getting angry, step back for a moment first."
         },
         {
           "q": "A colleague is reading a book by Chris Voss, who used to negotiate for the FBI. He wants to use its lines with his regular clients. What can you honestly tell him? Select all that apply.",
@@ -2168,15 +2168,15 @@ export default {
           "why": "8% × €60,000 = €4,800. €4,800 / €1,200 = 4 days."
         },
         {
-          "q": "What does rate integrity mean?",
+          "q": "You are about to go into a price talk. A colleague says: “Remember your rate integrity.” What is he advising you?",
           "hint": "Suppose a client asks why you charge this rate. What could you answer under each option?",
           "options": [
-            "Your rate is checked yearly by an independent auditor of your choice",
-            "Your rate rises automatically with inflation in January, for your whole client base",
-            "Your rate is set by the client’s purchasing rules for its suppliers",
-            "Your day rate stays the same across clients and talks, so it stays believable"
+            "Have your rate checked by an accountant once a year",
+            "Raise your rate every January by that year’s inflation",
+            "Take over the rate that the client uses for its suppliers",
+            "Ask each client the same day rate, so they believe your price"
           ],
-          "answer": "Your day rate stays the same across clients and talks, so it stays believable",
+          "answer": "Ask each client the same day rate, so they believe your price",
           "why": "If your rate drops each time someone asks, the client learns that asking pays. And clients tell each other what they pay. If someone wants to spend less, you take work out of the assignment. The total goes down, but a day of yours stays worth the same."
         },
         {
@@ -2433,7 +2433,7 @@ export default {
               "Who owns what you make"
             ]
           ],
-          "why": "An assumption and a dependency protect your plan, acceptance criteria give an end point and intellectual property settles who owns what; the last you check with your own firm."
+          "why": "These four are what you end up arguing about most easily. If the data comes late, you can point to what is written. If everyone knows when something is finished, a client won’t keep asking for changes. Who owns the work you make, you settle beforehand with your own firm."
         },
         {
           "q": "You are writing a short proposal for a client. You want to avoid a dispute later about extra costs or delay. What do you put in it at the very least? Select all that apply.",
@@ -2681,7 +2681,7 @@ export default {
               "People cooperate better when they expect to meet again"
             ]
           ],
-          "why": "Renegotiation is normal, a forecast reports it early, an overrun is the result if you wait and the shadow of the future explains why sharing fairly pays."
+          "why": "If you see early that it will be more work, there is still something to choose: do less, finish later or pay extra. If you wait, the money is already gone and you argue about the bill. Because you will meet again, it pays for both of you to share fairly."
         }
       ],
       "situation": {
@@ -2863,7 +2863,7 @@ export default {
             "Less detail in part of the work"
           ],
           "answer": "Safety and integrity",
-          "why": "Deadlines, order and detail can move. Safety and integrity are not up for negotiation."
+          "why": "If a report comes later or with less detail, that is a pity, but you can repair it. You can’t undo an accident or a false figure. So say clearly in advance that you don’t negotiate about those, and nobody has to try."
         }
       ],
       "practice": [
@@ -2884,7 +2884,7 @@ export default {
               "Something you do not trade, such as safety or integrity"
             ]
           ],
-          "why": "The positive no is yes, no, yes. A trade puts the choice with whoever sets the priorities, and a red line is what you never give away."
+          "why": "With a positive no or a trade, your colleague still gets somewhere. You say what you protect and what is possible, or you let him choose what drops out. With a red line there is no choice to make: if someone is in danger, you just say no."
         },
         {
           "q": "You get a request that does not fit your week. Which of these replies are a trade? Select all that apply.",
@@ -3058,7 +3058,7 @@ export default {
             "Standing up for your view and needs while respecting the other’s"
           ],
           "answer": "Standing up for your view and needs while respecting the other’s",
-          "why": "It sits between passive (giving way) and aggressive (pushing at the other’s expense)."
+          "why": "You say what you think and need, and you listen to the other person too. If you keep giving in politely, nobody knows what you want. If you push until the other agrees, you may get your way, but next time he won’t be keen to help."
         },
         {
           "q": "In a meeting you calmly said no to an extra job. In the evening you think: “Was I too harsh?” Many people make the same mistake at that point. What is probably going on?",
@@ -3103,7 +3103,7 @@ export default {
             "That depends mostly on who tells the story"
           ],
           "answer": "The second, because hedges and hesitations signal doubt",
-          "why": "Hedges and hesitations signal doubt, and listeners read that as a lack of certainty. That is why the writing rules put your position first."
+          "why": "If you hear “I think” and “sort of”, you assume the speaker isn’t sure himself, even if the story is exactly the same. So leave such words out for things you are sure of. If you really do doubt something, say exactly what."
         }
       ],
       "practice": [
@@ -3147,7 +3147,7 @@ export default {
               "Give a reason, then stop"
             ]
           ],
-          "why": "Each rule does something different: position first, hedges gone, thanks without shrinking and a reason instead of an explanation."
+          "why": "People read an email quickly. If your point comes first, they see it at once. Words like “sorry” and “maybe” make you sound as if you doubt it yourself. And the more reasons you give, the more there is to argue about. Saying thanks is fine, without making yourself small."
         }
       ],
       "situation": {
@@ -3316,15 +3316,15 @@ export default {
           "why": "He has the right to decide. Committing keeps trust; writing down your advice keeps you honest."
         },
         {
-          "q": "When do you escalate instead of accepting a senior person’s decision?",
+          "q": "Someone senior to you makes a decision that you disagree with. Usually you say so and then accept it. When do you take it to someone above him after all?",
           "options": [
             "When you are completely sure that you are right",
-            "When the decision is about safety or integrity",
+            "When someone is in danger or there is cheating",
             "When your own manager would disagree with it too",
             "When the decision costs the client a lot of money"
           ],
-          "answer": "When the decision is about safety or integrity",
-          "why": "Those are not matters of taste. Everything else is his call once you have made your case."
+          "answer": "When someone is in danger or there is cheating",
+          "why": "Then someone can get hurt or people are being deceived, and it doesn’t matter who the boss is. With other decisions he may choose, even if it costs money or you are sure it could be better. Say once, clearly, what you think of it, and then help to make it work."
         },
         {
           "q": "In a project meeting you said the go-live date looks hard to reach. The director answers sharply, in front of her team: “That date stands. We have planned this carefully.” How do you respond?",
