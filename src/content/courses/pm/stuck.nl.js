@@ -442,7 +442,7 @@ export default {
               "Wat mensen in de groep niet zeggen"
             ]
           ],
-          "why": "Elke bron laat een ander deel zien, dus samen geven ze het volledige beeld."
+          "why": "De twee lijsten laten zien wat er op papier stilstaat. Op de vloer (gemba) zie je of dat klopt met de praktijk. En wat mensen dwarszit, hoor je vaak pas met z’n tweeën. Kijk je op één plek, dan mis je snel de echte oorzaak."
         }
       ],
       "situation": {
@@ -614,12 +614,12 @@ export default {
         {
           "q": "Het ijsbergmodel verdeelt een probleem in lagen, van wat je ziet tot wat mensen geloven. Een afdeling wordt alleen beoordeeld op orders per uur en krijgt geen tijd voor projectwerk. Op welke laag zit die beoordelingsregel?",
           "options": [
-            "Gebeurtenis",
-            "Patroon",
-            "Structuur",
-            "Mentaal model"
+            "Gebeurtenis: iets wat één keer gebeurt",
+            "Patroon: iets wat vaker terugkomt",
+            "Structuur: hoe het werk is ingericht",
+            "Mentaal model: wat mensen geloven"
           ],
-          "answer": "Structuur",
+          "answer": "Structuur: hoe het werk is ingericht",
           "why": "Structuur is hoe het werk is geregeld: regels, doelen en wie waarover gaat. Deze regel zorgt dat projectwerk steeds blijft liggen, en dat is het patroon. Je kunt mensen aansporen, maar zolang de regel blijft, kiezen ze voor orders."
         },
         {
@@ -850,15 +850,15 @@ export default {
           "why": "Genoeg om patronen te zien, en van sponsor tot gebruiker, zodat je niet één laag hoort."
         },
         {
-          "q": "Je geeft in het reviewrapport een slagingskans en niet alleen een kleur voor de huidige status. Waarom?",
+          "q": "Je beoordeelt een project van iemand anders. De statuskleur is groen. Toch zet je in je reviewrapport ook een slagingskans: hoe groot de kans is dat het project zijn doel haalt. Waarom?",
           "options": [
             "Het is gebruikelijk in een reviewrapport",
-            "Het kijkt naar het doel, niet naar vandaag",
+            "De kleur gaat over nu, de kans over straks",
             "De projectleider accepteert het makkelijker",
             "Dan zijn aanbevelingen minder nodig"
           ],
-          "answer": "Het kijkt naar het doel, niet naar vandaag",
-          "why": "Een statuskleur zegt hoe het er nu voor staat; een slagingskans beoordeelt of het doel gehaald wordt."
+          "answer": "De kleur gaat over nu, de kans over straks",
+          "why": "Een project kan nu op schema liggen en later toch mislukken, bijvoorbeeld omdat het moeilijkste deel nog moet komen. Dat zie je niet aan de kleur. Met de slagingskans erbij kan de opdrachtgever nog iets doen."
         },
         {
           "q": "Je review levert twintig bevindingen op. Waarom beperk je de aanbevelingen tot drie tot vijf?",
@@ -1100,26 +1100,26 @@ export default {
           "why": "Het geeft feiten en een volgend moment, zonder te gokken naar oorzaken."
         },
         {
-          "q": "Een klant vraagt wat de doorlooptijd van een klus wordt, en je hebt alleen een schatting met een lage en een hoge waarde. Wat zeg je?",
+          "q": "Een klant vraagt hoe lang een klus gaat duren. Je hebt alleen een schatting met een lage en een hoge waarde. Wat doe je?",
           "options": [
             "Het gemiddelde noemen, alsof het al helemaal vaststaat",
             "Niets zeggen, totdat je zeker weet wat het gaat worden",
             "De hoogste waarde noemen, zodat de klant tevreden is",
-            "De bandbreedte, met wat hem kleiner maakt en wanneer"
+            "Beide waarden noemen, en wanneer je het preciezer weet"
           ],
-          "answer": "De bandbreedte, met wat hem kleiner maakt en wanneer",
-          "why": "Eerlijk over de onzekerheid, en toch bruikbaar voor het besluit van de klant."
+          "answer": "Beide waarden noemen, en wanneer je het preciezer weet",
+          "why": "Zo kan de klant al plannen en rekening houden met een tegenvaller. Zeg er ook bij wat je nog moet weten om preciezer te zijn. Noem je één getal, dan denkt hij dat het vaststaat en valt het later tegen."
         },
         {
-          "q": "Waarom vertrouwen senior mensen een consultant die scheidt wat hij weet, denkt en niet weet?",
+          "q": "Een consultant zegt er bij de directie steeds bij wat hij zeker weet, wat hij denkt en wat hij niet weet. Waarom vertrouwt de directie hem juist daardoor?",
           "options": [
-            "Het toont oordeel over hoe hard elke bewering is",
+            "Zo weten ze op welke uitspraken ze kunnen bouwen",
             "Het maakt rapporten langer en vollediger",
             "Zo kan hij zich indekken als het anders loopt",
             "Het laat zien dat hij veel ervaring heeft met soortgelijke projecten"
           ],
-          "answer": "Het toont oordeel over hoe hard elke bewering is",
-          "why": "Over alles even zeker klinken laat zien dat je het verschil niet ziet."
+          "answer": "Zo weten ze op welke uitspraken ze kunnen bouwen",
+          "why": "Klinkt hij over alles even zeker, dan weten ze niet wat een feit is en wat een gok. Blijkt er één ding niet te kloppen, dan twijfelen ze ook aan de rest."
         },
         {
           "q": "Een directeur dringt in een overleg aan op een besluit nu, maar jij hebt de cijfers pas morgen. Welke reactie past het best?",
@@ -1618,15 +1618,15 @@ export default {
           "why": "Achteraf beslissen nodigt iedereen uit om het resultaat op zijn eigen manier te lezen."
         },
         {
-          "q": "Je team wil snel experimenteren. Welk onderdeel hoort nooit in zo’n experiment thuis?",
+          "q": "Je team bij een netbeheerder probeert elke week een kleine verandering uit. Werkt het niet, dan draai je het terug. Waarmee doe je dat nooit?",
           "options": [
-            "Hoe planners materiaal bevestigen",
+            "Hoe planners doorgeven dat er materiaal is",
             "De volgorde waarin ploegen hun klussen krijgen",
             "Wie de klant belt als een klus uitloopt",
-            "De stappen van een schakelprocedure"
+            "Hoe monteurs de spanning van een kabel halen"
           ],
-          "answer": "De stappen van een schakelprocedure",
-          "why": "Veiligheidsprocedures, zoals de stappen om netdelen veilig uit en in te schakelen, test je niet met vallen en opstaan. De andere drie kun je na een slechte week gewoon terugdraaien."
+          "answer": "Hoe monteurs de spanning van een kabel halen",
+          "why": "Gaat dat één keer mis, dan kan iemand een schok krijgen, en dat draai je niet terug. Zulke vaste veiligheidsstappen heten een schakelprocedure. De andere drie kun je na een slechte week gewoon weer veranderen."
         },
         {
           "q": "Een team test een nieuwe werkwijze en voert tegelijk een tweede wijziging in. Wat gaat er mis?",
@@ -1657,7 +1657,7 @@ export default {
           "kind": "order",
           "items": [
             "Opschrijven wat je verwacht dat er gebeurt",
-            "Afspreken wat je meet en wanneer je stopt",
+            "Afspreken waaraan je die verwachting meet en wanneer je stopt",
             "De proef uitvoeren",
             "De uitslag met het team bespreken"
           ],
@@ -1900,19 +1900,19 @@ export default {
           "kind": "match",
           "pairs": [
             [
-              "Een bekend stappenplan lost het probleem op",
+              "De printer geeft een melding, en op de sticker staat wat je dan doet",
               "Eenvoudig: je volgt wat al bekend is"
             ],
             [
-              "Een berekening die alleen een expert kan nalopen",
+              "Een motor trilt, en met metingen is te vinden waardoor dat komt",
               "Gecompliceerd: een expert kan het uitzoeken"
             ],
             [
-              "Een nieuwe werkwijze waarop mensen onvoorspelbaar reageren",
+              "Ploegen gaan zelf hun rooster maken, en niemand weet hoe dat uitpakt",
               "Complex: je ontdekt het door te proberen"
             ],
             [
-              "Een drukleiding die lekt terwijl er mensen vlakbij zijn, waar je eerst moet ingrijpen",
+              "Er spuit hete stoom uit een leiding waar mensen naast staan",
               "Chaotisch: je grijpt meteen in"
             ]
           ],
@@ -2165,7 +2165,7 @@ export default {
               "Kleine dingen beloven en die steeds nakomen"
             ]
           ],
-          "why": "De eerste mist informatie. De tweede is bang voor zijn naam, en dan helpen cijfers niet: die maken hem juist zenuwachtig. De derde vertrouwt jou nog niet. Dat verandert pas als hij een paar keer merkt dat je doet wat je zegt."
+          "why": "Wie het nut niet ziet, mist informatie. Wie bang is voor zijn naam, heeft niets aan cijfers: die maken hem juist zenuwachtig. En wie jou nog niet vertrouwt, verandert pas als hij een paar keer merkt dat je doet wat je zegt."
         },
         {
           "q": "Welke reacties passen bij een blokkeerder die zich bedreigd voelt? Kies alle juiste antwoorden.",
@@ -2368,7 +2368,7 @@ export default {
             "In de stuurgroep, samen met de sponsor"
           ],
           "answer": "In de stuurgroep, samen met de sponsor",
-          "why": "Dat zijn besluiten voor de sponsor, genomen met het hele beeld."
+          "why": "Meer risico of minder resultaat verandert wat er met de sponsor is afgesproken, dus mag die kiezen. Het team en jij leveren daarvoor de informatie. Beslissen jullie het zelf, dan kan de sponsor het later terugdraaien."
         },
         {
           "q": "De klant dreigt je partner, de senior mede-eigenaar van je bureau, te bellen. Wat doe je?",
@@ -2867,10 +2867,10 @@ export default {
             "Omdat de baas het anders niet leest",
             "Omdat dat in de projectopdracht staat",
             "Zodat jij niet degene bent die beslist",
-            "Zo escaleer je een keuze, geen persoon"
+            "Dan gaat het over de keuze, niet over hen"
           ],
-          "answer": "Zo escaleer je een keuze, geen persoon",
-          "why": "Niemand voelt zich verraden, en de baas ziet beide kanten eerlijk."
+          "answer": "Dan gaat het over de keuze, niet over hen",
+          "why": "Staat hun standpunt er goed op, dan hoeft geen van beiden zich bij de baas te verdedigen. Die ziet twee kanten en kan kiezen. Leest een van hen het A4 pas bij de baas, dan voelt dat als klikken."
         },
         {
           "q": "Twee afdelingshoofden komen er niet uit en je gaat escaleren. Bij wie leg je een gezamenlijke escalatie neer?",
@@ -3703,7 +3703,7 @@ export default {
           "kind": "order",
           "items": [
             "Op één A4 zetten hoe het er echt voor staat",
-            "Je eigen manager bijpraten",
+            "Je eigen manager bijpraten met dat A4",
             "De sponsor laten kiezen uit een paar opties",
             "De nieuwe afspraak opschrijven, met een dag om te kijken of het lukt"
           ],

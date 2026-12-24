@@ -440,7 +440,7 @@ export default {
               "What people do not say in the group"
             ]
           ],
-          "why": "Each source shows a different part, so together they give the full picture."
+          "why": "The two lists show what is standing still on paper. On the floor (gemba) you see whether that matches practice. And what bothers people you often hear only one to one. If you look in one place, you easily miss the real cause."
         }
       ],
       "situation": {
@@ -612,12 +612,12 @@ export default {
         {
           "q": "The iceberg model splits a problem into layers, from what you see to what people believe. A department is judged only on orders per hour and gets no time for project work. On which layer does that assessment rule sit?",
           "options": [
-            "Event",
-            "Pattern",
-            "Structure",
-            "Mental model"
+            "Event: something that happens once",
+            "Pattern: something that keeps coming back",
+            "Structure: how the work is arranged",
+            "Mental model: what people believe"
           ],
-          "answer": "Structure",
+          "answer": "Structure: how the work is arranged",
           "why": "Structure is how the work is arranged: rules, targets and who decides what. This rule makes project work get left undone again and again, and that is the pattern. You can urge people on, but as long as the rule stays, they choose orders."
         },
         {
@@ -848,15 +848,15 @@ export default {
           "why": "Enough to see patterns, and from sponsor to user, so you do not hear just one layer."
         },
         {
-          "q": "In the review report you give a delivery confidence, not only a colour for the current status. Why?",
+          "q": "You review someone else’s project. The status colour is green. Yet in your review report you also give a delivery confidence: how likely the project is to reach its goal. Why?",
           "options": [
             "It is common practice in a review report",
-            "It looks at the goal, not at today",
+            "The colour is about now, this about later",
             "The project manager accepts it more easily",
             "It makes recommendations less necessary"
           ],
-          "answer": "It looks at the goal, not at today",
-          "why": "A status colour says how things stand now; a delivery confidence judges whether the goal will be reached."
+          "answer": "The colour is about now, this about later",
+          "why": "A project can be on schedule now and still fail later, for example because the hardest part is yet to come. The colour does not show that. With the delivery confidence the client can still do something about it."
         },
         {
           "q": "Your review yields twenty findings. Why do you limit the recommendations to three to five?",
@@ -1098,27 +1098,27 @@ export default {
           "why": "It gives facts and a next moment, without guessing at causes."
         },
         {
-          "q": "A client asks how long a job will take, and you only have an estimate with a low and a high value. What do you say?",
+          "q": "A client asks how long a job will take. You only have an estimate with a low and a high value. What do you do?",
           "options": [
             "Give the average, as if it were already fixed",
             "Say nothing for now, until you are sure what it will be",
             "Give the highest value, so the client is happy",
-            "The range, with what it depends on and when it narrows"
+            "Give both values, and when you will know more precisely"
           ],
-          "answer": "The range, with what it depends on and when it narrows",
-          "why": "Honest about the uncertainty, and still useful for the client’s decision."
+          "answer": "Give both values, and when you will know more precisely",
+          "why": "That way the client can already plan and allow for a setback. Also say what you still need to know to be more precise. If you give one number, they think it is fixed and are disappointed later."
         },
         {
           "lintOk": "A cynical but common reading of saying what you don't know; the lesson says it shows judgement.",
-          "q": "Why do senior people trust a consultant who separates what they know, think and don’t know?",
+          "q": "When a consultant talks to the directors, they say what they know for sure, what they think and what they do not know. Why do the directors trust them for exactly that?",
           "options": [
-            "It shows judgement about how solid each claim is",
+            "They then know which statements they can build on",
             "It makes reports longer and more complete",
             "It lets them cover themselves if things turn out differently",
             "It shows they have plenty of experience with similar projects"
           ],
-          "answer": "It shows judgement about how solid each claim is",
-          "why": "Sounding equally sure about everything signals you can’t tell the difference."
+          "answer": "They then know which statements they can build on",
+          "why": "If the consultant sounds equally sure about everything, the directors cannot tell a fact from a guess. If one thing turns out wrong, they doubt the rest too."
         },
         {
           "q": "In a meeting a director pushes for a decision now, but you will only have the figures tomorrow. Which response fits best?",
@@ -1358,9 +1358,9 @@ export default {
             "It tells you whom to escalate to later on",
             "It tells you whether the client still thinks the plan is a good idea",
             "It gives you time to keep thinking it over yourself",
-            "The client knows who understands this, and thinks along that way"
+            "The client knows who understands this, and gets involved that way"
           ],
-          "answer": "The client knows who understands this, and thinks along that way",
+          "answer": "The client knows who understands this, and gets involved that way",
           "why": "In an organisation you do not know, it takes long to find the right person. The client can name someone at once. And if they recommended somebody themselves, they also want it to work. That makes it a little bit their solution."
         },
         {
@@ -1618,15 +1618,15 @@ export default {
           "why": "Deciding afterwards invites everyone to read the result their own way."
         },
         {
-          "q": "Your team wants to experiment quickly. Which part never belongs in such an experiment?",
+          "q": "Your team at a grid operator tries out a small change every week. If it does not work, you undo it. With what do you never do that?",
           "options": [
-            "How planners confirm material",
+            "How planners report that material is in",
             "The order in which crews get their jobs",
             "Who calls the customer when a job runs late",
-            "The steps of a switching procedure"
+            "How technicians take the voltage off a cable"
           ],
-          "answer": "The steps of a switching procedure",
-          "why": "Safety procedures, such as the steps for switching grid parts off and on safely, are not tested by trial and error. The other three you can simply undo after a bad week."
+          "answer": "How technicians take the voltage off a cable",
+          "why": "If that goes wrong once, someone can get a shock, and you cannot undo that. Fixed safety steps like these are called a switching procedure. The other three you can simply change back after a bad week."
         },
         {
           "q": "A team tests a new way of working and introduces a second change at the same time. What goes wrong?",
@@ -1657,7 +1657,7 @@ export default {
           "kind": "order",
           "items": [
             "Write down what you expect to happen",
-            "Agree what you measure and when you stop",
+            "Agree how you measure that expectation and when you stop",
             "Run the trial",
             "Discuss the result with the team"
           ],
@@ -1900,19 +1900,19 @@ export default {
           "kind": "match",
           "pairs": [
             [
-              "A known procedure solves the problem",
+              "The printer shows a message, and the sticker says what to do then",
               "Simple: you follow what is already known"
             ],
             [
-              "A calculation only an expert can check",
+              "A motor vibrates, and measurements can show why",
               "Complicated: an expert can work it out"
             ],
             [
-              "A new way of working that people react to unpredictably",
+              "Crews start making their own shift schedule, and nobody knows how that will turn out",
               "Complex: you discover it by trying"
             ],
             [
-              "A pressure leak with people nearby, where you must act first",
+              "Hot steam is spraying from a pipe with people next to it",
               "Chaotic: you step in at once"
             ]
           ],
@@ -2164,7 +2164,7 @@ export default {
               "Promise small things and keep those promises"
             ]
           ],
-          "why": "The first lacks information. The second fears for their name, and then figures do not help: those make them more nervous. The third does not trust you yet. That changes once they notice a few times that you do what you say."
+          "why": "If someone does not see the point, they lack information. If someone fears for their name, figures do not help: those make them more nervous. And if someone does not trust you yet, that changes once they notice a few times that you do what you say."
         },
         {
           "q": "Which responses fit a blocker who feels threatened? Tick all that apply.",
@@ -2365,7 +2365,7 @@ export default {
             "In the steering group, together with the sponsor"
           ],
           "answer": "In the steering group, together with the sponsor",
-          "why": "Those are sponsor decisions, taken with the full picture."
+          "why": "More risk or less result changes what was agreed with the sponsor, so the sponsor gets to choose. The team and you supply the information for it. If you decide it yourselves, the sponsor can reverse it later."
         },
         {
           "q": "The client threatens to call your partner, the senior co-owner of your firm. What do you do?",
@@ -2652,7 +2652,7 @@ export default {
             "A manager who names a date and a person at the decision"
           ],
           "answer": "A commitment without name and date, with new questions after it",
-          "why": "Without a name and a date nobody can hold him to it. And by asking something new each time, the decision stays undone without him having to say no. Someone who objects out loud hides nothing: you can talk about that."
+          "why": "Without a name and a date nobody can hold them to it. And because they keep asking something new, no decision comes without them having to say no. Someone who objects out loud hides nothing: you can talk about that."
         },
         {
           "q": "Someone nods in the steering group, but you suspect their own boss thinks differently. Which question to that person helps most?",
@@ -2863,10 +2863,10 @@ export default {
             "Because the boss won’t read it otherwise",
             "Because the charter says so",
             "So that you are not the one who decides",
-            "That way you escalate a choice, not a person"
+            "Then it is about the choice, not about them"
           ],
-          "answer": "That way you escalate a choice, not a person",
-          "why": "Nobody feels betrayed, and the boss sees both sides fairly."
+          "answer": "Then it is about the choice, not about them",
+          "why": "If the page states their position properly, neither has to defend themselves to the boss, who sees two sides and can choose. If one of them first reads the page at the boss’s desk, it feels like telling tales."
         },
         {
           "q": "Two department heads can’t agree and you are going to escalate. Who receives a joint escalation?",
@@ -3160,12 +3160,12 @@ export default {
         {
           "q": "Your project is not going well. You want the sponsor, the manager who backs and pays for the project, to be able to help you in time. What should you not do then?",
           "options": [
-            "Write down what the sponsor commits to and come back to it later",
+            "Writing down what the sponsor commits to and coming back to it later",
             "Sending a paragraph the day before with the decision you want to ask for",
             "Asking for a decision with a name and date attached",
-            "Keep the bad news until there is almost nothing left to choose"
+            "Keeping the bad news until there is almost nothing left to choose"
           ],
-          "answer": "Keep the bad news until there is almost nothing left to choose",
+          "answer": "Keeping the bad news until there is almost nothing left to choose",
           "why": "Early in the project the sponsor can still free up people or make the goal smaller. Later that is no longer possible. If they hear it only then, they also wonder what else you kept quiet about."
         }
       ],
@@ -3697,7 +3697,7 @@ export default {
           "kind": "order",
           "items": [
             "Put on one page how things really stand",
-            "Bring your own manager up to date",
+            "Bring your own manager up to date with that page",
             "Have the sponsor choose from a few options",
             "Write down the new agreement, with a day to check whether it works"
           ],
