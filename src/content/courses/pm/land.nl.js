@@ -1822,7 +1822,7 @@ export default {
       said: 'Wat je hoort in projecten: “Ik heb geen tijd om rondjes te lopen. Ik zit de hele dag in overleggen.”',
       recall: [
         {
-          q: 'Volgens een richtgetal besteedt een afdelingsleider de helft van zijn dienst aan vaste, terugkerende checks (standaardwerk). Zijn dienst duurt 480 minuten. De dagstart kost 30 minuten en zijn ronde over de vloer 60. Hoeveel minuten blijven over voor andere vaste checks?',
+          q: 'Volgens richtgetallen rond David Mann gaat een vast deel van een dienst naar standaardwerk, de vaste checks. Een afdelingsleider werkt 480 minuten. De dagstart kost 30 minuten en zijn ronde over de vloer 60. Hoeveel minuten standaardwerk blijven over?',
           options: [
             '150 min',
             '195 min',
@@ -1831,7 +1831,7 @@ export default {
           ],
           answer: '150 min',
           hint: 'Begin met wat het richtgetal voor deze laag over een hele dienst zegt.',
-          why: '50% van 480 = 240 minuten; 240 − 30 − 60 = 150 minuten.',
+          why: 'Voor een afdelingsleider is het richtgetal ongeveer 50%: 0,5 × 480 = 240 minuten; 240 − 30 − 60 = 150 minuten.',
         },
         {
           q: 'Een fabriek heeft borden, korte dagelijkse overleggen en een vaste checklijst voor leidinggevenden. Na twee drukke maanden valt het toch uit elkaar. Wat ontbreekt het meest, volgens David Mann die deze aanpak beschreef?',
@@ -2673,7 +2673,7 @@ export default {
       title: 'Reflecteren: hansei en de after-action review',
       pre: [
         {
-          q: 'Je project haalde bijna zijn doel en de klant is tevreden. De sponsor wil afsluiten zonder terug te kijken. Wat hoort bij een goede afsluiting toch gedaan te worden?',
+          q: 'Je project haalde bijna zijn doel en de klant is tevreden. De sponsor wil afsluiten zonder terug te kijken. Wat moet er bij een goede afsluiting toch gebeuren?',
           hint: 'Vraag bij elke optie wat het team eraan overhoudt voor een volgend project.',
           options: [
             'Niets meer, want reflecteren is voor projecten die mislukt zijn',

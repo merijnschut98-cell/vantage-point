@@ -1310,7 +1310,7 @@ export default {
           options: [
             'Count how many planners opened or forwarded the email with the message',
             'Ask the team leaders whether they passed the message on',
-            'Assume the message landed as long as no questions come in',
+            'Assume the message landed as long as no complaints come in',
             'Ask a few planners what they remembered and understood of it',
           ],
           answer: 'Ask a few planners what they remembered and understood of it',
@@ -1806,7 +1806,7 @@ export default {
       said: 'What you hear in projects: “I don’t have time to walk rounds. I’m in meetings all day.”',
       recall: [
         {
-          q: 'A rule of thumb says a department manager spends half of the shift on fixed, recurring checks (standard work). The shift lasts 480 minutes. The start-of-shift meeting takes 30 minutes and the walk round the floor 60. How many minutes are left for other fixed checks?',
+          q: 'Guide figures linked to David Mann give a fixed share of a shift to standard work, the fixed checks. A department manager works 480 minutes. The start-of-shift meeting takes 30 minutes and the walk round the floor 60. How many minutes of standard work are left?',
           options: [
             '150 min',
             '195 min',
@@ -1815,7 +1815,7 @@ export default {
           ],
           answer: '150 min',
           hint: 'Start with what the guide figure for this layer says about a whole shift.',
-          why: '50% of 480 = 240 minutes; 240 − 30 − 60 = 150 minutes.',
+          why: 'For a department manager the guide figure is about 50%: 0.5 × 480 = 240 minutes; 240 − 30 − 60 = 150 minutes.',
         },
         {
           q: 'A factory has boards, short daily meetings and a fixed checklist for managers. After two busy months it still falls apart. What is missing most, according to David Mann, who described this approach?',
