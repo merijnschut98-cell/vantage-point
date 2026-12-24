@@ -10,6 +10,7 @@
 import { startServer } from './serve.mjs';
 import { loadModule, metaOf, partsOf } from '../src/content/courses/index.js';
 import { KINDS } from '../src/ui/picture.js';
+import { splitExample } from '../src/core/reel.js';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -503,7 +504,7 @@ const DECK_CARDS = [
   { name: 'chart', subject: 'perf', moduleId: 'perf.data', lessonId: 'perf.data.summary', part: 1, card: '.teach-card', has: '.chart-svg' },
   { name: 'voice', subject: 'speak', moduleId: 'speak.voice', lessonId: 'speak.voice.pace', part: 3, card: '.voice-card', has: '.voice-part' },
   { name: 'order', subject: 'pm', moduleId: 'pm.run', lessonId: 'pm.run.scope', part: 2, card: '.quiz-pane', has: '.kind-order' },
-  { name: 'long-example', subject: 'pm', moduleId: 'pm.consult', lessonId: 'pm.consult.proposal', part: 3, card: '.example-card', has: '.example-card' },
+  { name: 'long-example', subject: 'pm', moduleId: 'pm.consult', lessonId: 'pm.consult.proposal', part: 3, card: '.example-card', has: '.example-card', split: true }, // on two cards: both are looked at
 ];
 
 async function deckCheck(page, c, check, shot) {
@@ -512,6 +513,21 @@ async function deckCheck(page, c, check, shot) {
   const found = () => page.evaluate(([card, has]) => { const el = document.querySelector('.reel-card:not([aria-hidden])'); return !!el && el.matches(card) && (el.matches(has) || !!el.querySelector(has)) && !el.querySelector('.fc-back'); }, [c.card, c.has]);
   for (let i = 0; i < 40 && !await found(); i++) { await playOne(page, 'nl', c); await page.waitForTimeout(80); }
   if (!await found()) return check(false, `no ${c.name} card found`);
+  if (!c.split) return cardCheck(page, check, shot);
+  const { example } = (await loadModule(c.subject, c.moduleId, 'nl')).lessons.find((l) => l.id === c.lessonId);
+  const halves = splitExample(example);
+  check(halves.length === 2, `${c.lessonId} has no split example any more: pick another lesson`);
+  const plain = (s) => s.replace(/\s+/g, '');
+  for (const [k, half] of halves.entries()) {
+    const text = await page.locator('.reel-card:not([aria-hidden]) .teach-text').evaluateAll((els) => els.map((e) => e.textContent).join(''));
+    check(plain(text) === plain(half), `card ${k + 1} of the example does not hold its half of the text: "${text.slice(0, 60)}"`);
+    await cardCheck(page, (ok, msg) => check(ok, `card ${k + 1}: ${msg}`), k ? shot.replace('.png', '-2.png') : shot);
+    if (k < halves.length - 1) await page.locator('.reel-card:not([aria-hidden]) .reel-next').click();
+  }
+}
+
+// The card on screen: nothing on it sticks out sideways.
+async function cardCheck(page, check, shot) {
   await page.waitForTimeout(900); // the card settles, a figure page draws
   const bad = await page.evaluate(() => {
     const card = document.querySelector('.reel-card:not([aria-hidden])');
