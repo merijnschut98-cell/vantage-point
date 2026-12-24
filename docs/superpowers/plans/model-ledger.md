@@ -1272,3 +1272,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Blind review of those 25 | opus | 21 | 8 min | 264k | 24/25 blind, 9 repaired, second look 9/9 |
 | 2026-12-24 | Blind review of cases modem, wiezei, aanvoerder | opus | 30 | 19 min | 261k | 16/18 best found, texts repaired, second look all best answers |
 | 2026-12-24 | 23 best-answer questions in the last six Engineering banks | sonnet | 31 | 21 min | 287k | blind review next |
+| 2026-12-24 | Blind review of the last 23 Engineering questions | opus | 26 | 13 min | 297k | 23/23 blind, 16 repaired, second look 16/16 |
+| 2026-12-24 | Module page as contents page | opus | 93 | 145 min | 183k | built; review running |
