@@ -1063,8 +1063,8 @@ export default {
         },
         {
           q: 'Customers ask for 60 quotes a day. A team works 480 minutes a day. Every how many minutes must a quote be finished to keep up with the customers?',
-          options: ['Once in 0.125 minutes: 60 divided by 480', 'Once in 8 minutes: 480 divided by 60', 'Once in 7 minutes: 480 minus 60, divided by 60', 'Once in 60 minutes: that is the number per day'],
-          answer: 'Once in 8 minutes: 480 divided by 60',
+          options: ['Every 0.125 minutes: 60 divided by 480', 'Every 8 minutes: 480 divided by 60', 'Every 7 minutes: 480 minus 60, divided by 60', 'Every 60 minutes: that is the number per day'],
+          answer: 'Every 8 minutes: 480 divided by 60',
           why: 'You divide the working time over what customers ask for: 480 ÷ 60 = 8 minutes. This rhythm is called the takt time. If the team takes longer, the pile grows each day. At 60 minutes per quote, just 8 are finished at the end of the day.',
         },
         {
