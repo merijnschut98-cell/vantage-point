@@ -490,7 +490,7 @@ export default {
             text: 'Jouw voorstel: monteurs schrijven op één lijst wat ze aan een wagen deden. Kost twee minuten per wagen. De lijst hangt bij Rianne in de werkplaats.',
             lines: [
               'Nog een lijst? Hoeveel tijd kost dat dan, per wagen?',
-              'Twee minuten. Alles kost hier twee minuten! Vorige maand kwamen er ook al drie formulieren bij.',
+              'Ja, zo begint het altijd. Twee minuten hier, twee minuten daar. Vorige maand kwamen er ook al drie formulieren bij. Drie!',
               'Ja. En weet je wat het ook is? Als er straks iets mis is met een wagen, hangt daar een lijst. Met de naam van mijn monteur erop.',
             ],
             seconds: 75,

@@ -1,6 +1,6 @@
 # speak.talk, topic `listen` (Actief luisteren)
 
-Draft in `listen.nl.js` and `listen.en.js`, 24 December 2026. Not reviewed, not wired in. It is the pattern for `ask`, `contact` and `tension`; the shared rules are in `docs/superpowers/content/briefs/speak-talk-contract.md`.
+Draft in `listen.nl.js` and `listen.en.js`, 24 December 2026. Reviewed and repaired (`docs/superpowers/content/reviews/speak-talk-review.md`), not wired in. It is the pattern for `ask`, `contact` and `tension`; the shared rules are in `docs/superpowers/content/briefs/speak-talk-contract.md`.
 
 ## For the integrator
 
@@ -49,4 +49,5 @@ Two counts after the first full stop; "Klopt dat?" as a check; a correction is a
 
 - Without `earFirst` the text is on screen and he can read instead of listen.
 - He judges himself on `gaveBack`. Nobody else checks his summary.
+- Settled in the review: the second line of `worry` now fits any answer to the first.
 - Not tried on a phone and not read out loud by a person.

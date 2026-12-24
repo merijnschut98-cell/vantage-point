@@ -490,7 +490,7 @@ export default {
             text: 'Your proposal: mechanics write on one list what they did to an engine. Takes two minutes per engine. The list hangs in Rianne’s workshop.',
             lines: [
               'Another list? How much time does that take, per engine?',
-              'Two minutes. Everything here takes two minutes! We already got three new forms last month.',
+              'Yes, that’s how it always starts. Two minutes here, two minutes there. We already got three new forms last month. Three!',
               'Yes. And do you know what else it is? If something is wrong with an engine later, there’s a list hanging there. With my mechanic’s name on it.',
             ],
             seconds: 75,
@@ -604,7 +604,7 @@ export default {
             '“I know a street there with plenty of space.”',
             '“Just admit that you don’t feel like going.”',
             '“Then we take the train, it stops close by.”',
-            '“Suppose we’re lying there. What’s no fun then?”',
+            '“Suppose we’re lying there. What would spoil it for you?”',
           ],
           answer: '“Suppose we’re lying there. What’s no fun then?”',
           lintOk: 'a light case outside work; the train answers his next objection',
