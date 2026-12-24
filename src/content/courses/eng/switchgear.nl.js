@@ -2147,7 +2147,7 @@ export default {
           id: 'indicator',
           title: 'Het spanningsaanwijssysteem',
           teach: [
-            'Regel 3, spanningsloosheid vaststellen, ziet er op MS anders uit dan op LS. Je kunt geen kleine tester tegen een 10 kV-geleider houden in een gesloten RMU. Daarom heeft de meeste MS-apparatuur een spanningsaanwijssysteem (voltage detecting system): ingebouwde capacitieve sensoren per fase met contactbussen of lampjes aan de voorkant, genormeerd in IEC 61243-5.\n\nDe monteur controleert eerst de aanwijzer zelf, met een testkastje of op een veld waarvan bekend is dat het onder spanning staat, en leest dan alle drie de fasen af van de kabel die geaard moet worden. Daarna controleert hij de aanwijzer nog eens.',
+            'Regel 3, spanningsloosheid vaststellen, ziet er op MS anders uit dan op LS. Je kunt geen kleine tester tegen een 10 kV-geleider houden in een gesloten RMU. Daarom heeft de meeste MS-apparatuur een spanningsaanwijssysteem (voltage detecting system): ingebouwde capacitieve sensoren per fase met contactbussen of lampjes aan de voorkant, genormeerd in IEC 61243-5.\n\nDe monteur controleert eerst de aanwijzer zelf, met een testkastje of op een veld dat zeker onder spanning staat. Dan leest hij alle drie de fasen van de kabel af en controleert hij de aanwijzer opnieuw.',
           ],
           why: [
             'Een geleider onder spanning laadt via een kleine capaciteit een sensor op, die een signaal geeft zonder aan te raken. Dat werkt alleen als de sensor intact is, dus test je de aanwijzer vooraf op een bekend veld.',
