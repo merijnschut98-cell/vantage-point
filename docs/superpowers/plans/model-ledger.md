@@ -1204,3 +1204,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Onder druk" topic hard | sonnet | - | - | - | draft; module review started |
 | 2026-12-24 | "Onder druk" review of sixteen lessons | opus | - | - | - | good after repairs; blind 126 of 128, one wrong key found |
 | 2026-12-24 | "Onder druk" practice test, 40 items | opus | - | - | - | draft; blind review follows |
+| 2026-12-24 | "Onder druk" practice test, blind review | sonnet | - | - | - | 38 of 40; five with a second right answer repaired |
