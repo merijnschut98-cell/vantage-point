@@ -2973,11 +2973,10 @@ export default {
       ],
       said: 'What engineers say: “The drawing says 58 to 62 HRC, we measure 48. At 48 that gear is just soft; it was never going to last. Cut one and check the case depth.”',
       recall: [
-        {
-          lintOk: 'Charpy is a test from the same module, often mixed up with the hardness scales.', q: 'Which hardness scale is typically used for hardened steel?',
-          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy (impact energy)', 'Mohs (for minerals)'],
+        { q: 'Which hardness scale is typically used for hardened steel?',
+          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy', 'Vickers, small load (HV)'],
           answer: 'Rockwell C (HRC)',
-          why: 'HRC is the standard scale for hardened steels; HB for softer steels and castings.',
+          why: 'HRC is the standard scale for hardened steels; HB is for softer steels and castings. Vickers works on any material, but is mostly used for thin layers. Charpy measures toughness, not hardness.',
         },
         {
           q: 'Why is steel tempered after quenching?',
@@ -3316,11 +3315,11 @@ export default {
           options: [
             'Yes, per part: less mass, faster machining',
             'No: the price per kg decides in the end',
-            'Yes, but it must be welded rather than machined',
-            'Yes, but it must stay under 100 grams',
+            'No: the part has to be thicker and then costs even more',
+            'Yes, but then you have to count the fuel it saves',
           ],
           answer: 'Yes, per part: less mass, faster machining',
-          why: 'Aluminium weighs about a third of steel and machines much faster, so the cost per part can come out lower.',
+          why: 'Aluminium weighs about a third of steel and machines much faster, so the cost per part can come out lower, even if the part gets a bit thicker and without counting fuel.',
         },
       ],
       parts: [

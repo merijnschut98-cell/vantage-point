@@ -2565,7 +2565,7 @@ export default {
           why: 'De kerf van de lasteen en de restspanningen bepalen het; normen geven dezelfde detailcategorie voor alle constructiestaalsoorten.',
         },
         {
-          lintOk: 'Cleaning the weld is real upkeep that a colleague may expect to help, but it leaves the notch.', q: 'Een gelaste staalconstructie gaat bij de lasteen scheuren door vermoeiing. Welke behandeling verhoogt de vermoeiingssterkte van een bestaande lasteen?',
+          lintOk: 'Cleaning is real upkeep of a weld and the one easy option here; it leaves the notch.', q: 'Een gelaste staalconstructie gaat bij de lasteen scheuren door vermoeiing. Welke behandeling verhoogt de vermoeiingssterkte van een bestaande lasteen?',
           options: [
             'De las met een staalborstel schoonmaken en ontvetten',
             'Er een extra laslaag bovenop leggen',
@@ -2978,11 +2978,10 @@ export default {
       ],
       said: 'Wat engineers zeggen: “Op tekening 58 tot 62 HRC, wij meten 48. Met 48 is dat tandwiel gewoon zacht; dat gaat nooit lang mee. Zaag er eentje door en check de hardingsdiepte.”',
       recall: [
-        {
-          lintOk: 'Charpy is a test from the same module, often mixed up with the hardness scales.', q: 'Welke hardheidsschaal gebruik je meestal voor gehard staal?',
-          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy (kerfslagenergie)', 'Mohs (voor mineralen)'],
+        { q: 'Welke hardheidsschaal gebruik je meestal voor gehard staal?',
+          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy', 'Vickers, kleine last (HV)'],
           answer: 'Rockwell C (HRC)',
-          why: 'HRC is de standaardschaal voor gehard staal; HB voor zachter staal en gietwerk.',
+          why: 'HRC is de standaardschaal voor gehard staal; HB is voor zachter staal en gietwerk. Vickers kan op elk materiaal, maar gebruik je vooral voor dunne lagen. Charpy meet taaiheid, geen hardheid.',
         },
         {
           q: 'Waarom wordt staal na het afschrikken ontlaten?',
@@ -3321,11 +3320,11 @@ export default {
           options: [
             'Ja, per stuk: minder massa, sneller verspanen',
             'Nee: de prijs per kg beslist uiteindelijk',
-            'Ja, maar dan moet het gelast worden in plaats van verspaand',
-            'Ja, maar dan moet het onder 100 gram blijven',
+            'Nee: het deel moet dikker worden en kost dan nog meer',
+            'Ja, maar dan moet je de bespaarde brandstof meetellen',
           ],
           answer: 'Ja, per stuk: minder massa, sneller verspanen',
-          why: 'Aluminium weegt zo’n derde van staal en verspaant veel sneller, dus de kosten per stuk kunnen lager uitvallen.',
+          why: 'Aluminium weegt zo’n derde van staal en verspaant veel sneller, dus de kosten per stuk kunnen lager uitvallen, ook als het deel wat dikker wordt en zonder brandstof mee te tellen.',
         },
       ],
       parts: [
