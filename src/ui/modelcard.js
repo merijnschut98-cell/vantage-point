@@ -3,7 +3,7 @@
 // It listens to click only: the pager eats the click that ends a drag, so a swipe never turns the card.
 // Loaded with the first lesson that has one (lesson.js), like the drawings and the cards themselves.
 import { h } from './dom.js';
-import { flipTo } from './flashcard.js';
+import { flipTo, FLIP_MS } from './flashcard.js';
 import { modelSvg, turnSign, drawing } from './modelshapes.js';
 
 // Drawn once to be sure: a card that this version cannot draw is left out, and the lesson runs without it.
@@ -21,7 +21,7 @@ export function modelCard(app, model, { surface, onTurn = () => {} }) {
   const { t, lang } = app;
   const L = (l) => l[lang];
   let side = 'front';
-  let busy = false;
+  let turned = 0; // when the last turn began
   seq += 1;
   const id = `mc-${seq}`;
 
@@ -40,13 +40,13 @@ export function modelCard(app, model, { surface, onTurn = () => {} }) {
       ]);
   };
   function turn() {
-    if (busy) return;
-    busy = true;
+    // One turn at a time. A quick double tap is one turn, also with less motion, where the other side is there at once.
+    if (Date.now() - turned < 2 * FLIP_MS) return;
+    turned = Date.now();
     side = side === 'front' ? 'back' : 'front';
     onTurn();
     const next = face();
     flipTo(host, next, { confirm: false, onShown: ({ focused }) => {
-      busy = false;
       if (!focused) next.querySelector('.fc-title').focus({ preventScroll: true });
     } });
   }

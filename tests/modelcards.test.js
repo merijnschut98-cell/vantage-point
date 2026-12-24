@@ -182,6 +182,9 @@ test('a tap turns the card and turns it back; the arrows, a double tap and nothi
   assert.ok(c.textContent.includes('Op je werk'));
   assert.equal(c.querySelector('.fc-title').textContent, 'Badkuipkromme: wat het betekent');
   assert.equal(c.querySelector('.mc-turn').getAttribute('aria-label'), 'Terug naar de tekening');
+  c.click();
+  assert.ok(c.querySelector('.mc-back'), 'a quick second tap does not turn it back');
+  await tick(460);
   c.dispatch('click', { target: c.querySelector('.reel-prev') });
   assert.ok(c.querySelector('.mc-back'), 'an arrow does not turn');
   c.querySelector('.mc-turn').click();
