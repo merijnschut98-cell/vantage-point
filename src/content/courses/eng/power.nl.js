@@ -99,7 +99,7 @@ export default {
           options: ['Neem het hoogste vermogen voor de hele dienst, want de stoten zijn waar de pers voor gebouwd is', 'Neem het vermogen op een willekeurig moment voor de hele dienst, want die meting laat de gewone belasting zien', 'Neem het vermogen van iedere periode voor de duur ervan, want de belasting gaat tijdens de dienst op en neer', 'Neem het gecontracteerde aansluitvermogen voor de hele dienst, want de fabriek betaalt op die capaciteit'],
           answer: 'Neem het vermogen van iedere periode voor de duur ervan, want de belasting gaat tijdens de dienst op en neer',
           hint: 'Denk aan wat het vermogen doet tijdens de dienst.',
-          why: 'Energie is vermogen over tijd, dus een belasting die wisselt moet je deel voor deel tellen: de stoten gebruiken veel voor korte tijd, het wachten weinig voor lange tijd. Het hoogste vermogen schat te hoog, één meting kan op een stoot of op een wachtstuk vallen, en het gecontracteerde vermogen is de maat van de aansluiting, niet wat er doorheen is gegaan.',
+          why: 'Energie is vermogen over tijd, dus een wisselende belasting tel je deel voor deel: de stoten gebruiken veel voor korte tijd, het wachten weinig voor lange tijd. Het hoogste vermogen schat te hoog, één meting kan op een stoot of op een wachtstuk vallen, en het gecontracteerde vermogen is de maat van de aansluiting, niet wat er doorheen is gegaan.',
         },
         {
           q: 'Een driefasemotor trekt 50 A bij 400 V. Je wilt weten hoeveel kW hij opneemt. Wat heb je daarvoor nog nodig, naast de spanning en de stroom?',
@@ -912,7 +912,7 @@ export default {
           kind: 'all',
           options: ['Met regelaar: laat hem de pomp geleidelijker starten', 'Met regelaar: laat hem de pomp iets trager draaien', 'Met regelaar: vervang hem door een maat groter', 'Zonder regelaar: laat de waaier iets afdraaien', 'Zonder regelaar: laat een iets grotere waaier monteren'],
           answers: ['Met regelaar: laat hem de pomp iets trager draaien', 'Zonder regelaar: laat de waaier iets afdraaien'],
-          why: 'Een motor van een hogere klasse slipt minder, dus de pomp draait iets sneller en verplaatst meer water dan de lus nodig heeft, en dat extra debiet kost duidelijk meer vermogen. De pomp via de regelaar iets trager laten draaien, of zonder regelaar een stukje van de waaier afhalen, brengt het debiet terug. Een geleidelijker start verandert de eerste seconden en niet de draaiuren, een grotere regelaar laat de pomp even snel draaien, en een grotere waaier verplaatst nog meer water.',
+          why: 'Een motor van hogere klasse slipt minder, dus de pomp draait iets sneller en geeft meer water dan nodig; dat kost duidelijk meer vermogen. Trager draaien via de regelaar, of zonder regelaar de waaier afdraaien, brengt het debiet terug. Geleidelijker starten verandert de draaiuren niet, een grotere regelaar verandert het toerental niet en een grotere waaier geeft nog meer water.',
         },
       ],
       situation: {

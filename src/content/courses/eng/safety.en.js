@@ -1556,7 +1556,7 @@ export default {
           ],
           answer: 'The distance needs a new check, since the same brake now takes longer to stop the press fully',
           hint: 'What did the change do to the machine, and what did it leave alone?',
-          why: 'The safety distance follows from the total stopping time, and that time depends on mass and speed as well as on the brake. A heavier, faster press needs longer to stop with the same brake, so the old distance can be too short. The hand speed in the standard does not change with the press, and the response time of the curtain depends on the curtain, not on the die.',
+          why: 'The safety distance follows from the total stopping time, which depends on mass and speed as well as the brake. A heavier, faster press takes longer to stop with the same brake, so the old distance can be too short. The press does not change the standard’s hand speed, and the die does not change the curtain’s response time.',
         },
         {
           q: 'Why should a stopping time be measured rather than taken from the catalogue?',

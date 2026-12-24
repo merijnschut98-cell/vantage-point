@@ -99,7 +99,7 @@ export default {
           options: ['Use the highest power for the whole shift, because the bursts are what the press is built for', 'Use the power read at a random moment for the whole shift, because that reading shows the typical load', 'Use the power of each period for its own duration, because the load rises and falls during the shift', 'Use the contracted connection power for the whole shift, because the plant is billed on that capacity'],
           answer: 'Use the power of each period for its own duration, because the load rises and falls during the shift',
           hint: 'Think about what the power does during the shift.',
-          why: 'Energy is power over time, so a load that changes has to be counted part by part: the bursts use a lot for a short time, the waiting a little for a long time. The highest power overstates it, one reading may land on a burst or on a wait, and the contracted power is the size of the connection, not what flowed through it.',
+          why: 'Energy is power over time, so a changing load is counted part by part: the bursts use a lot briefly, the waiting a little for a long time. The highest power overstates it, one reading may land on a burst or a wait, and the contracted power is the size of the connection, not what flowed through it.',
         },
         {
           q: 'A three-phase motor draws 50 A at 400 V. You want to know how many kW it takes. What else do you need, besides the voltage and the current?',
@@ -912,7 +912,7 @@ export default {
           kind: 'all',
           options: ['With a drive: let it start the pump more gradually', 'With a drive: let it run the pump a little slower', 'With a drive: swap it for one a size larger', 'Without a drive: have the impeller machined down', 'Without a drive: have a slightly larger impeller fitted'],
           answers: ['With a drive: let it run the pump a little slower', 'Without a drive: have the impeller machined down'],
-          why: 'A motor of a higher class slips less, so the pump turns a little faster and moves more water than the loop needs, and that extra flow costs clearly more power. Slowing the pump through its drive, or taking a little off the impeller where no drive is fitted, brings the flow back. A more gradual start changes the first seconds and not the hours of running, a larger drive turns the pump just as fast, and a larger impeller moves still more water.',
+          why: 'A higher-class motor slips less, so the pump turns a little faster and moves more water than needed, costing clearly more power. Slowing it through the drive, or trimming the impeller without one, brings the flow back. A gentler start does not change the running hours, a larger drive keeps the same speed and a larger impeller moves even more.',
         },
       ],
       situation: {

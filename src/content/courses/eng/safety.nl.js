@@ -1568,7 +1568,7 @@ export default {
           ],
           answer: 'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
           hint: 'Wat heeft de wijziging met de machine gedaan, en waar is niets aan veranderd?',
-          why: 'De veiligheidsafstand volgt uit de totale stoptijd, en die hangt af van massa en snelheid, niet alleen van de rem. Een zwaardere, snellere pers heeft met dezelfde rem langer nodig om te stoppen, dus de oude afstand kan te kort zijn. De handsnelheid uit de norm verandert niet met de pers en de reactietijd van het lichtscherm hangt af van het scherm, niet van de matrijs.',
+          why: 'De veiligheidsafstand volgt uit de totale stoptijd, en die hangt van massa en snelheid af, niet alleen van de rem. Een zwaardere, snellere pers doet er met dezelfde rem langer over, dus de oude afstand kan te kort zijn. De handsnelheid uit de norm verandert niet met de pers; de reactietijd hangt af van het lichtscherm, niet van de matrijs.',
         },
         {
           q: 'Waarom meet je een stoptijd in plaats van hem uit de catalogus te halen?',

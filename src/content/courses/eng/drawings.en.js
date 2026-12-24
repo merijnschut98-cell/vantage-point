@@ -872,7 +872,7 @@ export default {
           ],
           answer: 'Ask the drawing office which value is right',
           close: 'Use the wider of the two values',
-          why: 'A dimension given twice with two values is a drawing error. Only the drawing office knows which dimension is functional and which value is right; picking one yourself is guessing, even if you take the wider one. And always check the unit: mm, unless the drawing says otherwise. In 1999 NASA’s Mars Climate Orbiter, an uncrewed probe, was lost because English units had not been converted to metric.',
+          why: 'Two values for one dimension is a drawing error. Only the drawing office knows which dimension is functional and which value is right; picking one is guessing, even the wider one. And always check the unit: mm, unless the drawing says otherwise. In 1999 NASA’s uncrewed Mars Climate Orbiter was lost because English units had not been converted to metric.',
         },
       ],
       practice: [

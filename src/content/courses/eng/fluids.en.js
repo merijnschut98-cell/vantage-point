@@ -1110,7 +1110,7 @@ export default {
           kind: 'all',
           options: ['Rising head as the bubbles grow', 'A crackling noise as if gravel is going through', 'A pump churning against a closed valve', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
           answers: ['A crackling noise as if gravel is going through', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
-          why: 'The vapour bubbles collapse further along the impeller: that gives noise, vibration, falling flow and head, and in the end pits in the metal. The head does not rise, and churning against a closed valve is a different thing. The snapping shrimp does this on purpose: its closing claw makes a vapour bubble, and the bang comes from that bubble. Blows like that eat your impeller.',
+          why: 'The vapour bubbles collapse further along the impeller: that gives noise, vibration, falling flow and head, and finally pits in the metal. Head does not rise, and churning against a closed valve is something else. The snapping shrimp does this on purpose: the bang of its closing claw comes from a vapour bubble. Blows like that eat your impeller.',
         },
         {
           q: 'A pump has an NPSHr of 4.0 m at the duty flow and an NPSHa of 4.3 m at design. What is the best conclusion?',

@@ -1971,7 +1971,7 @@ export default {
           ],
           answer: 'Turn it down: a year of visits costs more than the failures it prevents',
           hint: 'Picture a year with the visits and a year without them.',
-          why: 'A task must be technically possible and worth doing. This one is possible: with four weeks of warning, a visit every two weeks spots the wear in time to swap the belt before it snaps. But it does not pay: a year of paid visits saves one cheap belt and a few minutes, when a snapped belt loses nothing and hurts nobody. Preventing a failure pays only when the failure costs more than the task.',
+          why: 'A task must be technically possible and worthwhile. It is possible: with four weeks’ warning, fortnightly visits spot the wear in time. But it does not pay: a year of paid visits saves one cheap belt and a few minutes, and a snapped belt loses nothing and hurts nobody. Prevention pays only if the failure costs more than the task.',
         },
         {
           q: 'A pressure relief valve has never been called on to open. What kind of task fits it in RCM?',

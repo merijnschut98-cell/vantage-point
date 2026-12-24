@@ -3005,7 +3005,7 @@ export default {
           ],
           answer: "Hoog, rond 8 of 9: er is geen betrouwbare controle die het opvangt",
           hint: "Detectie scoort de controles die er nu zijn. Hoe betrouwbaar is een toevallige blik, en welke kant loopt de schaal op?",
-          why: "Detectie gaat over de kans dat de fout wordt gevangen voordat hij ons verlaat, met de controles die er nu zijn. Een blik van wie er langsloopt is een zwakke controle, dus de kans is klein en de score hoog: hoe kleiner de kans op vinden, hoe hoger het getal. De grootte van het effect hoort bij de ernst, niet bij detectie.",
+          why: "Detectie gaat over de kans dat de fout wordt gevangen voordat hij ons verlaat, met de huidige controles. Een blik van wie er langsloopt is een zwakke controle, dus de kans is klein en de score hoog: hoe kleiner de kans op vinden, hoe hoger het getal. De grootte van het effect hoort bij de ernst, niet bij detectie.",
         },
         {
           q: "Wat betekent een detectiescore van 1?",
@@ -3247,7 +3247,7 @@ export default {
           ],
           answer: "Onbetrouwbaar: verschillen van een paar duizendsten vallen weg, dus de echte spreiding zie je niet",
           hint: "Wat laat deze schuifmaat zien bij twee pennen die drie duizendste millimeter verschillen?",
-          why: "Het tolerantieveld is 0,03 mm en de schuifmaat leest af in stappen van 0,01 mm, een derde van het veld; de vuistregel van tien vraagt 0,003 mm of fijner. Pennen die echt een paar duizendsten verschillen, lezen allemaal 8,00 af, dus de metingen verbergen juist de spreiding waar de Cpk op rust. Een geldige kalibratie zegt dat de schuifmaat goed afleest, niet dat hij fijn genoeg afleest. Metingen die één stap rond 8,00 heen en weer gaan, zijn de stappen van de schuifmaat, geen proces dat wegloopt.",
+          why: "Het veld is 0,03 mm en de schuifmaat leest per 0,01 mm, een derde daarvan; de vuistregel van tien vraagt 0,003 mm of fijner. Pennen die een paar duizendsten verschillen, lezen toch 8,00: de spreiding onder de Cpk blijft verborgen. Kalibratie zegt dat hij goed afleest, niet fijn genoeg. Die drie waarden zijn schuifmaatstappen, geen instabiel proces.",
         },
         {
           q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",

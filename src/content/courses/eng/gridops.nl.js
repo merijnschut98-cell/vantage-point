@@ -899,7 +899,7 @@ export default {
           kind: 'all',
           options: ['Hoeveel de klus de klant kost', 'Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert'],
           answers: ['Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert'],
-          why: 'Elke stap noemt de schakelaar en het station, open of dicht, door wie en in welke volgorde, en wat je daarna controleert. De kosten voor de klant staan niet in het schakelplan. Verschuift het tijdstip, controleer dan opnieuw. In 2006 ging een Duitse 380 kV-lijn ruim drie uur eerder uit voor het cruiseschip Norwegian Pearl: ruim 15 miljoen huishoudens in Europa zonder stroom.',
+          why: 'Elke stap noemt de schakelaar en het station, open of dicht, door wie en in welke volgorde, en wat je daarna controleert. De klantkosten staan er niet in. Verschuift het tijdstip, controleer dan opnieuw. In 2006 ging een Duitse 380 kV-lijn ruim drie uur eerder uit voor het cruiseschip Norwegian Pearl: ruim 15 miljoen huishoudens in Europa zonder stroom.',
         },
       ],
       practice: [
