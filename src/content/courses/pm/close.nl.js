@@ -390,18 +390,18 @@ export default {
           "why": "Een verschuiving is zes of meer punten op rij aan één kant van de mediaan. Vijf dalende punten zijn een trend, één opvallend punt is een uitschieter en een lager gemiddelde kan ruis zijn."
         },
         {
-          "q": "Je zet de stilstand per week in een grafiek, met de oude middenwaarde (mediaan) als lijn. Na de verandering liggen vijf weken eronder, dan één week precies op de lijn, dan weer twee weken eronder. Is dit een verschuiving, een reeks die niet meer bij toeval past?",
+          "q": "Een grafiek toont de stilstand per week, met een lijn op de middelste waarde van vroeger. Zes of meer punten op rij aan één kant wijzen op een echte verandering. Jij ziet vijf weken eronder, één week precies op de lijn en weer twee eronder. Wat concludeer je?",
           "options": [
-            "Geen verschuiving: het punt op de mediaan breekt de reeks, dus je telt opnieuw vanaf nul",
-            "Nog niet te zeggen: voor een verschuiving heb je minstens tien punten nodig",
-            "Een trend, want de punten liggen laag en blijven laag",
-            "Een verschuiving: het punt op de mediaan telt niet mee, dus liggen er zeven op rij"
+            "Er is niets te zien: het punt op de lijn breekt de reeks, dus je begint opnieuw te tellen",
+            "Het is te vroeg: je hebt minstens tien punten onder de lijn nodig om iets te zeggen",
+            "Er is een dalende trend, want de punten liggen laag en ze blijven ook laag",
+            "Er is echt iets veranderd: het punt op de lijn sla je over, dus het zijn er zeven op rij"
           ],
-          "answer": "Een verschuiving: het punt op de mediaan telt niet mee, dus liggen er zeven op rij",
-          "why": "Punten op de mediaan sla je over. Er liggen dan zeven punten op rij onder de mediaan, dus meer dan zes."
+          "answer": "Er is echt iets veranderd: het punt op de lijn sla je over, dus het zijn er zeven op rij",
+          "why": "Een punt precies op de lijn kiest geen kant. Het telt niet mee en breekt de reeks ook niet. Vijf en twee zijn samen zeven, meer dan zes. Zo’n reeks heet een verschuiving. Een trend is iets anders: dan ligt elk punt lager dan het vorige."
         },
         {
-          "q": "Drie maanden na de afsluiting kijk je nog eens naar de stilstand. Vijf weekpunten op rij liggen elk iets hoger dan het punt ervoor, maar nog onder de oude mediaan. Wat doe je?",
+          "q": "Drie maanden na je project bekijk je de stilstand per week in een grafiek. De laatste vijf weken ligt elk punt iets hoger dan het vorige. Alle punten liggen nog onder de middelste waarde van vóór het project (de mediaan). Wat doe je?",
           "options": [
             "Niets: de punten liggen nog onder de oude mediaan, dus het resultaat houdt stand",
             "Het als signaal zien en de eigenaar in de lijn vragen wat er veranderd is",
@@ -409,7 +409,7 @@ export default {
             "De mediaan opnieuw berekenen met de nieuwe punten erbij, zodat de grafiek weer klopt"
           ],
           "answer": "Het als signaal zien en de eigenaar in de lijn vragen wat er veranderd is",
-          "why": "Vijf punten op rij die stijgen is een trend, ook onder de mediaan. Je vraagt het de eigenaar in de lijn, je lost het niet zelf op."
+          "why": "Vijf stijgende punten op rij heet een trend: de stilstand kruipt terug, ook al is hij nog lager dan vroeger. Wie wacht tot de oude waarde bereikt is, is de winst al kwijt. De eigenaar kent de lijn en kan de oorzaak zoeken."
         },
         {
           "q": "Een collega laat op een slide een run chart zien waarvan de y-as bij 4% begint. De afkeur daalt daardoor van 6,3 naar 4,2%, en dat ziet er dramatisch uit. Wat zeg je?",
@@ -425,39 +425,39 @@ export default {
       ],
       "practice": [
         {
-          "q": "Je wilt in de weekcijfers van je project zien of er echt iets veranderd is. Je kijkt eerst naar een verschuiving en dan pas naar andere patronen. Zet de stappen in de juiste volgorde.",
+          "q": "Je hebt cijfers over de stilstand per week, van vóór en na je project. Je wilt met een grafiek nagaan of er echt iets veranderd is. Zet de stappen in de juiste volgorde.",
           "kind": "order",
           "items": [
-            "De weekwaarden van de nulmeting van laag naar hoog zetten en de mediaan bepalen",
-            "De mediaan doortrekken naar de weken na de verandering",
-            "Kijken of zes of meer punten op rij aan dezelfde kant liggen, en punten op de lijn overslaan",
-            "Kijken of vijf of meer punten op rij steeds stijgen of dalen, en of er een uitschieter is",
-            "Zeggen welke regel je ziet"
+            "De weken van vóór het project van laag naar hoog zetten en de middelste waarde bepalen",
+            "Die waarde als lijn doortrekken naar de weken na het project",
+            "Tellen hoeveel weken op rij aan dezelfde kant van die lijn liggen",
+            "Die telling naast de grens van zes op rij leggen",
+            "Zeggen of er volgens die grens echt iets veranderd is"
           ],
-          "why": "Eerst leg je de middenlijn vast en trek je hem door, dan zoek je de patronen, en pas dan benoem je welke regel je ziet. Wie het patroon noemt zonder de lijn, heeft niets om het tegen af te zetten."
+          "why": "De lijn komt uit de oude weken, anders vergelijk je het resultaat met zichzelf. Zonder lijn is er geen kant om te tellen. En zonder grens is een lage reeks nog een indruk: zes of meer op rij is bij toeval onwaarschijnlijk."
         },
         {
-          "q": "Je kijkt naar de weekpunten van een run chart. Koppel elk patroon aan wat het is.",
+          "q": "Een grafiek toont de stilstand per week, met een lijn op de middelste waarde van vroeger (de mediaan). Je wilt weten of er echt iets veranderd is. Wat betekent elk patroon?",
           "kind": "match",
           "pairs": [
             [
               "Zeven weken op rij onder de oude mediaan",
-              "Een verschuiving"
+              "Een verschuiving: het niveau is echt anders dan vroeger"
             ],
             [
               "Vijf weken op rij steeds lager",
-              "Een trend"
+              "Een trend: het loopt nog steeds een kant op"
             ],
             [
               "Eén week zo ver weg dat iedereen het ziet",
-              "Een uitschieter"
+              "Een uitschieter: zoek uit wat er toen gebeurde"
             ],
             [
               "Eén week precies op de mediaan",
-              "Overslaan: het telt niet mee en breekt de reeks niet"
+              "Niets: sla dit punt over en tel verder"
             ]
           ],
-          "why": "Een verschuiving blijft aan één kant van de lijn, een trend beweegt steeds dezelfde kant op, een uitschieter staat apart en een punt op de lijn kiest geen kant."
+          "why": "Zeven keer dezelfde kant is bij toeval heel onwaarschijnlijk, dus daar is het niveau veranderd. Vijf keer lager dan het vorige punt betekent dat het nog beweegt. Eén vreemd punt zegt iets over die week alleen. Een punt op de lijn kiest geen kant."
         }
       ],
       "situation": {
@@ -687,11 +687,11 @@ export default {
           "options": [
             "Dat de daling van het project is, want het volume schommelt toch continu",
             "Dat je pas iets kunt zeggen als het volume terug is op het oude niveau",
-            "Dat het volume een verstorende factor is: een deel van de daling kan daar vandaan komen, dus je zoekt een vergelijking",
+            "Dat een deel van de daling door het lagere volume kan komen, en dat je dat gaat vergelijken",
             "Dat de verandering in volume er niet toe doet als de nulmeting maar lang genoeg was"
           ],
-          "answer": "Dat het volume een verstorende factor is: een deel van de daling kan daar vandaan komen, dus je zoekt een vergelijking",
-          "why": "Een factor die ook het resultaat beïnvloedt, kan een deel van de daling verklaren. Met een vergelijkbare lijn zonder project schat je wat jouw deel is; een lange nulmeting haalt het volume er niet uit."
+          "answer": "Dat een deel van de daling door het lagere volume kan komen, en dat je dat gaat vergelijken",
+          "why": "Een lijn die minder hoeft te maken, staat misschien ook minder stil. Dan is niet de hele daling van jouw project. Een vergelijkbare lijn zonder project laat zien hoeveel het rustige seizoen scheelt. Zo’n meespelende oorzaak heet een verstorende factor."
         },
         {
           "q": "De storingen op een lijn stegen van 12 naar 15 per maand, maar de lijn draaide ook veel meer uren. Hoe maak je de vergelijking eerlijk?",
@@ -733,7 +733,7 @@ export default {
             "Het verschil tussen die twee veranderingen nemen",
             "Dat verschil melden als geschat effect, met de aanname erbij"
           ],
-          "why": "Eerst kies je wat je vergelijkt, dan reken je de twee veranderingen uit, dan neem je het verschil en pas dan meld je het, met de aanname die erachter zit."
+          "why": "Zonder tweede lijn weet je niet wat er vanzelf veranderd zou zijn. Trek je die verandering af van die op jouw lijn, dan blijft over wat waarschijnlijk van je project komt. Het blijft een schatting: je neemt aan dat beide lijnen anders gelijk op waren gegaan."
         },
         {
           "q": "Om te zien wat je project deed, vergelijk je jouw lijn met een lijn waar niets veranderde. Koppel elke situatie aan wat je doet.",
@@ -1057,21 +1057,21 @@ export default {
           "why": "Elke fout rekent het jaar te mooi uit: te veel weken, te beste weken, het verkeerde seizoen. De mediaan, de echte draaiweken en een seizoenscorrectie maken het eerlijk."
         },
         {
-          "q": "Een collega rekent een jaarbedrag uit en de controller twijfelt. Welke fouten maken dat getal kwetsbaar? Kies alle juiste antwoorden.",
+          "q": "Een collega rekent uit wat zijn project per jaar oplevert. De controller van de klant vindt het bedrag te hoog. Welke rekenwijzen maken het te hoog? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De mediaan van de weken na de verandering gebruiken",
-            "Het effect van tien weken met 52 vermenigvuldigen terwijl de fabriek 46 weken draait",
+            "De middelste week van na de verandering als uitgangspunt nemen",
+            "Het gemiddelde per week maal 52 doen, terwijl de fabriek 46 weken draait",
             "De lopende kosten van de nieuwe werkwijze weglaten",
-            "Een bandbreedte met de aannames erbij geven",
-            "Het eenmalige voorraadgeld bij het jaarbedrag tellen"
+            "Een laagste en een hoogste bedrag geven, met de aannames erbij",
+            "Geld meetellen dat één keer vrijkomt doordat er minder voorraad ligt"
           ],
           "answers": [
-            "Het effect van tien weken met 52 vermenigvuldigen terwijl de fabriek 46 weken draait",
+            "Het gemiddelde per week maal 52 doen, terwijl de fabriek 46 weken draait",
             "De lopende kosten van de nieuwe werkwijze weglaten",
-            "Het eenmalige voorraadgeld bij het jaarbedrag tellen"
+            "Geld meetellen dat één keer vrijkomt doordat er minder voorraad ligt"
           ],
-          "why": "Te veel weken, vergeten lopende kosten en eenmalig geld in een jaarbedrag maken het getal te groot. De mediaan en een bandbreedte met aannames maken het juist verdedigbaar."
+          "why": "Zes weken waarin niets gemaakt wordt leveren ook niets op. Lopende kosten gaan er elk jaar af. En geld uit voorraad komt maar één keer vrij, dus volgend jaar is het er niet. Een middelste week en een bandbreedte houden het bedrag juist eerlijk."
         }
       ],
       "situation": {
@@ -1228,7 +1228,7 @@ export default {
       "said": "Wat je hoort in projecten: “Voordat we tekenen, kun je nog even naar de prognose kijken?” De prognose is de verkoopverwachting (forecast); die hoorde nooit bij het afgesproken werk.",
       "recall": [
         {
-          "q": "Je schrijft de acceptatiecriteria voor een project dat afzeggingen moet verlagen. Welke is een goed criterium?",
+          "q": "Je project moet het aantal afzeggingen verlagen. Vooraf spreek je met de klant af waaraan jullie straks zien dat het project klaar is (acceptatiecriteria). Welke afspraak werkt daarvoor?",
           "options": [
             "“De planning is beter en de planners zeggen dat ze meer grip hebben.”",
             "“De eindgebruikers zijn tevreden over de nieuwe werkwijze in de pilotregio.”",
@@ -1236,7 +1236,7 @@ export default {
             "“Afzeggingen onder de 8% gedurende zes weken op rij in de pilotregio.”"
           ],
           "answer": "“Afzeggingen onder de 8% gedurende zes weken op rij in de pilotregio.”",
-          "why": "Het is meetbaar, heeft een periode en een plek, en laat geen ruimte voor discussie. De andere drie zijn gevoel of oordeel: je kunt niet afvinken of ze gehaald zijn."
+          "why": "Dit kun je aan het eind in de cijfers nakijken: het is gehaald of niet. “Beter”, “tevreden” en “goed gegaan” zijn oordelen, en daarover kunnen jij en de klant het bij de afsluiting oneens zijn."
         },
         {
           "q": "Eén van de vier criteria is maar deels gehaald: de handleiding is geschreven, maar de nachtploeg is er nog niet in getraind. De sponsor wil tekenen. Wat doe je?",
@@ -1261,15 +1261,15 @@ export default {
           "why": "Je houdt je aan de afspraak en neemt de wens toch serieus: hij krijgt een eigenaar op de lijst. Erbij nemen schuift de einddatum op; afwijzen laat de klant met zijn wens zitten."
         },
         {
-          "q": "De sponsor vraagt waarom je zo hecht aan een formele ondertekening. Waarom beschermt formele acceptatie beide kanten?",
+          "q": "Aan het eind van je project vraag je de sponsor te tekenen dat het werk klopt. Hij vindt dat overdreven: “We vertrouwen elkaar toch?” Wat leg je uit: wat hebben jullie allebei aan die handtekening?",
           "options": [
             "De klant weet wat hij gekregen heeft, en jij kunt het project afsluiten en factureren",
-            "Wat de klant na de ondertekening nog wil, valt buiten het project en is vervolgwerk",
+            "De klant kan daarna geen vragen meer stellen, en jij hoeft niets meer uit te leggen",
             "De klant krijgt de zekerheid dat de open punten nog door het project worden opgelost",
             "De sponsor en de projectleider delen daarna samen de verantwoordelijkheid voor de baten"
           ],
           "answer": "De klant weet wat hij gekregen heeft, en jij kunt het project afsluiten en factureren",
-          "why": "Duidelijkheid over wat er geleverd is, sluit het project voor beide netjes af. Open punten gaan juist naar de lijn, niet terug naar het project."
+          "why": "Zonder handtekening blijft onduidelijk of het werk af is: de klant kan blijven wachten en jij kunt blijven werken. Nu staat vast wat er ligt. Open punten gaan met een eigenaar naar de lijn, en vragen stellen mag altijd nog."
         }
       ],
       "practice": [
@@ -1299,7 +1299,7 @@ export default {
             "Wat nog openligt op de openpuntenlijst zetten, met eigenaar en datum",
             "De sponsor laten tekenen of per mail bevestigen"
           ],
-          "why": "Eerst spreek je af wanneer het klaar is, dan loop je dat met bewijs na, dan leg je vast wat nog ligt en dan tekent de sponsor, met de open punten erbij."
+          "why": "De afspraken vooraf zijn de lat waar je het bewijs naast legt. Dat bewijs laat zien wat nog niet af is, en dat komt op de lijst. De sponsor tekent als laatste, omdat hij dan precies weet waarvoor hij tekent en wat er nog komt."
         }
       ],
       "situation": {
@@ -1771,7 +1771,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Het project stopt midden in een ombouw. Welke eindtoestanden zijn een veilig stoppunt? Kies alle juiste antwoorden.",
+          "q": "Je project stopt halverwege een ombouw van een productielijn. Je wilt de lijn zo achterlaten dat de ploegen zonder jou veilig en zonder verwarring kunnen doorwerken. In welke situaties kun je weg? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De helft van de ploegen werkt met de nieuwe standaard, de rest met de oude",
@@ -1784,7 +1784,7 @@ export default {
             "De ploegen werken volgens dezelfde standaard, vastgelegd in een instructie",
             "De lijn draait weer volgens de oude werkwijze, met het stopbesluit vastgelegd"
           ],
-          "why": "Een veilig stoppunt is een stabiele, vastgelegde toestand waarin de lijn zonder jou kan draaien. Twee werkwijzen naast elkaar, een lege portemonnee of een half omgebouwde machine zijn dat niet."
+          "why": "In deze twee gevallen werkt iedereen op één manier en staat vast welke dat is. Oud of nieuw maakt dan niet uit. Werken ploegen verschillend of staat een machine half om, dan gaat het mis bij de eerste wissel. Zo’n goede eindsituatie heet een veilig stoppunt."
         },
         {
           "q": "De stuurgroep heeft besloten je project voortijdig te stoppen. Elke open dag kost de klant geld, dus uren en rekening regel je zodra het werk veilig stil ligt. Je eindrapport noemt ook wie wat overneemt. Zet de afsluiting in de juiste volgorde.",
@@ -1796,7 +1796,7 @@ export default {
             "Wat bruikbaar is overdragen, elk stuk met een eigenaar",
             "Een kort eindrapport schrijven met waarom het project stopte"
           ],
-          "why": "Eerst weet je wat er ligt, dan maak je het stabiel, dan regel je het geld, dan draag je over wat blijft en pas dan schrijf je op wat er gebeurde."
+          "why": "Zonder balans weet je niet wat half af is. Werk dat nog niet veilig ligt, kun je niet afrekenen of aan iemand geven. En het rapport noemt wie wat heeft overgenomen, dus dat kan pas als de overdracht rond is."
         }
       ],
       "situation": {
@@ -1969,15 +1969,15 @@ export default {
           "why": "De projectleider bereidt de afsluiting voor en stelt hem voor; de stuurgroep, die het project ook ooit startte, besluit."
         },
         {
-          "q": "Bij de overdracht blijft één risico over: de nieuwe werkwijze werkt, maar alleen de dagploeg is erin getraind. Hoe behandel je dit bij de afsluiting?",
+          "q": "Je sluit een project af. De nieuwe werkwijze werkt, maar alleen de dagploeg is erin getraind. ’s Avonds kan het dus nog misgaan. Wat doe je daarmee bij de afsluiting?",
           "options": [
-            "Als vervallen risico, want de maatregel, de training, is genomen",
-            "Als issue in het issuelog, want het probleem speelt nu al",
+            "Van de risicolijst halen, want de training in de nieuwe werkwijze is gegeven",
+            "Op de probleemlijst van het project laten staan, want het speelt nu al",
             "Als beperking in het eindrapport zetten, zonder dat iemand er eigenaar van wordt",
-            "Als restrisico met een eigenaar naar het register van de lijn, hardop gezegd"
+            "Op de risicolijst van de afdeling zetten met een eigenaar, en het de klant ook zeggen"
           ],
-          "answer": "Als restrisico met een eigenaar naar het register van de lijn, hardop gezegd",
-          "why": "Een restrisico is wat overblijft na de maatregelen. Het gaat met een eigenaar naar de lijn en je zegt het hardop; een bekend risico dat niemand meer ziet, is het eerste wat misgaat."
+          "answer": "Op de risicolijst van de afdeling zetten met een eigenaar, en het de klant ook zeggen",
+          "why": "Het project stopt, dus een lijst van het project leest straks niemand meer. De afdeling blijft, en een eigenaar kan de avondploeg laten trainen. Wat na je maatregelen aan risico overblijft, heet een restrisico."
         },
         {
           "q": "Een jaar na het project wil een nieuwe lijnmanager de buffer van twee pallets afschaffen. Hij kent de reden ervoor niet. Welk stuk moest daarvoor bij de afsluiting naar het archief?",
@@ -2016,35 +2016,35 @@ export default {
       ],
       "practice": [
         {
-          "q": "Je loopt de lijsten van het project na. Koppel elk voorbeeld aan de juiste lijst.",
+          "q": "Je houdt voor je project drie lijsten bij. Waar schrijf je elk van deze punten op?",
           "kind": "match",
           "pairs": [
             [
               "De enige getrainde planner kan ziek worden en dan staat de planning stil",
-              "Het risicoregister"
+              "Het risicoregister, voor wat nog mis kan gaan"
             ],
             [
               "De server van de klant ligt nu plat en blokkeert de test",
-              "De issuelog"
+              "De issuelog, voor problemen die er al zijn"
             ],
             [
               "De buffer is op twee pallets gezet door de sponsor, omdat een leverancier onbetrouwbaar is",
-              "De besluitenlijst"
+              "De besluitenlijst, voor wat is afgesproken en waarom"
             ]
           ],
-          "why": "Wat nog kan gebeuren is een risico, wat nu speelt is een issue en wat is besloten, door wie en waarom, hoort in de besluitenlijst."
+          "why": "De lijst bepaalt wat je ermee doet. Een risico kun je nog voorkomen, dus daar hoort een maatregel bij. Een probleem dat er al is, vraagt vandaag een oplossing. Bij een besluit bewaar je de reden, zodat niemand het later per ongeluk terugdraait."
         },
         {
-          "q": "Je project is klaar en wordt officieel afgesloten. Zet de stappen in de juiste volgorde.",
+          "q": "Je project is klaar. Jij bent projectleider, de stuurgroep moet het officieel afsluiten. Zet de stappen in de juiste volgorde.",
           "kind": "order",
           "items": [
-            "Elk open risico langslopen: vervalt het, openpuntenlijst of register van de lijn",
-            "De besluitenlijst naar het archief brengen",
-            "De projectleider meldt dat de lijsten rond zijn en stelt voor af te sluiten",
-            "De stuurgroep besluit tot afsluiting",
-            "Het afsluitingsbericht naar iedereen die erbij betrokken was"
+            "Elk open risico nalopen: schrappen of een eigenaar in de lijn geven",
+            "De nagelopen lijsten in het archief van de klant zetten",
+            "De stuurgroep melden dat het archief klopt en voorstellen om af te sluiten",
+            "De stuurgroep over dat voorstel laten besluiten",
+            "Iedereen het besluit melden in een afsluitingsbericht"
           ],
-          "why": "Eerst maak je de lijsten rond, dan stelt de projectleider voor, dan besluit de stuurgroep en daarna weet iedereen het via het afsluitingsbericht."
+          "why": "Pas als elk risico een plek heeft, kun je de lijsten archiveren. Zonder een kloppend archief weet de stuurgroep niet of er nog iets openligt, dus dan kan ze niet besluiten. Een bericht vóór het besluit meldt iets wat nog kan veranderen."
         }
       ],
       "situation": {
@@ -2210,7 +2210,7 @@ export default {
           "why": "Hij is concreet, heeft een eigenaar en een moment waarop hij gebruikt wordt. De andere drie zijn wensen zonder eigenaar of moment."
         },
         {
-          "q": "Je leidt een terugblik met het klantteam. Hoe maak je als leider de sessie veilig?",
+          "q": "Je leidt een terugblik met het team van de klant. Je merkt dat niemand durft te vertellen wat hij zelf fout deed. Wat kun je als leider van het gesprek het best doen?",
           "options": [
             "Zelf beginnen met één ding dat jij anders zou doen",
             "De sponsor de sessie laten openen om het belang te laten zien",
@@ -2218,7 +2218,7 @@ export default {
             "De lessen vooraf opschrijven en de groep laten reageren"
           ],
           "answer": "Zelf beginnen met één ding dat jij anders zou doen",
-          "why": "Als de leider laat zien dat fouten toegeven veilig is, volgen anderen. Een sponsor die opent kan juist mensen stil maken."
+          "why": "Als jij als eerste iets van jezelf noemt en er gebeurt niets vervelends, durven anderen het ook. Een sponsor die opent maakt mensen juist voorzichtiger. Een verslag of een lijst met jouw lessen geeft hun alleen iets om op te reageren."
         },
         {
           "q": "In een terugblik laat je mensen eerst op post-its schrijven en dan pas praten. Waarom?",
@@ -2264,10 +2264,10 @@ export default {
             "De lessen omzetten in twee of drie acties, met eigenaar en moment",
             "Later nagaan of de acties zijn gebruikt"
           ],
-          "why": "Eerst haal je de feiten op, dan trek je lessen, dan maak je daar acties van en pas daarna kun je nakijken of ze zijn gedaan."
+          "why": "Zonder de tijdlijn praat iedereen over zijn eigen herinnering. De drie vragen halen er lessen uit. Een les zonder eigenaar en moment blijft een mooie zin, daarom maak je er acties van. En pas als er acties zijn, valt er later iets na te gaan."
         },
         {
-          "q": "Welke acties zijn goed geformuleerd? Kies alle juiste antwoorden.",
+          "q": "Na een terugblik staan er vijf acties op het bord. Je wilt dat ze in het volgende project ook echt gebeuren. Welke zijn daar goed genoeg voor opgeschreven? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De communicatie met de klant moet de volgende keer een stuk beter en vooral sneller",
@@ -2280,7 +2280,7 @@ export default {
             "Vóór de kick-off van een project krijgt het team een kort inwerkdocument; eigenaar: de projectleider",
             "De risicolijst wordt om de twee weken met de klant doorgenomen; eigenaar: de projectleider"
           ],
-          "why": "Een goede actie is concreet en heeft een eigenaar en een moment. De andere drie zijn wensen die niemand hoeft op te pakken."
+          "why": "Bij deze twee weet je wat er moet gebeuren, wanneer en wie ervoor zorgt. “Beter”, “meer aandacht” en “vaker” zijn wensen: iedereen is het ermee eens en niemand begint eraan."
         }
       ],
       "situation": {
@@ -2451,7 +2451,7 @@ export default {
             "De situatie, wat je deed, het resultaat in cijfers en wat je ervan leerde"
           ],
           "answer": "De situatie, wat je deed, het resultaat in cijfers en wat je ervan leerde",
-          "why": "Het geeft je een concreet verhaal om van te leren en om te vertellen. Vertrouwelijke data laat je weg."
+          "why": "Met deze vier dingen snapt iemand die er niet bij was wat er speelde, wat jouw aandeel was en of het werkte. Slides en uren vertellen dat niet, en vertrouwelijke gegevens mag je niet aan een andere klant laten zien."
         },
         {
           "q": "Een collega zegt dat een reflectie na één project te weinig oplevert om op te schrijven. Waarom schrijf je hem toch op?",
@@ -2497,7 +2497,7 @@ export default {
             "Een casus-A4 schrijven met situatie, aanpak, resultaat en les",
             "De casus gebruiken in je ontwikkelgesprek en voor de volgende klant"
           ],
-          "why": "Eerst kijk je zelf terug, dan haal je het beeld van anderen op, dan leg je het vast in een casus en daarna gebruik je die."
+          "why": "Kijk je eerst zelf terug, dan heb je iets om aan anderen voor te leggen. Zij zien wat jij mist, dus pas daarna klopt je verhaal genoeg om op te schrijven. En wat op papier staat, kun je later in een gesprek gebruiken."
         },
         {
           "q": "Na een project wil je weten hoe de klant jouw werk vond. Koppel elke situatie aan de beste reactie.",
@@ -2699,31 +2699,31 @@ export default {
           "why": "Die twee kunnen vertellen wat er ontbrak, en daar wordt de volgende sessie beter van. De inhoud nog eens uitleggen, of die twee hun score laten verdedigen, gooit dat weg."
         },
         {
-          "q": "In een terugblik hangen de hoogte- en dieptepunten van het project op een tijdlijn. Een teamlid zegt: “We weten genoeg, laten we acties kiezen.” Wat komt nu, volgens de vijf fases van Derby en Larsen?",
+          "q": "In een terugblik hangt op een tijdlijn wat er in het project goed en slecht ging. Een teamlid zegt: “We weten genoeg, laten we acties kiezen.” Wat doet de groep het best eerst?",
           "options": [
-            "Besluiten wat je gaat doen, want de feiten liggen nu duidelijk op tafel",
-            "Afsluiten met ROTI, want de gegevens zijn verzameld",
-            "Inzichten zoeken: waarom gebeurde het en welke thema’s zitten erin",
-            "De toon zetten met een check-in, zodat de groep erbij is"
+            "De acties kiezen, want de feiten liggen nu duidelijk op tafel",
+            "Afsluiten en vragen hoe nuttig iedereen deze sessie vond",
+            "Zoeken waarom het zo ging en wat steeds terugkomt",
+            "Iedereen in één woord laten zeggen hoe hij erbij zit"
           ],
-          "answer": "Inzichten zoeken: waarom gebeurde het en welke thema’s zitten erin",
-          "why": "Eerst iedereen erbij, dan feiten, dan begrijpen, dan pas kiezen. Wie eerder besluit, besluit op het eerste verhaal."
+          "answer": "Zoeken waarom het zo ging en wat steeds terugkomt",
+          "why": "De tijdlijn zegt wat er gebeurde, niet waarom. Kies je nu acties, dan los je misschien het verkeerde op. In het boek van Derby en Larsen over terugblikken heet deze stap “inzichten zoeken”, tussen feiten verzamelen en besluiten."
         },
         {
-          "q": "Verkoop en planning zijn het oneens over wat de belangrijkste les is, en de luidste stem wint vaak. Waarvoor gebruik je stippenstemmen?",
-          "hint": "Stel je dot voting in de zaal voor: wat doet ieder, en wat komt eruit?",
+          "q": "Na een terugblik hangen er twaalf onderwerpen aan de muur en is er tijd voor drie. Iedereen krijgt drie stickers om op de muur te plakken (stippenstemmen). Waarvoor gebruik je dat?",
+          "hint": "Stel je de muur voor als iedereen heeft geplakt. Wat kun je daar dan aflezen?",
           "options": [
             "Om te meten hoe belangrijk de groep het project en het team vindt",
-            "Om de groep de thema’s te laten kiezen, zodat niet de luidste stem bepaalt wat je aanpakt",
+            "Om te kiezen wat jullie nu bespreken, zonder dat één persoon dat voor de rest bepaalt",
             "Om te bepalen wie van de groep welke actie als eigenaar mee naar huis neemt",
             "Om aan het eind van de sessie te scoren hoeveel ze de groep waard was voor de tijd die het kostte"
           ],
-          "answer": "Om de groep de thema’s te laten kiezen, zodat niet de luidste stem bepaalt wat je aanpakt",
-          "why": "Iedereen heeft evenveel stippen, dus de stille stemmen tellen even zwaar mee. De tevredenheid meet je niet met stippen, de waarde van de sessie met ROTI."
+          "answer": "Om te kiezen wat jullie nu bespreken, zonder dat één persoon dat voor de rest bepaalt",
+          "why": "Iedereen heeft evenveel stickers, dus een stille collega telt even zwaar mee als iemand die veel praat. De onderwerpen met de meeste stickers bespreek je. Wie een actie oppakt of hoe nuttig de sessie was, lees je er niet aan af."
         },
         {
-          "q": "Je kiest voor een kort project de 4L als format om gegevens te verzamelen. Welke vier vragen stel je de groep?",
-          "hint": "Elke L staat voor een eigen woord. Leg bij elke optie iedere vraag naast zo’n woord.",
+          "q": "Na een kort project wil je eerst horen hoe je team het heeft ervaren. Over wat er anders moet, praten jullie pas later. Welke vier vragen stel je nu?",
+          "hint": "Kijk bij elke optie of er al een vraag tussen zit over wat er moet veranderen.",
           "options": [
             "Wat ging goed, wat ging fout, wat veranderen we en wie doet dat",
             "Wat wil je houden, wat wil je stoppen, wat wil je beginnen en wat versnellen",
@@ -2731,7 +2731,7 @@ export default {
             "Wat vond je goed, wat leerde je, wat miste je en waar verlangde je naar"
           ],
           "answer": "Wat vond je goed, wat leerde je, wat miste je en waar verlangde je naar",
-          "why": "In het Engels: liked, learned, lacked, longed for. Het format haalt op wat je wilt houden en wat je volgende keer wilt."
+          "why": "Deze vier vragen gaan over de ervaring zelf. In de andere rijtjes zit al een vraag over veranderen, en dan slaat het gesprek over naar oplossingen. De vier heten samen de 4L, naar het Engels: liked, learned, lacked, longed for."
         },
         {
           "q": "Verkoop en planning wantrouwen elkaar en jij leidt de terugblik. Wat doe je bij het verzamelen van gegevens?",
@@ -2755,11 +2755,11 @@ export default {
               "De toon zetten"
             ],
             [
-              "4L op post-its",
+              "Iedereen schrijft op wat hem beviel, wat hij leerde en wat hij miste",
               "Gegevens verzamelen"
             ],
             [
-              "Stippenstemmen op thema’s",
+              "Iedereen plakt stickers bij de belangrijkste onderwerpen",
               "Besluiten wat je gaat doen"
             ],
             [
@@ -2767,23 +2767,23 @@ export default {
               "Afsluiten"
             ]
           ],
-          "why": "Elke fase heeft een eigen doel: sfeer, feiten, kiezen en afronden. De check-in hoort bij de toon, de 4L bij de feiten, de stippen bij het kiezen en ROTI bij het afronden."
+          "why": "Wie aan het begin één woord heeft gezegd, praat daarna makkelijker mee. Wat iedereen opschrijft, zijn de gegevens. Met stickers kies je daaruit wat je aanpakt. De vingers aan het eind vertellen jou hoe het de volgende keer beter kan."
         },
         {
-          "q": "Er is onrust tussen twee groepen in de terugblik. Wat doe je? Kies alle juiste antwoorden.",
+          "q": "In je terugblik geven twee groepen elkaar de schuld. Hun baas, de sponsor van het project, zit erbij, en niemand durft te zeggen wat hij zelf anders had kunnen doen. Wat helpt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De luidste voorstellen als eerste laten bespreken",
-            "Eerst anoniem laten schrijven",
-            "Iedere groep een eigen hoek geven, zodat ze elkaar niet storen",
-            "De sponsor tot het besluitdeel buiten de zaal houden",
-            "Het format laten zoals het is en op het beste hopen"
+            "Beginnen met de voorstellen van wie het hardst praat",
+            "Iedereen eerst laten opschrijven wat er speelde, zonder naam erbij",
+            "De twee groepen in aparte hoeken zetten, zodat ze elkaar niet storen",
+            "De sponsor vragen pas aan te schuiven als jullie besluiten nemen",
+            "Doorgaan zoals gepland en hopen dat de sfeer beter wordt"
           ],
           "answers": [
-            "Eerst anoniem laten schrijven",
-            "De sponsor tot het besluitdeel buiten de zaal houden"
+            "Iedereen eerst laten opschrijven wat er speelde, zonder naam erbij",
+            "De sponsor vragen pas aan te schuiven als jullie besluiten nemen"
           ],
-          "why": "Anoniem schrijven en de sponsor buiten de zaal maken praten veiliger. De andere opties versterken de kampen of laten de spanning liggen."
+          "why": "Zonder naam en zonder baas erbij kost eerlijk zijn minder, dus dan hoor je wat er echt speelde. Aparte hoeken maken de afstand tussen de groepen groter, en wie de luidste voor laat gaan, hoort de rest niet meer."
         }
       ],
       "situation": {
@@ -2935,7 +2935,7 @@ export default {
       "said": "Wat je hoort in projecten: “Lessons learned? Die staan ergens op SharePoint. Weet iemand waar?”",
       "recall": [
         {
-          "q": "Een bureau begint bij elke klant door het hele proces van bestelling tot levering te tekenen. Bij dubbele-lusleren verandert niet alleen wat je doet, maar ook iets daarachter. Welke reactie van een consultant is dat?",
+          "q": "Een bureau begint bij elke klant met een tekening van het hele proces, van bestelling tot levering. Bij een les kun je de uitvoering verbeteren, of de gewoonte zelf ter discussie stellen. Dat tweede heet dubbele-lusleren. Welke reactie is daar een voorbeeld van?",
           "hint": "De gewoonte van het bureau staat in de eerste zin. Kijk wat elke reactie met die gewoonte doet.",
           "options": [
             "Bevragen of zo’n volledige tekening bij een kleine klant met één lijn echt nodig is",
@@ -2944,18 +2944,18 @@ export default {
             "De toegang bij de volgende klant een week eerder aanvragen, zodat het project daar sneller kan starten"
           ],
           "answer": "Bevragen of zo’n volledige tekening bij een kleine klant met één lijn echt nodig is",
-          "why": "Dubbele-lusleren bevraagt de aanname achter hoe je werkt. De andere opties verbeteren alleen de uitvoering."
+          "why": "Deze consultant vraagt of de gewoonte zelf wel klopt. Dat is dubbele-lusleren. Wie sneller tekent, een fout herstelt of eerder toegang aanvraagt, doet hetzelfde werk beter, maar merkt nooit dat een deel ervan misschien niet nodig is."
         },
         {
-          "q": "Een collega zegt dat het lessenrapport van het vorige project al klaarligt. Wanneer vraagt PRINCE2 om die lessen op te halen voor jouw nieuwe project?",
+          "q": "Je begint aan een nieuw project. Van een ouder, vergelijkbaar project ligt er een verslag met lessen. PRINCE2, een methode om projecten te leiden, heeft een vast moment om zulke lessen op te zoeken. Welk moment is het nuttigst?",
           "options": [
-            "Als er in het lopende project iets misgaat, dan zoek je een eerdere les erbij",
-            "Aan het eind van het project, als je zelf het lessenrapport schrijft",
-            "Tijdens de terugblik, zodat de lessen direct in het eindrapport staan",
-            "Bij de start van het nieuwe project, als aparte stap in het opstarten"
+            "Zodra er in je project iets misgaat, zodat je gericht een les kunt zoeken",
+            "Aan het eind van je project, als je zelf een verslag met lessen schrijft",
+            "Tijdens de terugblik met je team, zodat je de lessen kunt vergelijken",
+            "Voordat je het plan maakt, als aparte stap in het opstarten van je project"
           ],
-          "answer": "Bij de start van het nieuwe project, als aparte stap in het opstarten",
-          "why": "Het lessenrapport aan het eind levert ze; de start van het volgende project is het moment om ze te gebruiken. Dat is de verbinding die meestal ontbreekt."
+          "answer": "Voordat je het plan maakt, als aparte stap in het opstarten van je project",
+          "why": "Bij het opstarten kun je nog iets anders doen met wat een ander leerde: een andere planning, een extra controle. Gaat het al mis of is het project klaar, dan komt dezelfde les te laat. PRINCE2 maakt er daarom een vaste stap van bij de start."
         },
         {
           "q": "Een bureau met een kennisbank van 300 lessen wil een duurder zoeksysteem kopen, omdat niemand erin zoekt. Wat is de kern van het probleem?",
@@ -2982,7 +2982,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Bij dubbele-lusleren verandert niet alleen wat je doet, maar ook iets daarachter. Welke reacties op een les uit een project zijn dat? Kies alle juiste antwoorden.",
+          "q": "Uit een project haal je lessen. Je kunt het werk beter uitvoeren, of je afvragen of de gewoonte zelf wel klopt. Dat tweede heet dubbele-lusleren. Welke reacties zijn daar een voorbeeld van? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De toegang bij de volgende klant een week eerder aanvragen",
@@ -2995,7 +2995,7 @@ export default {
             "Bevragen of een tekening van het hele proces bij een kleine klant echt nodig is",
             "Vragen waarom het bureau bij ieder project met dezelfde stap begint"
           ],
-          "why": "Dubbele-lusleren bevraagt de aanname achter de manier van werken. De andere opties verbeteren alleen de uitvoering."
+          "why": "Deze twee stellen een vaste gewoonte van het bureau ter discussie. Eerder toegang aanvragen, een fout herstellen of een regel netter opschrijven maakt het bestaande werk beter, maar niemand vraagt zich af of dat werk nodig is."
         },
         {
           "q": "Na een project heeft je team vier dingen om te onthouden. Koppel elk aan de plek waar het het beste terechtkomt.",
@@ -3197,15 +3197,15 @@ export default {
           "why": "Zichtbaar eigenaarschap laat het resultaat blijven en bouwt de relatie."
         },
         {
-          "q": "Je schrijft in het eindrapport een advies voor de volgende stap. Wat maakt dat advies geloofwaardig?",
+          "q": "In je eindrapport adviseer je de klant over de volgende stap. De klant weet dat jouw bureau verdient aan vervolgwerk en leest je advies daarom met argwaan. Welk advies vertrouwt hij het meest?",
           "options": [
-            "Het noemt wat de klant zonder jou kan doen, op basis van wat je zag",
-            "Het stelt een vervolgproject voor, zodat de klant weet wat de volgende stap is",
-            "Het blijft algemeen, zodat het advies ook past als de volgende stap verandert",
-            "Het is afgestemd met het salesteam, zodat het advies past bij de offerte"
+            "Een advies dat zegt wat hij met zijn eigen mensen kan doen, op basis van wat je zag",
+            "Een advies voor een vervolgproject, zodat hij weet wat de volgende stap kan zijn",
+            "Een algemeen advies, zodat het ook nog past als zijn plannen later veranderen",
+            "Een advies dat je met je verkoopteam hebt afgestemd, zodat de offerte erbij past"
           ],
-          "answer": "Het noemt wat de klant zonder jou kan doen, op basis van wat je zag",
-          "why": "Advies dat niet alleen naar meer werk voor jou wijst, wordt vertrouwd."
+          "answer": "Een advies dat zegt wat hij met zijn eigen mensen kan doen, op basis van wat je zag",
+          "why": "Als het advies jou niets oplevert, hoeft de klant niet te twijfelen aan de reden. En omdat het komt uit wat je bij hem zag, kan hij het nagaan. Een vervolgproject kan nodig zijn, maar noem dan ook wat hij zelf kan doen."
         },
         {
           "q": "Een directeur vraagt in de eindpresentatie een detail dat je niet weet. Wat doe je?",
@@ -3216,7 +3216,7 @@ export default {
             "Zeggen dat je het niet zeker weet en het de volgende dag stuurt"
           ],
           "answer": "Zeggen dat je het niet zeker weet en het de volgende dag stuurt",
-          "why": "Eerlijk en betrouwbaar wint van een zeker klinkend fout antwoord."
+          "why": "Blijkt je gok later fout, dan twijfelt de directeur ook aan de rest van je cijfers. Zeg je eerlijk dat je het nakijkt en stuur je het morgen echt, dan ziet hij dat hij op je antwoorden kan bouwen."
         },
         {
           "q": "Je vertelt de afsluiting aan het management als verhaal. Welke opbouw past?",
@@ -3239,7 +3239,7 @@ export default {
             "Een stuk of drie onderbouwende punten",
             "Het bewijs onder die punten"
           ],
-          "why": "De piramide begint met de conclusie, geeft daaronder de ondersteuning en eindigt met het bewijs, zodat de lezer kan stoppen waar hij genoeg weet."
+          "why": "Een drukke directeur leest soms alleen het begin. Staat je boodschap bovenaan, dan heeft hij het belangrijkste al. Twijfelt hij, dan leest hij de punten eronder, en wil hij het nakijken, dan vindt hij onderaan het bewijs."
         },
         {
           "q": "Wat hoort op het A4 van het eindrapport? Kies alle juiste antwoorden.",
@@ -3446,7 +3446,7 @@ export default {
             "Je manager vragen de klant te bellen met een voorstel voor je bureau"
           ],
           "answer": "Gewoon vragen: “Wat staat er volgend jaar op je bord?”, en luisteren",
-          "why": "Een simpele open vraag geeft de klant ruimte om het je te vertellen."
+          "why": "Je weet nog niet wat er speelt, dus je kunt ook nog niets passends aanbieden. Met een open vraag vertelt de klant het zelf. Een offerte op de gok voelt als verkopen, en als je zwijgt hoor je het nooit."
         }
       ],
       "practice": [
@@ -3545,7 +3545,7 @@ export default {
       "title": "Het evaluatiegesprek met de klant",
       "pre": [
         {
-          "q": "De sponsor geeft in het evaluatiegesprek een 7 op de aanbevelingsvraag en zegt dat de rapportages te lang waren. Wat doe je het eerst?",
+          "q": "Na je project vraag je de sponsor met een cijfer van 0 tot 10 of hij je bureau zou aanbevelen. Hij geeft een 7 en zegt dat je rapportages te lang waren. Wat doe je het eerst?",
           "options": [
             "Uitleggen waarom de rapportages zo lang waren, zodat hij de context begrijpt",
             "Doorvragen: “Wat had er een 9 van gemaakt?”, en opschrijven wat hij zegt",
@@ -3553,7 +3553,7 @@ export default {
             "Vragen of het project als klantcase mag, nu hij tevreden is"
           ],
           "answer": "Doorvragen: “Wat had er een 9 van gemaakt?”, en opschrijven wat hij zegt",
-          "why": "Het waarom achter een score leert je meer dan de score zelf. Verdedigen stopt de feedback, en de klantcase komt pas later in het gesprek."
+          "why": "Je weet nu één ding dat hem stoorde, maar niet of er meer is en wat het zwaarst telt. Dat hoor je alleen als je doorvraagt. Ga je uitleggen waarom het zo ging, dan houdt hij de rest voor zich."
         }
       ],
       "parts": [
@@ -3649,7 +3649,7 @@ export default {
       "said": "Wat je hoort in projecten: “Een evaluatieformulier? Ik heb er deze maand al vier gekregen.”",
       "recall": [
         {
-          "q": "Je vroeg 25 mensen hoe waarschijnlijk ze je bureau aanbevelen. Je kreeg veertien keer een 9 of 10, vijf keer een 7 of 8 en zes keer een 6 of lager. Welke NPS rapporteer je?",
+          "q": "Van 25 klanten geven er veertien je bureau een 9 of 10, vijf een 7 of 8 en zes een 6 of lager. De Net Promoter Score is het percentage met een 9 of 10 min het percentage met een 6 of lager. Hoe hoog is die?",
           "options": [
             "56",
             "32",
@@ -3657,30 +3657,30 @@ export default {
             "40"
           ],
           "answer": "32",
-          "hint": "Bedenk welke antwoorden meetellen, en van hoeveel in totaal.",
-          "why": "Promotors: 14 / 25 = 56%. Critici: 6 / 25 = 24%. NPS: 56 − 24 = 32. 56 vergeet de critici, 52 telt de passieven als promotor en 40 haalt de passieven uit het totaal."
+          "hint": "Reken elk percentage uit over alle 25 klanten.",
+          "why": "Aanbevelers: 14 van de 25 is 56%. Critici: 6 van de 25 is 24%. De score is 56 − 24 = 32. De vijf klanten met een 7 of 8 tellen wel mee in de 25. Laat je ze weg, dan kom je te hoog uit, op 40."
         },
         {
-          "q": "Een sponsor geeft op de aanbevelingsvraag een 8 en zegt dat het project goed ging. Hoe telt hij mee in de Net Promoter Score?",
+          "q": "Je vraagt klanten met een cijfer van 0 tot 10 of ze je bureau zouden aanbevelen. De Net Promoter Score is het percentage dat een 9 of 10 geeft, min het percentage dat een 6 of lager geeft. Een tevreden sponsor geeft een 8. Hoe telt hij mee?",
           "options": [
-            "Als promotor, want een 8 is ruim voldoende en dus een positieve aanbeveling",
-            "Als criticus, want een 8 ligt lager dan de 9 die de NPS als aanbeveling telt",
-            "Als passief: hij telt mee in het aantal antwoorden, maar niet in de aftreksom",
-            "Niet, want de NPS kijkt naar de uitersten van de schaal en niet naar het midden"
+            "Bij het percentage 9 en 10, want een 8 is ruim voldoende en dus positief",
+            "Bij het percentage 6 en lager, want een 8 is minder dan de 9 die je nodig hebt",
+            "Alleen in het totale aantal antwoorden: hij zit bij geen van de twee percentages",
+            "Helemaal niet, want de score kijkt alleen naar mensen met een uitgesproken mening"
           ],
-          "answer": "Als passief: hij telt mee in het aantal antwoorden, maar niet in de aftreksom",
-          "why": "Een 8 is passief: tevreden, maar niet enthousiast. Passieven tellen in het totaal mee en niet in de aftreksom van promotors min critici. Op een Nederlandse school is een 8 iets om thuis te vertellen. In deze score levert hij je geen punt op. Vraag dus wat er een 9 van had gemaakt."
+          "answer": "Alleen in het totale aantal antwoorden: hij zit bij geen van de twee percentages",
+          "why": "Een 7 of 8 heet passief: tevreden, maar niet zo enthousiast dat hij je uit zichzelf aanraadt. Hij hoort bij geen van beide groepen, maar telt wel mee in het totaal waar je door deelt. Vraag hem dus wat er een 9 van had gemaakt."
         },
         {
-          "q": "Je bureau heeft dit jaar twaalf klantevaluaties. De partners willen de NPS vergelijken met vorig jaar. Waar haal je het meeste uit?",
+          "q": "Twaalf klanten gaven je bureau dit jaar een cijfer en vertelden waarom. Uit de cijfers komt één score, en die is iets lager dan vorig jaar. Je baas wil weten wat het bureau beter kan doen. Waar kijk je naar?",
           "options": [
-            "Uit de redenen achter de scores, want een getal uit twaalf antwoorden schommelt door toeval",
-            "Uit de NPS op één decimaal nauwkeurig, want dat maakt klanten onderling vergelijkbaar",
-            "Uit de verschuiving ten opzichte van vorig jaar, want die laat de richting van de tevredenheid zien",
-            "Uit de laagste score van het jaar, want daar zit de grootste kans op verbetering"
+            "Naar de redenen achter de cijfers, want bij twaalf klanten schommelt de score door toeval",
+            "Naar de score op één decimaal nauwkeurig, want dan zie je ook een klein verschil",
+            "Naar het verschil met vorig jaar, want dat laat zien of klanten minder tevreden zijn",
+            "Naar het laagste cijfer van het jaar, want daar valt het meest te verbeteren"
           ],
-          "answer": "Uit de redenen achter de scores, want een getal uit twaalf antwoorden schommelt door toeval",
-          "why": "Met twaalf antwoorden schommelt het getal flink door toeval: één klant meer of minder verschuift het. De redenen vertellen wat je moet veranderen."
+          "answer": "Naar de redenen achter de cijfers, want bij twaalf klanten schommelt de score door toeval",
+          "why": "Bij twaalf antwoorden verandert de score al merkbaar als één klant anders antwoordt, dus een kleine daling zegt weinig. Wat klanten erbij vertellen, zegt wel wat je kunt veranderen. Alleen het laagste cijfer is het verhaal van één klant."
         },
         {
           "q": "Je wilt het project als klantcase op de website zetten, met de naam van de klant. Wat regel je?",
@@ -3934,15 +3934,15 @@ export default {
           "why": "Openheid en echte alternatieven maken je advies geloofwaardig, ook als het meer werk voor jou betekent."
         },
         {
-          "q": "Je opdracht is klaar en de klant vraagt of je blijft. Peter Block, die een bekend boek over advieswerk schreef, noemt voor dat moment drie keuzes. Welke zijn dat?",
+          "q": "Je opdracht is klaar. De klant vraagt of je blijft, maar jullie weten allebei nog niet of er voor jou nog werk is. Welke keuze leg je hem voor?",
           "options": [
-            "Verlengen, opnieuw beginnen of beëindigen",
-            "Overdragen, afbouwen of doorverwijzen",
-            "Verlengen, afbouwen of doorverwijzen",
-            "Beëindigen, evalueren of opnieuw beginnen"
+            "Doorgaan met deze opdracht, een nieuwe afspreken of stoppen",
+            "Je taken overdragen, langzaam afbouwen of een ander aanraden",
+            "Eén, twee of drie dagen per week doorgaan met deze opdracht",
+            "Deze maand stoppen, volgende maand stoppen of eerst evalueren"
           ],
-          "answer": "Verlengen, opnieuw beginnen of beëindigen",
-          "why": "Block wil dat je die keuze bewust maakt, samen met de klant, in plaats van het project te laten doorlopen."
+          "answer": "Doorgaan met deze opdracht, een nieuwe afspreken of stoppen",
+          "why": "Alleen hier liggen blijven, opnieuw beginnen en weggaan alle drie nog open. De andere keuzes hebben al besloten dat je blijft of dat je gaat. Peter Block, schrijver van een bekend boek over advieswerk, raadt aan dit samen met de klant te kiezen."
         },
         {
           "q": "Je bouwt af bij een klant en een planner neemt het wekelijkse planningsoverleg over dat jij leidde. Welk succescriterium spreek je met de klant af?",
@@ -4003,7 +4003,7 @@ export default {
               "Afscheid nemen en de klant zelfstandig laten werken"
             ]
           ],
-          "why": "Verlengen is doorgaan met dezelfde opdracht, opnieuw beginnen een nieuwe opdracht met nieuw doel en beëindigen afscheid nemen."
+          "why": "Het verschil zit in het doel. Is het oude doel nog niet af, dan ga je door. Is er een nieuw doel, dan spreek je ook een nieuwe opdracht af, anders loopt het werk ongemerkt door. Is er geen doel meer, dan is weggaan het eerlijkst."
         }
       ],
       "situation": {

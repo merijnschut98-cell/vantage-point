@@ -390,18 +390,18 @@ export default {
           "why": "A shift is six or more points in a row on one side of the median. Five falling points are a trend, one striking point is an outlier and a lower average can be noise."
         },
         {
-          "q": "You plot downtime per week in a chart, with the old middle value (median) as a line. After the change five weeks lie below it, then one week exactly on the line, then two weeks below again. Is this a shift, a run that no longer fits chance?",
+          "q": "A chart shows downtime per week, with a line at the old middle value. Six or more points in a row on one side suggest a real change. You see five weeks below it, one week exactly on the line and two more below. What do you conclude?",
           "options": [
-            "No shift: the point on the median breaks the run, so you start counting again from zero",
-            "Too early to say: a shift needs at least ten points",
-            "A trend, because the points are low and stay low",
-            "A shift: the point on the median does not count, so seven lie in a row"
+            "There is nothing to see: the point on the line breaks the run, so you start counting again",
+            "It is too early: you need at least ten points below the line before you can say anything",
+            "There is a downward trend, because the points are low and they stay low as well",
+            "Something has really changed: you skip the point on the line, so it is seven in a row"
           ],
-          "answer": "A shift: the point on the median does not count, so seven lie in a row",
-          "why": "You skip points on the median. That leaves seven points in a row below the median, more than six."
+          "answer": "Something has really changed: you skip the point on the line, so it is seven in a row",
+          "why": "A point exactly on the line picks no side. It does not count and it does not break the run either. Five and two make seven, more than six. Such a run is called a shift. A trend is different: each point is then lower than the one before."
         },
         {
-          "q": "Three months after closing you look at downtime again. Five weekly points in a row are each slightly higher than the one before, but still below the old median. What do you do?",
+          "q": "Three months after your project you look at weekly downtime in a chart. For the last five weeks each point has been slightly higher than the one before. All points are still below the middle value from before the project (the median). What do you do?",
           "options": [
             "Nothing: the points are still below the old median, so the result holds",
             "See it as a signal and ask the owner in the line what has changed",
@@ -409,7 +409,7 @@ export default {
             "Recalculate the median with the new points included, so the chart fits again"
           ],
           "answer": "See it as a signal and ask the owner in the line what has changed",
-          "why": "Five points in a row that rise are a trend, even below the median. You ask the owner in the line; you do not fix it yourself."
+          "why": "Five rising points in a row are called a trend: downtime is creeping back, even though it is still lower than it used to be. If you wait until it reaches the old value, the gain is already gone. The owner knows the line and can look for the cause."
         },
         {
           "q": "A colleague shows a run chart on a slide whose y-axis starts at 4%. Scrap drops from 6.3 to 4.2%, which looks dramatic. What do you say?",
@@ -425,39 +425,39 @@ export default {
       ],
       "practice": [
         {
-          "q": "You want to see in the weekly figures of your project whether something has really changed. You look for a shift first and only then for other patterns. Put the steps in the right order.",
+          "q": "You have weekly downtime figures from before and after your project. You want to use a chart to check whether something has really changed. Put the steps in the right order.",
           "kind": "order",
           "items": [
-            "Sort the baseline weekly values from low to high and find the median",
-            "Extend the median into the weeks after the change",
-            "Check for six or more points in a row on the same side, skipping points on the line",
-            "Check for five or more points in a row that keep rising or falling, and for an astronomical point",
-            "Say which rule you see"
+            "Sort the weeks before the project from low to high and find the middle value",
+            "Extend that value as a line into the weeks after the project",
+            "Count how many weeks in a row lie on the same side of that line",
+            "Compare that count with the limit of six in a row",
+            "Say whether, by that limit, something has really changed"
           ],
-          "why": "First you fix the centre line and extend it, then you look for patterns, and only then do you name the rule. Naming a pattern without the line leaves nothing to set it against."
+          "why": "The line comes from the old weeks; otherwise you compare the result with itself. Without a line there is no side to count. And without a limit a low run is only an impression: six or more in a row is unlikely by chance."
         },
         {
-          "q": "You look at the weekly points of a run chart. Match each pattern to what it is.",
+          "q": "A chart shows downtime per week, with a line at the old middle value (the median). You want to know whether something has really changed. What does each pattern mean?",
           "kind": "match",
           "pairs": [
             [
               "Seven weeks in a row under the old median",
-              "A shift"
+              "A shift: the level really is different from before"
             ],
             [
               "Five weeks in a row, each lower than the one before",
-              "A trend"
+              "A trend: it is still moving in one direction"
             ],
             [
               "One week so far off that everyone sees it",
-              "An astronomical point"
+              "An outlier: find out what happened then"
             ],
             [
               "One week exactly on the median",
-              "Skip it: it neither counts nor breaks the run"
+              "Nothing: skip this point and keep counting"
             ]
           ],
-          "why": "A shift stays on one side of the line, a trend keeps moving the same way, an astronomical point stands apart, and a point on the line picks no side."
+          "why": "Seven times on the same side is very unlikely by chance, so there the level has changed. Five points each lower than the last mean it is still moving. One odd point says something about that week alone. A point on the line picks no side."
         }
       ],
       "situation": {
@@ -687,11 +687,11 @@ export default {
           "options": [
             "That the drop is from the project, because volume goes up and down on its own anyway",
             "That you can say something once the volume is back at the old level",
-            "That the volume is a confounder: part of the drop may come from it, so you look for a comparison",
+            "That part of the drop may come from the lower volume, and that you will compare it",
             "That the change in volume does not matter if the baseline was long enough"
           ],
-          "answer": "That the volume is a confounder: part of the drop may come from it, so you look for a comparison",
-          "why": "A factor that also influences the result can explain part of the drop. A comparable line without the project lets you estimate your share; a long baseline does not take the volume out."
+          "answer": "That part of the drop may come from the lower volume, and that you will compare it",
+          "why": "A line that has to make less may also stand still less. Then not all of the drop comes from your project. A comparable line without the project shows how much the quiet season matters. Such a second cause is called a confounder."
         },
         {
           "q": "Breakdowns on a line rose from 12 to 15 a month, but the line also ran many more hours. How do you make the comparison fair?",
@@ -733,7 +733,7 @@ export default {
             "Take the difference between those two changes",
             "Report that difference as the estimated effect, with the assumption behind it"
           ],
-          "why": "First you pick what you compare with, then you work out the two changes, then you take the difference, and only then do you report it, with the assumption behind it."
+          "why": "Without a second line you do not know what would have changed anyway. Subtract that change from the one on your line and what is left probably comes from your project. It stays an estimate: you assume both lines would otherwise have moved together."
         },
         {
           "q": "To see what your project did, you compare your line with a line where nothing changed. Match each situation to what you do.",
@@ -1057,21 +1057,21 @@ export default {
           "why": "Each mistake makes the year look too good: too many weeks, too good weeks, the wrong season. The median, the real running weeks and a season correction make it honest."
         },
         {
-          "q": "A colleague works out a yearly amount and the controller doubts it. Which mistakes make that number vulnerable? Select all that apply.",
+          "q": "A colleague works out what his project yields per year. The client’s controller thinks the amount is too high. Which ways of calculating make it too high? Select all that apply.",
           "kind": "all",
           "options": [
-            "Using the median of the weeks after the change",
-            "Multiplying ten weeks of effect by 52 while the plant runs 46 weeks",
-            "Leaving out the ongoing costs of the new way of working",
-            "Giving a range with the assumptions alongside",
-            "Adding the one-off stock cash to the yearly amount"
+            "Taking the middle week after the change as the starting point",
+            "Multiplying the weekly average by 52 while the plant runs 46 weeks",
+            "Leaving out the running costs of the new way of working",
+            "Giving a lowest and a highest amount, with the assumptions",
+            "Counting money that is freed once because there is less stock"
           ],
           "answers": [
-            "Multiplying ten weeks of effect by 52 while the plant runs 46 weeks",
-            "Leaving out the ongoing costs of the new way of working",
-            "Adding the one-off stock cash to the yearly amount"
+            "Multiplying the weekly average by 52 while the plant runs 46 weeks",
+            "Leaving out the running costs of the new way of working",
+            "Counting money that is freed once because there is less stock"
           ],
-          "why": "Too many weeks, forgotten ongoing costs and one-off cash in a yearly amount make the number too big. The median and a range with assumptions make it defensible."
+          "why": "Six weeks in which nothing is made yield nothing either. Running costs come off every year. And money from stock is freed only once, so next year it is not there. A middle week and a range keep the amount honest."
         }
       ],
       "situation": {
@@ -1228,7 +1228,7 @@ export default {
       "said": "What you hear in projects: “Before we sign off, could you just also have a look at the forecast?” The forecast is the sales prediction; it was never part of the agreed work.",
       "recall": [
         {
-          "q": "You write the acceptance criteria for a project that must reduce cancellations. Which is a good criterion?",
+          "q": "Your project has to reduce the number of cancellations. Beforehand you agree with the client how you will both be able to tell that the project is done (acceptance criteria). Which agreement works for that?",
           "options": [
             "“Planning is better and the planners say they have more grip.”",
             "“End users are satisfied with the new way of working in the pilot region.”",
@@ -1236,7 +1236,7 @@ export default {
             "“Cancellations under 8% for six weeks in a row in the pilot region.”"
           ],
           "answer": "“Cancellations under 8% for six weeks in a row in the pilot region.”",
-          "why": "It is measurable, has a period and a place, and leaves no room for discussion. The other three are feeling or judgement: you cannot tick off whether they are met."
+          "why": "You can check this in the figures at the end: it was met or it was not. “Better”, “satisfied” and “went well” are judgements, and you and the client may disagree about those at closing."
         },
         {
           "q": "One of the four criteria is only partly met: the manual is written, but the night shift is not trained on it yet. The sponsor wants to sign. What do you do?",
@@ -1261,15 +1261,15 @@ export default {
           "why": "You keep to the agreement and still take the wish seriously: it gets an owner on the list. Adding it moves the end date; rejecting it leaves the client with their wish."
         },
         {
-          "q": "The sponsor asks why you insist on a formal sign-off. Why does formal acceptance protect both sides?",
+          "q": "At the end of your project you ask the sponsor to sign that the work is right. They find it excessive: “We trust each other, don’t we?” What do you explain: what do you both gain from that signature?",
           "options": [
             "The client knows what they have received, and you can close the project and invoice",
-            "What the client still wants after sign-off falls outside the project and is follow-on work",
+            "The client can no longer ask questions, and you no longer have to explain anything",
             "The client gets the assurance that the open items will still be solved by the project",
             "The sponsor and the project manager then share the responsibility for the benefits"
           ],
           "answer": "The client knows what they have received, and you can close the project and invoice",
-          "why": "Clarity on what was delivered closes the project neatly for both. Open items go to the line, not back to the project."
+          "why": "Without a signature it stays unclear whether the work is finished: the client may keep waiting and you may keep working. Now it is settled what was delivered. Open points go to the line with an owner, and questions are still welcome."
         }
       ],
       "practice": [
@@ -1299,7 +1299,7 @@ export default {
             "Put what is still open on the open points list, with owner and date",
             "Have the sponsor sign or confirm by e-mail"
           ],
-          "why": "First you agree when it is done, then you check that with evidence, then you record what remains and then the sponsor signs, with the open points attached."
+          "why": "The agreements made beforehand are the yardstick for the evidence. That evidence shows what is not finished yet, and it goes on the list. The sponsor signs last, because then they know exactly what they are signing for and what is still to come."
         }
       ],
       "situation": {
@@ -1771,7 +1771,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "The project stops in the middle of a changeover. Which end states are a safe stopping point? Select all that apply.",
+          "q": "Your project stops halfway through rebuilding a production line. You want to leave the line so that the shifts can carry on without you, safely and without confusion. In which situations can you leave? Select all that apply.",
           "kind": "all",
           "options": [
             "Half of the shifts work to the new standard, the rest to the old one",
@@ -1784,7 +1784,7 @@ export default {
             "The shifts work to the same standard, recorded in an instruction",
             "The line runs on the old way of working again, with the stop decision recorded"
           ],
-          "why": "A safe stopping point is a stable, recorded state the line can run without you. Two ways of working side by side, an empty budget or a half-rebuilt machine are not that."
+          "why": "In these two cases everyone works in one way and it is recorded which way that is. Old or new does not matter then. If shifts work differently or a machine is half rebuilt, things go wrong at the first handover. Such a good end state is called a safe stopping point."
         },
         {
           "q": "The steering group has decided to stop your project early. Every open day costs the client money, so you settle hours and invoice as soon as the work is safely at rest. Your closing report also names who takes over what. Put the closure in the right order.",
@@ -1796,7 +1796,7 @@ export default {
             "Hand over what is usable, each piece with an owner",
             "Write a short closing report with why the project stopped"
           ],
-          "why": "First you know what is there, then you make it stable, then you settle the money, then you hand over what stays and only then you write down what happened."
+          "why": "Without taking stock you do not know what is half finished. Work that is not yet in a safe state cannot be billed or given to anyone. And the report names who took over what, so it has to wait until the handover is done."
         }
       ],
       "situation": {
@@ -1969,15 +1969,15 @@ export default {
           "why": "The project manager prepares the closure and proposes it; the steering group, which also once started the project, decides."
         },
         {
-          "q": "At handover one risk remains: the new way of working works, but only the day shift is trained in it so far. How do you treat this at closing?",
+          "q": "You are closing a project. The new way of working works, but only the day shift has been trained in it. So in the evening things can still go wrong. What do you do with that at closing?",
           "options": [
-            "As a closed risk, because the measure, the training, has been taken",
-            "As an issue in the issue log, because the problem is already there",
-            "As a limitation noted in the final report, without anyone becoming its owner",
-            "As a residual risk with an owner in the line’s register, said out loud"
+            "Take it off the risk list, because the training in the new way of working was given",
+            "Leave it on the project’s list of problems, because it is already happening",
+            "Put it in the final report as a limitation, without anyone becoming its owner",
+            "Put it on the department’s risk list with an owner, and tell the client as well"
           ],
-          "answer": "As a residual risk with an owner in the line’s register, said out loud",
-          "why": "A residual risk is what remains after the measures. It goes to the line with an owner and you say it out loud; a known risk nobody sees any more is the first thing to go wrong."
+          "answer": "Put it on the department’s risk list with an owner, and tell the client as well",
+          "why": "The project stops, so soon nobody will read a project list any more. The department stays, and an owner can get the evening shift trained. The risk that is left after your measures is called a residual risk."
         },
         {
           "q": "A year after the project a new line manager wants to abolish the buffer of two pallets. He does not know the reason for it. Which document should have gone to the archive at closing for this?",
@@ -2016,35 +2016,35 @@ export default {
       ],
       "practice": [
         {
-          "q": "You go through the project’s lists. Match each example to the right list.",
+          "q": "You keep three lists for your project. Where do you write down each of these points?",
           "kind": "match",
           "pairs": [
             [
               "The only trained planner may fall ill and then planning stops",
-              "The risk register"
+              "The risk register, for what may still go wrong"
             ],
             [
               "The client’s server is down now and blocks the test",
-              "The issue log"
+              "The issue log, for problems that already exist"
             ],
             [
               "The sponsor put the buffer at two pallets, because a supplier is unreliable",
-              "The decision log"
+              "The decision log, for what was agreed and why"
             ]
           ],
-          "why": "What may still happen is a risk, what is happening now is an issue, and what was decided, by whom and why belongs in the decision log."
+          "why": "The list decides what you do with it. You can still prevent a risk, so it needs a measure. A problem that already exists needs a solution today. With a decision you keep the reason, so nobody reverses it by accident later."
         },
         {
-          "q": "Your project is finished and is being closed formally. Put the steps in the right order.",
+          "q": "Your project is done. You are the project manager and the steering group has to close it formally. Put the steps in the right order.",
           "kind": "order",
           "items": [
-            "Go through every open risk: lapse, open points list or the line’s register",
-            "Move the decision log to the archive",
-            "The project manager reports the lists are complete and recommends closing",
-            "The steering group decides to close",
-            "The closure notification goes to everyone involved"
+            "Go through every open risk: drop it or give it an owner in the line",
+            "Put the checked lists in the client’s archive",
+            "Tell the steering group the archive is complete and propose closing",
+            "Have the steering group decide on that proposal",
+            "Tell everyone about the decision in a closing message"
           ],
-          "why": "First you finish the lists, then the project manager recommends, then the steering group decides and then everyone knows through the closure notification."
+          "why": "You can only archive the lists once every risk has a place. Without a complete archive the steering group cannot tell whether anything is still open, so it cannot decide. A message sent before the decision announces something that may still change."
         }
       ],
       "situation": {
@@ -2210,7 +2210,7 @@ export default {
           "why": "It is concrete, has an owner and a moment when it is used. The other three are wishes without an owner or a moment."
         },
         {
-          "q": "You lead a retro with the client team. How, as leader, do you make the session safe?",
+          "q": "You lead a retrospective with the client’s team. You notice that nobody dares to say what they did wrong themselves. What is the best thing to do as leader of the conversation?",
           "options": [
             "Start yourself with one thing you would do differently",
             "Have the sponsor open the session to show how important it is",
@@ -2218,7 +2218,7 @@ export default {
             "Write down the lessons beforehand and let the group react"
           ],
           "answer": "Start yourself with one thing you would do differently",
-          "why": "When the leader shows that admitting mistakes is safe, others follow. A sponsor who opens can silence people instead."
+          "why": "If you are the first to name something of your own and nothing bad happens, others will dare to do it too. A sponsor who opens makes people more careful. A report or a list of your lessons only gives them something to react to."
         },
         {
           "q": "In a retro you have people write on post-its first and only then talk. Why?",
@@ -2264,10 +2264,10 @@ export default {
             "Turn the lessons into two or three actions, with owner and moment",
             "Check later whether the actions were used"
           ],
-          "why": "First you collect the facts, then you draw lessons, then you turn them into actions and only after that can you check whether they were done."
+          "why": "Without the timeline everyone talks about their own memory. The three questions draw lessons from it. A lesson without an owner and a moment stays a nice sentence, so you turn it into actions. And only when there are actions is there something to check later."
         },
         {
-          "q": "Which actions are well formulated? Select all that apply.",
+          "q": "After a retrospective there are five actions on the board. You want them to really happen in the next project. Which are written down well enough for that? Select all that apply.",
           "kind": "all",
           "options": [
             "Communication with the client must be a good deal better and much quicker next time",
@@ -2280,7 +2280,7 @@ export default {
             "Before the kick-off of a project the team gets a short onboarding document; owner: the project manager",
             "The risk list is reviewed with the client fortnightly; owner: the project manager"
           ],
-          "why": "A good action is concrete and has an owner and a moment. The other three are wishes that nobody has to pick up."
+          "why": "With these two you know what has to happen, when, and who takes care of it. “Better”, “more attention” and “more often” are wishes: everyone agrees and nobody starts."
         }
       ],
       "situation": {
@@ -2451,7 +2451,7 @@ export default {
             "The situation, what you did, the result in numbers and what you learned from it"
           ],
           "answer": "The situation, what you did, the result in numbers and what you learned from it",
-          "why": "It gives you a concrete story to learn from and to tell. You leave confidential data out."
+          "why": "With these four things someone who was not there understands what was going on, what your part was and whether it worked. Slides and hours do not tell that, and you may not show confidential data to another client."
         },
         {
           "q": "A colleague says a reflection after one project yields too little to write down. Why do you write it down anyway?",
@@ -2497,7 +2497,7 @@ export default {
             "Write a case A4 with situation, approach, result and lesson",
             "Use the case in your development talk and for the next client"
           ],
-          "why": "First you look back yourself, then you collect the view of others, then you record it in a case and after that you use it."
+          "why": "If you look back yourself first, you have something to put to others. They see what you miss, so only then is your story right enough to write down. And what is on paper you can use later in a conversation."
         },
         {
           "q": "After a project you want to know what the client thought of your work. Match each situation to the best response.",
@@ -2699,31 +2699,31 @@ export default {
           "why": "The two can tell you what was lacking, and that improves the next session. Explaining the content again, or making the two defend their score, loses that."
         },
         {
-          "q": "In a retrospective the highs and lows of the project are up on a timeline. A team member says: “We know enough, let’s pick actions.” What comes next, according to the five phases of Derby and Larsen?",
+          "q": "In a retrospective a timeline shows what went well and badly in the project. A team member says: “We know enough, let’s pick actions.” What should the group do first?",
           "options": [
-            "Deciding what to do, because the facts are now clearly on the table",
-            "Closing with ROTI, because the data has been collected",
-            "Generating insights: why did it happen and which themes are in it",
-            "Setting the stage with a check-in, so the group is present"
+            "Pick the actions, because the facts are now clearly on the table",
+            "Close, and ask how useful everyone found this session",
+            "Look for why it went that way and what keeps coming back",
+            "Have people say in one word how they are feeling today"
           ],
-          "answer": "Generating insights: why did it happen and which themes are in it",
-          "why": "First everyone present, then facts, then understanding, and only then choosing. Whoever decides earlier decides on the first story."
+          "answer": "Look for why it went that way and what keeps coming back",
+          "why": "The timeline says what happened, not why. If you pick actions now, you may solve the wrong thing. In Derby and Larsen’s book on retrospectives this step is called “generate insights”, between gathering facts and deciding."
         },
         {
-          "q": "Sales and planning disagree about the most important lesson, and the loudest voice often wins. What do you use dot voting for?",
-          "hint": "Picture dot voting in the room: what does each person do, and what comes out?",
+          "q": "After a retrospective there are twelve topics on the wall and time for three. Everyone gets three stickers to put on the wall (dot voting). What do you use that for?",
+          "hint": "Picture the wall once everyone has placed their stickers. What can you read from it?",
           "options": [
             "To measure how important the group finds the project and the team",
-            "To let the group choose the themes, so the loudest voice does not decide what you tackle",
+            "To choose what you discuss now, without one person deciding that for the rest",
             "To decide who in the group takes which action home as owner",
             "To score, at the end of the session, how much it was worth to the group for the time it cost"
           ],
-          "answer": "To let the group choose the themes, so the loudest voice does not decide what you tackle",
-          "why": "Everyone has the same number of dots, so the quiet voices weigh as much. You do not measure satisfaction with dots, and the value of the session is measured with ROTI."
+          "answer": "To choose what you discuss now, without one person deciding that for the rest",
+          "why": "Everyone has the same number of stickers, so a quiet colleague counts as much as someone who talks a lot. You discuss the topics with the most stickers. It does not tell you who picks up an action or how useful the session was."
         },
         {
-          "q": "For a short project you choose the 4Ls as the format for collecting data. Which four questions do you ask the group?",
-          "hint": "Each of the four L’s stands for its own word. Test every question in an option against one of them.",
+          "q": "After a short project you first want to hear how your team experienced it. You will talk about what should change later. Which four questions do you ask now?",
+          "hint": "Check in each option whether one of the questions is already about what should change.",
           "options": [
             "What went well, what went wrong, what do we change and who does it",
             "What do you want to keep, stop, start and speed up",
@@ -2731,7 +2731,7 @@ export default {
             "What did you like, what did you learn, what was lacking and what did you long for"
           ],
           "answer": "What did you like, what did you learn, what was lacking and what did you long for",
-          "why": "Liked, learned, lacked, longed for. The format collects what you want to keep and what you want next time."
+          "why": "These four questions are about the experience itself. The other sets already contain a question about changing things, and then the talk jumps to solutions. Together the four are called the 4Ls: liked, learned, lacked, longed for."
         },
         {
           "q": "Sales and planning distrust each other and you lead the retrospective. What do you do when gathering data?",
@@ -2755,11 +2755,11 @@ export default {
               "Set the stage"
             ],
             [
-              "4Ls on sticky notes",
+              "Everyone writes down what they liked, learned and missed",
               "Gather data"
             ],
             [
-              "Dot voting on themes",
+              "Everyone puts stickers on the most important topics",
               "Decide what to do"
             ],
             [
@@ -2767,23 +2767,23 @@ export default {
               "Close"
             ]
           ],
-          "why": "Each phase has its own purpose: atmosphere, facts, choosing and rounding off. The check-in belongs to the stage, the 4Ls to the facts, the dots to choosing and ROTI to rounding off."
+          "why": "Someone who has said one word at the start joins in more easily later. What people write down is the data. With stickers you choose from it what to tackle. The fingers at the end tell you how to do better next time."
         },
         {
-          "q": "There is friction between two groups in the retrospective. What do you do? Select all that apply.",
+          "q": "In your retrospective two groups are blaming each other. Their boss, the project sponsor, is in the room, and nobody dares to say what they could have done differently themselves. What helps? Select all that apply.",
           "kind": "all",
           "options": [
-            "Let the loudest proposals be discussed first",
-            "Have people write anonymously first",
-            "Give both groups their own corner, so the groups avoid friction",
-            "Keep the sponsor out of the room until the decision part",
-            "Leave the format as it is and hope for the best"
+            "Starting with the proposals of whoever talks loudest",
+            "Having people first write down what happened, without their names",
+            "Putting the two groups in separate corners so they do not clash",
+            "Asking the sponsor to join only when you take decisions",
+            "Carrying on as planned and hoping the mood improves"
           ],
           "answers": [
-            "Have people write anonymously first",
-            "Keep the sponsor out of the room until the decision part"
+            "Having people first write down what happened, without their names",
+            "Asking the sponsor to join only when you take decisions"
           ],
-          "why": "Writing anonymously and keeping the sponsor out make talking safer. The other options strengthen the camps or leave the tension alone."
+          "why": "With no names and no boss in the room, honesty costs less, so you hear what really happened. Separate corners widen the gap between the groups, and if the loudest go first you no longer hear the rest."
         }
       ],
       "situation": {
@@ -2935,7 +2935,7 @@ export default {
       "said": "What you hear on projects: “Lessons learned? They’re somewhere on SharePoint. Does anyone know where?”",
       "recall": [
         {
-          "q": "A firm starts with every client by drawing the whole process from order to delivery. In double-loop learning not only what you do changes, but also something behind it. Which reaction from a consultant is that?",
+          "q": "A firm starts with every client by drawing the whole process, from order to delivery. When you learn a lesson you can improve how you do things, or question the habit itself. The second is called double-loop learning. Which reaction is an example of it?",
           "hint": "The firm’s habit is in the first sentence. Check what each reaction does with that habit.",
           "options": [
             "Questioning whether such a full drawing is really needed for a small client with one line",
@@ -2944,18 +2944,18 @@ export default {
             "Requesting access a week earlier at the next client so the project starts sooner"
           ],
           "answer": "Questioning whether such a full drawing is really needed for a small client with one line",
-          "why": "Double-loop learning questions the assumption behind how you work. The other options only improve the execution."
+          "why": "This consultant asks whether the habit itself makes sense. That is double-loop learning. Drawing faster, fixing an error or requesting access earlier does the same work better, but you never find out that part of it may not be needed."
         },
         {
-          "q": "A colleague says the lessons report of the previous project is already available. When does PRINCE2 ask you to fetch those lessons for your new project?",
+          "q": "You are starting a new project. There is a report with lessons from an older, similar project. PRINCE2, a method for running projects, has a fixed moment for looking up such lessons. Which moment is the most useful?",
           "options": [
-            "When something goes wrong in the running project, then you look for an earlier lesson",
-            "At the end of the project, when you write the lessons report yourself",
-            "During the retro, so the lessons go straight into the final report",
-            "At the start of the new project, as a separate step of starting up"
+            "As soon as something goes wrong, so you can search for a specific lesson",
+            "At the end of your project, when you write a report with lessons yourself",
+            "During the retrospective with your team, so you can compare the lessons",
+            "Before you make the plan, as a separate step in starting up your project"
           ],
-          "answer": "At the start of the new project, as a separate step of starting up",
-          "why": "The lessons report at the end produces them; the start of the next project is the moment to use them. That is the link that is usually missing."
+          "answer": "Before you make the plan, as a separate step in starting up your project",
+          "why": "While starting up you can still act on what someone else learned: a different schedule, an extra check. Once things go wrong or the project is over, the same lesson comes too late. That is why PRINCE2 makes it a fixed step at the start."
         },
         {
           "q": "A firm with a knowledge base of 300 lessons wants to buy a more expensive search system because nobody looks in it. What is the core of the problem?",
@@ -2982,7 +2982,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "In double-loop learning not only what you do changes, but also something behind it. Which responses to a lesson from a project are that? Select all that apply.",
+          "q": "You look back on work you have finished. You can carry it out better next time, or doubt the habit itself. The second is called double-loop learning. Which reactions are an example of it? Select all that apply.",
           "kind": "all",
           "options": [
             "Request access a week earlier at the next client",
@@ -2995,7 +2995,7 @@ export default {
             "Question whether a drawing of the whole process is really needed for a small client",
             "Ask why the firm starts new projects with the same step"
           ],
-          "why": "Double-loop learning questions the assumption behind the way of working. The other options only improve the execution."
+          "why": "These two question a fixed habit of the firm. Requesting access earlier, fixing an error or wording a rule more neatly improves the existing work, but nobody asks whether that work is needed."
         },
         {
           "q": "After a project your team has four things to remember. Match each to the place where it fits best.",
@@ -3197,15 +3197,15 @@ export default {
           "why": "Visible ownership makes the result stay and builds the relationship."
         },
         {
-          "q": "In the final report you write a recommendation for the next step. What makes that recommendation credible?",
+          "q": "In your final report you advise the client on the next step. The client knows your firm earns from follow-on work and so reads your advice with suspicion. Which advice will they trust most?",
           "options": [
-            "It names what the client can do without you, based on what you saw",
-            "It proposes a follow-on project, so the client knows what the next step is",
-            "It stays general, so the recommendation also fits if the next step changes",
-            "It is agreed with the sales team, so the quote is already prepared"
+            "Advice that says what they can do with their own people, based on what you saw",
+            "Advice to start a follow-on project, so they know what the next step should be",
+            "General advice, so that it still fits if the client’s plans change later on",
+            "Advice you have agreed with your sales team, so that the quote matches it"
           ],
-          "answer": "It names what the client can do without you, based on what you saw",
-          "why": "Advice that does not only point to more work for you is trusted."
+          "answer": "Advice that says what they can do with their own people, based on what you saw",
+          "why": "If the advice earns you nothing, the client has no reason to doubt your motive. And because it comes from what you saw on site, they can check it. A follow-on project may be needed, but then also say what they can do themselves."
         },
         {
           "q": "A director asks a detail in the closing presentation that you don’t know. What do you do?",
@@ -3216,7 +3216,7 @@ export default {
             "Say you are not sure and send it the next day"
           ],
           "answer": "Say you are not sure and send it the next day",
-          "why": "Honest and reliable beats a confident-sounding wrong answer."
+          "why": "If your guess turns out wrong later, the director will doubt the rest of your figures too. If you say honestly that you will check and really send it tomorrow, they see that they can rely on your answers."
         },
         {
           "q": "You tell the closing to the management as a story. Which structure fits?",
@@ -3239,7 +3239,7 @@ export default {
             "About three supporting points",
             "The evidence under those points"
           ],
-          "why": "The pyramid starts with the conclusion, gives the support under it and ends with the evidence, so the reader can stop where they know enough."
+          "why": "A busy director sometimes reads only the beginning. If your message is at the top, they already have the most important thing. If they doubt it, they read the points below, and if they want to check, they find the evidence at the bottom."
         },
         {
           "q": "What belongs on the A4 of the closing report? Select all that apply.",
@@ -3446,7 +3446,7 @@ export default {
             "Ask your manager to phone the client with a proposal for your firm"
           ],
           "answer": "Simply ask: “What is on your plate next year?”, and listen",
-          "why": "A simple open question gives the client room to tell you."
+          "why": "You do not know yet what is going on, so you cannot offer anything that fits either. With an open question the client tells you. A quote on a guess feels like selling, and if you stay silent you will never hear."
         }
       ],
       "practice": [
@@ -3545,7 +3545,7 @@ export default {
       "title": "The client evaluation",
       "pre": [
         {
-          "q": "In the evaluation talk the sponsor gives a 7 on the recommendation question and says the reports were too long. What do you do first?",
+          "q": "After your project you ask the sponsor to rate from 0 to 10 whether they would recommend your firm. They give a 7 and say your reports were too long. What do you do first?",
           "options": [
             "Explain why the reports were so long, so they understand the context",
             "Ask further: “What would have made it a 9?”, and write down what they say",
@@ -3553,7 +3553,7 @@ export default {
             "Ask whether the project can be used as a client case, now they are satisfied"
           ],
           "answer": "Ask further: “What would have made it a 9?”, and write down what they say",
-          "why": "The why behind a score teaches you more than the score itself. Defending stops the feedback, and the client case comes later in the talk."
+          "why": "You now know one thing that bothered them, but not whether there is more and what matters most. You only hear that if you ask on. If you start explaining why it went that way, they keep the rest to themselves."
         }
       ],
       "parts": [
@@ -3649,7 +3649,7 @@ export default {
       "said": "What you hear on projects: “An evaluation form? I’ve had four already this month.”",
       "recall": [
         {
-          "q": "You asked 25 people how likely they are to recommend your firm. The scores came back as fourteen 9s and 10s, five 7s and 8s, and six scores of 6 or lower. Which NPS do you report?",
+          "q": "Of 25 clients, fourteen give your firm a 9 or 10, five a 7 or 8 and six a 6 or lower. The Net Promoter Score is the percentage giving a 9 or 10 minus the percentage giving a 6 or lower. What is it?",
           "options": [
             "56",
             "32",
@@ -3657,30 +3657,30 @@ export default {
             "40"
           ],
           "answer": "32",
-          "hint": "Think about which answers count, and out of how many.",
-          "why": "Promoters: 14 / 25 = 56%. Detractors: 6 / 25 = 24%. NPS: 56 − 24 = 32. 56 forgets the detractors, 52 counts the passives as promoters and 40 leaves the passives out of the total."
+          "hint": "Work out each percentage over all 25 clients.",
+          "why": "Promoters: 14 out of 25 is 56%. Critics: 6 out of 25 is 24%. The score is 56 − 24 = 32. The five clients with a 7 or 8 do count in the 25. If you leave them out you end up too high, at 40."
         },
         {
-          "q": "A sponsor gives an 8 on the recommendation question and says the project went well. How do they count in the Net Promoter Score?",
+          "q": "You ask clients to rate from 0 to 10 whether they would recommend your firm. The Net Promoter Score is the percentage giving a 9 or 10, minus the percentage giving a 6 or lower. A satisfied sponsor gives an 8. How does that count?",
           "options": [
-            "As a promoter, because an 8 is well above pass and so a positive recommendation",
-            "As a detractor, because an 8 is lower than the 9 that the NPS counts as a recommendation",
-            "As passive: they count in the number of answers, but not in the subtraction",
-            "Not counted, because the NPS looks at the extremes of the scale and not at the middle"
+            "In the percentage of 9s and 10s, because an 8 is a good mark and so positive",
+            "In the percentage of 6 and lower, because an 8 is less than the 9 you need",
+            "Only in the total number of answers: it falls into neither of the two percentages",
+            "Not at all, because the score only looks at people with a strong opinion"
           ],
-          "answer": "As passive: they count in the number of answers, but not in the subtraction",
-          "why": "An 8 is passive: satisfied, but not enthusiastic. Passives count in the total and not in the subtraction of promoters minus detractors. At a Dutch school an 8 is something you mention at home. In this score it earns you no point. So ask what would have made it a 9."
+          "answer": "Only in the total number of answers: it falls into neither of the two percentages",
+          "why": "A 7 or 8 is called passive: satisfied, but not so keen that they recommend you unasked. They belong to neither group, but they do count in the total you divide by. So ask what would have made it a 9."
         },
         {
-          "q": "Your firm has twelve client evaluations this year. The partners want to compare the NPS with last year. Where do you get the most from?",
+          "q": "Twelve clients gave your firm a rating this year and told you why. The ratings produce one score, and it is slightly lower than last year. Your boss wants to know what the firm can do better. What do you look at?",
           "options": [
-            "From the reasons behind the scores, because a number from twelve answers swings by chance",
-            "From the NPS to one decimal, because that makes clients comparable with one another",
-            "From the shift against last year, because it shows which way client satisfaction is heading now",
-            "From the lowest score of the year, because that holds the biggest chance to improve"
+            "The reasons behind the ratings, because with twelve clients the score swings by chance",
+            "The score to one decimal place, because then you can see a small difference too",
+            "The difference from last year, because it shows whether clients are less satisfied",
+            "The lowest rating of the year, because that is where there is most to improve"
           ],
-          "answer": "From the reasons behind the scores, because a number from twelve answers swings by chance",
-          "why": "With twelve answers the number swings a lot by chance: one client more or less shifts it. The reasons tell you what to change."
+          "answer": "The reasons behind the ratings, because with twelve clients the score swings by chance",
+          "why": "With twelve answers the score changes noticeably if one client answers differently, so a small drop says little. What clients tell you does show what you can change. The lowest rating alone is the story of one client."
         },
         {
           "q": "You want to put the project on the website as a client case, with the client’s name. What do you arrange?",
@@ -3934,15 +3934,15 @@ export default {
           "why": "Openness and real alternatives make your advice credible, even if it means more work for you."
         },
         {
-          "q": "Your assignment is finished and the client asks whether you will stay. Peter Block, who wrote a well-known book on consulting, names three choices for that moment. What are they?",
+          "q": "Your assignment is finished. The client asks whether you will stay, but neither of you knows yet whether there is still work for you. Which choice do you put to them?",
           "options": [
-            "Extension, recycle or termination",
-            "Handover, tapering off or referral",
-            "Extension, tapering off or referral",
-            "Termination, evaluation or recycle"
+            "Continue this assignment, agree a new one or stop",
+            "Hand over your tasks, taper off or recommend someone else",
+            "Continue this assignment one, two or three days a week",
+            "Stop this month, stop next month or evaluate first"
           ],
-          "answer": "Extension, recycle or termination",
-          "why": "Block wants you to make that choice consciously, together with the client, instead of letting the project run on."
+          "answer": "Continue this assignment, agree a new one or stop",
+          "why": "Only here are staying, starting again and leaving all still open. The other choices have already decided that you stay or that you go. Peter Block, who wrote a well-known book on consulting, advises making this choice together with the client."
         },
         {
           "q": "You are tapering off at a client, and a planner is taking over the weekly planning meeting that you led. Which success criterion do you agree with the client?",
@@ -4003,7 +4003,7 @@ export default {
               "Saying goodbye and letting the client work independently"
             ]
           ],
-          "why": "Extension is carrying on with the same assignment, recycle a new assignment with a new goal and termination is saying goodbye."
+          "why": "The difference is in the goal. If the old goal is not finished, you continue. If there is a new goal, you agree a new assignment too, otherwise the work just drifts on. If there is no goal left, leaving is the honest thing to do."
         }
       ],
       "situation": {
