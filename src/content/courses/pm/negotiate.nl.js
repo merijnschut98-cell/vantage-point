@@ -143,7 +143,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Twee partijen onderhandelen over een opdracht. Welke uitleg hoort bij welk begrip uit zo’n onderhandeling?",
           "kind": "match",
           "pairs": [
             [
@@ -321,7 +321,7 @@ export default {
       "said": "Wat je hoort in projecten: “Voordat we naar binnen gaan: wat doen we als ze nee zeggen?”",
       "recall": [
         {
-          "q": "Wat is de ZOPA?",
+          "q": "Je collega zegt vóór een prijsgesprek: “Laten we hopen dat er een ZOPA is.” Wat bedoelt hij met ZOPA?",
           "hint": "Bedenk wat waar moet zijn voordat jullie allebei willen tekenen.",
           "options": [
             "Je openingsbod min je eigen ondergrens, uitgedrukt in euro’s",
@@ -391,7 +391,7 @@ export default {
           "why": "Je ondergrens komt uit je eigen alternatief, dus dat gaat eerst. Pas met de grens van de ander erbij zie je of er een zone is waarin een akkoord kan."
         },
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je bereidt een onderhandeling over je prijs voor. Welke uitleg hoort bij welk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -590,7 +590,7 @@ export default {
           "why": "Daardoor missen mensen ruilen tussen punten waar beide kanten beter van worden."
         },
         {
-          "q": "Je onderhandelt met inkoop over een verlenging. Welke vraag past bij onderzoekend onderhandelen, in plaats van het testen van een standpunt?",
+          "q": "Je onderhandelt met inkoop over een verlenging. Je wilt begrijpen wat er aan hun kant speelt, en niet alleen hun standpunt testen. Welke vraag past daarbij?",
           "options": [
             "“Is dit echt de beste prijs die jullie ons voor deze klus kunnen geven?”",
             "“Hoe lang blijft deze prijs voor ons staan?”",
@@ -603,7 +603,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke regel van het voorbereidingsblad aan wat erop staat.",
+          "q": "Voor een onderhandeling vul je een blad in met vier regels. Wat hoort er op elke regel?",
           "kind": "match",
           "pairs": [
             [
@@ -626,17 +626,17 @@ export default {
           "why": "Elke regel zegt iets anders: de punten zijn waarover je praat, het streefpunt waar je heen wilt, de ondergrens waar je stopt en je BATNA wat je dan doet."
         },
         {
-          "q": "Je prepareert wat je kunt geven dat jou weinig kost en de ander veel waard is. Welke van deze horen daarbij? Kies alle juiste antwoorden.",
+          "q": "Voor een onderhandeling zoek je wat je kunt geven dat jou weinig kost en de klant veel waard is. Wat hoort daarbij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Je ondergrens verlagen",
-            "Een korter eindrapport",
+            "Een korter eindrapport, omdat zij weinig leestijd hebben",
             "Een flexibele startdatum",
             "Extra dagen werk zonder rekening",
             "Een overdracht aan hun planner"
           ],
           "answers": [
-            "Een korter eindrapport",
+            "Een korter eindrapport, omdat zij weinig leestijd hebben",
             "Een flexibele startdatum",
             "Een overdracht aan hun planner"
           ],
@@ -783,7 +783,7 @@ export default {
       "said": "Wat je hoort in projecten: “Ze hebben ons harder nodig dan ze laten merken. Wat kost het hen als wij weg zijn?”",
       "recall": [
         {
-          "q": "Een klant zegt: “Jullie zijn 15% duurder dan de concurrent.” Wat is jouw waardepropositie in dit gesprek?",
+          "q": "Een klant zegt: “Jullie zijn 15% duurder dan de concurrent.” Je wilt antwoorden met je waardepropositie. Wat leg je dan uit?",
           "hint": "Hoor de opmerking vanaf zijn kant. Wat vraagt hij je eigenlijk?",
           "options": [
             "Wat jij biedt dat hij niet makkelijk elders krijgt, in zijn eigen termen",
@@ -806,7 +806,7 @@ export default {
           "why": "Die gebruikt een echt feit over hun situatie. De andere rusten op een leugen, een dreiging of iets verzwijgen."
         },
         {
-          "q": "Jij bent de zwakkere kant. Welke zet geeft je zwakte voor niets prijs?",
+          "q": "Je staat in een onderhandeling zwakker dan de klant. Welke zet laat dat zien en levert je niets op?",
           "options": [
             "Vragen wat er met hun project gebeurt als jouw team er niet is",
             "Noemen wat jouw team weet dat een nieuw bureau nog moet leren",
@@ -841,7 +841,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Ook als je zwakker staat, kun je iets aan je positie doen. Welke uitleg hoort bij welk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -1066,7 +1066,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "In een prijsgesprek noemen beide kanten getallen. Welke uitleg hoort bij welk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -1259,7 +1259,7 @@ export default {
           "why": "De voorwaarde koppelt jouw stap aan een stap van hen, zodat niets gratis weggaat."
         },
         {
-          "q": "Je opent op 30 dagen. Daarna doe je drie concessies van 4, 2 en 1 dag. Op hoeveel dagen eindig je na alle drie?",
+          "q": "Je biedt een klus aan voor 30 dagen werk. In het gesprek geef je drie keer toe: 4 dagen, dan 2 en dan nog 1. Hoeveel dagen blijven er over?",
           "options": [
             "13 dagen",
             "23 dagen",
@@ -1323,7 +1323,7 @@ export default {
           "why": "Een voorwaardelijke concessie heeft de vorm “als jij…, dan ik…”. De korting in één keer en het vage “ik kijk wat ik kan doen” vragen niets terug."
         },
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "In een prijsgesprek geef je stap voor stap iets toe. Welke uitleg hoort bij welk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -1496,7 +1496,7 @@ export default {
           "why": "Omdat de kanten de punten verschillend waarderen, kunnen beide hun hoogste prioriteit krijgen."
         },
         {
-          "q": "Je wilt weten wat de klant het belangrijkst vindt zonder het hem rechtstreeks te vragen. Wat doe je volgens het MESO-idee?",
+          "q": "Je wilt weten wat de klant het belangrijkst vindt, zonder het hem rechtstreeks te vragen. Wat kun je dan het best doen?",
           "hint": "Vraag je bij elke optie af wat je uit zijn reactie kunt aflezen.",
           "options": [
             "Eén sterk pakket aanbieden en het bij bezwaren stap voor stap afbouwen",
@@ -1505,10 +1505,10 @@ export default {
             "Twee of drie pakketten aanbieden die voor jou evenveel waard zijn"
           ],
           "answer": "Twee of drie pakketten aanbieden die voor jou evenveel waard zijn",
-          "why": "Multiple equivalent simultaneous offers. De keuze van de ander laat zien wat hij waardeert."
+          "why": "Dit heet een MESO: meerdere pakketten van gelijke waarde tegelijk. Wat de ander kiest of afwijst, laat zien wat hij belangrijk vindt."
         },
         {
-          "q": "Je scoort punten. Pakket A geeft je 40 punten op het tarief, 20 op de scope en 10 op de startdatum. Pakket B geeft je 30 op het tarief en 25 op de scope. Hoeveel punten moet de startdatum je in B opleveren om beide pakketten voor jou even veel waard te maken?",
+          "q": "Je geeft punten aan wat een pakket je waard is. Pakket A krijgt 40 voor het tarief, 20 voor de scope en 10 voor de startdatum. Pakket B krijgt 30 en 25 voor tarief en scope. Hoeveel moet de startdatum in B scoren voor hetzelfde totaal?",
           "options": [
             "10 punten",
             "15 punten",
@@ -1533,7 +1533,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Bij een onderhandeling over meerdere punten kom je deze begrippen tegen. Welke uitleg hoort bij welk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -1556,11 +1556,11 @@ export default {
           "why": "Verdelend gaat over het verdelen van een vaste hoeveelheid, integratief over groter maken. Uitruilen is de motor daarvan en een MESO is de vorm waarin je pakketten tegelijk aanbiedt."
         },
         {
-          "q": "Je bouwt pakketten voor de klant. Zet de stappen in de goede volgorde.",
+          "q": "Je wilt een klant een paar pakketten aanbieden die voor jou even goed zijn. Zet de stappen in de goede volgorde.",
           "kind": "order",
           "items": [
             "Elk punt voor jezelf een score geven",
-            "De scores van de ander inschatten",
+            "Inschatten wat diezelfde punten de ander waard zijn",
             "Pakketten maken met voor jou hetzelfde totaal",
             "Twee of drie pakketten tegelijk voorleggen"
           ],
@@ -1710,18 +1710,18 @@ export default {
       "said": "Wat je hoort in projecten: “Help me even begrijpen waar die deadline vandaan komt.”",
       "recall": [
         {
-          "q": "Fisher en Ury geven drie stappen tegen een harde tactiek. Welke volgorde klopt?",
+          "q": "De andere kant gebruikt een harde truc om je onder druk te zetten. Fisher en Ury, schrijvers over onderhandelen, raden drie stappen aan. Welke reeks klopt?",
           "options": [
             "Herkennen, negeren, dan afwachten of hij er zelf mee ophoudt",
             "Herkennen, openlijk benoemen, dan dezelfde tactiek terugspelen",
             "Benoemen, de kamer verlaten, dan met een nieuw bod terugkomen",
-            "Herkennen, openlijk benoemen, dan vragen of hij eerlijk is"
+            "Herkennen, openlijk benoemen, dan vragen of dit eerlijk spel is"
           ],
-          "answer": "Herkennen, openlijk benoemen, dan vragen of hij eerlijk is",
+          "answer": "Herkennen, openlijk benoemen, dan vragen of dit eerlijk spel is",
           "why": "Zodra een tactiek benoemd is en de eerlijkheid ervan ter discussie staat, verliest hij meestal zijn kracht."
         },
         {
-          "q": "De klant verhoogt midden in het gesprek ineens zijn eis en je voelt je boos worden. Wat doe je als je “naar het balkon gaat”?",
+          "q": "De klant verhoogt midden in het gesprek ineens zijn eis en je voelt je boos worden. Je collega zei vooraf: “Ga dan naar het balkon.” Wat doe je dan?",
           "hint": "Bedenk wat boosheid met je volgende zin doet.",
           "options": [
             "Je neemt in gedachten afstand, zodat je niet impulsief reageert",
@@ -1744,7 +1744,7 @@ export default {
           "why": "Een open hoe- of wat-vraag die de ander vraagt jouw probleem op te lossen. De andere kun je met ja of nee beantwoorden."
         },
         {
-          "q": "Wat is de belangrijkste kanttekening als je het gereedschap van Voss bij een klant gebruikt?",
+          "q": "Je wilt bij een vaste klant de gesprekstechnieken uit het boek van Chris Voss gebruiken. Wat is de belangrijkste kanttekening?",
           "options": [
             "Het werkt vooral als beide kanten Engels als moedertaal spreken, anders gaat de nuance verloren",
             "Het werkt pas bij een klant die de technieken van Voss zelf al kent en herkent",
@@ -1757,7 +1757,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke zet aan het gereedschap waar het bij hoort.",
+          "q": "Dit zijn vier technieken voor een lastig gesprek. Welke zet hoort bij welke techniek?",
           "kind": "match",
           "pairs": [
             [
@@ -1780,7 +1780,7 @@ export default {
           "why": "Spiegelen herhaalt de laatste woorden, labelen noemt het gevoel, een gekalibreerde vraag begint met wat of hoe, en naar het balkon gaan is afstand nemen."
         },
         {
-          "q": "Welke van deze uitspraken over het gereedschap van Voss kloppen? Kies alle juiste antwoorden.",
+          "q": "Chris Voss schreef een boek met gesprekstechnieken, zoals iemands laatste woorden herhalen. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Het is uitgebreid getest bij zakelijke deals met vaste klanten",
@@ -2000,7 +2000,7 @@ export default {
           "why": "Eerst weet je wat het verzoek dient, dan leg je de opties met hun prijs neer. De klant kiest, en pas daarna leg je de keuze vast zodat de afspraak blijft staan."
         },
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Tijdens een project komt er steeds werk bij. Welke uitleg hoort bij welk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -2191,9 +2191,9 @@ export default {
           "why": "Die vertelt je wat de vergelijking is: een budget, een andere offerte, of een doelstelling. De andere geven al toe of zetten druk voordat je het weet."
         },
         {
-          "q": "Welke hefboom anders dan de prijs kun je ruilen tegen een lager totaal?",
+          "q": "Een klant wil een lager totaalbedrag. Je dagtarief wil je houden, en het totaal verlaag je alleen als er iets tegenover staat. Wat kun je daarvoor vragen?",
           "options": [
-            "Het scopedeel uit het voorstel weghalen",
+            "De afbakening van het werk uit je voorstel schrappen",
             "Je proces voor wijzigingsverzoeken voor deze klant schrappen",
             "Een snellere betaling of een langere verbintenis",
             "Het extra werk in plaats daarvan in het weekend doen"
@@ -2204,7 +2204,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Een inkoper wil dat je goedkoper wordt. Welke uitleg hoort bij welk woord uit zo’n gesprek?",
           "kind": "match",
           "pairs": [
             [
@@ -2227,15 +2227,15 @@ export default {
           "why": "Prijsdruk is normaal en komt vaak uit het besparingsdoel van inkoop. Met tariefvastheid houd je je prijs geloofwaardig, en de betalingstermijn is een hefboom om te ruilen."
         },
         {
-          "q": "Inkoop zegt dat je te duur bent. Zet je stappen in de volgorde waarin je ze zet.",
+          "q": "Inkoop zegt dat je te duur bent. Zet in volgorde wat je doet, van hun opmerking tot je antwoord op papier.",
           "kind": "order",
           "items": [
             "Vragen waarmee ze je tarief vergelijken",
             "Laten zien wat het resultaat hen waard is",
-            "Je tarief vasthouden en de scope laten bewegen",
-            "Je antwoord kort en zeker opschrijven"
+            "Aan je tarief vasthouden en dan minder werk voorstellen",
+            "Dat voorstel kort en zeker op papier zetten"
           ],
-          "why": "Eerst haal je boven welk probleem je oplost, dan zet je de waarde neer. Daarna beweeg je de scope en houd je het tarief, en schrijf je het kort en zeker op."
+          "why": "Eerst haal je boven waarmee ze vergelijken, dan zet je de waarde neer. Daarna bied je minder werk aan tegen hetzelfde tarief, en dat schrijf je kort en zeker op."
         }
       ],
       "situation": {
@@ -2366,7 +2366,7 @@ export default {
       "said": "Wat je hoort in projecten: “Laten we opschrijven wat we elk nodig hebben, dan weten we allebei wat er gebeurt als het schuift.”",
       "recall": [
         {
-          "q": "Je offerte gaat uit van “toegang tot de lijn op de meetdagen”. Wat is dat in je voorstel?",
+          "q": "In je offerte schrijf je: “We krijgen op de meetdagen toegang tot de productielijn.” Wat voor zin is dat?",
           "options": [
             "Een gok over wat de analyse waarschijnlijk zal opleveren, vooraf opgeschreven",
             "Een belofte van de klant om jouw facturen op tijd te betalen",
@@ -2389,7 +2389,7 @@ export default {
           "why": "Zonder die criteria kunnen commentaarrondes eindeloos doorgaan."
         },
         {
-          "q": "Je weet dat de data van de klant een risico voor de planning is. Wanneer maak je afspraken over afhankelijkheden en acceptatie het best?",
+          "q": "Je weet dat late data van de klant je planning kan breken. Wanneer spreek je het best af wat de klant levert en wanneer je werk klaar is?",
           "options": [
             "Nadat het eerste probleem zich voordoet, zodat het concreet is",
             "Vroeg, als de goede wil het grootst is",
@@ -2413,7 +2413,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "In een offerte voor een klantproject staan vaak deze vier dingen. Welke uitleg hoort bij elk?",
           "kind": "match",
           "pairs": [
             [
@@ -2650,18 +2650,18 @@ export default {
       ],
       "practice": [
         {
-          "q": "Een aanname viel weg en je gaat het gesprek in. Zet de stappen in de goede volgorde.",
+          "q": "De data van de klant kwam te laat, dus een aanname uit je offerte klopt niet meer. Zet de stappen van het gesprek daarover in volgorde.",
           "kind": "order",
           "items": [
-            "Afspreken wat er gebeurd is, met het wijzigingslog",
-            "Zeggen welk deel van de oorzaak bij jou ligt",
-            "De opties bespreken",
+            "Samen vaststellen wat er gebeurd is, met je wijzigingslog",
+            "Zeggen welk deel van die oorzaak bij jou ligt",
+            "De mogelijke oplossingen bespreken",
             "De gekozen oplossing schriftelijk bevestigen"
           ],
           "why": "Eerst staat vast wat er gebeurd is, en je eigen aandeel noemen maakt het de ander makkelijker. Daarna kies je een optie, en je legt de keuze vast zodat niemand verrast wordt."
         },
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Halverwege een project blijkt het meer werk te worden dan afgesproken. Welke uitleg hoort bij welk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -2670,7 +2670,7 @@ export default {
             ],
             [
               "Prognose",
-              "Een verwachting die je in week drie al meldt"
+              "Een verwachting die je al vroeg in het project meldt"
             ],
             [
               "Overschrijding",
@@ -2822,7 +2822,7 @@ export default {
       "said": "Wat je hoort in projecten: “Dat kan ik doen, maar dan moet er iets anders schuiven. Wat wordt het?”",
       "recall": [
         {
-          "q": "Wat is de volgorde van William Ury’s positieve nee?",
+          "q": "William Ury beschrijft de “positieve nee”: weigeren in drie delen, zodat de relatie goed blijft. Wat is de volgorde?",
           "options": [
             "Nee, ja, nee",
             "Ja, nee, ja",
@@ -2868,7 +2868,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Een collega vraagt iets wat niet in je week past. Welke uitleg hoort bij welk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -3061,7 +3061,7 @@ export default {
           "why": "Het zit tussen passief (toegeven) en agressief (doordrukken ten koste van de ander)."
         },
         {
-          "q": "Wat is de grensillusie?",
+          "q": "Na een gesprek waarin je iets vroeg of weigerde, kun je last hebben van de “grensillusie”. Welke vergissing is dat?",
           "hint": "Vergelijk hoe hard je jezelf vond klinken met hoe anderen het hoorden.",
           "options": [
             "Denken dat je te passief overkwam terwijl anderen je opdringerig vonden",
@@ -3084,7 +3084,7 @@ export default {
           "why": "De vijf stijlen liggen op hoe sterk je je eigen doelen nastreeft en hoe sterk die van de ander."
         },
         {
-          "q": "Welke zin volgt “waardering zonder onderdanigheid”?",
+          "q": "Een klant heeft je data gestuurd, maar je mist nog een deel. Welke zin bedankt hem zonder jezelf klein te maken en vraagt wat je nodig hebt?",
           "options": [
             "“Sorry dat ik je tijd neem; ik weet dat jij het veel drukker hebt dan ik.”",
             "“Jij weet het vast beter, maar misschien kunnen we er samen nog eens naar kijken?”",
@@ -3127,7 +3127,7 @@ export default {
           "why": "Sorry, misschien, even en “als dat goed is” zwakken je boodschap af. “Dit lukt niet” en “Mijn voorstel is dinsdag” zetten het standpunt voorop."
         },
         {
-          "q": "Koppel elke schrijfregel aan wat je ermee doet.",
+          "q": "Vier schrijfregels helpen je om in zakelijke tekst duidelijk en respectvol te zijn. Wat doe je bij elke regel?",
           "kind": "match",
           "pairs": [
             [
@@ -3294,7 +3294,7 @@ export default {
       "said": "Wat je hoort in projecten: “Mag ik er één ding uit de data aan toevoegen voordat we besluiten?”",
       "recall": [
         {
-          "q": "Welke drie dingen bereid je voor en houd je uit elkaar als je het oneens bent met iemand die hoger staat?",
+          "q": "Je bent het oneens met een manager en bereidt voor wat je gaat zeggen. Welke drie dingen houd je daarbij uit elkaar?",
           "options": [
             "Feit, visie, verzoek",
             "Visie, emotie, verzoek",
@@ -3352,7 +3352,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk onderdeel aan een voorbeeldzin.",
+          "q": "Je zegt tegen een manager dat je het oneens bent, in drie delen. Welke zin hoort bij welk deel?",
           "kind": "match",
           "pairs": [
             [
@@ -3585,7 +3585,7 @@ export default {
           "why": "Eerst hoort de ander het van jou, dan beschrijven jullie samen beide opties. Daarna beslist iemand met meer zeggenschap, en je sluit af door het besluit uit te voeren."
         },
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Jij en een klant komen er niet uit. Welke uitleg hoort bij welke techniek om er toch uit te komen?",
           "kind": "match",
           "pairs": [
             [

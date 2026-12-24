@@ -68,7 +68,8 @@ For every screen: what turns, what a swipe does, progress, leaving halfway, the 
 The screen he meets most after the lesson, so it is built first.
 
 - **Cards.** No intro card: the first question is the first card (he tapped "Ophalen" to get here; a line at the top says "3 vragen"). Each question is a flashcard in the *learning* way, exactly the repeat series of a lesson: a wrong tap buzzes and locks that option; the right answer turns the card to "Goed" or "Goed, na 2 keer", the answer and the why.
-- **A swipe** on the back goes to the next question. On an unanswered front a swipe forward stays (no peeking). "Overslaan" is a quiet text on the front: the card slides away unturned and stays due, as today.
+- **A swipe** on the back goes to the next question. On an unanswered front a swipe forward stays (no peeking). "Overslaan" is a quiet text on the front: the card slides away unturned, does not come back in this session and stays due; the result card says so.
+- **A swipe back** goes through the cards he turned in this session (`lookBack` in `cardrun.js`), then forward again to the open question, which keeps what he had filled in. A skipped question is not among them. The level check does not do this: there a swipe back goes to its first card, as before.
 - **What goes away.** The list with all answers at the end, and the second round "Nog een keer". Both are replaced by the card itself: he sees the why at once and has already answered it right before it turned.
 - **Progress.** Unchanged in what is stored: right on the first try without a hint climbs a box; anything else comes back sooner. The same two tables (`firstTry`, `sure`) go into `applyDue`.
 - **Leaving halfway.** Today everything he answered is lost when he closes before the last question. New: what he answered is recorded when he leaves (one call of `applyDue` with those questions); the rest stays due. This is the only change to stored progress here and it gets its own tests (step 2).
@@ -239,3 +240,20 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 5. **"Wereld nu" and the hard cases were read from the code**, not played to the end: no pack is live today and a case opens only after its module. Their rows in the inventory say "partly" on that basis.
 6. **Fifteen modules have no micro lessons yet.** Step 13 gives them question cards, but their reading is still one block per screen with a big button until each is split; that is content work per module, outside this plan.
 7. **The glossary** stays a list by my reading of the rule (looking up is not a lesson or a question). If Merijn means it literally for every screen, question 2 A is the way.
+
+## 9. For the builder of step 3 (after the review of steps 1 and 2)
+
+1. Merijn chose B (24 Dec): a practice test shows its answers only at the end. Section 3.2 A and C, and `ui.testRuns`, fall away.
+2. `cardRun` holds three fixed cards: intro, one pane for all questions, result. It stores nothing and scores nothing; the caller does.
+3. Missing for B, in `flashquiz.js`: `silent` (with `once`): the first answer is reported, the card does not turn, buzz or show right or wrong, and the next one rises (`toNext`; after the last one `finish`). Leave `say()` silent about the result too.
+4. In silent mode `markWrongOption`, `fc-right` and `markWrong` must not run, not even for the moment before the card leaves.
+5. `onCard({ q, firstTry })` lacks the value he chose. Add `value`: the answer cards need it.
+6. Missing in `cardrun.js`: cards after the result. Let `result` stay the third card and add `after`: a list of `(el) => heading`, filled on arrival like the result, each a card to swipe to. Show the missed ones first.
+7. An answer card turns with `flipTo` and `backFace` (`result: 'wrong'` with his answer beside the right one). It is no new kind of card.
+8. `lookBack: true` goes back through turned cards only. In a silent run nothing is turned, so leave it off until the result.
+9. `onDone` runs before the result is on screen: store there, never in `result`. `close(exit)` and the phone's back show a waiting result first.
+10. Stopping halfway stores nothing for a test ("afbreken telt niet"), so do not copy the background save of `due.js`.
+11. "Klopt niet" goes in `quiet(q, face)`; on the front it calls `run.skip()`. A skipped question is in no result; count what was asked yourself.
+12. "Heb je het gebruikt?" fits as it is: the plan is the intro card, and `open()` after his tap unlocks the way on.
+13. A read card between two questions does not fit in the one pane. Use `reelPager` directly, as `lesson.js` does; do not stretch `cardRun` for it.
+14. Move the screen from `TODO` to `CARDS` in `tests/cardsonly.test.js`. Compare old and new with random answers, as `tests/due.test.js` does.

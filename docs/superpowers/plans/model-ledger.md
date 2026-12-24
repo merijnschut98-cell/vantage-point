@@ -1274,3 +1274,47 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | 23 best-answer questions in the last six Engineering banks | sonnet | 31 | 21 min | 287k | blind review next |
 | 2026-12-24 | Blind review of the last 23 Engineering questions | opus | 26 | 13 min | 297k | 23/23 blind, 16 repaired, second look 16/16 |
 | 2026-12-24 | Module page as contents page | opus | 93 | 145 min | 183k | built; review running |
+| 2026-12-24 | Nine hard cases into the app | opus | 61 | 125 min | 301k | built, 3678 texts equal to the drafts; review running |
+| 2026-12-24 | Thirteen model cards into lessons | opus | 86 | 187 min | 159k | built; review running |
+| 2026-12-24 | Everything in cards, steps 1 and 2 (card run, Ophalen) | opus | - | - | - | built; review running |
+| 2026-12-24 | Review of the module page | opus | - | - | - | approved after 8 repairs |
+| 2026-12-24 | History design: four turning points | fable | - | - | - | done, 3 choices for him |
+| 2026-12-24 | Review of Ophalen in cards | opus | - | - | - | approved, one double XP repaired, swipe back added |
+| 2026-12-24 | Vague questions: standard, sample, three Projects modules | opus | - | - | - | 32% unclear in the sample; 152 rewritten; review running |
+| 2026-12-24 | Review of 13 model cards in lessons | opus | - | - | - | approved after eight repairs; 9,888 halfway situations equal |
+| 2026-12-24 | Clear questions: measure, plan, formats, run | sonnet | - | - | - | 173 rewritten; review running |
+| 2026-12-24 | Clear questions: itproject, devops, scaled, agile | sonnet | - | - | - | 106 rewritten; review running |
+| 2026-12-24 | Review clear questions measure, plan, formats, run | sonnet | - | - | - | approved after 55 repairs |
+| 2026-12-24 | Review clear questions IT modules | sonnet | - | - | - | approved after repairs |
+| 2026-12-24 | Clear questions: flow, quality, process | sonnet | - | - | - | 118 rewritten; review running |
+| 2026-12-24 | Clear questions: land, close, stuck, lead | sonnet | - | - | - | 130 rewritten; review running |
+| 2026-12-24 | Review of nine hard cases in the app | sonnet | - | - | - | approved, three small repairs |
+| 2026-12-24 | Clear questions: last five Projects modules | sonnet | - | - | - | ~150 rewritten; review running |
+| 2026-12-24 | Review clear questions land, close, stuck, lead | sonnet | - | - | - | approved after repairs |
+| 2026-12-24 | Review clear questions flow, quality, process | opus | - | - | - | approved after 46 repairs; rules for Engineering |
+| 2026-12-24 | Review clear questions, last five Projects modules | sonnet | - | - | - | approved after repairs |
+| 2026-12-24 | Clear questions: maintenance, improve, drawings, mechanics | sonnet | - | - | - | 133 rewritten; review running |
+| 2026-12-24 | Clear questions: safety, spc, reliability, power | sonnet | - | - | - | 158 rewritten; strict review running |
+| 2026-12-24 | Clear questions: five Speaking modules | sonnet | - | - | - | 176 rewritten; review running |
+| 2026-12-24 | Review clear questions maintenance, improve, drawings, mechanics | sonnet | - | - | - | approved after 26 repairs |
+| 2026-12-24 | Strict review safety, spc, reliability, power | opus | - | - | - | approved after 41 repairs; order after an accident corrected in the lesson |
+| 2026-12-24 | Review clear questions Speaking | sonnet | - | - | - | approved after 40 repairs |
+| 2026-12-24 | Clear questions: joining, machining, fluids | sonnet | - | - | - | 156 rewritten; review running |
+| 2026-12-24 | Clear questions: itbasics, ot, cyber, industry40 | sonnet | - | - | - | 180 rewritten; review running |
+| 2026-12-24 | Review clear questions joining, machining, fluids | sonnet | - | - | - | approved after 19 repairs |
+| 2026-12-24 | Review clear questions itbasics, ot, cyber, industry40 | sonnet | - | - | - | approved after 52 repairs |
+| 2026-12-24 | Clear questions: nine Projects banks, near copies replaced | sonnet | 93 | 99 min | 308k | review running |
+| 2026-12-24 | Clear questions: perf.data, world.money | sonnet | 38 | 16 min | 275k | 71 rewritten; review running |
+| 2026-12-24 | Review clear questions perf.data, world.money | sonnet | - | - | - | approved after 13 repairs; facts checked |
+| 2026-12-24 | Clear questions: moulding, lines, cost | sonnet | - | - | - | 190 rewritten; review running |
+| 2026-12-24 | Review nine Projects banks | sonnet | - | - | - | approved; 13 near copies replaced |
+| 2026-12-24 | Clear questions: five power grid modules | sonnet | - | - | - | 159 rewritten; strict review running |
+| 2026-12-24 | Review moulding, lines, cost and the cyber law correction | sonnet | - | - | - | approved after repairs; law checked in Stb. 2026, 187 |
+| 2026-12-24 | Build the subject page (design D) | sonnet | 166 | - | 305k | built; opus review running |
+| 2026-12-24 | Strict reader of the grid lesson questions | opus | - | - | - | 36 repaired, safety points, merged in next-810 |
+| 2026-12-24 | Clear questions: Speaking and Engineering test banks (10 of 11) | sonnet | - | - | - | about 132 changed; own marks not recorded; strict second reader runs |
+| 2026-12-24 | Ophalen swipe back + practice tests in cards | opus | 131 | - | 191k | piece 1 in next-810; piece 2 (cards-2) to opus review |
+| 2026-12-24 | Clear questions: eight Engineering test banks | sonnet | - | - | - | 123 changed, 4 near copies replaced; strict reader runs |
+| 2026-12-24 | Second stricter round: pm.run, intake, plan, stuck, lead | opus | - | - | - | 227 of 649 rewritten (35%), 45 feedback only; fresh reader runs |
+| 2026-12-24 | Strict reader: eight Engineering test banks | opus | - | - | - | 66 questions + 37 feedbacks repaired; crane-hook item replaced; merged in next-811 |
+| 2026-12-24 | Strict review of the subject page | opus | 71 | - | 362k | ready; own turn replaced by flipTo, scroll place, tests restored; merged in next-811 |

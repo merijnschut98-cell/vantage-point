@@ -82,7 +82,7 @@ export default {
       said: 'What you hear in projects: “Nice document. But what exactly are we buying?”',
       recall: [
         {
-          q: 'Your proposal has a phase 1 diagnosis of 13 consultant days, spread over three weeks. You guess the redesign after it at 23 days. Your day rate is €1,050. Which fixed price do you put in the proposal now?',
+          q: 'Your proposal has a diagnosis of 13 consultant days, spread over three weeks. After it comes a redesign of roughly 23 days, but you will only know its real size after the diagnosis. Your day rate is €1,050. Which fixed price do you put in the proposal now?',
           options: ['€13,650', '€15,750', '€24,150', '€37,800'],
           answer: '€13,650',
           hint: 'Think about what you know today and what you still have to find out.',
@@ -101,15 +101,15 @@ export default {
           why: 'Named commitments get planned; unnamed ones become the excuse in month two.',
         },
         {
-          q: 'What should a first phase usually look like?',
+          q: 'You offer a large project in phases. What do you usually make the first phase like?',
           options: [
-            'Short, cheap and ending in a go or no-go',
-            'The full scope, at a discount to win the work',
+            'Short and cheap, ending in a choice: go on or stop',
+            'The whole project, at a discount to win the work',
             'Free of charge, to build goodwill with the sponsor',
             'As long as possible, so the first phase covers the whole job',
           ],
-          answer: 'Short, cheap and ending in a go or no-go',
-          why: 'It lowers the risk for both sides and lets you price the rest on real data.',
+          answer: 'Short and cheap, ending in a choice: go on or stop',
+          why: 'A short first phase with a go or no-go decision lowers the risk for both sides, and lets you price the rest on real data.',
         },
         {
           q: 'You write the first paragraph of a proposal for a grid operator with many cancelled jobs. Which opening fits best?',
@@ -123,13 +123,13 @@ export default {
           why: 'The opening shows you know the problem, in the client’s numbers. The other three are about you and your method, and a sponsor decides on that later.',
         },
         {
-          q: 'Put the parts of the proposal in the order you build them.',
+          q: 'You write a proposal for a client whose deliveries are often late. In which order do you put the parts in it?',
           kind: 'order',
-          items: ['The client’s problem, in their numbers', 'The outcome and the measure with its baseline', 'The approach, in phases', 'What you need from the client', 'Two or three options'],
-          why: 'First the problem, then the outcome with its measure, then the approach in phases, then what you need from the client, and finally the options.',
+          items: ['The client’s problem, in their numbers', 'The outcome and the measure with its baseline', 'The approach, in phases', 'What you need from the client for that approach', 'The price, as two or three options to choose from'],
+          why: 'First the problem, then the outcome with its measure, then the approach in phases, then what you need from the client for it, and finally the options with their price.',
         },
         {
-          q: 'Which term goes with which meaning?',
+          q: 'You meet these four terms when you propose a project to a client. Which description goes with which term?',
           kind: 'match',
           pairs: [
             ['Sponsor', 'The manager who pays for the project and owns it'],
@@ -312,7 +312,7 @@ export default {
           why: 'A traded discount keeps your price credible; a free one undermines it.',
         },
         {
-          q: 'Who carries the overrun risk, and what follows what?',
+          q: 'A job can take longer than expected. There are three ways to charge for your work. What goes with which way?',
           kind: 'match',
           pairs: [
             ['Day rate', 'The client carries the overrun risk'],
@@ -322,14 +322,14 @@ export default {
           why: 'With a day rate the client carries the overrun, with a fixed price the consultant, and with a value fee the reward follows the measured result.',
         },
         {
-          q: 'A plant director asks for a fixed price to reduce scrap. Which things do you do in a good approach? Select all that apply.',
+          q: 'A plant director asks for one fixed price to reduce scrap in his factory. You have not seen his data, a competitor offers €30,000, and you estimate 30 days if everything goes well. What is sensible here? Select all that apply.',
           kind: 'all',
           options: [
             'A short phase 1 at a fixed price, including checking the data',
-            'Drop to the competitor’s € 30k to win the work',
+            'Drop to the €30,000 to win the work',
             'Set a fixed price for phase 2 once you have seen the data, with a margin',
             'Offer a value option: lower fixed fee plus a bonus on the result',
-            'Price the job fixed on the clean 30-day scenario',
+            'Price the whole job fixed on those 30 days',
           ],
           answers: [
             'A short phase 1 at a fixed price, including checking the data',
@@ -503,7 +503,7 @@ export default {
           why: 'The fee is anchored in an agreed value; without that, it is just a high price.',
         },
         {
-          q: 'Which term goes with which meaning?',
+          q: 'You talk with a client about a price that depends on what the work brings them. Which description goes with which term?',
           kind: 'match',
           pairs: [
             ['Return on investment', 'What the client gets, divided by the fee'],
@@ -514,17 +514,17 @@ export default {
           why: 'Return is what the client gets divided by the fee, the value conversation covers goals and worth before the price, a success fee hangs on the result, and attribution shows which part was yours.',
         },
         {
-          q: 'The client offers 20% of the saving over two years, with no fixed fee. Which objections are fair? Select all that apply.',
+          q: 'A manufacturer wants to pay you only with 20% of what he saves on packaging film over two years, with no fixed fee. Which objections are fair? Select all that apply.',
           kind: 'all',
           options: [
-            'The film supplier changes the same figure, so attribution becomes a discussion',
+            'A new film supplier changes that figure too, so your share becomes a discussion',
             'The client wants to pay for results instead of days',
             'With 20% at stake your own analysis of the saving is no longer neutral',
             'The client has a controller who measures the figures',
             'A success fee is not allowed in the Netherlands',
           ],
           answers: [
-            'The film supplier changes the same figure, so attribution becomes a discussion',
+            'A new film supplier changes that figure too, so your share becomes a discussion',
             'With 20% at stake your own analysis of the saving is no longer neutral',
           ],
           why: 'The new film supplier and the summer volumes move the same figure, and a large share makes your analysis non-neutral. That the client wants to pay for results and has a controller are not objections.',
@@ -686,17 +686,17 @@ export default {
           why: 'Decided in advance, it keeps you from agreeing to a loss under pressure.',
         },
         {
-          q: 'Put the steps in the order in which you build the fixed price.',
+          q: 'You build a fixed price for a proposal, from your first estimate to the payment. Put the steps in the right order.',
           kind: 'order',
-          items: ['Make the base estimate: days times rate', 'Estimate chance and extra days per risk', 'Add chance times days up to the risk allowance', 'Move what you can into assumptions', 'Set the payment schedule'],
-          why: 'First the base estimate, then the risks with chance and days, then the risk allowance, then what you move into assumptions, and finally the payment terms.',
+          items: ['Make the base estimate: days times rate', 'Estimate chance and extra days per risk', 'Add up chance times days into a risk allowance', 'Move out of that allowance what the client is better placed to carry', 'Agree in which parts the client pays the final amount'],
+          why: 'First the base estimate, then the risks with chance and days, then the allowance. Then you use assumptions to leave with the client what they can carry better, and finally you agree the payment.',
         },
         {
-          q: 'Which ways of sharing or moving risk does this lesson name? Select all that apply.',
+          q: 'You write a fixed-price proposal and do not want to carry every risk yourself, such as messy data. Which agreements move or share risk with the client? Select all that apply.',
           kind: 'all',
-          options: ['Write down an assumption such as “data in week 1”', 'Put a flat 20% margin on the bid', 'Time and materials with a cap', 'A fixed price per phase', 'Say nothing about the risk and hope it goes well', 'Shared overrun above an agreed amount'],
-          answers: ['Write down an assumption such as “data in week 1”', 'Time and materials with a cap', 'A fixed price per phase', 'Shared overrun above an agreed amount'],
-          why: 'Assumptions, time and materials with a cap, a fixed price per phase and shared overrun put the risk with whoever can carry it. A flat 20% on everything and keeping the risk quiet do not.',
+          options: ['Write down an assumption such as “data in week 1”', 'Put a flat 20% margin on the bid', 'Charge the days worked, up to an agreed maximum', 'A fixed price per phase', 'Say nothing about the risk and hope it goes well', 'The client pays part of the overrun above an agreed amount'],
+          answers: ['Write down an assumption such as “data in week 1”', 'Charge the days worked, up to an agreed maximum', 'A fixed price per phase', 'The client pays part of the overrun above an agreed amount'],
+          why: 'Assumptions, time and materials with a cap (days charged up to a maximum), a fixed price per phase and shared overrun put risk with whoever can carry it. A flat 20% margin and keeping quiet about the risk do not.',
         },
       ],
       situation: {
@@ -834,47 +834,47 @@ export default {
       said: 'What you hear in projects: “He’s clever, but I’m never quite sure whose side he’s on.”',
       recall: [
         {
-          q: 'An adviser scores high on credibility and reliability but lets it show that their own interest comes first. What happens to trust, according to the equation?',
+          q: 'An adviser knows a lot and does what he says, but the client notices that he mainly thinks about his own gain. What happens to trust?',
           options: [
             'It rises, because self-confidence adds to his credibility',
-            'It falls, because his own interest divides the other three',
+            'It falls, because self-interest also drags down his strong points',
             'It stays the same, because this counts mainly in sales meetings',
             'It depends mostly on his expertise in the client’s own field',
           ],
-          answer: 'It falls, because his own interest divides the other three',
-          why: 'However credible you are, a client who senses you are working for yourself holds back.',
+          answer: 'It falls, because self-interest also drags down his strong points',
+          why: 'In the trust equation self-orientation sits below the line: it divides everything else. A client who senses you work for yourself holds back, however good you are.',
         },
         {
-          q: 'The sponsor tells you in confidence that she doubts her plant manager. What builds intimacy?',
-          options: ['Passing it on to her manager so they can step in', 'Mentioning it to the plant manager so they can improve', 'Checking with the plant manager whether she is right', 'Keeping it to yourself; it only shapes your approach'],
-          answer: 'Keeping it to yourself; it only shapes your approach',
-          why: 'A confidence kept is what makes the next confidence possible.',
+          q: 'The manager who hired you tells you in confidence that she doubts her plant manager. What do you do, so that she dares to tell you things next time too?',
+          options: ['Pass it on to her own manager, so they can step in', 'Mention it to the plant manager, so he can improve', 'Check with the plant manager whether she is right', 'Keep it to yourself and only use it in your own approach'],
+          answer: 'Keep it to yourself and only use it in your own approach',
+          why: 'A confidence kept is what makes the next confidence possible. That is how intimacy grows: the client dares to tell you what is going on.',
         },
         {
-          q: 'Which of these most clearly signals high self-orientation?',
+          q: 'You want a client to trust you. What shows them most clearly that you are mainly busy with your own interest?',
           options: ['Asking the client about their goals for the year', 'Sending the minutes the same day', 'Turning each meeting toward your next phase', 'Admitting you don’t know a number'],
           answer: 'Turning each meeting toward your next phase',
           why: 'It shows the client that your interest is in your next invoice.',
         },
         {
-          q: 'Why can advising less paid work grow an account (a client you work with over several projects)?',
+          q: 'Sometimes you advise a client to buy less paid work than he asks for. Why can that very thing lead to you working for him longer and more often?',
           options: [
-            'It shows the client’s interest comes before your fee',
+            'The client then sees that his interest comes before your fee',
             'It gives the client the feeling that he gets a discount on your next project',
             'Clients prefer cheap consultants who keep invoices small',
             'It lets you avoid the difficult parts of the work',
           ],
-          answer: 'It shows the client’s interest comes before your fee',
+          answer: 'The client then sees that his interest comes before your fee',
           why: 'Low self-orientation is visible and rare, and clients remember it.',
         },
         {
-          q: 'Which part of the trust equation goes with which question?',
+          q: 'According to a well-known equation, whether a client trusts you depends on four things. Which question goes with which?',
           kind: 'match',
           pairs: [
             ['Credibility', 'Do you know what you are talking about?'],
             ['Reliability', 'Do you do what you say?'],
-            ['Intimacy', 'Do they dare tell you what worries them?'],
-            ['Self-orientation', 'Are you busy with yourself instead of with them?'],
+            ['Intimacy', 'Does the client dare to tell you what worries them?'],
+            ['Self-orientation', 'Are you busy with yourself instead of with the client?'],
           ],
           why: 'Credibility is about knowing what you talk about, reliability about doing what you say, intimacy about daring to tell, and self-orientation about who is at the centre.',
         },
@@ -999,26 +999,26 @@ export default {
       said: 'What you hear in projects: “We don’t need a workshop. Just tell us what to do.”',
       recall: [
         {
-          q: 'What is the main risk of the pair-of-hands role?',
+          q: 'A client wants you to simply carry out what he has thought up, and he keeps control himself. What is the main risk if you take that role?',
           options: ['You take over the client’s decisions', 'The client has to learn too much at once', 'You become extra capacity with little influence', 'The work becomes much too expensive for the client'],
           answer: 'You become extra capacity with little influence',
-          why: 'The client keeps control and uses your time; your advice has little weight.',
+          why: 'This is called the pair-of-hands role. The client keeps control and uses your time; your advice has little weight.',
         },
         {
-          q: 'Why does Schein advise starting in the process mode in a first conversation?',
-          options: ['Clients pay more for process consultation', 'Giving advice quickly comes across as arrogant', 'You get faster access to the client’s management that way', 'You don’t yet know what is really wrong'],
+          q: 'Edgar Schein, who wrote about helping, advises mainly asking questions in a first conversation, not yet telling the client what to do. Why?',
+          options: ['Clients pay more for a lot of questions', 'Giving advice quickly comes across as arrogant', 'You get faster access to the client’s management that way', 'You don’t yet know what is really wrong'],
           answer: 'You don’t yet know what is really wrong',
           why: 'Asking first prevents a quick diagnosis of the wrong problem.',
         },
         {
-          q: 'A client and you are working together on a change project. In the collaborative role, who brings what?',
+          q: 'You run an improvement project together with the client and you make the decisions together. In such a collaboration, who brings what?',
           options: [
-            'The client brings the business, you the method',
+            'The client brings knowledge of the business, you the method',
             'You bring the content, and the client decides without thinking along',
             'The client brings the content, and you write down what he says',
             'You and the client bring the same expertise, so nobody needs to lead',
           ],
-          answer: 'The client brings the business, you the method',
+          answer: 'The client brings knowledge of the business, you the method',
           why: 'Each side brings what it knows best, and decisions are shared.',
         },
         {
@@ -1028,7 +1028,7 @@ export default {
           why: 'A diagnosis handed over without the client’s part in it is easy to reject.',
         },
         {
-          q: 'Which role goes with which description?',
+          q: 'A client can use you in different ways. Which description goes with which role?',
           kind: 'match',
           pairs: [
             ['Expert role', 'The client hands you the problem and you solve it'],
@@ -1042,32 +1042,32 @@ export default {
           why: 'The expert gets the problem and solves it, a pair of hands does what is asked, the collaborative role solves it together, and the doctor diagnoses and prescribes.',
         },
         {
-          q: 'A director says: “We are looking for someone to fill in this report for us.” What is the best response?',
+          q: 'At the start of an assignment a director says: “We are looking for someone to fill in this report for us.” Who does what has not been discussed yet. What is the best answer?',
           kind: 'best',
           options: [
             'First ask who will continue with the report afterwards',
             'Fill in the report and deliver it as fast as possible',
-            'Say you can also make the report together, so they can run it when you are gone',
+            'Offer to make it together, so they can later do it themselves',
             'Refuse, because filling in a report is not real consulting work',
           ],
-          answer: 'Say you can also make the report together, so they can run it when you are gone',
+          answer: 'Offer to make it together, so they can later do it themselves',
           close: 'First ask who will continue with the report afterwards',
           why: 'They are asking for an extra pair of hands. If you say you can also make it together, your role is clear at once and they learn to do it themselves. Asking who will carry on with it is best when it is already settled that you do it together; now their expectations stay open.',
         },
         {
-          q: 'Which statements about the dashboard request are right? Select all that apply.',
+          q: 'A plant manager asks: “Build us a dashboard with the machine figures, and we will take it from there.” You see that nobody discusses the figures that already exist. Which statements are right? Select all that apply.',
           kind: 'all',
           options: [
-            'The request is a request for a pair of hands',
-            'The dashboard solves by itself the problem that nobody discusses the figures',
-            'With the collaborative role the team leader can keep leading the weekly meeting',
-            'The collaborative role makes the assignment much more expensive',
+            'He is asking for a pair of hands: you build, he decides',
+            'With a dashboard the figures will get discussed by themselves',
+            'If you build it with a team leader, they can carry on with it alone',
+            'Building it with a team leader makes the job much more expensive',
           ],
           answers: [
-            'The request is a request for a pair of hands',
-            'With the collaborative role the team leader can keep leading the weekly meeting',
+            'He is asking for a pair of hands: you build, he decides',
+            'If you build it with a team leader, they can carry on with it alone',
           ],
-          why: 'The request asks for a pair of hands, a dashboard alone does not fix the unread problem, and the collaborative role has the team leader lead the meeting. The price barely changes.',
+          why: 'The request is for a pair of hands, and a dashboard alone does not make anyone discuss the figures. Build it together and the team leader can run the meeting. The price barely changes.',
         },
       ],
       situation: {
@@ -1194,7 +1194,7 @@ export default {
       said: 'What you hear in projects: “Interesting theory. But it won’t work here.”',
       recall: [
         {
-          q: 'The sponsor keeps asking the same question however often you answer. Which three steps does Block give for dealing with resistance?',
+          q: 'The sponsor keeps asking the same question however often you answer. You suspect he does not want to hear the outcome. Which three steps do you take?',
           options: [
             'Explain again, add extra data, keep asking about the cause',
             'Identify the form, name it neutrally, then point out the cause yourself',
@@ -1202,7 +1202,7 @@ export default {
             'Identify the form, name it neutrally, then be quiet',
           ],
           answer: 'Identify the form, name it neutrally, then be quiet',
-          why: 'You don’t fight resistance with logic; you make it visible and let the client respond.',
+          why: 'This is how Peter Block handles resistance: you do not fight it with logic, you make it visible and let the client respond.',
         },
         {
           q: 'A manager keeps raising objections, even after you answer them one by one. How do you tell a genuine objection from resistance?',
@@ -1240,7 +1240,7 @@ export default {
           why: '“Not right now” is time, “that will not work here” is impracticality, “just tell us what to do” is pressing for a solution, and saying yes without acting is nodding along.',
         },
         {
-          q: 'According to Block, which responses to resistance help? Select all that apply.',
+          q: 'A client keeps asking new questions and puts off every decision. You see that it is resistance, not a real objection. What helps then? Select all that apply.',
           kind: 'all',
           options: [
             'Recognise which form it is',
@@ -1254,7 +1254,7 @@ export default {
             'Name it in neutral language and then stay silent',
             'Give the client real choices in how he introduces the change',
           ],
-          why: 'You recognise the form, name it neutrally and stay silent, and you give the client real choices. Delivering another analysis or taking it personally does not solve the resistance.',
+          why: 'This is Peter Block’s approach: you recognise the form, name it neutrally and stay silent, and you give the client real choices. Another analysis or defending yourself does not remove resistance.',
         },
       ],
       situation: {
@@ -1294,7 +1294,7 @@ export default {
       title: 'Humble consulting: a Level 2 relationship',
       pre: [
         {
-          q: 'In Schein’s terms, what is a Level 1 relationship?',
+          q: 'Edgar Schein sorts working relationships into levels: the higher the level, the closer the bond. What does level 1 look like?',
           hint: 'Schein also has a level below 1 and levels above it. What fits in between?',
           options: ['A personal bond where you share private worries', 'A relationship where one side exploits the other', 'A role-based, transactional relation at a distance', 'A long-term retainer contract with a client'],
           answer: 'A role-based, transactional relation at a distance',
@@ -1371,7 +1371,7 @@ export default {
       said: 'What you hear in projects: “I don’t need a chat. I need a plan.”',
       recall: [
         {
-          q: 'Why does Schein argue for a Level 2 relationship from the first contact?',
+          q: 'Schein advises treating a client as a person from the first contact, and showing something of yourself too. Why?',
           options: [
             'Clients then tell you sooner what is really going on',
             'The client then pays for the relationship rather than for the work',
@@ -1382,32 +1382,32 @@ export default {
           why: 'In a personal, trusting relationship the real problem surfaces earlier. Doctors call it the doorknob phenomenon: the real concern comes out with a hand already on the door.',
         },
         {
-          q: 'A change is too messy to plan fully in advance. What is an adaptive move in that situation?',
+          q: 'At a client the problems are so tangled that you cannot make a full plan in advance. What is a good next move then?',
           hint: 'For each option, ask what happens if your first guess turns out wrong.',
           options: ['A full change plan adapted to the client’s budget', 'A sudden change of consultant halfway through the work', 'Adapting your slides to the client’s own house style', 'A small joint step whose effect you watch together'],
           answer: 'A small joint step whose effect you watch together',
-          why: 'In a mess you can’t plan everything, so each step also teaches you what the next should be.',
+          why: 'In such a mess you cannot plan everything, so each step also teaches you what the next one should be. Schein calls this an adaptive move.',
         },
         {
-          q: 'Your client calls his problem “complicated”. What makes it a mess rather than a puzzle?',
+          q: 'Some problems are puzzles, others are messes. Your client calls his “complicated”. How can you tell that it is a mess?',
           hint: 'Think of the difference between a jigsaw and rush-hour traffic.',
-          options: ['It has one clear root cause that an expert can find and fix', 'It keeps changing, with many causes and no single fix', 'It involves more than three departments at the same time', 'It costs more than the client’s yearly budget'],
-          answer: 'It keeps changing, with many causes and no single fix',
+          options: ['It has one clear root cause that an expert can find and fix', 'It keeps changing, with many causes and no fixed solution', 'It involves more than three departments at the same time', 'It costs more than the client’s yearly budget'],
+          answer: 'It keeps changing, with many causes and no fixed solution',
           why: 'A puzzle has an answer; a mess has only better and worse next steps.',
         },
         {
-          q: 'You have built a personal Level 2 relationship with a client. What risk does that bring for you as an adviser?',
+          q: 'You have become personal with a client: you also talk about what is on your minds. What risk does that bring you as an adviser?',
           options: [
             'The client then expects you to keep working for free',
             'You may no longer ask the client critical questions',
-            'Closeness can make bad news harder to deliver',
+            'Delivering bad news may become harder for you',
             'The client will start to hold back what is really going on',
           ],
-          answer: 'Closeness can make bad news harder to deliver',
-          why: 'Being personal must not cost you your independence.',
+          answer: 'Delivering bad news may become harder for you',
+          why: 'Such a bond (Schein calls it level 2) helps, but being personal must not cost you your independence.',
         },
         {
-          q: 'Which of Schein’s terms goes with which description?',
+          q: 'Edgar Schein describes how an adviser helps a client. Which description goes with each of his terms?',
           kind: 'match',
           pairs: [
             [
@@ -1424,20 +1424,20 @@ export default {
           why: 'Personization is seeing the other as a person, humble inquiry is asking out of real curiosity, the adaptive move is a small joint step and a mess is a changing problem without a ready-made solution.',
         },
         {
-          q: 'In the first conversation with the director, which things follow Schein’s approach? Select all that apply.',
+          q: 'A director calls: “Our performance culture is broken, design us a system of key figures (KPIs).” You suspect there is more going on. What do you do in the first conversation? Select all that apply.',
           kind: 'all',
           options: [
             'Ask why he is calling just now and what he has already tried',
             'Offer a KPI system straight away, because that is what he asked for',
             'Show something of yourself and show interest in him as a person',
-            'Propose an adaptive move, such as attending two meetings',
+            'Propose a small step, such as sitting in on two meetings',
           ],
           answers: [
             'Ask why he is calling just now and what he has already tried',
             'Show something of yourself and show interest in him as a person',
-            'Propose an adaptive move, such as attending two meetings',
+            'Propose a small step, such as sitting in on two meetings',
           ],
-          why: 'You ask out of curiosity, show something of yourself and propose a small step. Selling a KPI system straight away follows the question literally and leaves the mess untouched.',
+          why: 'Following Schein you ask out of curiosity, show something of yourself and propose a small step. Selling a system straight away takes the question literally and leaves the real problem untouched.',
         },
       ],
       situation: {
@@ -1611,10 +1611,10 @@ export default {
           why: 'Working for two competitors on the same subject, being hired to confirm a decision and advising on a project you carry out yourself all bend your advice. A fixed fee or a client in their own sector do not.',
         },
         {
-          q: 'Put the steps with the plant director in the order in which you take them.',
+          q: 'A plant director wants you to seek the works council’s support for his new shift schedule next week. Your figures show that the schedule costs output. Put what you do in order.',
           kind: 'order',
-          items: ['Ask for an hour alone with him', 'Show the data: timing of the handover and the loss', 'Offer a way out, such as moving the handover', 'Say what you can and cannot present'],
-          why: 'First a one-to-one conversation, then show the data, then offer a way out, and finally say what you can and cannot present.',
+          items: ['Ask for an hour alone with him', 'Show your figures on the schedule', 'Propose a change, such as moving the shift handover', 'Say that you can only present the plan with that change'],
+          why: 'First one to one, then the figures, then a way out. Only then do you say where your line is, so he can change course without losing face.',
         },
       ],
       situation: {
@@ -1766,7 +1766,7 @@ export default {
           why: 'The processor agreement or NDA sets where data may live; private tools are a common leak. Your voice can leak too: name the client and their numbers out loud on the train and the whole carriage hears it, and you never even sent a file.',
         },
         {
-          q: 'Which term goes with which description?',
+          q: 'You are going to work with a client’s data. Which description goes with which term?',
           kind: 'match',
           pairs: [
             ['Personal data', 'Anything about a person you can identify'],
@@ -1777,7 +1777,7 @@ export default {
           why: 'Personal data is identifiable data about a person, the GDPR is the privacy law, the processor agreement sets what you may do with the data, and an NDA keeps information secret.',
         },
         {
-          q: 'Which things does the consultant do well in the stop-log example? Select all that apply.',
+          q: 'A factory asks you to analyse three months of machine stops “per operator, so we see who is slow”. The file contains names. What is wise to do? Select all that apply.',
           kind: 'all',
           options: ['Sign a processor agreement beforehand', 'Build a ranking per named operator', 'Work in the client’s own environment', 'Take the file on your own laptop'],
           answers: ['Sign a processor agreement beforehand', 'Work in the client’s own environment'],
@@ -2122,10 +2122,10 @@ export default {
           why: 'Misrepresenting data, a report used against your own evidence and no longer being able to add value are grounds. A finding the sponsor disagrees with or a week’s delay are not.',
         },
         {
-          q: 'Put the steps of withdrawing in the right order.',
+          q: 'A sponsor wants you to stand behind something that is not right, and you are thinking of ending the assignment. Put the steps in the right order.',
           kind: 'order',
-          items: ['Raise it one-to-one with the sponsor', 'Put your concern in writing, factually', 'Talk to a peer', 'Give notice according to the termination clause', 'Hand over the work done'],
-          why: 'First one-to-one with the sponsor, then your concern in writing, then a peer, then give notice according to the contract, and finally hand over the work done.',
+          items: ['Raise it one-to-one with the sponsor', 'After that talk, put your concern in writing, factually', 'If that changes nothing either, talk it over with a peer', 'Give notice under the termination clause in your contract', 'After giving notice, hand over the work done'],
+          why: 'First one to one with the sponsor, then your concern in writing, then a peer, then notice under the contract, and finally the handover.',
         },
       ],
       situation: {
@@ -2274,7 +2274,7 @@ export default {
           why: 'A relationship that hangs on one person is only as stable as that person’s job.',
         },
         {
-          q: 'What is an adjacent problem?',
+          q: 'At the end of a project you want to point the client to an “adjacent problem”. What kind of problem is that?',
           hint: 'For each option, ask how you would have found out about it.',
           options: ['A problem near the one you solved, seen in the work', 'A problem you saw at the client’s closest competitor', 'Any new sales opportunity you spot at the client', 'A problem the client has already solved on its own'],
           answer: 'A problem near the one you solved, seen in the work',
@@ -2288,7 +2288,7 @@ export default {
           why: 'A second project takes a few hours of talking, the client already knows your work, and a new client takes months of conversations and proposals. Showing results is needed with every client.',
         },
         {
-          q: 'Put the steps from the example in order.',
+          q: 'In June you made line changeovers faster at a food plant. Your contact there is now plant director, and you saw a lot of breakdown maintenance there. You want to get back in touch. Put the steps in order.',
           kind: 'order',
           items: ['Congratulate her and ask her for a coffee', 'Ask how the changeovers are holding', 'Mention the maintenance problem you saw', 'If she is interested, propose a short diagnosis'],
           why: 'First congratulate and coffee, then discuss the old result, then mention the adjacent problem, and only if she is interested propose a short diagnosis.',
@@ -2438,14 +2438,14 @@ export default {
           why: 'Five proposals bring two projects, so 10 projects need 25 proposals. 14 adds 40% on top of 10, 20 counts on one win in two and 50 on one win in five.',
         },
         {
-          q: 'What makes a case study strong?',
+          q: 'You write a case study: a short story about a finished project, to show new clients what you can do. What makes it strong?',
           options: [
             'A list of the services the practice offers',
-            'Before and after in numbers, what you did, a client quote',
+            'Figures from before and after, what you did, and a client quote',
             'A detailed description of the process you ran for the client',
             'The client’s logo with a short word of praise underneath',
           ],
-          answer: 'Before and after in numbers, what you did, a client quote',
+          answer: 'Figures from before and after, what you did, and a client quote',
           why: 'Numbers and a client’s own words are proof; a list of services is a claim.',
         },
         {
@@ -2455,21 +2455,21 @@ export default {
           why: 'Referrals depend on people knowing exactly when to think of you.',
         },
         {
-          q: 'When do you say no to an assignment? Select all that apply.',
+          q: 'A client wants to hire you. In which cases had you better say no? Select all that apply.',
           kind: 'all',
-          options: ['The work falls outside your position', 'The client is big and has a well-known name', 'The sponsor wants confirmation instead of change', 'The price works if the project goes perfectly'],
-          answers: ['The work falls outside your position', 'The sponsor wants confirmation instead of change', 'The price works if the project goes perfectly'],
-          why: 'Outside your position, a sponsor who wants confirmation and a price that only works if everything goes right are reasons. A big client with a well-known name is not one: decide on your position.',
+          options: ['The work does not fit what you focus on', 'The client is big and has a well-known name', 'The client wants to be proved right, not to change', 'The price only works if everything goes well'],
+          answers: ['The work does not fit what you focus on', 'The client wants to be proved right, not to change', 'The price only works if everything goes well'],
+          why: 'Work outside your focus, a client looking for confirmation and a price that only works if everything goes well are reasons. A big client with a well-known name is not one.',
         },
         {
-          q: 'In the example you have 60 days booked and an engineering firm offers 100 days. Why is that a problem?',
+          q: 'You work alone and have 60 days of work booked this year. Now an engineering firm offers you another 100 days this year as a subcontractor. Why is that a problem?',
           options: [
             'Subcontracting is not allowed by law',
             'You would work for a large firm instead of a small one',
-            'Together that is 160 days, more than the 120 to 140 you can bill',
-            'Subcontracting days are not billable days',
+            'Together that is 160 days; you can bill 120 to 140',
+            'Days as a subcontractor cannot be billed',
           ],
-          answer: 'Together that is 160 days, more than the 120 to 140 you can bill',
+          answer: 'Together that is 160 days; you can bill 120 to 140',
           why: 'Together that is 160 days within about a year, more than the 120 to 140 you can bill, and then there is no time left for acquisition or cases.',
         },
       ],
@@ -2497,9 +2497,9 @@ export default {
           why: 'The sentence about grid operators is narrow and shows who you work for and which problem you solve, so it is easy to remember and pass on. A broad sentence stays vague.',
         },
         {
-          q: 'Put the parts of a one-page case in the right order.',
+          q: 'You put a finished project on one page, to show new clients what you can do. Put the parts in the order in which a reader follows the story best.',
           kind: 'order',
-          items: ['The situation in numbers', 'What you did', 'The result in numbers', 'A sentence from the client, with permission'],
+          items: ['How it was at first, in numbers', 'What you did', 'The result in numbers', 'A sentence from the client, with permission'],
           why: 'First the situation in numbers, then what you did, then the result in numbers, and finally a sentence from the client.',
         },
         {
@@ -2655,7 +2655,7 @@ export default {
           why: 'You want to know whether it helps your practice, and work comes from clients. Whoever brings up your article unprompted is already talking with you. Invitations to speak show that peers know you; that is the best measure when you mainly want to be known in your field.',
         },
         {
-          q: 'With three cases behind you, what is a sound claim to write about?',
+          q: 'You have three cases, finished projects, and want to write an article about them. Which claim can you fairly make?',
           options: ['A general theory of performance management', 'A claim about cases you have not yet done', 'What you saw in those cases, and its limits', 'A guarantee that your method works for others too'],
           answer: 'What you saw in those cases, and its limits',
           why: 'Claim no more than your evidence supports; it keeps you credible.',
@@ -2676,19 +2676,19 @@ export default {
           why: 'A point of view takes a side: a claim about why dashboards fail or why jobs are cancelled. “Performance management is important” and “listening matters” are truths nobody disagrees with.',
         },
         {
-          q: 'Which parts belong in the plan for the next six months? Select all that apply.',
+          q: 'You are an independent adviser with three strong projects behind you, but few people know you. You make a six-month plan to become better known among grid operators. What goes into it? Select all that apply.',
           kind: 'all',
           options: [
             'A monthly article around one point of view, with an anonymised example',
-            'Track the number of likes per article as success',
+            'Judge success by the number of likes per article',
             'A guest article in the trade magazine in month 3',
             'Write a general theory of performance management',
-            'Measure by new conversations with planning managers',
+            'Judge success by new conversations with planning managers',
           ],
           answers: [
             'A monthly article around one point of view, with an anonymised example',
             'A guest article in the trade magazine in month 3',
-            'Measure by new conversations with planning managers',
+            'Judge success by new conversations with planning managers',
           ],
           why: 'An article a month around one point of view, a guest article, a talk and a small benchmark, and measuring by conversations. Counting likes or writing a general theory does not fit the plan.',
         },
@@ -2733,7 +2733,7 @@ export default {
       title: 'Beyond yourself: leverage and the rules for independents',
       pre: [
         {
-          q: 'In Maister’s terms, a client buying a well-known, repeatable analysis is buying…',
+          q: 'David Maister sorts advisory work into kinds. A client buys from you a well-known analysis that you have done many times. Which kind of work is he buying?',
           options: ['Brains work', 'Grey-hair work', 'Procedure work', 'Pro bono work'],
           answer: 'Procedure work',
           why: 'For known, repeatable work the client buys efficiency, not new thinking.',
@@ -2845,13 +2845,13 @@ export default {
           why: 'Long, directed work embedded in one client looks like employment.',
         },
         {
-          q: 'A type of work becomes better and better known in the market. What usually happens to that work and its prices?',
+          q: 'David Maister separates brains work (new) from procedure work (routine). More and more firms offer the same analysis and clients know it well. What usually happens to that work and its price?',
           options: ['It moves from procedure towards brains, and prices rise', 'It moves from brains towards procedure, and prices fall', 'It stays brains work for as long as clients pay', 'It then mainly stays with large firms'],
           answer: 'It moves from brains towards procedure, and prices fall',
           why: 'Known work can be repeated by more people, so clients pay for efficiency.',
         },
         {
-          q: 'Which kind of work goes with which description?',
+          q: 'An advisory firm earns money in different ways. Which description goes with which term?',
           kind: 'match',
           pairs: [
             ['Brains work', 'New, complex problems, high rates'],
@@ -2862,22 +2862,22 @@ export default {
           why: 'Brains work is new and complex, grey-hair work is what the client saw elsewhere and procedure work is known and repeatable, with leverage as the way to deliver work through others.',
         },
         {
-          q: 'Which points do you weigh up in the year 3 example? Select all that apply.',
+          q: 'Of your €170,000 turnover, €95,000 comes from one grid operator. You have worked four days a week in its planning team for 14 months, with your own desk. They offer another year. What do you weigh up? Select all that apply.',
           kind: 'all',
           options: [
-            'The concentration is about 56%, above half',
-            'The pattern resembles false self-employment',
+            'That one client is about 56% of your turnover, more than half',
+            'Working this way resembles false self-employment',
             'One large client is safe, so signing another year is a given',
-            'You can hand routine planning work to an associate',
-            'You can offer the diagnosis as a fixed product in the freed-up days',
+            'A hired colleague can do the routine work, which frees days for you',
+            'You can fill freed-up days with a diagnosis as a fixed product',
           ],
           answers: [
-            'The concentration is about 56%, above half',
-            'The pattern resembles false self-employment',
-            'You can hand routine planning work to an associate',
-            'You can offer the diagnosis as a fixed product in the freed-up days',
+            'That one client is about 56% of your turnover, more than half',
+            'Working this way resembles false self-employment',
+            'A hired colleague can do the routine work, which frees days for you',
+            'You can fill freed-up days with a diagnosis as a fixed product',
           ],
-          why: 'The concentration of about 56% makes saying no hard, the pattern looks like false self-employment and routine work can go to an associate. That one client pays € 95k is in itself a risk, not safety.',
+          why: 'About 56% with one client makes saying no hard, this way of working looks like false self-employment and routine work can go to an associate. That this client pays €95,000 is a risk, not safety.',
         },
       ],
       situation: {

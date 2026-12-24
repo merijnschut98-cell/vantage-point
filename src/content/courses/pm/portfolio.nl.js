@@ -565,9 +565,9 @@ export default {
           why: 'Verzadiging zie je aan wat een groep niet meer opneemt: gemiste trainingen, terugval en vermoeidheid. Een late leverancier en een budgetoverschrijding zijn projectproblemen, geen teken dat de groep vol zit.',
         },
         {
-          q: 'Een SRO wil weten hoe je van een tranche tot een besluit komt. Zet de stappen op een verstandige volgorde.',
+          q: 'Een groot programma verandert het werk in de fabriek in blokken, tranches genoemd. Zet de stappen van zo’n blok in volgorde, tot het besluit over het vervolg.',
           kind: 'order',
-          items: ['Bekijk met een heatmap wat de zwaarst getroffen groep aankan', 'Ontwerp de tranche zo dat hij daarbinnen blijft en een nieuw vermogen levert', 'Zet de transitie op, met ondersteuning op de vloer en oud en nieuw naast elkaar', 'Laat de raad bij de tranche-review beslissen: doorgaan, aanpassen, pauzeren of stoppen'],
+          items: ['Kijk hoeveel verandering de zwaarst getroffen groep aankan', 'Ontwerp de tranche zo dat hij daarbinnen blijft en een nieuw vermogen levert', 'Zet de transitie op, met ondersteuning op de vloer en oud en nieuw naast elkaar', 'Laat de raad bij de tranche-review beslissen: doorgaan, aanpassen, pauzeren of stoppen'],
           why: 'Eerst de grens van de groep, dan een tranche daarbinnen, dan de overstap met steun, en pas na het gebruik beslist de raad over het vervolg.',
         },
       ],
@@ -680,9 +680,9 @@ export default {
           why: 'Corrigeer eerst de waarde: 60% van € 480k is € 288k, en € 288k over 32 dagen is € 9k per dag. € 15k negeert het risico, € 6k rekent met de 40% kans op mislukken en € 25k past de 60% toe op de dagen.',
         },
         {
-          q: 'Waarom rangschik je op waarde per schaarse dag en niet op totale waarde?',
-          options: ['Het laat zien wat elke dag van je bottleneckmensen oplevert', 'Het bevoordeelt de grootste projecten, die de strategie dragen', 'Het zet de kleinste projecten voorop, want die zijn het snelst af', 'Dan doet het risico van elk project er niet meer toe'],
-          answer: 'Het laat zien wat elke dag van je bottleneckmensen oplevert',
+          q: 'Voor alle projecten heb je dezelfde paar engineers nodig. Waarom rangschik je dan op wat elke dag van die engineers oplevert, en niet op de totale waarde?',
+          options: ['Die dagen zijn het eerst op, dus elke dag moet veel opleveren', 'Het bevoordeelt de grootste projecten, die de strategie dragen', 'Het zet de kleinste projecten voorop, want die zijn het snelst af', 'Dan doet het risico van elk project er niet meer toe'],
+          answer: 'Die dagen zijn het eerst op, dus elke dag moet veel opleveren',
           why: 'De schaarse mensen zijn de beperking, dus hun dagen zijn de munteenheid.',
         },
         {
@@ -708,9 +708,9 @@ export default {
           why: 'Je scoort op waarde, inspanning in schaarse dagen, risico en fit met de strategie. De headcount van de afdeling zegt niets over de dagen van de twee engineers die de beperking vormen.',
         },
         {
-          q: 'Je moet voor de twee procesengineers de capaciteitsstreep trekken. Zet de stappen op een verstandige volgorde.',
+          q: 'Er zijn meer projecten dan je twee procesengineers aankunnen. Zet de stappen om te bepalen welke er nog bij passen in volgorde.',
           kind: 'order',
-          items: ['Tel de projectdagen van de schaarse mensen: dat is je capaciteit', 'Bereken de waarde per schaarse dag van elk project', 'Rangschik de lijst van hoog naar laag', 'Trek de streep waar het lopende totaal de capaciteit bereikt'],
+          items: ['Tel eerst hoeveel projectdagen zij samen hebben', 'Bereken wat elk project per zo’n dag oplevert', 'Rangschik de lijst van hoog naar laag', 'Trek de streep waar het lopende totaal de capaciteit bereikt'],
           why: 'Eerst weet je hoeveel dagen er zijn en wat elk project per dag oplevert, dan rangschik je, en pas dan kun je de streep trekken waar de dagen op zijn.',
         },
       ],
@@ -975,25 +975,25 @@ export default {
       said: 'Wat je hoort in investeringsoverleggen: “Het ligt al een jaar te wachten, dan maakt een kwartaal meer ook niet uit.”',
       recall: [
         {
-          q: 'Een fabrieksproject bespaart € 168k per jaar zodra het live is en vraagt 2 maanden van het engineeringteam. Wat is de CD3, met de kosten van vertraging in duizenden euro’s per maand?',
+          q: 'Een fabrieksproject bespaart € 168k per jaar zodra het live is en vraagt 2 maanden van het engineeringteam. Wat is de CD3 als je de kosten van vertraging rekent in duizenden euro’s per maand?',
           options: ['14', '28', '84', '7'],
           answer: '7',
           why: '€ 168k per jaar is € 14k per maand, en 14 ÷ 2 = 7. 14 laat de duur weg, 28 vermenigvuldigt ermee en 84 deelt het jaarbedrag.',
         },
         {
-          q: 'Een fabriek moet een nieuw systeem draaien voor een wettelijke termijn. Hoe ziet het urgentieprofiel van die vaste datum eruit?',
+          q: 'Een fabriek moet vóór een wettelijke termijn een nieuw systeem draaien. Hoe verlopen de kosten van wachten dan in de tijd?',
           options: ['Kosten van vertraging die per maand ongeveer gelijk blijven', 'Kosten van vertraging die nu het hoogst zijn en dan snel wegzakken', 'Een waarde die langzaam groeit naarmate je langer wacht', 'Weinig kosten tot een deadline, dan ineens hoge kosten'],
           answer: 'Weinig kosten tot een deadline, dan ineens hoge kosten',
           why: 'Vóór de deadline is wachten goedkoop; erna staat de hele waarde of een boete op het spel.',
         },
         {
-          q: 'Eén team, twee projecten. A: € 20k per maand, 2 maanden. B: € 20k per maand, 4 maanden. Welke volgorde kost in totaal de minste vertraging, en waarom?',
+          q: 'Eén team doet twee projecten na elkaar. Elk kost € 20k per maand zolang het niet af is. A duurt 2 maanden, B duurt 4. Welke volgorde verliest het minst door wachten, en waarom?',
           options: ['B eerst, omdat het grotere project over zijn looptijd meer waarde oplevert', 'A eerst: bij gelijke kosten van vertraging gaat de kortste klus voor', 'Maakt niet uit, omdat de bedragen per maand gelijk zijn', 'Allebei tegelijk op halve snelheid, zodat geen van beide wacht'],
           answer: 'A eerst: bij gelijke kosten van vertraging gaat de kortste klus voor',
           why: 'A eerst: B wacht 2 maanden, € 40k. B eerst: A wacht 4 maanden, € 80k.',
         },
         {
-          q: 'Je team bespreekt hoe je CD3 gaat gebruiken. Waar is CD3 niet voor bedoeld?',
+          q: 'Je team gaat werken met CD3, de kosten van wachten gedeeld door de duur van het werk. Waar is dat getal niet voor bedoeld?',
           options: ['Beslissen of een project het doen waard is', 'Een wachtrij met klaar werk voor één team ordenen', 'Projecten met besparingen in euro’s vergelijken', 'De prijs van wachten zichtbaar maken in een overleg'],
           answer: 'Beslissen of een project het doen waard is',
           why: 'CD3 ordent werk dat al de moeite waard is; óf je het doet is een vraag voor de businesscase.',
@@ -1001,16 +1001,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Een investeringscommissie ziet vier projecten. Welke hebben een vaste datum als urgentieprofiel? Kies alle juiste antwoorden.',
+          q: 'Een investeringscommissie bekijkt vier projecten. Bij welke hangt de haast aan een vaste datum? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een energiebesparing die per maand ongeveer evenveel oplevert', 'Een inpaklijn die klaar moet zijn voor de productiestart van een nieuwe klant', 'Een lijn die stilstaat en nu meteen weer moet draaien', 'Een systeemwijziging door een nieuwe wettelijke eis met een deadline'],
           answers: ['Een inpaklijn die klaar moet zijn voor de productiestart van een nieuwe klant', 'Een systeemwijziging door een nieuwe wettelijke eis met een deadline'],
           why: 'Bij een vaste datum zijn de kosten laag tot een deadline en daarna ineens hoog, zoals bij een klantstart of een wettelijke eis. Een gelijkmatige besparing is standaard en een stilstaande lijn is spoed.',
         },
         {
-          q: 'Je moet twee projecten voor één team in volgorde zetten. Zet de stappen op een verstandige volgorde.',
+          q: 'Eén team heeft twee projecten en jij bepaalt de volgorde. Zet de stappen in volgorde.',
           kind: 'order',
-          items: ['Bepaal per project de kosten van vertraging per maand', 'Deel die kosten door de duur in maanden (CD3)', 'Bereken het totaal aan wachtkosten voor elke volgorde', 'Kies de volgorde met het laagste totaal'],
+          items: ['Bepaal per project de kosten van vertraging per maand', 'Deel die kosten door de duur, voor een eerste volgorde (CD3)', 'Reken die volgorde na tegen de omgekeerde, in totale wachtkosten', 'Kies de volgorde met het laagste totaal'],
           why: 'Eerst de kosten per maand, dan CD3 om een volgorde voor te stellen, dan reken je de totalen per volgorde na en kies je de laagste.',
         },
       ],
@@ -1153,9 +1153,9 @@ export default {
           why: 'Verplicht is wat moet om veiligheid, wetgeving of een vergunning te houden. Een voorkeur van de directie of een etiket van de sponsor zonder wet of klanteis is dat niet: daar vraag je naar de kleinste scope en rangschik je gewoon mee.',
         },
         {
-          q: 'Je bereidt een kwartaalreview voor. Zet de stappen op een verstandige volgorde.',
+          q: 'Je bereidt de kwartaalbespreking van alle lopende projecten voor. Zet de stappen in volgorde.',
           kind: 'order',
-          items: ['Bekijk elk lopend project: nog in lijn met de strategie en haalbaar?', 'Stel de vraag: zouden we er vandaag aan beginnen?', 'Stop de zombieprojecten die daar niet tegen kunnen', 'Zet de vrijgekomen capaciteit in voor wat wacht'],
+          items: ['Bekijk elk lopend project: nog in lijn met de strategie en haalbaar?', 'Vraag bij elk daarvan: zouden we er vandaag aan beginnen?', 'Stop de zombieprojecten die daar niet tegen kunnen', 'Zet de vrijgekomen capaciteit in voor wat wacht'],
           why: 'Eerst kijk je naar elk project, dan toets je ze met de vraag of je er vandaag aan zou beginnen, dan stop je wat niet standhoudt, en pas dan komt er capaciteit vrij voor het werk dat wacht.',
         },
       ],
@@ -1448,7 +1448,7 @@ export default {
           why: 'Eén investering in plakjes snijden verbergt hem voor het niveau dat erover hoort te beslissen. Bij gefaseerd investeren ziet dat niveau wel het hele bedrag.',
         },
         {
-          q: 'Waarom moeten poortwachters de mensen zijn die over het geld en de mensen gaan?',
+          q: 'Op vaste momenten beslist een groep of een project door mag. Waarom moeten daarin de mensen zitten die over het geld en de mensen gaan?',
           options: ['Ze kennen de technische details beter dan wie ook', 'Alleen dan maakt een go de middelen ook echt vrij', 'De methode schrijft voor dat de hoogste mensen erbij zijn', 'Zij zijn eindverantwoordelijk voor de technische kwaliteit van het project'],
           answer: 'Alleen dan maakt een go de middelen ook echt vrij',
           why: 'Een go van mensen die geen middelen kunnen toezeggen, is een besluit waar niks op volgt.',
@@ -2022,7 +2022,7 @@ export default {
       said: 'Wat je hoort in programma’s die IT leidt: “De baat is realtime data.”',
       recall: [
         {
-          q: 'Wat is op een batenkaart een bedrijfsverandering?',
+          q: 'Een batenkaart is een schema dat laat zien hoe projecten tot baten leiden. Wat is daarop een bedrijfsverandering?',
           options: ['Iets wat een project oplevert, zoals een nieuwe systeemmodule', 'Een nieuwe werkwijze die mensen moeten oppakken om de baat te krijgen', 'Een meetbare winst voor de organisatie, zoals een lagere voorraad', 'Een formeel wijzigingsverzoek dat de scope van een van de projecten aanpast'],
           answer: 'Een nieuwe werkwijze die mensen moeten oppakken om de baat te krijgen',
           why: 'Bedrijfsveranderingen zitten tussen middelen en baten in: mensen die anders werken.',
@@ -2034,7 +2034,7 @@ export default {
           why: 'De daling is € 1,4 miljoen en 20% daarvan is € 280k per jaar. € 1.400k is het eenmalige kasgeld, € 1.420k de houdkosten van de voorraad die overblijft en € 1.700k die van de oude voorraad.',
         },
         {
-          q: 'Je vindt op de kaart een middel zonder lijn naar een baat. Wat zegt dat?',
+          q: 'Op je batenkaart, het schema van projecten naar baten, staat een middel zonder lijn naar een baat. Wat zegt dat?',
           options: ['Het is het belangrijkste middel, omdat andere middelen erop leunen', 'Het heeft meer budget nodig zodat het later een baat haalt', 'Het is misschien te schrappen, of er ontbreekt een verband', 'Het moet naar de kolom met doelen op de kaart'],
           answer: 'Het is misschien te schrappen, of er ontbreekt een verband',
           why: 'Elk middel hoort via een bedrijfsverandering een baat te voeden; zo niet, vraag dan waarom het er is.',
@@ -2049,14 +2049,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Je maakt de batenkaart voor een programma. Wat hoort er op? Kies alle juiste antwoorden.',
+          q: 'Je tekent voor een programma een batenkaart, een schema dat van de projecten naar het doel loopt. Wat hoort erop? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De detailplanning van de projecten', 'De bedrijfsveranderingen tussen middelen en baten', 'De projectkosten, afgezet tegen de baten', 'De negatieve baten, met een eigenaar'],
           answers: ['De bedrijfsveranderingen tussen middelen en baten', 'De negatieve baten, met een eigenaar'],
           why: 'Een batenkaart laat zien hoe middelen via bedrijfsveranderingen tot baten en doelen leiden, en neemt de negatieve baten mee. Dagplanning hoort in het plan van de projecten, en kosten tegen baten in de businesscase.',
         },
         {
-          q: 'Zet de stappen waarmee je een batenkaart opbouwt in de goede volgorde.',
+          q: 'Je bouwt met je team een batenkaart op, het schema dat projecten met het doel verbindt. Je werkt van achter naar voren. Zet de stappen in volgorde.',
           kind: 'order',
           items: ['Het doel', 'De baten die laten zien dat je er bent', 'De bedrijfsveranderingen die daarvoor nodig zijn', 'De middelen die dat mogelijk maken'],
           why: 'Je bouwt achterstevoren: eerst het doel, dan welke baat dat laat zien, welke verandering die baat nodig heeft, en pas dan welke middelen daarvoor nodig zijn.',
@@ -2200,7 +2200,7 @@ export default {
           why: 'Een betrouwbaar register geeft elke baat één thuis, laat de controller de definities tekenen, volgt de aanloop en toetst de som aan de P&L. Ongecontroleerd optellen leidt tot dubbeltelling.',
         },
         {
-          q: 'Koppel elk begrip uit het baten volgen aan wat het betekent.',
+          q: 'Je houdt voor je projecten bij of de beloofde baten ook echt binnenkomen. Welk voorbeeld hoort bij welk begrip?',
           kind: 'match',
           pairs: [['Meerdere projecten claimen dezelfde euro', 'Dubbeltelling'], ['Baten groeien aan: een kwart van het totaal in het eerste kwartaal', 'Aanloopcurve'], ['Het aandeel orders dat in het systeem wordt gepland', 'Voorlopende indicator'], ['De leverbetrouwbaarheid over het hele jaar', 'Achterlopende indicator']],
           why: 'Dezelfde euro twee keer claimen is dubbeltelling, groeiende baten volg je tegen de aanloopcurve, wat eerst beweegt is voorlopend, en wat het eindresultaat toont is achterlopend.',
@@ -2347,7 +2347,7 @@ export default {
           why: 'Een goede toets kijkt naar wie baat heeft bij goedkeuring, test de gevoeligheid van de baat en eist een batenhouder. Geloof van de manager en “dit project is uniek” zijn juist de redenen waarom cases te mooi worden.',
         },
         {
-          q: 'Zet de stappen van een correctie met de buitenblik in de goede volgorde.',
+          q: 'Je wilt de belofte van een nieuwe businesscase bijstellen met ervaring van buiten het project. Zet de stappen in volgorde.',
           kind: 'order',
           items: ['Zoek vergelijkbare eerdere projecten, de referentieklasse', 'Bepaal hoeveel van de belofte ze gemiddeld haalden', 'Corrigeer de nieuwe case met dat percentage', 'Houd na de opstart een evaluatie en voed het resultaat terug'],
           why: 'Je begint bij vergelijkbare projecten, bepaalt het gemiddelde dat zij haalden, corrigeert de nieuwe case daarmee, en voedt na de evaluatie het resultaat terug in de referentieklasse.',

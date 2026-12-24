@@ -200,11 +200,11 @@ export default {
    ],
    "practice": [
     {
-     "q": "The baker sighs: “That till again.” Put the conversation in the right order.",
+     "q": "The baker grumbles: “That till again.” Put the conversation that follows in the right order.",
      "kind": "order",
      "hint": "Where do you hear a correction, and what must come before it?",
      "items": [
-      "You look at him and wait until he has finished",
+      "You listen until he has finished grumbling",
       "“Your till is broken, and now you do all the sums in your head. Is that it?”",
       "“It still does the sums. It’s just the receipt that won’t come out.”",
       "“Ah, so anyone who wants a receipt gets it from you in pen.”"
@@ -395,7 +395,7 @@ export default {
      "why": "She can now say yes, or “no, I saw it coming”. “You’re disappointed” may be spot on, but you tell her what she feels and how you caught her. With “level-headed” you believe her words and miss the drawing."
     },
     {
-     "q": "A colleague worked on a poster for three months. “They took my name off it.” His voice shakes. Which answer is as big as what you hear?",
+     "q": "A colleague spent three months on a poster and says in a shaking voice: “My name has been taken off.” Which answer matches how hard this hits him?",
      "hint": "Put the sentences in order from small to big.",
      "options": [
       "“That’s a bit of a shame for you, isn’t it?”",
@@ -864,7 +864,7 @@ export default {
      "why": "Precisely because he always talks, his silence stands out. What it is, you do not know yet, so there is nothing to tell Loes. And if you ask the group for a complaint, he has to be the one person who has one."
     },
     {
-     "q": "A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What do you do?",
+     "q": "A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?",
      "hint": "Who has to hear this, and who does not need to be there?",
      "options": [
       "You say it now, so that everyone hears it at once",
@@ -873,7 +873,7 @@ export default {
       "You ask the group whether the date suits everyone"
      ],
      "answer": "You walk along with him afterwards and mention the week",
-     "why": "There is time, so he can hear it calmly and put it right himself. Asking the group whether the date suits looks proper. But everyone knows who chose it, so you mostly hear “sure”. In the minutes he reads past it, or just too late."
+     "why": "There is time, so he can hear it calmly and put it right himself. Saying it now is right if the decision is taken today. Asking the group looks proper, but everyone knows who chose the week, so you mostly hear “sure”. In the minutes he reads past it."
     },
     {
      "q": "A crew discusses why parcels leave too late. It keeps being about the lift. You saw that the four o’clock count costs an hour every day, and nobody mentions it. None of the people there came up with that count. What do you say?",
@@ -914,7 +914,7 @@ export default {
      "why": "You have already put the first mistake on the table, and the question is back with them. “Everybody makes mistakes” is true, but nobody sees one of yours. With the tape you give the answer yourself. And “who dares to?” turns talking into a heroic deed."
     },
     {
-     "q": "After a long silence a temp says, with the whole crew there: “I often don’t know where to start. But that’s probably just me.” What do you say?",
+     "q": "After a long silence a temp says, with the whole crew there: “I often don’t know where to start. But that’s probably just me.” What is the best thing to say?",
      "hint": "What do the others look at after your sentence: at him, or at the work?",
      "options": [
       "“It really isn’t you, you know. You’re doing a great job here.”",
@@ -944,13 +944,13 @@ export default {
      "why": "Someone can let a note or the coffee pass, and nobody notices. “Go on, just say it” sounds warm, but whoever stays silent now is really saying that he is not at ease. That is saying something too."
     },
     {
-     "q": "Christmas Eve. Everyone praises Dad’s soup, made from Grandma’s recipe. Grandma is the one person who says nothing. Put what follows in the right order.",
+     "q": "Christmas Eve. Everyone praises Dad’s soup, made from Grandma’s recipe. Grandma alone says nothing, and you want to know why. Put what happens next in the right order.",
      "kind": "order",
      "hint": "What do you need from Grandma before Dad may hear anything?",
      "items": [
       "“Grandma, it’s your recipe. Is there anything we should know? Later is fine too.”",
-      "“No, dear. You just enjoy it.”",
-      "In the kitchen she whispers: “There’s no mace in it.”",
+      "“It’s nothing, love. You enjoy your soup.”",
+      "Later, in the kitchen, she whispers: “There’s no mace in it.”",
       "“May I tell Dad that?”",
       "Dad gets a jar of mace, and doesn’t ask who it’s from"
      ],
@@ -1143,7 +1143,7 @@ export default {
      "why": "You say what you think and then really ask. The other three have your answer built in: the foreman hears what you want and repeats it back."
     },
     {
-     "q": "A colleague says: “The new planner doesn’t pick up the phone.” What do you say?",
+     "q": "A colleague says: “The new planner doesn’t pick up the phone.” You know nothing more and want to hear what is going on. What do you ask?",
      "hint": "How many questions can he hold in his head?",
      "options": [
       "“When did you ring, how often, and did you tell him?”",
@@ -1348,7 +1348,7 @@ export default {
      "why": "Three of them fill it in already: a risk, a backlog, a comparison. So repeating her word is not enough. Only she knows what is in it: waiting, explaining to the customer, or overtime."
     },
     {
-     "q": "Vera says: “Six pairs of trousers came back from the customer yesterday. Still the hem. I’ve stopped saying anything about it.” Which words are good hooks? Choose every right answer.",
+     "q": "Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’m not saying anything about it anymore.” Which words show there is more behind it, worth following up? Choose all that apply.",
      "kind": "all",
      "hint": "Which words make you want to know what came before?",
      "options": [
@@ -1365,7 +1365,7 @@ export default {
      "why": "“Still” points to a history, and if she has stopped, she did say something before. “Yesterday”, “six” and “the customer” are facts you can ask later."
     },
     {
-     "q": "You hear one line: “I did the whole course and actually I still don’t know if I’m going to use it.” Which question takes the word with the most in it?",
+     "q": "A colleague says: “I’ve done the whole course and actually I don’t know yet whether I’ll use it.” You want to follow up on the word with the most behind it. Which question do you ask?",
      "hint": "Which word announces something that hasn’t been said yet?",
      "options": [
       "“How long did that course take altogether?”",
@@ -1377,7 +1377,7 @@ export default {
      "why": "“Actually, I don’t know” is the part that is still open. The length and the sign-up are facts, and explaining it to someone is your plan."
     },
     {
-     "q": "Put in the right order how you ask Vera further.",
+     "q": "Vera is telling you about a problem in her sewing workshop. You want to follow up on one word that stands out. Put your steps in the right order.",
      "kind": "order",
      "hint": "What must you have heard before you can pick anything?",
      "items": [
@@ -1389,7 +1389,7 @@ export default {
      "why": "Listen first, then pick, then ask, then go quiet. If you pick while she is still talking, you miss the end of her sentence, and that is often where the best hook is."
     },
     {
-     "q": "Match each line to the question that carries on from its strongest hook.",
+     "q": "Three colleagues say something with more behind it. Which question do you ask after which sentence?",
      "kind": "match",
      "hint": "In each line, look for what comes back, what doesn’t sit right, or what is hanging on.",
      "pairs": [
@@ -1583,7 +1583,7 @@ export default {
      "why": "Wide first, with no guess in it. “What is wrong with the layout” starts with what too, but he said nothing about the layout. The walking is your idea as well. And you can only check once you have heard something."
     },
     {
-     "q": "You go through the funnel with Stefan. Put your sentences in the right order.",
+     "q": "Stefan, a zookeeper, comes to you with a problem about the feed. Put your four sentences in a good order.",
      "kind": "order",
      "hint": "What do you end with, and why not start there?",
      "items": [
@@ -1650,7 +1650,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "The zoo has a penguin that in the mornings only eats herring from the left tub. Stefan is complaining. Which wide question do you ask?",
+     "q": "Stefan, a zookeeper, complains: in the mornings one penguin eats herring from the left tub and nowhere else. You know nothing more and want to hear his whole story. Which question do you ask?",
      "hint": "Does that question start with his story or with the tub?",
      "options": [
       "“Does the right tub have a different kind of herring?”",
@@ -1868,16 +1868,16 @@ export default {
      "why": "She said nothing about May: no yes and no no. Fill in either one and you promise the team something she didn’t say. And with “clear” you walk off with a half answer."
     },
     {
-     "q": "Put a hard question upwards in the right order.",
+     "q": "You want to ask your director something awkward, for instance whether your department is going to disappear. Put the steps in the right order.",
      "kind": "order",
      "hint": "What must she know before the question arrives?",
      "items": [
       "Choose whether to ask alone or in the meeting",
       "Say in one sentence why you are asking",
       "Ask one question and then go quiet",
-      "Hand back what you got and ask the rest or a moment"
+      "Repeat what you did hear and ask for the rest or a time"
      ],
-     "why": "The place first, because the answer depends on it. Then the reason, then the question, and only after the silence what you do with her answer."
+     "why": "The place first, because the answer depends on it. Then the reason, then the question, and only after the silence what you do with the answer."
     }
    ],
    "practice": [
@@ -2081,7 +2081,7 @@ export default {
      "why": "The door stays open and it costs her nothing. Explaining, pressing and asking around turn one busy moment into something she has to deal with."
     },
     {
-     "q": "At the lunch table a man from the client asks: “Good weekend?” What is the best answer for the chat?",
+     "q": "At the lunch table a man from the client, whom you hardly know, asks: “Good weekend?” You want to turn it into a chat. What is the best answer?",
      "kind": "best",
      "hint": "For each answer, check what he can do with it.",
      "options": [
@@ -2256,7 +2256,7 @@ export default {
    "said": "What you may hear after a good closing line: “Off you go. The rest next week.”",
    "recall": [
     {
-     "q": "A buyer at the cable factory asks: “So, how was your holiday?” Which answer throws out a hook?",
+     "q": "A buyer at the cable plant asks: “So, how was your holiday?” Which answer gives them something to ask more about?",
      "hint": "After which answer does he know at once what to ask?",
      "options": [
       "“Very good, I properly recovered. Nice and quiet, thanks.”",
@@ -2338,7 +2338,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "You are at the gate with the plant manager and he asks how you are getting on. Put the chat in the right order.",
+     "q": "The plant manager comes to stand next to you at the gate and asks how you are getting on. A short chat follows, and you end it. Put it in the right order.",
      "kind": "order",
      "hint": "Which line cannot exist without someone else’s line before it?",
      "items": [
@@ -2583,7 +2583,7 @@ export default {
      "why": "She knows who you are and may say no. The machine is a nice subject, but she does not yet know who is asking. “Looking for waste” sounds like an audit, and so does “don’t panic”, in its own way."
     },
     {
-     "q": "The director asks by the lift: “So, what are they saying downstairs?” One operator told you he is fed up with the new roster. You spoke to nobody else. What do you say?",
+     "q": "The director asks by the lift: “So, what are they saying downstairs?” One operator told you he is fed up with the new roster. You spoke to nobody else. What is the best thing to say?",
      "hint": "Whose story is that, and does he know you are standing here?",
      "options": [
       "“One of them is fed up with the new roster, I won’t say who.”",
@@ -2856,7 +2856,7 @@ export default {
      "why": "Had she said “May I ask you about your insurance?”, you could have said yes or no, and the rest would still be interest. Now you even doubt the question about your hockey."
     },
     {
-     "q": "Jolanda wants to hear more. Put your lines for stepping over openly in the right order.",
+     "q": "At a drinks do Jolanda tells you about a problem your firm knows well, and she wants to hear more. You want to be open that you are now talking about work. Put your sentences in the right order.",
      "kind": "order",
      "hint": "What must she know before she can answer about a time to talk?",
      "items": [
@@ -3027,7 +3027,7 @@ export default {
      "why": "This adds something he can build on. The hours are a fair point, but after “and” it is still a brake. Cheering alone adds nothing."
     },
     {
-     "q": "Corrie: “We could print the shift’s name on the tasting cups.” Which sentences start as “yes, and” and really are it? Choose all that are right.",
+     "q": "Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Choose all that apply.",
      "kind": "all",
      "hint": "For each sentence, look at what happens to her idea after “and”.",
      "options": [
@@ -3057,7 +3057,7 @@ export default {
      "why": "You keep your interest and say honestly what you can’t give. “My yes was for your keenness” takes her idea back after all. Letting it run seems kind, until the shift counts on it."
     },
     {
-     "q": "A colleague wants to hold the weekly meeting standing on the stairs from now on, because then it won’t take so long. Which sentence is a good “yes, and” here?",
+     "q": "A colleague wants to hold the weekly meeting standing on the stairs from now on, because then it takes less long. You join in with “yes, and” and build on his idea. Which sentence does that well?",
      "hint": "Whose idea is it after each sentence?",
      "options": [
       "“Yes, and that really sounds like a great idea.”",
@@ -3244,7 +3244,7 @@ export default {
    "said": "What a site manager may say after a good talk: “If you sort out those phones, I’ve got another one.”",
    "recall": [
     {
-     "q": "A receptionist says: “Give every guest a paper map, then they stop phoning to ask where the shop is.” What is the useful part?",
+     "q": "A receptionist says: “Give every guest a map on paper, then they’ll stop phoning to ask where the shop is.” You need not take over her plan, but her goal is useful. What is that goal?",
      "hint": "Take the paper out of her sentence. What does she still want?",
      "options": [
       "That guests find their way without phoning her",
@@ -3256,7 +3256,7 @@ export default {
      "why": "The paper is her solution, not her goal. A sign by the entrance might do the same. She never said she wants rid of guests."
     },
     {
-     "q": "A cleaner wants to clean the showers at a different hour, to avoid the crowds. Which addition is tied to her goal?",
+     "q": "A cleaner wants to clean the showers at a different hour, so as not to be working among the guests. You join in with “yes, and”. Which addition helps her reach that goal?",
      "hint": "What changes for her after each sentence?",
      "options": [
       "“Yes, and we do the toilets in the same round while we’re at it.”",
@@ -3269,7 +3269,7 @@ export default {
      "why": "After that week she can pick her hour. The toilets, the product and the sign are useful enough, but she is still scrubbing among the guests. Then you politely talk past her."
     },
     {
-     "q": "You have named the useful part and added to it. Now you see a problem: the barrier code fails in a power cut. Which sentence makes it something you solve together?",
+     "q": "A colleague wants a barrier with a code. You said what you like about it and added to it. Now you see a problem: in a power cut the code does not work. Which sentence gets the two of you solving it together?",
      "hint": "After which sentence can he think of something himself?",
      "options": [
       "“Are you quite sure this still works when the power goes out?”",
@@ -3331,7 +3331,7 @@ export default {
      "why": "First what is good, then something beside it, then the fourteen plates as a question for you both. Otherwise it is a supermarket lasagne and an offended father."
     },
     {
-     "q": "Match each sentence from a talk about an idea to what it does.",
+     "q": "A colleague has an idea to make people wait less at the desk, and you are discussing it with them. What are you doing with each of these sentences?",
      "kind": "match",
      "hint": "Find the sentence that puts something beside the idea first.",
      "pairs": [
@@ -3550,7 +3550,7 @@ export default {
      "why": "A concrete wish, asked, and they can say no. Everybody wants it to go well, so it changes nothing. Being sure they want the same is a guess."
     },
     {
-     "q": "Erik and Saskia repeat the same for the third time and it turns personal. Which sentence calls a break well?",
+     "q": "Erik and Saskia are arguing about who gets which days off. They are saying the same thing for the third time and it is getting personal. Which sentence pauses the meeting best?",
      "hint": "What does someone need to know to carry on after the pause?",
      "options": [
       "“This isn’t working, we’ll stop here and talk some other time.”",
@@ -3809,7 +3809,7 @@ export default {
      "why": "His own story comes back and the seriousness fits. After “I hear you, but” he remembers the but. The other two shrink it."
     },
     {
-     "q": "A colleague keeps coming back to the slow hand scanner. You can’t fix it, but you see the system manager on Tuesday. Which sentence parks it well?",
+     "q": "You are chairing a meeting and a colleague keeps coming back to the slow hand scanner. You do not repair it, but you see the system administrator on Tuesday. Which sentence sets the point aside properly?",
      "hint": "Who, when, and what can you really do?",
      "options": [
       "“Let’s park that scanner for now, I’ll come back to it one day.”",
@@ -3821,11 +3821,11 @@ export default {
      "why": "It has a day, an action of yours and when he gets an answer. You don’t promise a fast scanner, that is not yours. “One day” is throwing it out."
     },
     {
-     "q": "You have honoured and parked, and it goes quiet. The meeting’s question was which crates leave the depot first. What do you say?",
+     "q": "Your meeting is about which crates leave the store first. Someone brought up something else, and you said it matters and when it will get its turn. Now it is quiet. What do you say?",
      "hint": "Who speaks if you say nothing now?",
      "options": [
       "“Right, then let’s just carry on with it again.”",
-      "“Any other points about the crates that someone wants to raise?”",
+      "“Are there any other points someone wants to raise?”",
       "“Evelien, which crate has to leave first, and why?”",
       "“Well, that was about it, I think, or wasn’t it?”"
      ],
@@ -3834,7 +3834,7 @@ export default {
      "lintOk": "a natural wrong answer from real life; it happens to share no word with the lesson"
     },
     {
-     "q": "The meeting is about the stock count and a colleague has landed on the Christmas hamper. Which single sentence brings you back with nothing missing?",
+     "q": "You are chairing a meeting about the stock count. A colleague has drifted off to the Christmas hamper. Which one sentence best brings you all back?",
      "hint": "Lay each sentence beside the three steps. What is missing?",
      "options": [
       "“That hamper matters, I’ll ask on Friday. Now: who counts hall two?”",

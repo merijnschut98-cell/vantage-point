@@ -169,7 +169,7 @@ test('the card on the subject home: items and last day, new until one is read, q
 });
 
 test('only World knowledge asks for the card, and the app knows the screen', () => {
-  const home = fs.readFileSync(new URL('../src/ui/coursehome.js', import.meta.url), 'utf8');
+  const home = fs.readFileSync(new URL('../src/ui/subjectpage.js', import.meta.url), 'utf8');
   assert.match(home, /subject === 'world' \? nowCard\(app\) : null/);
   assert.match(fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8'), /now: renderNow/);
 });

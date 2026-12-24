@@ -104,7 +104,7 @@ export default {
           hint: 'Try saying “oh, so...” after each one. Does it work?',
         },
         {
-          q: 'You are reporting that the delivery is a week late. Which ending makes it a core sentence for the man who runs packing?',
+          q: 'You walk over to the team lead of the packing department. You have one sentence: “The delivery is a week late, …” How do you finish it, so that it is of use to him?',
           options: [
             'because the delivery got held up at the supplier',
             'and I have already phoned purchasing about it three times',
@@ -116,15 +116,15 @@ export default {
           hint: 'Think about his Monday morning, not your Friday afternoon.',
         },
         {
-          q: 'Someone asks about your project out of the blue. Put the steps to your core sentence in order.',
+          q: 'Someone suddenly asks how your project is going. You want to answer with one good sentence. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Pick what is true right now',
+            'Pick what is going on in your project now',
             'Work out what the other person will notice',
-            'Say both in one sentence',
-            'Stop and let them ask',
+            'Say the point and its effect in one sentence',
+            'Stop talking and wait for a question',
           ],
-          why: 'This is what Youssef did: his point first, then what it meant for her, then the one sentence, and then he waited for her question.',
+          why: 'First you pick your point, then you work out what the other person will notice. Together that makes one sentence. Then you stop, so they can ask what they still want to know.',
           hint: 'What needs to be in your head before you open your mouth?',
         },
         {
@@ -144,7 +144,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each topic to the core sentence that goes with it.',
+          q: 'You report on three topics in the weekly meeting. Which sentence goes with which topic?',
           kind: 'match',
           pairs: [
             ['Scrap at the press', 'The first parts after a changeover are often bad, so check those separately'],
@@ -261,7 +261,7 @@ export default {
       said: 'What colleagues say after a tight update: “Now I know what you want from me.”',
       recall: [
         {
-          q: 'Your core sentence at the stand-up is: “The new labels are staying on at line 1.” You have time for one more point. What is the best choice?',
+          q: 'At the packing stand-up you have said: “The new labels are staying on at line 1.” You have time for one more sentence. Which sentence is the best?',
           kind: 'best',
           options: [
             '“The supplier had to come out three times for it.”',
@@ -275,7 +275,7 @@ export default {
           hint: 'After each point, what does someone in the circle do differently?',
         },
         {
-          q: 'Match each sentence to what it is.',
+          q: 'You want to shorten your stand-up update and hear these sentences in your recording. What kind of sentence is each one?',
           kind: 'match',
           pairs: [
             ['“Yeah, um, I just wanted to say something about...”', 'Warm-up'],
@@ -299,19 +299,19 @@ export default {
           hint: 'What will he have to justify himself afterwards?',
         },
         {
-          q: 'Your update takes a minute and tomorrow you get half of that. Put your preparation in order.',
+          q: 'Your update takes a minute now, but tomorrow you get just half of that. You are preparing. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Cut the words that tell the listener nothing new',
-            'Still too long? Drop your weakest point',
-            'Record what is left',
+            'Is it still too much? Drop your weakest point',
+            'Record what is left after all the cutting',
             'Listen back for anything the listener now misses',
           ],
           why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording.',
           hint: 'Which step has to wait until another is finished?',
         },
         {
-          q: 'Forty of your sixty seconds in, you have given your core sentence and three points. What do you do?',
+          q: 'You have a minute for your update at the stand-up. After forty seconds you have given your main message and three points. What do you do?',
           options: [
             'Stop there, and leave the others some room to ask',
             'Add a fourth point that has just occurred to you',
@@ -323,19 +323,19 @@ export default {
           hint: 'Who gains from the twenty seconds that are left?',
         },
         {
-          q: 'You are turning a one-minute update into a half-minute one. What fits? Choose all that apply.',
+          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Choose all that apply.',
           kind: 'all',
           options: [
             'You open straight with your point',
             'You talk at a faster pace than before',
             'You leave out your weakest point',
-            'You keep your detective work for whoever asks',
+            'You tell how you found it out when someone asks',
             'You drop your request for help as well',
           ],
           answers: [
             'You open straight with your point',
             'You leave out your weakest point',
-            'You keep your detective work for whoever asks',
+            'You tell how you found it out when someone asks',
           ],
           why: 'You shorten by choosing: warm-up, detective work and weakest point go. Speaking faster leaves the amount as it was, and without your request you do not get what you need.',
           hint: 'For each choice, ask: is there less material, or just less time?',
@@ -366,7 +366,7 @@ export default {
       title: 'What do you leave out?',
       pre: [
         {
-          q: 'You tell a buyer and an operator about the same packaging fault. What do you think differs between the two accounts?',
+          q: 'Something went wrong with a package. You tell the buyer, who deals with the supplier, and the operator, who does the packing. What differs between your two accounts?',
           options: [
             'Nothing: give both the full story, so neither person misses out',
             'Which parts you pick, because they act on it differently',
@@ -492,10 +492,10 @@ export default {
           hint: 'What would the team leader blame you for if it had been missing?',
         },
         {
-          q: 'A new labelling method is causing errors. Match each listener to what you lead with.',
+          q: 'Since today, packs on one line have been getting the wrong labels. You tell three people. What do you start with for each of them?',
           kind: 'match',
           pairs: [
-            ['The operator on the line', 'Which roll to check before you start'],
+            ['The operator on the line', 'Which roll of labels to check before you start'],
             ['The quality manager', 'How many mislabelled packs may have left the building'],
             ['The planner', 'How many hours the line will be down today'],
           ],
@@ -515,12 +515,12 @@ export default {
           hint: 'Suppose he is called away after your first sentence.',
         },
         {
-          q: 'You are making a new version of the same report for a second listener. Put your steps in order.',
+          q: 'You have told a team lead about a problem. Now you have to tell a buyer about the same thing. Put the steps for that second version in the right order.',
           kind: 'order',
           items: [
             'Ask what this person has to do',
             'Pick the facts that help with that',
-            'Record those facts, in words they know',
+            'Record those facts, in words the other knows',
             'Listen back for danger, decision and doubt',
           ],
           why: 'Listener first, then the choice, then saying it. The check comes last, because only then can you hear what is missing.',
@@ -555,7 +555,7 @@ export default {
       title: 'Brief about something difficult',
       pre: [
         {
-          q: 'A manager asks whether the change succeeded. Partly it did, partly not. What do you think is most likely to come back to bite you?',
+          q: 'A manager asks whether the change you brought in has succeeded. You know that it partly has and partly has not. Which answer can do you the most harm later?',
           options: [
             'An answer that opens with a caveat and so sounds vague',
             'Saying that you do not yet have a good picture',
@@ -685,7 +685,7 @@ export default {
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {
-          q: 'In a meeting you briefly report a half-successful result. A team member told you in confidence that he wants to transfer. What fits? Choose all that apply.',
+          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Choose all that apply.',
           kind: 'all',
           options: [
             'Say that part of it does not work yet',
@@ -703,7 +703,7 @@ export default {
           hint: 'What belongs to the work, and what belongs to him?',
         },
         {
-          q: 'The evening shift now has an extra hour of work a day. You hear yourself on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
+          q: 'Your new way of working gives the evening shift an extra hour of work a day. You practise answering whether it succeeded and hear on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
           options: [
             'Name that hour, and take out “that’ll be fine”',
             'Leave out the evening shift, since you said “partly”',

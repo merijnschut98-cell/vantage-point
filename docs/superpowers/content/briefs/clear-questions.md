@@ -22,6 +22,13 @@ Read `k1.txt` from top to bottom. Do not open `key.json`. Mark each question at 
 - **S** you had to read it again, or guess what a word, "it" or an option points to.
 - **V** vague: you still do not know what is meant, or you need the lesson for it.
 
+**C is not "the sentences are easy".** Merijn, 24 December, 22:00, on pm.run.scope#r3 ("Je project staat op groen, maar je werkt ’s avonds door. Welk teken wijst het sterkst op scope creep?", key "Nieuwe mensen aan tafel en een doelzin die verschuift"), which two readers had marked clear: "Snap jij zelf deze vraag en het antwoord?" So before you write C, do these four checks:
+
+1. **Link.** Say in one sentence what the scene has to do with what is asked. A fact that does nothing, or whose link you have to fill in yourself, makes it S.
+2. **Picture.** For the right answer and every other option: can you say what you would see or hear happen? A label, a shorthand or an image from the lesson ("doelzin", "aan tafel", "op groen") makes it S.
+3. **Term.** Is every professional word on the card explained there, unless the word itself is what is asked? You know the jargon; the reader does not have to. If not: S.
+4. **Why.** Cover the feedback and explain in one sentence why the right answer follows from the scene. If you need the lesson for that, or if the feedback itself does not explain it, it is S.
+
 In doubt between C and S: S. Write `$S/k1/marks.json`: `{ "1": "C", "2": "S", ... }`, every number once. Then:
 
 ```
@@ -56,6 +63,14 @@ These rules hold for every change:
 9. English says the same as the Dutch. Write it as English, not word for word.
 10. A figure stays the same figure. Reckon a calculation again after you change its text.
 11. Not the same scene as a question in `src/content/courses/banks/<module>.nl.js`.
+
+Order questions: never put the order in the stem ("kijk eerst naar X, dan naar Y"). Make each step use the result of the one before ("Deel die uren door 168: dat is de kalenderbezetting"), and merge two steps that can be swapped.
+Only when no such chain exists, change the kind (match, select all) at the same place, after checking that progress and the tests do not depend on the kind.
+
+Engineering, questions about a term (goed-in-één-keer, extern werk, DPMO):
+- The question asks what the term means or which example fits it: say only what it belongs to ("SMED, een aanpak om sneller om te bouwen, splitst het werk in intern en extern werk"), and give the meaning in the feedback.
+- The question asks what you do or conclude with it: say on the card what the term means in a few words ("throughput (prijs min materiaal)").
+- Every other term, also in an option, goes into ordinary words; the feedback may name it.
 
 An example with everything (pm.approach.toolchoice#r5):
 
@@ -121,12 +136,11 @@ Measured 24 December, by one reader, in Dutch. "To repair" is S plus V.
 | pm.stuck | 138 | 28 | 4 | done, 32 rewritten |
 | pm.lead | 135 | 33 | 6 | done, 34 rewritten |
 
-To do, in this order (number of questions):
+First round, lesson questions: done for all modules (Projects, Speaking, Engineering, Performance data, World money), each with a fresh reader.
 
-- Projects: land 114, close 131, stuck 138, lead 135, perform 80, negotiate 118, outside 128, portfolio 112, consult 118, agile 112, scaled 119, devops 112, itproject 116.
-- Speaking: words 115, voice 120, structure 122, talk 136, pressure 128.
-- Engineering: flow 133, quality 133, process 117, mechanics 126, maintenance 133, drawings 129, safety 138, fluids 128, power 117, improve 116, spc 114, reliability 131, machining 202, joining 197, moulding 211, lines 201, cost 115, itbasics 113, ot 122, cyber 114, industry40 122, gridbasics 133, transformers 135, switchgear 122, gridops 120, gridplanning 131.
-- Performance: data 128. World: money 146.
+First round, practice-test banks: Projects analyse, measure, intake, approach, plan, run, formats, land and close done. The others are being written or read.
+
+**Second round, stricter (24 December, evening).** Merijn met a question that two readers had marked clear and did not understand it (see step 1). The first round judged easy sentences too much. So every module and bank gets a second reading in which the reader writes, per question, one sentence why the answer follows from the card alone. Order: pm.run, intake, plan, stuck, lead; then the other Projects modules, Speaking, Engineering, Performance and World. Until a module has had it, do not call it clear.
 
 ### The sample
 

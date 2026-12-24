@@ -87,7 +87,7 @@ export default {
           why: 'A has twice as much economy to carry the same debt: as a share of GDP its debt is half as big. That says too little about the interest.',
         },
         {
-          q: 'What raises a country’s volume growth? Choose all that apply.',
+          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Choose all that apply.',
           kind: 'all',
           hint: 'Take the price change away in your head and see what is left.',
           options: ['More bikes come off the line at the same price', 'The same bikes get 10 percent more expensive', 'A hospital treats more patients', 'Petrol gets more expensive and the same amount is filled up', 'Barbers cut more customers’ hair for the same fee'],
@@ -229,10 +229,10 @@ export default {
           why: 'The rule asks for two falls in a row. There is a quarter of growth in between. The size of the fall plays no part in the rule.',
         },
         {
-          q: 'Put what happened to the growth figure for 2023 in order.',
+          q: 'For the growth of the Dutch economy in 2023, the first figure differed from the later one. Put what happened in the right order.',
           kind: 'order',
           hint: 'Start with what happened in the economy itself, not with what was reported.',
-          items: ['GDP falls three quarters in a row', 'CBS reports a small plus for the year as a whole', 'More data about that year come in', 'The figure for the year is revised to a fall'],
+          items: ['GDP falls three quarters in a row', 'For that whole year, CBS still reports a small plus', 'After that, more data about that year come in', 'With those data the plus turns into a fall after all'],
           why: 'First came the quick estimate. Only later, with more data, did the small plus become a fall of 0.6 percent.',
         },
         {
@@ -394,7 +394,7 @@ export default {
           why: 'No extra value per hour and no higher prices: then the money moves from the share for profit to the share for work.',
         },
         {
-          q: 'Match each term to what it measures.',
+          q: 'A report on work and pay uses three terms. Match each term to what it measures.',
           kind: 'match',
           hint: 'Look at what each one is divided by.',
           pairs: [
@@ -405,7 +405,7 @@ export default {
           why: 'The first divides by hours, the second by total income and the third by the number of unemployed.',
         },
         {
-          q: 'A colleague says: “One study says pay keeps up, another says it falls behind. So one is wrong.” What is the best reply?',
+          q: 'A colleague says: “One study says pay keeps up with what we make per hour, another says it falls behind. So one is wrong.” What is the best reply?',
           kind: 'best',
           hint: 'What has to be the same before two results can contradict each other?',
           options: ['Average the pay figures from the two studies', 'First see which pay and which years each measures', 'First see who paid for each piece of research', 'Take the newest research, it replaces the older'],
@@ -414,14 +414,14 @@ export default {
           why: 'If one measures labour costs and the other agreed pay, over other years, both can be right. So you check that first. Who paid is a good question if they measure the same thing and still differ.',
         },
         {
-          q: 'A union member says: “In the United States every link between productivity and pay is gone.” What fits what Stansbury and Summers found?',
+          q: 'The economists Stansbury and Summers studied whether pay in the United States still moves with productivity. A union member says: “That link is completely gone.” What fits what they found?',
           hint: 'They found two things that can be true at once.',
           options: ['True, since 1973 pay no longer moves with it', 'Not true, pay and productivity grew equally fast', 'True, but mainly for the best paid employees', 'The link is still there, but a gap opened anyway'],
           answer: 'The link is still there, but a gap opened anyway',
           why: 'More productivity went together with more pay. Other forces pushed pay down at the same time, so the distance grew.',
         },
         {
-          q: 'At a client in care, pay goes up along with other sectors, although washing a patient takes as long as before. Which explanation fits?',
+          q: 'Factories make more and more per hour and pay goes up. At a client in care pay goes up too, although washing a patient takes as long as before. Which explanation fits?',
           hint: 'Look beyond this one sector: who else is looking for staff?',
           options: ['Care staff have become far more productive per hour', 'Inflation forces the sectors to pay the same', 'Otherwise staff will move to better paid work', 'The profit made in care is shared out as pay'],
           answer: 'Otherwise staff will move to better paid work',
@@ -438,7 +438,7 @@ export default {
       ],
       practice: [
         {
-          q: 'How can the labour income share fall while pay in euros rises?',
+          q: 'The labour income share is the part of all income earned that goes to work. How can it fall while pay in euros rises?',
           hint: 'A share is a part of a whole.',
           options: ['Because the share counts pay after tax', 'Because the rest of the income can rise faster', 'Because the share uses last year’s prices', 'Because the self-employed are not counted in it'],
           answer: 'Because the rest of the income can rise faster',
@@ -561,11 +561,11 @@ export default {
           why: 'Here and now is about today’s residents, later about coming generations and elsewhere about effects outside the Netherlands.',
         },
         {
-          q: 'A director says: “Almost 85 percent are satisfied, so broad prosperity is fine.” What is he missing?',
-          hint: 'Satisfaction is one part. Look at the other side of the picture.',
-          options: ['That Dutch incomes are low compared with the rest of the EU', 'That nature, contact and trust are under pressure', 'That satisfaction is not part of broad prosperity', 'That the monitor mainly measures GDP per head'],
-          answer: 'That nature, contact and trust are under pressure',
-          why: 'The monitor on 2025 showed both sides. Satisfaction does count, and incomes are in fact high.',
+          q: 'CBS measures broad prosperity: how people are doing, apart from money too. A director says: “Almost 85 percent are satisfied, so broad prosperity is fine.” What is he overlooking?',
+          hint: 'Satisfaction is one part. Which others belong to it?',
+          options: ['That Dutch incomes are low compared with the rest of the EU', 'That nature and trust can still be under pressure', 'That satisfaction is not part of broad prosperity', 'That the monitor mainly measures GDP per head'],
+          answer: 'That nature and trust can still be under pressure',
+          why: 'One good figure says nothing about the other parts. The CBS monitor on 2025 found much satisfaction, but also too much nitrogen and less social contact and trust. Satisfaction does count, and incomes are in fact high.',
         },
         {
           q: 'A client asks whether the Netherlands is doing well. What is the best summary of the 2026 monitor?',
@@ -577,7 +577,7 @@ export default {
           why: 'The good news is true, but giving only that leaves out the concerns about nature and coming generations.',
         },
         {
-          q: 'An alderman wants one prosperity figure for the town. What is the best objection from supporters of a dashboard?',
+          q: 'An alderman wants to merge everything about how the town is doing into one figure. Others want the figures side by side, on a dashboard. What is their best objection to that single figure?',
           kind: 'best',
           hint: 'Compare the two forms from the lesson: what does one need that the other does not?',
           options: ['The weighting is a choice that can pass for a fact', 'Some parts of prosperity are still measured poorly', 'A composite figure is not allowed to be published', 'A town has too few residents for a single figure'],
@@ -586,7 +586,7 @@ export default {
           why: 'He wants one figure, and that is just where the weighting gets hidden. Weak measurements hurt a dashboard too, so they do not help you choose between the two. That objection is right when the question is whether you can measure prosperity yet.',
         },
         {
-          q: 'Your client’s total score rises while complaints go up sharply. What do you do?',
+          q: 'Your client adds a few figures, complaints among them, into one total score. The score rises while complaints go up sharply. What do you do?',
           hint: 'What can adding things up hide?',
           options: ['Report the score, because that is what was agreed', 'Take complaints out, so that the score stays clean', 'Wait a quarter to see whether it is just chance', 'Show the parts too and discuss the weighting'],
           answer: 'Show the parts too and discuss the weighting',
@@ -602,7 +602,7 @@ export default {
           why: 'Air and care belong to broad prosperity, not to GDP. This example says nothing about sharing or future growth.',
         },
         {
-          q: 'A colleague says: “Then just scrap GDP.” What is a strong reason to keep it?',
+          q: 'A colleague grumbles about GDP, the well-known figure for a country’s economy: “Just scrap it.” What is a strong reason to keep it?',
           hint: 'What was the measure made for?',
           options: ['It measures how satisfied people are with life', 'It already takes damage to the environment into account', 'It measures production by international rules', 'It shows how incomes are shared within a country'],
           answer: 'It measures production by international rules',

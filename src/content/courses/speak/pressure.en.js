@@ -162,7 +162,7 @@ export default {
      "why": "You give an honest answer, and then you’re back at your subject. “Can you tell?” is an understandable question, but you’ll walk in thinking about your face. Tell everyone in a minute, and you open with your nerves."
     },
     {
-     "q": "Beforehand you gave your nerves an 8. Listening back, you hear a 5. Only your first sentence is far too fast. What do you do in the second take?",
+     "q": "You recorded a short update. Beforehand you thought your nerves would sound like an 8 out of 10; on playback you hear a 5. Your first sentence alone goes much too fast. What do you do in the second recording?",
      "hint": "One thing stood out. So how much needs to change?",
      "options": [
       "You wait until you feel calmer, and then record",
@@ -353,7 +353,7 @@ export default {
      "why": "You can picture the umbrella and the glove, and you say them without tripping. “The objective is the centralisation” says the same in written language. And “we’ll be talking about” names the subject, not what will change."
     },
     {
-     "q": "Your bag is still on the table and you have a cable in your hand. Eight people go quiet. Put your fixed start in the right order.",
+     "q": "You are about to open a meeting. Your bag is still on the table and you have a cable in your hand. Eight people fall silent. Put your steps in the right order.",
      "kind": "order",
      "hint": "What has to be done before you look at someone? And what comes only once you have someone?",
      "items": [
@@ -389,7 +389,7 @@ export default {
      "why": "The noise is gone by then, and everyone hears your start properly in one go. Summing up for the latecomer is kind, but after two sentences there is little to sum up, and the rest are waiting. A joke is fine, as long as you then go back to your first sentence."
     },
     {
-     "q": "In your round you hear five ‘ums’, each just before a new sentence. Tomorrow you open a meeting. What do you take from this?",
+     "q": "You practised a one-minute talk out loud. In the recording you hear ‘um’ five times, each time just before a new sentence. Tomorrow you open a meeting. What do you do differently then?",
      "hint": "Where do they sit? What else could be there?",
      "options": [
       "You learn your whole opening by heart, so there is no gap",
@@ -625,7 +625,7 @@ export default {
      "why": "If you still have your last sentence, that’s the shortest way back. If time is nearly up, the core goes first. And once everyone can see it, one ordinary sentence is calmer than pretending."
     },
     {
-     "q": "You jumped to your core sentence, and the steering group is about to say yes to the door. Then you remember what you left out: the paint shop will be down for two days. What do you say?",
+     "q": "You lost your thread and went straight to your main point. The steering group is about to say yes. Then you remember what you skipped: your plan stops the paint shop for two days. What do you say?",
      "hint": "What exactly are they saying yes to now?",
      "options": [
       "“Great. What it means for the paint shop, I’ll email you today.”",
@@ -651,7 +651,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A friend is telling a joke. “A penguin walks into a pub, sits down at the bar, and…” He has forgotten the rest. How does he pick up his last point?",
+     "q": "A friend is telling a joke: “A penguin walks into a café, sits down at the bar, and…” Then for a moment he loses the rest of the joke. How does he best carry on?",
      "hint": "What was the last thing the penguin did?",
      "options": [
       "“So there he is, this penguin, at the bar, with his little legs…”",
@@ -663,7 +663,7 @@ export default {
      "why": "He keeps the penguin at the bar, and meanwhile he looks for the punchline. Starting all over can help too, but then he’ll soon be stuck in exactly the same spot. The punchline was never found."
     },
     {
-     "q": "Colleagues are making up an emergency sentence for their next presentation. Which ones will do the job? Pick every correct answer.",
+     "q": "Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Choose all that apply.",
      "kind": "all",
      "hint": "Say the sentence out loud. Does the room know afterwards that you’ll go on?",
      "options": [
@@ -928,7 +928,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A waiter drops a bowl of soup at table four. It has been cleaned up. Then he walks over to table five, where they saw it all. How does he begin?",
+     "q": "A waiter drops a bowl of soup at table four. It has been cleared up. Then he walks to table five, where they saw it all. He does not want their meal to be about the soup. What does he start with?",
      "hint": "What did the people at table five come for?",
      "options": [
       "“Sorry about that a moment ago. It gave me a fright as well.”",
@@ -950,7 +950,7 @@ export default {
       ],
       [
        "You promised the director a list before five",
-       "On your closing note, with a time next to it"
+       "Write it down, with a time"
       ],
       [
        "Someone sighed when you started talking",
@@ -1079,7 +1079,7 @@ export default {
      "why": "You choose first and give one reason. “That depends on who reads the results” is sensible, but he hears nothing he can act on. Putting it off makes no sense: you can change it tomorrow."
     },
     {
-     "q": "A colleague asks: “Sandwiches or soup at the training day?” You pick soup. What comes next?",
+     "q": "A colleague asks: “Sandwiches or soup at the training?” You choose soup. What is the best answer to give?",
      "hint": "How much does someone need before they start doubting your choice?",
      "options": [
       "“Soup. I gave it some thought and weighed it up.”",
@@ -1091,7 +1091,7 @@ export default {
      "why": "One reason the other person notices, then you’re done. “Warm, cheap and quicker” is three reasons, and the weakest one gets the reply. “Though sandwiches are fine” takes your choice back."
     },
     {
-     "q": "All sorts of things come up. On which do you not give your choice straight away? Pick all that apply.",
+     "q": "Some things at work you can choose straight away, for others you take some time first. Which ones do you not give your choice on at once? Choose all that apply.",
      "kind": "all",
      "hint": "What can easily be undone tomorrow, and who pays if it goes wrong?",
      "options": [
@@ -1108,7 +1108,7 @@ export default {
      "why": "Those touch someone’s job and a lot of money. Stickers, the tour and breakfast can be chosen differently tomorrow. Choosing off the top of your head saves time there."
     },
     {
-     "q": "Match the question to what you say at that moment.",
+     "q": "Three things that come up at work. What do you say to each one there and then?",
      "kind": "match",
      "hint": "Ask yourself each time: can I still change this tomorrow?",
      "pairs": [
@@ -1507,7 +1507,7 @@ export default {
    "said": "What a host may say afterwards: “You had prepared that, hadn’t you?” And you know you hadn’t.",
    "recall": [
     {
-     "q": "The planner asks: “Why do you want to move those tables?” Which peg fits best?",
+     "q": "The planner suddenly asks: “Why do you want to move those tables?” Which way of building your answer fits best?",
      "lintOk": "offtopic: the options are names of frames, the tables stand in the question",
      "hint": "What does she want to hear from you?",
      "options": [
@@ -1520,7 +1520,7 @@ export default {
      "why": "“Why” asks for a reason, and an example shows that reason. Then, now, next suits how something changes. “Situation, task, action, result” is for something you have already done, and she didn’t ask that."
     },
     {
-     "q": "A colleague says: “I’m in two minds: do we order now or wait until January?” Which answer uses the right peg?",
+     "q": "A colleague asks what you think: “I’m not sure: do we order now or wait until January?” Which answer is built best for a choice like this?",
      "hint": "What is side by side in the question?",
      "options": [
       "“There’s a lot to say about it, so let’s sit down some time.”",
@@ -1532,7 +1532,7 @@ export default {
      "why": "Two sides, then what you would do. The point about stock is a good reason, but it chooses before the other side has been heard. Then, now, next doesn’t suit a choice."
     },
     {
-     "q": "Match each question with the peg that suits it.",
+     "q": "For an unexpected question you can build your answer in a set way. Which way fits which question?",
      "kind": "match",
      "hint": "In each question, look for the word that says what kind of answer is wanted.",
      "pairs": [
@@ -1552,7 +1552,7 @@ export default {
      "why": "“Since May” is about time. “What do we do with it” asks what it means for them and what happens now. “One or three” is a choice between two."
     },
     {
-     "q": "Halfway through your answer you have nothing for “next”. Which sentence helps most?",
+     "q": "Someone asks about the start time of the line. You answer in three steps: how it was, how it is now and what comes next. At the third step you find you have nothing to say. Which sentence helps you most?",
      "hint": "What does the other person actually want to know, and what do you still have?",
      "options": [
       "“Really it comes down to one thing: the line now starts earlier.”",
@@ -1564,7 +1564,7 @@ export default {
      "why": "You switch to what you do know, and nobody notices an empty box. A promised plan you don’t have must be delivered later, and an apology draws attention to your story."
     },
     {
-     "q": "In the interview you get: “What rule does everyone in your field follow?” about queueing. What do you do first?",
+     "q": "You are doing a speaking exercise: you are interviewed as an expert in the made-up field of ‘queueing’. The question is: “Which rule does everyone in your field follow?” What do you do first?",
      "hint": "What do you need within two seconds to carry on?",
      "options": [
       "You first look for a rule that really exists",
@@ -1589,7 +1589,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "At a birthday an uncle asks: “How was your holiday?” You have a few seconds. Which sentence starts then, now and next?",
+     "q": "At a birthday an uncle asks: “How was your holiday?” You want to answer in three steps: what happened then, how things are now and what comes next. Which sentence do you start with?",
      "hint": "Which sentence can have two more follow it?",
      "options": [
       "“Well, where do I start, there was so much.”",
@@ -1776,7 +1776,7 @@ export default {
      "why": "Those two have a day, a place and something he did. The other three are qualities: anyone can say them about anyone."
     },
     {
-     "q": "Put a three-sentence toast in order.",
+     "q": "You give a short toast to someone, three sentences long, and then raise your glass. Put these in the right order.",
      "kind": "order",
      "hint": "What must people know before the moment makes sense, and what closes it?",
      "items": [
@@ -1814,7 +1814,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "At a wedding someone asks you to say something about the groom. Which opening is a moment?",
+     "q": "At a wedding someone asks you to say something about the groom. You want to start with one thing you saw happen yourself. Which first sentence does that?",
      "hint": "Where is he, and what is he doing?",
      "options": [
       "“The groom is the most loyal friend I know.”",
@@ -1949,18 +1949,18 @@ export default {
      "kind": "all",
      "hint": "After the second sentence, does she know where she stands?",
      "options": [
-      "“I see. No, this trial was about the ordinary boxes.”",
+      "“I see. This trial doesn’t show that, it was about ordinary boxes.”",
       "“Chilled, yes. Those come with rules of their very own.”",
       "“Chilled, yes. Not yet, we test those separately in March.”",
       "“I see. First a bit about how we set up the trial.”",
       "“Chilled, yes. I don’t know, they weren’t in the trial.”"
      ],
      "answers": [
-      "“I see. No, this trial was about the ordinary boxes.”",
+      "“I see. This trial doesn’t show that, it was about ordinary boxes.”",
       "“Chilled, yes. Not yet, we test those separately in March.”",
       "“Chilled, yes. I don’t know, they weren’t in the trial.”"
      ],
-     "why": "No, not yet and I don’t know are all three an answer. “Rules of their very own” sounds expert, but she still doesn’t know whether this applies now. How the trial was set up can wait until she asks."
+     "why": "Not shown, not yet and I don’t know are all three an answer. “Rules of their very own” sounds expert, but she still doesn’t know whether this applies now. How the trial was set up can wait until she asks."
     },
     {
      "q": "Gijs asked what the second table costs. You said: “Two hours of work each afternoon.” He still looks doubtful. What do you say?",
@@ -1989,7 +1989,7 @@ export default {
      "why": "She was right that you said three, so “Right” fits. Without “Does that help?” the answer is good, and enough if she is already nodding. But she has just questioned your figure. If you ask nothing, she may still be on three while you move on."
     },
     {
-     "q": "Carla cuts in: “Isn’t a second table like that an expensive joke?” It costs two hours a day and saves two days of waiting. Put your reaction in the right order.",
+     "q": "You propose a second checking table for returns. Carla cuts in: “Isn’t a second table like that rather expensive?” It costs two hours a day and saves two days of waiting. Put your response in the right order.",
      "kind": "order",
      "hint": "What does she have to notice first, before figures are any use?",
      "items": [
@@ -2192,7 +2192,7 @@ export default {
      "why": "He knows you have a little more and the ink comes next. That he is talking over you is true, but then it is about him. “The whole story” asks far more than a sentence, and he won’t wait it out."
     },
     {
-     "q": "You are explaining to Petra why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.",
+     "q": "You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.",
      "kind": "all",
      "hint": "Ask of each case: can this wait until your sentence is done?",
      "options": [
@@ -2207,7 +2207,7 @@ export default {
       "Petra asks whether this affects the customer of next Friday",
       "A printer says sharply that his team is getting the blame"
      ],
-     "why": "A new fact, a question from the director and someone who is angry come first. The busy Tuesday can follow your sentence, and a coffee joke asks for a smile at most."
+     "why": "A new fact and a question from the director come first. Someone who says sharply that his team is getting the blame only hears you once he has been heard. The busy Tuesday can follow your sentence, and a coffee joke asks for a smile at most."
     },
     {
      "q": "Niels has finished about the press that leaves smudges. You were on the second cause: the files arrive late. Which sentence takes the floor back?",
@@ -2222,7 +2222,7 @@ export default {
      "why": "His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away."
     },
     {
-     "q": "Niels cuts in for the third time, about the machine again. Petra has just stepped into the corridor to take a call. What is the best thing to say?",
+     "q": "You are explaining something to the team. Petra, the director, has just stepped into the corridor to take a call. Niels interrupts you for the third time, about the machine again. What is best?",
      "kind": "best",
      "hint": "What have you already tried the last two times?",
      "options": [
@@ -2441,7 +2441,7 @@ export default {
    "said": "What a shift lead may say later: “I was winding you up with that question, and you just answered it.”",
    "recall": [
     {
-     "q": "You are with the morning shift at the auction. Which questions treat something as true that you must look at first? Pick every correct one.",
+     "q": "You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Choose all that apply.",
      "kind": "all",
      "hint": "Put “is that so?” after each question and see where it means something.",
      "options": [
@@ -2523,7 +2523,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match each question to what it quietly treats as true.",
+     "q": "Some questions have something hidden in them that the asker already takes to be true. What is that for each of these questions?",
      "kind": "match",
      "hint": "Which sentence has to be right before the question makes sense?",
      "pairs": [
@@ -3130,7 +3130,7 @@ export default {
      "why": "You can only sum up once he has finished. His yes comes before your opinion, or he hears your answer while still thinking: that is not what I said."
     },
     {
-     "q": "You want returns to be processed in the morning from now on. The biggest lorry leaves at eleven. Which is the best objection to think of yourself beforehand?",
+     "q": "You want returns to be handled in the mornings from now on. The biggest lorry leaves at eleven. You think in advance about what can be said against your plan. Which objection is it best to prepare for?",
      "kind": "best",
      "hint": "Which objection stops your plan if it is true?",
      "options": [
@@ -3174,7 +3174,7 @@ export default {
      "why": "Measuring, asking and having an honest answer ready make your case stronger. Dropping the number or the word “quiet” hides the spot. Whoever digs will still find it, and believe the rest less."
     },
     {
-     "q": "In your practice debate the against side sounded far weaker than the for side: you got no further than “some people don’t want that”. What do you do next time?",
+     "q": "You practise out loud: first the case for your proposal, then the case against. Against, you got no further than “some people don’t want that”, much weaker than the case for. What do you do next time?",
      "hint": "What did you need in the second half and not have to hand?",
      "options": [
       "Work out beforehand what a sharp opponent would say first",
@@ -3402,7 +3402,7 @@ export default {
      "why": "You have the time, so you can bring the answer with you. Waiting may turn out fine, but if someone raises it, the decision may be made before you know anything. Naming it and moving on plants the doubt yourself."
     },
     {
-     "q": "You have just told Yvonne: “True, the kitchen gets the numbers later.” Which sentence is the best one to end on?",
+     "q": "You propose that patients choose their lunch in the morning. Yvonne from the kitchen says she will then know the numbers later. You have just said: “That’s right, the kitchen hears the numbers later.” Which sentence do you best end with?",
      "hint": "What should she still have in mind afterwards: her point, or something else?",
      "options": [
       "“So that’s certainly something we need to look at carefully.”",
@@ -3579,7 +3579,7 @@ export default {
    "said": "What a client might say months later: “You disagreed with me, and I could just stay in my chair.”",
    "recall": [
     {
-     "q": "Your advice: someone by the cardboard container on Saturdays, because visitors throw other waste in. Which make a usable tipping point? Choose all the correct answers.",
+     "q": "You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Choose all that apply.",
      "kind": "all",
      "hint": "Which ones can you check, and which really touch the reason for your advice?",
      "options": [
@@ -3623,7 +3623,7 @@ export default {
      "why": "She is partly right, and the missing piece gets added before anything is decided. A private word is considerate if it can wait; here the decision comes first. “That isn’t right” sets her against her own people."
     },
     {
-     "q": "Weighing slips and photos show the haulier rejected clean containers on three Saturdays. That was your tipping point. Ingrid looks at you. What do you say?",
+     "q": "You advised putting someone at the cardboard bin, and said beforehand: if the rejections are not caused by visitors, my advice changes. Now it turns out the haulier rejected clean containers on three Saturdays. Ingrid looks at you. What do you say?",
      "hint": "What should she know after your sentence, apart from the fact that you have come round?",
      "options": [
       "“That changes my advice: first we go through the checks together.”",
@@ -3653,7 +3653,7 @@ export default {
      "why": "Plainer words, her measure and the good news make the picture more complete. An appendix that is not sent and “sometimes” take the finding out in practice."
     },
     {
-     "q": "Ingrid holds her ground: “That paragraph goes, I’m paying for this report.” The count is correct. What do you do?",
+     "q": "Your report for Ingrid, the client, has a paragraph with a count that is correct. She says: “That paragraph comes out, I’m paying for this report.” What do you do?",
      "hint": "Who on your side should know about this before anything changes?",
      "options": [
       "Take it out, since the client decides about their own report",

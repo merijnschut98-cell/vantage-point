@@ -179,11 +179,11 @@ export default {
       ],
       practice: [
         {
-          q: 'The baker sighs: “That till again.” Put the conversation in the right order.',
+          q: 'The baker grumbles: “That till again.” Put the conversation that follows in the right order.',
           kind: 'order',
           hint: 'Where do you hear a correction, and what must come before it?',
           items: [
-            'You look at him and wait until he has finished',
+            'You listen until he has finished grumbling',
             '“Your till is broken, and now you do all the sums in your head. Is that it?”',
             '“It still does the sums. It’s just the receipt that won’t come out.”',
             '“Ah, so anyone who wants a receipt gets it from you in pen.”',
@@ -338,7 +338,7 @@ export default {
           why: 'She can now say yes, or “no, I saw it coming”. “You’re disappointed” may be spot on, but you tell her what she feels and how you caught her. With “level-headed” you believe her words and miss the drawing.',
         },
         {
-          q: 'A colleague worked on a poster for three months. “They took my name off it.” His voice shakes. Which answer is as big as what you hear?',
+          q: 'A colleague spent three months on a poster and says in a shaking voice: “My name has been taken off.” Which answer matches how hard this hits him?',
           hint: 'Put the sentences in order from small to big.',
           options: [
             '“That’s a bit of a shame for you, isn’t it?”',
@@ -743,7 +743,7 @@ export default {
           why: 'Precisely because he always talks, his silence stands out. What it is, you do not know yet, so there is nothing to tell Loes. And if you ask the group for a complaint, he has to be the one person who has one.',
         },
         {
-          q: 'A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What do you do?',
+          q: 'A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?',
           hint: 'Who has to hear this, and who does not need to be there?',
           options: [
             'You say it now, so that everyone hears it at once',
@@ -752,7 +752,7 @@ export default {
             'You ask the group whether the date suits everyone',
           ],
           answer: 'You walk along with him afterwards and mention the week',
-          why: 'There is time, so he can hear it calmly and put it right himself. Asking the group whether the date suits looks proper. But everyone knows who chose it, so you mostly hear “sure”. In the minutes he reads past it, or just too late.',
+          why: 'There is time, so he can hear it calmly and put it right himself. Saying it now is right if the decision is taken today. Asking the group looks proper, but everyone knows who chose the week, so you mostly hear “sure”. In the minutes he reads past it.',
         },
         {
           q: 'A crew discusses why parcels leave too late. It keeps being about the lift. You saw that the four o’clock count costs an hour every day, and nobody mentions it. None of the people there came up with that count. What do you say?',
@@ -793,7 +793,7 @@ export default {
           why: 'You have already put the first mistake on the table, and the question is back with them. “Everybody makes mistakes” is true, but nobody sees one of yours. With the tape you give the answer yourself. And “who dares to?” turns talking into a heroic deed.',
         },
         {
-          q: 'After a long silence a temp says, with the whole crew there: “I often don’t know where to start. But that’s probably just me.” What do you say?',
+          q: 'After a long silence a temp says, with the whole crew there: “I often don’t know where to start. But that’s probably just me.” What is the best thing to say?',
           hint: 'What do the others look at after your sentence: at him, or at the work?',
           options: [
             '“It really isn’t you, you know. You’re doing a great job here.”',
@@ -823,13 +823,13 @@ export default {
           why: 'Someone can let a note or the coffee pass, and nobody notices. “Go on, just say it” sounds warm, but whoever stays silent now is really saying that he is not at ease. That is saying something too.',
         },
         {
-          q: 'Christmas Eve. Everyone praises Dad’s soup, made from Grandma’s recipe. Grandma is the one person who says nothing. Put what follows in the right order.',
+          q: 'Christmas Eve. Everyone praises Dad’s soup, made from Grandma’s recipe. Grandma alone says nothing, and you want to know why. Put what happens next in the right order.',
           kind: 'order',
           hint: 'What do you need from Grandma before Dad may hear anything?',
           items: [
             '“Grandma, it’s your recipe. Is there anything we should know? Later is fine too.”',
-            '“No, dear. You just enjoy it.”',
-            'In the kitchen she whispers: “There’s no mace in it.”',
+            '“It’s nothing, love. You enjoy your soup.”',
+            'Later, in the kitchen, she whispers: “There’s no mace in it.”',
             '“May I tell Dad that?”',
             'Dad gets a jar of mace, and doesn’t ask who it’s from',
           ],

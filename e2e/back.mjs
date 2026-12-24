@@ -92,6 +92,56 @@ try {
   await app(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.gridbasics' }));
   check((await spot()).y === 0, 'opened from the subject: at the top');
 
+  // a turned theme card on the subject page: back turns it back first, then leaves the page
+  const face = async () => { await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning')); return app(() => (document.querySelector('.theme-back') ? 'back' : 'front')); };
+  await open();
+  await tap('.start-tile-eng');
+  await tap('.theme-card');
+  w = await where(); check(w.vp === 2 && await face() === 'back', `a turned card is one entry more: ${JSON.stringify(w)}`);
+  check(await app(() => document.activeElement.classList.contains('fc-title')), 'the focus is on the title of the turned card');
+  await back(); w = await where(); check(w.screen === 'home' && w.subject === 'eng' && await face() === 'front', `back turns the card back: ${JSON.stringify(w)}`);
+  check(await app(() => document.activeElement.classList.contains('theme-card')), 'and the focus on the card he came from');
+  // back while the card is still turning: the card closes, the page stays
+  await page.locator('.theme-card').first().tap();
+  await page.waitForTimeout(120);
+  await back(); w = await where(); await page.waitForTimeout(1500);
+  check(w.screen === 'home' && w.subject === 'eng' && w.vp === 1 && await face() === 'front', `back in the middle of a turn: ${JSON.stringify(w)}`);
+  // a double tap is one turn: nothing of the other side is pressed
+  { const r = await page.locator('.theme-card').nth(2).boundingBox(); for (const t of [0, 420]) { await page.waitForTimeout(t); await page.touchscreen.tap(r.x + r.width / 2, r.y + 30); } }
+  await page.waitForTimeout(900);
+  w = await where(); check(w.screen === 'home' && await face() === 'back', `a double tap: ${JSON.stringify(w)}`);
+  await back(); await face();
+  // and from a module opened on a turned card: the module, the turned card, the cards, the start screen
+  await tap('.theme-card');
+  await face();
+  await app(() => window.scrollTo(0, 200));
+  const rowAt = () => app(() => ({ y: window.scrollY, top: Math.round(document.querySelector('.theme-row').getBoundingClientRect().top) }));
+  const leftAt = await rowAt();
+  const leave = () => app(() => document.querySelector('.theme-row').click());
+  await leave();
+  await settle();
+  await back(); w = await where(); check(w.screen === 'home' && w.subject === 'eng' && await face() === 'back', `from the module back to the turned card: ${JSON.stringify(w)}`);
+  check(leftAt.y > 0 && JSON.stringify(await rowAt()) === JSON.stringify(leftAt), `and at the same scroll place: left at ${JSON.stringify(leftAt)}, back at ${JSON.stringify(await rowAt())}`);
+  // a sync that redraws the page leaves it as it is, also after scrolling without a tap
+  await app(() => { window.scrollTo(0, 120); window.__app.go('home'); });
+  await settle();
+  check((await rowAt()).y === 120 && await face() === 'back', `a redraw keeps the place: ${JSON.stringify(await rowAt())}`);
+  await back(); check(await face() === 'front', 'then the card turns back');
+  await back(); w = await where(); check(w.screen === 'home' && w.subject === 'start' && w.vp === 0, `then the start screen ${JSON.stringify(w)}`);
+  await left('after the turned card');
+  // a reload with a card turned: the front, and back goes to the start screen
+  await open();
+  await tap('.start-tile-pm');
+  await tap('.theme-card');
+  await face();
+  await page.reload(); await page.waitForFunction(() => window.__app); await page.waitForTimeout(600);
+  w = await where(); check(w.screen === 'home' && w.subject === 'pm' && w.vp === 1 && await face() === 'front', `a reload with a turned card: ${JSON.stringify(w)}`);
+  // another subject in between starts on its front
+  await tap('.theme-card'); await face();
+  await tap('.subject-tab:not(.on)');
+  w = await where(); check(w.vp === 1 && w.subject !== 'pm', `another subject: one entry, nothing left of the card ${JSON.stringify(w)}`);
+  await back(); w = await where(); check(w.subject === 'start' && w.vp === 0, `and back is the start screen ${JSON.stringify(w)}`);
+
   // back and the cross go to the same place: a lesson opened from the start screen returns there
   for (const how of ['back', 'cross']) {
     await open();

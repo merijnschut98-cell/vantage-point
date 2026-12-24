@@ -142,7 +142,7 @@ export default {
    "practice": [
     {
      "kind": "all",
-     "q": "A grid operator reports that 80% of faults were fixed within four hours. Which questions can you not answer with that percentage alone? Select all that apply.",
+     "q": "All a grid operator reports is: “80% of faults were fixed within four hours.” You do not have the list of faults. Which questions are still open? Select all that apply.",
      "options": [
       "Which faults took longer than four hours?",
       "What percentage was fixed within four hours?",
@@ -159,7 +159,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each question to what one record must then be.",
+     "q": "You are going to measure something with a list that has one line per event or item. What that line stands for depends on your question. Match each question to the right line.",
      "pairs": [
       [
        "How often does the press stop?",
@@ -432,7 +432,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "After the first week many lines say “other”. What do you do? Select all that apply.",
+     "q": "For a week now, operators have picked a reason from a list each time the machine stops, adding a note if needed. Very often they pick “other”. What do you do? Select all that apply.",
      "options": [
       "Take “other” off the list",
       "Read the explanations on those lines",
@@ -449,7 +449,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each signal from the first weeks to what you then do.",
+     "q": "For a few weeks, operators have been writing down on paper why the machine stops. It is not going well. Match each problem to what you do about it.",
      "pairs": [
       [
        "Operators hesitate between two reasons",
@@ -645,7 +645,7 @@ export default {
      "why": "The expected gain is smaller than a minute. Noting only long swaps gives a skewed picture, and hundredths add nothing."
     },
     {
-     "q": "A grid operator starts a search into leaking couplings and will also keep counting repeat visits per week. Which agreement fits?",
+     "q": "A grid operator wants to find out, once, why couplings leak. He will also keep counting, week after week, how often a technician has to go back. Which agreement fits these two?",
      "options": [
       "Both get a review date, so that you keep them both as long as possible",
       "Both get an end date after four weeks, so nothing lingers",
@@ -678,7 +678,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "For which questions are minutes rounded to five good enough? Select all that apply.",
+     "q": "In a warehouse and on a production line, staff round every duration to five minutes. Which questions can you answer well enough with times that rough? Select all that apply.",
      "options": [
       "Did changing a roll go from seven to five minutes?",
       "Which of our three loading doors has by far the most waiting time?",
@@ -693,7 +693,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each situation to the fitting choice.",
+     "q": "You are choosing how to collect data: record everything, take a sample, pull it from the system, or collect for a while until an end date. Which way fits which situation?",
      "pairs": [
       [
        "Every leak must be followed up the same day",
@@ -924,7 +924,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each situation to a fitting, honest response.",
+     "q": "You ask technicians to write something down for every job from now on. They are worried. Match each situation to a fitting, honest response.",
      "pairs": [
       [
        "A technician asks who sees his lines",
@@ -939,7 +939,7 @@ export default {
        "Commit only to what you can keep"
       ],
       [
-       "The record tracks individuals",
+       "Your list tracks what each person does",
        "Check works council and privacy first"
       ]
      ],
@@ -1128,7 +1128,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "What goes with bias? Pick all the right answers.",
+     "q": "A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Pick all the right answers.",
      "kind": "all",
      "options": [
       "Over a month the gap averages out",
@@ -1145,7 +1145,7 @@ export default {
      "why": "Bias stays however much you collect, and usually nobody means it. You change something about the writing down."
     },
     {
-     "q": "Match each example to the weak spot.",
+     "q": "Operators write down themselves when and why the machine stopped. That can go wrong in three ways: forgetting, guessing or choosing badly. Match each example to what goes wrong.",
      "kind": "match",
      "pairs": [
       [
@@ -1215,7 +1215,7 @@ export default {
    "title": "Checking a number both ways",
    "pre": [
     {
-     "q": "You check more and more lines from the system against the work itself. What will you never find that way, however many lines you take?",
+     "q": "You are checking whether the system is right. You take lines from the system and find out for each what really happened. Which error will you never find that way, however many lines you check?",
      "options": [
       "That a job has been put into the system twice by mistake",
       "That the end time of a job has been entered wrongly",
@@ -1349,7 +1349,7 @@ export default {
      "why": "He needs the direction and the kind of error. Netting them off hides that short stops are missing."
     },
     {
-     "q": "After your check in March a new crew starts with a different form. What do you do with that result?",
+     "q": "In March you checked whether the times one crew writes down are right. After that a new crew takes over, with a different form. What do you do with the March result?",
      "options": [
       "That result still holds, because the check has been done",
       "It lapses, and the number comes off the board until next year",
@@ -1362,18 +1362,18 @@ export default {
    ],
    "practice": [
     {
-     "q": "You check from floor to system. Put the steps in order.",
+     "q": "You want to know whether everything that happens on the floor also gets into the system. Put the steps of this check in the right order.",
      "kind": "order",
      "items": [
-      "Say what you are going to do and why",
-      "Watch half a shift and note what happens",
-      "Look up the noted cases in the system",
-      "Write down what is missing and which way the number leans"
+      "Tell the crew what you are going to do and why",
+      "Watch for half a shift and note what happens",
+      "Look up in the system what you noted",
+      "Write down what is missing there and which way the number leans"
      ],
      "why": "First explain, then watch, then look up. You know the direction only after looking up."
     },
     {
-     "q": "Match each finding to what it does to the number.",
+     "q": "You are producing figures on jobs and downtime and find three kinds of error in the data. Match each error to what it does to the figure.",
      "kind": "match",
      "pairs": [
       [
@@ -1392,7 +1392,7 @@ export default {
      "why": "Double adds, missed takes away, and guessing goes both ways."
     },
     {
-     "q": "What can you use to find what is not in the system? Pick all the right answers.",
+     "q": "You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Pick all the right answers.",
      "kind": "all",
      "options": [
       "Watching at the workplace",
@@ -1597,7 +1597,7 @@ export default {
      "why": "That sentence says what is missing and which way it leans. The other three do not say how to read the number."
     },
     {
-     "q": "An engineer supplies dimensions of a part, and you are deciding on a tight margin. Which question do you ask him?",
+     "q": "An engineer takes the dimensions of a part. You are deciding on a tight margin: one dimension is very close to the reject line. Which question do you ask him?",
      "options": [
       "Can you take the dimensions again until they fall within the margin?",
       "Is the measurement error small enough to tell good from bad here?",
@@ -1621,7 +1621,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "The limit is 90. Each option shows where the true value of a number may lie. For which does the error matter? Pick all the right answers.",
+     "q": "A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Pick all the right answers.",
      "kind": "all",
      "options": [
       "67 to 73",
@@ -1638,7 +1638,7 @@ export default {
      "why": "In those three the limit of 90 lies within what is possible. The others lie wholly below or above it."
     },
     {
-     "q": "Match each state of affairs to the choice that fits.",
+     "q": "A figure a team steers by turns out to be not quite right. What you do with it depends on how much that matters. Match each case to the right choice.",
      "kind": "match",
      "pairs": [
       [
@@ -1854,7 +1854,7 @@ export default {
      "why": "The gap tells you the description leaves room. An average hides that, and the next gap will come back."
     },
     {
-     "q": "After a change of auditor the scores of the departments all jump a point at once. Which reading is the most careful?",
+     "q": "A different auditor has just started scoring how tidy the workplaces are. At once the scores of all departments are a point higher. Which explanation is the most careful?",
      "options": [
       "The new auditor may score more generously, so do not just compare",
       "The departments have tidied up together, so that may be celebrated",
@@ -2095,20 +2095,20 @@ export default {
      "why": "The record exists and is stored. Then a filter or a period is likely to skip it."
     },
     {
-     "q": "You walk back the 42 minutes of downtime on the board. Put what you check in the right order.",
+     "q": "The board says a line stood still for 42 minutes in one shift. You want to know whether that is right and where the number comes from. Put the steps in the right order.",
      "kind": "order",
      "items": [
-      "Which calculation led to the 42 minutes",
-      "Which records in the system were counted",
-      "How and when the operator entered them",
-      "What happened on the line that shift"
+      "Find out which sum gives the board its 42",
+      "Open the records that are in that sum",
+      "Ask the operator how and when he filled in those records",
+      "Test what he tells you against what happened on the line at those times"
      ],
      "why": "Walking back starts at the result and ends at what happened on the floor."
     }
    ],
    "practice": [
     {
-     "q": "A grid operator measures how many faults are fixed on time. Match each step with what went wrong there.",
+     "q": "At a grid operator a figure (the share of faults fixed on time) goes from technician to system, then through a calculation to the board. Match each step with what went wrong there.",
      "kind": "match",
      "pairs": [
       [
@@ -2131,7 +2131,7 @@ export default {
      "why": "Each step has its own kind of loss, and so its own person to ask."
     },
     {
-     "q": "The share of connections completed on time looks too good for the whole quarter. You have one hour. What do you do?",
+     "q": "A dashboard shows what share of new power connections was finished on time this quarter. It looks too good. You have one hour to find out if something is wrong. What do you do?",
      "options": [
       "Work out the whole quarter once more from the same extract",
       "Trace one day of that quarter back to the work itself",
@@ -2326,15 +2326,15 @@ export default {
    ],
    "practice": [
     {
-     "q": "The extract has arrived. Put the steps in a sensible order.",
+     "q": "You receive a file of records from the system and want to work out a figure with it. Put the steps in the right order.",
      "kind": "order",
      "items": [
       "Keep the file the way you got it",
-      "Compare the total with what people know",
-      "Search a copy for empty and odd values",
-      "Calculate your number"
+      "Check the total and the empty and odd values in a copy",
+      "Work out your figure from that checked copy",
+      "Note next to the figure what you left out of that copy"
      ],
-     "why": "First secure the original, then look for the big mistake, then at single lines, and only then calculate."
+     "why": "First secure the original, then look for big and small mistakes in a copy, then calculate. Anyone who later asks what you left out can see it."
     },
     {
      "q": "You have sorted an extract of the faults in June. What do you query before you calculate? Choose all that apply.",
@@ -2590,7 +2590,7 @@ export default {
      "why": "First link by number, then compare the fields. Then each order lands in exactly one pile."
     },
     {
-     "q": "Which questions help you choose which source leads for a decision? Choose all that apply.",
+     "q": "Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Choose all that apply.",
      "kind": "all",
      "options": [
       "Who enters it, and at what moment?",
@@ -2607,13 +2607,13 @@ export default {
      "why": "You choose a source by how it comes about and what you use it for, not by status or outcome."
     },
     {
-     "q": "Two lists differ and you are going to match them. Put the steps in the right order.",
+     "q": "The planning system and the team leader’s list do not count the same number of jobs. You want to know where the gap comes from. Put the steps in the right order.",
      "kind": "order",
      "items": [
-      "Check that period and filter are set alike",
-      "Link the records on a shared number",
-      "Spread the records over the four piles",
-      "Find and count the causes per pile"
+      "Check that both lists use the same period and the same filter",
+      "Bring together the lines in both lists that have the same job number",
+      "Then split the lines into four piles: equal, different, only in one list, only in the other",
+      "Find the causes in each pile and count them"
      ],
      "why": "First rule out the rough difference, then link, then sort, and only then explain."
     }
@@ -2777,7 +2777,7 @@ export default {
      "why": "His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing."
     },
     {
-     "q": "A planner corrects the end time of a fault. What belongs in the trace? Choose all that apply.",
+     "q": "A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Choose all that apply.",
      "kind": "all",
      "options": [
       "The end time from before the change",
@@ -2809,13 +2809,13 @@ export default {
    ],
    "practice": [
     {
-     "q": "“Just put that job in last week.” Put what you do in the right order.",
+     "q": "About a job that is in the system as finished this week, your manager says: “Just move it to last week.” Put what you do in the right order.",
      "kind": "order",
      "items": [
-      "Ask what really happened",
-      "Check it at the source",
-      "Correct if it was wrong, otherwise not",
-      "Write the explanation for the meeting"
+      "Ask when the people involved say the job was really done",
+      "Check at the source whether that answer holds",
+      "Change the date only if that shows it is wrong",
+      "Write down for the meeting what you did and why"
      ],
      "why": "First the facts, then the decision about the number, and after that the story that goes with it."
     },
@@ -2954,7 +2954,7 @@ export default {
    "said": "What you hear at the client: “On average it takes us 20 days.”",
    "recall": [
     {
-     "q": "A board shows only “average lead time 12 days”. What can you not tell for certain from that one number?",
+     "q": "A board shows only “average lead time 12 days”, measured from order to delivery. Which of these things can you not get from that one number?",
      "options": [
       "That lead time is counted in days and not in hours",
       "How long the orders took altogether, on average",
@@ -3006,7 +3006,7 @@ export default {
    "practice": [
     {
      "kind": "match",
-     "q": "Match each description to the shape that fits it.",
+     "q": "You line up how long every job of one kind took. Match each description of those times to the name of the shape.",
      "pairs": [
       [
        "Nearly all cases lie close together",
@@ -3211,7 +3211,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "You write a weekly line on delivery times. What do you add? Choose all the right answers.",
+     "q": "Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Choose all the right answers.",
      "options": [
       "How many orders are behind the percentage",
       "Whether open orders are already past the promise",
@@ -3410,7 +3410,7 @@ export default {
    "said": "What you hear at the client: “The percentage has dropped, so the crew is doing worse.”",
    "recall": [
     {
-     "q": "Both kinds of work got better, yet the total fell. What is the most likely explanation to check?",
+     "q": "A crew does easy and hard jobs. For both the percentage on time went up, yet the percentage over all jobs together went down. What is the most likely explanation to check?",
      "options": [
       "The share of the hard work has gone up a great deal",
       "Both kinds have in fact quietly become worse in the end",
@@ -3422,7 +3422,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A manager points at a total percentage that fell. What do you ask for? Choose all the right answers.",
+     "q": "A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Choose all the right answers.",
      "options": [
       "The percentage per kind of work in both periods",
       "The number of cases per kind of work in both periods",
@@ -3449,7 +3449,7 @@ export default {
      "why": "Crew A has five times as many jobs, so it weighs more. Averaging 90 and 50 acts as if they were equal in size."
     },
     {
-     "q": "Two crews each have a 90th percentile of their lead time. How do you get a single one for both crews together?",
+     "q": "Each crew knows within how many days 90 percent of its jobs are done. That line is called the 90th percentile. How do you work it out for two crews together?",
      "options": [
       "You take the average of the two percentiles",
       "You give the crew with the most jobs more weight",
@@ -3461,18 +3461,18 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each situation to what you do to show it fairly.",
+     "q": "You want to put figures about two kinds of work or two crews on the board fairly. Match each case to what you do.",
      "pairs": [
       [
        "The total falls while both kinds rise",
        "Show the mix per kind"
       ],
       [
-       "Two percentages of groups of unequal size",
+       "One percentage for two groups of unequal size",
        "Add up the counts, then divide"
       ],
       [
-       "Two percentiles of two crews",
+       "One percentile for two crews together",
        "Work it out again on the single cases"
       ]
      ],
@@ -3482,7 +3482,7 @@ export default {
    "practice": [
     {
      "kind": "best",
-     "q": "Senior management wants one on-time number, but the mix shifts each month. What is the best proposal?",
+     "q": "Senior management wants one number: what share of all jobs was on time. The share of easy and hard jobs shifts every month. What is the best proposal?",
      "options": [
       "The total by itself, since that is what they ask for",
       "The total with the groups and the counts next to it",
@@ -3692,7 +3692,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "After a change of summary you want an honest wall board. What belongs on it? Choose all the right answers.",
+     "q": "The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Choose all the right answers.",
      "options": [
       "Average and median side by side for a while",
       "A mark at the month in which it was switched",
@@ -3708,7 +3708,7 @@ export default {
      "why": "Both summaries, the mark and the reason show where the jump comes from. Without the old months, or with one summary, nobody can see that."
     },
     {
-     "q": "You think a manager chose the switch on purpose to look better. Whom do you tell?",
+     "q": "A manager at the client had the average on the board replaced by the median, which makes his delivery time look shorter. You suspect he did it on purpose. Whom do you tell?",
      "options": [
       "Nobody; you leave the wall board as it is",
       "The manager’s crew, to gather support",
@@ -3733,7 +3733,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "The director wants to show only the new, nicer number. What is the best proposal?",
+     "q": "Since July delivery time has been worked out differently, which makes it look shorter. From now on the director wants to show only the new number. What is the best proposal?",
      "options": [
       "“Show the old one next to it for three months, with the reason.”",
       "“Fine, the new number is clear enough, nothing more is needed here.”",

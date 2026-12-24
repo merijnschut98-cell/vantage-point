@@ -89,18 +89,18 @@ export default {
           kind: 'all',
           hint: 'After the second sentence, does she know where she stands?',
           options: [
-            '“I see. No, this trial was about the ordinary boxes.”',
+            '“I see. This trial doesn’t show that, it was about ordinary boxes.”',
             '“Chilled, yes. Those come with rules of their very own.”',
             '“Chilled, yes. Not yet, we test those separately in March.”',
             '“I see. First a bit about how we set up the trial.”',
             '“Chilled, yes. I don’t know, they weren’t in the trial.”',
           ],
           answers: [
-            '“I see. No, this trial was about the ordinary boxes.”',
+            '“I see. This trial doesn’t show that, it was about ordinary boxes.”',
             '“Chilled, yes. Not yet, we test those separately in March.”',
             '“Chilled, yes. I don’t know, they weren’t in the trial.”',
           ],
-          why: 'No, not yet and I don’t know are all three an answer. “Rules of their very own” sounds expert, but she still doesn’t know whether this applies now. How the trial was set up can wait until she asks.',
+          why: 'Not shown, not yet and I don’t know are all three an answer. “Rules of their very own” sounds expert, but she still doesn’t know whether this applies now. How the trial was set up can wait until she asks.',
         },
         {
           q: 'Gijs asked what the second table costs. You said: “Two hours of work each afternoon.” He still looks doubtful. What do you say?',
@@ -129,7 +129,7 @@ export default {
           why: 'She was right that you said three, so “Right” fits. Without “Does that help?” the answer is good, and enough if she is already nodding. But she has just questioned your figure. If you ask nothing, she may still be on three while you move on.',
         },
         {
-          q: 'Carla cuts in: “Isn’t a second table like that an expensive joke?” It costs two hours a day and saves two days of waiting. Put your reaction in the right order.',
+          q: 'You propose a second checking table for returns. Carla cuts in: “Isn’t a second table like that rather expensive?” It costs two hours a day and saves two days of waiting. Put your response in the right order.',
           kind: 'order',
           hint: 'What does she have to notice first, before figures are any use?',
           items: [
@@ -290,7 +290,7 @@ export default {
           why: 'He knows you have a little more and the ink comes next. That he is talking over you is true, but then it is about him. “The whole story” asks far more than a sentence, and he won’t wait it out.',
         },
         {
-          q: 'You are explaining to Petra why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.',
+          q: 'You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.',
           kind: 'all',
           hint: 'Ask of each case: can this wait until your sentence is done?',
           options: [
@@ -305,7 +305,7 @@ export default {
             'Petra asks whether this affects the customer of next Friday',
             'A printer says sharply that his team is getting the blame',
           ],
-          why: 'A new fact, a question from the director and someone who is angry come first. The busy Tuesday can follow your sentence, and a coffee joke asks for a smile at most.',
+          why: 'A new fact and a question from the director come first. Someone who says sharply that his team is getting the blame only hears you once he has been heard. The busy Tuesday can follow your sentence, and a coffee joke asks for a smile at most.',
         },
         {
           q: 'Niels has finished about the press that leaves smudges. You were on the second cause: the files arrive late. Which sentence takes the floor back?',
@@ -320,7 +320,7 @@ export default {
           why: 'His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away.',
         },
         {
-          q: 'Niels cuts in for the third time, about the machine again. Petra has just stepped into the corridor to take a call. What is the best thing to say?',
+          q: 'You are explaining something to the team. Petra, the director, has just stepped into the corridor to take a call. Niels interrupts you for the third time, about the machine again. What is best?',
           kind: 'best',
           hint: 'What have you already tried the last two times?',
           options: [
@@ -498,7 +498,7 @@ export default {
       said: 'What a shift lead may say later: “I was winding you up with that question, and you just answered it.”',
       recall: [
         {
-          q: 'You are with the morning shift at the auction. Which questions treat something as true that you must look at first? Pick every correct one.',
+          q: 'You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Choose all that apply.',
           kind: 'all',
           hint: 'Put “is that so?” after each question and see where it means something.',
           options: [
@@ -580,7 +580,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each question to what it quietly treats as true.',
+          q: 'Some questions have something hidden in them that the asker already takes to be true. What is that for each of these questions?',
           kind: 'match',
           hint: 'Which sentence has to be right before the question makes sense?',
           pairs: [
