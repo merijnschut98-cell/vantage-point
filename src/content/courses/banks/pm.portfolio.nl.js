@@ -67,7 +67,7 @@ export default {
       ],
       answer: 'In 2028 ziet een orderpicker op zijn handheld waar een artikel ligt en loopt niemand meer door de gangen om het te vragen',
       close: 'In 2028 verlagen we de voorraadkosten met 12% en verhogen we de pickprestatie met 8% in de drie magazijnen, zoals de directie vraagt',
-      why: 'Een visie is een kort beeld van de toekomst, geschreven voor de mensen die ermee moeten leven. De eerste geeft een orderpicker iets om te herkennen. De 12% en 8% zijn doelen voor de directie, geen beeld. De slogan zou bij elk bedrijf passen en de migratievolgorde is een planning.',
+      why: 'Een visie is een kort beeld van de toekomst, geschreven voor de mensen die ermee moeten leven. De zin over de handheld geeft een orderpicker iets om te herkennen. De 12% en 8% zijn doelen voor de directie, geen beeld. De slogan zou bij elk bedrijf passen en de migratievolgorde is een planning.',
     },
     {
       id: 'b5',
@@ -432,7 +432,7 @@ export default {
       ],
       answer: 'Zonder besluit vóór 30 juni vervalt het zomerslot van de leverancier en geldt volgend jaar de reparatieofferte van € 210k',
       close: 'Er is een risico dat de machines in het komende jaar op enig moment uitvallen, wat de productie van de fabriek kan raken',
-      why: 'Het onderdeel over niet beslissen moet zeggen wat er gebeurt, wanneer en tegen welke kosten. De eerste zin geeft een datum, een gevolg en een bedrag. De andere drie zijn vaag: een risico zonder datum of getal, een verzoek om kennis te nemen en een mening.',
+      why: 'Het onderdeel over niet beslissen moet zeggen wat er gebeurt, wanneer en tegen welke kosten. De zin over 30 juni geeft een datum, een gevolg en een bedrag. De andere drie zijn vaag: een risico zonder datum of getal, een verzoek om kennis te nemen en een mening.',
     },
     {
       id: 'b27',

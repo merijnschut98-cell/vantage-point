@@ -2575,7 +2575,7 @@ export default {
           ],
           answer: 'Ik help netbeheerders het afzegpercentage van hun klussen omlaag te brengen',
           close: 'Ik help industriële bedrijven efficiënter te worden',
-          why: 'De eerste zin is smal en laat zien voor wie je werkt en welk probleem je oplost, dus is hij makkelijk te onthouden en door te vertellen. Een brede zin blijft vaag.',
+          why: 'De zin over netbeheerders is smal en laat zien voor wie je werkt en welk probleem je oplost, dus is hij makkelijk te onthouden en door te vertellen. Een brede zin blijft vaag.',
         },
         {
           q: 'Zet de onderdelen van een case van één A4 in de goede volgorde.',

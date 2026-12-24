@@ -478,7 +478,7 @@ export default {
       options: ['“Wat gaan jullie met de uitkomst doen?”', '“Welk besluit helpt dit je nemen?”', '“Wie krijgt het rapport als eerste te zien?”', '“Is er een reorganisatie gepland?”'],
       answer: '“Welk besluit helpt dit je nemen?”',
       close: '“Wat gaan jullie met de uitkomst doen?”',
-      why: '“Welk besluit helpt dit je nemen?” is direct en vriendelijk en nodigt uit tot een eerlijk antwoord. “Wat gaan jullie met de uitkomst doen” is ook goed en wint als je de vraag zachter wilt openen; de laatste twee beschuldigen of verraden je vermoeden.',
+      why: '“Welk besluit helpt dit je nemen?” is direct en vriendelijk en nodigt uit tot een eerlijk antwoord. “Wat gaan jullie met de uitkomst doen” is ook goed en wint als je de vraag zachter wilt openen; vragen wie het rapport als eerste ziet of of er een reorganisatie komt, beschuldigt of verraadt je vermoeden.',
     },
     {
       id: 'b41',
@@ -521,7 +521,7 @@ export default {
       options: ['“Verwacht 3 jaar, op de grens; bij 25% lagere baten 4 jaar. Eerst één machine ombouwen en drie maanden meten.”', '“Zeker 3 jaar: de productiemanager kent de baten van zijn afdeling het best en heeft het eerder gedaan.”', '“Een bandbreedte van laag, verwacht en hoog; de controller rekent de netto contante waarde uit en dan besluiten we.”', '“Iets optimistischer geschat zit het ruim onder de grens van 3 jaar, dus we kunnen beginnen.”'],
       answer: '“Verwacht 3 jaar, op de grens; bij 25% lagere baten 4 jaar. Eerst één machine ombouwen en drie maanden meten.”',
       close: '“Een bandbreedte van laag, verwacht en hoog; de controller rekent de netto contante waarde uit en dan besluiten we.”',
-      why: 'Het eerste antwoord is eerlijk over de grens, noemt wat er gebeurt bij tegenvallende baten en maakt van een onzekere ja een kleine, slimme stap. De bandbreedte met NPV is ook goed en wint als de directeur al akkoord is met de aanpak en alleen de berekening wil zien; hier mist ze de stap die het risico verkleint.',
+      why: '“Verwacht 3 jaar, op de grens” is eerlijk over de grens, noemt wat er gebeurt bij tegenvallende baten en maakt van een onzekere ja een kleine, slimme stap. De bandbreedte met NPV is ook goed en wint als de directeur al akkoord is met de aanpak en alleen de berekening wil zien; hier mist ze de stap die het risico verkleint.',
     },
   ],
 };

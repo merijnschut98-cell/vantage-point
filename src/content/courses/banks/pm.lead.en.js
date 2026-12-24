@@ -50,7 +50,7 @@ export default {
       q: 'Two of the four lines trialled the new handover checklist; the other two have done nothing yet. There is no limit on the number of trial lines and no deadline. Which sentence is still honest persuasion?',
       options: ['“Whoever commits today gets one of the last trial slots; after that it is over.”', '“The other three lines already use it, yours is still behind.”', '“Management expects everyone to take part, so you will soon stand alone with your objection.”', '“Lines 1 and 3 have used it for two weeks; here are their before and after figures.”'],
       answer: '“Lines 1 and 3 have used it for two weeks; here are their before and after figures.”',
-      why: 'Only the first sentence is true, and the other person would still agree if they knew what you were doing. The second invents evidence, the third a scarcity that is not there and the fourth hides behind a decision that has not been taken.',
+      why: 'Only the sentence about lines 1 and 3 is true, and the other person would still agree if they knew what you were doing. “The other three lines” is invented evidence, “the last trial slots” a scarcity that is not there, and saying management expects everyone to take part hides behind a decision that has not been taken.',
     },
     {
       id: 'b6',
@@ -125,7 +125,7 @@ export default {
       q: 'Mei quoted the wrong downtime figures twice in the weekly start. Which feedback follows the SBI structure?',
       options: ['“In Monday’s weekly start you quoted last week’s figures twice, so Joris started an action on a solved problem. How did you see it?”', '“You are sloppy with figures, I and the whole team notice it, so this really has to change right now, starting this week.”', '“On Monday the figures were wrong and the crew got annoyed; last month it happened too, and in the reporting and the planning.”', '“You don’t pay attention in the weekly start, so I assume the project doesn’t interest you and you would rather be somewhere else entirely.”'],
       answer: '“In Monday’s weekly start you quoted last week’s figures twice, so Joris started an action on a solved problem. How did you see it?”',
-      why: 'The first names the situation, observable behaviour and impact, and ends with a question. “Sloppy” is a label, “not interested” an interpretation, and the last stacks several points into one conversation.',
+      why: 'The feedback about last week’s figures names the situation, observable behaviour and impact, and ends with a question. “Sloppy” is a label, “not interested” an interpretation, and bringing in last month, the reporting and the planning stacks several points into one conversation.',
     },
     {
       id: 'b13',
@@ -190,7 +190,7 @@ export default {
       options: ['“Ruud, you do not give me any room with the client, do you? I have had enough of you shutting me out, so that I have to guess what follows.”', '“Ruud, I want to talk about this week’s client meetings. When I was not invited, I could not plan the follow-up. What did you mean by it?”', '“Ruud, can we talk about our roles with the client? I would like to understand how you see it, because a lot has happened with the client lately.”', '“Ruud, what a week! How was your weekend? And now that I have you: there was something with the client that is bothering me.”'],
       answer: '“Ruud, I want to talk about this week’s client meetings. When I was not invited, I could not plan the follow-up. What did you mean by it?”',
       close: '“Ruud, can we talk about our roles with the client? I would like to understand how you see it, because a lot has happened with the client lately.”',
-      why: 'The best opening names the subject straight away, talks about your impact and asks about his intention. The opening about roles is also good and wins when you cannot yet name the impact. The third accuses, and the fourth has a long run-up that makes Ruud tense.',
+      why: 'The best opening names the subject straight away, talks about your impact and asks about his intention. The opening about roles is also good and wins when you cannot yet name the impact. “You do not give me any room” accuses, and starting with the weekend is a long run-up that makes Ruud tense.',
     },
     {
       id: 'b19',
@@ -264,7 +264,7 @@ export default {
       options: ['Less waste and fewer delays when starting up the ovens in the morning', 'Start-up of oven 2 under 25 minutes on average, sometime this year', 'A calmer and better organised bakery with fewer last-minute fixes', 'Start-up of oven 2 in under 25 minutes, every time, on the 12th'],
       answer: 'Start-up of oven 2 in under 25 minutes, every time, on the 12th',
       close: 'Start-up of oven 2 under 25 minutes on average, sometime this year',
-      why: 'A target condition is concrete and measurable, with a date that is not far away. The second has a number but no date to experiment towards. “Less loss” and “calmer” are directions, not a condition.',
+      why: 'A target condition is concrete and measurable, with a date that is not far away. “Sometime this year” has a number but no date to experiment towards. “Less loss” and “calmer” are directions, not a condition.',
     },
     {
       id: 'b26',

@@ -478,7 +478,7 @@ export default {
       options: ['“What will you do with the result once it is ready?”', '“What decision will this help you make?”', '“Who gets the report first?”', '“Is a reorganisation planned?”'],
       answer: '“What decision will this help you make?”',
       close: '“What will you do with the result once it is ready?”',
-      why: '“What decision will this help you make?” is direct and kind and invites an honest answer. “What will you do with the result” is also good and wins when you want to open more softly; the last two accuse or give away your suspicion.',
+      why: '“What decision will this help you make?” is direct and kind and invites an honest answer. “What will you do with the result” is also good and wins when you want to open more softly; asking who sees the report first or whether a reorganisation is planned accuses or gives away your suspicion.',
     },
     {
       id: 'b41',
@@ -521,7 +521,7 @@ export default {
       options: ['“Expect 3 years, at the limit; with 25% lower benefits 4 years. First convert one machine and measure for three months.”', '“A certain 3 years: the production manager knows the benefits of their department best and has done it before.”', '“A range of low, expected and high; the controller works out the net present value, and then we decide together with the sponsor.”', '“Estimated a bit more optimistically it is well under the 3-year limit, so we can start now without a pilot.”'],
       answer: '“Expect 3 years, at the limit; with 25% lower benefits 4 years. First convert one machine and measure for three months.”',
       close: '“A range of low, expected and high; the controller works out the net present value, and then we decide together with the sponsor.”',
-      why: 'The first answer is honest about the limit, says what happens if benefits fall short and turns an uncertain yes into a small, smart step. The range with NPV is also good and wins when the director already agrees with the approach and only wants to see the calculation; here it lacks the step that reduces the risk.',
+      why: '“Expect 3 years, at the limit” is honest about the limit, says what happens if benefits fall short and turns an uncertain yes into a small, smart step. The range with NPV is also good and wins when the director already agrees with the approach and only wants to see the calculation; here it lacks the step that reduces the risk.',
     },
   ],
 };

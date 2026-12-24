@@ -121,7 +121,7 @@ export default {
       options: ['We are still looking into it, and I will get back to you as soon as I know more about what happened.', 'The export is missing lines 3 to 6. I’m checking with IT whether it is a setting, and you will have an update by 11:00.', 'The export is missing lines 3 to 6, probably because of last night’s system update. I’ll fix it and let you know once it is done.', 'The export has a hiccup that is being handled, so there is no reason to worry about the baseline.'],
       answer: 'The export is missing lines 3 to 6. I’m checking with IT whether it is a setting, and you will have an update by 11:00.',
       close: 'The export is missing lines 3 to 6, probably because of last night’s system update. I’ll fix it and let you know once it is done.',
-      why: 'A holding statement says what you know, what you are doing and when you will report back, without a cause you have not confirmed. The third reply names a cause that may turn out wrong and has no moment; the first has no fact and no moment; the fourth reassures without giving a fact.',
+      why: 'A holding statement says what you know, what you are doing and when you will report back, without a cause you have not confirmed. “Probably because of last night’s system update” names a cause that may turn out wrong and has no moment; “still looking into it” has no fact and no moment; “no reason to worry” reassures without giving a fact.',
     },
     {
       id: 'b12',
@@ -346,7 +346,7 @@ export default {
       options: ['Hi, a quick update ahead of Thursday: things are going fairly well, with a few points we can talk through.', 'Progress: two changeovers are shorter and the board is live. Risk: the pilot district is not chosen. A choice would help.', 'Decision requested: pilot district A or B by Friday. My advice is A. Without a choice the pilot slips a week.', 'Following our last talk: the team finished the board and the changeover card, and I would like to discuss next steps.'],
       answer: 'Decision requested: pilot district A or B by Friday. My advice is A. Without a choice the pilot slips a week.',
       close: 'Progress: two changeovers are shorter and the board is live. Risk: the pilot district is not chosen. A choice would help.',
-      why: 'Starting with the decision you ask, with your advice and what it unblocks, lets the sponsor act even if they read only the first line. The second draft buries the request under progress and a risk, and the other two give them nothing to decide.',
+      why: 'Starting with the decision you ask, with your advice and what it unblocks, lets the sponsor act even if they read only the first line. The draft that starts with progress buries the request under progress and a risk, and the other two give them nothing to decide.',
     },
     {
       id: 'b33',

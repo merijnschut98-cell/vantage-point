@@ -50,7 +50,7 @@ export default {
       q: 'Twee van de vier lijnen proefden de nieuwe overdrachtschecklist; de andere twee deden nog niets. Er is geen limiet op het aantal proeflijnen en geen deadline. Welke zin is nog eerlijk overtuigen?',
       options: ['“Wie vandaag nog toezegt, krijgt een van de laatste proefplekken; daarna is het voorbij.”', '“De andere drie lijnen werken er al mee, jouw lijn loopt nog achter.”', '“De directie vindt dat iedereen meedoet, dus je staat straks met je bezwaar in je eentje.”', '“Lijn 1 en 3 werken er twee weken mee; hier zijn hun cijfers van voor en na.”'],
       answer: '“Lijn 1 en 3 werken er twee weken mee; hier zijn hun cijfers van voor en na.”',
-      why: 'Alleen de eerste zin is waar en de ander zou nog instemmen als hij wist wat je deed. De tweede verzint bewijs, de derde een schaarste die er niet is en de vierde schermt met een besluit dat nog niet genomen is.',
+      why: 'Alleen de zin over lijn 1 en 3 is waar, en de ander zou nog instemmen als hij wist wat je deed. “De andere drie lijnen” is verzonnen bewijs, “de laatste proefplekken” een schaarste die er niet is, en wie zegt dat iedereen van de directie mee moet doen, schermt met een besluit dat nog niet genomen is.',
     },
     {
       id: 'b6',
@@ -125,7 +125,7 @@ export default {
       q: 'Mei heeft in de weekstart twee keer de verkeerde stilstandcijfers genoemd. Welke feedback volgt de SBI-opbouw?',
       options: ['“In de weekstart van maandag noemde je twee keer de cijfers van vorige week, waarna Joris een actie startte op een opgelost probleem. Hoe zag jij het?”', '“Je bent slordig met cijfers, en dat valt mij en het hele team op, dus dit moet nu echt anders, want zo kunnen we niet verder.”', '“Maandag klopten de cijfers niet en de ploeg ergerde zich; vorige maand gebeurde dat ook al, net als bij de rapportage en de planning.”', '“Je let niet op in de weekstart, dus ik neem aan dat het project je niet interesseert en dat je er liever niet bij bent, of liever helemaal ergens anders zit.”'],
       answer: '“In de weekstart van maandag noemde je twee keer de cijfers van vorige week, waarna Joris een actie startte op een opgelost probleem. Hoe zag jij het?”',
-      why: 'De eerste noemt situatie, waarneembaar gedrag en impact, en sluit af met een vraag. “Slordig” is een etiket, “niet geïnteresseerd” een interpretatie, en de laatste stapelt meerdere punten in één gesprek.',
+      why: 'De feedback over de cijfers van vorige week noemt situatie, waarneembaar gedrag en impact, en sluit af met een vraag. “Slordig” is een etiket, “niet geïnteresseerd” een interpretatie, en wie vorige maand, de rapportage en de planning erbij haalt, stapelt meerdere punten in één gesprek.',
     },
     {
       id: 'b13',
@@ -190,7 +190,7 @@ export default {
       options: ['“Ruud, jij gunt mij geen ruimte bij de klant, hè? Ik ben het zat dat je me buitensluit en ik het vervolg moet raden.”', '“Ruud, ik wil het hebben over de klantgesprekken van deze week. Toen ik niet was uitgenodigd, kon ik het vervolg niet plannen. Wat bedoelde je ermee?”', '“Ruud, kunnen we het over onze rollen bij de klant hebben? Ik wil graag snappen hoe jij het ziet, want er is de laatste weken veel gebeurd bij de klant.”', '“Ruud, wat een week! Hoe was jouw weekend? En nu ik je toch spreek: er zat nog iets bij de klant dat me dwarszit.”'],
       answer: '“Ruud, ik wil het hebben over de klantgesprekken van deze week. Toen ik niet was uitgenodigd, kon ik het vervolg niet plannen. Wat bedoelde je ermee?”',
       close: '“Ruud, kunnen we het over onze rollen bij de klant hebben? Ik wil graag snappen hoe jij het ziet, want er is de laatste weken veel gebeurd bij de klant.”',
-      why: 'De beste opening noemt meteen het onderwerp, spreekt over jouw impact en vraagt naar zijn bedoeling. De opening over rollen is ook goed en wint als je de impact nog niet kunt benoemen. De derde beschuldigt, en de vierde heeft een lange aanloop waardoor Ruud verkrampt.',
+      why: 'De beste opening noemt meteen het onderwerp, spreekt over jouw impact en vraagt naar zijn bedoeling. De opening over rollen is ook goed en wint als je de impact nog niet kunt benoemen. “Jij gunt mij geen ruimte” beschuldigt, en beginnen over het weekend is een lange aanloop waardoor Ruud verkrampt.',
     },
     {
       id: 'b19',
@@ -264,7 +264,7 @@ export default {
       options: ['Minder verlies en minder vertraging bij het opstarten van de ovens in de ochtend', 'Oven 2 gemiddeld onder 25 minuten opstarten, ergens dit jaar', 'Een rustiger en beter georganiseerde bakkerij met minder noodgrepen', 'Oven 2 opstarten in minder dan 25 minuten, elke keer, op de 12e'],
       answer: 'Oven 2 opstarten in minder dan 25 minuten, elke keer, op de 12e',
       close: 'Oven 2 gemiddeld onder 25 minuten opstarten, ergens dit jaar',
-      why: 'Een doeltoestand is concreet en meetbaar, met een datum die niet ver weg ligt. De tweede heeft wel een getal maar geen datum waar je naartoe kunt experimenteren. “Minder verlies” en “rustiger” zijn richtingen en geen toestand.',
+      why: 'Een doeltoestand is concreet en meetbaar, met een datum die niet ver weg ligt. “Ergens dit jaar” heeft wel een getal maar geen datum waar je naartoe kunt experimenteren. “Minder verlies” en “rustiger” zijn richtingen en geen toestand.',
     },
     {
       id: 'b26',

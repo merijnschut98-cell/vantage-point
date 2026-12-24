@@ -1871,7 +1871,7 @@ export default {
             '“Verbeter de stilstandsrapportage zodat die beter en sneller is dan nu”',
           ],
           answer: '“Als ploegleider wil ik de top 3 stopoorzaken, zodat de overdracht kort blijft”',
-          why: 'Het zegt wie het nodig heeft, wat die wil en waarom. De laatste optie heeft wel een “zodat”, maar “beter en sneller” is geen reden die iemand kan controleren.',
+          why: 'Het zegt wie het nodig heeft, wat die wil en waarom. “Verbeter de stilstandsrapportage” heeft wel een “zodat”, maar “beter en sneller” is geen reden die iemand kan controleren.',
         },
       ],
       parts: [
@@ -3402,7 +3402,7 @@ export default {
             'De tijd van begin tot klaar van één item',
           ],
           answer: 'De tijd van begin tot klaar van één item',
-          why: 'De eerste optie is Lean-cyclustijd op een station, de derde is lead time, inclusief wachten voordat het werk begint. Spreek in elk gesprek de definitie af.',
+          why: 'De tijd per stuk op één station is Lean-cyclustijd. Van aanvraag tot levering is lead time, inclusief wachten voordat het werk begint. Spreek in elk gesprek de definitie af.',
         },
         {
           q: 'Een item op het bord is al twaalf dagen in behandeling en nog niet af. Welke omschrijving past bij de work item age van dat item?',
@@ -3414,7 +3414,7 @@ export default {
             'Hoe oud de aanvraag was toen het werk begon',
           ],
           answer: 'Hoe lang een open item al onderweg is',
-          why: 'De eerste optie is cycle time, die ken je pas als iets af is; leeftijd laat nu al zien welk item te lang duurt.',
+          why: 'Hoe lang een afgerond item duurde is cycle time, die ken je pas als iets af is; leeftijd laat nu al zien welk item te lang duurt.',
         },
         {
           q: 'Je gebruikt de wet van Little om de doorlooptijd te voorspellen. Wanneer klopt die niet goed?',

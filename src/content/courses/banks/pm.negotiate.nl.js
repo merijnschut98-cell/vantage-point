@@ -118,7 +118,7 @@ export default {
       kind: 'match',
       q: 'Een inkoper opent een onderhandeling over een onderzoek met: “Wij denken dat dit 5 dagen waard is.” Je laatste drie vergelijkbare onderzoeken kostten 14 tot 16 dagen. Koppel elke mogelijke reactie aan wat ze doet.',
       pairs: [['“Laten we dan in het midden afspreken, op 10 dagen.”', 'Deelt het verschil'], ['“Dan is 5 het vertrekpunt; kunnen we 7 zeggen?”', 'Accepteert hun anker'], ['“5 dagen is gewoon te laag, en dit is waarom het niet kan kloppen.”', 'Houdt hun getal centraal'], ['“Hoe kom je op 5? Onze laatste drie vergelijkbare onderzoeken kostten 14 tot 16, dus we stellen er 15 voor.”', 'Herstart met een basis']],
-      why: 'Alleen de laatste reactie vraagt naar hun basis en legt je eigen getal, met reden, op tafel. Een tegenbod vlak bij hun getal accepteert het anker, erover discussiëren houdt het in het midden, en in het midden afspreken beloont wie het verst weg opende.',
+      why: 'Alleen “Hoe kom je op 5?” vraagt naar hun basis en legt je eigen getal, met reden, op tafel. Een tegenbod vlak bij hun getal accepteert het anker, erover discussiëren houdt het in het midden, en in het midden afspreken beloont wie het verst weg opende.',
     },
     {
       id: 'b12',

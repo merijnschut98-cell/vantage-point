@@ -2496,7 +2496,7 @@ export default {
           ],
           answer: 'I help grid operators bring down the cancellation rate of their jobs',
           close: 'I help industrial companies become more efficient',
-          why: 'The first sentence is narrow and shows who you work for and which problem you solve, so it is easy to remember and pass on. A broad sentence stays vague.',
+          why: 'The sentence about grid operators is narrow and shows who you work for and which problem you solve, so it is easy to remember and pass on. A broad sentence stays vague.',
         },
         {
           q: 'Put the parts of a one-page case in the right order.',
