@@ -33,7 +33,6 @@ export default {
       topic: "cause",
       level: 2,
       source: { lesson: "eng.improve.fishbone", quote: "It follows one chain, while real problems often have several contributing causes, each adding to the result." },
-      kind: "best",
       q: "A laminating plant makes glued panels. A supervisor's 5 whys for panels that peel at the edges ends at ‘the hall humidity is high’. The plant dries the hall and the peeling halves, but it does not go away. What is the best reading?",
       options: [
         "A second contributing cause is probably still at work, so go back to the facts about the peeling that remains",
@@ -42,7 +41,6 @@ export default {
         "Humidity is the main cause, so dry the hall even more until the peeling is gone",
       ],
       answer: "A second contributing cause is probably still at work, so go back to the facts about the peeling that remains",
-      close: "Humidity is the main cause, so dry the hall even more until the peeling is gone",
       why: "Peeling that falls but stays is typical of several contributing causes: humidity was one, not the whole story, and a single chain shows only one route. The remaining peeling has its own pattern in time and place, and the facts about it show what to look at next. Discarding the chain throws away what was right, and pushing the same lever further may cost a lot for little.",
     },
     {
@@ -50,7 +48,6 @@ export default {
       topic: "cause",
       level: 1,
       source: { lesson: "eng.improve.whys", quote: "Start from a sharp problem statement: what, where, how many, since when" },
-      kind: "best",
       q: "A film-wrapping line produces wrinkled foil, and the team wants to start a 5 whys. Which problem statement is the best start?",
       options: [
         "Wrinkled foil on the wrapping lines is a recurring problem that hurts our quality and needs a solution soon",
@@ -59,7 +56,6 @@ export default {
         "Too many packs are rejected for wrinkles, and that problem is the customer's biggest quality complaint this year",
       ],
       answer: "Wrinkles over 10 mm on about 5 percent of packs from wrapper 3 since week 21, under 1 percent before",
-      close: "Wrapper 3 needs a new sealing jaw, because most of the wrinkles start at the jaw on that machine",
       why: "A sharp statement says what, where, how many and since when, so that every why starts from the same, checked fact. The first and the last are vague, and the third already contains a solution before a single why has been asked.",
     },
     {
@@ -82,7 +78,6 @@ export default {
       topic: "cause",
       level: 3,
       source: { lesson: "eng.improve.isisnot", quote: "A true cause must explain every “is” and every “is not”." },
-      kind: "best",
       q: "A six-head filler underfills bottles. The data: only heads 2 and 5, on every shift, since Monday night; the same product runs fine on filler B; the filler was cleaned and reassembled on Monday night. Which theory is best at explaining every ‘is’ and ‘is not’?",
       options: [
         "The product is more viscous than usual, so the bottles fill slower and end up short of the line",
@@ -91,7 +86,6 @@ export default {
         "Heads 2 and 5 were refitted with a wrong spring or seal during Monday's cleaning of the whole filler",
       ],
       answer: "Heads 2 and 5 were refitted with a wrong spring or seal during Monday's cleaning of the whole filler",
-      close: "The product is more viscous than usual, so the bottles fill slower and end up short of the line",
       why: "Only the refitting explains why just two heads are affected, on every shift, from Monday night on. Viscosity would also hit the other heads and filler B, which runs the same product. Low air pressure or a new bottle lot would hit all six heads.",
     },
     {
@@ -146,7 +140,6 @@ export default {
       topic: "cause",
       level: 4,
       source: { lesson: "eng.improve.verify", quote: "“It stopped after the fix” is weaker, because many things change at once." },
-      kind: "best",
       q: "A foundry cuts porosity from about 3 percent to under 1 percent over six weeks after fitting a degassing filter. In the same week it also changed alloy supplier. The manager wants to close the problem. What is the best next step?",
       options: [
         "Credit the new alloy, because the supplier's certificates show a lower gas content than the old one",
@@ -155,7 +148,6 @@ export default {
         "Keep both changes and watch for another quarter, to see whether the under-1-percent level holds",
       ],
       answer: "Switch the filter off for a short quarantined batch on the new alloy, and see if porosity returns",
-      close: "Keep both changes and watch for another quarter, to see whether the under-1-percent level holds",
       why: "Two changes in one week means the drop cannot be credited to either. Putting the old condition back where it is safe and cheap, on a small quarantined batch, shows whether the filter really matters. Watching longer only repeats the same ambiguity, and certificates are no proof of what happens in the furnace.",
     },
 
@@ -190,7 +182,6 @@ export default {
       topic: "facts",
       level: 2,
       source: { lesson: "eng.improve.breakdown", quote: "Experts argue about splitting by count or by cost: a cheap defect may be frequent, an expensive one rare." },
-      kind: "best",
       q: "A glass bottle plant splits its rejects by count. Label wrinkles are the largest group, about 900 a week. Cracked necks come second, about 150 a week, but each one often jams the filler and costs far more. What is the best way to decide where to start?",
       options: [
         "Work on both groups at once, so that neither of them can drift upward while the other is fixed",
@@ -199,7 +190,6 @@ export default {
         "Put both on one scale, such as lost minutes or euros per week, and start with the costliest piece",
       ],
       answer: "Put both on one scale, such as lost minutes or euros per week, and start with the costliest piece",
-      close: "Start with the wrinkles, since counts are firm and cost estimates are open to argument in the team",
       why: "Count and cost can point at different groups, so most teams start from the count and then check the cost. Putting both on one scale, such as lost minutes including the filler stops, shows which piece is worth most. Choosing the necks on assumption skips the numbers, and choosing the wrinkles skips what each defect costs. Splitting the effort over both groups spreads the team thin and gives no clear piece to analyse.",
     },
     {
@@ -252,7 +242,6 @@ export default {
       topic: "facts",
       level: 3,
       source: { lesson: "eng.improve.data", quote: "Also check that nothing else changed at the same time, such as the product mix, the material lot or the shift pattern." },
-      kind: "best",
       q: "A coating team sees rework stay below its centre line for 9 days in a row after a new spray setting. In the same two weeks the customer's orders shifted towards a flat product that always gave less rework. What is the best conclusion?",
       options: [
         "The setting works: nine points on one side is a real shift, whatever else changed in those two weeks",
@@ -261,7 +250,6 @@ export default {
         "The setting does not work: the different mix explains the lower rework, so the setting can be dropped",
       ],
       answer: "The run is unlikely by chance, but the mix changed too, so compare equal products or switch back",
-      close: "The setting works: nine points on one side is a real shift, whatever else changed in those two weeks",
       why: "A long run on one side of the centre line is unlikely by chance, but only if nothing else changed. Here the mix changed too, so the shift may belong to the mix. Comparing equal products, or switching the setting back for a few days, separates the two. Dropping the setting is as hasty as rolling it out.",
     },
     {
@@ -305,7 +293,7 @@ export default {
       ],
       answer: "A fractional factorial screening all six in 16 runs, randomised, then follow-up on the few that matter",
       close: "Choose the two factors you trust most and run a full factorial on those two, with repeats",
-      why: "A fractional factorial uses a planned subset of the combinations, so all six factors are screened within the budget and the few that matter show up. One factor at a time misses interactions, and a full factorial does not fit the budget. Trusting two factors in advance repeats what the group already believes, which is the thing a screen should test.",
+      why: "A fractional factorial uses a planned subset of the combinations, so all six factors are screened within the budget and the few that matter show up. One factor at a time misses interactions. A full factorial on two factors is right once earlier tests have shown that those two matter; choosing them on trust repeats what the group already believes.",
     },
 
     // ---- a3 ----
@@ -341,11 +329,9 @@ export default {
       topic: "a3",
       level: 1,
       source: { lesson: "eng.improve.pdca", quote: "Experts argue about cycle size: a large A3 cycle over months, or many small experiments a week, as in Toyota Kata (Mike Rother, 2009), a routine built on small experiments." },
-      kind: "best",
       q: "A plant lead says an A3 cycle over months and small experiments every week are rival ways of working, and the plant must pick one. What is the best reply?",
       options: ["Pick the small experiments, since a cycle of months is too slow to learn from", "Pick the A3 cycle, since small experiments tell little about a big problem", "Run small experiments first and write the A3 afterwards, as a record of everything that was learned", "Use both: the A3 gives problem, target and plan, and small experiments test the countermeasures"],
       answer: "Use both: the A3 gives problem, target and plan, and small experiments test the countermeasures",
-      close: "Pick the small experiments, since a cycle of months is too slow to learn from",
       why: "The two work at different scales and most plants need both. The A3 holds the problem, the target and the plan for the months ahead, and small experiments inside it test each countermeasure quickly and cheaply. Picking only one loses either the direction or the speed of learning, and writing the A3 after the work turns it into a report for the wall.",
     },
     {
@@ -353,7 +339,6 @@ export default {
       topic: "a3",
       level: 2,
       source: { lesson: "eng.improve.a3", quote: "Current condition: how the process works now, as a sketch or chart from the floor, with numbers and the point of cause, where the problem first occurs." },
-      kind: "best",
       q: "An A3 owner has to fill the current-condition box for repeated stops of a bottle filler. Which content is best?",
       options: [
         "The full stop log of the last year as a printed table, so that nothing is left out of the picture",
@@ -362,7 +347,6 @@ export default {
         "The plant's downtime report from the planning system, with the filler highlighted in yellow",
       ],
       answer: "A sketch of the filler with the stops marked where they happen, and counts per type last month",
-      close: "The plant's downtime report from the planning system, with the filler highlighted in yellow",
       why: "The box shows how the process works now with facts from the floor, in a form that can be read in seconds. A sketch with counts shows where the stops happen. A full log hides the picture, opinions are not facts, and a plant-wide report does not show the filler's own pattern.",
     },
     {
@@ -417,7 +401,6 @@ export default {
       topic: "a3",
       level: 3,
       source: { lesson: "eng.improve.8d", quote: "Customers often set a deadline for D4 and D5, such as ten working days; a quick report gets accepted more easily than a true one." },
-      kind: "best",
       q: "A customer demands D4 and D5 within 10 working days. On day 8 the team has a plausible cause, a worn locating pin, from one measurement, but the test that would confirm it needs two more weeks. What is the best answer to the customer?",
       options: [
         "Send D4 as ‘under investigation’ and skip D5 until the next report, without attaching any evidence",
@@ -426,7 +409,6 @@ export default {
         "Ask the customer to hold the whole 8D until the test is finished, and send nothing before that",
       ],
       answer: "Send the containment results and the evidence so far, say the cause is not proven, and agree a test date",
-      close: "Send the worn pin as the root cause with the pin replacement as the action, and correct it later if needed",
       why: "A quick report is accepted more easily than a true one, but a wrong cause means the problem returns. The honest answer shows what is known, what is not, and when the proof comes. Sending the pin as the cause risks a repeat, and sending nothing or an empty step costs the customer's trust.",
     },
     {
@@ -454,7 +436,7 @@ export default {
       ],
       answer: "Ask what the rules protect, show in her data where late parts come from, and find a change that serves both",
       close: "Ask the steering group to instruct purchasing to change its rules, so that she has the authority she lacks",
-      why: "An owner without authority earns agreement by learning what the other side protects and showing her own facts, so the change is built together. ‘Good reasons’ is information about what must stay true. An order from the steering group may be obeyed but not understood. Narrowing the scope leaves the cause in place, and letting purchasing write the box hands over the problem.",
+      why: "An owner without authority earns agreement by learning what the other side protects and showing her own facts, so the change is built together. The steering group is an option once that talk gets stuck, but an order may be obeyed without being understood. Narrowing the scope leaves the cause in place.",
     },
 
     // ---- kaizen ----
@@ -473,7 +455,7 @@ export default {
       ],
       answer: "One event on one area, such as the final test cell, with a target from its data and operators on the team",
       close: "One event per plant on its largest defect, on the same three days with one facilitator for the three plants",
-      why: "An event works on one area, with a target taken from data and the people who do the work. 'Quality' in three plants is too wide to see a cause in a few days. Three parallel events share one facilitator, who cannot be present in all of them.",
+      why: "An event works on one area, with a target taken from data and the people who do the work. 'Quality' in three plants is too wide to see a cause in a few days. One event per plant would work with a facilitator in each; here one person has to be in three places.",
     },
     {
       id: "b32",
@@ -495,7 +477,6 @@ export default {
       topic: "kaizen",
       level: 2,
       source: { lesson: "eng.improve.vsm", quote: "Produce to takt (the pace of customer demand: the available time divided by the parts the customer wants), make flow continuous where you can, and where you can’t, use pull from a small, controlled store instead of push." },
-      kind: "best",
       q: "On a map, a stamping press pushes parts to welding on a weekly schedule. A pile of about five days' stock sits between them, and welding is sometimes starved and sometimes flooded. Which is the best direction for the future state?",
       options: [
         "Add a second welding cell, so that the pile of parts cannot grow in front of one cell any more",
@@ -504,7 +485,6 @@ export default {
         "Remove the stock completely at once and let the press feed the welding cell directly with the parts it makes",
       ],
       answer: "A small controlled store between them, with welding's withdrawals telling the press what to make",
-      close: "Make the weekly schedule more detailed, with a plan per day and per step in the stream",
       why: "Where flow cannot be continuous, pull from a small controlled store links the two steps to what is actually used. A finer schedule still pushes parts whether they are needed or not. A second cell adds capacity to a problem that is not about capacity, and removing the stock at once leaves each step at the mercy of the other.",
     },
     {
@@ -594,7 +574,6 @@ export default {
       topic: "kaizen",
       level: 4,
       source: { lesson: "eng.improve.system", quote: "The value stream map decides where; a kaizen event makes the big step; daily kaizen and keeping the standard hold the gain and keep improving." },
-      kind: "best",
       q: "A value stream map of a plant shows the longest wait in front of a curing oven that is loaded with a full rack at a time. Meanwhile operators keep raising small problems on their boards. How should events and daily kaizen split the work? What is the best plan?",
       options: [
         "Daily kaizen on its own: the small ideas of the operators will gradually remove the wait in front of the oven",
@@ -603,7 +582,6 @@ export default {
         "A series of events, one after another on the biggest waits the map shows, as events deliver more than small ideas do",
       ],
       answer: "An event on how the oven is loaded for the big step, then daily kaizen and the standard to keep the gain",
-      close: "A series of events, one after another on the biggest waits the map shows, as events deliver more than small ideas do",
       why: "The map decides where, an event makes the big step on that oven, and daily kaizen with the standard keeps and extends the gain. Small ideas alone will not change how a full-rack oven is loaded, and stopping the boards loses the daily flow of problems. Events without the daily routine tend to fade, however many you run.",
     },
   ],

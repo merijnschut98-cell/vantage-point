@@ -191,11 +191,9 @@ export default {
       topic: "bottleneck",
       level: 3,
       source: { lesson: "eng.flow.toc", quote: "Daarna verschuift de bottleneck vaak, en begin je bij stap 1." },
-      kind: "best",
       q: "Een fabriek zet een tweede lasrobot bij zijn bottleneck en de output stijgt met 30 procent. Een week later heeft de spuitcabine, die vroeger op onderdelen wachtte, een rij ervoor die niet meer weggaat, en de fabriek loopt nog steeds achter op de orders. Wat is de beste volgende stap?",
       options: ["Koop meteen een tweede spuitcabine, want de rij laat zien waar de volgende investering heen gaat","Geef meer werk vrij aan de lasrobots, want die hebben nu capaciteit die de rest van de fabriek kan gebruiken","Ga terug naar stap één: de bottleneck is waarschijnlijk naar de cabine verschoven, dus bepaal hem opnieuw","Verklaar het project geslaagd, want het doel van 30 procent is gehaald, en kijk volgend jaar opnieuw"],
       answer: "Ga terug naar stap één: de bottleneck is waarschijnlijk naar de cabine verschoven, dus bepaal hem opnieuw",
-      close: "Koop meteen een tweede spuitcabine, want de rij laat zien waar de volgende investering heen gaat",
       why: "Na een investering verschuift de bottleneck vaak, en begin je bij stap 1. De rij bij de cabine zegt dat de beperking nu daar zit, en regels die rond de lasrobot zijn gebouwd, zoals het vrijgavetempo en de buffers, moeten worden herzien. Meteen een cabine kopen slaat benutten en onderschikken over, die niets kosten. Meer werk naar de lasrobots sturen stapelt alleen WIP voor de cabine, en een winst van 30 procent waarbij orders tekortkomen is geen afgerond project.",
     },
     {
@@ -260,7 +258,7 @@ export default {
       options: ["Houd het op zo’n 10 tot 20 codes in de woorden van de operators, gegroepeerd naar verlies","Begin met vijf brede codes en laat de operators het detail in een vrije notitie schrijven","Gebruik 60 codes, maar laat de controller achteraf de juiste code kiezen op basis van het stoplog","Gebruik 60 codes en snoei de lijst na het eerste kwartaal bij op basis van de ongebruikte codes"],
       answer: "Houd het op zo’n 10 tot 20 codes in de woorden van de operators, gegroepeerd naar verlies",
       close: "Begin met vijf brede codes en laat de operators het detail in een vrije notitie schrijven",
-      why: "Een korte lijst in de woorden van de operators wordt gebruikt. Bij te veel codes kiest iedereen overig, en als meer dan zo’n 10 procent van de stilstand als overig wordt geboekt, werkt de lijst niet. Vijf brede codes is te grof voor een Pareto en een notitie is lastig op te tellen. De code achteraf kiezen is gokken.",
+      why: "Een korte lijst in de woorden van de operators wordt gebruikt. Bij te veel codes kiest iedereen overig, en als meer dan zo’n 10 procent van de stilstand als overig wordt geboekt, werkt de lijst niet. Vijf brede codes kan voor de eerste weken, maar is te grof voor een Pareto. De code achteraf kiezen is gokken.",
     },
     {
       id: "b25",
@@ -310,11 +308,9 @@ export default {
       topic: "oee",
       level: 4,
       source: { lesson: "eng.flow.oeecase", quote: "Alleen op de bottleneck, met verkochte orders, worden OEE-punten extra omzet." },
-      kind: "best",
       q: "Een fabriek heeft een vulmachine die de bottleneck is, met een OEE van 58 procent en alle output verkocht, en een etiketteermachine met ruim voldoende reserve en een OEE van 45 procent. De grootste tak van de verliesboom is kleine stops bij de vulmachine en storingen bij de etiketteermachine. Waar begint het verbeterteam het beste?",
       options: ["Bij de etiketteermachine, want die heeft met 45 procent de laagste OEE van de twee machines","Bij beide machines tegelijk, zodat geen van de twee de zwakke plek wordt","Bij de vulmachine: minder kleine stops daar worden extra goede stuks die verkocht kunnen worden","Eerst bij de etiketteermachine, want met zijn reserve is het veilig om dingen uit te proberen"],
       answer: "Bij de vulmachine: minder kleine stops daar worden extra goede stuks die verkocht kunnen worden",
-      close: "Bij de etiketteermachine, want die heeft met 45 procent de laagste OEE van de twee machines",
       why: "Op de bottleneck met verkochte orders wordt elk OEE-punt extra omzet. Bij de etiketteermachine bespaart een hogere OEE vooral uren, wat geld waard is maar geen omzet. Het laagste percentage is niet de beste plek om te beginnen, en het team over twee machines verdelen vertraagt de machine die de fabriek begrenst.",
     },
     {
@@ -381,7 +377,7 @@ export default {
       options: ["Vraag hem de omstelling stap voor stap uit het hoofd te beschrijven in plaats van te filmen","Film in plaats daarvan een jongere omsteller, die minder snel bezwaar maakt tegen het filmen","Zeg vooraf dat het proces wordt gefilmd en niet de persoon, en laat hem de verspilling zelf aanwijzen","Film zonder aankondiging en laat het management het resultaat eerst zien, voordat de omsteller het ziet"],
       answer: "Zeg vooraf dat het proces wordt gefilmd en niet de persoon, en laat hem de verspilling zelf aanwijzen",
       close: "Vraag hem de omstelling stap voor stap uit het hoofd te beschrijven in plaats van te filmen",
-      why: "De video is het punt: hij laat stappen zien die mensen niet meer opmerken, en de omsteller weet het best waar de verspilling zit. Hardop zeggen dat het proces wordt gefilmd en niet de persoon, en hem zelf de verspilling laten aanwijzen, maakt van weerstand eigenaarschap. Uit het hoofd beschrijven mist het lopen en wachten, en stiekem filmen of van persoon wisselen breekt vertrouwen.",
+      why: "De video laat stappen zien die mensen niet meer opmerken. Hardop zeggen dat het proces wordt gefilmd en niet de persoon, en hem zelf de verspilling laten aanwijzen, maakt van weerstand eigenaarschap. Uit het hoofd beschrijven kan als hij blijft weigeren, maar mist het lopen en wachten. Stiekem filmen of van persoon wisselen breekt vertrouwen.",
     },
     {
       id: "b36",
@@ -408,11 +404,9 @@ export default {
       topic: "changeover",
       level: 3,
       source: { lesson: "eng.flow.batch", quote: "Daar reken je eerst met een omsteltijdbudget (changeover time budget): beschikbare tijd min productietijd is de tijd die overblijft voor omstellen." },
-      kind: "best",
       q: "De bottleneck van een inpakfabriek moet acht producten draaien. De planner wil elk product elke dag, maar het omsteltijdbudget is al op. Wat is de beste aanpak?",
       options: ["Houd het dagelijkse ritme en haal de ontbrekende tijd uit de geplande onderhoudsvensters","Laat het budget het ritme bepalen: draai producten minder vaak, of verkort de omstelling","Houd het dagelijkse ritme en draai overwerk op de machines die niet de bottleneck zijn","Voeg de acht producten samen tot één grote serie, om de omstellingen helemaal te vermijden"],
       answer: "Laat het budget het ritme bepalen: draai producten minder vaak, of verkort de omstelling",
-      close: "Houd het dagelijkse ritme en haal de ontbrekende tijd uit de geplande onderhoudsvensters",
       why: "Op de bottleneck kost elke omstelminuut output voor de hele fabriek, dus de tijd die na de productie overblijft is een hard budget. Daarbinnen kies je tussen minder, grotere series en kortere omstellingen. Tijd uit onderhoud halen ruilt een zichtbaar verlies voor verborgen verliezen, overwerk elders helpt de bottleneck niet, en één serie kan geen acht producten bedienen.",
     },
     {
@@ -425,7 +419,7 @@ export default {
       options: ["Plan de spoedorders op een aparte machine, zodat het wiel er geen last meer van heeft","Laat verkoop per geval beslissen welke van de spoedorders het wiel mogen breken","Laat het wiel los en plan op klantorder via het ERP-systeem, voor meer flexibiliteit","Spreek vooraf af wanneer spoed erin mag, en houd per ronde tijd vrij voor spoedorders"],
       answer: "Spreek vooraf af wanneer spoed erin mag, en houd per ronde tijd vrij voor spoedorders",
       close: "Plan de spoedorders op een aparte machine, zodat het wiel er geen last meer van heeft",
-      why: "Een wiel geeft rust en voorspelbare omstellingen alleen als het wordt beschermd. Afspreken wanneer spoed erin mag, en per ronde tijd houden voor spoedorders en storingen, voorkomt dat het hele wiel telkens verschuift. Een aparte machine is er zelden, per geval beslissen is hoe het wiel afbrokkelt, en ERP-planning geeft willekeurige volgordes en lange reinigingen.",
+      why: "Een wiel geeft rust en voorspelbare omstellingen alleen als het wordt beschermd. Afspreken wanneer spoed erin mag, en per ronde tijd houden voor spoedorders en storingen, voorkomt dat het hele wiel telkens verschuift. Een aparte machine werkt als je er een met tijd over hebt, en dat is zelden zo. Per geval beslissen laat het wiel afbrokkelen.",
     },
     {
       id: "b40",

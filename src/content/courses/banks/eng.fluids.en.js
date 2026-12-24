@@ -146,7 +146,6 @@ export default {
         lesson: 'eng.fluids.valves',
         quote: 'Experts argue about the final element: a valve gives fast, fine control; a speed drive (next topic) wastes less.'
       },
-      kind: 'best',
       q: 'A pump lifts water to a tank 40 m above it. Most of the year it runs at part flow, and a control valve in the discharge line burns a lot of pressure. The plant considers a speed drive instead of the throttling, and a supplier says the power will fall with the cube of the speed. What is the best view?',
       options: [
         'A drive saves part of the valve loss, but the pump must still reach the lift, so the saving is smaller than the cube law says',
@@ -155,7 +154,6 @@ export default {
         'Keep the valve: it gives finer control than a drive and burns no extra energy at part flow'
       ],
       answer: 'A drive saves part of the valve loss, but the pump must still reach the lift, so the saving is smaller than the cube law says',
-      close: 'A drive saves nothing, since a pump that lifts water to a tank must run at full speed whatever the flow is',
       why: 'With a large static head, speed can only come down a limited way before the flow collapses, because the pump must still reach the head of the lift. The cube law holds for a system that is all friction. Here a drive does recover part of what the valve burns at part flow, but clearly less than the supplier says, so ask for the saving from the real system curve. Many plants combine a drive that sets the pressure with a valve for the last bit of trimming.'
     },
     {
@@ -536,7 +534,6 @@ export default {
         lesson: 'eng.fluids.lmtd',
         quote: 'A tight approach shrinks the LMTD, so the area must grow.'
       },
-      kind: 'best',
       q: 'A heat recovery exchanger can be bought with three plate packs. A tight approach recovers more heat but needs much more plate area. The supplier gives the simple payback of each step: from the loosest to the middle approach it is 2 years, from the middle to the tightest approach 10 years. The plant accepts steps that pay back within 5 years, as the Dutch energy-saving obligation asks, and the exchanger will run for at least 15 years. Which pack is the best choice?',
       options: [
         'The loosest pack: it has the smallest area, and extra plates are not worth their price',
@@ -545,7 +542,6 @@ export default {
         'Any pack, since the heat recovered is the same whichever approach is chosen'
       ],
       answer: 'The middle pack: its extra plates pay back within the limit, while the last step does not',
-      close: 'The tightest pack: it recovers the most heat and the exchanger runs for at least 15 years',
       why: 'The middle step pays back in 2 years, within the limit of 5; the last step pays back in 10 years, outside it, even if the exchanger lasts 15 years. A tight approach recovers a lot of heat, but each step costs more area for less extra heat. The loosest pack leaves a step with a 2-year payback unused, and the three packs do not recover the same heat.'
     },
     {
@@ -706,7 +702,6 @@ export default {
         lesson: 'eng.fluids.steamloss',
         quote: 'Dutch plants now also weigh e-boilers and heat pumps against gas; the gas and power prices decide.'
       },
-      kind: 'best',
       q: 'A supplier proposes an electric boiler to replace a gas-fired steam boiler: “99% efficient against 88%, so it must be cheaper to run.” What is the best response?',
       options: [
         'Reject it: electricity cannot reach the temperature that is needed to make steam in a boiler',
@@ -715,7 +710,6 @@ export default {
         'Accept it if the e-boiler lasts longer, since gas and electricity cost about the same per kWh of energy'
       ],
       answer: 'Compare the cost per unit of heat in the steam: electricity usually costs more per unit of energy than gas',
-      close: 'Efficiency decides: a boiler that wastes 1% makes steam cheaper than one that wastes 12%, whatever the price of the energy',
       why: 'The cost per MJ in the steam is the price per MJ of the energy divided by the efficiency. A better efficiency of 99% against 88% is worth about 12%, far less than the usual price gap between electricity and gas per unit of energy. The e-boiler pays when power is cheap, for instance in surplus hours, or when gas and CO₂ become dearer; network charges and taxes matter too. In the Netherlands the gas and power prices decide. Electric boilers can make steam, so that objection fails.'
     },
     {
@@ -744,7 +738,6 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Avoid double counting between projects that claim the same kWh.'
       },
-      kind: 'best',
       q: 'A compressor house uses 1,000,000 kWh a year. Project A repairs leaks and is written up as saving 20%. Project B fits a speed-controlled compressor and is written up as saving 15%, also on today’s use. The energy manager adds them and reports a saving of 35%. What is the best view?',
       options: [
         'Too high: project B saves 15% of what is left after project A, so the real total is below the two claims added',
@@ -753,7 +746,6 @@ export default {
         'Right, once both projects have run for a full year, since then the claims have been confirmed by the bills'
       ],
       answer: 'Too high: project B saves 15% of what is left after project A, so the real total is below the two claims added',
-      close: 'Right: both claims are a percentage of the same yearly use, so they can simply be added up to a total saving of 35%',
       why: 'Once project A has cut the use, project B can only save its 15% of what is left, not of the original use. In kWh: A saves 200,000 and leaves 800,000; B then saves 120,000 instead of the 150,000 it claims. The real total is 320,000 kWh, not 350,000, and the 30,000 kWh difference is counted twice. Write the second project against the situation after the first, or the report promises more than the bills will show. Waiting a year does not change this: the bills will show the lower total, and the projects do not strengthen one another here.'
     },
     {
@@ -764,7 +756,6 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Fix leaks before sizing a new compressor or boiler, or you buy capacity for losses.'
       },
-      kind: 'best',
       q: 'A dairy plans a new boiler for today’s peak steam demand. A trap survey finds failed traps that lose a large part of that peak, and bare valves and pipes lose more on top. Both repairs pay back within a year. The supplier offers a large boiler, sized for today’s peak plus a margin, or a smaller one that stays below today’s peak. What is the best plan?',
       options: [
         'Order the large boiler now and repair the traps later: the savings then show up as lower fuel use',
@@ -773,7 +764,6 @@ export default {
         'Order the smaller boiler now and repair the traps later: it then fits what the plant needs'
       ],
       answer: 'Repair traps and insulation first, measure the new peak and size the boiler on that plus a margin',
-      close: 'Repair the traps now but keep the order for the large boiler, so that a later rise in production is covered',
       why: 'Today’s peak includes the steam lost through failed traps and bare pipes. After the repairs the real demand is clearly lower, and the boiler can be sized on that with a margin. A boiler sized on today’s peak buys capacity for losses and then runs at low load, where its efficiency drops. The smaller boiler ordered before the repairs would fall short of today’s peak until they are done. Fix the demand first, measure again, then size the supply.'
     },
   ],

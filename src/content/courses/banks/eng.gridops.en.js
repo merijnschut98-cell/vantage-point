@@ -75,11 +75,9 @@ export default {
       topic: 'connect',
       level: 3,
       source: { lesson: 'eng.gridops.data', quote: 'A twin is only as good as its topology.' },
-      kind: 'best',
       q: 'An operator must finish a congestion calculation within six weeks for a district whose digital twin rests on LV connections that are about 70% right. The result decides how many new connections fit. What is the best way to deal with the data?',
       options: ['Run the calculation as it is and add a safety margin for the error in the register, then repeat it when the cleanup of the GIS is complete', 'Verify the topology first where the model shows overload, with station and per-street smart-meter data, and accept less accuracy elsewhere', 'Postpone the calculation until the whole GIS register of the region has been cleaned up, and then run it on the clean data', 'Replace the twin by the load measured at the primary substation, without any model of the LV network below it'],
       answer: 'Verify the topology first where the model shows overload, with station and per-street smart-meter data, and accept less accuracy elsewhere',
-      close: 'Run the calculation as it is and add a safety margin for the error in the register, then repeat it when the cleanup of the GIS is complete',
       why: 'Wrong topology gives wrong congestion answers for whole streets, so a margin on a bad model does not repair it; a margin fits a small random error, not a house on the wrong cable. A region-wide cleanup would take years and decay again. Verifying where the decision is made, with measurements per station and street (privacy rules limit smart-meter data to that level), gives a usable answer in time.',
     },
     {
@@ -220,7 +218,7 @@ export default {
       options: ['Start with bundling, because the biggest waste has the most to win and travel is where crews lose most', 'Let the crew leader decide, because the crew knows the work best', 'Run both at once, so no waste is left, and measure again after a year', 'Ask how many points of the shift each one gives back, not how big the waste is that it targets'],
       answer: 'Ask how many points of the shift each one gives back, not how big the waste is that it targets',
       close: 'Start with bundling, because the biggest waste has the most to win and travel is where crews lose most',
-      why: 'The biggest waste is not automatically the biggest gain: what counts is the part an intervention removes. Bundling may remove only a quarter of the travel, kitting half of the material and searching time. Asking for the points each would free settles the order on facts. Starting with the biggest waste is the tempting second choice.',
+      why: 'The biggest waste is not automatically the biggest gain: what counts is the part an intervention removes. Bundling may remove only a quarter of the travel, kitting half of the material and searching time. Asking for the points each would free settles the order on facts. Starting with the biggest waste is defensible only when nobody can estimate the gain.',
     },
 
     // ---- outage: Outages and asset risk ----
@@ -291,11 +289,9 @@ export default {
       topic: 'outage',
       level: 3,
       source: { lesson: 'eng.gridops.assets', quote: 'such as switching it only remotely so nobody stands in front of it' },
-      kind: 'best',
       q: 'An operator finds that a type of MV switchgear has a failure mode that can cause an internal arc. 40 units of that type are in the grid and the budget allows replacing 6 a year. 9 of them are in stations that feed a hospital or a tunnel, and the 12 oldest are in industrial areas. What is the best approach?',
       options: ['Replace the 12 oldest first, because age is the strongest sign of the failure mode and they have been under load the longest', 'Replace 6 randomly chosen units a year, so that no region is favoured and the budget is spread evenly', 'Wait for the first failure of a unit before acting, since the failure probability per unit is low in any given year', 'Have the 40 units operated remotely now, and replace by consequence, starting with the 9 at the hospital and the tunnel'],
       answer: 'Have the 40 units operated remotely now, and replace by consequence, starting with the 9 at the hospital and the tunnel',
-      close: 'Replace the 12 oldest first, because age is the strongest sign of the failure mode and they have been under load the longest',
       why: 'A known weakness in a type is a type issue: it gets a programme across the whole population, with an interim measure meanwhile, such as remote-only switching so nobody stands in front of the cabinet. The likelihood is the same for all 40, so the order of replacement follows the consequence. Age is a weaker guide than consequence here; the oldest in industrial areas come after the units that feed a hospital and a tunnel.',
     },
     {
