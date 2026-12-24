@@ -126,4 +126,4 @@ The other 106 are rightly gone. In speak.voice all 19 were read again: the runne
 
 ### Spoilers
 
-No new explanation gives away the answer of a question that comes later in its lesson. This was checked by reading and with a word comparison per module, in Dutch.
+None found. The check was a word comparison, per module and in Dutch, of every new explanation with the answers of the other questions; the hits were read by hand. It does not catch an answer given away in other words.
