@@ -678,7 +678,7 @@ export default {
           q: 'An engineer shows a colourful FEA plot of a frame with one red spot. What does the red spot tell you on its own?',
           options: [
             'That the frame will crack at that spot in service',
-            'That the steel there is of a lower grade than elsewhere',
+            'That the stress there is above the yield strength of the steel',
             'Little, without the scale, loads and supports',
             'That the frame was modelled too coarsely',
           ],
@@ -887,7 +887,7 @@ export default {
       title: 'Yield, tensile strength and safety factor',
       pre: [
         {
-          q: 'A structural steel is called S355. What does the 355 stand for?',
+          lintOk: 'Carbon content in hundredths of a percent is how names such as C45 work, a real mix-up with S355.', q: 'A structural steel is called S355. What does the 355 stand for?',
           options: [
             'The carbon content, in hundredths of a percent',
             'The maximum service temperature in °C',
@@ -1445,7 +1445,7 @@ export default {
           why: 'J2 and K2 are both tested at −20 °C, but K2 requires more energy (40 J against 27 J). The difference is in toughness, not strength.',
         },
         {
-          q: 'Which of these materials shows no ductile-to-brittle transition and stays tough in deep cold?',
+          lintOk: 'Grey cast iron is a common machine material, so a believable guess for staying tough in the cold.', q: 'Which of these materials shows no ductile-to-brittle transition and stays tough in deep cold?',
           options: [
             'S235JR structural steel',
             'Grey cast iron, as used for machine beds',
@@ -1456,7 +1456,7 @@ export default {
           why: 'Austenitic stainless steel and aluminium keep their toughness at low temperatures; carbon steels and cast iron lose it.',
         },
         {
-          q: 'Electroplated 12.9 bolts on a press tool crack two days after assembly, without any overload. What is the most likely cause?',
+          lintOk: 'A low tightening torque is a real cause of bolt failures, through fatigue, but not of cracks after two days at rest.', q: 'Electroplated 12.9 bolts on a press tool crack two days after assembly, without any overload. What is the most likely cause?',
           options: [
             'Fatigue from the press strokes in two days',
             'A tightening torque that was set too low',
@@ -1678,7 +1678,7 @@ export default {
           why: 'XRF reads heavier elements such as Cr, Ni and Mo well, but not carbon; C45 and a low-carbon steel differ mainly in carbon.',
         },
         {
-          q: 'A 3.1 certificate for 42CrMo4, quenched and tempered, Ø60, shows Rp0.2 = 620 MPa, while the standard asks for at least 650 MPa at this size. What do you do?',
+          lintOk: '"Close enough" is the real temptation with a value just under the standard.', q: 'A 3.1 certificate for 42CrMo4, quenched and tempered, Ø60, shows Rp0.2 = 620 MPa, while the standard asks for at least 650 MPa at this size. What do you do?',
           options: [
             'Accept it: 620 is close enough to 650 for most use',
             'Accept it, but tighten the bolts a little less',
@@ -2129,7 +2129,7 @@ export default {
           why: 'Fitting, brushing or oiling destroys the fine marks a lab needs to read the fracture.',
         },
         {
-          q: 'A flat, grainy fracture on a cold steel part shows chevron marks. What do they show?',
+          lintOk: 'Ripples on a weld bead do show the direction of welding, so this is a real mix-up with chevron marks.', q: 'A flat, grainy fracture on a cold steel part shows chevron marks. What do they show?',
           options: [
             'How many load cycles the part has seen',
             'The hardness of the steel near the surface',
@@ -2761,7 +2761,7 @@ export default {
           why: 'With the same shape you have the same volume. Aluminium has a density of about 2,700 kg/m³ against 7,850 for steel, so it weighs about a third.',
         },
         {
-          q: 'Why do food plants often specify 316 rather than 304 stainless steel?',
+          lintOk: 'Price and availability are real reasons in a material choice, here the wrong way round.', q: 'Why do food plants often specify 316 rather than 304 stainless steel?',
           hint: 'Think of what gets onto the steel in a food plant, also during cleaning.',
           options: [
             '316 is cheaper, and easier to buy in sheet, bar and tube sizes',
@@ -2973,11 +2973,10 @@ export default {
       ],
       said: 'What engineers say: “The drawing says 58 to 62 HRC, we measure 48. At 48 that gear is just soft; it was never going to last. Cut one and check the case depth.”',
       recall: [
-        {
-          q: 'Which hardness scale is typically used for hardened steel?',
-          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy (impact energy)', 'Mohs (for minerals)'],
+        { q: 'Which hardness scale is typically used for hardened steel?',
+          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy', 'Vickers, small load (HV)'],
           answer: 'Rockwell C (HRC)',
-          why: 'HRC is the standard scale for hardened steels; HB for softer steels and castings.',
+          why: 'HRC is the standard scale for hardened steels; HB is for softer steels and castings. Vickers works on any material, but is mostly used for thin layers. Charpy measures toughness, not hardness.',
         },
         {
           q: 'Why is steel tempered after quenching?',
@@ -3312,15 +3311,15 @@ export default {
       title: 'Choosing and substituting materials',
       pre: [
         {
-          q: 'Aluminium costs several times more per kg than structural steel. Can an aluminium part still be the cheaper option?',
+          lintOk: '"The price per kg decides" is exactly the reasoning the question puts to the test.', q: 'Aluminium costs several times more per kg than structural steel. Can an aluminium part still be the cheaper option?',
           options: [
             'Yes, per part: less mass, faster machining',
             'No: the price per kg decides in the end',
-            'Yes, but it must be welded rather than machined',
-            'Yes, but it must stay under 100 grams',
+            'No: the part has to be thicker and then costs even more',
+            'Yes, but then you have to count the fuel it saves',
           ],
           answer: 'Yes, per part: less mass, faster machining',
-          why: 'Aluminium weighs about a third of steel and machines much faster, so the cost per part can come out lower.',
+          why: 'Aluminium weighs about a third of steel and machines much faster, so the cost per part can come out lower, even if the part gets a bit thicker and without counting fuel.',
         },
       ],
       parts: [

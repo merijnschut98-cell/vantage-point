@@ -683,7 +683,7 @@ export default {
           q: 'Een engineer laat een kleurrijke FEM-plot van een frame zien met één rode vlek. Wat zegt die rode vlek op zichzelf?',
           options: [
             'Dat het frame op die plek gaat scheuren in bedrijf',
-            'Dat het staal daar van een lagere kwaliteit is dan elders',
+            'Dat de spanning daar boven de vloeigrens van het staal ligt',
             'Weinig, zonder schaal, lasten en opleggingen',
             'Dat het frame te grof is gemodelleerd',
           ],
@@ -805,7 +805,7 @@ export default {
           why: 'Een echte piek stabiliseert bij een fijner mesh; een die blijft klimmen in een scherpe hoek is een artefact van het model.',
         },
         {
-          q: 'Je mag vóór een ontwerpreview maar één vraag stellen over een FEM-resultaat. Welke geeft het meeste inzicht?',
+          lintOk: 'Asking for the software and version is a real review habit; the why says it tells little on its own.', q: 'Je mag vóór een ontwerpreview maar één vraag stellen over een FEM-resultaat. Welke geeft het meeste inzicht?',
           options: [
             'Hoeveel elementen had het mesh in totaal?',
             'Welk softwarepakket en welke versie is gebruikt?',
@@ -892,7 +892,7 @@ export default {
       title: 'Vloeigrens, treksterkte en veiligheidsfactor',
       pre: [
         {
-          q: 'Een constructiestaal heet S355. Waar staat die 355 voor?',
+          lintOk: 'Carbon content in hundredths of a percent is how names such as C45 work, a real mix-up with S355.', q: 'Een constructiestaal heet S355. Waar staat die 355 voor?',
           options: [
             'Het koolstofgehalte, in honderdsten van een procent',
             'De maximale gebruikstemperatuur in °C',
@@ -1228,7 +1228,7 @@ export default {
           why: 'A is de rek bij breuk: hoeveel langer de meetlengte na de breuk is, in procenten. Rm, ReH en Rp0,2 zijn spanningen, geen uitrekking.',
         },
         {
-          q: 'Je moet de hardheid controleren van een geharde laag van 0,5 mm diep, op een doorgezaagde, gepolijste doorsnede van een tandwiel. Welke meting past?',
+          lintOk: 'A file test is a real quick hardness check on the shop floor, too crude for a thin layer.', q: 'Je moet de hardheid controleren van een geharde laag van 0,5 mm diep, op een doorgezaagde, gepolijste doorsnede van een tandwiel. Welke meting past?',
           options: [
             'Brinell met een kogel van 10 mm, voor een grote gemiddelde indruk',
             'Rockwell C op de buitenkant van de tand',
@@ -1336,7 +1336,7 @@ export default {
       title: 'Taaiheid, brosse breuk en de kerfslagproef',
       pre: [
         {
-          q: 'Twee constructiestaalsoorten heten S355JR en S355J2. Wat is het verschil?',
+          lintOk: 'Reading J2 as a stronger grade than JR is the central misconception of this pre-question.', q: 'Twee constructiestaalsoorten heten S355JR en S355J2. Wat is het verschil?',
           options: [
             'J2 is kerfslaggetest bij −20 °C, JR bij +20 °C',
             'J2 heeft een hogere vloeigrens dan JR, zo’n 10% meer',
@@ -1461,7 +1461,7 @@ export default {
           why: 'Austenitisch rvs en aluminium houden hun taaiheid bij lage temperatuur; koolstofstaal en gietijzer verliezen die.',
         },
         {
-          q: 'Elektrolytisch verzinkte 12.9-bouten op een persgereedschap scheuren twee dagen na de montage, zonder overbelasting. Wat is de meest waarschijnlijke oorzaak?',
+          lintOk: 'A low tightening torque is a real cause of bolt failures, through fatigue, but not of cracks after two days at rest.', q: 'Elektrolytisch verzinkte 12.9-bouten op een persgereedschap scheuren twee dagen na de montage, zonder overbelasting. Wat is de meest waarschijnlijke oorzaak?',
           options: [
             'Vermoeiing door de persslagen in twee dagen',
             'Een aanhaalmoment dat te laag stond',
@@ -1557,7 +1557,7 @@ export default {
       title: 'Materiaalcertificaten, traceerbaarheid en verwisselingen',
       pre: [
         {
-          q: 'Op het eind van een stalen staaf staat een geverfde code als “H 4417852”. Wat is dat?',
+          lintOk: 'A customer order number is often painted or tagged on stock, a believable reading of a code on a bar.', q: 'Op het eind van een stalen staaf staat een geverfde code als “H 4417852”. Wat is dat?',
           options: [
             'Het ordernummer van de klant, voor de expeditie',
             'Het tekeningnummer van het onderdeel dat eruit gemaakt wordt',
@@ -1683,7 +1683,7 @@ export default {
           why: 'XRF leest zwaardere elementen zoals Cr, Ni en Mo goed, maar geen koolstof; C45 en een laagkoolstofstaal verschillen vooral in koolstof.',
         },
         {
-          q: 'Een 3.1-certificaat voor 42CrMo4 veredeld, Ø60, toont Rp0,2 = 620 MPa, terwijl de norm bij deze maat minstens 650 MPa vraagt. Wat doe je?',
+          lintOk: '"Close enough" is the real temptation with a value just under the standard.', q: 'Een 3.1-certificaat voor 42CrMo4 veredeld, Ø60, toont Rp0,2 = 620 MPa, terwijl de norm bij deze maat minstens 650 MPa vraagt. Wat doe je?',
           options: [
             'Accepteren: 620 ligt dicht genoeg bij 650 voor het meeste gebruik',
             'Accepteren, maar de bouten iets minder aanhalen',
@@ -2010,7 +2010,7 @@ export default {
       title: 'Een gebroken onderdeel lezen',
       pre: [
         {
-          q: 'Een stalen bout is gebroken. Het breukvlak is dof grijs en vezelig, en de bout is vlak naast de breuk zichtbaar dunner. Wat is er waarschijnlijk gebeurd?',
+          lintOk: 'Hydrogen embrittlement is a neighbouring failure mode of bolts from the same module.', q: 'Een stalen bout is gebroken. Het breukvlak is dof grijs en vezelig, en de bout is vlak naast de breuk zichtbaar dunner. Wat is er waarschijnlijk gebeurd?',
           options: [
             'Vermoeiing over vele maanden van trilling en last',
             'Brosse breuk in de kou, zonder enige waarschuwing',
@@ -2134,7 +2134,7 @@ export default {
           why: 'Passen, borstelen of oliën vernielt de fijne sporen die een lab nodig heeft om de breuk te lezen.',
         },
         {
-          q: 'Een vlak, korrelig breukvlak op een koud stalen onderdeel toont chevronlijnen. Wat laten die zien?',
+          lintOk: 'Ripples on a weld bead do show the direction of welding, so this is a real mix-up with chevron marks.', q: 'Een vlak, korrelig breukvlak op een koud stalen onderdeel toont chevronlijnen. Wat laten die zien?',
           options: [
             'Hoeveel lastwisselingen het deel heeft gehad',
             'De hardheid van het staal vlak onder het oppervlak',
@@ -2565,7 +2565,7 @@ export default {
           why: 'De kerf van de lasteen en de restspanningen bepalen het; normen geven dezelfde detailcategorie voor alle constructiestaalsoorten.',
         },
         {
-          q: 'Een gelaste staalconstructie gaat bij de lasteen scheuren door vermoeiing. Welke behandeling verhoogt de vermoeiingssterkte van een bestaande lasteen?',
+          lintOk: 'Cleaning is real upkeep of a weld and the one easy option here; it leaves the notch.', q: 'Een gelaste staalconstructie gaat bij de lasteen scheuren door vermoeiing. Welke behandeling verhoogt de vermoeiingssterkte van een bestaande lasteen?',
           options: [
             'De las met een staalborstel schoonmaken en ontvetten',
             'Er een extra laslaag bovenop leggen',
@@ -2766,7 +2766,7 @@ export default {
           why: 'Bij dezelfde vorm heb je hetzelfde volume. Aluminium heeft een dichtheid van ongeveer 2.700 kg/m³ tegen 7.850 voor staal, dus het weegt ongeveer een derde.',
         },
         {
-          q: 'Waarom schrijven voedingsfabrieken vaak rvs 316 voor in plaats van 304?',
+          lintOk: 'Detectability of fragments is a real demand in food plants, attached to a wrong property of 316.', q: 'Waarom schrijven voedingsfabrieken vaak rvs 316 voor in plaats van 304?',
           hint: 'Denk aan wat er in een voedingsfabriek op het staal komt, ook tijdens het schoonmaken.',
           options: [
             '316 is goedkoper, en makkelijker te krijgen in plaat, staf en buis',
@@ -2978,11 +2978,10 @@ export default {
       ],
       said: 'Wat engineers zeggen: “Op tekening 58 tot 62 HRC, wij meten 48. Met 48 is dat tandwiel gewoon zacht; dat gaat nooit lang mee. Zaag er eentje door en check de hardingsdiepte.”',
       recall: [
-        {
-          q: 'Welke hardheidsschaal gebruik je meestal voor gehard staal?',
-          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy (kerfslagenergie)', 'Mohs (voor mineralen)'],
+        { q: 'Welke hardheidsschaal gebruik je meestal voor gehard staal?',
+          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy', 'Vickers, kleine last (HV)'],
           answer: 'Rockwell C (HRC)',
-          why: 'HRC is de standaardschaal voor gehard staal; HB voor zachter staal en gietwerk.',
+          why: 'HRC is de standaardschaal voor gehard staal; HB is voor zachter staal en gietwerk. Vickers kan op elk materiaal, maar gebruik je vooral voor dunne lagen. Charpy meet taaiheid, geen hardheid.',
         },
         {
           q: 'Waarom wordt staal na het afschrikken ontlaten?',
@@ -3215,7 +3214,7 @@ export default {
           why: 'Het getal in de naam geldt voor de dunste producten. Bij 16 tot 40 mm dikte geeft de norm een minimum van 345 MPa. Dat gebruik je voor de beugel.',
         },
         {
-          q: 'Op het certificaat van een as staat 42CrMo4+QT. Wat betekent “+QT” achter de staalnaam?',
+          lintOk: 'Reading QT as "quality tested" is a natural guess from the letters.', q: 'Op het certificaat van een as staat 42CrMo4+QT. Wat betekent “+QT” achter de staalnaam?',
           options: [
             'Veredeld: gehard en ontlaten',
             'Kwaliteit getest door een derde partij',
@@ -3317,15 +3316,15 @@ export default {
       title: 'Materialen kiezen en vervangen',
       pre: [
         {
-          q: 'Aluminium kost per kg een paar keer zoveel als constructiestaal. Kan een aluminium onderdeel toch de goedkopere keuze zijn?',
+          lintOk: '"The price per kg decides" is exactly the reasoning the question puts to the test.', q: 'Aluminium kost per kg een paar keer zoveel als constructiestaal. Kan een aluminium onderdeel toch de goedkopere keuze zijn?',
           options: [
             'Ja, per stuk: minder massa, sneller verspanen',
             'Nee: de prijs per kg beslist uiteindelijk',
-            'Ja, maar dan moet het gelast worden in plaats van verspaand',
-            'Ja, maar dan moet het onder 100 gram blijven',
+            'Nee: het deel moet dikker worden en kost dan nog meer',
+            'Ja, maar dan moet je de bespaarde brandstof meetellen',
           ],
           answer: 'Ja, per stuk: minder massa, sneller verspanen',
-          why: 'Aluminium weegt zo’n derde van staal en verspaant veel sneller, dus de kosten per stuk kunnen lager uitvallen.',
+          why: 'Aluminium weegt zo’n derde van staal en verspaant veel sneller, dus de kosten per stuk kunnen lager uitvallen, ook als het deel wat dikker wordt en zonder brandstof mee te tellen.',
         },
       ],
       parts: [
@@ -3442,7 +3441,7 @@ export default {
           why: 'Het toegevoegde zwavel waardoor 303 goed snijdt, verlaagt de corrosiebestendigheid en de lasbaarheid.',
         },
         {
-          q: 'Een kostenbesparingsteam wil een as omzetten van 42CrMo4+QT naar een goedkopere equivalente soort uit een andere norm. Hoe moet de wijziging lopen?',
+          lintOk: 'Matching hardness as proof of equivalence is a real shortcut in material substitution.', q: 'Een kostenbesparingsteam wil een as omzetten van 42CrMo4+QT naar een goedkopere equivalente soort uit een andere norm. Hoe moet de wijziging lopen?',
           options: [
             'De inkoper beslist, want de soorten zijn volgens de tabel equivalent',
             'Productie probeert het eerst op één machine en beslist dan',

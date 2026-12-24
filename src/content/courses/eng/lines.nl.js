@@ -264,7 +264,7 @@ export default {
           why: 'Een buffer vangt stops op, maar producten wachten langer (meer doorlooptijd, de tijd van begin tot eind) en stops vallen minder op.',
         },
         {
-          q: 'Waar op een lijn levert een inspectiestap het meeste op?',
+          lintOk: 'Putting inspection where floor space happens to be free is how it often goes in practice.', q: 'Waar op een lijn levert een inspectiestap het meeste op?',
           options: [
             'Aan het eind van de lijn, als het werk klaar is',
             'Aan het begin van de lijn, vóór het eerste station',
@@ -623,10 +623,10 @@ export default {
           why: 'OEE is het deel van de ideale output dat echt wordt gehaald. Weekdoelen ervoor laten zien of de lijn naar de ontwerpsnelheid toe klimt.',
         },
         {
-          q: 'Welk van deze plannen is een discrete-eventsimulatie waard voordat de order de deur uit gaat?',
-          options: ['Eén losse machine met een gelijkmatige stroom van één soort onderdelen', 'De cyclustijd van één handmatige werkbank', 'Een nieuwe gekoppelde lijn met gedeelde robots en gemengde varianten', 'Een taktberekening uit de klantvraag'],
+          lintOk: 'An expensive cell sounds worth a simulation, but it stands alone; the lesson says a spreadsheet is enough then.', q: 'Welk van deze plannen is een discrete-eventsimulatie waard voordat de order de deur uit gaat?',
+          options: ['Een snellere vervanger voor één losse machine met één soort werk', 'Een dure robotcel die los van de andere machines werkt', 'Een nieuwe gekoppelde lijn met gedeelde robots en gemengde varianten', 'Een taktberekening uit de klantvraag'],
           answer: 'Een nieuwe gekoppelde lijn met gedeelde robots en gemengde varianten',
-          why: 'Simulatie loont waar stops en stations elkaar beïnvloeden, en dat laten gemiddelden niet zien.',
+          why: 'Simulatie loont waar stops en stations elkaar beïnvloeden, en dat laten gemiddelden niet zien. Voor een machine of cel die op zichzelf staat, hoe duur ook, volstaat een spreadsheet.',
         },
         {
           q: 'Voordat je op een simulatiemodel van een nieuwe lijn vertrouwt, welke eerste test moet het halen?',
@@ -1871,7 +1871,7 @@ export default {
           why: 'Een verkeerd, ontbrekend of gescheurd onderdeel verandert de curve, ook als er wel een onderdeel zit.',
         },
         {
-          q: 'Met welke set referentiedelen valideer je een check op een clip goed, voordat die in het controleplan komt?',
+          lintOk: 'Taking the first 100 passing parts as proof is a real validation mistake: it never tests a bad part.', q: 'Met welke set referentiedelen valideer je een check op een clip goed, voordat die in het controleplan komt?',
           options: ['Goede delen met een clip, en een flink aantal ervan per dienst', 'Eén fout deel zonder clip, één keer door de check', 'Goede delen, delen zonder clip en met een half ingedrukte clip', 'De eerste 100 delen die de clipcheck passeren'],
           answer: 'Goede delen, delen zonder clip en met een half ingedrukte clip',
           why: 'Je moet bewijzen dat elke faalwijze, ook het grensgeval, wordt afgekeurd, en dat goede delen doorgaan.',
@@ -2072,8 +2072,8 @@ export default {
           why: 'Detectie is achterstevoren geschaald: 10 betekent dat niets de fout vindt, 1 een bewezen automatische check.',
         },
         {
-          q: 'Welke faalwijzen vragen om voorkomen of automatische detectie, ook als ze zelden optreden?',
-          options: ['Die met een lage score voor optreden in de tabel', 'Die weinig kosten in het proces', 'Die de leverancier meldt', 'Die met een veiligheids- of wettelijk effect'],
+          lintOk: 'Delivery time is a real business priority, the near miss against "severity comes first".', q: 'Welke faalwijzen vragen om voorkomen of automatische detectie, ook als ze zelden optreden?',
+          options: ['Die met een lage score voor optreden in de tabel', 'Die in de fabriek veel herstelwerk geven', 'Die vooral de levertijd raken', 'Die met een veiligheids- of wettelijk effect'],
           answer: 'Die met een veiligheids- of wettelijk effect',
           why: 'Ernst gaat voor: een veiligheids- of wettelijke fout vraagt om voorkomen of automatische detectie, hoe zeldzaam ook.',
         },
@@ -2226,7 +2226,7 @@ export default {
       said: 'Wat operators zeggen: “Zes keer omgebouwd vandaag, daar gaat onze output.” Ombouwen is vloertaal voor omstellen naar een andere variant.',
       recall: [
         {
-          q: 'Een lijn staat een deel van de dienst stil voor omstellen. Wat betekent dat voor de output van de dienst?',
+          lintOk: 'Expecting buffers to absorb changeover minutes is the real misconception: buffers cover short stops at one station.', q: 'Een lijn staat een deel van de dienst stil voor omstellen. Wat betekent dat voor de output van de dienst?',
           options: ['Die blijft gelijk, want de buffers vangen de omstelminuten op', 'Die daalt, want in die tijd maakt de lijn niets', 'Die stijgt, want de stations rusten uit', 'Die daalt door het aantal wissels, niet door de duur'],
           answer: 'Die daalt, want in die tijd maakt de lijn niets',
           why: 'Elke minuut omstellen is een minuut zonder output, dus de dienst maakt minder producten.',
@@ -2321,9 +2321,9 @@ export default {
       title: 'Omstellen op een geautomatiseerde lijn: recepten, formaatdelen en SMED',
       pre: [
         {
-          hint: 'Het wisselen van onderdelen is vaak snel gepland. Wat moet er daarna nog gebeuren voordat de productie echt loopt?',
+          hint: 'Volg de stilstand van het laatste goede oude product tot het eerste goede nieuwe. Welk deel laat zich vooraf het slechtst plannen?',
           q: 'Welk deel van het omstellen duurt op een geautomatiseerde lijn vaak het langst?',
-          options: ['De nieuwe variant kiezen op het scherm en de order bevestigen', 'Met de orderlijst naar de lijn lopen', 'Nieuwe etiketten printen', 'Bijstellen en proefproducten maken tot een goed product'],
+          options: ['De nieuwe variant kiezen op het scherm en de order bevestigen', 'De formaatdelen losschroeven en wisselen', 'De lijn leegdraaien van de oude variant', 'Bijstellen en proefproducten maken tot een goed product'],
           answer: 'Bijstellen en proefproducten maken tot een goed product',
           why: 'Proberen en bijstellen kost vaak een groot deel van het omstellen, omdat de instellingen niet in één keer goed zijn.',
         },
@@ -2959,11 +2959,10 @@ export default {
           why: 'Sensoren brengen informatie binnen; ventielen, motoren en lampen zijn uitgangen.',
         },
         {
-          hint: 'HMI staat voor human-machine interface. Wat kun je doen terwijl je voor de machine staat en de kast dicht blijft?',
-          q: 'Wat kan een operator met de HMI?',
-          options: ['De sensoren van de machine opnieuw bedraden in de kast', 'De PLC vervangen als hij stuk is', 'De onderdelen meten die langskomen', 'De machinestatus en alarmen zien en recepten kiezen'],
+          hint: 'HMI staat voor human-machine interface. Wat kun je doen terwijl je voor de machine staat en de kast dicht blijft?', q: 'Wat kan een operator met de HMI?',
+          options: ['De sensoren van de machine opnieuw bedraden in de kast', 'Het programma van de PLC herschrijven', 'Meten of een onderdeel goed in de klem ligt', 'De machinestatus en alarmen zien en recepten kiezen'],
           answer: 'De machinestatus en alarmen zien en recepten kiezen',
-          why: 'De HMI is het touchscreen tussen de operator en de PLC.',
+          why: 'De HMI is het touchscreen tussen de operator en de PLC. Meten doen de sensoren, en het programma pas je aan met de software van de PLC.',
         },
         {
           q: 'Een machine staat midden in de cyclus stil. Welke vraag is het nuttigst om mee te beginnen?',
@@ -3127,7 +3126,7 @@ export default {
       recall: [
         {
           hint: 'PL staat voor performance level. Welke notatie draagt die afkorting, en ligt meer betrouwbaarheid verderop in de reeks of juist vooraan?',
-          q: 'Welke reeks beschrijft de performance levels van ISO 13849-1?',
+          lintOk: 'Machine safety standards come in types A, B and C, so a range of classes A to C is a real mix-up with performance levels.', q: 'Welke reeks beschrijft de performance levels van ISO 13849-1?',
           options: ['PL 1 tot PL 5, met 1 als hoogste', 'Klasse A tot klasse C', 'Niveau 0 tot niveau 10, met 10 als hoogste', 'PL a tot PL e, met e als hoogste'],
           answer: 'PL a tot PL e, met e als hoogste',
           why: 'PL a vraagt het minst van een veiligheidsfunctie, PL e het meest.',
@@ -3218,7 +3217,7 @@ export default {
       title: 'OEE op geautomatiseerde lijnen',
       pre: [
         {
-          q: 'Welk verlies aan productietijd wordt op geautomatiseerde lijnen het vaakst onderschat?',
+          lintOk: 'Planned maintenance is a real loss of production time, only one that is visible in the plan and so not underestimated.', q: 'Welk verlies aan productietijd wordt op geautomatiseerde lijnen het vaakst onderschat?',
           options: ['Microstops van seconden tot een paar minuten', 'Gepland onderhoud', 'Lange storingen', 'Omstellen naar een ander product op dezelfde lijn'],
           answer: 'Microstops van seconden tot een paar minuten',
           why: 'Korte vastlopers worden snel gereset en zelden opgeschreven, maar samen zijn ze een groot deel van de verloren tijd.',
@@ -3326,7 +3325,7 @@ export default {
         },
         {
           hint: 'Volg in gedachten één zo’n stop van begin tot eind. Wie merkt hem op, en wat gebeurt er daarna?',
-          q: 'Een geautomatiseerde lijn laat weinig stops zien, maar de output blijft laag. Waarom worden microstops vaak gemist?',
+          lintOk: 'Assuming short stops are booked under another heading, such as changeovers, is a believable data explanation.', q: 'Een geautomatiseerde lijn laat weinig stops zien, maar de output blijft laag. Waarom worden microstops vaak gemist?',
           options: [
             'Operators noteren ze als lange storingen in het storingsboek',
             'Ze worden als omstellen geteld',
@@ -3498,16 +3497,16 @@ export default {
           why: 'De alarmen erna volgen eruit.',
         },
         {
-          q: 'Waarom maak je een pareto-diagram van stops zowel op aantal als op verloren minuten?',
+          lintOk: '"The system asks for it" is what people say who make both charts from habit.', q: 'Waarom maak je een pareto-diagram van stops zowel op aantal als op verloren minuten?',
           options: ['Aantal is de echte maat, minuten zijn een extra controle', 'Aantal toont de korte stops, minuten het tijdverlies', 'Minuten bevatten ook het kwaliteitsverlies van de lijn', 'Het MES-systeem vraagt om deze weergaven'],
           answer: 'Aantal toont de korte stops, minuten het tijdverlies',
           why: 'Microstops en storingen vragen een andere aanpak, en elk komt in een ander diagram naar voren.',
         },
         {
-          q: 'Wat gebeurt er als operators bij elke korte stop een reden moeten invoeren?',
-          options: ['De OEE stijgt doordat stops worden vastgelegd', 'De PLC wordt trager door de extra invoer', 'Ze kiezen maar een reden om door te kunnen, dus de data klopt niet', 'De stops verdwijnen vanzelf zodra ze worden vastgelegd in het systeem'],
+          q: 'Wat gebeurt er meestal als operators bij elke korte stop een reden moeten invoeren?',
+          options: ['De OEE stijgt doordat stops worden vastgelegd', 'Je krijgt zo de echte oorzaken van de stops in beeld', 'Ze kiezen maar een reden om door te kunnen, dus de data klopt niet', 'Na een paar weken wordt de data beter, omdat iedereen de lijst kent'],
           answer: 'Ze kiezen maar een reden om door te kunnen, dus de data klopt niet',
-          why: 'Korte stops kun je beter automatisch indelen op de alarmcode.',
+          why: 'Operators willen door, dus ook wie de lijst goed kent, tikt het eerste item aan. Korte stops kun je beter automatisch indelen op de alarmcode.',
         },
         {
           q: 'Waarom geeft een rauwe alarmlog van een lijn een misleidend beeld van de echte oorzaken van de stops?',
@@ -3577,11 +3576,10 @@ export default {
       figure: 'eng.lines.case',
       title: 'Automatiseren of niet: arbeid, volume, variatie en kwaliteit',
       pre: [
-        {
-          q: 'Welke taak is de beste eerste kandidaat voor een robot?',
-          options: ['Losse prototypes in elkaar zetten', 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag', 'Kabelbomen op gevoel controleren, bij 40 varianten in één dienst', 'Retourproducten repareren'],
+        { q: 'Welke taak is de beste eerste kandidaat voor een robot?',
+          options: ['Een zware klus die één keer per week voorkomt', 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag', 'Fijn montagewerk met 40 varianten in kleine series', 'Krassen beoordelen waar operators het vaak over oneens zijn'],
           answer: 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag',
-          why: 'Het is repeterend, hoog in volume en altijd hetzelfde product.',
+          why: 'Het is repeterend, hoog in volume en altijd hetzelfde product. Zwaar werk dat zelden voorkomt, veel varianten of werk dat een oordeel vraagt, maken een eerste robot lastig.',
         },
       ],
       parts: [
@@ -3668,8 +3666,8 @@ export default {
         },
         {
           hint: 'Een robotfabrikant levert alleen de arm. Wat moet er allemaal nog gebeuren voordat er een werkende cel staat, en wie doet dat?',
-          q: 'Wat doet een integrator?',
-          options: ['Hij maakt de robotarm en levert die aan de cel', 'Hij ontwerpt, bouwt en programmeert de hele cel', 'Hij draait de cel in de nachtdienst', 'Hij financiert de investering van de cel'],
+          lintOk: 'Writing the requirements is the customer’s job and easily taken for the integrator’s.', q: 'Wat doet een integrator?',
+          options: ['Hij maakt de robotarm', 'Hij ontwerpt, bouwt en programmeert de hele cel', 'Hij schrijft de eisen waar de cel aan moet voldoen', 'Hij financiert de investering van de cel'],
           answer: 'Hij ontwerpt, bouwt en programmeert de hele cel',
           why: 'De robotfabrikant levert de arm; de integrator maakt er een werkende cel van.',
         },
@@ -3967,10 +3965,10 @@ export default {
           why: 'Terugverdienen voordat het product stopt is op zich niet genoeg: bedrijven willen hun geld vaak binnen een paar jaar terug, dus acht jaar stuit waarschijnlijk op weerstand. De uitgespaarde arbeid is juist het grootste deel van een terugverdientijd.',
         },
         {
-          q: 'Een fabriek overweegt een nieuwe robotcel. Welke situatie pleit het sterkst tegen nu automatiseren?',
-          options: ['Hoog volume en weinig varianten bij een stabiel product', 'Een krappe arbeidsmarkt', 'Een zware, repeterende taak', 'Een instabiel proces met veel afkeur'],
+          lintOk: 'A tight labour market is an argument for automating, the reversal a hasty reader makes with "against".', q: 'Een fabriek overweegt een nieuwe robotcel. Welke situatie pleit het sterkst tegen nu automatiseren?',
+          options: ['Operators die bang zijn dat de robot hun werk overneemt', 'Een krappe arbeidsmarkt', 'Een cel die drie keer zoveel kost als de robot zelf', 'Een instabiel proces met veel afkeur'],
           answer: 'Een instabiel proces met veel afkeur',
-          why: 'Automatisering vermenigvuldigt de problemen van een instabiel proces, en er is niemand die reageert.',
+          why: 'Automatisering vermenigvuldigt de problemen van een instabiel proces, en er is niemand die reageert. Dat de cel een paar keer zoveel kost als de robot is normaal, en zorgen van operators bespreek je vooraf.',
         },
         {
           q: 'Waarom leveren nieuwe geautomatiseerde cellen in de eerste maanden meestal niet de volle besparing?',
@@ -4045,10 +4043,10 @@ export default {
       title: 'Risico en waarde: NPV, opstartverlies en waarom automatiseringsprojecten mislukken',
       pre: [
         {
-          q: 'Waarom kan een cel met een terugverdientijd van 3 jaar toch een slechte investering zijn?',
-          options: ['Omdat de cel in drie diensten draait', 'Omdat de NPV positief uitkomt', 'Omdat het product stopt voordat de cel is terugverdiend', 'Omdat de robot in de cel een cobot is die zonder hek werkt'],
+          lintOk: 'A slower cobot is a real worry about the cell, but its output is already in the payback time; the why says so.', q: 'Waarom kan een cel met een terugverdientijd van 3 jaar toch een slechte investering zijn?',
+          options: ['Omdat de cel in drie diensten draait', 'Omdat de cel in één keer een groot bedrag kost', 'Omdat het product stopt voordat de cel is terugverdiend', 'Omdat een cobot in de cel langzamer werkt dan een gewone robot'],
           answer: 'Omdat het product stopt voordat de cel is terugverdiend',
-          why: 'De terugverdientijd zegt niks over of de besparing lang genoeg doorloopt.',
+          why: 'De terugverdientijd zegt niks over of de besparing lang genoeg doorloopt. Hoe snel de robot werkt en wat de cel kost, zitten al in die drie jaar.',
         },
       ],
       parts: [
@@ -4136,17 +4134,16 @@ export default {
           why: 'Herbruikbare robots houden waarde; productspecifieke tooling meestal niet.',
         },
         {
-          hint: 'Een case rust op schattingen van prijs, volume en draaitijd. Wat wil je over die schattingen weten voordat je tekent?',
-          q: 'Een analist voert een gevoeligheidsanalyse uit op een automatiseringscase. Wat laat die analyse zien?',
-          options: ['De exacte NPV van de cel', 'Hoe zeker de leverancier is van zijn offerte', 'Hoe de NPV verandert als één aanname verandert', 'Welke integrator de laagste prijs biedt voor de cel'],
+          hint: 'Een case rust op schattingen van prijs, volume en draaitijd. Wat wil je over die schattingen weten voordat je tekent?', q: 'Een analist voert een gevoeligheidsanalyse uit op een automatiseringscase. Wat laat die analyse zien?',
+          options: ['De exacte NPV van de cel', 'Hoe groot de kans is dat de cel zijn besparing haalt', 'Hoe de NPV verandert als één aanname verandert', 'Hoe de NPV uitvalt als meerdere aannames tegelijk tegenvallen'],
           answer: 'Hoe de NPV verandert als één aanname verandert',
-          why: 'Zo zie je op welke aanname de case echt rust.',
+          why: 'Je verandert één aanname tegelijk en ziet zo op welke aanname de case echt rust. Laat je er meer tegelijk tegenvallen, dan zie je dat niet, en hoe groot de kans is, zegt de analyse niet.',
         },
         {
-          q: 'Welke twee aannames kunnen een automatiseringscase in een echt project het sterkst verschuiven?',
-          options: ['Het robotmerk en de garantie van de grijper', 'De lengte van de kabel en de afmetingen van de cel', 'Het aantal robotassen en de grootte van de kast', 'Het opstartverlies en de restwaarde'],
+          lintOk: 'The robot arm and its warranty look like the big items of the case, but they are fixed in the quote.', q: 'Welke twee aannames kunnen een automatiseringscase in een echt project het sterkst verschuiven?',
+          options: ['De prijs van de robotarm en de garantie', 'De energieprijs en de onderhoudskosten van de robot', 'Het aantal robotassen en de grootte van de kast', 'Het opstartverlies en de restwaarde'],
           answer: 'Het opstartverlies en de restwaarde',
-          why: 'Opstartverlies en restwaarde bepalen vaak of de case standhoudt.',
+          why: 'Opstartverlies en restwaarde bepalen vaak of de case standhoudt. De prijs van de arm staat gewoon in de offerte, en energie en onderhoud zijn kleinere posten.',
         },
         {
           q: 'De cyclustijd in een offerte komt uit een datasheet, niet uit een test. Wat is het risico?',

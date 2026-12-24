@@ -108,7 +108,7 @@ export default {
           why: 'Dosing runs in parallel with cooling, so it usually adds no time to the cycle.',
         },
         {
-          q: 'What does too little clamp force typically cause?',
+          lintOk: 'Burn marks are a defect from the same parting area and venting, a real mix-up with flash.', q: 'What does too little clamp force typically cause?',
           options: ['Burn marks', 'Flash at the parting line', 'Dents above thick sections', 'Wet granules'],
           answer: 'Flash at the parting line',
           why: 'The melt pushes the mould open a fraction and plastic squeezes out between the halves.',
@@ -276,8 +276,8 @@ export default {
           why: 'The mould cannot open for the next shot before the screw has dosed it, so the 4 extra seconds of dosing add to the cycle.',
         },
         {
-          q: 'Where does most of the heat that melts the plastic come from?',
-          options: ['Friction from the turning screw', 'The heater bands around the barrel', 'The hot mould at the nozzle', 'The hot oil of the hydraulics'],
+          lintOk: 'Dryers heat the granules, so dryer air is a real mix-up about where the melting heat comes from.', q: 'Where does most of the heat that melts the plastic come from?',
+          options: ['Friction from the turning screw', 'The heater bands around the barrel', 'The hot mould at the nozzle', 'The hot air from the material dryer'],
           answer: 'Friction from the turning screw',
           why: 'The screw shears the plastic as it turns; the heater bands mainly hold the barrel at temperature.',
         },
@@ -596,10 +596,10 @@ export default {
           why: 'A case stands or falls with your own numbers. Better repeatability means less scrap, and that saving is yours to measure.',
         },
         {
-          q: 'A factory wants to combine two materials in one mould. Which part is a typical job for two-component moulding?',
-          options: ['A single-colour PP crate with a lid', 'A glass-filled nylon motor bracket', 'A clear PC lens for a lamp', 'A toothbrush with a soft grip'],
+          lintOk: 'A crate with a lid is the near miss of two-component moulding: two parts, but one material and no joint in the mould.', q: 'A factory wants to combine two materials in one mould. Which part is a typical job for two-component moulding?',
+          options: ['A single-colour PP crate with a lid', 'A glass-filled nylon motor bracket', 'A plastic part around a metal pin', 'A toothbrush with a soft grip'],
           answer: 'A toothbrush with a soft grip',
-          why: '2K moulds two plastics into one part in one press, here hard and soft.',
+          why: '2K moulds two plastics into one part in one press, here hard and soft. Plastic around a metal pin is overmoulding, and glass fibre is already in the granule.',
         },
         {
           q: 'A new medical moulder chooses between hydraulic and all-electric presses. Why do many medical moulders choose all-electric?',
@@ -913,7 +913,7 @@ export default {
       said: 'What setters say: “Water out is eight degrees warmer than water in. That circuit is half blocked; descale it before you touch the cooling time.”',
       recall: [
         {
-          q: 'A part may leave the mould as soon as its thickest section is stiff enough. Which two things can the setter change to get there faster?',
+          lintOk: 'Screw speed and metering stroke are real setter settings, only not the ones that stiffen the part sooner.', q: 'A part may leave the mould as soon as its thickest section is stiff enough. Which two things can the setter change to get there faster?',
           options: ['The wall thickness and the weight of the shot', 'The screw speed and the metering stroke', 'The clamp force and the cavity pressure', 'The mould temperature and the water flow'],
           answer: 'The mould temperature and the water flow',
           why: 'The wall thickness is fixed in the design. The setter controls the mould temperature and the flow of the cooling water.',
@@ -924,11 +924,10 @@ export default {
           answer: 'They still shrink and distort while cooling',
           why: 'A warm part has not finished shrinking. The dimension you measure at once does not match the one the customer gets.',
         },
-        {
-          q: 'Water leaves the mould much warmer than it went in. What does that suggest?',
-          options: ['Too little flow, from scale or a kink', 'The mould temperature is set too low', 'The holding time is set too short', 'The clamp force is set too high'],
+        { q: 'Water leaves the mould much warmer than it went in. What does that suggest?',
+          options: ['Too little flow, from scale or a kink', 'The mould temperature is set too low', 'The cooling works well and carries much heat away', 'The melt temperature is set too high'],
           answer: 'Too little flow, from scale or a kink',
-          why: 'With enough flow the water warms only a few degrees; a big rise means it moves too slowly to carry the heat away.',
+          why: 'With enough flow the water warms only a few degrees. A big rise looks like good cooling, but means the water moves too slowly to get the heat out.',
         },
         {
           q: 'Why do datasheets for PA give a fairly warm mould temperature?',
@@ -987,7 +986,7 @@ export default {
       title: 'More cavities or a faster cycle',
       pre: [
         {
-          q: 'A 6-cavity mould runs a 36-second cycle; a 4-cavity mould for the same part runs 18 seconds. Which makes more parts per hour?',
+          lintOk: 'Clamp force is the press figure a learner may think is needed; the sum only needs cavities and cycle time.', q: 'A 6-cavity mould runs a 36-second cycle; a 4-cavity mould for the same part runs 18 seconds. Which makes more parts per hour?',
           options: ['The 6-cavity mould: it has more cavities', 'You cannot tell without the clamp force', 'They make the same', 'The 4-cavity: 800 against 600 per hour'],
           answer: 'The 4-cavity: 800 against 600 per hour',
           why: '3,600 / 18 × 4 = 800 and 3,600 / 36 × 6 = 600 parts per hour.',
@@ -1078,7 +1077,7 @@ export default {
           why: 'More cavities give more output but also a pricier mould and a bigger press. Only cost per part over the volume weighs that together.',
         },
         {
-          q: 'In a multi-cavity mould one cavity flashes and another one is short. What is the likely cause?',
+          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'In a multi-cavity mould one cavity flashes and another one is short. What is the likely cause?',
           options: ['Wet material', 'A cooling time that is too long', 'Poor fill balance in the mould', 'A worn check ring'],
           answer: 'Poor fill balance in the mould',
           why: 'The cavity that fills first is over-packed and the last one gets too little: a balance problem, not a material problem.',
@@ -1098,7 +1097,7 @@ export default {
       ],
       practice: [
         {
-          q: 'What points to a poor fill balance? Select all that apply.',
+          lintOk: 'A worn check ring gives short shots too, so it is the real near miss next to fill balance.', q: 'What points to a poor fill balance? Select all that apply.',
           kind: 'all',
           options: ['The same weight in the cavities', 'Varying weight between the cavities', 'A worn check ring', 'Flash in one cavity and short parts in another', 'A manifold in an H pattern'],
           answers: ['Varying weight between the cavities', 'Flash in one cavity and short parts in another'],
@@ -1236,7 +1235,7 @@ export default {
         },
         {
           q: 'A plant works out the cost of scrap for a production line. Why does scrap cost more than just the lost material?',
-          options: ['It raises the material price per kilo', 'Scrap must be paid back to the customer', 'Regrind is more expensive than new material', 'It also costs the press time to make it'],
+          options: ['It makes the cycle of the next shots longer', 'Scrap must be paid back to the customer', 'Regrind is more expensive than new material', 'It also costs the press time to make it'],
           answer: 'It also costs the press time to make it',
           why: 'A scrapped part took the same press time as a good one, so scrap raises the machine line too.',
         },
@@ -1635,7 +1634,7 @@ export default {
       title: 'Drying in detail',
       pre: [
         {
-          q: 'A moisture reading shows 0.04% in PC granules. The supplier’s limit for moulding is 0.02%. What do you do?',
+          lintOk: 'Diluting wet granules with regrind is a real shop-floor shortcut.', q: 'A moisture reading shows 0.04% in PC granules. The supplier’s limit for moulding is 0.02%. What do you do?',
           options: ['Mould anyway, the gap is small', 'Add more regrind', 'Heat the barrel to boil the water off', 'Keep drying and check the dryer'],
           answer: 'Keep drying and check the dryer',
           why: 'Above the limit, water damages PC in the melt; the dryer, not the process, must solve it.',
@@ -2577,9 +2576,9 @@ export default {
         },
         {
           q: 'Where does an expensive monitoring system for a mould pay off first?',
-          options: ['On medical or safety parts', 'On cheap parts without a monitoring system', 'On parts that nobody measures', 'On moulds that rarely run'],
+          options: ['On medical or safety parts', 'On cheap parts that are easy to sort afterwards', 'On the press with the most breakdowns', 'On moulds that rarely run'],
           answer: 'On medical or safety parts',
-          why: 'Where a bad part is costly, the system pays itself back quickly. On cheap parts the monitoring costs more than the scrap.',
+          why: 'Where a bad part is costly, the system pays itself back quickly. On cheap parts the monitoring soon costs more than the scrap, and it does not solve breakdowns of the press.',
         },
         {
           q: 'Why does a cavity pressure sensor catch problems that machine signals miss?',
@@ -2653,11 +2652,10 @@ export default {
       figure: 'eng.moulding.window',
       title: 'The five settings',
       pre: [
-        {
-          q: 'Which setting decides when the machine stops filling the mould and starts pushing to make up for shrinkage?',
-          options: ['The cooling time', 'The switchover point', 'The clamp force', 'The melt temperature'],
+        { q: 'Which setting decides when the machine stops filling the mould and starts pushing to make up for shrinkage?',
+          options: ['The cooling time', 'The switchover point', 'The injection speed', 'The holding time'],
           answer: 'The switchover point',
-          why: 'At the switchover point the machine stops filling on speed and switches to holding pressure.',
+          why: 'At the switchover point the machine stops filling on speed and switches to holding pressure. The injection speed says how fast it fills, the holding time how long it holds after that.',
         },
       ],
       parts: [
@@ -3092,9 +3090,9 @@ export default {
       recall: [
         {
           q: 'Which two measurements do you need at each speed for the relative viscosity?',
-          options: ['The part weight and the dosing stroke', 'The holding time and the cooling time', 'The clamp force and the mould temperature', 'The peak pressure and the fill time'],
+          options: ['The holding pressure and the part weight', 'The holding time and the cooling time', 'The melt temperature and the injection speed', 'The peak pressure and the fill time'],
           answer: 'The peak pressure and the fill time',
-          why: 'Relative viscosity is peak pressure times pressure ratio times fill time. So at each speed you need the pressure and the time.',
+          why: 'Relative viscosity is peak pressure times pressure ratio times fill time. You set the speed yourself; pressure and time are what you measure. The part weight belongs to the gate freeze study.',
         },
         {
           q: 'The process needs almost the full pressure capacity of the press. What is the result?',
@@ -3103,7 +3101,7 @@ export default {
           why: 'Without pressure reserve a slightly thicker batch can no longer be filled completely, so short shots appear.',
         },
         {
-          q: 'A gate freeze study gives part weights of 20.10 g at 1 s, 20.35 g at 2 s, 20.49 g at 3 s, 20.49 g at 4 s and 20.49 g at 5 s. Which holding time do you set?',
+          lintOk: 'Adding time to be safe is the common habit the gate freeze study is meant to end.', q: 'A gate freeze study gives part weights of 20.10 g at 1 s, 20.35 g at 2 s, 20.49 g at 3 s, 20.49 g at 4 s and 20.49 g at 5 s. Which holding time do you set?',
           options: ['About 1 s: where the weight starts rising', 'About 2 s: the weight is still rising', 'About 3.5 to 4 s: above the freeze point', 'About 8 s: well above it to be safe'],
           answer: 'About 3.5 to 4 s: above the freeze point',
           why: 'The weight is flat from about 3 s; set a little beyond the freeze point.',
@@ -3443,10 +3441,10 @@ export default {
           why: 'The plastic in the manifold stays molten, so no runner has to cool or be ejected.',
         },
         {
-          q: 'Which number tells you when a mould is due for maintenance?',
-          options: ['The machine tonnage', 'The cycle time', 'The cavity count', 'The shot counter'],
+          q: 'Which number tells you when preventive maintenance on a mould is due?',
+          options: ['The age in weeks', 'The scrap rate', 'The number of changeovers', 'The shot counter'],
           answer: 'The shot counter',
-          why: 'Maintenance is planned on the number of shots since the last service.',
+          why: 'Maintenance is planned on the number of shots since the last service. If you wait until scrap rises, you are too late.',
         },
         {
           q: 'Which SMED step saves the most heat-up time during a mould change?',
@@ -3956,10 +3954,10 @@ export default {
           why: 'A change is cheap on paper. After the steel is machined, the same change costs time and money.',
         },
         {
-          q: 'A cheaper mould from far away is tempting. Which question should a manager ask?',
-          options: ['Which press in the plant is cheapest?', 'Which steel grade does the mould maker use?', 'How many operators stand at the press?', 'Who pays for the corrections after T1?'],
+          q: 'A cheaper mould from far away is tempting. Which question best shows what it will really cost?',
+          options: ['What does shipping to us cost?', 'Which steel grade does the mould maker use?', 'How many operators stand at the press?', 'Who pays for the corrections after T1?'],
           answer: 'Who pays for the corrections after T1?',
-          why: 'A low price can mean more rounds of corrections and repairs at a distance. Those costs count in what the mould really costs.',
+          why: 'A low price can mean more rounds of corrections and repairs at a distance. Those costs count in what the mould really costs. Shipping is a cost you know beforehand.',
         },
         {
           q: 'The life volume of the product turns out to be only 200,000 parts. Quote A is a class 103 mould at €45,000, quote B a class 101 mould at €75,000. Which do you favour?',
