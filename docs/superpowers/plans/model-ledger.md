@@ -1213,3 +1213,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Gesprek" practice test, 40 items | opus | - | - | - | draft; blind review follows |
 | 2026-12-24 | "Gesprek" review of sixteen lessons | opus | - | - | - | good after repairs; no wrong keys, five serious text faults |
 | 2026-12-24 | "Onder druk" and "Gesprek" wired in, hidden | opus | - | - | - | started, on top of struct-app |
+| 2026-12-24 | "Gesprek" practice test, blind review | sonnet | - | - | - | 39 of 40; six with a second answer or a missing fact repaired |
