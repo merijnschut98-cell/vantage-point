@@ -560,7 +560,7 @@ export default {
             'Which qualification sits behind it',
             'Which welder may make this weld',
           ],
-          why: 'Covered means the weld belongs to a procedure, a qualification supports that procedure and the welder is qualified for this weld. Appearance or torch colour says nothing about that.',
+          why: 'Covered means the weld belongs to a procedure, a qualification supports that procedure and the welder is qualified for this weld. Appearance or the welder’s favourite torch says nothing about that.',
         },
       ],
       situation: {
@@ -2350,7 +2350,7 @@ export default {
             kind: 'faded',
             text: 'A machine builder tested 2,400 metres of weld in a quarter. 62 metres were repaired: 41 m lack of fusion, 12 m undercut and 9 m porosity. Of the 41 m of lack of fusion, 33 m is in vertical-up welds, spread over all welders.\n\nOn top of that, the inspector measures fillet welds with a throat larger than the drawing asks for.',
             ask: 'What is the repair rate, where is the cause, and what does the overwelding mean?',
-            reveal: 'The repair rate is 62 of 2,400 metres: 2.6%. Lack of fusion is 41 of 62 metres, over two thirds of the repairs, and 33 of those 41 metres is vertical-up, spread over all welders: the cause is the technique or the WPS for that position, not one person. Check the travel speed and settings there; a pulsed arc can help. Overwelding: a throat that is a little too big costs far more weld metal, so time and wire can be won there too.',
+            reveal: 'The repair rate is 62 of 2,400 metres: 2.6%. Lack of fusion is 41 of 62 metres, about two thirds of the repairs, and 33 of those 41 metres is vertical-up, spread over all welders: the cause is the technique or the WPS for that position, not one person. Check the travel speed and settings there; a pulsed arc can help. Overwelding: a throat that is a little too big costs far more weld metal, so time and wire can be won there too.',
           },
           ask: ['r5', 'c0'],
         },
@@ -3950,7 +3950,7 @@ export default {
             'Recording the force-displacement curve of the rivets',
             'Laying the curves over a window from the validation',
           ],
-          why: 'The tool records the rivet curve and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and the colour of the head says nothing. Sawing them all open is like cutting every cake to see whether it is done: now you know, and there is nothing left to serve.',
+          why: 'The tool records the rivet curve and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and an estimate by eye does not catch a bad rivet. Sawing them all open is like cutting every cake to see whether it is done: now you know, and there is nothing left to serve.',
         },
         {
           q: 'A cross-section of a self-piercing rivet shows a good interlock, but the head sits far above the sheet and little thickness is left under the rivet. What is the best description of your worry?',

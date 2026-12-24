@@ -2361,7 +2361,7 @@ export default {
             kind: 'faded',
             text: 'Een machinebouwer heeft in een kwartaal 2.400 meter las getest. Er is 62 meter gerepareerd: 41 m bindingsfout, 12 m randinkarteling en 9 m porositeit. Van de 41 m bindingsfout zit 33 m in verticaal opgaande lassen, verdeeld over alle lassers.\n\nDaarnaast meet de inspecteur hoeklassen met een keel die groter is dan de tekening vraagt.',
             ask: 'Wat is het reparatiepercentage, waar zit de oorzaak, en wat betekent het overlassen?',
-            reveal: 'Het reparatiepercentage is 62 van 2.400 meter: 2,6%. Bindingsfout is 41 van 62 meter, ruim twee derde van de reparaties, en 33 van die 41 meter zit in verticaal opgaand, verspreid over alle lassers: de oorzaak is de techniek of de LMB voor die positie, niet één persoon. Check de lassnelheid en de instellingen daar; een pulsboog kan helpen. Overlassen: een iets te grote keel kost veel meer lasmetaal, dus ook daar valt tijd en draad te winnen.',
+            reveal: 'Het reparatiepercentage is 62 van 2.400 meter: 2,6%. Bindingsfout is 41 van 62 meter, ongeveer twee derde van de reparaties, en 33 van die 41 meter zit in verticaal opgaand, verspreid over alle lassers: de oorzaak is de techniek of de LMB voor die positie, niet één persoon. Check de lassnelheid en de instellingen daar; een pulsboog kan helpen. Overlassen: een iets te grote keel kost veel meer lasmetaal, dus ook daar valt tijd en draad te winnen.',
           },
           ask: ['r5', 'c0'],
         },
@@ -3962,7 +3962,7 @@ export default {
             'De kracht-wegcurve van de nagels vastleggen',
             'De curves over een venster uit de validatie leggen',
           ],
-          why: 'Het gereedschap legt per nagel de curve vast en de besturing toetst die aan een venster uit de validatie. Doorzagen kan maar een paar keer per ploeg en de kleur van de kop zegt niets. Alles doorzagen is als elke taart aansnijden om te zien of hij gaar is: je weet het zeker en je hebt niets meer te serveren.',
+          why: 'Het gereedschap legt per nagel de curve vast en de besturing toetst die aan een venster uit de validatie. Doorzagen kan maar een paar keer per ploeg en een schatting met het oog haalt een slechte nagel er niet uit. Alles doorzagen is als elke taart aansnijden om te zien of hij gaar is: je weet het zeker en je hebt niets meer te serveren.',
         },
         {
           q: 'Op een doorsnede van een zelfponsende nagel zit de insluiting goed, maar de kop staat ver boven de plaat en onder de nagel blijft weinig dikte over. Waar maak je je het beste zorgen over?',
