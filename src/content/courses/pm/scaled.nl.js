@@ -377,14 +377,14 @@ export default {
           why: '4 × 25 = 100 punten, en 100 × 0,8 = 80. Vul je alle 100, dan valt bij de eerste storing al iets om wat je beloofd had. Met 20 punten ruimte kun je een storing opvangen en toch leveren.',
         },
         {
-          q: 'Een team kan de komende tien weken 96 punten werk aan, maar heeft voor 110 punten aan doelen. Eén doel belooft het daarom niet: het team probeert het, zonder toezegging. Elk doel kreeg een cijfer voor hoe belangrijk het is. Welk doel kies je daarvoor?',
+          q: 'Een team kan de komende tien weken 96 punten werk aan, maar heeft doelen van samen 110 punten. Eén doel belooft het daarom niet: het team probeert het wel. Elk doel kreeg een cijfer voor hoe belangrijk het is. Welk doel kies je daarvoor?',
           options: [
             'Het grootste doel, want dat kost het team het meeste werk',
             'Het kleinste doel, want dan past de rest er zeker in',
-            'Het doel met het laagste cijfer dat er niet meer bij past',
+            'Het doel met het laagste cijfer, want dat kun je het best missen',
             'Het doel dat als laatste in de planning van het team staat',
           ],
-          answer: 'Het doel met het laagste cijfer dat er niet meer bij past',
+          answer: 'Het doel met het laagste cijfer, want dat kun je het best missen',
           why: 'Komt er iets niet af, dan wil je dat het minst belangrijke afvalt. De grootte zegt daar niets over: een groot doel kan het belangrijkste zijn. Zo weet iedereen vooraf waar hij op kan rekenen. In SAFe heet dit een uncommitted objective.',
         },
         {
@@ -2336,11 +2336,11 @@ export default {
             'Het onderdeel zelf laten maken om de levertijd te omzeilen',
           ],
           answer: 'Laten bevestigen, want levertijden veranderen met de markt',
-          why: 'Levertijden veranderen met de markt, dus vraag je het altijd aan de leverancier. Een oud getal of een levertijd buiten de planning laten brengt de uitrolsdatum in gevaar.',
+          why: 'Levertijden veranderen met de markt, dus vraag je het altijd aan de leverancier. Een oud getal of een levertijd buiten de planning laten brengt de uitroldatum in gevaar.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip uit het terugplannen aan wat het betekent.',
+          q: 'Een onderdeel voor een nieuw elektriciteitsstation komt pas een halfjaar na de bestelling. Het team telt daarom vanaf de einddatum terug wanneer alles klaar moet zijn. Wat betekenen deze drie termen in die planning?',
           pairs: [
             [
               'Long-lead item',
@@ -2348,18 +2348,18 @@ export default {
             ],
             [
               'Design freeze',
-              'Het laatste moment om het ontwerp van dat onderdeel vast te leggen',
+              'Het laatste moment om het ontwerp van zo’n onderdeel vast te leggen',
             ],
             [
               'Engineering change',
-              'De formele wijzigingsprocedure na de design freeze',
+              'Een wijziging daarna, waar een aanvraag en een besluit voor nodig zijn',
             ],
           ],
           why: 'Levert iemand een onderdeel pas na een halfjaar, dan bepaalt dat onderdeel wanneer je ontwerp vast moet liggen. Daarna is een wijziging duur, want je hebt al besteld. Daarom mag het dan alleen nog met een aanvraag en een besluit.',
         },
         {
           kind: 'all',
-          q: 'Bij het ontwerp van een nieuw middenspanningsstation leg je sommige dingen vroeg vast, ook al blijft veel nog open. Welke dingen? Kies alle juiste antwoorden.',
+          q: 'Je team ontwerpt een nieuw elektriciteitsstation met een regelaar, het kastje dat alles aanstuurt. Veel mag nog lang veranderen, maar wat anderen voor hun eigen werk nodig hebben, leg je vroeg vast. Wat is dat? Kies alle juiste antwoorden.',
           options: [
             'De afmetingen van de kast',
             'De software binnen in de regelaar',
@@ -2832,19 +2832,19 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Bij een poort besluit het management of een project door mag. Koppel elk begrip over zo’n poort aan wat erbij hoort.',
+          q: 'Een netbeheerder laat een nieuw elektriciteitsstation ontwerpen. Na elke fase besluit de directie of het project door mag; zo’n moment heet een poort. Ze kan daarbij op papier letten of op bewijs. Wat hoort bij elk?',
           pairs: [
             [
-              'Poort op documenten',
-              'De maat is het percentage documenten dat klaar is',
+              'Poort op papier',
+              'De directie vraagt hoeveel procent van de documenten klaar is',
             ],
             [
               'Poort op bewijs',
-              'De maat is het aantal weggenomen risico’s',
+              'De directie vraagt welke risico’s er intussen weg zijn',
             ],
             [
-              'Bron van het bewijs',
-              'De demo’s van de iteraties',
+              'Waar het bewijs vandaan komt',
+              'De demo’s die de teams elke twee weken geven',
             ],
           ],
           why: 'Een document kan af zijn terwijl niemand weet of het ontwerp werkt. Bewijs ontstaat pas als je iets laat draaien, en dat gebeurt elke twee weken in een demo. Neem je die uitkomst mee naar de poort, dan beslist de directie op wat er echt geleerd is.',

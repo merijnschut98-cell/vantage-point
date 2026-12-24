@@ -188,7 +188,7 @@ export default {
               'Product Owner',
             ],
           ],
-          why: 'This way the person with the overview decides. Product Management looks across all the teams, the Product Owner just at their own team. The System Architect sees whether the technology fits, and the Business Owners know what it is worth to customers and the company.',
+          why: 'This way the person with the overview decides. Product Management looks across all the teams, the Product Owner only at their own team. The System Architect sees whether the technology fits, and the Business Owners know what it is worth to customers and the company.',
         },
       ],
       situation: {
@@ -377,14 +377,14 @@ export default {
           why: '4 × 25 = 100 points, and 100 × 0.8 = 80. If you fill all 100, the first fault already knocks over something you promised. With 20 points of room you can handle a fault and still deliver.',
         },
         {
-          q: 'A team can handle 96 points of work in the coming ten weeks, but has 110 points of goals. So it does not promise one goal: the team will try, without a commitment. Goals have a figure for how important they are. Which one do you choose for that?',
+          q: 'A team can handle 96 points of work in the coming ten weeks, but its goals add up to 110 points. So there is one goal it will try, but does not promise. Each goal has a figure for how important it is. Which goal do you choose for that?',
           options: [
             'The biggest goal, because it costs the team the most work',
             'The smallest goal, because then the rest will surely fit',
-            'The goal with the lowest figure that no longer fits',
+            'The goal with the lowest figure, because missing it hurts least',
             'The goal that comes last in the team’s planning',
           ],
-          answer: 'The goal with the lowest figure that no longer fits',
+          answer: 'The goal with the lowest figure, because missing it hurts least',
           why: 'If something is not finished, you want the least important thing to drop out. Size says nothing about that: a big goal may be the most important. This way people know beforehand what they can count on. In SAFe this is called an uncommitted objective.',
         },
         {
@@ -2340,7 +2340,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each term from backward planning with what it means.',
+          q: 'A part for a new electricity substation arrives six months after you order it. So the team counts back from the end date to see when everything has to be ready. What do these three terms mean in that planning?',
           pairs: [
             [
               'Long-lead item',
@@ -2348,18 +2348,18 @@ export default {
             ],
             [
               'Design freeze',
-              'The last moment to fix the design of that part',
+              'The last moment to fix the design of such a part',
             ],
             [
               'Engineering change',
-              'The formal change procedure after the design freeze',
+              'A change after that, which needs a request and a decision',
             ],
           ],
           why: 'If a part takes half a year to arrive, that part decides when your design has to be fixed. After that a change is expensive, because you have already ordered. That is why it then needs a request and a decision.',
         },
         {
           kind: 'all',
-          q: 'When designing a new medium-voltage substation you fix some things early, even though much stays open. Which things? Select all that apply.',
+          q: 'Your team is designing a new electricity substation with a controller, the unit that runs everything. Much may still change for a long time, but you fix early what others need for their own work. What is that? Select all that apply.',
           options: [
             'The dimensions of the cabinet',
             'The software inside the controller',
@@ -2832,19 +2832,19 @@ export default {
         },
         {
           kind: 'match',
-          q: 'At a gate, management decides whether a project may go on. Match each term about such a gate to what goes with it.',
+          q: 'A grid operator is having a new electricity substation designed. After each phase management decides whether the project may go on; such a moment is called a gate. It can look at paper or at evidence. What goes with each?',
           pairs: [
             [
-              'Gate on documents',
-              'The measure is the percentage of documents that is ready',
+              'Gate on paper',
+              'Management asks what percentage of the documents is ready',
             ],
             [
               'Gate on evidence',
-              'The measure is the number of removed risks',
+              'Management asks which risks are gone by now',
             ],
             [
-              'Source of the evidence',
-              'The demos of the iterations',
+              'Where the evidence comes from',
+              'The demos the teams give every two weeks',
             ],
           ],
           why: 'A document can be finished while nobody knows whether the design works. Evidence appears only when you get something running, and that happens every two weeks in a demo. If you take that result to the gate, management decides on what has really been learned.',
