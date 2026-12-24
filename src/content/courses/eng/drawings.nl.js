@@ -873,7 +873,7 @@ export default {
           ],
           answer: 'De tekenkamer vragen welke waarde klopt',
           close: 'De ruimste van de twee waarden aanhouden',
-          why: 'Een dubbele maat met twee waarden is een tekenfout. Alleen de tekenkamer weet welke maat functioneel is en welke waarde klopt; zelf kiezen is gokken, ook de ruimste. Check ook altijd de eenheid: mm, tenzij de tekening iets anders zegt. In 1999 ging NASA’s onbemande Mars Climate Orbiter verloren doordat Engelse eenheden niet naar metrisch waren omgerekend.',
+          why: 'Een dubbele maat met twee waarden is een tekenfout. Alleen de tekenkamer weet welke maat functioneel is en welke waarde klopt; zelf de ruimste kiezen is ook gokken. Check ook altijd de eenheid: mm, tenzij de tekening iets anders zegt. In 1999 ging NASA’s onbemande Mars Climate Orbiter verloren doordat Engelse eenheden niet naar metrisch waren omgerekend.',
         },
       ],
       practice: [

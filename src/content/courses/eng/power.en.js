@@ -912,7 +912,7 @@ export default {
           kind: 'all',
           options: ['With a drive: let it start the pump more gradually', 'With a drive: let it run the pump a little slower', 'With a drive: swap it for one a size larger', 'Without a drive: have the impeller machined down', 'Without a drive: have a slightly larger impeller fitted'],
           answers: ['With a drive: let it run the pump a little slower', 'Without a drive: have the impeller machined down'],
-          why: 'A higher-class motor slips less, so the pump turns a little faster and moves more water than needed, costing clearly more power. Slowing it through the drive, or trimming the impeller without one, brings the flow back. A gentler start does not change the running hours, a larger drive keeps the same speed and a larger impeller moves even more.',
+          why: 'A higher-class motor slips less, so the pump turns a little faster and moves too much water, costing clearly more power. Slowing it through the drive, or without a drive trimming the impeller, brings the flow back. A gentler start changes only the first seconds, a larger drive keeps the same speed and a larger impeller moves even more.',
         },
       ],
       situation: {

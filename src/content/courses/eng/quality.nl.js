@@ -3247,7 +3247,7 @@ export default {
           ],
           answer: "Onbetrouwbaar: verschillen van een paar duizendsten vallen weg, dus de echte spreiding zie je niet",
           hint: "Wat laat deze schuifmaat zien bij twee pennen die drie duizendste millimeter verschillen?",
-          why: "Het veld is 0,03 mm en de schuifmaat leest per 0,01 mm, een derde daarvan; de vuistregel van tien vraagt 0,003 mm of fijner. Pennen die een paar duizendsten verschillen, geven toch 8,00: de spreiding onder de Cpk blijft verborgen. Kalibratie zegt dat de schuifmaat goed afleest, niet fijn genoeg. Die drie waarden zijn schuifmaatstappen, geen instabiel proces.",
+          why: "Het veld is 0,03 mm en de schuifmaat leest per 0,01 mm, een derde daarvan; de vuistregel van tien vraagt 0,003 mm of fijner. Pennen die een paar duizendsten verschillen, lezen gelijk: de echte spreiding zie je niet. Kalibratie zegt dat de schuifmaat goed afleest, niet dat hij fijn genoeg is. Drie waarden zijn grove stappen, geen instabiliteit.",
         },
         {
           q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",

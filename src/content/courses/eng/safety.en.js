@@ -1528,7 +1528,7 @@ export default {
           title: 'Light curtain, worn brake',
           example: {
             kind: 'worked',
-            text: 'A light curtain with a 14 mm resolution (it detects a finger, so C = 0) guards a small press. At installation the curtain responded in 0.02 s and the press stopped in 0.15 s: together 0.17 s. That needs 340 mm, and that is where it was set.\n\nAt the yearly check maintenance measures a press stop of 0.22 s: the brake has worn. The total stopping time is now 0.24 s, and that needs 480 mm. That is still below 500 mm, so the approach speed stays the same.\n\nThe curtain is now 140 mm too close. The fix is the brake, not a quick move of the curtain: repair it, measure again, and only then run.',
+            text: 'A light curtain with a 14 mm resolution (it detects a finger, so C = 0) guards a small press. At installation the curtain responded in 0.02 s and the press stopped in 0.15 s: together 0.17 s. That needs 340 mm, and that is where the curtain was set.\n\nAt the yearly check maintenance measures a press stop of 0.22 s: the brake has worn. The total stopping time is now 0.24 s, and that needs 480 mm. That is still below 500 mm, so the approach speed stays the same.\n\nThe curtain is now 140 mm too close. The fix is the brake, not a quick move of the curtain: repair it, measure again, and only then run.',
           },
           ask: ['r5'],
         },
@@ -1558,7 +1558,7 @@ export default {
           ],
           answer: 'The distance needs a new check, since the same brake now takes longer to stop the press fully',
           hint: 'What did the change do to the machine, and what did it leave alone?',
-          why: 'The safety distance follows from the total stopping time, which depends on mass and speed as well as the brake. A heavier, faster press takes longer to stop with the same brake, so the old distance can be too short. The press does not change the standard’s hand speed, and the die does not change the curtain’s response time.',
+          why: 'The safety distance follows from the total stopping time, which depends on mass and speed as well as the brake. A heavier, faster press takes longer to stop with the same brake, so the old distance can be too short. The standard’s hand speed is fixed; the curtain’s response time depends on the curtain, not the die.',
         },
         {
           q: 'Why should a stopping time be measured rather than taken from the catalogue?',

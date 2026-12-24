@@ -3252,7 +3252,7 @@ export default {
           ],
           answer: "Unreliable: pins a few thousandths apart read the same, so the real spread is hidden",
           hint: "What would this caliper show for two pins that differ by three thousandths of a millimetre?",
-          why: "The band is 0.03 mm and the caliper steps in 0.01 mm, a third of it; the rule of ten asks for 0.003 mm or finer. Pins a few thousandths apart all read 8.00, hiding the spread behind the Cpk. Calibration says the caliper reads right, not finely enough. The three values are caliper steps, not an unstable process.",
+          why: "The band is 0.03 mm and the caliper steps in 0.01 mm, a third of it; the rule of ten asks for 0.003 mm or finer. Pins a few thousandths apart read alike, hiding the real spread. Calibration shows the caliper reads right, not that it reads finely enough. Three values mean coarse steps, not instability.",
         },
         {
           q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",

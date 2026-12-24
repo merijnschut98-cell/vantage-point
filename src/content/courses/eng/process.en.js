@@ -988,8 +988,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A heat exchanger heats a sauce with steam. The temperature sensor sits 30 metres further along a pipe that holds 2 litres per metre: 60 litres between the exchanger and the sensor. At 3.6 m³ per hour, which is 1 litre per second, the dead time is 60 / 1 = 60 seconds.\n\nOn that sauce heat exchanger with 60 seconds of dead time, the controller opens the steam valve and sees nothing for a full minute, so it opens further, and the temperature overshoots. Operators complain the loop “hunts”, swinging up and down, and put it in manual.\n\nMoving the sensor to 2 metres after the exchanger cuts the pipe volume to 4 litres: a dead time of 4 seconds. At night the flow halves to 0.5 litres per second, and the old dead time would have doubled to 120 seconds. That is why a loop tuned by day can hunt at night.',
-            split: 'On that sauce heat exchanger with 60 seconds of dead time, the controller opens the steam valve and sees nothing for a full minute,',
+            text: 'A heat exchanger heats a sauce with steam. The temperature sensor sits 30 metres further along a pipe that holds 2 litres per metre: 60 litres between the exchanger and the sensor. At 3.6 m³ per hour, which is 1 litre per second, the dead time is 60 / 1 = 60 seconds.\n\nOn the sauce heat exchanger with 60 seconds of dead time, the controller opens the steam valve and sees nothing for a full minute, so it opens further, and the temperature overshoots. Operators complain the loop “hunts”, swinging up and down, and put it in manual.\n\nMoving the sensor to 2 metres after the exchanger cuts the pipe volume to 4 litres: a dead time of 4 seconds. At night the flow halves to 0.5 litres per second, and the old dead time would have doubled to 120 seconds. That is why a loop tuned by day can hunt at night.',
+            split: 'On the sauce heat exchanger with 60 seconds of dead time, the controller opens the steam valve and sees nothing for a full minute,',
           },
           ask: ['r0', 'r1'],
         },
@@ -2924,7 +2924,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A batch plant makes 2 tonnes per batch and runs 8,000 hours a year. Stages: two reactors of 8 hours (together 4 hours per batch), one filter of 3.5 hours, one dryer of 4.5 hours. The dryer is the bottleneck: 3,556 tonnes a year.\n\nOption A: a better filter cloth leaves less water in the cake, cutting drying to 3.8 hours. Cost €150,000. The reactors at 4 hours per batch then limit it: 4,000 tonnes a year, 444 more.\n\nOption B: a second dryer, so 2.25 hours per batch. Cost €2.5 million. Same reactor limit: 4,000 tonnes.',
+            text: 'A batch plant makes 2 tonnes per batch and runs 8,000 hours a year. Stages: two reactors of 8 hours (together 4 hours per batch), one filter of 3.5 hours, one dryer of 4.5 hours. The dryer is the bottleneck: 3,556 tonnes a year.\n\nOption A: a better filter cloth leaves less water in the cake, cutting drying to 3.8 hours. Cost €150,000. The reactors at 4 hours per batch then limit it: 4,000 tonnes a year, 444 more.\n\nOption B: a second dryer, so 2.25 hours per batch. Cost €2.5 million. Again the reactors limit it: 4,000 tonnes.',
             ask: 'Which option do you pick, and what is your next question if the plant wants to get still more out afterwards?',
             reveal: 'Option A: the same extra 444 tonnes for about €340 per tonne per year, against about €5,600 for option B. The second dryer buys nothing beyond the reactor limit.\n\nThe next question is what the reactors can do: can their cycle time get shorter (cleaning, waiting, lab release), or is an extra reactor needed? Only then does the next step run into its limit.',
           },

@@ -988,8 +988,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een warmtewisselaar verwarmt een saus met stoom. De temperatuursensor zit 30 meter verder in een leiding met 2 liter inhoud per meter: 60 liter tussen wisselaar en sensor. Bij 3,6 m³ per uur, dat is 1 liter per seconde, is de dode tijd 60 / 1 = 60 seconden.\n\nBij die sauswarmtewisselaar met 60 seconden dode tijd opent de regelaar de stoomklep en ziet een hele minuut niets, dus opent hij verder, en de temperatuur schiet door. Operators klagen dat de kring ‘pendelt’, op en neer slingert, en zetten hem in handbediening.\n\nDe sensor verplaatsen naar 2 meter na de wisselaar verkleint het leidingvolume tot 4 liter: een dode tijd van 4 seconden. ’s Nachts halveert het debiet naar 0,5 liter per seconde, en de oude dode tijd zou verdubbeld zijn tot 120 seconden. Daarom kan een kring die overdag goed is ingesteld ’s nachts pendelen.',
-            split: 'Bij die sauswarmtewisselaar met 60 seconden dode tijd opent de regelaar de stoomklep en ziet een hele minuut niets,',
+            text: 'Een warmtewisselaar verwarmt een saus met stoom. De temperatuursensor zit 30 meter verder in een leiding met 2 liter inhoud per meter: 60 liter tussen wisselaar en sensor. Bij 3,6 m³ per uur, dat is 1 liter per seconde, is de dode tijd 60 / 1 = 60 seconden.\n\nBij de sauswarmtewisselaar met 60 seconden dode tijd opent de regelaar de stoomklep en ziet een hele minuut niets, dus opent hij verder, en de temperatuur schiet door. Operators klagen dat de kring ‘pendelt’, op en neer slingert, en zetten hem in handbediening.\n\nDe sensor verplaatsen naar 2 meter na de wisselaar verkleint het leidingvolume tot 4 liter: een dode tijd van 4 seconden. ’s Nachts halveert het debiet naar 0,5 liter per seconde, en de oude dode tijd zou verdubbeld zijn tot 120 seconden. Daarom kan een kring die overdag goed is ingesteld ’s nachts pendelen.',
+            split: 'Bij de sauswarmtewisselaar met 60 seconden dode tijd opent de regelaar de stoomklep en ziet een hele minuut niets,',
           },
           ask: ['r0', 'r1'],
         },
