@@ -463,12 +463,12 @@ export default {
         },
         {
           id: 'reply',
-          title: 'Raak hem expres kwijt',
+          title: 'Uit je verhaal gehaald',
           teach: [
-            'Nu hardop. Je praat de stuurgroep bij over de spuiterij. De feiten blijven in beeld.\n\nHoud in je tweede zin expres op, midden in de zin, en laat de ander aan het woord. Je wordt dan uit je verhaal gehaald. Kom terug: pak je laatste punt op, of ga naar je kernzin. Daarna stelt hij nog één vraag.',
+            'Nu hardop. Je praat de stuurgroep bij over de spuiterij. De feiten blijven in beeld.\n\nPraat gewoon door. Ergens rond je tweede zin haalt iemand je uit je verhaal. Laat hem uitpraten en kom dan terug: pak je laatste punt op, of ga naar je kernzin. Daarna stelt hij nog één vraag.\n\nNeem je niet op? Tik dan zelf op “Volgende zin”, midden in een zin.',
           ],
           why: [
-            'Vaak ben je de draad niet zomaar kwijt. Er gaat een telefoon, er komt koffie. De weg terug oefen je dus het best als je er echt even uit bent.',
+            'Vaak ben je de draad niet zomaar kwijt. Er gaat een telefoon, er komt koffie. De weg terug oefen je dus het best als je er echt even uit bent, en niet zelf hebt gekozen waar.',
           ],
           voice: {
             kind: 'reply',
@@ -478,6 +478,7 @@ export default {
               'Sorry, mijn telefoon. Dat was de directeur van Zuid. Zo. Waar was je?',
               'Oké. En wat heb je nu van ons nodig?',
             ],
+            cutIn: 15,
             seconds: 90,
             measure: ['pauses', 'pace'],
             check: ['cameBack', 'decisionSaid', 'calmPace'],

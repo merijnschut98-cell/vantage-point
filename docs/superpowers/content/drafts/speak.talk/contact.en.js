@@ -709,6 +709,8 @@ export default {
               'Oh, don’t. Every Tuesday we stand still because the wrong rolls of film are waiting. I dream about it by now.',
               'Yes, that. Say, you lot do something with this kind of thing, don’t you? Not that I’m signing anything tonight, mind.',
             ],
+            earFirst: true,
+            after: 'First an annoyance of every Tuesday: standing still because of the wrong rolls of film. Then a question about your work, with a limit to it: she signs nothing tonight.',
             seconds: 60,
             measure: ['pauses', 'pace'],
             check: ['gaveBack', 'noShrink'],

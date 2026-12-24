@@ -712,6 +712,8 @@ export default {
               'Ach, hou op. Elke dinsdag staan we stil omdat de verkeerde rollen folie klaarliggen. Ik droom er al van.',
               'Ja, dat. Zeg, jullie doen toch iets met dit soort dingen? Niet dat ik vanavond iets ga tekenen, hoor.',
             ],
+            earFirst: true,
+            after: 'Eerst een ergernis van elke dinsdag: stilstaan door de verkeerde rollen folie. Daarna een vraag naar jullie werk, met een grens erbij: vanavond tekent ze niets.',
             seconds: 60,
             measure: ['pauses', 'pace'],
             check: ['gaveBack', 'noShrink'],

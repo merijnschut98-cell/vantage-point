@@ -180,6 +180,8 @@ No card for `room`, `open`, `hook`, `upward`, `opener`, `exit`, `floor`, `busine
 2. **Wanted: `earFirst: true` on a Reply.** The line is spoken and its text appears only after he has answered (or at once with "show the text", without sound, or for a screen reader). Reason: with the text on screen he reads; he does not have to listen. The lessons work without it: the card asks him to tap "Hear it" and look away.
 3. **Wanted: `after` on a Reply**, at most 40 words of plain text shown after the take: what was in the lines. Reason: he judges himself on `gaveBack`, and to do that he needs to see what there was to give back. Without it, the question after the Reply does that work with another line.
 
+**Both are built (24 December).** `earFirst` in the eight Replies whose card asks him to listen (`summary`, `feeling`, `worry`, `room`, `hook`, `upward`, `business`, `build`); `after` there and in `cool` and `steer`. A small button "Lees mee" / "Read along" shows the text at once, and the text comes by itself when the phone cannot speak.
+
 Not needed: a new exercise, drill, prompt or frame. No speech recognition, nothing that judges his answer. Gold uses `spokenCheck` and a `setPiece`, written with the last topic. Proposal: "Speel een minuut van een interview of podcast af, liefst over werk. Zet hem op pauze. Zeg in één zin wat de spreker bedoelde, in één zin wat het met hem deed, en stel hem je volgende vraag", free, 45 seconds, `gaveBack`, `oneOpen`, `calmPace`.
 
 ## Extra rules for questions in this module

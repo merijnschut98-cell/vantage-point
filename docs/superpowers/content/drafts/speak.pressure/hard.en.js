@@ -254,10 +254,10 @@ export default {
           id: 'reply',
           title: 'Two people, one story',
           teach: [
-            'Now out loud. Petra asks why the Friday orders leave late. The facts stay on screen.\n\nTap on halfway through your second sentence: Niels cuts in. Choose yourself: finish your sentence, or give the floor and take it back. End on your proposal.',
+            'Now out loud. Petra asks why the Friday orders leave late. The facts stay on screen.\n\nJust keep talking: along the way Niels cuts in. Choose yourself: finish your sentence, or give the floor and take it back. End on your proposal.\n\nNot recording? Then tap “Next line” yourself, in the middle of a sentence.',
           ],
           why: [
-            'Tapping yourself is gentler than a real interruption. So do it in the middle of a sentence, not neatly at the end.',
+            'You know he is coming, but not at which word. Meetings go the same way, and then you soon start to talk louder or faster.',
           ],
           voice: {
             kind: 'reply',
@@ -266,6 +266,7 @@ export default {
               'Tell us. Why do our Friday orders keep leaving late?',
               'Hang on a second. My people aren’t dawdling with those plates. Sometimes we only get the files at four.',
             ],
+            cutIn: 15,
             seconds: 90,
             measure: ['pauses', 'pace'],
             check: ['cameBack', 'decisionSaid', 'calmPace'],
@@ -473,7 +474,7 @@ export default {
           id: 'reply',
           title: '“How old are you, exactly?”',
           teach: [
-            'Now out loud. A man from the auction doubts you: your age, your experience. The facts stay on screen.\n\nGrant what is true without making yourself smaller. Say what you have come to do. And claim nothing you haven’t seen.',
+            'Now out loud. A man from the auction doubts you: your age, your experience. The facts stay on screen.\n\nGrant what is true without making yourself smaller. Say what you have come to do. And claim nothing you haven’t seen.\n\nHe may not wait until you have finished.',
           ],
           why: [
             'You won’t win an argument about your age, and you don’t need to. You can win one about what you saw and what you do next.',
@@ -485,6 +486,7 @@ export default {
               'How old are you, exactly? We’ve done this for twenty years, and now someone with no experience tells us it’s going wrong?',
               'And what have you seen in two days that we didn’t already know?',
             ],
+            cutIn: 20,
             seconds: 90,
             measure: ['pauses', 'pace'],
             check: ['namedAssumption', 'calmPace'],

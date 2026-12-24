@@ -463,12 +463,12 @@ export default {
         },
         {
           id: 'reply',
-          title: 'Lose it on purpose',
+          title: 'Pulled out of your story',
           teach: [
-            'Now out loud. You’re updating the steering group on the paint shop. The facts stay on screen.\n\nIn your second sentence, stop on purpose, halfway through, and let the other person talk. He pulls you out of your story. Come back: pick up your last point, or go to your core sentence. After that he has one more question.',
+            'Now out loud. You’re updating the steering group on the paint shop. The facts stay on screen.\n\nJust keep talking. Somewhere around your second sentence someone pulls you out of your story. Let him finish, then come back: pick up your last point, or go to your core sentence. After that he has one more question.\n\nNot recording? Then tap “Next line” yourself, in the middle of a sentence.',
           ],
           why: [
-            'You rarely lose the thread out of nowhere. A phone rings, coffee arrives. So the way back is best practised when you really have been out of it for a moment.',
+            'You rarely lose the thread out of nowhere. A phone rings, coffee arrives. So the way back is best practised when you really have been out of it for a moment, and didn’t choose where.',
           ],
           voice: {
             kind: 'reply',
@@ -478,6 +478,7 @@ export default {
               'Sorry, my phone. That was the director of the southern site. Right. Where were you?',
               'OK. And what do you need from us now?',
             ],
+            cutIn: 15,
             seconds: 90,
             measure: ['pauses', 'pace'],
             check: ['cameBack', 'decisionSaid', 'calmPace'],

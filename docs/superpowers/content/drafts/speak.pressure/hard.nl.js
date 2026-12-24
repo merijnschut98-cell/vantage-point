@@ -254,10 +254,10 @@ export default {
           id: 'reply',
           title: 'Twee mensen, één verhaal',
           teach: [
-            'Nu hardop. Petra vraagt waarom de vrijdagorders te laat weggaan. De feiten blijven in beeld.\n\nTik halverwege je tweede zin door: dan komt Niels ertussen. Kies zelf: je zin afmaken, of het woord geven en terugnemen. Eindig bij je voorstel.',
+            'Nu hardop. Petra vraagt waarom de vrijdagorders te laat weggaan. De feiten blijven in beeld.\n\nPraat gewoon door: onderweg komt Niels ertussen. Kies zelf: je zin afmaken, of het woord geven en terugnemen. Eindig bij je voorstel.\n\nNeem je niet op? Tik dan zelf op “Volgende zin”, midden in een zin.',
           ],
           why: [
-            'Zelf tikken is milder dan echt onderbroken worden. Doe het daarom midden in een zin, niet netjes aan het eind.',
+            'Je weet dat hij komt, maar niet bij welk woord. Zo gaat het in een overleg ook, en dan wil je al snel harder of sneller gaan praten.',
           ],
           voice: {
             kind: 'reply',
@@ -266,6 +266,7 @@ export default {
               'Vertel. Waarom gaan onze vrijdagorders steeds te laat de deur uit?',
               'Ho, wacht even. Mijn mensen treuzelen niet met die platen. Wij krijgen de bestanden soms pas om vier uur binnen.',
             ],
+            cutIn: 15,
             seconds: 90,
             measure: ['pauses', 'pace'],
             check: ['cameBack', 'decisionSaid', 'calmPace'],
@@ -473,7 +474,7 @@ export default {
           id: 'reply',
           title: '“Hoe oud ben jij eigenlijk?”',
           teach: [
-            'Nu hardop. Een man van de veiling twijfelt aan jou: je leeftijd, je ervaring. De feiten blijven in beeld.\n\nGeef toe wat klopt, zonder jezelf kleiner te maken. Zeg wat je wel komt doen. En beweer niets wat je niet hebt gezien.',
+            'Nu hardop. Een man van de veiling twijfelt aan jou: je leeftijd, je ervaring. De feiten blijven in beeld.\n\nGeef toe wat klopt, zonder jezelf kleiner te maken. Zeg wat je wel komt doen. En beweer niets wat je niet hebt gezien.\n\nHij wacht misschien niet tot je klaar bent.',
           ],
           why: [
             'Over je leeftijd win je geen discussie, en dat hoeft ook niet. Wel over wat je hebt gezien en wat je daarna doet.',
@@ -485,6 +486,7 @@ export default {
               'Hoe oud ben jij eigenlijk? Wij doen dit al twintig jaar, en nu komt iemand zonder ervaring ons vertellen dat het fout gaat?',
               'En wat heb jij in twee dagen gezien dat wij nog niet wisten?',
             ],
+            cutIn: 20,
             seconds: 90,
             measure: ['pauses', 'pace'],
             check: ['namedAssumption', 'calmPace'],

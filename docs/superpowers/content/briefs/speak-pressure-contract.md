@@ -155,10 +155,11 @@ Already on branch `struct-app`: `text` on `reply` and `free`, `endPoint`, `decis
 | `knowThink` | Hoorde je het verschil tussen wat je weet en wat je denkt? | Could you hear the difference between what you know and what you think? | `dontknow` |
 
 2. **Wanted, not needed: `cutIn` on a Reply**, a number of seconds after which the next line comes by itself. Reason: now he taps for the next line, so he chooses the moment of his own interruption. Used by `blank`, `floor`, `loaded`. The lessons work with the tap; the drill `pressure` already interrupts by itself.
+   **Built 24 December:** `cutIn: 15` (a whole number, 5 to 30) in the reply. Only the second line cuts in, once, that many seconds into his first answer; the phone speaks it. Without a recording, or when he taps first, the tap works as before. `blank` and `floor` 15, `loaded` 20.
 
 Not needed: a new exercise, drill, prompt or frame. Gold uses `spokenCheck` and a `setPiece`, written with the last topic. Proposal: "Noem iets wat jij vindt over je werk, en het sterkste wat een ander ertegen kan zeggen. Verdedig het in anderhalve minuut: geef één punt toe en eindig bij wat je vindt", free, 90 seconds, `coreFirst`, `endPoint`, `calmPace`.
 
-One thing to know: the drill `pressure` counts "goede vraag" as acknowledging, while `holding` advises against it. Teach "klopt", "snap ik" or the thing itself; the drill accepts those too.
+The drill `pressure` no longer counts "goede vraag" as acknowledging (24 December), because `holding` advises against it. Teach "klopt", "snap ik" or the thing itself; the drill accepts those too.
 
 ## How to write the questions
 

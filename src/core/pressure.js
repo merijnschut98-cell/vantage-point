@@ -3,7 +3,7 @@
 // count and the phrase checks look at the first and last few words. Pure.
 import { tokenize } from './metrics.js';
 
-// Praise for the question ("goede vraag") is not in the list: the lesson speak.pressure.holding advises against it.
+// Praise for the question ("goede vraag") is not in the list: the module Onder druk advises against it.
 const ACK = {
   en: ['fair', 'fair point', 'good point', 'i hear', 'i understand', 'i get that', 'you are right', 'youre right', "you're right", 'thats fair', "that's fair", 'true', 'sure', 'yes', 'absolutely'],
   nl: ['terecht', 'goed punt', 'ik begrijp', 'begrijp ik', 'snap ik', 'ik snap', 'klopt', 'eerlijk', 'ja', 'zeker', 'inderdaad', 'helemaal waar'],

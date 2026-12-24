@@ -12,7 +12,7 @@ Draft in `hard.nl.js` and `hard.en.js`, 24 December 2026. Reviewed (`reviews/spe
 | `speak.pressure.dontknow` | 4 | split, row, trust, promise, reply | 6 | 2 | reply, 3 lines, 120 s |
 
 - Needs from the app: the self-check items `cameBack` (`floor`), `namedAssumption` (`loaded`), `knowThink` (`dontknow`), and `decisionSaid`, `text` on a reply and `frameKnown` from the branch `struct-app`.
-- Wanted, not needed: `cutIn` on the reply of `floor` and `loaded`.
+- `cutIn` on the reply of `floor` (15) and `loaded` (20).
 - Model cards later: acknowledge, answer, check (`abc`, our own version, see the source below); the loaded question (`loaded`, fair, assumption, answer: our own frame, already in the app). None for `floor` and `dontknow`: a habit and a decision, not a model (`noModel`).
 - One name, one job: Carla and Gijs (`abc`), Petra and Niels (`floor`), Marit and Ronald (`loaded`), Heleen and Jaap (`dontknow`).
 - The card before the drill `pressure` gives two figures for the trial, so he invents none.

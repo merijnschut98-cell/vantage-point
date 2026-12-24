@@ -12,7 +12,7 @@ Draft in `nerves.nl.js` and `nerves.en.js`, 24 December 2026. Reviewed (`reviews
 | `speak.pressure.longday` | 4 | weigh, fixed, close, repair, switch, three | 6 | 2 | reply, 2 lines, 60 s; free take, 60 s |
 
 - Needs from the app: the self-check items `calmerThanFelt` (`visible`) and `cameBack` (`blank`), which are new, and `decisionSaid` (`blank`) and `text` on the speaking screen (all four), which are on the branch `struct-app`. The texts are in the contract. Until then the validator rejects those parts; `speakcheck.mjs` strips them first.
-- Wanted, not needed: `cutIn` on the Reply of `blank`.
+- `cutIn: 15` on the Reply of `blank`: the phone call comes by itself.
 - Model cards later: the fixed start (`start`) and the three ways back (`blank`), both our own drawing. None for `visible` and `longday`.
 - Link by title to "Adem onder spanning", "Je kernzin" and "Jezelf leiden". If one of those titles changes, change it here.
 - No film. The practice test and the set piece follow when all four topics are there.
@@ -37,7 +37,7 @@ Start while your heart pounds; one person in the room; no confession as an openi
 
 - **No cure.** Nothing promises that nerves go away. Breath is one line and the title of the lesson that teaches it. No medical advice.
 - **Honest when asked, not as an opening.** `excuse` advises against opening with your nerves, and also against denying them when somebody asks.
-- **`blank` has a Reply, not a take.** He stops in the middle of his second sentence on purpose, and the other person pulls him out.
+- **`blank` has a Reply, not a take.** The other person pulls him out after fifteen seconds; without a recording he taps in the middle of a sentence.
 - **`longday` and "Jezelf leiden".** That lesson has the evaluation within 24 hours. This one only decides what cannot wait that long.
 - Playful: the uncle's speech, the sister's speech, the penguin, the waiter with the soup.
 

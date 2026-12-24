@@ -141,3 +141,71 @@ hiddenTest('hidden: the index, the loaders and the lists know only the place on 
   const files = fs.readdirSync(path.join(ROOT, 'src'), { recursive: true }).map((f) => `src/${f.replaceAll('\\', '/')}`).filter((f) => f.endsWith('.js') && !own.has(f));
   assert.deepEqual(files.filter((f) => /speak\.structure[.#/]/.test(read(f))), []);
 });
+
+// ---- speak.pressure and speak.talk: the text is in, hidden until their practice tests are there ----
+for (const id of ['speak.pressure', 'speak.talk']) {
+  const meta = metaOf(id);
+  const dir = path.join(ROOT, 'docs/superpowers/content/drafts', id);
+  const drafts = await loadSpeakDrafts(dir);
+  const built = build(meta, drafts);
+  const name = id.split('.')[1];
+  const files = { nl: (await import(`../src/content/courses/speak/${name}.nl.js`)).default, en: (await import(`../src/content/courses/speak/${name}.en.js`)).default };
+  const json = (f) => JSON.parse(read(f));
+
+  test(`${id}: the app files are the drafts, in the SHELL list, and pass the checks of an open module`, () => {
+    for (const [f, text] of Object.entries(built.files.lessons)) {
+      assert.ok(read(f) === text, `${f} is not what the drafts say; run: node scripts/speakwire.mjs ${id}`);
+      assert.ok(read('sw.js').includes(`'${f}'`), `${f} missing from sw.js`);
+    }
+    assert.deepEqual(validateModule(files.en, files.nl, built.entry, { whyPending: json('tests/fixtures/why-pending.json').lessons }), []);
+    assert.deepEqual(checkModulePictures(files.en, files.nl, null, id), []);
+    assert.deepEqual(selectAllOrderProblems(id, files, null, json('tests/fixtures/selectall-order-pending.json').items), []);
+    for (const lang of ['nl', 'en']) {
+      const flat = files[lang].lessons.map(flatLesson);
+      assert.deepEqual(lessonCalcProblems(flat, built.entry, lang, json('tests/fixtures/lesson-calc-pending.json').lessons), []);
+      assert.deepEqual(files[lang].lessons.flatMap((l) => danglingRefs(l, lang)), []);
+      assert.deepEqual(flat.flatMap((l) => { const on = new Set(l.teach.flatMap((b) => linkTerms(b, l.terms)).map((p) => p.term)); return l.terms.filter((x) => !on.has(x.term)).map((x) => `${l.id} ${x.term}`); }), [], `${lang}: every term can be tapped in its own lesson`);
+      assert.deepEqual(lintModule({ lessons: flat }, built.entry, lang), []);
+    }
+    assert.equal(built.entry.lessons.length, 16);
+    assert.deepEqual(built.entry.topics.map((x) => [x.id, x.title]), isComing(meta) ? meta.comingTopics.map((x) => [x.id, x.title]) : meta.topics.map((x) => [x.id, x.title]), 'the topics the map promised, in that order');
+  });
+
+  test(`${id}: openers and introduction are ready for the opening`, () => {
+    const { openers, intro, topics } = drafts.module;
+    assert.deepEqual(checkOpeners([built.entry], Object.fromEntries(topics.map(([x]) => [`${id}/${x}`, openers[x]]))), []);
+    for (const lang of ['nl', 'en']) {
+      assert.equal(intro[lang].length, 2);
+      let at = -1;
+      for (const x of built.entry.topics) { const i = intro[lang][1].toLowerCase().indexOf(x.title[lang].toLowerCase(), at + 1); assert.ok(i > at, `${lang} ${x.id}`); at = i; }
+      for (const p of intro[lang]) assert.ok(p.length >= 60 && p.length <= 520, `${lang}: ${p.length}`);
+    }
+  });
+
+  test(`${id}: hidden, nothing of it is offered`, { skip: !isComing(meta) && 'the module is open' }, async () => {
+    assert.ok(!BANKS.includes(id));
+    assert.deepEqual([meta.topics, meta.lessons, meta.questions, meta.parts, meta.spokenCheck], [[], [], {}, undefined, undefined]);
+    assert.equal(lessonTotal(meta), 16);
+    for (const lang of ['nl', 'en']) assert.deepEqual(await loadModule('speak', id, lang), { lessons: [] });
+    assert.equal(await loadBank(id, 'nl'), null);
+    assert.ok(!Object.keys(await loadOpeners('speak')).some((k) => k.startsWith(`${id}/`)));
+    assert.equal((await loadIntroTexts())[id], undefined);
+    const own = new Set(Object.keys(built.files.lessons));
+    const src = fs.readdirSync(path.join(ROOT, 'src'), { recursive: true }).map((f) => `src/${f.replaceAll('\\', '/')}`).filter((f) => f.endsWith('.js') && !own.has(f));
+    const lesson = new RegExp(`speak\\.${name}\\.(?:${built.entry.lessons.map((l) => l.split('.')[2]).join('|')})\\b`);
+    assert.deepEqual(src.filter((f) => lesson.test(read(f))), []);
+  });
+
+  test(`${id}: a drafted practice test is checked before the module opens`, { skip: !drafts.bank }, async () => {
+    const load = async (w) => (await import(pathToFileURL(path.join(dir, `bank.${w}.js`)).href)).default;
+    const r = await checkModuleBank(built.entry, load, async (lang) => files[lang].lessons.map(flatLesson), null);
+    assert.deepEqual([...r.errors, ...selectAllOrderProblems(id, files, { nl: (await load('nl')).items, en: (await load('en')).items }, json('tests/fixtures/selectall-order-pending.json').items)], []);
+  });
+}
+
+test('the three optional fields of a Reply are used where the contracts say so', async () => {
+  const with_ = {};
+  for (const m of ['words', 'structure', 'pressure', 'talk']) for (const l of (await import(`../src/content/courses/speak/${m}.nl.js`)).default.lessons) for (const p of l.parts) for (const k of ['cutIn', 'earFirst', 'after']) if (p.voice && k in p.voice) (with_[k] ||= []).push(l.id.replace('speak.', ''));
+  const ear = ['talk.summary', 'talk.feeling', 'talk.worry', 'talk.room', 'talk.hook', 'talk.upward', 'talk.business', 'talk.build'];
+  assert.deepEqual(with_, { cutIn: ['pressure.blank', 'pressure.floor', 'pressure.loaded'], earFirst: ear, after: [...ear, 'talk.cool', 'talk.steer'] });
+});

@@ -12,7 +12,7 @@ Draft in `listen.nl.js` and `listen.en.js`, 24 December 2026. Reviewed and repai
 | `speak.talk.room` | 4 | who, unsaid, invite, bridge, reply | 6 | 2 | reply, 2 lines, 60 s |
 
 - Needs from the app: the self-check items `gaveBack` (all four), `noFix` (`feeling`, `worry`) and `oneOpen` (`room`), which are new, and `text` on a Reply (`worry`, `room`), which is on the branch `struct-app`. The texts are in the contract. Until then the validator rejects those parts; `speakcheck.mjs` strips them first.
-- Wanted, not needed: `earFirst` and `after` on a Reply. Until then the cards ask him to tap "Laat horen" / "Hear it" and look away. If that button gets another name, change it in the last part of `summary` and `feeling`.
+- `earFirst` and `after` are on all four Replies. The cards still ask him to tap "Laat horen" / "Hear it" and look away. If that button gets another name, change it in the last part of `summary` and `feeling`.
 - Model cards later: LSD (`summary`), one message with two halves (`feeling`), three layers (`worry`). None for `room`.
 - Link by title to "Luisteren onder druk", "Stilte als instrument" and "Als de klant zich verzet tegen je advies". If one of those titles changes, change it here.
 - No film. The practice test and the set piece follow when all four topics are there.
