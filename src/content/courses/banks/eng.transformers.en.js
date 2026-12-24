@@ -279,7 +279,7 @@ export default {
       options: ['A VLF test with a PD measurement, which finds and locates single weak spots such as a poor joint or a void in the insulation', 'A VLF test with a tan delta measurement, because water treeing along the cable shows up as high dielectric losses', 'A reflectometer measurement, which shows how wet the insulation is along the route', 'The fault indicators at both stations, which show how much of the route is weak'],
       answer: 'A VLF test with a tan delta measurement, because water treeing along the cable shows up as high dielectric losses',
       close: 'A VLF test with a PD measurement, which finds and locates single weak spots such as a poor joint or a void in the insulation',
-      why: 'The question is about the cable as a whole, in wet ground, of a type that suffers from water treeing. Tan delta measures the dielectric losses of the whole insulation, so a high or rising value points to moisture spread along the route. PD testing is the better choice for single weak spots such as joints. A reflectometer finds a fault, not insulation quality, and indicators only show where fault current passed.',
+      why: 'This is about the whole cable, in wet ground, of a type prone to water treeing. Tan delta tests the whole insulation; a high or rising value points to moisture along the route. PD testing is better for single weak spots such as joints. A reflectometer finds a fault, not insulation quality, and indicators only show where fault current passed.',
     },
     {
       id: 'b27',

@@ -285,7 +285,7 @@ export default {
           ],
           answer: '“Until eleven I need every single person at the packing tables.”',
           close: '“In the morning the returns table sits in the draught by the door.”',
-          why: 'If it is true, nobody is free for your returns in the morning and the plan cannot work like this. The draught is a real nuisance, but you solve it by moving the table.',
+          why: 'If it is true, nobody is free for your returns in the morning and the plan cannot work like this. The draught is a real nuisance, but you solve it by moving the table. If there are people to spare in the morning, the draught is the first thing to fix.',
         },
         {
           q: 'You want a fixed place for tape and boxes; the packers choose it themselves. Your evidence: on Tuesday, in a quiet hour, you saw one packer search fourteen times. Where is your weak spot?',
@@ -498,7 +498,6 @@ export default {
         },
         {
           q: 'The board decides next week. You know people there think: “Choosing on the day is more expensive.” You have not looked into it yet. What is best?',
-          kind: 'best',
           hint: 'You have a week. What do you need before you bring it up yourself?',
           options: [
             'Say yourself that it may cost a bit more, and carry on',
@@ -507,7 +506,6 @@ export default {
             'Say that in a hospital, money should not come first',
           ],
           answer: 'Look into the cost and raise the objection with your answer',
-          close: 'Wait to see if the board brings it up, and look into it then',
           why: 'You have the time, so you can bring the answer with you. Waiting may turn out fine, but if someone raises it, the decision may be made before you know anything. Naming it and moving on plants the doubt yourself.',
         },
         {

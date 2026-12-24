@@ -1542,7 +1542,6 @@ export default {
       said: 'Wat je hoort in een portfolio-overleg: “Het heet nu een epic, maar het is nog steeds ons oude project met een nieuw label.”',
       recall: [
         {
-          kind: 'best',
           q: 'De Epic Owner meldt dat het MVP van de epic “Aanvraagstatus volgen” 62% haalde tegenover 60% in de hypothese. Wat is het beste advies aan de portfolioleiding?',
           options: [
             'Nog een MVP draaien, tot het getal veel hoger ligt dan de hypothese',
@@ -1551,7 +1550,6 @@ export default {
             'De hypothese verhogen naar 62%, zodat het MVP slaagt',
           ],
           answer: 'Doorgaan (persevere): de meting steunt de hypothese',
-          close: 'Nog een MVP draaien, tot het getal veel hoger ligt dan de hypothese',
           why: 'Het getal haalt de hypothese, dus persevere. Nog een MVP kost tijd zonder dat de beslissing verandert. De hypothese achteraf verhogen is sturen op het getal in plaats van op het werk.',
         },
         {

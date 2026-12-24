@@ -78,7 +78,7 @@ export default {
       options: ["Een ventielblok uit staaf dat wordt gedraaid en daarna op een tweede machine gefreesd, met dwarsgaten die op de boring moeten aansluiten","Een gewone getrapte pen, alleen gedraaid, 200.000 per jaar, op een draaibank met staafaanvoer die al ’s nachts onbemand draait","Een lange as met één spiebaan, 5.000 per jaar, in één minuut gefreesd op een freesmachine die tijd over heeft","Een flens met een boutgatencirkel die binnen 0,05 mm van de gedraaide centreerrand moet liggen, nu twee keer opgespannen"],
       answer: "Een gewone getrapte pen, alleen gedraaid, 200.000 per jaar, op een draaibank met staafaanvoer die al ’s nachts onbemand draait",
       close: "Een lange as met één spiebaan, 5.000 per jaar, in één minuut gefreesd op een freesmachine die tijd over heeft",
-      why: "Een draaifreescentrum loont als een onderdeel nu twee opspanningen nodig heeft: afkeur op de positie tussen gedraaide en gefreesde vormen, wachttijd, extra omstellingen. Een onderdeel dat alleen gedraaid wordt, heeft niets aan de extra assen, maar draagt wel het hogere uurtarief. De as met spiebaan wint een beetje; het ventielblok en de flens winnen het meest.",
+      why: "Een draaifreescentrum loont als een onderdeel nu twee opspanningen nodig heeft. De pen wordt alleen gedraaid, dus hij heeft niets aan de extra assen en zou alleen het hogere uurtarief dragen. De as met spiebaan wint een beetje, want die gaat nu langs twee machines. Zonder de pen was de as de beste om te laten staan.",
     },
     {
       id: "b8",
@@ -199,12 +199,10 @@ export default {
       topic: "drilling",
       level: 2,
       source: { lesson: "eng.machining.holes", quote: "Taps breken makkelijk, vooral in een blind gat waar de spanen niet weg kunnen." },
-      kind: "best",
       q: "In een serie blinde M6-gaten in stalen beugels breekt ongeveer één tap op de 200, steeds vlak bij de bodem van het gat. Het geboorde gat is precies zo diep als de draad. Wat is de beste eerste aanpassing?",
       options: ["Boor het kerngat dieper dan de draad, zodat de spanen ruimte onder de tap hebben in plaats van vast te lopen","Laat de tap iets langzamer lopen, zodat de draad zachter wordt gesneden","Gebruik een groter kerngat, dat de draad makkelijker te snijden maakt","Maak de ingang van het gat ruimer afgeschuind, zodat de tap rechter begint en de eerste gangen van de draad schoon snijdt"],
       answer: "Boor het kerngat dieper dan de draad, zodat de spanen ruimte onder de tap hebben in plaats van vast te lopen",
-      close: "Laat de tap iets langzamer lopen, zodat de draad zachter wordt gesneden",
-      why: "In een blind gat kunnen de spanen nergens heen: ze stapelen zich op tegen de bodem en klemmen de tap vast, en daarom breken taps daar. Het kerngat dieper boren dan de draad geeft de spanen ruimte onder de tap. Een tragere tap helpt een beetje maar laat de oorzaak bestaan, een groter kerngat laat minder draad over om de belasting te dragen, en een betere ingang heeft niets met de bodem te maken.",
+      why: "In een blind gat kunnen de spanen nergens heen: ze stapelen zich op tegen de bodem en klemmen de tap vast. Het kerngat dieper boren geeft de spanen ruimte onder de tap. Een tragere tap laat de oorzaak bestaan, een groter kerngat laat minder draad over, en een betere ingang heeft niets met de bodem te maken.",
     },
     {
       id: "b20",
@@ -248,7 +246,7 @@ export default {
       options: ["Een controle met een schuifmaat van de afstand tussen twee gaten op elke plaat","Meet de 10e plaat op de CMM in plaats van de 50e, zodat een verschuiving vijf keer eerder opvalt en er minder platen worden afgekeurd","Een functioneel kaliber aan de lijn met een pen voor elk van de twaalf gaten, zodat elke plaat in seconden is gecontroleerd","Een visuele controle van het gatenpatroon tegen de tekening door de operator"],
       answer: "Een functioneel kaliber aan de lijn met een pen voor elk van de twaalf gaten, zodat elke plaat in seconden is gecontroleerd",
       close: "Meet de 10e plaat op de CMM in plaats van de 50e, zodat een verschuiving vijf keer eerder opvalt en er minder platen worden afgekeurd",
-      why: "Een functioneel kaliber controleert alle twaalf gaten tegelijk, in seconden, op elke plaat, dus een plaat met een positie buiten de tolerantie verlaat de lijn niet, terwijl de CMM-steekproeven blijven laten zien hoeveel van de tolerantie wordt gebruikt. Meer platen op de CMM meten vangt een verschuiving eerder maar laat tussen de metingen nog steeds platen door en kost veel meer tijd. Een schuifmaat kan een positietolerantie niet controleren en een oog ziet geen tiende millimeter.",
+      why: "Eén verkeerd gat is al genoeg, en dan telt alleen dat élke plaat bekeken wordt. Een functioneel kaliber doet dat in seconden. Vaker op de CMM meten vangt een verschuiving eerder, maar laat tussen twee metingen platen door; dat is de beste keuze bij kleine series waarvoor een kaliber niet loont. Een schuifmaat kan een positietolerantie niet controleren.",
     },
     {
       id: "b24",

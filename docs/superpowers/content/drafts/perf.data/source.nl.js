@@ -234,7 +234,7 @@ export default {
           options: ['Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb', 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status', 'Een uitdraai van mei met per week het percentage niet gehaalde afspraken', 'De lijst met niet gehaalde afspraken van mei, zoals je die elke maand voor het overleg klaarzet'],
           answer: 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status',
           close: 'Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb',
-          why: 'Regels, periode, velden en filter staan vast. Alle kolommen vragen lijkt veilig, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten.',
+          why: 'Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten.',
         },
         {
           q: 'Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?',
@@ -408,7 +408,7 @@ export default {
           options: ['De 30 in het systeem zetten, dan zijn de totalen gelijk', 'Een paar van de 30 navragen om te zien wat ze gemeen hebben', 'De 30 stuk voor stuk tot op de bodem uitzoeken voor je iets meldt', 'Ze buiten de telling houden, want jullie systeem is de officiële bron'],
           answer: 'Een paar van de 30 navragen om te zien wat ze gemeen hebben',
           close: 'De 30 stuk voor stuk tot op de bodem uitzoeken voor je iets meldt',
-          why: 'Een kleine greep uit de stapel wijst vaak al de oorzaak aan. Alles uitzoeken kan later nog, als het nodig blijkt.',
+          why: 'Een kleine greep uit de stapel wijst vaak al de oorzaak aan, en die kun je dan voor alle 30 oplossen. Alles uitzoeken past als het er maar een paar zijn, of als de greep geen gedeelde oorzaak laat zien.',
         },
         {
           q: 'De directie vraagt wanneer klanten weer stroom hadden. De meting in het net en het veld “klaar” op de werkorder verschillen vaak een uur. Welke bron stel je voor?',
@@ -574,11 +574,9 @@ export default {
           why: 'Wie niet kan zien waarom een getal verschoof, weet ook niet welke andere getallen kunnen verschuiven.',
         },
         {
-          kind: 'best',
           q: 'Een regiomanager wordt afgerekend op de hersteltijd en wil als enige de tijden kunnen corrigeren. Wat is het beste voorstel?',
           options: ['Hij doet voorstellen, en een ander controleert ze en voert ze door', 'Akkoord, hij kent de storingen en wordt op het cijfer aangesproken', 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan', 'IT voert de wijziging in die hij aanlevert, dan komt hij niet in het systeem'],
           answer: 'Hij doet voorstellen, en een ander controleert ze en voert ze door',
-          close: 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan',
           why: 'Zijn kennis blijft nodig, maar niet als enige. Alles bevriezen laat bekende fouten staan. Wie alleen invoert wat hij aanlevert, controleert niets.',
         },
         {

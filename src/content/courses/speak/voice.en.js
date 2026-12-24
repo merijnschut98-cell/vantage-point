@@ -127,7 +127,6 @@ export default {
         },
         {
           q: 'You see your picture and your number is higher than a colleague’s. What is the best next step?',
-          kind: 'best',
           options: [
             'Listening back and seeing what changes for you',
             'Slowing down to talk as slowly as the colleague with the lower number',
@@ -135,7 +134,6 @@ export default {
             'Stopping recording until your pace has come down a lot',
           ],
           answer: 'Listening back and seeing what changes for you',
-          close: 'Slowing down to talk as slowly as the colleague with the lower number',
           why: 'Phones, rooms and voices differ: someone else’s number is not a target. You compare with your own earlier take.',
         },
       ],
@@ -268,7 +266,7 @@ export default {
           ],
           answer: 'Pausing, saying “the delivery is on Friday” and pausing again',
           close: 'Saying the sentence a lot louder and carrying on straight away',
-          why: 'A silence before and after sets the key point apart. Talking louder helps a little, but without room afterwards it does not stick.',
+          why: 'A silence before and after sets the key point apart, and then it sticks. Talking louder helps a little, and is right when the back row cannot hear you. But if you carry on straight away, nobody gets time to remember the Friday.',
         },
         {
           q: 'Match what you see or hear with what it means in the practice text.',
@@ -294,10 +292,8 @@ export default {
         },
         {
           q: 'Daan’s second take has no more pauses than the first, but sounds better. What is the best explanation here?',
-          kind: 'best',
           options: ['The pauses now sit at his key point', 'He now talks much slower than before', 'His microphone was closer to his mouth', 'His second take was shorter than the first'],
           answer: 'The pauses now sit at his key point',
-          close: 'He now talks much slower than before',
           why: 'What matters is where the pauses sit, not how many there are. They now sit before and after what he wants them to remember.',
         },
       ],
@@ -417,7 +413,7 @@ export default {
           ],
           answer: 'Brisk through the context, slower with silence on the decision',
           close: 'Calm and even throughout, so that nothing goes by too fast for them',
-          why: 'A difference in pace shows what counts. Even and calm throughout beats hurried, but then the decision does not stand out.',
+          why: 'You need a decision, and a difference in pace shows that this is the point. Even and calm throughout beats hurried, and fits an explanation in which every part counts the same. Here your decision would not stand out.',
         },
         {
           q: 'A colleague asks in the meeting how long the changeover will take. What do you do first, before you answer?',
@@ -455,7 +451,7 @@ export default {
           ],
           answer: 'Say the request slower, with silence before and after it',
           close: 'Say the context slower too, so that they can follow it easily',
-          why: 'The difference in pace makes the request stand out. Everything slower dampens that difference, and repeating costs time without the silence working.',
+          why: 'The difference in pace makes the request stand out. Saying the context slower is right when it is new or hard for your audience, but then everything is at one speed again. Repeating costs time without the silence working.',
         },
       ],
       practice: [
@@ -575,7 +571,7 @@ export default {
           ],
           answer: 'Stay quiet for two counts and then answer calmly',
           close: 'Answer at once, so that you sound sure and strong',
-          why: 'A short silence gives you room to choose and sounds considered. Answering at once seems sure, but raises the chance of a hurried answer. For yes-or-no questions in ten languages, even the slowest, Danish, answered after half a second on average. Two counts is much longer. No wonder it feels endless to you.',
+          why: 'The question is sharp, and a short silence gives you room to choose. Answering at once is fine for a simple fact, but here it raises the chance of a hurried answer. For yes-or-no questions in ten languages, even the slowest, Danish, answered after half a second on average. No wonder two counts feel endless.',
         },
         {
           q: 'You talk to an international team in a video call. What helps? Pick every correct answer.',
@@ -617,7 +613,6 @@ export default {
         },
         {
           q: 'In the example someone asks sharply who makes the decision. What is the captain’s best reaction?',
-          kind: 'best',
           options: [
             'Stay quiet for two counts and then calmly say who decides',
             'Explain at once why planning left no other choice',
@@ -625,7 +620,6 @@ export default {
             'Quietly ignore the question and carry on with the schedule',
           ],
           answer: 'Stay quiet for two counts and then calmly say who decides',
-          close: 'Explain at once why planning left no other choice',
           why: 'The silence shows that you take the question seriously and do not get defensive. A quick defence sounds like guilt, ignoring it costs trust.',
         },
       ],
@@ -777,7 +771,6 @@ export default {
         },
         {
           q: 'Your update sounds flat. What is the best first step?',
-          kind: 'best',
           options: [
             'Let your voice move on the word that matters',
             'Speak louder from start to finish, to grab attention',
@@ -785,7 +778,6 @@ export default {
             'Raise your pitch for the whole update, to sound brighter',
           ],
           answer: 'Let your voice move on the word that matters',
-          close: 'Speak louder from start to finish, to grab attention',
           why: 'Movement on the key word gives the listener something to follow. Louder makes everything louder, not livelier.',
         },
         {
@@ -939,7 +931,7 @@ export default {
           why: 'The stress belongs on the word that answers what the listener wants to know. Here that is the moment.',
         },
         {
-          q: 'What is the best way to make a key word stand out?',
+          q: 'You are talking to five people in a quiet room. What is the best way to make a key word stand out?',
           kind: 'best',
           options: [
             'A slight rise in pitch and holding the word longer',
@@ -949,7 +941,7 @@ export default {
           ],
           answer: 'A slight rise in pitch and holding the word longer',
           close: 'Saying the word much louder than the words around it',
-          why: 'Pitch and length make a word stand out without making your voice tired or angry. Louder alone is the least useful.',
+          why: 'Pitch and length make a word stand out without you sounding angry, and in a quiet room that is enough. Louder is right when there is noise; here it is more likely to startle the five than to help them remember the word.',
         },
         {
           q: 'What do you do in the exercise “first flat, then with melody”? Choose all that apply.',
@@ -981,7 +973,6 @@ export default {
         },
         {
           q: 'Lotte reads again, now with stress, and her number goes up. What is the best conclusion?',
-          kind: 'best',
           options: [
             'Her voice moved more; she hears later if it sounds better',
             'A bigger number means the take has clearly got better',
@@ -989,7 +980,6 @@ export default {
             'The number says nothing, so she does not need to listen back',
           ],
           answer: 'Her voice moved more; she hears later if it sounds better',
-          close: 'A bigger number means the take has clearly got better',
           why: 'The number shows movement, not quality. That judgement you make yourself, with your ears.',
         },
       ],
@@ -1141,7 +1131,6 @@ export default {
         },
         {
           q: 'The request “could we go through the schedule tomorrow?” rises at the end. What is the best way to make it stronger?',
-          kind: 'best',
           options: [
             'A falling statement, then a short question',
             'Say the same question louder and with more stress',
@@ -1149,7 +1138,6 @@ export default {
             'Add “maybe” to the end, to keep it friendly',
           ],
           answer: 'A falling statement, then a short question',
-          close: 'Say the same question louder and with more stress',
           why: 'The statement says what you want, the question leaves room. Saying it louder does not change the ending.',
         },
         {
@@ -1279,7 +1267,6 @@ export default {
       recall: [
         {
           q: 'What often happens to your voice under tension? What is the best response?',
-          kind: 'best',
           options: [
             'It rises; breathe out and start on your own note',
             'It drops; go higher to make up for the lower pitch',
@@ -1287,7 +1274,6 @@ export default {
             'It gets louder; speak more softly to compensate',
           ],
           answer: 'It rises; breathe out and start on your own note',
-          close: 'It stays the same; you need to do nothing about it',
           why: 'Tension lifts your pitch. Breathing out and starting on your own note is the reset.',
         },
         {
@@ -1319,7 +1305,6 @@ export default {
         },
         {
           q: 'When reading the message twice, what is the best way to do the second version?',
-          kind: 'best',
           options: [
             'More movement in your voice and a touch faster',
             'Much louder than the first time',
@@ -1327,7 +1312,6 @@ export default {
             'Stay on the same tone, but add a big smile',
           ],
           answer: 'More movement in your voice and a touch faster',
-          close: 'Much louder than the first time',
           why: 'Energy lives in movement and pace, not in loudness. Slower and lower is the version for weight.',
         },
         {
@@ -1490,7 +1474,6 @@ export default {
         },
         {
           q: 'During the long “aaa” you feel your throat squeezing. What is the best response?',
-          kind: 'best',
           options: [
             'Keep pushing until your breath runs out',
             'Breathe in even deeper and then hold the sound a little longer',
@@ -1498,7 +1481,6 @@ export default {
             'Go louder, then it squeezes less',
           ],
           answer: 'Stop, keep breathing calmly and try again more softly',
-          close: 'Breathe in even deeper and then hold the sound a little longer',
           why: 'Squeezing, pain or a light-headed feeling are signals to stop. The exercise is about an easy flow of air, not about the last second.',
         },
         {
@@ -1515,7 +1497,6 @@ export default {
         },
         {
           q: 'Jorn sees that his aaa is shorter than his sss. What is the best conclusion for him?',
-          kind: 'best',
           options: [
             'He has to train his lungs daily until the two numbers finally end up the same',
             'He checks for tension in shoulders and throat and compares with yesterday',
@@ -1523,7 +1504,6 @@ export default {
             'He takes a much deeper breath so that he can go longer',
           ],
           answer: 'He checks for tension in shoulders and throat and compares with yesterday',
-          close: 'He takes a much deeper breath so that he can go longer',
           why: 'The number is not a norm. Jorn compares with himself and looks at where he tenses, because that is what he can change.',
         },
       ],
@@ -1686,7 +1666,6 @@ export default {
         },
         {
           q: 'You run out of breath in the middle of your update. What is the best approach for next time?',
-          kind: 'best',
           options: [
             'Speak louder and faster until the end',
             'Add a breathing place at a sentence boundary in the long stretch',
@@ -1694,7 +1673,6 @@ export default {
             'Read the whole text more softly',
           ],
           answer: 'Add a breathing place at a sentence boundary in the long stretch',
-          close: 'Breathe in extra deeply before you start, so that your air lasts to the very end',
           why: 'An extra breathing place solves the real problem: the stretch is too long for one breath. Breathing in more deeply hardly lengthens it.',
         },
         {
@@ -1871,7 +1849,6 @@ export default {
         {
           hint: 'For each choice, ask what the listener would notice.',
           q: 'In the middle of your update you notice you sound rushed. What is the best restart?',
-          kind: 'best',
           options: [
             'Speak faster to make up the lost time',
             'Apologise briefly for the slip and then start the whole sentence over',
@@ -1879,7 +1856,6 @@ export default {
             'Hold your breath until you feel calm again',
           ],
           answer: 'Finish the sentence, be still for two counts, breathe out and in',
-          close: 'Apologise briefly for the slip and then start the whole sentence over',
           why: 'A silence with a calm breath sounds like a pause and costs you no credibility. An apology draws attention to your nerves instead.',
         },
         {
@@ -2052,7 +2028,6 @@ export default {
         },
         {
           q: 'You have been hoarse for more than three weeks. What is the best next step?',
-          kind: 'best',
           options: [
             'Drink more water and carry on as you were',
             'Go to your GP, who refers you if needed',
@@ -2060,7 +2035,6 @@ export default {
             'Stay silent for a few days and then see',
           ],
           answer: 'Go to your GP, who refers you if needed',
-          close: 'Stay silent for a few days and then see',
           why: 'Staying hoarse for longer than about three weeks is a reason to see a doctor, even if you otherwise feel well. Waiting or pushing on does not solve it.',
         },
         {
@@ -2244,7 +2218,6 @@ export default {
         },
         {
           q: 'A colleague speaks loudly but is hard to understand. What is the best tip?',
-          kind: 'best',
           options: [
             'Suggest letting the jaw go loose and making consonants sharp',
             'Suggest speaking even louder, so it rises above the noise around you',
@@ -2252,7 +2225,6 @@ export default {
             'Suggest pronouncing the words faster',
           ],
           answer: 'Suggest letting the jaw go loose and making consonants sharp',
-          close: 'Suggest speaking even louder, so it rises above the noise around you',
           why: 'Someone who speaks loudly but unclearly usually lacks a loose jaw and sharp consonants. Speaking even louder does not change that.',
         },
         {
@@ -2299,7 +2271,6 @@ export default {
         {
           hint: 'Separate what gives your voice its sound from what makes a letter recognisable.',
           q: 'A colleague’s t and k often get lost, so he wants to practise “from the throat”. What is the best advice?',
-          kind: 'best',
           options: [
             'Work on your throat, as that is where these letters get their shape',
             'Work on your breath, as more air makes a t and k sharp by itself',
@@ -2307,7 +2278,6 @@ export default {
             'Work on your tongue and a loose jaw, as your tongue makes these sounds',
           ],
           answer: 'Work on your tongue and a loose jaw, as your tongue makes these sounds',
-          close: 'Work on your breath, as more air makes a t and k sharp by itself',
           why: 'You make a t with the tip of your tongue just behind your upper teeth and a k with the back of your tongue against the roof of your mouth, and a loose jaw gives the tongue room. Throat and nose give the voice its sound, and more air does not sharpen a slack t.',
         },
       ],
@@ -2440,7 +2410,6 @@ export default {
         },
         {
           q: 'You want to speak more sharply, but it feels exaggerated. What is the best exercise?',
-          kind: 'best',
           options: [
             'Mainly speaking more softly and more slowly',
             'Speaking faster, so that it automatically sounds tighter and sharper',
@@ -2448,7 +2417,6 @@ export default {
             'Over-articulating a few sentences, then repeating them normally',
           ],
           answer: 'Over-articulating a few sentences, then repeating them normally',
-          close: 'Speaking faster, so that it automatically sounds tighter and sharper',
           why: 'Exaggerating in the exercise enlarges what your muscles dare. Afterwards you say the same sentences normally and they sound sharper.',
         },
         {
@@ -2657,7 +2625,6 @@ export default {
         },
         {
           q: 'You give a presentation in a hall with a lot of echo. What is the best approach for your voice?',
-          kind: 'best',
           options: [
             'Going through your text as fast as you can',
             'Speaking more softly, so the echo bounces back less loudly in the hall',
@@ -2665,7 +2632,6 @@ export default {
             'Looking at your screen and speaking louder',
           ],
           answer: 'Speaking a little slower with pauses, aimed at the back row',
-          close: 'Speaking more softly, so the echo bounces back less loudly in the hall',
           why: 'Pauses let the echo die away and an aimed voice reaches the back row. Speaking more softly mostly makes your voice weaker.',
         },
         {
@@ -2845,7 +2811,6 @@ export default {
         },
         {
           q: 'You see a striking number in one recording and are alarmed. What is the best reaction?',
-          kind: 'best',
           options: [
             'Stop recording, it is not useful anyway',
             'Compare the number with a colleague’s number',
@@ -2853,7 +2818,6 @@ export default {
             'Replace your phone with a better one',
           ],
           answer: 'Look at the trend over several recordings',
-          close: 'Compare the number with a colleague’s number',
           why: 'One recording depends on your day and your room. The trend over weeks shows whether something really changes, and you compare with yourself.',
         },
         {
@@ -2893,7 +2857,6 @@ export default {
         {
           hint: 'What can be different when you record on another day?',
           q: 'After a week of practice Marcel records once: his endings are stronger. “Done, fixed”, he says. What is the best reply?',
-          kind: 'best',
           options: [
             'Hold on: see whether you keep hearing this over the coming weeks',
             'Great: your endings are stronger now, so you have the habit',
@@ -2901,7 +2864,6 @@ export default {
             'Hold on: put your recording next to a colleague’s and compare them',
           ],
           answer: 'Hold on: see whether you keep hearing this over the coming weeks',
-          close: 'Hold on: put your recording next to a colleague’s and compare them',
           why: 'One recording depends on the day, the room and the phone. Only when strong endings keep coming back over several weeks do you know that something has changed. Comparing with a colleague tells you nothing about that.',
         },
       ],

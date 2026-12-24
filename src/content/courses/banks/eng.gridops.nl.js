@@ -64,11 +64,11 @@ export default {
       level: 2,
       source: { lesson: 'eng.gridops.chain', quote: 'Een eenvoudige gereedheidscheck voorkomt dat ploegen bij klussen aankomen die niet kunnen.' },
       kind: 'best',
-      q: 'Vrijdagmiddag vult de planner de planning voor volgende week. Klus X, een moffenvervanging voor 80 klanten, heeft een schakelplan, een ploeg en materiaal, maar de vergunning wordt pas woensdag verwacht. Klus Y, een kabelklus met lagere prioriteit, is compleet qua ontwerp, vergunning, materiaal, schakelplan en ploeg. Wat is de beste manier om de ploeg voor maandag en dinsdag in te plannen?',
+      q: 'Vrijdagmiddag vult de planner de planning voor volgende week. Klus X, een moffenvervanging voor 80 klanten, heeft een schakelplan, een ploeg en materiaal, maar de vergunning is er nog niet: die komt maandag, of pas woensdag. Klus Y, een kabelklus met lagere prioriteit, is compleet qua ontwerp, vergunning, materiaal, schakelplan en ploeg. Wat is de beste manier om de ploeg voor maandag en dinsdag in te plannen?',
       options: ['Plan klus X in en informeer de klanten, en ruil naar klus Y als de vergunning te laat blijkt', 'Laat de ploeg zonder klus tot de vergunning van klus X er is, om de prioriteitsvolgorde te houden', 'Plan klus X in en laat de ploeg het kabeltracé al voorbereiden, zodat de vergunning kan volgen', 'Plan klus Y op die dagen, en laat klus X de planning in gaan zodra de vergunning binnen is'],
       answer: 'Plan klus Y op die dagen, en laat klus X de planning in gaan zodra de vergunning binnen is',
       close: 'Plan klus X in en informeer de klanten, en ruil naar klus Y als de vergunning te laat blijkt',
-      why: 'Een klus komt pas in de planning als ontwerp, vergunning, materiaal, schakelplan en ploeg klaar zijn. Klus Y is klaar en benut de ploeg. Klus X eerst aankondigen en later ruilen is de goede tweede, maar als de datum dan verschuift krijgen 80 klanten een tweede brief, de duurste soort mislukking. De ploeg laten wachten verspilt capaciteit, en beginnen aan een tracé zonder vergunning breekt de gereedheidsregel zelf.',
+      why: 'Een klus komt pas in de planning als alles klaar is, ook de vergunning. Klus Y is klaar en houdt de ploeg aan het werk. Klus X aankondigen en later ruilen kan alleen als de vergunning zo goed als zeker op tijd komt; hier kan het woensdag worden, en dan krijgen 80 klanten een tweede brief.',
     },
     {
       id: 'b7',
@@ -262,7 +262,7 @@ export default {
       options: ['Stuur de monteur naar storing B en laat het bedrijfsvoeringscentrum storing A herstellen met schakelen op afstand', 'Stuur de monteur eerst naar storing A, want daar zitten de meeste klanten zonder stroom', 'Houd de monteur op het depot tot het bedrijfsvoeringscentrum storing A heeft afgehandeld en stuur hem dan naar de grootste storing', 'Stuur de monteur naar storing A, want schakelen op afstand is op een koude avond minder betrouwbaar'],
       answer: 'Stuur de monteur naar storing B en laat het bedrijfsvoeringscentrum storing A herstellen met schakelen op afstand',
       close: 'Stuur de monteur eerst naar storing A, want daar zitten de meeste klanten zonder stroom',
-      why: 'Na gevaar bepalen de grootte en kwetsbare klanten de volgorde, maar alleen voor werk waarvoor de monteur nodig is. Storing A is binnen minuten vanuit het bedrijfsvoeringscentrum hersteld, dus de tijd van de monteur is het meest waard bij storing B, waar een zorginstelling op een koude avond zonder stroom zit. Had storing A een monteur ter plaatse nodig, dan wegen de 1.100 klanten zwaar en kan de volgorde omdraaien.',
+      why: 'Storing A is binnen minuten vanuit het bedrijfsvoeringscentrum hersteld, dus de monteur is het meest waard bij storing B, waar een zorginstelling op een koude avond zonder stroom zit. Was bij storing A een monteur ter plaatse nodig, dan zouden de 1.100 klanten zwaar wegen en kon de volgorde omdraaien.',
     },
     {
       id: 'b25',
@@ -412,7 +412,7 @@ export default {
       options: ['Breng het in het weekoverleg met de planning in en schuif de klus naar het weekend als dat goedkoper is dan 5 MW flexibiliteit inkopen', 'Houd de klus op dinsdag en woensdag en koop voor die avonden 5 MW flexibiliteit in via GOPACS, om de planning stabiel te houden', 'Houd de klus en vraag het bedrijfsvoeringscentrum op die twee avonden een belasting van 118% te accepteren, zoals de prognose aangeeft', 'Laat de klus vervallen tot de verzwaring van het station klaar is, zodat de grens niet daalt'],
       answer: 'Breng het in het weekoverleg met de planning in en schuif de klus naar het weekend als dat goedkoper is dan 5 MW flexibiliteit inkopen',
       close: 'Houd de klus op dinsdag en woensdag en koop voor die avonden 5 MW flexibiliteit in via GOPACS, om de planning stabiel te houden',
-      why: 'Gepland werk en de congestiedesk raken elkaar, daarom zit de desk in het weekoverleg. Het goedkoopste antwoord kan zijn het tekort te vermijden door de klus naar een weekend met lage prognose te verplaatsen, en de vergelijking is eenvoudig: extra ploegkosten tegen de kosten van 5 MW flexibiliteit. De 5 MW (33 − 28) inkopen is een goede tweede keuze als de klus niet kan schuiven. 118% accepteren vraagt om een overbelasting, en de klus laten vervallen vertraagt de verzwaring.',
+      why: 'In een weekend met lage prognose is er misschien geen tekort. De vergelijking is eenvoudig: extra ploegkosten tegen de kosten van 5 MW flexibiliteit. De 5 MW (33 − 28) inkopen is een goede tweede keuze als de klus niet kan schuiven. 118% accepteren vraagt om een overbelasting, en de klus laten vervallen vertraagt de verzwaring.',
     },
     {
       id: 'b39',

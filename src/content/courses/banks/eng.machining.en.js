@@ -78,7 +78,7 @@ export default {
       options: ["A valve body from bar that is turned, then milled on a second machine, with cross holes that must line up with the bore","A plain stepped pin, turned only, 200,000 a year, on a bar-fed lathe that already runs unmanned at night","A long shaft with one keyway, 5,000 a year, milled in one minute on a mill that has spare time","A flange with a bolt-hole circle that must sit within 0.05 mm of the turned spigot, now clamped twice"],
       answer: "A plain stepped pin, turned only, 200,000 a year, on a bar-fed lathe that already runs unmanned at night",
       close: "A long shaft with one keyway, 5,000 a year, milled in one minute on a mill that has spare time",
-      why: "A turn-mill centre pays when a part now needs two setups: scrap on the position between turned and milled features, waiting, extra changeovers. A part that is only turned gains nothing from the extra axes, but it does carry the higher hour rate. The keyway shaft gains a little; the valve body and the flange gain most.",
+      why: "A turn-mill centre pays when a part now needs two set-ups. The pin is only turned, so it has no use for the extra axes and would only carry the higher hourly rate. The shaft with the keyway gains a little, because it now visits two machines. Without the pin, the shaft would be the best one to leave behind.",
     },
     {
       id: "b8",
@@ -199,12 +199,10 @@ export default {
       topic: "drilling",
       level: 2,
       source: { lesson: "eng.machining.holes", quote: "Taps break easily, especially in a blind hole where the chips cannot get out." },
-      kind: "best",
       q: "In a series of M6 blind holes in steel brackets, one tap in about 200 breaks, always close to the bottom of the hole. The drilled hole is exactly as deep as the thread. What is the best change to try first?",
       options: ["Drill the core hole deeper than the thread, so the chips have room below the tap instead of jamming","Slow the tap down a little, so that the thread is cut more gently","Use a larger core hole, which makes the thread easier to cut","Chamfer the entrance of the hole more, so that the tap starts straighter and cuts the first turns of the thread cleanly"],
       answer: "Drill the core hole deeper than the thread, so the chips have room below the tap instead of jamming",
-      close: "Slow the tap down a little, so that the thread is cut more gently",
-      why: "In a blind hole the chips have nowhere to go: they pack up against the bottom and jam the tap, which is why taps break there. Drilling the core hole deeper than the thread gives the chips room below the tap. A slower tap helps a little but leaves the cause, a larger core hole leaves less thread to carry the load, and a better entrance has nothing to do with the bottom.",
+      why: "In a blind hole the chips have nowhere to go: they pile up against the bottom and jam the tap. Drilling the hole deeper gives the chips room below the tap. A slower tap leaves the cause in place, a larger hole leaves less thread, and a better entry has nothing to do with the bottom.",
     },
     {
       id: "b20",
@@ -248,7 +246,7 @@ export default {
       options: ["A caliper check of the distance between two holes on each plate","Measure the 10th plate on the CMM instead of the 50th, so a shift is caught five times sooner and fewer plates are scrapped","A functional gauge on the line with a pin for each of the twelve holes, so every plate is checked in seconds","A visual check of the hole pattern against the drawing by the operator"],
       answer: "A functional gauge on the line with a pin for each of the twelve holes, so every plate is checked in seconds",
       close: "Measure the 10th plate on the CMM instead of the 50th, so a shift is caught five times sooner and fewer plates are scrapped",
-      why: "A functional gauge checks all twelve holes at once, in seconds, on each plate, so a plate with a position out of tolerance does not leave the line, while the CMM samples keep showing how much of the tolerance is used. Measuring more plates on the CMM catches a shift sooner but still lets plates through between the checks, and costs far more time. A caliper cannot check a position tolerance, and an eye cannot see a tenth of a millimetre.",
+      why: "One wrong hole is enough, so every plate must be checked. A functional gauge does that in seconds. Measuring more often on the CMM catches a shift earlier, but lets plates through between two measurements; it is the best choice for small series where a gauge does not pay. A caliper cannot check a position tolerance.",
     },
     {
       id: "b24",

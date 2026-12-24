@@ -114,7 +114,7 @@ export default {
      ],
      "answer": "Leg per te late order een regel vast, met klant, datum en ordernummer",
      "close": "Tel voortaan per klant per week hoeveel orders er te laat zijn",
-     "why": "Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt alleen de vraag van vandaag."
+     "why": "Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt de vraag van vandaag, en is genoeg als je zeker weet dat er geen andere vraag bij komt. De volgende vraag, bijvoorbeeld welke dag het misgaat, kun je er niet mee beantwoorden."
     },
     {
      "q": "Een werkplaats noteert per reparatie wat er stuk was en of het op tijd klaar was (ja of nee). Wat kun je daarmee later niet meer zien?",
@@ -409,7 +409,7 @@ export default {
      ],
      "answer": "Laat zien wat er met de vorige regels is gebeurd en pak samen één reden aan",
      "close": "Herinner de ploeg een paar weken lang bij de dagstart dat invullen verplicht is",
-     "why": "Een herinnering werkt even. Mensen blijven invullen als ze merken dat hun regels iets veranderen; druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels."
+     "why": "Het blad wordt al een maand leger. Mensen blijven invullen als ze merken dat hun regels iets veranderen. Een herinnering werkt even, en is genoeg als de ploeg het een keer vergat. Druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels."
     }
    ],
    "practice": [
@@ -882,7 +882,6 @@ export default {
      "why": "Dat is een concreet gebruik met een moment. Belang, een oud compliment en trouw invullen zeggen niet dat iemand er iets mee doet."
     },
     {
-     "kind": "best",
      "q": "Monteurs noteren per klus hun reistijd. De cijfers zijn verdacht gelijk. Een monteur zegt: “Straks worden we hierop afgerekend.” Wat is het beste dat je kunt doen?",
      "options": [
       "Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken",
@@ -891,7 +890,6 @@ export default {
       "De reistijd voortaan uit de gps van de busjes halen, dan kan niemand sturen"
      ],
      "answer": "Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken",
-     "close": "Beloven dat niemand ooit op deze cijfers zal worden aangesproken",
      "why": "Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad."
     },
     {
@@ -1095,7 +1093,6 @@ export default {
      "why": "Het gaat naar twee kanten. Een klok ontbreekt wel, maar daarmee wordt de fout nog niet scheef."
     },
     {
-     "kind": "best",
      "q": "Een planner zet de einddatum van een klus vaak een dag te laat in het systeem. Een collega wil een jaar meten in plaats van een maand, om de doorlooptijd scherp te krijgen. Wat is het beste advies?",
      "options": [
       "Neem het jaar, want bij zoveel klussen valt die dag weg",
@@ -1104,7 +1101,6 @@ export default {
       "Zoek uit hoe vaak en hoeveel later de datum wordt gezet"
      ],
      "answer": "Zoek uit hoe vaak en hoeveel later de datum wordt gezet",
-     "close": "Neem de maand, want in een jaar verandert er te veel in het werk",
      "why": "De fout gaat één kant op, dus meer klussen halen hem niet weg. Weet je hoe groot hij is, dan kun je ermee rekenen of anders laten noteren."
     },
     {
@@ -1168,7 +1164,6 @@ export default {
      "why": "De plek bepaalt wat je verandert: makkelijker invoeren, eerder invoeren of een betere redenenlijst."
     },
     {
-     "kind": "best",
      "q": "Een collega zegt: “De operators vullen de tijden verkeerd in.” Wat is het beste antwoord?",
      "options": [
       "Dan vragen we ze om de tijden voortaan nauwkeuriger in te vullen",
@@ -1177,7 +1172,6 @@ export default {
       "Dan tellen we bij de tijden een vaste toeslag van tien procent op"
      ],
      "answer": "Laten we kijken wanneer ze invullen en wat dat met de tijden doet",
-     "close": "Dan vragen we ze om de tijden voortaan nauwkeuriger in te vullen",
      "why": "Vaak ligt het aan het moment en het formulier. Een oproep tot nauwkeurigheid verandert daar niets aan, een toeslag is gegokt en een schuldige zoeken maakt mensen voorzichtig."
     }
    ],
@@ -1341,10 +1335,9 @@ export default {
      ],
      "answer": "De belregistratie van de storingsdienst naast het systeem leggen",
      "close": "De monteurs vragen of hun spoedklussen goed in het systeem staan",
-     "why": "De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was."
+     "why": "De belregistratie ontstaat buiten het systeem, dus je ziet ook de klus die er nooit in kwam. Vragen helpt als er geen tweede bron is, maar op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was."
     },
     {
-     "kind": "best",
      "q": "Na een ochtend meekijken blijken vier korte stops niet ingevoerd en staat er één dubbel. Hoe meld je dat het beste aan de teamleider?",
      "options": [
       "De stilstand op het bord is vooral te laag, door gemiste korte stops",
@@ -1353,7 +1346,6 @@ export default {
       "Het invoeren gaat slordig, dus we moeten de operators daarop aanspreken"
      ],
      "answer": "De stilstand op het bord is vooral te laag, door gemiste korte stops",
-     "close": "Vier stops te weinig en één dubbel, dus per saldo valt het wel mee",
      "why": "Richting en aard van de fout zijn wat hij nodig heeft. Fouten tegen elkaar wegstrepen verbergt dat korte stops ontbreken."
     },
     {
@@ -1572,7 +1564,6 @@ export default {
    "said": "Wat je hoort in projecten: “De cijfers kloppen niet helemaal, maar het is wat we hebben.”",
    "recall": [
     {
-     "kind": "best",
      "q": "De actiegrens voor leveren op tijd is 95. Het bord zegt 96 en het cijfer kan een paar punten afwijken. Wat kun je het beste zeggen?",
      "options": [
       "Het cijfer is boven de grens, dus er hoeft niets te gebeuren",
@@ -1581,11 +1572,9 @@ export default {
       "De fout kan het besluit omdraaien, dus zoek uit naar welke kant"
      ],
      "answer": "De fout kan het besluit omdraaien, dus zoek uit naar welke kant",
-     "close": "Het cijfer is boven de grens, dus er hoeft niets te gebeuren",
      "why": "Vlak bij de grens kan een kleine fout het antwoord veranderen. Ver ervandaan had dat niet uitgemaakt."
     },
     {
-     "kind": "best",
      "q": "In een cijfer over wachttijd ontbreekt een hele ploeg, en dat is niet te herstellen. Het team bepaalt er de volgorde van het werk mee. Welke keuze past het beste?",
      "options": [
       "Niet meer tonen, en het team zeggen waarom het is weggehaald",
@@ -1594,7 +1583,6 @@ export default {
       "Zelf aanvullen met een schatting voor de ploeg die ontbreekt"
      ],
      "answer": "Niet meer tonen, en het team zeggen waarom het is weggehaald",
-     "close": "Tonen met een voetnoot en de volgorde erop blijven bepalen",
      "why": "Het cijfer stuurt de volgorde verkeerd en is niet te herstellen. Een voetnoot verandert niet wat mensen ermee doen."
     },
     {
@@ -1673,7 +1661,6 @@ export default {
      "why": "De keuze hangt af van twee dingen: verandert de fout het besluit, en kun je hem herstellen."
     },
     {
-     "kind": "best",
      "q": "Je hebt 20 willekeurig gekozen werkbonnen nagekeken en geen fout gevonden. Wat zeg je het beste tegen de manager?",
      "options": [
       "We vonden niets, maar een deel van de bonnen kan nog fout zijn",
@@ -1682,7 +1669,6 @@ export default {
       "Het percentage fouten is nul, dat kunnen we zo op het bord zetten"
      ],
      "answer": "We vonden niets, maar een deel van de bonnen kan nog fout zijn",
-     "close": "Twintig bonnen zeggen niets, we moeten de hele stapel nakijken",
      "why": "Twintig schone bonnen is goed nieuws, geen bewijs. Of dat genoeg is, hangt af van het besluit."
     },
     {
@@ -1857,7 +1843,6 @@ export default {
      "why": "Een risicoscore is een oordeel. Is er aan het werk niets veranderd, dan is alleen het oordeel verschoven."
     },
     {
-     "kind": "best",
      "q": "Auditor Sam geeft een lijn een 4, auditor Noor geeft dezelfde lijn diezelfde ochtend een 2. Wat is het beste voorstel?",
      "options": [
       "Het gemiddelde van de twee nemen en dat als score melden",
@@ -1866,7 +1851,6 @@ export default {
       "Samen een plek scoren en de omschrijving aanscherpen"
      ],
      "answer": "Samen een plek scoren en de omschrijving aanscherpen",
-     "close": "Het gemiddelde van de twee nemen en dat als score melden",
      "why": "Het verschil vertelt dat de omschrijving ruimte laat. Een gemiddelde verstopt dat, en het volgende verschil komt terug."
     },
     {
@@ -1891,10 +1875,9 @@ export default {
      ],
      "answer": "Kijk eerst wie de andere 20 procent zijn en of die anders denken",
      "close": "Met 80 procent is de 8,2 betrouwbaar genoeg om op te sturen",
-     "why": "Een hoge respons helpt, maar sluit niets uit. Zijn juist de ontevreden klanten stil, dan is 8,2 te mooi."
+     "why": "Je weet nog niet wie er zwijgt. Zijn dat juist de ontevreden klanten, dan is 8,2 te mooi. Een respons van 80 procent is hoog, en erop sturen is goed zodra je hebt gezien dat de anderen er niet anders over denken."
     },
     {
-     "kind": "best",
      "q": "Een manager wil teamleiders een doel geven op de netheidsscore van hun eigen afdeling. Wat is het beste voorstel?",
      "options": [
       "Het doel invoeren en de teamleiders elkaars afdeling laten scoren",
@@ -1903,7 +1886,6 @@ export default {
       "Het doel invoeren met een hogere norm, zodat opruimen meer loont"
      ],
      "answer": "Eerst bespreken, en een doel pas als de beoordelaars het eens zijn",
-     "close": "Het doel invoeren en de teamleiders elkaars afdeling laten scoren",
      "why": "Zonder overeenstemming meet het doel ook wie scoorde. Elkaar scoren lost dat niet op en voegt een belang toe."
     }
    ],
@@ -1946,7 +1928,6 @@ export default {
      "why": "Elke situatie vraagt eerst naar de mens achter het cijfer: wie oordeelde, en wie zweeg."
     },
     {
-     "kind": "best",
      "q": "Een team vindt de auditscore oneerlijk en wil ermee stoppen. Wat is het beste voorstel?",
      "options": [
       "Stoppen met de score, want een oordeel overtuigt het team niet",
@@ -1955,7 +1936,6 @@ export default {
       "Samen bepalen wat een 2 en een 4 zijn en erover in gesprek gaan"
      ],
      "answer": "Samen bepalen wat een 2 en een 4 zijn en erover in gesprek gaan",
-     "close": "De score houden en uitleggen dat de auditor er verstand van heeft",
      "why": "Zo wordt het oordeel navolgbaar en blijft het gesprek bestaan. Stoppen of verstoppen haalt dat weg."
     }
    ],
@@ -2308,7 +2288,7 @@ export default {
      ],
      "answer": "Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status",
      "close": "Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb",
-     "why": "Regels, periode, velden en filter staan vast. Alle kolommen vragen lijkt veilig, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten."
+     "why": "Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten."
     },
     {
      "q": "Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?",
@@ -2549,7 +2529,7 @@ export default {
      ],
      "answer": "Een paar van de 30 navragen om te zien wat ze gemeen hebben",
      "close": "De 30 stuk voor stuk tot op de bodem uitzoeken voor je iets meldt",
-     "why": "Een kleine greep uit de stapel wijst vaak al de oorzaak aan. Alles uitzoeken kan later nog, als het nodig blijkt."
+     "why": "Een kleine greep uit de stapel wijst vaak al de oorzaak aan, en die kun je dan voor alle 30 oplossen. Alles uitzoeken past als het er maar een paar zijn, of als de greep geen gedeelde oorzaak laat zien."
     },
     {
      "q": "De directie vraagt wanneer klanten weer stroom hadden. De meting in het net en het veld “klaar” op de werkorder verschillen vaak een uur. Welke bron stel je voor?",
@@ -2786,7 +2766,6 @@ export default {
      "why": "Wie niet kan zien waarom een getal verschoof, weet ook niet welke andere getallen kunnen verschuiven."
     },
     {
-     "kind": "best",
      "q": "Een regiomanager wordt afgerekend op de hersteltijd en wil als enige de tijden kunnen corrigeren. Wat is het beste voorstel?",
      "options": [
       "Hij doet voorstellen, en een ander controleert ze en voert ze door",
@@ -2795,7 +2774,6 @@ export default {
       "IT voert de wijziging in die hij aanlevert, dan komt hij niet in het systeem"
      ],
      "answer": "Hij doet voorstellen, en een ander controleert ze en voert ze door",
-     "close": "Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan",
      "why": "Zijn kennis blijft nodig, maar niet als enige. Alles bevriezen laat bekende fouten staan. Wie alleen invoert wat hij aanlevert, controleert niets."
     },
     {
@@ -3046,7 +3024,6 @@ export default {
      "why": "Dicht bijeen is voorspelbaar. Een lange staart vraagt om de uitschieters. Twee groepen vragen om de vraag wat hen onderscheidt."
     },
     {
-     "kind": "best",
      "q": "Een manager vraagt je om “gemiddeld 20 dagen” in het verslag voor de directie te zetten. Wat is het beste eerste antwoord?",
      "options": [
       "“Zeker, ik zet er 20 dagen in, want dat is het gemiddelde.”",
@@ -3055,7 +3032,6 @@ export default {
       "“Liever niet, een gemiddelde geeft een vals beeld.”"
      ],
      "answer": "“Mag ik de losse gevallen zien, dan weet ik wat ik vertel.”",
-     "close": "“Zeker, ik zet er 20 dagen in, want dat is het gemiddelde.”",
      "why": "De losse gevallen laten zien of het getal een eerlijk beeld geeft. Ongezien overnemen kan misleiden, en geen van beide samenvattingen is op zichzelf eerlijk of vals."
     }
    ],
@@ -3263,7 +3239,7 @@ export default {
      ],
      "answer": "“De mediaan; en ik zet de traagste gevallen ernaast.”",
      "close": "“Het gemiddelde, want daarin telt de hele reeks mee.”",
-     "why": "Bij uitschieters zegt de mediaan beter wat normaal is, en de traagste gevallen laten zien wat er ook gebeurt. Het gemiddelde wordt meegetrokken."
+     "why": "Een paar klanten wachtten extreem lang, en die trekken het gemiddelde mee. De mediaan zegt dan beter wat normaal is, en de traagste gevallen laten zien wat er ook gebeurt. Het gemiddelde is een goed antwoord als er geen uitschieters zijn."
     },
     {
      "q": "Een teamleider zegt: “Laat de open orders weg, die zijn nog niet klaar.” Wat antwoord je?",
@@ -3515,7 +3491,7 @@ export default {
      ],
      "answer": "Het totaal met de groepen en de aantallen ernaast",
      "close": "Het totaal los, omdat de directie daar om vraagt",
-     "why": "Het totaal beantwoordt de vraag, de groepen en aantallen laten zien waarom het beweegt. Een gemiddelde van percentages is een verkeerd totaal."
+     "why": "Het totaal beantwoordt de vraag, de groepen en aantallen laten zien waarom het beweegt. Het totaal alleen is genoeg als de mix gelijk blijft, maar die verschuift hier elke maand. Een gemiddelde van percentages is een verkeerd totaal."
     },
     {
      "q": "De teamleider zegt: “Mijn twee soorten klussen gaan allebei beter.” Toch zakte het totaal. Wat zeg je?",
@@ -3766,7 +3742,7 @@ export default {
      ],
      "answer": "“Zet drie maanden het oude ernaast, met de reden erbij.”",
      "close": "“Goed, het nieuwe getal is duidelijk genoeg, meer is niet nodig.”",
-     "why": "Een tijdlang beide laat zien wat de wissel deed en waarom. Alleen het ene of het andere laat de vraag liggen."
+     "why": "Een tijdlang beide laat zien wat de wissel deed en waarom. Alleen het nieuwe getal is genoeg als iedereen de wissel kent. Tot die tijd lijkt het mooiere getal een verbetering, terwijl er alleen anders geteld is."
     }
    ],
    "situation": {

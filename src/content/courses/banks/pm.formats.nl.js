@@ -178,7 +178,7 @@ export default {
       options: ['Twee sessies van negen mensen in één zaal, op twee verschillende dagen van de week', 'Eén brown-papersessie met de achttien mensen rond één muur', 'Eén online sessie van drie uur met de achttien mensen', 'Drie lokale sessies van zes, daarna één online sessie om te vergelijken'],
       answer: 'Drie lokale sessies van zes, daarna één online sessie om te vergelijken',
       close: 'Twee sessies van negen mensen in één zaal, op twee verschillende dagen van de week',
-      why: 'Zes tot twaalf mensen werken rond één muur, dus houd je lokale sessies van zes. De reistijd is lang en een online blok duurt hooguit 90 minuten, dus de locaties ontmoeten elkaar online alleen om de kaarten naast elkaar te leggen. Twee sessies van negen in één zaal zouden winnen als de locaties dicht bij elkaar lagen en niemand twee uur hoefde te reizen.',
+      why: 'Rond één muur werken zes tot twaalf mensen, dus houd je lokale sessies van zes. De reistijd is lang en een online blok duurt hooguit 90 minuten, dus de locaties ontmoeten elkaar online alleen om de kaarten naast elkaar te leggen. Twee sessies van negen in één zaal zouden winnen als de locaties dicht bij elkaar lagen.',
     },
     {
       id: 'b17',
@@ -225,7 +225,7 @@ export default {
       options: ['Je vraagt wat nog open is; staat alles vast, dan noem je het een presentatie', 'Je voert het uit zoals gevraagd, maar meldt in de uitnodiging dat het organogram vaststaat', 'Je voert het uit zoals gevraagd, want het gevoel erbij te horen telt', 'Je wijst de werksessie af en laat haar aan een andere facilitator over'],
       answer: 'Je vraagt wat nog open is; staat alles vast, dan noem je het een presentatie',
       close: 'Je voert het uit zoals gevraagd, maar meldt in de uitnodiging dat het organogram vaststaat',
-      why: 'Contracteer eerst de uitkomst: wat staat vast, wat is open en wie beslist. Staat alles vast, dan is het geen werksessie maar een presentatie, en noem je het zo. Het etiket werksessie met een waarschuwing in de uitnodiging nodigt mensen nog steeds uit voor iets wat het niet is. Die melding is de tweede keus: ze wint als de sponsor niets meer kan bijsturen en je de medewerkers toch eerlijk wilt informeren.',
+      why: 'Het organogram staat al vast, dus vraag eerst wat er nog open is. Is dat niets, dan is het geen werksessie maar een presentatie, en noem je het zo. Met een waarschuwing in de uitnodiging heet het nog steeds een werksessie. Die past als er onder het organogram nog echt iets te kiezen is, zoals wie welke taak krijgt.',
     },
     {
       id: 'b21',

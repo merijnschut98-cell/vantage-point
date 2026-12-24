@@ -126,7 +126,7 @@ export default {
           ],
           answer: '“Klopt, drie was een rustige week. De maand is vier. Helpt dat?”',
           close: '“Klopt. Toen keek ik naar een stille week, de maand geeft vier.”',
-          why: 'Ze had gelijk dat je drie zei, dus “klopt” past. Zonder “Helpt dat?” is het antwoord goed, maar weet je niet of ze je cijfers nu vertrouwt. Dan zit ze misschien nog bij drie terwijl jij al verder bent.',
+          why: 'Ze had gelijk dat je drie zei, dus “klopt” past. Zonder “Helpt dat?” is het antwoord goed, en genoeg als ze al knikt. Maar ze trok je cijfer net in twijfel. Vraag je niets, dan zit ze misschien nog bij drie terwijl jij al verder bent.',
         },
         {
           q: 'Carla onderbreekt: “Is zo’n tweede tafel niet een dure grap?” Hij kost twee uur per dag en scheelt twee dagen wachten. Zet je reactie in de goede volgorde.',
@@ -527,7 +527,7 @@ export default {
           ],
           answer: '“Dinsdag liep het traag. Of het de route was, weet ik niet: de lift stond stil.”',
           close: '“Dinsdag liep het traag. Woensdag meet ik opnieuw, dan weten we meer.”',
-          why: 'Hij krijgt gelijk over dinsdag, en hoort dat de oorzaak nog open is. Alleen opnieuw meten is netjes, maar dan blijft “het was de route” staan. Dat de lift de oorzaak was, weet je ook niet.',
+          why: 'Hij krijgt gelijk over dinsdag, en hoort dat de oorzaak nog open is. Alleen opnieuw meten is netjes, en genoeg als je niets van een andere oorzaak weet. Maar jij weet van de lift, en zonder die zin blijft “het was de route” staan. Dat het de lift was, weet je ook niet.',
         },
         {
           q: 'Marit, hoofd logistiek, vraagt voor de hele groep: “Hoeveel banen kost dit grapje?” Er gaan geen banen weg; het gaat om karren die wachten. Wat antwoord je?',
@@ -745,7 +745,6 @@ export default {
         },
         {
           q: 'Jaap komt voor de derde keer op de meter terug: “Hoe weet je dat die klopt?” De meter is van hen, jij hebt hem uitgelezen en niet getest. Wat is het beste antwoord?',
-          kind: 'best',
           hint: 'Wie in de zaal kan de twijfel echt wegnemen?',
           options: [
             '“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”',
@@ -754,7 +753,6 @@ export default {
             '“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”',
           ],
           answer: '“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”',
-          close: '“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”',
           why: 'Zijn derde keer gaat om vertrouwen: je zegt hoe je het weet en laat hem meekijken. Drie gelijke nachten zegt iets, maar een meter die fout staat, staat ook drie nachten fout.',
         },
         {

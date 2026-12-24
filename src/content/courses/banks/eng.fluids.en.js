@@ -192,7 +192,7 @@ export default {
       ],
       answer: 'Build the parallel line: the flow splits over two lines, so the friction drop falls to a fraction and no production is lost',
       close: 'Replace the line by a larger diameter: the drop falls the most and the pump needs the least energy for years to come',
-      why: 'Friction follows the flow squared, so about a quarter more flow means over half again as much friction in the old line, more than the pump can add. Two equal lines each carry half the flow, so at the same total flow the drop falls to about a quarter, and even with a quarter more flow it ends up well below today’s value, with no production stopped. A larger line also fixes the drop, but costs ten days of output. A stronger pump on the old line would run at a high friction loss for the life of the plant, and a drop that rises in step with the flow is the common linear mistake.'
+      why: 'Two equal lines each carry half of the flow. The pressure drop then falls to less than half, even at the higher flow, and the plant keeps running. A larger line works too, but costs ten days of production here; it wins when the plant is down anyway. A stronger pump keeps paying for the high friction.'
     },
     // ---- pumps: Pumps ----
     {
@@ -376,7 +376,7 @@ export default {
       ],
       answer: 'Trim the impeller to fit the need: the power falls about as much as with a drive, at a fraction of the cost, and the demand does not vary',
       close: 'Fit a speed drive at the right speed: the same flow at about the same power, and it can follow any later change in demand',
-      why: 'In a friction-only circuit, trimming the impeller or slowing the pump by the same amount gives about the same power. The drive adds about 3% losses and costs about ten times as much; as the demand never changes, there is no part-load variation to pay for. If the demand varied through the year, the drive would win. Throttling burns the surplus in the valve, and trimming far below about 70% of the diameter costs efficiency and cannot give the flow either.'
+      why: 'In a friction-only circuit, trimming the impeller or slowing the pump by the same amount gives about the same power. The drive adds about 3% loss and costs about ten times as much. The demand never changes, so that does not pay back. If the demand varied all year, the drive would win. Throttling burns the surplus in the valve.'
     },
     {
       id: 'b20',

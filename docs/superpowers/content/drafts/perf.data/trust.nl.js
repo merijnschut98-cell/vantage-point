@@ -75,11 +75,9 @@ export default {
           why: 'Het gaat naar twee kanten. Een klok ontbreekt wel, maar daarmee wordt de fout nog niet scheef.',
         },
         {
-          kind: 'best',
           q: 'Een planner zet de einddatum van een klus vaak een dag te laat in het systeem. Een collega wil een jaar meten in plaats van een maand, om de doorlooptijd scherp te krijgen. Wat is het beste advies?',
           options: ['Neem het jaar, want bij zoveel klussen valt die dag weg', 'Neem de maand, want in een jaar verandert er te veel in het werk', 'Zoek uit welke planner het vaakst te laat is en spreek die erop aan', 'Zoek uit hoe vaak en hoeveel later de datum wordt gezet'],
           answer: 'Zoek uit hoe vaak en hoeveel later de datum wordt gezet',
-          close: 'Neem de maand, want in een jaar verandert er te veel in het werk',
           why: 'De fout gaat één kant op, dus meer klussen halen hem niet weg. Weet je hoe groot hij is, dan kun je ermee rekenen of anders laten noteren.',
         },
         {
@@ -114,11 +112,9 @@ export default {
           why: 'De plek bepaalt wat je verandert: makkelijker invoeren, eerder invoeren of een betere redenenlijst.',
         },
         {
-          kind: 'best',
           q: 'Een collega zegt: “De operators vullen de tijden verkeerd in.” Wat is het beste antwoord?',
           options: ['Dan vragen we ze om de tijden voortaan nauwkeuriger in te vullen', 'Laten we uitzoeken welke operator de tijden het vaakst verkeerd heeft', 'Laten we kijken wanneer ze invullen en wat dat met de tijden doet', 'Dan tellen we bij de tijden een vaste toeslag van tien procent op'],
           answer: 'Laten we kijken wanneer ze invullen en wat dat met de tijden doet',
-          close: 'Dan vragen we ze om de tijden voortaan nauwkeuriger in te vullen',
           why: 'Vaak ligt het aan het moment en het formulier. Een oproep tot nauwkeurigheid verandert daar niets aan, een toeslag is gegokt en een schuldige zoeken maakt mensen voorzichtig.',
         },
       ],
@@ -242,14 +238,12 @@ export default {
           options: ['Een paar spoedklussen uit het systeem nabellen bij de monteur', 'Het aantal spoedklussen vergelijken met dat van vorig jaar', 'De monteurs vragen of hun spoedklussen goed in het systeem staan', 'De belregistratie van de storingsdienst naast het systeem leggen'],
           answer: 'De belregistratie van de storingsdienst naast het systeem leggen',
           close: 'De monteurs vragen of hun spoedklussen goed in het systeem staan',
-          why: 'De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was.',
+          why: 'De belregistratie ontstaat buiten het systeem, dus je ziet ook de klus die er nooit in kwam. Vragen helpt als er geen tweede bron is, maar op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was.',
         },
         {
-          kind: 'best',
           q: 'Na een ochtend meekijken blijken vier korte stops niet ingevoerd en staat er één dubbel. Hoe meld je dat het beste aan de teamleider?',
           options: ['De stilstand op het bord is vooral te laag, door gemiste korte stops', 'Het cijfer op het bord klopt niet, dus daar sturen we niet op', 'Vier stops te weinig en één dubbel, dus per saldo valt het wel mee', 'Het invoeren gaat slordig, dus we moeten de operators daarop aanspreken'],
           answer: 'De stilstand op het bord is vooral te laag, door gemiste korte stops',
-          close: 'Vier stops te weinig en één dubbel, dus per saldo valt het wel mee',
           why: 'Richting en aard van de fout zijn wat hij nodig heeft. Fouten tegen elkaar wegstrepen verbergt dat korte stops ontbreken.',
         },
         {
@@ -409,19 +403,15 @@ export default {
       said: 'Wat je hoort in projecten: “De cijfers kloppen niet helemaal, maar het is wat we hebben.”',
       recall: [
         {
-          kind: 'best',
           q: 'De actiegrens voor leveren op tijd is 95. Het bord zegt 96 en het cijfer kan een paar punten afwijken. Wat kun je het beste zeggen?',
           options: ['Het cijfer is boven de grens, dus er hoeft niets te gebeuren', 'Het cijfer heeft een fout, dus het is onbruikbaar voor een besluit', 'Een paar punten is weinig, dus behandel 96 als een vaste uitkomst', 'De fout kan het besluit omdraaien, dus zoek uit naar welke kant'],
           answer: 'De fout kan het besluit omdraaien, dus zoek uit naar welke kant',
-          close: 'Het cijfer is boven de grens, dus er hoeft niets te gebeuren',
           why: 'Vlak bij de grens kan een kleine fout het antwoord veranderen. Ver ervandaan had dat niet uitgemaakt.',
         },
         {
-          kind: 'best',
           q: 'In een cijfer over wachttijd ontbreekt een hele ploeg, en dat is niet te herstellen. Het team bepaalt er de volgorde van het werk mee. Welke keuze past het beste?',
           options: ['Niet meer tonen, en het team zeggen waarom het is weggehaald', 'Gewoon gebruiken, want een deel van de cijfers is beter dan niets', 'Tonen met een voetnoot en de volgorde erop blijven bepalen', 'Zelf aanvullen met een schatting voor de ploeg die ontbreekt'],
           answer: 'Niet meer tonen, en het team zeggen waarom het is weggehaald',
-          close: 'Tonen met een voetnoot en de volgorde erop blijven bepalen',
           why: 'Het cijfer stuurt de volgorde verkeerd en is niet te herstellen. Een voetnoot verandert niet wat mensen ermee doen.',
         },
         {
@@ -463,11 +453,9 @@ export default {
           why: 'De keuze hangt af van twee dingen: verandert de fout het besluit, en kun je hem herstellen.',
         },
         {
-          kind: 'best',
           q: 'Je hebt 20 willekeurig gekozen werkbonnen nagekeken en geen fout gevonden. Wat zeg je het beste tegen de manager?',
           options: ['We vonden niets, maar een deel van de bonnen kan nog fout zijn', 'De registratie is hiermee bewezen goed, nakijken kan stoppen', 'Twintig bonnen zeggen niets, we moeten de hele stapel nakijken', 'Het percentage fouten is nul, dat kunnen we zo op het bord zetten'],
           answer: 'We vonden niets, maar een deel van de bonnen kan nog fout zijn',
-          close: 'Twintig bonnen zeggen niets, we moeten de hele stapel nakijken',
           why: 'Twintig schone bonnen is goed nieuws, geen bewijs. Of dat genoeg is, hangt af van het besluit.',
         },
         {
@@ -596,11 +584,9 @@ export default {
           why: 'Een risicoscore is een oordeel. Is er aan het werk niets veranderd, dan is alleen het oordeel verschoven.',
         },
         {
-          kind: 'best',
           q: 'Auditor Sam geeft een lijn een 4, auditor Noor geeft dezelfde lijn diezelfde ochtend een 2. Wat is het beste voorstel?',
           options: ['Het gemiddelde van de twee nemen en dat als score melden', 'Voortaan Sam laten scoren, want die is het meest op de vloer', 'Die scores voortaan schrappen', 'Samen een plek scoren en de omschrijving aanscherpen'],
           answer: 'Samen een plek scoren en de omschrijving aanscherpen',
-          close: 'Het gemiddelde van de twee nemen en dat als score melden',
           why: 'Het verschil vertelt dat de omschrijving ruimte laat. Een gemiddelde verstopt dat, en het volgende verschil komt terug.',
         },
         {
@@ -615,14 +601,12 @@ export default {
           options: ['Met 80 procent is de 8,2 betrouwbaar genoeg om op te sturen', 'Zonder volledige respons mag de uitkomst niet op het bord komen', 'Kijk eerst wie de andere 20 procent zijn en of die anders denken', 'Als de respons hoger is dan vorig jaar, kun je op de 8,2 gaan bouwen'],
           answer: 'Kijk eerst wie de andere 20 procent zijn en of die anders denken',
           close: 'Met 80 procent is de 8,2 betrouwbaar genoeg om op te sturen',
-          why: 'Een hoge respons helpt, maar sluit niets uit. Zijn juist de ontevreden klanten stil, dan is 8,2 te mooi.',
+          why: 'Je weet nog niet wie er zwijgt. Zijn dat juist de ontevreden klanten, dan is 8,2 te mooi. Een respons van 80 procent is hoog, en erop sturen is goed zodra je hebt gezien dat de anderen er niet anders over denken.',
         },
         {
-          kind: 'best',
           q: 'Een manager wil teamleiders een doel geven op de netheidsscore van hun eigen afdeling. Wat is het beste voorstel?',
           options: ['Het doel invoeren en de teamleiders elkaars afdeling laten scoren', 'Eerst bespreken, en een doel pas als de beoordelaars het eens zijn', 'De scores schrappen, want een oordeel is geen cijfer om op te sturen', 'Het doel invoeren met een hogere norm, zodat opruimen meer loont'],
           answer: 'Eerst bespreken, en een doel pas als de beoordelaars het eens zijn',
-          close: 'Het doel invoeren en de teamleiders elkaars afdeling laten scoren',
           why: 'Zonder overeenstemming meet het doel ook wie scoorde. Elkaar scoren lost dat niet op en voegt een belang toe.',
         },
       ],
@@ -645,11 +629,9 @@ export default {
           why: 'Elke situatie vraagt eerst naar de mens achter het cijfer: wie oordeelde, en wie zweeg.',
         },
         {
-          kind: 'best',
           q: 'Een team vindt de auditscore oneerlijk en wil ermee stoppen. Wat is het beste voorstel?',
           options: ['Stoppen met de score, want een oordeel overtuigt het team niet', 'De score houden en uitleggen dat de auditor er verstand van heeft', 'De score voortaan aan de leiding laten zien en niet aan het team', 'Samen bepalen wat een 2 en een 4 zijn en erover in gesprek gaan'],
           answer: 'Samen bepalen wat een 2 en een 4 zijn en erover in gesprek gaan',
-          close: 'De score houden en uitleggen dat de auditor er verstand van heeft',
           why: 'Zo wordt het oordeel navolgbaar en blijft het gesprek bestaan. Stoppen of verstoppen haalt dat weg.',
         },
       ],

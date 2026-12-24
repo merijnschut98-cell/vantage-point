@@ -277,7 +277,7 @@ export default {
       options: ['Een tweede pilotstation neerzetten, zodat er een extra fysieke ronde komt waarin de regelaar draait', 'Een stationssimulator toevoegen, zodat de regelaar elke iteratie tegen een gesimuleerd station draait', 'De typetest vervroegen naar week 8 en de rest van de planning daarop aanpassen', 'Het PI-ritme verkorten naar vier weken, zodat er vaker een System Demo komt'],
       answer: 'Een stationssimulator toevoegen, zodat de regelaar elke iteratie tegen een gesimuleerd station draait',
       close: 'Een tweede pilotstation neerzetten, zodat er een extra fysieke ronde komt waarin de regelaar draait',
-      why: 'Een stationssimulator laat de echte regelaar elke iteratie tegen een gesimuleerd station draaien, dus een volgordefout als deze komt in weken boven in plaats van bij de typetest. Een extra fysieke ronde is ook goed en wint als het risico warmte, vocht of het gedrag aan het echte net is, want dat laat een simulatie niet zien. De typetest vervroegen of een PI van vier weken (korter dan de 8 tot 12 weken uit de les) geeft geen extra integratiepunten.',
+      why: 'Met een stationssimulator draait de echte regelaar elke iteratie tegen een nagebootst station, dus een volgordefout als deze komt in weken boven. Een extra fysieke ronde wint als het risico warmte, vocht of het gedrag aan het echte net is; dat laat een simulatie niet zien. De typetest vervroegen of een PI van vier weken geeft geen extra integratiepunten.',
     },
     {
       id: 'b27',
@@ -310,7 +310,7 @@ export default {
       options: ['Golf 1 vrijgeven op voorwaarde dat de nieuwe firmware vóór golf 2 de SAT haalt', 'De poort aanhouden tot de nieuwe firmware de SAT heeft gehaald', 'Golf 1 zonder voorwaarden vrijgeven, want de typetest en de pilot zijn geslaagd', 'De fase pilot overdoen met een nieuw exemplaar en de nieuwe firmware'],
       answer: 'Golf 1 vrijgeven op voorwaarde dat de nieuwe firmware vóór golf 2 de SAT haalt',
       close: 'De poort aanhouden tot de nieuwe firmware de SAT heeft gehaald',
-      why: 'Cooper beschrijft voor snelle processen naast doorgaan, stoppen, aanhouden en overdoen ook een voorwaardelijke go: golf 1 gaat door, op voorwaarde dat de firmware vóór golf 2 de SAT haalt. Dat beperkt het risico en houdt het tempo. Aanhouden is ook goed en wint als een herstart bij lage temperatuur in de eerste golf niet te herstellen of onveilig zou zijn. Zonder voorwaarde vrijgeven negeert het open risico, en de pilot overdoen is meer dan dit ene risico vraagt.',
+      why: 'Cooper beschrijft voor snelle processen ook een voorwaardelijke go: golf 1 gaat door, op voorwaarde dat de firmware vóór golf 2 de SAT haalt. Dat beperkt het risico en houdt het tempo. Aanhouden wint als een herstart bij lage temperatuur in de eerste golf niet te herstellen of onveilig zou zijn. Zonder voorwaarde vrijgeven negeert het open risico.',
     },
     {
       id: 'b30',
@@ -385,7 +385,7 @@ export default {
       options: ['Het team Koppelvlakken laten bestaan en de afhankelijkheden beter coördineren op het ART Planning Board', 'Een tweede team voor koppelingen oprichten, zodat de wachtrij voor het eerste team korter wordt', 'Elk team zijn eigen koppeling laten bouwen, met een kleine gemeenschap die de standaarden bewaakt', 'De specialisten onder één afdelingsmanager brengen die de volgorde van de koppelingen bepaalt'],
       answer: 'Elk team zijn eigen koppeling laten bouwen, met een kleine gemeenschap die de standaarden bewaakt',
       close: 'Het team Koppelvlakken laten bestaan en de afhankelijkheden beter coördineren op het ART Planning Board',
-      why: 'Minder te coördineren is beter dan beter coördineren: elk team bouwt zijn eigen koppeling en een kleine gemeenschap bewaakt de standaarden. Dat kost iets, want specialisme versnippert en dubbel werk ligt op de loer. Koppelvlakken laten bestaan en beter coördineren is ook goed en wint als het specialisme niet te verspreiden is of de koppelingen zelden veranderen. Een tweede componentteam of een afdelingsmanager laat de naad bestaan.',
+      why: 'Minder te coördineren is beter dan beter coördineren: elk team bouwt zijn eigen koppeling en een kleine gemeenschap bewaakt de standaarden. Dat kost iets: specialisme versnippert. Koppelvlakken laten bestaan en beter coördineren wint als het specialisme niet te verspreiden is of de koppelingen zelden veranderen. Een tweede componentteam of een afdelingsmanager laat de naad bestaan.',
     },
     {
       id: 'b37',
@@ -428,7 +428,7 @@ export default {
       options: ['Per onderdeel van SAFe vragen welk probleem het oplost dat Maasveld echt heeft, en wat dat niet doet laten vallen', 'Stoppen: als het bewijs mager is en bekende critici negatief zijn, is doorgaan niet te verantwoorden', 'Doorgaan: de kritiek komt van mensen met een eigen aanpak, dus hij hoeft niet te worden meegewogen', 'Kijken naar wat je ziet: vragen wat de teams de laatste PI leerden dat het plan veranderde, en behouden wat werkt'],
       answer: 'Kijken naar wat je ziet: vragen wat de teams de laatste PI leerden dat het plan veranderde, en behouden wat werkt',
       close: 'Per onderdeel van SAFe vragen welk probleem het oplost dat Maasveld echt heeft, en wat dat niet doet laten vallen',
-      why: 'Het bewijs is mager en elk raamwerk kan een cargo cult worden, dus je oordeelt op wat je ziet: komen teams zelf tot hun plan, wordt er elke iteratie iets werkends geïntegreerd en getoond, verandert het plan als er iets geleerd wordt? Na vier PI’s is er iets om naar te kijken. Per onderdeel vragen welk probleem het oplost is ook goed en wint vóór de invoering of als er nog geen PI is gelopen. Mager bewijs is geen bewijs tegen SAFe, en kritiek wegwuiven omdat critici belang hebben, helpt niet.',
+      why: 'Het bewijs is mager, dus je oordeelt op wat je ziet: komen teams zelf tot hun plan, tonen ze elke iteratie iets werkends, verandert het plan als er iets geleerd wordt? Na vier PI’s kan dat. Per onderdeel vragen welk probleem het oplost wint vóór de invoering of vóór de eerste PI. Mager bewijs is geen bewijs tegen SAFe.',
     },
   ],
 };

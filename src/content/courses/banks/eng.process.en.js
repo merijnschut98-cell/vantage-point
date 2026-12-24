@@ -262,7 +262,7 @@ export default {
       options: ["Insulate the dryer better, so that less heat is lost to the surroundings of the dryer hall","Make the dryer air hotter, so that the water in the cake evaporates a lot faster than now","Run the dryer faster, so that the same energy is spread over more tonnes of product","Take more water out of the cake mechanically, with a press, before it goes into the dryer"],
       answer: "Take more water out of the cake mechanically, with a press, before it goes into the dryer",
       close: "Insulate the dryer better, so that less heat is lost to the surroundings of the dryer hall",
-      why: "Evaporating water takes a lot of latent heat, some 2,260 kJ per kg, whereas pressing or centrifuging takes far less energy per kg of water. Every kilo of water that leaves before the dryer does not have to be evaporated. Insulation saves only a small part, and a hotter or faster dryer changes nothing about the energy the evaporation itself costs.",
+      why: "Evaporating water takes a lot of heat, about 2,260 kJ per kg; pressing or centrifuging costs far less per kg of water. This cake still holds 60 percent water, so there lies the big gain. Better insulation is the right next step once pressing gets no more water out. A hotter or faster dryer changes nothing about the evaporation itself.",
     },
     {
       id: "b26",

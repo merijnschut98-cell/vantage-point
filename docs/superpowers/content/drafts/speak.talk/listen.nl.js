@@ -174,7 +174,7 @@ export default {
           ],
           answer: '“Het hout is twee keer veranderd, en vrijdag bleef vrijdag. Klopt dat?”',
           close: '“De klant koos eerst eiken, daarna teak en nu weer eiken. Klopt dat?”',
-          why: 'Het knelt tussen het wisselen en de vrijdag, en deze zin heeft allebei. De drie soorten hout op een rij klopt ook, maar daar mist de vrijdag. Dat hij het niet redt, heeft hij niet gezegd.',
+          why: 'Het knelt tussen het wisselen en de vrijdag, en deze zin heeft allebei. De drie soorten hout op een rij klopt ook, en is de beste als je alleen de bestelling wilt nalopen. Maar daar mist de vrijdag, en daar eindigde hij mee. Dat hij het niet redt, heeft hij niet gezegd.',
         },
       ],
       practice: [

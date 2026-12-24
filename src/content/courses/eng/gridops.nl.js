@@ -1034,7 +1034,7 @@ export default {
           options: ['Dat de planning realistisch was, niet dat ploegen harder werkten', 'Dat de ploegen harder werkten dan de ploegen in andere regio’s', 'Dat er weinig spoedwerk was en dat storingen uitbleven', 'Dat de klanten tevreden zijn over de planning van de regio'],
           answer: 'Dat de planning realistisch was, niet dat ploegen harder werkten',
           close: 'Dat er weinig spoedwerk was en dat storingen uitbleven',
-          why: 'Schedule compliance zegt hoeveel van de ingeplande klussen volgens plan zijn gedaan. Een hoog getal laat zien dat de planning klopte met wat kon, niet dat iedereen hard werkte.',
+          why: 'Schedule compliance zegt welk deel van de ingeplande klussen volgens plan is gedaan. Een hoog getal laat dus zien dat de planning klopte met wat kon. Weinig spoedwerk kan daarbij geholpen hebben, maar dat mag je pas concluderen als je ook de storingscijfers van de regio ziet.',
         },
         {
           q: 'Een ploegleider ziet een betere volgorde voor de klussen van volgende week, maar dat is een bevroren week. Mag de ploegleider het plan wijzigen?',
@@ -1189,10 +1189,8 @@ export default {
       recall: [
         {
           q: 'Een ploeg verhoogt zijn wrench time zonder dat er monteurs bij komen. Wat is de beste omschrijving van wat dat de netbeheerder oplevert?',
-          kind: 'best',
           options: ['Minder werk, omdat monteurs dan sneller moeten doorwerken', 'Hetzelfde werk, maar met meer controle op de monteurs', 'Meer werk met dezelfde mensen, dus minder extra monteurs nodig', 'Meer werk, maar pas na het werven van extra monteurs'],
           answer: 'Meer werk met dezelfde mensen, dus minder extra monteurs nodig',
-          close: 'Meer werk, maar pas na het werven van extra monteurs',
           why: 'Wrench time is het deel van de dienst dat een monteur echt handwerk doet. Wie dat deel laat stijgen, krijgt meer werk uit dezelfde mensen: winst die sneller komt dan werven.',
         },
         {
@@ -1555,7 +1553,7 @@ export default {
           options: ['De storing van de kaart halen tot de oorzaak bekend is', 'De hersteltijd aanpassen telkens als de monteur iets meldt', 'Een eerlijke, ruime schatting in plaats van een optimistische tijd', 'De klanten bellen zodra de monteur van het depot vertrekt'],
           answer: 'Een eerlijke, ruime schatting in plaats van een optimistische tijd',
           close: 'De hersteltijd aanpassen telkens als de monteur iets meldt',
-          why: 'Een te optimistische tijd die verschuift doet meer kwaad dan een eerlijke ruime schatting. Meten hoe vaak de verwachte hersteltijd binnen een halfuur klopte, laat zien hoe de meldkamer ervoor staat.',
+          why: 'De tijd is al drie keer verschoven, en elke keer hebben klanten voor niets gewacht. Eén ruime, eerlijke schatting had dat voorkomen. Aanpassen na een bericht van de monteur is goed als hij de oorzaak heeft gevonden en de nieuwe tijd dus echt klopt.',
         },
       ],
       practice: [
@@ -1689,7 +1687,7 @@ export default {
           options: ['De faalkans per jaar van beide kabels, uit de storingsstatistiek', 'De leeftijd van beide kabels, volgens de administratie', 'De faalkans maal het effect, op meerdere bedrijfswaarden', 'De aanschafprijs van een vervangende kabel per meter'],
           answer: 'De faalkans maal het effect, op meerdere bedrijfswaarden',
           close: 'De faalkans per jaar van beide kabels, uit de storingsstatistiek',
-          why: 'Risico is faalkans maal effect. Een kabel die zelden faalt maar een ziekenhuis voedt, kan een hoger risico hebben dan een kabel die vaak faalt bij weinig klanten.',
+          why: 'Risico is faalkans maal effect, en juist het effect verschilt hier: een ziekenhuis tegenover weinig klanten. De kabel die zelden faalt, kan dus toch het grootste risico zijn. De faalkans alleen is genoeg als een storing bij beide kabels even erg zou zijn.',
         },
         {
           q: 'Twee identieke transformatoren zijn even oud en hebben dezelfde meetresultaten, maar de één krijgt een veel hogere vervangingsprioriteit. Wat verklaart dat het best?',

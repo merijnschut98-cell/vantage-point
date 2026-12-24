@@ -32,7 +32,7 @@ const MILESTONE_IDS = new Set(MILESTONES.map((m) => m.id));
 
 const storedTs = (state, id) => {
   const v = state && state.badges && typeof state.badges === 'object' ? state.badges[id] : undefined;
-  return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
+  return typeof v === 'number' && v >= 0 && v <= 8.64e15 ? v : null; // a moment a Date can hold
 };
 
 // When the badge was earned: a ts, 0 for a milestone with no date, null when not earned.

@@ -1,7 +1,7 @@
 // App shell: state, persistence, navigation.
 import './core/frameguard.js';
 import { legacyRoute } from './core/moduleexit.js';
-import { load, save, KEY, needsWelcome, importBackup, parseBackup } from './core/storage.js';
+import { load, save, KEY, needsWelcome, importBackup, parseBackup, exportText } from './core/storage.js';
 import { dayKey, reconcileStreak } from './core/progress.js';
 import { buildLesson, makePrompt } from './core/lesson.js';
 import { translator } from './i18n.js';
@@ -269,7 +269,7 @@ export const app = {
     }
   },
   exportJson() {
-    return storage.getItem(KEY) || JSON.stringify(this.state);
+    return exportText(this.state, storage.getItem(KEY));
   },
   // Replaces progress with a backup file's contents; the old value is kept under KEY:backup.
   importJson(text) {

@@ -23,7 +23,7 @@ export default {
       options: ["Een fout die pas aan het eind wordt gevonden maakt alle delen sinds de laatste goede meting verdacht, en elke stap verder kost grofweg tien keer zoveel","De operator verliest het gevoel voor het proces, en een team dat niet meer meet geeft al snel minder om kwaliteit","De eindcontrole zou een nauwkeuriger meetmiddel nodig hebben dan de operator aan de draaibank gebruikt, wat een nieuwe aankoop betekent","Een fout die aan het eind wordt gevonden kan niet meer worden nabewerkt, dus elk defect eindigt als schroot"],
       answer: "Een fout die pas aan het eind wordt gevonden maakt alle delen sinds de laatste goede meting verdacht, en elke stap verder kost grofweg tien keer zoveel",
       close: "De operator verliest het gevoel voor het proces, en een team dat niet meer meet geeft al snel minder om kwaliteit",
-      why: "De kosten worden grofweg tien keer zo hoog bij elke stap die een fout aflegt. Zonder controle aan de draaibank loopt een verloop ongezien door tot de eindcontrole, en zijn alle delen sinds de laatste goede meting verdacht in plaats van een paar bij de machine. Het verlies van het gevoel voor het proces is een echt neveneffect, maar niet het hoofdargument. Controleurs gebruiken vrijwel dezelfde meetmiddelen, en veel fouten zijn nog na te bewerken.",
+      why: "Zonder controle aan de draaibank loopt een afwijking door tot het eind. Dan zijn alle delen sinds de laatste goede meting verdacht, en elke stap verder kost grofweg tien keer zoveel. Dat de operator zijn gevoel voor het proces verliest, klopt ook, en is het beste argument in een gesprek met de ploeg; hier gaat het om tijd en geld.",
     },
     {
       id: "b3",
@@ -55,7 +55,7 @@ export default {
       options: ["Akkoord: hoe meer decimalen een meetmiddel toont, hoe dichter de meting bij de ware maat ligt, dus de delen worden nauwkeuriger beoordeeld","Een resolutie fijner dan een tiende van de tolerantie voegt weinig toe; nauwkeurigheid, kalibratie en gebruik tellen zwaarder","Probeer er eerst een op een eindmaat, en koop de rest als hij goed meet, want extra cijfers kunnen geen kwaad","Oneens: digitale meetmiddelen zijn minder nauwkeurig dan mechanische, hoeveel decimalen ze ook tonen"],
       answer: "Een resolutie fijner dan een tiende van de tolerantie voegt weinig toe; nauwkeurigheid, kalibratie en gebruik tellen zwaarder",
       close: "Probeer er eerst een op een eindmaat, en koop de rest als hij goed meet, want extra cijfers kunnen geen kwaad",
-      why: "Resolutie is de kleinste stap die een meetmiddel toont; nauwkeurigheid is hoe dicht de meting bij de ware maat ligt. Bij ±0,01 mm (een veld van 0,02) voldoet een resolutie van 0,001 mm al aan de vuistregel van tien, dus 0,0001 voegt niets toe, en meer cijfers zijn geen garantie voor een betere meting. Een proef op een eindmaat is verstandig maar beantwoordt de aankoopvraag niet, en digitale meetmiddelen zijn niet van nature slechter.",
+      why: "Bij ±0,01 mm (een veld van 0,02) is een resolutie van 0,001 mm al fijn genoeg: tien keer fijner dan de tolerantie. Een extra cijfer maakt de meting niet juister. Er eerst één proberen op een eindmaat is goed als de oude micrometers toch vervangen moeten worden; hier is het hele voordeel dat cijfer.",
     },
     {
       id: "b6",
@@ -232,7 +232,7 @@ export default {
       options: ["Blijf bij de vulfouten: de grootste staaf geeft de grootste winst, wat de fouten ook kosten","Teken het pareto opnieuw in euro’s: een paar dure fouten kunnen meer kosten dan veel goedkope","Splits eerst de staaf vulfouten per ploeg, zodat je weet waar je moet kijken voordat je kiest","Stop hier: drie foutsoorten zijn te weinig om een pareto-diagram iets te laten zeggen"],
       answer: "Teken het pareto opnieuw in euro’s: een paar dure fouten kunnen meer kosten dan veel goedkope",
       close: "Splits eerst de staaf vulfouten per ploeg, zodat je weet waar je moet kijken voordat je kiest",
-      why: "De 80/20-regel is een patroon, geen wet, en een pareto op aantal kan misleiden; tel op kosten waar dat kan. Een paar gescheurde behuizingen met retouren en sorteren kunnen meer kosten dan veel vulfouten. De staaf vulfouten per ploeg splitsen is een goede tweede stap, maar het kostenbeeld bepaalt welke staaf eerst wordt aangepakt. Drie soorten zijn genoeg voor een pareto.",
+      why: "De manager weet al dat elke gescheurde behuizing een retour met een sorteeractie wordt. Vijf dure fouten kunnen meer kosten dan 120 goedkope, dus tel eerst in euro’s. De vulfouten per ploeg splitsen is de goede stap zodra blijkt dat ze ook in geld bovenaan staan. Drie soorten zijn genoeg voor een pareto.",
     },
     {
       id: "b23",

@@ -328,7 +328,7 @@ export default {
       options: ["“It could be. What makes you think it is the moisture?”", "“The moisture readings were normal this week, so the moisture is not the cause.”", "“This week the readings were normal. I haven’t seen last month’s. What did you see?”", "“That could be, of course, though I might be thinking of something else, but still.”"],
       answer: "“This week the readings were normal. I haven’t seen last month’s. What did you see?”",
       close: "“It could be. What makes you think it is the moisture?”",
-      why: "You say firmly what you saw, put the doubt on what you did not see and draw out what they know. “It could be, what makes you think so” asks openly too, and wins if you have seen no readings yourself. “The moisture is not the cause” goes further than your one week, and “something else, but still” gives nothing to check.",
+      why: "You say firmly what you saw, put the doubt on what you did not see and draw out what they know. “It could be, what makes you think so” asks openly too, and wins if you have seen no readings yourself. “The moisture is not the cause” goes beyond your week, and “something else, but still” gives nothing to check.",
       hint: "Look at how far your readings reach, and at what the other person may know.",
     },
     {

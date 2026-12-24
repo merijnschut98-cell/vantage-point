@@ -1057,7 +1057,7 @@ export default {
           ],
           answer: "Zoeken wat er veranderd is, en dat oplossen of voorkomen",
           close: "De offset bijstellen naar het nieuwe gemiddelde",
-          why: "Een sprong na een concrete gebeurtenis is een speciale oorzaak: opsporen en wegnemen. Blind bijstellen leert niets en kan de spreiding vergroten.",
+          why: "De sprong kwam vlak na de nieuwe rol staal, dus er is een aanwijsbare oorzaak. Die zoek je op, anders komt hij terug. Bijstellen zonder te weten waarom kan de spreiding vergroten. Het is wel goed als je de oorzaak kent en die blijft, bijvoorbeeld omdat dit staal voortaan altijd komt.",
         },
       ],
       practice: [
@@ -1701,7 +1701,6 @@ export default {
         },
         {
           q: "Een fabriek meldt 98% goed bij de eindinspectie, terwijl bij die inspectie dagelijks herstelwerk plaatsvindt. Wat is de beste eerste vraag?",
-          kind: "best",
           options: [
             "Hoe vaak de eindinspectie per dag wordt uitgevoerd",
             "Of de klant 98% goed accepteert",
@@ -1709,7 +1708,6 @@ export default {
             "Hoeveel inspecteurs er bij de eindinspectie werken",
           ],
           answer: "Wat de goed-in-één-keer per stap is, met herstel",
-          close: "Of de klant 98% goed accepteert",
           why: "Het herstel zit in geen eindcijfer. Per stap kijken laat zien waar de producten uitvallen.",
         },
       ],
@@ -1913,7 +1911,6 @@ export default {
         },
         {
           q: "Een maandrapport toont 3% afkeur voor de hele fabriek. Wat is de beste reactie?",
-          kind: "best",
           options: [
             "Vragen om de cijfers per dag of per ploeg",
             "Iedereen vragen beter op te letten",
@@ -1921,7 +1918,6 @@ export default {
             "Het doel voor de hele fabriek aanscherpen",
           ],
           answer: "Vragen om de cijfers per dag of per ploeg",
-          close: "De afkeur in het volgende rapport vergelijken met de maand ervoor",
           why: "Een maandgemiddelde verbergt of het in het systeem zit of in een gebeurtenis. Per dag of ploeg zie je dat.",
         },
         {
@@ -2825,7 +2821,6 @@ export default {
         },
         {
           q: "De rode kooi staat weken vol met delen die wachten op een beslissing. Wat is de beste vraag om te stellen?",
-          kind: "best",
           options: [
             "Wie de delen in de kooi heeft gezet op de werkvloer",
             "Hoe oud het oudste deel is en wie wanneer beslist",
@@ -2833,7 +2828,6 @@ export default {
             "Welke kleur label het beste gebruikt kan worden",
           ],
           answer: "Hoe oud het oudste deel is en wie wanneer beslist",
-          close: "Wie de delen in de kooi heeft gezet op de werkvloer",
           why: "Wachtende delen kosten geld en ruimte, en hun informatie veroudert. Een termijn en een eigenaar maken een beslissing af te dwingen.",
         },
         {
@@ -3072,7 +3066,6 @@ export default {
         },
         {
           q: "Een faalwijze scoort ernst 9, kans 3 en detectie 8 en wordt nu afgedekt met een visuele controle. Wat is de beste volgende stap?",
-          kind: "best",
           options: [
             "De faalwijze laten staan, de kans is laag",
             "De operators extra trainen",
@@ -3080,7 +3073,6 @@ export default {
             "Detectie automatiseren of een poka-yoke",
           ],
           answer: "Detectie automatiseren of een poka-yoke",
-          close: "De operators extra trainen",
           why: "Bij hoge ernst telt de beheersmaatregel. Een poka-yoke of automatische detectie werkt niet op aandacht; training is een van de zwakste maatregelen.",
         },
       ],
@@ -3251,7 +3243,6 @@ export default {
         },
         {
           q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",
-          kind: "best",
           options: [
             "Onbruikbaar voor goed/fout-beslissingen",
             "Goed, want het is onder de 30%",
@@ -3259,7 +3250,6 @@ export default {
             "Acceptabel, afhankelijk van kosten",
           ],
           answer: "Acceptabel, afhankelijk van kosten",
-          close: "Goed, want het is onder de 30%",
           why: "Tussen 10 en 30% is een meetmiddel acceptabel, afhankelijk van toepassing en kosten. Onder de 10% is het goed, boven de 30% niet acceptabel.",
         },
         {
@@ -3302,7 +3292,6 @@ export default {
         },
         {
           q: "Een kenmerk heeft een tolerantie van 0,10 mm. Het voorgestelde meetmiddel leest af op 0,05 mm. Wat is de beste reactie?",
-          kind: "best",
           options: [
             "Een fijner meetmiddel kiezen: resolutie te grof",
             "De metingen herhalen en middelen",
@@ -3310,7 +3299,6 @@ export default {
             "Het meetmiddel accepteren, het leest immers fijn af",
           ],
           answer: "Een fijner meetmiddel kiezen: resolutie te grof",
-          close: "De metingen herhalen en middelen",
           why: "Een tiende van 0,10 mm is 0,01 mm. Een meetmiddel van 0,05 mm is veel te grof; middelen maakt de afleesstap niet fijner.",
         },
       ],

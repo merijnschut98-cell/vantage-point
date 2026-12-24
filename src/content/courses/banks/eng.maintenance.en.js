@@ -149,7 +149,7 @@ export default {
       options: ["Make the round part of the shift handover, so that the supervisor sees it is done and signed off every day","Hand the whole check to the technicians, who have the tools and the training to do it properly","Paint a match mark across each bolt and nut, so a loose bolt shows at a glance without the torque wrench","Train all operators in using the torque wrench, so that every check goes faster"],
       answer: "Paint a match mark across each bolt and nut, so a loose bolt shows at a glance without the torque wrench",
       close: "Make the round part of the shift handover, so that the supervisor sees it is done and signed off every day",
-      why: "A check of 12 minutes with a tool gets skipped when the line is behind. A match mark makes a loose bolt visible in seconds, so the check fits in the shift and a new operator can do it on day one. Supervisor attention helps a little but leaves the check just as long. Handing it to technicians takes the care away from the operators, and more training on the wrench shortens the check only a little.",
+      why: "Operators skip the check because it takes 12 minutes. A witness mark brings that down to seconds, and even a new operator sees at once whether a bolt is loose. Signing it off at the handover is right when a short check is simply forgotten; here it stays too long, and then you get signatures without checks.",
     },
     {
       id: "b15",
@@ -234,7 +234,7 @@ export default {
       options: ["Can the target be lowered to one week now, since the team has shown what it can do?","How much overtime was worked, because extra hours are the usual way a backlog drops this fast?","Did PM compliance rise as well, because a lower backlog counts for little unless preventive jobs are done on time?","What happened to the jobs: were they done, or cancelled, merged or closed without the work?"],
       answer: "What happened to the jobs: were they done, or cancelled, merged or closed without the work?",
       close: "Did PM compliance rise as well, because a lower backlog counts for little unless preventive jobs are done on time?",
-      why: "A backlog is approved work not yet done, in weeks of crew time. A fall from five weeks to one and a half in a month with the same crew is faster than the crew can work, so the first question is where the jobs went. A backlog that is too low can also mean that work is not found or not reported. Overtime and PM compliance are worth a look afterwards, and a lower target before the number is understood only invites more of the same.",
+      why: "From five weeks to one and a half in one month, with the same crew: it cannot work that fast. So first ask where the jobs went. PM compliance is the right question once you know that the work was really done. A lower target, before the number is understood, invites more of the same.",
     },
     {
       id: "b23",
@@ -350,7 +350,7 @@ export default {
       options: ["The availability figure must be wrong, because a machine that stops that often cannot score 97%","Operators notice micro-stops, while the 97% counts just the stops that the plant defines as failures","Stops are frequent but very short: MTBF is low while MTTR is so small that availability stays high","Availability measures just planned maintenance, so unplanned stops do not show up in the figure"],
       answer: "Stops are frequent but very short: MTBF is low while MTTR is so small that availability stays high",
       close: "Operators notice micro-stops, while the 97% counts just the stops that the plant defines as failures",
-      why: "Availability is MTBF divided by MTBF plus MTTR. With a run of two hours and a stop of about four minutes, availability is still 97%, even though the machine stops constantly. That is why availability has to be read next to MTBF. The definition of a failure can matter too, but the figure itself can be right and still hide the problem.",
+      why: "With two hours of running and four minutes of standstill, availability is simply 97%. So the number can be right while the machine keeps stopping; that is why you read MTBF next to it. Short stops not counting as failures happens too, and is the best explanation when the stop log shows fewer stops than the operators report.",
     },
     {
       id: "b34",
@@ -403,7 +403,7 @@ export default {
       options: ["Agree and stop the planning effort: results are what count, and the MTBF shows whether the maintenance really works in the plant","Planned share leads and MTBF lags: check that the reactive share is falling too and follow the trend","Wait one more quarter, since a lag of about one quarter is how long such effects take","First check whether emergencies are booked as planned work, because that could lift the share artificially"],
       answer: "Planned share leads and MTBF lags: check that the reactive share is falling too and follow the trend",
       close: "First check whether emergencies are booked as planned work, because that could lift the share artificially",
-      why: "A leading indicator moves first and the result follows later: planning prevents failures only over months, so MTBF improves as the prevented failures stop arriving. A falling reactive share next to the planned share is the sign that it works. Checking how emergencies are booked is a good extra but no reason to judge in the meantime, and nobody can say the lag is exactly one quarter.",
+      why: "Planning only prevents failures over months, so after one quarter an unchanged MTBF says little. If the reactive share falls too, it is working. Checking how rush work was booked is the best first step when the reactive share does not fall along: then something is wrong with the counting.",
     },
     {
       id: "b39",

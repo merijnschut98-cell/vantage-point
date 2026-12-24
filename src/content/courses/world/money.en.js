@@ -434,7 +434,7 @@ export default {
           options: ['It quickly makes oil and gas cheaper on the world market', 'It lowers the chance that costly energy gets stuck in wages and prices', 'People earn more on their savings and can pay their energy bill with it', 'The economy is still growing, so it can cope with a rise'],
           answer: 'It lowers the chance that costly energy gets stuck in wages and prices',
           close: 'The economy is still growing, so it can cope with a rise',
-          why: 'That the economy can cope makes a rise possible, but does not say what it is good for. The argument is that a one-off shock must not become lasting inflation. Whether that is worth the cost remains a judgement.',
+          why: 'The argument is that a one-off shock must not become lasting inflation. That the economy can cope does not say what a rise is good for; it is a good answer to someone who fears the rise will do too much damage. Whether it is worth the cost remains a judgement.',
         },
       ],
       practice: [
@@ -589,7 +589,7 @@ export default {
           options: ['Moving the target in the middle of the fight costs trust', 'At 3 percent savings lose their value faster', 'At 3 percent the central bank may not cut the rate', 'The European treaty literally fixes the target at 2 percent'],
           answer: 'Moving the target in the middle of the fight costs trust',
           close: 'At 3 percent savings lose their value faster',
-          why: 'The savings point is true, but for opponents the core is trust. Supporters find the extra room more important. The treaty names no number: the ECB chose it itself.',
+          why: 'The manager wants to move the target during the fight, and for opponents that harms trust. The savings point is true as well, and fits a talk about what inflation does to savings. Supporters find the extra room more important. The treaty names no number: the ECB chose it itself.',
         },
         {
           q: 'IMF researchers found that higher profits explained almost half of the price rise in the euro area since early 2022. What can you conclude?',
@@ -906,11 +906,9 @@ export default {
         },
         {
           q: 'Say the government has a deficit of €20 billion in a year, yet the debt rises by only €14 billion. What is the best first question?',
-          kind: 'best',
           hint: 'Look for money that came in without counting as income for the deficit.',
           options: ['Were taxes raised this year?', 'Did the state lend out money again this year?', 'Did the interest on old loans fall this year?', 'Did the state get back money it had lent out?'],
           answer: 'Did the state get back money it had lent out?',
-          close: 'Were taxes raised this year?',
           why: 'Higher taxes make the deficit smaller and are already counted in it, so they do not explain the gap. A repaid loan lowers the debt and does not count as income.',
         },
         {
@@ -1228,11 +1226,9 @@ export default {
         },
         {
           q: 'A manager says: “With rates as low as in 2020, debt is free forever.” What is the best reply?',
-          kind: 'best',
           hint: 'What assumption about the future is in that sentence?',
           options: ['Debt is never free, not even at zero', 'A state should never borrow long term', 'Rates can rise later, as after 2020', 'Interest plays no part for a state'],
           answer: 'Rates can rise later, as after 2020',
-          close: 'Debt is never free, not even at zero',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
           why: 'Blanchard himself named a condition: rate below growth. That can flip, and investors can ask a premium. So “forever” claims too much.',
         },
@@ -1275,11 +1271,9 @@ export default {
         },
         {
           q: 'A colleague of 50 says: “That switch hits me the same as someone of 25.” What is the best answer?',
-          kind: 'best',
           hint: 'Think of how long a contribution still has to earn returns.',
           options: ['You can refuse to have your old pension moved over', 'It is mainly people under 30 who are likely to lose out', 'Your old accrual is wiped, so you start again from zero', 'Around your age you may lose out, so ask about compensation'],
           answer: 'Around your age you may lose out, so ask about compensation',
-          close: 'You can refuse to have your old pension moved over',
           why: 'Between roughly 40 and 55 the switch can work out badly, and sometimes there is compensation. With a pension fund you cannot refuse on your own: employers and unions decide on the move.',
         },
       ],
@@ -1603,7 +1597,7 @@ export default {
           options: ['How many units a week have we made since the change?', 'What does an hour of this team cost in wages now?', 'How happy is the team with the new way of working?', 'Do those hours disappear, or produce other work?'],
           answer: 'Do those hours disappear, or produce other work?',
           close: 'How many units a week have we made since the change?',
-          why: 'Productivity is output divided by hours worked. The number of units matters, but without knowing what happens to the 10 hours you do not know the bottom of the division.',
+          why: 'Productivity is output divided by hours worked. You do not know yet what happens to the 10 hours, so you do not know how many hours to divide by. The number of units is the best question if you already know those hours disappear.',
         },
       ],
       situation: {
@@ -1734,7 +1728,7 @@ export default {
           options: ['Average the pay figures from the two studies', 'First see which pay and which years each measures', 'First see who paid for each piece of research', 'Take the newest research, it replaces the older'],
           answer: 'First see which pay and which years each measures',
           close: 'First see who paid for each piece of research',
-          why: 'If one measures labour costs and the other agreed pay, over other years, both can be right. Who paid is good to know but does not explain the difference.',
+          why: 'If one measures labour costs and the other agreed pay, over other years, both can be right. So you check that first. Who paid is a good question if they measure the same thing and still differ.',
         },
         {
           q: 'A union member says: “In the United States every link between productivity and pay is gone.” What fits what Stansbury and Summers found?',
@@ -1904,7 +1898,7 @@ export default {
           options: ['Have price rises been taken out of that figure?', 'Did many more tourists come that year?', 'Did big companies move assets there?', 'Did people there start working more hours?'],
           answer: 'Did big companies move assets there?',
           close: 'Have price rises been taken out of that figure?',
-          why: 'More tourists or more hours would show up in jobs and wages. Asking about prices is never silly, but they are usually already taken out of a growth figure. Assets on paper give a jump that hardly anyone notices.',
+          why: 'Wages and jobs hardly moved, and assets on paper give just such a jump that hardly anyone notices. More tourists or more hours would show up there. Price rises are usually already taken out of a growth figure; asking about them comes first when someone quotes an amount in euros.',
         },
         {
           q: 'An alderman wants one prosperity figure for the town. What is the best objection from supporters of a dashboard?',
@@ -1913,7 +1907,7 @@ export default {
           options: ['The weighting is a choice that can pass for a fact', 'Some parts of prosperity are still measured poorly', 'A composite figure is not allowed to be published', 'A town has too few residents for a single figure'],
           answer: 'The weighting is a choice that can pass for a fact',
           close: 'Some parts of prosperity are still measured poorly',
-          why: 'Weak measurements hurt a dashboard too. The difference lies in the weighting, which gets hidden inside one figure.',
+          why: 'He wants one figure, and that is just where the weighting gets hidden. Weak measurements hurt a dashboard too, so they do not help you choose between the two. That objection is right when the question is whether you can measure prosperity yet.',
         },
         {
           q: 'Your client’s total score rises while complaints go up sharply. What do you do?',
@@ -2426,7 +2420,7 @@ export default {
           answer: 'In a shortage another country can stop its exports',
           lintOk: 'offtopic false positive: cheaper production is a plausible argument in the same debate',
           close: 'It brings jobs to the regions where those factories stand',
-          why: 'Extra jobs may be true, but are no reason to pick medicines in particular. Opponents point to the higher cost and the risk of a single place. Cheaper or never stopping cannot be promised.',
+          why: 'Shortage is a reason to pick medicines in particular. Extra jobs may be true, and are a good argument when it is about work in a region, but that goes for any factory. Opponents point to the higher cost and the risk of a single place. Cheaper or never stopping cannot be promised.',
         },
       ],
       situation: {

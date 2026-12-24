@@ -137,7 +137,6 @@ export default {
         },
         {
           q: 'A technician reports: “The bearing is broken, new bearing in.” What is the best follow-up question?',
-          kind: 'best',
           options: [
             'What damage do you see on the bearing, and what started it?',
             'How many bearings of this type do we still have in stock?',
@@ -145,7 +144,6 @@ export default {
             'How fast can the pump be running again?',
           ],
           answer: 'What damage do you see on the bearing, and what started it?',
-          close: 'How many bearings of this type do we still have in stock?',
           why: 'The damage pattern shows the mechanism and with it the cause. Fast replacement or a dearer bearing fights only the symptom, and the failure comes back.',
         },
       ],
@@ -2403,7 +2401,6 @@ export default {
         },
         {
           q: 'An audit finds that a third of the work orders in its sample cannot be traced to any objective. What is the best response?',
-          kind: 'best',
           options: [
             'Write a new procedure that explains why the work exists',
             'Review that work: drop it or link it to an objective',
@@ -2411,7 +2408,6 @@ export default {
             'Make the sample smaller so the result looks better',
           ],
           answer: 'Review that work: drop it or link it to an objective',
-          close: 'Write a new procedure that explains why the work exists',
           why: 'Work that cannot be traced to an objective breaks the line of sight. A review removes work that serves nothing or gives it a goal; a procedure about it leaves the work itself unchanged.',
         },
         {

@@ -237,7 +237,7 @@ export default {
       ],
       answer: 'Expertrol: het probleem overnemen, de oorzaak vinden en de oplossing zelf opleveren, en achteraf uitleggen',
       close: 'Samenwerkingsrol: een werkgroep met filiaalmanagers en het IT-team opzetten en de oplossing in een paar weken samen bouwen',
-      why: 'Block geeft de voorkeur aan de samenwerkingsrol, maar de expertrol is prima als de klant zowel kennis als tijd mist, zoals in een crisis. Een werkgroep of een gezamenlijke zoektocht kost weken, en alleen als extra handen optreden laat je eigen kennis ongebruikt.'
+      why: 'Het moet vóór het weekend werken, en alleen jij weet hoe de koppeling in elkaar zit. Dan los je het zelf op en leg je het daarna uit. Block geeft de voorkeur aan samenwerken, en dat is ook de beste rol zodra er weken de tijd voor is. Als extra handen blijft jouw kennis ongebruikt.'
     },
     {
       id: 'b15',
@@ -512,7 +512,7 @@ export default {
       ],
       answer: 'Hem onder vier ogen spreken, je data laten zien, een tekenbare versie aanbieden en je zorg kort schriftelijk vastleggen',
       close: 'Vandaag nog terugtreden met een korte brief, omdat je niet achter de prognose kunt staan en je naam er niet aan verbonden wilt zien',
-      why: 'Terugtreden is een laatste stap. Breng het eerst onder vier ogen in bij de sponsor, feitelijk, schriftelijk en met een alternatief waar je achter staat; lukt dat niet, praat dan met een vakgenoot en treed dan terug. Een voetnoot laat de geldverstrekker misleiden door jouw naam, en over zijn hoofd heen gaan beëindigt de relatie voordat ze een kans heeft gehad.'
+      why: 'Terugtreden is een laatste stap. Breng het eerst onder vier ogen in bij de sponsor, schriftelijk en met een alternatief waar je achter staat; lukt dat niet, praat dan met een vakgenoot en treed dan terug. Een voetnoot laat de geldverstrekker misleiden door jouw naam, en over zijn hoofd heen gaan beëindigt de relatie voordat ze een kans heeft gehad.'
     },
     {
       id: 'b31',

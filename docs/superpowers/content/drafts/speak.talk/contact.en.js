@@ -160,7 +160,7 @@ export default {
           answer: '“I built a cupboard and had four screws left over. Been doing any DIY?”',
           close: '“I put a cupboard together on Saturday and ended up with four screws left.”',
           lintOk: 'the word list misses the link; every option is something a colleague would really say',
-          why: 'The screws are something to laugh about, and the question hands him the turn. Without a question it can still go well, but then he has to work out whether he may join in.',
+          why: 'The screws are something to laugh about, and the question hands him the turn. Without a question it works too if you know each other already. Someone from the client then has to work out whether he may join in.',
         },
       ],
       practice: [
@@ -332,7 +332,7 @@ export default {
           ],
           answer: 'You say: “My meeting starts at two. Good luck with the building.”',
           close: 'You say “I have to run, sorry” and head down the corridor',
-          why: 'She hears why you are going and that you listened. “Sorry, got to run” is honest and better than being late, but nothing shows you heard her. Nodding backwards says the same, only more vaguely.',
+          why: 'She hears why you are going and that you listened, and you do have three minutes. “Sorry, got to run” is honest, and enough if you are already late. But nothing shows you heard her. Nodding backwards says the same, only more vaguely.',
         },
         {
           q: 'Someone asks: “Done anything fun?” Which answers give him something to carry on with? Choose all the correct answers.',
@@ -555,7 +555,7 @@ export default {
           answer: 'Nice people, and to be honest a rather gloomy canteen',
           close: 'Something about the people; the canteen is not your brief',
           lintOk: 'the word list misses the link; every option is something a colleague would really say',
-          why: 'It is your own impression, so you can give it in both places. Leaving out the canteen is polite and allowed, but then you have two different answers. And with “the operators find” you put your words in their mouths.',
+          why: 'It is your own impression, so you can give it in both places. Leaving out the canteen is polite, and fine if you had not mentioned it to anyone yet. Here it gives two different answers. And with “the operators find” you put your words in their mouths.',
         },
         {
           q: 'A colleague swears along on the floor and acts like a fan of the team’s football club. He does not like football. “That gets them talking,” he says. What is the strongest objection?',

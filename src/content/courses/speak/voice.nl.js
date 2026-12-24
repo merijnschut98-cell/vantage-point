@@ -131,7 +131,6 @@ export default {
         },
         {
           q: 'Je ziet je beeld en je getal ligt hoger dan dat van een collega. Wat is de beste volgende stap?',
-          kind: 'best',
           options: [
             'Terugluisteren en kijken wat er voor jou verandert',
             'Zo traag gaan praten als de collega met het lagere getal',
@@ -139,7 +138,6 @@ export default {
             'Stoppen met opnemen tot je tempo flink lager ligt',
           ],
           answer: 'Terugluisteren en kijken wat er voor jou verandert',
-          close: 'Zo traag gaan praten als de collega met het lagere getal',
           why: 'Telefoons, kamers en stemmen verschillen: een getal van een ander is geen doel. Jij vergelijkt met je eigen vorige opname.',
         },
       ],
@@ -272,7 +270,7 @@ export default {
           ],
           answer: 'Even stil zijn, “de levering is vrijdag” zeggen, weer stil zijn',
           close: 'De zin duidelijk harder zeggen dan de rest en meteen doorpraten',
-          why: 'Een stilte voor en na zet het kernpunt apart. Harder praten helpt een beetje, maar zonder ruimte erna blijft het niet hangen.',
+          why: 'Een stilte voor en na zet het kernpunt apart, en dan blijft het hangen. Harder praten helpt een beetje, en is goed als ze je achterin niet verstaan. Maar wie meteen doorpraat, geeft niemand tijd om de vrijdag te onthouden.',
         },
         {
           q: 'Koppel wat je ziet of hoort aan wat het in de oefentekst betekent.',
@@ -301,7 +299,6 @@ export default {
         },
         {
           q: 'Daans tweede opname heeft niet meer pauzes dan de eerste, maar klinkt beter. Wat is de beste verklaring?',
-          kind: 'best',
           options: [
             'De pauzes staan nu op de plek van zijn kernpunt',
             'Daan praat nu veel trager dan bij de eerste opname',
@@ -309,7 +306,6 @@ export default {
             'De tweede opname is korter dan de eerste geworden',
           ],
           answer: 'De pauzes staan nu op de plek van zijn kernpunt',
-          close: 'Daan praat nu veel trager dan bij de eerste opname',
           why: 'Het gaat om waar de pauzes staan, niet om hoeveel het er zijn. Ze staan nu voor en na wat hij wil dat ze onthouden.',
         },
       ],
@@ -429,7 +425,7 @@ export default {
           ],
           answer: 'Vlot door de context, trager met stilte op het besluit',
           close: 'Overal rustig en gelijk, zodat niets te snel voorbijgaat',
-          why: 'Verschil in tempo laat horen wat telt. Overal even rustig is beter dan gejaagd, maar dan valt het besluit niet op.',
+          why: 'Je hebt een besluit nodig, en verschil in tempo laat horen dat het daarom gaat. Overal even rustig is beter dan gejaagd, en past bij een uitleg waarin elk deel even zwaar telt. Hier valt je besluit dan niet op.',
         },
         {
           q: 'Een collega vraagt in het overleg hoe lang de ombouw duurt. Wat doe je als eerste, nog voor je antwoordt?',
@@ -467,7 +463,7 @@ export default {
           ],
           answer: 'Het verzoek trager zeggen, met stilte ervoor en erna',
           close: 'Ook de context trager zeggen, zodat ze goed kunnen volgen',
-          why: 'Het verschil in tempo laat het verzoek opvallen. Alles trager dempt dat verschil, en herhalen kost tijd zonder dat de stilte werkt.',
+          why: 'Het verschil in tempo laat het verzoek opvallen. De context trager zeggen is goed als die nieuw of lastig is voor je publiek, maar dan klinkt alles weer even snel. Herhalen kost tijd zonder dat de stilte werkt.',
         },
       ],
       practice: [
@@ -587,7 +583,7 @@ export default {
           ],
           answer: 'Twee tellen stil zijn en dan rustig antwoorden',
           close: 'Meteen antwoorden, zodat je zeker en krachtig klinkt',
-          why: 'Een korte stilte geeft je ruimte om te kiezen en klinkt overwogen. Meteen antwoorden lijkt zeker, maar vergroot de kans op een gejaagd antwoord. Bij ja-neevragen in tien talen kwam zelfs in het traagste, Deens, het antwoord gemiddeld na een halve seconde. Twee tellen is veel langer. Geen wonder dat het voor jou eeuwig duurt.',
+          why: 'De vraag is scherp, en een korte stilte geeft je ruimte om te kiezen. Meteen antwoorden is prima bij een simpel feit, maar vergroot hier de kans op een gejaagd antwoord. Bij ja-neevragen in tien talen kwam zelfs in het traagste, Deens, het antwoord gemiddeld na een halve seconde. Geen wonder dat twee tellen eeuwig voelt.',
         },
         {
           q: 'Je spreekt voor een internationaal team in een videogesprek. Wat helpt? Kies alle juiste antwoorden.',
@@ -629,7 +625,6 @@ export default {
         },
         {
           q: 'In het voorbeeld vraagt iemand scherp wie het besluit neemt. Wat is de beste reactie van de captain?',
-          kind: 'best',
           options: [
             'Twee tellen stil zijn en dan rustig zeggen wie beslist',
             'Meteen uitleggen waarom de planning geen andere keuze liet',
@@ -637,7 +632,6 @@ export default {
             'De vraag zachtjes negeren en verdergaan met het rooster',
           ],
           answer: 'Twee tellen stil zijn en dan rustig zeggen wie beslist',
-          close: 'Meteen uitleggen waarom de planning geen andere keuze liet',
           why: 'De stilte laat zien dat je de vraag serieus neemt en niet in de verdediging schiet. Een snel verweer klinkt als schuld, negeren kost vertrouwen.',
         },
       ],
@@ -789,7 +783,6 @@ export default {
         },
         {
           q: 'Je update klinkt vlak. Wat is de beste eerste stap?',
-          kind: 'best',
           options: [
             'Je stem laten bewegen op het woord dat telt',
             'Overal harder praten',
@@ -797,7 +790,6 @@ export default {
             'Je toon de hele update hoger zetten',
           ],
           answer: 'Je stem laten bewegen op het woord dat telt',
-          close: 'Overal harder praten',
           why: 'Beweging op het kernwoord geeft de luisteraar iets om te volgen. Harder praten maakt alles luider, maar niet levendiger.',
         },
         {
@@ -951,7 +943,7 @@ export default {
           why: 'De klemtoon hoort op het woord dat antwoord geeft op wat de luisteraar wil weten. Hier is dat het moment.',
         },
         {
-          q: 'Wat is de beste manier om een kernwoord te laten opvallen?',
+          q: 'Je praat met vijf mensen in een stille kamer. Wat is de beste manier om een kernwoord te laten opvallen?',
           kind: 'best',
           options: [
             'Een lichte stijging in toon en het woord iets langer houden',
@@ -961,7 +953,7 @@ export default {
           ],
           answer: 'Een lichte stijging in toon en het woord iets langer houden',
           close: 'Het woord veel harder zeggen dan de rest',
-          why: 'Hoogte en lengte laten een woord opvallen zonder dat je stem moe of boos klinkt. Alleen harder gaan is het minst bruikbaar.',
+          why: 'Hoogte en lengte laten een woord opvallen zonder dat je boos klinkt, en in een stille kamer is dat genoeg. Harder praten is goed als er lawaai is; hier schrikken de vijf eerder van je volume dan dat ze het woord onthouden.',
         },
         {
           q: 'Wat doe je bij de oefening “eerst vlak, dan met melodie”? Kies alle juiste antwoorden.',
@@ -993,7 +985,6 @@ export default {
         },
         {
           q: 'Lotte leest opnieuw, nu met klemtoon, en haar getal wordt groter. Wat is de beste conclusie?',
-          kind: 'best',
           options: [
             'Haar stem bewoog meer; of het beter klinkt, hoort ze straks terug',
             'Een groter getal betekent dat de opname duidelijk beter is geworden',
@@ -1001,7 +992,6 @@ export default {
             'Het getal zegt niets, dus ze hoeft niet terug te luisteren',
           ],
           answer: 'Haar stem bewoog meer; of het beter klinkt, hoort ze straks terug',
-          close: 'Een groter getal betekent dat de opname duidelijk beter is geworden',
           why: 'Het getal laat beweging zien, niet kwaliteit. Dat oordeel geef je zelf, met je oren.',
         },
       ],
@@ -1153,7 +1143,6 @@ export default {
         },
         {
           q: 'Het verzoek “kunnen we morgen even de planning doornemen?” stijgt aan het eind. Wat is de beste manier om het sterker te maken?',
-          kind: 'best',
           options: [
             'Een mededeling met een dalend einde, dan een korte vraag',
             'Dezelfde vraag harder en met meer nadruk zeggen',
@@ -1161,7 +1150,6 @@ export default {
             'Er “misschien” aan toevoegen, om het vriendelijk te houden',
           ],
           answer: 'Een mededeling met een dalend einde, dan een korte vraag',
-          close: 'Dezelfde vraag harder en met meer nadruk zeggen',
           why: 'De mededeling zegt wat je wilt, de vraag laat ruimte. Harder zeggen verandert het einde niet.',
         },
         {
@@ -1291,7 +1279,6 @@ export default {
       recall: [
         {
           q: 'Wat gebeurt er vaak met je stem onder spanning? Wat is de beste reactie?',
-          kind: 'best',
           options: [
             'Je stem stijgt; adem uit en begin op je eigen toon',
             'Je stem zakt; ga hoger praten om de toon goed te maken',
@@ -1299,7 +1286,6 @@ export default {
             'Je stem wordt luider; praat zachter op je toon',
           ],
           answer: 'Je stem stijgt; adem uit en begin op je eigen toon',
-          close: 'Je stem blijft gelijk; je toon verandert niet',
           why: 'Spanning tilt je toon op. Uitademen en op je eigen toon beginnen is de reset.',
         },
         {
@@ -1331,7 +1317,6 @@ export default {
         },
         {
           q: 'Je leest de boodschap twee keer. Wat is de beste manier om de tweede versie te doen?',
-          kind: 'best',
           options: [
             'Meer beweging in je stem en een tikje sneller',
             'Veel harder praten dan de eerste keer',
@@ -1339,7 +1324,6 @@ export default {
             'Op dezelfde toon blijven, maar met een glimlach',
           ],
           answer: 'Meer beweging in je stem en een tikje sneller',
-          close: 'Veel harder praten dan de eerste keer',
           why: 'Energie zit in beweging en tempo, niet in luidheid. Trager en lager is de versie voor gewicht.',
         },
         {
@@ -1502,7 +1486,6 @@ export default {
         },
         {
           q: 'Tijdens de lange “aaa” voel je dat het knijpt in je keel. Wat is de beste reactie?',
-          kind: 'best',
           options: [
             'Doorduwen tot de lucht op is',
             'Nog dieper inademen en het daarna net iets langer volhouden',
@@ -1510,7 +1493,6 @@ export default {
             'Harder gaan, dan knijpt het minder',
           ],
           answer: 'Stoppen, rustig doorademen en zachter opnieuw proberen',
-          close: 'Nog dieper inademen en het daarna net iets langer volhouden',
           why: 'Knijpen, pijn of een licht gevoel in je hoofd zijn signalen om te stoppen. De oefening gaat om een gemakkelijke luchtstroom, niet om de laatste seconde.',
         },
         {
@@ -1527,7 +1509,6 @@ export default {
         },
         {
           q: 'Jorn ziet dat zijn aaa korter duurt dan zijn sss. Wat is voor hem de beste conclusie?',
-          kind: 'best',
           options: [
             'Hij moet zijn longen dagelijks trainen tot de twee getallen gelijk zijn',
             'Hij let op spanning in schouders en keel en vergelijkt met gisteren',
@@ -1535,7 +1516,6 @@ export default {
             'Hij neemt een veel diepere adem, zodat hij langer kan',
           ],
           answer: 'Hij let op spanning in schouders en keel en vergelijkt met gisteren',
-          close: 'Hij neemt een veel diepere adem, zodat hij langer kan',
           why: 'Het getal is geen norm. Jorn vergelijkt met zichzelf en kijkt waar hij spant, want dat is wat hij kan veranderen.',
         },
       ],
@@ -1698,7 +1678,6 @@ export default {
         },
         {
           q: 'Midden in je update raak je buiten adem. Wat is de beste aanpak voor de volgende keer?',
-          kind: 'best',
           options: [
             'Harder en sneller praten tot het einde',
             'Een extra ademplek op een zinsgrens in het lange stuk zetten',
@@ -1706,7 +1685,6 @@ export default {
             'De hele tekst zachter lezen',
           ],
           answer: 'Een extra ademplek op een zinsgrens in het lange stuk zetten',
-          close: 'Voor je begint extra diep inademen, zodat je lucht tot het eind reikt',
           why: 'Een extra ademplek lost het echte probleem op: het stuk is te lang voor één adem. Dieper inademen verlengt het stuk nauwelijks.',
         },
         {
@@ -1883,7 +1861,6 @@ export default {
         {
           hint: 'Vraag bij elke keuze wat de luisteraar ervan zou merken.',
           q: 'Midden in je update merk je dat je gejaagd klinkt. Wat is de beste herstart?',
-          kind: 'best',
           options: [
             'Sneller praten om de tijd in te halen',
             'Jezelf kort excuseren en de zin helemaal opnieuw beginnen',
@@ -1891,7 +1868,6 @@ export default {
             'Je adem inhouden tot je rustig bent',
           ],
           answer: 'Zin afmaken, twee tellen stil, rustig uit- en inademen',
-          close: 'Jezelf kort excuseren en de zin helemaal opnieuw beginnen',
           why: 'Een stilte met een rustige adem klinkt als een pauze en kost je geen geloofwaardigheid. Een excuus trekt juist de aandacht naar je zenuwen.',
         },
         {
@@ -2068,7 +2044,6 @@ export default {
         },
         {
           q: 'Je bent al meer dan drie weken schor. Wat is de beste volgende stap?',
-          kind: 'best',
           options: [
             'Meer water drinken en doorgaan zoals je deed',
             'Naar de huisarts gaan, die zo nodig doorverwijst',
@@ -2076,7 +2051,6 @@ export default {
             'Een paar dagen helemaal niet praten en dan weer zien',
           ],
           answer: 'Naar de huisarts gaan, die zo nodig doorverwijst',
-          close: 'Een paar dagen helemaal niet praten en dan weer zien',
           why: 'Schor blijven langer dan ongeveer drie weken is een reden voor een arts, ook als je je verder goed voelt. Wachten of doorzetten lost het niet op.',
         },
         {
@@ -2260,7 +2234,6 @@ export default {
         },
         {
           q: 'Een collega praat hard maar is slecht te verstaan. Wat is de beste tip?',
-          kind: 'best',
           options: [
             'Voorstellen de kaak los te laten en medeklinkers scherp te zetten',
             'Voorstellen nog wat harder te praten, zodat het boven het lawaai uitkomt',
@@ -2268,7 +2241,6 @@ export default {
             'Voorstellen de woorden sneller uit te spreken',
           ],
           answer: 'Voorstellen de kaak los te laten en medeklinkers scherp te zetten',
-          close: 'Voorstellen nog wat harder te praten, zodat het boven het lawaai uitkomt',
           why: 'Wie hard maar onduidelijk praat, mist meestal losse kaak en scherpe medeklinkers. Nog harder praten verandert dat niet.',
         },
         {
@@ -2311,7 +2283,6 @@ export default {
         {
           hint: 'Scheid wat je stem klank geeft van wat een letter herkenbaar maakt.',
           q: 'Bij een collega vallen de t en de k vaak weg. Hij wil daarom gaan oefenen “vanuit zijn keel”. Wat is het beste advies?',
-          kind: 'best',
           options: [
             'Oefen met je keel, want daar krijgen die letters hun vorm',
             'Oefen met je adem, want meer lucht maakt een t en k vanzelf scherp',
@@ -2319,7 +2290,6 @@ export default {
             'Oefen met je tong en een losse kaak, want je tong maakt deze klanken',
           ],
           answer: 'Oefen met je tong en een losse kaak, want je tong maakt deze klanken',
-          close: 'Oefen met je adem, want meer lucht maakt een t en k vanzelf scherp',
           why: 'De t maak je met je tongpunt net achter je boventanden, de k met je achtertong tegen je gehemelte, en een losse kaak geeft de tong ruimte. Keel en neus geven klank, en meer lucht maakt een slappe t niet scherp.',
         },
       ],
@@ -2452,7 +2422,6 @@ export default {
         },
         {
           q: 'Je wilt scherper spreken, maar het voelt overdreven. Wat is de beste oefening?',
-          kind: 'best',
           options: [
             'Vooral zachter en langzamer praten',
             'Sneller praten, zodat het vanzelf strakker en scherper gaat klinken',
@@ -2460,7 +2429,6 @@ export default {
             'Een paar zinnen overarticuleren en ze dan normaal herhalen',
           ],
           answer: 'Een paar zinnen overarticuleren en ze dan normaal herhalen',
-          close: 'Sneller praten, zodat het vanzelf strakker en scherper gaat klinken',
           why: 'Overdrijven in de oefening vergroot wat je spieren durven. Daarna zeg je dezelfde zinnen normaal en klinken ze scherper.',
         },
         {
@@ -2665,7 +2633,6 @@ export default {
         },
         {
           q: 'Je geeft een presentatie in een zaal met veel galm. Wat is de beste aanpak voor je stem?',
-          kind: 'best',
           options: [
             'Zo snel mogelijk door je tekst gaan',
             'Zachter praten, zodat de galm in de zaal minder hard terugkaatst',
@@ -2673,7 +2640,6 @@ export default {
             'Naar je scherm kijken en harder praten',
           ],
           answer: 'Iets langzamer praten met pauzes, gericht op de achterste rij',
-          close: 'Zachter praten, zodat de galm in de zaal minder hard terugkaatst',
           why: 'Pauzes laten de galm uitsterven en een gerichte stem bereikt de achterste rij. Zachter praten maakt je stem vooral zwakker.',
         },
         {
@@ -2857,7 +2823,6 @@ export default {
         },
         {
           q: 'Je ziet bij één opname een opvallend getal en schrikt ervan. Wat is de beste reactie?',
-          kind: 'best',
           options: [
             'Stoppen met je opnames, het is toch niet nuttig',
             'Het getal vergelijken met dat van een collega',
@@ -2865,7 +2830,6 @@ export default {
             'Je telefoon vervangen voor betere opnames',
           ],
           answer: 'Kijken naar het verloop over meerdere opnames',
-          close: 'Het getal vergelijken met dat van een collega',
           why: 'Eén opname hangt van je dag en je kamer af. Het verloop over weken laat zien of er echt iets verandert, en je vergelijkt met jezelf.',
         },
         {
@@ -2905,7 +2869,6 @@ export default {
         {
           hint: 'Wat kan er bij een opname op een andere dag anders zijn?',
           q: 'Na een week oefenen neemt Marcel één keer op: zijn einden zijn sterker. “Klaar, opgelost”, zegt hij. Wat is het beste antwoord?',
-          kind: 'best',
           options: [
             'Wacht even: kijk of je dit de komende weken terug blijft horen',
             'Mooi: je einden zijn nu sterker, dus die gewoonte heb je te pakken',
@@ -2913,7 +2876,6 @@ export default {
             'Wacht even: leg je opname naast die van een collega en vergelijk ze',
           ],
           answer: 'Wacht even: kijk of je dit de komende weken terug blijft horen',
-          close: 'Wacht even: leg je opname naast die van een collega en vergelijk ze',
           why: 'Eén opname hangt af van de dag, de kamer en de telefoon. Pas als sterke einden over weken terugkomen, weet je dat er iets veranderd is. Vergelijken met een collega zegt daar niets over.',
         },
       ],

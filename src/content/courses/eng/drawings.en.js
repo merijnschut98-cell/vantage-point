@@ -863,7 +863,6 @@ export default {
         },
         {
           q: 'A dimension appears twice on the drawing, with two different values. What is the best first step?',
-          kind: 'best',
           options: [
             'Ask the drawing office which value is right',
             'Use the wider of the two values',
@@ -871,7 +870,6 @@ export default {
             'Take the average of the two values',
           ],
           answer: 'Ask the drawing office which value is right',
-          close: 'Use the wider of the two values',
           why: 'Two values for one dimension is a drawing error. Only the drawing office knows which dimension is functional and which value is right; picking one is guessing, even the wider one. And always check the unit: mm, unless the drawing says otherwise. In 1999 NASA’s uncrewed Mars Climate Orbiter was lost because English units had not been converted to metric.',
         },
       ],
@@ -1767,7 +1765,6 @@ export default {
       recall: [
         {
           q: 'Skipping a wait step on a line would save 2 seconds on a 20-second cycle, and the line runs all day. What is the best way to judge whether it is worth it?',
-          kind: 'best',
           options: [
             'Ask the operators whether the line feels faster than before',
             'Look at the gain per cycle in percent, as a share of the cycle',
@@ -1775,7 +1772,6 @@ export default {
             'Wait for the next overhaul and decide then, when the line stops anyway',
           ],
           answer: 'Count the extra cycles per day and weigh them against what the step protects',
-          close: 'Look at the gain per cycle in percent, as a share of the cycle',
           why: 'A small gain per cycle adds up over a whole day, so count the cycles. But you weigh that gain against what the skipped step protects.',
         },
         {

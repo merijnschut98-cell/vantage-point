@@ -413,7 +413,7 @@ export default {
           ],
           answer: 'Hoeveel rekt de stang uit, nu aluminium ongeveer drie keer zo slap is?',
           close: 'Kan de stang dikker, zodat de spanning nog lager wordt?',
-          why: 'De sterkte is al gecheckt. Wat overblijft is de stijfheid: met een derde van de E rekt de stang drie keer zo ver uit. Een dikkere stang kan helpen, maar dan weet je pas of dat nodig is nadat je de rek kent.',
+          why: 'De sterkte is al gecheckt, dus de spanning hoeft niet lager. De stang moet de machine uitgelijnd houden, en aluminium rekt bij dezelfde last drie keer zo ver uit. Een dikkere stang is de goede volgende stap als die rek te groot blijkt.',
         },
       ],
       practice: [
@@ -1056,7 +1056,7 @@ export default {
           ],
           answer: 'Eerst de nieuwe spanning bepalen en kijken welke marge deze belasting nodig heeft',
           close: 'Direct overstappen op S355, want die heeft een hogere vloeigrens',
-          why: 'De vraag is altijd wat de spanning nu is en welke marge dit soort belasting vraagt. Overstappen op S355 kan een deel van de oplossing zijn, maar zonder die vraag weet je niet of de marge genoeg is.',
+          why: 'Je weet dat de spanning te hoog is, maar niet hoeveel, en ook niet welke marge deze belasting vraagt. Zonder dat kun je geen staalsoort kiezen. Overstappen op S355 is goed zodra je beide kent en de spanning met genoeg marge onder die hogere vloeigrens blijft.',
         },
       ],
       practice: [
@@ -1280,7 +1280,6 @@ export default {
       practice: [
         {
           q: 'Een leverancier geeft een treksterkte die uit een hardheidsmeting is omgerekend. Wat is de beste reactie als de sterkte ertoe doet?',
-          kind: 'best',
           options: [
             'Het getal accepteren, want hardheid en sterkte zijn hetzelfde',
             'Vragen of de omrekening is bevestigd met een trekproef op deze partij',
@@ -1288,7 +1287,6 @@ export default {
             'Vragen welke hardheidsmeter gebruikt is',
           ],
           answer: 'Vragen of de omrekening is bevestigd met een trekproef op deze partij',
-          close: 'Vragen welke hardheidsmeter gebruikt is',
           why: 'Een omrekening is een schatting. Als de sterkte ertoe doet, vraag je een gemeten trekproef. Het merk van de meter zegt daar weinig over.',
         },
       ],
@@ -1725,7 +1723,6 @@ export default {
       practice: [
         {
           q: 'Bij een haakblok dat faalde is niet meer te vinden uit welke charge het staal kwam. Wat is de beste verbetering van het proces?',
-          kind: 'best',
           options: [
             'Een extra keurder bij de proefbelasting inzetten',
             'De haken vaker laten proefbelasten',
@@ -1733,7 +1730,6 @@ export default {
             'Het certificaat bij de leverancier laten bewaren',
           ],
           answer: 'Het chargenummer bij het zagen op de stukken zetten',
-          close: 'Een extra keurder bij de proefbelasting inzetten',
           why: 'Het nummer ging verloren bij het zagen. Je lost het op waar het misging: een vaste stap die het nummer meeneemt naar elk stuk.',
         },
       ],
@@ -1951,7 +1947,7 @@ export default {
           ],
           answer: 'Vragen naar het aantal wisselingen, de spanningswijdte en de kerven',
           close: 'De beugel dikker maken, zodat de spanning daalt',
-          why: 'Een statische berekening zegt niets over herhaalde lasten. Vraag naar de wisselingen, de spanningswijdte en de kerven. Dikker maken helpt wel, maar pakt de kerf niet aan.',
+          why: 'De beugel trilt, en een statische berekening zegt niets over een last die steeds terugkomt. Vraag daarom naar de wisselingen, de spanningswijdte en de kerven. Dikker maken is goed als daaruit blijkt dat de spanningswijdte te groot is, maar het haalt een scherpe kerf niet weg.',
         },
       ],
       practice: [
@@ -2163,7 +2159,6 @@ export default {
         },
         {
           q: 'Een leverancier zegt: “Dat labonderzoek kost duizenden euro’s, we vervangen de as gewoon.” Wat is de beste reactie?',
-          kind: 'best',
           options: [
             'Akkoord, een nieuwe as is goedkoper dan het onderzoek van het breukvlak',
             'Eerst vragen waar de scheur begon en waarom daar, anders breekt de volgende as ook',
@@ -2171,7 +2166,6 @@ export default {
             'De gebroken as vooral netjes schoonmaken en bewaren',
           ],
           answer: 'Eerst vragen waar de scheur begon en waarom daar, anders breekt de volgende as ook',
-          close: 'Een sterkere as bestellen en het ontwerp laten zoals het is',
           why: 'Zonder te weten waar de scheur begon en waarom daar, kan dezelfde fout de volgende as breken. Een sterkere as zonder oorzaak is een gok.',
         },
       ],
@@ -2386,7 +2380,6 @@ export default {
         },
         {
           q: 'Een collega geeft een vermoeiingslevensduur voor een as, zonder te zeggen waar de belastingen vandaan komen. Wat is de beste vervolgvraag?',
-          kind: 'best',
           options: [
             'Hoeveel decimalen geeft de S-N-curve in de berekening?',
             'Welke staalsoort heb je gekozen voor de lastwisselingen?',
@@ -2394,7 +2387,6 @@ export default {
             'Welke rekenmachine heb je gebruikt voor de wisselingen?',
           ],
           answer: 'Zijn de lastgegevens gemeten of geschat?',
-          close: 'Welke staalsoort heb je gekozen voor de lastwisselingen?',
           why: 'De grootste onzekerheid zit in het lastspectrum, niet in de formule. Vraag dus waar de lastgegevens vandaan komen: gemeten of geschat.',
         },
       ],
@@ -2813,7 +2805,6 @@ export default {
         },
         {
           q: 'Een pomp op een nieuw machinebed schudt de hele werkplaats. Het bed moet dat opvangen en niet te duur zijn. Wat is het beste materiaal?',
-          kind: 'best',
           options: [
             'PE-UHMW, want het is licht en stil',
             'Aluminium, want het is licht',
@@ -2821,7 +2812,6 @@ export default {
             'Grijs gietijzer, want het dempt trillingen',
           ],
           answer: 'Grijs gietijzer, want het dempt trillingen',
-          close: 'Aluminium, want het is licht',
           why: 'Grijs gietijzer is goedkoop, laat zich in complexe vormen gieten en dempt trillingen goed, vandaar de machinebedden. Aluminium is licht maar dempt minder.',
         },
       ],
@@ -3036,7 +3026,6 @@ export default {
         },
         {
           q: 'Bij de ingangscontrole geeft een as die “gehard, 60 HRC” moet zijn een waarde van 120 HB. Wat is de beste conclusie?',
-          kind: 'best',
           options: [
             'De as is waarschijnlijk niet gehard: blokkeren en navragen',
             'De Brinell-meter is niet geschikt voor gehard staal',
@@ -3044,7 +3033,6 @@ export default {
             'De as is te hard en moet opnieuw ontlaten worden',
           ],
           answer: 'De as is waarschijnlijk niet gehard: blokkeren en navragen',
-          close: 'De Brinell-meter is niet geschikt voor gehard staal',
           why: '120 HB hoort bij gewoon constructiestaal, niet bij gehard staal van 60 HRC. De as is dus waarschijnlijk niet gehard. Blokkeren en navragen is de logische stap.',
         },
       ],
@@ -3470,7 +3458,6 @@ export default {
         },
         {
           q: 'Een ontwerper wil een stalen trekstaaf in aluminium maken om gewicht te winnen, bij gelijke stijfheid. Wat is de beste reactie?',
-          kind: 'best',
           options: [
             'Dezelfde doorsnede in aluminium nemen, dan is het drie keer lichter',
             'Een dunnere doorsnede in aluminium nemen, want het is sterker',
@@ -3478,7 +3465,6 @@ export default {
             'Weinig winst verwachten: de specifieke stijfheid is bijna gelijk',
           ],
           answer: 'Weinig winst verwachten: de specifieke stijfheid is bijna gelijk',
-          close: 'De doorsnede gelijk houden en de stijfheid achteraf nakijken',
           why: 'Bij trek is E gedeeld door dichtheid bijna gelijk voor staal en aluminium. Dezelfde doorsnede in aluminium is veel minder stijf, en voor gelijke stijfheid heb je meer doorsnede nodig.',
         },
       ],

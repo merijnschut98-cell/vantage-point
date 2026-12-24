@@ -187,7 +187,7 @@ export default {
           ],
           answer: 'Name the mix-up: kW is power at a moment, a year’s use is kWh',
           close: 'Ask how many hours it runs, so the figure can be turned into kWh',
-          why: 'kW is the power at one moment and kWh the energy over time, so a yearly figure must be energy. Asking about the hours helps, but first name the mix-up.',
+          why: 'He mixes up two things: kW is power at one moment, and a yearly figure belongs in kWh. If you say that first, he also understands why the hours count. Asking about the hours straight away is fine with someone who knows the difference and only misspoke.',
         },
       ],
       situation: {
@@ -394,7 +394,7 @@ export default {
           ],
           answer: 'Ask where the number comes from, and test the plan with a high and a low value',
           close: 'Choose a high value to be safe, since an overloaded grid is worse than digging early',
-          why: 'Experts disagree on the number, so the sharp move is to ask for its source and to see how the plan holds up at both ends. A single safe-looking value can still dig up streets years too early.',
+          why: 'Experts do not agree on this number, so ask for the source and see whether the plan holds at a high and a low value. One high value can open up streets years too early. It is a good choice, though, when the street is already open now.',
         },
         {
           q: 'A neighbourhood goes off gas. Which of these push its evening peak up? Tick all that apply.',
@@ -654,7 +654,7 @@ export default {
           ],
           answer: 'Is this cable full on current, or on voltage?',
           close: 'Do we have voltage measurements per cable?',
-          why: 'The first thing to settle is which limit is reached, current or voltage, because the fixes differ. Measurements are the next step, once you know what to measure.',
+          why: 'Current and voltage each need a different solution, so first it must be clear which limit is reached. That also tells you what to measure and where. Asking for measurements is the best first question when you already know that it is about the voltage.',
         },
         {
           q: 'Complete the sentence.',
@@ -888,7 +888,7 @@ export default {
           ],
           answer: 'Combine the measurements with scenarios for the new loads',
           close: 'Take a scenario for the new load instead of the measurements',
-          why: 'Last year’s peak says little about a neighbourhood that is about to change, and a scenario without measurements has nothing to stand on. Planners combine the two.',
+          why: 'The measurements show what the neighbourhood uses now, the scenario what the heat pumps add. You need both, because today’s houses stay. A scenario alone is fine for a neighbourhood that has yet to be built: there is nothing to measure there.',
         },
       ],
       situation: {
@@ -1069,7 +1069,6 @@ export default {
         },
         {
           q: 'A greenhouse area wants 20 MW more. The regional operator says: “The 150/20 kV transformer at the substation is full.” What is the best first question?',
-          kind: 'best',
           options: [
             'Who is the owner, and is the limit on TenneT’s side or ours?',
             'Can the greenhouses simply lay thicker cables in their own street?',
@@ -1077,7 +1076,6 @@ export default {
             'Can the supplier buy more kWh for the area?',
           ],
           answer: 'Who is the owner, and is the limit on TenneT’s side or ours?',
-          close: 'Can TenneT build a new 380 kV station next to the greenhouses?',
           why: 'First find out on whose side the limit sits and who has to act. A new 380 kV station may be needed in the end, but it is a long way from the first question. Thicker cables do not help when the transformer is full, and kWh from a supplier are not the issue.',
         },
       ],
@@ -1836,7 +1834,7 @@ export default {
           ],
           answer: 'How many of the 12 weeks is hands-on work, and how many is waiting for permits, materials or planning?',
           close: 'Can connections be planned in bigger packages, so fewer trips are needed?',
-          why: 'First find out where the weeks really go. Bigger work packages may well help, but only once you know where the time leaks. Hiring is hard when technicians are scarce, and a faster material supplier only helps if material is what you wait for.',
+          why: 'You do not know yet where the four extra weeks are, so first find out what is hands-on work and what is waiting. Larger packages are the right question if the time turns out to go into separate trips. Hiring is hard when technicians are scarce, and faster material helps only if you wait for material.',
         },
       ],
       practice: [
@@ -1999,7 +1997,6 @@ export default {
         },
         {
           q: 'A logistics company in a congested area asks for a connection for 20 charge points at its depot. The operator says: “Yes to the connection, but limited transport.” What is the best way to explain that answer?',
-          kind: 'best',
           options: [
             'The duty to connect is firm; the duty to transport may be limited when there is reasonably no room',
             'Refer the company to the ACM, because it decides on transport',
@@ -2007,7 +2004,6 @@ export default {
             'Transport must be delivered in full, so the operator is wrong',
           ],
           answer: 'The duty to connect is firm; the duty to transport may be limited when there is reasonably no room',
-          close: 'Refer the company to the ACM, because it decides on transport',
           why: 'Both duties hold at once: the connection is owed, the transport can be limited if there is reasonably no capacity. The ACM can help with a dispute, but it is not where the explanation starts.',
         },
         {
@@ -2214,7 +2210,6 @@ export default {
         },
         {
           q: 'A cold store in a congested area has a CTC of 600 kW and peaked at 480 kW last year. A new freezer line adds 150 kW. The manager wants to apply for 1,100 kW “to be safe”. What is the best advice?',
-          kind: 'best',
           options: [
             'Apply for what the profile shows, about 650 kW: the peak plus the new line, with a small margin',
             'Apply for 1,100 kW anyway, and give back later what proves too much',
@@ -2222,7 +2217,6 @@ export default {
             'Wait until the operator has built more capacity, then apply',
           ],
           answer: 'Apply for what the profile shows, about 650 kW: the peak plus the new line, with a small margin',
-          close: 'Apply for 1,100 kW anyway, and give back later what proves too much',
           why: 'The conversation is about the profile: the peak plus the new line comes to about 630 kW, so a small step up is enough. Asking for 1,100 kW to be safe lengthens the waiting list, and waiting or not applying only loses time.',
         },
         {
@@ -2236,7 +2230,7 @@ export default {
           ],
           answer: 'Stagger the start-up so the machines do not all switch on together',
           close: 'Ask for a higher CTC so such a morning fits',
-          why: 'A one-off peak from simultaneous start-up is a habit you can change for free. A higher CTC costs money every year and lengthens the waiting list, and you pay the transport tariff to the operator, not to your supplier.',
+          why: 'The peak came once, because everything started together. Spreading the start costs nothing and prevents it from now on. A higher CTC costs money every year and is right only when such peaks belong to normal work. You pay the transport tariff to the grid operator, not to your supplier.',
         },
       ],
       practice: [
@@ -2445,7 +2439,7 @@ export default {
           ],
           answer: 'The same people can connect and reinforce more',
           close: 'Customers will pay less in the long run',
-          why: 'The saving itself goes to customers through the yearly correction, so it is no profit argument and a lower tariff is not the operator’s own gain. What the operator gains is capacity, while the waiting list grows, and a cost level the ACM does not question.',
+          why: 'The question is what the operator itself gains. The saving goes to the customers, but the people it frees up stay, and with them it can connect more while the queue grows. That customers pay less in time is true too, and is the best argument in a talk with customers or the ACM.',
         },
       ],
       practice: [
@@ -3258,7 +3252,6 @@ export default {
         },
         {
           q: 'A programme manager says: “Electrifying industry and homes, offshore wind, hydrogen and new housing all need grid now, so we do everything at once.” Which reply is best for a consultant at the operator?',
-          kind: 'best',
           options: [
             'Ask which projects come first, as people and materials are scarce',
             'Ask for more technicians from other operators in the region to help',
@@ -3266,7 +3259,6 @@ export default {
             'Ask the ACM to decide which sector goes first',
           ],
           answer: 'Ask which projects come first, as people and materials are scarce',
-          close: 'Ask for more technicians from other operators in the region to help',
           why: 'Technicians and materials are scarce, so prioritising and picking up speed go together. More technicians can help, but they are hard to find, and it does not answer which work should come first. Doing everything at once and leaving the choice to the ACM do not prioritise at all.',
         },
       ],

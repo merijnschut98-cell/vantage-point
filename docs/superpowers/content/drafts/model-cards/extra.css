@@ -1,0 +1,21 @@
+/* On top of docs/superpowers/specs/model-cards/cards.css, only what the ten new drawings need. App tokens only. */
+.mc-big { font-size: 22px; font-weight: 600; }
+.mc-spine { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.mc-bone { stroke: var(--accent); stroke-width: 2.5; }
+.mc-twig { stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+.mc-rule { stroke: var(--muted); stroke-opacity: .55; stroke-width: 2; stroke-linecap: round; }
+.mc-lost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.mc-ext { fill: var(--card); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; }
+.mc-stop { stroke: var(--ink); stroke-width: 2; }
+.mc-warn { fill: var(--card); stroke: var(--ok-text); stroke-width: 2; stroke-linejoin: round; }
+.mc-ladder { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.mc-stripe { fill: var(--ink); }
+.mc-head-m { fill: var(--muted); }
+.mc-head-bone { fill: var(--bone); }
+/* the watermelon: the same green and red in light and dark; the thin edge keeps it apart from a dark card */
+.mc-rind { fill: var(--green-600); stroke: var(--good); stroke-width: 1.5; }
+.mc-rind-line { fill: none; stroke: var(--green-300); stroke-opacity: .7; stroke-width: 5; stroke-linecap: round; }
+.mc-rind-plate { fill: var(--green-600); }
+.mc-pith { fill: var(--green-100); }
+.mc-flesh { fill: var(--danger-500); }
+.mc-seed { fill: var(--green-900); }

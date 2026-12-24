@@ -48,7 +48,7 @@ export default {
       options: ["Je legt uit dat het beeld zo komt en maakt zolang een praatje","Je vraagt wat ze van de ochtend hopen, tot het scherm het doet","Je zegt je eerste zin terwijl je de kabel er opnieuw in steekt","Je laat de kabel los, kijkt iemand aan en zegt je eerste zin"],
       answer: "Je laat de kabel los, kijkt iemand aan en zegt je eerste zin",
       close: "Je zegt je eerste zin terwijl je de kabel er opnieuw in steekt",
-      why: "Je begin werkt ook zonder beeld, als je stilstaat en je handen leeg zijn. Dezelfde zin met de kabel in je hand is een goede tweede: ze horen hem, maar jij praat tegen een stekker. Met een praatje of een vraag begin je straks nog een keer.",
+      why: "Je begin werkt ook zonder beeld, als je stilstaat en je handen leeg zijn. Dezelfde zin met de kabel in je hand is een goede tweede, en past als je zonder beeld niet verder kunt. Hier praat je dan tegen een stekker. Met een praatje of een vraag begin je straks nog een keer.",
       hint: "Kijk naar je handen en je ogen, niet alleen naar wat je zegt.",
     },
     {
@@ -85,7 +85,7 @@ export default {
       options: ["“Dus op dinsdag staat er al gauw een chauffeur te wachten.”","“Een momentje, ik kijk even op mijn blad waar ik was.”","“Waar het om gaat: er moet op dinsdag een deur bij.”","“Dat was het eerste punt. Zijn er tot zover vragen?”"],
       answer: "“Dus op dinsdag staat er al gauw een chauffeur te wachten.”",
       close: "“Een momentje, ik kijk even op mijn blad waar ik was.”",
-      why: "Je zegt je laatste punt in andere woorden, en het vervolg komt vaak vanzelf. Op je blad kijken is een goede tweede, maar nu wijs je op iets wat niemand zag. Je kernzin is voor als ook je laatste punt weg is. Vragen geven je tijd, geen draad.",
+      why: "Je zegt je laatste punt in andere woorden, en het vervolg komt vaak vanzelf. Op je blad kijken is een goede tweede, en past als de stilte al is opgevallen. Nu wijs je op iets wat niemand zag. Je kernzin is voor als ook je laatste punt weg is. Vragen geven je tijd, geen draad.",
       hint: "Waar kun je op doorgaan, en wat is de anderen opgevallen?",
     },
     {
@@ -110,7 +110,7 @@ export default {
       options: ["Je bereidt vanavond allebei even goed voor en houdt de middag vrij","Je kijkt morgen na tien uur of je collega de update moet overnemen","Je vraagt vandaag of de corporatie een dag later kan, met je reden erbij","Je vraagt vandaag of je collega de update doet, met je reden erbij"],
       answer: "Je vraagt vandaag of je collega de update doet, met je reden erbij",
       close: "Je vraagt vandaag of de corporatie een dag later kan, met je reden erbij",
-      why: "De update komt volgende week terug, de keuze van de corporatie niet. Dus geef je de update weg, en vandaag nog: morgen is het een afzegging. De corporatie verzetten kan soms ook, maar dan schuif je met het enige wat niet terugkomt.",
+      why: "De update komt volgende week terug, de keuze van de corporatie niet. Dus geef je de update weg, en vandaag nog: morgen is het een afzegging. De corporatie verzetten past als niemand de update kan overnemen. Hier kan je collega dat, en dan schuif je met het enige wat niet terugkomt.",
       hint: "Welk van de twee kun je missen, en tot wanneer is vragen netjes?",
     },
     {
@@ -170,7 +170,7 @@ export default {
       options: ["Je helpt hem een beetje: “Is het de tijd, of zijn het de kosten?”","Je vat je proef nog eens samen, zodat hij weet waar hij ja op zegt","Je zegt dat hij er morgen op mag antwoorden, en rondt het af","Je kijkt hem rustig aan en laat het nog een paar tellen stil"],
       answer: "Je kijkt hem rustig aan en laat het nog een paar tellen stil",
       close: "Je helpt hem een beetje: “Is het de tijd, of zijn het de kosten?”",
-      why: "Je hebt een open vraag gesteld, dus nu is hij aan de beurt. Misschien rekent hij. “Is het de tijd of de kosten” is aardig en kan straks nog, maar nu pakt hij misschien een bezwaar dat jij bedacht. Samenvatten of afronden reageert op een twijfel die je nog niet kent.",
+      why: "Je hebt een open vraag gesteld, dus nu is hij aan de beurt. Misschien rekent hij. “Is het de tijd of de kosten” is aardig, en past als het na nog een stilte vastzit. Nu pakt hij misschien een bezwaar dat jij bedacht. Samenvatten of afronden reageert op een twijfel die je nog niet kent.",
       hint: "Wie is er nu aan de beurt?",
     },
     {
@@ -315,7 +315,7 @@ export default {
       options: ["“De nachtploeg sprak ik nog niet, dat klopt. De dagploeg wel, vier mensen. Donderdag draai ik een nacht mee.”","“We luisteren wel, hoor: ik sprak al vier mensen van de dagploeg. En donderdag draai ik een nacht mee.”","“Dat snap ik, zo kan het voelen in de nacht. Donderdag draai ik een nacht mee, dan hoor ik jullie.”","“De nachtploeg sprak ik nog niet, dat klopt. Dat had eerder gemoeten, en dat spijt me echt.”"],
       answer: "“De nachtploeg sprak ik nog niet, dat klopt. De dagploeg wel, vier mensen. Donderdag draai ik een nacht mee.”",
       close: "“Dat snap ik, zo kan het voelen in de nacht. Donderdag draai ik een nacht mee, dan hoor ik jullie.”",
-      why: "Hij hoort wat klopt, wat niet, en wat je nu doet. “We luisteren wel” herhaalt zijn verwijt met jouw stem. “Zo kan het voelen” is vriendelijk en je komt langs, dus een goede tweede. Maar je geeft niet toe dat het voor de nacht gewoon waar is. Alleen spijt is geen antwoord.",
+      why: "Hij hoort wat klopt, wat niet, en wat je nu doet. “Zo kan het voelen” is vriendelijk en een goede tweede; het past als je de nacht al had gesproken. Maar hier is zijn verwijt voor de nacht gewoon waar. “We luisteren wel” spreekt hem tegen. Alleen spijt is geen antwoord.",
       hint: "Welk deel van zijn vraag is waar?",
     },
     {
@@ -352,7 +352,7 @@ export default {
       options: ["“Waarschijnlijk wel. Donderdag testen we hem, dan weten we het.”","“Dat hoort u mij niet zeggen. Het kan ook iets heel anders zijn.”","“Dat zakken is gemeten. De kabel denk ik; donderdag testen we hem.”","“Daar gaan we wel van uit. We zijn nog druk aan het meten.”"],
       answer: "“Dat zakken is gemeten. De kabel denk ik; donderdag testen we hem.”",
       close: "“Waarschijnlijk wel. Donderdag testen we hem, dan weten we het.”",
-      why: "Zo blijft gemeten gemeten en gedacht gedacht, en de zaal weet wanneer er meer komt. “Waarschijnlijk wel, donderdag testen we” is eerlijk en een goede tweede, maar de zaal hoort vooral “wel” en gaat met een kapotte kabel naar huis. “Dat hoort u mij niet zeggen” zet haar te kijk en laat ook je meting wankelen.",
+      why: "Zo blijft gemeten gemeten en gedacht gedacht, en de zaal weet wanneer er meer komt. “Waarschijnlijk wel” is eerlijk, en past als zij vraagt wat jij verwacht. Maar zij trekt al een conclusie, en de zaal hoort vooral “wel”. “Dat hoort u mij niet zeggen” zet haar te kijk en laat ook je meting wankelen.",
       hint: "Wat staat er morgen op de buurtapp, na elk van deze zinnen?",
     },
     {
@@ -413,7 +413,7 @@ export default {
       options: ["“Mijn mensen willen ’s avonds al weten waar ze heen gaan.”","“Het systeem is om zeven uur soms nog een kwartier bezig.”","“’s Nachts komt hier bijna nooit een spoedklus binnen.”","“De route een dag vooraf werkt hier al jaren goed.”"],
       answer: "“’s Nachts komt hier bijna nooit een spoedklus binnen.”",
       close: "“Het systeem is om zeven uur soms nog een kwartier bezig.”",
-      why: "Klopt het dat er ’s nachts bijna niets binnenkomt, dan levert je hele plan niets op. Het trage systeem is ook echt een probleem, maar dat los je op door om kwart over zeven te sturen. Dat mensen het liever ’s avonds weten, zul je het vaakst horen. Het haalt je reden niet onderuit.",
+      why: "Klopt het dat er ’s nachts bijna niets binnenkomt, dan levert je hele plan niets op. Het trage systeem los je op door om kwart over zeven te sturen; het gaat voor als zeven uur echt niet later kan. Dat mensen het liever ’s avonds weten, zul je het vaakst horen, maar het haalt je reden niet onderuit.",
       hint: "Stel dat elk bezwaar waar is. Wat blijft er van je plan over?",
     },
     {
@@ -426,7 +426,7 @@ export default {
       options: ["“Nee, maar nu weet ik waar het jou om gaat. Mag ik mijn kant ernaast zetten?”","“Voor een groot deel wel. Er is nog één klein dingetje dat ik anders zie.”","“Dat zei ik niet. Ik vatte samen wat jij zei, om te kijken of ik het goed had.”","“Dat laat ik nog even open. Ik wil je bezwaar eerst rustig laten bezinken.”"],
       answer: "“Nee, maar nu weet ik waar het jou om gaat. Mag ik mijn kant ernaast zetten?”",
       close: "“Dat zei ik niet. Ik vatte samen wat jij zei, om te kijken of ik het goed had.”",
-      why: "Zijn kant staat er nu goed op, dus jouw kant is aan de beurt, en je nee is eerlijk. “Dat zei ik niet” klopt ook, maar het klinkt als een terugtocht en hij weet nog niet wat jij vindt. Van een echt verschil een “klein dingetje” maken komt later alsnog terug.",
+      why: "Zijn kant staat er nu goed op, dus jouw kant is aan de beurt, en je nee is eerlijk. “Dat zei ik niet” klopt ook, en is genoeg als hij je mening al kent. Hier vraagt hij ernaar, en dan klinkt het als een terugtocht. Van een echt verschil een “klein dingetje” maken komt later alsnog terug.",
       hint: "Wat weet hij nu al, en wat nog niet?",
     },
     {

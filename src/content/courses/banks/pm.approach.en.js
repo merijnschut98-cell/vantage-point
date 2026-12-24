@@ -70,7 +70,7 @@ export default {
       options: ['Propose the full route, with Measure and Analyse light but separate', 'Keep the light route and add decision points before the irreversible steps', 'Accept the light route, because the client knows it and it saves paper', 'The full route with Measure and Analyse at full depth, to be safe'],
       answer: 'Propose the full route, with Measure and Analyse light but separate',
       close: 'Keep the light route and add decision points before the irreversible steps',
-      why: 'The route grows with size and risk: a delivery project with suppliers, a working group and a board gets every phase product, a light but separate Measure and Analyse and a decision point between the phases. The light route with extra decision points is defensible and wins when the PMO will not allow the full route, but then the current situation you must not lose goes unrecorded.',
+      why: 'The route grows with size and risk: with suppliers, a working group and a board it gets every phase product, a separate Measure and Analyse and a decision point between the phases. The light route with extra decision points wins when the PMO will not allow the full route, but then the current situation you must not lose goes unrecorded.',
     },
     {
       id: 'b7',

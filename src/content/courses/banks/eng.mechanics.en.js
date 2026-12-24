@@ -96,7 +96,7 @@ export default {
       options: ["It has settled at about 240 MPa: use that value; the first run was about a quarter too low","The peak stress still moves, so refine once more before relying on 238 MPa","It keeps climbing, so it is a singularity: model the real radius of the fillet and run it again","Take the average of the three runs, about 218 MPa, as the best estimate"],
       answer: "It has settled at about 240 MPa: use that value; the first run was about a quarter too low",
       close: "The peak stress still moves, so refine once more before relying on 238 MPa",
-      why: "The steps shrink: from the first to the second run the peak jumps by a quarter, from the second to the third by only about 3 percent. A peak that settles when the mesh is refined is real, so about 240 MPa is the value to use, and the coarse first run read low because big elements smooth a peak away. A singularity would keep climbing with every refinement. Averaging the runs mixes in the poor mesh and gives a number that is simply wrong. One more refinement can go in the file, but it is not needed to use the result.",
+      why: "The steps get smaller: first the peak jumps by a quarter, then by only about 3 percent. A peak that settles like that is real and usable. Refining once more is right when the last step was still large. A singularity keeps rising with every refinement, and an average mixes in the mesh that was too coarse.",
     },
     {
       id: "b10",
@@ -411,7 +411,7 @@ export default {
       options: ["The saving is real for a beam in bending, so check first whether this member really just pulls and does not bend","In tension the saving disappears: E over density is about equal, so equal stiffness means about equal weight","Titanium is stronger than steel, so a thinner rod gives the same stiffness and weighs far less","The saving is about 40%, the difference in density, since the weight of a rod follows its density alone"],
       answer: "In tension the saving disappears: E over density is about equal, so equal stiffness means about equal weight",
       close: "The saving is real for a beam in bending, so check first whether this member really just pulls and does not bend",
-      why: "A rod in tension stretches by force times length divided by E times area. To keep the same stretch, a material with a lower E needs a larger area, and the lower density is eaten by that larger volume. Because E over density is almost the same for steel, aluminium and titanium, there is no weight gain. Strength is not the issue, and weight also depends on volume. Only in bending, where thickness counts cubed, can a lighter material win.",
+      why: "To keep the same stretch, a material with a lower E needs a larger area, and the lower density is eaten by that larger volume. Because E over density is almost the same for steel, aluminium and titanium, there is no weight gain. A lighter material wins only in bending, where thickness counts cubed; this member pulls.",
     },
     {
       id: "b40",

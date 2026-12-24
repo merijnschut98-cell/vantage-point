@@ -1746,7 +1746,7 @@ export default {
           ],
           answer: "Agree bigger call-offs or a surcharge for rush orders",
           close: "Stop supplying the customer at the end of the current contract",
-          why: "Changing the order pattern lowers cost-to-serve and keeps the contribution; dropping the customer or a blanket price rise risks losing it.",
+          why: "The costs come from the small lots and the rush, so you tackle that pattern: then the cost-to-serve falls and the contribution margin stays. No longer supplying is right when the customer will not change anything and still loses you money. A blunt price increase may simply lose the customer.",
         },
         {
           q: "Match each cost-to-serve driver to the change that fits it.",

@@ -114,7 +114,7 @@ export default {
      ],
      "answer": "Record a line for each late order, with customer, date and order number",
      "close": "From now on count per customer per week how many orders are late",
-     "why": "From orders you can add up per customer, per week and per whatever you want to know later. A weekly count per customer only answers today’s question."
+     "why": "From orders you can add up per customer, per week and per whatever you want to know later. A weekly count per customer answers today’s question, and is enough if you are sure no other question will follow. The next question, for example on which day it goes wrong, it cannot answer."
     },
     {
      "q": "A workshop notes for each repair what was broken and whether it was ready on time (yes or no). What can you no longer see later?",
@@ -409,7 +409,7 @@ export default {
      ],
      "answer": "Show what happened with the earlier lines and tackle one reason together",
      "close": "Remind the crew at the start of the day for a few weeks that filling in is compulsory",
-     "why": "A reminder works briefly. People keep filling in when they notice their lines change something; pressure or a ranking mostly gets boxes filled, not reliable lines."
+     "why": "The sheet has been getting emptier for a month. People keep filling in when they notice their lines change something. A reminder works briefly, and is enough if the crew forgot once. Pressure or a ranking mostly gets boxes filled, not reliable lines."
     }
    ],
    "practice": [
@@ -882,7 +882,6 @@ export default {
      "why": "That is a concrete use with a moment. Importance, an old compliment and faithful filling in do not say anyone does something with it."
     },
     {
-     "kind": "best",
      "q": "Technicians note their travel time per job. The figures are suspiciously alike. One says: “Before you know it we get blamed for it.” What is the best thing to do?",
      "options": [
       "Find out who sees the times and why, and then discuss that with them",
@@ -891,7 +890,6 @@ export default {
       "Take the travel time from the vans’ gps from now on, so nobody can steer it"
      ],
      "answer": "Find out who sees the times and why, and then discuss that with them",
-     "close": "Promise that nobody will ever be taken to task over these figures",
      "why": "An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first."
     },
     {
@@ -1095,7 +1093,6 @@ export default {
      "why": "It goes both ways. There is no clock, but that alone does not make the error lean."
     },
     {
-     "kind": "best",
      "q": "A planner often enters the end date of a job a day late. A colleague wants to measure a year instead of a month to get the lead time sharp. What is the best advice?",
      "options": [
       "Take the year, as the extra day drops out over many jobs",
@@ -1104,7 +1101,6 @@ export default {
       "Find out how often and how much later the date is entered"
      ],
      "answer": "Find out how often and how much later the date is entered",
-     "close": "Take the month, as too much changes in the work over a year",
      "why": "The error goes one way, so more jobs do not remove it. Once you know its size you can allow for it, or change how the date is entered."
     },
     {
@@ -1168,7 +1164,6 @@ export default {
      "why": "The spot decides what you change: easier entry, earlier entry or a better list of reasons."
     },
     {
-     "kind": "best",
      "q": "A colleague says: “The operators fill in the times wrong.” What is the best answer?",
      "options": [
       "Then we ask them to fill in the times more carefully from now on",
@@ -1177,7 +1172,6 @@ export default {
       "Then we add a fixed extra of ten percent on top of the times they give"
      ],
      "answer": "Let’s look at when they fill them in and what that does to the times",
-     "close": "Then we ask them to fill in the times more carefully from now on",
      "why": "Often it comes down to the moment and the form. Asking for care changes neither, a fixed extra is a guess and hunting for a culprit makes people guarded."
     }
    ],
@@ -1341,10 +1335,9 @@ export default {
      ],
      "answer": "Laying the fault line’s call records next to the system",
      "close": "Asking the technicians whether their urgent jobs are in the system",
-     "why": "The call records arise outside the system. They also show the job that never got in. You cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry."
+     "why": "The call records arise outside the system, so they also show the job that never got in. Asking helps when there is no second source, but you cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry."
     },
     {
-     "kind": "best",
      "q": "After a morning of watching, four short stops turn out not to be entered and one is in twice. What is the best way to report that to the team leader?",
      "options": [
       "The downtime on the board is mainly too low, from missed short stops",
@@ -1353,7 +1346,6 @@ export default {
       "The entering is sloppy, so we will have to take it up with the operators"
      ],
      "answer": "The downtime on the board is mainly too low, from missed short stops",
-     "close": "Four stops short and one double, so on balance it is not so bad",
      "why": "He needs the direction and the kind of error. Netting them off hides that short stops are missing."
     },
     {
@@ -1572,7 +1564,6 @@ export default {
    "said": "What you hear on projects: “The figures aren’t quite right, but they’re what we have.”",
    "recall": [
     {
-     "kind": "best",
      "q": "The action line for delivering on time is 95. The board says 96 and the number may be a few points off. What is best to say?",
      "options": [
       "The number is above the line, so nothing needs to happen now",
@@ -1581,11 +1572,9 @@ export default {
       "The error can turn the decision, so first find out which way it goes"
      ],
      "answer": "The error can turn the decision, so first find out which way it goes",
-     "close": "The number is above the line, so nothing needs to happen now",
      "why": "Close to the line a small error can change the answer. Far from it, it would not have mattered."
     },
     {
-     "kind": "best",
      "q": "A figure on waiting time lacks a whole crew, and that cannot be repaired. The team uses it to set the order of the work. Which choice fits best?",
      "options": [
       "Stop showing it, and tell the team why it has been removed",
@@ -1594,7 +1583,6 @@ export default {
       "Fill it in yourself with an estimate for the missing crew"
      ],
      "answer": "Stop showing it, and tell the team why it has been removed",
-     "close": "Show it with a footnote and keep setting the order by it",
      "why": "The number sets the order wrong and cannot be repaired. A footnote does not change what people do with it."
     },
     {
@@ -1673,7 +1661,6 @@ export default {
      "why": "The choice depends on two things: does the error change the decision, and can you repair it."
     },
     {
-     "kind": "best",
      "q": "You have checked 20 job sheets picked at random and found no error. What is best to tell the manager?",
      "options": [
       "We found nothing, but a share of the sheets may still be wrong",
@@ -1682,7 +1669,6 @@ export default {
       "The share of errors is zero, so we can put that on the board"
      ],
      "answer": "We found nothing, but a share of the sheets may still be wrong",
-     "close": "Twenty sheets say nothing, we must go through the whole pile",
      "why": "Twenty clean sheets is good news, not proof. Whether that is enough depends on the decision."
     },
     {
@@ -1857,7 +1843,6 @@ export default {
      "why": "A risk score is a judgement. If nothing changed in the work, only the judgement has moved."
     },
     {
-     "kind": "best",
      "q": "Auditor Sam gives a line a 4, auditor Noor gives the same line a 2 that same morning. What is the best proposal?",
      "options": [
       "Take the average of the two and report that as the score",
@@ -1866,7 +1851,6 @@ export default {
       "Score the same spot together and sharpen the description"
      ],
      "answer": "Score the same spot together and sharpen the description",
-     "close": "Take the average of the two and report that as the score",
      "why": "The gap tells you the description leaves room. An average hides that, and the next gap will come back."
     },
     {
@@ -1891,10 +1875,9 @@ export default {
      ],
      "answer": "First see who the other 20 percent are and whether they differ",
      "close": "With 80 percent the 8.2 is reliable enough to steer by",
-     "why": "A high response helps, but rules nothing out. If it is the unhappy customers who are silent, 8.2 is too good."
+     "why": "You do not know yet who is silent. If it is the unhappy customers, 8.2 is too good. A response of 80 percent is high, and steering by it is right once you have seen that the others do not think differently."
     },
     {
-     "kind": "best",
      "q": "A manager wants to give team leaders a target on the tidiness score of their own department. What is the best proposal?",
      "options": [
       "Bring in the target and let team leaders score each other",
@@ -1903,7 +1886,6 @@ export default {
       "Bring in the target with a higher norm, so that tidying up pays more"
      ],
      "answer": "Talk about it first, and set a target only once scorers agree",
-     "close": "Bring in the target and let team leaders score each other",
      "why": "Without agreement the target also measures who scored. Scoring each other does not solve that and adds an interest."
     }
    ],
@@ -1946,7 +1928,6 @@ export default {
      "why": "Each situation first asks about the people behind the number: who judged, and who stayed silent."
     },
     {
-     "kind": "best",
      "q": "A team finds the audit score unfair and wants to stop using it. What is the best proposal?",
      "options": [
       "Stop the score, since a judgement does not convince the team",
@@ -1955,7 +1936,6 @@ export default {
       "Agree together what a 2 and a 4 look like, and talk it over"
      ],
      "answer": "Agree together what a 2 and a 4 look like, and talk it over",
-     "close": "Keep the score and explain that the auditor knows the trade",
      "why": "That makes the judgement possible to follow and keeps the talk alive. Stopping or hiding it takes that away."
     }
    ],
@@ -2308,7 +2288,7 @@ export default {
      ],
      "answer": "All appointments planned in May, cancelled ones too: number, planned and actual date and status",
      "close": "All May appointments with every column the system has, and then I will work out myself what I need",
-     "why": "Records, period, fields and filter are fixed. Asking for every column seems safe but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out."
+     "why": "You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out."
     },
     {
      "q": "An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?",
@@ -2549,7 +2529,7 @@ export default {
      ],
      "answer": "Query a few of the 30 to see what they have in common",
      "close": "Get to the bottom of the 30 one by one before you report",
-     "why": "A small handful from the pile often shows the cause. You can still work through the rest if needed."
+     "why": "A small handful from the pile often shows the cause, and you can then fix it for all 30. Working through every one fits when there are only a few, or when the handful shows no shared cause."
     },
     {
      "q": "The board asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?",
@@ -2786,7 +2766,6 @@ export default {
      "why": "If you cannot see why one number moved, you do not know which other numbers may move."
     },
     {
-     "kind": "best",
      "q": "A regional manager is judged on repair time and wants to be the only one who can correct the times. What is the best proposal?",
      "options": [
       "He proposes changes, and someone else checks and makes them",
@@ -2795,7 +2774,6 @@ export default {
       "IT makes the change he sends in, so he stays out of the system"
      ],
      "answer": "He proposes changes, and someone else checks and makes them",
-     "close": "No number is changed afterwards, so no argument can arise",
      "why": "His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing."
     },
     {
@@ -3046,7 +3024,6 @@ export default {
      "why": "Bunched is predictable. A long tail asks about the outliers. Two groups ask what sets them apart."
     },
     {
-     "kind": "best",
      "q": "A manager asks you to put “20 days on average” in the report for senior management. What is the best first answer?",
      "options": [
       "“Sure, I will simply put 20 days, because that is the average.”",
@@ -3055,7 +3032,6 @@ export default {
       "“Better not, an average gives a false picture.”"
      ],
      "answer": "“May I see the single cases, so I know what I am saying?”",
-     "close": "“Sure, I will simply put 20 days, because that is the average.”",
      "why": "The single cases show whether the number gives a fair picture. Copying it unseen can mislead, and neither summary is fair or false by itself."
     }
    ],
@@ -3263,7 +3239,7 @@ export default {
      ],
      "answer": "“The median; and I will put the slowest cases next to it.”",
      "close": "“The average, because the whole set counts in it.”",
-     "why": "With outliers the median says better what is normal, and the slowest cases show what else happens. The average gets pulled along."
+     "why": "A few customers waited extremely long, and they pull the average along. The median then says better what is normal, and the slowest cases show what else happens. The average is a good answer when there are no outliers."
     },
     {
      "q": "A team leader says: “Leave the open orders out, they are not finished yet.” What do you answer?",
@@ -3515,7 +3491,7 @@ export default {
      ],
      "answer": "The total with the groups and the counts next to it",
      "close": "The total by itself, since that is what they ask for",
-     "why": "The total answers the question, the groups and counts show why it moves. An average of percentages is a wrong total."
+     "why": "The total answers the question, the groups and counts show why it moves. The total by itself is enough when the mix stays the same, but here it shifts every month. An average of percentages is a wrong total."
     },
     {
      "q": "The team leader says: “My two kinds of jobs are both doing better.” Yet the total fell. What do you say?",
@@ -3766,7 +3742,7 @@ export default {
      ],
      "answer": "“Show the old one next to it for three months, with the reason.”",
      "close": "“Fine, the new number is clear enough, nothing more is needed here.”",
-     "why": "Both for a while shows what the switch did and why. Only one or the other leaves the question open."
+     "why": "Both for a while shows what the switch did and why. The new number alone is enough once everyone knows about the switch. Until then the nicer number looks like an improvement, while only the counting has changed."
     }
    ],
    "situation": {

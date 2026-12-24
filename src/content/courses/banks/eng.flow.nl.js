@@ -43,7 +43,7 @@ export default {
       options: ["Zet een tweede operator op het station van 61 seconden, want taken verschuiven kost veel engineeringtijd","De lijn is prima: de vier stations doen gemiddeld 49 seconden, dat is ruim onder de takt van 60","Maak het eerste station sneller, want de stations erachter hangen af van wat het aan hen levert","Het station van 61 seconden bepaalt het tempo en mist de vraag; schuif werk naar een ruimer station"],
       answer: "Het station van 61 seconden bepaalt het tempo en mist de vraag; schuif werk naar een ruimer station",
       close: "Zet een tweede operator op het station van 61 seconden, want taken verschuiven kost veel engineeringtijd",
-      why: "De lijn loopt op het tempo van het langzaamste station, dus het station van 61 seconden duwt de lijn boven de takt, hoe snel de rest ook is. Het gemiddelde verbergt dat. Een tweede operator werkt wel maar kost elke ploeg geld; werkelementen naar stations met ruimte schuiven (met oog op voorgangers) is de betere eerste stap. Het eerste station versnellen laat de rest alleen langer wachten.",
+      why: "De lijn loopt op het tempo van het langzaamste station: 61 seconden, net boven de takt. De stations van 38 en 44 seconden hebben ruimte, dus schuif daar werk heen. Een tweede operator werkt ook, maar kost elke ploeg geld; dat is de beste stap als geen enkel station meer ruimte heeft. Het gemiddelde verbergt het probleem.",
     },
     {
       id: "b5",
@@ -86,7 +86,7 @@ export default {
       options: ["Een zonebeperking: verschuif een andere taak, of verplaats of verdubbel het hefmiddel als het loont","Een voorrangsbeperking: de taak moet na eerdere taken op station 2 komen, dus er is niets aan te doen","Een zonebeperking: zet een tweede operator op station 2, want verschuiven kost engineeringtijd","Balansverlies: de wachttijd op station 1 is de prijs van de lijn, dus laat de lijn zoals hij is"],
       answer: "Een zonebeperking: verschuif een andere taak, of verplaats of verdubbel het hefmiddel als het loont",
       close: "Een zonebeperking: zet een tweede operator op station 2, want verschuiven kost engineeringtijd",
-      why: "De taak zit door zijn gereedschap aan een plek vast: dat is een zonebeperking en geen voorrangsbeperking. De goedkoopste eerste stap is een andere taak zoeken die naar station 1 kan, of nagaan of het hefmiddel verplaatst of verdubbeld kan worden als de winst het rechtvaardigt. Een tweede operator werkt, maar kost elke dienst arbeid. Het wachten op station 1 de prijs van de lijn noemen, betekent accepteren dat de lijn de takt mist.",
+      why: "De taak zit door het hefmiddel aan zijn plek vast: een zonebeperking. Station 1 heeft ruimte, dus zoek eerst een andere taak die daarheen kan, of kijk of het hefmiddel mee kan. Een tweede operator werkt, maar kost elke dienst arbeid; dat is de beste reactie als er niets te verschuiven valt.",
     },
     {
       id: "b9",
@@ -98,7 +98,7 @@ export default {
       options: ["Houd per lijn één extra operator in reserve, zodat een afwezigheid meteen gedekt kan worden","Maak een skillsmatrix en leid breed op, zodat per station meer dan één operator het kan draaien","Schrijf de werkinstructies uitgebreider uit, zodat een uitzendkracht op de dag zelf kan overnemen","Plan vakanties en opleidingen buiten het drukke seizoen, zodat de lijn minder afwezigheid hoeft op te vangen"],
       answer: "Maak een skillsmatrix en leid breed op, zodat per station meer dan één operator het kan draaien",
       close: "Houd per lijn één extra operator in reserve, zodat een afwezigheid meteen gedekt kan worden",
-      why: "Een skillsmatrix laat zien wie welk station beheerst; breed opleiden geeft elk station meer dan één persoon, zodat een afwezigheid een geplande wissel wordt en geen stilstand. Een reserveoperator werkt, maar kost elke dag een salaris. Een betere instructie helpt een uitzendkracht, maar geeft niet de snelheid van een getrainde operator, en vakanties plannen doet niets tegen ziekte.",
+      why: "De lijn staat stil omdat elk station maar één persoon heeft die het kan. Breed opleiden neemt dat weg, en een ziekte wordt een geplande wissel. Een operator in reserve werkt ook, maar kost elke dag een salaris en moet zelf alle vier de stations kennen; dat is goed zolang de opleiding nog loopt.",
     },
     {
       id: "b10",
@@ -149,12 +149,10 @@ export default {
       topic: "bottleneck",
       level: 2,
       source: { lesson: "eng.flow.capacity", quote: "Plan de bottleneck dus op zo’n 80 tot 85% belasting na OEE, met ruimte voor storingen en spoedorders." },
-      kind: "best",
       q: "Een planner belast de bottleneck-pers tot 98 procent na OEE, met het argument dat alles daaronder betaalde uren verspilt. Wat is het beste antwoord?",
       options: ["Accepteer 98 procent als de variatie bij de pers eerst met onderhoud is teruggebracht","Plan de hele fabriek op 98 procent, zodat de fabriek in balans is en geen machine opvalt","Plan hem rond 80 tot 85 procent, zodat storingen en spoedorders ruimte hebben en de rijen kort blijven","Verlaag de belasting naar 60 procent, want wachtrijen verdwijnen bij lage bezetting en de pers blijft rustig"],
       answer: "Plan hem rond 80 tot 85 procent, zodat storingen en spoedorders ruimte hebben en de rijen kort blijven",
-      close: "Accepteer 98 procent als de variatie bij de pers eerst met onderhoud is teruggebracht",
-      why: "De wachttijd groeit ongeveer met u / (1 − u): vlak bij volle belasting exploderen de wachtrijen, en een bottleneck op 98 procent heeft geen ruimte voor een storing of spoedorder. Minder variatie laat je hoger draaien, maar niet tot 98, dus dat is de runner-up. De hele fabriek op 98 plannen is nog erger, en 60 procent geeft capaciteit weg voor weinig winst.",
+      why: "Vlak bij volle belasting groeien de wachtrijen heel snel, en op 98 procent is er geen ruimte voor een storing of spoedorder. Met minder variatie kun je wel wat hoger draaien, maar niet tot 98. De hele fabriek op 98 plannen is nog erger, en 60 procent geeft capaciteit weg voor weinig winst.",
     },
     {
       id: "b15",
@@ -301,7 +299,7 @@ export default {
       options: ["Breng de OEE eerst richting de world-class 85 procent, want dat is de goedkoopste capaciteit","Kijk naar de kalenderbenutting (TEEP): nachten en weekenden geven mogelijk capaciteit zonder machine","Bestel nu de tweede lijn, want 30 procent is duidelijk meer dan één ploeg kan leveren","Vraag de maker om de nameplate-snelheid van de nieuwe lijn, om hem op het extra volume te dimensioneren"],
       answer: "Kijk naar de kalenderbenutting (TEEP): nachten en weekenden geven mogelijk capaciteit zonder machine",
       close: "Breng de OEE eerst richting de world-class 85 procent, want dat is de goedkoopste capaciteit",
-      why: "TEEP is OEE maal kalenderbenutting, afgezet tegen alle 168 uur van de week. Een lijn op één ploeg laat het grootste deel van de week ongebruikt, dus een tweede of derde ploeg kan meer dan 30 procent geven zonder staal te kopen. De OEE verhogen helpt ook, maar die 85 procent is een richtpunt, geen doel voor elke machine. Een nieuwe lijn dimensioneren komt pas als je weet dat de bestaande vol zit.",
+      why: "De lijn draait één ploeg, vijf dagen: het grootste deel van de 168 uur in een week staat hij stil. Daar past 30 procent makkelijk in, zonder nieuwe machine. De OEE verhogen is de beste eerste stap als de lijn al dag en nacht draait; hier is de fabriek er tevreden mee.",
     },
     {
       id: "b29",
