@@ -128,7 +128,7 @@ function cardFace(app, key, name, { done, total, soon }, medal = null) {
   return [themePicture(key),
     h('span', { class: 'theme-text' },
       h('span', { class: 'theme-name' }, name),
-      progressBar(total ? done / total : 0),
+      soon ? null : progressBar(total ? done / total : 0),
       soon ? h('span', { class: 'theme-count' }, t('themeSoon'))
         : h('span', { class: 'theme-count' }, h('span', { 'aria-hidden': 'true' }, t('partLine', done, total)), h('span', { class: 'sr' }, t('subjectCountSr', done, total)), medal))];
 }
@@ -235,8 +235,8 @@ function themeStage(app, subject, themes, view, { nextModule, reviews }, main) {
   return stage;
 }
 
-// The reviews waiting, with "skip today"; skipped or over the daily limit it is one quiet line.
-function reviewsRow(app, subject) {
+// The reviews waiting (when the strip already opens them only "skip today" is left); skipped or over the daily limit it is one quiet line.
+function reviewsRow(app, subject, reason) {
   const t = app.t;
   const due = dueNow(app.state, subject, app.lang, app.today());
   const waiting = dueWaiting(app.state, subject, app.lang, app.today());
@@ -247,7 +247,7 @@ function reviewsRow(app, subject) {
   }
   if (!due) return waiting ? h('div', { class: 'due-quiet' }, h('p', { class: 'muted small' }, t('dueLimitHit', waiting))) : null;
   return h('div', { class: 'due-wrap' },
-    h('button', { type: 'button', class: 'btn btn-quiet small due-card', onclick: () => app.go('due', { subject }) }, ico('repeat'), ' ', t('subjectReviews', due)),
+    reason === 'due' ? null : h('button', { type: 'button', class: 'btn btn-quiet small due-card', onclick: () => app.go('due', { subject }) }, ico('repeat'), ' ', t('subjectReviews', due)),
     h('button', { type: 'button', class: 'btn btn-quiet small due-skip', onclick: () => { app.setState(skipDueToday(app.state, subject, app.today())); app.go('home'); } }, t('dueSkipToday')),
     waiting > due ? h('p', { class: 'muted small due-more' }, t('dueMoreWait', waiting - due)) : null);
 }
@@ -287,7 +287,7 @@ export function courseHome(app, subject) {
     nextStrip(app, subject, pick),
     cards,
     h('div', { class: 'subject-quiet' },
-      reviewsRow(app, subject),
+      reviewsRow(app, subject, pick.reason),
       planRow(app, subject, pick.reason),
       h('button', { type: 'button', class: 'btn btn-quiet small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', app.t('glossary'))),
     caseBlock(app, subject),

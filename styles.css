@@ -1720,6 +1720,7 @@ button.next-strip { cursor: pointer; transition: border-color var(--motion-fast)
 /* A lesson's title arrives from its file: its two lines are kept, so the cards under it do not move. */
 .subject-next[data-lesson] .strip-title { min-height: 2.5em; }
 
+.theme-stage.fc { perspective: 5000px; } /* tall or wide: with less depth its near corners would turn over what is above it */
 .theme-stage.is-turning { pointer-events: none; }
 .theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .theme-card { display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
@@ -1733,14 +1734,15 @@ button.theme-card { cursor: pointer; transition: border-color var(--motion-fast)
 .theme-pic img[hidden] { display: none; }
 .theme-text { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 12px 8px; }
 .theme-name { font-family: var(--font-display); font-weight: 600; font-size: var(--text-base); line-height: 1.25; color: var(--heading); overflow-wrap: break-word; }
-.theme-text .pbar { margin-top: auto; }
+.theme-text .pbar, .theme-name + .theme-count { margin-top: auto; }
 .theme-count { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
 .theme-card.is-soon .theme-name { color: var(--muted); }
 .theme-card.is-soon .theme-pic img { opacity: 0.55; }
 /* An odd number: the last card takes both columns, and is lower. */
 .theme-grid > .theme-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .theme-grid > .theme-card:last-child:nth-child(odd) .theme-pic { aspect-ratio: 3 / 1; }
-.speak-home .theme-pic, .speak-home .theme-grid > .theme-card:last-child:nth-child(odd) .theme-pic { aspect-ratio: 5 / 2; }
+.speak-home .theme-pic { aspect-ratio: 5 / 2; }
+.speak-home .theme-grid > .theme-card:last-child:nth-child(odd) .theme-pic { aspect-ratio: 5 / 1; }
 
 .theme-back { gap: 0; overflow: hidden; background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
 .theme-back .theme-pic { aspect-ratio: 3 / 1; }
@@ -1759,7 +1761,7 @@ button.theme-row { cursor: pointer; }
 .theme-coming { flex-basis: 100%; margin: -4px 0 8px; font-size: var(--text-sm); color: var(--muted); }
 .theme-turn { align-self: center; width: auto; margin-top: auto; }
 
-.subject-quiet, .subject-quiet .due-wrap, .subject-quiet .due-quiet { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 16px; }
+.subject-quiet, .subject-quiet .due-wrap, .subject-quiet .due-quiet { display: flex; flex-wrap: wrap; flex-direction: row; align-items: center; justify-content: center; column-gap: 16px; }
 .subject-quiet .btn { width: auto; margin: 0; min-height: 44px; }
 .subject-quiet .due-wrap, .subject-quiet .due-quiet, .subject-quiet .plan-row { flex-basis: 100%; }
 .subject-quiet p { flex-basis: 100%; margin: 0; text-align: center; }
@@ -1803,7 +1805,6 @@ button.theme-row { cursor: pointer; }
   /* Three plus two: the two wider ones get lower pictures, so both rows are about as high. */
   .theme-grid[data-count="5"] > .theme-card.theme-card:nth-child(n+4) .theme-pic { aspect-ratio: 2 / 1; }
   .speak-home .theme-grid[data-count="5"] > .theme-card.theme-card:nth-child(n+4):nth-child(n) .theme-pic { aspect-ratio: 4 / 1; }
-  .theme-stage.fc { perspective: 5000px; } /* a wide card: more depth, as in the deck */
   /* The back: its painting on the left, the modules beside it. */
   .theme-back { flex-direction: row; min-height: 264px; }
   .theme-back .theme-pic { width: 36%; aspect-ratio: auto; }

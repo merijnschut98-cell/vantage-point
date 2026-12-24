@@ -293,6 +293,18 @@ test('quiet under the cards: the waiting reviews with skip today, the glossary',
   assert.equal(app.state.courses.eng.dueSkip, TODAY);
 });
 
+test('with the reviews as the next step they are offered once, and skip today stays', () => {
+  const app = mkApp({ ...defaultState(), courseReviews: reviews(6) }, 'eng');
+  const el = courseHome(app, 'eng');
+  assert.equal(el.querySelector('.course-today').getAttribute('data-reason'), 'due');
+  assert.equal(el.querySelectorAll('.due-card').length, 0);
+  assert.equal(el.querySelectorAll('.due-skip').length, 1);
+  el.querySelector('.due-skip').click();
+  const again = courseHome(app, 'eng');
+  assert.equal(again.querySelector('.course-today').getAttribute('data-reason'), 'lesson');
+  assert.ok(again.querySelector('.due-redo'));
+});
+
 test('a module with reviews due can be repeated on its own, from its row on the card', () => {
   const app = mkApp({ ...defaultState(), courseReviews: reviews(2) }, 'eng');
   const el = courseHome(app, 'eng');
