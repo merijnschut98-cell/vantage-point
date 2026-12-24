@@ -887,7 +887,7 @@ export default {
           why: 'The accusation is in how you say it. Take out the day or put “sorry” in front, and it may sound softer, but the other person is also less sure what you want.',
         },
         {
-          q: 'You want to take something up with the colleague who opens the morning meeting. In your practice recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
+          q: 'You want to speak to the colleague who chairs the morning meeting. In your practice recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
           hint: 'Go through the three sentences. After which one does he still not know what to do tomorrow?',
           options: [
             'The last sentence: ask for something concrete, like “Will you open it at half past eight?”',
