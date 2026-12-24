@@ -98,7 +98,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een maker van metalen onderdelen heeft je project nodig dat het planningsteam vier weken lang met de hand omsteltijden bijhoudt: hoe lang een machine stilstaat terwijl hij naar een ander product omschakelt. De teamleider planning, Erik, zegt: “Daar hebben we geen tijd voor.” Je hebt niks over hem te zeggen.\n\nWelke macht kun je gebruiken? Positiemacht valt af: je zou de sponsor kunnen vragen het op te dragen, maar dan krijg je meegaandheid en slordige data. Informatiemacht: je hebt de stilstandcijfers van vorige maand, waar Erik al om vraagt. Deskundigheidsmacht: je kunt laten zien dat drie omstellingen de helft van de stilstand veroorzaken.\n\nWat je doet: je brengt Erik de cijfers, laat hem de drie omstellingen zien en vraagt: “Als we vier weken alleen deze drie bijhouden, is dat te doen?” Een kleiner verzoek, zijn eigen probleem, en data die hij waardeert.',
+            text: 'Bij een maker van metalen onderdelen heeft je project nodig dat het planningsteam vier weken lang met de hand omsteltijden bijhoudt: hoe lang een machine stilstaat terwijl hij naar een ander product omschakelt. De teamleider planning, Erik, zegt: “Daar hebben we geen tijd voor.” Je hebt niks over hem te zeggen.\n\nWelke macht kun je gebruiken? Positiemacht valt af: je zou de sponsor kunnen vragen het op te dragen, maar dan krijg je meegaandheid en slordige data. Informatiemacht: je hebt de stilstandcijfers van vorige maand, waar Erik al om vraagt. Deskundigheidsmacht: je kunt laten zien dat drie omstellingen de helft van de stilstand veroorzaken.\n\nWat je doet bij Erik: je brengt hem de cijfers, laat hem de drie omstellingen zien die de helft van de stilstand veroorzaken, en vraagt: “Als we vier weken alleen deze drie bijhouden, is dat te doen?” Een kleiner verzoek, zijn eigen probleem, en data die hij waardeert.',
+            split: 'Wat je doet bij Erik',
           },
           ask: [
             'r2',
@@ -350,7 +351,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een voedingsmiddelenfabriek wil je dat de nachtploeg een nieuwe checklist voor de overdracht probeert. De ploegleider van de nacht, Mo, is niet overtuigd: “Weer een formulier.”\n\nWelk principe past? Niet gezag: de nachtploeg is gewend aan regels van dagmensen en zet zich daartegen af. Sociaal bewijs van collega’s: de late ploeg gebruikte de checklist drie weken en ging van vijf naar twee opstartproblemen per week. Eenheid: “we willen allemaal minder telefoontjes om drie uur ’s nachts.”\n\nWat je doet: je vraagt de ploegleider van de late dienst Mo bij de overdracht van 22.00 uur door de checklist te loodsen, laat de telling van voor en na zien, en vraagt Mo het twee weken te proberen en aan te passen wat niet past. Waar, van collega tot collega, en zijn keuze.',
+            text: 'Bij een voedingsmiddelenfabriek wil je dat de nachtploeg een nieuwe checklist voor de overdracht probeert. De ploegleider van de nacht, Mo, is niet overtuigd: “Weer een formulier.”\n\nWelk principe past? Niet gezag: de nachtploeg is gewend aan regels van dagmensen en zet zich daartegen af. Sociaal bewijs van collega’s: de late ploeg gebruikte de checklist drie weken en ging van vijf naar twee opstartproblemen per week. Eenheid: “we willen allemaal minder telefoontjes om drie uur ’s nachts.”\n\nWat je doet om Mo mee te krijgen: je vraagt de ploegleider van de late dienst Mo bij de overdracht van 22.00 uur door de checklist te loodsen, laat de telling van de late ploeg van voor en na zien, en vraagt Mo het twee weken te proberen en aan te passen wat niet past. Waar, van collega tot collega, en zijn keuze.',
+            split: 'Wat je doet om Mo',
           },
           ask: [
             'r5',
@@ -1363,7 +1365,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Je bent captain van je eigen consultancyteam. Sanne, een collega, stuurt klantrapporten vol typefouten. Je mag haar graag, zegt al weken niks en verbetert ze stilletjes. Dat is ruïneuze empathie.\n\nWat je doet: eerst vraag je zelf om kritiek in jullie wekelijkse één-op-één: “Wat kan ik beter doen als captain?” Je luistert en bedankt haar.\n\nDan de uitdaging, met je betrokkenheid hardop gezegd: “Ik wil dat je rapporten de waardering krijgen die je analyse verdient. In de laatste drie rapporten (S) stonden steeds vijf tot tien typefouten (G); de plantmanager zei er iets over tegen mij (I). Wat zou helpen?”\n\nZij stelt voor dat iemand anders elk rapport leest voordat het de deur uitgaat. Jullie spreken af een maand elkaars rapporten na te lezen.',
+            text: 'Je bent captain van je eigen consultancyteam. Sanne, een collega, stuurt klantrapporten vol typefouten. Je mag haar graag, zegt al weken niks en verbetert ze stilletjes. Dat is ruïneuze empathie.\n\nEerst vraag je zelf om kritiek in jullie wekelijkse één-op-één: “Wat kan ik beter doen als captain?” Je luistert en bedankt haar.\n\nDan de uitdaging, met je betrokkenheid hardop gezegd: “Ik wil dat je rapporten de waardering krijgen die je analyse verdient. In de laatste drie rapporten (S) stonden steeds vijf tot tien typefouten (G); de plantmanager zei er iets over tegen mij (I). Wat zou helpen?”\n\nZij stelt voor dat iemand anders elk rapport eerst leest. Jullie spreken af een maand elkaars rapporten na te lezen.',
           },
           ask: [
             'r6',
@@ -2367,7 +2369,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een verpakkingsfabriek is teamleider Fatima je leerling. Uitdaging: omstellen op de vouwlijn in minder dan 20 minuten. Doeltoestand voor de 15e: onder de 35 minuten, met de stansmessen (dies) klaar voordat de lijn stopt.\n\nDe cyclus van dinsdag, bij haar bord. Doeltoestand? “Onder de 35 op de 15e.” Huidige toestand? “Gisteren 48, eergisteren 51.” Terugblik: haar vorige stap was een karretje voor de stansmessen. Ze verwachtte 10 minuten winst en kreeg er 6, omdat het karretje nog bij de andere lijn stond. Geleerd: het karretje heeft een vaste plek nodig.\n\nObstakel nu? “De plek van het karretje.” Volgende stap? “Een plek naast de lijn markeren; ik verwacht nog 4 minuten.” Wanneer kijken we? “Bij de omstelling van morgen 10.00 uur.” Jij vroeg; zij besliste.',
+            text: 'Bij een verpakkingsfabriek is teamleider Fatima je leerling. Uitdaging: omstellen op de vouwlijn in minder dan 20 minuten. Doeltoestand voor de 15e: onder de 35 minuten, met de stansmessen (dies) klaar voordat de lijn stopt.\n\nDe cyclus van dinsdag met Fatima, bij haar bord. Doeltoestand? “Onder de 35 op de 15e.” Huidige toestand? “Gisteren 48, eergisteren 51.” Terugblik: haar vorige stap was een karretje voor de stansmessen. Ze verwachtte 10 minuten winst en kreeg er 6, omdat het karretje nog bij de andere lijn stond. Geleerd: het karretje heeft een vaste plek nodig.\n\nObstakel nu? “De plek van het karretje.” Volgende stap? “Een plek naast de lijn markeren; ik verwacht nog 4 minuten.” Wanneer kijken we? “Bij de omstelling van morgen 10.00 uur.” Jij vroeg; zij besliste.',
+            split: 'De cyclus van dinsdag',
           },
           ask: [
             'r2',
@@ -3415,7 +3418,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een kunststofverwerker start je een team van zes mensen om afval op de spuitgietlijn te verminderen, voor 10 weken.\n\nWeek 1, forming: je zet het doel neer (afval van 6% naar 4%), de rollen, en één regel: elke actie krijgt een eigenaar en een datum. Week 3, storming: kwaliteit en productie discussiëren of afval een meetprobleem of een procesprobleem is. Je zet beide kijken op het bord en spreekt een test af: 50 onderdelen op beide manieren meten.\n\nWeek 5, het midden: een review halverwege, zoals Gersick aanraadt; het team schrapt één actie en voegt een matrijscheck toe. Week 7 komt er een nieuwe planner bij: je legt het doel en de regel opnieuw uit. Week 10, adjourning: een korte terugblik en een bedankje bij naam.',
+            text: 'Bij een kunststofverwerker start je een team van zes mensen om afval op de spuitgietlijn te verminderen, voor 10 weken.\n\nWeek 1, forming: je zet het doel neer (afval van 6% naar 4%), de rollen, en één regel: elke actie krijgt een eigenaar en een datum. Week 3, storming: kwaliteit en productie discussiëren of afval een meetprobleem of een procesprobleem is. Je zet beide kijken op het bord en spreekt een test af: 50 onderdelen op beide manieren meten.\n\nWeek 5 van het afvalteam, het midden: een review halverwege, zoals Gersick aanraadt; het team schrapt één actie en voegt een matrijscheck toe. Week 7 komt er een nieuwe planner bij: je legt het doel en de regel opnieuw uit. Week 10, adjourning: een korte terugblik en een bedankje bij naam.',
+            split: 'Week 5 van het afvalteam',
           },
           ask: [
             'r3',

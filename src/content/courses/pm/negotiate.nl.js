@@ -293,7 +293,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Een onderdelenfabrikant koopt gecoate beugels bij één leverancier, en die kondigt een prijsverhoging van 12% aan. Een tweede leverancier heeft een prijs geoffreerd van 4% boven de huidige, maar heeft 10 weken nodig om de onderdelen te kwalificeren. Zelf coaten kan niet.\n\nStap voor stap: Je BATNA is overstappen naar de tweede leverancier na 10 weken kwalificatie. Die van hen is jouw volume kwijtraken.\n\nStart de kwalificatie nu al: dat verbetert je alternatief, hoe het ook loopt. Onderhandel dan: vraag wat achter de 12% zit (energie, grondstof?) en stel bijvoorbeeld 4% nu voor, met een indexclausule (index clause): een regel in het contract die een deel van de prijs laat meebewegen met een gepubliceerde energieprijsindex. Je ondergrens ligt rond de 4% van de tweede leverancier plus de kosten van het kwalificeren."
+            "text": "Een onderdelenfabrikant koopt gecoate beugels bij één leverancier, en die kondigt een prijsverhoging van 12% aan. Een tweede leverancier heeft een prijs geoffreerd van 4% boven de huidige, maar heeft 10 weken nodig om de onderdelen te kwalificeren. Zelf coaten kan niet.\n\nStap voor stap: Je BATNA is overstappen naar de tweede leverancier na 10 weken kwalificatie. Die van hen is jouw volume kwijtraken.\n\nStart de kwalificatie van de tweede leverancier nu al: dat verbetert je alternatief, hoe het ook loopt. Onderhandel dan: vraag wat achter de 12% zit (energie, grondstof?) en stel bijvoorbeeld 4% nu voor, met een indexclausule (index clause): een regel in het contract die een deel van de prijs laat meebewegen met een gepubliceerde energieprijsindex. Je ondergrens ligt rond de 4% van de tweede leverancier plus de kosten van het kwalificeren.",
+            "split": "Start de kwalificatie van"
           },
           "ask": [
             "r3"
@@ -970,7 +971,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Een klant vraagt hoeveel dagen je nodig hebt voor een planningsdiagnose, een kort onderzoek naar hoe het werk gepland wordt en waar het misgaat, bij drie regiokantoren. Je laatste drie vergelijkbare diagnoses kostten 18, 22 en 20 dagen. Aan de telefoon liet iemand van inkoop “een dag of 10” vallen.\n\nStap voor stap: Leg je eigen getal op tafel, met de basis erbij: “Onze laatste drie diagnoses van dit type kostten 18 tot 22 dagen, dus we stellen er 20 voor.” Begin niet bij hun 10, en ga niet zonder reden in het midden zitten op 15.\n\nDuwen ze terug, ruil dan scope in plaats van dagen: “Met 12 dagen doen we één regio grondig in plaats van drie.” Dan kiest de klant wat hij voor zijn geld krijgt."
+            "text": "Een klant vraagt hoeveel dagen je nodig hebt voor een planningsdiagnose, een kort onderzoek naar hoe het werk gepland wordt en waar het misgaat, bij drie regiokantoren. Je laatste drie vergelijkbare diagnoses kostten 18, 22 en 20 dagen. Aan de telefoon liet iemand van inkoop “een dag of 10” vallen.\n\nStap voor stap: Leg je eigen getal op tafel, met de basis erbij: “Onze laatste drie diagnoses van dit type kostten 18 tot 22 dagen, dus we stellen er 20 voor.” Begin niet bij hun 10, en ga niet zonder reden in het midden zitten op 15.\n\nDuwt de klant terug op je 20 dagen, ruil dan scope in plaats van dagen: “Met 12 dagen doen we één regio grondig in plaats van drie.” Dan kiest de klant wat hij voor zijn geld krijgt.",
+            "split": "Duwt de klant terug"
           },
           "ask": [
             "r1"
@@ -1198,7 +1200,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Een klant vraagt je een diagnose van 20 dagen terug te brengen naar 15. Onder 16,5 dag wordt het werk te dun, dus dat is je ondergrens. Je plant drie stappen, elk voorwaardelijk en elk kleiner.\n\nStap 1: “Als we de data op dag één hebben, kan ik 18,5 doen.” Dat is 1,5 dag, gekocht met iets wat tijd bespaart.\n\nStap 2, na hun volgende duw: “Als jullie planner bij de twee workshops is, 17,5.” Eén dag, weer gekocht.\n\nStap 3, de laatste: “Als we het tweede locatiebezoek laten vallen, 17, en verder kan ik niet.” Een halve dag, en je zegt dat dit het eind is.\n\nJe eindigt een halve dag boven je ondergrens, en elke stap maakte de kortere klus mogelijk."
+            "text": "Een klant wil je diagnose van 20 dagen terug naar 15. Onder 16,5 dag wordt het werk te dun, dus dat is je ondergrens. Je plant drie stappen, elk voorwaardelijk en elk kleiner.\n\nStap 1: “Als we de data op dag één hebben, kan ik 18,5 doen.” 1,5 dag, gekocht met iets wat tijd bespaart.\n\nStap 2, na hun volgende duw: “Als jullie planner bij de twee workshops is, 17,5.” Eén dag, weer gekocht.\n\nStap 3, de laatste: “Als we het tweede locatiebezoek laten vallen, 17, en verder kan ik niet.” Een halve dag, en je zegt dat dit het eind is.\n\nJe eindigt een halve dag boven je ondergrens, en elke stap maakte de kortere klus mogelijk."
           },
           "ask": [
             "r1",
@@ -1907,7 +1909,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Een project tegen vaste prijs bij een netbeheerder: 20 dagen, drie regio’s. In week 3 vraagt de sponsor, de manager bij de klant die eigenaar is van het project, om er een vierde regio bij te doen, “je zit toch al in de data”. Jij schat dat op 4 extra dagen.\n\nStap voor stap: Vraag eerst waar de vierde regio voor is: zit er een vraag van de directie achter? Zet dan de opties neer: de regio erbij voor 4 extra dagen tegen het afgesproken dagtarief; hem ruilen tegen regio 3; of een lichte versie, één kerncijfer voor regio 4, in 1 dag.\n\nCheck bij je engagement manager, die bij jouw bureau verantwoordelijk is voor deze klant, voordat je een prijs noemt voor de extra dagen. Bevestig de keuze na het gesprek per mail en zet hem in het wijzigingslog."
+            "text": "Een project tegen vaste prijs bij een netbeheerder: 20 dagen, drie regio’s. In week 3 vraagt de sponsor, de manager bij de klant die eigenaar is van het project, om er een vierde regio bij te doen, “je zit toch al in de data”. Jij schat dat op 4 extra dagen.\n\nStap voor stap: Vraag eerst waar de vierde regio voor is: zit er een vraag van de directie achter? Zet dan de opties neer: de regio erbij voor 4 extra dagen tegen het afgesproken dagtarief; hem ruilen tegen regio 3; of een lichte versie, één kerncijfer voor regio 4, in 1 dag.\n\nVoordat je een prijs noemt voor de extra dagen van een vierde regio, check je bij je engagement manager, die bij jouw bureau verantwoordelijk is voor deze klant. Bevestig de keuze na het gesprek met de sponsor per mail en zet hem in het wijzigingslog.",
+            "split": "Voordat je een prijs noemt"
           },
           "ask": [
             "r2",

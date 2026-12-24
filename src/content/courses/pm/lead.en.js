@@ -98,7 +98,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a metal parts maker, your project needs the planning team to log changeover times, how long a machine stands still while it switches to another product, by hand for four weeks. The planning lead, Erik, says: “We don’t have time for that.” You have no say over him.\n\nWhich power can you use? Position power is out: you could ask the sponsor to order it, but you’d get compliance and sloppy data. Information power: you have last month’s downtime figures, which Erik has been asking for. Expert power: you can show that three changeovers cause half the downtime.\n\nWhat you do: bring Erik the figures, show him the three changeovers, and ask: “If we log only these three for four weeks, is that doable?” A smaller request, his own problem, and data he values.',
+            text: 'At a metal parts maker, your project needs the planning team to log changeover times, how long a machine stands still while it switches to another product, by hand for four weeks. The planning lead, Erik, says: “We don’t have time for that.” You have no say over him.\n\nWhich power can you use? Position power is out: you could ask the sponsor to order it, but you’d get compliance and sloppy data. Information power: you have last month’s downtime figures, which Erik has been asking for. Expert power: you can show that three changeovers cause half the downtime.\n\nWhat you do with Erik: bring him the figures, show him the three changeovers that cause half the downtime, and ask: “If we log only these three for four weeks, is that doable?” A smaller request, his own problem, and data he values.',
+            split: 'What you do with Erik',
           },
           ask: [
             'r2',
@@ -350,7 +351,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a food plant, you want the night shift to try a new handover checklist. The night shift lead, Mo, is unconvinced: “Another form.”\n\nWhich principle fits? Not authority: the night shift is used to rules from day people and pushes back on them. Social proof from peers: the late shift used the checklist for three weeks and cut start-up problems from five to two a week. Unity: “we all want fewer calls at 3 a.m.”\n\nWhat you do: ask the late shift lead to walk Mo through it at the 22:00 handover, show the before-and-after count, and ask Mo to try it for two weeks and change what doesn’t fit. True, peer to peer, and his choice.',
+            text: 'At a food plant, you want the night shift to try a new handover checklist. The night shift lead, Mo, is unconvinced: “Another form.”\n\nWhich principle fits? Not authority: the night shift is used to rules from day people and pushes back on them. Social proof from peers: the late shift used the checklist for three weeks and cut start-up problems from five to two a week. Unity: “we all want fewer calls at 3 a.m.”\n\nWhat you do to win Mo over: ask the late shift lead to walk Mo through the checklist at the 22:00 handover, show the late shift’s before-and-after count, and ask Mo to try it for two weeks and change what doesn’t fit. True, peer to peer, and his choice.',
+            split: 'What you do to win',
           },
           ask: [
             'r5',
@@ -1363,7 +1365,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'You are captain of your own consulting team. Sanne, a colleague, sends client reports full of typos. You like her, have said nothing for weeks, and quietly correct them. That is ruinous empathy.\n\nWhat you do: first ask for criticism in your weekly one-on-one: “What could I do better as captain?” You listen and thank her.\n\nThen the challenge, with the care said out loud: “I want your reports to get the credit your analysis deserves. In the last three reports (S) there were five to ten typos each (B); the plant manager mentioned it to me (I). What would help?”\n\nShe suggests having someone else read each report before it goes out. You agree to swap reports with her for a month.',
+            text: 'You are captain of your own consulting team. Sanne, a colleague, sends client reports full of typos. You like her, have said nothing for weeks, and quietly correct them. That is ruinous empathy.\n\nFirst ask for criticism in your weekly one-on-one: “What could I do better as captain?” You listen and thank her.\n\nThen the challenge, with the care said out loud: “I want your reports to get the credit your analysis deserves. In the last three reports (S) there were five to ten typos each (B); the plant manager mentioned it to me (I). What would help?”\n\nShe suggests having someone else read each report before it goes out. You agree to swap reports with her for a month.',
           },
           ask: [
             'r6',
@@ -2367,7 +2369,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a packaging plant, team leader Fatima is your learner. Challenge: changeover on the folding line under 20 minutes. Target condition for the 15th: under 35 minutes, with the dies ready before the line stops.\n\nTuesday’s cycle, at her board. Target? “Under 35 by the 15th.” Actual? “Yesterday 48, the day before 51.” Reflection: her last step was a trolley for the dies. She expected 10 minutes saved and got 6, because the trolley was still at the other line. Learned: the trolley needs a fixed place.\n\nObstacle now? “The trolley’s place.” Next step? “Mark a spot next to the line; I expect another 4 minutes.” When can we see? “Tomorrow’s 10:00 changeover.” You asked; she decided.',
+            text: 'At a packaging plant, team leader Fatima is your learner. Challenge: changeover on the folding line under 20 minutes. Target condition for the 15th: under 35 minutes, with the dies ready before the line stops.\n\nTuesday’s cycle with Fatima, at her board. Target? “Under 35 by the 15th.” Actual? “Yesterday 48, the day before 51.” Reflection: her last step was a trolley for the dies. She expected 10 minutes saved and got 6, because the trolley was still at the other line. Learned: the trolley needs a fixed place.\n\nObstacle now? “The trolley’s place.” Next step? “Mark a spot next to the line; I expect another 4 minutes.” When can we see? “Tomorrow’s 10:00 changeover.” You asked; she decided.',
+            split: 'Tuesday’s cycle',
           },
           ask: [
             'r2',
@@ -3415,7 +3418,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a plastics processor, you start a six-person team to cut scrap on the moulding line, for 10 weeks.\n\nWeek 1, forming: you set the goal (scrap from 6% to 4%), the roles, and one rule: every action gets an owner and a date. Week 3, storming: quality and production argue whether scrap is a measuring or a process problem. You put both views on the board and agree a test: measure 50 parts both ways.\n\nWeek 5, the midpoint: a half-time review, as Gersick suggests; the team drops one action and adds a mould check. Week 7, a new planner joins: you re-explain the goal and the rule. Week 10, adjourning: a short retrospective and thanks by name.',
+            text: 'At a plastics processor, you start a six-person team to cut scrap on the moulding line, for 10 weeks.\n\nWeek 1, forming: you set the goal (scrap from 6% to 4%), the roles, and one rule: every action gets an owner and a date. Week 3, storming: quality and production argue whether scrap is a measuring or a process problem. You put both views on the board and agree a test: measure 50 parts both ways.\n\nWeek 5 of the scrap team, the midpoint: a half-time review, as Gersick suggests; the team drops one action and adds a mould check. Week 7, a new planner joins: you re-explain the goal and the rule. Week 10, adjourning: a short retrospective and thanks by name.',
+            split: 'Week 5 of the scrap team',
           },
           ask: [
             'r3',
