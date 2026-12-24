@@ -1221,3 +1221,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | v799 release (Structuren, long and split cards) | opus (main) | - | - | - | 3274 pass, all browser suites 0 |
 | 2026-12-24 | Playful touches review, third 22 | sonnet | 42 | 10 min | 193k | 9 kept, 12 changed, 1 cut |
 | 2026-12-24 | Long cards batch 3 (Engineering, 93 texts) | sonnet | - | - | - | list empty; review running |
+| 2026-12-24 | "Onder druk" and "Gesprek" wired in, hidden | opus | 52 | 49 min | 336k | hear first, cut-in, "Dit zat erin"; 3305 pass; final review started |
+| 2026-12-24 | Long cards batch 3 review (Engineering) | sonnet | 30 | 10 min | 216k | 37 of 93 repaired, some said the reverse |
