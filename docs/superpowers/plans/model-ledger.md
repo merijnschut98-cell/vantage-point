@@ -1247,3 +1247,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Merge and review of 43 Projecten repairs; lint byplace rewritten | opus | 71 | 28 min | 353k | merged into dev; question lint total 0 |
 | 2026-12-24 | Final review, two Speaking modules opened | opus | 78 | 150 min | 147k | merged into dev for v801 |
 | 2026-12-24 | Blind review of cases ovenlager and golive | opus | 52 | 19 min | 246k | good after repairs; 8 rewritten options need a blind check |
+| 2026-12-24 | Nine model card drafts and a page with fifteen | opus | 54 | 75 min | 307k | shown to Merijn; second reader next |
+| 2026-12-24 | Hard cases overdracht and proefje written | sonnet | 49 | 26 min | 265k | blind review next |
+| 2026-12-24 | "Also defensible": 554 bank items read, 366 lose the mark | opus | 69 | 33 min | 155k | conflicts with dev, back to the same agent |
+| 2026-12-24 | Design: everything in cards | fable | 74 | 82 min | 292k | one or two choices for Merijn |
