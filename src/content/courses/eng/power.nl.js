@@ -115,6 +115,7 @@ export default {
           why: 'Rendementen in een keten vermenigvuldigen zich, dus het geheel ligt altijd onder de zwakste schakel: hier zo’n 59% tegen 65% voor de pomp.',
         },
         {
+          lintOk: 'kW en kWh door elkaar halen is de bekendste fout bij vermogen; daarom staat dit antwoord erbij.',
           q: 'Op het typeplaatje van een motor staat 30 kW. Wat betekent dat getal?',
           options: ['Het elektrisch vermogen dat hij opneemt', 'Het nominale mechanische vermogen aan de as', 'Het piekvermogen van de motor bij het aanlopen', 'Zijn jaarlijkse energieverbruik in kWh'],
           answer: 'Het nominale mechanische vermogen aan de as',
@@ -167,10 +168,11 @@ export default {
       title: 'Energie in de fabriek: basislast, pieken en kWh per product',
       pre: [
         {
+          lintOk: 'Verbruik zonder productie lijkt eerst een meetfout; de les laat zien dat het gewone basislast is.',
           q: 'Een fabriek meet 900 kW tijdens productie en 350 kW op een zondag zonder enige productie. Wat laat die 350 kW vooral zien?',
-          options: ['Een fout in de hoofdmeter voor elektriciteit', 'Het vermogen van de kantoorverlichting', 'Verliezen in de kabels van de netbeheerder', 'Basislast: deels nodig, deels verspilling'],
+          options: ['Een fout in de hoofdmeter voor elektriciteit', 'Het vermogen dat de fabriek heeft gecontracteerd', 'De maandpiek waar de netbeheerder voor rekent', 'Basislast: deels nodig, deels verspilling'],
           answer: 'Basislast: deels nodig, deels verspilling',
-          why: 'Een deel van de basislast is nodig (koeling, IT, veiligheid); de rest zijn vaak compressoren, ventilatoren en machines die aan blijven staan.',
+          why: 'Een deel van de basislast is nodig (koeling, IT, veiligheid); de rest zijn vaak compressoren, ventilatoren en machines die aan blijven staan. De maandpiek is het hoogste kwartier, en dat valt hier in de productie.',
         },
       ],
       parts: [
@@ -266,7 +268,7 @@ export default {
         },
         {
           q: 'Een Nederlandse fabriek in een gebied met netcongestie wil een grote elektrische ketel plaatsen. Wat is de eerste vraag?',
-          options: ['Welk ketelmerk het beste rendementslabel heeft', 'Past het binnen het gecontracteerd vermogen', 'Hoeveel kWh hij in een jaar zal verbruiken', 'Welke leverancier hem het snelst kan leveren'],
+          options: ['Wordt de stoom goedkoper dan met een gasketel', 'Past het binnen het gecontracteerd vermogen', 'Hoeveel kWh hij in een jaar zal verbruiken', 'Hoeveel CO₂ de fabriek ermee bespaart'],
           answer: 'Past het binnen het gecontracteerd vermogen',
           why: 'Bij congestie is de grens het vermogen in kW op de aansluiting, niet de energieprijs; past het niet, vraag dan of hij kan draaien als het net ruimte heeft.',
         },
@@ -424,9 +426,9 @@ export default {
         },
         {
           q: 'Een fabriek met veel frequentieregelaars heeft een condensatorbank waarvan steeds de zekeringen springen. Wat is de waarschijnlijkste oorzaak?',
-          options: ['De bank is te klein voor de belasting van de fabriek', 'De netfrequentie verloopt in de loop van de dag', 'De motoren zijn overbelast in de nachtploeg', 'Resonantie met harmonischen: niet gesperd'],
+          options: ['De bank is te klein voor de belasting van de fabriek', 'De aanloopstroom van de motoren op de regelaars', 'De bank compenseert te veel en levert terug', 'Resonantie met harmonischen: niet gesperd'],
           answer: 'Resonantie met harmonischen: niet gesperd',
-          why: 'Condensatoren en transformator resoneren rond de 5e of 7e harmonische; een gesperde bank legt die resonantie eronder.',
+          why: 'Condensatoren en transformator resoneren rond de 5e of 7e harmonische; een gesperde bank legt die resonantie eronder. Motoren op een regelaar lopen juist rustig aan, en te veel compenseren verhoogt vooral de spanning.',
         },
         {
           q: 'Welke van deze belastingen veroorzaken een lage arbeidsfactor? Kies alle juiste antwoorden.',
@@ -1090,6 +1092,7 @@ export default {
       title: 'Een beleid voor repareren of vervangen',
       pre: [
         {
+          lintOk: 'Bij een nieuwe motor valt de rekening voor aansluiten op; over 15 jaar is stroom veel meer.',
           q: 'Een motor draait 15 jaar lang het grootste deel van het jaar. Welke kostenpost is over zijn leven meestal het grootst?',
           options: ['Het stroomverbruik', 'Zijn aanschafprijs', 'Reparaties en herwikkelen', 'Installatie en bekabeling'],
           answer: 'Het stroomverbruik',
@@ -1554,6 +1557,7 @@ export default {
       title: 'Harmonischen en andere bijwerkingen van regelaars',
       pre: [
         {
+          lintOk: 'Een echt verschijnsel met de netfrequentie dat vaak met harmonischen wordt verward.',
           q: 'Wat zijn harmonischen op een net van 50 Hz?',
           hint: 'Het woord komt uit de muziek: denk aan de boventonen boven een grondtoon.',
           options: ['Korte spanningsdips als grote motoren starten', 'Stromen op hele veelvouden van 50 Hz', 'Een langzaam verloop van de frequentie op het net', 'Energie die een regelaar terugstuurt naar het net'],
@@ -1971,6 +1975,7 @@ export default {
           why: 'Elke bar kost ruwweg 7% compressorenergie; twee bar lager is dus zo’n 14% minder, en bij lagere druk lekt er ook minder weg.',
         },
         {
+          lintOk: 'Een echt meetinstrument uit de persluchtwereld; het meet vocht, geen lekken.',
           q: 'Een fabriek wil de lekken in een hal opsporen. Welk hulpmiddel past het best?',
           options: ['Een stroomtang om de kabel van de compressor', 'Een ultrasone detector die het sissen hoort', 'Een dauwpuntmeter in de persluchtleiding', 'Een trillingsmeter op de lagers van de compressor'],
           answer: 'Een ultrasone detector die het sissen hoort',
@@ -1978,7 +1983,7 @@ export default {
         },
         {
           q: 'Eén machine heeft 7,5 bar nodig; al het andere werkt op 6 bar. Het net draait op 8 bar. Wat is de beste aanpak?',
-          options: ['Het hele net voor de zekerheid op 8 bar houden', 'Die machine lokaal boosten, de rest verlagen', 'Het net naar 9 bar zetten voor wat marge', 'Een tweede compressor zodat 8 bar blijft'],
+          options: ['Het hele net voor de zekerheid op 8 bar houden', 'Die machine lokaal boosten, de rest verlagen', 'Het net op 7,5 bar zetten, wat die machine vraagt', 'Een tweede compressor zodat 8 bar blijft'],
           answer: 'Die machine lokaal boosten, de rest verlagen',
           why: 'Een booster of dikkere aanvoerleiding voor die ene machine laat het net zakken; één veeleisende gebruiker hoort niet de druk, en de energiekosten, van de hele fabriek te bepalen.',
         },
@@ -2298,9 +2303,9 @@ export default {
         },
         {
           q: 'Eén verpakkingsmachine heeft heel droge lucht nodig. Een engineer stelt een adsorptiedroger met −40 °C dauwpunt voor de hele fabriek voor. Wat vraag je eerst?',
-          options: ['Welk compressormerk het best bij de droger past', 'Of de droger buiten kan worden geplaatst', 'Of de fabrieksdruk een bar omhoog kan', 'Welke gebruikers echt zo droog nodig hebben'],
+          options: ['Hoeveel lucht zo’n droger voor zichzelf gebruikt', 'Of de droger buiten kan worden geplaatst', 'Of een koeldroger ook −40 °C dauwpunt haalt', 'Welke gebruikers echt zo droog nodig hebben'],
           answer: 'Welke gebruikers echt zo droog nodig hebben',
-          why: 'Een adsorptiedroger gebruikt een deel van de lucht om te regenereren; alles drogen voor één gebruiker verspilt energie. Een lokale droger kan volstaan.',
+          why: 'Een adsorptiedroger gebruikt een deel van de lucht om te regenereren; alles drogen voor één gebruiker verspilt energie. Een lokale droger kan volstaan. Een koeldroger komt niet verder dan zo’n +3 °C.',
         },
         {
           q: 'Systeem A levert lucht tegen 6 kW per m³/min, systeem B tegen 9. De stroomprijs is gelijk. Wat klopt?',

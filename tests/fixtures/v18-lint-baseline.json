@@ -9,9 +9,7 @@
   "eng.safety": {
     "offtopic": 29
   },
-  "eng.power": {
-    "offtopic": 13
-  },
+  "eng.power": {},
   "eng.spc": {},
   "eng.reliability": {},
   "eng.machining": {
