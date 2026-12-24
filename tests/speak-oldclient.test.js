@@ -111,3 +111,31 @@ test('the module "What you say" opens for someone with a speaking history: nothi
   for (const k of [...KEPT, 'courseReviews']) assert.deepEqual(a[k], s[k], k);
   assert.deepEqual(a.courses.speak, s.courses.speak);
 });
+
+// ---- The spoken gold check (courses.speak.spoken) ----
+// Two older clients: the v18 one (drops courses.speak on its own reload) and the one before world knowledge
+// (keeps courses.speak with fields it does not know).
+for (const [name, dir] of [['v18', 'v18-client'], ['pre-world', 'pre-world-client']]) {
+  test(`a spoken rating survives a ${name} client in between, and its gold stays`, async () => {
+    const sync = await import(`./fixtures/${dir}/sync.js`);
+    const storage = await import(`./fixtures/${dir}/storage.js`);
+    const reloadThat = (s) => { const b = mem(); storage.save(b, s); return storage.load(b); };
+    const through = (local, cloud) => { const m = sync.mergeStates(local, JSON.parse(JSON.stringify(cloud))); return { local: m, cloud: sync.syncable(m) }; };
+    const { setSpoken } = await import('../src/core/spoken.js');
+    let a = setSpoken(speakLesson(newPhone()), 'speak.words', 4, 100);
+    a = { ...a, courses: { ...a.courses, speak: { ...a.courses.speak, medals: { 'speak.words': { tier: 'gold', ts: 101 } } } } };
+    let cloud;
+    ({ local: a, cloud } = syncNew(a, syncable(newPhone())));
+    let b = oldPhone();
+    for (let i = 0; i < 2; i++) { ({ local: b, cloud } = through(b, cloud)); assert.deepEqual(cloud.courses.speak.spoken, a.courses.speak.spoken, `old sync ${i}`); b = reloadThat(b); }
+    // the new phone rates it higher; a stale old copy pushes the lower one back once; the next new sync heals it
+    a = setSpoken(a, 'speak.words', 5, 200);
+    ({ local: a, cloud } = syncNew(a, cloud));
+    ({ local: b, cloud } = through(b, cloud));
+    ({ local: a, cloud } = syncNew(reloadNew(a), cloud));
+    assert.deepEqual(cloud.courses.speak.spoken, { 'speak.words': { ts: 200, rating: 5 } });
+    assert.deepEqual(cloud.courses.speak.medals['speak.words'], { tier: 'gold', ts: 101 });
+    const fresh = syncNew(reloadNew(defaultState()), cloud).local;
+    assert.deepEqual(fresh.courses.speak.spoken, { 'speak.words': { ts: 200, rating: 5 } });
+  });
+}

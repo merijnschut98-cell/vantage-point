@@ -2928,4 +2928,9 @@ export default {
       ],
     },
   ],
+  // The set piece for gold: one recording of it that he rates himself (ui/spokencheck.js).
+  setPiece: {
+    task: 'Tell a team in about a minute about one change in your work, for example a daily stand-up that starts fifteen minutes earlier from Monday: what changes, why, and what you ask of them. Be quiet for a moment before your main point, stress the words that matter and let your voice fall at the end of each sentence.',
+    voice: { kind: 'free', seconds: 75, measure: ['pauses', 'pace', 'pitch', 'endings'], check: ['pauseAtKey', 'keyWord', 'fallEnd', 'calmPace'], compare: 'none' },
+  },
 };
