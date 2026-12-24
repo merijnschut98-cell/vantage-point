@@ -122,56 +122,56 @@ export default {
           "why": "The measurements show where the work waits, not why. That turns a possible cause into a likely one. It is verified only when you see the wait move along with the number of people."
         },
         {
-          "q": "You build a fishbone for late requests at a grid operator’s office. Which headings fit a service best?",
+          "q": "Customers wait too long for an answer to their request. With your team you look for causes in a fishbone diagram: a drawing with one branch per group of causes. This is office work, not a factory. Which groups fit best?",
           "options": [
             "People, policies, procedures and place",
-            "Problem, cause, effect and solution, as on an A3",
-            "Man, machine, method, material, measurement and mother nature, the 6M of production",
-            "Define, Measure, Analyse, Improve and Control, the phases of the project"
+            "Problem, cause, effect and solution",
+            "Man, machine, method, material, measurement and mother nature",
+            "Measure, analyse, improve and control"
           ],
           "answer": "People, policies, procedures and place",
-          "why": "For services, people, policies, procedures and place are the usual headings. The 6M belong to production; the phases and the A3 parts are not cause categories."
+          "why": "In an office, work usually gets stuck on people, policies, procedures or the place where it happens. The six groups with an M were made for a factory, with machines and material. Problem and solution, or the phases of a project, are not groups of causes."
         },
         {
-          "q": "What do you do with the answer to each why question in a 5 why?",
+          "q": "A quote went out too late. You ask why, and at each answer you ask why again. This approach is called “5 whys”. When do you stop asking?",
           "options": [
-            "You ask why five times and stop at the fifth answer, whatever it is",
-            "You ask who is responsible for the answer and note the name next to the cause",
-            "You ask why again, until you reach a cause you can act on",
-            "You ask what the best solution for the possible cause is and test it in a small pilot"
+            "When you have the fifth answer, whatever it is",
+            "When you know whose quote it was that went out late",
+            "When you reach a cause that you can act on",
+            "When you have a solution that you can try out"
           ],
-          "answer": "You ask why again, until you reach a cause you can act on",
-          "why": "The chain stops at a cause you can act on; five is a rule of thumb. Noting names turns the process into a search for blame, and testing solutions comes later."
+          "answer": "When you reach a cause that you can act on",
+          "why": "An answer is often itself the result of something else. Fix that and the problem comes back. Five is a rule of thumb: sometimes three is enough, sometimes it takes seven. A name does not tell you why it went wrong, and you choose a solution once you know the cause."
         },
         {
-          "q": "Which description fits a root cause best?",
+          "q": "Your team found a number of possible causes of late quotes. You want to deal with the root cause, so that the problem does not come back. Which cause are you looking for?",
           "options": [
-            "The cause most team members voted for",
+            "The cause that most team members voted for",
             "The cause with the biggest effect, even when nobody can act on it",
-            "The first cause the data from Measure point to",
-            "The deepest cause you can still act on"
+            "The first cause that the measurements point to",
+            "The deepest cause that you can still act on"
           ],
-          "answer": "The deepest cause you can still act on",
-          "why": "A root cause is the deepest cause you can act on. Popularity and the first clue say nothing about that; a cause nobody can act on is no handle for Improve."
+          "answer": "The deepest cause that you can still act on",
+          "why": "If you take the first cause you see, there is often something behind it and the problem returns. So you dig deeper, down to the point where you can still change something. A cause that nobody can act on is no use to your project."
         }
       ],
       "practice": [
         {
-          "q": "You explain to a colleague what Analyse is about. Which things belong to Analyse? Select all that apply.",
+          "q": "Your improvement project runs in fixed phases. You now know how long customers wait, and the analysis phase starts. What does your team do in that phase? Select all that apply.",
           "kind": "all",
           "options": [
-            "Putting a countermeasure in place and measuring whether it works",
-            "Organising possible causes, for example on a fishbone diagram",
-            "Using data to show which causes are likely",
-            "Redoing the baseline from Measure with more samples",
-            "Narrowing the list to verified root causes that the sponsor accepts"
+            "Introduce a solution and measure whether it works",
+            "Sort possible causes, for example in a fishbone diagram",
+            "Use figures to check which causes are likely",
+            "Measure today’s waiting time again, with more requests",
+            "Keep the causes that have been shown and bring the sponsor along"
           ],
           "answers": [
-            "Organising possible causes, for example on a fishbone diagram",
-            "Using data to show which causes are likely",
-            "Narrowing the list to verified root causes that the sponsor accepts"
+            "Sort possible causes, for example in a fishbone diagram",
+            "Use figures to check which causes are likely",
+            "Keep the causes that have been shown and bring the sponsor along"
           ],
-          "why": "Analyse organises the possible causes, tests them with data and ends with verified root causes. Putting a countermeasure in place belongs to Improve, and the baseline is already done in Measure."
+          "why": "In the analysis phase you find out why customers wait so long: you sort ideas, test them with figures and keep what holds. The measuring is done. Introducing a solution comes next, because otherwise you may fix something that is not the cause."
         },
         {
           "q": "You are looking for the cause of a problem: from a long list of ideas to one solution. Put the steps in the right order.",
@@ -385,21 +385,21 @@ export default {
       ],
       "practice": [
         {
-          "q": "In a cause-and-effect matrix your team gives each possible cause a score: how strongly is it linked to the problem? Which statements about such a matrix are true? Select all that apply.",
+          "q": "Your team scores possible causes in a table: how strongly is each cause linked to each complaint? Important complaints count more heavily. Which statements about such a table are true? Select all that apply.",
           "kind": "all",
           "options": [
             "The cause with the highest score has been proven by it",
             "You write a reason next to each score, so that someone else can check it",
-            "The weight in the matrix says how strong a cause is",
+            "If a complaint counts double, its cause is twice as strong as well",
             "Measurements you already have help to give the scores",
-            "With the matrix you choose which causes you will test"
+            "With the table you choose which causes you will test"
           ],
           "answers": [
             "You write a reason next to each score, so that someone else can check it",
             "Measurements you already have help to give the scores",
-            "With the matrix you choose which causes you will test"
+            "With the table you choose which causes you will test"
           ],
-          "why": "The matrix puts opinions in order, so that you can choose what to test. So a high score proves nothing. The weight belongs to the effect: it says how important a complaint or problem is, not how strong a cause is."
+          "why": "The table (a cause-and-effect matrix) sorts what you think, so that you can choose what to test. A high score is still an estimate and proves nothing. A heavier complaint tells you how important that complaint is, not how strong a cause is."
         },
         {
           "q": "On the wall hang 30 notes with possible causes of a problem. How do you get to the few you really investigate? Put the steps in the right order.",
@@ -611,14 +611,14 @@ export default {
           "kind": "all",
           "options": [
             "The biggest risks, with probability, impact and who watches them",
-            "For each requirement that does not fit: the decision, who carries it out and when",
+            "For each requirement the system cannot meet: what you will do, who does it and when",
             "The conditions for taking the system into use later",
             "An overview of the causes of errors in the old process",
             "What has to wait for what, and which of that sets the end date"
           ],
           "answers": [
             "The biggest risks, with probability, impact and who watches them",
-            "For each requirement that does not fit: the decision, who carries it out and when",
+            "For each requirement the system cannot meet: what you will do, who does it and when",
             "The conditions for taking the system into use later",
             "What has to wait for what, and which of that sets the end date"
           ],
@@ -692,15 +692,15 @@ export default {
       "title": "Causes outside your scope",
       "pre": [
         {
-          "q": "Deming estimated that about 94% of troubles belong to the system and not to the people. What follows for the question who made the error?",
+          "q": "A request was handled wrongly and a manager asks: “Who did this?” Quality thinker Deming estimated that 94% of problems come from the way the work is set up. What do you do if you follow his idea?",
           "options": [
-            "You look for the person with most errors, as the other 6% stays with people",
-            "You first ask what in the system made the error likely, before you look at the person",
-            "You drop the question, since errors are unavoidable in any system",
-            "You report the error to the person’s manager so that they can adjust"
+            "Look for the colleague with the most errors, since 6% is down to people",
+            "First ask what made the error so easy, and look at the person after that",
+            "Let the question rest, since errors simply happen wherever people work",
+            "Pass the name on to the manager, so that they can correct the colleague"
           ],
-          "answer": "You first ask what in the system made the error likely, before you look at the person",
-          "why": "If most troubles belong to the system, a cause is more likely in the system. The 94% is Deming’s estimate, not a measured law; it is a reason to look at the system first."
+          "answer": "First ask what made the error so easy, and look at the person after that",
+          "why": "If the form or the time pressure invites an error, someone else will make it tomorrow. A name does not solve that. The 94% is Deming’s estimate and not a measurement, but it is a good reason to look at the work first."
         }
       ],
       "parts": [
@@ -805,15 +805,15 @@ export default {
           "why": "In private the sponsor can change their own rule without losing face. Going straight to the steering group is honest too, and better if the sponsor asks to discuss everything there or if that group decides on the rule."
         },
         {
-          "q": "A pareto in the report puts “human error” at the top, with 38% of the returns. Which question do you ask first?",
+          "q": "Customers often send an order back. The report gives “human error” as the largest cause, at 38%. You want to know what you can change. What do you ask first?",
           "options": [
-            "Which employees make the most errors, so that they can be coached",
-            "How many errors per employee are acceptable, as a target for Improve",
-            "Whether the training material is up to date, since errors point to a training gap",
-            "What made the error likely: the form, the screen or the time pressure"
+            "Which employees make the most errors, so that someone can coach them",
+            "How many errors per employee we accept, so that there is a target",
+            "Whether the training is up to date, since people who err know too little",
+            "What makes it easy to go wrong: the form, the screen or the time pressure"
           ],
-          "answer": "What made the error likely: the form, the screen or the time pressure",
-          "why": "Human error is a description, not a cause. The question about the conditions finds something you can change. Coaching, training and a norm per person leave the system untouched."
+          "answer": "What makes it easy to go wrong: the form, the screen or the time pressure",
+          "why": "“Human error” says that something went wrong, but not why. You can do something about an unclear form or too much time pressure, and that helps the next colleague too. Coaching, training or a maximum per person leaves such a form as it is."
         },
         {
           "q": "Your team asked “why?” five times and ended at: requests are late because there are too few planners. But requests are also late in weeks with enough planners. What do you conclude from that?",
@@ -857,27 +857,27 @@ export default {
           "why": "The head of that department hears it first, then the sponsor can choose, and your own work goes on. Leaving the cause out or quietly extending your project hides something from the people who rely on your report."
         },
         {
-          "q": "A new colleague asks what the terms you used today mean. Match each term to its description.",
+          "q": "Wrong orders were sent out and your team is finding out how that could happen. A colleague uses four terms that you do not know. Match each term to what it means.",
           "kind": "match",
           "pairs": [
             [
               "Human error",
-              "A description where the search stops, not a cause"
+              "A description at which the search often stops too early"
             ],
             [
               "Just culture",
-              "Asking what made the error likely, not who"
+              "Asking what made it so easy to go wrong, instead of who did it"
             ],
             [
               "Contributing causes",
-              "Several causes that together create the problem"
+              "Things that each explain a part and together let it go wrong"
             ],
             [
               "System",
-              "Rules, set-up and means that management owns"
+              "The rules, set-up and means that people have to work with"
             ]
           ],
-          "why": "Human error only describes, and just culture asks about the conditions. Contributing causes work together, and the system is what management owns."
+          "why": "If you write down “human error”, your research seems finished while there is nothing yet that you can change. With a just culture people dare to tell what happened. That is how you find the contributing causes, and those are often in the system, which management is responsible for."
         }
       ],
       "situation": {
@@ -1022,7 +1022,7 @@ export default {
       "said": "What you hear on projects: “They are all separate causes. Everything is equally important.”",
       "recall": [
         {
-          "q": "A pareto of 150 failed home visits has bars of 51, 45, 27, 15, 8 and 4. Where does the cumulative line stand at the third bar?",
+          "q": "The reason for 150 failed home visits was counted: 51, 45, 27, 15, 8 and 4 times. In a Pareto chart these are bars from large to small, with a line that adds up their shares. At what percentage is the line at the third bar?",
           "options": [
             "18%",
             "64%",
@@ -1034,28 +1034,28 @@ export default {
           "hint": "The line is a running total, read as a share of all the cases."
         },
         {
-          "q": "What does the line in a pareto chart show?",
+          "q": "A Pareto chart shows why requests are late: one bar per reason, from large to small. Above the bars a line climbs. What do you read from that line?",
           "hint": "Picture the chart and follow the line to its very end. Where does it finish?",
           "options": [
-            "The trend of the count per category over time, to see whether it improves",
-            "The cumulative share of the total after each bar, from left to right",
-            "The average count per category",
-            "The target each category has to reach"
+            "Whether a reason came up more or less often in recent weeks",
+            "What share of the total the bars up to that point make together",
+            "How many requests belong to a reason on average",
+            "Which number you agreed on as the target per reason"
           ],
-          "answer": "The cumulative share of the total after each bar, from left to right",
-          "why": "The line is the cumulative percentage. A trend over time belongs to a run chart; an average or target is not in a pareto."
+          "answer": "What share of the total the bars up to that point make together",
+          "why": "The line starts at the share of the first bar and adds one bar at a time, up to 100%. So you see how much you solve by tackling the first two or three reasons. Whether things improve over time shows in a line chart per week."
         },
         {
-          "q": "What did Juran mean by “the vital few” in a pareto chart?",
+          "q": "Quality thinker Juran had a tip for problems with many causes: start with “the vital few”. Which causes did he mean?",
           "hint": "Juran set them against the “useful many”. On what could he have split the two?",
           "options": [
-            "The first few categories that together cause most of the loss",
-            "The categories that are cheapest to fix",
-            "The categories above the 80% line, whatever they cost to remove",
-            "The categories customers complain about most"
+            "The few causes that together make up most of the problem",
+            "The few causes that take little time and money to remove",
+            "The causes that rise above the 80% line in a chart",
+            "The causes that customers complain about most often"
           ],
-          "answer": "The first few categories that together cause most of the loss",
-          "why": "The vital few are the first categories that together make most of the loss. Complaints, cost of fixing and a fixed 80% line are different questions."
+          "answer": "The few causes that together make up most of the problem",
+          "why": "Often a few causes bring most of the loss. Tackle those and you solve a lot with little work. Cheap causes or many complaints are good to know about, but they do not tell you how large the share is. A fixed line at 80% is not part of the idea."
         },
         {
           "q": "A Pareto chart shows seven causes, from large to small. The line above them adds up their share: 34, 61, 76, 87, 93, 97 and 100%. After the so-called bend, each further cause adds only a little. Where is the bend here?",
@@ -1071,31 +1071,31 @@ export default {
       ],
       "practice": [
         {
-          "q": "You look at a pareto chart of late requests. What can you read from it directly? Select all that apply.",
+          "q": "A chart shows how often each reason for a late request occurs: bars from large to small, with a line that adds up their shares (a Pareto chart). What can you read from it directly? Select all that apply.",
           "kind": "all",
           "options": [
-            "Why a category happens so often",
-            "Which category weighs most in euros",
+            "Why one reason comes up so often",
+            "Which reason costs the company the most money",
             "Whether the problem has been shrinking in recent weeks",
-            "Which few categories together carry most of the problem",
-            "In which order the categories stand, from large to small"
+            "Which few reasons together make up most of the problem",
+            "Which reason comes first, and which comes after it"
           ],
           "answers": [
-            "Which few categories together carry most of the problem",
-            "In which order the categories stand, from large to small"
+            "Which few reasons together make up most of the problem",
+            "Which reason comes first, and which comes after it"
           ],
-          "why": "A pareto shows the order and the cumulative share, so where the problem sits. Why, the cost in euros and the development over time are not in it."
+          "why": "The bars are counts, so you see what happens often and how much that is together. Why a reason is so common, what it costs and whether things improve are not in it. For that you have to go and look at the work, collect amounts or count per week."
         },
         {
-          "q": "Put the steps for reading a pareto in a sensible order.",
+          "q": "A Pareto chart shows causes as bars, from large to small, with a line that adds up their shares. How do you use it to choose which causes to tackle? Put the steps in the right order.",
           "kind": "order",
           "items": [
-            "See which bars on the left are largest",
-            "Read the cumulative percentage off the line",
-            "Find where the line flattens, the bend",
-            "Choose the bars before the bend as the vital few"
+            "See which bars are the largest",
+            "Read from the line how much those large bars are together",
+            "Follow the line from there to the point where it almost levels off",
+            "Choose the bars that stand before that point"
           ],
-          "why": "First you see the big bars, then you read how much they cover together, then you look for the bend and only then do you choose the vital few."
+          "why": "A percentage on the line means something once you know which bars are in it. From there you look for the bend: the point where the next bar adds very little. Without that bend you do not know at which cause you can stop."
         }
       ],
       "situation": {
@@ -1142,15 +1142,15 @@ export default {
       "title": "Building a pareto and stratifying",
       "pre": [
         {
-          "q": "You have a spreadsheet of 200 records of late requests and a column with the reason as free text. You want to make a pareto. What do you do first?",
+          "q": "In a list of 200 late requests, colleagues wrote down the reason in their own words. You want a chart with one bar per kind of reason. What do you do first?",
           "options": [
-            "Sort the records by reason and take the longest group as the first bar",
-            "Fix a list of categories and link each record to one category",
-            "Compute the cumulative percentages on the free text",
-            "Split the records by region to see which region scores worst"
+            "Sort the list by text and take the text that occurs most as the first bar",
+            "Fix a list of kinds of reasons and put each request under one kind",
+            "Work out a percentage per written reason and add those up",
+            "Split the requests by region and see which region scores worst"
           ],
-          "answer": "Fix a list of categories and link each record to one category",
-          "why": "Without fixed categories you count loose sentences. First categories, then count, sort and add up; stratifying comes after."
+          "answer": "Fix a list of kinds of reasons and put each request under one kind",
+          "why": "“Drawing missing” and “no drawing with request” are the same reason, but a computer counts them as two. Once each request belongs to one kind, you can count and sort. Looking per region is a good next step."
         }
       ],
       "parts": [
@@ -1228,7 +1228,7 @@ export default {
       "said": "What you hear on projects: “We already have the figures, it is just a few percent per region.”",
       "recall": [
         {
-          "q": "A team counted why 250 permit requests were rejected: other 25, wrong fee 15, missing drawing 110, wrong address 20, unsigned form 80. In a correctly built pareto, where does the cumulative line stand after the third bar?",
+          "q": "A team counted why 250 requests were rejected: other 25, wrong fee 15, drawing missing 110, wrong address 20, not signed 80. A Pareto chart puts those bars in the right order and adds up their shares with a line. Where is it after the third bar?",
           "options": [
             "60%",
             "84%",
@@ -1236,30 +1236,30 @@ export default {
             "93%"
           ],
           "answer": "84%",
-          "why": "Sort first, with “other” last: 110, 80, 20, 15, 25. The first three are 210 of 250, so 84%. 86% puts “other” third by its size, 60% adds the first three as listed and 93% leaves “other” out of the total.",
+          "why": "The bars go from large to small, with “other” last, because that is not a real reason: 110, 80, 20, 15, 25. The first three are 210 of the 250: 84%. At 86% you put “other” third, at 60% you added up the row in the question, and at 93% you left “other” out of the total.",
           "hint": "Think about which order the bars go in before you add anything."
         },
         {
-          "q": "Of the 30 quotes with missing site data, 24 come from region North, which supplies 25% of all requests. What do you read from this?",
+          "q": "In 30 quotes the site data are missing. Of these, 24 come from region North, while North sends in a quarter of the requests. What is a good conclusion?",
           "options": [
-            "That region North is the cause and that the staff there need extra training",
-            "That the split is too small to say anything, because 24 is a small number",
-            "A concentration: 80% comes from a region with 25% of the volume, so look at what North does differently",
-            "That the pareto is wrong, because a region with 25% of the volume cannot cause 80%, so the data must be redone"
+            "North is the cause, so the staff there need extra training",
+            "With 24 quotes you know too little to go and look at North now",
+            "It goes wrong strikingly often in North, so see what they do differently",
+            "The count is wrong, since a quarter of the requests cannot give 80%"
           ],
-          "answer": "A concentration: 80% comes from a region with 25% of the volume, so look at what North does differently",
-          "why": "24 of 30 is 80%, with 25% of the volume: a clear concentration. It is a clue to where you look, not proof of a cause or of a training need; 24 records are enough for such a difference."
+          "answer": "It goes wrong strikingly often in North, so see what they do differently",
+          "why": "24 of the 30 is 80%, and you would expect around 25%. Such a concentration shows you where to look. Why it goes wrong there you do not know yet: perhaps North uses a different form. So training straight away is too early."
         },
         {
-          "q": "Why do you always put the category “other” as the last bar in a pareto, even if its count is larger than that of a small category?",
+          "q": "You make a chart of reasons why requests are late, with the bars from large to small. “Other” has 25 cases, more than some other reasons. Still you put that bar last. Why?",
           "options": [
-            "Because otherwise the cumulative percentages do not reach 100%",
-            "Because it is a collection of small cases; among the bars it would look like one real cause",
-            "Because other holds no records worth counting",
-            "Because the chart must run from important to unimportant from left to right, and that holds for other too"
+            "Otherwise the added percentages do not end at 100%",
+            "It is a bin of loose cases, which looks like one reason among the other bars",
+            "“Other” holds cases that are not worth the effort of counting",
+            "A chart runs from important to unimportant, and “other” is unimportant"
           ],
-          "answer": "Because it is a collection of small cases; among the bars it would look like one real cause",
-          "why": "“Other” is not a cause but a leftover group. In last place it does not pose as one cause. The percentages also add up if it sits elsewhere, and it is not unimportant by definition: it has to stay small."
+          "answer": "It is a bin of loose cases, which looks like one reason among the other bars",
+          "why": "You cannot solve “other”, because it holds very different cases. In the middle of the chart the reader takes it for one reason that you can tackle. It is not unimportant: if the bar grows large, read the cases and give them a name."
         },
         {
           "q": "For 200 late requests someone wrote down in their own words why they were late. You want to make a chart of the reasons, but there are no fixed groups yet. How do you go about it?",
@@ -1275,44 +1275,44 @@ export default {
       ],
       "practice": [
         {
-          "q": "You build a pareto from 200 records with free text as the reason. What do you do? Select all that apply.",
+          "q": "For 200 late requests the reason is written in colleagues’ own words. You count the reasons and make a chart. How do you make sure that others can trust your count? Select all that apply.",
           "kind": "all",
           "options": [
-            "Read a sample and build the categories from it",
-            "Put “other” first as the largest bar",
-            "Have a second person classify ten records to check",
-            "Put the source and the period on the chart",
+            "Read part of the reasons and make groups based on those",
+            "Put “other” first if that is the largest bar",
+            "Have a colleague sort ten requests and compare your choices",
+            "State next to the chart where the data come from and from which period",
             "Count the words that occur most and make a bar per word"
           ],
           "answers": [
-            "Read a sample and build the categories from it",
-            "Have a second person classify ten records to check",
-            "Put the source and the period on the chart"
+            "Read part of the reasons and make groups based on those",
+            "Have a colleague sort ten requests and compare your choices",
+            "State next to the chart where the data come from and from which period"
           ],
-          "why": "A sample, a check by a second person and the source with period make the pareto checkable. Other belongs at the end, and counting words does not give categories."
+          "why": "Groups that come from the texts themselves fit what really happened. If a colleague picks the same groups, they are clear. With source and period someone can recount it. Counting loose words misleads: “late” is everywhere, but it is not a reason."
         },
         {
-          "q": "A colleague uses words from this topic that you do not know. Match each term to its description.",
+          "q": "With a colleague you count why requests are late, and you make a chart of it. Match each term she uses to what it means.",
           "kind": "match",
           "pairs": [
             [
               "Stratifying",
-              "Splitting the data by a factor, such as channel or region"
+              "Dividing up the data, for example by region"
             ],
             [
               "Tally sheet",
-              "A list where you put a stroke per category"
+              "A sheet where you put a stroke per reason"
             ],
             [
               "Cumulative percentage",
-              "The running share of the total up to and including that bar"
+              "How much of the total the first few bars are together"
             ],
             [
               "Concentration",
-              "A group that contributes much more than its share"
+              "A group where it goes wrong far more often than you would expect"
             ]
           ],
-          "why": "Stratifying is splitting by a factor, and a concentration is what you see there. A tally sheet is counting with strokes, and the cumulative percentage is the running line."
+          "why": "With a tally sheet you keep track of how often something happens. Then you stratify, and a concentration stands out: that is where you go and look. The cumulative percentage tells you how much you solve by tackling the largest reasons."
         }
       ],
       "situation": {
@@ -1951,20 +1951,20 @@ export default {
       ],
       "practice": [
         {
-          "q": "Your team wants to know whether a theory is proven. What counts as evidence? Select all that apply.",
+          "q": "Your team thinks requests are late because forms come in incomplete. You want to know whether that is true. What counts as evidence? Select all that apply.",
           "kind": "all",
           "options": [
-            "The opinion of the most experienced planner in the room",
-            "A story about one striking request",
-            "A count from the process, with the same definitions as the baseline",
-            "The feeling that you see it often",
-            "A measurement that could also have shown the opposite"
+            "The opinion of the planner with the most experience",
+            "The story of one request that sat there for weeks",
+            "A count from the system, in which “late” means the same throughout",
+            "The feeling in the team that it happens often",
+            "A measurement that could also have shown that it is not true"
           ],
           "answers": [
-            "A count from the process, with the same definitions as the baseline",
-            "A measurement that could also have shown the opposite"
+            "A count from the system, in which “late” means the same throughout",
+            "A measurement that could also have shown that it is not true"
           ],
-          "why": "Evidence is a measurement or count that could also have come out differently. An opinion, a story about one case and a feeling are clues, not evidence."
+          "why": "With a measurement or a count you can turn out to be wrong, and that is why it means something when you are right. An opinion or a feeling does not change with the facts. One request may be an exception. They are still useful: they tell you what to measure."
         },
         {
           "q": "You are investigating a problem and everyone in the team calls something out. You want to keep apart what is certain and what is not. Match each kind of statement to what belongs with it.",
@@ -2196,27 +2196,27 @@ export default {
           "why": "A large group almost always has more late requests, so you compare the share and not the number. With the same definition, source and period you know that a difference really lies between the groups."
         },
         {
-          "q": "You explain three tools to a colleague. Match each term to its description.",
+          "q": "With a colleague you look at figures per week, to see where waiting time comes from and whether an improvement works. Match each term she uses to what it means.",
           "kind": "match",
           "pairs": [
             [
               "Scatter plot",
-              "Each dot is a week, with cause and effect on the two axes"
+              "A chart with one dot per week, which sets two things against each other"
             ],
             [
               "Median",
-              "The middle number when you put the values in order"
+              "The middle number when you put them all in order"
             ],
             [
               "Run chart",
-              "A number over time, with the median as a line"
+              "A chart that follows one number over time"
             ],
             [
               "Shift",
-              "Six or more points in a row on the same side of the median"
+              "Six or more weeks in a row on the same side of the middle"
             ]
           ],
-          "why": "A scatter plot shows cause and effect per week, and the run chart shows a number over time. The median is the middle value, and a shift is a run on one side of it."
+          "why": "A scatter plot shows whether two things rise together, such as workload and waiting time. A run chart shows whether something changes after you stepped in. The median is the middle in it. If a run of weeks is on one side of it, chance is unlikely."
         }
       ],
       "situation": {
@@ -2411,22 +2411,22 @@ export default {
       ],
       "practice": [
         {
-          "q": "Two graphs seem to rise together, but that need not be a cause. What can explain the relation without one causing the other? Select all that apply.",
+          "q": "In a chart the number of sick colleagues and the number of errors rise together. Still, one need not come from the other. What else can be behind it? Select all that apply.",
           "kind": "all",
           "options": [
-            "A third factor, such as volume, that pushes both up",
-            "A trend line drawn in the chart",
-            "Chance, because the data have few points",
-            "Regression to the mean after an extreme week",
-            "A chosen period that happened to turn out well"
+            "Something else that pushes both up, such as a heavy workload",
+            "The line that someone drew in the chart",
+            "Chance, because just a few weeks were measured",
+            "An extreme week, after which figures return to normal by themselves",
+            "A period that was picked because it looked that way there"
           ],
           "answers": [
-            "A third factor, such as volume, that pushes both up",
-            "Chance, because the data have few points",
-            "Regression to the mean after an extreme week",
-            "A chosen period that happened to turn out well"
+            "Something else that pushes both up, such as a heavy workload",
+            "Chance, because just a few weeks were measured",
+            "An extreme week, after which figures return to normal by themselves",
+            "A period that was picked because it looked that way there"
           ],
-          "why": "A third factor, chance with few points, regression to the mean and a picked period can all give a relation without a cause. A drawn line does not change the data."
+          "why": "A heavy workload can make people ill and also cause errors. With few weeks, one extreme week or a handily chosen period, a link soon seems to appear. So look at more weeks before you name a cause. A drawn line changes nothing in the figures."
         },
         {
           "q": "You want to know whether something really is the cause of a problem. Match each term to what it means.",
@@ -3075,20 +3075,20 @@ export default {
       ],
       "practice": [
         {
-          "q": "Why does work wait in a process? Select all that apply.",
+          "q": "A request takes one hour of work, but it is ready after a week. The rest of the time it lies still somewhere. What can make work sit like that? Select all that apply.",
           "kind": "all",
           "options": [
-            "It arrives faster than it leaves",
-            "The work is done too slowly",
-            "There are too few steps in the map",
-            "The customer orders too often",
-            "It is held until a batch is full"
+            "Work comes in faster than it gets finished",
+            "The staff work too slowly on the request",
+            "The process was drawn with too few steps",
+            "The customer is in no hurry for the request",
+            "Colleagues save up requests and pass them on in one go"
           ],
           "answers": [
-            "It arrives faster than it leaves",
-            "It is held until a batch is full"
+            "Work comes in faster than it gets finished",
+            "Colleagues save up requests and pass them on in one go"
           ],
-          "why": "Work waits because it arrives faster than it leaves or because it waits for a batch. Slow execution, the number of steps or the ordering frequency do not explain the waiting."
+          "why": "If more comes in than gets finished, the pile grows. If you save up requests, the first waits for the last. Working faster hardly helps: you can take a few minutes off that one hour at most, and the week stays a week."
         },
         {
           "q": "Requests lie waiting at several places in a process. You want to know why, and you start where there is most to gain. Put the steps in the right order.",
@@ -3286,22 +3286,22 @@ export default {
       ],
       "practice": [
         {
-          "q": "You search a process run by people for the step that sets the throughput. How do you recognise that constraint? Select all that apply.",
+          "q": "In a process with a number of steps, one step sets how many requests get finished per week: the constraint, or bottleneck. How do you recognise that step? Select all that apply.",
           "kind": "all",
           "options": [
-            "A queue of work before it",
-            "High utilisation",
-            "The step that takes longest",
-            "Steps after it waiting for it",
-            "The least capacity relative to the demand"
+            "A pile of work is waiting in front of it",
+            "The people there are busy nearly all the time",
+            "One request takes longer there than at the other steps",
+            "The steps after it sometimes have no work",
+            "There are too few hours for the work that comes in"
           ],
           "answers": [
-            "A queue of work before it",
-            "High utilisation",
-            "Steps after it waiting for it",
-            "The least capacity relative to the demand"
+            "A pile of work is waiting in front of it",
+            "The people there are busy nearly all the time",
+            "The steps after it sometimes have no work",
+            "There are too few hours for the work that comes in"
           ],
-          "why": "You recognise a constraint by the queue before it, the high utilisation, waiting steps after it and the lowest capacity for the demand. A step can take long without a queue standing before it."
+          "why": "The constraint cannot keep up with the work. So the pile before it grows, the people there are busy and too little gets through to the steps after it. That one request takes long says little: with enough people such a step can handle the work well."
         },
         {
           "q": "You explain to a colleague why work piles up somewhere. Match each term to what it means.",
@@ -3496,7 +3496,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "You design a new process in which requests move along smoothly, without lying around everywhere. Which questions help you with that? Select all that apply.",
+          "q": "You design a new process. Requests must move along smoothly, at the pace at which customers send them in, without lying around. Which questions help you with that? Select all that apply.",
           "kind": "all",
           "options": [
             "How many requests do customers send in per week?",
