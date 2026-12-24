@@ -98,7 +98,7 @@ export default {
           why: 'Offices peak during the day and homes in the evening. What occurs at the same moment is smaller than the sum of the maxima.',
         },
         {
-          q: 'Match each load to what it does at the busiest moment.',
+          q: 'Not everything in a neighbourhood is on at once; a factor says what share is. What does each of these do at its busiest moment?',
           kind: 'match',
           pairs: [
             ['Heat pumps on a cold evening', 'Nearly all at once: factor 0.8 to 1'],
@@ -289,7 +289,7 @@ export default {
           why: 'Per asset a load flow gives two numbers: the loading and the voltage. The number of customers and the failure chance come from other data.',
         },
         {
-          q: 'Match each moment to the problem that can be decisive there.',
+          q: 'A planner looks at a neighbourhood grid at more than one bad moment. Which problem arises in each situation?',
           kind: 'match',
           pairs: [
             ['Winter evening with heat pumps and chargers, little sun', 'Offtake congestion: too much power taken from the grid'],
@@ -301,13 +301,13 @@ export default {
       ],
       practice: [
         {
-          q: 'In the example the feeder comes to 118% of its rating while the station is half full. What is the planner’s best next step?',
+          q: 'A factory asks for extra capacity. With it the cable feeder would reach 118% of what it may carry, while the station above it is half full. What is the planner’s best next step?',
           options: ['Have a heavier transformer installed in the station', 'Check the voltage at the end and look for options for the feeder', 'Reject the request, because a feeder above 100% cannot take more', 'Wait for the next winter peak and measure again'],
           answer: 'Check the voltage at the end and look for options for the feeder',
           why: 'The feeder is the limit, not the station. The planner also checks the voltage at the end and looks for options: moving the open point, a dedicated cable or offering the request non-firm. A heavier transformer does not help the feeder.',
         },
         {
-          q: 'Put the steps with which the planner assesses the request in the example in order.',
+          q: 'A factory asks for extra capacity on a medium-voltage feeder. The planner checks whether the feeder can carry it. Put the steps in order.',
           kind: 'order',
           items: [
             'Determine the extra current of the request',
@@ -430,7 +430,7 @@ export default {
       said: 'What engineers say: “In the high scenario it is full in 2028, in the low one in 2030. But if all those promises really come, it’s next year.”',
       recall: [
         {
-          q: 'Which statements about the layers of a substation forecast are correct? Select all that apply.',
+          q: 'A planner builds a station forecast in layers, such as the measured peak, the promised capacity and the growth. Which statements about this are correct? Select all that apply.',
           kind: 'all',
           options: ['Autonomous growth comes from new customers who have yet to connect', 'The measured peak is fixed, the scenario growth is an expectation', 'What is promised counts for part of it, through the realisation factor', 'Promises and scenario growth are best merged into one number', 'Keeping the layers apart shows where the forecast is certain and where not', 'The measured peak is corrected for temperature and for switching after faults'],
           answers: ['The measured peak is fixed, the scenario growth is an expectation', 'What is promised counts for part of it, through the realisation factor', 'Keeping the layers apart shows where the forecast is certain and where not', 'The measured peak is corrected for temperature and for switching after faults'],
@@ -455,7 +455,7 @@ export default {
           why: 'A large request gives a jump, not gradual growth; as a percentage the bottleneck lands in the wrong year.',
         },
         {
-          q: 'Which statements about the scenarios for the forecast are correct? Select all that apply.',
+          q: 'A grid operator uses national scenarios to estimate how much power will be needed later. What is true about those scenarios? Select all that apply.',
           kind: 'all',
           options: ['Grid operators must use the same scenario by order of the ACM', 'Steady Middle Course is the expected course based on trends and policy', 'Planners spread the national figures over neighbourhoods and stations', 'A grid operator chooses for itself which scenario it uses in its plan'],
           answers: ['Steady Middle Course is the expected course based on trends and policy', 'Planners spread the national figures over neighbourhoods and stations', 'A grid operator chooses for itself which scenario it uses in its plan'],
@@ -472,7 +472,7 @@ export default {
           why: 'Nobody knows how much will come, so every number is an assumption. A factor with a sensitivity shows how strongly the year of overload depends on it. Counting everything is too cautious here, but right when the contracts are signed and building has started.',
         },
         {
-          q: 'Match each pitfall to what goes wrong.',
+          q: 'A planner predicts how full a station will get. What goes wrong with each pitfall?',
           kind: 'match',
           pairs: [
             ['Charging hubs in the queue and in the scenario growth', 'Double counting: the forecast comes out too high'],
@@ -607,19 +607,19 @@ export default {
           why: 'Hosting capacity is the most that can be added before a limit of loading, voltage or protection is reached.',
         },
         {
-          q: 'Why do planners still often use a snapshot for a first check?',
+          q: 'With a snapshot a planner calculates just one moment. Why do planners still often use it for a first check?',
           options: ['A time series cannot calculate voltage or loading', 'It is quick and safe, but often too cautious', 'A snapshot gives a more accurate picture of the year', 'A time series needs no measurement data or profiles'],
           answer: 'It is quick and safe, but often too cautious',
           why: 'A snapshot calculates one bad moment: quick and safe, but it does not show how often or how long the limit is reached.',
         },
         {
-          q: 'Why is hosting capacity for feed-in usually lowest at the end of a long feeder?',
+          q: 'Hosting capacity is how much can still be added at a point in the grid. Why is it usually lowest for feed-in, such as from solar panels, at the end of a long feeder?',
           options: ['The thinnest and oldest cables of the network often lie there', 'Protection against short circuits is missing there', 'The voltage is the first to leave its band there', 'Most customers are connected there'],
           answer: 'The voltage is the first to leave its band there',
           why: 'Feed-in raises the voltage along the whole cable length; at the end the rise is largest.',
         },
         {
-          q: 'Match each concept to what it is.',
+          q: 'A planner calculates how full a grid can get. Which explanation goes with each concept?',
           kind: 'match',
           pairs: [
             ['Time-series calculation', 'A load flow for all hours of the year with a profile per type of connection'],
@@ -640,7 +640,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of a probabilistic load flow in order.',
+          q: 'In a probabilistic load flow a planner works with very many random cases, called draws. Put the steps in order.',
           kind: 'order',
           items: [
             'For each draw, randomly determine who has a heat pump or car and when it charges',
@@ -793,7 +793,7 @@ export default {
           why: 'At the end of a long, thin cable the short-circuit current is small. Then a fuse takes long to melt, and that is a short-circuit check.',
         },
         {
-          q: 'Match each check to the question it asks.',
+          q: 'A grid designer checks a design on four points. Which question goes with which check?',
           kind: 'match',
           pairs: [
             ['Thermal', 'Does the current stay below the rating of cables and transformers?'],
@@ -806,8 +806,8 @@ export default {
       ],
       practice: [
         {
-          q: 'In the example the cable is at 81% of its rating, but the voltage at the end comes just over budget. What is the best solution?',
-          options: ['Leave the cable: it stays below its rating', 'Split the homes over two cables or lay a thicker cable', 'Raise the voltage budget of the LV cable to 10%', 'Fit a heavier transformer in the distribution substation'],
+          q: 'A new low-voltage cable to 40 homes with heat pumps is at 81% of the current it may carry. Towards the end the voltage drops a little more than the guideline allows. What is the best solution?',
+          options: ['Keep the design: the cable stays below its rating', 'Split the homes over two cables or lay a thicker cable', 'Raise the voltage budget of the LV cable to 10%', 'Fit a heavier transformer in the distribution substation'],
           answer: 'Split the homes over two cables or lay a thicker cable',
           why: 'Voltage is decisive. Fewer homes per cable or a thicker cable lowers the drop; a heavier transformer does not help the voltage at the end of the cable.',
         },
@@ -1100,9 +1100,9 @@ export default {
           why: 'During planned work you often run without reserve. If something fails then, the consequences are smaller at low load.',
         },
         {
-          q: 'A cable in an MV ring fails because of digging damage. What is the reserve afterwards?',
-          options: ['Switching over via the normally open point', 'A second cable that takes over without interruption', 'A battery that sits in an MV station', 'An emergency generator at the affected customers'],
-          answer: 'Switching over via the normally open point',
+          q: 'During digging work a cable in a medium-voltage ring has been damaged. How do the customers get power back before the repair?',
+          options: ['Switching over via the normally open point in the ring', 'A second cable that takes over without interruption', 'A battery that sits in an MV station', 'An emergency generator at the affected customers'],
+          answer: 'Switching over via the normally open point in the ring',
           why: 'MV rings are operated open; customers lose supply and are then restored by closing the open point.',
         },
         {
@@ -1113,7 +1113,7 @@ export default {
           why: 'They use the N-1 reserve, so they give it back when the reserve is needed.',
         },
         {
-          q: 'Match each grid level to its reserve after a fault.',
+          q: 'Not every part of the power grid is protected equally well against failure. What applies after a fault at each grid level?',
           kind: 'match',
           pairs: [
             ['110 kV and higher', 'The Energy Act requires a single-fault reserve: at most a short interruption'],
@@ -1123,7 +1123,7 @@ export default {
           why: 'The requirement differs per voltage level: meshed and legally required on the transmission grid, switching in MV rings, waiting for the repair in LV.',
         },
         {
-          q: 'A commercial department has sold non-firm contracts for a station’s reserve. What is the planner’s best next step?',
+          q: 'A sales department has sold a station’s reserve to customers as non-firm: transport that may be curtailed when something fails. What is the planner’s best next step?',
           options: ['Sell more non-firm, so the reserve is fully used', 'Drop the N-1 requirement for the station now the reserve is sold', 'Give management an overview of the non-firm customers', 'Test whether the customers can really be curtailed within minutes'],
           answer: 'Test whether the customers can really be curtailed within minutes',
           why: 'A non-firm contract only works if the control room can carry it out in minutes. An overview for management does not help there: without a test nobody knows whether it works.',
@@ -1131,11 +1131,11 @@ export default {
       ],
       practice: [
         {
-          q: 'A station must keep supplying under N-1. Which events does N-1 cover? Select all that apply.',
+          q: 'A station is designed to N-1: it must keep supplying, even when something fails. Which events can such a design cope with? Select all that apply.',
           kind: 'all',
           options: ['Two faults at the same time', 'Failure of one transformer', 'A fault while another part is in maintenance', 'Failure of one cable', 'Failure of one busbar in the station'],
           answers: ['Failure of one transformer', 'Failure of one cable', 'Failure of one busbar in the station'],
-          why: 'N-1 covers the failure of one component: a transformer, a cable or a busbar. Two faults at once, or a fault during maintenance, falls outside it.',
+          why: 'N-1 copes with the failure of one component: a transformer, a cable or a busbar. With two faults at once, more is missing than the design covers. The same holds during maintenance: the reserve is then already in use.',
         },
       ],
       situation: {
@@ -1256,7 +1256,7 @@ export default {
           why: 'Risk in euros is the chance of failure per year times the consequence, and the consequence is mainly energy not served times what an MWh is worth.',
         },
         {
-          q: 'A measure has annual costs of €100,000. When does it pay according to the risk reasoning?',
+          q: 'A measure against an outage costs the equivalent of €100,000 a year. When is it worth that money, if the grid operator decides on risk?',
           options: ['When the risk it removes per year is larger than that €100,000', 'When the measure lasts more than 40 years, without maintenance', 'When the chance of the fault is below 1% per year, without consequences', 'When the grid operator uses the ACM’s VOLL for the outcome'],
           answer: 'When the risk it removes per year is larger than that €100,000',
           why: 'A measure pays if the risk it removes per year exceeds its equivalent annual cost; otherwise a cheaper route, such as non-firm contracts, is wiser.',
@@ -1275,11 +1275,11 @@ export default {
           why: 'The Energy Act sets the single-contingency reserve there; the ACM can grant an exemption.',
         },
         {
-          q: 'Put the steps of a risk-based weighing in order.',
+          q: 'A grid operator wants to decide on risk whether a measure against an outage is worth its money. Put the steps in order.',
           kind: 'order',
           items: [
             'Estimate the chance of failure per year and the energy not served if it goes wrong',
-            'Put the value per MWh on it to get a risk per year',
+            'Turn that energy into a risk per year with the value per MWh',
             'Put that risk next to the annual cost of the measure',
           ],
           why: 'First the chance and the consequence, then the value per MWh, and only then the comparison with what the measure costs per year.',
@@ -1294,7 +1294,7 @@ export default {
       ],
       practice: [
         {
-          q: 'The grid operator values energy not served at €20 per kWh; the ACM’s VOLL is €68,887 per MWh. What is the best way to present that in a decision?',
+          q: 'A grid operator values power it fails to deliver at €20 per kWh (€20,000 per MWh). The regulator ACM set that value, the VOLL, at €68,887 per MWh. What is the best way to present that in a decision?',
           options: ['Use the highest value, because it is the safest', 'Show both outcomes and say which value you use', 'Use your own value, because it comes out cheaper', 'Take the average of both values'],
           answer: 'Show both outcomes and say which value you use',
           why: 'The difference between the values can reverse the outcome, so always say which value you use and show both outcomes.',
@@ -1439,14 +1439,14 @@ export default {
           why: 'Such as alternative transport rights, time-dependent tariffs, batteries and energy hubs.',
         },
         {
-          q: 'Put the steps of the internal planning cycle behind the investment plan in order.',
+          q: 'Behind a grid operator’s investment plan is a cycle that keeps coming back. Put the steps in order.',
           kind: 'order',
           items: [
-            'Forecast',
-            'Bottlenecks',
-            'Solutions',
-            'Prioritising',
-            'Work package',
+            'Make the forecast: how much demand is coming',
+            'Find the bottlenecks: where will it get too full',
+            'Think of solutions for each bottleneck',
+            'Prioritise: choose which solution goes first',
+            'Put together the work package from the chosen solutions',
           ],
           why: 'The plan is the public side of an internal cycle: first the forecast, then the bottlenecks and solutions, then prioritising and finally the work package.',
         },
@@ -1459,7 +1459,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each concept to what it means.',
+          q: 'A grid operator submits its investment plan to the regulator, the ACM. Which explanation goes with each concept?',
           kind: 'match',
           pairs: [
             ['Planning horizon', 'How far ahead the plan looks: at least ten years'],
@@ -1606,7 +1606,7 @@ export default {
           why: 'They free room for others, so they come before safety and basic needs; without priority the oldest request goes first.',
         },
         {
-          q: 'What does a region take into account in its scenario? Select all that apply.',
+          q: 'A grid operator sketches in a scenario how demand for power grows in a region. What does it take into account for that region? Select all that apply.',
           kind: 'all',
           options: ['The number of stations contractors can build per year', 'The regional energy strategies (RES)', 'The heat plans of municipalities', 'The number of new technicians per year', 'The real queue of requests'],
           answers: ['The regional energy strategies (RES)', 'The heat plans of municipalities', 'The real queue of requests'],
@@ -1626,12 +1626,12 @@ export default {
       ],
       practice: [
         {
-          q: 'In the example, station B only goes over its limit in the high scenario, but the grid operator already owns a site there. What is the best step for B?',
+          q: 'A station goes over its limit only in the high growth scenario, around 2030. The grid operator already has a site for a new station. What is the best step?',
           kind: 'best',
-          options: ['Build the whole station now, because the high scenario may come', 'Start permits on the owned site and decide on building later', 'Take B out of the plan, because it is not needed in the low scenario', 'Wait until demand is certain and then look for a site'],
+          options: ['Build the whole station now, because the high scenario may come', 'Start permits on the owned site and decide on building later', 'Take it out of the plan, because the low scenario does not need it', 'Wait until demand is certain and then look for a site'],
           answer: 'Start permits on the owned site and decide on building later',
           close: 'Build the whole station now, because the high scenario may come',
-          why: 'B is needed only in the high scenario. Permits take long, so if you start them now, you are in time when that scenario comes. If it does not, you have not built anything yet. Building the whole station now is right if B also goes over its limit in the low scenario.',
+          why: 'The new station is needed only in the high scenario. Permits take long, so if you start them now, you are in time when that scenario comes. If it does not, you have not built anything yet. Building it all now is right if the limit is also passed in the low scenario.',
         },
       ],
       situation: {
@@ -1766,13 +1766,13 @@ export default {
           why: 'It is about who gets free capacity first, not about the order of building. Curtailment is agreed separately, in contracts.',
         },
         {
-          q: 'Why do grid operators increasingly rank on people rather than money?',
+          q: 'Why do grid operators increasingly rank their projects on the people they need rather than on the money?',
           options: ['People are now scarcer than budget', 'The ACM forbids ranking projects on money', 'People are the largest cost item', 'Money counts after building'],
           answer: 'People are now scarcer than budget',
           why: 'Budgets grew fast; the number of designers, work planners and fitters did not.',
         },
         {
-          q: 'A cable reinforcement is at rank 9, replacing old cables in the same street at rank 14. What is the best consideration?',
+          q: 'On a grid operator’s ranking a cable reinforcement is in place 9 and replacing old cables in the same street in place 14. What is the best consideration?',
           kind: 'best',
           options: ['Follow the ranking strictly, because the order is already justified', 'Do the reinforcement and let the replacement wait until later', 'Combine both and reinforce a bit later, if that saves digging', 'Combine both, even if the reinforcement then comes years later'],
           answer: 'Combine both and reinforce a bit later, if that saves digging',
@@ -1789,15 +1789,15 @@ export default {
       ],
       practice: [
         {
-          q: 'The example shows that P unlocks 20 MW with all three team-years and that Q plus R together give 6 MW and a risk reduction. What is the best next question before you choose?',
+          q: 'This year there are 3 team-years of substation engineering. Project P needs all 3 and helps 20 MW out of the queue. Q and R fit together: Q helps 6 MW, R lowers the outage risk of an old station. What is the best first question?',
           kind: 'best',
-          options: ['Which of the three projects is the cheapest', 'Whether a contractor can prepare Q without substation engineers', 'Whether R’s risk is a safety risk', 'How many customers in the queue are behind Q'],
-          answer: 'Whether R’s risk is a safety risk',
+          options: ['Which of the three projects is the cheapest', 'Whether a contractor can prepare Q without substation engineers', 'Whether the risk that R lowers is a safety risk', 'How many customers in the queue are behind Q'],
+          answer: 'Whether the risk that R lowers is a safety risk',
           close: 'Whether a contractor can prepare Q without substation engineers',
           why: 'If the risk of R is a safety risk, R goes first, however many MW P unlocks. That answer can turn the whole choice around, so you ask it first. If R is not about safety, then whether a contractor can prepare Q is the best next question.',
         },
         {
-          q: 'Match each criterion to the question it asks.',
+          q: 'A grid operator chooses which bottlenecks to tackle first. Which question does each criterion ask?',
           kind: 'match',
           pairs: [
             ['Legal duty and safety', 'Does this project have to happen for the law or for safety?'],
@@ -1960,7 +1960,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In the example, preparation is the narrowest step and 30% of jobs come back for rework. What is the best first action?',
+          q: 'A region wants 1,200 jobs built next year. Contractors can handle 1,300, but the work planners get only about 765 ready: 30% of their jobs come back for rework. What is the best first action?',
           kind: 'best',
           options: ['Hire extra contractors to reach the 1,300 jobs', 'Find and tackle the biggest causes of rework', 'Have the work planners work faster with less checking', 'Release the 1,200 jobs and see what happens'],
           answer: 'Find and tackle the biggest causes of rework',
@@ -1968,7 +1968,7 @@ export default {
           why: 'Preparation is the narrowest step, so extra crews outside would only wait longer. Less rework gives those same planners time back, without new people. Hiring contractors is right when the work outside is the narrowest step and jobs are lying ready.',
         },
         {
-          q: 'Match each concept to what it is.',
+          q: 'Work on the grid has to be prepared before a crew can build it. Which explanation goes with each concept?',
           kind: 'match',
           pairs: [
             ['Work preparation', 'Turning a design into a complete, buildable job'],
@@ -2096,7 +2096,7 @@ export default {
           why: 'A group contract divides the capacity among them: the combined peak is lower than the sum of the separate peaks, and that difference is the room.',
         },
         {
-          q: 'Match each transport right or contract to what it provides.',
+          q: 'On a full grid, grid operators also offer transport that is not always guaranteed. What does each right or contract provide?',
           kind: 'match',
           pairs: [
             ['Time-block transport right', 'Capacity only in fixed blocks, on regional grids'],
@@ -2114,13 +2114,13 @@ export default {
           why: 'In the remaining hours the grid operator may limit it, announced a day ahead.',
         },
         {
-          q: 'What does a planner most need to know about cable pooling?',
+          q: 'A solar farm and a wind farm want to share one connection (cable pooling). What does a planner most need to know?',
           options: ['Whether sun and wind reach their peak at once', 'Whether both farms have the same owner', 'Whether the wind farm is older than the solar farm', 'Whether the municipality has approved cable pooling'],
           answer: 'Whether sun and wind reach their peak at once',
           why: 'Only when together they exceed the shared connection is curtailment needed; that is rare.',
         },
         {
-          q: 'A grid operator sees a bottleneck on a rural feeder. What is the best first question before planning a reinforcement?',
+          q: 'A grid operator sees that a cable feeder in a rural area is getting too full. What is the best first question before planning a reinforcement?',
           kind: 'best',
           options: ['How long the reinforcement takes and what it costs per kilometre', 'Which options make room without building, and how many MW they yield', 'Whether the customers on the feeder are willing to pay more for transport', 'Whether the ACM is willing to approve the reinforcement before work starts'],
           answer: 'Which options make room without building, and how many MW they yield',
@@ -2128,7 +2128,7 @@ export default {
           why: 'Perhaps building is not needed, or only later. So first ask what can be done without building and how many MW that gives. How long reinforcement takes and what it costs is the best question once those options turn out to make too little room.',
         },
         {
-          q: 'Which limits belong to these options for using the grid smarter? Select all that apply.',
+          q: 'A grid operator can also use the existing grid more cleverly instead of reinforcing it, for example with flex contracts. What are the limits of that? Select all that apply.',
           kind: 'all',
           options: ['They make investment plans unnecessary', 'They often buy time and rarely replace reinforcement', 'Contracts have to be measured, steered and enforced', 'They apply to solar farms, not to businesses', 'It is not yet clear who bears the risk if a customer does not deliver'],
           answers: ['They often buy time and rarely replace reinforcement', 'Contracts have to be measured, steered and enforced', 'It is not yet clear who bears the risk if a customer does not deliver'],
@@ -2137,12 +2137,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of the example in order.',
+          q: 'A feeder that can take 12 MW of feed-in already carries 4 MW. A 10 MWp solar farm and a 6 MW wind farm want to join. Put the approach in order.',
           kind: 'order',
           items: [
             'Connected separately and firm: 20 MW against the 12 MW the feeder can carry',
             'Clip the solar farm to 70%',
-            'Let solar and wind share one 8 MW connection',
+            'Give the clipped solar farm and the wind farm one 8 MW connection',
             'Check the total of 12 MW on the feeder',
           ],
           why: 'First it turns out separate connection doesn’t fit, then we clip the solar farm, then solar and wind share one connection, and finally you check the total on the feeder.',
@@ -2296,7 +2296,7 @@ export default {
           why: 'Names and terms change, so check the current rules: the CSC widens the CBC, as it also allows raising use.',
         },
         {
-          q: 'What belongs to redispatch via GOPACS? Select all that apply.',
+          q: 'An area is full. The grid operator solves it with redispatch through the GOPACS platform. What belongs to that? Select all that apply.',
           kind: 'all',
           options: ['The congestion area is cut off from the national grid', 'One party inside the congestion area regulates down', 'One party outside the congestion area regulates up', 'The national balance stays in order'],
           answers: ['One party inside the congestion area regulates down', 'One party outside the congestion area regulates up', 'The national balance stays in order'],
@@ -2471,7 +2471,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of the example in order.',
+          q: 'A neighbourhood substation is overloaded on winter evenings and someone proposes a community battery. Put in order how you assess it.',
           kind: 'order',
           items: [
             'Determine the overloaded power and the length of the peak window',
@@ -2600,7 +2600,7 @@ export default {
           why: 'Spending a year later saves the interest on the amount: investment times discount rate, here about €500,000. It does not save the full amount, because the reinforcement still comes.',
         },
         {
-          q: 'Match each concept to what it means.',
+          q: 'A grid operator pays a customer for flexibility to postpone a reinforcement. Which explanation goes with each concept?',
           kind: 'match',
           pairs: [
             ['Availability payment', 'An amount per kW per year to stand ready'],
@@ -2629,7 +2629,7 @@ export default {
           why: 'A customer that doesn’t curtail or a cold week with too little flex calls for a safety net: a load-shedding plan, switching over or a mobile transformer.',
         },
         {
-          q: 'How does the cost-based regulation of 2027 to 2031 treat flex contracts compared with investments?',
+          q: 'From 2027 to 2031 cost-based regulation applies to grid operators. What does it mean for flex contracts, compared with investments?',
           options: ['Flex contracts get a lower return than reinforcements of the cable', 'Investments in cables qualify for compensation, flex contracts do not', 'The grid operator gets efficient costs back, flex contracts included', 'Flex contracts must be paid from the grid operator’s profit'],
           answer: 'The grid operator gets efficient costs back, flex contracts included',
           why: 'Under cost-based regulation grid operators get efficient costs back, whether they are investments or flex contracts.',

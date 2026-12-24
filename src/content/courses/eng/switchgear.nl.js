@@ -140,16 +140,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van de storing in het voorbeeld op volgorde, van eerst naar laatst.',
+          q: 'Er gaat iets mis met een kabel van een middenspanningsring. Zet op volgorde wat er gebeurt, van eerst naar laatst.',
           kind: 'order',
           items: [
             'Een graafmachine raakt de ringkabel',
             'Het relais ziet de foutstroom en geeft opdracht om te openen',
             'De vermogensschakelaar onderbreekt de fout',
-            'Een monteur opent de lastscheiders rond het beschadigde stuk',
-            'De vermogensschakelaar gaat weer in en voedt de rest van de ring',
+            'Een monteur opent en vergrendelt de lastscheiders aan beide kanten van de schade',
+            'Het beschadigde stuk is los, dus de vermogensschakelaar gaat weer in',
           ],
-          why: 'Eerst ziet het relais de fout en onderbreekt de vermogensschakelaar hem. Pas als het veld spanningsloos is, schakelen monteurs de lastscheiders rond het beschadigde stuk open, en daarna gaat de vermogensschakelaar weer in.',
+          why: 'Het relais ziet de fout en de vermogensschakelaar onderbreekt hem. Pas als het veld spanningsloos is, openen monteurs de lastscheiders rond de schade en vergrendelen ze die. Dan krijgt de rest van de ring weer stroom. Aan het beschadigde stuk werkt nog niemand: eerst moet zijn gemeten dat het spanningsloos is en moet het geaard zijn.',
         },
       ],
       situation: {
@@ -280,10 +280,10 @@ export default {
           why: 'De toegekende stroom gaat over normale, continue belasting; de foutwaarden zijn aparte getallen.',
         },
         {
-          q: 'Welke waarde heeft een lastscheider die ertoe doet als iemand hem op een fout inschakelt?',
-          options: ['Inschakelvermogen', 'Uitschakelvermogen voor kortsluiting', 'Zijn nominale stroom bij normaal bedrijf', 'Zijn toegekende spanning'],
+          q: 'Een monteur schakelt een lastscheider in, terwijl er op de kabel erachter nog een kortsluiting zit. Welke waarde zegt of de lastscheider dat aankan?',
+          options: ['Inschakelvermogen', 'Uitschakelvermogen', 'Zijn nominale stroom bij normaal bedrijf', 'Zijn toegekende spanning'],
           answer: 'Inschakelvermogen',
-          why: 'Een lastscheider mag op een fout inschakelen, dus hij heeft een inschakelvermogen; een kortsluiting onderbreken kan hij niet.',
+          why: 'Het inschakelvermogen zegt welke kortsluitstroom hij bij het sluiten aankan. Onderbreken kan een lastscheider die stroom niet: dat doet een zekering of de vermogensschakelaar.',
         },
         {
           q: 'Het kortsluitvermogen bij de MS-aansluiting van een klant is boven de kortstondig toelaatbare stroom van zijn installatie gestegen. Wat betekent dat?',
@@ -292,7 +292,7 @@ export default {
           why: 'De foutwaarden moeten minstens het kortsluitvermogen op die plek zijn; anders is het veld niet bewezen voor de fout die het kan krijgen.',
         },
         {
-          q: 'Koppel elke waarde of klasse aan wat hij betekent.',
+          q: 'In de papieren van een schakelinstallatie staan vier waarden en klassen. Wat betekent elk?',
           kind: 'match',
           pairs: [
             ['Toegekende spanning', 'De hoogste netspanning waarvoor de apparatuur gebouwd is, bijvoorbeeld 12 kV bij een 10 kV-net'],
@@ -305,7 +305,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke waarden van een veld moet je naast het kortsluitvermogen op zijn plek leggen? Kies alle juiste.',
+          q: 'Je controleert of een schakelveld sterk genoeg is voor een kortsluiting op die plek, het kortsluitvermogen. Welke waarden van het veld vergelijk je daarmee? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De toelaatbare piekstroom', 'De toegekende stroom van 630 A', 'Het uitschakelvermogen van de vermogensschakelaar', 'De kortstondig toelaatbare stroom'],
           answers: ['De toelaatbare piekstroom', 'Het uitschakelvermogen van de vermogensschakelaar', 'De kortstondig toelaatbare stroom'],
@@ -443,7 +443,7 @@ export default {
           why: 'M1 dekt 2.000 schakelingen; M2 is voor vaak schakelen, 10.000 schakelingen.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een engineer legt uit hoe een schakelaar een stroom onderbreekt. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Stroomnuldoorgang', 'Het moment, 100 keer per seconde bij 50 Hz, waarop wisselstroom door nul gaat en een boog kan doven'],
@@ -612,7 +612,7 @@ export default {
           why: 'De netbeheerder rekent en informeert; de eigenaar van een installatie is ervoor verantwoordelijk. Wie de maatregelen betaalt is een aparte vraag.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'De stroom bij een kortsluiting wordt te groot voor oude schakelkasten. In het overleg hierover vallen vier termen. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Typekeuring', 'Een beproeving in een hoogvermogenlaboratorium die een ontwerp op volle waarden bewijst'],
@@ -625,15 +625,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de maatregelen tegen een te hoog kortsluitvermogen van goedkoop naar duur.',
+          q: 'In een onderstation is het kortsluitvermogen te hoog voor de installatie. Zet de maatregelen op volgorde, van goedkoop naar duur.',
           kind: 'order',
           items: [
-            'De rail splitsen: de railkoppeling open',
-            'Een transformator met hogere impedantie of een smoorspoel',
-            'Een kortsluitstroombegrenzer plaatsen',
-            'De installatie vervangen',
+            'De railkoppeling openen, zodat de rail in twee helften werkt',
+            'Een transformator met hogere impedantie of een smoorspoel (een spoel in serie)',
+            'Een begrenzer die de foutstroom in milliseconden afkapt',
+            'De hele installatie door een zwaardere vervangen',
           ],
-          why: 'De volgorde uit de les: railsplitsing is het goedkoopst, dan meer impedantie, dan een begrenzer, en aan de dure kant de installatie zelf vervangen.',
+          why: 'De rail splitsen is alleen anders schakelen. Een smoorspoel is een gewoon onderdeel erbij, een begrenzer een bijzonder apparaat. Een nieuwe installatie vervangt alles tegelijk en is dus het duurst.',
         },
       ],
       situation: {
@@ -777,7 +777,7 @@ export default {
           why: 'Vacuümschakelbuizen doven de boog; lucht of vaste materialen zorgen voor de isolatie.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een monteur laat je de schakelinstallatie in een netstation zien. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Veld', 'Eén kast in een installatie, voor één kabel of transformator'],
@@ -796,7 +796,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Wat zie je ter plaatse aan de voorkant van een installatie? Kies alle juiste.',
+          q: 'Wat zie je ter plaatse aan de voorkant van een installatie? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een blindschema met standaanwijzers voor open, dicht of geaard', 'Een kaart met de ligging van de kabels in de straat', 'Een drukmeter die laat zien of het gas er nog in zit', 'Vergrendelingen en hangsloten tegen verkeerde handelingen', 'Een display met de temperatuur van het veld'],
           answers: ['Een blindschema met standaanwijzers voor open, dicht of geaard', 'Een drukmeter die laat zien of het gas er nog in zit', 'Vergrendelingen en hangsloten tegen verkeerde handelingen'],
@@ -944,7 +944,7 @@ export default {
           why: 'Het systeem voert de schakelstappen zelf uit in plaats van een bedrijfsvoerder.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een netbeheerder wil klanten na een kabelstoring sneller weer stroom geven. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Afstandsbediende schakelaar', 'Lastscheider met motoraandrijving die het bedrijfsvoeringscentrum op afstand open en dicht zet'],
@@ -957,7 +957,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van een zelfherstellende ring op volgorde.',
+          q: 'Een netbeheerder heeft een ring die een kabelfout zelf herstelt. Zet op volgorde wat het systeem doet.',
           kind: 'order',
           items: [
             'Het systeem vindt de fout',
@@ -1086,7 +1086,7 @@ export default {
           why: 'Relais, uitschakelspoelen en afstandsbediening draaien op de batterij. Hij is berekend op uren ruststroom plus de uitschakelpulsen aan het eind, zodat de beveiliging werkt als de wisselspanning wegvalt.',
         },
         {
-          q: 'Een onderstation heeft een koppeling tussen zijn rails die dicht staat. Wat doet die koppeling?',
+          q: 'In een onderstation is de koppeling midden in de rail ingeschakeld. Wat doet die koppeling dan?',
           options: ['Hij splitst de rail, zodat een fout daar door minder bronnen gevoed wordt', 'Hij aardt de railsectie, zodat ploegen er veilig onderhoud aan doen', 'Hij verbindt twee railsecties, zodat de transformatoren de last delen', 'Hij meet de stroom die vanaf de HS-kant het station in gaat'],
           answer: 'Hij verbindt twee railsecties, zodat de transformatoren de last delen',
           why: 'Dicht werken beide secties en hun transformatoren samen; de prijs is een hoger kortsluitvermogen.',
@@ -1108,7 +1108,7 @@ export default {
           why: 'Een kapot uitschakelcircuit laat in normaal bedrijf niets zien; de bewaking maakt het zichtbaar voordat een fout dat doet.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Je loopt met een engineer door een onderstation. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Rail', 'De dikke geleider waar alle inkomende en uitgaande circuits op aansluiten'],
@@ -1127,13 +1127,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de faalketen van de stille fout in volgorde, van eerst naar laatst.',
+          q: 'In een onderstation zit een gebrek dat niemand ziet tot er iets misgaat. Zet op volgorde wat er gebeurt.',
           kind: 'order',
           items: [
-            'De batterij is leeg of het uitschakelcircuit is stil kapot',
-            'Er ontstaat een fout op een veld',
-            'De schakelaar van het veld gaat niet open',
-            'De reservebeveiliging schakelt het inkomende veld van de transformator af',
+            'De batterij raakt leeg of het uitschakelcircuit gaat ongemerkt kapot',
+            'Later ontstaat er een fout op een veld',
+            'De schakelaar van dat veld gaat daardoor niet open',
+            'De reservebeveiliging schakelt nu het inkomende veld van de transformator af',
             'Een hele railsectie ligt plat in plaats van één veld',
           ],
           why: 'Een stille fout in de batterij of het uitschakelcircuit laat in normaal bedrijf niets zien. Pas bij een fout opent de veldschakelaar niet, en schakelt de reservebeveiliging hogerop een hele railsectie af.',
@@ -1277,7 +1277,7 @@ export default {
           why: 'Geplaatste installaties mogen blijven; bijvullen en onderhoud gebeuren dan met teruggewonnen en gereinigd gas, met smalle uitzonderingen.',
         },
         {
-          q: 'Koppel elke regel of term aan wat hij betekent.',
+          q: 'Een netbeheerder leest de Europese regels voor F-gassen, zoals SF6, in schakelkasten. Wat hoort bij wat?',
           kind: 'match',
           pairs: [
             ['Boven 24 tot 52 kV', 'Nieuwe installaties met F-gas verboden vanaf 1 januari 2030'],
@@ -1440,7 +1440,7 @@ export default {
           why: 'Een spanningstransformator schaalt de netspanning terug naar een veilige standaardwaarde, zodat relais en mensen eromheen niet met 10 kV in aanraking komen.',
         },
         {
-          q: 'Waar moet de lagere overstroominstelling liggen?',
+          q: 'Een relais beschermt een uitgaande kabel. Je kiest boven welke stroom het na een korte vertraging uitschakelt, de lagere overstroominstelling. Waar leg je die?',
           options: ['Net onder de normale belastingstroom, voor de zekerheid', 'Boven de hoogste normale belasting en onder de laagste foutstroom', 'Op de kabelbelastbaarheid, de stroom die de kabel aankan', 'Boven de hoogste foutstroom, zodat hij niet per ongeluk afschakelt, ook niet even'],
           answer: 'Boven de hoogste normale belasting en onder de laagste foutstroom',
           why: 'Anders schakelt hij af bij normale belasting of mist hij echte fouten. Op een schema staat dit vaak als 50/51: geen breuk, maar twee functienummers, 50 voor direct en 51 voor vertraagd.',
@@ -1459,7 +1459,7 @@ export default {
           why: 'Nieuwe bronnen veranderen de foutstromen en kunnen bestaande instellingen fout maken.',
         },
         {
-          q: 'Koppel elk onderdeel of begrip aan wat het doet.',
+          q: 'Je leert hoe de beveiliging in een onderstation werkt. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Stroomtransformator', 'Schaalt hoge stromen terug naar 1 of 5 A voor relais en meters'],
@@ -1472,13 +1472,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet het pad van een beveiliging op volgorde, van meting tot uitschakeling.',
+          q: 'In een middenspanningskabel loopt ineens veel te veel stroom. Zet op volgorde hoe de beveiliging van meten tot uitschakelen werkt.',
           kind: 'order',
           items: [
-            'De stroomtransformator schaalt de stroom in de kabel terug',
-            'Het relais vergelijkt de waarde met zijn instellingen',
-            'Het relais geeft het uitschakelsignaal',
-            'De vermogensschakelaar gaat open',
+            'De stroomtransformator maakt van de kabelstroom een kleine meetstroom',
+            'Het relais vergelijkt die meetstroom met zijn instellingen',
+            'De waarde is te hoog, dus het relais geeft een uitschakelsignaal',
+            'Op dat signaal gaat de vermogensschakelaar open',
           ],
           why: 'Een beveiliging heeft drie delen: meettransformatoren schalen terug, het relais vergelijkt met zijn instellingen en geeft het uitschakelsignaal, en de vermogensschakelaar gaat open.',
         },
@@ -1611,7 +1611,7 @@ export default {
           why: 'Het relais erboven staat net wat trager ingesteld en werkt dus als reserve. Die reserve is er voor het afschakelen van de fout, niet voor de voeding van klanten.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een netbeheerder wil dat bij een fout zo min mogelijk klanten uitvallen. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Selectiviteit', 'Alleen de beveiliging die het dichtst bij de fout zit schakelt af'],
@@ -1630,7 +1630,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Wat kan de selectiviteit in een bestaand net kapotmaken? Kies alle juiste.',
+          q: 'Wat kan de selectiviteit in een bestaand net kapotmaken? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een nieuwe zekering van dezelfde waarde als de oude', 'Een nieuw voedingspunt in het net', 'Het periodiek testen van de relais', 'Een grotere zekering omdat de oude telkens doorsloeg', 'Een extra aarding bij het netstation'],
           answers: ['Een nieuw voedingspunt in het net', 'Een grotere zekering omdat de oude telkens doorsloeg'],
@@ -1773,7 +1773,7 @@ export default {
           why: 'Meer impedantie tussen bron en fout betekent minder stroom: de wet van Ohm.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een engineer berekent hoe groot de stroom bij een kortsluiting wordt. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['IEC 60909', 'Internationale norm voor het berekenen van kortsluitstromen in driefasige wisselstroomnetten'],
@@ -1792,7 +1792,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke ingrepen in het net verhogen het kortsluitvermogen op een rail merkbaar? Kies alle juiste.',
+          q: 'Welke ingrepen in het net verhogen het kortsluitvermogen op een rail merkbaar? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een extra transformator parallel aan de bestaande', 'Een kabelstreng met een kilometer verlengen', 'Een grote motor in de buurt aansluiten', 'Een extra belasting van klanten aansluiten', 'Een gesloten koppeling tussen twee railsecties'],
           answers: ['Een extra transformator parallel aan de bestaande', 'Een grote motor in de buurt aansluiten', 'Een gesloten koppeling tussen twee railsecties'],
@@ -1920,14 +1920,14 @@ export default {
           why: 'Een richtingsgevoelig relais schakelt alleen af bij stroom die naar een fout op zijn eigen streng loopt, niet bij stroom die uit het park terugkomt.',
         },
         {
-          q: 'Waarom kunnen netontkoppelbeveiliging en fault ride-through tegen elkaar in werken?',
+          q: 'Een zonnepark krijgt twee regels. Fault ride-through gaat over korte spanningsdips door een fout ver weg. Netontkoppelbeveiliging gaat over een stuk net dat los is geraakt (een eiland). Waarom kunnen die twee elkaar tegenwerken?',
           hint: 'De ene regel gaat over een korte spanningsdip, de andere over een losgeraakt stuk net. Wat moet het park bij elk doen?',
-          options: ['Ze worden allebei door één relais in het onderstation ingesteld', 'Fault ride-through geldt niet voor zonneparken', 'Netontkoppelbeveiliging is in Nederland niet toegestaan', 'Het park moet aanblijven bij een dip maar afgaan bij een eiland'],
-          answer: 'Het park moet aanblijven bij een dip maar afgaan bij een eiland',
-          why: 'Een dip door een fout ver weg en het begin van een eiland kunnen op elkaar lijken; de instellingen moeten ze uit elkaar houden.',
+          options: ['Ze worden allebei door één relais in het onderstation ingesteld', 'Fault ride-through geldt voor windparken, niet voor zonneparken', 'Netontkoppelbeveiliging is in Nederland niet toegestaan', 'Het park moet bij een dip blijven draaien en bij een eiland stoppen'],
+          answer: 'Het park moet bij een dip blijven draaien en bij een eiland stoppen',
+          why: 'Bij een korte dip moet het park aanblijven, anders valt er ineens veel vermogen weg. In een eiland moet het juist afgaan, omdat ploegen denken dat het net dood is. In het begin lijken die twee op elkaar, dus de instellingen moeten ze uit elkaar houden.',
         },
         {
-          q: 'Koppel elk effect aan wat er gebeurt.',
+          q: 'Op een uitgaande kabel (streng) komt een zonnepark. Bij het onderzoek van de beveiliging vallen vier termen. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Verblinding', 'Een opwekker op de streng levert een deel van de foutstroom, zodat het relais te weinig ziet'],
@@ -1940,12 +1940,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de gebeurtenissen van het onterecht afschakelen in volgorde.',
+          q: 'Een zonnepark hangt aan een uitgaande kabel (streng) van een onderstation. Die kabel wordt afgeschakeld terwijl er niets mee is. Zet op volgorde hoe dat gaat.',
           kind: 'order',
           items: [
-            'Er ontstaat een kabelfout op een andere streng van het onderstation',
-            'Het park voedt stroom achteruit door zijn eigen streng naar de rail',
-            'Het niet-richtingsgevoelige relais op de streng van het park ziet die stroom',
+            'Er ontstaat een fout op een andere streng van hetzelfde onderstation',
+            'Het park voedt nu stroom achteruit door zijn eigen streng naar de rail',
+            'Het relais op de parkstreng ziet die stroom, maar niet de richting ervan',
             'De gezonde streng van het park schakelt onterecht af',
           ],
           why: 'Tijdens de fout elders voedt het park stroom achteruit door zijn eigen streng. Een niet-richtingsgevoelig relais ziet die stroom en schakelt een gezonde streng af.',
@@ -2085,7 +2085,7 @@ export default {
           why: 'Komt er toch spanning op, dan voert de aarding die af en schakelt de beveiliging af.',
         },
         {
-          q: 'Koppel elke rol of term aan wat hij betekent.',
+          q: 'Een aannemer gaat werken in een middenspanningsruimte. Welke uitleg hoort bij welke afkorting of term?',
           kind: 'match',
           pairs: [
             ['IV', 'Installatieverantwoordelijke: geeft toestemming voor werk en is verantwoordelijk voor de veilige bedrijfsvoering'],
@@ -2247,7 +2247,7 @@ export default {
           why: 'Een lange spanningsloze kabel naast kabels onder spanning kan spanning oppikken; aardingen aan beide einden houden hem op aardpotentiaal.',
         },
         {
-          q: 'Koppel elk hulpmiddel aan wat het doet.',
+          q: 'Bij veilig werken aan een middenspanningskabel hoor je deze vier termen. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Spanningsaanwijssysteem', 'Ingebouwde capacitieve sensoren per fase, met contactbussen of lampjes aan de voorkant'],
@@ -2266,16 +2266,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van de ploeg in het voorbeeld op volgorde, van eerst naar laatst.',
+          q: 'Een ploeg moet in een sleuf een middenspanningskabel repareren. Die komt uit een schakelkast (RMU) in een netstation. Aan het andere eind van de kabel doet een collega hetzelfde als in dit station. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'De kabelschakelaar openen en vergrendelen',
-            'De spanningsaanwijzer controleren met het testkastje',
-            'Alle drie de fasen aflezen: geen spanning',
+            'De spanningsaanwijzer controleren met het testkastje, een kleine spanningsbron',
+            'Alle drie de fasen aflezen: geen spanning. Daarna de aanwijzer nog eens controleren',
             'De aardingsschakelaar sluiten',
-            'In de sleuf de kabel aanschieten en het aardgarnituur plaatsen',
+            'In de sleuf van afstand een pen door de kabel schieten (aanschieten) en dan het aardgarnituur plaatsen',
           ],
-          why: 'Eerst scheiden en vergrendelen, dan de aanwijzer controleren en alle drie de fasen aflezen, pas dan aarden. In de sleuf toont de ploeg nog eens aan dat de kabel spanningsloos is voor ze het aardgarnituur plaatst.',
+          why: 'Eerst scheiden en vergrendelen, dan meten met een aanwijzer die vooraf en achteraf is gecontroleerd, pas dan aarden. In de sleuf zoekt de ploeg eerst de juiste kabel op. Het aanschieten bewijst dat die dood is; gaat het mis, dan staat er niemand bij. Daarna komt het aardgarnituur: draagbare klemmen en kabels naar aarde.',
         },
       ],
       situation: {
@@ -2404,19 +2404,19 @@ export default {
           why: 'Een MS-vermogensschakelaar uitrijden kan gevaarlijk misgaan; een drukknop op een bedieningslessenaar indrukken is niet zo’n handeling. Wie een stand of druk afleest, bedient niets.',
         },
         {
-          q: 'Voordat het werk begint draagt de IV de werkplek schriftelijk over aan de WV. Wat staat er in die overdracht?',
+          q: 'Voor het werk begint draagt de installatieverantwoordelijke (IV) de werkplek schriftelijk over aan wie de klus leidt, de werkverantwoordelijke (WV). Wat staat er in die overdracht?',
           options: ['De naam van de monteur die de kabel repareert en de planning van de klus', 'Wat is uitgeschakeld, waar sloten en aardingen zitten en waar het veilige gebied ophoudt', 'Het schakelprogramma van het hele net en de uitslag van de laatste inspectie', 'De spanningswaarden die het bedrijfsvoeringscentrum op dat moment meet'],
           answer: 'Wat is uitgeschakeld, waar sloten en aardingen zitten en waar het veilige gebied ophoudt',
           why: 'De overdracht legt vast wat veilig is gemaakt: wat is uitgeschakeld, waar de sloten en aardingen zitten en waar het veilige gebied ophoudt.',
         },
         {
-          q: 'Waarom vraagt NEN 3840 de rol van IV alleen op te knippen waar het nodig is?',
-          options: ['Omdat meer IV’s meer overleg kosten, wat de bedrijfsvoering duurder maakt', 'Omdat een opgeknipte rol niet past bij de aanwijzing door de werkgever', 'Omdat de netbeheerder dan meer aanwijzingen moet bijhouden', 'Omdat elke grens tussen IV’s een gat kan zijn'],
-          answer: 'Omdat elke grens tussen IV’s een gat kan zijn',
-          why: 'Waar twee mensen de verantwoordelijkheid voor één installatie delen, kan iets tussen wal en schip vallen.',
+          q: 'Volgens de norm voor hoogspanning (NEN 3840) verdeel je de rol van installatieverantwoordelijke (IV) alleen over meer mensen waar dat nodig is. Waarom?',
+          options: ['Omdat meer IV’s meer overleg kosten, wat de bedrijfsvoering duurder maakt', 'Omdat een opgeknipte rol niet past bij de aanwijzing door de werkgever', 'Omdat de netbeheerder dan meer aanwijzingen moet bijhouden', 'Omdat er op elke grens tussen twee IV’s een taak kan blijven liggen'],
+          answer: 'Omdat er op elke grens tussen twee IV’s een taak kan blijven liggen',
+          why: 'Waar twee mensen samen verantwoordelijk zijn voor één installatie, denkt ieder soms dat de ander iets regelt. Op zo’n grens kan bijvoorbeeld een schakelopdracht tussen wal en schip vallen.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een aannemer die in middenspanningsstations werkt, krijgt deze vier termen te horen. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['BEI-BHS', 'Gedeelde regels van de netbeheerders voor hoogspanning, MS en hoger, gebouwd op NEN 3840'],
@@ -2429,16 +2429,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van een klus van overdracht tot weer inschakelen op volgorde.',
+          q: 'Aan een middenspanningsinstallatie wordt gewerkt. De installatieverantwoordelijke (IV) gaat over de installatie, de werkverantwoordelijke (WV) leidt de klus. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'De IV of het bedrijfsvoeringscentrum maakt de werkplek veilig',
-            'De IV draagt de werkplek schriftelijk over aan de WV',
+            'De IV draagt de veiliggemaakte werkplek schriftelijk over aan de WV',
             'De ploeg voert het werk uit',
             'De WV meldt terug: iedereen weg, werkaardingen eraf',
             'De IV schakelt weer in',
           ],
-          why: 'Eerst de veilige werkplek en de schriftelijke overdracht, dan het werk. Pas na de terugmelding van de WV, met iedereen weg en de aardingen eraf, mag de IV weer inschakelen.',
+          why: 'Eerst de veilige werkplek en de schriftelijke overdracht, dan het werk. Pas na de terugmelding van de WV, met iedereen weg en de werkaardingen eraf, laat de IV ook de aarding in het station weghalen en schakelt hij weer in. Wie eerder inschakelt, kan iemand onder spanning zetten.',
         },
       ],
       situation: {
@@ -2569,10 +2569,10 @@ export default {
         },
         {
           lintOk: 'De handleiding is waar je bij onderhoud naar kijkt; de norm neemt het veiligheidsniveau van nu.',
-          q: 'Tegen welk veiligheidsniveau beoordeelt de IV volgens NEN 3840 een oude MS-installatie bij een inspectie?',
+          q: 'De installatieverantwoordelijke (IV) van een fabriek inspecteert haar oude middenspanningsinstallatie. Tegen welk veiligheidsniveau beoordeelt hij die volgens de norm (NEN 3840)?',
           options: ['Het niveau van het bouwjaar', 'Het niveau in de handleiding van de fabrikant', 'Het niveau dat de netbeheerder aan zijn kant hanteert', 'De stand der techniek van nu'],
           answer: 'De stand der techniek van nu',
-          why: 'NEN 3840 beoordeelt de installatie tegen het niveau van nu; een afwijking is een gebrek waarvan de IV het risico beoordeelt.',
+          why: 'Bepalend is hoe veilig zo’n installatie naar de inzichten van nu is. Ze hoeft niet aan elke bouwnorm van nu te voldoen, maar een afwijking is een gebrek waarvan de IV het risico beoordeelt.',
         },
         {
           q: 'Hoe vaak vraagt NEN 3840 minstens een visuele controle van een MS-installatie?',
@@ -2581,7 +2581,7 @@ export default {
           why: 'Minstens een jaarlijkse visuele controle; de IV beslist of metingen zoals thermografie of partiële ontladingen ook nodig zijn.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een fabriek met een eigen middenspanningsinstallatie overlegt met de netbeheerder. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Klantstation', 'De eigen MS-installatie van een grote klant, achter de netaansluiting'],
@@ -2600,15 +2600,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de acties van de fabriek in het voorbeeld op volgorde, van eerst naar laatst.',
+          q: 'Een fabriek heeft een oude eigen 10 kV-installatie. De installatieverantwoordelijke (IV) kent er te weinig van, de schakelaars zijn te licht en de relais oud. Zet de aanpak op volgorde, het dringendste eerst.',
           kind: 'order',
           items: [
-            'Een bekwame IV aanwijzen',
-            'Het dringende gebrek aanpakken: de schakelaars die onder het kortsluitvermogen zitten',
-            'De oude relaisinstellingen controleren tegen de tijdtrap van de netbeheerder',
-            'Een inspectie volgens de stand der techniek en een onderhoudsplan opstellen',
+            'Wijs een verantwoordelijke (IV) aan die middenspanning wel kent',
+            'Laat die IV de schakelaars aanpakken die bij een zware fout kunnen openbarsten',
+            'Controleer of de relais op tijd afschakelen, vóór die van de netbeheerder',
+            'Plan een volledige inspectie en een onderhoudsplan voor de jaren erna',
           ],
-          why: 'Eerst de rol, want zonder bekwame IV kun je de risico’s niet beoordelen. Dan het dringende gebrek, daarna de hoofdbeveiliging, en tot slot inspectie en onderhoudsplan.',
+          why: 'Zonder bekwame IV kan niemand de risico’s beoordelen. Een te lichte schakelaar kan bij een zware fout openbarsten terwijl er iemand naast staat, dus die gaat voor. Dan de relais: die bepalen hoe lang een fout duurt en wie er mee uitvalt. Inspectie en onderhoudsplan gaan over de jaren erna.',
         },
       ],
       situation: {

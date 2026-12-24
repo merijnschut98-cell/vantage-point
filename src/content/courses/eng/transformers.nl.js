@@ -110,10 +110,10 @@ export default {
           options: ['Geen spanning: de wikkelingen zitten niet aan elkaar vast, dus er komt niets over', 'Geen spanning: een gelijkstroom geeft een stilstaand veld dat niets opwekt', 'Een lagere spanning: de wikkelverhouding werkt net zo goed bij gelijkstroom', 'Een lagere spanning: het veld blijft in de kern en voedt zo de tweede wikkeling'],
           answer: 'Geen spanning: een gelijkstroom geeft een stilstaand veld dat niets opwekt',
           hint: 'Bedenk wat er in de kern moet gebeuren voordat de tweede wikkeling spanning krijgt.',
-          why: 'Een wikkeling krijgt spanning van een magnetisch veld dat verandert. De wisselstroom uit het net houdt het veld in beweging; de stroom uit een accu loopt naar een vaste waarde, dus de andere wikkeling geeft niets.',
+          why: 'Een wikkeling krijgt spanning van een magnetisch veld dat verandert. De stroom uit een accu loopt naar een vaste waarde, dus de andere wikkeling geeft niets. Doe dit niet na: die gelijkstroom kan hoog oplopen en de wikkeling verhitten, en bij het losmaken kan een gevaarlijke spanningspiek ontstaan.',
         },
         {
-          q: 'Wat betekent ONAN?',
+          q: 'Op het typeplaatje van een transformator staat dat de koeling ONAN is. Wat betekent dat?',
           hint: 'Lees het als twee paren letters: het eerste paar gaat over wat in de tank zit, het tweede over wat erbuiten is.',
           options: ['Olie rondgepompt, lucht met ventilatoren over de ribben', 'Oil natural, air natural: geen pompen of ventilatoren', 'Helemaal geen olie: een droge transformator met luchtkoeling', 'De code van een aftakschakelaar die onder belasting werkt'],
           answer: 'Oil natural, air natural: geen pompen of ventilatoren',
@@ -126,7 +126,7 @@ export default {
           why: 'Belastingverliezen schalen met het kwadraat van de belasting: 0,5² = 0,25. De nullastverliezen blijven gelijk.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Je leest de gegevens van een transformator in een netstation. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Dyn5', 'MS-kant in driehoek, LS-kant in ster met nul'],
@@ -282,9 +282,9 @@ export default {
           why: 'De kortsluitstroom is ongeveer de nominale stroom gedeeld door uk. Bij dezelfde 4% heeft de transformator van 630 kVA de hogere nominale stroom: zo’n 23 kA op de klemmen, en het LS-rek moet dat kunnen onderbreken.',
         },
         {
-          q: 'Wat vertelt de “n” in schakelgroep Dyn5?',
-          options: ['De MS-wikkeling is via een weerstand geaard', 'Het LS-sterpunt is uitgevoerd als nul', 'De transformator heeft geen aftakschakelaar', 'De transformator is gevuld met natuurlijke ester'],
-          answer: 'Het LS-sterpunt is uitgevoerd als nul',
+          q: 'Op een transformator staat Dyn5, de code voor hoe de wikkelingen geschakeld zijn. Wat vertelt de letter “n” daarin?',
+          options: ['De MS-wikkeling is via een weerstand geaard', 'Er is een nuldraad aan de laagspanningskant', 'De transformator heeft geen aftakschakelaar', 'De transformator is gevuld met natuurlijke ester'],
+          answer: 'Er is een nuldraad aan de laagspanningskant',
           why: 'D: MS in driehoek; y: LS in ster; n: het sterpunt is uitgevoerd als nul, zodat woningen 230 V krijgen; 5: faseverschuiving van 150°.',
         },
         {
@@ -453,7 +453,7 @@ export default {
         },
         {
           lintOk: 'Ook een bedrag per kW en ook over de levensduur te rekenen; het gaat om verlies, niet om onderhoud.',
-          q: 'Een inkoper vergelijkt twee offertes met verlieskapitalisatie en ziet in de formule een A-waarde staan. Waar staat die A-waarde voor?',
+          q: 'Een inkoper vergelijkt twee transformatoren. Hij rekent ook het energieverlies om naar geld, en gebruikt daarvoor in zijn formule een A-waarde. Waar staat die voor?',
           hint: 'De inkoper wil één bedrag om twee offertes te vergelijken. Wat kost elke transformator hem nog naast de aankoopprijs?',
           options: ['De prijs van één kW transformatorvermogen', 'De waarde vandaag van één kW nullastverlies over de levensduur', 'De jaarlijkse onderhoudskosten van één kW transformatorvermogen', 'De boete per kW die een leverancier boven de Ecodesigngrens betaalt'],
           answer: 'De waarde vandaag van één kW nullastverlies over de levensduur',
@@ -466,20 +466,20 @@ export default {
           why: 'Tier 2 van Verordening 548/2014 (gewijzigd door 2019/1783) geldt vanaf 1 juli 2021: voor 630 kVA hoogstens 540 W nullast- en 4.600 W belastingverlies.',
         },
         {
-          q: 'Zet de stappen van het vergelijken van twee transformatoraanbiedingen op volgorde.',
+          q: 'Twee leveranciers bieden een transformator aan. Jij kiest wat over de hele levensduur het goedkoopst is. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
-            'Controleer dat beide aanbiedingen aan de Tier 2-grenzen voldoen',
-            'Reken het nullastverlies door met A en het belastingverlies met B',
-            'Tel beide op bij de aanschafprijs voor de totale kosten',
+            'Controleer of beide de Europese verliesgrenzen (Tier 2) halen',
+            'Reken bij wat overblijft de verliezen om in geld, met A en B',
+            'Tel dat bedrag bij de aanschafprijs op voor de totale kosten',
             'Gun aan de aanbieding met de laagste totale kosten',
           ],
           why: 'Tier 2 is de ondergrens. Daarna prijs je de verliezen met A en B, tel je ze bij de aanschafprijs op, en wint de laagste totale kosten.',
         },
         {
-          q: 'Welke van deze dingen zijn typische fouten bij het vergelijken van transformatoraanbiedingen? Kies alles wat past.',
+          q: 'Een collega vergelijkt offertes voor transformatoren. Bij de prijs telt hij de verliezen op: met A die van de kern (nullast), met B die door de belasting. Welke dingen zijn dan fouten? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Het nullastverlies doorrekenen over de 8.760 uur van een jaar', 'Een A-waarde die niemand bijwerkte sinds energie goedkoop was', 'De rangorde toetsen bij een tweede energieprijs, hoog of laag', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen'],
+          options: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Het nullastverlies doorrekenen over de 8.760 uur van een jaar', 'Een A-waarde die niemand bijwerkte sinds energie goedkoop was', 'Nagaan of de winnaar ook wint bij een hogere of lagere energieprijs', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen'],
           answers: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Een A-waarde die niemand bijwerkte sinds energie goedkoop was', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen'],
           why: 'Gunnen op prijs alleen, een oude A-waarde en een B even hoog als A zijn de typische fouten. Het nullastverlies over het hele jaar doorrekenen klopt, en de rangorde toetsen bij een tweede energieprijs is goede praktijk.',
         },
@@ -628,7 +628,7 @@ export default {
           why: 'Hij schuift de spanning van het hele station omhoog of omlaag; een verschil tussen kabels vraagt kabelwerk of een nieuw station.',
         },
         {
-          q: 'Koppel elke oplossing aan wat ze doet.',
+          q: 'Klanten aan het eind van een lange straatkabel hebben een verkeerde spanning. Je zet vier oplossingen naast elkaar. Wat doet elke oplossing?',
           kind: 'match',
           pairs: [
             ['Zwaardere of extra LS-kabel', 'Verlaagt de weerstand van het tracé'],
@@ -654,7 +654,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een collega stelt voor om op een lange LS-kabel vol zonnepanelen alle omvormers op Q(U)-regeling te zetten in plaats van de kabel te verzwaren. Wat is de beste reactie?',
+          q: 'Op een lange laagspanningskabel vol zonnepanelen wordt de spanning te hoog. Een collega wil niet verzwaren, maar alle omvormers blindvermogen laten opnemen als de spanning stijgt (Q(U)-regeling). Wat is de beste reactie?',
           kind: 'best',
           options: ['Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken eerst na', 'Doe het meteen en kijk na één zomer of de spanning binnen de band bleef', 'Niet doen: omvormers mogen op laagspanning geen blindvermogen opnemen', 'Zet liever de aftakschakelaar van het station twee stappen lager'],
           answer: 'Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken eerst na',
@@ -784,7 +784,7 @@ export default {
           why: 'De meter toont de olie. Een belaste wikkeling is heter dan de olie eromheen, en haar heetste punt bepaalt hoe snel het papier veroudert.',
         },
         {
-          q: 'Welk gas in de DGA wijst op vlambogen?',
+          q: 'Van de olie in een transformator wordt een monster onderzocht: welke gassen zitten erin opgelost? Welk gas wijst op vlambogen?',
           options: ['Kooldioxide', 'Zuurstof', 'Stikstof', 'Acetyleen'],
           answer: 'Acetyleen',
           why: 'Acetyleen ontstaat bij de zeer hoge temperaturen van een vlamboog.',
@@ -809,7 +809,7 @@ export default {
           why: 'Warmtepompen, zonnepanelen en elektrische auto’s veranderen het belastingprofiel, dus stations draaien warmer en langer op winteravonden en zonnige zomermiddagen. Het langzaam opwarmen van de olie helpt juist, en een grotere transformator draait koeler, niet warmer.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een engineer legt uit hoe snel een transformator veroudert en gebruikt vier termen. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Isolatiepapier', 'Cellulose om de wikkelingen die door warmte langzaam afbreekt'],
@@ -855,7 +855,7 @@ export default {
       title: 'Hoe ver kun je een transformator belasten?',
       pre: [
         {
-          q: 'Een transformator draait op een koude avond twee uur op 120% van zijn vermogen en de rest van de dag op 60%. Wat zegt de IEC-belastingsgids daarover?',
+          q: 'Een transformator draait op een koude avond twee uur op 120% van zijn vermogen en de rest van de dag op 60%. Wat zegt de internationale richtlijn voor belasten, de IEC-belastingsgids, daarover?',
           options: ['Dat kan prima, als de hotspot binnen de grenzen blijft', 'Nee: 100% van het vermogen is een harde grens, ook kortstondig', 'Dat mag, zolang de olie maar vers is', 'Dat mogen transformatoren jonger dan tien jaar'],
           answer: 'Dat kan prima, als de hotspot binnen de grenzen blijft',
           why: 'IEC 60076-7 staat belasting boven het vermogen toe zolang hotspot, topolie en dagelijkse veroudering binnen de grenzen blijven. Een koude avond helpt.',
@@ -940,15 +940,15 @@ export default {
       said: 'Wat engineers zeggen: “Hij piekt op 115%, maar alleen drie uur op koude avonden. Qua veroudering prima; let op bij een hittegolf.”',
       recall: [
         {
-          q: 'Een transformator draait een paar uur per dag op een hotspot ruim boven 98 °C en de rest van de dag ruim eronder. Hoe beoordeel je die dag?',
+          q: 'Het heetste punt in een transformator (de hotspot) zit een paar uur per dag ruim boven 98 °C en de rest van de dag ruim eronder. Hoe bereken je hoeveel het papier die dag veroudert?',
           options: ['Lees de topolietemperatuur om twaalf uur af en gebruik die voor de dag', 'Neem de hoogste hotspot van de dag en gebruik de verouderingssnelheid daarvan voor de hele dag', 'Neem het gemiddelde van de twee temperaturen en negeer hoe lang de hete periode duurde', 'Tel verouderingssnelheid maal uren per periode op en vergelijk met 24 normale uren'],
           answer: 'Tel verouderingssnelheid maal uren per periode op en vergelijk met 24 normale uren',
           hint: 'Een heet uur en een koel uur slijten het papier niet even hard. Hoe kom je toch tot één getal voor de hele dag?',
           why: 'De gids telt snelheid × uren per periode op. Een korte hete periode kan betaald worden door een lange koele, dus het dagtotaal kan onder of boven 24 normale uren uitkomen.',
         },
         {
-          q: 'Welke waarden begrenst de belastingsgids naast de hotspot bij normale cyclische belasting van een distributietransformator?',
-          options: ['Niets anders: stroom en olietemperatuur zijn vrij', 'De leeftijd van de unit en het aantal aftakstappen per jaar', 'De belastingstroom, tot 1,5 keer nominaal, en de topolietemperatuur', 'De omgevingstemperatuur en het vochtgehalte in de kiosk'],
+          q: 'Een transformator in een wijk wordt elke dag een paar uur zwaar belast, wat normaal is. De belastingsgids (richtlijn) begrenst dan het heetste punt in de wikkeling. Wat begrenst hij nog meer?',
+          options: ['Niets anders: stroom en olietemperatuur zijn vrij', 'De leeftijd van de unit en het aantal aftakstappen per jaar', 'De belastingstroom, tot 1,5 keer nominaal, en de topolietemperatuur', 'De omgevingstemperatuur en het vochtgehalte van de lucht in de kiosk'],
           answer: 'De belastingstroom, tot 1,5 keer nominaal, en de topolietemperatuur',
           hint: 'De gids begrenst meer dan één waarde.',
           why: 'Bij normale cyclische belasting van een distributietransformator begrenst de gids de stroom op 1,5 keer nominaal en de topolie op 105 °C, naast de hotspot van 120 °C. Bij noodbelasting liggen de grenzen hoger.',
@@ -968,7 +968,7 @@ export default {
           why: 'Bij die temperaturen kan vocht in het papier gasbellen vormen, die de isolatie meteen verzwakken.',
         },
         {
-          q: 'Koppel elke waarde uit de belastingsgids aan wat ze betekent.',
+          q: 'De richtlijn voor het belasten van transformatoren noemt vier grenswaarden; de hotspot is het heetste punt van de wikkeling. Wat betekent elke waarde?',
           kind: 'match',
           pairs: [
             ['Hotspot 98 °C', 'Ontwerpwaarde bij nominale belasting, verouderingssnelheid 1'],
@@ -1114,7 +1114,7 @@ export default {
       said: 'Wat engineers zeggen: “Het is T3 in de driehoek: heet metaal, geen vlamboog. Etheen zeventig procent omhoog in zes maanden, dus we bemonsteren nu maandelijks.”',
       recall: [
         {
-          q: 'Een punt in de Duvaldriehoek heeft methaan 85%, etheen 13% en acetyleen 2% van hun som. Welke foutzone is dat?',
+          q: 'In de olie van een transformator zitten gassen. Van methaan, etheen en acetyleen samen is 85% methaan, 13% etheen en 2% acetyleen. De Duvaldriehoek leest hieruit het type fout. Welk type is dit?',
           options: ['Partiële ontlading, zone PD', 'Vlambogen met hoge energie, zone D2', 'Oververhitting onder 300 °C, zone T1', 'Oververhitting boven 700 °C, zone T3'],
           answer: 'Oververhitting onder 300 °C, zone T1',
           why: 'Vooral methaan met weinig etheen en bijna geen acetyleen is de zone van oververhitting bij lage temperatuur, T1; bij vlambogen zou het aandeel acetyleen groot zijn.',
@@ -1150,20 +1150,20 @@ export default {
           why: 'Elk sleutelgas wijst op één soort fout, dus de mix van gassen vertelt wat er gebeurt. Acetyleen, voor vlambogen, maakt de set compleet.',
         },
         {
-          q: 'Zet de stappen op volgorde voor een transformator waarvan het gasniveau stijgt.',
+          q: 'In de olie van een transformator stijgt een gas. Je zoekt uit wat er speelt en wat je doet. Zet de stappen op een verstandige volgorde.',
           kind: 'order',
           items: [
-            'Vergelijk de niveaus met typische waarden en de trend tussen monsters',
-            'Zet de gasaandelen in de Duvaldriehoek om het type fout te zien',
-            'Controleer recente gebeurtenissen, zoals een kortsluiting vlakbij of onderhoud aan de regelschakelaar',
-            'Beslis over maandelijks bemonsteren, een online monitor of een inspectie',
+            'Vergelijk de waarden met wat gewoon is en met eerdere monsters',
+            'Bepaal met de Duvaldriehoek welk type fout bij die verhoogde gassen past',
+            'Ga na of iets recents, zoals een kortsluiting vlakbij, dat type fout kan verklaren',
+            'Beslis met dit alles over vaker bemonsteren, continu meten of inspecteren',
           ],
           why: 'Eén waarde zegt weinig: je leest eerst niveaus en trend, dan het type fout, dan de historie die het kan verklaren, en pas daarna beslis je wat je doet.',
         },
       ],
       practice: [
         {
-          q: 'Een transformator van 40 jaar heeft schone gaswaarden, maar de furaananalyse wijst op een DP van zo’n 250. Wat is de beste conclusie voor de beheerder?',
+          q: 'Een transformator van 40 jaar heeft schone gaswaarden in de olie. Maar een andere test (furanen) wijst op een DP van zo’n 250 voor het papier; nieuw papier zit boven de 1.000. Wat concludeer je?',
           options: ['Blijf jaarlijks bemonsteren: zonder stijgende gassen is er nog niets aan de hand', 'Het papier is bijna op: plan vervanging en beperk zware belasting', 'Droog de olie, dan herstelt het papier zich vanzelf', 'Vertrouw op de Duvaldriehoek, want furanen zeggen weinig over de restlevensduur'],
           answer: 'Het papier is bijna op: plan vervanging en beperk zware belasting',
           why: 'Een DP rond 250 ligt dicht bij het einde, rond 200, waar papier bros wordt. Gassen zeggen iets over actieve fouten, niet over hoe ver het papier is afgebroken. Olie drogen remt de veroudering, maar maakt de ketens in het papier niet weer lang.',
@@ -1300,14 +1300,14 @@ export default {
           why: 'Alleen een vergelijking met echte storingen laat zien hoe vaak transformatoren met een bepaalde score echt falen.',
         },
         {
-          q: 'Een oude transformator is licht belast; een jongere in een ander station draait elke avond heet. Wat is omwisselen?',
+          q: 'Een oude transformator draait elke avond heet. Een jongere, in een ander station, is licht belast. Een collega stelt voor om ze om te wisselen. Wat houdt dat in?',
           hint: 'De twee verschillen in leeftijd en in hoe zwaar ze belast zijn. Hoe zou je dat verschil kunnen benutten?',
-          options: ['Beide vervangen door één grotere transformator', 'De oude terugverkopen aan zijn fabrikant', 'Beide stations samen op één gedeelde ring zetten', 'Ze verwisselen zodat de oude koeler draait'],
-          answer: 'Ze verwisselen zodat de oude koeler draait',
+          options: ['Beide vervangen door één grotere transformator', 'De oude terugverkopen aan zijn fabrikant', 'Beide stations samen op één gedeelde ring zetten', 'Ze van plaats ruilen, zodat de oude koeler draait'],
+          answer: 'Ze van plaats ruilen, zodat de oude koeler draait',
           why: 'De oude gaat naar de lichte belasting en veroudert langzaam; de jongere neemt de zware belasting over.',
         },
         {
-          q: 'Koppel elke naam aan wat het is.',
+          q: 'Je leest een plan voor het vervangen van transformatoren en komt vier namen tegen. Wat is wat?',
           kind: 'match',
           pairs: [
             ['Health index', 'Score die rangschikt welke units het eerst waarschijnlijk falen'],
@@ -1318,10 +1318,10 @@ export default {
           why: 'De index rangschikt units, CNAIM is de gezamenlijke Britse manier om hem uit te rekenen, NTA 8120 geeft het kader voor assetmanagement in Nederland, en Nestor levert de storingscijfers van het hele bestand om tegen te kalibreren.',
         },
         {
-          q: 'Welke van deze dingen zijn manieren om de index te gebruiken naast vervangen of laten staan? Kies alles wat past.',
+          q: 'Een netbeheerder geeft elke transformator een score voor hoe waarschijnlijk hij binnenkort faalt (health index). Wat kun je daarmee doen, behalve vervangen of laten staan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Bij een score boven 5 meteen een nieuwe transformator bestellen', 'Een zwaar belaste en een licht belaste transformator verwisselen', 'De belastingdata uit de index weglaten, omdat die al leeftijd heeft', 'Oudste transformatoren eerst vervangen waar een straat toch verzwaard wordt', 'Een grote onderstationtransformator reviseren: olie drogen, pakkingen vernieuwen'],
-          answers: ['Een zwaar belaste en een licht belaste transformator verwisselen', 'Oudste transformatoren eerst vervangen waar een straat toch verzwaard wordt', 'Een grote onderstationtransformator reviseren: olie drogen, pakkingen vernieuwen'],
+          options: ['Bij een score boven 5 meteen een nieuwe transformator bestellen', 'Een zwaar belaste en een licht belaste transformator verwisselen', 'De belastingdata uit de index weglaten, omdat die al leeftijd heeft', 'De oudste transformator eerst vervangen waar een straat toch verzwaard wordt', 'Een grote onderstationtransformator reviseren: olie drogen, pakkingen vernieuwen'],
+          answers: ['Een zwaar belaste en een licht belaste transformator verwisselen', 'De oudste transformator eerst vervangen waar een straat toch verzwaard wordt', 'Een grote onderstationtransformator reviseren: olie drogen, pakkingen vernieuwen'],
           why: 'Omwisselen, de oudste units vervangen bij verzwaring en grote units reviseren zijn gebruiken van de index naast vervangen of laten staan. Bestellen op een score zonder kalibratie, of de belastingdata weglaten, maakt de index zwakker.',
         },
         {
@@ -1800,7 +1800,7 @@ export default {
       said: 'Wat engineers zeggen: “De monitor zet de PD op 660 meter. Op 650 zit een mof uit 2008. Dat is onze kandidaat; die halen we eruit voordat hij gaat.”',
       recall: [
         {
-          q: 'Bij een kabel met PD-sensoren aan beide uiteinden bereikt een ontladingspuls eind A eerder dan eind B. Wat zegt dat?',
+          q: 'Aan beide uiteinden van een kabel zit een sensor die kleine ontladingen in de isolatie opvangt. Een puls komt eerder aan bij eind A dan bij eind B. Wat zegt dat?',
           options: ['De bron zit dichter bij eind B, het eind dat hem het laatst hoort', 'De bron zit dichter bij eind A, sterker bij een groter verschil', 'De bron zit in het midden en het verschil is een meetfout', 'De puls is een schakelverschijnsel in het net, geen ontlading'],
           answer: 'De bron zit dichter bij eind A, sterker bij een groter verschil',
           why: 'Een ontlading stuurt een puls twee kanten op, en het eind dat hem het eerst hoort zit het dichtstbij. Een groter tijdsverschil zet de bron dichter bij eind A.',
@@ -1827,7 +1827,7 @@ export default {
           why: 'De verhoogde testspanning belast de isolatie; een mof aan het eind van zijn leven kan tijdens de test doorslaan.',
         },
         {
-          q: 'Koppel elke test aan wat hij je vertelt.',
+          q: 'Je wilt weten hoe goed een oude middenspanningskabel er nog aan toe is. Wat vertelt of doet elke test?',
           kind: 'match',
           pairs: [
             ['Test op partiële ontlading', 'Vindt en lokaliseert losse zwakke plekken'],
@@ -1838,16 +1838,16 @@ export default {
           why: 'PD vindt losse zwakke plekken en tan delta beoordeelt de hele isolatie. VLF is de manier om een lange kabel offline onder spanning te zetten, en online monitoring luistert tijdens bedrijf.',
         },
         {
-          q: 'Zet de stappen van een offline kabeltest op volgorde.',
+          q: 'Een meetploeg gaat een middenspanningskabel testen die daarvoor uit bedrijf is genomen. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'Vraag de installatieverantwoordelijke (IV) om toestemming',
-            'Koppel de spanningsloze, geaarde kabel los van de RMU',
+            'Koppel de spanningsloze, geaarde kabel los van de schakelkast in het station (RMU)',
             'Meld het bedrijfsvoeringscentrum dat de testspanning erop gaat',
             'Zet de testspanning op vanuit de meetwagen',
-            'Lees de PD- en tan delta-uitkomsten van de test af',
+            'Lees af wat de test zegt over ontladingen en de isolatie',
           ],
-          why: 'Zonder toestemming van de IV begint er niets. Daarna gaat de kabel los, het bedrijfsvoeringscentrum hoort het vlak voordat de testspanning erop gaat, en de PD- en tan delta-uitkomsten komen uit de test zelf.',
+          why: 'Zonder toestemming van de IV begint er niets. De melding komt vlak voor de testspanning, als er niemand meer bij de kabeleinden is. De test zelf geeft de uitkomsten. Een kabel houdt daarna nog lading vast: hij wordt eerst ontladen en weer geaard voordat iemand hem aanraakt.',
         },
         {
           q: 'Een netbeheerder meet jaarlijks partiële ontlading op zijn oude kabels. Welke van deze dingen is een typische fout in zo’n programma?',
@@ -1990,10 +1990,10 @@ export default {
           why: 'De temperatuurstijging groeit met het kwadraat van de stroom, en 0,7 in het kwadraat is ongeveer 0,5, dus 70% van de stroom geeft ongeveer de helft van de stijging.',
         },
         {
-          q: 'Een zwaar belaste kabel ligt in zand. In een lange droge zomer ontstaat uitdroging rond de kabel. Wat is dat?',
-          hint: 'Het woord is de aanwijzing: wat droogt er uit, en wat op deze plek kan dat doen?',
-          options: ['Vocht dat uit de eigen isolatie van de kabel trekt', 'Warmte die vocht van de kabel weg duwt', 'Water dat wegloopt nadat de sleuf is gedicht', 'Olie die uit een oude GPLK-kabel lekt'],
-          answer: 'Warmte die vocht van de kabel weg duwt',
+          q: 'Een zwaar belaste kabel ligt in zand. Na een lange droge zomer is vooral de grond vlak om de kabel uitgedroogd. Hoe komt dat?',
+          hint: 'Het droogt vooral vlak om de kabel uit. Wat is daar anders dan verderop in het zand?',
+          options: ['Vocht trekt uit de eigen isolatie van de kabel', 'De warme kabel duwt het vocht van zich af', 'Water loopt weg nadat de sleuf is gedicht', 'Olie uit een oude GPLK-kabel verdringt het water'],
+          answer: 'De warme kabel duwt het vocht van zich af',
           why: 'De uitgedroogde grond geleidt warmte slechter, dus de kabel wordt nog heter.',
         },
         {
@@ -2005,7 +2005,7 @@ export default {
           why: 'Een glasvezel langs de kabel meet de temperatuur over de hele lengte, zodat je het echte hete punt kent.',
         },
         {
-          q: 'Koppel elke factor aan het effect op de belastbaarheid van een kabel.',
+          q: 'Je wilt weten hoeveel stroom een kabeltracé mag voeren. Wat betekent elk van deze dingen daarvoor?',
           kind: 'match',
           pairs: [
             ['Droge zandgrond', 'Geleidt warmte slecht, dus een lagere belastbaarheid'],
@@ -2018,7 +2018,7 @@ export default {
         {
           q: 'Maak de zin af.',
           kind: 'gap',
-          text: 'De ___ meter bepaalt de belastbaarheid van het hele tracé.',
+          text: 'De ___ meter van een kabel bepaalt hoeveel stroom het hele tracé mag voeren.',
           accept: ['zwakste'],
           choices: ['zwakste', 'oudste', 'nieuwste', 'langste'],
           why: 'Het heetste stuk begrenst het tracé: één droog stuk, een kruising of een warmteleiding verlaagt de belastbaarheid van het hele tracé.',
@@ -2185,7 +2185,7 @@ export default {
           why: 'De klant vraagt aan, de netbeheerder checkt de capaciteit, ontwerpt het tracé, bereidt het werk voor met vergunningen en materiaal, en daarna voert de ploeg het uit.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een klant wacht op een grote nieuwe aansluiting en vraagt wat de begrippen en aantallen weken betekenen. Wat hoort bij wat?',
           kind: 'match',
           pairs: [
             ['Aansluittermijn', 'De tijd die de netbeheerder heeft om te leveren'],
@@ -2340,7 +2340,7 @@ export default {
           why: 'Elke uitzondering brengt maatwerk en voorraadproblemen terug.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een netbeheerder gaat over op standaard netstations. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Prefab kiosk', 'Kleine behuizing van beton of staal als standaardtype'],
@@ -2523,7 +2523,7 @@ export default {
           why: 'De specificatie komt eerst en wordt afgestemd zodat leveranciers in serie kunnen bouwen. De aanbesteding gunt op meer dan prijs, de raamovereenkomst regelt de bestellingen, en de fabriekstests komen voordat de transformator vertrekt.',
         },
         {
-          q: 'Koppel elke test aan wat het is.',
+          q: 'Bij het inkopen van transformatoren hoor je deze termen over testen. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Routinetest', 'Gebeurt bij elke transformator in de fabriek, zoals verliezen en verhouding'],
@@ -2683,7 +2683,7 @@ export default {
           why: 'Het brandpunt ligt boven 300 °C en het breekt af in de bodem, wat brand- en vervuilingsrisico verlaagt.',
         },
         {
-          q: 'Koppel elke maatregel aan hoe hij de uitbreiding helpt.',
+          q: 'Een netbeheerder moet in korte tijd veel netstations en aansluitingen bouwen. Waarmee helpt elke maatregel?',
           kind: 'match',
           pairs: [
             ['Standaardstations en -aansluitingen', 'Minder engineering per klus'],
@@ -2694,9 +2694,9 @@ export default {
           why: 'Capaciteit is de echte grens, dus elke maatregel pakt één deel aan: minder engineering, stabielere levering, minder werk op locatie en meer ploegen.',
         },
         {
-          q: 'Welke van deze dingen zijn echte risico’s in het debat over snelheid tegen kwaliteit? Kies alles wat past.',
+          q: 'Een netbeheerder twijfelt of hij zijn net sneller moet uitbreiden of eerst meer zekerheid moet afwachten. Welke uitspraken over de risico’s kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Snel bouwen met minder ervaren ploegen kan latere storingen opleveren', 'Bundelen maakt vergunningen en goedkeuringen overbodig', 'Een vervangingsgolf vlakt zichzelf met de jaren uit', 'Wachten op vaste aanvragen kan nieuwe congestie geven', 'Standaardontwerpen maken het opleiden van monteurs overbodig'],
+          options: ['Snel bouwen met minder ervaren ploegen kan latere storingen opleveren', 'Werk bundelen maakt vergunningen en goedkeuringen overbodig', 'Een vervangingsgolf vlakt zichzelf met de jaren uit', 'Wachten op vaste aanvragen kan nieuwe congestie geven', 'Standaardontwerpen maken het opleiden van monteurs overbodig'],
           answers: ['Snel bouwen met minder ervaren ploegen kan latere storingen opleveren', 'Wachten op vaste aanvragen kan nieuwe congestie geven'],
           why: 'Snel bouwen met minder ervaren ploegen kan de storingen van morgen veroorzaken, en wachten op vaste aanvragen kan nieuwe congestie geven. Bundelen schrapt geen vergunningen, de golf vlakt zichzelf niet uit, en standaarden vervangen opleiden niet.',
         },
