@@ -65,7 +65,7 @@ Chosen on four things: he meets the model at clients often, the drawing carries 
 | 2 | Stakeholder map | `pm.intake.stakeholders`, 2/5 map | Two by two | picture | moves to the card |
 | 3 | KPI tree | `perf.kpis.drivers`, 3/3 read | Tree | picture | moves to the card |
 | 4 | Fishbone (Ishikawa) | `eng.improve.fishbone`, 1/4 bones | Fishbone | - | new card |
-| 5 | OEE and the six big losses | `eng.flow.oee`, 2/5 three | Bars | - | new card |
+| 5 | OEE and the six big losses | `eng.flow.oee`, 3/5 six | Bars | - | new card |
 | 6 | SIPOC | `pm.intake.sipoc`, 1/5 whatis | Sheet, table | - | new card |
 | 7 | DMAIC | `pm.approach.route`, 1/5 phases | Steps, stairs, chain | - | new card |
 | 8 | Hierarchy of controls | `eng.safety.risk`, 2/5 strategy | Pyramid, iceberg | - | new card |
@@ -363,7 +363,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.flow.balance` | 5/5 yamazumi | Yamazumi chart | Stacked bars per operator under the takt line | Toyota practice | yes | - | new card |
 | `eng.flow.toc` | 1/5 steps | Five focusing steps | Five steps in a ring, back to the first | Goldratt | yes | - | new card |
 | `eng.flow.toc` | 3/5 subordinate | Drum, buffer, rope | Drum at the narrow step, buffer before it, rope to the start | Goldratt | yes | - | new card |
-| `eng.flow.oee` | 2/5 three | OEE and the six big losses | Time shrinks three times; back: two losses at each step | Nakajima | yes | - | new card |
+| `eng.flow.oee` | 3/5 six | OEE and the six big losses | Time shrinks three times; back: two losses at each step | Nakajima | yes | - | new card |
 | `eng.flow.changeover` | 3/5 smed | SMED | Three bars: mixed, split, external work outside the stop | Shingo | yes | - | new card |
 | `eng.flow.batch` | 2/5 eoq | EOQ | Falling setup cost, rising holding cost, lowest sum | Harris, 1913 | yes | - | new card |
 | `eng.flow.wheel` | 2/5 wheel | Product wheel | A pie of products; one round is the EPEI | process industry practice | first | - | new card |
