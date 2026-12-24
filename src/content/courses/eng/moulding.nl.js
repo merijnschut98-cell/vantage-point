@@ -276,8 +276,8 @@ export default {
           why: 'De matrijs kan pas weer schieten als de schroef het shot heeft gedoseerd, dus die 4 seconden extra komen bij de cyclus.',
         },
         {
-          q: 'Waar komt de meeste warmte vandaan die de kunststof smelt?',
-          options: ['Wrijving door de draaiende schroef', 'De verwarmingsbanden om de cilinder', 'De hete matrijs bij het mondstuk', 'De hete olie van de hydrauliek'],
+          lintOk: 'Dryers heat the granules, so dryer air is a real mix-up about where the melting heat comes from.', q: 'Waar komt de meeste warmte vandaan die de kunststof smelt?',
+          options: ['Wrijving door de draaiende schroef', 'De verwarmingsbanden om de cilinder', 'De hete matrijs bij het mondstuk', 'De warme lucht uit de materiaaldroger'],
           answer: 'Wrijving door de draaiende schroef',
           why: 'De schroef kneedt de kunststof terwijl hij draait; de verwarmingsbanden houden de cilinder vooral op temperatuur.',
         },
@@ -596,7 +596,7 @@ export default {
           why: 'Een case staat of valt met eigen cijfers. Betere herhaalbaarheid geeft minder afkeur, en die besparing kun je zelf meten.',
         },
         {
-          q: 'Een fabriek wil twee materialen in één matrijs combineren. Welk product is typisch werk voor tweecomponenten-spuitgieten?',
+          lintOk: 'A crate with a lid is the near miss of two-component moulding: two parts, but one material and no joint in the mould.', q: 'Een fabriek wil twee materialen in één matrijs combineren. Welk product is typisch werk voor tweecomponenten-spuitgieten?',
           options: ['Een eenkleurig PP-krat met een deksel erop', 'Een glasgevulde nylon motorbeugel', 'Een heldere PC-lens voor een lamp', 'Een tandenborstel met een zachte grip'],
           answer: 'Een tandenborstel met een zachte grip',
           why: '2K spuit twee kunststoffen tot één product op één pers, hier hard en zacht.',
@@ -913,7 +913,7 @@ export default {
       said: 'Wat instellers zeggen: “Het water komt er acht graden warmer uit dan het erin gaat. Dat circuit zit half dicht; eerst ontkalken, dan pas aan de koeltijd zitten.”',
       recall: [
         {
-          q: 'Een product mag de matrijs uit zodra het dikste deel stijf genoeg is. Welke twee dingen kan de insteller zelf veranderen om dat sneller te bereiken?',
+          lintOk: 'Screw speed and metering stroke are real setter settings, only not the ones that stiffen the part sooner.', q: 'Een product mag de matrijs uit zodra het dikste deel stijf genoeg is. Welke twee dingen kan de insteller zelf veranderen om dat sneller te bereiken?',
           options: ['De wanddikte en het gewicht van het ingespoten shot', 'De schroefsnelheid en de doseerslag', 'De sluitkracht en de holtedruk', 'De matrijstemperatuur en de waterstroming'],
           answer: 'De matrijstemperatuur en de waterstroming',
           why: 'De wanddikte ligt vast in het ontwerp. De insteller regelt de matrijstemperatuur en de doorstroming van het koelwater.',
@@ -987,7 +987,7 @@ export default {
       title: 'Meer holtes of een snellere cyclus',
       pre: [
         {
-          q: 'Een 6-voudige matrijs draait een cyclus van 36 seconden; een 4-voudige voor hetzelfde product 18 seconden. Welke maakt meer stuks per uur?',
+          lintOk: 'Clamp force is the press figure a learner may think is needed; the sum only needs cavities and cycle time.', q: 'Een 6-voudige matrijs draait een cyclus van 36 seconden; een 4-voudige voor hetzelfde product 18 seconden. Welke maakt meer stuks per uur?',
           options: ['De 6-voudige: die heeft meer holtes', 'Dat zie je pas met de sluitkracht erbij', 'Ze maken er evenveel', 'De 4-voudige: 800 tegen 600 per uur'],
           answer: 'De 4-voudige: 800 tegen 600 per uur',
           why: '3.600 / 18 × 4 = 800 en 3.600 / 36 × 6 = 600 stuks per uur.',
@@ -1078,7 +1078,7 @@ export default {
           why: 'Meer holtes geven meer output maar ook een duurdere matrijs en grotere pers. Alleen kosten per stuk over het volume wegen dat samen.',
         },
         {
-          q: 'In een meervoudige matrijs geeft één holte braam en is een andere onvolledig. Wat is de waarschijnlijke oorzaak?',
+          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'In een meervoudige matrijs geeft één holte braam en is een andere onvolledig. Wat is de waarschijnlijke oorzaak?',
           options: ['Nat materiaal', 'Een te lange koeltijd', 'Slechte vulbalans tussen de holtes', 'Een versleten terugslagring'],
           answer: 'Slechte vulbalans tussen de holtes',
           why: 'De holte die het eerst vol is, wordt te hard nagedrukt en de laatste krijgt te weinig: een balansprobleem, geen materiaalprobleem.',
@@ -1098,7 +1098,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Wat wijst op een slechte vulbalans in een matrijs met meer holtes? Kies alle juiste antwoorden.',
+          lintOk: 'A worn check ring gives short shots too, so it is the real near miss next to fill balance.', q: 'Wat wijst op een slechte vulbalans in een matrijs met meer holtes? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Gelijk gewicht in de holtes', 'Wisselend gewicht tussen de holtes', 'Een versleten terugslagring', 'Braam in de ene holte en onvolledige producten in een andere', 'Een verdeelkanaal in een H-patroon'],
           answers: ['Wisselend gewicht tussen de holtes', 'Braam in de ene holte en onvolledige producten in een andere'],
@@ -1236,7 +1236,7 @@ export default {
         },
         {
           q: 'Een fabriek rekent de kosten van afkeur uit voor een productielijn. Waarom kost afkeur meer dan alleen het verloren materiaal?',
-          options: ['Het verhoogt de materiaalprijs per kilo', 'Afkeur moet aan de klant terugbetaald worden', 'Maalgoed is duurder dan nieuw materiaal', 'Het kost ook de perstijd om het te maken'],
+          options: ['Het maakt de cyclus van de volgende shots langer', 'Afkeur moet aan de klant terugbetaald worden', 'Maalgoed is duurder dan nieuw materiaal', 'Het kost ook de perstijd om het te maken'],
           answer: 'Het kost ook de perstijd om het te maken',
           why: 'Een afgekeurd product kostte evenveel perstijd als een goed product, dus afkeur drukt ook op de machinepost.',
         },
@@ -1635,7 +1635,7 @@ export default {
       title: 'Drogen tot in detail',
       pre: [
         {
-          q: 'Een vochtmeting geeft 0,04% in PC-korrels. De grens van de leverancier voor spuitgieten is 0,02%. Wat doe je?',
+          lintOk: 'Diluting wet granules with regrind is a real shop-floor shortcut.', q: 'Een vochtmeting geeft 0,04% in PC-korrels. De grens van de leverancier voor spuitgieten is 0,02%. Wat doe je?',
           options: ['Toch spuiten, de korrels zijn bijna droog', 'Maalgoed bijmengen om te verdunnen', 'De cilinder heter zetten tegen het water', 'Verder drogen en de droger onderzoeken'],
           answer: 'Verder drogen en de droger onderzoeken',
           why: 'Boven de grens beschadigt water het PC in de smelt; dat los je op in de droger, niet in het proces.',
@@ -2268,7 +2268,7 @@ export default {
           why: 'Elk product stopt op een ander moment van de vulling. Samen laten ze zien waar de kunststof aarzelt en waar lucht blijft zitten.',
         },
         {
-          q: 'Een inzakplek is het ergst ver van het aanspuitpunt. Wat zegt dat?',
+          lintOk: 'A sink mark comes from shrinkage, so cooling time is where many people look first.', q: 'Een inzakplek is het ergst ver van het aanspuitpunt. Wat zegt dat?',
           options: ['De koeltijd is te lang', 'De sluitkracht is te laag bij het aanspuitpunt', 'Het materiaal is nat', 'De nadruk komt daar niet meer aan'],
           answer: 'De nadruk komt daar niet meer aan',
           why: 'Het aanspuitpunt bevriest of de weg is te lang, dus het uiteinde krijgt geen kunststof meer bij als de kern krimpt.',
@@ -2576,7 +2576,7 @@ export default {
           why: 'Veranderen volgens een plan vergelijkt alle combinaties. Een interactie zie je alleen als je instellingen samen verandert.',
         },
         {
-          q: 'Waar loont een kostbaar bewakingssysteem voor een matrijs het eerst terug?',
+          lintOk: 'Moulds that rarely run are a believable wish for monitoring, since nobody remembers their settings.', q: 'Waar loont een kostbaar bewakingssysteem voor een matrijs het eerst terug?',
           options: ['Bij medische of veiligheidsdelen', 'Bij goedkope producten, ook zonder bewakingssysteem', 'Bij producten die niemand meet', 'Bij matrijzen die zelden draaien'],
           answer: 'Bij medische of veiligheidsdelen',
           why: 'Waar een slecht product duur is, verdient het systeem zich snel terug. Bij goedkope producten kost de bewaking meer dan de afkeur.',
@@ -3091,7 +3091,7 @@ export default {
       said: 'Wat engineers zeggen: “We zitten op het vlakke stuk van de curve op negentig millimeter per seconde, en de gate bevriest op drie seconden, dus we drukken drieënhalf na.”',
       recall: [
         {
-          q: 'Welke twee metingen heb je per snelheid nodig voor de relatieve viscositeit?',
+          lintOk: 'Part weight and metering stroke are the measurements of the other studies, so a real mix-up.', q: 'Welke twee metingen heb je per snelheid nodig voor de relatieve viscositeit?',
           options: ['Het productgewicht en de doseerslag', 'De nadruktijd en de koeltijd', 'De sluitkracht en de snelheid van de pers', 'De piekdruk en de vultijd'],
           answer: 'De piekdruk en de vultijd',
           why: 'Relatieve viscositeit is piekdruk maal drukverhouding maal vultijd. Per snelheid heb je dus de druk en de tijd nodig.',
@@ -3103,7 +3103,7 @@ export default {
           why: 'Zonder drukreserve kan een iets stroperiger partij niet meer volledig worden ingespoten, dus er ontstaan short shots.',
         },
         {
-          q: 'Een gate-freeze-studie geeft productgewichten van 20,10 g bij 1 s, 20,35 g bij 2 s, 20,49 g bij 3 s, 20,49 g bij 4 s en 20,49 g bij 5 s. Welke nadruktijd zet je?',
+          lintOk: 'Adding time to be safe is the common habit the gate freeze study is meant to end.', q: 'Een gate-freeze-studie geeft productgewichten van 20,10 g bij 1 s, 20,35 g bij 2 s, 20,49 g bij 3 s, 20,49 g bij 4 s en 20,49 g bij 5 s. Welke nadruktijd zet je?',
           options: ['Zo’n 1 s: daar begint het gewicht te stijgen', 'Zo’n 2 s: het gewicht stijgt nog', 'Zo’n 3,5 tot 4 s: net boven het bevriespunt', 'Zo’n 8 s: voor de zekerheid ruim erboven'],
           answer: 'Zo’n 3,5 tot 4 s: net boven het bevriespunt',
           why: 'Het gewicht loopt vanaf zo’n 3 s vlak; zet de tijd iets boven het bevriespunt.',
@@ -3444,7 +3444,7 @@ export default {
         },
         {
           q: 'Welk getal vertelt je wanneer een matrijs onderhoud nodig heeft?',
-          options: ['De tonnage van de machine', 'De cyclustijd', 'Het aantal holtes', 'De shotteller'],
+          options: ['De leeftijd in weken', 'De cyclustijd', 'Het aantal holtes', 'De shotteller'],
           answer: 'De shotteller',
           why: 'Onderhoud wordt gepland op het aantal shots sinds de laatste beurt.',
         },
@@ -3767,7 +3767,7 @@ export default {
           why: 'Een reparatie die op een vast interval terugkomt, wijst naar het ontwerp, niet naar het onderhoud.',
         },
         {
-          q: 'Waarom gaat het laatste shot van een order mee met de matrijs naar de gereedschapmakerij?',
+          lintOk: 'Keeping a sample for the customer file is a real practice with reference parts.', q: 'Waarom gaat het laatste shot van een order mee met de matrijs naar de gereedschapmakerij?',
           options: ['Voor het archief van de klant bij de orderdossiers', 'Om de shots te tellen voor de factuur', 'Om problemen voor de volgende run te herstellen', 'Om de kleur van het materiaal bij de pers te controleren'],
           answer: 'Om problemen voor de volgende run te herstellen',
           why: 'De laatste producten laten braam, merkjes en slijtage zien terwijl er nog tijd is om op de bank te repareren.',
@@ -3793,7 +3793,7 @@ export default {
           why: 'Eerst weet je wanneer, dan plan je, dan controleer je het laatste shot en tot slot repareer en noteer je.',
         },
         {
-          q: 'Welke taken zijn extern omstellen, dus te doen terwijl de pers nog draait? Kies alle juiste antwoorden.',
+          lintOk: 'Disconnecting the cooling water is real changeover work, only not work that can be done while the press runs.', q: 'Welke taken zijn extern omstellen, dus te doen terwijl de pers nog draait? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De volgende matrijs voorwarmen', 'De oude matrijs losnemen', 'Slangen klaarleggen', 'Het materiaal drogen', 'Het koelwater loskoppelen'],
           answers: ['De volgende matrijs voorwarmen', 'Slangen klaarleggen', 'Het materiaal drogen'],
@@ -3950,14 +3950,14 @@ export default {
           why: 'Ze modelleert het vullen, zodat problemen in het ontwerp worden opgelost.',
         },
         {
-          q: 'Waar worden de dure fouten bij een nieuwe matrijs vooral gemaakt?',
+          lintOk: 'Maintenance after a year is where the costs are felt, so it is easily taken for where the mistakes are made.', q: 'Waar worden de dure fouten bij een nieuwe matrijs vooral gemaakt?',
           options: ['Op de eerste productiedag na vrijgave', 'Bij de PPAP-run op productietempo bij de klant zelf', 'In de eerste weken, voordat het staal wordt bewerkt', 'Bij het onderhoud na een jaar productie'],
           answer: 'In de eerste weken, voordat het staal wordt bewerkt',
           why: 'Een wijziging is op papier goedkoop. Na het bewerken van het staal kost dezelfde wijziging tijd en geld.',
         },
         {
-          q: 'Een goedkopere matrijs van ver weg lokt. Welke vraag hoort een manager te stellen?',
-          options: ['Welke pers van de fabriek is het goedkoopst?', 'Welk staalmerk gebruikt de matrijsmaker?', 'Hoeveel operators staan er bij de pers?', 'Wie betaalt de correcties na T1?'],
+          lintOk: 'Steel grade and press cost are sensible questions about a mould, only not the risk of a cheap one far away.', q: 'Een goedkopere matrijs van ver weg lokt. Welke vraag hoort een manager te stellen?',
+          options: ['Is deze offerte lager dan de vorige?', 'Welk staalmerk gebruikt de matrijsmaker?', 'Hoeveel operators staan er bij de pers?', 'Wie betaalt de correcties na T1?'],
           answer: 'Wie betaalt de correcties na T1?',
           why: 'Een lage prijs kan meer correctierondes en reparaties op afstand betekenen. Die kosten tellen mee in wat de matrijs echt kost.',
         },
