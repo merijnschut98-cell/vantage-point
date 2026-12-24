@@ -1268,7 +1268,7 @@ export default {
           hint: 'Bedenk waarom SF6 wordt uitgefaseerd, en wat een weggelekte kilo nog lang na het lek doet.',
           options: ['Hoe snel een gas door een afdichting lekt, vergeleken met lucht', 'Hoe goed een gas isoleert, vergeleken met droge lucht', 'Hoe sterk een gas het klimaat opwarmt, vergeleken met CO2', 'Hoeveel terugwinnen kost, vergeleken met SF6'],
           answer: 'Hoe sterk een gas het klimaat opwarmt, vergeleken met CO2',
-          why: 'Aardopwarmingsvermogen over 100 jaar: CO2 is 1, SF6 zo’n 23.500.',
+          why: 'Aardopwarmingsvermogen over 100 jaar: CO2 is 1, SF6 zo’n 23.500. Ook Nike vulde ooit luchtzolen met SF6; sinds 2006 zit er stikstof in.',
         },
         {
           q: 'Wat verandert er vanaf 1 januari 2035 voor het geplaatste SF6-bestand?',
@@ -1443,7 +1443,7 @@ export default {
           q: 'Waar moet de lagere overstroominstelling liggen?',
           options: ['Net onder de normale belastingstroom, voor de zekerheid', 'Boven de hoogste normale belasting en onder de laagste foutstroom', 'Op de kabelbelastbaarheid, de stroom die de kabel aankan', 'Boven de hoogste foutstroom, zodat hij niet per ongeluk afschakelt, ook niet even'],
           answer: 'Boven de hoogste normale belasting en onder de laagste foutstroom',
-          why: 'Anders schakelt hij af bij normale belasting of mist hij echte fouten.',
+          why: 'Anders schakelt hij af bij normale belasting of mist hij echte fouten. Op een schema staat dit vaak als 50/51: geen breuk, maar twee functienummers, 50 voor direct en 51 voor vertraagd.',
         },
         {
           lintOk: 'De aardingsweerstand wordt echt gemeten, bij een inspectie; het woord aarde leidt je erheen, maar het relais kijkt naar stroom.',
@@ -1625,7 +1625,7 @@ export default {
           q: 'Waarom wil een netbeheerder selectiviteit in zijn net?',
           options: ['Zodat de foutstroom in het net lager blijft', 'Zodat bij een fout zo min mogelijk klanten zonder stroom komen', 'Zodat de beveiligingen bij een fout op hetzelfde moment afschakelen', 'Zodat een fout automatisch door de ring omgeleid wordt'],
           answer: 'Zodat bij een fout zo min mogelijk klanten zonder stroom komen',
-          why: 'Alleen de beveiliging die het dichtst bij de fout zit schakelt af, dus zo min mogelijk klanten komen zonder stroom. Alles daarboven, dichter bij de bron, blijft aan.',
+          why: 'Alleen de beveiliging die het dichtst bij de fout zit schakelt af, dus zo min mogelijk klanten komen zonder stroom. Alles daarboven, dichter bij de bron, blijft aan. Thuis wil je hetzelfde: een kapot broodrooster legt één groep plat, niet de hele straat.',
         },
       ],
       practice: [

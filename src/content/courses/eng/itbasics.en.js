@@ -1726,7 +1726,7 @@ export default {
             "The right to switch supplier immediately"
           ],
           "answer": "A discount on the monthly fee of the service",
-          "why": "SLA compensation is usually service credits: part of the monthly fee back, far below the real damage."
+          "why": "SLA compensation is usually service credits: part of the monthly fee back, far below the real damage. Do the sum too: 99.9% a month allows 43 minutes of downtime, and they will not politely fall in the break."
         },
         {
           "q": "The MES server runs 100% of the time, but operators complain that orders often don’t come through. What is the best conclusion?",

@@ -446,7 +446,7 @@ export default {
           q: 'One station has breakdowns of about 2 hours. What do you do?',
           options: ['Attack the breakdowns, because a buffer cannot cover them', 'Add a buffer that holds 2 hours of products', 'Slow the whole line down to keep up with the breakdowns', 'Take the buffers out of the line altogether'],
           answer: 'Attack the breakdowns, because a buffer cannot cover them',
-          why: 'Buffers are for short, frequent stops. Long breakdowns need repair and maintenance, not hours of stock.',
+          why: 'Buffers are for short, frequent stops. Long breakdowns need repair and maintenance, not hours of stock. A buffer sized for a two-hour stop is no longer a buffer but a warehouse.',
         },
         {
           q: 'Station 3 stops. Station 2 has finished a product but cannot pass it on, and station 4 is ready to work but gets nothing. What are they called?',

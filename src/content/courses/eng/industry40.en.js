@@ -1355,7 +1355,7 @@ export default {
             "A longer refresh schedule for the existing reports"
           ],
           "answer": "One certified semantic model that the reports share",
-          "why": "Different figures come from different definitions. One shared model keeps one definition of OEE, at the price of some speed in building new reports."
+          "why": "Different figures come from different definitions. One shared model keeps one definition of OEE, at the price of some speed in building new reports. Otherwise every meeting opens with the question of whose OEE this actually is."
         }
       ],
       "practice": [

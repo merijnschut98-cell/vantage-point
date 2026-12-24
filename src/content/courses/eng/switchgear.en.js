@@ -1264,7 +1264,7 @@ export default {
           hint: 'Think about why SF6 is being phased out, and what a leaked kilo does long after the leak.',
           options: ['How fast a gas leaks through a seal, compared with air', 'How well a gas insulates compared with dry air', 'How strongly a gas warms the climate compared with CO2', 'How much a gas costs to recover compared with SF6'],
           answer: 'How strongly a gas warms the climate compared with CO2',
-          why: 'Global warming potential over 100 years: CO2 is 1, SF6 about 23,500.',
+          why: 'Global warming potential over 100 years: CO2 is 1, SF6 about 23,500. Nike once filled the air cushions in its shoes with SF6 too; since 2006 it has used nitrogen.',
         },
         {
           q: 'What changes from 1 January 2035 for the installed SF6 fleet?',
@@ -1439,7 +1439,7 @@ export default {
           q: 'Where must the lower overcurrent setting lie?',
           options: ['Just below the normal load current, to be on the safe side', 'Above the highest normal load and below the lowest fault current', 'At the cable rating, the current the cable can carry', 'Above the highest fault current, so that it does not trip by mistake, not even briefly'],
           answer: 'Above the highest normal load and below the lowest fault current',
-          why: 'Otherwise it either trips on normal load or misses real faults.',
+          why: 'Otherwise it either trips on normal load or misses real faults. On a drawing this often shows as 50/51: not a fraction but two function numbers, 50 for instant and 51 for delayed.',
         },
         {
           q: 'What does earth-fault protection typically measure?',
@@ -1620,7 +1620,7 @@ export default {
           q: 'Why does a grid operator want selectivity in its grid?',
           options: ['So the fault current in the grid stays lower', 'So as few customers as possible lose power in a fault', 'So the protections trip at the same moment in a fault', 'So a fault is automatically rerouted through the ring'],
           answer: 'So as few customers as possible lose power in a fault',
-          why: 'Only the protection closest to the fault trips, so as few customers as possible lose power. Everything above it, closer to the source, stays on.',
+          why: 'Only the protection closest to the fault trips, so as few customers as possible lose power. Everything above it, closer to the source, stays on. You want the same at home: a faulty toaster takes out one circuit, not the whole street.',
         },
       ],
       practice: [

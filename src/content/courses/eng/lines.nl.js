@@ -446,7 +446,7 @@ export default {
           q: 'Eén station valt telkens zo’n 2 uur stil. Wat doe je?',
           options: ['De storingen aanpakken, want een buffer vangt die niet op', 'Een buffer neerzetten voor 2 uur aan producten', 'De hele lijn langzamer zetten om de storingen bij te houden', 'De buffers helemaal uit de lijn halen'],
           answer: 'De storingen aanpakken, want een buffer vangt die niet op',
-          why: 'Buffers zijn voor korte, vaak voorkomende stops. Lange storingen vragen om reparatie en onderhoud, niet om uren voorraad.',
+          why: 'Buffers zijn voor korte, vaak voorkomende stops. Lange storingen vragen om reparatie en onderhoud, niet om uren voorraad. Een buffer voor twee uur stilstand is geen buffer meer maar een magazijn.',
         },
         {
           q: 'Station 3 valt stil. Station 2 heeft een product af maar kan het niet kwijt, en station 4 staat klaar om te werken maar krijgt niets. Hoe heten ze?',
