@@ -210,7 +210,7 @@ export default {
             'Split each deliverable into work packages',
             'Give each package an owner and a “done when”',
           ],
-          why: 'You start from what exists in the end, hang it in a tree, split each deliverable into packages and only then give each package an owner and a check.',
+          why: 'In the tree you see whether a deliverable is missing; after that it makes sense to split them. A whole deliverable is too big for one owner and one check. A work package is small enough, so that is where you put the name.',
         },
       ],
       situation: {
@@ -538,7 +538,7 @@ export default {
             'With the team’s availability over the coming weeks',
           ],
           answer: 'With the end product and its acceptance by the customer',
-          why: 'Product-based planning starts from the end product: what it is and when the customer accepts it. Tasks, budget and staffing come after.',
+          why: 'If you know when the customer accepts the end product, you also know what work it takes. If you start with tasks, budget or people, you plan work without knowing whether it is any use to the customer.',
         },
       ],
       parts: [
@@ -2302,7 +2302,7 @@ export default {
             'Ask their hours per week and turn the average into calendar weeks',
             'Give a range, plus when you will narrow it',
           ],
-          why: 'First the three points, then the average in hours, then the conversion to calendar weeks, and only then do you give the range to the sponsor.',
+          why: 'Without the three cases you have nothing to average. That average is working time, and your colleague does not spend the whole week on this task. That is why you convert it. Then you can answer the sponsor in weeks, and say honestly how uncertain it still is.',
         },
       ],
       practice: [
@@ -3529,7 +3529,7 @@ export default {
           q: 'With the client you write down who decides about which subject. Two managers both turn out to think they are in charge of the shift pattern. What do you do?',
           options: [
             'Decide yourself, as a neutral party with the overview of the project',
-            'Write down the most senior manager and have the other think along',
+            'Write down the most senior manager and ask the other for input',
             'Write down both and let practice show who it will be',
             'Ask them who decides if they disagree, and otherwise let the sponsor choose',
           ],
@@ -3824,15 +3824,15 @@ export default {
             'Smoothing moves tasks within their float',
             'Leveling leaves the longest chain of tasks as it is',
             'Leveling can make the end date later',
-            'A task that waits for the same engineer can become critical',
+            'With leveling, a task that waits for the same engineer can start to set the end date',
             'Smoothing solves a peak, also when the tasks have no float',
           ],
           answers: [
             'Smoothing moves tasks within their float',
             'Leveling can make the end date later',
-            'A task that waits for the same engineer can become critical',
+            'With leveling, a task that waits for the same engineer can start to set the end date',
           ],
-          why: 'Smoothing stays within the float; leveling moves until nobody is overloaded and so can change the end date and the critical path. Without float, smoothing solves nothing.',
+          why: 'Smoothing stays within the float, so the end date holds. Leveling moves tasks further if needed. If a task then waits a long time for the same person, the whole project may wait with it. And without float smoothing has nothing to move.',
         },
         {
           q: 'You check that nobody in your project has too much work in the same week. You come across four terms. Match each term to its explanation.',
@@ -4096,14 +4096,14 @@ export default {
             ],
             [
               'Mitigate',
-              'You have operators think along, so they are less likely to reject the design',
+              'You involve operators in the design, so they are less likely to reject it',
             ],
             [
               'Escalate',
               'Only the client’s board can give access; you ask the sponsor for help',
             ],
           ],
-          why: 'If you can plan around the risk, it is gone. With a penalty someone else pays part of the damage. Thinking along makes the chance of resistance smaller. And if you cannot do anything about it yourself, you take it to someone who can.',
+          why: 'If you can plan around the risk, it is gone. With a penalty someone else pays part of the damage. Involving operators makes the chance of resistance smaller. And if you cannot do anything about it yourself, you take it to someone who can.',
         },
         {
           q: 'There are two pots of money for setbacks: the project’s contingency reserve and the sponsor’s management reserve. Which statements about these two are right? Select all that apply.',

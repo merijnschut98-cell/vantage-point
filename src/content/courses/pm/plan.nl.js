@@ -210,7 +210,7 @@ export default {
             'Deel elk resultaat op in werkpakketten',
             'Geef elk pakket een eigenaar en een “klaar als”',
           ],
-          why: 'Je begint bij wat er straks is, hangt dat in een boom, deelt elk resultaat op in pakketten en geeft elk pakket pas dan een eigenaar en een check.',
+          why: 'In de boom zie je of er een resultaat ontbreekt; daarna heeft opdelen pas zin. Een heel resultaat is te groot voor één eigenaar en één controle. Een werkpakket is klein genoeg, dus daar zet je de naam bij.',
         },
       ],
       situation: {
@@ -538,7 +538,7 @@ export default {
             'Bij de beschikbaarheid van het team in de komende weken',
           ],
           answer: 'Bij het eindproduct en de acceptatie door de klant',
-          why: 'Productgericht plannen begint bij het eindproduct: wat het is en wanneer de klant het accepteert. Taken, budget en bezetting komen daarna.',
+          why: 'Weet je wanneer de klant het eindproduct goedkeurt, dan weet je ook welk werk ervoor nodig is. Begin je bij taken, budget of mensen, dan plan je werk zonder te weten of de klant er iets aan heeft.',
         },
       ],
       parts: [
@@ -2302,7 +2302,7 @@ export default {
             'Vraag zijn uren per week en reken het gemiddelde om naar kalenderweken',
             'Noem een bandbreedte, plus wanneer je hem kleiner maakt',
           ],
-          why: 'Eerst de drie punten, dan het gemiddelde in uren, dan de omrekening naar kalenderweken, en pas dan noem je de bandbreedte aan de sponsor.',
+          why: 'Zonder de drie gevallen heb je niets om te middelen. Dat gemiddelde is werktijd, en je collega werkt niet de hele week aan deze taak. Daarom reken je het om. Dan kun je de sponsor in weken antwoorden, en eerlijk zeggen hoe onzeker het nog is.',
         },
       ],
       practice: [
@@ -3824,15 +3824,15 @@ export default {
             'Smoothing verschuift taken binnen hun speling',
             'Leveling laat de langste keten van taken zoals die is',
             'Leveling kan de einddatum later maken',
-            'Een taak die op dezelfde engineer wacht, kan kritiek worden',
+            'Door leveling kan een taak die op dezelfde engineer wacht, de einddatum gaan bepalen',
             'Smoothing lost een piek op, ook als de taken geen speling hebben',
           ],
           answers: [
             'Smoothing verschuift taken binnen hun speling',
             'Leveling kan de einddatum later maken',
-            'Een taak die op dezelfde engineer wacht, kan kritiek worden',
+            'Door leveling kan een taak die op dezelfde engineer wacht, de einddatum gaan bepalen',
           ],
-          why: 'Smoothing blijft binnen de speling; leveling schuift tot niemand overbelast is en kan zo de einddatum en het kritieke pad veranderen. Zonder speling lost smoothing niets op.',
+          why: 'Smoothing blijft binnen de speling, dus de einddatum blijft staan. Leveling schuift verder als dat nodig is. Wacht een taak daardoor lang op dezelfde persoon, dan wacht soms het hele project mee. En zonder speling kan smoothing niets verschuiven.',
         },
         {
           q: 'Je controleert of niemand in je project te veel werk heeft in dezelfde week. Daarbij hoor je vier begrippen. Koppel elk begrip aan de uitleg.',
