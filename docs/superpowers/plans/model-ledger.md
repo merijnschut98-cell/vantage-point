@@ -1299,3 +1299,14 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Review clear questions maintenance, improve, drawings, mechanics | sonnet | - | - | - | approved after 26 repairs |
 | 2026-12-24 | Strict review safety, spc, reliability, power | opus | - | - | - | approved after 41 repairs; order after an accident corrected in the lesson |
 | 2026-12-24 | Review clear questions Speaking | sonnet | - | - | - | approved after 40 repairs |
+| 2026-12-24 | Clear questions: joining, machining, fluids | sonnet | - | - | - | 156 rewritten; review running |
+| 2026-12-24 | Clear questions: itbasics, ot, cyber, industry40 | sonnet | - | - | - | 180 rewritten; review running |
+| 2026-12-24 | Review clear questions joining, machining, fluids | sonnet | - | - | - | approved after 19 repairs |
+| 2026-12-24 | Review clear questions itbasics, ot, cyber, industry40 | sonnet | - | - | - | approved after 52 repairs |
+| 2026-12-24 | Clear questions: nine Projects banks, near copies replaced | sonnet | 93 | 99 min | 308k | review running |
+| 2026-12-24 | Clear questions: perf.data, world.money | sonnet | 38 | 16 min | 275k | 71 rewritten; review running |
+| 2026-12-24 | Review clear questions perf.data, world.money | sonnet | - | - | - | approved after 13 repairs; facts checked |
+| 2026-12-24 | Clear questions: moulding, lines, cost | sonnet | - | - | - | 190 rewritten; review running |
+| 2026-12-24 | Review nine Projects banks | sonnet | - | - | - | approved; 13 near copies replaced |
+| 2026-12-24 | Clear questions: five power grid modules | sonnet | - | - | - | 159 rewritten; strict review running |
+| 2026-12-24 | Review moulding, lines, cost and the cyber law correction | sonnet | - | - | - | approved after repairs; law checked in Stb. 2026, 187 |
