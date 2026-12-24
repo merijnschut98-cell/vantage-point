@@ -337,6 +337,7 @@ export default {
           hint: 'Recall how DSDM protects the end date when estimates turn out too low.',
         },
         {
+          lintOk: 'What is already in the package feels like a safe Must; the lesson asks what a missing item does to the go-live.',
           q: 'What is the test question for a Must have?',
           hint: 'Ask of each answer: could something that scores yes here still be left out?',
           options: [
@@ -620,13 +621,13 @@ export default {
         {
           q: 'After the fit-to-standard workshops a metal company reviews 15 gaps that ask for customisation. Which gap is most likely a legitimate reason for that?',
           options: [
-            'The old system showed the fields on the screen in a different order',
-            'The planners are used to a different colour scheme on their screens',
+            'The planners make the weekly plan in their own Excel sheet',
+            'The controller has calculated the cost price in his own way for years',
             'A major automotive customer requires its own label format',
             'The standard report has one column more than the planners want',
           ],
           answer: 'A major automotive customer requires its own label format',
-          why: 'A demand from a major customer, a legal requirement or a real differentiator can justify customisation. Habit cannot.',
+          why: 'A demand from a major customer, a legal requirement or something that sets you apart in the market can justify customisation. Someone’s own way of working, however old, is habit.',
         },
         {
           kind: 'all',
@@ -2296,6 +2297,7 @@ export default {
           why: 'Master data is fixed information that many orders use. Open orders, stock and invoices are open items on the day of go-live.',
         },
         {
+          lintOk: 'Clients often expect the partner to clean the data; the partner cannot know which items are right.',
           q: 'In the trial migration 2,500 items turn out to be duplicate or unused. Who should do most of the cleansing work?',
           options: [
             'The implementation partner, as part of its quote',

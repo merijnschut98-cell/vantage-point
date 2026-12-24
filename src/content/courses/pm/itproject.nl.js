@@ -337,6 +337,7 @@ export default {
           hint: 'Haal terug hoe DSDM de einddatum beschermt als schattingen te laag blijken.',
         },
         {
+          lintOk: 'In de praktijk telt de stem van een manager vaak als bewijs van een Must; de les vraagt naar de go-live.',
           q: 'Wat is de toetsvraag voor een Must have?',
           hint: 'Vraag bij elk antwoord: kan iets dat hierop ja scoort toch gemist worden?',
           options: [
@@ -349,6 +350,7 @@ export default {
           why: 'Ga je toch live met een omweg, dan is het een Should of Could, geen Must.',
         },
         {
+          lintOk: 'Wie leveranciers kent denkt aan geld per requirement; de lijst is er voor de afspraak met de gebruikers.',
           q: 'Waarom gaat een Won’t have this time toch op de lijst?',
           hint: 'Bedenk waar de lijst voor dient, behalve de bouwers vertellen wat ze moeten maken.',
           options: [
@@ -361,6 +363,7 @@ export default {
           why: 'Opschrijven maakt de afspraak zichtbaar en voorkomt dat de discussie elke week opnieuw begint.',
         },
         {
+          lintOk: 'Minimum wordt vaak gelezen als het goedkoopste; de les bedoelt het hele proces, dun uitgevoerd.',
           q: 'Hoe ziet een MVP voor een MES-go-live eruit?',
           hint: 'Toets elke optie aan beide woorden achter de letters: minimum en viable.',
           options: [
@@ -618,15 +621,16 @@ export default {
           why: 'De vraag draait van “wat wil je?” naar “waarom zou je zo niet kunnen werken?”',
         },
         {
+          lintOk: 'Een rapport dat niet past is in de praktijk een van de meest gevraagde aanpassingen; het is geen terechte reden.',
           q: 'Een metaalbedrijf bekijkt na de fit-to-standardworkshops 15 gaten die om maatwerk vragen. Welk gat is het meest waarschijnlijk een terechte reden daarvoor?',
           options: [
-            'Het oude systeem toonde de velden op het scherm in een andere volgorde',
-            'De planners zijn gewend aan een ander kleurenschema op hun schermen',
+            'De planners maken de weekplanning in hun eigen Excel-lijst',
+            'De controller rekent de kostprijs al jaren op zijn manier uit',
             'Een grote autoklant eist zijn eigen etiketformaat',
             'Het standaardrapport heeft één kolom meer dan de planners willen',
           ],
           answer: 'Een grote autoklant eist zijn eigen etiketformaat',
-          why: 'Een eis van een grote klant, een wettelijke plicht of iets echt onderscheidends kan maatwerk rechtvaardigen. Gewoonte niet.',
+          why: 'Een eis van een grote klant, een wettelijke plicht of iets waarmee je je in de markt onderscheidt kan maatwerk rechtvaardigen. Een eigen manier van werken die al jaren bestaat is gewoonte.',
         },
         {
           kind: 'all',
@@ -2296,6 +2300,7 @@ export default {
           why: 'Stamdata zijn vaste gegevens die veel orders gebruiken. Open orders, voorraad en facturen zijn open posten op de dag van de go-live.',
         },
         {
+          lintOk: 'Opdrachtgevers verwachten vaak dat de partner de data opschoont; die kan niet weten welke artikelen kloppen.',
           q: 'In de proefmigratie blijken 2.500 artikelen dubbel of ongebruikt. Wie moet het meeste opschoonwerk doen?',
           options: [
             'De implementatiepartner, als deel van de offerte',
