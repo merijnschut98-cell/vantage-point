@@ -1522,7 +1522,7 @@ export const knownCheckSection = (width, { pass, scheme = 'light', reduced = fal
     if (pass) {
       await page.locator('.known-btn').waitFor();
       check((await page.locator('.known-btn').textContent()).includes('Werkkennis'), 'Werkkennis is not offered next');
-      check(await page.locator('.path-stop.s-passed').count() >= 4, 'the lessons do not look finished');
+      check(await page.locator('.ls-row.ls-done').count() >= 4, 'the lessons do not look finished');
       await tall('.known-undo');
     } else {
       check(await page.locator('.known-tomorrow').count() === 1, 'no line about tomorrow');
@@ -1532,11 +1532,11 @@ export const knownCheckSection = (width, { pass, scheme = 'light', reduced = fal
     await shot(pass ? 'module-after-pass' : 'module-after-fail');
     if (pass) {
       await page.locator('.known-undo').click();
-      check(await page.locator('.path-stop.s-passed').count() >= 4, 'one tap already undid it');
+      check(await page.locator('.ls-row.ls-done').count() >= 4, 'one tap already undid it');
       await noOverflow(page, where, check);
       await page.locator('.known-undo').click();
       await page.locator('.known-tomorrow').waitFor();
-      check(await page.locator('.path-stop.s-passed').count() === 0, 'still finished after the undo');
+      check(await page.locator('.ls-row.ls-done').count() === 0, 'still finished after the undo');
     }
   } catch (e) { check(false, e.message.split('\n')[0]); await shot('error').catch(() => {}); } finally { await ctx.close(); }
   return errors;

@@ -449,7 +449,7 @@ import { translator } from '../src/i18n.js';
 
 installFakeDom();
 const { renderTest, testRows, testChip, testLabel } = await import('../src/ui/practicetest.js');
-const { topicPath, pathModel } = await import('../src/ui/pathmap.js');
+
 const tNl = translator('nl');
 const tEn = translator('en');
 
@@ -495,18 +495,19 @@ test('the test chip says the score once tried and passed or not', () => {
   assert.match(testLabel(tNl, REAL, rows[3]), /eindtoets/);
 });
 
-test('the path: a finished topic ends in the flag and a test stop; an unfinished one has none', () => {
+
+test('the rows: the test of a finished topic joins them, also while no level test is open', () => {
   const topic = REAL.topics[0];
-  const done = pathModel(REALPASSED(topic.levels), REAL, 'nl').topics[0];
   const opened = [];
-  const el = topicPath(tNl, 'T', done, () => {}, null, { id: 'pm.plan/topic/x', pct: null, passed: false, onOpen: () => opened.push('t') });
-  const stop = el.querySelector('.path-test');
-  assert.ok(stop, 'the test stop');
-  stop.click();
-  assert.deepEqual(opened, ['t']);
-  const half = pathModel(REALPASSED(topic.levels.slice(0, 2)), REAL, 'nl').topics[0];
-  assert.equal(topicPath(tNl, 'T', half, () => {}, null, null).querySelector('.path-test'), null);
-  assert.equal(topicPath(tNl, 'T', done, () => {}).querySelector('.path-test'), null, 'no test given, no stop (as before)');
+  const el = testRows(tNl, REALPASSED(topic.levels), REAL, (id) => opened.push(id), 'nl');
+  assert.equal(el.querySelector('.level-tests'), null, 'no level is finished in every topic');
+  const chips = el.querySelectorAll('.topic-tests button.test-chip');
+  assert.deepEqual([...chips].map((c) => c.textContent), [`Onderwerptoets: ${topic.title.nl}`]);
+  chips[0].click();
+  assert.deepEqual(opened, [`pm.plan/topic/${topic.id}`]);
+  assert.match(testRows(tNl, REALPASSED(topic.levels.slice(0, 2)), REAL, () => {}, 'nl').className, /tests-locked/);
+  const all = testRows(tNl, REALPASSED(REAL.lessons), REAL, () => {}, 'nl');
+  assert.deepEqual([all.querySelectorAll('.level-tests li').length, all.querySelectorAll('.topic-tests li').length], [4, REAL.topics.length]);
 });
 
 test('the screen: a locked test says so and offers the way back; a stray id goes home', async () => {
@@ -723,20 +724,6 @@ test('no subject shows test rows on a module without a bank (module screen, ever
   }
 });
 
-test('the topic-test stop of a module without a bank reads "straks", muted, and still opens', () => {
-  const topic = REAL.topics[0];
-  const done = pathModel(REALPASSED(topic.levels), REAL, 'nl').topics[0];
-  const opened = [];
-  const el = topicPath(tNl, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => opened.push('t') });
-  const stop = el.querySelector('.path-test');
-  assert.match(stop.className, /coming/);
-  assert.match(stop.textContent, /straks/);
-  assert.doesNotMatch(stop.getAttribute('aria-label'), /nog niet gedaan/);
-  stop.click();
-  assert.deepEqual(opened, ['t']);
-  const en = topicPath(tEn, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => {} });
-  assert.match(en.querySelector('.path-test').textContent, /soon/);
-});
 
 test('the screen: fewer than MIN_ITEMS questions is a neutral "not enough questions yet", not a connection error, and no bank failure', async () => {
   const loads = [];
@@ -794,7 +781,7 @@ test('the module screen shows the gold note for a module without a bank only', w
 }));
 
 test('i18n: the coming strings exist in nl and en', () => {
-  for (const k of ['testChipComing', 'testStopComing', 'testTooFew', 'goldComing', 'fieldFilmWatch']) {
+  for (const k of ['testChipComing', 'testTooFew', 'goldComing', 'fieldFilmWatch']) {
     assert.notEqual(tNl(k), k, `nl ${k}`);
     assert.notEqual(tEn(k), k, `en ${k}`);
   }

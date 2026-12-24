@@ -15,7 +15,7 @@ import {
   EXTRA_SIZE, extraAvailable, generateExtra, readSets, saveSet, setKey, addFlag, applyExtra, extraScore,
 } from '../core/testgen.js';
 import {
-  specOf, testOpen, testRecord, testStatus, levelTests, testPool, composeTest, shownOrder, applyTest, weakestTopic, topicTitleOf, parseTestId, PASS_PCT, GOLD_PCT,
+  specOf, testOpen, testRecord, testStatus, levelTests, topicTests, testPool, composeTest, shownOrder, applyTest, weakestTopic, topicTitleOf, parseTestId, PASS_PCT, GOLD_PCT,
 } from '../core/practicetest.js';
 
 const MIN_ITEMS = 4;
@@ -55,19 +55,22 @@ export function testChip(t, status, onOpen, meta = null, lang = 'nl') {
   }, status.passed ? ico('check') : null, status.passed ? ' ' : null, name, score ? ` ${score}` : null);
 }
 
-// The row of the four level tests under a module's topics: "Basis ✓ · Werkkennis 72% · Gevorderd (op slot) · Expert (op slot)",
-// or one muted line while none is open.
+// The practice tests under a module's chapters: the four level tests once one of them is open, and the test of each
+// finished topic. While no test is open one muted line says when they come (UI phase 5, F8).
 export function testRows(t, state, meta, onOpen, lang = 'nl') {
   // A module without a bank has no test (Merijn, 6 Dec): no rows, not even the locked line.
   if (!hasBank(meta.id)) return null;
-  const rows = levelTests(state, meta);
-  if (!rows.length) return null;
-  // While nothing is open the four chips would be four locked words: one muted line says it (UI phase 5, F8).
-  if (!rows.some((s) => s.open)) return h('p', { class: 'muted small tests-locked' }, t('testsLockedLine'));
+  const levels = levelTests(state, meta);
+  if (!levels.length) return null;
+  const topics = topicTests(state, meta).filter((s) => s.open);
+  const anyLevel = levels.some((s) => s.open);
+  if (!anyLevel && !topics.length) return h('p', { class: 'muted small tests-locked' }, t('testsLockedLine'));
+  const list = (cls, tests) => h('ul', { class: `test-rows ${cls}` }, tests.map((s) => h('li', {}, testChip(t, s, onOpen, meta, lang))));
   return h('section', { class: 'tests', 'aria-labelledby': 'tests-title' },
-    h('h3', { class: 'topic-title', id: 'tests-title' }, t('testsTitle')),
-    h('ul', { class: 'test-rows' }, rows.map((s) => h('li', {}, testChip(t, s, onOpen, meta, lang)))),
-    h('p', { class: 'muted small tests-note' }, t('testsNote')));
+    h('h2', { class: 'topic-title', id: 'tests-title' }, t('testsTitle')),
+    anyLevel ? list('level-tests', levels) : null,
+    topics.length ? list('topic-tests', topics) : null,
+    h('p', { class: 'muted small tests-note' }, t(anyLevel ? 'testsNote' : 'testsLockedLine')));
 }
 
 // The bars of a result: one per topic (a level test) or per level (a topic test).

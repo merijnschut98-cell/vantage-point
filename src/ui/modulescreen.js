@@ -1,16 +1,14 @@
-// The module screen (v17): the home of one module. The big picture first (the
-// intro film, or the blurb when there is none; a text intro folds after its first
-// paragraph), then the one button that continues, the topics with their level paths,
-// the level tests and the medal.
+// The module page (Merijn, 24 Dec, design D: "Simple, but effective"): the next lesson as one large card, under it the
+// module as a book with a chapter per topic (pathmap.js), and under that, quiet, the rest: "I know this already", the
+// practice tests, the recording, the medal and the hard cases. The introduction and the film of the field sit in one
+// row, "About this module": above the chapters until it is seen, below them after.
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { metaOf, fieldOf, ALL_SUBJECTS, isComing, topicsOf, isRetiring } from '../content/courses/index.js';
+import { metaOf, fieldOf, ALL_SUBJECTS, isComing, topicsOf, isRetiring, partsOf, placeOf, hasBank, loadIntroTexts } from '../content/courses/index.js';
 import { phaseOf } from '../content/courses/maps/index.js';
 import { STRINGS } from '../i18n.js';
-import { introSeen, markIntroSeen, openerText, introTextOf } from '../core/course.js';
-import { loadOpeners, loadIntroTexts } from '../content/courses/index.js';
-import { openerInline } from './opener.js';
-import { pathModel } from './pathmap.js';
+import { introSeen, markIntroSeen, introTextOf, levelsDone, partsDone, nextLesson, dueSkipped } from '../core/course.js';
+import { pathModel, chapters, lessonsOf, openLesson, fold } from './pathmap.js';
 import { filmStep, introFilm, closeFilms, filmButton } from './film.js';
 import { guideIntro, guideIntroSeen, unlockBadgeToast } from './flairui.js';
 import { drillTile } from './home.js';
@@ -21,8 +19,10 @@ import { moduleCases } from './caseblock.js';
 import { spokenRow } from './spokencheck.js';
 import { newLookBacks, markLookBack } from '../core/lookback.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
-import { levelTestId } from '../core/testrules.js';
-import { topicsSection, moduleEnd, levelTestRows, continueButton, lessonList } from './coursehome.js';
+import { levelTestId, levelTests } from '../core/testrules.js';
+import { testLabel } from './practicetest.js';
+import { sceneImg, moduleSession } from './deckhome.js';
+import { moduleEnd, levelTestRows, lessonList } from './coursehome.js';
 
 // The module of an id, or null (a deep link or a restored session may point at
 // one that no longer exists).
@@ -60,33 +60,97 @@ export function screenParts(meta) {
   return { path: topics, list: !topics, tests: topics && !retiring, medal: !retiring, startLine: topics };
 }
 
-// The paragraphs of a text introduction (UI phase 5, F8): the first stays open, the rest and the start line sit
-// behind "Read more" so the path and the continue button are not pushed off the phone. One paragraph and no
-// start line: no fold. The paragraphs stay in the page (a closed fold hides them, it does not remove them).
-export function introFold(app, paragraphs, start) {
-  const [first, ...rest] = paragraphs;
-  const more = [...rest.map((p) => h('p', { class: 'module-intro-p' }, p)), start ? h('p', { class: 'module-intro-p module-intro-start' }, start) : null].filter(Boolean);
-  return h('div', { class: 'module-intro-body' },
-    h('p', { class: 'module-intro-p' }, first),
-    more.length ? h('details', { class: 'intro-more' }, h('summary', { class: 'intro-more-sum' }, app.t('introMore')), ...more) : null);
-}
-
-// A module without an intro film opens with a short text introduction: the
-// blurb at once, then (when the text file has loaded) what the module is about,
-// its topics in order and where to start. A failed load leaves the blurb.
-function textIntro(app, meta, model, blurb) {
-  const sec = h('section', { class: 'module-intro module-intro-text' },
-    h('h2', { class: 'topic-title module-intro-title' }, app.t('moduleIntro')), blurb());
+// The text introduction of a module without a film: the blurb at once, then (when the text file has loaded) what the
+// module is about and where to start. A failed load leaves the blurb.
+function textIntro(app, meta, model) {
+  const sec = h('div', { class: 'module-intro module-intro-text' }, h('p', { class: 'module-blurb-text' }, model.blurb));
   loadIntroTexts().then((texts) => {
     const ps = introTextOf(texts, meta.id, app.lang);
     if (!ps.length) return;
     const first = screenParts(meta).startLine ? meta.topics[0] : null;
     const topic = first ? (first.title[app.lang] || first.title.en) : null;
-    sec.replaceChildren(
-      h('h2', { class: 'topic-title module-intro-title' }, app.t('moduleIntro')),
-      introFold(app, ps, topic ? STRINGS[app.lang === 'en' ? 'en' : 'nl'].introStart(topic) : null));
+    sec.replaceChildren(...ps.map((p) => h('p', { class: 'module-intro-p' }, p)),
+      ...(topic ? [h('p', { class: 'module-intro-p module-intro-start' }, app.t('introStart', topic))] : []));
   }, () => {});
   return sec;
+}
+
+// "About this module": the phase and the field with its film, and the introduction. Filled at the first opening, so
+// no film or text loads before he asks; shut again, a film in it stops. A film counts as seen when it has played to
+// the end, a text when it is opened.
+function aboutRow(app, meta, model, { ken = true } = {}) {
+  const t = app.t;
+  const body = h('div', { class: 'about-body' });
+  const fill = () => {
+    const blurb = () => h('p', { class: 'module-blurb-text' }, model.blurb);
+    const guide = model.hasIntro && ken ? guideIntro(app, meta) : null;
+    body.replaceChildren(...[
+      model.phase ? h('p', { class: 'module-phase' }, model.phase) : null,
+      model.hasIntro
+        ? h('div', { class: 'module-intro' }, guide, filmStep(app, { film: meta.intro }, null, {
+          text: blurb,
+          onSeen: () => { app.setState(markIntroSeen(app.state, meta.id)); guideIntroSeen(guide); },
+        }))
+        : textIntro(app, meta, model),
+      model.field ? h('p', { class: 'module-field muted small' }, model.field.title[app.lang] || model.field.title.en) : null,
+      model.fieldFilm ? h('div', { class: 'field-film' },
+        filmButton(app, model.fieldFilm, null, { video: true, labelKey: 'fieldFilmWatch', text: () => h('p', { class: 'muted small' }, model.field.blurb[app.lang] || model.field.blurb.en) })) : null,
+    ].filter(Boolean));
+  };
+  return fold({
+    cls: 'module-about', id: 'module-about',
+    head: [h('span', { class: 'ch-n', 'aria-hidden': 'true' }, ico('info')), h('span', { class: 'ch-name' }, t('moduleAbout')), h('span', { class: 'ch-more', 'aria-hidden': 'true' }, ico('chevron-down'))],
+    body: [body],
+    onToggle: (on) => {
+      if (!on) { closeFilms(); body.replaceChildren(); return; }
+      fill();
+      if (!model.hasIntro) app.setState(markIntroSeen(app.state, meta.id));
+    },
+  }).el;
+}
+
+// Seen: the film played, the text opened. Who has finished lessons of a module with a text needs no introduction on top.
+export const aboutSeen = (state, meta) => introSeen(state, meta.id) || (!introFilm(meta) && levelsDone(state, meta).done > 0);
+
+// What the large card opens. A lesson: { kind: 'lesson', lessonId, done, total } (its cards). Every lesson finished:
+// the first level test that is open and not passed, else the questions of this module that are due, else nothing.
+export function nextStep(app, meta) {
+  const { state } = app;
+  const lessonId = nextLesson(state, meta);
+  if (lessonId) {
+    const ids = partsOf(meta, lessonId);
+    const done = ids ? partsDone((((state.courses || {})[meta.subject]) || {}).lessons || {}, lessonId, ids) : 0;
+    return { kind: 'lesson', lessonId, done: ids && done < ids.length ? done : 0, total: ids ? ids.length : 0 };
+  }
+  const test = !isRetiring(meta) && topicsOf(meta) && hasBank(meta.id) ? levelTests(state, meta).find((x) => x.open && !x.passed) : null;
+  const due = dueSkipped(state, meta.subject, app.today()) ? [] : moduleSession(app, meta.subject, meta.id);
+  return { kind: test ? 'test' : due.length ? 'due' : 'done', test: test || null, due };
+}
+
+function nextCard(app, meta, loaded) {
+  const t = app.t;
+  const step = nextStep(app, meta);
+  const title = h('span', { class: 'next-title' });
+  const card = (label, line, onclick) => h(onclick ? 'button' : 'section', { ...(onclick ? { type: 'button', onclick } : {}), class: `module-next next-${step.kind}` },
+    sceneImg('next-scene', meta.id, step.lessonId || meta.lessons.at(-1)),
+    h('span', { class: 'next-text' }, h('span', { class: 'next-label' }, label), title, line ? h('span', { class: 'next-line' }, line) : null));
+  if (step.kind === 'lesson') {
+    const at = placeOf(step.lessonId, [meta]);
+    loaded.then((lessons) => {
+      const lesson = lessons && lessons.get(step.lessonId);
+      title.textContent = lesson ? lesson.title : at ? (at.topic.title[app.lang] || at.topic.title.en) : t('moduleContinue');
+    });
+    return card(step.done ? t('nextGoOn', step.done + 1, step.total) : t('nextLessonLabel'),
+      [at ? t('topicLevel', at.topic.title[app.lang] || at.topic.title.en, t(`level_${at.level}`)) : null, step.total ? t('cardsCount', step.total) : null].filter(Boolean).join(' · '),
+      () => openLesson(app, meta, step.lessonId));
+  }
+  // Finished: the title is what is still open.
+  const review = () => app.go('due', { subject: meta.subject, questionIds: step.due });
+  const dueText = step.due.length ? t('nextDue', step.due.length) : null;
+  title.textContent = step.kind === 'test' ? t('nextTest', testLabel(t, meta, step.test, app.lang)) : dueText || t('moduleAllDone');
+  if (step.kind !== 'test') return card(t('moduleDone'), null, dueText ? review : null);
+  return [card(t('moduleDone'), null, () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: step.test.id, from: FROM_MODULE })),
+    dueText ? h('button', { type: 'button', class: 'btn btn-quiet small next-review', onclick: review }, dueText) : null];
 }
 
 // A Speaking module's topics still to be written: a quiet list under the written ones, never a button.
@@ -94,7 +158,7 @@ export function comingTopicsList(app, meta) {
   const list = comingTopicsOf(meta, app.lang);
   if (!list.length) return null;
   return h('section', { class: 'topics-coming', 'aria-labelledby': 'topics-coming-title' },
-    h('h3', { class: 'topic-title', id: 'topics-coming-title' }, app.t('topicsComingTitle')),
+    h('h2', { class: 'topic-title', id: 'topics-coming-title' }, app.t('topicsComingTitle')),
     h('ul', { class: 'coming-list' }, list.map((x) => h('li', { class: 'coming-row muted' }, x.title))));
 }
 
@@ -104,7 +168,7 @@ export function moduleDrills(app, meta) {
   const { drills } = speakModuleModel(app.state, meta);
   if (!drills.length) return null;
   return h('section', { class: 'module-drills', 'aria-labelledby': 'module-drills-title' },
-    h('h3', { class: 'topic-title', id: 'module-drills-title' }, app.t('moduleDrills')),
+    h('h2', { class: 'topic-title', id: 'module-drills-title' }, app.t('moduleDrills')),
     h('div', { class: 'drill-grid' }, drills.map((d) => drillTile(app, d.drill))));
 }
 
@@ -117,51 +181,13 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   if (isComing(meta)) { app.setSubject(meta.subject); return; }
   const t = app.t;
   const model = moduleModel(app.state, meta, app.lang);
-  const blurb = () => h('p', { class: 'module-blurb-text' }, model.blurb);
-
-  // Ken stands beside the heading with one line; the video's end takes his
-  // bubble goes in place. With the guide off the heading stands alone.
-  const heading = h('h2', { class: 'topic-title module-intro-title' }, t('moduleIntro'));
-  // One wolf on the screen: when the look back shows, Ken stands there and the intro heading stands alone.
-  const lookPending = newLookBacks(app.state).find((x) => x.moduleId === meta.id);
-  const andon = model.hasIntro && !lookPending ? guideIntro(app, meta, heading) : null;
-  const intro = model.hasIntro
-    ? h('section', { class: 'module-intro' },
-      andon || heading,
-      filmStep(app, { film: meta.intro }, null, {
-        text: blurb,
-        onSeen: () => { app.setState(markIntroSeen(app.state, meta.id)); guideIntroSeen(andon); },
-      }))
-    : textIntro(app, meta, model, blurb);
-
-  // The info button on a level of the path reads that level's opener again,
-  // inline under the topic's path. It never changes what is seen. A second tap
-  // on the same button (or Close) puts it away and the focus back on the button.
   const parts = screenParts(meta);
-  const topicsEl = !parts.path ? null : topicsSection(app, meta, { next: model.next, topics: model.topics }, (topic, level, btn) => {
-    const slot = (topicsEl || root).querySelector(`.opener-slot[data-topic="${topic.id}"]`);
-    if (!slot) return;
-    // Only this topic's buttons: another topic's card may stay open.
-    const close = () => {
-      slot.replaceChildren();
-      slot.parentNode.querySelectorAll('.path-info').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-      if (typeof btn.focus === 'function') btn.focus();
-    };
-    if (btn.getAttribute('aria-expanded') === 'true') { close(); return; }
-    loadOpeners(meta.subject).then((openers) => {
-      const text = openerText(openers, `${meta.id}/${topic.id}`, level, app.lang);
-      if (!text) return;
-      const card = openerInline(t, { level, text, onClose: close });
-      slot.replaceChildren(card.el);
-      slot.parentNode.querySelectorAll('.path-info').forEach((b) => b.setAttribute('aria-expanded', b === btn ? 'true' : 'false'));
-      if (typeof card.title.focus === 'function') card.title.focus({ preventScroll: true });
-    }, () => {});
-  });
-  // The look back: the first time the screen opens after a level test opens, one sheet at a time.
-  // Marked shown on either button (and at once, so a redraw never shows it a second time).
-  // One filled button on the screen: Verder is quiet while the sheet is up, and filled again after Later.
-  const pending = lookPending;
-  const cont = continueButton(app, meta, model.next, `btn ${pending ? 'btn-quiet' : 'btn-primary'} module-continue`);
+  const { done, total } = levelsDone(app.state, meta);
+  const loaded = lessonsOf(app, meta);
+
+  // The look back: the first time the page opens after a level test opens, one sheet at a time. Marked shown at once,
+  // so a redraw never shows it a second time. It has the one filled button of the page.
+  const pending = newLookBacks(app.state).find((x) => x.moduleId === meta.id);
   let sheet = null;
   if (pending) {
     const { level } = pending;
@@ -170,35 +196,33 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
       moduleId: meta.id,
       level,
       onOpen: () => { unlockBadgeToast(app, 'lookBack'); app.go('test', { subject: meta.subject, moduleId: meta.id, testId: levelTestId(meta.id, level), from: FROM_MODULE }); },
-      onLater: () => {
-        sheet.remove();
-        if (cont) { cont.classList.remove('btn-quiet'); cont.classList.add('btn-primary'); }
-      },
+      onLater: () => sheet.remove(),
     });
   }
+
+  // One wolf on the page: while the look back shows, Ken stands there and not at the introduction.
+  const about = aboutRow(app, meta, model, { ken: !pending });
+  const seen = aboutSeen(app.state, meta);
   root.append(h('main', { class: 'screen module-screen' },
-    h('button', { class: 'btn btn-quiet small lesson-back', 'data-back': '', onclick: () => app.setSubject(meta.subject) },
-      ico('chevron-left'), ' ', t('backToCourse')),
     h('header', { class: 'module-head' },
-      model.phase ? h('p', { class: 'module-phase' }, model.phase) : null,
-      h('h1', { class: 'module-screen-title' }, model.title),
-      model.titleEn ? h('p', { class: 'term-en module-en-line', lang: 'en', 'aria-hidden': 'true' }, model.titleEn) : null,
-      model.field ? h('p', { class: 'module-field muted small' }, model.field.title[app.lang] || model.field.title.en) : null,
-      model.fieldFilm ? h('div', { class: 'field-film' },
-        filmButton(app, model.fieldFilm, null, { video: true, labelKey: 'fieldFilmWatch', text: () => h('p', { class: 'muted small' }, model.field.blurb[app.lang] || model.field.blurb.en) })) : null),
-    sheet,
-    intro,
-    // The next step sits right under the intro (UI phase 5, F8), not after the path and the tests.
-    cont,
-    parts.path ? knownSection(app, meta) : null,
-    parts.path ? topicsEl : null,
-    parts.list ? lessonList(app, meta) : null,
-    comingTopicsList(app, meta),
-    moduleDrills(app, meta),
-    parts.tests ? levelTestRows(app, meta) : null,
-    spokenRow(app, meta),
-    parts.medal ? moduleEnd(app, meta) : null,
-    moduleCases(app, meta, FROM_MODULE)));
+      h('button', { type: 'button', class: 'icon-btn lesson-back', 'data-back': '', 'aria-label': t('backToCourse'), onclick: () => app.setSubject(meta.subject) }, ico('chevron-left')),
+      h('div', { class: 'module-names' },
+        h('h1', { class: 'module-screen-title' }, model.title),
+        model.titleEn ? h('p', { class: 'term-en module-en-line', lang: 'en', 'aria-hidden': 'true' }, model.titleEn) : null),
+      h('p', { class: 'module-done' }, h('span', { 'aria-hidden': 'true' }, t('partLine', done, total)), h('span', { class: 'sr' }, t('moduleDoneSr', done, total)))),
+    h('div', { class: 'module-side' }, sheet, nextCard(app, meta, loaded)),
+    h('div', { class: 'module-book' },
+      seen ? null : about,
+      parts.path ? chapters(app, meta, model, loaded) : null,
+      parts.list ? lessonList(app, meta) : null,
+      seen ? about : null,
+      comingTopicsList(app, meta),
+      moduleDrills(app, meta),
+      parts.path ? knownSection(app, meta) : null,
+      parts.tests ? levelTestRows(app, meta) : null,
+      spokenRow(app, meta),
+      parts.medal ? moduleEnd(app, meta) : null,
+      moduleCases(app, meta, FROM_MODULE))));
   // Leaving the screen closes an open film, as in a lesson.
   return () => closeFilms();
 }

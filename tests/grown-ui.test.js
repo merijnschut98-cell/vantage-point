@@ -10,7 +10,8 @@ import { LESSON_ID, PART_IDS, sampleModule } from './fixtures/micro-sample.js';
 
 installFakeDom();
 const { renderLesson } = await import('../src/ui/lesson.js');
-const { lessonList, topicsSection } = await import('../src/ui/coursehome.js');
+const { lessonList } = await import('../src/ui/coursehome.js');
+const { chapters } = await import('../src/ui/pathmap.js');
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const mod = normaliseModule(sampleModule('nl'));
@@ -39,7 +40,8 @@ test('grown ui: the words, one and more, in both languages', () => {
   assert.equal(t('lessonGrown', 4), LINE(4));
   assert.equal(translator('en')('lessonGrown', 1), 'This lesson has grown: 1 new question.');
   assert.equal(translator('en')('lessonGrown', 4), 'This lesson has grown: 4 new questions.');
-  assert.equal(translator('en')('grownLevels', translator('en')('grownAt', 2, 'Basics')), 'New questions: 2 in Basics.');
+  assert.equal(t('grownNew', 1), '1 nieuwe vraag');
+  assert.equal(translator('en')('grownNew', 2), '2 new questions');
 });
 
 test('grown ui: the first card says it, the next one does not', async () => {
@@ -89,7 +91,7 @@ test('grown ui: a lesson list of a module without topics carries the line under 
   assert.equal(quiet.querySelector('.lesson-grown'), null);
 });
 
-test('grown ui: a topic module names the levels under the topic path in one line, and loads nothing when no lesson is passed', async () => {
+test('grown ui: in a topic module each lesson that grew says it in its own row', async () => {
   const meta = MODULES.find((m) => m.id === 'eng.gridbasics');
   const real = await loadModule('eng', 'eng.gridbasics', 'nl');
   const [id, second] = meta.topics[0].levels;
@@ -98,27 +100,20 @@ test('grown ui: a topic module names the levels under the topic path in one line
   state.courses.eng.lessons = { [id]: { passed: 5 } };
   state.courseReviews = Object.fromEntries(ids.slice(0, -2).map((x) => [`nl|${x}`, { box: 2, due: '2027-01-01', lesson: id, subject: 'eng' }]));
   const app = fakeApp(state, real);
-  const el = topicsSection(app, meta);
+  const notes = (el) => [...el.querySelectorAll('.ls-row')].map((r) => [r.getAttribute('data-lesson'), r.querySelector('.ls-grown')?.textContent]).filter(([, x]) => x);
+  const el = chapters(app, meta);
   await tick();
-  const notes = [...el.querySelectorAll('.lesson-grown')].map((n) => n.textContent);
-  assert.deepEqual(notes, ['Nieuwe vragen: 2 in Basis.']);
-  // Two levels of the topic grew: still one line.
+  assert.deepEqual(notes(el), [[id, '2 nieuwe vragen']]);
   const more = structuredClone(state);
   more.courses.eng.lessons[second] = { passed: 6 };
   const n2 = real.lessons.find((l) => l.id === second).recall.length;
   for (let i = 0; i < n2 - 1; i++) more.courseReviews[`nl|${second}#r${i}`] = { box: 2, due: '2027-01-01', lesson: second, subject: 'eng' };
-  const both = topicsSection(fakeApp(more, real), meta);
+  const both = chapters(fakeApp(more, real), meta);
   await tick();
-  assert.deepEqual([...both.querySelectorAll('.lesson-grown')].map((n) => n.textContent), ['Nieuwe vragen: 2 in Basis, 1 in Werkkennis.']);
-  // A module that does not load leaves the path as it is, without an unhandled rejection.
-  const off = topicsSection({ ...fakeApp(state, real), openModule: () => Promise.reject(new Error('offline')) }, meta);
+  assert.deepEqual(notes(both), [[id, '2 nieuwe vragen'], [second, '1 nieuwe vraag']]);
+  // A module that does not load leaves the rows as they are, without an unhandled rejection.
+  const off = chapters({ ...fakeApp(state, real), openModule: () => Promise.reject(new Error('offline')) }, meta);
   await tick();
-  assert.equal(off.querySelector('.lesson-grown'), null);
-  assert.ok(off.querySelector('.path-stop'));
-
-  let loads = 0;
-  const fresh = { ...fakeApp(defaultState(), real), openModule: () => { loads += 1; return Promise.resolve(real); } };
-  topicsSection(fresh, meta);
-  await tick();
-  assert.equal(loads, 0);
+  assert.deepEqual(notes(off), []);
+  assert.ok(off.querySelector('.ls-row'));
 });

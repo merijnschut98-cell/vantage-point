@@ -83,7 +83,7 @@ test('markIntroSeen: caps at 200, newest kept; a state without seenIntros works'
 });
 
 test('the module screen has words in both languages', () => {
-  for (const lang of ['en', 'nl']) for (const k of ['moduleIntro', 'moduleContinue', 'moduleContinueAt', 'backToCourse']) assert.ok(STRINGS[lang][k], `${lang}: ${k}`);
+  for (const lang of ['en', 'nl']) for (const k of ['moduleContinue', 'backToCourse']) assert.ok(STRINGS[lang][k], `${lang}: ${k}`);
 });
 
 // ---- renderModule: navigation (review) ----
@@ -121,14 +121,104 @@ test('renderModule: an unknown module id opens the course home of the named subj
   assert.deepEqual(c.calls.map((x) => x.slice(0, 2)), [['go', 'home']]);
 });
 
-test('renderModule: one filled button, and a cleanup that closes the film when he leaves', () => {
-  const { app } = fakeApp();
+// ---- the module page (24 Dec, design D) ----
+const { loadModule } = await import('../src/content/courses/index.js');
+const { SUBJECT_SCENES, SCENES } = await import('../src/core/scenes.js');
+const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
+const lessonsState = (subject, lessons, over = {}) => { const s = defaultState(); return { ...s, ...over, courses: { ...s.courses, [subject]: { ...s.courses[subject], lessons, ...(over.course || {}) } } }; };
+const passedAll = (ids) => Object.fromEntries(ids.map((id, i) => [id, { passed: 10 + i }]));
+async function page(id, state = defaultState(), lang = 'nl') {
+  const { app, calls } = fakeApp(state);
+  Object.assign(app, { lang, t: translator(lang), openModule: (s, m) => loadModule(s, m, lang) });
   const root = fakeRoot();
-  const cleanup = renderModule(app, { subject: 'pm', moduleId: 'pm.intake' }, root);
-  assert.equal(root.querySelectorAll('.btn-primary').length, 1);
-  assert.equal(typeof cleanup, 'function', 'like the lesson screen: leaving closes an open film');
+  const cleanup = renderModule(app, { subject: id.split('.')[0], moduleId: id }, root);
+  await tick(20);
+  const text = (sel) => root.querySelector(sel)?.textContent;
+  return { app, calls, root, cleanup, text };
+}
+
+test('page: a new learner sees the count, the next lesson with its painting, and "About this module" on top; nothing filled', async () => {
+  const intake = await loadModule('pm', 'pm.intake', 'nl');
+  const { root, calls, text, cleanup } = await page('pm.intake');
+  assert.equal(root.querySelector('.module-done').children[0].textContent, '0 van 16');
+  assert.equal(text('.next-label'), 'Volgende les');
+  assert.equal(text('.next-title'), intake.lessons[0].title);
+  assert.match(text('.next-line'), / · Basis · 6 kaarten$/);
+  assert.equal(root.querySelector('.next-scene').getAttribute('src'), SUBJECT_SCENES.pm, 'no painting of its own: the one of the subject');
+  assert.ok(root.querySelector('.module-book').children[0].className.includes('module-about'));
+  assert.equal(root.querySelectorAll('.btn-primary').length, 0);
+  root.querySelector('.module-next').click();
+  assert.deepEqual(calls.at(-1), ['go', 'lesson', { subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.ask', from: 'module' }]);
+  assert.equal(typeof cleanup, 'function', 'leaving closes an open film');
   cleanup();
+  const flow = await page('eng.flow', defaultState(), 'en');
+  assert.equal(flow.root.querySelector('.next-scene').getAttribute('src'), SCENES['eng.flow.takt']);
+  assert.match(flow.text('.next-line'), /5 cards$/);
 });
+
+test('page: a lesson he is halfway says the card he is at; the card and the count follow the state', async () => {
+  const meta = byId('eng.flow');
+  const ids = meta.parts['eng.flow.takt'];
+  const { text } = await page('eng.flow', lessonsState('eng', { 'eng.flow.takt': { opened: 5, parts: { [ids[0]]: { ts: 5, ok: true }, [ids[1]]: { ts: 6, ok: true } } } }));
+  assert.equal(text('.next-label'), `Ga verder, kaart 3 van ${ids.length}`);
+  const half = await page('eng.flow', lessonsState('eng', passedAll(meta.topics.flatMap((x) => x.levels.slice(0, 2)))));
+  assert.equal(half.root.querySelector('.module-done').children[0].textContent, '8 van 16');
+  assert.match(half.text('.next-line'), /Gevorderd/);
+});
+
+test('page: a finished module offers the open level test, then its due questions, then only says so', async () => {
+  const meta = byId('eng.flow');
+  const lessons = passedAll(meta.lessons);
+  const due = { 'nl|eng.flow.takt#r0': { box: 1, due: '2026-11-13', lesson: 'eng.flow.takt', subject: 'eng' } };
+  const a = await page('eng.flow', lessonsState('eng', lessons, { courseReviews: due }));
+  assert.equal(a.text('.next-label'), 'Module klaar');
+  assert.equal(a.text('.next-title'), 'Oefentoets: Basis');
+  a.root.querySelector('.module-next').click();
+  assert.deepEqual(a.calls.at(-1), ['go', 'test', { subject: 'eng', moduleId: 'eng.flow', testId: 'eng.flow/level/1', from: 'module' }]);
+  a.root.querySelector('.next-review').click();
+  assert.deepEqual(a.calls.at(-1), ['go', 'due', { subject: 'eng', questionIds: ['eng.flow.takt#r0'] }]);
+  const tests = Object.fromEntries([1, 2, 3, 4].map((n) => [`eng.flow/level/${n}`, { best: 90, last: 90, attempts: 1, lastDay: '2026-11-01' }]));
+  const b = await page('eng.flow', lessonsState('eng', lessons, { courseReviews: due, course: { tests } }));
+  assert.equal(b.text('.next-title'), '1 vraag te herhalen');
+  const c = await page('eng.flow', lessonsState('eng', lessons, { course: { tests } }));
+  assert.equal(c.text('.next-title'), 'Alle lessen zijn klaar');
+  assert.equal(c.root.querySelector('button.module-next'), null, 'nothing to open, so not a button');
+});
+
+test('page: "About this module" fills at the first opening with the phase, the text, the field and its film, and empties again', async () => {
+  const { root, app } = await page('pm.plan');
+  const body = root.querySelector('.about-body');
+  assert.equal(body.childElementCount, 0, 'nothing loads before he asks');
+  const head = root.querySelector('.module-about').querySelector('.ch-head');
+  head.click();
+  await tick(50);
+  for (const sel of ['.module-phase', '.module-intro-start', '.module-field', '.field-film .film-btn']) assert.ok(body.querySelector(sel), sel);
+  assert.equal(body.querySelectorAll('.module-intro-p').length, 3);
+  assert.equal(introSeen(app.state, 'pm.plan'), true, 'a text is seen once opened');
+  assert.equal(root.querySelectorAll('.btn-primary').length, 0);
+  head.click();
+  assert.equal(body.childElementCount, 0, 'shut: a film in it is gone');
+  const again = await page('pm.plan', app.state);
+  const kids = [...again.root.querySelector('.module-book').children].map((c) => c.className);
+  assert.ok(kids.findIndex((c) => c.includes('module-about')) > kids.findIndex((c) => c.includes('chapters')), 'seen: below the chapters');
+});
+
+test('page: a module with an intro film keeps the row on top until the film has played, also when it is opened', async () => {
+  const { app, root } = await page('eng.machining', lessonsState('eng', { 'eng.machining.processes': { passed: 5 } }));
+  assert.ok(root.querySelector('.module-book').children[0].className.includes('module-about'));
+  root.querySelector('.module-about').querySelector('.ch-head').click();
+  assert.ok(root.querySelector('.film-step'));
+  assert.equal(introSeen(app.state, 'eng.machining'), false);
+});
+
+test('page: a damaged stored course draws the page of a new learner', async () => {
+  for (const bad of [{ 'eng.flow.takt': null }, { 'eng.flow.takt': 'x', 'eng.flow.nope': 3 }]) {
+    const { text, root } = await page('eng.flow', lessonsState('eng', bad));
+    assert.equal(root.querySelector('.module-done').children[0].textContent, '0 van 16');
+    assert.equal(text('.next-label'), 'Volgende les');
+  }
+});
+
 
 // v17 Task 12 part 2: a module's title is one line; the English name sits small
 // under it (its own line), never inline after it.
@@ -210,18 +300,6 @@ test('moduleModel: the field film of the module\'s field, or null for a field wi
   assert.equal(moduleModel(defaultState(), none, 'nl').fieldFilm, null);
 });
 
-test('renderModule: the field film button sits under the field name, quiet (never primary); both languages have its label', () => {
-  const { app } = fakeApp();
-  const root = fakeRoot();
-  renderModule(app, { subject: 'pm', moduleId: 'pm.plan' }, root);
-  const head = root.querySelector('.module-head');
-  assert.ok(head.querySelector('.module-field'), 'the field name');
-  const btn = head.querySelector('.field-film .film-btn');
-  assert.ok(btn, 'the field film button is in the module head');
-  assert.doesNotMatch(btn.className, /btn-primary/);
-  assert.equal(root.querySelectorAll('.btn-primary').length, 1, 'still one primary button');
-  for (const lang of ['nl', 'en']) assert.ok(STRINGS[lang].fieldFilmWatch, lang);
-});
 
 test('renderModule review: a module still to come never opens; it goes to the home of its subject', () => {
   const a = fakeApp();

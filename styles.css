@@ -874,17 +874,12 @@ details.finder summary::-webkit-details-marker { display: none; }
 .module-link::before { grid-row: span 2; }
 .module-link > * { grid-column: 2; }
 .module-screen { display: flex; flex-direction: column; gap: 16px; }
-.module-screen .lesson-back { align-self: flex-start; }
-.module-head { display: flex; flex-direction: column; gap: 4px; }
 .module-screen-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.2; letter-spacing: var(--tracking-tight); color: var(--heading); overflow-wrap: anywhere; hyphens: auto; }
 .module-en-line { margin: 0; font-size: var(--text-base); }
 .term-en.module-en-line { color: var(--muted); }
 .module-field { margin: 4px 0 0; font-size: var(--text-sm); }
 .module-phase { align-self: flex-start; margin: 0 0 4px; padding: 4px 8px; border-radius: 4px; background: var(--tint); color: var(--accent-dark); font-family: var(--font-read); font-size: var(--text-sm); font-weight: 500; line-height: 1.4; }
-.module-intro-title { margin: 0 0 8px; }
 .module-intro-text, .module-blurb-text { margin: 0; line-height: 1.55; }
-.module-screen .topics { margin: 0; }
-.module-screen .path-end { margin: 0; }
 /* "Dit ken ik al": quiet buttons under Continue, and the result card of the check. */
 .known-row, .known-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .known-row p { margin: 0; text-align: center; }
@@ -897,7 +892,6 @@ details.finder summary::-webkit-details-marker { display: none; }
 .known-row:has(.known-item:not(:empty)) { margin-top: -8px; }
 .known-row .known-item:empty { display: none; }
 .known-missed { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.module-screen .module-continue { width: 100%; margin-top: 4px; }
 .lesson-list { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 8px; }
 .lesson-row { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 8px 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .lesson-row .ico { color: var(--muted); }
@@ -1477,34 +1471,9 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .guide-line { display: flex; gap: 8px; align-items: center; margin: 8px 0 0; }
 .guide-line p { margin: 0; }
 
-/* The learning path: levels as stops on a line, per topic. */
-.path { display: flex; align-items: flex-start; margin-top: 8px; }
-.path-cell { flex: 0 0 auto; width: 62px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.path-line { flex: 1 1 6px; min-width: 6px; height: 2px; margin-top: 20px; background: var(--line); }
-.path-line.on { background: var(--accent); }
-.path-line-more { height: 0; background: none; border-top: 2px dashed var(--line); }
-.path-stop { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; color: var(--card); }
-.path-stop::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); transition: border-color var(--motion-fast) var(--ease-standard); }
-.path-stop.s-passed::before, .path-stop.s-owned::before { background: var(--accent); border-color: var(--accent); }
-.path-stop.s-next::before { border-color: var(--accent); }
-.path-stop .ico { position: relative; width: 16px; height: 16px; }
-.path-stop:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
-@media (hover: hover) { .path-stop.s-todo:hover::before { border-color: var(--accent); } }
-.path-label { font-size: var(--text-xs); line-height: 1.15; letter-spacing: -0.05em; color: var(--muted); text-align: center; }
-.path-stop.s-next + .path-label { color: var(--ink); }
-.path-next { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent-dark); }
-/* v17 Task 19: the info button under a level stop (pulled up over the label's spare space; the target stays 44 px), and the opener cards. */
-.path-info { width: 44px; height: 44px; margin-top: -8px; padding: 0; border: 0; background: transparent; display: grid; place-items: center; color: var(--muted); cursor: pointer; border-radius: 50%; }
-.path-info .ico { width: 18px; height: 18px; }
-.path-info[aria-expanded="true"] { color: var(--accent-dark); }
-.path-info:focus-visible, .opener-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
-@media (hover: hover) { .path-info:hover { color: var(--accent-dark); } }
-.opener-slot:empty { display: none; }
-.opener-inline { margin: 8px 0 0; padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--card); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.opener-inline .opener-title { margin: 0; font-size: var(--text-base); color: var(--heading); }
+/* v17 Task 19: the opener card. */
 .opener-title:focus { outline: none; }
 .opener-text { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
-.opener-inline .opener-close { min-height: 44px; }
 .opener-card { display: block; }
 .opener-card .opener-title { margin: 0; color: var(--heading); font-size: var(--text-md); }
 .opener-card .opener-plain { display: flex; flex-direction: column; gap: 8px; }
@@ -1514,19 +1483,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
    The ring in the page colour keeps it apart from what passes under it. */
 .btn-chunky.trail-go, .btn.opener-begin { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
 .trail-stop { scroll-margin-bottom: 84px; }
-.path-stub { margin-top: 12px; padding-left: 4px; font-size: var(--text-xs); color: var(--muted); }
-.path-flag { margin-top: 12px; padding-left: 4px; display: inline-flex; align-items: center; color: var(--accent-dark); }
-.path-flag .ico-check { width: 0.9em; height: 0.9em; margin-left: -4px; }
 /* v18 T2: the topic test's stop under the flag, and the level test rows. */
-.path-end-cell { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; width: 52px; }
-.path-end-cell .path-flag { margin-top: 12px; padding-left: 0; }
-.path-test { min-width: 44px; min-height: 44px; margin-top: -4px; padding: 0 4px; border: 0; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; cursor: pointer; border-radius: var(--radius-sm); font: inherit; }
-.path-test .ico { width: 16px; height: 16px; }
-.path-test.passed { color: var(--accent-dark); }
-.path-test.coming { color: var(--muted); }
-.path-test-label { font-size: var(--text-xs); line-height: 1.15; }
-.path-test:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
-@media (hover: hover) { .path-test:hover { color: var(--accent-dark); } }
 .tests { display: flex; flex-direction: column; gap: 8px; }
 .tests .topic-title { margin: 0; }
 .test-rows { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
@@ -1694,7 +1651,6 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* v17: the map first on a subject home, and the field films under the next step */
 .map-card { padding-bottom: 12px; }
 .map-card .map-hint { margin: 0 0 8px; }
-.module-head .field-film { margin-top: 4px; }
 .gold-note { margin: 8px 0 0; flex: 1 1 100%; }
 /* The map sits inside the card's content box at every width, with the same inset
    as the card's text. (It once bled to the screen edge with margin 0 -33px, which
@@ -1707,7 +1663,6 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .guide-greeting .goal-line { flex: 1 1 100%; margin: -4px 0 0; }
 .guide-intro { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
 .guide-intro-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
-.guide-intro .module-intro-title { margin: 0; }
 .guide-intro .guide-say { margin-top: 8px; }
 .guide-greeting .guide, .guide-intro .guide { pointer-events: none; }
 
@@ -1735,6 +1690,69 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .tour-actions .btn { flex: 1 1 200px; }
 .tour-caption { margin: 0; }
 .welcome-actions { display: flex; flex-direction: column; gap: 8px; }
+
+/* The module page (24 Dec, design D): the next lesson as one large card, the module as a book under it. */
+/* An empty mark: the sand of the tracks, darker, so it also shows on the dark page. */
+.module-screen { --mark-off: color-mix(in srgb, var(--line) 60%, var(--muted)); }
+.module-head { display: flex; align-items: flex-start; gap: 4px; }
+.module-head .lesson-back { flex: none; margin-left: -12px; }
+.module-names { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+.module-done { flex: none; margin: 0; min-height: 44px; display: flex; align-items: center; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.module-side, .module-book { display: flex; flex-direction: column; min-width: 0; }
+.module-next { display: block; width: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
+button.module-next { cursor: pointer; transition: border-color var(--motion-fast) var(--ease-standard); }
+@media (hover: hover) { button.module-next:hover { border-color: var(--accent); } }
+.module-next:focus-visible, .ch-head:focus-visible, .ls-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.next-scene { display: block; width: 100%; height: 140px; object-fit: cover; background: var(--line); }
+/* Room for a title of two lines, so the page does not move when the title comes in; the same for a lesson's row. */
+.next-text { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; }
+.next-lesson .next-text { min-height: 8.75em; }
+.next-label, .next-line { font-size: var(--text-sm); line-height: 1.4; color: var(--muted); }
+.next-title { min-height: 1.25em; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.25; letter-spacing: var(--tracking-tight); color: var(--heading); overflow-wrap: anywhere; }
+.next-review { align-self: center; }
+.chapters { gap: 0; margin: 0; }
+.chapter { border-top: 1px solid var(--border-subtle); }
+.ch-h { margin: 0; }
+.ch-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 4px; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ch-n { flex: none; width: 24px; display: flex; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 500; line-height: 1; color: var(--accent); }
+.ch-n .ico { width: 20px; height: 20px; }
+.ch-name { flex: 1; min-width: 0; font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; line-height: 1.2; letter-spacing: normal; color: var(--heading); overflow-wrap: anywhere; }
+.ch-bars { flex: none; width: 64px; display: flex; gap: 4px; }
+.ch-bars i { flex: 1; height: 6px; border-radius: 4px; background: var(--mark-off); }
+.ch-bars i.on { background: var(--accent); }
+.ch-more { flex: none; display: flex; color: var(--muted); transition: transform var(--motion-base) var(--ease-standard); }
+.is-open .ch-more { transform: rotate(180deg); }
+.ch-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--motion-base) var(--ease-standard), visibility var(--motion-base); }
+.is-open > .ch-panel { grid-template-rows: 1fr; visibility: visible; }
+.ch-inner { min-height: 0; overflow: hidden; }
+.ls-row { display: flex; align-items: center; gap: 12px; width: calc(100% - 36px); min-height: 4.75em; margin-left: 36px; padding: 8px 4px; border: 0; border-radius: var(--radius-sm); outline-offset: -2px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.ls-row:focus-visible { outline-offset: -2px; }
+.ls-mark { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--mark-off); color: var(--card); }
+.ls-mark .ico { width: 16px; height: 16px; stroke-width: 3; }
+.ls-done .ls-mark { background: var(--accent); border-color: var(--accent); }
+.ls-next .ls-mark, .ls-started .ls-mark { border-color: var(--accent); }
+.ls-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ls-title { min-height: 1.3em; line-height: 1.3; overflow-wrap: anywhere; }
+.ls-next .ls-title { font-weight: 600; }
+.ls-later .ls-title { color: var(--muted); }
+.ls-sub { font-size: var(--text-sm); line-height: 1.4; color: var(--muted); }
+.ls-now { color: var(--accent-dark); font-weight: 500; }
+.ls-grown { color: var(--accent-dark); white-space: nowrap; }
+.ls-grown::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: var(--accent); }
+.learn-btn { margin: 0 0 8px 24px; color: var(--muted); }
+.learn-text { margin: 0 4px 16px 36px; }
+.learn-text h3 { margin: 0 0 4px; font-size: var(--text-base); font-weight: 600; }
+.learn-text p { margin: 0 0 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.about-body { display: flex; flex-direction: column; gap: 12px; padding: 0 4px 16px; }
+.about-body > * { margin: 0; }
+/* Under the chapters: quiet, one below the other. */
+.module-book > :not(.chapter):not(.chapters) { margin: 0; padding: 16px 4px; border-top: 1px solid var(--border-subtle); }
+.module-book .test-chip { padding: 8px 0; margin-right: 12px; border: 0; background: none; color: var(--accent-dark); text-align: left; white-space: normal; }
+.module-book .test-chip.locked { color: var(--muted); }
+.module-book .test-rows { gap: 0 8px; }
+.module-book .topic-tests { flex-direction: column; }
+/* The check's button comes when its questions are counted: its room is kept. */
+.module-book .known-item:empty { display: block; min-height: 44px; }
 
 /* Desktop layout (16 Nov). From 1024 px up the phone column becomes a 1080 px column; below 1024 px nothing changes,
    so phones and tablets keep the layout above. Everything here lives in this one block and uses the same tokens.
@@ -1772,6 +1790,12 @@ html.figure-full-open .reel-x .fc { perspective: none; }
   .screen.tour > .tour-title, .screen.tour > .tour-intro, .screen.tour > .tour-film { grid-column: 1 / -1; }
   .screen.tour > .tour-title, .screen.tour > .tour-intro { max-width: 720px; }
   .tour-film .film-box, .tour-film .film-video-wrap, .tour-film .film-note, .tour-film > .muted { max-width: 800px; margin-left: auto; margin-right: auto; width: 100%; }
+  /* The module page: the next lesson on the left, in sight, the chapters on the right. */
+  .screen.module-screen { max-width: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 40px; align-items: start; align-content: start; }
+  .module-screen > .module-head { grid-column: 1 / -1; }
+  .module-side { position: sticky; top: 24px; }
+  .next-scene { height: 280px; }
+  .ls-row { min-height: 4em; }
 }
 /* the kernzin (17 Nov): the lesson in one line, above the reading or the film */
 .gist { font-weight: 600; font-size: var(--text-md); line-height: 1.45; margin: 0 0 16px; color: var(--ink, inherit); }
@@ -1928,23 +1952,12 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .film-end { margin: 16px 0 0; }
 .film-end .film-btn { width: auto; font-size: var(--text-sm); }
 /* A topic path with four levels, the flag and a test stop is 20 px too wide at 320 px: trim the cells and lines there. */
-@media (max-width: 349px) {
-  .path-cell { width: 58px; }
-  .path-line { flex-basis: 2px; min-width: 2px; }
-  .path-end-cell { width: 44px; }
-  .path-label { font-size: var(--text-xs); }
-}
 
 /* ---- Micro lessons (a lesson in 3 to 8 short parts) ----
    Rendered at the end state; the animation only runs from the start values, so reduced motion
    (which kills animation above) loses nothing. */
 
 /* The path stop with some, not all, micro lessons done: a thin ring and "3/6" under the level. */
-.path-stop .part-arc { position: absolute; inset: 0; line-height: 0; }
-.path-stop .part-arc svg { width: 100%; height: 100%; }
-.path-stop .arc-track { fill: none; stroke: var(--line); stroke-width: 3; }
-.path-stop .arc-fill { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: butt; }
-.path-partial { font-size: var(--text-xs); color: var(--accent-dark); }
 .lesson-parts { margin-left: auto; }
 /* Film cleanup (10 Dec): the text introduction of a module without an intro film. */
 .module-intro-p { margin: 0 0 8px; line-height: 1.55; }
@@ -1964,15 +1977,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .all-modules .zone-list + .zone-list { margin-top: 8px; border-top: 1px solid var(--border-subtle); }
 .all-modules .zone-list .topic-head { margin-bottom: 0; }
 .all-modules .zone-list .module:first-of-type { border-top: 0; }
-/* The module screen: the intro folds after its first paragraph; locked tests are one muted line. */
-.module-intro-body { display: flex; flex-direction: column; gap: 8px; }
-.module-intro-body .module-intro-p { margin: 0; line-height: 1.55; }
-.intro-more > .intro-more-sum { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent-dark); font-size: var(--text-sm); font-weight: 500; }
-.intro-more > .intro-more-sum:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--radius-sm); }
-.intro-more[open] > .intro-more-sum { margin-bottom: 4px; }
-.intro-more[open] { display: flex; flex-direction: column; gap: 8px; }
+/* Locked tests are one muted line. */
 .tests-locked { margin: 0; }
-.path-stub { white-space: nowrap; }
 
 /* ---- UI phase 6: film and match (F7, F13, F11) ----
    On a phone the Film step has no card around it: the summary line, the full-bleed video, the tools and "Lees mee" sit on the canvas.

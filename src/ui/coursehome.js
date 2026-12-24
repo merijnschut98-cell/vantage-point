@@ -2,17 +2,16 @@
 import { h, enableOnFail, rowCard } from './dom.js';
 import { ico } from './icons.js';
 import { masteryBadge, progressBar } from './home.js';
-import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf, isRetiring, isComing } from '../content/courses/index.js';
+import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, partsOf, isRetiring, isComing } from '../content/courses/index.js';
 import { comingTopicsOf } from '../core/speakmodules.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn, guideSays, statusLine } from './guide.js';
 import { standingPanel } from './standing.js';
 import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone, newQuestions, openPlans } from '../core/course.js';
-import { pathModel, topicPath } from './pathmap.js';
 import { medalSeal, metaSeal, moduleEndModel, goalLine, goldNote, stepName } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
-import { specOf, testStatus, topicTestId } from '../core/practicetest.js';
+import { specOf } from '../core/practicetest.js';
 import { mapNextModule } from '../core/coursereview.js';
 import { minutesLeft } from '../core/micro.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
@@ -132,8 +131,6 @@ export function moduleMeta(app, meta, count) {
   ];
 }
 
-const topicTitle = (app, topic) => topic.title[app.lang] || topic.title.en;
-
 // The module's title line and meta: one summary shared by the tappable row.
 export function modSummary(app, meta, tag, attrs, ...bits) {
   // In Dutch, the English name sits small under the title (he needs both words
@@ -143,66 +140,6 @@ export function modSummary(app, meta, tag, attrs, ...bits) {
     h('span', { class: 'module-title' }, modTitle(app, meta)),
     en ? h('span', { class: 'term-en module-en-line', lang: 'en', 'aria-hidden': 'true' }, en) : null,
     h('span', { class: 'module-meta' }, ...bits));
-}
-
-const openLesson = (app, meta) => (lessonId) => app.go('lesson', { subject: meta.subject, moduleId: meta.id, lessonId, from: FROM_MODULE });
-
-// The topic test's stop under a finished topic's flag (v18 T2); null until the flag shows.
-function topicTest(app, meta, topic) {
-  if (!topic.done || !hasBank(meta.id)) return null; // no bank, no test: no stop
-  const st = testStatus(app.state, meta, specOf(meta, topicTestId(meta.id, topic.id)));
-  return st.open ? { pct: st.record ? st.record.best : null, passed: st.passed, onOpen: () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: st.id, from: FROM_MODULE }) } : null;
-}
-
-// A topic module's topics: one row per topic with its path of levels, from the
-// index alone (no module load). A level shows once the one before it is passed
-// (v16, topicRows); every stop shown opens its lesson. Shared by the module
-// screen (v17), which is where a topic module lives now.
-export function topicsSection(app, meta, model = pathModel(app.state, meta, app.lang), onInfo = null) {
-  const t = app.t;
-  const go = openLesson(app, meta);
-  const lessons = ((app.state.courses || {})[meta.subject] || {}).lessons || {};
-  const notes = []; // [holder, the topic's lesson ids], only where a lesson is passed
-  const el = h('section', { class: 'topics' }, model.topics.map((topic, i) => {
-    const { levels } = meta.topics[i];
-    const note = levels.some((id) => lessons[id] && lessons[id].passed) ? h('div', { class: 'grown-notes' }) : null;
-    if (note) notes.push([note, levels]);
-    const title = topicTitle(app, meta.topics[i]);
-    return h('div', { class: 'topic-row' },
-      h('div', { class: 'topic-head' },
-        h('h3', { class: 'topic-title' }, title),
-        h('span', { class: 'mono topic-count' }, t('topicCount', topic.passed))),
-      topicPath(t, title, topic, go, onInfo ? (level, btn) => onInfo(topic, level, btn) : null, topicTest(app, meta, topic)),
-      note,
-      onInfo ? h('div', { class: 'opener-slot', 'data-topic': topic.id }) : null);
-  }));
-  if (notes.length) grownNotes(app, meta, notes);
-  return el;
-}
-
-// Under a topic's path, one line: the levels whose lesson grew since he passed it, by the names under the stops.
-// Which questions a lesson asks is in its content, so the lines come when the module has loaded; a failed load
-// leaves the path as it is.
-function grownNotes(app, meta, notes) {
-  const t = app.t;
-  Promise.resolve().then(() => app.openModule(meta.subject, meta.id)).then((mod) => {
-    for (const [holder, levels] of notes) {
-      const list = levels.map((id, k) => {
-        const n = newQuestions(app.state, meta.subject, mod.lessons.find((l) => l.id === id));
-        return n ? t('grownAt', n, t(`level_${k + 1}`)) : null;
-      }).filter(Boolean);
-      if (list.length) holder.replaceChildren(h('p', { class: 'lesson-grown muted small' }, t('grownLevels', list.join(', '))));
-    }
-  }).catch(() => {});
-}
-
-// The "continue" button to the module's next lesson, or null when none is left.
-export function continueButton(app, meta, next, cls = 'btn btn-ghost small module-continue') {
-  if (!next) return null;
-  const t = app.t;
-  const at = placeOf(next, [meta]);
-  return h('button', { class: cls, onclick: () => openLesson(app, meta)(next) },
-    ico('play'), ' ', at ? t('moduleContinueAt', placeLabel(t, app.lang, next, [meta])) : t('moduleContinue'));
 }
 
 // A topic module on the course home: a row with its title and progress that
