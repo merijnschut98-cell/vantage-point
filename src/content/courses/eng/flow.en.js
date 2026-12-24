@@ -135,15 +135,15 @@ export default {
           why: 'Only the minutes on the machine are work. Buffers, queues and the warehouse are waiting, and together they make lead time days long.',
         },
         {
-          q: 'You want to know whether a station on the line is fast enough for the customer. First look at what the station manages, then work out what is needed. Put the steps in that order.',
+          q: 'You want to know whether a station on the line meets takt, the pace the customer asks for. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Ask which cycle time is meant',
-            'Measure the time between two good parts',
-            'Work out takt from demand and net time',
-            'Put the two side by side',
+            'Agree which cycle time you mean',
+            'Measure that cycle time at the station',
+            'Hold the measured time against takt',
+            'Take work away if the station proves too slow',
           ],
-          why: 'First be clear which cycle time you mean, then measure it, then work out takt, and only then compare the two.',
+          why: 'Cycle time means something different to everyone, so first agree which one you measure: here the time between two good parts. Then you hold the result against takt. Only if the station turns out slower do you know that work has to go.',
         },
       ],
       situation: {
@@ -440,10 +440,10 @@ export default {
           why: 'The weight counts the work waiting on the task. Place such a task late, and all that work can only go late too.',
         },
         {
-          q: 'The work content divided by the planned cycle time per station comes to 5.6. What is the minimum number of stations?',
-          options: ['5 stations: round 5.6 down, and the last bit can be squeezed in', '5 stations: the last 0.6 is covered by the operators working a little faster', '6 stations: with 5 the work does not fit in the planned cycle time', '7 stations: a calculated minimum needs a safety station on top'],
-          answer: '6 stations: with 5 the work does not fit in the planned cycle time',
-          why: 'The result is a minimum and you round up: with 5 stations the work does not fit in the planned cycle time. In practice a line may still need one more, because tasks do not divide neatly.',
+          q: 'You divide all the work for one product by the time you plan per station. The result is 5.6. How many stations do you need at least?',
+          options: ['5 stations: round 5.6 down, and the last bit can be squeezed in', '5 stations: the last 0.6 is covered by the operators working a little faster', '6 stations: with 5 the work does not fit in the planned time per station', '7 stations: a calculated minimum needs a safety station on top'],
+          answer: '6 stations: with 5 the work does not fit in the planned time per station',
+          why: 'The result is a minimum and you round up: with 5 stations the work does not fit in the planned time. In practice a line may still need one more, because tasks do not divide neatly.',
         },
         {
           q: 'According to the balance a station runs at 44 seconds against a planned cycle time of 48. The operator walks 6 metres to a rack per product, and that walking is not in the task times. What do you do first?',
@@ -452,7 +452,7 @@ export default {
           why: '6 metres there and back easily costs more than 4 seconds. First the real time, then decide.',
         },
         {
-          q: 'In a diagram of an assembly line every task is a box, and some boxes are linked by arrows. There is no arrow between task D and task E. What does that mean for D and E?',
+          q: 'In a diagram of an assembly line every task is a box, and some boxes are linked by arrows. No arrow links task D and task E, not even through other boxes. What does that mean for D and E?',
           options: ['D must come before E, or it will not fit', 'D and E may go in any order or at the same time', 'D and E have to be done at the same station', 'D and E may not sit directly beside one another on the line'],
           answer: 'D and E may go in any order or at the same time',
           why: 'An arrow means “must come before”. With no arrow no order is agreed, so the tasks can go at any moment or on different stations at the same time.',
@@ -460,9 +460,9 @@ export default {
         {
           q: 'You share out the work over a line and only watch which task must come before which. On the floor it still does not work. What else should you have watched? Select all that apply.',
           kind: 'all',
-          options: ['Where a task must happen, because of tools or the side of the product', 'The operators’ break times', 'Safety of tasks that happen side by side', 'The number of operators the line would like', 'The length of the line'],
-          answers: ['Where a task must happen, because of tools or the side of the product', 'Safety of tasks that happen side by side', 'The length of the line'],
-          why: 'Besides precedence there are zones (where a task must happen), safety and the length of the line. Breaks are already in the available time and the number of operators follows from the balance, not the other way round.',
+          options: ['Where a task must happen, because of tools or the side of the product', 'The operators’ break times', 'Whether tasks can safely happen side by side', 'How many operators would like to work on the line', 'How long the line can be on the floor'],
+          answers: ['Where a task must happen, because of tools or the side of the product', 'Whether tasks can safely happen side by side', 'How long the line can be on the floor'],
+          why: 'Besides the order, three things count: the place where a task must happen (a zone), safety and floor space, because a line cannot get longer than the hall allows. Breaks are already in the available time and the number of operators follows from the split, not the other way round.',
         },
       ],
       practice: [
@@ -607,10 +607,10 @@ export default {
           why: 'At 90% of takt each station holds less work. The same work therefore spreads over more stations, and each station needs an operator.',
         },
         {
-          q: 'One line builds variants A (200 seconds of work) and B (300 seconds) mixed together. For staffing you balance on the weighted work content. What do you need to weight it?',
+          q: 'One line builds variant A (200 seconds of work) and variant B (300 seconds) mixed together. To set the number of people you use the weighted work content, an average of the two. What do you need to know for that?',
           hint: 'A takes less time than B. Suppose you make almost only B: what do you need to know before you take an average?',
-          options: ['The plain average of 200 and 300 seconds, since the line builds both', 'The expected share of each variant in the volume, so you can weight', 'The work content of B alone, since the longest variant sets the pace', 'The order in which the variants run, since the sequence sets the weight'],
-          answer: 'The expected share of each variant in the volume, so you can weight',
+          options: ['The plain average of 200 and 300 seconds, since the line builds both', 'The expected share of each variant in the volume, since that is the weight', 'The work content of B alone, since the longest variant sets the pace', 'The order in which the variants run, since the sequence sets the weight'],
+          answer: 'The expected share of each variant in the volume, since that is the weight',
           why: 'Weighted work content is the average weighted by volumes, so you need each variant’s share. A plain average ignores the volumes and B alone gives too many people if A is most of the volume; the order only matters later, for the backlog.',
         },
         {
@@ -620,10 +620,10 @@ export default {
           why: 'One heavy variant is absorbed by the light ones after it. Five in a row are not: the sequence has to mix heavy and light.',
         },
         {
-          q: 'Demand falls by 25% for three months. What is usually the best first step?',
-          options: ['Keep the same staffing and use the spare hours to build stock', 'Run the line faster than takt', 'Switch to a ready-made balance with fewer operators', 'Automate a station to save people'],
-          answer: 'Switch to a ready-made balance with fewer operators',
-          why: 'A longer takt needs fewer people. With a balance and standard work ready, that is quick and clean.',
+          q: 'For three months the customer orders 25% less of what your assembly line makes. What is usually the best first step?',
+          options: ['Keep the same staffing and use the spare hours to build stock', 'Run the line faster than takt', 'Switch to a split of the work made earlier for fewer operators', 'Automate a station to save people'],
+          answer: 'Switch to a split of the work made earlier for fewer operators',
+          why: 'With less demand each product may take longer and fewer people are needed. If a split of the work with standard work is ready for that number, switching is quickly done.',
         },
         {
           q: 'A calculation gives 4.3 operators for a line. What choice does the manager have in practice?',
@@ -947,10 +947,10 @@ export default {
           why: 'u / (1 − u) goes from 4 to 9: more than double.',
         },
         {
-          q: 'A bottleneck runs at a high load and the queue keeps growing. Which measure makes it safer to stay that high?',
-          options: ['Releasing work earlier, so the queue does not run empty', 'Planning against the nameplate hours instead', 'Taking on rush orders to fill the quiet gaps', 'Fewer breakdowns and steadier arrivals'],
-          answer: 'Fewer breakdowns and steadier arrivals',
-          why: 'The queue comes from fluctuation. Less variation in breakdowns and arrivals means a smaller queue at the same load.',
+          q: 'One machine holds up the whole plant. It runs almost full and the queue in front of it grows. What makes it safer to plan it that full?',
+          options: ['Releasing work earlier, so the queue does not run empty', 'Planning against the nameplate hours instead', 'Taking on rush orders to fill the quiet gaps', 'Making breakdowns rarer and arrivals steadier'],
+          answer: 'Making breakdowns rarer and arrivals steadier',
+          why: 'The queue comes from fluctuation: breakdowns and work that arrives in peaks. The less they fluctuate, the shorter the queue at the same load.',
         },
         {
           q: 'Why should non-bottlenecks have spare capacity?',
@@ -967,10 +967,10 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to know how many parts you can really count on from a machine. First work out what is possible on paper, then take off the losses. Put the steps in that order.',
+          q: 'You want to know how many good parts per week you can really count on from a machine. Put the steps in the right order.',
           kind: 'order',
-          items: ['Take the available time of the shift model', 'Divide by the cycle time', 'Correct for OEE', 'Plan on that realistic number'],
-          why: 'You start from available time, divide by cycle time for the paper capacity, correct for OEE and plan on what remains.',
+          items: ['Look up in the shift plan how much time there is', 'Divide that time by the cycle time: the number on paper', 'Take the losses off that paper number, using OEE', 'Plan on what is then left'],
+          why: 'The time in the shift plan divided by the cycle time gives the number on paper. OEE is the share of planned time that really yields good parts at full speed. What is left after that correction is what you can promise the customer.',
         },
         {
           q: 'A planner checks whether a machine can cope with demand and uses these words. What does each one mean?',
@@ -1100,7 +1100,7 @@ export default {
           hint: 'An extra machine costs a lot of money and time. Which steps cost almost nothing and so come first?',
           options: ['Push utilisation of the whole line as high as possible', 'Build up a lot more stock at the very start of the line', 'Calculate a new takt for the bottleneck', 'Exploit the bottleneck and subordinate the rest to it'],
           answer: 'Exploit the bottleneck and subordinate the rest to it',
-          why: 'Steps 2 and 3 cost little or nothing. Only after that, at step 4, do you spend money. The Goal is a novel, and its best-known bottleneck is not a machine but a boy scout: Herbie, the slowest on a hike. Let him walk in front and lighten his backpack, and the troop stays together and gets there sooner.',
+          why: 'Exploiting and subordinating (steps 2 and 3) cost little; only at step 4 do you spend money. The approach became known through the novel The Goal. In it the slowest boy on a hike, Herbie, is the bottleneck. With him in front and a lighter backpack, the troop stays together and gets there sooner.',
         },
         {
           q: 'Break time on the bottleneck is lost. What does covering the breaks yield for the plant?',
@@ -1247,9 +1247,9 @@ export default {
       said: 'What engineers say: “On cost price that order looks loss-making, but it doesn’t touch the laser. It runs on the press brake, and that has room.”',
       recall: [
         {
-          q: 'The bottleneck is full of sold orders. Product P brings more throughput per part, but Q needs far fewer bottleneck minutes per part. How do you rank them for the bottleneck?',
-          options: ['By throughput per bottleneck minute, which may well put Q ahead of P', 'By throughput per part, as the higher figure earns the plant more', 'By full cost price, as the product with the lower cost price wins', 'By margin per part, as the highest margin wins'],
-          answer: 'By throughput per bottleneck minute, which may well put Q ahead of P',
+          q: 'The bottleneck is full of sold orders. Product P brings more throughput per part (price minus material), but product Q takes far less bottleneck time per part. What do you rank them by?',
+          options: ['By throughput per minute on the bottleneck, so Q may come above P', 'By throughput per part, as the higher figure earns the plant more', 'By full cost price, as the product with the lower cost price wins', 'By margin per part, as the highest margin wins'],
+          answer: 'By throughput per minute on the bottleneck, so Q may come above P',
           why: 'With a full bottleneck you rank by throughput (price minus material) per constraint minute. A product with less throughput per part but far fewer minutes can earn more per bottleneck hour; the cost price weighs every hour the same.',
         },
         {
@@ -1259,10 +1259,10 @@ export default {
           why: 'What the plant loses is the throughput of the parts the bottleneck would have made in that hour, not an hourly rate or cost price.',
         },
         {
-          q: 'An order looks loss-making because the cost price is above the price. It runs on machines with plenty of spare capacity. What do you do?',
-          options: ['Turn it down, because the price does not cover the full cost price', 'Accept it, provided the price covers the full cost price', 'Accept it if it brings throughput without loading the bottleneck', 'Leave it until the cost price of the product has come down'],
-          answer: 'Accept it if it brings throughput without loading the bottleneck',
-          why: 'On machines with spare capacity the order costs no extra bottleneck time. The throughput it brings in is profit you would otherwise miss.',
+          q: 'A customer offers less than the cost price: the material plus a share of the fixed costs. The order fits on machines with plenty of spare capacity. What do you do?',
+          options: ['Turn it down, because the price does not cover the full cost price', 'Accept it once the customer pays the full cost price', 'Accept it if the price is above the material and the bottleneck stays free', 'Leave it until the cost price of the product has come down'],
+          answer: 'Accept it if the price is above the material and the bottleneck stays free',
+          why: 'You pay the fixed costs anyway, with or without this order. If the price is above the material and other costs per part, each part brings in money you would otherwise miss. That holds as long as the order takes no time on the bottleneck.',
         },
         {
           q: 'A machine that is not the bottleneck and has plenty of spare capacity stands still for an hour. What does that cost the plant in throughput?',
@@ -1444,10 +1444,10 @@ export default {
           why: 'Availability is about time the machine stands still: breakdowns and setups and adjustments. Small stops and speed are performance, start-up rejects are quality.',
         },
         {
-          q: 'Where does the figure “85% world class” come from, and how do you treat it?',
-          options: ['From the TPM literature; a reference point, not a norm', 'From a legal standard for manufacturing', 'From a limit above which a machine is rejected', 'From the average of manufacturing'],
-          answer: 'From the TPM literature; a reference point, not a norm',
-          why: 'The figure comes from Nakajima’s TPM literature. There is no fixed specification, so it stays a reference point to hold your own measurement against.',
+          q: 'OEE is a score for how well a machine runs. You often hear that 85% is “world class”. Where does that figure come from, and how do you treat it?',
+          options: ['From books on TPM; a reference point, not a norm', 'From a legal standard for manufacturing', 'From a limit above which a machine is rejected', 'From the average of manufacturing'],
+          answer: 'From books on TPM; a reference point, not a norm',
+          why: 'The figure comes from Nakajima, the man behind TPM, an approach to maintenance. There is no fixed agreement on what world class is, so hold your own measurement against it without making it a demand.',
         },
       ],
       practice: [
@@ -1463,10 +1463,10 @@ export default {
           why: 'Each part has its own numerator and denominator: time, speed or good parts. Rework is a quality loss.',
         },
         {
-          q: 'After a shift you work out the OEE of a machine. Look at time first, then speed, then good parts. Put the steps in that order.',
+          q: 'After a shift you work out the OEE of a machine, the score for good parts at full speed. Put the steps in the right order.',
           kind: 'order',
-          items: ['Work out availability', 'Work out performance', 'Work out quality', 'Multiply the three'],
-          why: 'First time (availability), then speed (performance), then good parts (quality), and finally you multiply them.',
+          items: ['Take the downtime off the planned time: that is the run time', 'Find how many parts were possible in that run time', 'Divide the parts made by that number: that is performance', 'Multiply that performance by availability and quality'],
+          why: 'Performance compares what was made with what was possible in the run time. So you need the run time first and then the possible number. Availability is run time divided by planned time, quality is good parts divided by parts made.',
         },
       ],
       situation: {
@@ -1794,10 +1794,10 @@ export default {
           why: 'TEEP multiplies OEE by calendar utilisation, line OEE looks at the end of the line and the ideal cycle time is the yardstick for performance.',
         },
         {
-          q: 'TEEP shows what a machine achieves out of all hours in the week, nights and weekend included. Start from the shift plan, then look at what happens within those hours. Put the steps in the right order.',
+          q: 'TEEP shows what a machine achieves out of all hours in the week, nights and weekend included. You want to know it before you buy a machine. Put the steps in the right order.',
           kind: 'order',
-          items: ['Determine the planned hours per week', 'Divide by 168 for the calendar utilisation', 'Measure the OEE over the planned time', 'Multiply the two to get the TEEP'],
-          why: 'First the planned hours and calendar utilisation, then the OEE within those hours, and finally the product of the two.',
+          items: ['Look up in the shift plan how many hours a week are planned', 'Divide those hours by 168: that is the calendar utilisation', 'Multiply that calendar utilisation by the OEE: that is the TEEP', 'See from the TEEP whether extra hours save a new machine'],
+          why: 'A week has 168 hours. Calendar utilisation is the share of them that is planned, and OEE says what the machine achieves in that time. Together they give the TEEP. If it is low, there is still capacity in nights and weekends.',
         },
       ],
       situation: {
@@ -2060,10 +2060,10 @@ export default {
       said: 'What engineers say: “Half our changeover is waiting for the forklift with the next mould. That’s external work done internally.”',
       recall: [
         {
-          q: 'You are changing a press over from one product to another. Which of these jobs is external work?',
-          options: ['Unbolting the old die', 'Preheating the next mould on a separate station', 'Trial shots until the first parts come out good again', 'Swapping the clamping plates'],
-          answer: 'Preheating the next mould on a separate station',
-          why: 'It can be done while the machine is still producing the previous product.',
+          q: 'You are changing a press over from one product to another. SMED, an approach for doing that faster, splits the work into internal and external work. Which of these jobs is external?',
+          options: ['Unbolting the old die', 'Preheating the next die on a separate station', 'Trial shots until the first parts come out good again', 'Swapping the clamping plates'],
+          answer: 'Preheating the next die on a separate station',
+          why: 'External work can be done while the machine is still making the previous product, such as preheating on a separate station. Unbolting, swapping clamping plates and trial shots need a press that is out of production: that is internal work.',
         },
         {
           q: 'A team wants to shorten the changeover of a machine with the SMED approach. They have filmed a 50-minute changeover and listed every step. What do they do now?',
@@ -2073,10 +2073,10 @@ export default {
           why: 'After filming and listing comes sorting: which steps need the machine stopped (internal) and which do not (external). Moving and converting steps only works once you know which is which; quick clamps come last.',
         },
         {
-          q: 'What counts in the changeover time?',
+          q: 'A machine makes product A and is changed over to product B. Which time counts as the changeover time?',
           hint: 'Suppose you only count the time to swap the tool. Which lost time would you miss then?',
-          options: ['Swapping the tooling itself', 'From last good A to first good B at full speed', 'The time until the machine runs again, even without good parts', 'The time in which the operator picks up the tools'],
-          answer: 'From last good A to first good B at full speed',
+          options: ['The time it takes to swap the tooling itself', 'From the last good A to the first good B at full speed', 'The time until the machine runs again, even without good parts', 'The time in which the operator has tools in his hands'],
+          answer: 'From the last good A to the first good B at full speed',
           why: 'Trial runs and adjusting at the end are included, because only after them does the machine make good parts at full speed again.',
         },
         {
@@ -2230,14 +2230,14 @@ export default {
         },
         {
           q: 'A team has written out a machine changeover step by step. A large part turns out to be external work. What do you do with that part?',
-          options: ['Delete that part, because external work is superfluous', 'Have two people do that part together during the stop', 'Move it to before the stop, so the machine stands still less', 'Do that part after the stop, once the machine runs again'],
-          answer: 'Move it to before the stop, so the machine stands still less',
+          options: ['Delete that part, because external work is superfluous', 'Have two people do that part together during the stop', 'Do that part before the stop, so the machine stands still less', 'Do that part at the end of the stop, if there is time left'],
+          answer: 'Do that part before the stop, so the machine stands still less',
           why: 'External work does not need the stopped machine. Doing it beforehand takes it out of the standstill. Same with a hockey substitution: you wait at the halfway line, mouthguard in and stick in hand. Anyone still looking for their shin pads has turned external work into internal work.',
         },
         {
-          q: 'What makes a SMED improvement last?',
-          options: ['A second workshop in a year’s time', 'Keeping the video safe as training for new people', 'A bonus for fast changeovers', 'A standard sheet with an owner and measurement'],
-          answer: 'A standard sheet with an owner and measurement',
+          q: 'A team has made a machine changeover a good deal shorter. What makes sure that gain lasts?',
+          options: ['A second workshop in a year’s time', 'Keeping the video safe as training for new people', 'A bonus for fast changeovers', 'A fixed method with an owner and a measured time'],
+          answer: 'A fixed method with an owner and a measured time',
           why: 'Without a fixed method, someone who guards it and a measured time, the gain fades.',
         },
         {
@@ -2415,10 +2415,10 @@ export default {
           why: 'Big batches mean lower setup cost but higher holding cost; small batches the other way round.',
         },
         {
-          q: 'Which mistake do you often see with batch sizes in the ERP system of a plant that has done SMED?',
+          q: 'A plant can change machines over much faster than before. Yet stock stays high. Which mistake do you then often find in the batch sizes in the planning system?',
           options: ['The batch size is recalculated weekly', 'The batch size was set years ago and never reviewed', 'The batch size is set differently per machine', 'The batch size weighs holding cost too heavily'],
           answer: 'The batch size was set years ago and never reviewed',
-          why: 'After SMED a smaller batch fits the new changeover time. An old value in the system keeps stock and lead time needlessly high.',
+          why: 'A shorter changeover time calls for a smaller batch. As long as the old value is in the system, the plant keeps making big batches, and stock and lead time stay needlessly high.',
         },
       ],
       practice: [
@@ -2555,7 +2555,7 @@ export default {
           q: 'A machine makes ten products in a fixed repeating order, a product wheel. There are 15 hours a week for changeovers. Management wants each product to get its turn more often. What helps most?',
           options: ['Lengthen the batches, so a turn makes more of the products', 'Shorten the changeover: the same hours then buy more turns of the wheel', 'Add more products to the wheel, so a changeover serves more output', 'Plan by due date instead of the fixed sequence, so products come when ordered'],
           answer: 'Shorten the changeover: the same hours then buy more turns of the wheel',
-          why: 'The wheel turns as often as the changeover hours allow. A shorter changeover gives more changeovers in the same hours, so a shorter EPEI. More products or longer batches slow the wheel down.',
+          why: 'The wheel turns as often as the changeover hours allow. A shorter changeover gives more changeovers in the same hours, so each product comes round more often. The time between two turns is called the EPEI. More products or longer batches slow the wheel down.',
         },
         {
           q: 'A product wheel is a fixed order of products that a machine keeps repeating. Which two things set how long one turn can be?',
@@ -2583,9 +2583,9 @@ export default {
         },
         {
           q: 'A planner wants to drop the fixed order of products on a machine and plan purely on customers’ due dates, to be more flexible. What does the plant usually get?',
-          options: ['Smaller batches, with less stock and fewer changeovers in total', 'Random sequences, with more long cleanings between products', 'The same changeover time, spread in a different order', 'A shorter EPEI, because orders run on their due dates'],
+          options: ['Smaller batches, with less stock and fewer changeovers in total', 'Random sequences, with more long cleanings between products', 'The same changeover time, spread in a different order', 'A shorter round of all products, because orders run on their due dates'],
           answer: 'Random sequences, with more long cleanings between products',
-          why: 'Due dates do not follow the short route through the changeover matrix, so dark comes before light and the long cleanings come back. A fixed wheel keeps the short sequence.',
+          why: 'Due dates take no account of cleaning, so a dark colour comes before a light one and the long cleanings come back. A fixed order, a product wheel, keeps the short changes together.',
         },
       ],
       practice: [
@@ -2603,8 +2603,8 @@ export default {
         {
           q: 'You are designing a product wheel: the fixed order in which a machine makes its products again and again. Put the steps in the right order.',
           kind: 'order',
-          items: ['Work out how much time there is for changeovers', 'Choose the order with the least changeover work', 'In that order, make each batch big enough to last until the next turn', 'Besides those batches, keep time free for breakdowns and rush orders'],
-          why: 'The budget gives the number of turns, the matrix the sequence, the batches follow from demand and the reserve keeps the wheel stable.',
+          items: ['Choose the order with the least changeover work', 'Work out how many such turns fit in a week', 'Make each batch big enough to last until the next turn', 'Put those batches in the schedule, with time free for breakdowns'],
+          why: 'The order decides how much changeover time one turn costs. That tells you how often the wheel can go round per week, and so how long each batch has to last. The free time in the schedule keeps one breakdown from pushing back the whole wheel.',
         },
       ],
       situation: {

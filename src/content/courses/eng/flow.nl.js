@@ -135,15 +135,15 @@ export default {
           why: 'Alleen de minuten op de machine zijn werk. Buffers, wachtrijen en het magazijn zijn wachten, en samen maken ze de doorlooptijd dagen lang.',
         },
         {
-          q: 'Je wilt weten of een werkplek aan de lijn snel genoeg is voor de klant. Kijk eerst wat de werkplek haalt en reken daarna uit wat nodig is. Zet de stappen in die volgorde.',
+          q: 'Je wilt weten of een werkplek aan de lijn de takt haalt, het tempo dat de klant vraagt. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Vraag welke cyclustijd bedoeld wordt',
-            'Meet de tijd tussen twee goede producten',
-            'Reken de takt uit met vraag en netto tijd',
-            'Leg de twee naast elkaar',
+            'Spreek af welke cyclustijd je bedoelt',
+            'Meet die cyclustijd op de werkplek',
+            'Leg de gemeten tijd naast de takt',
+            'Haal werk weg als de werkplek te traag blijkt',
           ],
-          why: 'Eerst moet duidelijk zijn welke cyclustijd je bedoelt, dan meet je hem, dan bepaal je de takt en pas daarna vergelijk je ze.',
+          why: 'Cyclustijd betekent voor iedereen iets anders, dus spreek eerst af welke je meet: hier de tijd tussen twee goede producten. Wat je meet, leg je naast de takt. Pas als de werkplek trager blijkt, weet je dat er werk weg moet.',
         },
       ],
       situation: {
@@ -429,8 +429,8 @@ export default {
         {
           q: 'RPW is een vaste rekenregel om taken over een lijn te verdelen. Elke taak krijgt daarbij een positioneel gewicht. Hoe bereken je dat gewicht?',
           hint: 'Het woord positie telt mee: kijk waar de taak in het voorrangsschema staat, en niet alleen hoe lang ze zelf duurt.',
-          options: ['De tijd van de langste losse taak die erna moet komen', 'Het aantal taken dat er op de lijn voor moet komen', 'De eigen tijd gedeeld door de takt van de hele lijn', 'Eigen tijd plus de tijden van alle taken die erna moeten komen'],
-          answer: 'Eigen tijd plus de tijden van alle taken die erna moeten komen',
+          options: ['De tijd van de langste losse taak die erna moet komen', 'Het aantal taken dat er op de lijn voor moet komen', 'De eigen tijd gedeeld door de takt van de hele lijn', 'Eigen tijd plus de tijd van alle taken die erna moeten'],
+          answer: 'Eigen tijd plus de tijd van alle taken die erna moeten',
           why: 'Het gewicht telt hoeveel werk er nog achter een taak hangt, inclusief de taak zelf. Een hoog gewicht betekent dat veel werk op haar wacht.',
         },
         {
@@ -440,10 +440,10 @@ export default {
           why: 'Het gewicht telt het werk dat op de taak wacht. Plaats je zo’n taak laat, dan kan al dat werk ook pas laat.',
         },
         {
-          q: 'De werkinhoud gedeeld door de geplande cyclustijd per station komt op 5,6. Hoeveel stations heb je minimaal nodig?',
-          options: ['5 stations: rond 5,6 naar beneden af, het laatste stukje krijg je er wel in', '5 stations: de laatste 0,6 vang je op doordat de operators iets sneller werken', '6 stations: met 5 past het werk niet in de geplande cyclustijd', '7 stations: een berekend minimum heeft nog een veiligheidsstation nodig'],
-          answer: '6 stations: met 5 past het werk niet in de geplande cyclustijd',
-          why: 'De uitkomst is een minimum en je rondt naar boven af: met 5 stations past het werk niet in de geplande cyclustijd. In de praktijk heb je soms nog een station extra, omdat taken niet netjes te verdelen zijn.',
+          q: 'Je deelt al het werk voor één product door de tijd die je per station plant. Daar komt 5,6 uit. Hoeveel stations heb je minimaal nodig?',
+          options: ['5 stations: rond 5,6 naar beneden af, het laatste stukje krijg je er wel in', '5 stations: de laatste 0,6 vang je op doordat de operators iets sneller werken', '6 stations: met 5 past het werk niet in de geplande tijd per station', '7 stations: een berekend minimum heeft nog een veiligheidsstation nodig'],
+          answer: '6 stations: met 5 past het werk niet in de geplande tijd per station',
+          why: 'De uitkomst is een minimum en je rondt naar boven af: met 5 stations past het werk niet in de geplande tijd. In de praktijk heb je soms nog een station extra, omdat taken niet netjes te verdelen zijn.',
         },
         {
           q: 'Een station zit volgens de balans op 44 seconden bij een geplande cyclustijd van 48. De operator loopt per product 6 meter naar een rek, en dat lopen staat niet in de taaktijden. Wat doe je eerst?',
@@ -452,7 +452,7 @@ export default {
           why: '6 meter heen en terug kost al snel meer dan 4 seconden. Eerst de echte tijd, dan pas beslissen.',
         },
         {
-          q: 'In een schema van een montagelijn is elke taak een hokje, en sommige hokjes zijn met pijlen verbonden. Tussen taak D en taak E loopt geen pijl. Wat betekent dat voor D en E?',
+          q: 'In een schema van een montagelijn is elke taak een hokje, en sommige hokjes zijn met pijlen verbonden. Tussen taak D en taak E loopt geen pijl, ook niet via andere hokjes. Wat betekent dat voor D en E?',
           options: ['D moet vóór E gebeuren, anders past het niet', 'D en E mogen in elke volgorde of tegelijk gebeuren', 'D en E moeten op hetzelfde station worden gedaan', 'D en E mogen niet direct naast elkaar op de lijn'],
           answer: 'D en E mogen in elke volgorde of tegelijk gebeuren',
           why: 'Een pijl betekent “moet vóór”. Zonder pijl is er geen volgorde afgesproken, dus de taken kunnen op elk moment of op verschillende stations tegelijk.',
@@ -460,9 +460,9 @@ export default {
         {
           q: 'Je verdeelt het werk over een lijn en let alleen op welke taak vóór welke moet. Op de vloer werkt die verdeling toch niet. Waar had je ook op moeten letten? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Waar een taak moet gebeuren, door gereedschap of kant van het product', 'De pauzetijden van de operators', 'Veiligheid van taken die naast elkaar gebeuren', 'Het aantal operators dat de lijn graag wil', 'De lengte van de lijn'],
-          answers: ['Waar een taak moet gebeuren, door gereedschap of kant van het product', 'Veiligheid van taken die naast elkaar gebeuren', 'De lengte van de lijn'],
-          why: 'Naast volgorde zijn er zones (waar een taak moet gebeuren), veiligheid en de lengte van de lijn. Pauzes zitten al in de beschikbare tijd en het aantal operators volgt uit de balans, niet andersom.',
+          options: ['Waar een taak moet gebeuren, door gereedschap of kant van het product', 'De pauzetijden van de operators', 'Of taken veilig naast elkaar kunnen gebeuren', 'Hoeveel operators er graag aan de lijn willen staan', 'Hoe lang de lijn op de vloer kan worden'],
+          answers: ['Waar een taak moet gebeuren, door gereedschap of kant van het product', 'Of taken veilig naast elkaar kunnen gebeuren', 'Hoe lang de lijn op de vloer kan worden'],
+          why: 'Naast de volgorde tellen de plek waar een taak moet gebeuren (een zone), de veiligheid en de ruimte op de vloer: een lijn kan niet langer worden dan de hal toelaat. Pauzes zitten al in de beschikbare tijd en het aantal operators volgt uit de verdeling, niet andersom.',
         },
       ],
       practice: [
@@ -607,10 +607,10 @@ export default {
           why: 'Bij 90% van de takt past op elk station minder werk. Hetzelfde werk verdeelt zich dus over meer stations, en elk station heeft een operator nodig.',
         },
         {
-          q: 'Eén lijn bouwt de varianten A (200 seconden werk) en B (300 seconden) door elkaar. Voor de bezetting balanceer je op de gewogen werkinhoud. Wat heb je nodig om die te wegen?',
+          q: 'Eén lijn bouwt variant A (200 seconden werk) en variant B (300 seconden) door elkaar. Voor het aantal mensen reken je met de gewogen werkinhoud, een gemiddelde van die twee. Wat moet je daarvoor weten?',
           hint: 'A duurt korter dan B. Stel dat je bijna alleen B maakt: wat moet je dus weten voor je een gemiddelde neemt?',
-          options: ['Het gewone gemiddelde van 200 en 300 seconden, want de lijn bouwt beide', 'Het verwachte aandeel van elke variant in het volume, zodat je kunt wegen', 'De werkinhoud van B alleen, want de langste variant bepaalt het tempo', 'De volgorde waarin de varianten lopen, want de reeks bepaalt het gewicht'],
-          answer: 'Het verwachte aandeel van elke variant in het volume, zodat je kunt wegen',
+          options: ['Het gewone gemiddelde van 200 en 300 seconden, want de lijn bouwt beide', 'Het verwachte aandeel van elke variant in de aantallen, want dat is het gewicht', 'De werkinhoud van B alleen, want de langste variant bepaalt het tempo', 'De volgorde waarin de varianten lopen, want de reeks bepaalt het gewicht'],
+          answer: 'Het verwachte aandeel van elke variant in de aantallen, want dat is het gewicht',
           why: 'De gewogen werkinhoud is het gemiddelde gewogen met de aantallen, dus je hebt het aandeel van elke variant nodig. Een gewoon gemiddelde negeert de aantallen en B alleen geeft te veel mensen als A het grootste deel is; de volgorde telt pas later, voor de achterstand.',
         },
         {
@@ -620,10 +620,10 @@ export default {
           why: 'Eén zware variant vangt het station op met de lichte erna. Vijf achter elkaar niet: de volgorde moet zwaar en licht mengen.',
         },
         {
-          q: 'De vraag daalt drie maanden lang met 25%. Wat is meestal de beste eerste stap?',
-          options: ['Dezelfde bemensing houden en met de vrije uren voorraad gaan opbouwen', 'De lijn sneller laten draaien dan de takt', 'Overschakelen naar een vooraf gemaakte balans met minder operators', 'Een station automatiseren om mensen te sparen'],
-          answer: 'Overschakelen naar een vooraf gemaakte balans met minder operators',
-          why: 'Een langere takt vraagt minder mensen. Met een klaarliggende balans en standaardwerk is dat snel en zonder gedoe.',
+          q: 'De klant bestelt drie maanden lang 25% minder van wat jouw montagelijn maakt. Wat is meestal de beste eerste stap?',
+          options: ['Dezelfde bemensing houden en met de vrije uren voorraad gaan opbouwen', 'De lijn sneller laten draaien dan de takt', 'Overschakelen naar een vooraf gemaakte werkverdeling met minder operators', 'Een station automatiseren om mensen te sparen'],
+          answer: 'Overschakelen naar een vooraf gemaakte werkverdeling met minder operators',
+          why: 'Bij minder vraag mag elk product langer duren en zijn er minder mensen nodig. Ligt er voor dat aantal al een werkverdeling met vaste werkwijze klaar, dan is overschakelen snel gedaan.',
         },
         {
           q: 'Een berekening geeft 4,3 operators voor een lijn. Welke keuze heeft de manager in de praktijk?',
@@ -947,10 +947,10 @@ export default {
           why: 'u / (1 − u) gaat van 4 naar 9: meer dan het dubbele.',
         },
         {
-          q: 'Een bottleneck staat op hoge belasting en de wachtrij groeit. Welke maatregel maakt het veiliger om zo hoog te blijven?',
-          options: ['Eerder werk vrijgeven, zodat de rij niet leeg raakt', 'Voortaan plannen op de uren van het typeplaatje', 'Spoedorders aannemen om de rustige gaten te vullen', 'Minder storingen en gelijkmatiger aanvoer'],
-          answer: 'Minder storingen en gelijkmatiger aanvoer',
-          why: 'De wachtrij komt uit schommelingen. Minder variatie in storingen en aanvoer betekent een kleinere rij bij dezelfde belasting.',
+          q: 'Eén machine houdt de hele fabriek op. Ze draait bijna vol en de rij ervoor groeit. Wat maakt het veiliger om haar zo vol te plannen?',
+          options: ['Eerder werk vrijgeven, zodat de rij niet leeg raakt', 'Voortaan plannen op de uren van het typeplaatje', 'Spoedorders aannemen om de rustige gaten te vullen', 'Zorgen voor minder storingen en gelijkmatiger aanvoer'],
+          answer: 'Zorgen voor minder storingen en gelijkmatiger aanvoer',
+          why: 'De rij komt uit schommelingen: storingen en werk dat met pieken binnenkomt. Hoe minder die schommelen, hoe korter de rij bij dezelfde drukte.',
         },
         {
           q: 'Waarom moeten niet-bottlenecks reservecapaciteit hebben?',
@@ -967,10 +967,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Je wilt weten op hoeveel stuks je bij een machine echt kunt rekenen. Bereken eerst wat er op papier kan en trek daarna de verliezen eraf. Zet de stappen in die volgorde.',
+          q: 'Je wilt weten op hoeveel goede stuks per week je bij een machine echt kunt rekenen. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Neem de beschikbare tijd van het rooster', 'Deel door de cyclustijd', 'Corrigeer voor OEE', 'Plan op dat realistische getal'],
-          why: 'Je begint bij de beschikbare tijd, deelt door de cyclustijd voor de papieren capaciteit, corrigeert voor OEE en plant op wat overblijft.',
+          items: ['Zoek in het rooster hoeveel tijd er is', 'Deel die tijd door de cyclustijd: dat kan er op papier', 'Haal van dat papieren aantal de verliezen af, met de OEE', 'Plan op wat er dan overblijft'],
+          why: 'De tijd uit het rooster gedeeld door de cyclustijd geeft het aantal op papier. De OEE is het deel van de geplande tijd dat echt goede stuks op volle snelheid oplevert. Wat na die correctie overblijft, kun je aan de klant beloven.',
         },
         {
           q: 'Een planner rekent na of een machine de vraag aankan en gebruikt deze woorden. Wat betekent elk woord?',
@@ -1100,7 +1100,7 @@ export default {
           hint: 'Een extra machine kost veel geld en tijd. Welke stappen kosten bijna niets en horen dus eerst?',
           options: ['De bezetting van de hele lijn zo hoog mogelijk maken', 'De voorraad aan het begin van de lijn flink laten groeien', 'Een nieuwe takt voor de bottleneck berekenen', 'De bottleneck benutten en de rest eraan onderschikken'],
           answer: 'De bottleneck benutten en de rest eraan onderschikken',
-          why: 'Stap 2 en 3 kosten weinig of niets. Pas daarna, bij stap 4, geef je geld uit. The Goal is geschreven als roman, en de bekendste bottleneck daarin is geen machine maar een padvinder: Herbie, de langzaamste op een wandeltocht. Laat hem vooraan lopen en neem spullen uit zijn rugzak, en de groep blijft bij elkaar en komt sneller aan.',
+          why: 'Benutten en onderschikken (stap 2 en 3) kosten weinig; pas bij stap 4 geef je geld uit. De aanpak werd bekend door de roman The Goal. Daarin is de langzaamste van een wandeltocht, Herbie, de bottleneck. Loopt hij vooraan met een lichtere rugzak, dan blijft de groep bij elkaar en komt sneller aan.',
         },
         {
           q: 'Pauzetijd op de bottleneck gaat verloren. Wat levert het aflossen van de pauzes de fabriek op?',
@@ -1247,9 +1247,9 @@ export default {
       said: 'Wat engineers zeggen: “Op kostprijs lijkt die order verliesgevend, maar hij komt niet op de laser. Hij draait op de kantbank, en die heeft ruimte.”',
       recall: [
         {
-          q: 'De bottleneck zit vol met verkochte orders. Product P levert meer throughput per stuk, maar Q heeft veel minder bottleneckminuten per stuk nodig. Hoe rangschik je ze voor de bottleneck?',
-          options: ['Op throughput per bottleneckminuut, wat Q best voor P kan zetten', 'Op throughput per stuk, want het hogere cijfer levert de fabriek meer op', 'Op volledige kostprijs, want het product met de laagste kostprijs wint', 'Op de marge per stuk, want de hoogste marge wint'],
-          answer: 'Op throughput per bottleneckminuut, wat Q best voor P kan zetten',
+          q: 'De bottleneck zit vol met verkochte orders. Product P levert per stuk meer throughput op (prijs min materiaal), maar product Q vraagt per stuk veel minder tijd op de bottleneck. Waarop rangschik je ze?',
+          options: ['Op throughput per minuut op de bottleneck, dus Q kan boven P komen', 'Op throughput per stuk, want het hogere cijfer levert de fabriek meer op', 'Op volledige kostprijs, want het product met de laagste kostprijs wint', 'Op de marge per stuk, want de hoogste marge wint'],
+          answer: 'Op throughput per minuut op de bottleneck, dus Q kan boven P komen',
           why: 'Bij een volle bottleneck rangschik je op throughput (prijs min materiaal) per knelpuntminuut. Een product met minder throughput per stuk maar veel minder minuten kan per bottleneckuur meer opleveren; de kostprijs weegt elk uur even zwaar.',
         },
         {
@@ -1259,10 +1259,10 @@ export default {
           why: 'Wat de fabriek kwijtraakt is de throughput van de stuks die de bottleneck in dat uur had gemaakt, niet een uurtarief of kostprijs.',
         },
         {
-          q: 'Een order lijkt verliesgevend omdat de kostprijs boven de prijs ligt. Hij draait op machines met ruime reserve. Wat doe je?',
-          options: ['Weigeren, want de prijs dekt de volledige kostprijs niet', 'Aannemen, mits de prijs de volledige kostprijs dekt', 'Aannemen als hij throughput levert en de bottleneck niet belast', 'Laten liggen tot de kostprijs van het product omlaag is gegaan'],
-          answer: 'Aannemen als hij throughput levert en de bottleneck niet belast',
-          why: 'Op machines met reserve kost de order geen extra bottlenecktijd. De throughput die hij oplevert is winst die je anders misloopt.',
+          q: 'Een klant biedt minder dan de kostprijs: het materiaal plus een deel van de vaste kosten. De order past op machines met ruime reserve. Wat doe je?',
+          options: ['Weigeren, want de prijs dekt de volledige kostprijs van de order niet', 'Pas aannemen als de klant de volledige kostprijs betaalt', 'Aannemen als de prijs boven het materiaal ligt en de bottleneck vrij blijft', 'Laten liggen tot de kostprijs van het product omlaag is gegaan'],
+          answer: 'Aannemen als de prijs boven het materiaal ligt en de bottleneck vrij blijft',
+          why: 'De vaste kosten betaal je toch, met of zonder deze order. Ligt de prijs boven het materiaal en andere kosten per stuk, dan levert elk stuk geld op dat je anders misloopt. Dat klopt zolang de order geen tijd van de bottleneck vraagt.',
         },
         {
           q: 'Een machine die geen bottleneck is en ruim reserve heeft, staat een uur stil. Wat kost dat de fabriek aan throughput?',
@@ -1444,10 +1444,10 @@ export default {
           why: 'Beschikbaarheid gaat over tijd dat de machine stilstaat: storingen en omstellen en afstellen. Microstops en snelheid zijn performance, opstartafkeur is kwaliteit.',
         },
         {
-          q: 'Waar komt het getal “85% world class” vandaan, en hoe ga je ermee om?',
+          q: 'OEE is een score voor hoe goed een machine draait. Vaak hoor je dat 85% “world class” is. Waar komt dat getal vandaan, en hoe ga je ermee om?',
           options: ['Uit de TPM-literatuur; een referentiepunt, geen norm', 'Uit een wettelijke norm voor de maakindustrie', 'Uit een grens waarboven een machine wordt afgekeurd', 'Uit het gemiddelde van de maakindustrie'],
           answer: 'Uit de TPM-literatuur; een referentiepunt, geen norm',
-          why: 'Het getal komt uit de TPM-literatuur van Nakajima. Er is geen vaste specificatie, dus het blijft een referentiepunt waar je je eigen meting naast legt.',
+          why: 'Het getal komt van Nakajima, de man achter TPM, een aanpak voor onderhoud. Er is geen vaste afspraak over wat world class is, dus leg je eigen meting ernaast zonder er een eis van te maken.',
         },
       ],
       practice: [
@@ -1463,10 +1463,10 @@ export default {
           why: 'Elk deel heeft een eigen noemer en teller: tijd, snelheid of goede stuks. Rework is een kwaliteitsverlies.',
         },
         {
-          q: 'Na een dienst reken je de OEE van een machine uit. Kijk eerst naar de tijd, dan naar de snelheid, dan naar de goede stuks. Zet de stappen in die volgorde.',
+          q: 'Na een dienst reken je de OEE van een machine uit, de score voor goede stuks op volle snelheid. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Beschikbaarheid berekenen', 'Performance berekenen', 'Kwaliteit berekenen', 'De drie vermenigvuldigen'],
-          why: 'Eerst de tijd (beschikbaarheid), dan de snelheid (performance), dan de goede stuks (kwaliteit), en tot slot vermenigvuldig je ze.',
+          items: ['Trek de stilstand van de geplande tijd af: dat is de looptijd', 'Bepaal hoeveel stuks er in die looptijd konden', 'Deel de gemaakte stuks door dat aantal: dat is de performance', 'Vermenigvuldig die performance met beschikbaarheid en kwaliteit'],
+          why: 'Performance vergelijkt wat er gemaakt is met wat er in de looptijd kon. Daarom heb je eerst de looptijd nodig en dan het mogelijke aantal. Beschikbaarheid is looptijd gedeeld door geplande tijd, kwaliteit is goede stuks gedeeld door gemaakte stuks.',
         },
       ],
       situation: {
@@ -1794,10 +1794,10 @@ export default {
           why: 'TEEP vermenigvuldigt OEE met de kalenderbezetting, de lijn-OEE kijkt naar het eind van de lijn en de ideale cyclustijd is de meetlat voor performance.',
         },
         {
-          q: 'TEEP zegt wat een machine haalt van alle uren in de week, ook nachten en weekend. Begin bij het rooster en kijk daarna wat er binnen die uren gebeurt. Zet de stappen in de goede volgorde.',
+          q: 'TEEP zegt wat een machine haalt van alle uren in de week, ook nachten en weekend. Je wilt hem weten voordat je een machine koopt. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Bepaal de geplande uren per week', 'Deel door 168 voor de kalenderbezetting', 'Meet de OEE over de geplande tijd', 'Vermenigvuldig beide tot TEEP'],
-          why: 'Eerst de geplande uren en de kalenderbezetting, dan de OEE binnen die uren, en tot slot het product van beide.',
+          items: ['Zoek in het rooster hoeveel uur per week gepland is', 'Deel die uren door 168: dat is de kalenderbezetting', 'Vermenigvuldig die kalenderbezetting met de OEE: dat is de TEEP', 'Zie aan de TEEP of extra uren een nieuwe machine besparen'],
+          why: 'Een week heeft 168 uur. De kalenderbezetting is het deel daarvan dat gepland is, en de OEE zegt wat de machine in die tijd haalt. Samen geven ze de TEEP. Is die laag, dan zit er nog capaciteit in nachten en weekenden.',
         },
       ],
       situation: {
@@ -2060,10 +2060,10 @@ export default {
       said: 'Wat engineers zeggen: “De helft van onze omsteltijd staan we te wachten op de heftruck met de volgende matrijs. Dat is extern werk dat we intern doen.”',
       recall: [
         {
-          q: 'Je bouwt een pers om van het ene product naar het andere. Welke van deze klussen is extern werk?',
+          q: 'Je bouwt een pers om van het ene product naar het andere. SMED, een aanpak om dat sneller te doen, splitst het werk in intern en extern werk. Welke van deze klussen is extern?',
           options: ['De oude matrijs losschroeven', 'De volgende matrijs voorverwarmen op een apart station', 'Proefschieten tot de eerste producten weer helemaal goed zijn', 'De opspanplaten wisselen'],
           answer: 'De volgende matrijs voorverwarmen op een apart station',
-          why: 'Dat kan terwijl de machine nog het vorige product maakt.',
+          why: 'Extern werk kan gebeuren terwijl de machine nog het vorige product maakt, zoals voorverwarmen op een apart station. Losschroeven, opspanplaten wisselen en proefschieten kunnen alleen op een pers die uit productie is: dat is intern werk.',
         },
         {
           q: 'Een team wil het ombouwen van een machine korter maken met de SMED-aanpak. Ze hebben een ombouw van 50 minuten gefilmd en elke stap op een rij gezet. Wat doen ze nu?',
@@ -2073,10 +2073,10 @@ export default {
           why: 'Na filmen en lijsten komt sorteren: welke stappen vragen een stilstaande machine (intern) en welke niet (extern). Verplaatsen en omzetten werkt pas als je weet welke welke is; snelspanners komen als laatste.',
         },
         {
-          q: 'Wat telt mee in de omsteltijd?',
+          q: 'Een machine maakt product A en wordt omgebouwd voor product B. Welke tijd telt als omsteltijd?',
           hint: 'Stel dat je alleen de tijd van het gereedschap wisselen telt. Welke verloren tijd zou je dan missen?',
-          options: ['Het wisselen van het gereedschap zelf', 'Van laatste goede A tot eerste goede B op volle snelheid', 'De tijd tot de machine weer draait, ook zonder goede stuks', 'De tijd waarin de operator het gereedschap vastpakt'],
-          answer: 'Van laatste goede A tot eerste goede B op volle snelheid',
+          options: ['De tijd die het wisselen van het gereedschap zelf kost', 'Van de laatste goede A tot de eerste goede B op volle snelheid', 'De tijd tot de machine weer draait, ook zonder goede stuks', 'De tijd waarin de operator gereedschap in zijn handen heeft'],
+          answer: 'Van de laatste goede A tot de eerste goede B op volle snelheid',
           why: 'Proefruns en afstellen aan het eind horen erbij, want pas daarna maakt de machine weer goede stuks op volle snelheid.',
         },
         {
@@ -2230,14 +2230,14 @@ export default {
         },
         {
           q: 'Een team heeft het ombouwen van een machine stap voor stap uitgeschreven. Een flink deel blijkt extern werk te zijn. Wat doe je met dat deel?',
-          options: ['Dat deel schrappen, want extern werk is overbodig', 'Dat deel door twee mensen tegelijk laten doen tijdens de stop', 'Het naar vóór de stop halen, zodat de machine korter stilstaat', 'Dat deel na de stop doen, als de machine weer draait'],
-          answer: 'Het naar vóór de stop halen, zodat de machine korter stilstaat',
+          options: ['Dat deel schrappen, want extern werk is overbodig', 'Dat deel door twee mensen tegelijk laten doen tijdens de stop', 'Dat deel vóór de stop doen, zodat de machine korter stilstaat', 'Dat deel aan het eind van de stop doen, als er tijd over is'],
+          answer: 'Dat deel vóór de stop doen, zodat de machine korter stilstaat',
           why: 'Extern werk heeft de stilstaande machine niet nodig. Vooraf doen haalt het uit de stilstand. Zo ook een hockeywissel: je staat al bij de middenlijn, bitje in en stick in de hand. Wie dan nog zijn scheenbeschermers zoekt, maakt van extern werk intern werk.',
         },
         {
-          q: 'Wat maakt een SMED-verbetering blijvend?',
-          options: ['Een tweede workshop over een jaar', 'De video goed bewaren als instructie voor nieuwe mensen', 'Een bonus voor snelle omstellingen', 'Een omstelstandaard met eigenaar en meting'],
-          answer: 'Een omstelstandaard met eigenaar en meting',
+          q: 'Een team heeft het ombouwen van een machine een stuk korter gemaakt. Wat zorgt ervoor dat die winst blijft?',
+          options: ['Een tweede workshop over een jaar', 'De video goed bewaren als instructie voor nieuwe mensen', 'Een bonus voor snelle omstellingen', 'Een vaste werkwijze met een eigenaar en een gemeten tijd'],
+          answer: 'Een vaste werkwijze met een eigenaar en een gemeten tijd',
           why: 'Zonder vastgelegde werkwijze, iemand die hem bewaakt en een gemeten tijd zakt de winst weg.',
         },
         {
@@ -2415,10 +2415,10 @@ export default {
           why: 'Grote series betekenen minder omstelkosten maar meer voorraadkosten; kleine series het omgekeerde.',
         },
         {
-          q: 'Welke fout zie je vaak bij seriegroottes in het ERP-systeem van een fabriek die SMED heeft gedaan?',
+          q: 'Een fabriek kan machines veel sneller ombouwen dan vroeger. Toch blijft de voorraad hoog. Welke fout zit er dan vaak in de seriegroottes in het planningssysteem?',
           options: ['De seriegrootte wordt wekelijks opnieuw berekend', 'De seriegrootte is jaren geleden gezet en nooit herzien', 'De seriegrootte is per machine anders ingesteld', 'De seriegrootte weegt voorraadkosten te zwaar'],
           answer: 'De seriegrootte is jaren geleden gezet en nooit herzien',
-          why: 'Na SMED hoort een kleinere serie bij de nieuwe omsteltijd. Een oude waarde in het systeem houdt voorraad en doorlooptijd onnodig hoog.',
+          why: 'Bij een kortere omsteltijd past een kleinere serie. Zolang de oude waarde in het systeem staat, blijft de fabriek grote series maken en blijven voorraad en doorlooptijd onnodig hoog.',
         },
       ],
       practice: [
@@ -2555,7 +2555,7 @@ export default {
           q: 'Een machine maakt tien producten in een vaste volgorde die zich herhaalt, een productwiel. Per week is er 15 uur voor ombouwen. De directie wil dat elk product vaker aan de beurt komt. Wat helpt het meest?',
           options: ['De series langer maken, zodat een ronde meer van de producten maakt', 'De omstelling korter maken: dezelfde uren kopen dan meer rondes van het wiel', 'Meer producten op het wiel zetten, zodat een omstelling meer output dient', 'Op leverdatum plannen in plaats van in vaste volgorde, zodat producten komen als ze besteld zijn'],
           answer: 'De omstelling korter maken: dezelfde uren kopen dan meer rondes van het wiel',
-          why: 'Het wiel draait zo vaak als de omstelluren toelaten. Een kortere omstelling geeft meer omstellingen in dezelfde uren, dus een kortere EPEI. Meer producten of langere series maken het wiel trager.',
+          why: 'Het wiel draait zo vaak als de omsteluren toelaten. Een kortere omstelling geeft meer omstellingen in dezelfde uren, dus elk product komt vaker langs. De tijd tussen twee beurten heet de EPEI. Meer producten of langere series maken het wiel trager.',
         },
         {
           q: 'Een productwiel is een vaste volgorde van producten die een machine steeds herhaalt. Welke twee dingen bepalen hoe lang één ronde mag zijn?',
@@ -2583,9 +2583,9 @@ export default {
         },
         {
           q: 'Een planner wil de vaste volgorde van producten op een machine loslaten en puur op de leverdata van klanten plannen, om flexibeler te zijn. Wat krijgt de fabriek meestal?',
-          options: ['Kleinere series, met minder voorraad en minder omstellingen in totaal', 'Willekeurige volgordes, met meer lange reinigingen tussen producten', 'Dezelfde omsteltijd, in een andere volgorde verdeeld', 'Een kortere EPEI, omdat een order draait op de leverdatum'],
+          options: ['Kleinere series, met minder voorraad en minder omstellingen in totaal', 'Willekeurige volgordes, met meer lange reinigingen tussen producten', 'Dezelfde omsteltijd, in een andere volgorde verdeeld', 'Een kortere ronde langs de producten, omdat orders op leverdatum draaien'],
           answer: 'Willekeurige volgordes, met meer lange reinigingen tussen producten',
-          why: 'Leverdata volgen niet de korte route door de omstelmatrix, dus komt donker vóór licht en keren de lange reinigingen terug. Een vast wiel houdt de korte volgorde vast.',
+          why: 'Leverdata houden geen rekening met schoonmaken, dus komt een donkere kleur vóór een lichte en keren de lange reinigingen terug. Een vaste volgorde, een productwiel, houdt de korte wissels bij elkaar.',
         },
       ],
       practice: [
@@ -2603,8 +2603,8 @@ export default {
         {
           q: 'Je ontwerpt een productwiel: de vaste volgorde waarin een machine haar producten steeds opnieuw maakt. Zet de stappen in de juiste volgorde.',
           kind: 'order',
-          items: ['Bepaal hoeveel tijd er is om om te bouwen', 'Kies de volgorde met het minste ombouwwerk', 'Maak in die volgorde elke serie groot genoeg tot de volgende ronde', 'Houd naast die series tijd vrij voor storingen en spoed'],
-          why: 'Het budget geeft het aantal rondes, de matrix de volgorde, de series volgen uit de vraag en de reserve houdt het wiel stabiel.',
+          items: ['Kies de volgorde met het minste ombouwwerk', 'Bepaal hoeveel van zulke rondes er per week passen', 'Maak elke serie groot genoeg tot de volgende ronde', 'Zet die series in het rooster, met tijd vrij voor storingen'],
+          why: 'De volgorde bepaalt hoeveel ombouwtijd één ronde kost. Daarmee weet je hoe vaak het wiel per week rond kan, en dus hoe lang elke serie moet meegaan. De vrije tijd in het rooster zorgt dat één storing niet het hele wiel opschuift.',
         },
       ],
       situation: {
