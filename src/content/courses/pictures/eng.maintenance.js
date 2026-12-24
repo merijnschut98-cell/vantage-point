@@ -17,16 +17,6 @@ const PICTURES = {
     ],
   },
 
-  // failure: the bathtub curve in age order
-  'eng.maintenance.failure.bathtub': {
-    kind: 'flow',
-    steps: [
-      { label: L('Infant mortality', 'Vroege uitval'), note: L('soon after installation', 'kort na montage') },
-      { label: L('Random failure', 'Willekeurig falen'), note: L('a long flat period', 'een lange vlakke periode') },
-      { label: L('Wear-out', 'Slijtage'), note: L('rising wear-out', 'oplopende slijtage') },
-    ],
-  },
-
   // failure: what each Weibull shape asks of you
   'eng.maintenance.failure.beta': {
     kind: 'table',

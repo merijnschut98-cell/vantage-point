@@ -177,12 +177,7 @@ export default {
           ],
           why: ['Een nieuw onderdeel kan verborgen gebreken hebben of slecht gemonteerd zijn, dus vroege storingen komen vaak voor; daarna nemen toeval en slijtage het over. Uitgezet tegen de leeftijd geeft dat een badkuipvorm.'],
           simpler: ['Denk aan een nieuw paar schoenen. In de beginperiode komt een slechte naad of een loszittende zool aan het licht. Daarna gaan ze lang goed, tot de zolen op het eind dun worden. Een levensduur kent dus vroeg gedoe, een rustige tijd en een versleten einde.'],
-          pictures: [
-            {
-              id: 'eng.maintenance.failure.bathtub',
-              alt: 'De badkuipkromme in leeftijdsvolgorde: vroege uitval, willekeurig falen, slijtage.',
-            },
-          ],
+          model: { id: 'eng.maintenance.failure.bathtub', after: 0 },
           ask: ['r4'],
         },
         {

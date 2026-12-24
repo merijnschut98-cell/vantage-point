@@ -187,6 +187,8 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   if ('andonIntro' in merged.ui && merged.ui.andonIntro !== true) delete merged.ui.andonIntro;
   // He has swiped a card of the deck on this device: the hint of the gesture is not shown again (device only).
   if ('swipeSeen' in merged.ui && merged.ui.swipeSeen !== true) delete merged.ui.swipeSeen;
+  // He has turned a model card on this device: the hint to tap is not shown again (device only).
+  if ('turnSeen' in merged.ui && merged.ui.turnSeen !== true) delete merged.ui.turnSeen;
   // The look-back sheets already shown on this device: a list of "<moduleId>:<level>" (device only).
   if ('lookBack' in merged.ui) merged.ui.lookBack = Array.isArray(merged.ui.lookBack) ? merged.ui.lookBack.filter((x) => typeof x === 'string').slice(-400) : [];
   // Modules whose level-up moment was shown on this device: { moduleId: true } (device only).

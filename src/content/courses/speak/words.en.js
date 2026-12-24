@@ -779,6 +779,7 @@ export default {
           why: [
             'You soon agree on a fact. If you open with your judgement, the talk is first about whether that judgement is right, and your request never gets its turn.',
           ],
+          model: { id: 'speak.words.tone.build', after: 0 },
           ask: ['r1', 'c0'],
         },
         {

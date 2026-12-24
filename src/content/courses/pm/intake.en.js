@@ -964,12 +964,7 @@ export default {
             'Think of a school. The head can decide a lot, but the playground barely touches him. The caretaker decides little, but the playground touches him every day. With the first you talk briefly and often, with the second about the details.',
             'Think of a street party. The council that can stop it gets a short, polite note. The neighbours who will hear the music get the details and are asked for ideas. People across town need nothing. The map sorts people the same way.',
           ],
-          pictures: [
-            {
-              id: 'pm.intake.stakeholders.grid',
-              alt: 'Grid of influence and interest: high on both involve weekly, high influence and low interest keep satisfied, low influence and high interest keep informed, low on both watch.',
-            },
-          ],
+          model: { id: 'pm.intake.stakeholders.map', after: 1 },
           example: {
             kind: 'worked',
             text: 'At a grid operator: a project to shorten connection lead times (the weeks from request to working connection) for small business customers. Sponsor: director of customer connections. Process owner: head of work preparation (the team that gets permits, materials and crews ready before a job). Users: 12 work planners and 40 field technicians.\n\nInfluential and quiet: the IT owner of the planning system and the regional team leads who assign crews. Your map puts the team leads at high influence and high interest, yet nobody invited them. You book three one-on-ones in week one.\n\nOne lead tells you crews get pulled to fault repairs 30% of the time. That becomes key data.',
@@ -2311,6 +2306,7 @@ export default {
             'Think of a map of a city on one sheet: the access routes, the centre and the exits. You see what belongs and what does not. SIPOC does that for a process: who supplies, what happens, and who receives it.',
             'Think of moving house: first you decide which rooms go, then you pack. Otherwise you pack the garden set while it stays. SIPOC sets the boundary, the detail map packs the room.',
           ],
+          model: { id: 'pm.intake.sipoc.whatis', after: 1 },
           ask: ['r0', 'r5'],
         },
         {

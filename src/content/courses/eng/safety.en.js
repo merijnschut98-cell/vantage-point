@@ -46,6 +46,7 @@ export default {
           ],
           why: ['A measure at the source keeps working when people are tired or rushed. The more a measure depends on behaviour, the more often it fails, which is why procedures and PPE sit at the bottom.'],
           simpler: ['Think of a dripping tap in the bathroom. Turning off the water supply or replacing the tap is strongest. A drip tray helps too. A note on the floor or putting on boots only softens it. The further from the leak, the weaker the fix.'],
+          model: { id: 'eng.safety.risk.strategy', after: 0 },
           ask: ['r0', 'c0'],
         },
         {

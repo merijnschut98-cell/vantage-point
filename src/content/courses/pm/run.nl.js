@@ -52,6 +52,7 @@ export default {
             'Denk aan een lekke band die je een week negeert, omdat je hoopt dat het vanzelf overgaat en niemand de boodschapper wil zijn. Van buiten ziet de auto er prima uit, terwijl de band van binnen steeds platter wordt.',
             'Denk aan het annuleren van een hotelboeking. Een maand van tevoren krijg je je geld terug en kun je nog opnieuw boeken. Op de dag zelf is de kamer weg en zijn alle keuzes verdwenen.',
           ],
+          model: { id: 'pm.run.status.melon', after: 1 },
           ask: ['r1'],
         },
         {

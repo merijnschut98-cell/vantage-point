@@ -1369,6 +1369,7 @@ export default {
           simpler: [
             'Denk aan de druppelende kraan. Elke druppel lijkt niets, maar aan het eind van de dag is de emmer vol. Zo tellen kleine stops uiteindelijk mee.',
           ],
+          model: { id: 'eng.flow.oee.six', after: 0 },
           ask: ['r4'],
         },
         {
@@ -2020,6 +2021,7 @@ export default {
           simpler: [
             'Denk aan de verbouwing van de winkel in de nacht. Alles wat vooraf kan, doe je overdag, zodat de winkel zo kort mogelijk dicht is. Pas daarna ga je het werk in de nacht zelf versnellen.',
           ],
+          model: { id: 'eng.flow.changeover.smed', after: 0 },
           ask: ['r1', 'c0'],
         },
         {
