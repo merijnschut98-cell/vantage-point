@@ -330,7 +330,7 @@ export default {
       situation: {
         scene: 'Je bent bij een regionale netbeheerder. Een gemeente vraagt waarom een nieuwe wijk van 220 woningen een station van 630 kVA krijgt, “terwijl jullie eigen vuistregel zegt dat 400 kVA genoeg is voor 200 woningen”.',
         ask: 'Hoe leg je het uit, en wat controleer je?',
-        model: 'Die oude vuistregel gold voor woningen met gas. Met warmtepompen en laadpalen verdubbelt de piek per woning ruwweg, dus 220 woningen komen op zo’n 550 kVA. Een 400 kVA-transformator zou op koude avonden ruim boven zijn vermogen draaien en snel verouderen. Ik controleer welke piek per woning de planner gebruikte, of die uit gemeten stations met warmtepompen komt, en of het standaardstation van 630 kVA op de kavel past.',
+        model: 'Die oude vuistregel gold voor woningen met gas. Met warmtepompen en laadpalen stijgt de piek per woning naar zo’n 2,5 kVA, dus 220 woningen komen op zo’n 550 kVA. Een 400 kVA-transformator zou op koude avonden ruim boven zijn vermogen draaien en snel verouderen. Ik controleer welke piek per woning de planner gebruikte, of die uit gemeten stations met warmtepompen komt, en of het standaardstation van 630 kVA op de kavel past.',
         rubric: [
           'Koppelt de grootte aan de piek per woning na gelijktijdigheid',
           'Legt uit dat warmtepompen en auto’s die piek verhogen',
@@ -1581,7 +1581,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Om 14:10 valt een 10 kV-streng uit: 1.800 klanten zonder stroom. Om 14:40 zijn monteurs bij station 4 en 5; de kortsluitverklikkers laten zien dat de foutstroom wel langs station 4 ging, maar niet langs station 5. Ze openen de schakelaars tussen 4 en 5 en sluiten het openpunt: om 15:30 heeft iedereen weer stroom.\n\nDe reflectiemeter zet de fout op 320 m van station 4. De stootgenerator vindt hem onder een net bestrate oprit: graafschade van vorige week. Een ploeg repareert hem de volgende dag met twee moffen; om 17:00 is de ring weer compleet.',
+            text: 'Om 14:10 valt een 10 kV-streng uit: 1.800 klanten zonder stroom. Om 14:40 zijn monteurs bij station 4 en 5; de kortsluitverklikkers laten zien dat de foutstroom wel langs station 4 ging, maar niet langs station 5. Ze openen de schakelaars tussen 4 en 5, sluiten het openpunt en het bedrijfsvoeringscentrum schakelt de streng in het onderstation weer in: om 15:30 heeft iedereen weer stroom.\n\nDe reflectiemeter zet de fout op 320 m van station 4. De stootgenerator vindt hem onder een net bestrate oprit: graafschade van vorige week. Een ploeg repareert hem de volgende dag met twee moffen; om 17:00 is de ring weer compleet.',
           },
           ask: ['r4'],
         },

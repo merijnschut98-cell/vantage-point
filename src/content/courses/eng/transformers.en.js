@@ -141,7 +141,7 @@ export default {
           kind: 'all',
           options: ['The 400 V side carries much more current than the 10 kV side', 'It delivers almost the same power as it takes in', 'Its core stops losing energy as soon as nobody uses power', 'Its core is made of solid copper rather than iron', 'It hums at 100 Hz, twice the grid frequency'],
           answers: ['The 400 V side carries much more current than the 10 kV side', 'It delivers almost the same power as it takes in', 'It hums at 100 Hz, twice the grid frequency'],
-          why: 'Power stays almost the same, so the lower voltage carries the larger current, and the hum sits at twice the grid frequency. The core keeps losing energy as long as the transformer is energised, and its rating is in kVA, voltage times current.',
+          why: 'Power stays almost the same, so the lower voltage carries the larger current, and the hum sits at twice the grid frequency. The core is made of iron and keeps losing energy as long as the transformer is energised, so the core losses do not stop at night either.',
         },
       ],
       practice: [
@@ -330,7 +330,7 @@ export default {
       situation: {
         scene: 'You’re at a regional grid operator. A municipality asks why a new neighbourhood of 220 homes gets a 630 kVA station “when your own rule of thumb says 400 kVA is enough for 200 homes”.',
         ask: 'How do you explain it, and what do you check?',
-        model: 'The old rule was for homes with gas heating. With heat pumps and charging points the peak per home roughly doubles, so 220 homes come to about 550 kVA. A 400 kVA unit would run well above its rating on cold evenings and age fast. I’d check which peak per home the planner used, whether it comes from measured stations with heat pumps, and whether the standard 630 kVA station fits the plot.',
+        model: 'The old rule was for homes with gas heating. With heat pumps and charging points the peak per home rises to about 2.5 kVA, so 220 homes come to about 550 kVA. A 400 kVA unit would run well above its rating on cold evenings and age fast. I’d check which peak per home the planner used, whether it comes from measured stations with heat pumps, and whether the standard 630 kVA station fits the plot.',
         rubric: [
           'Links the size to the peak per home after simultaneity',
           'Explains that heat pumps and cars raise that peak',
@@ -1578,7 +1578,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At 14:10, a 10 kV feeder trips: 1,800 customers off. At 14:40, technicians reach stations 4 and 5; fault indicators show fault current passed station 4 but not station 5. They open the switches between 4 and 5 and close the open point: everyone is back by 15:30.\n\nThe reflectometer shows the fault 320 m from station 4. The surge generator pinpoints it under a newly paved driveway: digging damage from last week. A crew repairs it the next day with two joints; the ring is complete again by 17:00.',
+            text: 'At 14:10, a 10 kV feeder trips: 1,800 customers off. At 14:40, technicians reach stations 4 and 5; fault indicators show fault current passed station 4 but not station 5. They open the switches between 4 and 5, close the open point, and the control room switches the feeder back on at the substation: everyone is back by 15:30.\n\nThe reflectometer shows the fault 320 m from station 4. The surge generator pinpoints it under a newly paved driveway: digging damage from last week. A crew repairs it the next day with two joints; the ring is complete again by 17:00.',
           },
           ask: ['r4'],
         },
