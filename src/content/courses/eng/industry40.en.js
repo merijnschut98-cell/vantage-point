@@ -121,7 +121,7 @@ export default {
           "answer": "About 87%: the share of stops with a reason"
         },
         {
-          "q": "A cycle time of −3 seconds turns up in the data. Which dimension does a simple range rule check here?",
+          "q": "A cycle time of −3 seconds turns up in the data. A simple rule checks whether a value lies within its limits. Which dimension of data quality does that rule test?",
           "options": [
             "Timeliness",
             "Uniqueness",
@@ -144,7 +144,7 @@ export default {
           "why": "A wrong stop reason passes every format rule. You only find it by comparing with what happened, for example by watching the line."
         },
         {
-          "q": "The MES shows 9,800 good parts for an order, ERP shows 9,500. Which dimension is at stake first?",
+          "q": "The production system (MES) shows 9,800 good parts for an order, the business system (ERP) 9,500. Which dimension of data quality do you doubt first?",
           "options": [
             "Consistency",
             "Uniqueness",
@@ -155,37 +155,37 @@ export default {
           "why": "The same fact disagrees between two systems. That may be an error, or two different counting rules."
         },
         {
-          "q": "A plant uses the same stop log for a monthly Pareto chart and for a live screen at the line. Which statements are true? Select all that apply.",
+          "q": "A plant uses the same stop log for a monthly Pareto chart and for a live screen at the line. Which statements about the quality of those data are true? Select all that apply.",
           "kind": "all",
           "options": [
             "The log can be good enough for the monthly chart and too poor for the live screen",
             "Data quality is the same whatever the data are used for",
-            "The six dimensions give you words to name what falls short",
+            "The six dimensions of data quality give you words for what falls short",
             "A good score on one dimension proves the data fit any use",
             "Quality is judged against the job the data must do"
           ],
           "answers": [
             "The log can be good enough for the monthly chart and too poor for the live screen",
-            "The six dimensions give you words to name what falls short",
+            "The six dimensions of data quality give you words for what falls short",
             "Quality is judged against the job the data must do"
           ],
           "why": "Quality means fit for the use, so one log can pass for a monthly chart and fail for a live screen. The six dimensions name what exactly falls short, and one good dimension says nothing about the others."
         },
         {
-          "q": "A colleague says “the stop data are bad”. What is the most useful next step?",
+          "q": "A colleague says about the log of machine stops: “those data are bad”. What is the most useful next step?",
           "options": [
             "Replace the stop data by a fresh export and carry on",
             "Delete the records that look odd and carry on as before",
-            "Measure the share of records that pass a rule, per dimension",
+            "Per dimension, measure what share of the records passes a check",
             "Wait until accuracy has been checked for the stops one by one"
           ],
-          "answer": "Measure the share of records that pass a rule, per dimension",
+          "answer": "Per dimension, measure what share of the records passes a check",
           "why": "“Bad” is a feeling. A pass rate per dimension shows which problem it is and gives you something to improve; deleting records hides the cause."
         }
       ],
       "practice": [
         {
-          "q": "Match each dimension to the question it asks.",
+          "q": "Data quality has several dimensions. Which question goes with each?",
           "kind": "match",
           "pairs": [
             [
@@ -366,7 +366,7 @@ export default {
         },
         {
           hint: 'Bare numbers arrive from a machine you do not know. What would you want arranged before another system works with them?',
-          "q": "What does OPC UA add compared with a plain list of values?",
+          "q": "Machines can pass their data to other systems through the OPC UA standard. What does it add compared with a plain list of values?",
           "options": [
             "A higher sampling rate than other industrial protocols",
             "A built-in historian that stores the values for years",
@@ -581,7 +581,7 @@ export default {
       "said": "What engineers say: “Half our downtime is booked as ‘other’. The MES knows the line stopped; it just doesn’t know why.”",
       "recall": [
         {
-          "q": "An MES shows the performance rate of line 3 as part of its OEE figure. Which two things does that performance rate set against each other?",
+          "q": "The production system (MES) shows the performance rate of line 3 as part of its OEE figure. Which two things does that performance rate set against each other?",
           "why": "Performance is about speed: actual output against the ideal. Run time against planned time is availability, and good against total parts is quality.",
           "options": [
             "The hours the line ran against the hours it was planned",
@@ -656,7 +656,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to its meaning.",
+          "q": "These terms belong to a production system (MES). What does each mean?",
           "kind": "match",
           "pairs": [
             [
@@ -835,14 +835,14 @@ export default {
         },
         {
           hint: 'He looks at a figure in the report and hesitates. What would he want to know about the data behind it?',
-          "q": "A manager doubts whether he can trust a Power BI report. What does the data quality scorecard show him?",
+          "q": "A manager doubts whether he can trust a Power BI report. Next to it is a data quality scorecard. What does he see on it?",
           "options": [
-            "Pass rates of the quality rules, next to the report",
+            "What share of the records passes each check rule",
             "The number of support tickets raised about the MES this month",
             "A list of the Power BI reports and who has opened them",
             "How often the report was refreshed in the past month"
           ],
-          "answer": "Pass rates of the quality rules, next to the report",
+          "answer": "What share of the records passes each check rule",
           "why": "Users see how far to trust a report, and owners see which rule needs work."
         },
         {
@@ -900,13 +900,13 @@ export default {
       ],
       "practice": [
         {
-          "q": "A report shows a number that looks wrong. Put these steps in order, from first to last.",
+          "q": "A report shows a number that looks wrong. Put the steps to improve it in order.",
           "kind": "order",
           "items": [
-            "Measure the pass rate of a rule on the records",
-            "Find out why the bad records are made",
-            "Fix the cause at the source",
-            "Watch the pass rate rise"
+            "Measure what share of the records passes a check rule",
+            "Find out how the records that fail came to be that way",
+            "Remove that cause where the records are made",
+            "See that more records now pass the rule"
           ],
           "why": "You measure first, so you know the size of the problem. Then you look for the cause, fix it where the records are made, and check that the pass rate goes up."
         }
@@ -1087,14 +1087,14 @@ export default {
         },
         {
           hint: 'Think of the dashboard in a car. How long do you look at it while driving, and why?',
-          "q": "According to Few, what is a dashboard mainly for?",
+          "q": "Stephen Few, a well-known writer on dashboard design, says what a dashboard is mainly for. What is it?",
           "options": [
             "Exploring data in depth to find new causes of losses",
             "Replacing the daily meeting on the shop floor",
             "Storing the plant’s KPIs so they can be found again later",
-            "Monitoring the key numbers at a glance"
+            "Monitoring the most important numbers at a glance"
           ],
-          "answer": "Monitoring the key numbers at a glance",
+          "answer": "Monitoring the most important numbers at a glance",
           "why": "Few separates monitoring, which is what a dashboard is for, from analysis, which belongs in reports."
         },
         {
@@ -1309,11 +1309,11 @@ export default {
           "why": "A measure is calculated for whatever you filter on; a calculated column is fixed per row when the data load."
         },
         {
-          "q": "A Pro workspace refreshes at 06:00. At 15:00 the production manager calls the report “live”. What do you say to the manager?",
+          "q": "A Power BI report is refreshed every day at 06:00. At 15:00 the production manager calls it “live”. What do you say to him?",
           "options": [
             "It is live, because Power BI streams the data",
-            "It shows yesterday, because Pro refreshes once a day",
-            "It is live for the lines with a gateway",
+            "It shows yesterday, because a refresh runs one day behind",
+            "It is live for the lines connected through a gateway (a relay program)",
             "It shows the 06:00 state, the last refresh"
           ],
           "answer": "It shows the 06:00 state, the last refresh",
@@ -1331,7 +1331,7 @@ export default {
           "why": "Power Query connects, cleans and merges; DAX calculates in the model; the gateway only passes data through."
         },
         {
-          "q": "Which statements describe a good semantic model for a performance report? Select all that apply.",
+          "q": "Under a Power BI report sits a semantic model: the tables, relationships and calculations. Which statements describe a good model for a performance report? Select all that apply.",
           "kind": "all",
           "options": [
             "A fact table of events such as stops or produced parts",
@@ -1568,10 +1568,10 @@ export default {
           "options": [
             "A performance board that shows the plan per shift",
             "A Pareto: the biggest causes of loss in a row",
-            "An andon: a signal to call for help",
+            "An andon: a signal with which you call for help",
             "A short meeting at the line when the shift starts"
           ],
-          "answer": "An andon: a signal to call for help",
+          "answer": "An andon: a signal with which you call for help",
           "why": "An andon, often a light or a sound, calls for help at once when there is a problem."
         },
         {
@@ -1589,14 +1589,14 @@ export default {
           "q": "Which statements about automatic screens and hand-written boards are true? Select all that apply.",
           "kind": "all",
           "options": [
-            "A screen stays up to date without anyone writing",
+            "An automatic screen updates itself, with nobody writing on it",
             "A screen can replace the andon call itself",
             "Writing by hand makes the team think about the hour",
             "OEE is a good number for a screen the team must act on this hour",
             "Many plants automate the count and keep the reasons by hand"
           ],
           "answers": [
-            "A screen stays up to date without anyone writing",
+            "An automatic screen updates itself, with nobody writing on it",
             "Writing by hand makes the team think about the hour",
             "Many plants automate the count and keep the reasons by hand"
           ],
@@ -2005,7 +2005,7 @@ export default {
           "why": "A historian is built to store large volumes of time-series data from the control layer."
         },
         {
-          "q": "Why does OT patch its systems far less often than IT?",
+          "q": "The control systems of machines (OT) get updates far less often than office computers (IT). Why?",
           "options": [
             "OT systems cannot be hacked from outside the plant",
             "Vendors publish no security patches for OT systems",
@@ -2016,14 +2016,14 @@ export default {
           "why": "OT puts availability and safety first, so every change is planned and tested."
         },
         {
-          "q": "A data project wants to read signals directly from a machine’s PLC. Who must be involved first?",
+          "q": "A data project wants to read signals directly from a machine’s controller (PLC). Who must you involve first?",
           "options": [
             "The office IT helpdesk, which manages laptops and e-mail",
-            "The controls engineer or OEM, and OT security",
+            "The controls engineer or machine builder, and OT security",
             "The ERP key user, who has the machines set up in the system",
             "The supplier of the data platform, who knows the signals"
           ],
-          "answer": "The controls engineer or OEM, and OT security",
+          "answer": "The controls engineer or machine builder, and OT security",
           "why": "They own the PLC and the network; a careless connection can load the PLC or open a security hole."
         },
         {
@@ -2230,7 +2230,7 @@ export default {
         },
         {
           hint: 'Watch the order of the letters. In each of the two, what has already happened to the data at the moment they are stored?',
-          "q": "What is the main advantage of ELT over ETL?",
+          "q": "Data reach a platform by ETL or ELT: extract (E), transform (T) and load (L), in the order of the letters. What is the main advantage of ELT?",
           "options": [
             "It needs no storage, because data stay in the source",
             "It stores less data than ETL, so it is cheaper",
@@ -2263,14 +2263,14 @@ export default {
           "why": "Lineage traces a number from source to screen, so you can find where it went wrong."
         },
         {
-          "q": "Put the layers of a data platform in the order the data pass through them.",
+          "q": "A data platform brings machine data into a report. Put the layers in the order the data pass through them.",
           "kind": "order",
           "items": [
             "Sources such as the PLC, historian, MES and ERP",
-            "Ingestion that copies the data in",
-            "Storage",
-            "Transformation that cleans and combines",
-            "The semantic model that Power BI reads"
+            "Ingestion that copies the data in unchanged",
+            "Storage of that unchanged copy",
+            "Transformation that cleans and combines the stored data",
+            "The semantic model that hands the cleaned result to Power BI"
           ],
           "why": "Data start at the sources, are copied in, stored, cleaned and combined, and only then read by the semantic model that feeds the report."
         }
@@ -2444,7 +2444,7 @@ export default {
       "said": "What the IT manager says: “We run the database. What a stop reason means is for production to decide.”",
       "recall": [
         {
-          "q": "A data contract promises that the nightly MES feed arrives by 05:00 on at least 98% of nights. It was late 4 times in 90 nights. What does that tell the report owners?",
+          "q": "A data contract (an agreement about a dataset) promises that the nightly data from the production system arrive by 05:00 on at least 98% of nights. They were late 4 times in 90 nights. What does that mean for the report owners?",
           "why": "On time on 86 of 90 nights is about 95.6%, below the promised 98%. The contract exists so that a miss like this leads to action and is visible to the users.",
           "options": [
             "The promise holds, because most nights were on time",
@@ -2478,14 +2478,14 @@ export default {
           "why": "It is the written specification of an interface, so changes no longer break reports silently."
         },
         {
-          "q": "Stop data show which operator logged each stop. A manager wants to rank operators on it. What should happen first?",
+          "q": "A plant’s stop log shows which operator entered each stop. A manager wants to rank operators on it. What should happen first?",
           "options": [
             "Nothing; the data already exist in the MES",
             "Ask IT to give the manager read access to the MES",
             "Publish the ranking to motivate the teams",
-            "Check the GDPR, ask the works council"
+            "Check privacy law (GDPR) and involve the works council"
           ],
-          "answer": "Check the GDPR, ask the works council",
+          "answer": "Check privacy law (GDPR) and involve the works council",
           "why": "Monitoring staff with personal data needs a lawful basis, and in the Netherlands the consent of the works council."
         },
         {
@@ -2519,7 +2519,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each role or term to what it does.",
+          "q": "You meet these roles and terms in looking after data. What does each do?",
           "kind": "match",
           "pairs": [
             [
@@ -2752,7 +2752,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to its meaning.",
+          "q": "On a machine data project you hear these terms. What does each mean?",
           "kind": "match",
           "pairs": [
             [
@@ -3414,7 +3414,7 @@ export default {
         },
         {
           hint: 'Fixed rules work when you can write down exactly what is good and bad. For which task can you?',
-          "q": "A plant wants to automate an inspection task. Which task suits rule-based vision better than AI?",
+          "q": "A camera can inspect products with fixed rules, or with AI that learns from example images. Which task suits fixed rules better?",
           "options": [
             "Checking that a bore diameter is within tolerance",
             "Spotting irregular scratches on brushed steel",
@@ -3437,9 +3437,9 @@ export default {
         },
         {
           hint: 'You want it on the real line but do not trust it yet. What do those two wishes ask of the setup?',
-          "q": "A supplier proposes running the vision system in shadow mode on the line first. What happens to its verdicts?",
+          "q": "A supplier wants to run its camera inspection in “shadow mode” on the line first. What does the system do in that period?",
           "options": [
-            "It is tested at night, when the line runs slowly",
+            "It runs as a test at night, when the line runs slowly",
             "It judges real parts, but nobody acts on the result",
             "It judges photos of old parts on a separate test computer",
             "It judges the parts that inspectors have already rejected"
@@ -3448,13 +3448,13 @@ export default {
           "why": "Shadow mode compares the system with the existing inspection on real production without risking escapes."
         },
         {
-          "q": "Which of these are limits of a vision system? Select all that apply.",
+          "q": "A vision system inspects products with a camera. Which of these are limits of it? Select all that apply.",
           "kind": "all",
           "options": [
             "It cannot see the hidden face of a part",
             "A better algorithm makes up for unstable lighting",
             "A flaw smaller than the resolution may be missed",
-            "Inner defects show up if the algorithm is good enough",
+            "Inner defects become visible if the algorithm is good enough",
             "Poor lighting can ruin a project more than the software"
           ],
           "answers": [
@@ -3484,7 +3484,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to its meaning.",
+          "q": "With camera inspection you hear these terms. What does each mean?",
           "kind": "match",
           "pairs": [
             [
@@ -3702,7 +3702,7 @@ export default {
           "why": "It finds logic errors before the real machine is ready and shortens start-up on site."
         },
         {
-          "q": "Which statements about replications and reporting a simulation result are true? Select all that apply.",
+          "q": "You run a simulation of a line; each repeat is called a replication. Which statements about repeating and reporting the result are true? Select all that apply.",
           "kind": "all",
           "options": [
             "One run with random breakdowns gives one possible outcome",
