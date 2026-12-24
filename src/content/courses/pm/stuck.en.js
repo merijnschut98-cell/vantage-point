@@ -178,7 +178,7 @@ export default {
           "why": "Arguing over the solution points to the goal, going in circles to the way, one person’s silence to a person, and full diaries to capacity."
         },
         {
-          "q": "Two kinds of stuck are mixed up. Put the four kinds in the order in which you tackle them.",
+          "q": "A project can be stuck because people do not join in, nobody has time, the way is unknown or the goal is unclear. Several apply at once. In which order do you tackle them?",
           "kind": "order",
           "items": [
             "Unclear goal",
@@ -186,7 +186,7 @@ export default {
             "People problem",
             "Capacity problem"
           ],
-          "why": "Each kind builds on the one before: an unclear goal makes every way pointless, and without a way it is unclear what time or support is needed for."
+          "why": "Each kind builds on the one before: without a clear goal every way is pointless, without a way you do not know whose yes you need, and only once people join in do you know how much time you need from whom."
         }
       ],
       "situation": {
@@ -344,7 +344,7 @@ export default {
       "said": "What you hear on projects: “Everyone is just busy. It’s always like that here.”",
       "recall": [
         {
-          "q": "In one week 20 actions were committed. 14 are fully done and 3 are half done. What is the PPC, in percent?",
+          "q": "The PPC is the share of committed actions that is done. In one week 20 actions were committed. 14 are fully done and 3 are half done. What is the PPC, in percent?",
           "options": [
             "85%",
             "70%",
@@ -379,7 +379,7 @@ export default {
         },
         {
           "lintOk": "Doubting the sum is a real first reaction to a high PPC with slipping milestones; the lesson points to what PPC measures.",
-          "q": "A team hits a PPC of 90% week after week, but the milestones keep slipping. What is a likely explanation?",
+          "q": "Week after week a team completes 90% of the actions it commits to itself (the PPC), but the project milestones keep slipping. What is a likely explanation?",
           "options": [
             "The sponsor set the milestones too ambitiously",
             "The team mostly commits to easy things",
@@ -420,7 +420,7 @@ export default {
           "why": "Paper, the floor and one-on-one talks complement each other. People say less in a group, and a feeling only convinces once there are facts beneath it."
         },
         {
-          "q": "Match each source to what it shows.",
+          "q": "You want to know why your project is stuck and look in several places. Match each source to what it shows you.",
           "kind": "match",
           "pairs": [
             [
@@ -610,7 +610,7 @@ export default {
           "why": "If you only tackle what is visible, the problem comes back."
         },
         {
-          "q": "A department is judged only on orders processed per hour and gets no time for project work. On which layer of the iceberg model does that assessment rule sit?",
+          "q": "The iceberg model splits a problem into layers, from what you see to what people believe. A department is judged only on orders per hour and gets no time for project work. On which layer does that assessment rule sit?",
           "options": [
             "Event",
             "Pattern",
@@ -656,7 +656,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put the layers of the iceberg model from top (visible) to bottom (deepest).",
+          "q": "The iceberg model looks for an ever deeper explanation under what you see happening. Put the layers from top (visible) to bottom (deepest).",
           "kind": "order",
           "items": [
             "Event",
@@ -883,19 +883,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put the steps of a project review in the right order.",
+          "q": "A sponsor asks you to review a colleague’s stuck project. Put the steps in the right order.",
           "kind": "order",
           "items": [
             "The question and the agreements with the sponsor",
             "Reading the documents",
-            "Interviewing people at all levels",
+            "Interview people at all levels about what you noticed in the documents",
             "Writing the verdict and the recommendations",
-            "Letting the project manager see the report first"
+            "Show the written report to the project manager, before the sponsor gets it"
           ],
           "why": "You first agree the question, then collect facts, write the verdict and let the project manager see it first. That way nothing arrives unexpectedly at the sponsor."
         },
         {
-          "q": "Match each term to what it means.",
+          "q": "As an outsider you are asked to review a colleague’s stuck project. Match each term that belongs to this to what it means.",
           "kind": "match",
           "pairs": [
             [
@@ -1145,7 +1145,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each statement to what it is.",
+          "q": "A client asks how a problem stands. You keep apart what you know, what you think and what you do not know yet. Match each statement to the right kind.",
           "kind": "match",
           "pairs": [
             [
@@ -1353,7 +1353,7 @@ export default {
         },
         {
           "lintOk": "Escalation and sounding out the plan are believable hidden motives for the question; the lesson gives routes and ownership.",
-          "q": "Why ask the client “Who would you talk to about this?”",
+          "q": "Your project is stuck on something you know little about. You ask the client: “Who would you talk to about this?” Why is that a good question?",
           "options": [
             "It tells you whom to escalate to later on",
             "It is a way to gauge what they think of the plan",
@@ -1670,7 +1670,7 @@ export default {
             "The test team gets a lot of extra attention",
             "The stop criterion is agreed in advance",
             "There is no comparison group",
-            "The result is evaluated openly"
+            "The result is discussed honestly with the whole team"
           ],
           "answers": [
             "The test team gets a lot of extra attention",
@@ -1839,7 +1839,7 @@ export default {
       "said": "What you hear on projects: “We first need to understand exactly how it works, or we’ll do something wrong.”",
       "recall": [
         {
-          "q": "In which Cynefin domain do you mainly look for an expert or a thorough analysis?",
+          "q": "The Cynefin model splits problems into kinds that each call for their own approach. In which kind do you mainly look for an expert or a thorough analysis?",
           "options": [
             "Simple",
             "Complicated",
@@ -1861,7 +1861,7 @@ export default {
           "why": "Cause and effect show only in hindsight, so you learn through small, safe trials."
         },
         {
-          "q": "A project has been stuck for weeks and the team writes a new report every week. According to this lesson, what is the typical mistake?",
+          "q": "A project has been stuck for weeks and the team writes a new report every week. Which mistake is the team probably making?",
           "options": [
             "Calling in an expert too quickly for a breakdown",
             "Keep analysing where you should be trying",
@@ -1896,7 +1896,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each situation to the domain.",
+          "q": "The Cynefin model splits problems into kinds that each call for their own approach. Match each situation to the kind.",
           "kind": "match",
           "pairs": [
             [
@@ -2113,7 +2113,7 @@ export default {
           "why": "This is level 2, fear. More explanation then feels like pressure."
         },
         {
-          "q": "Why do you have the conversation with a blocker one-on-one?",
+          "q": "A manager whose cooperation you need is holding up your project. Why do you discuss that with them one-on-one?",
           "options": [
             "Because it is quicker than in a group",
             "Because the sponsor must not know about it",
@@ -2124,14 +2124,14 @@ export default {
           "why": "Alone they are more honest about what holds them back."
         },
         {
-          "q": "The conversation gets you nowhere. What do you do before escalating to the sponsor?",
+          "q": "You talked one-on-one with a manager who is holding up your project, with no result. Now you want to go to the sponsor, the boss behind the project. What do you do first?",
           "options": [
             "Approach their people directly",
-            "Tell them yourself first",
+            "Tell them yourself that you are going to",
             "Give it a few weeks to see if it improves",
             "Raise it in the team meeting"
           ],
-          "answer": "Tell them yourself first",
+          "answer": "Tell them yourself that you are going to",
           "why": "Escalating without telling them damages trust for good."
         },
         {
@@ -2403,11 +2403,11 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put the first steps for client pressure in order.",
+          "q": "A client calls angrily and demands something from you. Put in order what you do during the call and after it.",
           "kind": "order",
           "items": [
             "Acknowledge the pressure",
-            "Name a call-back moment",
+            "Say when you will call back and hang up",
             "Write down the facts",
             "Prepare options with advice"
           ],
@@ -2600,7 +2600,7 @@ export default {
         },
         {
           "lintOk": "Asking whether someone agrees produces the yes that later becomes a pocket veto; the question tests that difference.",
-          "q": "Which question in a conversation before the steering group helps prevent a pocket veto?",
+          "q": "You speak to a director before the steering group. You want to prevent them from saying yes there and then doing nothing. Which question helps most?",
           "options": [
             "“Do you agree with the plan?”",
             "“Can you arrange this before March?”",
@@ -2611,7 +2611,7 @@ export default {
           "why": "It brings the hidden price of the decision to the table before anyone says yes."
         },
         {
-          "q": "A commitment stays untouched, even after a one-on-one conversation. How do you bring it to the steering group?",
+          "q": "A manager committed to something but does not do it, even after a one-on-one talk. You now bring it to the steering group, the managers who steer the project. How do you do that?",
           "options": [
             "As an accusation, so the room sees who is stopping it",
             "Don’t bring it up, solve it outside the steering group itself",
@@ -2622,7 +2622,7 @@ export default {
           "why": "That keeps it about the decision, not the person, and lets the steering group choose."
         },
         {
-          "q": "A colleague thinks political behaviour is dirty by definition. According to this lesson, where is the limit?",
+          "q": "A colleague thinks every conversation behind the scenes about a decision is dirty politics. Where is the line between ordinary work and a dirty game?",
           "options": [
             "Bringing nothing back to the steering group",
             "No conversations in advance with members",
@@ -2644,7 +2644,7 @@ export default {
           "why": "Assuming ill will starts a fight. Looking for the reason often turns up an objection that can be discussed."
         },
         {
-          "q": "After a steering group you notice something in a manager’s behaviour. Which signal fits a pocket veto best?",
+          "q": "In the steering group a manager said yes. You then suspect they will quietly block the decision anyway, without saying no. Which signal fits that best?",
           "options": [
             "A commitment without name and date, with new questions after it",
             "An open objection with arguments, made during the steering group",
@@ -2668,7 +2668,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put the steps for a commitment that stays untouched in order.",
+          "q": "A manager says in the steering group “I will arrange that”, and then it stays untouched. Put what you do in order, from the moment they say it.",
           "kind": "order",
           "items": [
             "Make the commitment specific and write it down",
@@ -2678,7 +2678,7 @@ export default {
           "why": "First you sharpen the agreement, then you give the other person a chance to respond, and only then do you go public to the steering group."
         },
         {
-          "q": "Which signs point to a pocket veto? Tick all that apply.",
+          "q": "A department can block a decision without ever saying no (a pocket veto). Which signs point to that? Select all that apply.",
           "kind": "all",
           "options": [
             "Decisions sound different in the minutes than in the room",
@@ -2858,7 +2858,7 @@ export default {
           "why": "Each part does what is best for its own number, and the whole pays the bill."
         },
         {
-          "q": "Why do both heads approve the page before it goes up?",
+          "q": "Two department heads cannot agree. You put both positions on one page and take it to their shared boss. Why do both heads approve the page first?",
           "options": [
             "Because the boss won’t read it otherwise",
             "Because the charter says so",
@@ -2902,7 +2902,7 @@ export default {
           "why": "Every message passes through your filter, so nobody hears the other directly and each picture is coloured."
         },
         {
-          "q": "One of the two heads feels betrayed after you put the choice to their boss. What is the most likely cause?",
+          "q": "Two department heads disagreed and you put the choice on one page to their boss. One of them now feels betrayed. What is the most likely cause?",
           "options": [
             "You went to the boss without them knowing the page",
             "You backed the choice honestly with numbers",
@@ -2926,10 +2926,10 @@ export default {
           "why": "First you see whether it can be solved without the boss, then you record the choice fairly, then it is shared and only then does it go up."
         },
         {
-          "q": "Which approaches make the clash between two departments worse? Tick all that apply.",
+          "q": "Two departments are fighting over your project and the heads cannot resolve it. Which approaches make that worse? Select all that apply.",
           "kind": "all",
           "options": [
-            "Having both heads approve the page",
+            "Having both heads approve your summary",
             "Going to the boss without the heads",
             "Shuttling between the offices with messages",
             "Using a shared number to compare"
@@ -3136,7 +3136,7 @@ export default {
           "why": "Air cover is protection against opposition, plus visible importance."
         },
         {
-          "q": "How strong is Prosci’s finding on sponsorship?",
+          "q": "The consulting firm Prosci has reported for years that changes with an active sponsor, the boss behind them, succeed more often. How strong is that evidence?",
           "options": [
             "Proven in controlled experiments",
             "Consistent in surveys by a consulting firm",
@@ -3861,7 +3861,7 @@ export default {
       "said": "What you hear on projects: “Everything on that list is essential. If we cut anything, the whole project is pointless.”",
       "recall": [
         {
-          "q": "The team has 40 working days left, and the must haves are estimated at 34 days. Under the DSDM guideline of about 60% for must haves, how many days of must haves do you move to should have?",
+          "q": "According to the project method DSDM, at most about 60% of your days go to what really must happen (must have). You have 40 working days and 34 days of must haves. How many of those do you move to should have, important but not essential?",
           "options": [
             "18 working days",
             "10 working days",
@@ -3885,7 +3885,7 @@ export default {
           "why": "Short and concrete: what must be done in four to six weeks, who does it and how you see it every week."
         },
         {
-          "q": "A sponsor marks every wish “must have”. What does that say about the plan, in MoSCoW terms?",
+          "q": "With MoSCoW you sort wishes into must, should, could and not now. A sponsor marks every wish “must have”. What does that say about the plan?",
           "options": [
             "That more budget is needed",
             "That the team is ambitious",
@@ -3919,7 +3919,7 @@ export default {
           "why": "Without stop conditions agreed in advance, carrying on stays the default, because stopping in the moment feels like failure."
         },
         {
-          "q": "After two good weeks someone wants to drop the recovery rhythm. What do you do?",
+          "q": "A stuck project is temporarily working in a tighter recovery rhythm, with extra short checks. After two good weeks someone wants to stop that. What do you do?",
           "options": [
             "Close the recovery only when the agreed conditions are met",
             "Go straight back to the normal rhythm, as it is going well",
@@ -3932,7 +3932,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each task to the MoSCoW category.",
+          "q": "After a restart you sort the remaining work with MoSCoW: must, should, could and won’t have. Match each task to the right group.",
           "kind": "match",
           "pairs": [
             [
@@ -3940,11 +3940,11 @@ export default {
               "Must have"
             ],
             [
-              "A better measuring set-up that helps but is not needed",
+              "A better measuring set-up that helps a lot, but the project also works without it, with effort",
               "Should have"
             ],
             [
-              "An extra report for the management",
+              "An extra report for the management, nice to have but with little effect",
               "Could have"
             ],
             [
@@ -3955,7 +3955,7 @@ export default {
           "why": "The category follows from what happens if the work falls away: no result, a weaker result, nobody notices, or it belongs to later."
         },
         {
-          "q": "Which measures belong to a tighter recovery rhythm? Tick all that apply.",
+          "q": "For a few weeks you follow a stuck project more closely than usual to get it back on track. Which measures belong to that? Select all that apply.",
           "kind": "all",
           "options": [
             "A short weekly check with the sponsor",
