@@ -375,7 +375,7 @@ export default {
           id: 'four',
           title: 'What does he want to know?',
           teach: [
-            'PREP fits when someone asks what you think. Often he wants to know something else, and then another frame fits: a fixed order for your story.\n\nWhat have you been through? STAR: situation, task, action, result.\nWhat is going on? What, so what, now what.\nWhat do you suggest? Problem, solution, benefit.\n\nSo listen to the question first. Your favourite order can wait.',
+            'PREP fits when someone asks what you think. Often he wants to know something else, and then another frame fits: a fixed order for your story.\n\nWhat have you been through? STAR, from “Say what you did”: situation, task, action, result.\nWhat is going on? What, so what, now what.\nWhat do you suggest? Problem, solution, benefit.\n\nSo listen to the question first. Your favourite order can wait.',
           ],
           why: [
             'Matt Abrahams, who teaches at Stanford, recommends orders like these: you know how you will say it, and can think about what. That is his advice, not an experiment.',
@@ -528,7 +528,6 @@ export default {
       sayIt: 'Take one thing from work today. Tell it as news first, and then as a proposal. Do you hear your first sentence change?',
       terms: [
         { term: 'frame', def: 'A fixed order for what you’re going to tell.' },
-        { term: 'STAR', def: 'An order for something you’ve been through: situation, task, action, result.' },
         { term: 'so what', def: 'The part of your news where you say what this listener will notice of it.' },
       ],
     },
@@ -571,7 +570,7 @@ export default {
             'With SCQA your advice comes last. In Projects, in “In front of the board”, you start with the decision instead. So which is it?\n\nIf they know there is something to choose, start with the decision: “I need an extra analyst today, for four weeks.” Only then say why.\n\nIf your request comes out of the blue, first give one sentence of situation and one of complication. When in doubt, the decision goes first: anyone who misses the build-up will ask for it.',
           ],
           why: [
-            'Without a cause, a decision sounds like an order at a counter. If they know the cause, they’re waiting for you to say what you want. This is a judgement from practice, not something anyone measured.',
+            'Without a cause, a decision sounds like an order at a counter. If they know the cause, they’re waiting for you to say what you want. This is a judgement from practice.',
           ],
           ask: ['r2'],
         },
@@ -610,7 +609,7 @@ export default {
           id: 'reply',
           title: 'Two minutes, with an interruption',
           teach: [
-            'Now out loud. This is what you know: in spring the leaks in the compressed air were repaired, and consumption went down. Since the summer it has been rising again, because no one looks for new leaks. You want a mechanic to spend half a day a month looking for leaks, from January.\n\nUpdate the management team in a minute at most and ask for your decision. Then someone cuts in. Answer him first, and then go back to your decision.',
+            'Now out loud. In spring the leaks in the compressed air were repaired, and consumption went down. Since the summer it has been rising again, because no one looks for new leaks.\n\nRemember your decision, because you won’t see this card in a moment: a mechanic looks for leaks half a day a month, from January.\n\nUpdate the management team in a minute at most and ask for that decision. Then someone cuts in. Answer him first, and then go back to your decision.',
           ],
           why: [
             'You can practise an update in front of the mirror. Getting back to your decision after someone pulls you out of your story takes a round like this.',
@@ -618,8 +617,8 @@ export default {
           voice: {
             kind: 'reply',
             lines: [
-              'You had something on the compressed air. I hear we’re using more again? You’ve got two minutes.',
-              'Hang on. Those leaks were repaired, weren’t they? So why are we back here?',
+              'You had something on the compressed air. The leaks were repaired in spring, and still we’re using more again. You’ve got two minutes.',
+              'Hang on. A mechanic looking for leaks every month? They were repaired, weren’t they? So why are we back here?',
             ],
             seconds: 120,
             measure: ['pauses', 'pace'],
@@ -692,7 +691,7 @@ export default {
           hint: 'What does she write on her notepad after your answer?',
           options: [
             '“Around 8,000 euros. I’ll have the second quote on Friday.”',
-            '“I’ll get to the cost in euros in a moment, at point three.”',
+            '“I’m still working that out, you’ll have a firm figure on Friday.”',
             '“Not that much, if you see what a day of downtime costs.”',
             '“That depends on the quotes, and they aren’t complete yet.”',
           ],
@@ -700,16 +699,16 @@ export default {
           why: 'She gets the figure you have, and you say what is still missing. “Not complete yet” is honest, but you know more than that. And “not that much” isn’t a figure.',
         },
         {
-          q: 'You asked the management team for a monthly leak round. Someone says: “Those leaks were repaired, weren’t they?” Which answer brings you back to your decision?',
+          q: 'You asked the management team for an intern on the help desk, until March. Someone says: “Those laptops were handed out ages ago, weren’t they?” Which answer brings you back to your decision?',
           hint: 'He gets an answer. Where does your last sentence end up?',
           options: [
-            '“They were, and the mechanics worked hard on those leaks.”',
-            '“Let me get the summer figures, then you can see for yourself.”',
-            '“They were. New ones have appeared, so I want a monthly round.”',
-            '“They were. Compressed air tends to leak somewhere, though.”',
+            '“They were, and the help desk worked very hard on that.”',
+            '“Let me get the help desk figures, then you can see for yourself.”',
+            '“They were. The questions come now, so I want an intern until March.”',
+            '“They were. New laptops just bring some bother, it’ll die down.”',
           ],
-          answer: '“They were. New ones have appeared, so I want a monthly round.”',
-          why: 'You agree with him, he gets an answer, and you’re back at your request. Bring in the figures, and it becomes a talk about the summer while your two minutes run out.',
+          answer: '“They were. The questions come now, so I want an intern until March.”',
+          why: 'You agree with him, he gets an answer, and you’re back at your request. Bring in the figures, and it becomes a talk about laptops while your two minutes run out.',
         },
       ],
       practice: [

@@ -375,7 +375,7 @@ export default {
           id: 'four',
           title: 'Wat wil de ander weten?',
           teach: [
-            'PREP past als iemand vraagt wat je vindt. Vaak wil hij iets anders weten, en dan past een ander raamwerk (frame): een vaste volgorde voor je verhaal.\n\nWat heb je meegemaakt? STAR: situatie, taak, actie, resultaat.\nWat is er aan de hand? Wat, dus wat, wat nu.\nWat stel je voor? Probleem, oplossing, voordeel.\n\nLuister dus eerst naar de vraag. Je favoriete volgorde komt daarna pas.',
+            'PREP past als iemand vraagt wat je vindt. Vaak wil hij iets anders weten, en dan past een ander raamwerk (frame): een vaste volgorde voor je verhaal.\n\nWat heb je meegemaakt? STAR, uit “Vertel wat jij deed”: situatie, taak, actie, resultaat.\nWat is er aan de hand? Wat, dus wat, wat nu.\nWat stel je voor? Probleem, oplossing, voordeel.\n\nLuister dus eerst naar de vraag. Je favoriete volgorde komt daarna pas.',
           ],
           why: [
             'Matt Abrahams, docent aan Stanford, raadt zulke volgordes aan: je weet hoe je het gaat zeggen, en kunt nadenken over wat. Dat is zijn advies, geen proef.',
@@ -528,7 +528,6 @@ export default {
       sayIt: 'Neem één ding van je werk van vandaag. Vertel het eerst als nieuws, en daarna als voorstel. Hoor je dat je eerste zin verandert?',
       terms: [
         { term: 'raamwerk', def: 'Een vaste volgorde voor wat je gaat vertellen.' },
-        { term: 'STAR', def: 'Een volgorde voor iets wat je hebt meegemaakt: situatie, taak, actie, resultaat.' },
         { term: 'dus wat', def: 'Het stukje van je nieuws waarin je zegt wat deze luisteraar ervan merkt.' },
       ],
     },
@@ -571,7 +570,7 @@ export default {
             'Met SCQA komt je advies als laatste. In Projecten, in “Voor de directie”, begin je juist met het besluit. Wat doe je?\n\nWeten ze dat er iets te kiezen valt, begin dan met het besluit: “Ik heb vandaag een extra analist nodig, vier weken lang.” Daarna pas waarom.\n\nKomt je vraag uit de lucht vallen, geef dan eerst één zin situatie en één zin complicatie. Bij twijfel gaat het besluit voorop: wie de aanloop mist, vraagt ernaar.',
           ],
           why: [
-            'Zonder aanleiding klinkt een besluit als een bestelling. Kennen ze de aanleiding al, dan zitten ze te wachten tot je zegt wat je wilt. Dit is een afweging uit de praktijk, niet iets wat gemeten is.',
+            'Zonder aanleiding klinkt een besluit als een bestelling. Kennen ze de aanleiding al, dan zitten ze te wachten tot je zegt wat je wilt. Dit is een afweging uit de praktijk.',
           ],
           ask: ['r2'],
         },
@@ -610,7 +609,7 @@ export default {
           id: 'reply',
           title: 'Twee minuten, met een onderbreking',
           teach: [
-            'Nu hardop. Dit weet je: in het voorjaar zijn de lekken in de perslucht gerepareerd, en het verbruik daalde. Sinds de zomer stijgt het weer, want niemand zoekt nog naar nieuwe lekken. Jij wilt dat een monteur elke maand een halve dag lekken zoekt, vanaf januari.\n\nPraat het MT in hooguit een minuut bij en vraag je besluit. Daarna komt er iemand tussen. Geef hem antwoord, en ga dan terug naar je besluit.',
+            'Nu hardop. In het voorjaar zijn de lekken in de perslucht gerepareerd, en het verbruik daalde. Sinds de zomer stijgt het weer, want niemand zoekt nog naar nieuwe lekken.\n\nOnthoud je besluit, want deze kaart zie je straks niet: een monteur zoekt elke maand een halve dag naar lekken, vanaf januari.\n\nPraat het MT in hooguit een minuut bij en vraag dat besluit. Daarna komt er iemand tussen. Geef hem antwoord, en ga dan terug naar je besluit.',
           ],
           why: [
             'Een update oefenen lukt ook voor de spiegel. Terugkomen bij je besluit nadat iemand je uit je verhaal haalt, oefen je alleen zo.',
@@ -618,8 +617,8 @@ export default {
           voice: {
             kind: 'reply',
             lines: [
-              'Jij had iets over de perslucht. Het verbruik stijgt weer, hoor ik? Je hebt twee minuten.',
-              'Wacht even. Die lekken waren toch gerepareerd? Waarom zitten we hier dan weer?',
+              'Jij had iets over de perslucht. De lekken zijn in het voorjaar gerepareerd, en toch stijgt het verbruik weer. Je hebt twee minuten.',
+              'Wacht even. Elke maand een monteur die lekken zoekt? Ze waren toch gerepareerd? Waarom zitten we hier dan weer?',
             ],
             seconds: 120,
             measure: ['pauses', 'pace'],
@@ -692,7 +691,7 @@ export default {
           hint: 'Wat schrijft ze na jouw antwoord op haar blaadje?',
           options: [
             '“Rond de 8.000 euro. Vrijdag heb ik de tweede offerte.”',
-            '“Over de kosten in euro’s kom ik zo te spreken, bij punt drie.”',
+            '“Dat zoek ik nog uit, vrijdag weet ik het bedrag zeker.”',
             '“Dat valt mee, als je ziet wat een dag stilstand ons kost.”',
             '“Dat hangt af van de offertes. Ik heb de tweede nog niet.”',
           ],
@@ -700,16 +699,16 @@ export default {
           why: 'Ze krijgt het getal dat je hebt, en je zegt wat er nog ontbreekt. “Ik heb de tweede nog niet” is eerlijk, maar je weet meer dan dat. En “dat valt mee” is geen getal.',
         },
         {
-          q: 'Je vroeg het MT om een maandelijkse lekkenronde. Iemand zegt: “Die lekken waren toch gerepareerd?” Welk antwoord brengt je terug bij je besluit?',
+          q: 'Je vroeg het MT om een stagiair voor de helpdesk, tot maart. Iemand zegt: “Die laptops zijn toch allang uitgedeeld?” Welk antwoord brengt je terug bij je besluit?',
           hint: 'Hij krijgt antwoord. Waar eindigt jouw laatste zin?',
           options: [
-            '“Klopt, en daar heeft de technische dienst hard voor gewerkt.”',
-            '“Ik pak de cijfers van de zomer er even bij, dan zie je het zelf.”',
-            '“Klopt. Er zijn nieuwe bij gekomen, dus ik wil elke maand een ronde.”',
-            '“Klopt. Perslucht lekt altijd ergens, daar doe je weinig aan.”',
+            '“Klopt, en daar heeft de helpdesk flink hard voor gewerkt.”',
+            '“Ik pak de cijfers van de helpdesk erbij, dan zie je het zelf.”',
+            '“Klopt. De vragen komen nu pas, dus ik wil een stagiair tot maart.”',
+            '“Klopt. Nieuwe laptops geven nu eenmaal gedoe, dat zakt wel weer.”',
           ],
-          answer: '“Klopt. Er zijn nieuwe bij gekomen, dus ik wil elke maand een ronde.”',
-          why: 'Hij krijgt gelijk en een antwoord, en jij staat weer bij je vraag. Met de cijfers erbij wordt het een gesprek over de zomer, en je twee minuten zijn bijna om.',
+          answer: '“Klopt. De vragen komen nu pas, dus ik wil een stagiair tot maart.”',
+          why: 'Hij krijgt gelijk en een antwoord, en jij staat weer bij je vraag. Met de cijfers erbij wordt het een gesprek over laptops, en je twee minuten zijn bijna om.',
         },
       ],
       practice: [
