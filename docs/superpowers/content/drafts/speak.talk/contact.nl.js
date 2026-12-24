@@ -28,7 +28,7 @@ export default {
             'Je zit een paar weken bij een gemeente. In de koffiehoek staat Nel van de vergunningenbalie. “Hé, jij weer.”\n\nZe wil niet weten hoe lang je contract loopt. Ze zegt gedag, met een paar woorden extra. Jij zegt gedag terug.\n\nDie eerste zin heet je opener. Hij hoeft niets op te leveren: geen informatie, geen indruk, geen plan. Met “het regent” win je geen prijs, en dat hoeft ook niet.',
           ],
           why: [
-            'In een studie onder 151 werkenden, vijftien werkdagen lang, gaven praatjes mensen een beter gevoel en leidden ze ook af (Methot en collega’s, 2021). Kort is dus prima.',
+            'In een studie onder 151 werkenden, vijftien werkdagen lang, gaven praatjes mensen een beter gevoel en leidden ze ook af (Methot en collega’s, 2021). Wel doen dus, en kort houden.',
           ],
           ask: ['r0'],
         },
@@ -557,7 +557,7 @@ export default {
           ],
           answer: 'Leuke mensen, en eerlijk gezegd een wat sombere kantine',
           close: 'Iets over de mensen; de kantine valt buiten je opdracht',
-          why: 'Het is jouw eigen indruk, dus die kun je op beide plekken geven. De kantine weglaten is netjes en mag, maar dan heb je twee verschillende antwoorden. En de laatste legt jouw woorden in hun mond.',
+          why: 'Het is jouw eigen indruk, dus die kun je op beide plekken geven. De kantine weglaten is netjes en mag, maar dan heb je twee verschillende antwoorden. En met “de operators vinden” leg je jouw woorden in hun mond.',
         },
         {
           q: 'Een collega vloekt op de vloer mee en doet alsof hij fan is van de club van de ploeg. Hij houdt niet van voetbal. “Zo gaan ze praten,” zegt hij. Wat is het sterkste bezwaar?',
@@ -692,7 +692,7 @@ export default {
             'Belangstelling wordt een truc als er een bijbedoeling achter zit die je niet hardop zou zeggen.\n\nToets jezelf. Had je naar het examen van haar zoon gevraagd als er nooit een opdracht in zat? Zou je kunnen zeggen waarom je het vraagt?\n\nAlarmbellen: je onthoudt privézaken om ze te gebruiken, je bent het ineens met alles eens, of elk gezellig gesprek eindigt bij jullie diensten.\n\nBetrap je jezelf? Laat het aanbod vandaag zitten.',
           ],
           why: [
-            'In proeven met een verkoper vonden mensen die rustig konden nadenken over zijn bedoeling hem minder oprecht dan mensen die hun hoofd vol hadden (Campbell en Kirmani, 2000). Het ging om verkoop.',
+            'In proeven vonden toeschouwers met tijd om na te denken een verkoper minder oprecht dan klanten die hun hoofd vol hadden, als zijn bedoeling niet opviel (Campbell en Kirmani, 2000).',
           ],
           ask: ['r4', 'c0'],
         },
