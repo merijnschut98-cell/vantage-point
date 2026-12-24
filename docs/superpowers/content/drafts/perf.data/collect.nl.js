@@ -265,7 +265,7 @@ export default {
           q: 'Een onderhoudsmanager wil de wachttijd op onderdelen volgen en heeft een nieuw invulblad klaarliggen. Wat doe je voor hij het uitdeelt?',
           options: ['Je laat de kwaliteitsafdeling de opmaak van het blad nakijken', 'Je gaat na wat werkorders en magazijnsysteem hierover al bijhouden', 'Je vraagt de monteurs of ze het nieuwe blad nuttig en duidelijk vinden', 'Je spreekt met hem af welke streefwaarde de wachttijd moet halen'],
           answer: 'Je gaat na wat werkorders en magazijnsysteem hierover al bijhouden',
-          why: 'Misschien staan aanvraag en uitgifte al met een tijdstempel vast. Dan hoeft het blad veel minder te vragen, of niets.',
+          why: 'Misschien legt het systeem al vast wanneer een onderdeel is aangevraagd en wanneer het is meegegeven. Het verschil daartussen is de wachttijd. Dan hoeven de monteurs veel minder in te vullen, of niets.',
         },
         {
           q: 'Een engineer wil op het stilstandblad het veld “olietemperatuur” erbij, “want dat kan ooit handig zijn”. Wat is je reactie?',
@@ -359,7 +359,7 @@ export default {
           q: 'Je wilt weten waarop een onderhoudsmonteur het vaakst moet wachten. Het systeem legt dat niet vast. Wat is een verstandige eerste stap?',
           options: ['Monteurs een paar weken lang bij elke wachttijd kort de oorzaak laten turven', 'Monteurs voortaan hun werkdag en wachttijd per minuut laten bijhouden', 'Wachten tot het systeem is aangepast en dit zelf kan bijhouden', 'De planner laten schatten waarop monteurs wachten en dat op het bord zetten'],
           answer: 'Monteurs een paar weken lang bij elke wachttijd kort de oorzaak laten turven',
-          why: 'Een korte, afgebakende verzameling geeft antwoord zonder blijvende last. De rest duurt lang, kost te veel of is een gok.',
+          why: 'Na een paar weken turven zie je welke oorzaak het vaakst voorkomt, en dan stopt het weer. Elke minuut bijhouden kost veel meer werk, wachten op een nieuw systeem duurt lang en een schatting van de planner is een gok.',
         },
       ],
       parts: [
@@ -446,7 +446,7 @@ export default {
           q: 'Een netbeheerder wil weten hoe vaak monteurs bij een bezoek een onderdeel missen. Elk bezoek noteren is te veel. Welke steekproef geeft het beste beeld?',
           options: ['De bezoeken van de twee monteurs die meestal het netst registreren', 'De bezoeken op maandag, want dan is de planning meestal het rustigst', 'De bezoeken waarvan een monteur zelf vindt dat noteren de moeite is', 'Elk zevende bezoek uit de planning, van alle monteurs en weekdagen'],
           answer: 'Elk zevende bezoek uit de planning, van alle monteurs en weekdagen',
-          why: 'Zo heeft elk bezoek een kans. De andere drie kiezen op monteur, dag of eigen oordeel, en dat kleurt de uitkomst.',
+          why: 'Zo tellen alle monteurs en alle dagen mee, dus de steekproef lijkt op het echte werk. Kies je de nette monteurs of de rustige maandag, dan missen er misschien minder onderdelen dan normaal. Het cijfer lijkt dan beter dan het is.',
         },
         {
           q: 'Een team wil weten of een nieuwe klem de wisseltijd van ongeveer 90 seconden verkort. Nu noteren ze hele minuten. Wat zeg je?',

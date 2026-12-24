@@ -363,7 +363,7 @@ export default {
       "You agree with him beforehand which target the waiting time has to reach"
      ],
      "answer": "You check what work orders and the stores system already keep on this",
-     "why": "Request and issue may already be stored with a time stamp. Then the form needs to ask far less, or nothing."
+     "why": "The system may already record when a part was requested and when it was handed out. The time in between is the waiting time. Then the technicians have far less to fill in, or nothing."
     },
     {
      "q": "An engineer wants to add the field “oil temperature” to the stop sheet, “because it might be useful one day”. What is your reaction?",
@@ -523,7 +523,7 @@ export default {
       "Have the planner estimate the causes and put those on the board"
      ],
      "answer": "Have technicians tally briefly, for a few weeks, what they wait for",
-     "why": "A short, bounded collection gives an answer without a lasting burden. The rest takes long, costs too much or is a guess."
+     "why": "After a few weeks of tallying you see which cause comes up most, and then it stops again. Tracking every minute is far more work, waiting for a new system takes long and an estimate by the planner is a guess."
     }
    ],
    "parts": [
@@ -631,7 +631,7 @@ export default {
       "Every seventh visit in the planning, across all technicians and weekdays"
      ],
      "answer": "Every seventh visit in the planning, across all technicians and weekdays",
-     "why": "That way every visit has a chance. The other three select by technician, day or own judgement, and that colours the outcome."
+     "why": "That way all technicians and all days count, so the sample looks like the real work. If you pick the neat technicians or the quiet Monday, fewer parts may be missing than normal. The number then looks better than it is."
     },
     {
      "q": "A team wants to know whether a new clamp shortens a swap time of about 90 seconds. They now note whole minutes. What do you say?",
@@ -1090,7 +1090,7 @@ export default {
       "A choosing error, because it is he who decides what to write down"
      ],
      "answer": "Noise, because the gap goes up one time and down the next",
-     "why": "It goes both ways. There is no clock, but that alone does not make the error lean."
+     "why": "Sometimes too high, sometimes too low: an error that goes both ways is called noise. It would be bias if he wrote down too little time after time. That there is no clock does not tell you which of the two it is. And over a week it need not come out at exactly zero."
     },
     {
      "q": "A planner often enters the end date of a job a day late. A colleague wants to measure a year instead of a month to get the lead time sharp. What is the best advice?",
@@ -1346,7 +1346,7 @@ export default {
       "The entering is sloppy, so we will have to take it up with the operators"
      ],
      "answer": "The downtime on the board is mainly too low, from missed short stops",
-     "why": "He needs the direction and the kind of error. Netting them off hides that short stops are missing."
+     "why": "The team leader needs to know which way the number leans, and why. Then he can act: make short stops easier to enter. If you cancel the double one against a missed one, it seems not so bad and the problem stays."
     },
     {
      "q": "In March you checked whether the times one crew writes down are right. After that a new crew takes over, with a different form. What do you do with the March result?",
@@ -1396,14 +1396,14 @@ export default {
      "kind": "all",
      "options": [
       "Watching at the workplace",
-      "The logbook of the fault line",
+      "The logbook of the breakdown service",
       "A chart from the system covering a year",
       "The paper job sheets of a day",
       "An extract from the same system"
      ],
      "answers": [
       "Watching at the workplace",
-      "The logbook of the fault line",
+      "The logbook of the breakdown service",
       "The paper job sheets of a day"
      ],
      "why": "Those three arise outside the system. An extract and a chart show what is in it, not what is missing."
@@ -1669,7 +1669,7 @@ export default {
       "The share of errors is zero, so we can put that on the board"
      ],
      "answer": "We found nothing, but a share of the sheets may still be wrong",
-     "why": "Twenty clean sheets is good news, not proof. Whether that is enough depends on the decision."
+     "why": "Twenty good sheets is good news, but not proof. Say one in twenty sheets is wrong. Then more than one time in three you will still draw twenty good ones. Whether twenty is enough depends on what you are going to decide with the number."
     },
     {
      "q": "A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Pick all the right answers.",
@@ -1880,13 +1880,13 @@ export default {
     {
      "q": "A manager wants to give team leaders a target on the tidiness score of their own department. What is the best proposal?",
      "options": [
-      "Bring in the target and let team leaders score each other",
-      "Talk about it first, and set a target only once scorers agree",
+      "Bring in the target and let team leaders score one another’s department",
+      "First make sure scorers give the same score, then set a target",
       "Drop the scores, since a judgement is not a number you can steer by",
       "Bring in the target with a higher norm, so that tidying up pays more"
      ],
-     "answer": "Talk about it first, and set a target only once scorers agree",
-     "why": "Without agreement the target also measures who scored. Scoring each other does not solve that and adds an interest."
+     "answer": "First make sure scorers give the same score, then set a target",
+     "why": "If one scorer gives a 2 and another a 4, reaching the target depends on who came to look. If team leaders score each other, they may do each other favours or get in each other’s way. A higher norm does not make the judgement any fairer."
     }
    ],
    "practice": [
@@ -2139,7 +2139,7 @@ export default {
       "Go through the dashboard formula line by line with IT"
      ],
      "answer": "For one day, check every connection with whoever did the work",
-     "why": "For a single day, an hour is enough to ask whether the work was really finished on the date in the system. If not, you know where to look further. If you calculate again from the same records, any mistakes in those records simply stay."
+     "why": "For a single day, an hour is enough to ask whether the work was really finished on the date in the system. If not, you know where to look further. Calculating again or going through the formula will not find such a wrong date: the records themselves stay wrong."
     }
    ],
    "situation": {
@@ -2299,7 +2299,7 @@ export default {
       "Put both totals on the slide, with a footnote about the gap"
      ],
      "answer": "Ask what the selection took in, such as channels and statuses",
-     "why": "A gap this large points to something left out of the selection. Those 90 are not a random handful."
+     "why": "A gap this large points to something left out of the selection, for example all complaints by phone. Then those 90 are not a sample, because one kind is missing altogether. So a percentage of them says nothing about the 300."
     },
     {
      "q": "Your extract has a work order that, according to the system, was finished a day before it was reported. What do you do with it?",
@@ -2402,7 +2402,7 @@ export default {
       "Show both numbers, so the reader can choose which one is right"
      ],
      "answer": "Find out which jobs are in the one list and missing from the other",
-     "why": "Five is only the net gap. Only job by job do you see what is going on."
+     "why": "The gap is five, but more jobs may be wrong. Perhaps the list lacks eight and the system lacks three. If you put the jobs side by side one by one, you see which they are and why. An average or an official system does not tell you that."
     }
    ],
    "parts": [
@@ -2532,7 +2532,7 @@ export default {
      "why": "A small handful from the pile often shows the cause, and you can then fix it for all 30. Working through every one fits when there are only a few, or when the handful shows no shared cause."
     },
     {
-     "q": "The board asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?",
+     "q": "Senior management asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?",
      "options": [
       "The work order, as it is the technicians’ official record",
       "The source with the earliest time, since then the customer was helped first",
@@ -2567,7 +2567,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A is the work order system, B the team leader’s list. Match each order with its pile.",
+     "q": "You compare two lists of orders. List A comes from the work order system, list B is kept by the team leader. You sort the orders into piles to see where the gap is. Which pile does each order belong in?",
      "kind": "match",
      "pairs": [
       [
@@ -2579,15 +2579,15 @@ export default {
        "In both and equal"
       ],
       [
-       "Order 17: booked, but not on the list",
+       "Order 17: is in A, but not in B",
        "Only in A"
       ],
       [
-       "Order 18: on the list, but not booked",
+       "Order 18: is in B, but not in A",
        "Only in B"
       ]
      ],
-     "why": "First link by number, then compare the fields. Then each order lands in exactly one pile."
+     "why": "First see whether the number is in both lists, and only then compare the date. Each pile has its own kind of cause. Only in B: someone forgot to book the order. In both but different: one of the two dates is wrong."
     },
     {
      "q": "Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Choose all that apply.",
@@ -2757,7 +2757,7 @@ export default {
     {
      "q": "Last week’s number is three points higher today than in the meeting back then, with no explanation. What is the biggest risk?",
      "options": [
-      "The team gets a gloomier picture of last week than was needed",
+      "The team gets a gloomier picture of last week",
       "Last week’s decision has to be taken again and written down anew",
       "People start to doubt the numbers that have not changed as well",
       "The trend line over the quarter cannot be read with those three points"
@@ -2800,7 +2800,7 @@ export default {
      "options": [
       "Let us go through them together, and you decide which ones count",
       "Fine, you know these complaints better than I do, so I will rebook them",
-      "I will not rebook them and will tell the board that you asked me to",
+      "I will not rebook them and will tell senior management that you asked",
       "Let us check them against our definition of a complaint and note that"
      ],
      "answer": "Let us check them against our definition of a complaint and note that",
@@ -2957,7 +2957,7 @@ export default {
      "q": "A board shows only “average lead time 12 days”, measured from order to delivery. Which of these things can you not get from that one number?",
      "options": [
       "That lead time is counted in days and not in hours",
-      "How long the orders took altogether, on average",
+      "How long the orders took on average, taken together",
       "That the number covers more than a single order at once",
       "Whether some orders took far longer than the others"
      ],
@@ -3666,7 +3666,7 @@ export default {
       "Because management wants percentages rather than days"
      ],
      "answer": "Because one heavy case barely moves a summary of many",
-     "why": "The heavy case does count, but drowns in the mass. So you look it up separately."
+     "why": "An average or percentage covers all cases together. One fault of a whole day among a thousand short ones hardly changes that number. So the report is correct, and still you read nothing about it. That is why you look up the worst cases separately."
     },
     {
      "q": "You are writing a report on power cuts for senior management. The share fixed on time is good. A technician tells you about a customer who lost power four times in one month. What do you do?",
@@ -3713,10 +3713,10 @@ export default {
       "Nobody; you leave the wall board as it is",
       "The manager’s crew, to gather support",
       "Senior management, at the very next meeting they have",
-      "Your own project lead, and you leave it at that"
+      "Your own project lead, who decides what happens next"
      ],
-     "answer": "Your own project lead, and you leave it at that",
-     "why": "A suspicion of intent goes only to your project lead. He follows the client’s rules. Telling others or going straight up harms someone without proof."
+     "answer": "Your own project lead, who decides what happens next",
+     "why": "You have a suspicion, not proof. If you tell others or go to senior management, you may harm someone who did nothing wrong. If you keep silent, nobody looks into it. Your project lead knows the agreements with the client and can have it checked properly."
     }
    ],
    "practice": [

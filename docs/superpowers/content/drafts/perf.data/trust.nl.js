@@ -72,7 +72,7 @@ export default {
           q: 'Een monteur schrijft zijn rijtijd na de dienst op. De ene dag schat hij te ruim, de andere dag te krap. Wat voor fout is dat?',
           options: ['Ruis, want de afwijking gaat de ene keer omhoog, dan omlaag', 'Een vaste afwijking, want hij meet de rijtijd niet met een klok', 'Geen fout, want over een hele week komt het op nul uit', 'Een keuzefout, omdat hij zelf bepaalt wat hij opschrijft'],
           answer: 'Ruis, want de afwijking gaat de ene keer omhoog, dan omlaag',
-          why: 'Het gaat naar twee kanten. Een klok ontbreekt wel, maar daarmee wordt de fout nog niet scheef.',
+          why: 'Soms te ruim, soms te krap: zo’n fout naar twee kanten heet ruis. Een vaste afwijking zou het zijn als hij steeds te weinig opschreef. Dat er geen klok is, zegt nog niet welke van de twee het is. En over een week hoeft het niet precies op nul uit te komen.',
         },
         {
           q: 'Een planner zet de einddatum van een klus vaak een dag te laat in het systeem. Een collega wil een jaar meten in plaats van een maand, om de doorlooptijd scherp te krijgen. Wat is het beste advies?',
@@ -244,7 +244,7 @@ export default {
           q: 'Na een ochtend meekijken blijken vier korte stops niet ingevoerd en staat er één dubbel. Hoe meld je dat het beste aan de teamleider?',
           options: ['De stilstand op het bord is vooral te laag, door gemiste korte stops', 'Het cijfer op het bord klopt niet, dus daar sturen we niet op', 'Vier stops te weinig en één dubbel, dus per saldo valt het wel mee', 'Het invoeren gaat slordig, dus we moeten de operators daarop aanspreken'],
           answer: 'De stilstand op het bord is vooral te laag, door gemiste korte stops',
-          why: 'Richting en aard van de fout zijn wat hij nodig heeft. Fouten tegen elkaar wegstrepen verbergt dat korte stops ontbreken.',
+          why: 'De teamleider moet weten welke kant het cijfer op wijkt, en waardoor. Dan kan hij er iets mee: korte stops makkelijker laten invoeren. Streep je de dubbele tegen een gemiste weg, dan lijkt het mee te vallen en blijft het probleem bestaan.',
         },
         {
           q: 'In maart heb je nagekeken of de tijden die een ploeg noteert kloppen. Daarna komt er een nieuwe ploeg, met een ander formulier. Wat doe je met de uitkomst van maart?',
@@ -456,7 +456,7 @@ export default {
           q: 'Je hebt 20 willekeurig gekozen werkbonnen nagekeken en geen fout gevonden. Wat zeg je het beste tegen de manager?',
           options: ['We vonden niets, maar een deel van de bonnen kan nog fout zijn', 'De registratie is hiermee bewezen goed, nakijken kan stoppen', 'Twintig bonnen zeggen niets, we moeten de hele stapel nakijken', 'Het percentage fouten is nul, dat kunnen we zo op het bord zetten'],
           answer: 'We vonden niets, maar een deel van de bonnen kan nog fout zijn',
-          why: 'Twintig schone bonnen is goed nieuws, geen bewijs. Of dat genoeg is, hangt af van het besluit.',
+          why: 'Twintig goede bonnen is goed nieuws, maar geen bewijs. Stel dat één op de twintig bonnen fout is. Dan trek je nog ruim één op de drie keer twintig goede. Of twintig genoeg is, hangt af van wat je met het cijfer gaat besluiten.',
         },
         {
           q: 'Een collega meldt: “90 procent van de klachten is binnen een week opgelost.” Welke vragen helpen je beslissen of je erop kunt sturen? Kies alle juiste antwoorden.',
@@ -605,9 +605,9 @@ export default {
         },
         {
           q: 'Een manager wil teamleiders een doel geven op de netheidsscore van hun eigen afdeling. Wat is het beste voorstel?',
-          options: ['Het doel invoeren en de teamleiders elkaars afdeling laten scoren', 'Eerst bespreken, en een doel pas als de beoordelaars het eens zijn', 'De scores schrappen, want een oordeel is geen cijfer om op te sturen', 'Het doel invoeren met een hogere norm, zodat opruimen meer loont'],
-          answer: 'Eerst bespreken, en een doel pas als de beoordelaars het eens zijn',
-          why: 'Zonder overeenstemming meet het doel ook wie scoorde. Elkaar scoren lost dat niet op en voegt een belang toe.',
+          options: ['Het doel invoeren en de teamleiders elkaars afdeling laten scoren', 'Eerst zorgen dat beoordelaars hetzelfde scoren, dan pas een doel', 'De scores schrappen, want een oordeel is geen cijfer om op te sturen', 'Het doel invoeren met een hogere norm, zodat opruimen meer loont'],
+          answer: 'Eerst zorgen dat beoordelaars hetzelfde scoren, dan pas een doel',
+          why: 'Geeft de ene beoordelaar een 2 en de andere een 4, dan hangt het van de beoordelaar af of je het doel haalt. Laat je teamleiders elkaar scoren, dan kunnen ze elkaar matsen of juist dwarszitten. Een hogere norm maakt het oordeel niet eerlijker.',
         },
       ],
       practice: [

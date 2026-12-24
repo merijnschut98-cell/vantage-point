@@ -74,7 +74,7 @@ export default {
           q: 'A board shows only “average lead time 12 days”, measured from order to delivery. Which of these things can you not get from that one number?',
           options: [
             'That lead time is counted in days and not in hours',
-            'How long the orders took altogether, on average',
+            'How long the orders took on average, taken together',
             'That the number covers more than a single order at once',
             'Whether some orders took far longer than the others',
           ],
@@ -603,7 +603,7 @@ export default {
             'Because management wants percentages rather than days',
           ],
           answer: 'Because one heavy case barely moves a summary of many',
-          why: 'The heavy case does count, but drowns in the mass. So you look it up separately.',
+          why: 'An average or percentage covers all cases together. One fault of a whole day among a thousand short ones hardly changes that number. So the report is correct, and still you read nothing about it. That is why you look up the worst cases separately.',
         },
         {
           q: 'You are writing a report on power cuts for senior management. The share fixed on time is good. A technician tells you about a customer who lost power four times in one month. What do you do?',
@@ -650,10 +650,10 @@ export default {
             'Nobody; you leave the wall board as it is',
             'The manager’s crew, to gather support',
             'Senior management, at the very next meeting they have',
-            'Your own project lead, and you leave it at that',
+            'Your own project lead, who decides what happens next',
           ],
-          answer: 'Your own project lead, and you leave it at that',
-          why: 'A suspicion of intent goes only to your project lead. He follows the client’s rules. Telling others or going straight up harms someone without proof.',
+          answer: 'Your own project lead, who decides what happens next',
+          why: 'You have a suspicion, not proof. If you tell others or go to senior management, you may harm someone who did nothing wrong. If you keep silent, nobody looks into it. Your project lead knows the agreements with the client and can have it checked properly.',
         },
       ],
       practice: [

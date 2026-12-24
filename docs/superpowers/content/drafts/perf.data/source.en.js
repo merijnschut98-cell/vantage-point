@@ -114,7 +114,7 @@ export default {
           q: 'A dashboard shows what share of new power connections was finished on time this quarter. It looks too good. You have one hour to find out if something is wrong. What do you do?',
           options: ['Work out the whole quarter once more from the same extract', 'For one day, check every connection with whoever did the work', 'Talk with the manager about which figure was expected', 'Go through the dashboard formula line by line with IT'],
           answer: 'For one day, check every connection with whoever did the work',
-          why: 'For a single day, an hour is enough to ask whether the work was really finished on the date in the system. If not, you know where to look further. If you calculate again from the same records, any mistakes in those records simply stay.',
+          why: 'For a single day, an hour is enough to ask whether the work was really finished on the date in the system. If not, you know where to look further. Calculating again or going through the formula will not find such a wrong date: the records themselves stay wrong.',
         },
       ],
       situation: {
@@ -240,7 +240,7 @@ export default {
           q: 'An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?',
           options: ['Work out the share on those 90, as that is a solid sample', 'Stick with the 90, as an estimate is weaker than a system count', 'Ask what the selection took in, such as channels and statuses', 'Put both totals on the slide, with a footnote about the gap'],
           answer: 'Ask what the selection took in, such as channels and statuses',
-          why: 'A gap this large points to something left out of the selection. Those 90 are not a random handful.',
+          why: 'A gap this large points to something left out of the selection, for example all complaints by phone. Then those 90 are not a sample, because one kind is missing altogether. So a percentage of them says nothing about the 300.',
         },
         {
           q: 'Your extract has a work order that, according to the system, was finished a day before it was reported. What do you do with it?',
@@ -307,7 +307,7 @@ export default {
           q: 'The planning system counts 52 finished jobs, the team leader’s Excel list 47. What gets you furthest?',
           options: ['Take the average of the two and put that number on the board', 'Agree that the planning system is right, since it is the official one', 'Find out which jobs are in the one list and missing from the other', 'Show both numbers, so the reader can choose which one is right'],
           answer: 'Find out which jobs are in the one list and missing from the other',
-          why: 'Five is only the net gap. Only job by job do you see what is going on.',
+          why: 'The gap is five, but more jobs may be wrong. Perhaps the list lacks eight and the system lacks three. If you put the jobs side by side one by one, you see which they are and why. An average or an official system does not tell you that.',
         },
       ],
       parts: [
@@ -411,7 +411,7 @@ export default {
           why: 'A small handful from the pile often shows the cause, and you can then fix it for all 30. Working through every one fits when there are only a few, or when the handful shows no shared cause.',
         },
         {
-          q: 'The board asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?',
+          q: 'Senior management asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?',
           options: ['The work order, as it is the technicians’ official record', 'The source with the earliest time, since then the customer was helped first', 'The average of both sources, so neither crew is put in the right', 'The grid measurement, since it records what the question is about'],
           answer: 'The grid measurement, since it records what the question is about',
           why: 'The question is about power at the customer. The work order says when the job was closed.',
@@ -431,15 +431,15 @@ export default {
       ],
       practice: [
         {
-          q: 'A is the work order system, B the team leader’s list. Match each order with its pile.',
+          q: 'You compare two lists of orders. List A comes from the work order system, list B is kept by the team leader. You sort the orders into piles to see where the gap is. Which pile does each order belong in?',
           kind: 'match',
           pairs: [
             ['Order 12: done on 3 May in A, on 4 May in B', 'In both, different'],
             ['Order 15: done on 6 May in A and in B', 'In both and equal'],
-            ['Order 17: booked, but not on the list', 'Only in A'],
-            ['Order 18: on the list, but not booked', 'Only in B'],
+            ['Order 17: is in A, but not in B', 'Only in A'],
+            ['Order 18: is in B, but not in A', 'Only in B'],
           ],
-          why: 'First link by number, then compare the fields. Then each order lands in exactly one pile.',
+          why: 'First see whether the number is in both lists, and only then compare the date. Each pile has its own kind of cause. Only in B: someone forgot to book the order. In both but different: one of the two dates is wrong.',
         },
         {
           q: 'Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Choose all that apply.',
@@ -569,7 +569,7 @@ export default {
       recall: [
         {
           q: 'Last week’s number is three points higher today than in the meeting back then, with no explanation. What is the biggest risk?',
-          options: ['The team gets a gloomier picture of last week than was needed', 'Last week’s decision has to be taken again and written down anew', 'People start to doubt the numbers that have not changed as well', 'The trend line over the quarter cannot be read with those three points'],
+          options: ['The team gets a gloomier picture of last week', 'Last week’s decision has to be taken again and written down anew', 'People start to doubt the numbers that have not changed as well', 'The trend line over the quarter cannot be read with those three points'],
           answer: 'People start to doubt the numbers that have not changed as well',
           why: 'If you cannot see why one number moved, you do not know which other numbers may move.',
         },
@@ -588,7 +588,7 @@ export default {
         },
         {
           q: 'For the quarterly report a manager wants three complaints booked as “questions”: “They were not real complaints.” What do you say?',
-          options: ['Let us go through them together, and you decide which ones count', 'Fine, you know these complaints better than I do, so I will rebook them', 'I will not rebook them and will tell the board that you asked me to', 'Let us check them against our definition of a complaint and note that'],
+          options: ['Let us go through them together, and you decide which ones count', 'Fine, you know these complaints better than I do, so I will rebook them', 'I will not rebook them and will tell senior management that you asked', 'Let us check them against our definition of a complaint and note that'],
           answer: 'Let us check them against our definition of a complaint and note that',
           why: 'The manager may be right. You test that against the agreement, and the result can be traced afterwards. If the manager decides, someone with a stake sets the number.',
         },

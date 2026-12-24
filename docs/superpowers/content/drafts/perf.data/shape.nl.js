@@ -609,7 +609,7 @@ export default {
             'Omdat de directie de percentages wil zien en niet de dagen',
           ],
           answer: 'Omdat één zwaar geval weinig doet met een samenvatting van velen',
-          why: 'Het zware geval telt wel mee, maar gaat onder in de massa. Daarom zoek je het apart op.',
+          why: 'Een gemiddelde of percentage gaat over alle gevallen samen. Eén storing van een hele dag tussen duizend korte verandert dat getal bijna niet. Het rapport klopt dus, en toch lees je er niets over. Daarom zoek je de ergste gevallen apart op.',
         },
         {
           q: 'Je maakt voor de directie een rapport over stroomstoringen. Het deel dat op tijd is verholpen, is goed. Een monteur noemt je een klant die in één maand vier keer zonder stroom zat. Wat doe je?',
@@ -656,10 +656,10 @@ export default {
             'Met niemand; je laat het bord zoals het nu is',
             'Met de ploeg van de manager, om steun te verzamelen',
             'Met de directie, in de eerstvolgende vergadering',
-            'Met je eigen projectleider, en daar laat je het bij',
+            'Met je eigen projectleider, die bepaalt wat er gebeurt',
           ],
-          answer: 'Met je eigen projectleider, en daar laat je het bij',
-          why: 'Een vermoeden van opzet bespreek je alleen met je projectleider. Hij volgt de regels van de klant. Rondvertellen of direct naar boven stappen schaadt iemand zonder bewijs.',
+          answer: 'Met je eigen projectleider, die bepaalt wat er gebeurt',
+          why: 'Je hebt een vermoeden, geen bewijs. Vertel je het rond of stap je naar de directie, dan beschadig je misschien iemand die niets fout deed. Zwijg je, dan zoekt niemand het uit. Je projectleider kent de afspraken met de klant en kan het netjes laten nagaan.',
         },
       ],
       practice: [

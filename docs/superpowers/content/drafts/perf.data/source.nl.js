@@ -114,7 +114,7 @@ export default {
           q: 'Een dashboard zegt welk deel van de nieuwe stroomaansluitingen dit kwartaal op tijd klaar was. Het lijkt te mooi. Je hebt één uur om na te gaan of er iets mis is. Wat doe je?',
           options: ['Het kwartaal nog eens uitrekenen met dezelfde uitdraai', 'Voor één dag elke aansluiting navragen bij wie hem uitvoerde', 'Met de manager bespreken welk cijfer hij had verwacht', 'De formule van het dashboard met IT regel voor regel nalopen'],
           answer: 'Voor één dag elke aansluiting navragen bij wie hem uitvoerde',
-          why: 'Voor één dag lukt het in een uur om na te vragen of het werk echt klaar was op de datum in het systeem. Klopt dat niet, dan weet je waar je verder moet zoeken. Reken je opnieuw met dezelfde regels, dan blijven fouten in die regels gewoon staan.',
+          why: 'Voor één dag lukt het in een uur om na te vragen of het werk echt klaar was op de datum in het systeem. Klopt dat niet, dan weet je waar je verder zoekt. Opnieuw rekenen of de formule nalopen vindt zo’n foute datum niet: de regels zelf blijven dan fout.',
         },
       ],
       situation: {
@@ -240,7 +240,7 @@ export default {
           q: 'Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?',
           options: ['Het percentage op die 90 regels uitrekenen, dat is een flinke steekproef', 'De 90 uit de uitdraai aanhouden, want een schatting is minder hard', 'Navragen wat de selectie meenam, zoals welke kanalen en welke statussen', 'Beide aantallen op de slide zetten, met een voetnoot over het verschil'],
           answer: 'Navragen wat de selectie meenam, zoals welke kanalen en welke statussen',
-          why: 'Zo’n groot verschil wijst op iets wat buiten de selectie viel. Die 90 zijn geen willekeurige greep.',
+          why: 'Zo’n groot verschil wijst op iets wat buiten de selectie viel, bijvoorbeeld alle klachten per telefoon. Dan zijn die 90 geen steekproef, want één soort ontbreekt helemaal. Een percentage daarover zegt dus niets over de 300.',
         },
         {
           q: 'In je uitdraai staat een werkorder die volgens het systeem een dag vóór de melding al klaar was. Wat doe je ermee?',
@@ -307,7 +307,7 @@ export default {
           q: 'Het planningssysteem telt 52 afgeronde klussen, de Excellijst van de teamleider 47. Wat levert het meeste op?',
           options: ['Het gemiddelde van de twee nemen en dat getal op het bord zetten', 'Afspreken dat het planningssysteem gelijk heeft, want dat is officieel', 'Uitzoeken welke klussen in de ene lijst staan en niet in de andere', 'Beide getallen tonen, zodat de lezer zelf kan kiezen welke klopt'],
           answer: 'Uitzoeken welke klussen in de ene lijst staan en niet in de andere',
-          why: 'Vijf is alleen het netto verschil. Pas per klus zie je wat er aan de hand is.',
+          why: 'Het verschil is vijf, maar er kunnen meer klussen niet kloppen. Misschien mist de lijst er acht en het systeem drie. Leg je de klussen één voor één naast elkaar, dan zie je welke het zijn en waarom. Een gemiddelde of een officieel systeem vertelt je dat niet.',
         },
       ],
       parts: [
@@ -431,15 +431,15 @@ export default {
       ],
       practice: [
         {
-          q: 'A is het werkordersysteem, B de lijst van de teamleider. Koppel elke order aan zijn stapel.',
+          q: 'Je vergelijkt twee lijsten met orders. Lijst A komt uit het werkordersysteem, lijst B houdt de teamleider zelf bij. Je verdeelt de orders in stapels om te zien waar het verschil zit. In welke stapel hoort elke order?',
           kind: 'match',
           pairs: [
             ['Order 12: in A klaar op 3 mei, in B op 4 mei', 'In beide, verschillend'],
             ['Order 15: in A en in B klaar op 6 mei', 'In beide en gelijk'],
-            ['Order 17: wel geboekt, niet op de lijst', 'Alleen in A'],
-            ['Order 18: wel op de lijst, niet geboekt', 'Alleen in B'],
+            ['Order 17: staat in A, maar niet in B', 'Alleen in A'],
+            ['Order 18: staat in B, maar niet in A', 'Alleen in B'],
           ],
-          why: 'Eerst op nummer koppelen, dan de velden vergelijken. Zo komt elke order in precies één stapel.',
+          why: 'Kijk eerst of het nummer in beide lijsten staat, en vergelijk dan pas de datum. Elke stapel heeft een eigen soort oorzaak. Alleen in B: iemand vergat de order te boeken. In beide maar verschillend: een van de twee datums klopt niet.',
         },
         {
           q: 'Twee systemen geven een ander cijfer over hetzelfde. Je moet kiezen op welke van de twee het team een besluit neemt. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',

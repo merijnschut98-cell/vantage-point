@@ -72,7 +72,7 @@ export default {
           q: 'A technician writes down his driving time after the shift. One day he guesses too high, the next too low. What kind of error is that?',
           options: ['Noise, because the gap goes up one time and down the next', 'Bias, because he does not measure the drive with a clock', 'No error, because over a whole week it comes out at zero', 'A choosing error, because it is he who decides what to write down'],
           answer: 'Noise, because the gap goes up one time and down the next',
-          why: 'It goes both ways. There is no clock, but that alone does not make the error lean.',
+          why: 'Sometimes too high, sometimes too low: an error that goes both ways is called noise. It would be bias if he wrote down too little time after time. That there is no clock does not tell you which of the two it is. And over a week it need not come out at exactly zero.',
         },
         {
           q: 'A planner often enters the end date of a job a day late. A colleague wants to measure a year instead of a month to get the lead time sharp. What is the best advice?',
@@ -244,7 +244,7 @@ export default {
           q: 'After a morning of watching, four short stops turn out not to be entered and one is in twice. What is the best way to report that to the team leader?',
           options: ['The downtime on the board is mainly too low, from missed short stops', 'The number on the board is wrong, so we do not steer by it', 'Four stops short and one double, so on balance it is not so bad', 'The entering is sloppy, so we will have to take it up with the operators'],
           answer: 'The downtime on the board is mainly too low, from missed short stops',
-          why: 'He needs the direction and the kind of error. Netting them off hides that short stops are missing.',
+          why: 'The team leader needs to know which way the number leans, and why. Then he can act: make short stops easier to enter. If you cancel the double one against a missed one, it seems not so bad and the problem stays.',
         },
         {
           q: 'In March you checked whether the times one crew writes down are right. After that a new crew takes over, with a different form. What do you do with the March result?',
@@ -273,8 +273,8 @@ export default {
         {
           q: 'You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Pick all the right answers.',
           kind: 'all',
-          options: ['Watching at the workplace', 'The logbook of the fault line', 'A chart from the system covering a year', 'The paper job sheets of a day', 'An extract from the same system'],
-          answers: ['Watching at the workplace', 'The logbook of the fault line', 'The paper job sheets of a day'],
+          options: ['Watching at the workplace', 'The logbook of the breakdown service', 'A chart from the system covering a year', 'The paper job sheets of a day', 'An extract from the same system'],
+          answers: ['Watching at the workplace', 'The logbook of the breakdown service', 'The paper job sheets of a day'],
           why: 'Those three arise outside the system. An extract and a chart show what is in it, not what is missing.',
         },
       ],
@@ -456,7 +456,7 @@ export default {
           q: 'You have checked 20 job sheets picked at random and found no error. What is best to tell the manager?',
           options: ['We found nothing, but a share of the sheets may still be wrong', 'This proves that the recording is good, so the checking can now stop', 'Twenty sheets say nothing, we must go through the whole pile', 'The share of errors is zero, so we can put that on the board'],
           answer: 'We found nothing, but a share of the sheets may still be wrong',
-          why: 'Twenty clean sheets is good news, not proof. Whether that is enough depends on the decision.',
+          why: 'Twenty good sheets is good news, but not proof. Say one in twenty sheets is wrong. Then more than one time in three you will still draw twenty good ones. Whether twenty is enough depends on what you are going to decide with the number.',
         },
         {
           q: 'A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Pick all the right answers.',
@@ -605,9 +605,9 @@ export default {
         },
         {
           q: 'A manager wants to give team leaders a target on the tidiness score of their own department. What is the best proposal?',
-          options: ['Bring in the target and let team leaders score each other', 'Talk about it first, and set a target only once scorers agree', 'Drop the scores, since a judgement is not a number you can steer by', 'Bring in the target with a higher norm, so that tidying up pays more'],
-          answer: 'Talk about it first, and set a target only once scorers agree',
-          why: 'Without agreement the target also measures who scored. Scoring each other does not solve that and adds an interest.',
+          options: ['Bring in the target and let team leaders score one another’s department', 'First make sure scorers give the same score, then set a target', 'Drop the scores, since a judgement is not a number you can steer by', 'Bring in the target with a higher norm, so that tidying up pays more'],
+          answer: 'First make sure scorers give the same score, then set a target',
+          why: 'If one scorer gives a 2 and another a 4, reaching the target depends on who came to look. If team leaders score each other, they may do each other favours or get in each other’s way. A higher norm does not make the judgement any fairer.',
         },
       ],
       practice: [

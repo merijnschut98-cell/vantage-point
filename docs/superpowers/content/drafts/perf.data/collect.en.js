@@ -265,7 +265,7 @@ export default {
           q: 'A maintenance manager wants to follow waiting time for parts and has a new form ready. What do you do before he hands it out?',
           options: ['You have the quality department check the layout of the form', 'You check what work orders and the stores system already keep on this', 'You ask the technicians whether they find the new form useful and clear', 'You agree with him beforehand which target the waiting time has to reach'],
           answer: 'You check what work orders and the stores system already keep on this',
-          why: 'Request and issue may already be stored with a time stamp. Then the form needs to ask far less, or nothing.',
+          why: 'The system may already record when a part was requested and when it was handed out. The time in between is the waiting time. Then the technicians have far less to fill in, or nothing.',
         },
         {
           q: 'An engineer wants to add the field “oil temperature” to the stop sheet, “because it might be useful one day”. What is your reaction?',
@@ -359,7 +359,7 @@ export default {
           q: 'You want to know what a maintenance technician most often has to wait for. The system does not record it. What is a sensible first step?',
           options: ['Have technicians tally briefly, for a few weeks, what they wait for', 'Have technicians record their whole working day and waiting time by the minute from now on', 'Wait until the system has been changed and can track this itself', 'Have the planner estimate the causes and put those on the board'],
           answer: 'Have technicians tally briefly, for a few weeks, what they wait for',
-          why: 'A short, bounded collection gives an answer without a lasting burden. The rest takes long, costs too much or is a guess.',
+          why: 'After a few weeks of tallying you see which cause comes up most, and then it stops again. Tracking every minute is far more work, waiting for a new system takes long and an estimate by the planner is a guess.',
         },
       ],
       parts: [
@@ -446,7 +446,7 @@ export default {
           q: 'A grid operator wants to know how often technicians are missing a part during a visit. Noting every visit is too much. Which sample gives the best picture?',
           options: ['The visits of the two technicians who usually record the most neatly', 'The visits that fall on a Monday, because planning is quietest then', 'The visits that a technician himself thinks are worth the effort of noting', 'Every seventh visit in the planning, across all technicians and weekdays'],
           answer: 'Every seventh visit in the planning, across all technicians and weekdays',
-          why: 'That way every visit has a chance. The other three select by technician, day or own judgement, and that colours the outcome.',
+          why: 'That way all technicians and all days count, so the sample looks like the real work. If you pick the neat technicians or the quiet Monday, fewer parts may be missing than normal. The number then looks better than it is.',
         },
         {
           q: 'A team wants to know whether a new clamp shortens a swap time of about 90 seconds. They now note whole minutes. What do you say?',
