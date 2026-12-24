@@ -126,7 +126,7 @@ export default {
     {
       id: 's5',
       kind: 'choose',
-      if: { bellen: 'Dit is de zevende keer in acht weken dat ze belt, steeds buiten je werk voor de nieuwe klant om.', nazorg: 'De vier nazorgmomenten zijn op; het laatste was twee weken geleden.' },
+      if: { bellen: 'Marieke is je blijven bellen: zes keer in acht weken, steeds buiten je werk voor de nieuwe klant om.', nazorg: 'De vier nazorgmomenten zijn op; het laatste was twee weken geleden.' },
       scene: 'Acht weken later werk je bij de nieuwe klant en staat er met de wasserij geen afspraak meer open. Het aandeel karren dat op tijd vertrekt, was twee weken achter elkaar 88 procent. Het doel is 92. Marieke belt om 17:30.',
       said: [{ who: 'marieke', line: 'Kun jij even komen fixen? Jij zag het altijd meteen.' }],
       q: 'Wat doe je?',

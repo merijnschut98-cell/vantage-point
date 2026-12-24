@@ -126,7 +126,7 @@ export default {
     {
       id: 's5',
       kind: 'choose',
-      if: { bellen: 'This is the seventh call in eight weeks, each one on top of your work for the new client.', nazorg: 'The four aftercare sessions are used up; the last one was two weeks ago.' },
+      if: { bellen: 'Marieke has kept calling: six times in eight weeks, each time on top of your work for the new client.', nazorg: 'The four aftercare sessions are used up; the last one was two weeks ago.' },
       scene: 'Eight weeks later you are working at the new client and nothing is agreed with the laundry any more. The share of trolleys leaving on time has been 88 percent two weeks in a row. The target is 92. Marieke calls at 17:30.',
       said: [{ who: 'marieke', line: 'Can you come and fix it? You always saw it at once.' }],
       q: 'What do you do?',
