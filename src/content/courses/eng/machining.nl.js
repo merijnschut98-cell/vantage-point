@@ -1135,7 +1135,7 @@ export default {
           title: 'Een behuizing op vijf kanten',
           example: {
             kind: 'faded',
-            text: 'Een aluminium behuizing heeft kenmerken op vijf kanten. Op een drieassige machine kost hij 4 opspanningen, op een vijfassige 1. Aannames: series van 50 stuks, 40 series per jaar. Elke extra opspanning kost per serie 30 minuten ombouwen en inmeten, plus 3 minuten per stuk om om te spannen.\n\nPer serie scheelt dat 3 × 30 = 90 minuten ombouwen, en 3 × 3 × 50 = 450 minuten omspannen.',
+            text: 'Een aluminium behuizing heeft kenmerken op vijf kanten. Op een drieassige machine kost hij 4 opspanningen (één kant is zo simpel dat je die van bovenaf meefreest), op een vijfassige 1. Aannames: series van 50 stuks, 40 series per jaar. Elke extra opspanning kost per serie 30 minuten ombouwen en inmeten, plus 3 minuten per stuk om om te spannen.\n\nPer serie scheelt dat 3 × 30 = 90 minuten ombouwen, en 3 × 3 × 50 = 450 minuten omspannen.',
             ask: 'Hoeveel uur per jaar scheelt dat, en wat wil je nog meer weten voordat je de investering steunt?',
             reveal: '90 + 450 = 540 minuten = 9 uur per serie; × 40 series = 360 uur per jaar. Dat is ongeveer een vijfde van de uren van één ploeg van 8 uur in een jaar van 220 werkdagen (1.760 uur).\n\nVraag daarnaast naar de afkeur op maten tussen twee kanten, die bij één opspanning grotendeels verdwijnt, en naar de bezetting: kan de vijfassige machine de vrijgekomen uren vullen? Zet het naast het verschil in machineprijs en uurtarief.',
           },
@@ -1319,8 +1319,8 @@ export default {
         },
         {
           q: 'Op tekening heeft een gat van Ø10 een tolerantie van 0 tot +0,015 mm. Is een gewone boor genoeg?',
-          options: ['Ja, een boor van Ø10 maakt een gat van Ø10', 'Ja, als de boor scherp is en het toerental goed', 'Nee, zo’n gat vraagt een grotere boor en een lagere voeding', 'Nee: het gat wordt te ruw, dus er volgt een ruimer'],
-          answer: 'Nee: het gat wordt te ruw, dus er volgt een ruimer',
+          options: ['Ja, een boor van Ø10 maakt een gat van Ø10', 'Ja, als de boor scherp is en het toerental goed', 'Nee, zo’n gat vraagt een grotere boor en een lagere voeding', 'Nee: een geboord gat is te onnauwkeurig, dus er volgt een ruimer'],
+          answer: 'Nee: een geboord gat is te onnauwkeurig, dus er volgt een ruimer',
           why: 'Een geboord gat komt een paar honderdsten tot een tiende te groot uit, meer dan de hele tolerantie van 0,015 mm.',
         },
         {
@@ -1816,7 +1816,7 @@ export default {
           kind: 'all',
           options: ['Een boor die wegloopt', 'Een grote uitsteeklengte', 'Een te strakke positietolerantie op de tekening', 'Een verkeerde offset', 'Een mal die niet goed positioneert'],
           answers: ['Een boor die wegloopt', 'Een grote uitsteeklengte', 'Een verkeerde offset', 'Een mal die niet goed positioneert'],
-          why: 'Wegloop, uitsteeklengte, offsets en een slechte mal verschuiven allemaal het hart van het gat. De dikte van een tekeningslijn doet niets op de machine.',
+          why: 'Wegloop, uitsteeklengte, offsets en een slechte mal verschuiven allemaal het hart van het gat. Een strakke tolerantie op de tekening verschuift het gat niet, die laat alleen minder ruimte.',
         },
       ],
       situation: {
@@ -2484,14 +2484,14 @@ export default {
     },
     {
       id: 'eng.machining.toolbasics',
-      gist: 'Snijgereedschap moet hard blijven als het heet is: hardmetaal snijdt zo’n drie tot vier keer sneller dan HSS maar is bros.',
+      gist: 'Snijgereedschap moet hard blijven als het heet is: hardmetaal snijdt minstens drie tot vier keer sneller dan HSS maar is bros.',
       figure: 'eng.machining.insert',
       title: 'Snijgereedschap: materialen, wisselplaten en houders',
       pre: [
         {
           q: 'Waarom verspanen de meeste CNC-bedrijven met hardmetaal en niet met gereedschapsstaal (HSS)?',
-          options: ['Hardmetaal is goedkoper in aanschaf en blijft goed in het magazijn', 'Hardmetaal blijft hard bij hitte, dus het snijdt ongeveer drie tot vier keer sneller', 'Hardmetaal is op de werkvloer makkelijker te slijpen', 'HSS is te zacht om welk staal dan ook te snijden'],
-          answer: 'Hardmetaal blijft hard bij hitte, dus het snijdt ongeveer drie tot vier keer sneller',
+          options: ['Hardmetaal is goedkoper in aanschaf en blijft goed in het magazijn', 'Hardmetaal blijft hard bij hitte, dus het snijdt minstens drie tot vier keer sneller', 'Hardmetaal is op de werkvloer makkelijker te slijpen', 'HSS is te zacht om welk staal dan ook te snijden'],
+          answer: 'Hardmetaal blijft hard bij hitte, dus het snijdt minstens drie tot vier keer sneller',
           why: 'In constructiestaal draait een HSS-boor zo’n 20 tot 30 m/min, een massief hardmetalen boor zo’n 80 tot 120 m/min.',
         },
       ],
@@ -2500,7 +2500,7 @@ export default {
           id: 'material',
           title: 'HSS, hardmetaal en coating',
           teach: [
-            'Snijgereedschap is een harde, scherpe kant die een spaan van een zachter werkstuk afschilt. Die snijkant wordt erg heet, dus het gereedschapsmateriaal moet hard blijven als het heet is.\n\nHSS (snelstaal, high-speed steel) is taai gereedschapsstaal: goedkoop, makkelijk scherp te slijpen, gebruikt voor kleine boren, tappen en speciaal gereedschap. Hardmetaal is piepkleine korrels wolfraamcarbide, gebonden met kobalt: veel harder, en het blijft hard als het heet is, dus het snijdt zo’n drie tot vier keer sneller. Maar het is bros.',
+            'Snijgereedschap is een harde, scherpe kant die een spaan van een zachter werkstuk afschilt. Die snijkant wordt erg heet, dus het gereedschapsmateriaal moet hard blijven als het heet is.\n\nHSS (snelstaal, high-speed steel) is taai gereedschapsstaal: goedkoop, makkelijk scherp te slijpen, gebruikt voor kleine boren, tappen en speciaal gereedschap. Hardmetaal is piepkleine korrels wolfraamcarbide, gebonden met kobalt: veel harder, en het blijft hard als het heet is, dus het snijdt minstens drie tot vier keer sneller. Maar het is bros.',
             'Het meeste hardmetalen gereedschap heeft een coating: een laagje van een paar duizendste millimeter dat tegen hitte en slijtage kan. Je ziet het als kleur: goud, grijsviolet, zwart.\n\nDunne lagen (PVD, zo’n 1 tot 7 µm) houden de snijkant scherp en passen bij frezen, waar de snede steeds begint en stopt. Dikkere lagen (CVD, zo’n 5 tot 20 µm) kunnen tegen hitte en passen bij doorlopend draaien van staal.',
           ],
           why: [
@@ -2566,7 +2566,7 @@ export default {
           title: 'Een stalen as voordraaien',
           example: {
             kind: 'worked',
-            text: 'Een insteller zoekt een wisselplaat om een stalen as voor te draaien. De doos op de plank zegt CNMG 120408 met een P-soort. Lees het: ruit van 80°, beide kanten bruikbaar, maat 12,7 mm, 4,76 mm dik, hoekradius 0,8 mm, voor staal. De goede plaat.\n\nDeze vorm heeft twee bruikbare hoeken van 80° per kant, en twee kanten: 4 snijkanten. Reken €14 per plaat (prijs van dit bedrijf): €3,50 per snijkant. Elke kant doet 70 stuks: €3,50 / 70 = €0,05 aan wisselplaat per stuk.\n\nEen HSS-beitel is goedkoper in aanschaf, maar op zo’n kwart van de snijsnelheid duurt elke snede zo’n vier keer zo lang. Bij €90 per uur machinetijd kost dat veel meer dan vijf cent per stuk.',
+            text: 'Een insteller zoekt een wisselplaat om een stalen as voor te draaien. De doos op de plank zegt CNMG 120408 met een P-soort. Lees het: ruit van 80°, beide kanten bruikbaar, maat 12,7 mm, 4,76 mm dik, hoekradius 0,8 mm, voor staal. De goede plaat.\n\nDeze vorm heeft twee bruikbare hoeken van 80° per kant, en twee kanten: 4 snijkanten. Reken €14 per plaat (prijs van dit bedrijf): €3,50 per snijkant. Elke kant doet 70 stuks: €3,50 / 70 = €0,05 aan wisselplaat per stuk.\n\nEen HSS-beitel is goedkoper in aanschaf, maar op een kwart van de snijsnelheid of minder duurt elke snede minstens vier keer zo lang. Bij €90 per uur machinetijd kost dat veel meer dan vijf cent per stuk.',
           },
           ask: ['r4'],
         },
