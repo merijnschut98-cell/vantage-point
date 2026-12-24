@@ -2459,7 +2459,7 @@ export default {
           kind: 'all',
           options: ['The work falls outside your position', 'The client is big and has a well-known name', 'The sponsor wants confirmation instead of change', 'The price works if the project goes perfectly'],
           answers: ['The work falls outside your position', 'The sponsor wants confirmation instead of change', 'The price works if the project goes perfectly'],
-          why: 'Outside your position, a sponsor who wants confirmation and a price that only works if everything goes right are reasons. A tight diary is not automatically one: decide on your position.',
+          why: 'Outside your position, a sponsor who wants confirmation and a price that only works if everything goes right are reasons. A big client with a well-known name is not one: decide on your position.',
         },
         {
           q: 'In the example you have 60 days booked and an engineering firm offers 100 days. Why is that a problem?',

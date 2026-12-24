@@ -392,7 +392,7 @@ export default {
           id: 'worth',
           title: 'De fee volgt de waarde',
           teach: [
-            'Bij prijzen op waarde (value pricing) bepaalt wat het resultaat waard is de fee, niet het aantal dagen. Alan Weiss, de bekendste voorstander, geeft een vuistregel: de klant moet de fee minstens tien keer terugverdienen. Dat is het rendement op investering (ROI): wat de klant eraan overhoudt, gedeeld door de fee.\n\nRekenen doe je voorzichtig: tel maar een deel van de verwachte baat, afgestemd met de controller, degene bij financiën die de cijfers bewaakt.',
+            'Bij prijzen op waarde (value pricing) bepaalt wat het resultaat waard is de fee, niet het aantal dagen. Alan Weiss, de bekendste voorstander, geeft een vuistregel: de klant moet de fee minstens tien keer terugverdienen. Dat is het rendement op investering (ROI): wat het de klant oplevert, gedeeld door de fee.\n\nRekenen doe je voorzichtig: tel maar een deel van de verwachte baat, afgestemd met de controller, degene bij financiën die de cijfers bewaakt.',
           ],
           why: [
             'Een fee is voor de klant alleen een investering als er veel meer voor terugkomt. Een tienvoud geeft ruimte voor tegenvallers, zoals een baat die lager uitvalt dan gehoopt.',
@@ -502,12 +502,12 @@ export default {
           q: 'Wat hoort bij welk begrip?',
           kind: 'match',
           pairs: [
-            ['Rendement op investering', 'Wat de klant overhoudt, gedeeld door de fee'],
+            ['Rendement op investering', 'Wat het de klant oplevert, gedeeld door de fee'],
             ['Waardegesprek', 'Doelen, meting en waarde, besproken vóór de prijs'],
             ['Succesfee', 'Een deel van de fee hangt af van het resultaat'],
             ['Toerekening', 'Laten zien welk deel van het resultaat van jou kwam'],
           ],
-          why: 'Het rendement is wat de klant overhoudt gedeeld door de fee, het waardegesprek gaat over doelen en waarde vóór de prijs, een succesfee hangt aan het resultaat, en toerekening laat zien welk deel van jou kwam.',
+          why: 'Het rendement is wat het de klant oplevert gedeeld door de fee, het waardegesprek gaat over doelen en waarde vóór de prijs, een succesfee hangt aan het resultaat, en toerekening laat zien welk deel van jou kwam.',
         },
         {
           q: 'De klant biedt 20% van de besparing over twee jaar, zonder vaste fee. Welke bezwaren zijn terecht? Kies alle juiste antwoorden.',
@@ -2363,7 +2363,7 @@ export default {
           why: 'Een tweede project kost een paar uur praten, de klant kent je werk al, en een nieuwe klant kost maanden aan gesprekken en offertes. Resultaat laten zien blijft nodig bij elke klant.',
         },
         {
-          q: 'Zet de stappen van de directeur-in-spe uit het voorbeeld in volgorde.',
+          q: 'Zet de stappen uit het voorbeeld in volgorde.',
           kind: 'order',
           items: ['Feliciteer haar en vraag haar voor een koffie', 'Vraag hoe de omstellingen zich houden', 'Noem het onderhoudsprobleem dat je zag', 'Stel bij interesse een korte diagnose voor'],
           why: 'Eerst feliciteren en koffie, dan het oude resultaat bespreken, dan het aangrenzende probleem noemen, en pas bij interesse een korte diagnose voorstellen.',
@@ -2538,7 +2538,7 @@ export default {
           kind: 'all',
           options: ['Het werk valt buiten je positie', 'De klant is groot en heeft een bekende naam', 'De sponsor wil bevestiging in plaats van verandering', 'De prijs werkt bij een perfect verloop'],
           answers: ['Het werk valt buiten je positie', 'De sponsor wil bevestiging in plaats van verandering', 'De prijs werkt bij een perfect verloop'],
-          why: 'Buiten je positie, een sponsor die bevestiging wil en een prijs die alleen werkt als alles meezit zijn redenen. Een krappe agenda alleen is dat niet automatisch: besluit op je positie.',
+          why: 'Buiten je positie, een sponsor die bevestiging wil en een prijs die alleen werkt als alles meezit zijn redenen. Een grote klant met een bekende naam is er geen: besluit op je positie.',
         },
         {
           q: 'In het voorbeeld heb je al 60 dagen geboekt en biedt een ingenieursbureau 100 dagen aan. Waarom is dat een probleem?',
