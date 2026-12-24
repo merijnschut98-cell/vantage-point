@@ -69,3 +69,37 @@ branch takes the development branch in. The worker that is live now was read as 
 
 The live database and the live site; a real phone; browser suites; the vendored SDKs beyond their existing hash test; the content of
 `claude/security-hold`; the hosting settings of the film bucket.
+
+## Review of the four repairs (24 December, second reader)
+
+**Verdict: merge.** The four repairs lose and change nothing in a healthy state. Four small gaps found and repaired.
+
+**Healthy states.** The code before and after was run side by side on 62 states: learners played with the app's own rules
+(up to 420 days), 23 states played with the app's code of earlier versions (October to 23 December), the two stored
+fixtures and a fresh install. In them: a long streak, freezes, XP per day, rounds, medals, titles, badges, lesson parts, marks
+"Dit ken ik al" with undo, level checks, tests, cases, voice log, events, plans, reminder. Practice ran around
+midnight, on both nights the clock changes, at New Year, and on two devices in other time zones with a clock two hours
+ahead or a day behind.
+
+- 62 loads (and a second load), 372 restores (sync on and off) and 876 merges (pairs in both orders): the same text, byte for
+  byte, before and after the change.
+- For two devices of one person: the same content in either order and when repeated; every round, take, part, mark, badge, medal,
+  test, case and answered plan of either side is still there. Of the same day or week each device keeps its own quests and
+  week focus, as before.
+- Kept as a test: `tests/healthystate.test.js`, with the learner in `tests/fixtures/learner.js`.
+
+**Damaged states.** Each of 401 stored fields was replaced once by 19 wrong values, and the app was really started on
+the result: as stored, as synced and as restored (about 22,000 starts, each with the homes, Progress, badges and settings).
+
+| Found | Repair |
+|---|---|
+| A value that cannot be compared was taken out in a merge, but not on load: in a review, a session or a situation it stopped the start | `defuse()` is in `joins.js` now and `load()` uses it too. A backup with such a value is now read without it, no longer refused |
+| Quests of today in the wrong shape stopped the Speaking home | `load()` uses the check the merge had |
+| A page that fell asleep during the change of hands could, on waking, remove what the next person had recorded in another tab since, and write its empty state over theirs | after ten seconds it leaves both alone; the next start cleans by the time |
+| At a start, a list of recordings that could not be read counted as empty, and the clean-up then removed everything | it waits for the next start |
+
+**Recordings of the present person:** a clean-up at a start removes only what was made before the change of hands. One case is left
+as it was: when the clean-up at the change failed and the clock is set back afterwards, a new recording can carry a time from before
+the change and go with the old ones.
+
+**Not checked:** a real phone, the live site and database, two damaged fields at once, and damage in the pages behind the lessons.
