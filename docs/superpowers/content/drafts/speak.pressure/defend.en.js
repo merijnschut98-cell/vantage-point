@@ -129,9 +129,9 @@ export default {
             '“According to accounts, a photo saves us about 9,000 euros in engineer hours.”',
             '“Customers like it that they are allowed to show the engineer their problem.”',
             '“At lots of other firms a report has come with a photo for years.”',
-            '“On Wednesday an engineer got home at seven, after taking the wrong part.”',
+            '“On Wednesday an engineer missed dinner at home: he had brought the wrong part.”',
           ],
-          answer: '“On Wednesday an engineer got home at seven, after taking the wrong part.”',
+          answer: '“On Wednesday an engineer missed dinner at home: he had brought the wrong part.”',
           close: '“According to accounts, a photo saves us about 9,000 euros in engineer hours.”',
           why: 'It is about his man and his evening, and it really happened. The amount may well be right, and it is good evidence for whoever looks after costs. Arjan looks after his crew.',
         },
@@ -184,7 +184,7 @@ export default {
       title: 'Give the other side the floor',
       pre: [
         {
-          q: 'Arjan, a shift lead in the packing hall of a web shop, is against your plan to lay out every packing table the same way. Before you respond, you sum up his objection. When have you done that well?',
+          q: 'Ruben, a shift lead in the packing hall of a web shop, is against your plan to lay out every packing table the same way. Before you respond, you sum up his objection. When have you done that well?',
           hint: 'Who is the only one who can judge whether it is his side?',
           options: [
             'When you go back over his points one by one',
@@ -201,7 +201,7 @@ export default {
           id: 'nod',
           title: 'Until he nods',
           teach: [
-            'The packing hall of a web shop. You want every table laid out the same way. Arjan shakes his head: “My people pack different things in the evening than in the morning.”\n\nDon’t respond yet. Say his side first: “One layout suits the morning and gets in the way in the evening. Have I got that right?”\n\nIf he says no, you don’t know yet what it is about. Adjust until he nods. Leave out motives: “You don’t like change” is not his side.',
+            'The packing hall of a web shop. You want every table laid out the same way. Ruben shakes his head: “My people pack different things in the evening than in the morning.”\n\nDon’t respond yet. Say his side first: “One layout suits the morning and gets in the way in the evening. Have I got that right?”\n\nIf he says no, you don’t know yet what it is about. Adjust until he nods. Leave out motives: “You don’t like change” is not his side.',
           ],
           why: [
             'In Intuition Pumps (2013) the philosopher Daniel Dennett passes on rules from the psychologist Anatol Rapoport: first put the other person’s position so clearly and fairly that they thank you for it. Criticism comes only after that.',
@@ -212,14 +212,14 @@ export default {
           id: 'strong',
           title: 'Take their best argument',
           teach: [
-            'Every proposal draws weak objections and strong ones. Knocking down a weak one feels nice and proves little.\n\nLook for the strongest counterargument: the objection that hits your plan hardest if it is true. Ask yourself: suppose I were Arjan, and sharp, and I wanted to stop this. What would I say?\n\nYou can also simply ask: “What do you see as the biggest problem with this?”',
+            'Every proposal draws weak objections and strong ones. Knocking down a weak one feels nice and proves little.\n\nLook for the strongest counterargument: the objection that hits your plan hardest if it is true. Ask yourself: suppose I were Ruben, and sharp, and I wanted to stop this. What would I say?\n\nYou can also simply ask: “What do you see as the biggest problem with this?”',
           ],
           why: [
             'Pick the weak version and the strong one still turns up later, usually in the meeting itself. Then you hear it for the first time with ten people listening.',
           ],
           example: {
             kind: 'worked',
-            text: 'This example is made up. Esther wants packers to photograph every full box, to settle complaints about missing items.\n\nWeak objection: “Nobody will feel like doing that.”\n\nStrongest objection: “Ten seconds a box, times 600 boxes, and the lorry won’t wait.”\n\nShe says to Arjan: “Your worry is that with photos we miss the last lorry. Is that it?” Arjan: “Exactly that.”',
+            text: 'This example is made up. Esther wants packers to photograph every full box, to settle complaints about missing items.\n\nWeak objection: “Nobody will feel like doing that.”\n\nStrongest objection: “Ten seconds a box, times 600 boxes, and the lorry won’t wait.”\n\nShe says to Ruben: “Your worry is that with photos we miss the last lorry. Is that it?” Ruben: “Exactly that.”',
           },
           ask: ['r2', 'c0'],
         },
@@ -250,7 +250,7 @@ export default {
       said: 'What a colleague who disagrees with you might say: “I couldn’t have put that better myself.”',
       recall: [
         {
-          q: 'Arjan says: “Not all my packers are the same height, and one of them is left-handed. One layout will go wrong there.” Which sentence gets a nod from him soonest?',
+          q: 'Ruben says: “Not all my packers are the same height, and one of them is left-handed. One layout will go wrong there.” Which sentence gets a nod from him soonest?',
           hint: 'Which sentence holds his worry, no more and no less?',
           options: [
             '“You’re not looking forward to your people adjusting again.”',
@@ -262,7 +262,7 @@ export default {
           why: 'Height and left-handedness are about stretching and twisting. “Adjusting again” puts a motive in his mouth. “Decide for themselves” makes his point bigger than he made it. And “people get used to” is your answer before he could say yes.',
         },
         {
-          q: 'Arjan disagrees with you. Put what you do in the right order.',
+          q: 'Ruben disagrees with you. Put what you do in the right order.',
           kind: 'order',
           hint: 'What must he have approved before your opinion comes?',
           items: [
@@ -289,7 +289,7 @@ export default {
         },
         {
           q: 'You want a fixed place for tape and boxes; the packers choose it themselves. Your evidence: on Tuesday, in a quiet hour, you saw one packer search fourteen times. Where is your weak spot?',
-          hint: 'Suppose Arjan says: “Come and have a look at four o’clock.”',
+          hint: 'Suppose Ruben says: “Come and have a look at four o’clock.”',
           options: [
             'In your claim: you don’t say who is going to choose the places',
             'In your reason: that searching costs time still needs proving',
@@ -306,13 +306,13 @@ export default {
           options: [
             'Count for an hour in the afternoon rush as well',
             'Drop the number and say the packers search a lot',
-            'Ask Arjan what goes differently when it is busy',
+            'Ask Ruben what goes differently when it is busy',
             'Stop mentioning that it was a quiet hour',
             'Work out what you say if someone asks about busy times',
           ],
           answers: [
             'Count for an hour in the afternoon rush as well',
-            'Ask Arjan what goes differently when it is busy',
+            'Ask Ruben what goes differently when it is busy',
             'Work out what you say if someone asks about busy times',
           ],
           why: 'Measuring, asking and having an honest answer ready make your case stronger. Dropping the number or the word “quiet” hides the spot. Whoever digs will still find it, and believe the rest less.',
@@ -366,7 +366,7 @@ export default {
       title: 'Give a point away',
       pre: [
         {
-          q: 'You propose that patients choose their lunch only that morning. Mirjam, head of the hospital kitchen: “Then I get the numbers later.” That is true, and you have a way to handle it. What do you do?',
+          q: 'You propose that patients choose their lunch only that morning. Yvonne, head of the hospital kitchen: “Then I get the numbers later.” That is true, and you have a way to handle it. What do you do?',
           hint: 'She says something true. What happens to her trust if you talk around it?',
           options: [
             'You say “true” and tell her what you want to arrange for it',
@@ -408,7 +408,7 @@ export default {
             'To rebut is to show with a fact or reason why an objection does not change your conclusion. “That takes too long.” “Last week the ward did it in four minutes.”\n\nYou may also raise an objection yourself, before they do. Only do that if you have something to set against it. “Of course there are downsides too”, and talking on, puts the downside on the table and leaves it there.',
           ],
           why: [
-            'Daniel O’Keefe compared many studies (1999). Outside advertising, naming the counterargument and answering it persuaded better than leaving it out. Naming it without an answer did worse, on average across many kinds of message.',
+            'Daniel O’Keefe compared many studies (1999). Outside advertising, naming the counterargument and answering it persuaded better than leaving it out. There, naming it without an answer did worse, on average across many kinds of message.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -425,15 +425,15 @@ export default {
             kind: 'faded',
             text: 'This example is made up. Esther suggests to the kitchen crew that soup be ladled out on the ward, not in the kitchen.\n\nA cook says: “They spill more on the ward. And the soup will be cold.”\n\nEsther knows: the spilling is true, she saw it herself. Cold is not: in the heated trolley she measured 68 degrees after half an hour.',
             ask: 'What does Esther say? Concede, rebut, and end on her proposal.',
-            reveal: '“True, more gets spilled. I want to put a drip tray under it. The soup won’t be cold: after half an hour in the trolley I measured 68 degrees. So I’d like to try it for a week on one ward.”\n\nThe true point gets a solution, the other a measurement. The last sentence is her proposal.',
+            reveal: '“True, more gets spilled. I want to put a drip tray under it. After half an hour in the trolley I still measured 68 degrees. So I’d like to try it for a week on one ward.”\n\nThe true point gets a solution, the other a measurement. The last sentence is her proposal.',
           },
           ask: ['r4'],
         },
         {
           id: 'reply',
-          title: 'Mirjam has two objections',
+          title: 'Yvonne has two objections',
           teach: [
-            'Now out loud. Mirjam, head of the kitchen, is short on patience today. The facts stay on the screen.\n\nDecide for each objection: is it true? Then concede or rebut. And end each answer on what you propose, even if it takes a slightly different shape.',
+            'Now out loud. Yvonne, head of the kitchen, is short on patience today. The facts stay on the screen.\n\nDecide for each objection: is it true? Then concede or rebut. And end each answer on what you propose, even if it takes a slightly different shape.',
           ],
           why: [
             'On paper you choose calmly. With someone in front of you, your first urge is to deny. That is the moment you practise here.',
@@ -468,33 +468,33 @@ export default {
           why: 'The late trolley costs nothing, so you give it. You saw the full trays. The medicine round is fixed, so your plan moves. About the older patients you know nothing yet, so you claim nothing.',
         },
         {
-          q: 'Arjan, team lead on the ward, says: “You counted on one ward.” That is so. All you are asking for is a trial on that same ward. What do you say?',
+          q: 'Sander, team lead on the ward, says: “You counted on one of the four wards.” That is so. You are asking for a two-week trial, on that same ward. What do you say?',
           hint: 'Does his point change anything about what you are asking for now?',
           options: [
             '“I’m sure a trial would show the same on the other wards.”',
-            '“True, so my proposal is actually a bit premature, I suppose.”',
-            '“I did count properly, though: seven days on that ward, every lunch.”',
-            '“True. That’s why I’m only asking for a trial on that ward.”',
+            '“True. Then I’ll count for a month on the other three first.”',
+            '“I did count properly, though: seven days on that ward, weekend included.”',
+            '“True. That’s why I’m starting small, two weeks on that one.”',
           ],
-          answer: '“True. That’s why I’m only asking for a trial on that ward.”',
-          why: 'He is right, and your proposal already fits that. You have not seen what the other wards would show. “A bit premature” gives away more than he asked for. And counting seven days says nothing about the other wards.',
+          answer: '“True. That’s why I’m starting small, two weeks on that one.”',
+          why: 'He is right, and your proposal already fits that. You have not seen what the other wards would show. Counting for another month gives away more than you need to: your trial doesn’t touch the other three. And counting seven days says nothing about those.',
         },
         {
-          q: 'Mirjam says: “This gives my people more work in the morning.” That is true. Which sentences really concede the point? Choose all the correct answers.',
+          q: 'Yvonne says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really concede the point? Choose all the correct answers.',
           kind: 'all',
           hint: 'With which sentence can she think: he heard it, the way I said it?',
           options: [
-            '“True, there’s more work between eight and ten.”',
-            '“A bit, maybe, but it’s nothing we can’t handle.”',
-            '“Yes, but after that the afternoon gets quieter again.”',
-            '“That’s right. It is extra work, and I need to arrange it with you.”',
-            '“I do see that it feels that way to your people.”',
+            '“True, the way it’s laid out now won’t work then.”',
+            '“I’m sure the cold store won’t be as bad as that.”',
+            '“True, but after that you’ll find your things faster.”',
+            '“That’s right. It will cost you an afternoon, and I’ll help.”',
+            '“I do see that changing the cold store worries you.”',
           ],
           answers: [
-            '“True, there’s more work between eight and ten.”',
-            '“That’s right. It is extra work, and I need to arrange it with you.”',
+            '“True, the way it’s laid out now won’t work then.”',
+            '“That’s right. It will cost you an afternoon, and I’ll help.”',
           ],
-          why: 'Those two say the work is there. “A bit, maybe” takes a discount. “Yes, but” takes it straight back. And with “feels that way” she hears that you think it is not so.',
+          why: 'Those two say the cold store has to change. “Won’t be as bad” takes a discount. “True, but” takes it straight back. And “worries you” is about her, not about the shelves.',
         },
         {
           q: 'The board decides next week. You know people there think: “Choosing on the day is more expensive.” You have not looked into it yet. What is best?',
@@ -511,7 +511,7 @@ export default {
           why: 'You have the time, so you can bring the answer with you. Waiting may turn out fine, but if someone raises it, the decision may be made before you know anything. Naming it and moving on plants the doubt yourself.',
         },
         {
-          q: 'You have just told Mirjam: “True, the kitchen gets the numbers later.” Which sentence is the best one to end on?',
+          q: 'You have just told Yvonne: “True, the kitchen gets the numbers later.” Which sentence is the best one to end on?',
           hint: 'What should she still have in mind afterwards: her point, or something else?',
           options: [
             '“So that’s certainly something we need to look at carefully.”',
@@ -523,7 +523,7 @@ export default {
           why: 'Your proposal is back, with her point built into it: she hears when she gets her numbers. “Look at carefully” ends on the objection. “Far too many lunches” repeats your reason and leaves her morning unsolved.',
         },
         {
-          q: 'Arjan says: “That can’t be done for patients on a diet.” Put your answer in the right order.',
+          q: 'Sander says: “That can’t be done for patients on a diet.” Put your answer in the right order.',
           kind: 'order',
           hint: 'What does he hear first, and where do you end?',
           items: [
@@ -537,7 +537,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Mirjam: “We tried something like this last year and it failed.” You know it failed because the paper slips got lost, and now the patient taps the choice into a tablet. Which sentence rebuts her point?',
+          q: 'Yvonne: “We tried something like this last year and it failed.” You know it failed because the paper slips got lost, and now the patient taps the choice into a tablet. Which sentence rebuts her point?',
           hint: 'Which sentence says why it can go differently now?',
           options: [
             '“Back then the slips got lost. Now the choice is on a tablet.”',
@@ -552,7 +552,7 @@ export default {
       situation: {
         scene: 'A meeting in the kitchen. You want the bread trolley set up per ward, not per kind of bread. A staff member says: “Then I walk to the cold store three times as often.” You walked along yesterday: that is true for the cheese, not for the rest, because that is on the table.',
         ask: 'What do you say? Concede what is true, rebut the rest and end on your proposal.',
-        model: '“True, you’ll walk more for the cheese. We can put that in a box next to the table. The rest is on the table already, I saw that yesterday. So I’d like to try it per ward for a week.”',
+        model: '“True, you’ll walk more for the cheese. We can put that in a cool box next to the table. The rest is on the table already, I saw that yesterday. So I’d like to try it per ward for a week.”',
         rubric: [
           'You concede the true part without a “but”',
           'You rebut the rest with something you saw',
@@ -571,7 +571,7 @@ export default {
       title: 'Bend or stand',
       pre: [
         {
-          q: 'You are going to advise Mirjam, regional manager of four recycling yards, to put someone by the cardboard container on Saturdays. She will not like it. What do you settle beforehand, besides your arguments?',
+          q: 'You are going to advise Ingrid, regional manager of four recycling yards, to put someone by the cardboard container on Saturdays. She will not like it. What do you settle beforehand, besides your arguments?',
           hint: 'There will be pressure in the meeting. How will you know whether to move?',
           options: [
             'Which new fact would make you change your advice',
@@ -580,7 +580,7 @@ export default {
             'Which small point you can already give away to her',
           ],
           answer: 'Which new fact would make you change your advice',
-          why: 'If you know that beforehand, you don’t have to wonder under pressure whether something is a reason to bend. Counting repeats only says how long you hold out.',
+          why: 'If you know that beforehand, you don’t have to wonder under pressure whether something is a reason to bend. Counting repeats only says how long you hold out. You can give a point away, but that doesn’t tell you whether your advice is right.',
         },
       ],
       parts: [
@@ -588,7 +588,7 @@ export default {
           id: 'before',
           title: 'Set your tipping point first',
           teach: [
-            'Tomorrow you tell Mirjam that someone should stand by the cardboard container on Saturdays. Work out tonight: what would change my mind? That is your tipping point.\n\nMake it something you can check: “If a new count puts rejections under 1 in 10, I withdraw my advice.”\n\nHer rank, her irritation and the third repeat are not on it. If she names a practical barrier, ask what would be possible.',
+            'Tomorrow you tell Ingrid that someone should stand by the cardboard container on Saturdays. Work out tonight: what would change my mind? That is your tipping point.\n\nMake it something you can check: “If a new count puts rejections under 1 in 10, I withdraw my advice.”\n\nHer rank, her irritation and the third repeat are not on it. If she names a practical barrier, ask what would be possible.',
           ],
           why: [
             'In the meeting itself almost anything feels like a reason to give in: a sigh, a silence, the clock. What you wrote yesterday says what really is one.',
@@ -599,7 +599,7 @@ export default {
           id: 'public',
           title: 'Don’t win before her people',
           teach: [
-            'Mirjam says something that is not right, with her site leads at the table. “That’s not true” makes her the loser, and a loser does not give way.\n\nLet her save face: give her a route to change her mind without having been wrong. “On weekdays that’s right. Saturdays show something else.” Or: “Going by what was known then, that made sense.”\n\nIf it can wait, say it afterwards, just the two of you.',
+            'Ingrid says something that is not right, with her site leads at the table. “That’s not true” makes her the loser, and a loser rarely gives way.\n\nLet her save face: give her a route to change her mind without having been wrong. “On weekdays that’s right. Saturdays show something else.” Or: “Going by what was known then, that made sense.”\n\nIf it can wait, say it afterwards, just the two of you.',
           ],
           why: [
             'See also “Disagreeing with someone senior”, in Projects. Here it is about the sentence that leaves her room while the fact still gets on the table.',
@@ -638,7 +638,7 @@ export default {
           id: 'reply',
           title: 'That paragraph has to go',
           teach: [
-            'Now out loud. Mirjam has read your report. The facts stay on the screen.\n\nSay what stays and why, and offer what you can do. After your answer there may be silence: don’t fill it with a discount. And let her save face, even when she turns sharp.',
+            'Now out loud. Ingrid has read your report. The facts stay on the screen.\n\nSay what stays and why, and offer what you can do. After your answer there may be silence: don’t fill it with a discount. And let her save face, even when she turns sharp.',
           ],
           why: [
             'A short remark back, after your answer, tempts you to take something back after all. Here you practise not doing that.',
@@ -666,47 +666,47 @@ export default {
           kind: 'all',
           hint: 'Which ones can you check, and which really touch the reason for your advice?',
           options: [
-            'A new count comes out under 1 in 10',
-            'Mirjam makes it very clear that she does not like the idea',
+            'The other waste turns out to go in at night, when the gate is shut',
+            'Ingrid makes it very clear that she does not like the idea',
             'The rejections turn out to be the haulier’s doing, not the visitors’',
             'Someone in the meeting comes up with a good story against it',
             'A big sign alone brings rejections under 1 in 10',
           ],
           answers: [
-            'A new count comes out under 1 in 10',
+            'The other waste turns out to go in at night, when the gate is shut',
             'The rejections turn out to be the haulier’s doing, not the visitors’',
             'A big sign alone brings rejections under 1 in 10',
           ],
-          why: 'You can measure or check those three, and they take the ground from under your advice. That Mirjam dislikes it is not a fact about the container. A “good story” could be anything.',
+          why: 'You can measure or check those three, and they take the ground from under your advice. That Ingrid dislikes it is not a fact about the container. A “good story” could be anything.',
         },
         {
-          q: 'For the third time, more sharply now, Mirjam says: “I don’t have the staff for that on Saturdays.” She has no new figures. What do you do?',
+          q: 'For the third time, more sharply now, Ingrid says: “I don’t have the staff for that on Saturdays.” She has no new figures. What do you do?',
           hint: 'Has anything changed about the problem, or about what is possible?',
           options: [
             'Give in: three times no from the regional manager is clear enough',
-            'Keep your advice and ask which hours or which people could work',
+            'Keep your advice and ask which hours would be possible for her',
             'Keep your advice and repeat the count, with more emphasis now',
             'Say you will give it some more thought and leave it there',
           ],
-          answer: 'Keep your advice and ask which hours or which people could work',
+          answer: 'Keep your advice and ask which hours would be possible for her',
           why: 'The rejections are still there, so your advice is too. Her objection is real, though, and that is where you look for room. A third time is not a new fact. Nor is repeating louder, and “more thought” promises a doubt you don’t have.',
         },
         {
-          q: 'With her site leads at the table Mirjam says: “We hardly have any rejections.” You counted next to none on weekdays, 7 out of 20 on Saturdays. They are about to decide on Saturday staffing. What is best?',
+          q: 'With her site leads at the table Ingrid says: “Those new signs have solved it.” At two of the four yards that is right. At the other two you still counted 7 out of 20 rejected on Saturday. They are about to decide on Saturday staffing. What is best?',
           kind: 'best',
           hint: 'The fact has to be on the table now. How, without making her the loser?',
           options: [
-            '“That isn’t right. I counted it: 7 out of 20 on Saturdays.”',
-            '“I’ll come back to this shortly, when it’s just the two of us.”',
-            '“That’s right for weekdays. May I put Saturday next to it?”',
-            '“I thought the same about rejections, so I see why you say it.”',
+            '“That isn’t right. At two yards it’s still 7 out of 20.”',
+            '“I’ll come back to the signs when it’s just the two of us.”',
+            '“I see that at two yards too. May I show the other two?”',
+            '“I was hoping for that too, so I see why you say it.”',
           ],
-          answer: '“That’s right for weekdays. May I put Saturday next to it?”',
-          close: '“I’ll come back to this shortly, when it’s just the two of us.”',
+          answer: '“I see that at two yards too. May I show the other two?”',
+          close: '“I’ll come back to the signs when it’s just the two of us.”',
           why: 'She is partly right, and the missing piece gets added before anything is decided. A private word is considerate if it can wait; here the decision comes first. “That isn’t right” sets her against her own people.',
         },
         {
-          q: 'Weighing slips and photos show the haulier rejected clean containers on three Saturdays. That was your tipping point. Mirjam looks at you. What do you say?',
+          q: 'Weighing slips and photos show the haulier rejected clean containers on three Saturdays. That was your tipping point. Ingrid looks at you. What do you say?',
           hint: 'What should she know after your sentence, apart from the fact that you have come round?',
           options: [
             '“That changes my advice: first we go through the checks together.”',
@@ -718,7 +718,7 @@ export default {
           why: 'You say your advice is different and what should happen now. “Completely wrong, sorry” makes you smaller than you need to be. “Can’t hurt” hangs on to advice without a reason. And the fact moves you, not how she sees it.',
         },
         {
-          q: 'Mirjam wants your draft report changed. Which wishes can you grant without taking out anything true? Choose all the correct answers.',
+          q: 'Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Choose all the correct answers.',
           kind: 'all',
           hint: 'After the change, does a reader still know what happened and how often?',
           options: [
@@ -736,15 +736,15 @@ export default {
           why: 'Plainer words, her measure and the good news make the picture more complete. An appendix that is not sent and “sometimes” take the finding out in practice.',
         },
         {
-          q: 'Mirjam holds her ground: “That paragraph goes, I’m paying for this report.” The count is correct. What do you do?',
+          q: 'Ingrid holds her ground: “That paragraph goes, I’m paying for this report.” The count is correct. What do you do?',
           hint: 'Who on your side should know about this before anything changes?',
           options: [
             'Take it out, since the client decides about their own report',
-            'Say you will discuss this with your project lead, and leave it in',
+            'Leave it in and say you will discuss this with your project lead',
             'Take it out, and tell her manager about it verbally later on',
             'Soften it to “it happens sometimes” and tell your project lead',
           ],
-          answer: 'Say you will discuss this with your project lead, and leave it in',
+          answer: 'Leave it in and say you will discuss this with your project lead',
           why: 'You don’t decide this alone and you change nothing in the meantime. The client pays for the work, not for another outcome. Going round her to her boss breaks trust. And softening it first and reporting it later is deciding it yourself.',
         },
         {
@@ -775,9 +775,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'The regional manager’s office, just the two of you. Your report says that on three of the four recycling yards new staff are not given the induction. Mirjam: “That reads very harshly. Take it out.” You checked it with eleven new people.',
+        scene: 'The regional manager’s office, just the two of you. Your report says that on three of the four recycling yards new staff are not given the induction. Ingrid: “That reads very harshly. Take it out.” You checked it with eleven new people.',
         ask: 'What do you say? What stays, and what do you offer?',
-        model: '“I can see this is not nice to read. It stays in, because eleven new people told me the same. I can add what the fourth yard does well, and what you are going to arrange from now on.”',
+        model: '“I can see this is not nice to read. It stays in, because I asked eleven new people about it. I can add what the fourth yard does well, and what you are going to arrange from now on.”',
         rubric: [
           'The finding stays, with what it rests on',
           'You offer something that removes nothing true',
