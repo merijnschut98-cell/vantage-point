@@ -71,7 +71,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Week 6 van een project bij een netbeheerder. De pilot heeft systeemtoegang nodig, die IT voor week 5 beloofde. Die is er niet en IT zegt nu week 11.\n\nJe teamleider wil oranje rapporteren. Je checkt de definities: het team kan IT niet zelf oplossen, en de pilot schuift vier weken op tenzij iemand ingrijpt. Dat is rood.\n\nJe vertelt eerst de teamleider en je contact bij IT wat je gaat rapporteren. In de stuurgroep: “Rood op de pilot. De toegang is zes weken te laat, daardoor schuift de pilot van week 8 naar week 12. Voorstel: in week 8 op papier starten met twee planners. Ik heb jouw akkoord nodig, en een belletje van jou naar de IT-manager over de datum.” De sponsor stemt in en belt dezelfde middag.',
+            text: 'Week 6 van een project bij een netbeheerder. De pilot heeft systeemtoegang nodig, die IT voor week 5 beloofde. Die is er niet en IT zegt nu week 11.\n\nJe teamleider wil oranje rapporteren. Je checkt de definities: het team kan IT niet zelf oplossen, en de pilot schuift vier weken op tenzij iemand ingrijpt. Dat is rood.\n\nVoordat je rood rapporteert over de pilot, vertel je de teamleider en je contact bij IT wat je gaat rapporteren. In de stuurgroep: “Rood op de pilot. De toegang is zes weken te laat, daardoor schuift de pilot van week 8 naar week 12. Voorstel: in week 8 op papier starten met twee planners. Ik heb jouw akkoord nodig, en een belletje van jou naar de IT-manager over de datum.” De sponsor stemt in en belt dezelfde middag.',
+            split: 'Voordat je rood rapporteert',
           },
           ask: ['r2', 'c1'],
         },
@@ -885,7 +886,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Je project bij een kabelfabrikant om de weekplanning te verbeteren is begroot op 40 consultantdagen, de tijd van de consultant die de klant betaalt.\n\nIn week 5 heb je ja gezegd tegen vijf kleine verzoeken: een rapportage voor verkoop, een check op voorraadniveaus, een sessie met het nieuwe ERP-team en twee extra analyses. Elk ongeveer 2 dagen. Samen: 10 dagen, 25% extra, en de planning staat nog op groen.\n\nJe zet de lijst met de impact op papier en legt hem bij de sponsor: “Deze vijf kwamen binnen. Samen kosten ze 10 dagen. Optie A: we houden ze en de einddatum schuift twee weken. Optie B: de voorraadcheck en de ERP-sessie vallen af.” Hij kiest B en vertelt het verkoop zelf.',
+            text: 'Je project bij een kabelfabrikant om de weekplanning te verbeteren is begroot op 40 consultantdagen, de tijd van de consultant die de klant betaalt.\n\nIn week 5 heb je ja gezegd tegen vijf kleine verzoeken: een rapportage voor verkoop, een check op voorraadniveaus, een sessie met het nieuwe ERP-team en twee extra analyses. Elk ongeveer 2 dagen. Samen: 10 dagen, 25% extra, en de planning staat nog op groen.\n\nJe legt de lijst met de impact bij de sponsor: “Deze vijf kwamen binnen. Samen kosten ze 10 dagen. Optie A: we houden ze en de einddatum schuift twee weken. Optie B: de voorraadcheck en de ERP-sessie vallen af.” Hij kiest B en vertelt het verkoop zelf.',
           },
           ask: ['r2', 'r0', 'c1'],
         },
@@ -2452,7 +2453,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een kunststofverwerker komt het team er niet uit waar te beginnen: lijn 2 (meeste stilstand, 14% van de geplande productie-uren) of lijn 5 (kleinere verliezen, maar een teamleider die graag wil). Je schrijft één A4.\n\nOptie A, lijn 2: grootste besparing, ongeveer 90.000 euro per jaar, maar de ploegleider daar is sceptisch. Optie B, lijn 5: ongeveer 40.000, snelle start, gemotiveerd team. Optie C: vier weken op lijn 5 laten zien dat de aanpak werkt, dan lijn 2.\n\nAdvies: C, omdat een zichtbaar succes op lijn 5 helpt om lijn 2 te overtuigen. Geen besluit voor vrijdag, dan start het team met C. De operations manager kiest C in het overleg, en jij zet het met de reden in de besluitenlijst.',
+            text: 'Bij een kunststofverwerker komt het team er niet uit waar te beginnen: lijn 2 (meeste stilstand, 14% van de geplande productie-uren) of lijn 5 (kleinere verliezen, maar een teamleider die graag wil). Je schrijft één A4.\n\nOptie A, lijn 2: grootste besparing, ongeveer 90.000 euro per jaar, maar de ploegleider daar is sceptisch. Optie B, lijn 5: ongeveer 40.000, snelle start, gemotiveerd team. Optie C: vier weken op lijn 5 laten zien dat de aanpak werkt, dan lijn 2.\n\nAdvies: C, want een zichtbaar succes op lijn 5 helpt lijn 2 overtuigen. Geen besluit voor vrijdag, dan start het team met C. De operations manager kiest C in het overleg, en jij zet het met de reden in de besluitenlijst.',
           },
           ask: ['r4', 'c1'],
         },

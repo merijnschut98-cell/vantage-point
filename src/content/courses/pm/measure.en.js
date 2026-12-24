@@ -332,7 +332,7 @@ export default {
           q: 'Door to door, the three steps of your unit pass 90%, 95% and 95% complete and accurate. End to end adds two steps outside your unit, at 80% and 85%. The sponsor wants the map that shows why customers get incomplete work. Which width do you choose, and why?',
           options: ['Door to door: the 81% is what your unit owns, so it is the number you can change', 'End to end: the rolled %C&A drops from about 81% to 55%, and the drop is outside your unit', 'Door to door: the outside steps average 82.5%, close to your own, so they add little', 'Either width: a rolled %C&A is a product, so the order and width of the steps do not matter'],
           answer: 'End to end: the rolled %C&A drops from about 81% to 55%, and the drop is outside your unit',
-          why: 'Door to door is 0.90 × 0.95 × 0.95 = 0.81; end to end multiplies in 0.80 × 0.85 and gives 0.55. The question is what customers get, so the map must include where the loss happens. What your unit owns comes after you have seen it, an average hides the multiplication, and the order of steps does not matter but their number does.',
+          why: 'Door to door is 0.90 × 0.95 × 0.95 = 0.81; end to end multiplies in 0.80 × 0.85 and gives 0.55. The question is what customers get, so the map must include where the loss happens. What your unit owns comes afterwards, an average hides the multiplication, and order does not matter but the number of steps does.',
         },
         {
           q: 'The permit step of the municipality takes 10 of the 20 days of family C. The municipality has not agreed to be mapped. How do you show the step on an end-to-end map?',
@@ -1444,7 +1444,7 @@ export default {
             kind: 'faded',
             text: 'A packing line makes 150 crates a day. Work in progress holds 600 crates worth 85 euro each in material and work done so far, so the lead time is 600 ÷ 150 = 4 days. The project aims for 2.5 days at the same output. The controller values tied-up capital at 8% a year. The sponsor wants to report: “51,000 euro is tied up, the project saves 19,125 euro a year.”',
             ask: 'What do you agree with the controller, and how do you restate the claim?',
-            reveal: 'At 150 crates a day, a lead time of 2.5 days means 150 × 2.5 = 375 crates of work in progress, so 600 − 375 = 225 fewer crates, and 225 × 85 = 19,125 euro of cash freed once. The yearly effect is the cost of that capital: 19,125 × 0.08 = 1,530 euro a year.\n\nThe claim is two lines: a one-off 19,125 euro less stock, and about 1,530 euro a year in capital cost, not 19,125 a year. Agree these two lines, the 85 euro valuation and the 8% rate with the controller before the baseline is frozen. Ask the production manager whether his utilisation KPI would punish the lower stock, and agree an adjusted one if so.',
+            reveal: 'At 150 crates a day, a lead time of 2.5 days means 150 × 2.5 = 375 crates of work in progress: 600 − 375 = 225 fewer crates, and 225 × 85 = 19,125 euro of cash freed once. The yearly effect is the cost of that capital: 19,125 × 0.08 = 1,530 euro a year.\n\nThe claim is two lines: a one-off 19,125 euro less stock, and about 1,530 euro a year in capital cost, not 19,125 a year. Agree these two lines, the 85 euro valuation and the 8% rate with the controller before the baseline is frozen. Ask the production manager whether his utilisation KPI would punish the lower stock; if so, agree an adjusted one.',
           },
           ask: ['r3'],
         },

@@ -531,7 +531,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A team of 6 developers is building a planning module for a machine builder. They work with feature branches of 3 weeks on average. Every 3 weeks there is a “merge week”: 2 developers spend 4 days resolving conflicts and hunting faults that only show up after the merge.\n\nStep 1, the cost: 2 developers × 4 days = 8 developer-days per 3 weeks. In 3 weeks the team has 6 × 15 = 90 working days. That is 8 / 90, about 9% of capacity, on merging alone.\n\nStep 2, the cause: the branches live so long that they drift far from the trunk.',
+            text: 'A team of 6 developers builds a planning module for a machine builder. They work with feature branches of 3 weeks on average. Every 3 weeks there is a “merge week”: 2 developers spend 4 days resolving conflicts and hunting faults that only show up after the merge.\n\nStep 1, the cost: 2 developers × 4 days = 8 developer-days per 3 weeks. In 3 weeks the team has 6 × 15 = 90 working days. That is 8 / 90, about 9% of capacity, on merging.\n\nStep 2, the cause: the branches live so long that they drift far from the trunk.',
             ask: 'Which change do you propose, and which three things does the team need to make it safe?',
             reveal: 'Moving to trunk-based development: branches of a day at most, merging at least daily. What it needs: (1) fast automated tests that run on every merge, so a fault shows at once; (2) cutting work into small pieces that can each go safely into the trunk; (3) a switch to turn off half-finished features. The merge week doesn’t vanish in one go, but shrinks with every step.',
           },
@@ -1234,7 +1234,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'You help the IT department of a furniture factory with their first DORA measurement, over 4 weeks.\n\nStep 1, definitions: a deployment is any new version in production; failed means a rollback or urgent fix within 24 hours.\nStep 2, counting: 20 deployments, so 20 / 4 = 5 per week. 3 deployments failed: 3 / 20 = 15%.\nStep 3, lead time of five sample changes: 2 hours, 5 hours, 24 hours, 72 hours and 288 hours. Average: (2 + 5 + 24 + 72 + 288) / 5 = 391 / 5 = about 78 hours, over 3 days. Median: the middle one, 24 hours.\nStep 4, the change of 288 hours (12 days) waited for approval. That is the question for the next meeting.',
+            text: 'You help a furniture factory’s IT department with its first DORA measurement, over 4 weeks.\n\nStep 1, definitions: a deployment is any new version in production; failed means a rollback or urgent fix within 24 hours.\nStep 2, counting: 20 deployments, so 20 / 4 = 5 per week. 3 deployments failed: 3 / 20 = 15%.\nStep 3, lead time of five sample changes: 2, 5, 24, 72 and 288 hours. Average: (2 + 5 + 24 + 72 + 288) / 5 = 391 / 5 = about 78 hours, over 3 days. Median: the middle one, 24 hours.\nStep 4: the 288-hour change (12 days) waited for approval. Ask about that at the next meeting.',
           },
           ask: [
             'r1',
@@ -2169,7 +2169,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A cheese maker gets a new screen in the MES (MES: the system that tracks orders and production on the floor) on which operators record the brine-bath time per cheese. The plant has 3 lines.\n\nWeek 1, deploy: the code goes into production on Tuesday, flag off. Nobody sees anything.\nWeek 2, release for line 1: the flag goes on for line 1. Operators report the button for “cheese turned” is missing; it is added in week 3, with an ordinary deploy.\nWeek 4: the flag goes on for all 3 lines.\nWeek 6: the team removes the flag from the code, because it is no longer needed.\n\nNot a single evening job, and the risk was always on one line.',
+            text: 'A cheese maker gets a new screen in the MES (MES: the system that tracks orders and production on the floor) where operators record the brine-bath time per cheese. The plant has 3 lines.\n\nWeek 1, deploy: the code goes into production on Tuesday, flag off. Nobody sees anything.\nWeek 2, release for line 1: the flag goes on for line 1. Operators report the button for “cheese turned” is missing; it is added in week 3, with an ordinary deploy.\nWeek 4: the flag goes on for all 3 lines.\nWeek 6: the team removes the flag from the code, because it is no longer needed.\n\nNot a single evening job, and the risk was always on one line.',
           },
           ask: [
             'r1',

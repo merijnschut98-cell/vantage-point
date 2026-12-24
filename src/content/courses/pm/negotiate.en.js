@@ -293,7 +293,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A parts manufacturer buys coated brackets from one supplier, who announces a price rise of 12%. A second supplier has quoted 4% above today’s price, but needs 10 weeks to qualify the parts. Coating in-house is not possible.\n\nStep by step: Your BATNA is switching to the second supplier after 10 weeks of qualification. Theirs is losing your volume.\n\nStart the qualification now: it improves your alternative whatever happens. Then negotiate: ask what drives the 12% (energy, raw material?) and propose, say, 4% now with an index clause: a contract line that moves part of the price up or down with a published energy price index. Your walk-away point is near the second supplier’s 4% plus the cost of qualifying."
+            "text": "A parts manufacturer buys coated brackets from one supplier, who announces a price rise of 12%. A second supplier has quoted 4% above today’s price, but needs 10 weeks to qualify the parts. Coating in-house is not possible.\n\nStep by step: Your BATNA is switching to the second supplier after 10 weeks of qualification. Theirs is losing your volume.\n\nStart qualifying the second supplier now: it improves your alternative whatever happens. Then negotiate with your current supplier: ask what drives the 12% (energy, raw material?) and propose, say, 4% now with an index clause: a contract line that moves part of the price up or down with a published energy price index. Your walk-away point is near the second supplier’s 4% plus the cost of qualifying.",
+            "split": "Start qualifying the second"
           },
           "ask": [
             "r3"
@@ -970,7 +971,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A client asks how many days you need for a planning diagnostic, a short study of how work is planned and where it goes wrong, at three regional offices. Your last three similar diagnostics took 18, 22 and 20 days. On the phone, someone from purchasing mentioned “about 10 days”.\n\nStep by step: Put your own number on the table, with its basis: “Our last three diagnostics like this took 18 to 22 days, so we propose 20.” Don’t start from their 10, and don’t meet in the middle at 15 without a reason.\n\nIf they push back, trade scope instead of days: “With 12 days we can do one region thoroughly instead of three.” Then the client chooses what they get for the money."
+            "text": "A client asks how many days you need for a planning diagnostic, a short study of how work is planned and where it goes wrong, at three regional offices. Your last three similar diagnostics took 18, 22 and 20 days. On the phone, someone from purchasing mentioned “about 10 days”.\n\nStep by step: Put your own number on the table, with its basis: “Our last three diagnostics like this took 18 to 22 days, so we propose 20.” Don’t start from their 10, and don’t meet in the middle at 15 without a reason.\n\nIf the client pushes back on your 20 days, trade scope instead of days: “With 12 days we can do one region thoroughly instead of three.” Then the client chooses what they get for the money.",
+            "split": "If the client pushes back"
           },
           "ask": [
             "r1"
@@ -1198,7 +1200,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A client asks you to bring a 20-day diagnostic down to 15 days. Below 16.5 days the work gets too thin, so that is your walk-away point. You plan three steps, each conditional and each smaller.\n\nStep 1: “If we can have the data on day one, I can do 18.5.” That is 1.5 days, bought with something that saves time.\n\nStep 2, after their next push: “If your planner joins the two workshops, 17.5.” One day, again bought.\n\nStep 3, last: “If we drop the second site visit, 17, and that’s as far as I can go.” Half a day, and you say it is the end.\n\nYou finish half a day above your walk-away point, and each step made the shorter job possible."
+            "text": "A client asks you to bring a 20-day diagnostic down to 15 days. Below 16.5 days the work gets too thin, so that’s your walk-away point. You plan three steps, each conditional and smaller.\n\nStep 1: “If we can have the data on day one, I can do 18.5.” 1.5 days, bought with something that saves time.\n\nStep 2, after their next push: “If your planner joins the two workshops, 17.5.” One day, again bought.\n\nStep 3, last: “If we drop the second site visit, 17, and that’s as far as I can go.” Half a day, and say it is the end.\n\nYou finish half a day above your walk-away point, and each step made the shorter job possible."
           },
           "ask": [
             "r1",
@@ -1907,7 +1909,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A fixed-price project at a grid operator: 20 days, three regions. In week 3, the sponsor, the client manager who owns the project, asks to add a fourth region, “since you’re in the data anyway”. You estimate it at 4 extra days.\n\nStep by step: First ask what the fourth region is for: is there a board question behind it? Then lay out options: add the region for 4 extra days at the agreed day rate; swap it for region 3; or a light version, one key number for region 4, in 1 day.\n\nCheck with your engagement manager, who is responsible for this client at your firm, before you name a price for the extra days. After the conversation, confirm the choice by email and add it to the change log."
+            "text": "A fixed-price project at a grid operator: 20 days, three regions. In week 3, the sponsor, the client manager who owns the project, asks to add a fourth region, “since you’re in the data anyway”. You estimate it at 4 extra days.\n\nStep by step: First ask what the fourth region is for: is there a board question behind it? Then lay out options: add the region for 4 extra days at the agreed day rate; swap it for region 3; or a light version, one key number for region 4, in 1 day.\n\nBefore you name a price for the extra days of a fourth region, check with your engagement manager, who is responsible for this client at your firm. After the conversation with the sponsor, confirm the choice by email and add it to the change log.",
+            "split": "Before you name a price"
           },
           "ask": [
             "r2",

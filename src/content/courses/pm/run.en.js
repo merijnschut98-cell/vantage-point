@@ -71,7 +71,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Week 6 of a project at a grid operator. The pilot needs system access, which IT promised for week 5. It’s not there and IT now says week 11.\n\nYour team lead wants to report amber. You check the definitions: the team cannot fix IT itself, and the pilot slips four weeks unless someone acts. That’s red.\n\nYou first tell the team lead and the IT contact what you will report. In the steering group: “Red on the pilot. Access is six weeks late, which moves the pilot from week 8 to week 12. Proposal: start on paper in week 8 with two planners. I need your OK, and a call from you to the IT manager about the date.” The sponsor agrees and calls the same afternoon.',
+            text: 'Week 6 of a project at a grid operator. The pilot needs system access, which IT promised for week 5. It’s not there and IT now says week 11.\n\nYour team lead wants to report amber. You check the definitions: the team cannot fix IT itself, and the pilot slips four weeks unless someone acts. That’s red.\n\nBefore reporting red on the pilot, you tell the team lead and the IT contact what you will report. In the steering group: “Red on the pilot. Access is six weeks late, which moves the pilot from week 8 to week 12. Proposal: start on paper in week 8 with two planners. I need your OK, and a call from you to the IT manager about the date.” The sponsor agrees and calls the same afternoon.',
+            split: 'Before reporting red',
           },
           ask: ['r2', 'c1'],
         },
@@ -885,7 +886,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Your project at a cable manufacturer is planned at 40 consultant days, the consultant time the client pays for, to improve the weekly planning.\n\nBy week 5 you have said yes to five small requests: a report for sales, a check on stock levels, a session with the new ERP team, and two extra analyses. Each was about 2 days. Together: 10 days, 25% extra, and the plan still shows green.\n\nYou write the list down with the impact, and bring it to the sponsor: “These five came in. Together they cost 10 days. Option A: we keep them and move the end date by two weeks. Option B: we drop the stock check and ERP session.” He chooses B and tells sales himself.',
+            text: 'Your project at a cable manufacturer is planned at 40 consultant days, the consultant time the client pays for, to improve the weekly planning.\n\nBy week 5 you have said yes to five small requests: a report for sales, a check on stock levels, a session with the new ERP team, and two extra analyses. Each was about 2 days. Together: 10 days, 25% extra, and the plan still shows green.\n\nYou bring the list and its impact to the sponsor: “These five came in. Together they cost 10 days. Option A: we keep them and move the end date by two weeks. Option B: we drop the stock check and ERP session.” He chooses B and tells sales himself.',
           },
           ask: ['r2', 'r0', 'c1'],
         },
@@ -914,7 +915,7 @@ export default {
           options: ['Ask the steering group for more weeks for order entry, with a new plan and its cost', 'Look into the credit check on the side and report it to the steering group at the end', 'Ask the steering group to add the credit check to the scope, with a new plan and cost', 'Agree with the head of the order desk to swap part of order entry for the credit check'],
           answer: 'Ask the steering group to add the credit check to the scope, with a new plan and cost',
           hint: 'Think about what the data says about the goal.',
-          why: 'With order entry only, the goal is out of reach, so a change is justified: the credit check has to come into the scope. You ask the steering group beforehand, with a new plan. More weeks for order entry do not touch the waiting. Working on it on the side, or swapping with someone who does not decide, lets the scope move unnoticed.',
+          why: 'With order entry only, the goal is out of reach, so a change is justified: the credit check must come into scope. You ask the steering group beforehand, with a new plan. More weeks for order entry do not touch the waiting. Working on it on the side, or swapping with someone who does not decide, moves the scope unnoticed.',
         },
         {
           q: 'A department head at the client asks for a substantial extension of the project. Who takes the decision?',
@@ -1067,7 +1068,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'You are a junior Lean consultant at a metalworking company, on a 5S project (a method for putting workplaces in order) with a budget of 60 consultant days. Delegated authority: the project manager up to 5 days per change, the sponsor up to 10 days in total, above that the steering group.\n\nIn month two three requests come in. You put them in the log and do triage with the project manager. An extra warehouse area: 5 days. Photo boards for each workplace: 3 days. An audit app: outside the goal, no.\n\nYou add up: 5 + 3 = 8 days, under the sponsor’s 10, but an earlier change of 4 days brings the total to 12. You take the package to the sponsor, with what moves as a result.',
+            text: 'You’re a junior Lean consultant on a metalworking company’s 5S project (a method for putting workplaces in order) with a budget of 60 consultant days. Delegated authority: the project manager up to 5 days per change, the sponsor up to 10 days in total, above that the steering group.\n\nIn month two, three requests come in; you log and triage them with the project manager. An extra warehouse area: 5 days. Photo boards for each workplace: 3 days. An audit app: outside the goal, no.\n\nYou add up: 5 + 3 = 8 days, under the sponsor’s 10, but with an earlier 4-day change the total is 12. You take the package to the sponsor, with its knock-on effects.',
           },
           ask: ['r3', 'c1'],
         },

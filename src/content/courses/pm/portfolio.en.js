@@ -1415,7 +1415,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a packaging plant the engineering manager proposes a palletising robot for €320k. Approval authority: plant manager up to €50k, site management team up to €250k, the group board above that. So this goes to the board.\n\nGate check. Must-meet: the safety risk assessment for the robot cell is done, and the project fits the automation theme in the strategy. Should-meet: the robot saves two operators per shift on the end-of-line work, which the controller values at €110k a year after maintenance costs. Payback is 320 ÷ 110 = 2.9 years, within the plant’s hurdle of 3 years.\n\nOne item is open: a floor-load study for the new position. Decision: conditional go. The board approves the €320k; the order is only released once the study is in, by week 12. A review 12 months after start-up compares the actual saving with the €110k.',
+            text: 'At a packaging plant the engineering manager proposes a palletising robot for €320k. Approval authority: plant manager up to €50k, site management team up to €250k, the group board above that. So this goes to the board.\n\nGate check for the robot. Must-meet: the safety risk assessment for the robot cell is done, and the project fits the automation theme in the strategy. Should-meet: the robot saves two operators per shift on the end-of-line work, which the controller values at €110k a year after maintenance costs. Payback is 320 ÷ 110 = 2.9 years, within the plant’s hurdle of 3 years.\n\nOne item is open: a floor-load study for the new position. Decision: conditional go. The board approves the €320k; the order is only released once the study is in, by week 12. A review 12 months after start-up compares the actual saving with the €110k.',
+            split: 'Gate check for the robot',
           },
           ask: ['r3'],
         },
@@ -2309,7 +2310,7 @@ export default {
           q: 'You are estimating the duration of a new capex project. What does reference class forecasting then ask you to look at?',
           options: ['The detailed plan of this project, task by task', 'The judgement of the most experienced engineer on site', 'How a group of similar past projects actually turned out', 'The reference customers the supplier puts forward'],
           answer: 'How a group of similar past projects actually turned out',
-          why: 'It replaces the inside view of this project with the track record of similar ones. Daniel Kahneman fell for it too. His team expected a complete draft of a school textbook in 18 to 30 months. Then he asked an experienced member about similar teams: about 40% had given up, and the rest had needed another 7 to 10 years. It took about 8.',
+          why: 'It swaps this project’s inside view for the track record of similar ones. Daniel Kahneman fell for it too. His team expected a complete school textbook draft in 18 to 30 months. Then he asked an experienced member: of similar teams about 40% had given up, the rest needed another 7 to 10 years. It took about 8 years.',
         },
         {
           q: 'A case promises €640k a year from packing automation. Your last comparable projects promised €2.0M between them and delivered €1.5M. Which yearly benefit should the case use?',

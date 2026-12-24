@@ -99,7 +99,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "You join an automation supplier’s project at a food manufacturer: a robot cell that stacks boxes on pallets. You know Lean, not robots.\n\nStep 1: write the goal in one line with the client: “Line 3 palletises 12 boxes per minute without an operator from June.”\nStep 2: list the deliverables: the cell, the safety fencing, the PLC program (the software in the industrial computer that controls the cell), the test, the training.\nStep 3: give each an expert owner and a visible check: “safety fencing: owner the safety engineer; check: signed risk assessment.”\nStep 4: a weekly 30-minute meeting where each owner shows the check, not just says it.\n\nResult: you steer the whole cell without judging a single line of code."
+            "text": "You join an automation supplier’s project at a food manufacturer: a robot cell that palletises boxes. You know Lean, not robots.\n\nStep 1: write the goal in one line with the client: “Line 3 palletises 12 boxes per minute without an operator from June.”\nStep 2: list the deliverables: the cell, the safety fencing, the PLC program (software in the industrial computer controlling the cell), the test, the training.\nStep 3: give each an expert owner and a visible check: “safety fencing: owner the safety engineer; check: signed risk assessment.”\nStep 4: a weekly 30-minute meeting where each owner shows the check, not just says it.\n\nResult: you steer the whole cell without judging a single line of code."
           },
           "ask": [
             "r3"
@@ -1353,7 +1353,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Two months before an MES go-live, you run a 30-minute premortem with eight people.\n\nStep 1: “It’s September. The go-live failed. Write down why, alone, for 5 minutes.”\nStep 2: read them out one by one. Answers include: “The barcode scanners on line 2 didn’t connect”, “Operators weren’t trained on night shift”, “Only Ahmed knows the interface”.\nStep 3: group them and pick the three most serious.\nStep 4: for each, ask “How do we know it won’t happen?” For the scanners: “We tested them in the office, not on the line.” That’s weak evidence.\nStep 5: a mitigation and owner: a scanner test on line 2 next week, owner the IT lead.\n\nThe single point of failure, Ahmed, gets a second person trained."
+            "text": "Two months before an MES go-live, you run a 30-minute premortem with eight people.\n\nStep 1: “It’s September. The go-live failed. Write down why, alone, for 5 minutes.”\nStep 2: read them out one by one. Answers include: “The barcode scanners on line 2 didn’t connect”, “Operators weren’t trained on night shift”, “Only Ahmed knows the interface”.\nStep 3: group them and pick the three most serious.\nStep 4 of the premortem: for each of the three most serious risks, ask “How do we know it won’t happen?” For the scanners: “We tested them in the office, not on the line.” That’s weak evidence.\nStep 5: a mitigation and owner: a scanner test on line 2 next week, owner the IT lead.\n\nThe single point of failure, Ahmed, who alone knows the interface, gets a second person trained.",
+            "split": "Step 4 of the premortem"
           },
           "ask": [
             "r1"
@@ -2106,7 +2107,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Robot cell project. Forty items on the supplier’s checklist. You can’t judge any of them yourself.\n\nStep 1: sort by risk with the client’s safety engineer. Five items are safety (emergency stops; the light curtain, a beam that stops the robot when someone reaches in; fence interlocks that stop it when a gate opens), three are contract performance (speed, uptime), thirty-two are routine.\nStep 2: safety and performance get a full check: you watch the test, and the safety engineer signs.\nStep 3: routine gets a spot check: you pick three at random and ask to see them.\nStep 4: you agree this with the supplier at the start: “This is how I check, on every project.”\n\nResult: full grip on the eight items that matter, a light touch on the rest."
+            "text": "Robot cell project. Forty items on the supplier’s checklist. You can’t judge any of them yourself.\n\nStep 1: sort by risk with the client’s safety engineer. Five items are safety (emergency stops; the light curtain, a beam that stops the robot when someone reaches in; fence interlocks that stop it when a gate opens), three are contract performance (speed, uptime), thirty-two are routine.\nStep 2 for the forty items: the five safety and three performance items get a full check: you watch the test, and the safety engineer signs.\nStep 3: routine gets a spot check: you pick three at random and ask to see them.\nStep 4: you agree this with the supplier at the start: “This is how I check, on every project.”\n\nResult: full grip on the eight items that matter, a light touch on the rest.",
+            "split": "Step 2 for the forty items"
           },
           "ask": [
             "r4",
@@ -3352,7 +3354,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Grid project. The switchgear has a 26-week lead time, the time from order to delivery. The final load figures of the factory won’t be known for 4 more weeks. If you wait, energising slips by about a month.\n\nStep 1, door type: ordering is a one-way door; cancelling costs a lot.\nStep 2, ask the expert: “Would the final load figures change the switchgear?” Grid engineer: “Only if the load goes up by more than 30%.”\nStep 3, ask the factory: “How likely is that?” “Very unlikely.”\nStep 4, decision memo to the sponsor: order now with the current sizing, risk named; or wait 4 weeks and slip a month. Recommendation: order now.\nStep 5, the sponsor decides; you record and announce it plainly."
+            "text": "Grid project. The switchgear has a 26-week lead time, the time from order to delivery. The factory’s final load figures won’t be known for 4 more weeks. If you wait, energising slips about a month.\n\nStep 1, door type: ordering is a one-way door; cancelling costs a lot.\nStep 2, ask the expert: “Would the final load figures change the switchgear?” Grid engineer: “Only if the load goes up more than 30%.”\nStep 3, ask the factory: “How likely is that?” “Very unlikely.”\nStep 4, decision memo to the sponsor: order now with the current sizing, risk named; or wait 4 weeks and slip a month. Recommendation: order now.\nStep 5, the sponsor decides; you record and announce it plainly."
           },
           "ask": [
             "r4",

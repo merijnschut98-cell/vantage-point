@@ -1415,7 +1415,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een verpakkingsfabriek stelt de engineeringmanager een palletiseerrobot voor van € 320k. Goedkeuringsbevoegdheid: plantmanager tot € 50k, vestigingsmanagement tot € 250k, de groepsdirectie daarboven. Dit gaat dus naar de directie.\n\nGatecheck. Knock-outeisen: de risicobeoordeling voor de veiligheid van de robotcel is gedaan, en het project past in het automatiseringsthema van de strategie. Wenseisen: de robot scheelt twee operators per ploeg aan het eind van de lijn, wat de controller op € 110k per jaar zet na onderhoudskosten. De terugverdientijd is 320 ÷ 110 = 2,9 jaar, binnen de norm van de fabriek van 3 jaar.\n\nEén punt staat open: een vloerbelastingsonderzoek voor de nieuwe plek. Besluit: voorwaardelijke go. De directie keurt de € 320k goed; de bestelling gaat pas de deur uit als het onderzoek er is, uiterlijk week 12. Een review 12 maanden na de opstart vergelijkt de echte besparing met de € 110k.',
+            text: 'Bij een verpakkingsfabriek stelt de engineeringmanager een palletiseerrobot voor van € 320k. Goedkeuringsbevoegdheid: plantmanager tot € 50k, vestigingsmanagement tot € 250k, de groepsdirectie daarboven. Dit gaat dus naar de directie.\n\nGatecheck voor de robot. Knock-outeisen: de risicobeoordeling voor de veiligheid van de robotcel is gedaan, en het project past in het automatiseringsthema van de strategie. Wenseisen: de robot scheelt twee operators per ploeg aan het eind van de lijn, wat de controller op € 110k per jaar zet na onderhoudskosten. De terugverdientijd is 320 ÷ 110 = 2,9 jaar, binnen de norm van de fabriek van 3 jaar.\n\nEén punt staat open: een vloerbelastingsonderzoek voor de nieuwe plek. Besluit: voorwaardelijke go. De directie keurt de € 320k goed; de bestelling gaat pas de deur uit als het onderzoek er is, uiterlijk week 12. Een review 12 maanden na de opstart vergelijkt de echte besparing met de € 110k.',
+            split: 'Gatecheck voor de robot',
           },
           ask: ['r3'],
         },
@@ -2309,7 +2310,7 @@ export default {
           q: 'Je schat de doorlooptijd van een nieuw capexproject. Waar laat een referentieklasseprognose je dan naar kijken?',
           options: ['Het gedetailleerde plan van dit ene project, taak voor taak', 'Het oordeel van de meest ervaren engineer op locatie', 'Hoe een groep vergelijkbare eerdere projecten echt uitpakte', 'De referentieklanten die de leverancier aandraagt'],
           answer: 'Hoe een groep vergelijkbare eerdere projecten echt uitpakte',
-          why: 'Het vervangt de binnenblik op dit project door het trackrecord van vergelijkbare projecten. Ook Daniel Kahneman trapte erin. Zijn team dacht in 18 tot 30 maanden een compleet concept voor een lesboek te hebben. Toen vroeg hij een ervaren teamlid naar vergelijkbare teams: zo’n 40% was gestopt, de rest had nog 7 tot 10 jaar nodig. Het werd ongeveer 8 jaar.',
+          why: 'Het vervangt de binnenblik op dit project door het trackrecord van vergelijkbare projecten. Ook Daniel Kahneman trapte erin. Zijn team dacht in 18 tot 30 maanden een concept voor een lesboek te hebben. Toen vroeg hij een ervaren teamlid: van vergelijkbare teams was zo’n 40% gestopt, de rest had nog 7 tot 10 jaar nodig. Het werd ongeveer 8 jaar.',
         },
         {
           q: 'Een case belooft € 640k per jaar uit verpakkingsautomatisering. Je laatste vergelijkbare projecten beloofden samen € 2,0 miljoen en leverden € 1,5 miljoen. Met welke jaarbaat moet de case rekenen?',

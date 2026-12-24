@@ -2554,7 +2554,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een metaalbedrijf heeft een SMED-project, snel omstellen, de omsteltijd van de grote pers gehalveerd. Het project wil “€ 150.000 besparing” rapporteren. Je zet het met de controller uit elkaar.\n\nHard: de zaterdagdienst om achterstand in te halen is niet meer nodig. Vier operators × 8 uur × € 45 per uur = € 1.440 per zaterdag. Dat waren 40 zaterdagen per jaar: 40 × € 1.440 = € 57.600.\nVermeden kosten: de geplande tweede pers van € 400.000 is niet meer nodig. Echt geld, maar apart vermeld.\nVrijgespeelde capaciteit: nog 5 uur per week over op de pers. Geen geld tot verkoop er orders voor binnenhaalt.\n\nIn de stuurgroep: € 57.600 hard per jaar, een vermeden investering, en capaciteit voor groei.',
+            text: 'Bij een metaalbedrijf heeft een SMED-project, snel omstellen, de omsteltijd van de grote pers gehalveerd. Het project wil “€ 150.000 besparing” rapporteren. Je zet het met de controller uit elkaar.\n\nHard: de inhaaldienst op zaterdag is niet meer nodig. Vier operators × 8 uur × € 45 per uur = € 1.440 per zaterdag. Dat waren 40 zaterdagen per jaar: 40 × € 1.440 = € 57.600.\nVermeden kosten: de geplande tweede pers van € 400.000 is niet meer nodig. Echt geld, maar apart vermeld.\nVrijgespeelde capaciteit: nog 5 uur per week over op de pers. Geen geld tot verkoop er orders voor binnenhaalt.\n\nIn de stuurgroep: € 57.600 hard per jaar, een vermeden investering, en capaciteit voor groei.',
           },
           ask: ['r1', 'c1'],
         },
