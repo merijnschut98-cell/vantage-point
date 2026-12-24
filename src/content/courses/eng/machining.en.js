@@ -418,7 +418,7 @@ export default {
           q: 'You turn a 20 mm shaft that sticks 160 mm out of the chuck. What does it need by the rule of thumb?',
           options: ['Nothing, that is short enough', 'Support at the end and also halfway', 'Just more clamping force in the chuck', 'A higher cutting speed'],
           answer: 'Support at the end and also halfway',
-          why: '160 / 20 = 8 × D: above the roughly 3 × D for the tailstock, and above the roughly 6 × D where a steady rest is added.',
+          why: '160 / 20 = 8 × D. Above roughly 3 × D you support the end with the tailstock, and above roughly 6 × D you add a steady rest halfway.',
         },
         {
           q: 'While finish turning, long chip strings wrap around the part. What do you try first?',
@@ -1013,8 +1013,8 @@ export default {
         },
         {
           q: 'You mill a deep slot in steel in small circles, so the cutter only takes a narrow strip each time (trochoidal). Why does that help?',
-          options: ['To keep the program shorter and the machine simpler', 'Because the machine cannot handle a larger width of cut in steel', 'Because the chip gets thicker, so the cutter is less likely to rub', 'Heat and force stay low, so the edge can cut at high feed'],
-          answer: 'Heat and force stay low, so the edge can cut at high feed',
+          options: ['To keep the program shorter and the machine simpler', 'Because the machine cannot handle a larger width of cut in steel', 'Because the chip gets thicker, so the cutter is less likely to rub', 'Heat and force stay low, so the cutter can move forward fast'],
+          answer: 'Heat and force stay low, so the cutter can move forward fast',
           why: 'Each tooth cuts only briefly, so it cools between bites. That lets you cut deep and fast.',
         },
         {
@@ -1614,8 +1614,8 @@ export default {
           why: 'During every retraction the drill does not cut. A deep hole needs many pecks, and all that standing still adds up.',
         },
         {
-          q: 'A hole is 4 × D deep. What does an ordinary twist drill usually need?',
-          options: ['Nothing special: it goes through in one go', 'A gun drill, because 4 × D is already deep-hole drilling', 'Pecking in small steps, because chips jam from 2 × D', 'A reamer first, to open the hole before drilling'],
+          q: 'A hole is three times as deep as its diameter (3 × D). What does an ordinary twist drill usually need?',
+          options: ['Nothing special: it goes through in one go', 'A gun drill, because 3 × D is already deep-hole drilling', 'Pecking in small steps, because chips jam from 2 × D', 'A reamer first, to open the hole before drilling'],
           answer: 'Nothing special: it goes through in one go',
           why: 'Up to about 3 to 5 × D the flutes can still carry the chips out, so an ordinary twist drill goes through in one go. Beyond that the chips jam, which is where pecking and coolant come in.',
         },
@@ -3086,11 +3086,11 @@ export default {
           why: 'Only the machine time falls with speed, changes and tooling rise and the total therefore has a minimum.',
         },
         {
-          q: 'Cutting faster wears tools faster, so you change them more often. What makes faster cutting pay off sooner? Select all that apply.',
+          q: 'Cutting faster wears tools faster, so you change them more often. What makes faster cutting still pay off sooner? Select all that apply.',
           kind: 'all',
-          options: ['A quick-change holder', 'More expensive tooling', 'A sister tool', 'Running slowly out of habit', 'A longer change time'],
-          answers: ['A quick-change holder', 'A sister tool'],
-          why: 'A quick-change holder and a sister tool shorten the change time, so a shorter tool life pays. Expensive tooling and long changes argue for running more calmly.',
+          options: ['A holder you can swap quickly', 'More expensive tooling', 'A spare tool ready in the machine', 'Running slowly out of habit', 'A longer change time'],
+          answers: ['A holder you can swap quickly', 'A spare tool ready in the machine'],
+          why: 'A holder you can swap quickly and a spare in the machine (a sister tool) shorten the change time, so a shorter tool life pays. Expensive tooling and long changes argue for running more calmly.',
         },
       ],
       situation: {
@@ -3473,7 +3473,7 @@ export default {
       title: 'Measuring you can trust: uncertainty and gauge R&R',
       pre: [
         {
-          q: 'You have to check a size with a tolerance of ±0.02 mm. Which instrument reads finely enough for that?',
+          q: 'You have to check a size with a tolerance of ±0.02 mm. By the usual rule of thumb, which instrument reads finely enough for that?',
           options: ['A caliper reading 0.01 mm', 'A micrometer reading 0.001 mm', 'A steel ruler with fine marks to read the size from', 'A dial gauge reading 0.01 mm'],
           answer: 'A micrometer reading 0.001 mm',
           why: 'The step it shows should be at most a tenth of the band: 0.004 mm. A caliper’s 0.01 is too coarse.',
@@ -3582,8 +3582,8 @@ export default {
         },
         {
           q: 'A supplier tests how he measures a safety dimension. The spread of the measuring itself is 22 percent of the tolerance (the GRR). What do you advise?',
-          options: ['Only just acceptable: improve it, since safety is involved', 'Fine, below 30 % the measuring system is good', 'Fine, the resolution is fine enough for the tolerance', 'Make the tolerance of the safety dimension wider'],
-          answer: 'Only just acceptable: improve it, since safety is involved',
+          options: ['Conditionally acceptable: improve it for safety', 'Fine, below 30 % the measuring system is good', 'Fine, the resolution is fine enough for the tolerance', 'Make the tolerance of the safety dimension wider'],
+          answer: 'Conditionally acceptable: improve it for safety',
           why: 'At 22 % the system is conditionally acceptable, and a safety dimension asks for a stricter standard. So improve the measuring first.',
         },
       ],

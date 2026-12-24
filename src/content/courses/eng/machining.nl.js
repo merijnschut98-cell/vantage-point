@@ -418,7 +418,7 @@ export default {
           q: 'Je draait een as van 20 mm dik die 160 mm uit de klauwplaat (de spankop) steekt. Wat heeft hij volgens de vuistregel nodig?',
           options: ['Niets, dat is kort genoeg', 'Steun aan het eind en ook halverwege', 'Meer spankracht van de klauwplaat', 'Een hogere snijsnelheid'],
           answer: 'Steun aan het eind en ook halverwege',
-          why: '160 / 20 = 8 × D: boven de zo’n 3 × D voor de losse kop, en boven de zo’n 6 × D waar een bril bij komt.',
+          why: '160 / 20 = 8 × D. Boven zo’n 3 × D steun je het eind met de losse kop, en boven zo’n 6 × D komt er halverwege een bril bij.',
         },
         {
           q: 'Bij het nadraaien wikkelen lange spaanslierten zich om het werkstuk. Wat probeer je eerst?',
@@ -1013,8 +1013,8 @@ export default {
         },
         {
           q: 'Je freest een diepe sleuf in staal in kleine rondjes, zodat de frees telkens maar een smal strookje meeneemt (trochoïdaal). Waarom helpt dat?',
-          options: ['Zo houd je het programma korter en de machine een stuk eenvoudiger', 'Omdat de machine een grotere snedebreedte in staal niet aankan', 'Omdat de spaan zo dikker wordt en de frees minder snel schraapt', 'Warmte en kracht blijven laag, dus je kunt hard doorschuiven'],
-          answer: 'Warmte en kracht blijven laag, dus je kunt hard doorschuiven',
+          options: ['Zo houd je het programma korter en de machine een stuk eenvoudiger', 'Omdat de machine een grotere snedebreedte in staal niet aankan', 'Omdat de spaan zo dikker wordt en de frees minder snel schraapt', 'Warmte en kracht blijven laag, dus de frees kan snel vooruit'],
+          answer: 'Warmte en kracht blijven laag, dus de frees kan snel vooruit',
           why: 'Elke tand snijdt maar kort, dus hij koelt af tussen twee hapjes. Daardoor kun je diep en snel snijden.',
         },
         {
@@ -1614,8 +1614,8 @@ export default {
           why: 'Tijdens elke terugtrekking snijdt de boor niet. Bij een diep gat zijn dat veel pikken, en al die stilstand tikt aan.',
         },
         {
-          q: 'Een gat is 4 × D diep. Wat heeft een gewone spiraalboor meestal nodig?',
-          options: ['Niets bijzonders: hij gaat in één keer door', 'Een kanonboor, want 4 × D is al dieptegatboren', 'Pikken in kleine stappen, want de spanen lopen vast vanaf 2 × D', 'Eerst een ruimer, om het gat open te maken voor het boren'],
+          q: 'Een gat is drie keer zo diep als zijn diameter (3 × D). Wat heeft een gewone spiraalboor meestal nodig?',
+          options: ['Niets bijzonders: hij gaat in één keer door', 'Een kanonboor, want 3 × D is al dieptegatboren', 'Pikken in kleine stappen, want de spanen lopen vast vanaf 2 × D', 'Eerst een ruimer, om het gat open te maken voor het boren'],
           answer: 'Niets bijzonders: hij gaat in één keer door',
           why: 'Tot ongeveer 3 à 5 × D kunnen de groeven de spanen nog afvoeren, dus een gewone spiraalboor gaat in één keer door. Daarboven lopen de spanen vast, en daar komen pikken en koeling om de hoek kijken.',
         },
@@ -3085,11 +3085,11 @@ export default {
           why: 'Alleen de machinetijd daalt met de snelheid, wissels en gereedschap stijgen en het totaal heeft daardoor een minimum.',
         },
         {
-          q: 'Sneller snijden verslijt gereedschap sneller, dus je wisselt vaker. Waardoor loont sneller snijden eerder? Kies alle juiste antwoorden.',
+          q: 'Sneller snijden verslijt het gereedschap sneller, dus je wisselt vaker. Wat zorgt ervoor dat sneller snijden toch eerder loont? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een snelwisselhouder', 'Duurder gereedschap', 'Een zustergereedschap', 'Traag draaien uit gewoonte', 'Een langere wisseltijd'],
-          answers: ['Een snelwisselhouder', 'Een zustergereedschap'],
-          why: 'Een snelwisselhouder en een zustergereedschap verkorten de wisseltijd, waardoor een kortere standtijd loont. Duur gereedschap en lange wissels pleiten juist voor rustiger lopen.',
+          options: ['Een houder waarmee je snel wisselt', 'Duurder gereedschap', 'Een reservegereedschap dat klaarstaat in de machine', 'Traag draaien uit gewoonte', 'Een langere wisseltijd'],
+          answers: ['Een houder waarmee je snel wisselt', 'Een reservegereedschap dat klaarstaat in de machine'],
+          why: 'Een houder waarmee je snel wisselt en een reservegereedschap in de machine (een zustergereedschap) verkorten de wisseltijd, waardoor een kortere standtijd loont. Duur gereedschap en lange wissels pleiten juist voor rustiger lopen.',
         },
       ],
       situation: {
@@ -3472,7 +3472,7 @@ export default {
       title: 'Meten waar je op kunt bouwen: meetonzekerheid en gauge R&R',
       pre: [
         {
-          lintOk: 'The 0.01 mm caliper and dial gauge are the central trap of the question: a step too coarse by the ten-percent rule.', q: 'Je moet een maat met een tolerantie van ±0,02 mm controleren. Welk meetmiddel leest daar fijn genoeg voor af?',
+          lintOk: 'The 0.01 mm caliper and dial gauge are the central trap of the question: a step too coarse by the ten-percent rule.', q: 'Je moet een maat met een tolerantie van ±0,02 mm controleren. Welk meetmiddel leest daar volgens de gebruikelijke vuistregel fijn genoeg voor af?',
           options: ['Een schuifmaat met 0,01 mm uitlezing', 'Een micrometer met 0,001 mm uitlezing', 'Een stalen liniaal met fijne streepjes', 'Een meetklok met 0,01 mm uitlezing'],
           answer: 'Een micrometer met 0,001 mm uitlezing',
           why: 'De kleinste stap hoort hooguit een tiende van de band te zijn: 0,004 mm. De 0,01 van een schuifmaat is te grof.',
