@@ -288,7 +288,7 @@ export default {
       said: 'What you hear in projects: “Standardised work? Then we become robots. Everyone has their own way, and it works fine.”',
       recall: [
         {
-          q: 'A machine moulds parts: one comes out once in 40 seconds, and one is always being made in the machine. A part must then cool for 200 seconds before anyone may pick it up. How many parts are under way at this step at once?',
+          q: 'A machine moulds parts: one comes out every 40 seconds, and one is always being made in the machine. A part must then cool for 200 seconds before anyone may pick it up. How many parts are under way at this step at once?',
           options: [
             '4 parts',
             '5 parts',
@@ -334,7 +334,7 @@ export default {
           why: 'An improvement is better than something; without a recorded starting point you cannot compare. The standard is the starting point for kaizen, not a brake on it and not a ranking of people.',
         },
         {
-          q: 'Customers ask for a product once in 45 seconds. An operator takes about 50 seconds per product time after time, although they work neatly to the sheet. What do you do?',
+          q: 'Customers ask for a product every 45 seconds. An operator takes about 50 seconds per product time after time, although they work neatly to the sheet. What do you do?',
           options: [
             'Ask the operator to work a bit faster from now on',
             'Set the pace at 50 seconds, as that is what they manage',
