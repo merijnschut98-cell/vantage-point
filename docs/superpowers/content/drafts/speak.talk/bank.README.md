@@ -71,4 +71,4 @@ By script outside the repo, against the lessons on this branch and the reviewed 
 - Four items are about the hockey team (b10, b15, b23, b32), one in ten, as he asked.
 - In several items the tempting option is a good move from the same lesson at the wrong moment (b5, b13, b19, b36, b38).
 - b16 and b30: the wording does not give the order or the pairs away. The four conversations of b30 have the same kind of problem.
-- No blind review yet.
+- Blind review and repairs: `docs/superpowers/content/reviews/speak-talk-bank-review.md`.
