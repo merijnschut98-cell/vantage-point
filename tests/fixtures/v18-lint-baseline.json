@@ -52,9 +52,7 @@
   "pm.lead": {},
   "pm.perform": {},
   "pm.negotiate": {},
-  "pm.outside": {
-    "offtopic": 31
-  },
+  "pm.outside": {},
   "pm.portfolio": {},
   "pm.consult": {
     "offtopic": 1

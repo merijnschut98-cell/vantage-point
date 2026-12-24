@@ -131,6 +131,7 @@ export default {
           "why": "What the project delivers is a business choice; how it is built is a technical one."
         },
         {
+          "lintOk": "A status email or signing off the design yourself is how people try to keep grip; the lesson asks for an owner and a visible check.",
           "q": "What does every deliverable need, so you have grip without the content knowledge?",
           "options": [
             "A detailed technical specification you write yourself",
@@ -1112,6 +1113,7 @@ export default {
       "said": "What you hear in projects: “That’s not in scope.” Good to hear early; terrible to hear at go-live.",
       "recall": [
         {
+          "lintOk": "A familiar project sequence (goals, stakeholders and reviews) as an alternative to the five question areas.",
           "q": "What are the five areas of the question set, in order?",
           "options": [
             "Budget, resources, milestones, quality, communication",
@@ -1620,6 +1622,7 @@ export default {
       "said": "What you hear in projects: “Three weeks, if nothing goes wrong.” Something always does.",
       "recall": [
         {
+          "lintOk": "Too much buffer is the opposite worry about estimates, one a colleague would recognise; the lesson's term is the planning fallacy.",
           "q": "An expert estimates his own task at four weeks, while similar tasks kept running late. Which thinking error is this?",
           "options": [
             "Budget bias: planning first and sorting out the money later",
@@ -1768,6 +1771,7 @@ export default {
       "title": "Translating jargon back",
       "pre": [
         {
+          "lintOk": "Wanting to check the calculation yourself is the half-expert temptation the first lesson warns against.",
           "q": "The grid engineer says: “The short-circuit level at the connection point is too high for that switchgear.” What is the best reply for a project leader?",
           "options": [
             "“Okay, noted. Let’s keep going for now and pick this up again at the next meeting.”",
@@ -1883,6 +1887,7 @@ export default {
           "why": "A checklist for active listening; Paraphrasing and Inquiry do most of the translating work."
         },
         {
+          "lintOk": "Other useful question sets (owner and blocker, repeated why, scope and sign-off) that do not lead to date, cost and risk.",
           "q": "An expert uses jargon you don’t follow. Which three questions turn it into a project consequence?",
           "options": [
             "Who owns it, what does it need, where is it stuck?",
@@ -2378,6 +2383,7 @@ export default {
           "why": "Agreed criteria turn the argument into a comparison you can follow."
         },
         {
+          "lintOk": "Schedule figures and contract wording are real points of dispute; the lesson says the gap usually sits in judgements.",
           "q": "Where do most expert disagreements sit?",
           "options": [
             "In judgements and assumptions",
@@ -2401,6 +2407,7 @@ export default {
           "why": "How much cost counts against risk is a business priority, not a technical fact."
         },
         {
+          "lintOk": "Forwarding the whole thread seems thorough and is common; it steers the second expert, which the lesson warns against.",
           "q": "How do you brief a second-opinion expert?",
           "options": [
             "Tell them which side you lean towards, to save time",
@@ -2639,6 +2646,7 @@ export default {
           "why": "Blocks reduce switching and are easier to protect than a percentage."
         },
         {
+          "lintOk": "Money, status, rules and bonuses are the classic ideas on motivation that Pink sets his three drivers against.",
           "q": "You want to motivate a team of knowledge workers. Which three drivers does Daniel Pink name for knowledge work?",
           "options": [
             "Money, status and security",
@@ -2650,6 +2658,7 @@ export default {
           "why": "From Drive (2009), building on Deci and Ryan’s self-determination theory."
         },
         {
+          "lintOk": "Giving autonomy over scope to create ownership sounds sensible; the lesson keeps scope with the project.",
           "q": "An expert wants to know what he is free to decide. Where do you give an expert autonomy?",
           "options": [
             "On the scope, so he feels ownership",
@@ -2893,6 +2902,7 @@ export default {
           "why": "Green outside, red inside."
         },
         {
+          "lintOk": "A sudden rise in meetings is a warning sign a colleague might name; it is not one of the three red flags.",
           "q": "Which of the three red flags is the strongest after months of building?",
           "options": [
             "No demo of anything working",
@@ -3118,6 +3128,7 @@ export default {
       "said": "What you hear in projects: “We’re at 70%.” The better question: “70% of what, and what can you show me?”",
       "recall": [
         {
+          "lintOk": "Too coarse is a believable objection to a percentage; the lesson's problem is that it is an opinion.",
           "q": "Why is percent complete a weak measure outside your field?",
           "hint": "Picture a supplier telling you a part is 70% done. What would you want to ask?",
           "options": [
@@ -3141,6 +3152,7 @@ export default {
           "why": "Evidence makes progress checkable without judging the content."
         },
         {
+          "lintOk": "Software versus hardware is a believable guess at two look-alike abbreviations; the difference is where and when.",
           "q": "What is the difference between FAT and SAT?",
           "options": [
             "FAT is at the supplier before shipping; SAT after installation on site",
@@ -3515,6 +3527,7 @@ export default {
       "title": "Communicating with stakeholders",
       "pre": [
         {
+          "lintOk": "Opening with an apology or with how it happened is common; the lesson says start with the conclusion.",
           "q": "You need to tell the factory director that energising slips by four weeks. How do you open?",
           "options": [
             "With the technical background, so he understands why it slipped",
@@ -3642,6 +3655,7 @@ export default {
           "why": "People judge competence partly from how confident you appear."
         },
         {
+          "lintOk": "Hedging everything to be safe is the habit the lesson warns against.",
           "q": "You report a status to the sponsor. What should you hedge?",
           "options": [
             "The facts, not the forecast",
