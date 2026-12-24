@@ -500,13 +500,13 @@ test('once: every kind turns on its first answer; wrong shows his answer and the
     { id: 'a#r3', q: 'Woord?', kind: 'gap', text: 'Een ___ woord', choices: ['juist', 'fout'], accept: ['juist'], why },
     { id: 'a#r4', q: 'Getal?', number: 5, tol: 0, unit: 'm', why },
     { id: 'a#r5', q: 'Volgorde?', kind: 'order', items: ['een', 'twee', 'drie'], why },
-    { id: 'a#r6', q: 'Paren?', kind: 'match', pairs: [['a', '1'], ['b', '2']], why },
+    { id: 'a#r6', q: 'Paren?', kind: 'match', pairs: [['a', 'x'], ['b', 'y']], why },
   ];
   for (const q of kinds) {
     const { box, ctl, seen } = run({ questions: [q], once: true, stakeOf: () => 'none' });
     assert.equal(box.querySelector('.quiz-hint-btn'), null, q.q);
     const tap = (s) => [...box.querySelectorAll('button')].find((b) => b.textContent.startsWith(s)).click();
-    if (q.kind === 'order') { for (const x of ['drie', 'een', 'twee']) tap(x); } else if (q.kind === 'match') { tap('a'); tap('2'); tap('b'); tap('1'); } else if ('number' in q) { box.querySelector('input').value = '7'; } else tap('fout');
+    if (q.kind === 'order') { for (const x of ['drie', 'een', 'twee']) tap(x); } else if (q.kind === 'match') { tap('a'); tap('y'); tap('b'); tap('x'); } else if ('number' in q) { box.querySelector('input').value = '7'; } else tap('fout');
     const check = box.querySelector('.quiz-check');
     if (check) check.click();
     const back = box.querySelector('.fc-back');
