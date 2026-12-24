@@ -1699,11 +1699,11 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .module-names { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
 .module-done { flex: none; margin: 0; min-height: 44px; display: flex; align-items: center; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .module-side, .module-book { display: flex; flex-direction: column; min-width: 0; }
-.module-next { display: flex; flex-direction: column; min-height: calc(120px + 10em); width: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
+.module-next { display: flex; flex-direction: column; min-height: calc(100px + 11.5em); width: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
 button.module-next { cursor: pointer; transition: border-color var(--motion-fast) var(--ease-standard); }
 @media (hover: hover) { button.module-next:hover { border-color: var(--accent); } }
 .module-next:focus-visible, .ch-head:focus-visible, .ls-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.next-scene { flex: 1 0 auto; display: block; width: 100%; height: 120px; object-fit: cover; background: var(--line); }
+.next-scene { flex: 1 0 auto; display: block; width: 100%; height: 100px; object-fit: cover; background: var(--line); }
 /* The card keeps its height and the painting takes what the text leaves, so nothing under it moves when the title
    comes in and no strip stays empty. A lesson's row keeps room for a title of two lines. */
 .next-text { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; }
@@ -1798,7 +1798,7 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
   .screen.module-screen { max-width: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 40px; align-items: start; align-content: start; }
   .module-screen > .module-head { grid-column: 1 / -1; }
   .module-side { position: sticky; top: 24px; }
-  .module-next { min-height: calc(240px + 10em); }
+  .module-next { min-height: calc(220px + 11.5em); }
   .ls-row { min-height: 4em; }
 }
 /* the kernzin (17 Nov): the lesson in one line, above the reading or the film */
@@ -2054,6 +2054,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* Look Task 8: look back */
 .look-back { display: flex; align-items: flex-end; gap: 16px; margin: 0 0 16px; padding: 16px; background: var(--card, var(--bg)); border: 1px solid var(--hairline, var(--border)); border-radius: 14px; }
 .look-back-wolf { flex: none; line-height: 0; }
+/* Ken's room before his picture is there: else the words re-wrap and the page under the sheet moves. */
+.look-back-wolf .guide { aspect-ratio: 313 / 480; }
 .look-back-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .look-back-level { margin: 0; font-size: var(--text-base); line-height: 1.5; font-weight: 500; color: var(--muted); }
 .look-back-line { margin: 0; font-size: var(--text-md); line-height: 1.5; color: var(--heading, var(--ink)); overflow-wrap: anywhere; }
