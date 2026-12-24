@@ -252,6 +252,17 @@ const SCREENS = [
       check(v === 1, `one way on, the quiet arrow (${v})`);
     },
   },
+  {
+    // The practice test of a module: its first question.
+    name: 'practice-test',
+    setup: async (page) => {
+      await seed(page, stateOf({ basis: true }));
+      await page.evaluate(([m]) => window.__app.go('test', { subject: 'eng', moduleId: m, testId: `${m}/level/1` }), [MODULE]);
+      await page.locator('.test-start').click();
+      await page.locator('.quiz-q').first().waitFor();
+    },
+  },
+  { name: 'account', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('settings')); await page.locator('.version-now', { hasText: /\w/ }).waitFor(); } },
   { name: 'module-lookback', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(([m]) => window.__app.go('module', { subject: 'eng', moduleId: m }), [MODULE]); await page.locator('.look-back').waitFor(); } },
   {
     name: 'badges',
@@ -299,6 +310,50 @@ const SCREENS = [
   },
 ];
 
+// Text against the colour it stands on (WCAG AA: 4.5, large text 3). Text in a drawing, over a painting or a gradient,
+// on a disabled control or out of sight is not measured.
+const contrastFaults = () => {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  const rgba = (colour) => { g.clearRect(0, 0, 1, 1); g.fillStyle = colour; g.fillRect(0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const over = (top, under) => [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3]));
+  const lum = (c) => c.slice(0, 3).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : (((v / 255) + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const out = new Set();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement;
+    if (!/[\p{L}\p{N}]/u.test(n.nodeValue) || !el || el instanceof SVGElement || el.closest('.sr, .reel-card[aria-hidden], .deck-peek, .start-hero, :disabled, [aria-disabled="true"], script, style')) continue;
+    if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    const r = range.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1 || r.right <= 0 || r.left >= window.innerWidth) continue;
+    const layers = [];
+    let opacity = 1;
+    let painted = false;
+    for (let a = el; a; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      opacity *= parseFloat(s.opacity);
+      if (layers.length && layers[layers.length - 1][3] === 1) continue;
+      if (s.backgroundImage !== 'none') painted = true;
+      const bg = rgba(s.backgroundColor);
+      if (bg[3] > 0) layers.push(bg);
+    }
+    if (painted) continue;
+    const bg = layers.reverse().reduce((under, top) => over(top, under), [255, 255, 255]);
+    const style = getComputedStyle(el);
+    const ink = rgba(style.color);
+    const fg = over([ink[0], ink[1], ink[2], ink[3] * opacity], bg);
+    const [hi, lo] = [lum(fg), lum(bg)].sort((a, b) => b - a);
+    const ratio = (hi + 0.05) / (lo + 0.05);
+    const px = parseFloat(style.fontSize);
+    const need = px >= 24 || (px >= 18.66 && Number(style.fontWeight) >= 700) ? 3 : 4.5;
+    if (ratio < need - 0.05) out.add(`${ratio.toFixed(2)} < ${need}: ${el.tagName.toLowerCase()}.${String(el.getAttribute('class') || '').split(' ')[0]} "${n.nodeValue.trim().slice(0, 30)}"`);
+  }
+  return [...out];
+};
+
 async function run(browser, server, out, size, scheme, screen) {
   const tag = `${screen.name} ${size.w}x${size.h} ${scheme}`;
   const errors = [];
@@ -327,6 +382,8 @@ async function run(browser, server, out, size, scheme, screen) {
     check(m.guides.every((g) => g.l >= 0 && g.r <= size.w), `a guide picture crosses the screen edge ${JSON.stringify(m.guides)}`);
     check(m.bubbles.length <= 1, `${m.bubbles.length} bubbles visible, at most one`);
     check(m.guides.every((g) => g.loaded), 'a guide picture did not load');
+    const faint = await page.evaluate(contrastFaults);
+    check(!faint.length, `low contrast: ${faint.join('; ')}`);
     if (screen.extra) await screen.extra(page, check);
     await page.screenshot({ path: `${out}/${screen.name}-${size.w}-${scheme}.png`, fullPage: true });
   } catch (e) {
