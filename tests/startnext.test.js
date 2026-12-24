@@ -66,6 +66,18 @@ test('the subject worked in last has no lesson left: the next subject that has o
   assert.ok(n.kind === 'drill' || n.kind === 'lesson');
 });
 
+// The day a subject opens for someone who had finished everything: after today's speaking its first lesson is the
+// next step, not a second drill. One lesson in, or with another subject still open, the old rule holds.
+test('one new subject is all that is left: speaking first, and once that is done today the new lesson', () => {
+  const done = Object.fromEntries(['eng', 'pm', 'perf', 'speak'].map((s) => [s, { lessons: passedAll(s), sessions: [] }]));
+  const first = lessonsOf('world')[0];
+  const spoke = [round(NOW - 1000)];
+  assert.deepEqual([next({ ...defaultState(), courses: done, history: spoke })].map((n) => [n.kind, n.lessonId, n.started]), [['lesson', first, false]]);
+  assert.equal(next({ ...defaultState(), courses: done, history: [round(NOW - 3 * 864e5)] }).kind, 'drill');
+  const { eng, ...rest } = done;
+  assert.equal(next({ ...defaultState(), courses: rest, history: spoke }).kind, 'drill', 'two subjects left: as before');
+});
+
 test('everything finished: every course lesson passed and speaking done today is calm', () => {
   const courses = Object.fromEntries(['eng', 'pm', 'perf', 'speak', 'world'].map((s) => [s, { lessons: passedAll(s), sessions: [] }]));
   assert.equal(next({ ...defaultState(), courses, history: [round(NOW - 1000)] }).kind, 'done');

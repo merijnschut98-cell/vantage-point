@@ -129,6 +129,14 @@ test('the welcome and tour lines count as many subjects as the bar has', () => {
   for (const lang of ['nl', 'en']) for (const k of ['welcome1Title', 'tourIntro']) assert.ok(STRINGS[lang][k].startsWith(`${word[lang][SUBJECT_BAR.length - 4]} `), `${lang} ${k}`);
 });
 
+// While modules are still to come, the line under the name promises only what is open and says that more follows.
+test('the line of World knowledge on the welcome and the tour names Money only and says more is coming', () => {
+  if (!world.some(isComing)) return;
+  assert.match(STRINGS.nl.welcomeSubject_world, /geld.*Er komt meer/i);
+  assert.match(STRINGS.en.welcomeSubject_world, /money.*More is coming/i);
+  for (const lang of ['nl', 'en']) assert.doesNotMatch(STRINGS[lang].welcomeSubject_world, /macht|power|plekken|places|geschiedenis|history/i);
+});
+
 test('every subject on the bar has its icon, its name and its words; a picture where this version has pictures', async () => {
   const scenes = await import('../src/core/scenes.js');
   for (const [id, icon] of shownTabs()) {
