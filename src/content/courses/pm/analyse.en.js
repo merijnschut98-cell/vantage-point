@@ -366,10 +366,10 @@ export default {
             "Hold a fishbone session, so that the fix is right the first time",
             "Recall the 40 quotes, call the customers and then look for the cause",
             "Change the tariff table and measure for a month whether the complaints fall",
-            "Fill in the matrix with the 30 candidates and test the best three"
+            "First give the possible causes points and test the best three"
           ],
           "answer": "Recall the 40 quotes, call the customers and then look for the cause",
-          "why": "The customer is hurt now, so contain first. Changing the table can follow as a quick fix, and a session or matrix comes only once the customer is protected."
+          "why": "The customer is hurt now, so contain first. Changing the table can follow as a quick fix, and a team session or scoring comes only once the customer is protected."
         },
         {
           "q": "You have three weeks to find the cause of a problem. Your team scored 12 possible causes: 105, 95, 60, 45, 30 and the rest below 20. Which ones will you test with data?",
@@ -583,7 +583,7 @@ export default {
           "hint": "Look at what happens next with each of the three groups."
         },
         {
-          "q": "You score three risks of a new system on probability and impact, from 1 to 5. Data get lost: probability 3, impact 5. Users are not trained: probability 4, impact 3. An interface comes too late: probability 2, impact 4. Which order do you choose?",
+          "q": "You score three risks of a new system on probability and impact, from 1 to 5. Data is lost: probability 3, impact 5. Users are not trained: probability 4, impact 3. An interface comes too late: probability 2, impact 4. Which order do you choose?",
           "options": [
             "Training, data, interface: the highest probability first",
             "Data (15), training (12), interface (8): probability times impact",
@@ -612,14 +612,14 @@ export default {
           "options": [
             "The biggest risks, with probability, impact and who watches them",
             "For each requirement that does not fit: the decision, who carries it out and when",
-            "What has to be ready before the system may go live",
+            "The conditions for taking the system into use later",
             "An overview of the causes of errors in the old process",
             "What has to wait for what, and which of that sets the end date"
           ],
           "answers": [
             "The biggest risks, with probability, impact and who watches them",
             "For each requirement that does not fit: the decision, who carries it out and when",
-            "What has to be ready before the system may go live",
+            "The conditions for taking the system into use later",
             "What has to wait for what, and which of that sets the end date"
           ],
           "why": "The sponsor has to know what can make the introduction fail and what still has to be arranged. Causes of old errors belong to an improvement project, not to introducing something new."
@@ -1058,7 +1058,7 @@ export default {
           "why": "The vital few are the first categories that together make most of the loss. Complaints, cost of fixing and a fixed 80% line are different questions."
         },
         {
-          "q": "A Pareto chart shows seven causes, from large to small. The line above them adds up their share: 34, 61, 76, 87, 93, 97 and 100%. After the so-called bend, a next cause adds only little. Where is the bend here?",
+          "q": "A Pareto chart shows seven causes, from large to small. The line above them adds up their share: 34, 61, 76, 87, 93, 97 and 100%. After the so-called bend, each further cause adds only a little. Where is the bend here?",
           "options": [
             "At the second bar, where the line passes 50% for the first time",
             "At the first bar, because it is the largest",
@@ -1066,7 +1066,7 @@ export default {
             "Around the third and fourth bar, where the line passes 76% and 87%"
           ],
           "answer": "Around the third and fourth bar, where the line passes 76% and 87%",
-          "why": "Up to 76 and 87% the line takes big steps, after that small ones: 6, 4 and 3. That is the bend. What stands to the left of it is together most of the problem, and you tackle that first. At 50% the line still rises steeply."
+          "why": "Up to 76 and 87% the line takes big steps, after that small ones: 6, 4 and 3. That is the bend. Together, the causes to its left make up most of the problem, and you tackle those first. At 50% the line still rises steeply."
         }
       ],
       "practice": [
@@ -1472,7 +1472,7 @@ export default {
           "why": "The goal is fewer days, so you choose by days: the shortage of designers is the largest one you can do something about. The forms are a good choice if the goal had been fewer complaints or less rework."
         },
         {
-          "q": "Technicians sometimes visit a customer for nothing. 40 times they could not get in: 4 days lost each time. 20 times a permit was missing: 9 days each time. 60 times the phone number was wrong: 1 day each time. What share of all lost days comes from the permit?",
+          "q": "Technicians sometimes visit a customer in vain. 40 times they could not get in: 4 days lost each time. 20 times a permit was missing: 9 days each time. 60 times the phone number was wrong: 1 day each time. What share of all lost days comes from the permit?",
           "options": [
             "17%",
             "22%",
@@ -2038,11 +2038,11 @@ export default {
           "options": [
             "Compare the best week with the worst week",
             "Work out how many requests were late per week on average",
-            "Put in a line chart how many requests were late per week",
+            "Plot the number of late requests per week in a line chart",
             "Work out for paper and for online what share was late"
           ],
           "answer": "Work out for paper and for online what share was late",
-          "why": "Your suspicion is about two groups, so you compare those two groups. The other three put paper and online on one heap: they show how much is late, or when, but not whether paper is worse."
+          "why": "Your suspicion is about two groups, so you compare those two groups. The other three lump paper and online together: they show how much is late, or when, but not whether paper is worse."
         }
       ],
       "parts": [
@@ -2363,16 +2363,16 @@ export default {
       "said": "What you hear on projects: “The chart is clear: it goes together, so it is the cause.”",
       "recall": [
         {
-          "q": "You think work lies waiting less long if someone checks every form when it arrives. You may try out that check for three months. What is the best way to test whether you are right?",
+          "q": "You think work waits less time if someone checks every form when it arrives. You may try out that check for three months. What is the best way to test whether you are right?",
           "kind": "best",
           "options": [
-            "Look in the figures of the last twenty weeks whether more errors go together with longer waits",
+            "Check in the figures of the last twenty weeks whether more errors go together with longer waits",
             "Ask three experienced planners whether they think such a check will help",
             "Write down beforehand what you expect, switch the check on for a month, then off and then on again",
             "Compare the best and the worst week of the quarter and explain the difference"
           ],
           "answer": "Write down beforehand what you expect, switch the check on for a month, then off and then on again",
-          "close": "Look in the figures of the last twenty weeks whether more errors go together with longer waits",
+          "close": "Check in the figures of the last twenty weeks whether more errors go together with longer waits",
           "why": "If the wait goes down when the check is on, and up again when it is off, chance is unlikely. Looking at old figures is cheaper, and the best choice if you may not change anything, but it only shows a relation."
         },
         {
@@ -2632,9 +2632,9 @@ export default {
           "why": "Their idea may be right, so you test it like any other. Talking beforehand prevents a surprise in the room. If they speak first, hardly anyone will dare to contradict them."
         },
         {
-          "q": "For ten weeks you investigated whether work lies waiting longer when there are more requests. In eight weeks that was right, in two it was not. How do you tell the sponsor honestly and usefully?",
+          "q": "For ten weeks you watched how many requests were lying there and how long they waited. In eight weeks it was as you thought: many requests and long waits, or few and short. In two weeks it was not. How do you tell the sponsor honestly and usefully?",
           "options": [
-            "“More requests make work lie waiting longer.”",
+            "“More requests make work wait longer.”",
             "“I know with 80% certainty that more requests are the cause.”",
             "“There are signs that requests play a part, but more research is needed.”",
             "“It was right in eight of ten weeks. In two it was not, and I do not know why.”"
@@ -2873,7 +2873,7 @@ export default {
           "why": "Only if the answer to these three questions is yes does a step add value. A step can be in the procedure or seem important and still give the customer nothing, such as an extra signature."
         },
         {
-          "q": "A colleague uses words from the map that you do not know. Match each term to its description.",
+          "q": "You look at a request step by step: what does the customer get out of it, and how long does it all take? Match each term to what it means.",
           "kind": "match",
           "pairs": [
             [
@@ -3249,7 +3249,7 @@ export default {
           "hint": "Put demand and capacity in hours per week before you compare them."
         },
         {
-          "q": "A department was busy 80% of the time and is now busy 90%. The work still comes in as irregularly as before. What happens roughly to the time that work lies waiting?",
+          "q": "A department was busy 80% of the time and is now busy 90%. The work still comes in as irregularly as before. Roughly what happens to the time that work spends waiting?",
           "options": [
             "It becomes an eighth longer, since there is an eighth more work",
             "It becomes more than twice as long, though little work was added",
@@ -3472,7 +3472,7 @@ export default {
           "hint": "Find the capacity that fits the target, then compare it with what is there."
         },
         {
-          "q": "The board wants people to be busy 95% of their time. You want to plan the design department at 80%, so that work lies waiting less long. That costs about €33,000 a year in extra hours. How do you bring this to the sponsor?",
+          "q": "The board wants people to be busy 95% of their time. You want to plan the design department at 80%, so that work spends less time waiting. That costs about €33,000 a year in extra hours. How do you bring this to the sponsor?",
           "options": [
             "“For €33,000 a year, work waits only half as long. Is that worth it?”",
             "“Utilisation is a bad measure. Let us abolish it altogether.”",
@@ -3518,7 +3518,7 @@ export default {
           "items": [
             "Work out how many extra hours you need to get to 80%",
             "Work out what those hours cost per year",
-            "Put next to that cost how much shorter work lies waiting",
+            "Put next to that cost how much less time work spends waiting",
             "Put the cost and the gain to the sponsor together"
           ],
           "why": "Without the hours you cannot work out the cost. And with only the cost the sponsor cannot choose: they also have to see next to it what it brings the customer."

@@ -366,10 +366,10 @@ export default {
             "Een visgraatsessie houden, zodat de oplossing in één keer goed is",
             "De 40 offertes terughalen, de klanten bellen en daarna de oorzaak zoeken",
             "Het verkeerde tarief aanpassen in de tarieftabel en een maand meten of de klachten dalen",
-            "De matrix invullen met de 30 kandidaten en de beste drie toetsen"
+            "Eerst de mogelijke oorzaken punten geven en de beste drie toetsen"
           ],
           "answer": "De 40 offertes terughalen, de klanten bellen en daarna de oorzaak zoeken",
-          "why": "De klant lijdt nu schade, dus eerst indammen. De tabel aanpassen kan later als snelle fix, en een sessie of matrix komt pas als de klant beschermd is."
+          "why": "De klant lijdt nu schade, dus eerst indammen. De tabel aanpassen kan later als snelle fix, en een teamsessie of punten geven komt pas als de klant beschermd is."
         },
         {
           "q": "Je hebt drie weken om de oorzaak van een probleem te vinden. Je team gaf 12 mogelijke oorzaken punten: 105, 95, 60, 45, 30 en de rest minder dan 20. Welke ga je met data toetsen?",
@@ -612,14 +612,14 @@ export default {
           "options": [
             "De grootste risico’s, met kans, gevolg en wie erop let",
             "Per wens die niet past: het besluit, wie het uitvoert en wanneer",
-            "Wat er klaar moet zijn voordat het systeem in gebruik mag",
+            "De voorwaarden waaronder het systeem later in gebruik mag",
             "Een overzicht van de oorzaken van fouten in het oude proces",
             "Wat op elkaar moet wachten, en wat daardoor de einddatum bepaalt"
           ],
           "answers": [
             "De grootste risico’s, met kans, gevolg en wie erop let",
             "Per wens die niet past: het besluit, wie het uitvoert en wanneer",
-            "Wat er klaar moet zijn voordat het systeem in gebruik mag",
+            "De voorwaarden waaronder het systeem later in gebruik mag",
             "Wat op elkaar moet wachten, en wat daardoor de einddatum bepaalt"
           ],
           "why": "De sponsor moet weten wat de invoering kan laten mislukken en wat er nog geregeld moet worden. Oorzaken van oude fouten horen bij een verbeterproject, niet bij het invoeren van iets nieuws."
@@ -2632,7 +2632,7 @@ export default {
           "why": "Zijn idee kan kloppen, dus toets je het net als elk ander. Vooraf praten voorkomt dat hij in de zaal wordt verrast. Spreekt hij als eerste, dan durft bijna niemand hem nog tegen te spreken."
         },
         {
-          "q": "Je onderzocht tien weken lang of werk langer blijft liggen als er meer aanvragen zijn. In acht weken klopte dat, in twee weken niet. Hoe vertel je dat eerlijk en bruikbaar aan de sponsor?",
+          "q": "Je keek tien weken lang hoeveel aanvragen er lagen en hoe lang ze wachtten. In acht weken was het zoals je dacht: veel aanvragen en lang wachten, of weinig en kort. In twee weken niet. Hoe vertel je dat eerlijk en bruikbaar aan de sponsor?",
           "options": [
             "“Meer aanvragen zorgen ervoor dat werk langer blijft liggen.”",
             "“Ik weet met 80% zekerheid dat meer aanvragen de oorzaak zijn.”",
@@ -2873,7 +2873,7 @@ export default {
           "why": "Alleen als het antwoord op deze drie vragen ja is, voegt een stap waarde toe. Een stap kan in de procedure staan of belangrijk lijken en de klant toch niets opleveren, zoals een extra handtekening."
         },
         {
-          "q": "Een collega gebruikt woorden uit de kaart die je niet kent. Koppel elk begrip aan zijn omschrijving.",
+          "q": "Je bekijkt een aanvraag stap voor stap: wat heeft de klant eraan, en hoe lang duurt het geheel? Koppel elk begrip aan wat het betekent.",
           "kind": "match",
           "pairs": [
             [
