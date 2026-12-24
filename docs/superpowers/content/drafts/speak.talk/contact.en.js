@@ -27,7 +27,7 @@ export default {
             'You have been at a town hall for a few weeks. Nel from the permits desk is in the coffee corner. “Oh, you again.”\n\nShe does not want to know how long your contract runs. She is saying hello, with a few extra words. You say hello back.\n\nThat first sentence is your opener. It does not have to deliver anything: no information, no impression, no plan. “Is it still raining?” wins no prizes, and it does not need to.',
           ],
           why: [
-            'In a study of 151 employees over fifteen working days, small talk lifted people’s mood and also distracted them (Methot and others, 2021). So do it, and keep it short.',
+            'In a study of 151 employees over fifteen working days, small talk lifted people’s mood and also distracted them (Methot and others, 2021). So do it. Keeping it short is our own advice.',
           ],
           ask: ['r0'],
         },
@@ -88,11 +88,11 @@ export default {
           hint: 'Is this a question that needs an answer?',
           options: [
             '“Yes, according to my contract I am here until the end of March.”',
-            '“Morning! Yes, again. The coffee got here before me, I see.”',
+            '“Morning! Yes, me again. The coffee here is starting to grow on me.”',
             '“Yes! So how many applications are sitting with you people now?”',
             '“Yes, meeting at nine, then interviews, then the steering group.”',
           ],
-          answer: '“Morning! Yes, again. The coffee got here before me, I see.”',
+          answer: '“Morning! Yes, me again. The coffee here is starting to grow on me.”',
           lintOk: 'the word list misses the link; every option is something a colleague would really say',
           why: 'She says hello, you say hello back. Your end date answers a question nobody asked. The applications can wait for your interview. And your diary is mainly exciting to you.',
         },
@@ -241,7 +241,7 @@ export default {
             'A chat is allowed to run out. End it yourself with a closing line: something kind about what he told you, plus why you are going. “I have to be at the test bench at one. Good luck with that caravan.”\n\nUse the real reason. Someone who says “just getting coffee” and sits down at his desk gets seen. Nothing special to do? “I’d better get back to it” is true enough.\n\nThen actually go.',
           ],
           why: [
-            'In a lab study of pairs of strangers, fewer than 2 in 100 conversations stopped at the moment both wanted them to (Mastroianni and others, 2021). Somebody has to say it.',
+            'In a study of 932 conversations, almost none stopped at the moment both people wanted (Mastroianni and others, 2021). They did not know it of each other either. So somebody has to say it.',
           ],
           example: {
             kind: 'worked',
@@ -323,14 +323,14 @@ export default {
         {
           q: 'In the corridor your client is telling you about her building work. Your meeting starts in three minutes, and she does not know that. What is best?',
           kind: 'best',
-          hint: 'What does she need to let you go without an odd feeling?',
+          hint: 'What does she know after your sentence, and what doesn’t she?',
           options: [
             'You listen until she has finished, because cutting someone off is rude',
             'You say “I have to run, sorry” and head down the corridor',
             'You walk backwards, nodding, towards the meeting room',
-            'You say: “I have to be in there at two. Good luck with the building.”',
+            'You say: “My meeting starts at two. Good luck with the building.”',
           ],
-          answer: 'You say: “I have to be in there at two. Good luck with the building.”',
+          answer: 'You say: “My meeting starts at two. Good luck with the building.”',
           close: 'You say “I have to run, sorry” and head down the corridor',
           why: 'She hears why you are going and that you listened. “Sorry, got to run” is honest and better than being late, but nothing shows you heard her. Nodding backwards says the same, only more vaguely.',
         },
@@ -468,7 +468,7 @@ export default {
           id: 'round',
           title: 'The first operator',
           teach: [
-            'Now a round from the real world: your first day at a new client, and you speak to an operator.\n\nFirst think where she is standing and what her hands are doing. Then say your first sentences out loud: who you are, why you are there, and your question.',
+            'Now a round from the real world: your first day at a new client, and you speak to an operator.\n\nFirst think where she is standing and what her hands are doing. Then say your first sentences out loud: who you are, why you are there, and your question.\n\nThe task asks what annoys her. About the work is fine, about people is not. Start from something you can see, and keep your question small. If she says nothing, that is fine too.',
           ],
           why: [
             'On paper a first question like this looks ordinary. Out loud you hear whether it is a question or an inspection.',
@@ -626,7 +626,7 @@ export default {
     },
     {
       id: 'speak.talk.business',
-      gist: 'Move from chat to work openly or not today; if you would not say aloud why you are asking, ask it another way.',
+      gist: 'Move from chat to work openly or not today; if you would not say aloud why you are asking, do not ask.',
       title: 'From small talk to business',
       pre: [
         {
@@ -689,7 +689,7 @@ export default {
             'Interest turns into a trick when there is a hidden aim behind it that you would not say out loud.\n\nTest yourself. Would you have asked about her son’s exam if there could never be an assignment in it? Could you say why you are asking?\n\nWarning signs: you note private things in order to use them, you suddenly agree with everything, or every pleasant chat ends at your services.\n\nCaught yourself? Leave the offer for today.',
           ],
           why: [
-            'In experiments, onlookers with time to think found a salesperson less sincere than customers whose heads were full did, when his motive did not stand out (Campbell and Kirmani, 2000).',
+            'You need not pretend that you are never looking for work. She knows, you are standing there with a name badge. It is about what you keep quiet.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -812,7 +812,7 @@ export default {
             'You never start about insurance at a birthday, simple as that',
           ],
           answer: 'The questions turn out to be a run-up, so they no longer feel meant',
-          lintOk: 'een luchtig geval buiten het werk; de andere opties zijn wat mensen aan tafel echt zeggen',
+          lintOk: 'a light case outside work; the other options are things people at the table really say',
           why: 'Had she said “May I ask you about your insurance?”, you could have said yes or no, and the rest would still be interest. Now you even doubt the question about your hockey.',
         },
         {

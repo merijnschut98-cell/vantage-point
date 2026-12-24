@@ -28,7 +28,7 @@ export default {
             'Je zit een paar weken bij een gemeente. In de koffiehoek staat Nel van de vergunningenbalie. “Hé, jij weer.”\n\nZe wil niet weten hoe lang je contract loopt. Ze zegt gedag, met een paar woorden extra. Jij zegt gedag terug.\n\nDie eerste zin heet je opener. Hij hoeft niets op te leveren: geen informatie, geen indruk, geen plan. Met “het regent” win je geen prijs, en dat hoeft ook niet.',
           ],
           why: [
-            'In een studie onder 151 werkenden, vijftien werkdagen lang, gaven praatjes mensen een beter gevoel en leidden ze ook af (Methot en collega’s, 2021). Wel doen dus, en kort houden.',
+            'In een studie onder 151 werkenden, vijftien werkdagen lang, gaven praatjes mensen een beter gevoel en leidden ze ook af (Methot en collega’s, 2021). Wel doen dus. Dat je het kort houdt, is ons advies.',
           ],
           ask: ['r0'],
         },
@@ -89,11 +89,11 @@ export default {
           hint: 'Is dit een vraag die een antwoord nodig heeft?',
           options: [
             '“Ja, ik zit hier volgens het contract nog tot eind maart, hoor.”',
-            '“Goedemorgen! Ja, weer. De koffie is er eerder dan ik, zie ik.”',
+            '“Goedemorgen! Ja, ik weer. De koffie hier begint me te bevallen.”',
             '“Ja! Hoeveel aanvragen liggen er nu eigenlijk bij jullie?”',
             '“Ja, om negen uur overleg, dan interviews, dan de stuurgroep.”',
           ],
-          answer: '“Goedemorgen! Ja, weer. De koffie is er eerder dan ik, zie ik.”',
+          answer: '“Goedemorgen! Ja, ik weer. De koffie hier begint me te bevallen.”',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
           why: 'Zij groet, jij groet terug. Met je einddatum beantwoord je een vraag die niemand stelde. Naar de aanvragen vragen kan in je interview. En je agenda is vooral voor jou spannend.',
         },
@@ -244,7 +244,7 @@ export default {
             'Een praatje mag op. Sluit het zelf af met een slotzin: iets aardigs over wat hij vertelde, plus waarom je gaat. “Ik moet om één uur aan de testbank staan. Succes met je caravan.”\n\nNeem de echte reden. Wie “even koffie halen” zegt en aan zijn bureau gaat zitten, wordt gezien. Niets bijzonders te doen? “Ik ga weer aan de slag” is waar genoeg.\n\nEn dan ga je ook echt.',
           ],
           why: [
-            'In een labproef met paren die elkaar niet kenden, stopte nog geen 2 op de 100 gesprekken op het moment dat beiden wilden (Mastroianni en collega’s, 2021). Iemand moet het dus zeggen.',
+            'In een onderzoek naar 932 gesprekken stopte er bijna geen op het moment dat allebei dat wilden (Mastroianni en collega’s, 2021). Mensen wisten het ook niet van elkaar. Iemand moet het dus zeggen.',
           ],
           example: {
             kind: 'worked',
@@ -326,14 +326,14 @@ export default {
         {
           q: 'Je klant vertelt in de gang over haar verbouwing. Over drie minuten begint jouw overleg, en dat weet zij niet. Wat is het beste?',
           kind: 'best',
-          hint: 'Wat heeft zij nodig om jou zonder rare smaak te laten gaan?',
+          hint: 'Wat weet zij na jouw zin, en wat niet?',
           options: [
             'Je luistert tot ze klaar is, want iemand afbreken is onbeleefd',
             'Je zegt “Ik moet ervandoor, sorry” en loopt de gang in',
             'Je loopt knikkend achteruit richting de vergaderzaal',
-            'Je zegt: “Ik moet om twee uur zitten. Succes met klussen.”',
+            'Je zegt: “Om twee uur begint mijn overleg. Succes met klussen.”',
           ],
-          answer: 'Je zegt: “Ik moet om twee uur zitten. Succes met klussen.”',
+          answer: 'Je zegt: “Om twee uur begint mijn overleg. Succes met klussen.”',
           close: 'Je zegt “Ik moet ervandoor, sorry” en loopt de gang in',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
           why: 'Ze hoort waarom je gaat en dat je luisterde. “Sorry, ervandoor” is eerlijk en beter dan te laat komen, maar dat je luisterde hoort ze er niet in. Achteruit knikken zegt hetzelfde, alleen vager.',
@@ -432,7 +432,7 @@ export default {
           id: 'hands',
           title: 'Kijk naar zijn handen',
           teach: [
-            'Aziz keurt flessen aan het eind van de koeloven. Elke paar tellen pakt hij er een. Nu geen vraag.\n\nEen goed moment: de band staat stil, hij kijkt zelf op, of hij heeft niets in zijn handen. Twijfel je: “Komt het uit?” Een nee is goed: “Dan kom ik later.”\n\nGevaar staat hier los van. Kan iemand zich bezeren, dan waarschuw je meteen, en haal je de chef op de vloer.',
+            'Aziz keurt flessen aan het eind van de koeloven. Elke paar tellen pakt hij er een. Nu geen vraag.\n\nEen goed moment: de band staat stil, hij kijkt zelf op, of hij heeft niets in zijn handen. Twijfel je: “Komt het uit?” Een nee is goed: “Dan kom ik later.”\n\nGevaar staat hier los van. Kan iemand zich bezeren, dan waarschuw je meteen, en haal je de leidinggevende op de vloer erbij.',
           ],
           why: [
             'Een fles die hij mist terwijl hij jou antwoordt, kan bij de klant belanden. Jouw vraag kan tien minuten wachten.',
@@ -471,7 +471,7 @@ export default {
           id: 'round',
           title: 'De eerste operator',
           teach: [
-            'Nu een ronde uit de echte wereld: je eerste dag bij een nieuwe klant, en je spreekt een operator aan.\n\nBedenk eerst waar ze staat en wat haar handen doen. Zeg dan hardop je eerste zinnen: wie je bent, waarom je er bent, en je vraag.',
+            'Nu een ronde uit de echte wereld: je eerste dag bij een nieuwe klant, en je spreekt een operator aan.\n\nBedenk eerst waar ze staat en wat haar handen doen. Zeg dan hardop je eerste zinnen: wie je bent, waarom je er bent, en je vraag.\n\nDe opdracht vraagt wat haar stoort. Aan het werk mag dat, aan mensen niet. Begin bij iets wat je ziet, en houd je vraag klein. Zegt ze niets, dan is dat ook goed.',
           ],
           why: [
             'Zo’n eerste vraag klinkt op papier gewoon. Hardop hoor je of het een vraag is of een inspectie.',
@@ -629,7 +629,7 @@ export default {
     },
     {
       id: 'speak.talk.business',
-      gist: 'Van praatje naar werk stap je openlijk of vandaag niet; zou je de bedoeling van je vraag niet hardop zeggen, stel hem dan anders.',
+      gist: 'Van praatje naar werk stap je openlijk of vandaag niet; zou je niet hardop zeggen waarom je iets vraagt, vraag het dan niet.',
       title: 'Van praatje naar werk',
       pre: [
         {
@@ -692,7 +692,7 @@ export default {
             'Belangstelling wordt een truc als er een bijbedoeling achter zit die je niet hardop zou zeggen.\n\nToets jezelf. Had je naar het examen van haar zoon gevraagd als er nooit een opdracht in zat? Zou je kunnen zeggen waarom je het vraagt?\n\nAlarmbellen: je onthoudt privézaken om ze te gebruiken, je bent het ineens met alles eens, of elk gezellig gesprek eindigt bij jullie diensten.\n\nBetrap je jezelf? Laat het aanbod vandaag zitten.',
           ],
           why: [
-            'In proeven vonden toeschouwers met tijd om na te denken een verkoper minder oprecht dan klanten die hun hoofd vol hadden, als zijn bedoeling niet opviel (Campbell en Kirmani, 2000).',
+            'Je hoeft niet te doen alsof je nooit werk zoekt. Dat weet ze, jij staat daar met een naambordje. Het gaat om wat je verzwijgt.',
           ],
           ask: ['r4', 'c0'],
         },

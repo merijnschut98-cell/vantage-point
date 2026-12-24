@@ -1,6 +1,6 @@
 # speak.talk, topic `contact` (Contact maken)
 
-Draft in `contact.nl.js` and `contact.en.js`, 24 December 2026. Not reviewed, not wired in. Shared rules: `docs/superpowers/content/briefs/speak-talk-contract.md`.
+Draft in `contact.nl.js` and `contact.en.js`, 24 December 2026. Reviewed and repaired (`docs/superpowers/content/reviews/speak-talk-review.md`), not wired in. Shared rules: `docs/superpowers/content/briefs/speak-talk-contract.md`.
 
 ## For the integrator
 
@@ -27,8 +27,7 @@ It can be filled without tricks for being liked. What it adds on top of `floor`:
 |---|---|---|
 | University of Kansas news page on Methot and others (2021), https://news.ku.edu/news/article/2021/11/11/office-small-talk-proves-more-beneficial-distracting-employees | `opener`, why of `greeting`: 151 workers, 15 days, uplifting and distracting | News page only, the paper not opened. "Keep it short" is our step |
 | Boothby, Cooney, Sandstrom and Clark (2018), full text, https://faculty.wharton.upenn.edu/wp-content/uploads/2020/05/The-Liking-Gap-in-Conversations.pdf | `opener`, why of `short`: after meeting someone, people underestimate how much they were liked | First meetings, not a curt answer from a colleague |
-| Mastroianni and others (2021), https://pmc.ncbi.nlm.nih.gov/articles/PMC7958231/ | `exit`, why of `stop`: 1.59 percent of lab conversations ended when both wanted | Pairs of strangers in a lab; pairs who talked the full 45 minutes were left out. Read through a page reader |
-| Campbell and Kirmani (2000), abstract, https://ideas.repec.org/a/oup/jconrs/v27y2000i1p69-83.html and https://econpapers.repec.org/RePEc:oup:jconrs:v:27:y:2000:i:1:p:69-83 | `business`, why of `tactic`: onlookers with attention to spare judged a salesperson less sincere when the motive was less obvious | Abstract only, through a page reader. Selling, not receptions. The sharpest thing for the reviewer to weigh: it could also go |
+| Mastroianni and others (2021), https://pmc.ncbi.nlm.nih.gov/articles/PMC7958231/ | `exit`, why of `stop`: in 932 conversations almost none ended when both wanted, and people did not know it of each other | Abstract, opened again in the review through https://www.ebi.ac.uk/europepmc (DOI 10.1073/pnas.2011809118). The figure of 1.59 percent is out of the lesson: the full text did not open in the review |
 
 ## Craft, not research
 
@@ -44,6 +43,6 @@ Start from what you both see; one detail and one question; throwing out a hook a
 ## Still unsure
 
 - Safety and habits in a glass factory (earplugs, talking at the belt) are written from general knowledge, not from a source.
-- `opener` `greeting`: the study does not show that small talk should be short.
+- Settled in the review: `greeting` now says that keeping it short is our advice, not the study's. Campbell and Kirmani (2000) is out of `business`: it is about shoppers and salespeople, and the lesson does not need it.
 - Several wrong options may still fail on tone before they fail on the rule, mostly in `opener` and `exit`.
 - Not tried on a phone and not read out loud by a person.
