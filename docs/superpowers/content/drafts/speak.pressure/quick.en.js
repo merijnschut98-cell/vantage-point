@@ -49,7 +49,7 @@ export default {
             'For a walk round, a date or a font, good enough really is enough. You can change it tomorrow.\n\nMoney or someone’s job is different. You don’t choose those off the top of your head. Do say when you will: “I want to check the figures first. You’ll have it Friday at ten.”\n\nIf you see a danger, there is nothing to choose: you report it to the shift leader straight away.',
           ],
           why: [
-            'The test is simple: can you still undo it tomorrow, and who pays if it goes wrong? Two easy answers means: choose now.',
+            'The test is simple: can you still undo it tomorrow, and who pays if it goes wrong? If it can be undone and a mistake costs next to nothing, choose now.',
           ],
           example: {
             kind: 'worked',
@@ -152,9 +152,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'A colleague from purchasing asks in the corridor: “Those cardboard boxes: do you stay with the old supplier or do we try the new one? Just for the trial run.” You haven’t thought about it. The trial run is fifty boxes.',
+        scene: 'The team lead asks in the corridor: “That briefing tomorrow, are you doing it in the canteen or at the line?” It takes ten minutes. You haven’t thought about it.',
         ask: 'What do you say? Two sentences.',
-        model: '“The new one. With fifty boxes we’ll see whether they survive the trip.”',
+        model: '“At the line. Then I can point at what I mean.”',
         rubric: [
           'You start with your choice',
           'You give exactly one reason',
@@ -173,16 +173,16 @@ export default {
       title: 'Three seconds, then a sentence',
       pre: [
         {
-          q: 'A planner asks: “Can we still get that delivery on Friday?” You aren’t sure and want a moment to think. What do you do first?',
+          q: 'A planner asks: “Can we still get that delivery on Friday?” You need a few seconds to work it out. What do you do first?',
           hint: 'What gives you time and gives her something too?',
           options: [
             'You say: “What a great question, I’m glad you asked”',
-            'You say: “Friday, so whether it still can. Let me look”',
+            'You say: “Whether Friday still works. Let me think”',
             'You start talking and see where you end up',
-            'You say: “I really need to work that out at home first”',
+            'You say: “Friday? You’ll hear from me tomorrow”',
           ],
-          answer: 'You say: “Friday, so whether it still can. Let me look”',
-          why: 'She hears that you got her question, and you have a few seconds. A compliment about the question says nothing. Starting right away often produces an answer you have to take back.',
+          answer: 'You say: “Whether Friday still works. Let me think”',
+          why: 'She hears that you got her question, and you have a few seconds. A compliment about the question says nothing, and tomorrow is a long wait for a few seconds of thinking. Starting right away often produces an answer you have to take back.',
         },
       ],
       parts: [
@@ -263,7 +263,7 @@ export default {
       recall: [
         {
           q: 'The production manager suddenly asks: “Why was the line down so long yesterday?” You know the cause, but not how to put it briefly. What do you do?',
-          hint: 'What will he hear after the silence, and what does he hear now?',
+          hint: 'What does he hear while you are thinking?',
           options: [
             'You say: “Let me line up the cause for you”',
             'You say: “That is a very good and difficult one”',
@@ -335,19 +335,19 @@ export default {
           q: 'A six-year-old asks at the table: “Why is the sky blue?” You half know. Which sentence buys time honestly?',
           hint: 'Which sentence tells what you are about to do?',
           options: [
-            '“What a clever question, you are so smart.”',
-            '“Let me think how to explain this to you.”',
+            '“Good question! Lots of people ask that.”',
+            '“Let me think. How do I explain that?”',
             '“I’ll answer that question another day.”',
-            '“Yes, well, blue, um, the sky, you know.”',
+            '“Because the sea is blue, I think.”',
           ],
-          answer: '“Let me think how to explain this to you.”',
-          why: 'The child hears that you are working on it. A compliment is kind, but brings the answer no closer.',
+          answer: '“Let me think. How do I explain that?”',
+          why: 'The child hears that you are working on it. “Because the sea is blue” is a guess, and a wrong one. A compliment is kind, but brings the answer no closer.',
         },
       ],
       situation: {
         scene: 'You’re with the planner at the brewery. She asks: “Why do the empty crates arrive so late on Mondays?” You don’t know the exact cause. You do know the lorry leaves later than it used to.',
-        ask: 'What are your first two sentences?',
-        model: '“Your question is why the crates are late. Let me think: I know the lorry leaves later now, and I’ll find out why.”',
+        ask: 'What do you say, from your first sentence to your answer?',
+        model: '“Why the crates arrive so late. Let me think. The lorry leaves later than it used to, that much I know. Whether that is the only reason, I’ll find out.”',
         rubric: [
           'You start with the core of the question or a holding sentence',
           'You give no compliment about the question',
@@ -454,15 +454,16 @@ export default {
       recall: [
         {
           q: 'The planner asks: “Why do you want to move those tables?” Which peg fits best?',
+          lintOk: 'offtopic: the options are names of frames, the tables stand in the question',
           hint: 'What does she want to hear from you?',
           options: [
             'Then, now and next',
             'Point, reason and example',
             'Two options side by side',
-            'What you did at the tables, and the result',
+            'Situation, task, action, result',
           ],
           answer: 'Point, reason and example',
-          why: '“Why” asks for a reason, and an example shows that reason. Then, now, next suits how something changes. “What you did, and the result” is for your own work, and she didn’t ask that.',
+          why: '“Why” asks for a reason, and an example shows that reason. Then, now, next suits how something changes. “Situation, task, action, result” is for something you have already done, and she didn’t ask that.',
         },
         {
           q: 'A colleague says: “I’m in two minds: do we order now or wait until January?” Which answer uses the right peg?',
@@ -494,7 +495,7 @@ export default {
             '“Really it comes down to one thing: the line now starts earlier.”',
             '“And next, well, next, that is of course the question of how.”',
             '“Sorry, I was getting lost there, let me start over again.”',
-            '“For what’s next I’ll come back with a plan, I suppose.”',
+            '“And next there will be a plan, you’ll have it next week.”',
           ],
           answer: '“Really it comes down to one thing: the line now starts earlier.”',
           why: 'You switch to what you do know, and nobody notices an empty box. A promised plan you don’t have must be delivered later, and an apology draws attention to your story.',
@@ -550,9 +551,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'A trade podcast about lean. The host suddenly asks you: “Has the daily start at your client got shorter since spring, and why?” You know it went from twenty to ten minutes, because they fill in the figures in advance.',
+        scene: 'A trade podcast about lean. The host suddenly asks you: “Has the daily start at your client got shorter since spring, and why?” You know it went from twenty to ten minutes, because they fill in the figures in advance. After the summer line 2 will do the same.',
         ask: 'Which peg do you choose, and how do you begin?',
-        model: '“Then it took twenty minutes, now ten. That is because the figures are already on the board. Next they want to try skipping it on Fridays.”',
+        model: '“Yes. In spring it took twenty minutes. Now it’s ten, because the figures are already on the board. After the summer line 2 will do it that way too.”',
         rubric: [
           'You picked a peg from a word in the question',
           'Your first sentence is an answer straight away',
@@ -610,7 +611,7 @@ export default {
           id: 'wish',
           title: 'One wish',
           teach: [
-            'End with one wish that fits the moment. Not three, not “all the very best”.\n\n“I wish you a grandson you can watch as patiently as you watched me.” Or simpler: “I hope someone on the other side waits for you like that too.”\n\nA wish looks ahead and is the last sentence. Then you raise your glass or step back. No “well, that’s all I wanted to say”.',
+            'End with one wish that fits the moment. Not three, not “all the very best”.\n\n“Wim, I wish your grandson a teacher like that in the shed.” Or simpler: “I hope they let you look first in your new job too.”\n\nA wish looks ahead and is the last sentence. Then you raise your glass or step back. No “well, that’s all I wanted to say”.',
           ],
           why: [
             'A wish lets people hear that your speech is over. The room then knows when to clap or drink.',
@@ -645,7 +646,7 @@ export default {
           ],
           voice: {
             kind: 'free',
-            text: 'Farewell drinks at the client. Shift leader Wim is leaving. You worked with him for three weeks; he let you look first and only then spoke. “Say a few words too!”',
+            text: 'Farewell drinks at the brewery. Shift leader Harm is leaving. You knew him for three weeks. On your second day he spent his break walking you past all the tanks. “Say a few words too!”',
             seconds: 60,
             measure: ['pauses', 'pace'],
             check: ['clearEnd', 'thenQuiet', 'calmPace'],
@@ -657,23 +658,25 @@ export default {
       said: 'What someone may say after a toast: “I didn’t know that about the rain. Nice that you remembered it.”',
       recall: [
         {
-          q: 'At drinks you are asked to speak about a fitter who is leaving. You never worked with him; his shift leader is standing next to you. What do you do?',
+          q: 'At drinks the talk is about a fitter who is leaving. Someone points at you: “Will you say something?” You never worked with him. His shift leader is next to you and hasn’t spoken yet. What do you say?',
+          lintOk: 'absolute: spoken praise, the exaggeration is what people say at drinks',
           hint: 'Who has something to tell here?',
           options: [
-            'You give a speech anyway about his years at the client',
-            'You say: “Thanks for your work as a fitter, good luck”',
-            'You say: “His shift leader knows him far longer, him first”',
-            'You ask his shift leader for a moment and tell that',
+            '“For years he was there for everyone who works here.”',
+            '“I don’t know him that well, but I’ll do my best.”',
+            '“You’re his shift leader, you know him. Will you start?”',
+            '“His shift leader says that he was never once late.”',
           ],
-          answer: 'You say: “His shift leader knows him far longer, him first”',
-          why: 'The shift leader has the moments you lack, and he is right there. A speech about years you don’t know is either invented or flat. Telling his moment yourself skips him. A general thank-you sounds neat, but says nothing about the fitter.',
+          answer: '“You’re his shift leader, you know him. Will you start?”',
+          why: 'The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell.',
         },
         {
           q: 'Which sentences are a moment you saw yourself? Pick all that apply.',
+          lintOk: 'absolute and offtopic: a quality is what people say at a farewell, and the lesson is that it is no moment',
           kind: 'all',
           hint: 'Can you picture it: who, where, what did he do?',
           options: [
-            '“Wim is a very calm person.”',
+            '“Wim always stays calm, whatever happens.”',
             '“Last Tuesday Wim stayed at the machine until I got it.”',
             '“Wim is good at looking after people.”',
             '“On Friday Wim let me start the oven up myself.”',
