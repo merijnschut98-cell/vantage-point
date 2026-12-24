@@ -21,6 +21,8 @@ export const ECHO_TAIL_MS = 600;
 
 // A line that came by itself: a tap in this time was meant for the button that stood there before.
 const CUT_GUARD_MS = 700;
+// While a take runs the next button stands where the last one stood: the second tap of a double tap is not for it.
+export const TAP_GUARD_MS = 350;
 
 export function captureEnv(win = typeof window !== 'undefined' ? window : {}, nav = typeof navigator !== 'undefined' ? navigator : {}) {
   return {
@@ -80,6 +82,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
   let peek = -1; // the line he asked to read along with
   let reads = false; // he reads the lines: his choice before hearing anything, or the voice failed
   let cutAt = 0; // when a line came by itself
+  let movedAt = 0; // when the buttons of a running take last changed places
   let speaking = false; // the phone's voice, or the silence kept after it
   let sayNo = 0; // only the latest reading may give the microphone back
   let recording = false;
@@ -144,32 +147,36 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     if (no !== sayNo || disposed) return;
     if (result === 'failed') notice = t('replyNoVoice');
     if (result === 'spoken') heard = turn;
-    else if (byEar()) { reads = true; notice = t('replyNoVoice'); draw(); announce(); } // no voice after all: the text, at once
+    else { // no voice after all: the text, at once
+      if (byEar()) { reads = true; notice = t('replyNoVoice'); draw(); }
+      announce();
+    }
     hush(); // say() also gives up after a while: the voice must really be off
     settle(no);
   }
+  const restart = () => { turn = 0; heard = -1; peek = -1; }; // the whole exchange again, from the first line
   const announce = () => { live.textContent = `${t('replyThey')}: ${v.lines[turn]}`; };
   function readAlong() {
     if (heard !== turn && !speaking) reads = true; else peek = turn;
     draw();
   }
-  function nextLine() {
+  // aloud: the phone says the line by itself, so a screen reader stays out of it.
+  function nextLine(aloud = byEar()) {
     if (turn >= v.lines.length - 1) return;
     if (speaking) { stopVoice(); settle(sayNo); }
     turn++;
     notice = '';
-    if (recording) marks.push(elapsed());
+    if (recording) { marks.push(elapsed()); movedAt = Date.now(); }
     draw();
-    if (byEar()) hear(true); else announce();
+    if (aloud) hear(true); else announce();
     showTurn();
   }
   // The other person cuts in: the second line, spoken, through his first answer.
   function cutIn() {
-    nextLine();
+    nextLine(!reads && canSay(app.lang));
     cutAt = Date.now();
-    if (!speaking && !reads && canSay(app.lang)) hear();
   }
-  const settled = (fn) => () => { if (Date.now() - cutAt >= CUT_GUARD_MS) fn(); };
+  const settled = (fn) => () => { if (Date.now() - cutAt >= CUT_GUARD_MS && Date.now() - movedAt >= TAP_GUARD_MS) fn(); };
   // The line he answers comes to the top of the card, so it and the facts are on screen; the buttons stay in view
   // by themselves while he records (styles.css). Without recording: the buttons come into view, as they scroll along.
   function showTurn() {
@@ -192,7 +199,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     busy = false;
     recording = false;
     release();
-    turn = 0;
+    restart();
     notice = t('voiceStopped');
     draw();
   }
@@ -237,7 +244,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
         const prior = v.compare === 'baseline' ? baselineTake(app.state) : v.compare === 'previous' ? lastTake(app.state, { kind: v.kind, lessonId, partId: part.id }) : null;
         result.previous = prior;
         if (!piece) app.setState(addTake(app.state, { ts: Date.now(), lessonId, partId: part.id, kind: v.kind, lang: app.lang, stats: summarise(result), ...(v.baseline ? { baseline: true } : {}) }));
-      } else { notice = t('voiceTooShort'); turn = 0; }
+      } else { notice = t('voiceTooShort'); restart(); }
     } catch {
       if (disposed) return;
       analysis = null; tier = 'self'; notice = t('voiceDecodeFail');
@@ -286,7 +293,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
         stopVoice(); speaking = false; // "Done" while the phone was still reading
         release();
         // Stopped, or out of time, before the last line: half an exchange is not a take.
-        if (reply && turn < v.lines.length - 1) { busy = false; turn = 0; notice = t('replyNotAll'); draw(); return; }
+        if (reply && turn < v.lines.length - 1) { busy = false; restart(); notice = t('replyNotAll'); draw(); return; }
         if (!disposed) finish(chunks, type, { muted, marks, stopAt, cut: cutAt > 0 }); // busy until that is done
       };
       rec.start();
@@ -294,6 +301,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
       release(); busy = false; tier = 'self'; notice = t('voiceNoMic'); changed(); return;
     }
     recStart = Date.now();
+    movedAt = recStart;
     recording = true;
     stayAwake(mine);
     if (voiceOn) mutedFrom = 0;
@@ -336,6 +344,8 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     const last = turn >= v.lines.length - 1;
     const next = (cls) => h('button', { type: 'button', class: `btn ${cls} reply-next`, 'data-f': 'next', onclick: settled(nextLine) }, t('replyNext'));
     const out = [];
+    // A phone that is going to speak by itself says so first.
+    if (!recording && !busy && !analysis && !said && (byEar() || (v.cutIn && tier === 'full' && !reads && canSay(app.lang)))) out.push(h('p', { class: 'muted small' }, t('replyAloudNote')));
     if (recording) {
       timerText = h('span', {}, `${Math.floor(Math.max(0, elapsed() - mutedSeconds()))} / ${v.seconds} s`);
       out.push(h('p', { class: 'voice-timer', role: 'timer' }, ico('mic'), ' ', timerText),
@@ -389,7 +399,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
         h('ul', { class: 'voice-facts' }, cmp.map((c) => h('li', {}, t(`voice_cmp_${c.key}_${c.change}`))))));
       else if (v.compare !== 'none') kids.push(h('p', { class: 'muted small' }, t('voiceFirstTake')));
       if (url) kids.push(h('audio', { class: 'voice-audio', controls: true, src: url, 'aria-label': t('voiceListen') }));
-      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', 'data-f': 'again', onclick: () => { analysis = null; if (reply) { if (speaking) { stopVoice(); settle(sayNo); } turn = 0; peek = -1; heard = -1; said = false; } if (piece) { said = false; for (const id of Object.keys(answers)) delete answers[id]; } dropUrl(); changed(); } }, t('voiceAgain')));
+      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', 'data-f': 'again', onclick: () => { analysis = null; if (reply) { if (speaking) { stopVoice(); settle(sayNo); } restart(); said = false; } if (piece) { said = false; for (const id of Object.keys(answers)) delete answers[id]; } dropUrl(); changed(); } }, t('voiceAgain')));
       // Too little voice to count (a quiet mic, a far phone): say so, and let him go on by saying it aloud.
       if (!voiceDone(analysis, said)) {
         kids.push(h('p', { class: 'notice', role: 'status' }, t('voiceTooQuiet')),
