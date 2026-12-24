@@ -1081,7 +1081,7 @@ export default {
           hint: 'Count the faces that need work, and think how many are already done in the first clamping.',
           options: ['Not even once', 'Once', 'Four times', 'Twice'],
           answer: 'Four times',
-          why: 'Five sides, and each setup reaches one of them: the first setup plus four re-clamps.',
+          why: 'Five sides, and each setup reaches one of them: the first setup plus four re-clamps. In practice a simple side can sometimes be milled along from above; the housing in the example needs 4 setups that way.',
         },
       ],
       parts: [
@@ -1319,8 +1319,8 @@ export default {
         },
         {
           q: 'On a drawing, an Ø10 hole has a tolerance of 0 to +0.015 mm. Is a plain drill alone enough?',
-          options: ['Yes, an Ø10 drill makes a hole of Ø10', 'Yes, if the drill is sharp and the speed is right', 'No, such a hole needs a bigger drill and a slower feed', 'No: the hole comes out too rough, so a reamer follows'],
-          answer: 'No: the hole comes out too rough, so a reamer follows',
+          options: ['Yes, an Ø10 drill makes a hole of Ø10', 'Yes, if the drill is sharp and the speed is right', 'No, such a hole needs a bigger drill and a slower feed', 'No: a drilled hole is too imprecise, so a reamer follows'],
+          answer: 'No: a drilled hole is too imprecise, so a reamer follows',
           why: 'A drilled hole comes out a few hundredths to a tenth oversize, more than the whole 0.015 mm tolerance.',
         },
         {
@@ -1817,7 +1817,7 @@ export default {
           kind: 'all',
           options: ['A drill that wanders off', 'A long tool overhang', 'A position tolerance that is too tight on the drawing', 'A wrong offset', 'A fixture that does not position well'],
           answers: ['A drill that wanders off', 'A long tool overhang', 'A wrong offset', 'A fixture that does not position well'],
-          why: 'Wandering, overhang, offsets and a poor fixture all move the centre of the hole. The thickness of a line on the drawing does nothing on the machine.',
+          why: 'Wandering, overhang, offsets and a poor fixture all move the centre of the hole. A tight tolerance on the drawing does not move the hole; it only leaves less room.',
         },
       ],
       situation: {
@@ -2485,14 +2485,14 @@ export default {
     },
     {
       id: 'eng.machining.toolbasics',
-      gist: 'A cutting tool must stay hard when hot: carbide cuts about three to four times faster than HSS but is brittle.',
+      gist: 'A cutting tool must stay hard when hot: carbide cuts at least three to four times faster than HSS but is brittle.',
       figure: 'eng.machining.insert',
       title: 'Cutting tools: materials, inserts and holders',
       pre: [
         {
           q: 'Why do most CNC shops cut with carbide tools rather than tool steel (HSS)?',
-          options: ['Carbide is cheaper to buy and lasts longer in storage', 'Carbide stays hard when hot, so it cuts about three to four times faster', 'Carbide is easier to sharpen on the shop floor', 'HSS is too soft to cut any steel'],
-          answer: 'Carbide stays hard when hot, so it cuts about three to four times faster',
+          options: ['Carbide is cheaper to buy and lasts longer in storage', 'Carbide stays hard when hot, so it cuts at least three to four times faster', 'Carbide is easier to sharpen on the shop floor', 'HSS is too soft to cut any steel'],
+          answer: 'Carbide stays hard when hot, so it cuts at least three to four times faster',
           why: 'In mild steel an HSS drill runs at about 20 to 30 m/min, a solid carbide drill at about 80 to 120 m/min.',
         },
       ],
@@ -2501,7 +2501,7 @@ export default {
           id: 'material',
           title: 'HSS, carbide and coating',
           teach: [
-            'A cutting tool is a hard, sharp edge that peels a chip off a softer workpiece. The edge gets very hot, so the tool material must stay hard when hot.\n\nHSS (high-speed steel) is a tough tool steel: cheap, easy to grind sharp, used for small drills, taps and special tools. Cemented carbide is tiny grains of tungsten carbide bound with cobalt: much harder, and it stays hard when hot, so it cuts about three to four times faster. But it is brittle.',
+            'A cutting tool is a hard, sharp edge that peels a chip off a softer workpiece. The edge gets very hot, so the tool material must stay hard when hot.\n\nHSS (high-speed steel) is a tough tool steel: cheap, easy to grind sharp, used for small drills, taps and special tools. Cemented carbide is tiny grains of tungsten carbide bound with cobalt: much harder, and it stays hard when hot, so it cuts at least three to four times faster. But it is brittle.',
             'Most carbide tools carry a coating: a layer of a few thousandths of a millimetre that resists heat and wear. You see it as a colour: gold, grey-violet, black.\n\nThin coatings (PVD, about 1 to 7 µm) keep the edge sharp and suit milling, where the cut keeps starting and stopping. Thicker ones (CVD, about 5 to 20 µm) resist heat and suit continuous turning of steel.',
           ],
           why: [
@@ -2567,7 +2567,7 @@ export default {
           title: 'Rough-turning a steel shaft',
           example: {
             kind: 'worked',
-            text: 'A setter needs an insert for roughing a steel shaft. The box says CNMG 120408 with a P grade. Read it: 80° diamond, usable on both faces, 12.7 mm size, 4.76 mm thick, 0.8 mm nose radius, for steel. The right insert.\n\nThis shape has two usable 80° corners per face, and two faces: 4 edges. Assume €14 per insert (this shop’s price): €3.50 per edge. Each edge lasts 70 parts: €3.50 / 70 = €0.05 of insert per part.\n\nAn HSS tool would be cheaper to buy, but at about a quarter of the cutting speed each pass takes about four times as long. At €90 per machine hour, that costs far more than five cents a part.',
+            text: 'A setter needs an insert for roughing a steel shaft. The box says CNMG 120408 with a P grade. Read it: 80° diamond, usable on both faces, 12.7 mm size, 4.76 mm thick, 0.8 mm nose radius, for steel. The right insert.\n\nThis shape has two usable 80° corners per face, and two faces: 4 edges. Assume €14 per insert (this shop’s price): €3.50 per edge. Each edge lasts 70 parts: €3.50 / 70 = €0.05 of insert per part.\n\nAn HSS tool would be cheaper to buy, but at a quarter of the speed or less each pass takes at least four times as long. At €90 per machine hour, that costs far more than five cents a part.',
           },
           ask: ['r4'],
         },

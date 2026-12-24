@@ -153,7 +153,7 @@ export default {
       q: 'In een vacature staat “ervaring met de ICB-methode”. Een collega vraagt hoe hij die methode in zijn project toepast. Wat antwoord je?',
       options: ['De ICB beschrijft wat een projectleider moet kunnen; een stappenplan voor je project is het niet', 'Je loopt de fasen van de ICB in volgorde door en vraagt tussen de fasen akkoord aan de sponsor', 'Je haalt eerst het certificaat van IPMA, want daarna mag je de ICB in een project gebruiken', 'Dat gaat niet: de ICB is het examen van IPMA, en een examen pas je in een project niet toe'],
       answer: 'De ICB beschrijft wat een projectleider moet kunnen; een stappenplan voor je project is het niet',
-      why: 'De ICB van IPMA is, net als de PMBOK Guide, een kennisraamwerk en geen methode. Fasen, thema’s en rollen horen bij een methode zoals PRINCE2. Een certificaat bewijst een examen, geen werkwijze.',
+      why: 'De ICB van IPMA is, net als de PMBOK Guide, een kennisraamwerk en geen methode. Fasen, practices en rollen horen bij een methode zoals PRINCE2. Een certificaat bewijst een examen, geen werkwijze.',
     },
     {
       id: 'b14',
@@ -162,8 +162,8 @@ export default {
       source: { lesson: 'pm.approach.dmaic', quote: 'Borgen: je zorgt dat het blijft werken met een eigenaar, een vaste meting en afspraken in het dagelijkse werk' },
       kind: 'order',
       q: 'Zet de resultaten van een DMAIC-project in de volgorde waarin ze ontstaan.',
-      items: ['Een projectdefinitie met het doel in getallen', 'Een nulmeting van de huidige prestatie', 'De plek gevonden waar het verlies zit', 'Een test op kleine schaal die het getal laat bewegen', 'Een eigenaar en een vaste meting in het dagelijkse werk'],
-      why: 'Definiëren levert de projectdefinitie, meten de nulmeting, analyseren het verlies, verbeteren de geteste oplossing en borgen de eigenaar met een vaste meting. Elke fase levert op wat de volgende nodig heeft.',
+      items: ['Een projectopdracht met het doel in getallen', 'Een nulmeting van de huidige prestatie', 'De plek gevonden waar het verlies zit', 'Een test op kleine schaal die het getal laat bewegen', 'Een eigenaar en een vaste meting in het dagelijkse werk'],
+      why: 'Definiëren levert de projectopdracht, meten de nulmeting, analyseren het verlies, verbeteren de geteste oplossing en borgen de eigenaar met een vaste meting. Elke fase levert op wat de volgende nodig heeft.',
     },
     {
       id: 'b15',
@@ -306,7 +306,7 @@ export default {
       options: ['Je eigen tool inrichten en de technici wekelijks op vrijdag een export van de taken mailen', 'Om leestoegang tot hun bord vragen en je taken in de tool van je bureau bijhouden', 'Bij hun IT een gastaccount vragen, je rechten nagaan en je taken op hun bord zetten', 'De technici vragen voor deze stop in de tool van je bureau te werken, omdat die meer kan'],
       answer: 'Bij hun IT een gastaccount vragen, je rechten nagaan en je taken op hun bord zetten',
       close: 'Om leestoegang tot hun bord vragen en je taken in de tool van je bureau bijhouden',
-      why: 'Werk in wat de klant al gebruikt, en regel eerst je gasttoegang en rechten. Met leestoegang en een eigen lijst staan de feiten op twee plekken en loopt de ene snel achter.',
+      why: 'Werk in wat de klant al gebruikt, en regel eerst je gasttoegang en rechten. Leestoegang met een eigen lijst wint alleen als hun IT geen gastaccounts geeft: de feiten staan dan op twee plekken en de ene loopt snel achter.',
     },
     {
       id: 'b27',

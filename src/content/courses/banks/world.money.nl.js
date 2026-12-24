@@ -317,7 +317,6 @@ export default {
       topic: 'debt',
       level: 3,
       source: { lesson: 'world.money.bonds', quote: 'Anderen, zoals De Grauwe en Ji, vonden dat een flink deel van de sprong door paniek kwam, en ook dat beleggers ineens wel op hoge schulden gingen letten.' },
-      kind: 'best',
       q: 'In een discussie zegt iemand dat de ECB nooit obligaties van een land in de knel zou moeten kopen. Wat is het beste argument van een voorstander van zulk ingrijpen?',
       options: [
         'Een vaste koper zorgt dat de regering sneller op orde komt',
@@ -326,7 +325,6 @@ export default {
         'Angst kan een rente opdrijven, ook los van de cijfers van het land',
       ],
       answer: 'Angst kan een rente opdrijven, ook los van de cijfers van het land',
-      close: 'Een vaste koper zorgt dat de regering sneller op orde komt',
       why: 'Voorstanders wijzen op paniek die zichzelf voedt: een koper kan die breken. Dat zo’n koper de druk op de begroting verhoogt, is juist omgekeerd aan de zorg van de Duitse centrale bank. Kopen is geen kwijtschelden.',
     },
     {
@@ -475,7 +473,7 @@ export default {
       ],
       answer: 'Nu extra voorraad kopen en intussen een tweede print keuren',
       close: 'Een tweede leverancier laten keuren en de voorraad zo laten',
-      why: 'De tweede bron is er pas over een half jaar; voorraad dekt dat gat. Alleen keuren laat de lijn zolang onbeschermd. Zelf maken duurt langer, en een scherpere prijs verkleint het risico niet.',
+      why: 'De tweede bron is er pas over een half jaar; voorraad dekt dat gat. Alleen keuren is genoeg als je al voor een half jaar voorraad hebt. Zelf maken duurt langer, en een scherpere prijs verkleint het risico niet.',
     },
     {
       id: 'b30',

@@ -2306,7 +2306,7 @@ export default {
       "Dat de doos met een andere vervoerder terugkwam",
       "Dat de handleiding in mei nog helemaal is vernieuwd"
      ],
-     "why": "Het briefje en de plek van de handleiding dragen het punt. Dat hij in mei is vernieuwd, gaat ook over de handleiding, maar niet over waar hij ligt. Haal je dat weg, samen met de lunch en de vervoerder, dan valt er niets om."
+     "why": "Het briefje en de plek van de handleiding dragen het punt. Dat hij in mei is vernieuwd, gaat ook over de handleiding, maar niet over waar hij ligt. Haal je dat weg, samen met de lunch en de vervoerder, dan valt er niets om. Die lunch was vast goed, alleen doet hij niets voor je punt."
     },
     {
      "q": "Je vertelde over die nacht. De plantmanager vraagt: “Is dat nou een keer of gebeurt dat vaker?” Je hebt vier meldingen sinds september geteld. Wat zeg je?",
@@ -2751,7 +2751,7 @@ export default {
       "Eindigen met een bedankje, want na drie punten willen ze weg"
      ],
      "answer": "Eindigen op je vraag, met wie iets doet en wanneer",
-     "why": "Een samenvatting helpt onthouden, maar de ploeg weet dan nog niet wat er vandaag anders moet. Vragen haal je op vóór je slot. Anders gaat het laatste antwoord mee naar buiten, en niet jouw vraag."
+     "why": "Een samenvatting helpt onthouden, maar de ploeg weet dan nog niet wat er vandaag anders moet. Vragen haal je op vóór je slot. Anders nemen ze het antwoord op de laatste vraag mee naar buiten, en niet jouw vraag."
     }
    ],
    "practice": [
@@ -2955,7 +2955,7 @@ export default {
       "Je zegt wat er nu komt",
       "Je begint aan dat punt"
      ],
-     "why": "De stilte geeft je lucht, de terugblik brengt jou en hen op dezelfde plek, en de vooruitblik haalt het volgende punt terug."
+     "why": "De stilte geeft je lucht, de terugblik brengt jou en hen op dezelfde plek, en de vooruitblik haalt het volgende punt terug. Ook een navigatie is even stil als hij herberekent, en niemand stapt daarom uit."
     },
     {
      "q": "In je opname hoor je na het eerste punt vier tellen stilte, en dan: “Dat was de aanmelding. Nu de wachtruimte.” Wat vind je ervan?",

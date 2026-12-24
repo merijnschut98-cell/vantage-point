@@ -317,7 +317,6 @@ export default {
       topic: 'debt',
       level: 3,
       source: { lesson: 'world.money.bonds', quote: 'Others, such as De Grauwe and Ji, found that a considerable part of the jump came from panic, and also that investors suddenly started to care about high debts.' },
-      kind: 'best',
       q: 'In a discussion someone says the ECB should never buy the bonds of a country in trouble. What is the best argument of a supporter of such action?',
       options: [
         'A steady buyer makes the government put its house in order faster',
@@ -326,7 +325,6 @@ export default {
         'Fear can push up a rate, apart from the country’s own figures',
       ],
       answer: 'Fear can push up a rate, apart from the country’s own figures',
-      close: 'A steady buyer makes the government put its house in order faster',
       why: 'Supporters point to panic that feeds itself: a buyer can break it. That such a buyer adds pressure on the budget is the reverse of the German central bank’s worry. Buying is not writing off.',
     },
     {
@@ -475,7 +473,7 @@ export default {
       ],
       answer: 'Buy extra stock now and approve a second board meanwhile',
       close: 'Have a second supplier approved and leave the stock as it is',
-      why: 'The second source arrives only in half a year; stock covers that gap. Approval alone leaves the line exposed until then. Making it yourself takes longer, and a sharper price does not lower the risk.',
+      why: 'The second source arrives only in half a year; stock covers that gap. Approval alone is enough only if you already hold half a year of stock. Making it yourself takes longer, and a sharper price does not lower the risk.',
     },
     {
       id: 'b30',

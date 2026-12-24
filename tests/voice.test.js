@@ -45,3 +45,29 @@ test('say() takes an optional rate (the film plays at 1.25×); the default is 1'
   window.speechSynthesis.speak = speak;
   assert.deepEqual(seen, [1.25, 1]);
 });
+
+test('canSay: no when the phone has voices but none in this language; an empty list is not known yet', async () => {
+  const { canSay } = await import('../src/core/voice.js');
+  const voices = window.speechSynthesis.getVoices;
+  try {
+    assert.equal(canSay('nl'), true);
+    window.speechSynthesis.getVoices = () => [{ lang: 'en-US' }];
+    assert.deepEqual([canSay('nl'), canSay('en')], [false, true]);
+  } finally { window.speechSynthesis.getVoices = voices; }
+});
+
+test('say() reports "unsure" when the time is over and the engine never said it began', async (ctx) => {
+  behaviour = 'end';
+  const speak = window.speechSynthesis.speak;
+  ctx.mock.timers.enable({ apis: ['setTimeout'] });
+  try {
+    window.speechSynthesis.speak = () => {};
+    const silent = say('Hallo', 'nl');
+    ctx.mock.timers.tick(6000);
+    assert.equal(await silent, 'unsure');
+    window.speechSynthesis.speak = (u) => u.onstart();
+    const began = say('Hallo', 'nl');
+    ctx.mock.timers.tick(6000);
+    assert.equal(await began, 'spoken');
+  } finally { window.speechSynthesis.speak = speak; }
+});

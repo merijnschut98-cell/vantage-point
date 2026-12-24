@@ -26,14 +26,13 @@ export default {
         "Een sterkere kartonsoort, zoals dubbelgolf, zou de schade en de klachten meteen stoppen en het probleem voorgoed oplossen",
       ],
       answer: "Op de pallets van vandaag zijn de onderste lagen geplet en de bovenste heel, dus de onderste dozen dragen het gewicht",
-      why: "Een goed antwoord op een waarom is iets wat je gezien en gecheckt hebt en wat informatie toevoegt. Het eerste herhaalt alleen het probleem, het tweede is een gok die niemand checkte, en het vierde is een oplossing en geen oorzaak. De palletwaarneming laat zien waar de kracht werkt, dus het volgende waarom kan vragen waarom die lagen zoveel dragen.",
+      why: "Een goed antwoord op een waarom is iets wat je gezien en gecheckt hebt en wat informatie toevoegt. Beschadiging ergens onderweg herhaalt alleen het probleem, hard remmen is een ongecheckte gok en sterker karton is een oplossing, geen oorzaak. De palletwaarneming laat zien waar de kracht werkt, dus je kunt verder vragen waarom die lagen zoveel dragen.",
     },
     {
       id: "b3",
       topic: "cause",
       level: 2,
       source: { lesson: "eng.improve.fishbone", quote: "Het volgt één keten, terwijl echte problemen vaak meer dan één bijdragende oorzaak hebben, die elk iets toevoegen." },
-      kind: "best",
       q: "Een fabriek maakt verlijmde panelen. Het 5 keer waarom van een supervisor voor panelen die aan de rand loslaten eindigt bij ‘de luchtvochtigheid in de hal is hoog’. De fabriek droogt de hal en het loslaten halveert, maar het verdwijnt niet. Wat is de beste lezing?",
       options: [
         "Er werkt waarschijnlijk nog een tweede bijdragende oorzaak, dus ga terug naar de feiten over het resterende loslaten",
@@ -42,7 +41,6 @@ export default {
         "Vocht blijkt toch de hoofdoorzaak, dus droog de hal nog meer tot het loslaten weg is",
       ],
       answer: "Er werkt waarschijnlijk nog een tweede bijdragende oorzaak, dus ga terug naar de feiten over het resterende loslaten",
-      close: "Vocht blijkt toch de hoofdoorzaak, dus droog de hal nog meer tot het loslaten weg is",
       why: "Loslaten dat afneemt maar blijft, wijst vaak op meerdere bijdragende oorzaken: vocht was er één, niet het hele verhaal, en een enkele keten laat maar één route zien. Het loslaten dat overblijft heeft een eigen patroon in tijd en plaats, en de feiten daarover laten zien waar je nu naar moet kijken. De keten weggooien gooit weg wat klopte, en dezelfde hendel verder indraaien kost mogelijk veel voor weinig.",
     },
     {
@@ -50,7 +48,6 @@ export default {
       topic: "cause",
       level: 1,
       source: { lesson: "eng.improve.whys", quote: "Begin bij een scherpe probleemstelling (problem statement): wat, waar, hoeveel, sinds wanneer" },
-      kind: "best",
       q: "Een foliewikkellijn maakt gerimpelde folie, en het team wil een 5 keer waarom starten. Welke probleemstelling is de beste start?",
       options: [
         "Gerimpelde folie op de wikkellijnen is een terugkerend probleem dat onze kwaliteit schaadt en snel een oplossing nodig heeft",
@@ -59,8 +56,7 @@ export default {
         "Er worden te veel verpakkingen afgekeurd om rimpels, en dat probleem is dit jaar de grootste kwaliteitsklacht van de klant",
       ],
       answer: "Rimpels langer dan 10 mm op zo’n 5 procent van de verpakkingen van wikkelaar 3 sinds week 21, daarvoor onder 1 procent",
-      close: "Wikkelaar 3 heeft een nieuwe afdichtbek nodig, want de meeste rimpels beginnen bij de bek van die machine",
-      why: "Een scherpe probleemstelling zegt wat, waar, hoeveel en sinds wanneer, zodat elk waarom begint bij hetzelfde, gecheckte feit. De eerste en de laatste zijn vaag, en de derde bevat al een oplossing voordat er één waarom gesteld is.",
+      why: "Een scherpe probleemstelling zegt wat, waar, hoeveel en sinds wanneer, zodat elk waarom begint bij hetzelfde, gecheckte feit. “Een terugkerend probleem” en “te veel verpakkingen” zijn vaag, en de nieuwe afdichtbek is al een oplossing voordat er één waarom gesteld is.",
     },
     {
       id: "b5",
@@ -82,7 +78,6 @@ export default {
       topic: "cause",
       level: 3,
       source: { lesson: "eng.improve.isisnot", quote: "Een echte oorzaak verklaart elke “is” en elke “is niet”." },
-      kind: "best",
       q: "Een vulmachine met zes koppen vult flessen te weinig. De data: alleen kop 2 en 5, in elke dienst, sinds maandagnacht; hetzelfde product loopt prima op vulmachine B; de machine werd maandagnacht schoongemaakt en weer in elkaar gezet. Welke theorie is de beste om elke ‘is’ en ‘is niet’ te verklaren?",
       options: [
         "Het product is taaier dan normaal, dus de flessen vullen langzamer en blijven onder de streep",
@@ -91,7 +86,6 @@ export default {
         "Kop 2 en 5 zijn bij het schoonmaken van maandag met een verkeerde veer of afdichting teruggebouwd",
       ],
       answer: "Kop 2 en 5 zijn bij het schoonmaken van maandag met een verkeerde veer of afdichting teruggebouwd",
-      close: "Het product is taaier dan normaal, dus de flessen vullen langzamer en blijven onder de streep",
       why: "Alleen het terugbouwen verklaart waarom precies twee koppen getroffen zijn, in elke dienst, vanaf maandagnacht. Taaiheid zou ook de andere koppen en vulmachine B raken, die hetzelfde product draait. Lage luchtdruk of een nieuwe flessenpartij zou alle zes koppen raken.",
     },
     {
@@ -146,7 +140,6 @@ export default {
       topic: "cause",
       level: 4,
       source: { lesson: "eng.improve.verify", quote: "“Het stopte na de fix” is zwakker, want er verandert vaak meer tegelijk." },
-      kind: "best",
       q: "Een gieterij brengt porositeit in zes weken terug van ongeveer 3 procent naar onder 1 procent na het plaatsen van een ontgassingsfilter. In dezelfde week veranderde ze ook van legeringsleverancier. De manager wil het probleem afsluiten. Wat is de beste volgende stap?",
       options: [
         "De nieuwe legering de eer geven, omdat de certificaten van de leverancier een lager gasgehalte laten zien dan de oude",
@@ -155,7 +148,6 @@ export default {
         "Beide veranderingen laten staan en nog een kwartaal kijken of het niveau onder de 1 procent standhoudt",
       ],
       answer: "Het filter voor een korte batch in quarantaine uitzetten op de nieuwe legering en kijken of de porositeit terugkomt",
-      close: "Beide veranderingen laten staan en nog een kwartaal kijken of het niveau onder de 1 procent standhoudt",
       why: "Twee veranderingen in één week betekent dat je de daling aan geen van beide kunt toeschrijven. De oude toestand terugzetten waar dat veilig en goedkoop kan, op een kleine batch in quarantaine, laat zien of het filter echt uitmaakt. Langer kijken herhaalt dezelfde onduidelijkheid, en certificaten bewijzen niet wat er in de oven gebeurt.",
     },
 
@@ -190,7 +182,6 @@ export default {
       topic: "facts",
       level: 2,
       source: { lesson: "eng.improve.breakdown", quote: "Deskundigen verschillen over splitsen op aantal of op kosten: een goedkoop defect kan vaak voorkomen, een duur defect zelden." },
-      kind: "best",
       q: "Een glasfabriek splitst haar afkeur op aantal. Etiketrimpels zijn de grootste groep, zo’n 900 per week. Gebarsten halzen staan tweede, zo’n 150 per week, maar elke gebarsten hals zet vaak de vuller stil en kost veel meer. Wat is de beste manier om te bepalen waar je begint?",
       options: [
         "Aan beide groepen tegelijk werken, zodat de ene niet kan oplopen terwijl de andere wordt aangepakt",
@@ -199,7 +190,6 @@ export default {
         "Beide op één schaal zetten, zoals verloren minuten of euro’s per week, en beginnen met het duurste stuk",
       ],
       answer: "Beide op één schaal zetten, zoals verloren minuten of euro’s per week, en beginnen met het duurste stuk",
-      close: "Beginnen met de rimpels, want aantallen zijn hard en kostenschattingen geven in het team discussie",
       why: "Aantal en kosten kunnen naar verschillende groepen wijzen, dus de meeste teams beginnen bij het aantal en kijken dan naar de kosten. Beide op één schaal zetten, zoals verloren minuten inclusief de stilstand van de vuller, laat zien welk stuk het meest waard is. De halzen kiezen op aanname slaat de cijfers over, en de rimpels kiezen slaat over wat elk defect kost. Aan beide tegelijk werken verdeelt het team over twee stukken en geeft geen duidelijk stuk om te analyseren.",
     },
     {
@@ -215,7 +205,7 @@ export default {
         "Ovenlijn 2 op het niveau van de beste lijn van de bakkerij brengen, zodra dat mogelijk is",
       ],
       answer: "Ongeplande stops van ovenlijn 2 van 12 naar onder 4 per week vóór 1 juni, geteld op het dienstbord",
-      why: "Een doel zegt wat, hoeveel en wanneer, als resultaat. De tweede zin is een actie die gekozen is vóór enige analyse, en de derde heeft geen getal of datum. De laatste heeft een vage maatstaf en geen moment om te checken.",
+      why: "Een doel zegt wat, hoeveel en wanneer, als resultaat. Een tweede rijskast plaatsen is een actie die gekozen is vóór enige analyse, “een flinke marge” heeft geen getal of datum, en “het niveau van de beste lijn” is een vage maatstaf zonder moment om te checken.",
     },
     {
       id: "b15",
@@ -252,7 +242,6 @@ export default {
       topic: "facts",
       level: 3,
       source: { lesson: "eng.improve.data", quote: "Check ook of er tegelijk iets anders veranderde, zoals de productmix, de materiaalcharge of het rooster." },
-      kind: "best",
       q: "Een coatingteam ziet de herbewerking 9 dagen op rij onder de middellijn blijven na een nieuwe spuitinstelling. In dezelfde twee weken schoven de orders van de klant op naar een plat product dat altijd minder herbewerking gaf. Wat is de beste conclusie?",
       options: [
         "De instelling werkt: negen punten aan één kant is een echte verschuiving, wat er in die twee weken ook veranderde",
@@ -261,7 +250,6 @@ export default {
         "De instelling werkt niet: de andere mix verklaart de lagere herbewerking, dus de instelling kan meteen weg",
       ],
       answer: "De reeks is onwaarschijnlijk door toeval, maar de mix veranderde mee: vergelijk gelijke producten of zet terug",
-      close: "De instelling werkt: negen punten aan één kant is een echte verschuiving, wat er in die twee weken ook veranderde",
       why: "Een lange reeks aan één kant van de middellijn is onwaarschijnlijk door toeval, maar alleen als er niets anders veranderde. Hier veranderde de mix ook, dus de verschuiving kan bij de mix horen. Gelijke producten vergelijken, of de instelling een paar dagen terugzetten, scheidt die twee. De instelling laten vallen is even voorbarig als hem uitrollen.",
     },
     {
@@ -305,7 +293,7 @@ export default {
       ],
       answer: "Een fractioneel ontwerp dat alle zes in 16 runs screent, gerandomiseerd, met daarna vervolg op de paar die ertoe doen",
       close: "De twee factoren kiezen die je het meest vertrouwt en daar een volledig factorieel ontwerp op draaien, met herhalingen",
-      why: "Een fractioneel ontwerp gebruikt een gepland deel van de combinaties, dus alle zes de factoren worden binnen het budget gescreend en de paar die ertoe doen komen boven. Eén factor tegelijk mist interacties, en een volledig ontwerp past niet in het budget. Vooraf twee factoren vertrouwen herhaalt wat de groep al dacht, en dat is precies wat een screening moet testen.",
+      why: "Een fractioneel ontwerp gebruikt een gepland deel van de combinaties, dus alle zes de factoren worden binnen het budget gescreend en de paar die ertoe doen komen boven. Eén factor tegelijk mist interacties. Een volledig ontwerp op twee factoren klopt zodra eerdere tests hebben laten zien dat die twee ertoe doen; op vertrouwen kiezen herhaalt wat de groep al dacht.",
     },
 
     // ---- a3 ----
@@ -341,11 +329,9 @@ export default {
       topic: "a3",
       level: 1,
       source: { lesson: "eng.improve.pdca", quote: "Deskundigen verschillen over de grootte van de cyclus: een grote A3-cyclus over maanden, of veel kleine experimenten per week, zoals in Toyota Kata (Mike Rother, 2009), een routine van kleine experimenten." },
-      kind: "best",
       q: "Een fabrieksleider zegt dat een A3-cyclus over maanden en kleine experimenten elke week concurrerende werkwijzen zijn, en dat de fabriek er één moet kiezen. Wat is het beste antwoord?",
       options: ["Kies de kleine experimenten, want een cyclus van maanden is te traag om van te leren", "Kies de A3-cyclus, want kleine experimenten zeggen weinig over een groot probleem", "Begin met kleine experimenten en schrijf de A3 achteraf, als vastlegging van wat je er allemaal van leerde", "Gebruik allebei: de A3 geeft probleem, doel en plan, en kleine experimenten testen de tegenmaatregelen"],
       answer: "Gebruik allebei: de A3 geeft probleem, doel en plan, en kleine experimenten testen de tegenmaatregelen",
-      close: "Kies de kleine experimenten, want een cyclus van maanden is te traag om van te leren",
       why: "De twee werken op een andere schaal en de meeste fabrieken hebben allebei nodig. De A3 bevat het probleem, het doel en het plan voor de maanden vooruit, en kleine experimenten erin testen elke tegenmaatregel snel en goedkoop. Maar één van de twee kiezen verliest de richting of de leersnelheid, en de A3 achteraf schrijven maakt er een rapport voor de muur van.",
     },
     {
@@ -353,7 +339,6 @@ export default {
       topic: "a3",
       level: 2,
       source: { lesson: "eng.improve.a3", quote: "Huidige situatie: hoe het proces nu werkt, als schets of grafiek van de vloer, met cijfers en het punt van ontstaan, waar het probleem voor het eerst optreedt." },
-      kind: "best",
       q: "Een A3-eigenaar moet het vak huidige situatie invullen voor herhaalde stops van een bottelmachine. Welke inhoud is het beste?",
       options: [
         "Het volledige stoplogboek van het afgelopen jaar als uitgeprinte tabel, zodat er niets in de huidige situatie ontbreekt",
@@ -362,7 +347,6 @@ export default {
         "Het stilstandrapport van de fabriek uit het planningssysteem, als huidige situatie met de vuller geel gemarkeerd",
       ],
       answer: "Een schets van de vuller met de stops gemarkeerd waar ze gebeuren, en aantallen per soort van vorige maand",
-      close: "Het stilstandrapport van de fabriek uit het planningssysteem, als huidige situatie met de vuller geel gemarkeerd",
       why: "Het vak laat zien hoe het proces nu werkt, met feiten van de vloer, in een vorm die je in seconden leest. Een schets met aantallen laat zien waar de stops gebeuren. Een volledig logboek verbergt het beeld, meningen zijn geen feiten, en een rapport voor de hele fabriek toont niet het eigen patroon van de vuller.",
     },
     {
@@ -417,7 +401,6 @@ export default {
       topic: "a3",
       level: 3,
       source: { lesson: "eng.improve.8d", quote: "Klanten stellen vaak een deadline voor D4 en D5, bijvoorbeeld tien werkdagen; een snel rapport wordt makkelijker geaccepteerd dan een kloppend rapport." },
-      kind: "best",
       q: "Een klant eist D4 en D5 binnen 10 werkdagen. Op dag 8 heeft het team een plausibele oorzaak, een versleten centreerpen, uit één meting, maar de test die dat bevestigt duurt nog twee weken. Wat is het beste antwoord aan de klant?",
       options: [
         "D4 sturen als ‘in onderzoek’ en D5 overslaan tot het volgende rapport, zonder bewijs bij te voegen voor de klant",
@@ -426,7 +409,6 @@ export default {
         "De klant vragen de hele 8D vast te houden tot de test klaar is, en daarvoor niets sturen",
       ],
       answer: "De indamresultaten en het bewijs sturen, zeggen dat de oorzaak niet bewezen is en een testdatum afspreken",
-      close: "De versleten pen als grondoorzaak sturen met vervanging van de pen als actie, en het later corrigeren als het moet",
       why: "Een snel rapport wordt makkelijker geaccepteerd dan een kloppend rapport, maar een verkeerde oorzaak betekent dat het probleem terugkomt. Het eerlijke antwoord laat zien wat bekend is, wat niet, en wanneer het bewijs komt. De pen als oorzaak sturen riskeert een herhaling, en niets of een lege stap sturen kost het vertrouwen van de klant.",
     },
     {
@@ -454,7 +436,7 @@ export default {
       ],
       answer: "Vragen wat de regels beschermen, haar data erbij laten zien en samen een wijziging zoeken die voor beide kanten werkt",
       close: "De stuurgroep vragen inkoop opdracht te geven de regels aan te passen, zodat zij de zeggenschap krijgt die ze mist",
-      why: "Een eigenaar zonder zeggenschap verdient instemming door te leren wat de ander beschermt en haar eigen feiten te laten zien, zodat de verandering samen gebouwd wordt. ‘Een goede reden’ is informatie over wat waar moet blijven. Een bevel van de stuurgroep wordt misschien opgevolgd maar niet begrepen. De scope beperken laat de oorzaak staan, en inkoop het vak laten schrijven geeft het probleem uit handen.",
+      why: "Een eigenaar zonder zeggenschap verdient instemming door te leren wat de ander beschermt en haar eigen feiten te laten zien, zodat de verandering samen gebouwd wordt. De stuurgroep is een optie als dat gesprek vastloopt, maar een bevel wordt misschien opgevolgd zonder begrepen te worden. De scope beperken laat de oorzaak staan.",
     },
 
     // ---- kaizen ----
@@ -473,7 +455,7 @@ export default {
       ],
       answer: "Eén event op één gebied, zoals de eindtestcel, met een doel uit de eigen data en ook operators in het team",
       close: "Eén event per fabriek op het grootste defect, op dezelfde drie dagen met één facilitator voor de drie",
-      why: "Een event werkt aan één gebied, met een doel uit data en de mensen die het werk doen. ‘Kwaliteit’ in drie fabrieken is te breed om in een paar dagen een oorzaak te zien. Drie parallelle events delen één begeleider, die niet in alle drie aanwezig kan zijn.",
+      why: "Een event werkt aan één gebied, met een doel uit data en de mensen die het werk doen. ‘Kwaliteit’ in drie fabrieken is te breed om in een paar dagen een oorzaak te zien. Eén event per fabriek zou werken met een begeleider in elke fabriek; hier moet één persoon op drie plekken zijn.",
     },
     {
       id: "b32",
@@ -495,7 +477,6 @@ export default {
       topic: "kaizen",
       level: 2,
       source: { lesson: "eng.improve.vsm", quote: "Produceer op takt (het tempo van de klantvraag: de beschikbare tijd gedeeld door het aantal delen dat de klant wil), maak de stroom continu waar het kan, en waar het niet kan, gebruik trekken (pull) uit een kleine, beheerste voorraad in plaats van duwen." },
-      kind: "best",
       q: "Op een kaart duwt een pers delen op een weekschema naar het lassen. Tussen beide ligt zo’n vijf dagen voorraad, en het lassen wordt soms leeggezogen en soms overspoeld. Welke richting is de beste voor de toekomstige situatie?",
       options: [
         "Een tweede lascel erbij zetten, zodat de berg delen in de fabriek niet meer voor één cel kan oplopen",
@@ -504,7 +485,6 @@ export default {
         "De voorraad in één keer helemaal weghalen en de pers direct het lassen laten voeden met de delen die hij maakt",
       ],
       answer: "Een kleine beheerste voorraad ertussen, waarbij het lassen de pers laat weten wat die moet maken",
-      close: "Het weekschema verder uitwerken, met een plan per dag voor de stappen in de hele stroom",
       why: "Waar de stroom niet continu kan zijn, koppelt trekken uit een kleine beheerste voorraad de twee stappen aan wat echt gebruikt wordt. Een fijner schema duwt nog steeds delen door, of ze nodig zijn of niet. Een tweede cel voegt capaciteit toe aan een probleem dat daar niet over gaat, en de voorraad in één keer weghalen laat elke stap overgeleverd aan de ander.",
     },
     {
@@ -594,7 +574,6 @@ export default {
       topic: "kaizen",
       level: 4,
       source: { lesson: "eng.improve.system", quote: "De waardestroomkaart bepaalt waar; een kaizen-event zet de grote stap; dagelijkse kaizen en het bewaken van de standaard houden de winst vast en verbeteren verder." },
-      kind: "best",
       q: "Een waardestroomkaart van een fabriek toont de langste wachttijd voor een uithardingsoven die met een vol rek tegelijk wordt geladen. Intussen blijven operators kleine problemen op hun borden zetten. Hoe verdelen events en dagelijkse kaizen het werk? Wat is het beste plan?",
       options: [
         "Dagelijkse kaizen op zichzelf: de kleine ideeën van de operators halen de wachttijd voor de oven geleidelijk weg",
@@ -603,7 +582,6 @@ export default {
         "Een reeks events, een voor een op de grootste wachttijden die de kaart toont, want events leveren meer op dan kleine ideeën van operators",
       ],
       answer: "Een event op het laden en inplannen van de oven voor de grote stap, daarna dagelijkse kaizen en standaard om de winst te houden",
-      close: "Een reeks events, een voor een op de grootste wachttijden die de kaart toont, want events leveren meer op dan kleine ideeën van operators",
       why: "De kaart bepaalt waar, een event zet de grote stap op die oven, en dagelijkse kaizen met de standaard houdt de winst vast en breidt haar uit. Kleine ideeën alleen veranderen niet hoe een oven met een vol rek wordt geladen, en de borden stoppen verliest de dagelijkse stroom aan problemen. Events zonder de dagelijkse routine verflauwen meestal, hoeveel je er ook doet.",
     },
   ],

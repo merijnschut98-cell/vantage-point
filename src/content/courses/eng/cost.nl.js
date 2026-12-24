@@ -1989,7 +1989,7 @@ export default {
             "Een sloopverlies op papier zien als geld dat uitgaat",
             "“Zit niet in het budget” accepteren zonder te vragen welk budget",
           ],
-          why: "De eerste en vierde optie zijn goede gewoontes. De andere halen kosten en kasgeld door elkaar, of laten uitgegeven geld meewegen in de keuze.",
+          why: "Vragen of het kasgeld of kosten zijn, en kijken wat de oude machine nog kan opbrengen, zijn goede gewoontes. De andere halen kosten en kasgeld door elkaar, of laten uitgegeven geld meewegen in de keuze.",
         },
         {
           q: "Koppel elk onderdeel aan hoe het meetelt in het investeringsbesluit.",

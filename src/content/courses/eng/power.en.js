@@ -2435,7 +2435,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A double-acting pneumatic cylinder, 50 mm bore and 200 mm stroke, works at 6 bar gauge, 2 cycles a minute, 4,000 hours a year. It uses about 26,000 m³ of free air a year. At 0.11 kWh per m³ and €0.15 per kWh that is about 2,900 kWh, roughly €430 a year, not counting leaks.',
+            text: 'A double-acting pneumatic cylinder, 50 mm bore and 200 mm stroke, works at 6 bar gauge, 20 cycles a minute, 4,000 hours a year. It uses about 26,000 m³ of free air a year. At 0.11 kWh per m³ and €0.15 per kWh that is about 2,900 kWh, roughly €430 a year, not counting leaks.',
             ask: 'What does this mean for a line with 40 of these cylinders?',
             reveal: 'That is about €17,000 a year in air, not counting leaks.\n\nAn electric actuator for the busiest cylinders is worth a look.',
           },

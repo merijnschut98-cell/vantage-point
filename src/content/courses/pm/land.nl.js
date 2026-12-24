@@ -713,7 +713,7 @@ export default {
             'Dat een standaard bedoeld is voor nieuwe medewerkers in hun eerste maand op de vloer',
           ],
           answer: 'Dat de standaard de beste bekende methode van nu is en na een test mag veranderen',
-          why: 'Een standaard legt de huidige beste manier vast, juist zodat je kunt zien wanneer iets beter is. De eerste optie is wat de teamleider denkt; vrij aanpassen per ploeg is het andere uiterste.',
+          why: 'Een standaard legt de huidige beste manier vast, juist zodat je kunt zien wanneer iets beter is. De teamleider ziet de standaard als wet; vrij aanpassen per ploeg is het andere uiterste.',
         },
         {
           q: 'Bij een metaalbedrijf is een betere klemvolgorde na een weekproef goedgekeurd en het blad aangepast. Welke stap vergeten projecten daarna het vaakst?',
@@ -724,7 +724,7 @@ export default {
             'De ploegen trainen en de oude versie van de vloer halen',
           ],
           answer: 'De ploegen trainen en de oude versie van de vloer halen',
-          why: 'Zonder training en zonder het oude blad weg te halen hangen er straks twee manieren naast elkaar. Bedanken, narekenen en melden zijn goed, maar het werk op de vloer valt om zonder de vierde.',
+          why: 'Zonder training en zonder het oude blad weg te halen hangen er straks twee manieren naast elkaar. Bedanken, narekenen en melden zijn goed, maar zonder die stap valt het werk op de vloer om.',
         },
         {
           q: 'Op een lijn met dertig operators komen al een halfjaar geen verbetervoorstellen meer binnen, terwijl de standaard drie jaar oud is. Wat is de meest waarschijnlijke verklaring?',

@@ -143,10 +143,10 @@ export default {
       title: 'Een proceskaart met tijden',
       pre: [
         {
-          q: 'In een proces met zeven stappen kost elke stap minder dan een uur werk, maar een aanvraag heeft van begin tot eind negen werkdagen nodig. Wat laat een kaart met tijden per stap je als eerste zien?',
+          q: 'In een proces met zeven stappen kost elke stap minder dan twee uur werk, maar een aanvraag heeft van begin tot eind negen werkdagen nodig. Wat laat een kaart met tijden per stap je als eerste zien?',
           options: ['Welke medewerker het langzaamst is bij zijn stap', 'Dat de stappen naast elkaar uitgevoerd moeten worden om de wachttijd te verkorten', 'Dat het grootste deel van de negen dagen wachten tussen de stappen is', 'Welke stap de meeste mensen nodig heeft'],
           answer: 'Dat het grootste deel van de negen dagen wachten tussen de stappen is',
-          why: 'Als elke stap minder dan een uur kost, kunnen zeven stappen geen negen dagen werk zijn. De rest is wachten tussen de stappen. Wie langzaam is of welke stap de meeste mensen heeft zegt daar niets over.',
+          why: 'Als elke stap minder dan twee uur kost, kunnen zeven stappen geen negen dagen werk zijn. De rest is wachten tussen de stappen. Wie langzaam is of welke stap de meeste mensen heeft zegt daar niets over.',
         },
       ],
       parts: [

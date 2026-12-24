@@ -501,12 +501,12 @@ export default {
       said: 'Wat engineers zeggen: “Bewaar dat lager, gooi het niet weg. Ik wil de loopbaan zien voordat iemand zegt wat de oorzaak was.”',
       recall: [
         {
-          q: 'Een pompstoring legt een niet-knelpuntunit 3 uur stil en kost in totaal €6.000; de kostentrigger van de site is €10.000. Het is de tweede storing van die pomp dit jaar en niemand raakte gewond. Wat geldt volgens de triggerregels?',
+          q: 'Een pompstoring legt een niet-knelpuntunit 3 uur stil en kost in totaal €6.000; de kostentrigger van de site is €10.000. Het is de derde keer dit jaar dat die pomp op dezelfde manier uitvalt, en niemand raakte gewond. Wat geldt volgens de triggerregels?',
           options: [
             'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
             'Geen RCFA: het kost minder dan €10.000',
             'Geen RCFA: het legde geen knelpunt langer dan vier uur stil',
-            'Wacht op een derde storing: de trigger vraagt er drie in een jaar',
+            'Wacht op een vierde storing: de trigger vraagt er vier in een jaar',
           ],
           answer: 'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
           why: 'De triggers zijn een veiligheidsincident, kosten boven het afgesproken bedrag, een knelpuntstop van meer dan vier uur, of elke herhaalstoring. Kosten en stilstand blijven hier onder de grens, maar een herhaalstoring is zelf al een trigger voor een RCFA.',
@@ -1527,7 +1527,7 @@ export default {
             kind: 'faded',
             text: 'Een netbeheerder kan dit jaar één middenspanningskabelstuk vervangen. Stuk X: oude papiergeïsoleerde kabel, naar verwachting zo’n 1,2 storingen per jaar, elk €25.000 (€15.000 reparatie plus €10.000 voor verloren klantminuten tegen de afgesproken waarde). Stuk Y: vergelijkbare leeftijd, zo’n 0,2 storingen per jaar, €60.000 per storing omdat er een ziekenhuis aan hangt, al zit het in een ring die binnen een minuut automatisch omschakelt.\n\nX vervangen kost €500.000, Y €450.000; beide gaan 40 jaar mee en verminderen de storingen met zo’n 90%. Omgerekend naar jaarkosten is dat zo’n €25.000 voor X en €22.700 voor Y.',
             ask: 'Welk stuk gaat op risico in euro’s eerst, en wat controleer je voordat je tekent?',
-            reveal: 'Het risico nu is voor X zo’n €30.000 per jaar en voor Y zo’n €12.000. Vervanging neemt van X ongeveer €27.000 per jaar weg, voor jaarkosten van ongeveer €25.000: dat verdient zich bijna terug. Bij Y is dat ongeveer €10.800 tegen €22.700: dat loont niet. X eerst.\n\nControleer: zitten de storingen van X in moffen, die veel goedkoper te vervangen zijn? Wordt de automatische omschakeling van Y echt getest, of is dat een verborgen storing? En blijft X eerst als de waarde per klantminuut halveert?',
+            reveal: 'Het risico nu is voor X zo’n €30.000 per jaar en voor Y zo’n €12.000. Vervanging neemt van X ongeveer €27.000 per jaar weg, voor jaarkosten van ongeveer €25.000: dat verdient zich net terug. Bij Y is dat ongeveer €10.800 tegen €22.700: dat loont niet. X eerst.\n\nControleer: zitten de storingen van X in moffen, die veel goedkoper te vervangen zijn? Wordt de automatische omschakeling van Y echt getest, of is dat een verborgen storing? En blijft X eerst als de waarde per klantminuut halveert?',
           },
           ask: ['r5'],
         },

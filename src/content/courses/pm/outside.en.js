@@ -791,7 +791,7 @@ export default {
           "id": "accountable",
           "title": "Accountable and the RACI",
           "teach": [
-            "Accountable means you answer for the result, whoever does the work. In a RACI chart, a table of who is Responsible (does it), Accountable (answers for it), Consulted (asked before) and Informed (told after), each task has exactly one A.\n\nThe experts are often R. The A for the overall result, the plan and the risk picture stays with you and the sponsor. You delegate tasks, not accountability."
+            "Whoever is accountable answers for the result, whoever does the work. In a RACI chart, a table of who is Responsible (does it), Accountable (answers for it), Consulted (asked before) and Informed (told after), each task has exactly one A.\n\nThe experts are often R. The A for the project’s result lies with the sponsor; the A for the plan and the risk picture with you. You delegate tasks, not accountability."
           ],
           "why": [
             "Someone must answer for the result, or everybody can point at someone else when it fails. One A per task makes that visible, while experts can still do the work as R."
@@ -893,7 +893,7 @@ export default {
             "The risks then get managed against the supplier’s goals"
           ],
           "answer": "The risks then get managed against the supplier’s goals",
-          "why": "The supplier’s goal, such as finishing on budget, isn’t always the client’s goal. And you stay accountable: you delegate tasks, not answering for the result."
+          "why": "The supplier’s goal, such as finishing on budget, isn’t always the client’s goal. And you stay accountable for the risk picture: you delegate tasks, not answering for it."
         },
         {
           "q": "An expert says: “We’ll skip that test, it’s technical.” What is the better reading?",
@@ -3226,7 +3226,7 @@ export default {
       "situation": {
         "scene": "Grid operator project. The factory director asks you: “Where are we? Give me a percentage.” The installer says 80%. You know the cable is laid, but the switchgear hasn’t been delivered and nothing has been tested.",
         "ask": "What do you tell the director?",
-        "model": "“I’d rather not give a percentage, because it hides where we are. Of the five milestones, two are done with evidence: the route permit and the cable laid and tested. The switchgear delivery is the next one, due in three weeks, and it’s the one that decides the date. After that come installation, testing and energising.”",
+        "model": "“I’d rather not give a percentage, because it hides where we are. Of the five milestones, two are done with evidence: the route permit and the cable, which is laid. The switchgear delivery is the next one, due in three weeks, and it’s the one that decides the date. After that come installation, testing and energising.”",
         "rubric": [
           "Explains briefly why a percentage misleads",
           "Reports milestones with evidence",
@@ -3237,7 +3237,7 @@ export default {
             "“I don’t have time for milestones. I just need to know if we’ll make October.”",
             "“The installer says 80%. Why should I believe your 40?”"
           ],
-          "model": "“Short answer: October is possible, and it depends on one thing, the switchgear arriving in three weeks. I’ll confirm the delivery date with the manufacturer this week and tell you Friday. The installer’s 80% is his effort; my two of five is what has been tested. Both are true, but only the second tells you about October.”",
+          "model": "“Short answer: October is possible, and it depends on one thing, the switchgear arriving in three weeks. I’ll confirm the delivery date with the manufacturer this week and tell you Friday. The installer’s 80% is his effort; my two of five is what I can show. Both are true, but only the second tells you about October.”",
           "rubric": [
             "Gives a direct answer to the real question",
             "Names the one thing that decides it and a date to confirm",

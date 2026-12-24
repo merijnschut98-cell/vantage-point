@@ -77,7 +77,9 @@ test('medals and titles from the old drill groups survive both clients and the f
   assert.deepEqual(a.history, fx.state.history);
 });
 
-for (const id of ['speak.words', 'speak.structure']) test(`${id} opens for someone with a speaking history: nothing is given or lost, on both clients`, async () => {
+// Every open Speaking module, so a module that opens or is withdrawn needs no change here.
+const { MODULES: ALL } = await import('../src/content/courses/index.js');
+for (const id of ALL.filter((m) => m.subject === 'speak' && m.spokenCheck).map((m) => m.id)) test(`${id} opens for someone with a speaking history: nothing is given or lost, on both clients`, async () => {
   const { MODULES, loadModule } = await import('../src/content/courses/index.js');
   const { applyPart, partQuiz } = await import('../src/core/course.js');
   const { awardFlair } = await import('../src/core/flair.js');

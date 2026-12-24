@@ -223,10 +223,10 @@ test('renderModule: the field film button sits under the field name, quiet (neve
   for (const lang of ['nl', 'en']) assert.ok(STRINGS[lang].fieldFilmWatch, lang);
 });
 
-test('renderModule review: a Speaking module still to come never opens; it goes to the Speaking home', () => {
+test('renderModule review: a module still to come never opens; it goes to the home of its subject', () => {
   const a = fakeApp();
-  renderModule(a.app, { subject: 'speak', moduleId: 'speak.talk' }, fakeRoot());
-  assert.deepEqual(a.calls.map((c) => c.slice(0, 2)), [['setSubject', 'speak']]);
+  renderModule(a.app, { subject: 'perf', moduleId: 'perf.goals' }, fakeRoot());
+  assert.deepEqual(a.calls.map((c) => c.slice(0, 2)), [['setSubject', 'perf']]);
 });
 
 // Badges (Task 3): opening the look back test unlocks lookBack and says so.

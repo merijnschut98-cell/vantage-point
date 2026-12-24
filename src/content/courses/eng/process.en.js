@@ -2723,7 +2723,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'One mixing vessel has 120 hours a week. It must fit 8 batches of plain sauce and 4 of nut sauce, at 6 hours per batch: 72 hours of mixing. A changeover needs a 0.5-hour rinse, except nut-to-plain, which needs a 3-hour allergen clean.\n\nIf the planner alternates plain and nut four times, there are 4 allergen cleans and 7 rinses: 87.5 hours. With a campaign of all plain sauce first and then all nut sauce, there is one allergen clean, after the last nut batch: 80.5 hours.',
+            text: 'One mixing vessel has 120 hours a week. It must fit 8 batches of plain sauce and 4 of nut sauce, at 6 hours per batch: 72 hours of mixing. A changeover needs a 0.5-hour rinse, except nut-to-plain, which needs a 3-hour allergen clean.\n\nIf the planner alternates plain and nut four times, there are 4 allergen cleans and 8 rinses: 88 hours. With a campaign of all plain sauce first and then all nut sauce, there is one allergen clean, after the last nut batch: 80.5 hours.',
             ask: 'A customer asks for one extra batch this week. Does it matter whether it is plain or nut sauce, and where do you put it?',
             reveal: 'Put it with its own group: an extra plain batch in the plain run, an extra nut batch in the nut run. That costs its 6 hours of mixing plus a 0.5-hour rinse: 6.5 hours, well within the 120 hours.\n\nIf you put a plain batch in between the nut batches, you break the campaign and need an extra allergen clean of 3 hours: 6 + 3 = 9 hours. That is why allergen products get one fixed place in the week.',
           },

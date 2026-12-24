@@ -60,6 +60,14 @@ test('the self-check items of the speaking modules have the contract texts in bo
     oneRequest: ['Eindigde je met één verzoek: wie, wat en wanneer?', 'Did you end with one request: who, what and when?'],
     endPoint: ['Kwam je punt aan het eind terug?', 'Did your point come back at the end?'],
     decisionSaid: ['Zei je welk besluit je nodig hebt?', 'Did you say which decision you need?'],
+    calmerThanFelt: ['Klonk je rustiger dan je je voelde?', 'Did you sound calmer than you felt?'],
+    cameBack: ['Vond je de draad terug zonder lang excuus?', 'Did you find the thread again without a long apology?'],
+    namedAssumption: ['Noemde je wat de vraag ten onrechte aannam?', 'Did you name what the question wrongly took for granted?'],
+    knowThink: ['Hoorde je het verschil tussen wat je weet en wat je denkt?', 'Could you hear the difference between what you know and what you think?'],
+    gaveBack: ['Zei je terug wat de ander zei, voordat je met iets van jezelf kwam?', 'Did you say back what the other person said before you added anything of your own?'],
+    noFix: ['Hield je je oplossing nog even voor je?', 'Did you keep your solution to yourself for now?'],
+    oneOpen: ['Stelde je één vraag tegelijk, en was die open?', 'Did you ask one question at a time, and was it open?'],
+    hisWord: ['Kwam er een woord van de ander terug in je zin?', 'Did one of the other person’s words come back in your sentence?'],
   };
   for (const [id, [nl, en]] of Object.entries(want)) {
     assert.ok(VOICE_CHECKS.includes(id), id);
@@ -124,4 +132,22 @@ test('the text of a free part has its own heading, so it is not read as the line
   assert.ok(read.el.querySelector('.voice-text'));
   assert.equal(read.el.querySelector('.voice-notes'), null);
   for (const v of [with_, without, read]) v.cleanup();
+});
+
+test('validator: earFirst, cutIn and after belong to a reply only, and are the same in nl and en', async () => {
+  const { checkVoice, checkVoiceModule } = await import('../src/content/courses/validate.js');
+  const make = (over = {}) => ({ kind: 'reply', lines: ['Leg eens uit?', 'Wacht even.'], seconds: 60, measure: ['pauses'], check: ['gaveBack'], compare: 'none', ...over });
+  const errs = (v) => { const e = []; checkVoice(v, 'w', e); return e; };
+  assert.deepEqual(errs(make({ earFirst: true, cutIn: 15, after: 'Een feit en een gevoel.' })), []);
+  for (const earFirst of [false, 'ja', 1, null]) assert.ok(errs(make({ earFirst })).some((m) => m.includes('earFirst')), String(earFirst));
+  for (const cutIn of [0, 4, 31, 12.5, '12', true, null]) assert.ok(errs(make({ cutIn })).some((m) => m.includes('cutIn')), String(cutIn));
+  assert.ok(errs(make({ cutIn: 20, seconds: 20 })).some((m) => m.includes('cutIn')), 'the take is over by then');
+  assert.ok(errs(make({ cutIn: 15, lines: ['Eén zin.'] })).some((m) => m.includes('cutIn')), 'nobody is left to cut in');
+  for (const after of ['', '  ', 7, Array(41).fill('woord').join(' '), '<b>nee</b>', 'twee\nregels', '**dik**']) assert.ok(errs(make({ after })).some((m) => m.includes('after')), JSON.stringify(after));
+  const free = { kind: 'free', seconds: 30, measure: ['pauses'], check: ['calmPace'] };
+  for (const x of [{ earFirst: true }, { cutIn: 10 }, { after: 'feit' }]) assert.ok(errs({ ...free, ...x }).some((m) => m.includes(Object.keys(x)[0])), JSON.stringify(x));
+  const file = (over) => ({ lessons: [{ id: 'speak.talk.summary', parts: [{ id: 'r', voice: make(over) }] }] });
+  const meta = { id: 'speak.talk', subject: 'speak', lessons: ['speak.talk.summary'] };
+  assert.deepEqual(checkVoiceModule(file({ after: 'one' }), file({ after: 'een' }), meta), []);
+  for (const x of [{ earFirst: true }, { cutIn: 10 }, { after: 'feit' }]) assert.ok(checkVoiceModule(file(x), file(), meta).some((m) => m.includes('voice parts differ')), JSON.stringify(x));
 });

@@ -501,12 +501,12 @@ export default {
       said: 'What engineers say: “Keep that bearing, don’t bin it. I want to see the track before anyone says what caused it.”',
       recall: [
         {
-          q: 'A pump failure stops a non-bottleneck unit for 3 hours and costs €6,000 in all; the site’s cost trigger is €10,000. It is the second failure of that pump this year and nobody was hurt. What do the trigger rules say?',
+          q: 'A pump failure stops a non-bottleneck unit for 3 hours and costs €6,000 in all; the site’s cost trigger is €10,000. It is the third time this year that the pump has failed in the same way, and nobody was hurt. What do the trigger rules say?',
           options: [
             'An RCFA is needed: a repeat failure is a trigger in itself',
             'No RCFA: it costs less than €10,000',
             'No RCFA: it did not stop a bottleneck for more than four hours',
-            'Wait for a third failure: the trigger asks for three in a year',
+            'Wait for a fourth failure: the trigger asks for four in a year',
           ],
           answer: 'An RCFA is needed: a repeat failure is a trigger in itself',
           why: 'The triggers are a safety event, cost above the agreed amount, a bottleneck stop of more than four hours, or any repeat failure. Cost and downtime stay under the line here, but a repeat failure is a trigger for an RCFA in itself.',
@@ -1522,7 +1522,7 @@ export default {
             kind: 'faded',
             text: 'A grid operator can replace one medium-voltage cable section this year. Section X: old paper-insulated cable, expected about 1.2 failures a year, each €25,000 (€15,000 repair plus €10,000 for lost customer minutes at the agreed value). Section Y: similar age, about 0.2 failures a year, €60,000 per failure because a hospital hangs off it, though it sits in a ring that switches over automatically within a minute.\n\nReplacing X costs €500,000, Y €450,000; both last 40 years and cut failures by about 90%. Converted to annual costs that is about €25,000 for X and €22,700 for Y.',
             ask: 'Which section goes first on risk in euros, and what do you check before signing?',
-            reveal: 'The risk now is about €30,000 a year for X and €12,000 for Y. Replacing X removes about €27,000 a year, for annual costs of about €25,000: it nearly pays for itself. For Y it is about €10,800 against €22,700: it does not pay. X first.\n\nCheck: are the failures of X in joints, which are much cheaper to replace? Is the automatic switchover of Y really tested, or is it a hidden failure? And does X still come first if the value per customer minute halves?',
+            reveal: 'The risk now is about €30,000 a year for X and €12,000 for Y. Replacing X removes about €27,000 a year, for annual costs of about €25,000: it just pays for itself. For Y it is about €10,800 against €22,700: it does not pay. X first.\n\nCheck: are the failures of X in joints, which are much cheaper to replace? Is the automatic switchover of Y really tested, or is it a hidden failure? And does X still come first if the value per customer minute halves?',
           },
           ask: ['r5'],
         },

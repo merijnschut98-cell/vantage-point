@@ -599,7 +599,7 @@ export default {
         "“In één regio daalden de retouren in alle zes weken; de andere regio’s hebben we nog niet getest.”"
       ],
       "answer": "“In één regio daalden de retouren in alle zes weken; de andere regio’s hebben we nog niet getest.”",
-      "why": "Een telling met haar grens en wat je niet getest hebt is eerlijk en bruikbaar. De eerste twee beweren meer dan één regio kan laten zien en de derde zegt te weinig om op te besluiten."
+      "why": "Een telling met haar grens en wat je niet getest hebt is eerlijk en bruikbaar. “In de hele afdeling” en “bewezen effectief” beweren meer dan één regio kan laten zien, en “een kleine aanwijzing” zegt te weinig om op te besluiten."
     },
     {
       "id": "b31",

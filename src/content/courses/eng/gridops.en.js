@@ -1391,7 +1391,7 @@ export default {
           q: 'How does a grid operator usually hear about an outage on the low-voltage network in a street?',
           options: ['Through SCADA, which continuously measures the LV cables in the street', 'Through customers calling and, more and more, smart meters and sensors', 'Through the protection in the substation, which watches the street', 'Through a crew that checks the district on foot daily'],
           answer: 'Through customers calling and, more and more, smart meters and sensors',
-          why: 'The LV network is barely measured. The report often comes from customers calling, and increasingly from smart meters and sensors in secondary substations.',
+          why: 'The LV network is barely measured. The report often comes from customers calling, and increasingly from smart meters and sensors in secondary substations. The fastest sensor in a street is sometimes someone who has just lost their wifi.',
         },
       ],
       practice: [

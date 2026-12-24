@@ -49,7 +49,7 @@ export default {
   'pm.approach.dmaic.flow': {
     kind: 'flow',
     steps: [
-      { label: L('Define', 'Definiëren'), note: L('Project charter', 'Projectdefinitie') },
+      { label: L('Define', 'Definiëren'), note: L('Project charter', 'Projectopdracht') },
       { label: L('Measure', 'Meten'), note: L('Baseline', 'Nulmeting') },
       { label: L('Analyse', 'Analyseren'), note: L('Where the loss is', 'Waar het verlies zit') },
       { label: L('Improve', 'Verbeteren'), note: L('A solution on a small scale', 'Oplossing op kleine schaal') },

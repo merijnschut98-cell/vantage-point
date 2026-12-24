@@ -963,7 +963,7 @@ export default {
           ],
           "answer": "The median of all eight weeks times 46, with a correction for the quiet season",
           "close": "The median of all eight weeks times 46, without saying anything about the season",
-          "why": "The median of all weeks is honest, 46 is the real number of running weeks and the correction takes the summer season out of the amount. The last option stretches the quiet summer weeks without correction, so the yearly amount is off."
+          "why": "The median of all weeks is honest, 46 is the real number of running weeks and the correction takes the summer season out of the amount. Saying nothing about the season stretches the quiet summer weeks without correction, so the yearly amount is off."
         },
         {
           "q": "The controller asks how sure your yearly amount is. The effect is measured at about 60,000 euro, but it depends on the busy autumn and the ramp-up. How do you present it?",
@@ -1746,7 +1746,7 @@ export default {
             "“We work out what finishing costs against what the cell has already cost us, and then we take the cheapest route.”"
           ],
           "answer": "“Finishing is only sensible if what it still costs is worth it from now on; what is already spent does not count.”",
-          "why": "The money that is gone does not come back whatever you decide. Only what finishing still costs and still returns belongs in the choice; the last option still counts the money already spent."
+          "why": "The money that is gone does not come back whatever you decide. Only what finishing still costs and still returns belongs in the choice; comparing with what the cell has already cost still counts the money already spent."
         },
         {
           "q": "The client stops a project after four months that was agreed for nine. You have to draw up the final invoice. Which part of the contract says what the client now pays?",
@@ -2981,7 +2981,7 @@ export default {
           ],
           "answer": "Pick three, each with an owner and a place in the template or the checklist",
           "close": "Pick six and put the rest in the lessons report, without owners",
-          "why": "Three lessons that land in the work change more than eighteen that stay in a report. Six lessons without an owner get no further than the report, and every lesson added makes follow-up heavier."
+          "why": "Three lessons that land in the work change more than eighteen that stay in a report. Six lessons without an owner get no further than the report, and every lesson added makes follow-up heavier. Eighteen lessons on sticky notes are, a month later, mainly eighteen sticky notes."
         }
       ],
       "practice": [

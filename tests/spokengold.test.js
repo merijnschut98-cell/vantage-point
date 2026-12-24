@@ -24,8 +24,8 @@ const silver = (m, best = null, extra = {}) => {
 };
 const tier = (s, m = WORDS) => storedMedal(s, m.subject, m.id);
 
-test('the three live speaking modules have the spoken check; no other module has it', () => {
-  assert.deepEqual(MODULES.filter((m) => m.spokenCheck).map((m) => m.id), ['speak.words', 'speak.voice', 'speak.structure']);
+test('every live speaking module has the spoken check; no other module has it', () => {
+  assert.deepEqual(MODULES.filter((m) => m.spokenCheck).map((m) => m.id), MODULES.filter((m) => m.subject === 'speak' && !m.coming).map((m) => m.id));
 });
 
 test('the test at 90 without a recording is silver; then a 4 gives gold, once', () => {
