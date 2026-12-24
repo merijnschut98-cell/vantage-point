@@ -107,7 +107,7 @@ test('the Deck motion CSS block has the classes, the known easings and nothing t
   assert.doesNotMatch(block, /\.flip/);
   assert.match(block, /calc\(100% \+ 120px\)/);
   // the standard easing; the swipe and the turn of a whole card have softer ones (they must be seen going)
-  const soft = [[/^\.card-(off|rise) /, '.4,.1,.3,1'], [/\.deck-(flung|back) /, '.25,.4,.3,1'], [/(fc-out|card-turn-out) /, '.5,0,.9,.6'], [/(fc-in|card-turn-in) /, '.1,.4,.4,1']];
+  const soft = [[/^\.card-(off|rise) /, '.4,.1,.3,1'], [/\.(deck-(flung|back)|card-copy) /, '.25,.4,.3,1'], [/(fc-out|card-turn-out) /, '.5,0,.9,.6'], [/(fc-in|card-turn-in) /, '.1,.4,.4,1']];
   for (const line of block.split('\n')) for (const m of line.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], `cubic-bezier(${(soft.find(([re]) => re.test(line)) || [0, '.2,.8,.2,1'])[1]})`, line);
 });
 
