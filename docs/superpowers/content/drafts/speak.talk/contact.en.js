@@ -678,7 +678,7 @@ export default {
             kind: 'faded',
             text: 'This example is invented. Jolanda, quietly: “Between us: our new planning software is a disaster. The board does not know yet.” Someone from another firm is nodding along beside you. Your firm does a lot with planning software, and you have nothing to do yet in January.',
             ask: 'Do you step over? What do you say now, and what do you do tomorrow?',
-            reveal: 'Not here: she says “between us” and someone else is listening.\n\nNow: “That sounds like a lot of hassle for you.” And later, when you are alone together: “Would you like to talk it over some quiet time? Just say.”\n\nTomorrow: pass nothing on. Not even to your project lead, with her name, without her yes.\n\nThat you have time in January is no reason of hers.',
+            reveal: 'Not here: she says “between us” and someone else is listening.\n\nNow: “That sounds like a lot of hassle for you.” And later, when you are alone together: “Would you like to talk it over some quiet time? Just say.”\n\nTomorrow: pass nothing on. Not even to your project lead, with her name, without her yes.\n\nThat you have time in January has nothing to do with it.',
           },
           ask: ['r3'],
         },

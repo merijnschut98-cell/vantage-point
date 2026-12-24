@@ -681,7 +681,7 @@ export default {
             kind: 'faded',
             text: 'Dit voorbeeld is verzonnen. Jolanda, zacht: “Tussen ons: ons nieuwe planpakket is een ramp. De directie weet het nog niet.” Naast jullie knikt iemand van een ander bureau mee. Jullie doen veel met planpakketten, en jij hebt in januari nog niets te doen.',
             ask: 'Stap je over? Wat zeg je nu, en wat doe je morgen?',
-            reveal: 'Niet hier: ze zegt “tussen ons” en er luistert een ander mee.\n\nNu: “Dat klinkt als een hoop gedoe voor je.” En later, als jullie alleen staan: “Wil je er eens rustig over praten? Zeg het maar.”\n\nMorgen: niets doorgeven. Ook niet aan je projectleider, met haar naam erbij, zonder haar ja.\n\nDat jij in januari tijd hebt, is geen reden van haar.',
+            reveal: 'Niet hier: ze zegt “tussen ons” en er luistert een ander mee.\n\nNu: “Dat klinkt als een hoop gedoe voor je.” En later, als jullie alleen staan: “Wil je er eens rustig over praten? Zeg het maar.”\n\nMorgen: niets doorgeven. Ook niet aan je projectleider, met haar naam erbij, zonder haar ja.\n\nDat jij in januari tijd hebt, doet hier niet toe.',
           },
           ask: ['r3'],
         },
