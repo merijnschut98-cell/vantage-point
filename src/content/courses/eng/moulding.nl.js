@@ -937,9 +937,9 @@ export default {
           why: 'PA is semi-kristallijn; kristallen die zich niet in de matrijs vormen, vormen zich later, en dan krimpt het product in het magazijn.',
         },
         {
-          q: 'Met een proef heb je de kortste koeltijd gevonden die bij een matrijs nog goede producten geeft: 11,5 seconden. Wat zet je daarover op de instelkaart?',
-          options: ['Het getal zonder meer, de rest staat in het hoofd van de insteller', 'De waarde met de reden en de meetgegevens', 'De laagste koeltijd waarbij een product nog uit de matrijs kwam', 'De koeltijd van de vorige matrijs voor hetzelfde product'],
-          answer: 'De waarde met de reden en de meetgegevens',
+          q: 'Bij een proef waren alle producten op 11 seconden koelen nog goed, op 10 seconden niet meer. Je zet de koeltijd daarom op 11,5 seconden. Wat schrijf je op de instelkaart?',
+          options: ['Het getal zonder meer, de rest staat in het hoofd van de insteller', 'De waarde, met de reden erbij en de gegevens van de proef', 'De laagste koeltijd waarbij een product nog uit de matrijs kwam', 'De koeltijd van de vorige matrijs voor hetzelfde product'],
+          answer: 'De waarde, met de reden erbij en de gegevens van de proef',
           why: 'Met de reden en de metingen erbij kan niemand de seconden er zonder data weer bij zetten.',
         },
       ],
@@ -1085,7 +1085,7 @@ export default {
         },
         {
           q: 'Een matrijs heeft een heetkanaal: de kunststof blijft vloeibaar tot bij de holtes. Daar komt een naaldsluiting bij. Wat voegt die toe?',
-          options: ['Een koudkanaal als extra verdeelblok', 'Een tweede spuitunit naast de eerste', 'Extra sluitkracht voor de matrijs', 'Een naald die het aanspuitpunt op commando sluit'],
+          options: ['Een koudkanaal als extra verdeelblok in de matrijs', 'Een tweede spuitunit naast de eerste', 'Extra sluitkracht voor de matrijs', 'Een naald die het aanspuitpunt op commando sluit'],
           answer: 'Een naald die het aanspuitpunt op commando sluit',
           why: 'De naald geeft een strak aanspuitpunt en laat de insteller bepalen wanneer elke holte vult.',
         },
@@ -1268,8 +1268,8 @@ export default {
         {
           q: 'Zet de stappen om goede stuks per uur uit te rekenen in de goede volgorde.',
           kind: 'order',
-          items: ['De cyclustijd in seconden nemen', '3.600 delen door de cyclustijd', 'Vermenigvuldigen met het aantal holtes', 'Vermenigvuldigen met het rendement'],
-          why: 'Eerst het aantal shots per uur, dan de holtes erbij en tot slot het rendement voor omstellen en storingen.',
+          items: ['De cyclustijd in seconden nemen', '3.600 delen door die tijd: de shots per uur', 'Die shots keer het aantal holtes: de stuks per uur', 'Van die stuks alleen het goede deel overhouden'],
+          why: 'Eerst het aantal shots per uur, dan de holtes erbij en tot slot het rendement: het deel dat overblijft na omstellen en storingen.',
         },
       ],
       situation: {
@@ -1573,13 +1573,13 @@ export default {
         },
         {
           q: 'PP en nylon zijn semi-kristallijne kunststoffen. Waarom moet je die snel in de matrijs spuiten?',
-          options: ['Ze zijn goedkoper dan amorfe kunststoffen', 'Ze zijn zo dun dat ze uit de holte lopen', 'Ze nemen water op terwijl de holte vult', 'Onder hun smeltpunt worden ze snel weer vast'],
+          options: ['Ze zijn goedkoper dan amorfe kunststoffen', 'Ze zijn zo vloeibaar dat ze uit de holte lopen', 'Ze nemen water op terwijl de holte vult', 'Onder hun smeltpunt worden ze snel weer vast'],
           answer: 'Onder hun smeltpunt worden ze snel weer vast',
           why: 'Zakt de smelt onder het smeltpunt, dan bevriest hij snel, dus de holte moet daarvoor vol zijn.',
         },
         {
           q: 'Een semi-kristallijne kunststof vormt bij het afkoelen kristallen. Wat verandert daaraan als je de matrijs warmer zet?',
-          options: ['De kristallen smelten in het product', 'Het aantal kristallen blijft gelijk', 'Er vormen zich meer kristallen in het product', 'Het product wordt amorf'],
+          options: ['De kristallen smelten weer weg in het product', 'Het aantal kristallen blijft gelijk', 'Er vormen zich meer kristallen in het product', 'Het product wordt amorf'],
           answer: 'Er vormen zich meer kristallen in het product',
           why: 'In een warmere matrijs koelt het product langzamer af, en dan hebben de ketens meer tijd om zich te ordenen.',
         },
@@ -2423,8 +2423,8 @@ export default {
         },
         {
           q: 'Een kap van glasgevulde kunststof trekt krom doordat de vezels vooral in één richting liggen. Wat verander je om die oorzaak zelf aan te pakken?',
-          options: ['Een andere plek voor het aanspuitpunt, zodat de vezels anders liggen', 'Een hogere nadrukdruk op het product', 'Een lagere temperatuur voor de matrijshelften', 'Een langere droogtijd voor de korrels met de vezels'],
-          answer: 'Een andere plek voor het aanspuitpunt, zodat de vezels anders liggen',
+          options: ['Een andere plek voor het aanspuitpunt', 'Een hogere nadrukdruk op het product', 'Een lagere temperatuur voor de matrijshelften', 'Een langere droogtijd voor de korrels'],
+          answer: 'Een andere plek voor het aanspuitpunt',
           why: 'De vezels volgen de stroming, en het aanspuitpunt bepaalt hoe die loopt. Een andere plek verandert de oriëntatie zelf, terwijl procesinstellingen alleen tegen de krimp in werken.',
         },
       ],
@@ -2603,7 +2603,7 @@ export default {
         {
           q: 'In de uitslag van een proefopzet (DOE) over de instellingen van een pers staat het “hoofdeffect” van de nadruktijd. Wat zegt dat getal?',
           hint: 'Een effect is iets wat je aan het resultaat merkt. Wat wil een procesengineer weten voordat hij aan de nadruktijd draait?',
-          options: ['Welke instelling als eerste is veranderd', 'Of de instelling samenwerkt met een andere instelling', 'Hoeveel het resultaat opschuift tussen de lage en de hoge waarde', 'Hoeveel runs de instelling nodig heeft'],
+          options: ['Welke instelling als eerste is veranderd', 'Of de instelling samenwerkt met een andere instelling van de pers', 'Hoeveel het resultaat opschuift tussen de lage en de hoge waarde', 'Hoeveel runs de instelling nodig heeft'],
           answer: 'Hoeveel het resultaat opschuift tussen de lage en de hoge waarde',
           why: 'Het hoofdeffect is het gemiddelde resultaat bij hoog min het gemiddelde bij laag. Of een instelling van een andere afhangt, is iets anders: een interactie.',
         },
@@ -2764,10 +2764,10 @@ export default {
           why: 'Zodra het aanspuitpunt dicht is, kan er geen kunststof meer in. Langer nadrukken houdt de matrijs voor niets dicht en maakt de cyclus langer.',
         },
         {
-          q: 'Wat is een instelkaart?',
+          q: 'Naast de pers ligt voor elke matrijs een instelkaart. Wat staat daarop?',
           hint: 'Het is een kaart die bij het instellen hoort. Wie leest hem, en wat wil die zeker weten voor hij start?',
-          options: ['De orderplanning van de pers', 'De handleiding van de spuitgietmachine', 'Een lijst met fouten van de matrijs', 'De goedgekeurde lijst voor één matrijs en pers'],
-          answer: 'De goedgekeurde lijst voor één matrijs en pers',
+          options: ['De orders die de pers deze week moet draaien', 'Hoe de spuitgietmachine bediend en onderhouden wordt', 'Welke fouten de matrijs tot nu toe heeft gegeven', 'De goedgekeurde instellingen voor die matrijs en pers'],
+          answer: 'De goedgekeurde instellingen voor die matrijs en pers',
           why: 'Het is het afgesproken startpunt voor elke run van die matrijs. Herkenbaar op veel vloeren: elke dienst draait één knop een beetje, “want zo liep hij beter”. Na drie diensten heeft de pers drie recepten, en geen daarvan staat op de kaart.',
         },
         {
@@ -2955,7 +2955,7 @@ export default {
           why: 'De stuwdruk is de weerstand waartegen de schroef draait. Meer weerstand geeft meer mengwerk in de smelt.',
         },
         {
-          q: 'Waarom zet de engineer eerst alles terug naar de goedgekeurde instelkaart?',
+          q: 'Een matrijs geeft slechte producten, en vier mensen hebben samen veertien instellingen veranderd. Waarom zet de engineer eerst alles terug naar de goedgekeurde instelkaart?',
           options: ['Dan is er een bekend punt om vanuit te zoeken', 'Dan is de matrijs vanzelf weer goed ingesteld', 'Dan hoeft er niets meer gelogd te worden bij de pers', 'Dan kan de operator weer verder bijdraaien'],
           answer: 'Dan is er een bekend punt om vanuit te zoeken',
           why: 'Veertien wijzigingen door vier mensen maken de oorzaak onzichtbaar. Eerst terug naar een bekend punt, dan pas zoeken wat afwijkt.',
@@ -3007,7 +3007,7 @@ export default {
       title: 'Scientific moulding: drie studies',
       pre: [
         {
-          q: 'In een proef maak je de nadruktijd stap voor stap langer en weeg je de producten. Vanaf 5 seconden worden ze niet meer zwaarder. Wat vertelt dat je?',
+          q: 'In een proef maak je de nadruktijd stap voor stap langer en weeg je de producten. Vanaf 5 seconden worden ze niet meer zwaarder. Hoe komt dat?',
           options: ['De matrijs is te koud voor de kunststof om te vloeien', 'Het aanspuitpunt is bevroren: tijd helpt niet', 'De schroef is versleten door de nadruk', 'Het product is te zwaar voor de holte'],
           answer: 'Het aanspuitpunt is bevroren: tijd helpt niet',
           why: 'Als het aanspuitpunt vast is, kan er geen kunststof meer bij, dus blijft het gewicht gelijk.',
@@ -3115,8 +3115,8 @@ export default {
         },
         {
           q: 'Op de instelkaart van een matrijs staat bij elke instelling ook waarom die zo staat. Wat heb je daaraan?',
-          options: ['Een ander kan de instelling nadoen', 'De operator hoeft de instelling niet meer te kennen', 'De koeltijd wordt er korter van', 'De matrijs krijgt een nieuwe naam'],
-          answer: 'Een ander kan de instelling nadoen',
+          options: ['Een ander kan de instelling later herhalen', 'De operator hoeft de instelling niet meer te kennen', 'De koeltijd wordt er korter van', 'De matrijs krijgt een nieuwe naam'],
+          answer: 'Een ander kan de instelling later herhalen',
           why: 'Een onderbouwde instelling is te herhalen. Zonder reden weet niemand of een wijziging bij de pers of bij het materiaal hoort.',
         },
         {
@@ -3130,7 +3130,7 @@ export default {
         {
           q: 'Je stelt een nieuwe matrijs in op basis van metingen. Zet de proeven in de goede volgorde.',
           kind: 'order',
-          items: ['Zoek een inspuitsnelheid waarbij de smelt stabiel vloeit', 'Kijk of de pers bij die snelheid druk overhoudt', 'Vul zo, en zoek tot wanneer nadrukken gewicht toevoegt', 'Kort met die nadruktijd het koelen in tot de maten schuiven'],
+          items: ['Zoek een inspuitsnelheid waarbij de smelt stabiel vloeit', 'Kijk of de pers bij die snelheid druk overhoudt', 'Vul op die snelheid en zoek tot wanneer nadrukken gewicht toevoegt', 'Verkort met die nadruktijd de koeltijd tot de maten gaan schuiven'],
           why: 'Eerst de snelheid, dan de drukreserve, dan de nadruktijd en tot slot de koeltijd, omdat elke stap op de vorige bouwt.',
         },
         {
@@ -3268,7 +3268,7 @@ export default {
           why: 'De Cpk meet de afstand tot de dichtstbijzijnde grens in drie standaardafwijkingen. Bij 1,0 ligt de grens op die afstand, zonder reserve.',
         },
         {
-          q: 'Welke stap draait het proces op de randen van zijn venster om te laten zien dat de producten daar nog goed zijn?',
+          q: 'Bij de validatie van een spuitgietproces (vooraf bewijzen dat het goed werkt) draait één stap de pers op de uiterste instellingen die zijn toegestaan, om te laten zien dat de producten ook daar goed zijn. Welke stap is dat?',
           options: ['IQ', 'OQ', 'PQ', 'PPAP'],
           answer: 'OQ',
           why: 'De operationele kwalificatie test het venster en legt de grenzen vast.',
@@ -3481,7 +3481,7 @@ export default {
         {
           q: 'Zet de stappen van SMED in volgorde.',
           kind: 'order',
-          items: ['De wissel filmen en elke stap klokken', 'Interne stappen naar extern verschuiven', 'De volgende matrijs voorverwarmen terwijl de pers draait', 'De resterende stappen inkorten'],
+          items: ['De wissel filmen en elke stap klokken', 'Op die film aanwijzen welk werk ook bij een draaiende pers kan', 'Dat werk, zoals voorverwarmen, voortaan vóór de stop doen', 'Wat daarna nog in de stop zit inkorten'],
           why: 'Eerst meet je de wissel, dan verschuif je werk naar buiten de stilstand, en tot slot kort je wat overblijft in.',
         },
       ],
@@ -3612,13 +3612,13 @@ export default {
         {
           q: 'Sommige matrijzen hebben een schuif: een blok dat opzij beweegt. Door welk kenmerk van het product is die nodig?',
           hint: 'De matrijs opent in één richting. Welke vorm zit dan in de weg?',
-          options: ['Een dikke wand in het product', 'Een lange vloeiweg van de kunststof', 'Een ondersnijding, zoals een zijgat of snaphaak', 'Een groot vlak oppervlak van het product'],
+          options: ['Een dikke wand in het product', 'Een lange vloeiweg van de kunststof in de holte', 'Een ondersnijding, zoals een zijgat of snaphaak', 'Een groot vlak oppervlak van het product'],
           answer: 'Een ondersnijding, zoals een zijgat of snaphaak',
           why: 'Een ondersnijding blokkeert het rechte lossen, dus moet er eerst een blok opzij.',
         },
         {
           q: 'Een matrijs voor twee behuizingen per shot krijgt in elke holte een schuif, een blok dat opzij beweegt. Wat brengen die twee schuiven met zich mee, behalve hogere bouwkosten?',
-          options: ['Meer bewegende delen die slijten en onderhoud vragen', 'Meer koelkanalen in de matrijs', 'Een lagere sluitkracht voor de matrijs', 'Minder braam op de deellijn'],
+          options: ['Meer bewegende delen die slijten en onderhoud vragen', 'Meer koelkanalen die tussen de holtes moeten lopen', 'Een lagere sluitkracht voor de matrijs', 'Minder braam op de deellijn'],
           answer: 'Meer bewegende delen die slijten en onderhoud vragen',
           why: 'Elke schuif is extra staal dat beweegt en slijt. Schuiven maken een vorm mogelijk, maar kosten geld en onderhoud.',
         },

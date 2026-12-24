@@ -283,7 +283,7 @@ export default {
         },
         {
           q: 'The data sheet says a plastic may sit in the hot barrel for 5 minutes at most. With the press running, you calculate 3 minutes. But every afternoon the press stands still for an hour, with a hot barrel. What do you look at?',
-          options: ['The standstill: the plastic then sits hot for much longer', 'The calculation: 3 minutes stays under the limit', 'The barrel: it has to be bigger for this press', 'The press temperature at start-up'],
+          options: ['The standstill: the plastic then sits hot for much longer', 'The calculation: 3 minutes stays well under the limit', 'The barrel: it has to be bigger for this press', 'The press temperature at start-up'],
           answer: 'The standstill: the plastic then sits hot for much longer',
           why: 'The calculation assumes a running press. During a stop the plastic sits hot and waits, so the real residence time is much longer.',
         },
@@ -778,8 +778,8 @@ export default {
         },
         {
           q: 'Years ago a setter lengthened the cooling time of a mould “to be safe”. You want to know whether the press can go faster. Which question gains the most?',
-          options: ['Which setter set the cooling time?', 'Can the mould run on a bigger press?', 'Is there a cheaper plastic for this kind of part?', 'What keeps the cycle this long, and was shorter tried?'],
-          answer: 'What keeps the cycle this long, and was shorter tried?',
+          options: ['Which setter set the cooling time?', 'Can the mould run on a bigger press?', 'Is there a cheaper plastic for this kind of part?', 'What limits this cycle, and was shorter tried?'],
+          answer: 'What limits this cycle, and was shorter tried?',
           why: 'A cooling time nobody has tested is probably too long. Asking what limits the cycle brings the room to the surface.',
         },
         {
@@ -936,9 +936,9 @@ export default {
           why: 'PA is semi-crystalline; crystals that do not form in the mould form later, and the part shrinks in stock.',
         },
         {
-          q: 'In a trial you found the shortest cooling time at which a mould still gives good parts: 11.5 seconds. What do you put about it on the setup sheet?',
-          options: ['The bare number, the rest stays in the setter’s head', 'The value with its reason and the measurements', 'The lowest cooling time at which a part still left the mould', 'The cooling time of the previous mould for the same part'],
-          answer: 'The value with its reason and the measurements',
+          q: 'In a trial all parts were still good at 11 seconds of cooling, but not at 10. So you set the cooling time to 11.5 seconds. What do you write on the setup sheet?',
+          options: ['The bare number, the rest stays in the setter’s head', 'The value, with its reason and the data from the trial', 'The lowest cooling time at which a part still left the mould', 'The cooling time of the previous mould for the same part'],
+          answer: 'The value, with its reason and the data from the trial',
           why: 'With the reason and the measurements recorded, nobody can add the seconds back without data.',
         },
       ],
@@ -1267,8 +1267,8 @@ export default {
         {
           q: 'Put the steps for working out good parts per hour in the right order.',
           kind: 'order',
-          items: ['Take the cycle time in seconds', 'Divide 3,600 by the cycle time', 'Multiply by the number of cavities', 'Multiply by the yield'],
-          why: 'First the shots per hour, then the cavities and finally the yield for changeovers and breakdowns.',
+          items: ['Take the cycle time in seconds', 'Divide 3,600 by that time: the shots per hour', 'Multiply those shots by the cavities: parts per hour', 'Keep only the good share of those parts'],
+          why: 'First the shots per hour, then the cavities and finally the yield: the share left after changeovers and breakdowns.',
         },
       ],
       situation: {
@@ -1572,8 +1572,8 @@ export default {
         },
         {
           q: 'PP and nylon are semi-crystalline plastics. Why do you have to inject them fast into the mould?',
-          options: ['They are cheaper than amorphous plastics', 'They are so runny they leak out of the mould', 'They absorb water while the cavity fills', 'Below their melting point they soon set'],
-          answer: 'Below their melting point they soon set',
+          options: ['They are cheaper than amorphous plastics', 'They are so runny they leak out of the mould', 'They absorb water while the cavity fills', 'They set quickly below their melting point'],
+          answer: 'They set quickly below their melting point',
           why: 'Once the melt drops below its melting point it freezes fast, so the cavity must be filled before that.',
         },
         {
@@ -2422,8 +2422,8 @@ export default {
         },
         {
           q: 'A cover of glass-filled plastic warps because the fibres lie mostly in one direction. What do you change to tackle that cause itself?',
-          options: ['Another gate position, so the fibres lie differently', 'A higher holding pressure on the part', 'A lower temperature of both mould halves', 'A longer drying time for the granules with fibres'],
-          answer: 'Another gate position, so the fibres lie differently',
+          options: ['Another gate position on the mould', 'A higher holding pressure on the part', 'A lower temperature of both mould halves', 'A longer drying time for the granules'],
+          answer: 'Another gate position on the mould',
           why: 'The fibres follow the flow, and the gate decides how it runs. Another gate position changes the orientation itself, where process settings only work against the shrinkage.',
         },
       ],
@@ -2602,7 +2602,7 @@ export default {
         {
           q: 'The results of a designed experiment (DOE) on the settings of a press give the “main effect” of the holding time. What does that number say?',
           hint: 'An effect is something you notice in the result. What does a process engineer want to know before touching the holding time?',
-          options: ['Which setting was changed first', 'Whether it works together with another setting', 'How much the result moves between its low and high value', 'How many runs the setting needs'],
+          options: ['Which setting was changed first', 'Whether it works together with another setting of the press', 'How much the result moves between its low and high value', 'How many runs the setting needs'],
           answer: 'How much the result moves between its low and high value',
           why: 'The main effect is the average result at high minus the average at low. Whether one setting depends on another is something else: an interaction.',
         },
@@ -2762,10 +2762,10 @@ export default {
           why: 'Once the gate is solid, no plastic can enter. Holding longer only keeps the mould closed for nothing and lengthens the cycle.',
         },
         {
-          q: 'What is a setting sheet?',
+          q: 'Beside the press lies a setup sheet for each mould. What is on it?',
           hint: 'It is a sheet that belongs to setting up. Who reads it, and what does that person want to be sure of before starting?',
-          options: ['The order schedule for the press this week', 'The user manual of the injection machine', 'A list of defects found in the mould', 'The approved list for one mould and press'],
-          answer: 'The approved list for one mould and press',
+          options: ['The orders the press has to run this week', 'How the moulding machine is run and serviced', 'The defects the mould has shown up to now', 'The approved settings for that mould and press'],
+          answer: 'The approved settings for that mould and press',
           why: 'It is the agreed starting point for every run of that mould. A familiar sight on many floors: each shift turns one knob a little, “because it ran better that way”. Three shifts later the press has had three recipes, and none of them is on the sheet.',
         },
         {
@@ -2953,7 +2953,7 @@ export default {
           why: 'Back pressure is the resistance the screw turns against. More resistance gives more mixing work in the melt.',
         },
         {
-          q: 'Why does the engineer first put everything back to the approved setting sheet?',
+          q: 'A mould gives bad parts, and four people have between them changed fourteen settings. Why does the engineer first put everything back to the approved setup sheet?',
           options: ['Then there is a known point to search from', 'Then the mould is good again by itself', 'Then nothing needs to be logged any more', 'Then the operator can keep tweaking'],
           answer: 'Then there is a known point to search from',
           why: 'Fourteen changes by four people hide the cause. First go back to a known point, only then look for what differs.',
@@ -3005,7 +3005,7 @@ export default {
       title: 'Scientific moulding: three studies',
       pre: [
         {
-          q: 'In a test you lengthen the holding time step by step and weigh the parts. From 5 seconds on they get no heavier. What does that tell you?',
+          q: 'In a test you lengthen the holding time step by step and weigh the parts. From 5 seconds on they get no heavier. Why is that?',
           options: ['The mould is too cold for the plastic to flow', 'The gate froze: more time no longer helps', 'The screw is worn from the holding', 'The part is too heavy for the cavity'],
           answer: 'The gate froze: more time no longer helps',
           why: 'Once the gate is solid, no more plastic can enter, so the weight stays the same.',
@@ -3114,8 +3114,8 @@ export default {
         },
         {
           q: 'The setup sheet of a mould also says why each setting is what it is. What use is that?',
-          options: ['Someone else can repeat the setting', 'The operator no longer needs to know anything', 'It shortens the cooling time', 'The mould gets a new name'],
-          answer: 'Someone else can repeat the setting',
+          options: ['Someone else can repeat the setting later', 'The operator no longer needs to know anything', 'It shortens the cooling time', 'The mould gets a new name'],
+          answer: 'Someone else can repeat the setting later',
           why: 'A justified setting can be repeated. Without a reason nobody knows whether a change belongs to the press or to the material.',
         },
         {
@@ -3129,7 +3129,7 @@ export default {
         {
           q: 'You set up a new mould on the basis of measurements. Put the studies in the right order.',
           kind: 'order',
-          items: ['Find an injection speed at which the melt flows steadily', 'Check that the press has pressure to spare at that speed', 'Fill like that, and find how long holding adds weight', 'With that holding time, cut cooling until sizes shift'],
+          items: ['Find an injection speed at which the melt flows steadily', 'Check that the press has pressure to spare at that speed', 'Fill at that speed, and find how long holding adds weight', 'With that holding time, shorten cooling until sizes shift'],
           why: 'First the speed, then the pressure reserve, then the holding time and finally the cooling time, because each step builds on the one before.',
         },
         {
@@ -3267,7 +3267,7 @@ export default {
           why: 'The Cpk measures the distance to the nearest limit in three standard deviations. At 1.0 the limit is at that distance, with no reserve.',
         },
         {
-          q: 'Which step runs the process at the edges of its window to show parts are still good there?',
+          q: 'In the validation of a moulding process (proving beforehand that it works well) one step runs the press at the most extreme settings allowed, to show that the parts are still good there. Which step is that?',
           options: ['IQ', 'OQ', 'PQ', 'PPAP'],
           answer: 'OQ',
           why: 'Operational qualification tests the window and sets the limits.',
@@ -3480,7 +3480,7 @@ export default {
         {
           q: 'Put the steps of SMED in order.',
           kind: 'order',
-          items: ['Film the change and time each step', 'Move internal steps to external', 'Pre-heat the next mould while the press runs', 'Shorten the remaining steps'],
+          items: ['Film the change and time each step', 'Mark on that film which work can also be done while the press runs', 'From then on do that work, such as pre-heating, before the stop', 'Shorten what is then still left in the stop'],
           why: 'First you measure the change, then you move work outside the stop, and finally you shorten what remains.',
         },
       ],
@@ -3611,13 +3611,13 @@ export default {
         {
           q: 'Some moulds have a slide: a block that moves sideways. Which feature of the part makes it necessary?',
           hint: 'The mould opens in one direction. What kind of shape would be in the way then?',
-          options: ['A thick wall somewhere in the part', 'A long flow path for the plastic', 'An undercut, such as a side hole or snap hook', 'A large flat surface on the part'],
+          options: ['A thick wall somewhere in the part', 'A long flow path for the plastic in the cavity', 'An undercut, such as a side hole or snap hook', 'A large flat surface on the part'],
           answer: 'An undercut, such as a side hole or snap hook',
           why: 'An undercut blocks straight release, so a block must move sideways first.',
         },
         {
           q: 'A mould for two housings per shot gets a slide, a block that moves sideways, in each cavity. What do those two slides bring, besides a higher tooling cost?',
-          options: ['More moving parts that wear and need maintenance', 'More cooling channels in the mould', 'A lower clamp force', 'Less flash at the parting line'],
+          options: ['More moving parts that wear and need maintenance', 'More cooling channels between the two cavities', 'A lower clamp force', 'Less flash at the parting line'],
           answer: 'More moving parts that wear and need maintenance',
           why: 'Every slide is extra steel that moves and wears. Slides make a shape possible, but they add cost and maintenance.',
         },
@@ -3929,7 +3929,7 @@ export default {
         },
         {
           q: 'To approve a new mould, a car industry customer asks for a PPAP, with a trial production run. How big must that run be, unless the customer agrees otherwise?',
-          options: ['At least 30 parts from the toolroom bench', 'At least 300 consecutive parts at production rate', 'One perfect part from the first cavity', 'A full week of production at the press'],
+          options: ['At least 30 parts straight from the toolroom bench', 'At least 300 consecutive parts at production rate', 'One perfect part from the first cavity', 'A full week of production at the press'],
           answer: 'At least 300 consecutive parts at production rate',
           why: 'The AIAG PPAP manual sets 300 consecutive parts as the default.',
         },
