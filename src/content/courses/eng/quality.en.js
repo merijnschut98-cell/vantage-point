@@ -560,14 +560,14 @@ export default {
           why: "A ± size says nothing about the place. A position tolerance limits where the centre of the hole sits, measured from the datums.",
         },
         {
-          q: "Why are the datums A, B and C in a fixed order in the feature control frame of a position tolerance?",
+          q: "A drawing says how far a hole may be from its ideal place, measured from three surfaces: first A, then B, then C. Why is that order fixed?",
           options: [
-            "The part rests on A, then B, then C, so order changes the result",
+            "During measuring the part rests on A first, then on B, then on C",
             "A is the most expensive surface to make and C the cheapest",
             "It is alphabetical, so the order makes no difference to measuring",
             "The machinist has to mill the surfaces in that order",
           ],
-          answer: "The part rests on A, then B, then C, so order changes the result",
+          answer: "During measuring the part rests on A first, then on B, then on C",
           why: "The order decides how the part is aligned during measuring. A different order can give a different result.",
         },
         {
@@ -789,15 +789,15 @@ export default {
           q: "Many parts sit in a row and together their sizes decide the play. The designer uses worst case: as if every size were at its worst limit at once. What does that mean for the part tolerances?",
           options: [
             "They may be wider, since worst case is statistically favourable",
-            "They become tight and expensive to cover a rare case",
+            "They become tight and expensive, just to cover a rare case",
             "They do not change, since the method looks at the closing dimension",
             "They lapse, since the closing dimension is inspected separately",
           ],
-          answer: "They become tight and expensive to cover a rare case",
+          answer: "They become tight and expensive, just to cover a rare case",
           why: "Worst case adds all tolerances, so with many parts each part has to be tight. That covers a chance that is almost zero for centred processes.",
         },
         {
-          q: "A designer adds up the tolerances of parts. He can use worst case (everything at its worst limit) or RSS (adding statistically, with a friendlier result). When is RSS responsible?",
+          q: "A designer adds up the tolerances of parts. He can use worst case (everything at its worst limit) or RSS (adding statistically, with a friendlier result). When is RSS a responsible choice?",
           options: [
             "For a safety characteristic with few parts",
             "When the supplier proposes RSS in the quotation",
@@ -808,7 +808,7 @@ export default {
           why: "RSS assumes the parts are centred and normally distributed. If that fails, the result is too optimistic.",
         },
         {
-          q: "RSS adds tolerances statistically. Because processes are rarely exactly centred, engineers often multiply the result by 1.5. Where does the tolerance then sit, compared with RSS and with everything at its worst limit?",
+          q: "You add the tolerances of four equal parts statistically (RSS). Because processes are rarely exactly centred, you multiply the result by 1.5. Where does it then sit, compared with RSS and with everything at its worst limit?",
           options: [
             "Between the RSS result and the worst-case result",
             "Below the RSS result, since the factor corrects for centring",
@@ -1267,7 +1267,7 @@ export default {
           why: "Cpk uses the short-term spread, Ppk the total. If Ppk is far lower, the extra spread comes from drift over time.",
         },
         {
-          q: "What is true about Cp and Cpk? Select all that apply.",
+          q: "A supplier gives two scores for how well his sizes fit within tolerance: Cp and Cpk. What is true about those scores? Select all that apply.",
           kind: "all",
           options: [
             "Cpk is lower than or equal to Cp",
@@ -1654,7 +1654,7 @@ export default {
           why: "The sigma level counts how many standard deviations fit between the mean and the nearest limit.",
         },
         {
-          q: "A department compares a simple product with few chances for defects and a complex product with many. Why is DPMO handy for that?",
+          q: "A department compares a simple product with few chances for defects and a complex product with many. Why is DPMO, a measure of defects, handy for that?",
           hint: 'The complex product has many more places per piece where something can go wrong. What makes the comparison fair?',
           options: [
             "DPMO shows which machine makes the defects",
@@ -1663,7 +1663,7 @@ export default {
             "Defects are counted per opportunity, so they compare fairly",
           ],
           answer: "Defects are counted per opportunity, so they compare fairly",
-          why: "Counting per opportunity makes unequal products comparable. It says nothing about who or what causes the defects.",
+          why: "DPMO counts defects per million opportunities for a defect. That way a product with a hundred critical points compares fairly with one that has three. It says nothing about who or what causes the defects.",
         },
         {
           q: "Six sigma is often translated as 3.4 defects per million. Motorola assumed that the mean of a process moves. Over what term and how far?",
@@ -1702,7 +1702,7 @@ export default {
             "A product that was repaired along the way still lowers it",
             "It makes the hidden factory visible",
           ],
-          why: "The rolled throughput yield multiplies all steps and is therefore lower than each step. It counts repair and shows the hidden factory. It is not the last step and not an average.",
+          why: "The rolled throughput yield multiplies all steps and is therefore lower than each step. It counts repair and so shows the hidden factory: repair work that appears in no final figure. It is not the last step and not an average.",
         },
         {
           q: "A factory reports 98% good at final inspection, while repair work happens daily at that inspection. What is the best first question?",
@@ -2121,15 +2121,15 @@ export default {
           why: "A long run on one side is unlikely by chance; it points to a shift.",
         },
         {
-          q: "Why do spec limits not belong on an X-bar chart?",
+          q: "Every hour an operator plots the average of five measured parts on a chart. Someone wants to add the limits the customer sets for a single part. Why is that a bad idea?",
           options: [
             "Averages of subgroups spread less than single parts",
-            "Customers do not allow it",
-            "They lie in the same place as the control limits",
-            "Spec limits are confidential",
+            "Customers do not allow their limits on a chart",
+            "Those limits lie in the same place as the control limits",
+            "The customer’s limits are confidential",
           ],
           answer: "Averages of subgroups spread less than single parts",
-          why: "An average can look fine while single parts from the subgroup are out of spec.",
+          why: "The customer’s limits apply to single parts. An average can look fine while one of the five parts is outside those limits, and this chart does not show you that.",
         },
         {
           q: "Every hour parts are measured straight after one another. Which two figures do you plot per subgroup on an X-bar/R chart?",
@@ -2386,7 +2386,7 @@ export default {
           why: "Defects per unit belong on a c chart, and on a u chart if the units differ in size.",
         },
         {
-          q: "On one day only 100 panels are inspected instead of the usual 400. What happens to the limits of the p chart?",
+          q: "On a p chart you plot every day what percentage of the inspected panels is defective. Today only 100 were inspected instead of 400. What happens to the limits on the chart?",
           options: [
             "They stay the same, since the average is the same",
             "They lie further apart, due to the smaller sample",
@@ -2575,12 +2575,12 @@ export default {
             "Switch on the strictest rules on the charts",
             "Use extra rules only where a small shift matters",
             "Widen the limits to the spec limits",
-            "Keep charts for characteristics that affect the customer",
+            "Fewer charts, for characteristics that affect the customer",
             "Recalculate the limits weekly",
           ],
           answers: [
             "Use extra rules only where a small shift matters",
-            "Keep charts for characteristics that affect the customer",
+            "Fewer charts, for characteristics that affect the customer",
           ],
           why: "Extra rules only where a small shift matters and fewer charts, chosen on importance, reduce false alarms. Stricter rules everywhere, widened limits and weekly recalculation raise false alarms or miss real signals.",
         },
@@ -2900,15 +2900,15 @@ export default {
       title: "FMEA: risk before launch",
       pre: [
         {
-          q: "In a risk analysis each failure gets three scores from 1 to 10. Failure mode 1 scores Severity 10 (how bad the effect is), Occurrence 4 (how likely the cause is), Detection 3 (a high score means it easily slips through); multiplied, its RPN (risk priority number) is 120. Failure mode 2 scores 4, 6, 6: RPN 144. Which do you work on first?",
+          q: "In a risk analysis every fault gets a score from 1 to 10 for severity, occurrence and detection. Fault 1 scores 10, 4 and 3: multiplied, 120. Fault 2 scores 4, 6 and 6: multiplied, 144. Which do you work on first?",
           options: [
-            "Failure mode 1: severity 10 comes first",
-            "Failure mode 2, because its RPN is higher",
+            "Fault 1, because severity 10 comes first",
+            "Fault 2, because its number is higher",
             "Both equally",
             "Neither, both are below 200",
           ],
-          answer: "Failure mode 1: severity 10 comes first",
-          why: "A severity of 9 or 10 means a safety or legal risk; it gets action whatever the RPN.",
+          answer: "Fault 1, because severity 10 comes first",
+          why: "A severity of 9 or 10 means a safety or legal risk. It gets action, however low the multiplied number (the RPN) is.",
         },
       ],
       parts: [
@@ -3019,7 +3019,7 @@ export default {
           why: "The detection scale is inverted: low is good.",
         },
         {
-          q: "Which action can lower the severity score?",
+          q: "In a risk analysis every fault gets three scores: for severity, occurrence and detection. Which action can lower the severity score?",
           hint: 'Severity is about the effect once the failure is there. Which action touches that effect, not the chance or the check?',
           options: [
             "Add a camera check to see the effect",

@@ -560,14 +560,14 @@ export default {
           why: "Een ±-maat zegt niets over de plek. Een positietolerantie begrenst waar het hart van het gat zit, gemeten vanaf de referenties.",
         },
         {
-          q: "Waarom staan de referenties A, B en C in een vaste volgorde in het tolerantiekader van een positietolerantie?",
+          q: "Op een tekening staat hoe ver een gat van zijn ideale plek mag zitten, gemeten vanaf drie vlakken: eerst A, dan B, dan C. Waarom staat die volgorde vast?",
           options: [
-            "Het deel rust op A, dan B, dan C, dus de volgorde telt",
+            "Het deel rust bij het meten eerst op A, dan op B en dan op C",
             "A is het duurste vlak om te maken en C het goedkoopste",
             "Het is alfabetisch, dus de volgorde maakt voor het meten niets uit",
             "De verspaner moet de vlakken in die volgorde frezen",
           ],
-          answer: "Het deel rust op A, dan B, dan C, dus de volgorde telt",
+          answer: "Het deel rust bij het meten eerst op A, dan op B en dan op C",
           why: "De volgorde bepaalt hoe het deel bij het meten wordt uitgelijnd. Een andere volgorde kan een andere uitkomst geven.",
         },
         {
@@ -803,7 +803,7 @@ export default {
           why: "RSS neemt aan dat de delen gecentreerd en normaal verdeeld zijn. Klopt dat niet, dan is de uitkomst te optimistisch.",
         },
         {
-          q: "RSS telt toleranties statistisch op. Omdat processen zelden precies in het midden zitten, doen engineers die uitkomst vaak keer 1,5. Waar ligt de tolerantie dan, vergeleken met RSS en met alles op de slechtste grens?",
+          q: "Je telt de toleranties van vier gelijke delen statistisch op (RSS). Omdat processen zelden precies in het midden zitten, neem je de uitkomst keer 1,5. Waar ligt die dan, vergeleken met RSS en met alles op de slechtste grens?",
           options: [
             "Tussen de RSS-uitkomst en de worst-case-uitkomst",
             "Onder de RSS-uitkomst, omdat de factor voor het midden corrigeert",
@@ -1262,7 +1262,7 @@ export default {
           why: "Cpk gebruikt de korte-termijnspreiding, Ppk de totale. Ligt Ppk veel lager, dan komt de extra spreiding van verloop over de tijd.",
         },
         {
-          q: "Wat klopt er over Cp en Cpk? Kies alle juiste antwoorden.",
+          q: "Een leverancier geeft twee scores voor hoe goed zijn maten binnen de tolerantie passen: Cp en Cpk. Wat klopt er over die scores? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Cpk is lager dan Cp of gelijk daaraan",
@@ -1649,7 +1649,7 @@ export default {
           why: "Het sigma-niveau telt hoeveel standaardafwijkingen er tussen het gemiddelde en de dichtstbijzijnde grens passen.",
         },
         {
-          q: "Een afdeling vergelijkt een eenvoudig product met weinig kansen op fouten en een ingewikkeld product met veel kansen. Waarom is DPMO daarvoor handig?",
+          q: "Een afdeling vergelijkt een eenvoudig product met weinig kansen op fouten en een ingewikkeld product met veel kansen. Waarom is DPMO, een maat voor fouten, daarvoor handig?",
           hint: 'Het ingewikkelde product heeft per stuk veel meer plekken waar iets mis kan gaan. Wat maakt de vergelijking eerlijk?',
           options: [
             "DPMO laat zien welke machine de fouten maakt",
@@ -1658,7 +1658,7 @@ export default {
             "Fouten worden per kans geteld, dus vergelijkbaar",
           ],
           answer: "Fouten worden per kans geteld, dus vergelijkbaar",
-          why: "Per kans tellen maakt ongelijke producten vergelijkbaar. Het zegt niets over wie of wat de fouten veroorzaakt.",
+          why: "DPMO telt fouten per miljoen kansen op een fout. Zo wordt een product met honderd kritieke punten eerlijk vergeleken met een product met drie. Het zegt niets over wie of wat de fouten veroorzaakt.",
         },
         {
           q: "Zes sigma wordt vaak vertaald als 3,4 fouten per miljoen. Motorola nam daarbij aan dat het gemiddelde van een proces verschuift. Over welke termijn en hoe ver?",
@@ -1697,7 +1697,7 @@ export default {
             "Een product dat onderweg is hersteld, drukt het toch omlaag",
             "Het maakt het verborgen fabriekje zichtbaar",
           ],
-          why: "Het ketenrendement vermenigvuldigt alle stappen en is dus lager dan elke stap. Het telt herstel mee en laat het verborgen fabriekje zien. Het is niet de laatste stap en geen gemiddelde.",
+          why: "Het ketenrendement vermenigvuldigt alle stappen en is dus lager dan elke stap. Het telt herstel mee en laat zo het verborgen fabriekje zien: herstelwerk dat in geen eindcijfer staat. Het is niet de laatste stap en geen gemiddelde.",
         },
         {
           q: "Een fabriek meldt 98% goed bij de eindinspectie, terwijl bij die inspectie dagelijks herstelwerk plaatsvindt. Wat is de beste eerste vraag?",
@@ -2116,15 +2116,15 @@ export default {
           why: "Een lange reeks aan één kant is bij toeval onwaarschijnlijk; het wijst op een verschuiving.",
         },
         {
-          q: "Waarom horen specgrenzen niet op een X-bar-kaart?",
+          q: "Een operator zet elk uur het gemiddelde van vijf gemeten delen op een kaart. Iemand wil er de grenzen bij tekenen die de klant aan een los deel stelt. Waarom is dat geen goed idee?",
           options: [
             "Gemiddelden spreiden minder dan losse delen",
-            "Klanten staan het niet toe",
-            "Ze liggen op dezelfde plek als de regelgrenzen",
-            "Specgrenzen zijn vertrouwelijk",
+            "Klanten staan niet toe dat hun grenzen op een kaart staan",
+            "Die grenzen liggen op dezelfde plek als de regelgrenzen",
+            "De grenzen van de klant zijn vertrouwelijk",
           ],
           answer: "Gemiddelden spreiden minder dan losse delen",
-          why: "Een gemiddelde kan er prima uitzien terwijl losse delen uit de steekproef buiten spec zitten.",
+          why: "De grenzen van de klant gelden voor losse delen. Een gemiddelde kan er prima uitzien terwijl één van de vijf delen buiten die grenzen zit, en dat zie je op deze kaart niet.",
         },
         {
           q: "Elk uur worden delen direct na elkaar gemeten. Welke twee getallen zet je per steekproef uit op een X-bar/R-kaart?",
@@ -2381,7 +2381,7 @@ export default {
           why: "Fouten per eenheid horen op een c-kaart, en als de eenheden verschillen in grootte op een u-kaart.",
         },
         {
-          q: "Op een dag worden maar 100 panelen gecontroleerd in plaats van de gebruikelijke 400. Wat gebeurt er met de grenzen van de p-kaart?",
+          q: "Op een p-kaart zet je elke dag welk percentage van de gecontroleerde panelen fout is. Vandaag zijn er maar 100 gecontroleerd in plaats van 400. Wat gebeurt er met de grenzen op de kaart?",
           options: [
             "Ze blijven gelijk, want het gemiddelde is gelijk",
             "Ze liggen verder uit elkaar door de kleinere steekproef",
@@ -2570,12 +2570,12 @@ export default {
             "Op de kaarten de strengste regels aanzetten",
             "Extra regels alleen gebruiken waar een kleine verschuiving telt",
             "De grenzen verruimen tot de specgrenzen",
-            "Kaarten houden voor kenmerken die de klant raken",
+            "Minder kaarten, voor kenmerken die de klant raken",
             "De grenzen wekelijks opnieuw berekenen",
           ],
           answers: [
             "Extra regels alleen gebruiken waar een kleine verschuiving telt",
-            "Kaarten houden voor kenmerken die de klant raken",
+            "Minder kaarten, voor kenmerken die de klant raken",
           ],
           why: "Extra regels alleen waar een kleine verschuiving telt en minder kaarten, gekozen op het belang, verminderen loos alarm. Strengere regels overal, verruimde grenzen en wekelijks herberekenen verhogen de kans op loos alarm of missen echte signalen.",
         },
@@ -2895,15 +2895,15 @@ export default {
       title: "FMEA: risico’s vóór de start",
       pre: [
         {
-          q: "In een risicoanalyse krijgt elke fout drie scores van 1 tot 10. Faalwijze 1 scoort ernst (severity) 10, kans op optreden (occurrence) 4, detectie (detection) 3 (een hoge detectiescore betekent dat de fout makkelijk doorglipt); vermenigvuldigd is de RPN (risk priority number, risicoprioriteitsgetal) 120. Faalwijze 2 scoort 4, 6, 6: RPN 144. Welke pak je eerst aan?",
+          q: "In een risicoanalyse krijgt elke fout van 1 tot 10 een score voor ernst, kans en detectie. Fout 1 scoort 10, 4 en 3: vermenigvuldigd 120. Fout 2 scoort 4, 6 en 6: vermenigvuldigd 144. Welke pak je eerst aan?",
           options: [
-            "Faalwijze 1, want ernst 10 gaat voor",
-            "Faalwijze 2, want die heeft de hoogste RPN",
+            "Fout 1, want ernst 10 gaat voor",
+            "Fout 2, want die heeft het hoogste getal",
             "Allebei even hard",
             "Geen van beide, ze zitten allebei onder de 200",
           ],
-          answer: "Faalwijze 1, want ernst 10 gaat voor",
-          why: "Een ernst van 9 of 10 betekent een veiligheids- of wettelijk risico; daar komt actie op, wat de RPN ook is.",
+          answer: "Fout 1, want ernst 10 gaat voor",
+          why: "Een ernst van 9 of 10 betekent een veiligheids- of wettelijk risico. Daar komt actie op, hoe laag het vermenigvuldigde getal (de RPN) ook is.",
         },
       ],
       parts: [
@@ -3014,7 +3014,7 @@ export default {
           why: "De detectieschaal is omgekeerd: laag is goed.",
         },
         {
-          q: "Welke actie kan de ernstscore verlagen?",
+          q: "In een risicoanalyse krijgt elke fout drie scores: voor ernst, kans en detectie. Welke actie kan de score voor ernst verlagen?",
           hint: 'Ernst gaat over het effect als de fout er eenmaal is. Welke maatregel raakt dat effect, en niet de kans of de controle?',
           options: [
             "Een cameracontrole toevoegen om het effect te zien",
