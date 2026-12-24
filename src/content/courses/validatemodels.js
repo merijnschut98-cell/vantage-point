@@ -11,7 +11,26 @@ const both = (l) => !!l && LANGS.every((k) => full(l[k]));
 const words = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 // Every { nl, en } pair in a piece of data.
 const pairs = (o) => (!o || typeof o !== 'object' ? [] : 'nl' in o || 'en' in o ? [o] : Object.values(o).flatMap(pairs));
+// The lists a shape draws at fixed places: any other length leaves a hole or draws one part over another.
+const EXACT = { loop: ['steps', 4], quad: ['cells', 4], fishbone: ['bones', 6], columns: ['columns', 5], blocks: ['points', 3], stopbars: ['bars', 4] };
 const nodesOf = (nodes) => nodes.flatMap((n) => [n, ...nodesOf(n.kids || [])]);
+
+// Where a text lands, on the same estimated width as the wrapping in modelshapes.js. The browser check (e2e/look.mjs)
+// measures the real letters; this one tells the writer at once.
+function boxOf({ attrs: a, text }) {
+  const font = /\bmc-big\b/.test(a.class) ? 22 : /\bmc-s\b/.test(a.class) ? 13 : 14;
+  const w = text.length * font * 0.54;
+  const left = a.x - (a['text-anchor'] === 'middle' ? w / 2 : a['text-anchor'] === 'end' ? w : 0);
+  const top = a.y - font * (a['dominant-baseline'] === 'central' ? 0.5 : 0.8);
+  return { text, left, right: left + w, top, bottom: top + font };
+}
+const misplaced = (texts, height) => {
+  const at = texts.map(boxOf);
+  return at.flatMap((a, i) => [
+    ...(a.left < -1 || a.right > 301 || a.top < -1 || a.bottom > height + 1 ? [`"${a.text}" does not fit in the drawing`] : []),
+    ...at.slice(i + 1).filter((b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3).map((b) => `"${a.text}" stands over "${b.text}"`),
+  ]);
+};
 
 // One card on its own.
 export function checkModelData(m, at, errs) {
@@ -25,6 +44,8 @@ export function checkModelData(m, at, errs) {
   if (holes.length) { errs.push(`${at}: needs both languages: ${holes.join(', ')}`); return; }
   if (!m.by && m.own !== true) errs.push(`${at}: no maker (by) and not our own (own: true)`);
   if (m.by && m.own !== true && !/^https:\/\/\S+$/.test(m.source || '')) errs.push(`${at}: a maker without a source`);
+  const [list, n] = EXACT[m.shape] || [];
+  if (list && ((m.draw || {})[list] || []).length !== n) { errs.push(`${at}: the data does not fit shape ${m.shape} (${list}: exactly ${n})`); return; }
   if (labels.length > LIMITS.labels) errs.push(`${at}: ${labels.length} labels (max ${LIMITS.labels})`);
   if (parts.length < LIMITS.partsMin || parts.length > LIMITS.partsMax) errs.push(`${at}: ${parts.length} parts on the back (${LIMITS.partsMin} to ${LIMITS.partsMax})`);
   for (const lang of LANGS) {
@@ -37,6 +58,7 @@ export function checkModelData(m, at, errs) {
     try { drawn = drawing(m, lang); } catch (e) { errs.push(`${at}: the data does not fit shape ${m.shape} (${e.message})`); return; }
     const nodes = nodesOf(drawn[0]);
     if (nodes.some((n) => Object.values(n.attrs).some((v) => /NaN|undefined|Infinity/.test(v)) || /NaN|undefined/.test(n.text || '')) || !(drawn[1] <= MAX_HEIGHT)) errs.push(`${at}: the data does not fit shape ${m.shape}`);
+    errs.push(...misplaced(nodes.filter((x) => x.text), drawn[1]).map((e) => `${at}: ${lang} ${e}`));
     const shown = nodes.map((n) => n.text).filter(Boolean).join(' ');
     for (const l of labels) if (!shown.includes(l[lang])) errs.push(`${at}: ${lang} label "${l[lang]}" is not drawn by shape ${m.shape}`);
   }

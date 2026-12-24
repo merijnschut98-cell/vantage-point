@@ -16,7 +16,7 @@ installFakeDom();
 const { renderLesson } = await import('../src/ui/lesson.js');
 const { trailModel } = await import('../src/ui/lessontrail.js');
 
-const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.three', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon'];
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon'];
 const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
 const card = (after) => ({ id: 'x.y.z.a', after });
 const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });
@@ -94,7 +94,7 @@ test('the lesson screen loads the card code only when a lesson has a card', () =
 const L = (nl, en = nl) => ({ nl, en });
 const good = () => ({
   shape: 'loop', name: L('Kring', 'Ring'), by: L('Naar X', 'After X'), source: 'https://example.org/x', alt: L('Kring van drie.', 'Ring of three.'),
-  draw: { steps: [L('een', 'one'), L('twee', 'two'), L('drie', 'three')] },
+  draw: { steps: [L('een', 'one'), L('twee', 'two'), L('drie', 'three'), L('vier', 'four')] },
   parts: [[L('Een', 'One'), L('Eerst dit.', 'This first.')], [L('Twee', 'Two'), L('Dan dit.', 'Then this.')], [L('Drie', 'Three'), L('En dit.', 'And this.')]],
   work: L('Probeer het.', 'Try it.'),
 });
@@ -115,14 +115,18 @@ test('the checker: a broken card stops the push', () => {
   assert.match(errsOf((m) => { m.parts[0][1] = L(words(19)); }), /19 words \(max 18\)/);
   assert.match(errsOf((m) => { m.work = L(words(36)); }), /36 words \(max 35\)/);
   assert.match(errsOf((m) => { m.alt = L(words(31)); }), /31 words \(max 30\)/);
-  assert.match(errsOf((m) => { m.draw.steps = Array.from({ length: 11 }, (_, i) => L(`s${i}`)); }), /11 labels/);
+  assert.match(errsOf((m) => { m.shape = 'curve'; m.draw = { x: L('x'), y: L('y'), line: [[0, 0], [100, 100]], zones: Array.from({ length: 9 }, (_, i) => ({ to: (i + 1) * 11, label: L(`s${i}`) })) }; }), /11 labels/);
+  assert.match(errsOf((m) => { m.draw.steps.pop(); }), /steps: exactly 4/);
+  assert.match(errsOf((m) => { delete m.draw; }), /does not fit/);
+  assert.match(errsOf((m) => { m.draw.steps[1] = L('verantwoordelijkheidsgevoel'); }), /"verantwoordelijkheidsgevoel" does not fit in the drawing/);
+  assert.match(errsOf((m) => { m.shape = 'curve'; m.draw = { x: L('x'), y: L('y'), line: [[0, 0], [100, 100]], zones: [{ to: 10, label: L('aanlooptijd') }, { to: 20, label: L('gewoon') }] }; }), /"aanlooptijd" stands over "gewoon"/);
   assert.match(errsOf((m) => { m.draw = { stepz: m.draw.steps }; }), /does not fit/);
   assert.match(errsOf((m) => { m.draw.link = { from: 0, label: L('band') }; }), /does not fit/);
   assert.match(errsOf((m) => { m.draw.title = L('kop', 'head'); }), /"kop" is not drawn/);
 });
 
 test('the checker: a card and its lesson belong together', () => {
-  const file = (model, extra = {}) => ({ lessons: [{ id: 'm.n.a', teach: [], parts: [{ id: 'p', teach: ['Een, twee, drie. One, two, three.'], ...(model ? { model } : {}), ...extra }] }] });
+  const file = (model, extra = {}) => ({ lessons: [{ id: 'm.n.a', teach: [], parts: [{ id: 'p', teach: ['Een, twee, drie, vier. One, two, three, four.'], ...(model ? { model } : {}), ...extra }] }] });
   const at = { id: 'm.n.a.p', after: 0 };
   const run = (nl, en = nl, models = { 'm.n.a.p': good() }) => checkModuleModels(en, nl, models, 'm.n').join('\n');
   assert.equal(run(file(at)), '');
@@ -134,8 +138,8 @@ test('the checker: a card and its lesson belong together', () => {
   assert.match(run(file(at, { seeModel: ['m.n.zz'] })), /seeModel m\.n\.zz does not exist/);
   const two = file(at); two.lessons.push({ ...two.lessons[0], id: 'm.n.b' });
   assert.match(run(two), /2 micro lessons own it/);
-  const other = good(); other.draw.steps[0] = L('vier', 'four');
-  assert.match(run(file(at), file(at), { 'm.n.a.p': other }), /"vier" occurs neither/);
+  const other = good(); other.draw.steps[0] = L('vijf', 'five');
+  assert.match(run(file(at), file(at), { 'm.n.a.p': other }), /"vijf" occurs neither/);
 });
 
 test('the cards in the app pass', async () => {
