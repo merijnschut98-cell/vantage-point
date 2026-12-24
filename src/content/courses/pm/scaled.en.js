@@ -599,7 +599,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'In a SAFe train Product Management and a Product Owner want the features in a different order, because there seems to be a dependency. You are the Release Train Engineer and guard the planning. What is your best first step?',
+          q: 'In a SAFe train Product Management and a Product Owner want the features in a different order. The Product Owner points to a dependency, and Product Management does not dispute it. You are the Release Train Engineer and guard the planning. What is your best first step?',
           options: [
             'Decide the order yourself, because you guard the planning',
             'Make the consequence of both orders visible for Product Management',
@@ -1080,13 +1080,13 @@ export default {
         {
           q: 'A grid operator splits the work on its application portal into epics, features, stories and tasks. Which of these four is a feature?',
           options: [
-            'Connecting in weeks, not months',
-            'Testing the link with the grid model',
-            'Applicant sees capacity at their address',
-            'Capacity check for an address',
+            'Connecting in weeks, not months (a year of work)',
+            'Testing the link with the grid model (two hours of work)',
+            'Applicant sees capacity at their address (three days of work)',
+            'Capacity check on the applicant’s address (six weeks of work)',
           ],
-          answer: 'Capacity check for an address',
-          why: 'A feature is a piece of functionality that a user notices and that can be finished within one PI. “Connecting in weeks” is an epic, “Applicant sees capacity” a story and testing a link a task.',
+          answer: 'Capacity check on the applicant’s address (six weeks of work)',
+          why: 'A story is work for one team within a two-week iteration. A feature is bigger, but can be finished within one PI (8 to 12 weeks). An epic runs over several PIs and a task takes hours.',
         },
         {
           q: 'What changes in the waiting time of an idea when it goes to a train with a fixed budget instead of to a project of its own?',
@@ -1115,17 +1115,17 @@ export default {
           q: 'A company pays for every new idea as a separate project (project funding). What goes with that? Select all that apply.',
           options: [
             'The work comes to fixed teams via the ART Backlog',
-            'Ideas write their own business cases',
+            'Each idea gets a business case of its own',
             'The budget is granted in the annual round',
             'The train has a fixed budget and fixed teams',
             'The project team is disbanded afterwards',
           ],
           answers: [
-            'Ideas write their own business cases',
+            'Each idea gets a business case of its own',
             'The budget is granted in the annual round',
             'The project team is disbanded afterwards',
           ],
-          why: 'With a project each idea writes a business case, the budget comes from the annual round and the team is disbanded afterwards. Fixed teams and a fixed budget belong to the train.',
+          why: 'With a project each idea gets its own business case, the budget comes from the annual round and the team is disbanded afterwards. Fixed teams and a fixed budget belong to the train.',
         },
         {
           kind: 'order',
@@ -1542,7 +1542,7 @@ export default {
       said: 'What you hear in a portfolio meeting: “It is called an epic now, but it is still our old project with a new label.”',
       recall: [
         {
-          q: 'For an epic the hypothesis was that the measurement would reach 60%. The first, smallest version (MVP) reaches 62%. What is the Epic Owner’s best advice to portfolio leadership?',
+          q: 'For an epic the hypothesis was that 60% of applicants would check the status of their application online themselves. The first, smallest version (MVP) reaches 62%. What is the Epic Owner’s best advice to portfolio leadership?',
           options: [
             'Run another MVP until the figure is far above the hypothesis',
             'Stop, because the figure is close to the hypothesis',
@@ -1777,7 +1777,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'The controller wants to go back to an annual project round, because then it is fixed in advance what Maasveld gets. Digitaal Net has run two PIs on a Lean budget. What is the best response from a portfolio adviser?',
+          q: 'The controller wants to go back to an annual project round, because then it is fixed in advance what Maasveld gets. The train Digitaal Net has now run two PIs on a Lean budget. What is the best response from a portfolio adviser?',
           options: [
             'Propose an annual round for epics above a million, free below it',
             'Go back to the project round, because certainty in advance weighs more',
@@ -2104,7 +2104,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'The software for a new substation is built in PIs, while the substation itself goes through fixed gates. At which moments do the two come together? Select all that apply.',
+          q: 'The software for a new substation is built in PIs, while the substation itself goes through fixed gates. At which moments is the software tested together with the substation itself? Select all that apply.',
           options: [
             'The type test',
             'The design file for the next gate',
@@ -2117,7 +2117,7 @@ export default {
             'The FAT in the factory',
             'The SAT on site',
           ],
-          why: 'The train and the gates meet at the type test, the FAT and the SAT. A file for the gate or the wave-released decision is hardware decision-making without a software test.',
+          why: 'The train and the gates meet at the type test, the FAT and the SAT: the software then runs on the real station. A design file is paper and releasing a wave is a decision, nothing is tested there.',
         },
       ],
       situation: {
@@ -2557,7 +2557,7 @@ export default {
           why: 'The link is software against software: the simulator finds faults in it every iteration. If the biggest worry were heat or behaviour on the grid, the pilot station would win, because only a physical station shows that.',
         },
         {
-          q: 'You are the Release Train Engineer. The pilot substation is only there in week 22, two weeks after PI 2 ends in week 20. So the train plans PI 3 without the pilot’s result. What is a sensible change?',
+          q: 'You are the Release Train Engineer. PI 2 lasts ten weeks, but the pilot substation is only there in week 22, two weeks after it ends. So the train plans PI 3 without the pilot’s result. What is a sensible change?',
           options: [
             'Move the pilot forward, even if the station is not ready then',
             'Skip Inspect and Adapt of PI 2 until the pilot is there',
@@ -2784,7 +2784,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'At the on-site test of the first pilot station (SAT) one firmware defect stays open. Fixing it takes two weeks, but the series must be ordered now to make the first rollout wave in week 40. What is the best decision at this gate?',
+          q: 'At the on-site test of the first pilot station (SAT) everything passes except for one firmware defect. Fixing it takes two weeks, but the series must be ordered now to make the first rollout wave in week 40. What is the best decision at this gate?',
           options: [
             'A conditional go: order the series, with the fix shown before wave 1',
             'Hold the gate until the firmware mistake is repaired and the SAT is redone',
@@ -3010,7 +3010,7 @@ export default {
       said: 'What you hear in the coffee corner at Maasveld: “Do we now have to choose yet another method, or is SAFe simply the only one?”',
       recall: [
         {
-          q: 'Which approach adds a small integration team that guards one working whole every sprint?',
+          q: 'Several Scrum teams build one product together. Which approach adds a small integration team that guards one working whole every sprint?',
           options: [
             'LeSS',
             'Nexus',
@@ -3498,12 +3498,12 @@ export default {
           kind: 'best',
           q: 'The team that builds all the interfaces is a bottleneck for the other teams. The Product Owners want to keep those specialists together for quality. What is the best first step against the bottleneck?',
           options: [
-            'A trial: one team builds its own link itself',
-            'An extra planning board with the links on it',
+            'A trial: one team builds its own interface itself',
+            'An extra planning board with the interfaces on it',
             'Spread the specialists over the teams and disband their team',
-            'Add a SAFe layer that coordinates the links',
+            'Add a SAFe layer that coordinates the interfaces',
           ],
-          answer: 'A trial: one team builds its own link itself',
+          answer: 'A trial: one team builds its own interface itself',
           close: 'Spread the specialists over the teams and disband their team',
           why: 'A trial lowers the dependency and shows what the specialism costs. Dissolving at once can work if the proof is already there, but it scatters the specialists before you know whether it works.',
         },

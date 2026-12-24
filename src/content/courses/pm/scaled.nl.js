@@ -599,7 +599,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'In een SAFe-trein willen Product Management en een Product Owner de features in een andere volgorde, omdat er een afhankelijkheid zou zijn. Jij bent de Release Train Engineer en bewaakt de planning. Wat is je beste eerste stap?',
+          q: 'In een SAFe-trein willen Product Management en een Product Owner de features in een andere volgorde. De Product Owner wijst op een afhankelijkheid, en Product Management betwist die niet. Jij bent de Release Train Engineer en bewaakt de planning. Wat is je beste eerste stap?',
           options: [
             'Zelf beslissen wat de volgorde wordt, omdat je de planning bewaakt',
             'Het gevolg van beide volgordes zichtbaar maken voor Product Management',
@@ -1080,13 +1080,13 @@ export default {
         {
           q: 'Een netbeheerder deelt het werk aan zijn aanvraagportaal op in epics, features, stories en taken. Welke van deze vier is een feature?',
           options: [
-            'Aansluiten in weken, niet in maanden',
-            'De koppeling met het netmodel testen',
-            'Aanvrager ziet capaciteit bij het eigen adres',
-            'Capaciteitscheck op adres',
+            'Aansluiten in weken, niet in maanden (een jaar werk)',
+            'De koppeling met het netmodel testen (twee uur werk)',
+            'Aanvrager ziet capaciteit bij het eigen adres (drie dagen werk)',
+            'Capaciteitscheck op het eigen adres (zes weken werk)',
           ],
-          answer: 'Capaciteitscheck op adres',
-          why: 'Een feature is een stuk functionaliteit dat een gebruiker merkt en dat in één PI klaar kan zijn. “Aansluiten in weken” is een epic, “Aanvrager ziet capaciteit” een story en het testen van een koppeling een taak.',
+          answer: 'Capaciteitscheck op het eigen adres (zes weken werk)',
+          why: 'Een story is werk voor één team binnen een iteratie van twee weken. Een feature is groter, maar kan in één PI (8 tot 12 weken) klaar zijn. Een epic loopt over meerdere PI’s en een taak duurt uren.',
         },
         {
           q: 'Wat verandert er aan de wachttijd van een idee als het naar een trein met vast budget gaat in plaats van naar een eigen project?',
@@ -1115,17 +1115,17 @@ export default {
           q: 'Een bedrijf betaalt elk nieuw idee als een los project (projectfinanciering). Wat hoort daarbij? Kies alle juiste antwoorden.',
           options: [
             'Het werk komt via de ART Backlog naar vaste teams',
-            'Ieder idee schrijft een eigen businesscase',
+            'Voor ieder idee komt er een eigen businesscase',
             'Het budget wordt in de jaarronde toegekend',
             'De trein heeft een vast budget en vaste teams',
             'Het projectteam wordt na afloop opgeheven',
           ],
           answers: [
-            'Ieder idee schrijft een eigen businesscase',
+            'Voor ieder idee komt er een eigen businesscase',
             'Het budget wordt in de jaarronde toegekend',
             'Het projectteam wordt na afloop opgeheven',
           ],
-          why: 'Bij een project schrijft elk idee een businesscase, komt het budget uit de jaarronde en wordt het team na afloop opgeheven. Vaste teams en een vast budget horen bij de trein.',
+          why: 'Bij een project krijgt elk idee een eigen businesscase, komt het budget uit de jaarronde en wordt het team na afloop opgeheven. Vaste teams en een vast budget horen bij de trein.',
         },
         {
           kind: 'order',
@@ -1542,7 +1542,7 @@ export default {
       said: 'Wat je hoort in een portfolio-overleg: “Het heet nu een epic, maar het is nog steeds ons oude project met een nieuw label.”',
       recall: [
         {
-          q: 'Bij een epic luidde de hypothese dat de meting 60% zou halen. De eerste, kleinste versie (MVP) haalt 62%. Wat is het beste advies van de Epic Owner aan de portfolioleiding?',
+          q: 'Voor een epic was de hypothese dat 60% van de aanvragers de stand van hun aanvraag zelf online bekijkt. De eerste, kleinste versie (MVP) haalt 62%. Wat is het beste advies van de Epic Owner aan de portfolioleiding?',
           options: [
             'Nog een MVP draaien, tot het getal veel hoger ligt dan de hypothese',
             'Stoppen, want het getal ligt dicht bij de hypothese',
@@ -1777,7 +1777,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'De controller wil terug naar een jaarlijkse projectronde, omdat dan vooraf vaststaat wat Maasveld krijgt. Digitaal Net draait twee PI’s op een Lean budget. Wat is de beste reactie van een portfolio-adviseur?',
+          q: 'De controller wil terug naar een jaarlijkse projectronde, omdat dan vooraf vaststaat wat Maasveld krijgt. De trein Digitaal Net draait nu twee PI’s op een Lean budget. Wat is de beste reactie van een portfolio-adviseur?',
           options: [
             'Een jaarronde voorstellen voor epics boven het miljoen, daaronder vrij',
             'Teruggaan naar de projectronde, want zekerheid vooraf weegt zwaarder',
@@ -2104,7 +2104,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'De software van een nieuw station wordt in PI’s gebouwd, het station zelf gaat langs vaste poorten. Op welke momenten komen de twee samen? Kies alle juiste antwoorden.',
+          q: 'De software van een nieuw station wordt in PI’s gebouwd, het station zelf gaat langs vaste poorten. Op welke momenten wordt de software samen met het station zelf getest? Kies alle juiste antwoorden.',
           options: [
             'De typetest',
             'Het ontwerpdossier voor de volgende poort',
@@ -2117,7 +2117,7 @@ export default {
             'De FAT in de fabriek',
             'De SAT op locatie',
           ],
-          why: 'De trein en de poorten raken elkaar bij de typetest, de FAT en de SAT. Een dossier voor de poort of het besluit golf vrijgegeven is hardwarebesluitvorming zonder softwaretest.',
+          why: 'De trein en de poorten raken elkaar bij de typetest, de FAT en de SAT: dan draait de software op het echte station. Een ontwerpdossier is papier en golf vrijgegeven is een besluit, daar wordt niets getest.',
         },
       ],
       situation: {
@@ -2557,7 +2557,7 @@ export default {
           why: 'De koppeling is software tegen software: de simulator vindt fouten daarin elke iteratie. Was de grootste zorg warmte of het gedrag aan het net, dan won het proefstation, want dat laat alleen een fysiek station zien.',
         },
         {
-          q: 'Je bent Release Train Engineer. Het pilotstation staat er pas in week 22, twee weken na het einde van PI 2. Daardoor plant de trein PI 3 zonder de uitkomst van de pilot. Wat is een verstandige aanpassing?',
+          q: 'Je bent Release Train Engineer. PI 2 duurt tien weken, maar het pilotstation staat er pas in week 22, twee weken na het einde. Daardoor plant de trein PI 3 zonder de uitkomst van de pilot. Wat is een verstandige aanpassing?',
           options: [
             'De pilot naar voren schuiven, ook al is het station dan niet klaar',
             'Inspect and Adapt van PI 2 overslaan tot de pilot er is',
@@ -2784,7 +2784,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Bij de test van het eerste proefstation op locatie (SAT) blijft één fout in de firmware open. Herstel duurt twee weken, maar de serie moet nu besteld worden om in week 40 de eerste uitrolgolf te halen. Wat is de beste beslissing bij deze poort?',
+          q: 'Bij de test van het eerste proefstation op locatie (SAT) slaagt alles, op één fout in de firmware na. Herstel duurt twee weken, maar de serie moet nu besteld worden om in week 40 de eerste uitrolgolf te halen. Wat is de beste beslissing bij deze poort?',
           options: [
             'Een voorwaardelijke go: de serie bestellen, met de fix vóór golf 1 aangetoond',
             'De poort aanhouden tot de firmwarefout is hersteld en de SAT opnieuw is gedaan',
@@ -3010,7 +3010,7 @@ export default {
       said: 'Wat je hoort in de koffiehoek bij Maasveld: “Moeten we nu ook nog een andere methode kiezen, of is dat SAFe gewoon het enige?”',
       recall: [
         {
-          q: 'Welke aanpak voegt een klein integratieteam toe dat elke sprint één werkend geheel bewaakt?',
+          q: 'Meerdere Scrum-teams bouwen samen één product. Welke aanpak zet daar een klein integratieteam bij dat elke sprint één werkend geheel bewaakt?',
           options: [
             'LeSS',
             'Nexus',
