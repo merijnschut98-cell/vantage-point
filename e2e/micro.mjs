@@ -1299,6 +1299,7 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await btn('Volgende zin').focus();
       await page.keyboard.press('Enter');
       check(await page.evaluate(() => document.activeElement.classList.contains('reply-end')), 'the keyboard goes on to the button that is left');
+      await page.waitForTimeout(500); // sooner is the second tap of a double tap, which ends nothing
       await btn('Klaar').click();
       await page.locator('.take-strip').waitFor({ timeout: 10000 });
       check(await page.evaluate(() => window.__tracks.every((t) => t.readyState === 'ended')), 'the microphone is off');
@@ -1317,6 +1318,97 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await page.waitForTimeout(300);
       const outside = requests.filter((u) => !u.startsWith('blob:'));
       check(!outside.length, `network requests during the exchange: ${outside.join(', ')}`);
+    }
+    await ctx.close();
+  } catch (e) { check(false, e.message.split('\n')[0]); } finally { await mic.close(); }
+  return errors;
+};
+
+// The two optional ways of a Reply, with the real parts of "Gesprek en luisteren" and "Onder druk" on a phone of
+// 412 x 892: earFirst (the text hidden while he listens, "Lees mee", the text and what was in it afterwards) and cutIn
+// (the second line comes by itself and is spoken; stopped halfway, nothing is kept).
+const replyExtraSection = (which, { scheme = 'light', width = 412 } = {}) => async ({ browser, server, out }) => {
+  const errors = [];
+  const tag = `[reply ${which} ${width}${scheme === 'dark' ? ' dark' : ''}]`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+  const mic = await browser.browserType().launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
+  try {
+    const ctx = await mic.newContext({ viewport: { width, height: 892 }, deviceScaleFactor: 2, serviceWorkers: 'block', colorScheme: scheme, permissions: ['microphone'] });
+    await ctx.addInitScript(SKIP_WELCOME);
+    await ctx.addInitScript(() => {
+      window.__tracks = []; window.__spoken = [];
+      const gum = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia = async (c) => { const s = await gum(c); window.__tracks.push(...s.getTracks()); return s; };
+      const synth = { speaking: false, getVoices: () => [], cancel() { this.speaking = false; }, speak(u) { window.__spoken.push(u.text); this.speaking = true; setTimeout(() => { this.speaking = false; if (u.onend) u.onend(); }, 1500); } };
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: synth });
+      window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+    });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
+    await page.goto(server.base);
+    await page.waitForFunction(() => window.__app);
+    const lines = await page.evaluate(async (ear) => {
+      const { sampleLesson } = await import('/tests/fixtures/micro-sample.js');
+      const { normaliseModule } = await import('/src/content/courses/index.js');
+      const file = (await import(`/src/content/courses/speak/${ear ? 'talk' : 'pressure'}.nl.js`)).default;
+      const part = file.lessons.find((l) => l.id === (ear ? 'speak.talk.summary' : 'speak.pressure.blank')).parts.find((p) => p.voice);
+      const mod = normaliseModule({ lessons: [sampleLesson('nl', (l) => { Object.assign(l.parts[0], { title: part.title, teach: part.teach, voice: { ...part.voice, ...(ear ? {} : { cutIn: 5 }) } }); })] });
+      window.__app.openModuleTerms = () => Promise.resolve(mod);
+      window.__app.openModule = () => Promise.resolve(mod);
+      window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: 'eng.sample.grid' });
+      return part.voice.lines;
+    }, which === 'ear');
+    await page.locator('.screen.lesson .card').first().waitFor();
+    for (let i = 0; i < 8 && !(await page.locator('.voice-reply').count()); i++) {
+      await page.evaluate(() => (document.querySelector('.screen.lesson .opt:not([disabled])') || [...document.querySelectorAll('.screen.lesson .btn-primary:not([disabled])')].at(-1))?.click());
+      await page.waitForTimeout(150);
+    }
+    const btn = (name) => page.locator('.voice-reply').getByRole('button', { name, exact: true });
+    const shot = async (name) => { await noOverflow(page, name, check); await page.waitForTimeout(150); await page.screenshot({ path: `${out}/reply-${which}-${width}-${name}${scheme === 'dark' ? '-dark' : ''}.png` }); };
+    const shown = () => page.locator('.reply-text').allTextContents();
+    const micOn = () => page.evaluate(() => window.__tracks.at(-1).enabled);
+    if (which === 'ear') {
+      check((await shown()).length === 0, 'the line is not on the screen');
+      for (const name of ['Laat horen', 'Lees mee']) {
+        const look = await btn(name).evaluate((b) => { const c = getComputedStyle(b); return { h: b.getBoundingClientRect().height, bg: c.backgroundColor, border: c.borderTopWidth }; });
+        check(look.h >= 44 && look.bg === 'rgba(0, 0, 0, 0)', `${name} is a quiet button of 44 px: ${JSON.stringify(look)}`);
+      }
+      await btn('Lees mee').scrollIntoViewIfNeeded();
+      await shot('start');
+      await btn('Start en antwoord').click();
+      await page.locator('.reply-on').waitFor();
+      check((await page.evaluate(() => window.__spoken))[0] === lines[0] && !(await micOn()), 'Start reads the line he had not heard, with the microphone muted');
+      await page.waitForFunction(() => window.__tracks[0].enabled, null, { timeout: 5000 });
+      await page.waitForTimeout(1200);
+      await btn('Volgende zin').click();
+      check((await shown()).join() === lines[0] && (await page.evaluate(() => window.__spoken.length)) === 2, 'the answered line can be read, the next one is spoken');
+      await shot('turn');
+      await page.waitForFunction(() => window.__tracks[0].enabled, null, { timeout: 5000 });
+      await page.waitForTimeout(2500);
+      await btn('Klaar').click();
+      await page.locator('.take-strip').waitFor({ timeout: 10000 });
+      // the beeps of the fake microphone may be less than three seconds of voice: then he says he said it aloud
+      if (await btn('Ik zei het hardop').count()) { check(await page.locator('.voice-after').count() === 0, 'what was in it waits for a real answer'); await btn('Ik zei het hardop').click(); }
+      await page.locator('.voice-after').waitFor({ timeout: 5000 });
+      check((await shown()).length === lines.length, 'afterwards every line can be read');
+      await page.locator('.voice-after').scrollIntoViewIfNeeded();
+      await shot('after');
+      await btn('Opnieuw opnemen').click();
+      await btn('Lees mee').click();
+      check((await shown())[0] === lines[0] && await btn('Lees mee').count() === 0, '"Lees mee" shows the text at once');
+    } else {
+      await btn('Start en antwoord').click();
+      await page.locator('.reply-on').waitFor();
+      await page.waitForFunction(() => document.querySelectorAll('.reply-text').length === 2, null, { timeout: 9000 });
+      check((await page.evaluate(() => window.__spoken)).join() === lines[1] && !(await micOn()), 'the second line comes by itself, spoken, with the microphone muted');
+      await shot('cut');
+      await page.waitForFunction(() => window.__tracks[0].enabled, null, { timeout: 5000 });
+      await shot('turn');
+      await btn('Stop').click();
+      await page.locator('.voice-reply .notice').waitFor();
+      check(await page.evaluate(() => window.__tracks.every((t) => t.readyState === 'ended') && window.__app.state.voiceLog.length === 0), 'stopped halfway: the microphone is off and nothing is kept');
+      await page.waitForTimeout(5500);
+      check((await shown()).length === 1, 'no line comes after he stopped');
     }
     await ctx.close();
   } catch (e) { check(false, e.message.split('\n')[0]); } finally { await mic.close(); }
@@ -1580,6 +1672,9 @@ export const microSections = [
   { name: 'reply at 320 px with text at 150 percent', run: replySection(320, { big: true }) },
   { name: 'reply at 360 px with the facts on screen, text at 130 percent', run: replySection(360, { big: true, facts: true }) },
   { name: 'reply in dark mode with reduced motion', run: replySection(390, { scheme: 'dark', reduced: true }) },
+  { name: 'reply on a phone: hear the line before you read it', run: replyExtraSection('ear') },
+  { name: 'reply on a phone: the other person cuts in', run: replyExtraSection('cut') },
+  { name: 'reply at 320 px, dark: hear the line before you read it', run: replyExtraSection('ear', { width: 320, scheme: 'dark' }) },
   { name: 'reply without a microphone at 320 px', run: replySection(320, { denied: true }) },
   ...['light', 'dark'].flatMap((scheme) => [
     { name: `Dit ken ik al at 360 px (${scheme}): passed, the lessons are marked, Werkkennis is offered, undone with two taps`, run: knownCheckSection(360, { pass: true, scheme }) },
