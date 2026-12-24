@@ -73,3 +73,9 @@ Read only the question and the option, not the lesson. An option is weak when yo
 - nobody would say it aloud in a meeting.
 
 One weak option in a question of four is fine; two is a rewrite. "People really do this" is no reason for a lintOk: name why someone would think it is the right answer to this question. The best new options come from a neighbouring idea in the same lesson, the right step at the wrong moment, or the right thing for the wrong reason. Then turn it round: if you can defend the option to an expert, change the option or add the missing fact to the question.
+
+## Fresh blind check of the 23 rewritten questions (24 December)
+
+Answered in Dutch from a script-made sheet with shuffled options and no key, lessons, explanations or diff: 23 of 23. No wrong option could be defended; the closest were stuck.recovery#r3 (swap against a must have, ruled out by the explanation) and stuck.reset#r1 (tell the project team first). Lesson parts, explanations and added facts checked: no change needed to keys or Dutch.
+
+Repaired, English only: stuck.diagnose#p0 (two padded options, "itself" and "overall"), stuck.reset#r0 (two options with unnatural English), outside.time#r2 ("tight deadlines", as in the Dutch).

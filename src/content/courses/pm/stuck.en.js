@@ -9,10 +9,10 @@ export default {
         {
           "q": "The goal is clear and you ask about the actions every week. Yet they slip for everyone on the team, by about the same amount. What is the most likely cause?",
           "options": [
-            "Resistance to the change itself",
+            "Resistance to the change",
             "Too little pressure from the sponsor",
             "People don’t have the hours",
-            "A weak project lead overall"
+            "A weak project lead"
           ],
           "answer": "People don’t have the hours",
           "why": "When everyone slips evenly, it is usually capacity: too few hours for the work. Resistance shows up in some people, not all, and more pressure does not free up hours."
@@ -3608,10 +3608,10 @@ export default {
         {
           "q": "In a reset conversation you also name your own part in the honest assessment. Why?",
           "options": [
-            "The sponsor can then not hold it against you later",
+            "Then the sponsor cannot hold it against you later",
             "It makes the rest of the assessment credible",
             "It keeps the people on your team out of the assessment",
-            "It makes the bad news less hard for the sponsor"
+            "It softens the bad news for the sponsor"
           ],
           "answer": "It makes the rest of the assessment credible",
           "why": "When you name your own mistakes, the sponsor trusts your view of the rest."

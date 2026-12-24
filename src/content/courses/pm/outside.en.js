@@ -2650,7 +2650,7 @@ export default {
           "q": "You want to motivate a team of knowledge workers. Which three drivers does Daniel Pink name for knowledge work?",
           "options": [
             "Recognition, good colleagues and career prospects",
-            "Rules, rewards and deadlines",
+            "Rules, rewards and tight deadlines",
             "Feedback, targets and bonuses",
             "Autonomy, mastery and purpose"
           ],
