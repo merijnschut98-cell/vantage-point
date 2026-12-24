@@ -1952,7 +1952,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een as is door vermoeiing gebroken en je bekijkt met een engineer het breukvlak en de proefgegevens. Wat betekent elk kenmerk?',
+          q: 'Een as is door vermoeiing gebroken en je bekijkt met een engineer het breukvlak en de proefgegevens. Wat zegt elk van deze drie?',
           kind: 'match',
           pairs: [
             ['Een ruwe, korrelige restbreuk', 'Het overgebleven metaal brak in één klap'],
@@ -2317,7 +2317,7 @@ export default {
       said: 'Wat engineers zeggen: “De normale last is onschuldig. Het zijn de starts en stops: vijftig per dag op vol koppel vreten het grootste deel van de levensduur op.”',
       recall: [
         {
-          q: 'Door een herontwerp schommelt de spanning bij een las 20% minder (een lagere spanningswijdte). Voor lassen telt die wijdte tot de derde macht. Wat gebeurt er ongeveer met de levensduur?',
+          q: 'Door een herontwerp schommelt de spanning bij een las 20% minder (een lagere spanningswijdte). Voor lassen heeft de S-N-lijn helling 3: de levensduur verandert met die wijdte tot de derde macht. Wat gebeurt er ongeveer met de levensduur?',
           options: [
             'De levensduur wordt 20% langer',
             'De levensduur wordt ongeveer twee keer zo lang',
@@ -2539,7 +2539,7 @@ export default {
           options: [
             'De levensduur ligt boven 2 miljoen wisselingen, want 100 is groter dan 80',
             'De levensduur ligt onder 2 miljoen wisselingen, want 100 is hoger dan de FAT-waarde',
-            'De levensduur is gelijk aan 2 miljoen wisselingen, want dat betekent FAT',
+            'De levensduur blijft 2 miljoen wisselingen, want die horen bij FAT 80',
             'De levensduur hangt vooral af van de staalsoort, niet van de spanningswijdte',
           ],
           answer: 'De levensduur ligt onder 2 miljoen wisselingen, want 100 is hoger dan de FAT-waarde',
@@ -2570,7 +2570,7 @@ export default {
         {
           q: 'Een nieuwe beugel moet 5 miljoen wisselingen overleven bij een spanningswijdte van 50 MPa. Volgens de norm voor dit lasdetail houdt hij ongeveer 5,7 miljoen vol. Wat is het oordeel?',
           options: [
-            'Ruim voldoende, dus verder controleren is niet nodig',
+            'Ruim voldoende, dus de spanning verder controleren is niet nodig',
             'Net voldoende: de marge is klein, dus controleer de spanning',
             'Onvoldoende, want de levensduur is korter dan nodig',
             'Niet te beoordelen zonder de staalsoort',
@@ -2596,7 +2596,7 @@ export default {
           why: 'De lasteen is een kerf, het lassen laat restspanning tot rond de vloeigrens achter, en kleine fouten werken als scheuren. Daarom ontwerp je lassen op spanningswijdte.',
         },
         {
-          q: 'Normen geven per soort las hoeveel wisselingen die volhoudt (detailcategorie). Jouw vorm is zo ingewikkeld dat geen soort past. Hoe krijg je toch een levensduur?',
+          q: 'Normen delen lassen in soorten in, elk met een eigen sterkte tegen vermoeiing (detailcategorie). Jouw vorm is zo ingewikkeld dat geen soort past. Hoe krijg je toch een levensduur?',
           options: [
             'De hoogste spanning uit een FEM-plot nemen, ook in een singulariteit',
             'Een detailcategorie schatten uit het gewicht van het frame',

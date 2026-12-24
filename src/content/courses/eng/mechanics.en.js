@@ -1947,7 +1947,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A shaft has broken by fatigue and you look at the fracture surface and the test data with an engineer. What does each feature mean?',
+          q: 'A shaft has broken by fatigue and you look at the fracture surface and the test data with an engineer. What does each of these three tell you?',
           kind: 'match',
           pairs: [
             ['A rough, grainy final fracture', 'The remaining metal broke in one blow'],
@@ -2312,7 +2312,7 @@ export default {
       said: 'What engineers say: “The running load is harmless. It’s the start-stops: fifty a day at full torque eat up most of the life.”',
       recall: [
         {
-          q: 'A redesign makes the stress at a weld swing 20% less (a lower stress range). For welds that range counts to the third power. What happens to the life, roughly?',
+          q: 'A redesign makes the stress at a weld swing 20% less (a lower stress range). For welds the S-N curve has slope 3: the life changes with that range to the third power. What happens to the life, roughly?',
           options: [
             'The life becomes 20% longer',
             'The life becomes about twice as long',
@@ -2534,7 +2534,7 @@ export default {
           options: [
             'The life is above 2 million cycles, because 100 is larger than 80',
             'The life is below 2 million cycles, because 100 is higher than 80',
-            'The life equals 2 million cycles, because that is what FAT means',
+            'The life stays at 2 million cycles, because those go with FAT 80',
             'The life depends mostly on the steel grade, not on the stress range',
           ],
           answer: 'The life is below 2 million cycles, because 100 is higher than 80',
@@ -2591,7 +2591,7 @@ export default {
           why: 'The weld toe is a notch, welding leaves residual stress up to about the yield strength, and small flaws act as cracks. That is why you design welds on stress range.',
         },
         {
-          q: 'Standards give for each type of weld how many cycles it lasts (detail category). Your shape is so complex that no type fits. How do you still get a life?',
+          q: 'Standards sort welds into types, each with its own fatigue strength (detail category). Your shape is so complex that no type fits. How do you still get a life?',
           options: [
             'Take the highest stress from a FEM plot, even in a singularity',
             'Estimate a detail category from the weight of the frame',

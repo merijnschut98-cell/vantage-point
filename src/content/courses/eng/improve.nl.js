@@ -1507,7 +1507,7 @@ export default {
           why: "Herhalingen tonen de ruis, brede maar veilige niveaus tonen een effect, en een deel van alle combinaties (fractioneel factorieel) screent veel instellingen in minder runs.",
         },
         {
-          q: "Een engineer legt je uit hoe hij een proef met machine-instellingen opzet. Welk voorbeeld hoort bij elke term die hij gebruikt?",
+          q: "Een engineer legt je uit hoe hij een proef met machine-instellingen opzet. Welke omschrijving hoort bij elke term die hij gebruikt?",
           kind: "match",
           pairs: [
             ["Niveau", "Een waarde die je test, zoals laag of hoog"],
@@ -2311,9 +2311,9 @@ export default {
               "Verantwoordelijkheid zonder zeggenschap",
             ],
             ["Een A3 die netjes is ingevuld voor het dossier", "Beoordeeld op netheid, niet op logica"],
-            ["Wat volgens Shook meer telt dan het format", "Het denken en het gesprek"],
+            ["Wat bij een A3 meer telt dan de vaste vakken", "Het denken en het gesprek"],
           ],
-          why: "Elke opmerking noemt een idee uit de les: zeggenschap, beoordeling van vorm en het echte doel van een A3.",
+          why: "Elke opmerking hoort bij één idee: verantwoordelijk zijn zonder de baas te zijn, een A3 op vorm beoordelen, en waar het volgens Shook om gaat: het denken en het gesprek.",
         },
       ],
       situation: {
@@ -2570,12 +2570,12 @@ export default {
         {
           q: "Een beugel doet er in een fabriek die in series werkt zo’n 25 dagen over van rol staal tot verzending. Hoe lang wordt er in die tijd ongeveer echt aan gewerkt?",
           options: [
-            "Hooguit een paar minuten",
+            "Hooguit een paar minuten in totaal",
             "Ongeveer de helft van de tijd",
             "Ongeveer een kwart van de tijd",
             "Bijna de hele tijd, behalve in het weekend",
           ],
-          answer: "Hooguit een paar minuten",
+          answer: "Hooguit een paar minuten in totaal",
           why: "In een typische fabriek die in series werkt, ligt het deel bijna de hele tijd op voorraad; de bewerking telt op tot minuten of seconden.",
         },
       ],
@@ -2687,10 +2687,10 @@ export default {
           options: [
             "Geplande en werkelijke bewerkingstijd per dienst",
             "De kosten per stap en de verkoopprijs",
-            "Doorlooptijd en bewerkingstijd",
+            "De doorlooptijd en de bewerkingstijd",
             "Beschikbaarheid en omsteltijd per machine",
           ],
-          answer: "Doorlooptijd en bewerkingstijd",
+          answer: "De doorlooptijd en de bewerkingstijd",
           why: "Hij laat zien hoe lang een deel in de fabriek is tegenover hoe lang er echt aan gewerkt wordt.",
         },
         {
@@ -3141,7 +3141,7 @@ export default {
           why: "Het laat zien of problemen zichtbaar worden en dagelijks opgelost worden, en daar is het systeem voor.",
         },
         {
-          q: "Bij Toyota is het werk zo ingericht dat problemen vanzelf zichtbaar worden. Wat doet elk van deze onderdelen daarin?",
+          q: "Bij Toyota is het werk zo ingericht dat problemen vanzelf zichtbaar worden. Wat hoort bij elk van deze vier?",
           kind: "match",
           pairs: [
             ["Ingebouwde test", "Een controle in het werk zelf die meteen laat zien wanneer iets afwijkt"],

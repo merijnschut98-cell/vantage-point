@@ -76,7 +76,7 @@ export default {
       said: 'Wat engineers zeggen: “Die kast zit op de bottleneck met tien weken levertijd. Die laten we niet stukdraaien, die gaat op de trillingsronde.”',
       recall: [
         {
-          q: 'Vorige maand werkte een team 1.200 uur, waarvan 300 uur ongepland storingswerk. Hoe verhoudt het geplande aandeel zich tot de 85% die vaak voor goede fabrieken wordt genoemd?',
+          q: 'Vorige maand werkte een team 1.200 uur, waarvan 300 uur ongepland storingswerk. Hoe groot was het geplande deel, vergeleken met de 85% die vaak voor goede fabrieken wordt genoemd?',
           options: ['Hoger: zo’n 95% van de uren was gepland', 'Lager: zo’n 75% van de uren was gepland', 'Gelijk: zo’n 85% van de uren was gepland', 'Dat is niet te vergelijken zonder de kosten van de klussen'],
           answer: 'Lager: zo’n 75% van de uren was gepland',
           why: '(1.200 − 300) / 1.200 = 75% gepland, tien punten onder de 85% die vaak voor goede fabrieken wordt genoemd.',
@@ -234,7 +234,7 @@ export default {
       said: 'Wat engineers zeggen: “De helft van onze storingen komt in de week na het preventief onderhoud. We voorkomen geen storingen, we veroorzaken ze.”',
       recall: [
         {
-          q: 'Uit de luchtvaart bleek rond 1970 dat veel onderdelen niet op leeftijd stukgaan. Een manager van een voedselfabriek zegt dat dat niets over fabrieken zegt, en houdt de vaste vervangintervallen. Wat antwoord je het best?',
+          q: 'In de jaren zeventig bleek uit de luchtvaart dat veel onderdelen niet op leeftijd stukgaan. Een manager van een voedselfabriek zegt dat dat niets over fabrieken zegt, en houdt de vaste vervangintervallen. Wat antwoord je het best?',
           options: ['De percentages uit de luchtvaart gelden hier ook, dus schrap de vaste intervallen', 'Akkoord: luchtvaart zegt weinig over fabrieken, dus de intervallen blijven zoals ze zijn', 'Later industrieonderzoek vond een vergelijkbaar beeld, dus toets het aan eigen data', 'Eerst is onderzoek in voedselfabrieken nodig; tot die tijd blijven de intervallen gelijk'],
           answer: 'Later industrieonderzoek vond een vergelijkbaar beeld, dus toets het aan eigen data',
           hint: 'Denk aan wat het voor deze fabriek kan beslissen.',
@@ -385,9 +385,9 @@ export default {
       said: 'Wat engineers zeggen: “Van 1,9 naar 3,4 in twee maanden en je ziet de buitenringfrequentie. Bestel het lager, we wisselen hem in de stop van mei.”',
       recall: [
         {
-          q: 'Een koelwaterpomp draait nog en klinkt normaal, maar geeft te weinig water voor het proces, waardoor het product warm wordt. In hoeverre is de pomp al defect?',
-          options: ['Nog niet defect, want de pomp blijft gewoon draaien', 'Net begonnen, want nu is er voor het eerst iets te merken', 'Nog niet te zeggen, want een fout is nog niet aan te tonen', 'Ze is al uitgevallen: ze doet haar werk niet meer'],
-          answer: 'Ze is al uitgevallen: ze doet haar werk niet meer',
+          q: 'Een koelwaterpomp draait nog en klinkt normaal, maar geeft te weinig water voor het proces, waardoor het product warm wordt. Is de pomp al defect?',
+          options: ['Nee, want de pomp blijft gewoon draaien', 'Ze begint net, want nu is er voor het eerst iets te merken', 'Dat is nog niet te zeggen, want er is geen fout aangetoond', 'Ja, ze is al defect: ze doet haar werk niet meer'],
+          answer: 'Ja, ze is al defect: ze doet haar werk niet meer',
           hint: 'Kijk naar wat het proces van de pomp nodig heeft.',
           why: 'Het falen is er zodra de machine haar werk niet meer doet, ook als ze nog draait. In de P-F-lijn heet dat punt F. Daarvóór, bij P, was een beginnende fout al te meten geweest.',
         },
@@ -551,8 +551,8 @@ export default {
         {
           lintOk: 'Een vaste jaarlijkse wissel klinkt als iets dat je laat staan; de les zet zo’n vervanging bij een doorlichting juist ter discussie.',
           q: 'Een fabriek ruimt haar lijst met preventieve taken op. Welke taak blijft erin staan, ook als ze al jaren niets vindt?',
-          options: ['De wettelijke kraankeuring', 'Een slijtagecheck uit de handleiding', 'Een jaarlijkse wissel van een ventilator', 'Een inspectie die na een storing is toegevoegd'],
-          answer: 'De wettelijke kraankeuring',
+          options: ['De wettelijke keuring van de kraan', 'Een slijtagecheck uit de handleiding', 'Een jaarlijkse wissel van een ventilator', 'Een inspectie die na een storing is toegevoegd'],
+          answer: 'De wettelijke keuring van de kraan',
           why: 'De wet verplicht hem, dus zijn bevindingspercentage bepaalt niet of hij blijft. Een taak uit een handleiding of van na een storing moet zich bij de doorlichting gewoon bewijzen.',
         },
         {
@@ -999,9 +999,9 @@ export default {
           why: 'Een percentage telt hoeveel labels gesloten zijn, niet hoe lang de open labels wachten. De leeftijd van het oudste open label laat zien welke beloftes worden ontweken.',
         },
         {
-          q: 'Operators maakten eerst hun machine grondig schoon en pakten daarna de oorzaken van vuil en lekken aan. Nu kost schoonmaken per ploeg veel minder tijd. Wat laat dat zien?',
-          options: ['De operators maken minder zorgvuldig schoon dan eerst', 'De aanpak van de vuilbronnen heeft echt gewerkt', 'De machine draait minder ploegen', 'De stapaudit is overgeslagen'],
-          answer: 'De aanpak van de vuilbronnen heeft echt gewerkt',
+          q: 'Operators zorgen sinds een paar maanden zelf voor hun machine. In het begin kostte schoonmaken veel tijd per ploeg, nu veel minder, en de machine blijft net zo schoon. Wat laat dat zien?',
+          options: ['De operators maken minder zorgvuldig schoon', 'De bronnen van vuil en lekken zijn aangepakt', 'De machine draait minder ploegen', 'De stapaudit is overgeslagen'],
+          answer: 'De bronnen van vuil en lekken zijn aangepakt',
           why: 'Als schoonmaken nog even lang duurde, waren de bronnen er nog. Een grote daling betekent dat afschermingen, afdichtingen en spaanschermen hun werk doen.',
         },
         {
@@ -1474,7 +1474,7 @@ export default {
           why: 'Beschikbare uren zijn de uren van de ploeg min verlof, training en overleg. Spoedwerk gaat niet vooraf eraf; het verdringt klussen tijdens de week.',
         },
         {
-          q: 'De week zat vol met geplande klussen en er kwam veel spoed tussendoor. Van de geplande uren is 70% uitgevoerd zoals gepland. Hoe lees je dat cijfer?',
+          q: 'De week zat vol met geplande klussen en er kwam veel spoed tussendoor. Van de geplande uren is 70% uitgevoerd zoals gepland. Een leidinggevende vraagt of dat slecht is. Wat antwoord je?',
           options: ['De ploeg heeft niet hard genoeg gewerkt', 'Het onderhoudssysteem heeft de score verkeerd berekend', 'Een planning die zo vol is hoort boven de 90% te scoren', 'Een normaal resultaat voor een volle planning met spoedwerk'],
           answer: 'Een normaal resultaat voor een volle planning met spoedwerk',
           why: 'Bij een volle planning waar spoed tussendoor komt is zo’n score normaal; dat verwacht ook Palmer, een bekende auteur over werkvoorbereiding. Een score dicht bij 100% wijst op een planning die te weinig vroeg.',
@@ -2102,7 +2102,7 @@ export default {
           why: 'Het reactieve aandeel, uren direct correctief gedeeld door alle onderhoudsuren, is het waarschuwingslampje. Boven zo’n 30% is het team brandjes aan het blussen.',
         },
         {
-          q: 'Je noteert op willekeurige momenten wat elke monteur doet: handwerk, lopen, wachten. Welk cijfer uit die metingen is de wrench time, het deel van de tijd met handen aan het werk?',
+          q: 'Je noteert op willekeurige momenten wat elke monteur doet: handwerk, lopen, wachten. Een manager vraagt naar de “wrench time” van de ploeg. Welk cijfer uit je notities geef je hem?',
           options: ['De waarnemingen van handwerk gedeeld door alle waarnemingen', 'De waarnemingen van wachten gedeeld door die van handwerk', 'De uren geboekt op werkorders gedeeld door de betaalde uren', 'Het aantal monteurs dat tegelijk aan het werk wordt gezien'],
           answer: 'De waarnemingen van handwerk gedeeld door alle waarnemingen',
           why: 'Een multimomentopname noteert op willekeurige momenten wat elke monteur doet. Het aandeel handwerk in alle waarnemingen is de wrench time.',
@@ -2436,7 +2436,7 @@ export default {
           why: 'Baten zijn minder verloren bottleneckuren maal de marge, minder overwerk en minder spoedbestellingen. Kosten zijn mensen, sensoren, training en hulp van aannemers.',
         },
         {
-          q: 'Een machine valt uit, maar wat daardoor niet gemaakt wordt, haal je later met overwerk in. Je maakt een businesscase om zulke storingen te voorkomen. Hoe reken je de gemiste marge?',
+          q: 'Een machine die normaal tijd over heeft, staat een halve dag stil. Op zaterdag maakt een extra ploeg de orders alsnog af, en de klant krijgt alles op tijd. Je schrijft een businesscase om zulke storingen te voorkomen. Hoe reken je de gemiste marge?',
           options: ['Voor de stilstaande uren tegen de volle marge per uur', 'Pas als de storing een volle ploeg of langer duurt', 'Niet: de productie komt er alsnog, wel kost het overwerk', 'Door er de kosten van de reparatie voor in te vullen'],
           answer: 'Niet: de productie komt er alsnog, wel kost het overwerk',
           why: 'Kan de output elders of later worden ingehaald, dan zijn de echte kosten overwerk, geen marge. Marge telt alleen waar output echt verloren gaat.',
@@ -2455,8 +2455,8 @@ export default {
         },
         {
           q: 'Om geld te besparen slaat een fabriek een jaar lang het preventief onderhoud over. Wat gebeurt daarna meestal?',
-          options: ['De onderhoudskosten blijven de komende jaren laag', 'Storingen komen volgend jaar, tegen meer dan de besparing', 'De kosten van onbetrouwbaarheid dalen meteen', 'De vervangingswaarde van de fabriek daalt'],
-          answer: 'Storingen komen volgend jaar, tegen meer dan de besparing',
+          options: ['De onderhoudskosten blijven de komende jaren laag', 'Volgend jaar komen storingen, duurder dan de besparing', 'De kosten van onbetrouwbaarheid dalen meteen', 'De vervangingswaarde van de fabriek daalt'],
+          answer: 'Volgend jaar komen storingen, duurder dan de besparing',
           why: 'Geschrapte PM’s komen later terug als storingen, met gemiste marge, spoedonderdelen, overwerk en afkeur bovenop de reparatie.',
         },
       ],

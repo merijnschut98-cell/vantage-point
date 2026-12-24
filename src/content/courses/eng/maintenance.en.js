@@ -76,7 +76,7 @@ export default {
       said: 'What engineers say: “That gearbox is on the bottleneck with ten weeks delivery. We’re not running that to failure, put it on the vibration route.”',
       recall: [
         {
-          q: 'Last month a team worked 1,200 hours, of which 300 were unplanned breakdown work. How does its planned share compare with the 85% often quoted for good plants?',
+          q: 'Last month a team worked 1,200 hours, of which 300 were unplanned breakdown work. How big was the planned share, compared with the 85% often quoted for good plants?',
           options: ['Higher: about 95% of the hours were planned', 'Lower: about 75% of the hours were planned', 'The same: about 85% of the hours were planned', 'It cannot be compared without the cost of the jobs'],
           answer: 'Lower: about 75% of the hours were planned',
           why: '(1,200 − 300) / 1,200 = 75% planned, ten points under the 85% often quoted for good plants.',
@@ -229,7 +229,7 @@ export default {
       said: 'What engineers say: “Half of our breakdowns come in the week after the preventive service. We’re not preventing failures, we’re causing them.”',
       recall: [
         {
-          q: 'Around 1970, aviation found that many parts do not fail because of their age. A food plant manager says that means nothing for factories and keeps the fixed replacement intervals. What is the best reply?',
+          q: 'In the 1970s, aviation found that many parts do not fail because of their age. A food plant manager says that means nothing for factories and keeps the fixed replacement intervals. What is the best reply?',
           options: ['The percentages carry over as they are, so drop the fixed intervals right away', 'Agreed: aviation says little about plants, so the intervals stay as they are', 'Later research in industry found a similar picture, so test that on your data', 'Research in food plants is needed first, so no interval changes until it exists'],
           answer: 'Later research in industry found a similar picture, so test that on your data',
           hint: 'Think about what could settle it for this plant.',
@@ -377,9 +377,9 @@ export default {
       said: 'What engineers say: “It went from 1.9 to 3.4 in two months and you can see the outer race frequency. Order the bearing, we swap it in the May stop.”',
       recall: [
         {
-          q: 'A cooling-water pump still runs and sounds normal, but gives too little water for the process, so the product runs warm. How far has the pump failed?',
-          options: ['It has not failed, because the pump simply keeps turning', 'The pump has just started to fail, as a sign now shows', 'It cannot be told yet, as the pump shows no fault so far', 'It has already failed: it no longer does its job'],
-          answer: 'It has already failed: it no longer does its job',
+          q: 'A cooling-water pump still runs and sounds normal, but gives too little water for the process, so the product runs warm. Has the pump failed yet?',
+          options: ['Not yet, because the pump simply keeps on turning', 'It is only just starting to, as a sign now shows', 'It cannot be told yet, as the pump’s fault is unproven', 'Yes, it has failed: it no longer does its job'],
+          answer: 'Yes, it has failed: it no longer does its job',
           hint: 'Ask what the process needs from this pump.',
           why: 'The failure is there as soon as the machine no longer does its job, even if it still runs. On the P-F line that point is called F. Before it, at P, the starting fault could already have been measured.',
         },
@@ -983,9 +983,9 @@ export default {
           why: 'A rate counts how many tags are closed, not how long the open ones wait. The age of the oldest open tag shows which promises are being avoided.',
         },
         {
-          q: 'Operators first cleaned their machine thoroughly and then tackled the causes of dirt and leaks. Now cleaning takes much less time per shift. What does that show?',
-          options: ['The operators now clean less carefully than before', 'Tackling the sources of dirt has really worked', 'The machine now runs fewer shifts per week', 'The step audit was skipped without anyone noticing'],
-          answer: 'Tackling the sources of dirt has really worked',
+          q: 'Operators have looked after their own machine for a few months. At first cleaning took a lot of time per shift, now much less, and the machine stays just as clean. What does that show?',
+          options: ['The operators now clean less carefully than before', 'The sources of dirt and leaks have been tackled', 'The machine now runs fewer shifts', 'The step audit has been skipped'],
+          answer: 'The sources of dirt and leaks have been tackled',
           why: 'If cleaning still took as long, the sources would still be there. A big drop means guards, seals and shields are doing their job.',
         },
         {
@@ -1458,7 +1458,7 @@ export default {
           why: 'Forecast hours are the crew’s hours minus leave, training and meetings. Break-in work is not taken off in advance; it displaces jobs during the week.',
         },
         {
-          q: 'The week was full of planned jobs and a lot of urgent work came in between. Of the scheduled hours, 70% was done as scheduled. How do you read that figure?',
+          q: 'The week was full of planned jobs and a lot of urgent work came in between. Of the scheduled hours, 70% was done as scheduled. A supervisor asks whether that is bad. What do you answer?',
           options: ['The crew did not work hard enough', 'The maintenance system has calculated the score wrongly', 'A schedule this full should have scored above 90%', 'A normal result for a full schedule with break-in work'],
           answer: 'A normal result for a full schedule with break-in work',
           why: 'With a full schedule and urgent work pushing in, such a score is normal, as Palmer, a well-known author on planning, expects. A score near 100% would suggest the schedule asked too little.',
@@ -2080,7 +2080,7 @@ export default {
           why: 'The reactive share, immediate corrective hours over all maintenance hours, is the warning light. Above about 30% the team is firefighting.',
         },
         {
-          q: 'You note at random moments what each technician is doing: hands-on work, walking, waiting. Which figure from these notes is the wrench time, the share of time spent hands on?',
+          q: 'You note at random moments what each technician is doing: hands-on work, walking, waiting. A manager asks for the crew’s “wrench time”. Which figure from your notes do you give?',
           options: ['The hands-on observations out of all observations', 'The observations of waiting out of the hands-on ones', 'The hours booked on work orders out of the paid hours', 'The number of technicians seen working at once'],
           answer: 'The hands-on observations out of all observations',
           why: 'Work sampling notes at random moments what each technician is doing. The hands-on share of all observations is the wrench time.',
@@ -2413,7 +2413,7 @@ export default {
           why: 'Gains are fewer bottleneck hours lost times the margin, less overtime and fewer rush orders. Costs are people, sensors, training and contractor support.',
         },
         {
-          q: 'A machine breaks down, but whatever is not made because of it you catch up later with overtime. You build a business case to prevent such breakdowns. How do you count the lost margin?',
+          q: 'A machine that normally has time to spare stands still for half a day. On Saturday an extra shift still finishes the orders, and the customer gets everything on time. You write a business case to prevent such breakdowns. How do you count the lost margin?',
           options: ['For the hours stopped, at the full margin per hour', 'Once the machine has been down a full shift or longer', 'Not at all: the output only comes later, at overtime cost', 'By filling in the cost of the repair in its place'],
           answer: 'Not at all: the output only comes later, at overtime cost',
           why: 'If the output can be made up elsewhere or later, the real cost is overtime, not margin. Margin counts only where output is truly lost.',
@@ -2432,8 +2432,8 @@ export default {
         },
         {
           q: 'To save money, a plant skips its preventive maintenance for a whole year. What usually happens next?',
-          options: ['Maintenance cost stays low over the next years', 'Breakdowns come next year, at a price above the saving', 'The cost of unreliability drops straight away', 'The replacement asset value of the plant falls'],
-          answer: 'Breakdowns come next year, at a price above the saving',
+          options: ['Maintenance cost stays low over the next years', 'Breakdowns come next year and cost more than saved', 'The cost of unreliability drops straight away', 'The replacement asset value of the plant falls'],
+          answer: 'Breakdowns come next year and cost more than saved',
           why: 'Skipped PMs show up as breakdowns later, with lost margin, rush parts, overtime and scrap on top of the repair.',
         },
       ],

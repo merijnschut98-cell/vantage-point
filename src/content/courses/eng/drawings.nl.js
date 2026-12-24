@@ -330,7 +330,7 @@ export default {
           why: 'Een onderdelenlijst heeft positienummer, aantal, artikelnummer, omschrijving en materiaal of norm. Kosten en montagevolgorde staan er niet in.',
         },
         {
-          q: 'Een machine wordt uit losse onderdelen gebouwd en die moeten op tijd klaarliggen. Wat doet elk van deze vier daarbij?',
+          q: 'Je bouwt een machine uit losse onderdelen en werkt met de tekeningen en de onderdelenlijst. Wat doet elk van deze vier?',
           kind: 'match',
           pairs: [
             ['Positienummer', 'Koppelt een onderdeel aan zijn regel in de lijst'],
@@ -481,7 +481,7 @@ export default {
           why: 'Een a6 vraagt een a-maat van 6 mm. Een z6-las heeft een a-maat van zo’n 4 mm: te dun. Andersom, z als a lezen, geeft juist te veel metaal.',
         },
         {
-          q: 'Een ruwheidssymbool heeft een streep over het vinkje. Wat voegt die streep toe?',
+          q: 'Een ruwheidssymbool is een vinkje met een waarde. Bij dit symbool sluit een streepje de bovenkant van het vinkje af, zodat er een driehoekje staat. Wat vraagt dat streepje?',
           hint: 'Een streep maakt van een vrije keuze een eis. Over welke keuze in de werkplaats kan het gaan?',
           options: [
             'Het oppervlak moet spiegelglad gepolijst worden',
@@ -662,8 +662,8 @@ export default {
           options: [
             'Welke revisieletter krijgt de volgende wijziging van dit deel?',
             'Wie heeft voorraad, onderhanden werk en de tekeningkopie van de leverancier gecheckt?',
-            'Welke engineer tekende het wijzigingsverzoek voor deze wijziging?',
-            'Is het nieuwe artikelnummer vrij in het ERP-systeem van de leverancier?',
+            'Welke engineer heeft het wijzigingsverzoek voor deze wijziging getekend?',
+            'Is het nieuwe artikelnummer nog vrij in het ERP-systeem van de leverancier?',
           ],
           answer: 'Wie heeft voorraad, onderhanden werk en de tekeningkopie van de leverancier gecheckt?',
           why: 'Het ingangsmoment is een besluit, geen standaard: de oude delen in voorraad, onderhanden werk en bij de leverancier bepalen wat “direct” kost en wat nagewerkt moet worden.',
@@ -1240,7 +1240,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Op een tekening lees je vormtoleranties, soms met een Ø voor de waarde. Wat betekent elk van deze vier?',
+          q: 'Op een tekening lees je geometrische toleranties (over vorm, plaats en slag), soms met een Ø voor de waarde. Wat betekent elk van deze vier?',
           kind: 'match',
           pairs: [
             ['Waarde met Ø ervoor', 'De zone is een cilinder'],
@@ -2801,12 +2801,12 @@ export default {
         {
           q: 'Een autotuner, software die de klep zelf verzet en de reactie meet, stelt een regelaar voor je in. Wat heeft hij nog steeds nodig om goede instellingen te geven?',
           options: [
-            'Een werkende klep en een rustig proces tijdens de test',
+            'Een klep die goed werkt en een rustig proces tijdens de hele test',
             'De instellingen van een vergelijkbare kring in een andere fabriek',
             'Een operator die de uitgang tijdens de test met de hand bijstuurt',
             'Een versterking die hoog genoeg is om de kring te laten slingeren',
           ],
-          answer: 'Een werkende klep en een rustig proces tijdens de test',
+          answer: 'Een klep die goed werkt en een rustig proces tijdens de hele test',
           why: 'De autotuner automatiseert de test, niet het oordeel. Plakt de klep of beweegt het proces tijdens de test, dan meet hij dat mee en rekent hij daar nette maar verkeerde instellingen uit.',
         },
       ],

@@ -124,12 +124,12 @@ export default {
           q: "A team puts something in place to remove a problem on the line. At Toyota such an action is called a countermeasure, not a solution. Why?",
           hint: 'A solution sounds finished. What do you not know yet on the day you put it in?',
           options: [
-            "It is a step you test and may change",
+            "It is a step that you test and may still change",
             "A countermeasure is a temporary stopgap, a solution stays",
             "A countermeasure is cheaper than a solution",
             "A solution has to be approved by management, a countermeasure does not",
           ],
-          answer: "It is a step you test and may change",
+          answer: "It is a step that you test and may still change",
           why: "The word keeps the team honest: the action is a hypothesis until the problem stays away.",
         },
         {
@@ -1510,7 +1510,7 @@ export default {
           why: "Repeats show the noise, wide but safe levels show an effect, and a fraction of all combinations (fractional factorial) screens many settings in fewer runs.",
         },
         {
-          q: "An engineer explains to you how he sets up a trial with machine settings. Which example belongs to each term he uses?",
+          q: "An engineer explains to you how he sets up a trial with machine settings. Which description goes with each term he uses?",
           kind: "match",
           pairs: [
             ["Level", "A value you test, such as low or high"],
@@ -2308,9 +2308,9 @@ export default {
               "Responsibility without authority",
             ],
             ["An A3 filled in neatly for the file", "Reviewed for neatness, not logic"],
-            ["What Shook says matters more than the format", "The thinking and the conversation"],
+            ["What matters more on an A3 than its fixed boxes", "The thinking and the conversation"],
           ],
-          why: "Each remark names one idea from the lesson: authority, review of form and the real point of an A3.",
+          why: "Each remark belongs to one idea: being responsible without being the boss, judging an A3 on its looks, and what Shook says it is about: the thinking and the conversation.",
         },
       ],
       situation: {
@@ -3141,7 +3141,7 @@ export default {
           why: "It shows whether problems become visible and get solved daily, which is what the system is for.",
         },
         {
-          q: "At Toyota work is set up so that problems show themselves. What does each of these parts do in that?",
+          q: "At Toyota work is set up so that problems show themselves. What goes with each of these four?",
           kind: "match",
           pairs: [
             ["Built-in test", "A check inside the work that shows at once when something deviates"],

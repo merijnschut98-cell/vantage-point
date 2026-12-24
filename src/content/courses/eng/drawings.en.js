@@ -329,7 +329,7 @@ export default {
           why: 'A parts list has item number, quantity, part number, description and material or standard. Costs and assembly sequence are not in it.',
         },
         {
-          q: 'A machine is built from separate parts, and those have to be ready on time. What does each of these four do in that?',
+          q: 'You build a machine from separate parts and work with the drawings and the parts list. What does each of these four do?',
           kind: 'match',
           pairs: [
             ['Item number', 'Links a part to its line in the list'],
@@ -480,7 +480,7 @@ export default {
           why: 'An a6 asks for a throat of 6 mm. A z6 weld has a throat of about 4 mm: too thin. The other way round, reading z as a, gives too much metal.',
         },
         {
-          q: 'A surface texture symbol has a bar across the tick. What does the bar add?',
+          q: 'A surface texture symbol is a tick with a value. On this one a short bar closes the top of the tick, so that it forms a triangle. What does that bar ask?',
           hint: 'A bar turns a free choice into a demand. Which choice in the workshop could it be about?',
           options: [
             'The surface must be polished to a mirror finish',
@@ -1185,7 +1185,7 @@ export default {
           q: 'You turn a shaft with a dial gauge against it. The needle swings between a lowest and a highest reading. Which number do you compare with the tolerance?',
           options: [
             'The highest reading, because it is the worst',
-            'The average of the lowest and the highest reading',
+            'The average of the lowest reading and the highest reading',
             'The difference between the highest and the lowest reading',
             'The lowest reading, because it is closest to zero',
           ],
