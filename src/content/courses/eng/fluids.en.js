@@ -129,7 +129,7 @@ export default {
           q: 'A line does not deliver the flow you expect. Put the steps of the approach in the right order.',
           kind: 'order',
           items: ['At the real flow, measure the pressure before and after each filter and valve', 'Compare each drop with the datasheet or the expectation', 'Find the part with the biggest deviation, for example a clogged filter', 'Fix that part before you order a bigger pump or line'],
-          why: 'First measure, then compare, then find the real bottleneck and only then fix it. A clogged filter or a throttled valve is far cheaper to fix than a bigger pump.',
+          why: 'One pressure reading says nothing; only when you compare it with what you expect do you see what is off. Then take the largest deviation, because small ones do not explain the shortfall. Often it is a full filter or a valve that is half closed. A larger pump would only hide that problem.',
         },
       ],
       practice: [
@@ -142,7 +142,7 @@ export default {
             ['Laminar', 'Calm flow in layers, with little mixing'],
             ['Turbulent', 'Swirling flow that mixes and transfers heat well'],
           ],
-          why: 'Head and DN are measures for pump and pipe; laminar and turbulent are the two kinds of flow.',
+          why: 'Head in metres says how high a pump can push the liquid; that is handy, because the number is the same for water and other thin liquids. DN is a size name, not an exact inside diameter. And the difference between calm and swirling matters: swirling costs pump pressure, but it does pass heat faster.',
         },
       ],
       situation: {
@@ -262,23 +262,23 @@ export default {
           why: 'In the equation L stands alone in the numerator and nothing else changes, so twice the length gives twice the drop. The factor four belongs to the velocity, which is squared.',
         },
         {
-          q: 'A glucose syrup flows laminar through a pipe. What does the friction factor f depend on then?',
-          options: ['Only on the Reynolds number: f = 64 / Re', 'Mostly on the roughness of the wall, as in turbulent flow', 'On the pump speed and the pipe length', 'On the pump material and the number of bends'],
-          answer: 'Only on the Reynolds number: f = 64 / Re',
-          why: 'In laminar flow f is simply 64 divided by the Reynolds number; wall roughness hardly matters then. Only in turbulent flow do you read f off the Moody chart.',
+          q: 'Thick glucose syrup flows calmly, in layers, through a pipe (laminar). The inside of the pipe is a bit rough. How much does that roughness matter for the friction?',
+          options: ['Hardly at all: speed, thickness of the syrup and pipe size set the friction', 'A great deal: as with swirling water, it is mainly the wall that sets the friction', 'That depends on the speed of the pump and the length of the pipe', 'That depends on the material of the pump and the number of bends'],
+          answer: 'Hardly at all: speed, thickness of the syrup and pipe size set the friction',
+          why: 'At the wall a thin layer of syrup almost stands still. It covers the bumps, so the rest slides over them. Speed, thickness and pipe size sit together in one number, the Reynolds number (Re). In calm flow the friction factor is 64 / Re. In swirling water the bumps do stick out into the flow.',
         },
         {
-          q: 'The Moody chart is a graph from which you read off the friction factor of a pipe. Which two things do you need to know to read it for turbulent (swirling) flow?',
+          q: 'Water swirls through a pipe. An engineer uses a graph (the Moody chart) to look up how much friction that gives. Which two things does he need to know for it?',
           hint: 'Picture the chart: one number runs along the bottom, and each curve stands for a property of the pipe wall.',
-          options: ['The Reynolds number and the relative roughness', 'The pump speed and the total length of the pipe', 'The liquid temperature and the number of bends', 'The flow in m³ per hour and the price of the pipe'],
-          answer: 'The Reynolds number and the relative roughness',
-          why: 'The Moody chart plots f against the Reynolds number, with one curve per relative roughness: wall roughness divided by diameter.',
+          options: ['How strongly the water swirls, and how rough the wall is for that pipe size', 'How fast the pump turns, and how long the pipe is in total', 'How warm the liquid is, and how many bends there are in the pipe', 'How many m³ pass through per hour, and what the pipe has cost'],
+          answer: 'How strongly the water swirls, and how rough the wall is for that pipe size',
+          why: 'The swirling is expressed in the Reynolds number, which runs along the bottom of the chart. For the roughness you choose a line: bumps of 0.1 mm weigh more in a thin pipe than in a thick one (relative roughness). Length and bends also count for the pressure loss, but only in the sum that follows.',
         },
         {
-          q: 'A fully open globe valve sits in a line next to a fully open gate valve of the same size. Which one loses more pressure, and why?',
-          options: ['The gate valve, because its gate hangs partly in the flow', 'Both lose the same pressure when they are fully open', 'The globe valve, because the flow has to turn through its seat', 'Neither loses any pressure when it is fully open'],
-          answer: 'The globe valve, because the flow has to turn through its seat',
-          why: 'An open gate valve leaves a nearly straight bore (K about 0.2); a globe valve forces the flow up and around through a seat (K around 5 to 10).',
+          q: 'A pipe has two valves in it, both fully open. In the gate valve a plate moves up, out of the way. In the globe valve the water has to bend through an opening inside. Which one costs the most pressure?',
+          options: ['The gate valve, because the plate stays half in the flow', 'They cost the same, because they are both fully open', 'The globe valve, because the water has to change direction there', 'Neither of them, because an open valve does not hold the water back'],
+          answer: 'The globe valve, because the water has to change direction there',
+          why: 'What slows the water is the path it takes, not whether the valve is open. Through a gate valve it runs almost straight. In a globe valve it goes up and down again, and that easily costs 25 times as much pressure. On the other hand, a globe valve is much better for controlling the flow.',
         },
         {
           q: 'Which statements about wall roughness and old pipes are right? Choose all that apply.',
@@ -296,15 +296,15 @@ export default {
       ],
       practice: [
         {
-          q: 'These symbols appear in the formulas for friction in pipes. What does each mean?',
+          q: 'The formula for the pressure loss in a pipe has four symbols. What does each symbol tell you?',
           kind: 'match',
           pairs: [
-            ['f', 'Friction factor, a number without units'],
-            ['L / D', 'Pipe length divided by inside diameter'],
-            ['ρ × v² / 2', 'The pressure that goes with the flow speed'],
-            ['K', 'Number per fitting for the minor loss'],
+            ['f', 'How strongly the wall slows the flow'],
+            ['L / D', 'How long the pipe is compared with its inside size'],
+            ['ρ × v² / 2', 'How much pressure sits in the movement of the water'],
+            ['K', 'How much extra a bend or valve slows the flow'],
           ],
-          why: 'Together they make up the equations for straight pipe and for bends, valves and strainers.',
+          why: 'This shows where you can gain. A shorter or wider pipe makes L / D smaller. Flowing more slowly helps most, because the speed v counts squared. Fewer bends or a roomier valve lowers K. And a smooth, clean wall lowers f.',
         },
       ],
       situation: {
@@ -429,11 +429,11 @@ export default {
           why: 'For water, flow = Kv × √(pressure drop): four times the drop gives √4 = 2 times the flow.',
         },
         {
-          q: 'A quick-closing valve stops water in a long steel line. According to the Joukowsky equation, what makes the pressure surge larger?',
+          q: 'In a long steel pipe a valve closes very quickly. The flowing water then runs into the valve and causes a pressure surge. In which case does that blow become heavier?',
           hint: 'The surge comes from liquid that has to lose its motion. What about that motion can be bigger or smaller?',
-          options: ['Closing the valve slowly instead of quickly', 'Switching from steel to plastic pipe', 'Stopping water that flows at a higher velocity', 'Stopping a lighter liquid than water'],
-          answer: 'Stopping water that flows at a higher velocity',
-          why: 'Surge = density × wave speed × change in velocity, so a larger velocity change gives a larger surge. Plastic pipe has a slower wave, a lighter liquid a lower density, and slow closing damps the surge.',
+          options: ['If you let the valve close more slowly', 'If the pipe is made of plastic instead of steel', 'If the water was flowing faster before closing', 'If a lighter liquid than water flows through it'],
+          answer: 'If the water was flowing faster before closing',
+          why: 'Fast water has more motion, and that has to go all at once. Plastic stretches a little and so softens the blow. A light liquid pushes less hard. And closing slowly gives the water time to slow down. Engineers work this out with the Joukowsky equation.',
         },
         {
           q: 'You measure that a strainer costs 0.9 bar of pressure at normal flow. According to the maker it is 0.2 bar when clean. What do you conclude?',
@@ -448,30 +448,30 @@ export default {
           why: 'A fast closure stops the liquid suddenly; the Joukowsky surge can reach tens of bar. You sometimes hear it at home: the washing machine snaps a valve shut and the pipe gives a thud.',
         },
         {
-          q: 'Which statements about control valves in a cooling water circuit with a centrifugal pump are right? Choose all that apply.',
+          q: 'A control valve throttles the flow of cooling water that a pump delivers. Which statements about such a valve are true? Select all that apply.',
           kind: 'all',
-          options: ['A valve that sits below 50% open for most of the year is often chosen too large', 'Valve authority is the time the valve needs to close completely', 'A valve that lives at 85% open has been chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat', 'The Kv value is the highest pressure at which the valve still works safely'],
-          answers: ['A valve that sits below 50% open for most of the year is often chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat'],
-          why: 'The DOE sourcebook notes that many control valves normally run less than half open: a sign of oversizing. The drop across the valve is pump energy burned. Valve authority is the share of the circuit drop the valve takes, Kv is a flow rating, and a valve that is almost fully open is more likely too small than too large.',
+          options: ['If it is less than half open for most of the year, it is often too large', 'The more it is closed, the less pressure the valve takes away', 'If it is usually 85% open, it has been chosen too large', 'The pressure it takes away was first made by the pump, with electricity', 'The Kv value on the valve tells you how much pressure it can safely take'],
+          answers: ['If it is less than half open for most of the year, it is often too large', 'The pressure it takes away was first made by the pump, with electricity'],
+          why: 'A valve that is too large has to close a long way to keep the flow small. The pump then makes pressure that the valve destroys again at once. At 85% open it is rather on the small side. The Kv value says how much water can pass, not how much pressure it can take.',
         },
         {
-          q: 'A control valve sits at 20% open almost all year, while the pump runs at full speed. What is the best first question?',
-          options: ['How much pressure does that valve burn, and could a lower pump speed do that work?', 'Could the valve close more slowly, so there is no pressure surge?', 'Could the pump go one size up, so the valve has more to control?', 'What Kv is on the nameplate, and would a larger valve fit?'],
-          answer: 'How much pressure does that valve burn, and could a lower pump speed do that work?',
-          why: 'A valve that almost always sits nearly shut burns a lot of pump energy. A speed drive sets the pressure where it is needed and leaves the valve only to trim. A bigger pump or valve makes the loss larger, and how the valve closes is about surges, a different problem.',
+          q: 'A pump runs at full speed. Right behind it, a control valve is only 20% open for almost the whole year. So the pump pushes hard and the valve holds back. Which question do you ask first?',
+          options: ['How much pressure is lost in the valve, and can the pump run slower?', 'Can the valve close more slowly, so that there is no pressure surge?', 'Can we have a larger pump, so that the valve has more to control?', 'Can we have a larger valve, so that more water can pass through?'],
+          answer: 'How much pressure is lost in the valve, and can the pump run slower?',
+          why: 'It is accelerating and braking at once. If the pump runs slower, it does not make that extra pressure and the valve can open further. A larger pump pushes even harder. A larger valve has to close even further. A pressure surge is a different problem, one of closing quickly.',
         },
       ],
       practice: [
         {
-          q: 'Match each term with what it means.',
+          q: 'Four terms you hear when people talk about valves in a water pipe. What does each term mean?',
           kind: 'match',
           pairs: [
-            ['Kv', 'Flow of water in m³ per hour through the open valve at a drop of 1 bar'],
-            ['Valve authority', 'The share of the circuit pressure drop that the valve takes'],
-            ['Pressure surge', 'Sudden pressure rise when a valve closes quickly'],
-            ['Surge vessel', 'Vessel on a long line that absorbs a pressure surge'],
+            ['Kv', 'How many m³ of water per hour pass the open valve at 1 bar of pressure difference'],
+            ['Valve authority', 'What share of the pressure loss in the whole circuit sits in the valve'],
+            ['Pressure surge', 'The blow in the pipe when flowing water suddenly stands still'],
+            ['Surge vessel', 'A vessel with air that absorbs such a blow in a long pipe'],
           ],
-          why: 'Kv and valve authority are about controlling the flow; surge and surge vessel are about what happens when a valve closes quickly.',
+          why: 'When choosing a valve you first check whether enough water can pass: Kv. If almost all the pressure loss sits elsewhere, turning the valve does little: low valve authority. A valve that closes quickly gives a pressure surge; the air in a surge vessel then acts as a spring.',
         },
       ],
       situation: {
@@ -499,10 +499,10 @@ export default {
       title: 'Pipe size and life-cycle cost',
       pre: [
         {
-          q: 'At the same flow, a line’s inside diameter doubles. The flow stays turbulent with the same friction factor. Roughly what happens to the friction pressure drop?',
-          options: ['It roughly halves', 'It falls to about a quarter', 'It falls to about a thirtieth', 'It stays about the same'],
-          answer: 'It falls to about a thirtieth',
-          why: 'At the same flow the drop scales with 1 / D⁵: 1 / 2⁵ = 1 / 32.',
+          q: 'You replace a pipe with one that is twice as wide. Just as much water passes through, so it flows four times as slowly. Friction counts with the speed squared. Roughly what is left of the pressure loss from friction?',
+          options: ['Half, because the pipe is twice as wide', 'A quarter, because the water flows four times as slowly', 'A few percent, because the lower speed counts squared', 'The same, because just as much water passes through'],
+          answer: 'A few percent, because the lower speed counts squared',
+          why: 'Four times as slow, squared, is already one sixteenth. And in a wide pipe a smaller share of the water touches the wall, which halves it again: about 3% is left. That is why one size up can save so much pump power, while the pipe itself costs only a little more.',
         },
       ],
       parts: [
@@ -586,10 +586,10 @@ export default {
       said: 'What engineers say: “The small pipe is cheaper on the purchase order and dearer every month after. Show me the twenty-year number.”',
       recall: [
         {
-          q: 'At the same flow, a line’s inside diameter goes from 50 to 65 mm. Roughly what happens to the friction pressure drop?',
-          options: ['It falls to roughly a quarter', 'It falls to about three-quarters, in proportion to the diameter', 'It halves, because the velocity falls with the diameter', 'It stays the same: the flow sets the pressure drop, not the pipe size'],
-          answer: 'It falls to roughly a quarter',
-          why: 'The drop scales with about 1 / D⁵. A pipe that is 30% wider keeps only about a quarter of the drop: the velocity falls with the diameter squared and the formula divides by D once more.',
+          q: 'A pipe of 50 mm is replaced by one of 65 mm, so 30% wider. Just as much water passes through, now at only 60% of the old speed. Roughly what is left of the pressure loss from friction?',
+          options: ['A quarter, because friction falls much harder than the speed', 'Three-quarters, because the loss falls as much as the pipe grows', 'Just over half, because the loss falls as much as the speed', 'The same, because the flow sets the loss and that is unchanged'],
+          answer: 'A quarter, because friction falls much harder than the speed',
+          why: 'Speed counts squared: 60% of 60% is only 36%. The wider pipe also has less wall per litre of water, and that brings you to about a quarter. So a small step in pipe size makes a big difference to the electricity bill of the pump.',
         },
         {
           q: 'A line has 0.8 bar more friction drop than needed at 50 m³ per hour. Besides the pressure drop and the flow, which two things do you need to estimate the yearly electricity cost of that extra drop?',
@@ -628,15 +628,15 @@ export default {
       ],
       practice: [
         {
-          q: 'These terms belong to choosing a pipe size and to thick products such as sauces. What does each mean?',
+          q: 'A plant is choosing a pipe for a thick sauce. Four technical terms come up in the meeting. What does each mean?',
           kind: 'match',
           pairs: [
-            ['Economic diameter', 'The diameter with the lowest life-cycle cost'],
-            ['Shear-thinning', 'Getting thinner the faster it is sheared'],
-            ['Rheology data', 'Measurements of how thickness changes with shear'],
-            ['Friction power', 'Pressure drop times flow: the power a pipe takes'],
+            ['Economic diameter', 'The pipe size that costs least over all the years together'],
+            ['Shear-thinning', 'A product that gets thinner when you make it flow faster'],
+            ['Rheology data', 'Measurements of how thick the product is at different speeds'],
+            ['Friction power', 'The pump power that is used up by friction in the pipe'],
           ],
-          why: 'The first and last terms belong to choosing the pipe size; the middle two to thick food products.',
+          why: 'A thin pipe is cheap, but needs more pump power every year: that is the trade-off. With sauce it is harder than with water. Ketchup, for example, gets thinner when it moves. Without measurements of that thickness you calculate with the wrong number and choose a pump that is too large or too small.',
         },
       ],
       situation: {
@@ -761,7 +761,7 @@ export default {
           hint: 'The pump can offer many combinations, and the pipework asks for many. Which single one do you get in practice?',
           options: ['The flow printed on its nameplate by the pump maker', 'Where the pump curve and the system curve cross', 'The point on its curve with the highest head', 'The flow at which the pump starts to cavitate'],
           answer: 'Where the pump curve and the system curve cross',
-          why: 'That is the only flow and head where what the pump delivers equals what the system needs.',
+          why: 'The pump delivers less water as the back pressure rises. The pipe asks for more pressure as more water goes through it. There is only one point where the two are equal, and the pump settles there by itself. If you close a valve further, that point shifts to less water.',
         },
         {
           q: 'A pump must keep delivering the same flow, but now against twice the head. What happens to the hydraulic power it gives to the water?',
@@ -773,7 +773,7 @@ export default {
           q: 'A centrifugal pump delivers only 40% of the flow it was built for (its BEP), all year. What is the likely consequence?',
           options: ['It runs at its most efficient point', 'More vibration, heating, and seal and bearing wear', 'Less wear, because it pumps far less than it was built for', 'No noticeable consequence for the pump'],
           answer: 'More vibration, heating, and seal and bearing wear',
-          why: 'Far left of BEP, flow inside the pump becomes unstable and loads the shaft, seals and bearings.',
+          why: 'The pump is shaped for much more water. At 40% the water collides and swirls inside, and that keeps pushing the shaft sideways. Bearings and seals wear because of it. A larger share of the energy also becomes heat instead of flow. So less water does not mean less wear here.',
         },
         {
           q: 'Which statements about a centrifugal pump are right? Choose all that apply.',
@@ -786,7 +786,7 @@ export default {
           q: 'Put the steps for finding the duty point of a centrifugal pump in the right order.',
           kind: 'order',
           items: ['Take the pump curve: head against flow', 'Draw the system curve: static head plus friction that grows with flow squared', 'Find where the two lines cross: the duty point', 'Compare the duty point with the pump’s BEP'],
-          why: 'The duty point is where what the pump delivers equals what the system needs. Only then can you see whether the pump runs close enough to its BEP.',
+          why: 'The pump alone does not tell you how much water will come; that also depends on the pipe. So you need both lines before you can find where they cross. Only then can you see whether that point lies close to the BEP, the flow at which the pump runs most efficiently and calmly.',
         },
       ],
       practice: [
@@ -799,7 +799,7 @@ export default {
             ['BEP', 'The flow at which the pump runs most efficiently and smoothly'],
             ['Mechanical seal', 'Seal where the spinning shaft leaves the casing'],
           ],
-          why: 'The impeller and relief valve belong to the pump type; the BEP and the mechanical seal to how long a pump lasts.',
+          why: 'The impeller gives the water speed, and the BEP says at how much water it works best. If a pump runs far from it, it vibrates and the seal around the shaft starts to leak sooner. The relief valve is there for safety: it lets pressure out before something breaks.',
         },
       ],
       situation: {
@@ -954,7 +954,7 @@ export default {
             ['Bearing currents', 'Small currents through the motor bearings that pit them'],
             ['Water hammer', 'The bang when flow stops suddenly'],
           ],
-          why: 'The drive is the solution; harmonics and bearing currents are its side effects, and water hammer is something it prevents with a gentle start.',
+          why: 'A frequency drive starts a pump gently and lets it run slower, so water hammer is less likely. But it has drawbacks too. It pollutes the mains with harmonics, and small currents can run through the motor bearings. So ask the supplier what he does against those two.',
         },
       ],
       practice: [
@@ -1080,13 +1080,13 @@ export default {
           q: 'A pump draws from an open tank and starts to cavitate: vapour bubbles form. Which change gives the pump even less suction pressure (NPSHa)?',
           options: ['A higher liquid level in the suction tank', 'Hotter liquid in the suction tank', 'A wider, shorter suction pipe from the tank', 'Running the pump at a lower speed'],
           answer: 'Hotter liquid in the suction tank',
-          why: 'Hotter liquid has a higher vapour pressure, which is subtracted in NPSHa.',
+          why: 'The warmer a liquid, the more easily it boils. So it takes less pressure loss before bubbles form, and the reserve on the suction side shrinks. A higher level and a wide, short pipe increase that reserve. A lower speed mainly reduces what the pump itself needs.',
         },
         {
-          q: 'A pump sits below an open tank. You want to be sure that it will not cavitate (form vapour bubbles). Which condition must then hold?',
-          options: ['The vapour pressure of the liquid must stay above the pressure at the pump inlet', 'NPSHa above NPSHr, with a margin', 'NPSHr must stay above NPSHa', 'The suction pipe must be as narrow as possible so the liquid enters faster'],
-          answer: 'NPSHa above NPSHr, with a margin',
-          why: 'The installation must offer more suction head than the pump needs at that flow, and NPSHr already includes a 3% head loss.',
+          q: 'If the pressure at the inlet of a pump gets too low, vapour bubbles form that damage the pump (cavitation). The maker states how much suction pressure the pump needs. When are you safe?',
+          options: ['When the liquid is just starting to boil at the pump inlet', 'When the installation offers well over the suction pressure the pump needs', 'When the pump needs more suction pressure than the installation offers', 'When the suction pipe is so narrow that the liquid enters faster'],
+          answer: 'When the installation offers well over the suction pressure the pump needs',
+          why: 'What the installation offers is called NPSHa (available), what the pump needs NPSHr (required). Exactly equal is not enough: at the stated value bubbles are already forming. Hence the margin. A narrow suction pipe adds friction, and then less pressure is left.',
         },
         {
           q: 'The level in a pump’s suction tank goes up, at the same flow and speed. What happens to the NPSHa, which the installation offers, and the NPSHr, which the pump needs?',
@@ -1099,7 +1099,7 @@ export default {
           q: 'An operator closes the suction valve of a centrifugal pump halfway to reduce its flow. What does that do?',
           options: ['It is the recommended way to reduce the flow of a pump', 'It raises the cavitation risk; throttle on the discharge side', 'It raises the NPSHa, because less liquid flows to the pump', 'It has no noticeable effect on the pump, its seals or bearings'],
           answer: 'It raises the cavitation risk; throttle on the discharge side',
-          why: 'Throttling the suction adds friction before the pump, which lowers NPSHa.',
+          why: 'The half-closed valve sits before the pump, so the pressure drops exactly where it is already lowest. The liquid may then boil, and the bubbles knock pits into the impeller. If you throttle behind the pump, the pressure at the inlet stays good. Better still is running the pump slower.',
         },
         {
           q: 'Which symptoms go with cavitation in a centrifugal pump whose impeller is pitted? Choose all that apply.',
@@ -1117,15 +1117,15 @@ export default {
       ],
       practice: [
         {
-          q: 'These terms belong to the suction side of a pump. What does each mean?',
+          q: 'There must be enough pressure on the suction side of a pump, or the liquid starts to boil. What do these four terms mean?',
           kind: 'match',
           pairs: [
-            ['NPSHr', 'Suction head the pump needs, from the maker’s curve; rises with flow'],
-            ['NPSHa', 'Suction head the installation offers'],
-            ['Vapour pressure', 'Pressure below which a liquid boils; rises with temperature'],
-            ['Suction strainer', 'Coarse filter before the pump that lowers NPSHa when it clogs'],
+            ['NPSHr', 'The suction pressure the pump needs at least (required)'],
+            ['NPSHa', 'The suction pressure the installation really offers (available)'],
+            ['Vapour pressure', 'The pressure below which a liquid starts to boil'],
+            ['Suction strainer', 'A coarse filter that stops dirt before the pump'],
           ],
-          why: 'NPSHr comes from the pump and NPSHa from the installation; the vapour pressure and the strainer decide how much NPSHa is left.',
+          why: 'Keep the letters apart: r belongs to the pump, a to your installation. What you offer can drop unnoticed. Warmer liquid boils at a higher pressure, and a full suction strainer lets less through. If a then gets too close to r, you hear the pump crackle.',
         },
       ],
       situation: {
@@ -1153,10 +1153,10 @@ export default {
       title: 'Pump systems: from wire to water',
       pre: [
         {
-          q: 'A cooling system runs two identical pumps in parallel all year, both throttled. One pump near its BEP could meet demand most of the year. What is the first step?',
-          options: ['Replace both pumps with larger and more efficient models', 'Open both throttle valves fully and accept the extra flow', 'Fit a VFD to both pumps and keep them running', 'Measure, then run one pump and start the second on demand'],
-          answer: 'Measure, then run one pump and start the second on demand',
-          why: 'First switch off what is not needed, based on measurements; only then look at speed drives or new pumps.',
+          q: 'Two identical cooling water pumps run together all year. Behind each of them a valve is half closed, because they deliver too much. One pump would be enough for most of the year. What do you do first?',
+          options: ['Replace both pumps with larger and more efficient models', 'Open both valves fully and accept the extra water', 'Fit a speed drive to both pumps and keep them running', 'Measure, then run one pump and add the second when needed'],
+          answer: 'Measure, then run one pump and add the second when needed',
+          why: 'A pump that is off uses nothing, and switching off needs no investment. Do measure first whether one pump can really cope. A speed drive may make sense later, but if you buy two now, you also pay for the pump you could have switched off.',
         },
       ],
       parts: [
@@ -1268,7 +1268,7 @@ export default {
           q: 'You want to bring down the energy use of a pump system. Put the steps in the usual order.',
           kind: 'order',
           items: ['Switch off what does not need to run, such as open bypass lines', 'Take out resistance in what keeps running: valves open, strainers clean', 'Fit the pump to that lower resistance: smaller, or trim the impeller', 'Follow whatever still varies in demand with speed control', 'Refurbish the speed-controlled pump that remains, to restore its efficiency'],
-          why: 'First you stop wasting energy, then you make what remains more efficient. A speed drive on a pump that is oversized or throttled through a closed valve hides the problem instead of solving it.',
+          why: 'A pump that is off no longer needs improving, so that comes first. If you then remove resistance, the pump can be smaller; buy it earlier and it is too large again at once. Speed control is for what still varies after that. And you overhaul only the pump that stays.',
         },
         {
           q: 'A plant thinks its large cooling water pump uses too much power. What is the best first step?',
@@ -1418,10 +1418,10 @@ export default {
           why: 'Mineral wool, about 0.04 W per m per °C, traps still air; water is 0.6, stainless steel about 16, carbon steel about 50.',
         },
         {
-          q: 'In a tube heater, hot water on one side heats a thick, slow sauce on the other. Where do you improve U first?',
-          options: ['On the hot water side, by raising the flow of water', 'In the tube wall, by switching to copper tubes', 'On the sauce side, whose film resists most', 'Nowhere: U is set by the material of the wall'],
-          answer: 'On the sauce side, whose film resists most',
-          why: 'The resistances add up and the largest one, the slow sauce film, limits U; better mixing on that side helps most.',
+          q: 'A thick, slow sauce flows through tubes. Hot water around the tubes warms it, but too slowly. Where can you best make the heat pass through faster?',
+          options: ['At the hot water, by making more water flow past', 'In the tube wall, by switching to tubes made of copper', 'At the sauce, where a layer that stands still blocks the heat', 'Nowhere: the material of the wall decides how fast it goes'],
+          answer: 'At the sauce, where a layer that stands still blocks the heat',
+          why: 'The heat has to pass three layers: water, metal and sauce. The slowest one sets the pace. Water and metal let heat through easily; the sluggish layer of sauce against the wall does not. So better mixing on that side helps most. How well all the layers together pass heat is called the U-value.',
         },
         {
           q: 'Match each term with what it means.',
@@ -1432,7 +1432,7 @@ export default {
             ['Radiation', 'A hot surface glows heat, even without contact'],
             ['U-value', 'How easily heat passes through a wall, in W per m² per °C'],
           ],
-          why: 'Conduction, convection and radiation are the three ways; the U-value sums them up for a wall in one number.',
+          why: 'A pan on the fire shows all three. Through the bottom, heat passes from particle to particle: conduction. The water circulates and carries it along: convection. And beside the flame you feel it without touching anything: radiation. The U-value is not a fourth way, but the total for a wall.',
         },
         {
           q: 'Which statements about insulation are right? Choose all that apply.',
@@ -1447,7 +1447,7 @@ export default {
           q: 'Put the steps for estimating the heat loss of bare pipes on a walk in the right order.',
           kind: 'order',
           items: ['Count the metres of bare pipe and the number of bare valves', 'Take a loss of about 500 W per metre and roughly 0.7 to 0.9 kW per valve', 'Multiply by the running hours for the kWh of heat a year', 'Convert it to gas and euros and propose insulation'],
-          why: 'Counting and estimating takes ten minutes and gives a figure you can defend the insulation with.',
+          why: 'The loss is per metre and per valve, so you have to count first. Then you know the power being lost right now. Only with the running hours does that become an amount of energy, and that you can turn into money. A rough estimate is enough to see whether insulating is worth it.',
         },
       ],
       situation: {
@@ -1560,11 +1560,11 @@ export default {
       said: 'What engineers say: “Same flows, same inlet temperatures, four degrees warmer out than last month. That’s most likely fouling. Schedule a clean.”',
       recall: [
         {
-          q: 'A plate cooler has a quarter of its plates blanked off for repair. Flows and inlet temperatures are unchanged. Which of U, the area and the mean temperature difference became smaller right away?',
-          options: ['U became smaller, because the product meets fewer plates on its way through the cooler', 'The temperature difference became smaller, because fewer plates mean fewer places where hot meets cold', 'The area became smaller, because the blanked plates no longer take part in the heat transfer', 'The area stayed the same, because the blanked plates are still fitted in the cooler'],
-          answer: 'The area became smaller, because the blanked plates no longer take part in the heat transfer',
+          q: 'In a cooler, plates pass heat from product to cooling water. A quarter of the plates is closed off for repair. The flows and the temperatures at which they enter are unchanged. What became smaller first?',
+          options: ['How well a plate passes heat, because there are fewer plates left', 'The temperature difference at the inlet, because hot and cold meet less', 'The area that passes heat, because the closed plates do not take part', 'The flow of cooling water, because a quarter of the plates is closed'],
+          answer: 'The area that passes heat, because the closed plates do not take part',
           hint: 'Ask which of the three describes the hardware and which describes the streams.',
-          why: 'U is set by the wall and the liquid films, and blanking plates does not make it smaller. The temperature difference is set by the streams. You took area away, so with less area the cooler passes less heat until the outlet temperatures settle.',
+          why: 'The amount of heat depends on three things: how well a plate passes heat (U), how much area there is and the temperature difference. The plates that remain have not become worse, but there are fewer of them. So the product leaves the cooler warmer.',
         },
         {
           q: 'A cooler must remove a fixed heat duty. The cooling water may now warm up by 15 °C instead of 5 °C. What happens to the cooling water flow needed?',
@@ -1576,13 +1576,13 @@ export default {
           q: 'Which flow arrangement transfers the most heat per m² of exchanger area?',
           options: ['Parallel flow, both streams in the same direction', 'Counterflow, the streams in opposite directions', 'Cross flow, the streams at right angles', 'It makes no difference: with equal area they transfer the same'],
           answer: 'Counterflow, the streams in opposite directions',
-          why: 'Counterflow keeps a larger average temperature difference along the whole length.',
+          why: 'Heat passes as long as there is a difference. If they flow the same way, the difference is large at first and then almost gone: the last part does little. If they flow against each other, the cold water keeps meeting warmer liquid. That way the whole area does its share.',
         },
         {
-          q: 'A plate cooler runs at the same flows and the same inlet temperatures as last month, but the product now leaves 4 °C warmer. What is the most likely cause?',
-          options: ['Fouling on the plates, which lowers U', 'A higher product flow than last month', 'Colder cooling water at the inlet', 'A bigger exchanger was fitted in between'],
-          answer: 'Fouling on the plates, which lowers U',
-          why: 'With flows and inlet temperatures unchanged, only U or the effective area can have dropped; fouling lowers U.',
+          q: 'A plate cooler cools product with water. The flows and the temperatures at which they enter are the same as last month. Yet the product now leaves 4 °C warmer. What is the most likely cause?',
+          options: ['Dirt on the plates holds the heat back', 'More product flows through than last month', 'The cooling water enters colder than before', 'A larger cooler has been put in its place'],
+          answer: 'Dirt on the plates holds the heat back',
+          why: 'Everything that goes in is the same, so the cooler itself passes on less heat. Deposits on the plates work like a blanket; engineers say that the U-value drops. Colder water or a larger cooler would make the product colder instead.',
         },
         {
           q: 'Which statements about a plate and a shell-and-tube heat exchanger are right? Choose all that apply.',
@@ -1592,10 +1592,10 @@ export default {
           why: 'The plate exchanger is a stack of thin plates with gaskets: compact, but limited in pressure. The shell-and-tube exchanger, with its tubes in a shell, is sturdier and common in chemicals and refineries.',
         },
         {
-          q: 'A heat exchanger no longer reaches its temperature. What is the best first question?',
-          options: ['Can we order a larger exchanger right away?', 'How many plates or tubes does the drawing say it has?', 'Is the cooling medium colder than the exchanger was designed for?', 'What is U now, compared with U just after cleaning?'],
-          answer: 'What is U now, compared with U just after cleaning?',
-          why: 'U tells you whether the wall is fouled. If U has dropped, cleaning costs less than a new exchanger; if not, look at the flow, the cooling medium, or air or condensate blocking area.',
+          q: 'A heat exchanger heats product. It no longer reaches the temperature you want. What do you want to know first?',
+          options: ['Whether a larger heat exchanger can be delivered quickly', 'How many plates or tubes it has according to the drawing', 'Whether the product can go on warming in a larger tank', 'How well it passes heat now, compared with just after cleaning'],
+          answer: 'How well it passes heat now, compared with just after cleaning',
+          why: 'If it passes on less than when it was clean, there is probably dirt on the wall and cleaning is enough. If that is unchanged, you look further: too little flow, a heating medium that is too cold or air inside. Engineers express this in the U-value. Buying a new one does not remove the cause.',
         },
       ],
       practice: [
@@ -1608,7 +1608,7 @@ export default {
             ['Fouling', 'Deposits on the wall that lower U'],
             ['Condensate', 'Condensed steam'],
           ],
-          why: 'Heat duty and approach describe what the exchanger does; fouling and condensate are reasons why it stops doing it.',
+          why: 'The heat duty is the job; the approach shows how far the exchanger gets. If that smallest gap between hot and cold grows while nothing else changes, you look for deposits. In a steam heater, condensate that does not drain can also block part of the area.',
         },
       ],
       situation: {
@@ -1637,10 +1637,10 @@ export default {
       title: 'LMTD, U and why exchangers fall short',
       pre: [
         {
-          q: 'Why do engineers use the log mean temperature difference (LMTD) for a heat exchanger instead of the simple average of the two end gaps?',
-          options: ['The simple average is too low in turbulent flow', 'The log mean is a convention from old steam tables', 'The gap does not change linearly along the exchanger', 'The simple average ignores which liquid is on which side'],
-          answer: 'The gap does not change linearly along the exchanger',
-          why: 'The temperature gap changes along a curve; the log mean is the true average for a counterflow or parallel-flow exchanger, and it is below the simple average when the end gaps differ.',
+          q: 'In a heat exchanger the difference between hot and cold is 40 °C at one end and 10 °C at the other. Engineers do not simply take the middle, 25 °C. Why not?',
+          options: ['Because the middle is too low once the water starts to swirl', 'Because old steam tables happen to use a different calculation', 'Because the difference drops fast at first and then ever more slowly', 'Because the middle does not show which liquid flows where'],
+          answer: 'Because the difference drops fast at first and then ever more slowly',
+          why: 'Where the difference is large, much heat passes, so it shrinks fast. After that it stays small over a long stretch. The true average is therefore lower than the middle. There is a formula of its own for it: the log mean temperature difference, LMTD for short.',
         },
       ],
       parts: [
@@ -1724,17 +1724,17 @@ export default {
       said: 'What engineers say: “U is down a fifth since the last clean, and it’s the same plate pack. Don’t buy a chiller, plan a CIP.”',
       recall: [
         {
-          q: 'For a heat exchanger an engineer works with the log mean temperature difference (LMTD). At one end the difference is 40 °C, at the other 10 °C. How does the LMTD compare with the simple average, 25 °C?',
-          options: ['Higher than 25 °C: the log mean leans toward the large gap', 'Lower than 25 °C: the log mean leans toward the small gap', 'Equal to 25 °C: the log mean is the simple average', 'Equal to 10 °C: the log mean follows the smallest gap'],
-          answer: 'Lower than 25 °C: the log mean leans toward the small gap',
-          why: 'The LMTD here is about 21.6 °C. It lies below the simple average of 25 °C, because the log mean leans toward the small difference.',
+          q: 'In a heat exchanger the difference between hot and cold is 40 °C at the start and 10 °C at the end. It drops fast at first and then stays small for a long stretch. How large is the difference on average over the whole length?',
+          options: ['More than 25 °C, because the large difference counts most', 'Less than 25 °C, because over the longest stretch it is small', 'Equal to 25 °C, because that lies midway between 40 and 10 °C', 'Equal to 10 °C, because the smallest difference sets the heat'],
+          answer: 'Less than 25 °C, because over the longest stretch it is small',
+          why: 'The true average here is about 21.6 °C. If you calculate with 25 °C, you think more heat passes than really does, and you buy an exchanger that is too small. Engineers call this average the LMTD. If the differences at both ends are equal, the ordinary average is right.',
         },
         {
-          q: 'Which changes increase the area a heat exchanger needs at the same heat duty? Choose all that apply.',
+          q: 'A cooler always has to remove the same amount of heat. In which cases does it need more plate area for that? Select all that apply.',
           kind: 'all',
-          options: ['Colder cooling water, which makes the LMTD larger', 'A higher U because the wall is cleaner', 'A lower U from fouling on the wall', 'Dropping the fouling margin from the design', 'A tighter approach temperature'],
-          answers: ['A lower U from fouling on the wall', 'A tighter approach temperature'],
-          why: 'Q = U × A × LMTD: at the same duty a lower U or a smaller LMTD needs more area. Colder water, a higher U and dropping the margin all reduce the area needed.',
+          options: ['The cooling water enters colder than before', 'The plates are cleaned more often and stay cleaner', 'There are deposits on the plates, which hold heat back', 'The designer no longer adds a reserve for dirt', 'The product must get almost as cold as the cooling water'],
+          answers: ['There are deposits on the plates, which hold heat back', 'The product must get almost as cold as the cooling water'],
+          why: 'Area makes up for what is missing elsewhere. Deposits let less heat through per m². And when product and water are almost equally cold, little difference drives the heat across. Colder water and clean plates help. Without a reserve the cooler gets smaller, but it soon falls short once it fouls.',
         },
         {
           q: 'The U of a heat exchanger says how well it passes heat on. Plant data show U sliding from 4,000 to 3,000 over three months, at the same flows. What is the best response?',
@@ -1743,35 +1743,35 @@ export default {
           why: 'A steady fall in U at constant flows is the signature of fouling; the trend lets you clean before it hurts production.',
         },
         {
-          q: 'The approach of a cooler is the smallest temperature difference between product and cooling water. Why does a cooler for a 2 °C approach need far more area than one for 8 °C?',
-          options: ['The mean gap that drives the heat is smaller', 'Tight approaches need stainless steel plates', 'The cooling water must flow four times as fast', 'U is far lower at a tight approach'],
-          answer: 'The mean gap that drives the heat is smaller',
-          why: 'Q = U × A × LMTD: a smaller LMTD needs a larger A for the same duty.',
+          q: 'Cooling water of 10 °C cools product. One cooler must bring the product to 18 °C, another to 12 °C, so almost as cold as the water. Why does the second need far more area?',
+          options: ['On the last stretch the difference is small, so heat passes slowly', 'Such low temperatures call for thick plates of stainless steel', 'The cooling water must then flow past the plates four times as fast', 'The plates let less heat through as the product gets colder'],
+          answer: 'On the last stretch the difference is small, so heat passes slowly',
+          why: 'Heat passes faster when the difference is larger. At 18 °C there is still 8 °C of difference at the end, at 12 °C only 2 °C. So those last degrees cost the most area. That smallest difference is called the approach. So always ask whether those last degrees are really needed.',
         },
         {
-          q: 'These terms belong to designing a heat exchanger. What does each mean?',
+          q: 'A quotation for a heat exchanger contains four technical terms. What does each mean?',
           kind: 'match',
           pairs: [
-            ['U', 'Heat transfer coefficient in W per m² per °C'],
-            ['LMTD', 'Log mean temperature difference between the streams'],
-            ['Fouling resistance', 'Extra resistance from deposits, in m² °C per W'],
-            ['TEMA', 'US association of shell and tube makers with tables for the fouling margin'],
+            ['U', 'How easily heat passes through the wall'],
+            ['LMTD', 'The average difference between the hot and the cold stream'],
+            ['Fouling resistance', 'How much extra the deposits on the wall hold heat back'],
+            ['TEMA', 'A US association with tables for designers'],
           ],
-          why: 'U and LMTD sit in Q = U × A × LMTD; the fouling resistance and the TEMA tables decide how much extra area a designer adds.',
+          why: 'With U and LMTD the supplier works out how much area a clean exchanger needs. Then he adds a reserve for dirt: that is the fouling resistance, often from the TEMA tables. So ask which value he took: with too little reserve you clean more often, with too much you buy too large.',
         },
         {
-          q: 'From measurements you work out how well an exchanger passes heat on (U). Product and cooling water come within 2 °C of each other. The result swings strongly from day to day. What is the best explanation?',
-          options: ['Fouling varies strongly from day to day, so U swings with the product', 'A correction factor above 1 on the LMTD, which changes with the flow from day to day', 'Sensors that are 0.5 °C off: at such a tight approach that makes U swing strongly', 'The U of an exchanger is not constant by nature, so swinging is normal'],
-          answer: 'Sensors that are 0.5 °C off: at such a tight approach that makes U swing strongly',
-          why: 'At a 2 °C approach an error of 0.5 °C is a quarter of the gap, and it feeds straight into the calculated U. Fouling changes slowly, over weeks, not from day to day.',
+          q: 'Every day a team uses four temperature sensors to work out how well a cooler is doing. Product and cooling water differ by only 2 °C at the end. The result jumps up and down from day to day. What is the best explanation?',
+          options: ['The plates are much dirtier on one day than on another', 'The formula does not hold for coolers with such a small difference', 'A sensor that is 0.5 °C off weighs heavily on so small a difference', 'By nature the cooler works better on one day than on another'],
+          answer: 'A sensor that is 0.5 °C off weighs heavily on so small a difference',
+          why: 'Half a degree on a difference of 2 °C is already a quarter; on 20 °C you would not notice. Dirt builds up slowly, over weeks, and does not jump back and forth. So calibrate the sensors first and look at the line over weeks before you have anyone clean it.',
         },
       ],
       practice: [
         {
-          q: 'Put the steps for rating an existing heat exchanger in the right order.',
+          q: 'You want to know whether a heat exchanger is getting worse over time. Put the steps in order.',
           kind: 'order',
-          items: ['Measure the flows and temperatures on both sides', 'Work out the heat duty from the flow and temperature change of one stream', 'Work out the LMTD from the four temperatures', 'Divide the duty by area and LMTD for U and put it in a trend'],
-          why: 'You calculate with your own flows and temperatures, so you see fouling grow and the effect of each clean.',
+          items: ['Measure the flows and temperatures on both sides', 'Work out how much heat is passed on', 'Find the average difference from the four temperatures', 'Divide the heat by area and difference, and track that every week'],
+          why: 'Without measurements you have nothing to calculate with. For the last division you need both the heat and the average difference, so those come first. The result is the U-value: heat per m² per degree of difference. If it drops week after week, the exchanger is fouling.',
         },
       ],
       situation: {
@@ -1893,7 +1893,7 @@ export default {
             ['Thermal storage', 'A buffer tank keeps hot water until it is needed'],
             ['Heat pump', 'Lifts heat at a low temperature to a higher one'],
           ],
-          why: 'All four recover heat that would otherwise be lost. Storage is needed when the hot and cold streams are not available at the same time.',
+          why: 'Which one you choose depends on what is wrong with the heat. If the temperature is right and there is demand at the same time, you pass it on directly, as with milk or flue gas. If it comes at the wrong moment, you store it. If it is too lukewarm, a heat pump raises it, using electricity.',
         },
         {
           q: 'A pasteuriser recovers 90% of the heat from the outgoing milk (regeneration). Raw milk comes in at 5 °C and has to reach 75 °C. Which part of that rise does the heater still supply?',
@@ -1905,7 +1905,7 @@ export default {
           q: 'A plant manager wants to clean the pasteuriser’s heater as rarely as possible to save production time. Why is that not the cheapest?',
           options: ['Fouling slows the throughput, but costs no extra energy', 'The plates wear out faster when they are cleaned often', 'Food law sets a fixed number of cleans per week for a heater', 'Energy and throughput losses between cleans can exceed its cost'],
           answer: 'Energy and throughput losses between cleans can exceed its cost',
-          why: 'The cheapest interval balances the growing energy and throughput loss against the cost of each clean.',
+          why: 'Dirt on the wall holds heat back. So the heater needs more and more steam, and sometimes the milk has to run slower. It does not show as downtime, but you pay daily. With very little cleaning it costs more than the cleans you save; with a great deal of cleaning it is the other way round.',
         },
         {
           q: 'In a batch plant, hot waste water comes in the afternoon and the process needs warm water in the morning. What makes heat recovery possible?',
@@ -1929,10 +1929,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps for finding the cheapest cleaning interval in the right order.',
+          q: 'A heat exchanger slowly fouls. Cleaning costs money, but so does waiting too long. Put the steps in order to find how often cleaning is cheapest.',
           kind: 'order',
-          items: ['Measure how U and the steam and ice water use change between two cleans', 'Work out the energy and throughput cost per production hour for each interval', 'Add the cost of a clean: downtime, water and chemicals', 'Pick the interval with the lowest average cost per production hour'],
-          why: 'The cheapest interval balances the growing loss between cleans against what each clean costs; a fixed day of the week knows nothing about that.',
+          items: ['Measure how much more steam and ice water it uses as it gets dirtier', 'Work out what that extra use costs with short and with long runs', 'Add the cost of a clean to that, such as downtime and chemicals', 'Choose the time between cleans at which everything together costs least per running hour'],
+          why: 'Without measuring, the extra use is a guess. If you looked only at that, you would clean every day; that is why you add the cost of a clean before you choose. The best moment lies in between. If food safety calls for earlier cleaning, that comes first.',
         },
       ],
       situation: {
@@ -2062,7 +2062,7 @@ export default {
           hint: 'Think about what the boiler would otherwise have to take in: what was already done to this water, and what does it carry?',
           options: ['Dutch law requires plants to return their condensate', 'It is hot, clean water: it saves fuel, water and chemicals', 'Condensate is too dirty to use in the boiler, so it is reprocessed', 'Returned condensate raises the steam pressure in the boiler'],
           answer: 'It is hot, clean water: it saves fuel, water and chemicals',
-          why: 'Returned condensate already carries heat and needs little treatment.',
+          why: 'That water is still almost as hot as boiling, so the boiler has less heating to do than with cold mains water. It has also been treated already: there is hardly any limescale in it. So whatever you throw away, you pay for again. The pressure in the boiler does not change because of it.',
         },
         {
           q: 'The steam pressure in a heater is raised from 3 to 6 bar(g). What happens to the heating temperature?',
@@ -2081,7 +2081,7 @@ export default {
           q: 'Put the steps of an approach to failed steam traps in the right order.',
           kind: 'order',
           items: ['Test each trap with an ultrasound tester or by measuring the temperature on both sides', 'Estimate the loss of each failed-open trap in kg of steam per hour', 'Convert it to tonnes of steam and euros a year', 'Replace the failed traps with the line isolated, depressurised and cooled down', 'Set up a regular test, so it does not creep back'],
-          why: 'First you find the failed traps, then you know what they cost, then you repair them safely, and only a regular test keeps the gain.',
+          why: 'First you must know which traps leak and how much steam that costs. With an amount in euros you get the repair arranged. The line holds hot steam under pressure, so you work on it only once it is isolated, depressurised and cooled down. Without a regular test, new ones fail again unnoticed.',
         },
       ],
       practice: [
@@ -2094,7 +2094,7 @@ export default {
             ['Flash steam', 'Steam formed when hot condensate drops to a lower pressure'],
             ['Water hammer', 'Steam slamming slugs of water through the pipes with a bang'],
           ],
-          why: 'The steam trap and latent heat belong to how a steam heater works; flash steam and water hammer to what you see and hear when it goes wrong.',
+          why: 'Steam gives off its heat by turning back into water. That water has to go, and the steam trap takes care of that. If it stays, steam can drag it along as a slug: dangerous water hammer. Flash steam is not a fault: part of the hot water simply boils again when the pressure drops.',
         },
       ],
       situation: {
@@ -2247,7 +2247,7 @@ export default {
           kind: 'all',
           options: ['Legionella grows mainly in cold water', 'A chiller’s COP is the cold delivered per unit of electricity', 'A degree warmer chilled water typically saves a few percent', 'A chiller makes cold without using electricity', 'A wet cooling tower needs a Legionella risk analysis, a management plan and a logbook', 'A dry cooler cannot cool below the air temperature'],
           answers: ['A chiller’s COP is the cold delivered per unit of electricity', 'A degree warmer chilled water typically saves a few percent', 'A wet cooling tower needs a Legionella risk analysis, a management plan and a logbook', 'A dry cooler cannot cool below the air temperature'],
-          why: 'Legionella grows in warm water and spreads in the spray, and a chiller only makes cold with electricity. The other four are as the lesson has them.',
+          why: 'The COP says how much cooling you get per kWh; if the water need not be so cold, the machine works less hard. A dry cooler only blows air, so it cannot get colder than that air. A wet tower has lukewarm water and mist: legionella can grow and spread there. Hence the plan and the logbook.',
         },
       ],
       practice: [
@@ -2385,16 +2385,16 @@ export default {
           why: 'The US DOE gives 15 to 30% failed traps for systems not maintained for three to five years. Steam traps fail quietly, so without a test programme nobody notices.',
         },
         {
-          q: 'Only 30% of condensate returns to the boiler house; most is drained because it might contain product. What is the sharp next step?',
-          options: ['Return the condensate and accept the risk of product in it', 'Raise the boiler pressure to make up for the lost heat', 'Return the clean streams; monitor the risky ones', 'Buy a larger water treatment plant for the make-up'],
-          answer: 'Return the clean streams; monitor the risky ones',
-          why: 'Most condensate is clean; a conductivity or turbidity monitor diverts only the contaminated part.',
+          q: 'After use, steam becomes hot water again: condensate. A plant sends only 30% back to the boiler. The rest goes down the drain, for fear that there is product in it. What is the best next step?',
+          options: ['Send the condensate back and accept the risk of product in it', 'Raise the pressure in the boiler to make up for the lost heat', 'Send clean streams back and put a monitor on the streams at risk', 'Buy a larger water treatment plant to fill the boiler with fresh water'],
+          answer: 'Send clean streams back and put a monitor on the streams at risk',
+          why: 'At many users no product can get into the condensate at all; that water is hot, clean and already paid for. Where it can, a monitor lets only the contaminated part drain away. Simply sending everything back is dangerous: product in the boiler can damage it.',
         },
         {
-          q: 'A boiler running at 25% load starts and stops every few minutes. Why is that a loss?',
-          options: ['The burner uses more gas for each start than in a full hour', 'Steam made at low load is always wet', 'The safety valve opens at every start', 'Each restart purges heat; casing losses stay the same'],
-          answer: 'Each restart purges heat; casing losses stay the same',
-          why: 'Purge cycles blow heat out of the furnace, and fixed losses weigh more at low load, so efficiency falls.',
+          q: 'A steam boiler is far too large for today’s demand. It switches on and off every few minutes. Before each start a fan blows the furnace clean with cold air. Why does this cost extra gas?',
+          options: ['One start takes more gas than a whole hour of burning', 'The steam gets too wet to be able to heat with it', 'The safety valve lets steam escape during the start', 'Blowing it clean sends heat up the chimney'],
+          answer: 'Blowing it clean sends heat up the chimney',
+          why: 'Blowing it clean is there for safety: no gas may be left behind. So you never skip it. What you can do is make the boiler start less often, for example with a smaller boiler when demand is low. The outside also keeps losing heat, however little steam you make.',
         },
         {
           q: 'Which statements about steam distribution and condensate handling are right? Choose all that apply.',
@@ -2416,7 +2416,7 @@ export default {
           q: 'Put the steps for building up the gas cost of a tonne of steam in the right order.',
           kind: 'order',
           items: ['Take the heat in the steam and subtract the heat in the feed water', 'Divide by the boiler efficiency for the fuel energy', 'Convert the fuel energy to m³ of gas', 'Multiply by the gas price for the cost per tonne'],
-          why: 'The order follows the three numbers that set the steam price: heat added, boiler efficiency and fuel price.',
+          why: 'Water that enters the boiler already warm needs less heat, so you subtract that first. The boiler loses a share, so more gas has to go in than heat comes out. Only when you know how much energy that is can you convert it to m³ and then to euros.',
         },
       ],
       situation: {
@@ -2447,7 +2447,7 @@ export default {
           q: 'On a Saturday with production stopped, which reading tells you most about utility waste?',
           options: ['The rating on the boiler’s nameplate', 'How much steam and cooling are used on an ordinary working day', 'Last year’s total energy bill of the utilities', 'Utilities still used with nothing running'],
           answer: 'Utilities still used with nothing running',
-          why: 'What utilities still deliver with no production is mostly leaks, losses and things left on.',
+          why: 'When nothing is being made, almost nothing should be needed. So what the meters still show goes to leaks or to equipment that was left on. On a working day you do not see it, because it disappears among normal use. The same waste does carry on then.',
         },
       ],
       parts: [
@@ -2538,7 +2538,7 @@ export default {
           hint: 'Try it on the two amounts in the question: which sum gives a number of years that makes sense?',
           options: ['The yearly cash saving divided by the investment', 'The investment multiplied by the life of the measure', 'The investment divided by the yearly cash saving', 'The saving in kWh divided by the running hours'],
           answer: 'The investment divided by the yearly cash saving',
-          why: 'Payback time is the investment divided by the yearly cash saving, and it is the common first filter. Cost engineering shows how to use NPV and the rest after that.',
+          why: '€18,000 divided by €9,000 a year is 2 years: then you have your money back. Turn the division around and you get 0.5, which is the share you get back each year. Beware: the payback time says nothing about what the measure still brings after that.',
         },
         {
           q: 'A plant fits its energy baseline as energy = fixed part + variable part × tonnes. A leak campaign removes compressed air leaks that ran all day, whatever the output. Which part of the baseline should drop?',
@@ -2547,11 +2547,11 @@ export default {
           why: 'Leaks run whatever the output, so they sit in the fixed part, the base load. A drop there is visible; a drop in total energy can be hidden by a busier month.',
         },
         {
-          q: 'A company asks whether its site falls under the Dutch energy-saving obligation. Which of these sites does?',
+          q: 'The Dutch energy-saving obligation applies to a site that uses at least 50,000 kWh of electricity or 25,000 m³ of natural gas a year. Which of these sites falls under it?',
           hint: 'There are two thresholds, one for electricity and one for gas. Must a site pass both, or is one enough?',
-          options: ['A site using 40,000 kWh of electricity and 30,000 m³ of gas a year', 'A site using 30,000 kWh of electricity and 15,000 m³ of gas a year', 'A site using 45,000 kWh of electricity and 20,000 m³ of gas a year', 'A site using 20,000 kWh of electricity and 10,000 m³ of gas a year'],
-          answer: 'A site using 40,000 kWh of electricity and 30,000 m³ of gas a year',
-          why: 'The thresholds are 50,000 kWh of electricity or 25,000 m³ of gas a year; 30,000 m³ of gas crosses the gas threshold.',
+          options: ['40,000 kWh of electricity and 30,000 m³ of gas a year', '30,000 kWh of electricity and 15,000 m³ of gas a year', '45,000 kWh of electricity and 20,000 m³ of gas a year', '20,000 kWh of electricity and 10,000 m³ of gas a year'],
+          answer: '40,000 kWh of electricity and 30,000 m³ of gas a year',
+          why: 'The little word “or” decides: reaching one limit is enough. With 30,000 m³ of gas the site is over the gas limit, even though its electricity stays below. A site that stays just under both limits does not fall under it; you do not add the two numbers together.',
         },
         {
           q: 'A plant wants to cut utility energy. In what order do you work?',
@@ -2585,7 +2585,7 @@ export default {
             ['Payback time', 'Investment divided by the yearly cash saving'],
             ['Weekend test', 'A check with production stopped that shows hidden consumption'],
           ],
-          why: 'The baseline and the base load prove a saving; the weekend test finds the waste and the payback time ranks the measures.',
+          why: 'Suppose you seal leaks. Because it is busy, total use still rises. The baseline then shows that it would have been even higher without you. At the weekend, when everything stands still, you see the base load, and so where there is more to gain. The payback time helps you choose what to do first.',
         },
       ],
       situation: {
