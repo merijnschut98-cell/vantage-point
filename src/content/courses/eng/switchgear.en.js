@@ -2600,7 +2600,7 @@ export default {
             'Check that the relays trip in time, before the grid operator’s do',
             'Plan a full inspection and a maintenance plan for the years after',
           ],
-          why: 'Without a competent IV nobody can judge the risks. A breaker that is rated too low can burst open at a heavy fault while someone stands next to it, so that comes first. A slow relay mainly lets a fault last longer and cuts off more people. Inspection and maintenance plan are about the years after.',
+          why: 'Without a competent IV nobody can judge the risks. A breaker that is rated too low can burst open at a heavy fault while someone stands next to it, so that comes first. Then the relays: they decide how long a fault lasts and who loses power with it. Inspection and maintenance plan are about the years after.',
         },
       ],
       situation: {

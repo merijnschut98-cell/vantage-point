@@ -2608,7 +2608,7 @@ export default {
             'Controleer of de relais op tijd afschakelen, vóór die van de netbeheerder',
             'Plan een volledige inspectie en een onderhoudsplan voor de jaren erna',
           ],
-          why: 'Zonder bekwame IV kan niemand de risico’s beoordelen. Een te lichte schakelaar kan bij een zware fout openbarsten terwijl er iemand naast staat, dus die gaat voor. Een traag relais laat vooral een fout langer duren en meer mensen uitvallen. Inspectie en onderhoudsplan gaan over de jaren erna.',
+          why: 'Zonder bekwame IV kan niemand de risico’s beoordelen. Een te lichte schakelaar kan bij een zware fout openbarsten terwijl er iemand naast staat, dus die gaat voor. Dan de relais: die bepalen hoe lang een fout duurt en wie er mee uitvalt. Inspectie en onderhoudsplan gaan over de jaren erna.',
         },
       ],
       situation: {
