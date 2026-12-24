@@ -206,12 +206,7 @@ export default {
       q: 'Een health index wordt vijf jaar gebruikt. Vorig jaar hadden de 1.000 eenheden met een score boven 7 12 storingen (1,2%) en de andere 11.000 eenheden 48 (0,44%). De 1.000 oudste eenheden, op leeftijd alleen, hadden 11 storingen (1,1%). Wat is de beste conclusie?',
       options: ['De index werkt: eenheden boven 7 vallen duidelijk vaker uit dan de rest, dus de vervangingen kunnen vanaf nu op de index worden gerangschikt', 'De index klopt niet, want de 48 storingen van de andere groep zijn meer dan de 12 van de topgroep', 'De index scheidt het risico ongeveer even goed als leeftijd, dus vraag wat de overige invoer toevoegt voordat de directie erop vertrouwt', 'De index zegt niets, want 12 storingen bij 1.000 eenheden zijn te weinig om met iets te vergelijken'],
       answer: 'De index scheidt het risico ongeveer even goed als leeftijd, dus vraag wat de overige invoer toevoegt voordat de directie erop vertrouwt',
-<<<<<<< HEAD
       why: 'Vergelijk percentages, geen aantallen: de topgroep valt met 1,2% per jaar uit, de rest met 0,44%, dus de index scheidt ze wel. Maar de 1.000 oudste eenheden halen 1,1%, bijna evenveel: leeftijd alleen doet bijna hetzelfde werk. Een gekalibreerde index hoort leeftijd te verslaan. De extra invoer heeft zijn waarde dus nog niet bewezen.',
-=======
-      close: 'De index werkt: eenheden boven 7 vallen duidelijk vaker uit dan de rest, dus de vervangingen kunnen vanaf nu op de index worden gerangschikt',
-      why: 'Vergelijk percentages, geen aantallen: de topgroep valt met 1,2% per jaar uit, de rest met 0,44%, dus de index scheidt ze wel. Maar de 1.000 oudste eenheden vallen met 1,1% uit, bijna even vaak als de topgroep: leeftijd alleen doet bijna hetzelfde werk. Een gekalibreerde index hoort leeftijd te verslaan, dus de extra invoer heeft zijn waarde nog niet bewezen. Wie de 48 storingen naast de 12 legt, vergelijkt aantallen in plaats van percentages.',
->>>>>>> clash-eng2
     },
     {
       id: 'b20',
@@ -325,12 +320,7 @@ export default {
       q: 'Een 10 kV-kabeltracé heeft een tabelbelastbaarheid van 300 A bij grond van 15 °C. Op zo’n tien winteravonden per jaar voert de streng drie uur lang 330 A. De grond is daar vochtig en zo’n 8 °C, het tracé heeft geen kruisingen en de kabel is 20 jaar oud. Wat is de beste eerste stap?',
       options: ['De 30 A bij de belastbaarheid optellen, want de tabel bevat al een grote marge', 'Het tracé meteen verzwaren, want een belasting boven de tabelwaarde is niet toegestaan bij een kabel van 20 jaar oud', 'De pieken naar de zomer verplaatsen, wanneer de warmere grond de warmte beter geleidt', 'De geleidertemperatuur berekenen voor deze piek en de echte grond: koude grond en een korte piek kunnen ruimte laten'],
       answer: 'De geleidertemperatuur berekenen voor deze piek en de echte grond: koude grond en een korte piek kunnen ruimte laten',
-<<<<<<< HEAD
-      why: 'De tabelwaarde gaat uit van grond van 15 °C en continue belasting. Vochtige grond van 8 °C en een piek van drie uur, die een langzaam opwarmende kabel kan opvangen, kunnen ruimte laten voor 330 A, maar alleen een berekening of een DTS-meting toont dat. Meteen verzwaren kan weggegooid geld zijn; de 30 A ongecontroleerd optellen negeert de leeftijd van de kabel; warme zomergrond geleidt warmte slechter, niet beter.',
-=======
-      close: 'Het tracé meteen verzwaren, want een belasting boven de tabelwaarde is niet toegestaan bij een kabel van 20 jaar oud',
       why: 'De tabelwaarde gaat uit van grond van 15 °C en continue belasting. Vochtige grond van 8 °C en een piek van drie uur, die een langzaam opwarmende kabel kan opvangen, kunnen ruimte laten voor 330 A, maar alleen een berekening of een DTS-meting toont dat. Meteen verzwaren kan weggegooid geld zijn; de 30 A ongecontroleerd optellen rekent op een marge die niemand heeft nagerekend; warme zomergrond laat minder ruimte voor warmte, niet meer.',
->>>>>>> clash-eng2
     },
     // ---- supply: Aansluitingen, standaarden en levering ----
     {
