@@ -302,7 +302,7 @@ export default {
       level: 3,
       source: { lesson: 'eng.power.harmonics', quote: 'Met lange motorkabels kunnen de spanningspieken op de motorklemmen bijna verdubbelen, en dat belast de wikkelisolatie.' },
       kind: 'best',
-      q: 'Drie pompmotoren op regelaars met 110 m kabel vielen uit op wikkelisolatie; een gelijke motor op 6 m draait al jaren. De drie zijn net vervangen door nieuwe standaardmotoren. Wat is nu de beste maatregel?',
+      q: 'Drie pompmotoren op regelaars met 80 m kabel vielen uit op wikkelisolatie; een gelijke motor op 6 m draait al jaren. De drie zijn net vervangen door nieuwe standaardmotoren. Wat is nu de beste maatregel?',
       options: ['Een netsmoorspoel aan de ingang van elke regelaar plaatsen tegen harmonischen', 'De nieuwe motoren omruilen voor motoren met isolatie die geschikt is voor regelaars', 'Een filter aan de uitgang van elke regelaar plaatsen tegen de spanningspieken', 'Een geïsoleerd lager in elke motor zetten tegen stromen die de wikkeling beschadigen'],
       answer: 'Een filter aan de uitgang van elke regelaar plaatsen tegen de spanningspieken',
       close: 'De nieuwe motoren omruilen voor motoren met isolatie die geschikt is voor regelaars',

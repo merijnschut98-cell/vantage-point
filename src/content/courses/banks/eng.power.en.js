@@ -302,7 +302,7 @@ export default {
       level: 3,
       source: { lesson: 'eng.power.harmonics', quote: 'With long motor cables the voltage peaks at the motor terminals can almost double, stressing the winding insulation.' },
       kind: 'best',
-      q: 'Three pump motors on drives with 110 m of cable failed on winding insulation; an identical motor on 6 m has run for years. The three have just been replaced by new standard motors. What is the best measure now?',
+      q: 'Three pump motors on drives with 80 m of cable failed on winding insulation; an identical motor on 6 m has run for years. The three have just been replaced by new standard motors. What is the best measure now?',
       options: ['Fit a line reactor on the input of each drive against harmonics', 'Swap the new motors for motors with insulation suited to drive duty', 'Fit a filter on the output of each drive against the voltage peaks', 'Put an insulated bearing in each motor against currents that damage the winding'],
       answer: 'Fit a filter on the output of each drive against the voltage peaks',
       close: 'Swap the new motors for motors with insulation suited to drive duty',

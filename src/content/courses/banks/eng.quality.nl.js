@@ -104,11 +104,11 @@ export default {
       level: 4,
       source: { lesson: "eng.quality.stackup", quote: "een ervaringsfactor, niet afgeleid uit de theorie" },
       kind: "best",
-      q: "Je stapelt vier delen van een nieuwe leverancier van wie nog geen Cpk bekend is. Het gat in de montage is ruim vergeleken met wat hij standaard per deel haalt. Wat is de beste keuze?",
+      q: "Je stapelt vier delen. De leverancier haalde een Cpk van 1,4 in één proefserie. Het gat in de montage is ruim vergeleken met de tolerantie die hij standaard per deel haalt. Wat is de beste keuze?",
       options: ["Zuivere RSS rekenen, omdat delen in de montage toch willekeurig worden gekozen","RSS rekenen en de uitkomst met een correctiefactor van 1,5 vermenigvuldigen","Worst case rekenen en de toleranties die daaruit komen op de tekening zetten","Worst case rekenen en die uitkomst voor de zekerheid nog met 1,5 vermenigvuldigen"],
       answer: "Worst case rekenen en de toleranties die daaruit komen op de tekening zetten",
       close: "RSS rekenen en de uitkomst met een correctiefactor van 1,5 vermenigvuldigen",
-      why: "Bij weinig delen en een onbekend proces is worst case veilig, en hier kost het niets extra. RSS met factor 1,5 is een ervaringsregel tussen beide in; die wint als worst case de delen duur zou maken.",
+      why: "Worst case past altijd, en met zo’n ruim gat hoeft de leverancier er niets nauwer voor te maken. RSS met factor 1,5 wint als worst case de delen duur zou maken. Zuivere RSS vraagt een proces dat bewezen in het midden blijft, en dat toont één proefserie niet.",
     },
     // ---- capability ----
     {
@@ -205,7 +205,7 @@ export default {
       options: ["De gemeten ppm van beide fabrieken over dat jaar naast elkaar leggen","De getallen gelijk verklaren, want een sigma-niveau volgt uit één formule","Beide sigma-niveaus met dezelfde afspraak over de verschuiving uitrekenen","Fabriek A kiezen, want de tabel met verschuiving is de officiële standaard"],
       answer: "De gemeten ppm van beide fabrieken over dat jaar naast elkaar leggen",
       close: "Beide sigma-niveaus met dezelfde afspraak over de verschuiving uitrekenen",
-      why: "Een jaar gemeten fouten geeft direct antwoord, zonder aannames over verschuiving. Eén afspraak voor beide niveaus helpt als je geen tellingen hebt, maar de 1,5σ blijft een aanname. Zonder dat zijn gelijke getallen niet vergelijkbaar.",
+      why: "Een jaar gemeten fouten geeft direct antwoord, zonder aannames over verschuiving. Eén afspraak voor beide niveaus helpt als je geen tellingen hebt, maar de 1,5σ blijft een aanname. Zoals ze nu gemeld zijn, kun je de twee getallen niet vergelijken.",
     },
     {
       id: "b20",

@@ -91,11 +91,11 @@ export default {
       level: 4,
       source: { lesson: "eng.safety.change", quote: "het MOC-formulier wordt ná de wijziging ingevuld, toetsvragen worden uit gewoonte met" },
       kind: "best",
-      q: "In een jaar zijn 60 wijzigingen gescreend, elke vraag met ‘nee’ beantwoord en nooit volgde een volledige beoordeling. De veiligheidskundige wil weten of de screening werkt; de formulieren vulden teams vaak achter een bureau in. Wat is de beste stap?",
+      q: "In een jaar zijn 60 wijzigingen gescreend, elke vraag met ‘nee’ beantwoord en nooit volgde een volledige beoordeling. De veiligheidskundige wil weten of dat klopt en hoe die antwoorden tot stand kwamen; teams vulden de formulieren vaak achter een bureau in. Wat is de beste stap?",
       options: ["Een paar van die wijzigingen zelf alsnog volledig beoordelen met operators en onderhoud","Twintig vragen toevoegen, zodat er vroeg of laat iets een beoordeling oproept","Een steekproef op de vloer doorlopen met de mensen die de vragen beantwoordden","De veiligheidskundige de formulieren laten lezen en voor de teams laten beslissen"],
       answer: "Een steekproef op de vloer doorlopen met de mensen die de vragen beantwoordden",
       close: "Een paar van die wijzigingen zelf alsnog volledig beoordelen met operators en onderhoud",
-      why: "Zo zie je op de vloer wat gemist is én waarom er ‘nee’ stond, en dat gaat over de screening zelf. Enkele wijzigingen volledig beoordelen is goed als je een bepaalde wijziging verdenkt. Meer vragen veranderen de gewoonte niet.",
+      why: "Zo zie je op de vloer wat gemist is én hoor je waarom er ‘nee’ stond. Vind je een risico, dan volgt alsnog een volledige beoordeling. Daarmee beginnen is goed als je een bepaalde wijziging niet vertrouwt, maar het laat niet zien hoe er gescreend werd.",
     },
     {
       id: "b10",

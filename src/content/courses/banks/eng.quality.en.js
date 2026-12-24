@@ -104,11 +104,11 @@ export default {
       level: 4,
       source: { lesson: "eng.quality.stackup", quote: "a factor from experience, not from theory" },
       kind: "best",
-      q: "You stack four parts from a new supplier whose Cpk is not yet known. The gap in the assembly is wide compared with what the supplier holds per part as standard. What is the best choice?",
+      q: "You stack four parts. The supplier reached a Cpk of 1.4 in one trial run. The gap in the assembly is wide compared with the tolerance the supplier holds per part as standard. What is the best choice?",
       options: ["Use pure RSS, because parts are picked at random during assembly anyway","Use RSS and multiply the result by a correction factor of 1.5","Use worst case and put the tolerances that come out of it on the drawing","Use worst case and multiply that result by 1.5 as well, to be on the safe side"],
       answer: "Use worst case and put the tolerances that come out of it on the drawing",
       close: "Use RSS and multiply the result by a correction factor of 1.5",
-      why: "With few parts and an unknown process worst case is safe, and here it costs nothing extra. RSS with a factor of 1.5 is a rule from experience in between; it wins when worst case would make the parts expensive.",
+      why: "Worst case always fits, and with a gap this wide the supplier need not make anything tighter for it. RSS with a factor of 1.5 wins when worst case would make the parts expensive. Pure RSS needs a process proven to stay centred, and one trial run does not show that.",
     },
     // ---- capability ----
     {
@@ -205,7 +205,7 @@ export default {
       options: ["Put the measured ppm of both plants over that year side by side","Declare the figures equal, because a sigma level follows from one formula","Work out both sigma levels with the same convention about the shift","Pick plant A, because the table with the shift is the official standard"],
       answer: "Put the measured ppm of both plants over that year side by side",
       close: "Work out both sigma levels with the same convention about the shift",
-      why: "A year of measured defects answers directly, with no assumption about a shift. One convention for both levels helps when you have no counts, but the 1.5σ remains an assumption. Without that, equal figures cannot be compared.",
+      why: "A year of measured defects answers directly, with no assumption about a shift. One convention for both levels helps when you have no counts, but the 1.5σ remains an assumption. As reported now, the two figures cannot be compared.",
     },
     {
       id: "b20",

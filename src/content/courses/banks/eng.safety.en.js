@@ -91,11 +91,11 @@ export default {
       level: 4,
       source: { lesson: "eng.safety.change", quote: "the MOC form filled in after the change, screening questions answered" },
       kind: "best",
-      q: "In a year 60 changes were screened, every question answered ‘no’ and no full review ever followed. The safety officer wants to know whether the screening works; teams often filled in the forms at a desk. What is the best step?",
+      q: "In a year 60 changes were screened, every question answered ‘no’ and no full review ever followed. The safety officer wants to know whether that is right and how those answers came about; teams often filled in the forms at a desk. What is the best step?",
       options: ["Give a few of those changes a full review yourself, with operators and maintenance","Add twenty questions, so that sooner or later something triggers a review","Walk through a sample on the floor with the people who answered the questions","Have the safety officer read the forms and decide for the teams"],
       answer: "Walk through a sample on the floor with the people who answered the questions",
       close: "Give a few of those changes a full review yourself, with operators and maintenance",
-      why: "On the floor you see what was missed and why the answer was ‘no’, and that is about the screening itself. Fully reviewing a few changes is right when you suspect a particular one. More questions do not change the habit.",
+      why: "On the floor you see what was missed and hear why the answer was ‘no’. If you find a risk, a full review still follows. Starting with that is right when you do not trust a particular change, but it does not show how the screening was done.",
     },
     {
       id: "b10",

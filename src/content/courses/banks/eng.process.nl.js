@@ -446,7 +446,7 @@ export default {
       options: ["Nagaan of stoom en het reinigingsstation de grotere batch ook aankunnen","Wijzigingsbeheer starten en laten nagaan of er validatiebatches nodig zijn","Een proefbatch op de grote schaal draaien en de papieren daarna regelen","De leverancier van de roerder schriftelijk laten verklaren dat het veilig is"],
       answer: "Wijzigingsbeheer starten en laten nagaan of er validatiebatches nodig zijn",
       close: "Nagaan of stoom en het reinigingsstation de grotere batch ook aankunnen",
-      why: "In de farma gaat een nieuwe batchgrootte door wijzigingsbeheer, en validatie kan maanden duren: wat het langst duurt start je eerst. Utilities nakijken is ook nodig, en komt voorop in een fabriek zonder zulke regels.",
+      why: "In de farma gaat een nieuwe batchgrootte door wijzigingsbeheer, en validatie kan maanden duren: wat het langst duurt start je eerst. Stoom en reiniging komen in die beoordeling ook langs. Ze eerst nakijken is goed in een fabriek zonder zulke regels.",
     },
   ],
 };

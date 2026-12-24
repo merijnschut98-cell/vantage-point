@@ -446,7 +446,7 @@ export default {
       options: ["Check whether steam and the cleaning station can handle the larger batch too","Start change control and have it checked whether validation batches are needed","Run a trial batch at the large scale and arrange the paperwork afterwards","Have the agitator supplier declare in writing that the larger batch is safe"],
       answer: "Start change control and have it checked whether validation batches are needed",
       close: "Check whether steam and the cleaning station can handle the larger batch too",
-      why: "In pharma a new batch size goes through change control, and validation can take months: start the longest item first. Checking utilities is needed too, and comes first in a plant without such rules.",
+      why: "In pharma a new batch size goes through change control, and validation can take months: start the longest item first. Steam and cleaning come up in that review too. Checking them first is right in a plant without such rules.",
     },
   ],
 };
