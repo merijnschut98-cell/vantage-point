@@ -68,7 +68,7 @@ export default {
       options: ['Plan klus X in en informeer de klanten, en ruil naar klus Y als de vergunning te laat blijkt', 'Laat de ploeg zonder klus tot de vergunning van klus X er is, om de prioriteitsvolgorde te houden', 'Plan klus X in en laat de ploeg het kabeltracé al voorbereiden, zodat de vergunning kan volgen', 'Plan klus Y op die dagen, en laat klus X de planning in gaan zodra de vergunning binnen is'],
       answer: 'Plan klus Y op die dagen, en laat klus X de planning in gaan zodra de vergunning binnen is',
       close: 'Plan klus X in en informeer de klanten, en ruil naar klus Y als de vergunning te laat blijkt',
-      why: 'Een klus komt pas in de planning als alles klaar is, ook de vergunning. Klus Y is klaar en houdt de ploeg aan het werk. Klus X aankondigen en later ruilen is goed als de vergunning zo goed als zeker maandag komt; hier kan het woensdag worden, en dan krijgen 80 klanten een tweede brief.',
+      why: 'Een klus komt pas in de planning als alles klaar is, ook de vergunning. Klus Y is klaar en houdt de ploeg aan het werk. Klus X aankondigen en later ruilen kan alleen als de vergunning zo goed als zeker op tijd komt; hier kan het woensdag worden, en dan krijgen 80 klanten een tweede brief.',
     },
     {
       id: 'b7',
@@ -262,7 +262,7 @@ export default {
       options: ['Stuur de monteur naar storing B en laat het bedrijfsvoeringscentrum storing A herstellen met schakelen op afstand', 'Stuur de monteur eerst naar storing A, want daar zitten de meeste klanten zonder stroom', 'Houd de monteur op het depot tot het bedrijfsvoeringscentrum storing A heeft afgehandeld en stuur hem dan naar de grootste storing', 'Stuur de monteur naar storing A, want schakelen op afstand is op een koude avond minder betrouwbaar'],
       answer: 'Stuur de monteur naar storing B en laat het bedrijfsvoeringscentrum storing A herstellen met schakelen op afstand',
       close: 'Stuur de monteur eerst naar storing A, want daar zitten de meeste klanten zonder stroom',
-      why: 'Storing A is binnen minuten vanuit het bedrijfsvoeringscentrum hersteld, dus de monteur is het meest waard bij storing B, waar een zorginstelling op een koude avond zonder stroom zit. Had storing A een monteur ter plaatse nodig, dan wegen de 1.100 klanten zwaar en kan de volgorde omdraaien.',
+      why: 'Storing A is binnen minuten vanuit het bedrijfsvoeringscentrum hersteld, dus de monteur is het meest waard bij storing B, waar een zorginstelling op een koude avond zonder stroom zit. Was bij storing A een monteur ter plaatse nodig, dan zouden de 1.100 klanten zwaar wegen en kon de volgorde omdraaien.',
     },
     {
       id: 'b25',

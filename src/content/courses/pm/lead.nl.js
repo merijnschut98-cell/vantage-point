@@ -1466,6 +1466,7 @@ export default {
       practice: [
         {
           q: 'Een collega levert een rapport met een duidelijke rekenfout op de samenvattingspagina. Wat is de beste manier om het te zeggen?',
+          kind: 'best',
           options: [
             'Je belangstelling noemen, de fout concreet aanwijzen en vragen wat zou helpen',
             'De fout stilletjes verbeteren, zodat de collega zich niet druk hoeft te maken',
@@ -1473,7 +1474,8 @@ export default {
             'De fout concreet aanwijzen, maar zonder te zeggen dat je het goed met de collega voorhebt',
           ],
           answer: 'Je belangstelling noemen, de fout concreet aanwijzen en vragen wat zou helpen',
-          why: 'Betrokkenheid en een concrete aanwijzing samen zijn Radical Candor. Alleen de fout noemen mist de betrokkenheid, zwijgen mist de uitdaging, en “slordig” is een etiket.',
+          close: 'De fout concreet aanwijzen, maar zonder te zeggen dat je het goed met de collega voorhebt',
+          why: 'Een fout op de samenvattingspagina is pijnlijk. Zeg je erbij dat je het goed bedoelt, dan kan de collega het horen en er iets mee doen: dat is Radical Candor. Alleen de fout aanwijzen is genoeg als de collega al weet dat je aan zijn kant staat. Zwijgen helpt niet, en “slordig” is een etiket.',
         },
       ],
       situation: {

@@ -48,7 +48,7 @@ export default {
       options: ['Give a short presentation of your firm’s approach first, so they see at once what you can do for them', 'Open with a list of questions and tell them you will ask them one after the other, in a fixed order', 'Say that you mainly want to listen and end with a concrete next step, and ask whether that is okay', 'Say that you are here to listen and leave the shape of the hour open, so that the talk stays free'],
       answer: 'Say that you mainly want to listen and end with a concrete next step, and ask whether that is okay',
       close: 'Say that you are here to listen and leave the shape of the hour open, so that the talk stays free',
-      why: 'He expects a sales pitch. If you say at once that you want to listen and how the hour will end, he knows that nothing is being sold. Leaving the structure open is fine with someone you already know; now he keeps waiting for the pitch. A fixed list of questions feels like an interrogation.',
+      why: 'He expects a sales pitch. If you say at once that you want to listen and how the hour will end, he knows nothing is being sold and something will come of it. Leaving the structure open is fine with someone you already know; now he keeps waiting for the pitch. A fixed list of questions feels like an interrogation.',
     },
     {
       id: 'b5',
@@ -478,7 +478,7 @@ export default {
       options: ['“What will you do with the result once it is ready?”', '“What decision will this help you make?”', '“Who gets the report first?”', '“Is a reorganisation planned?”'],
       answer: '“What decision will this help you make?”',
       close: '“What will you do with the result once it is ready?”',
-      why: 'With a decision he has to name something concrete, and that is where a reorganisation comes up by itself. “What will you do with the result” is good too, but leaves room for “read it first”; it wins when you hardly know him yet and want to start more gently. Asking straight about a reorganisation gives away your suspicion.',
+      why: 'With a decision he has to name something concrete, and that is where a reorganisation comes up by itself. “What will you do with the result” is good too, but leaves room for “let us read it first”; it wins when you hardly know him and want to start gently. Asking straight about a reorganisation gives away your suspicion.',
     },
     {
       id: 'b41',

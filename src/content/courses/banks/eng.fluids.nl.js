@@ -192,7 +192,7 @@ export default {
       ],
       answer: 'Bouw de parallelle leiding: het debiet verdeelt zich over twee leidingen, dus de drukval zakt naar een fractie en er gaat geen productie verloren',
       close: 'Vervang de leiding door een grotere diameter: de drukval daalt het meest en de pomp heeft jaren lang de minste energie nodig',
-      why: 'Twee gelijke leidingen dragen elk de helft van het debiet. De drukval zakt dan naar zo’n kwart en de fabriek blijft draaien. Een grotere leiding werkt ook, maar kost hier tien dagen productie; die wint als de fabriek toch al stilligt. Een sterkere pomp blijft betalen voor de hoge wrijving, die met het kwadraat van het debiet stijgt.'
+      why: 'Twee gelijke leidingen dragen elk de helft van het debiet. De drukval zakt dan tot onder de helft, ook bij het hogere debiet, en de fabriek blijft draaien. Een grotere leiding werkt ook, maar kost tien dagen productie; die wint als de fabriek toch stilligt. Een sterkere pomp blijft betalen voor de hoge wrijving.'
     },
     // ---- pumps: Pompen ----
     {

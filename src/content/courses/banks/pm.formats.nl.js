@@ -225,7 +225,7 @@ export default {
       options: ['Je vraagt wat nog open is; staat alles vast, dan noem je het een presentatie', 'Je voert het uit zoals gevraagd, maar meldt in de uitnodiging dat het organogram vaststaat', 'Je voert het uit zoals gevraagd, want het gevoel erbij te horen telt', 'Je wijst de werksessie af en laat haar aan een andere facilitator over'],
       answer: 'Je vraagt wat nog open is; staat alles vast, dan noem je het een presentatie',
       close: 'Je voert het uit zoals gevraagd, maar meldt in de uitnodiging dat het organogram vaststaat',
-      why: 'Het organogram staat al vast, dus vraag eerst wat er nog open is. Is dat niets, dan is het geen werksessie maar een presentatie, en noem je het zo. Met een waarschuwing in de uitnodiging heet het nog steeds een werksessie. Die past als de sponsor niets meer kan bijsturen en je de medewerkers toch eerlijk wilt informeren.',
+      why: 'Het organogram staat al vast, dus vraag eerst wat er nog open is. Is dat niets, dan is het geen werksessie maar een presentatie, en noem je het zo. Met een waarschuwing in de uitnodiging heet het nog steeds een werksessie. Die past als er onder het organogram nog echt iets te kiezen is, zoals wie welke taak krijgt.',
     },
     {
       id: 'b21',

@@ -196,7 +196,7 @@ export default {
       options: ['Eerst de teamleiders met kernboodschappen bijpraten; zij vertellen het dan hun teams', 'Volgende week één town hall voor de drie groepen tegelijk houden, in plaats van een mail', 'Met de aankondiging wachten tot de check helemaal is uitgewerkt en getest', 'De mail vrijdag zoals gepland sturen, maar de vijf teamleiders er vooraf over bellen'],
       answer: 'Eerst de teamleiders met kernboodschappen bijpraten; zij vertellen het dan hun teams',
       close: 'De mail vrijdag zoals gepland sturen, maar de vijf teamleiders er vooraf over bellen',
-      why: 'Leidinggevenden horen het voor hun teams, zodat ze vragen kunnen beantwoorden. Een plan per groep zegt wat er verandert, wanneer, waarom, wat er verwacht wordt en waar je terecht kunt. De mail met een belronde vooraf wint als er weinig tijd is, maar dan krijgen de teamleiders een mail zonder kernboodschappen voor hun vragen.',
+      why: 'Leidinggevenden horen het voor hun teams, zodat ze vragen kunnen beantwoorden. Een plan per groep zegt wat er verandert, wanneer, waarom, wat er verwacht wordt en waar je terecht kunt. De mail met een belronde vooraf wint als er weinig tijd is, maar dan krijgen de planners en ploegleiders een mail zonder kernboodschappen voor hun vragen.',
     },
     {
       id: 'b18',

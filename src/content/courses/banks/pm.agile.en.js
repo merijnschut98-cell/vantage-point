@@ -260,7 +260,7 @@ export default {
       options: ['Record several measurement types for one product, visible to the supervisor in the next sprint review', 'Build the tablet screen with the full set of measurement fields, not yet connected, so the layout can be reviewed', 'Record one measurement type, the thickness, for one product on one tablet, visible to the supervisor', 'Design the database for the complete range of measurement types and products, before building anything'],
       answer: 'Record one measurement type, the thickness, for one product on one tablet, visible to the supervisor',
       close: 'Record several measurement types for one product, visible to the supervisor in the next sprint review',
-      why: 'The question asks for the smallest slice that already works from tablet to supervisor. One measurement for one product is that, and the supervisor sees it at once. Several measurements work end to end too, but come later; that is right when one measurement gives the inspector nothing. A loose screen or a database does not work yet.',
+      why: 'The question asks for the smallest slice that already works from tablet to supervisor. One measurement for one product is that, and the supervisor sees it. Several measurements work end to end too, but are bigger and come later; that is right when one measurement gives the inspector nothing. A loose screen or a database does not work yet.',
     },
     {
       id: 'b26',

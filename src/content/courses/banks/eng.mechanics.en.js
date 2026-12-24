@@ -411,7 +411,7 @@ export default {
       options: ["The saving is real for a beam in bending, so check first whether this member really just pulls and does not bend","In tension the saving disappears: E over density is about equal, so equal stiffness means about equal weight","Titanium is stronger than steel, so a thinner rod gives the same stiffness and weighs far less","The saving is about 40%, the difference in density, since the weight of a rod follows its density alone"],
       answer: "In tension the saving disappears: E over density is about equal, so equal stiffness means about equal weight",
       close: "The saving is real for a beam in bending, so check first whether this member really just pulls and does not bend",
-      why: "To keep the same stretch, a material with a lower E needs a larger area, and the lower density is eaten by that larger volume. Because E over density is almost the same for steel, aluminium and titanium, there is no weight gain. Only in bending, where thickness counts cubed, can a lighter material win.",
+      why: "To keep the same stretch, a material with a lower E needs a larger area, and the lower density is eaten by that larger volume. Because E over density is almost the same for steel, aluminium and titanium, there is no weight gain. A lighter material wins only in bending, where thickness counts cubed; this member pulls.",
     },
     {
       id: "b40",
