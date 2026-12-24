@@ -8,15 +8,15 @@ export default {
       "pre": [
         {
           "lintOk": "Een zwakke projectleider de schuld geven is de gewone eerste verklaring; de les wijst bij gelijk uitlopen op capaciteit.",
-          "q": "In je project lopen de acties bij iedereen in het team uit, ongeveer evenveel, week na week. Wat is de meest waarschijnlijke oorzaak?",
+          "q": "Het doel is helder en je vraagt elke week naar de acties. Toch lopen ze bij iedereen in het team uit, ongeveer evenveel. Wat is de meest waarschijnlijke oorzaak?",
           "options": [
             "Weerstand tegen de verandering",
-            "Een onduidelijk doel",
+            "Te weinig druk van de sponsor",
             "Mensen hebben de uren niet",
             "Een zwakke projectleider"
           ],
           "answer": "Mensen hebben de uren niet",
-          "why": "Loopt iedereen gelijkmatig uit, dan is het meestal capaciteit: te weinig uren voor het werk. Weerstand zie je bij sommige mensen, niet bij allemaal."
+          "why": "Loopt iedereen gelijkmatig uit, dan is het meestal capaciteit: te weinig uren voor het werk. Weerstand zie je bij sommige mensen, niet bij allemaal, en meer druk maakt geen uren vrij."
         }
       ],
       "parts": [
@@ -1618,16 +1618,15 @@ export default {
           "why": "Achteraf beslissen nodigt iedereen uit om het resultaat op zijn eigen manier te lezen."
         },
         {
-          "lintOk": "Bord en agenda zijn gewone, omkeerbare onderdelen van een experiment; ze staan er om tegenover de schakelprocedure te kiezen.",
           "q": "Je team wil snel experimenteren. Welk onderdeel hoort nooit in zo’n experiment thuis?",
           "options": [
             "Hoe planners materiaal bevestigen",
-            "Waar het planbord hangt",
-            "De volgorde van de agendapunten in het overleg",
+            "De volgorde waarin ploegen hun klussen krijgen",
+            "Wie de klant belt als een klus uitloopt",
             "De stappen van een schakelprocedure"
           ],
           "answer": "De stappen van een schakelprocedure",
-          "why": "Veiligheidsprocedures, zoals de stappen om netdelen veilig uit en in te schakelen, test je niet met vallen en opstaan."
+          "why": "Veiligheidsprocedures, zoals de stappen om netdelen veilig uit en in te schakelen, test je niet met vallen en opstaan. De andere drie kun je na een slechte week gewoon terugdraaien."
         },
         {
           "q": "Een team test een nieuwe werkwijze en voert tegelijk een tweede wijziging in. Wat gaat er mis?",
@@ -2336,16 +2335,16 @@ export default {
       "said": "Wat je hoort in projecten: “Het kan me niet schelen hoe, maandag moet dit af zijn. Anders bel ik je baas.”",
       "recall": [
         {
-          "lintOk": "Je eigen schuld weerleggen is de eerste reflex onder druk; de les vraagt tempo eruit, erkennen en terugbellen.",
+          "lintOk": "Uitleggen hoe het kwam is de eerste reflex onder druk en voelt als verdedigen; de les vraagt tempo eruit, erkennen en terugbellen.",
           "q": "Wat doe je als eerste als een klant flink druk zet?",
           "options": [
-            "Uitleggen waarom de vertraging niet jouw schuld is",
+            "Uitleggen waardoor de vertraging is ontstaan",
             "Beloven dat je je uiterste best doet om het te halen",
             "Tempo eruit, druk erkennen, zeggen wanneer je terugbelt",
-            "Meteen naar zijn eigen baas escaleren om steun te krijgen"
+            "Meteen twee opties voorleggen en hem laten kiezen"
           ],
           "answer": "Tempo eruit, druk erkennen, zeggen wanneer je terugbelt",
-          "why": "Rust en een duidelijk terugbelmoment werken beter dan verdedigen of beloven in het heetst van de strijd."
+          "why": "Rust en een duidelijk terugbelmoment werken beter dan verdedigen of beloven in het heetst van de strijd. Opties komen daarna, als je de feiten kent."
         },
         {
           "lintOk": "Alle vier zijn vragen die je onder druk echt stelt; alleen de vraag wat hij moet laten zien raakt de behoefte.",
@@ -2660,16 +2659,15 @@ export default {
           "why": "Een vage toezegging laat iemand ja zeggen zonder iets te hoeven doen. De nieuwe vragen houden het besluit open. De term pocket veto komt uit de Amerikaanse politiek: gaat het Congres uiteen voor de tien tekendagen om zijn, dan stopt de president een wet door niet te tekenen. Daar valt niet eens over te stemmen."
         },
         {
-          "lintOk": "Om een belofte vragen is de gewone reflex bij twijfel; de les vraagt wie er nog meer achter moet staan.",
           "q": "Iemand knikt in de stuurgroep, maar je vermoedt dat de eigen baas er anders over denkt. Welke vraag aan die persoon helpt het meest?",
           "options": [
             "“Wie moet hier nog meer achter staan?”",
-            "“Kun je me beloven dat je het uitvoert?”",
+            "“Sta je hier zelf helemaal achter?”",
             "“Waarom zei je dit niet in het overleg?”",
             "“Zal ik het zelf aan je baas vragen?”"
           ],
           "answer": "“Wie moet hier nog meer achter staan?”",
-          "why": "Vragen wie er nog meer achter moet staan brengt de echte beslisser in beeld zonder iemand te beschuldigen; de andere vragen drukken of gaan om de persoon heen."
+          "why": "Vragen wie er nog meer achter moet staan brengt de echte beslisser in beeld zonder iemand te beschuldigen. Naar de eigen steun vragen levert weer een ja op; de andere twee verwijten iets of gaan om de persoon heen."
         }
       ],
       "practice": [
@@ -3618,23 +3616,22 @@ export default {
           "options": [
             "Dan kan de sponsor het je later niet meer verwijten",
             "Het maakt de rest van de analyse geloofwaardig",
-            "Het beschermt de klant tegen schuldvragen",
-            "Zo kun je de andere oorzaken in het gesprek overslaan"
+            "Het houdt de mensen in je team buiten de analyse",
+            "Het maakt het slechte nieuws voor de sponsor minder hard"
           ],
           "answer": "Het maakt de rest van de analyse geloofwaardig",
           "why": "Als jij je eigen fouten noemt, vertrouwt de sponsor je kijk op de rest."
         },
         {
-          "lintOk": "Eerst het team of de klant inlichten is een begrijpelijke en riskante keuze; de les zegt eerst je eigen manager.",
           "q": "Je moet de sponsor vertellen dat het project niet te redden is zoals het loopt. Met wie praat je daarvóór?",
           "options": [
-            "Met een paar sleutelpersonen uit het projectteam",
-            "Met de baas van de sponsor",
+            "Met je projectteam",
+            "Met de stuurgroepleden",
             "Met je eigen manager",
-            "Met de klant, zodat die niet wordt verrast"
+            "Met niemand, hij hoort het eerst"
           ],
           "answer": "Met je eigen manager",
-          "why": "Je bureau mag niet verrast worden, en je manager kan je helpen voorbereiden."
+          "why": "Je bureau mag niet verrast worden, en je manager kan je helpen voorbereiden. Hoort het team of de stuurgroep het eerder, dan kan het de sponsor bereiken voordat jij er bent."
         },
         {
           "q": "Wat staat er in een goede nieuwe afspraak na een herstart?",
@@ -3910,11 +3907,11 @@ export default {
           "options": [
             "Meteen oppakken als hij klein genoeg is",
             "Het hele herstelplan opnieuw opstellen",
-            "De sponsor laten kiezen tussen wens en herstel",
+            "In het herstel ruilen tegen een even grote must have",
             "Op een lijst zetten voor na het herstel"
           ],
           "answer": "Op een lijst zetten voor na het herstel",
-          "why": "Nieuwe wensen buiten de deur houden beschermt de must haves en het team."
+          "why": "Nieuwe wensen buiten de deur houden beschermt de must haves en het team. Ruilen met een must have raakt juist wat je voor het resultaat nodig hebt."
         },
         {
           "q": "Welke afspraak maak je vooraf voor het geval het herstel niet werkt?",
