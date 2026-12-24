@@ -630,13 +630,13 @@ export default {
           "kind": "all",
           "options": [
             "Lowering your bottom line",
-            "A shorter final report",
+            "A shorter final report, as they have little time to read",
             "A flexible start date",
             "Extra days of work with no invoice",
             "A handover to their planner"
           ],
           "answers": [
-            "A shorter final report",
+            "A shorter final report, as they have little time to read",
             "A flexible start date",
             "A handover to their planner"
           ],
@@ -2191,9 +2191,9 @@ export default {
           "why": "It tells you what the comparison is: a budget, another quote, or a target. The others give ground or pressure before you know."
         },
         {
-          "q": "A client wants a lower total. You only lower it if you get something in return, without touching your day rate. What can you trade with?",
+          "q": "A client wants a lower total. You want to keep your day rate, and you only lower the total if you get something in return. What can you ask for?",
           "options": [
-            "Removing the scope section from the proposal",
+            "Dropping the description of the scope from your proposal",
             "Dropping your change request process for this client",
             "Faster payment terms or a longer commitment",
             "Doing the extra work in the weekends instead"

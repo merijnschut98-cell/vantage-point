@@ -590,7 +590,7 @@ export default {
           "why": "Daardoor missen mensen ruilen tussen punten waar beide kanten beter van worden."
         },
         {
-          "q": "Je onderhandelt met inkoop over een verlenging en wilt weten wat er aan hun kant speelt, niet alleen of hun standpunt klopt. Welke vraag past daarbij?",
+          "q": "Je onderhandelt met inkoop over een verlenging. Je wilt begrijpen wat er aan hun kant speelt, en niet alleen hun standpunt testen. Welke vraag past daarbij?",
           "options": [
             "“Is dit echt de beste prijs die jullie ons voor deze klus kunnen geven?”",
             "“Hoe lang blijft deze prijs voor ons staan?”",
@@ -630,13 +630,13 @@ export default {
           "kind": "all",
           "options": [
             "Je ondergrens verlagen",
-            "Een korter eindrapport",
+            "Een korter eindrapport, omdat zij weinig leestijd hebben",
             "Een flexibele startdatum",
             "Extra dagen werk zonder rekening",
             "Een overdracht aan hun planner"
           ],
           "answers": [
-            "Een korter eindrapport",
+            "Een korter eindrapport, omdat zij weinig leestijd hebben",
             "Een flexibele startdatum",
             "Een overdracht aan hun planner"
           ],
@@ -1715,9 +1715,9 @@ export default {
             "Herkennen, negeren, dan afwachten of hij er zelf mee ophoudt",
             "Herkennen, openlijk benoemen, dan dezelfde tactiek terugspelen",
             "Benoemen, de kamer verlaten, dan met een nieuw bod terugkomen",
-            "Herkennen, openlijk benoemen, dan vragen of hij eerlijk is"
+            "Herkennen, openlijk benoemen, dan vragen of dit eerlijk spel is"
           ],
-          "answer": "Herkennen, openlijk benoemen, dan vragen of hij eerlijk is",
+          "answer": "Herkennen, openlijk benoemen, dan vragen of dit eerlijk spel is",
           "why": "Zodra een tactiek benoemd is en de eerlijkheid ervan ter discussie staat, verliest hij meestal zijn kracht."
         },
         {
@@ -2191,9 +2191,9 @@ export default {
           "why": "Die vertelt je wat de vergelijking is: een budget, een andere offerte, of een doelstelling. De andere geven al toe of zetten druk voordat je het weet."
         },
         {
-          "q": "Een klant wil een lager totaalbedrag. Je verlaagt het alleen als er iets tegenover staat, maar niet op je dagtarief. Waarmee kun je ruilen?",
+          "q": "Een klant wil een lager totaalbedrag. Je dagtarief wil je houden, en het totaal verlaag je alleen als er iets tegenover staat. Wat kun je daarvoor vragen?",
           "options": [
-            "Het scopedeel uit het voorstel weghalen",
+            "De afbakening van het werk uit je voorstel schrappen",
             "Je proces voor wijzigingsverzoeken voor deze klant schrappen",
             "Een snellere betaling of een langere verbintenis",
             "Het extra werk in plaats daarvan in het weekend doen"
