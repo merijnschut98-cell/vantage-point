@@ -16,7 +16,7 @@ export default {
             '“Good idea. Just put it on the list for now.”',
           ],
           answer: '“Yes, and we could start by the door, with a few.”',
-          why: 'The watering is a real question, and it will come. If it comes first, the idea has shrunk before you know it. This lesson shows how to add something first, without promising that it will happen.',
+          why: 'With “yes, and” you think along, and he goes on about his plants. Who will water them is a good question, but ask it first and he has to defend his idea at once. “Put it on the list” closes the conversation.',
         },
       ],
       parts: [
@@ -228,7 +228,7 @@ export default {
             'With the part of his idea that you can use',
           ],
           answer: 'With the part of his idea that you can use',
-          why: 'An idea that can’t be done often holds a wish that is sound. Start with the reason against, and that is all he hears. This lesson also covers saying an honest no when it really can’t be done.',
+          why: 'In an idea that can’t be done there is often something that is right. Name that first, and he notices that it pays to think along. Start with why it can’t be done, and that is mostly what he remembers. You give the reason afterwards, honestly.',
         },
       ],
       parts: [
@@ -395,16 +395,16 @@ export default {
           why: 'First what is good, then something beside it, then the fourteen plates as a question for you both. Otherwise it is a supermarket lasagne and an offended father.',
         },
         {
-          q: 'A colleague has an idea to make people wait less at the desk, and you are discussing it with them. What are you doing with each of these sentences?',
+          q: 'A colleague wants visitors to sign in with their phones from now on, so that they wait less at the desk. You are discussing it with him. What are you doing with each of these sentences?',
           kind: 'match',
           hint: 'Find the sentence that puts something beside the idea first.',
           pairs: [
-            ['“Less waiting at the desk, I’m for that.”', 'Naming the useful part'],
-            ['“Yes, and we could start on the busy days.”', 'Adding to it'],
-            ['“What do we do for people without a phone?”', 'The problem as a question'],
-            ['“It won’t happen this season, the system is fixed.”', 'An honest no'],
+            ['“Less waiting at the desk, I’m for that.”', 'You name what is good about his idea'],
+            ['“Yes, and we could start on the busy days.”', 'You add something to his idea'],
+            ['“What do we do for people without a phone?”', 'You name a problem, as a question'],
+            ['“It won’t happen this season, the system is fixed.”', 'You say honestly that it can’t be done now'],
           ],
-          why: 'Four sentences, four jobs. The order depends on the case, except with danger: that comes first.',
+          why: 'With “I’m for that” you support what he wants to achieve. “Yes, and” adds something. Put a problem as a question, and he can help think of a solution. And if it really can’t be done, you just say so, and give the reason.',
         },
       ],
       situation: {
@@ -438,7 +438,7 @@ export default {
             'You talk more slowly yourself and ask for turns',
           ],
           answer: 'You talk more slowly yourself and ask for turns',
-          why: 'Your own pace is something you can choose. Shouting “calm down” adds a third loud voice. This lesson shows what can follow that first sentence, and when calming is no longer the job.',
+          why: 'If you talk more slowly, others often follow by themselves. And when they take turns they can hear each other again. Shouting “calm down” adds a third loud voice. If you pick a winner, the other one stops listening.',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
       ],
@@ -615,19 +615,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each moment in a heated meeting to what it needs.',
+          q: 'You lead a meeting in which two colleagues are getting more and more heated. What do you do at each of these four moments?',
           kind: 'match',
           hint: 'Are they talking over each other, is it repeating, or can someone get hurt?',
           pairs: [
-            ['They talk over each other and nobody finishes a sentence', 'Speak slower and hand out turns'],
-            ['One of the two says: “Nobody hears me here”', 'Give back what you hear'],
-            ['The same round for the third time, and it turns personal', 'A break with a time and a task'],
+            ['They talk over each other and nobody finishes a sentence', 'Slow down yourself and let them take turns'],
+            ['One of the two says: “Nobody listens to me”', 'Repeat in your own words what that person says'],
+            ['They say the same for the third time, and it turns personal', 'Call a break, with a time and a task'],
             ['Someone lifts a chair and threatens with it', 'Stop and get the manager at once'],
           ],
-          why: 'Choose per minute. With the chair there is nothing left to smooth over.',
+          why: 'If they talk over each other, taking turns helps. If someone doesn’t feel heard, you show that you are listening. If it goes round in circles, only some distance helps. And if someone threatens violence, the talk is over and safety comes first.',
         },
         {
-          q: 'On the back seat two children are fighting over the window. After five minutes it is about who started last year. What do you do?',
+          q: 'You are driving to your holiday. On the back seat two children are fighting over the window. After five minutes it is about who started last year. What do you say?',
           hint: 'Is anything new still coming out of this round?',
           options: [
             '“Who did start it last year, actually? Tell me.”',
@@ -636,7 +636,7 @@ export default {
             '“Surely you both want to have a nice holiday?”',
           ],
           answer: '“At the next petrol station we are going to stop.”',
-          why: 'It goes round and nobody knows why any more. A stop with ice cream is calling a break for experts. You don’t mean going home, and they know it.',
+          why: 'The fight stopped being about the window long ago, so an answer solves nothing. A short stop separates them for a moment, and after that they start again more calmly. Asking who started keeps the fight going. And they won’t believe that you are going home.',
         },
       ],
       situation: {
@@ -670,7 +670,7 @@ export default {
             'You promise that you will sort the clothes out yourself today',
           ],
           answer: 'You honour the point, say who picks it up and ask today’s question',
-          why: 'Someone who knows the point won’t vanish can let go of it. This lesson also has you weigh first whether the side track may be the real subject.',
+          why: 'Once they know who picks up the point, they can let go of it. If you only say it isn’t on the agenda, someone feels cut off. Sorting out the clothes yourself sounds kind, but you may be promising something that isn’t yours to decide.',
         },
       ],
       parts: [
@@ -776,7 +776,7 @@ export default {
           why: 'This is no side track: it can damage the collection and it can’t wait. Parking is fine for a door that sticks, not for water above a painting.',
         },
         {
-          q: 'A colleague talks for five minutes about the signs in the corridor that keep coming loose, while you are planning the summer. Which sentences honour the point itself? Choose all that are right.',
+          q: 'You are planning the summer. A colleague keeps talking about the signs in the corridor, which keep coming loose. You want to get back to the plan, but first he has to notice that you understand his problem. Which sentences do that? Select all that apply.',
           kind: 'all',
           hint: 'In which sentences does he recognise his own story?',
           options: [
@@ -790,7 +790,7 @@ export default {
             '“So you stick those signs back up every single week.”',
             '“Annoying, a sign that is on the floor again the next day.”',
           ],
-          why: 'His own story comes back and the seriousness fits. After “I hear you, but” he remembers the but. The other two shrink it.',
+          why: 'Here he hears back what goes wrong and what it costs him. After “I hear you, but” he mostly remembers that he has to stop. “Quite a story” and “everyone has a complaint” say nothing about the signs and make him look like a moaner.',
         },
         {
           q: 'You are chairing a meeting and a colleague keeps coming back to the slow hand scanner. You do not repair it, but you see the system administrator on Tuesday. Which sentence sets the point aside properly?',
@@ -819,7 +819,7 @@ export default {
         },
         {
           q: 'You are chairing a meeting about the stock count. A colleague has drifted off to the Christmas hamper. Which one sentence best brings you all back?',
-          hint: 'Lay each sentence beside the three steps. What is missing?',
+          hint: 'What does he want to hear before he lets go of the hamper?',
           options: [
             '“That hamper matters, I’ll ask on Friday. Now: who counts hall two?”',
             '“That hamper really matters. But for now: who counts hall two?”',
@@ -846,16 +846,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Put in the right order how you handle a side track.',
+          q: 'You lead a meeting and a colleague starts on something that is not on the agenda. Put what you do in the right order.',
           kind: 'order',
           hint: 'What do you need to know before you interrupt someone?',
           items: [
-            'You check whether the side track is the real subject',
-            'You say their name and honour the point itself',
-            'You say who picks it up and on which day',
-            'You put the question at hand to someone',
+            'You check whether this may matter more than the agenda',
+            'It doesn’t: you say his name and that you see his point',
+            'You say who will pick up his point and on which day',
+            'You ask someone the question the meeting was about',
           ],
-          why: 'Weigh first, or you park the most important point of the morning. Then credit, agreement and question.',
+          why: 'Sometimes the other point is more urgent, so you look at that first. If not, he wants to know that you heard him and when his point gets its turn. Only then can he let go of it and listen to the next question.',
         },
         {
           q: 'At your parents’ table the talk has been about pineapple on pizza for fifteen minutes, while the pizza still has to be ordered. Which sentence brings you back?',

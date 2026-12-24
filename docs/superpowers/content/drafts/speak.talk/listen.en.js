@@ -16,7 +16,7 @@ export default {
             'You wait a few counts, there may be something more to come',
           ],
           answer: 'You wait a few counts, there may be something more to come',
-          why: 'Two sentences are often just the run-up. Your idea may be good, but you do not know yet whether it fits his problem. In this lesson you hear what can come after that silence.',
+          why: 'Two sentences are often just the beginning. Your idea may be good, but you don’t know yet whether it fits his problem. If you wait a moment, he will often go on by himself.',
         },
       ],
       parts: [
@@ -97,7 +97,7 @@ export default {
       said: 'What you may hear after a good summary: “Yes. And do you know what else?”',
       recall: [
         {
-          q: 'Wilma comes in. “The varnish has been rejected.” She leafs through her papers, as if she is still looking for something. You know who deals with varnish. What do you do first?',
+          q: 'Wilma from the boatyard comes in. “The varnish has been rejected.” She leafs through her papers, as if she is still looking for something. You know who deals with varnish. What do you do first?',
           hint: 'Look at what she is doing with those papers.',
           options: [
             'You tell her who to call, so that she loses no time',
@@ -106,7 +106,7 @@ export default {
             'You sum up: “The varnish has been rejected. Is that it?”',
           ],
           answer: 'You look at her and wait until she has found what it is',
-          why: 'She is still looking, so there is more to come. The question about the boats is a good one, for later. Ask it now and the talk goes on about your subject. And you can only sum up when there is something to sum up.',
+          why: 'She is still looking for something, so her story isn’t finished. If you talk now, you may never hear what she wanted to show you. Asking how many boats is a good question for later. With a name to call, you solve something you only half know.',
         },
         {
           q: 'A sailmaker tells you: “I get the sizes by mail, by app and on a scrap of paper. Yesterday I cut a sail to the old size.” Which summary gives back what he said?',
@@ -163,18 +163,18 @@ export default {
           why: 'It costs you one honest sentence, and you get the part you missed. A lucky-guess summary looks like listening. But if he says “sure”, you still do not know what happened.',
         },
         {
-          q: 'Freek talks for five minutes about one customer: first he wanted oak, then teak, now oak again. “And it still has to be done by Friday.” What is the best summary?',
+          q: 'Freek talks for five minutes about one customer: first he wanted oak, then teak, now oak again. “And it still has to be done by Friday.” You want to show that you have understood his whole problem. What is the best summary?',
           kind: 'best',
           hint: 'Which sentence would Freek put on a note himself?',
           options: [
-            '“The wood changed twice, and Friday stayed Friday. Is that it?”',
+            '“The wood changed twice, but it still has to be done by Friday. Is that it?”',
             '“The customer chose oak, then teak and now oak again. Is that it?”',
             '“You have a customer who does not know what he wants. Is that it?”',
             '“You think that you are not going to make it by Friday. Is that it?”',
           ],
-          answer: '“The wood changed twice, and Friday stayed Friday. Is that it?”',
+          answer: '“The wood changed twice, but it still has to be done by Friday. Is that it?”',
           close: '“The customer chose oak, then teak and now oak again. Is that it?”',
-          why: 'The pinch is between the changes and the Friday, and this sentence has both. Listing the kinds of wood is correct too, and best if you only want to check the order. But the Friday is missing, and that is what he ended on. That he will not make it is something he did not say.',
+          why: 'His problem is that the wood changes and the date doesn’t, and this sentence names both. Listing the kinds of wood is handy if you want to check the order, but then the Friday is missing. He didn’t say he won’t make it, or that the customer has no idea.',
         },
       ],
       practice: [
@@ -222,7 +222,7 @@ export default {
             'That he blames you for that thing',
           ],
           answer: 'That it cost him a lot of trouble',
-          why: 'You hear that in “finally” and “wretched”. He may want another machine too, but he said nothing about that. In this lesson you give back a second message like this one.',
+          why: 'You don’t say “finally” and “wretched” about something that went smoothly. Whether he wants another machine or blames you, you don’t know: he said nothing about that.',
         },
       ],
       parts: [
@@ -426,7 +426,7 @@ export default {
             'You calmly repeat what the trial will bring him',
           ],
           answer: 'You ask what must not go wrong for him in this trial',
-          why: 'Two good answers did not help, so it is probably about something he has not mentioned yet. That he does not want to join in is a guess, and not a kind one. In this lesson you learn how to ask about it.',
+          why: 'Two good answers did not help, so it is probably about something he has not mentioned yet. With an open question he can still say it. That he does not want to join in is a guess, and not a kind one.',
         },
       ],
       parts: [
@@ -572,7 +572,7 @@ export default {
           why: 'She can carry on without explaining anything, and later she chooses what she tells. “Do you want to tell us what’s going on?” is kindly meant, but now five others are waiting for the answer. Then it is quite hard to say no.',
         },
         {
-          q: 'A mechanic reads your proposal. “If I write it down, soon everyone will know it was me.” Who may read the list is not up to you. What can you say? Choose all correct answers.',
+          q: 'You suggest that mechanics write their mistakes on a list, to learn from them. One mechanic says: “Then soon everyone will know it was me.” Who may read the list is not up to you. What can you say? Select all that apply.',
           kind: 'all',
           hint: 'First cross out what you cannot live up to.',
           options: [
@@ -587,7 +587,7 @@ export default {
             '“Who do you think should not read it?”',
             '“What happened the last time someone wrote something down?”',
           ],
-          why: 'One sentence gives back his worry, the two questions go a layer deeper. The promise sounds the most reassuring of all, and you cannot keep it. That everyone makes mistakes is true, but it makes his worry small.',
+          why: 'You show that you understand his worry, or you ask where it comes from. Promising that nothing will be done with it sounds nicest, but that is not up to you. That everyone gets something wrong now and then is true, but it doesn’t take his worry away.',
         },
       ],
       practice: [
@@ -648,7 +648,7 @@ export default {
             'That five out of six agree, so that the plan can go ahead',
           ],
           answer: 'That he kept quiet, and that you don’t know why yet',
-          why: 'Silence can be yes, no, or “I was miles away”. Five nods are nice, but he is the one who has to work with it. In this lesson you learn how to ask without putting him in the beam of six headlights.',
+          why: 'Silence can be yes, no, or “I was miles away”. Five nods say nothing about the sixth person, and he is the one who has to work with it. So ask him, preferably calmly and just the two of you.',
         },
       ],
       parts: [
@@ -743,7 +743,7 @@ export default {
           why: 'Precisely because he always talks, his silence stands out. What it is, you do not know yet, so there is nothing to tell Loes. And if you ask the group for a complaint, he has to be the one person who has one.',
         },
         {
-          q: 'A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?',
+          q: 'A project group talks for half an hour about new racks in the warehouse. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?',
           hint: 'Who has to hear this, and who does not need to be there?',
           options: [
             'You say it now, so that everyone hears it at once',
@@ -793,7 +793,7 @@ export default {
           why: 'You have already put the first mistake on the table, and the question is back with them. “Everybody makes mistakes” is true, but nobody sees one of yours. With the tape you give the answer yourself. And “who dares to?” turns talking into a heroic deed.',
         },
         {
-          q: 'After a long silence a temp says, with the whole crew there: “I often don’t know where to start. But that’s probably just me.” What is the best thing to say?',
+          q: 'In a meeting with the whole crew a temp says: “I often don’t know where to start. But that’s probably just me.” You want the others to talk too, so that they don’t all look at him. What do you say?',
           hint: 'What do the others look at after your sentence: at him, or at the work?',
           options: [
             '“It really isn’t you, you know. You’re doing a great job here.”',
@@ -802,7 +802,7 @@ export default {
             '“Loes, could you show him how it’s done, after the daily start?”',
           ],
           answer: '“You often don’t know where to start. Who else had that at first?”',
-          why: 'You give back what he said, and you make it everybody’s. “Good that you say so” is a fine beginning, but “what do you get stuck on?” keeps him in the light. You ask that later, just the two of you. With Loes brought in, it is already his problem.',
+          why: 'Now he hears that it happened to others too, and the crew looks at the work instead of at him. Asking what he gets stuck on is good, but do that later, just the two of you. If Loes has to help him separately, it really does seem to be just him.',
         },
       ],
       practice: [

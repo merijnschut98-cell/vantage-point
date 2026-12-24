@@ -437,7 +437,7 @@ export default {
             ['“I saw an email about the move. What’s happening?”', 'What is going on, what it means, what now'],
             ['“You had an idea for that overfull archive?”', 'Problem, solution, benefit'],
           ],
-          why: 'Would you: an opinion. Tell me about: something you’ve been through. What’s happening: news. An idea: a proposal.',
+          why: 'With an opinion, people first want your point and then why. An experience you tell as a story, from start to outcome. With news they first hear what is going on and then what to do with it. An idea makes sense once they know the problem.',
         },
         {
           q: 'The side entrance closes on Monday for three weeks. You are telling the head of reception. Which sentence says what she is going to notice of it?',
@@ -486,7 +486,7 @@ export default {
             '“The gate opens too late. I suggest that someone starts earlier.”',
           ],
           answer: '“No, tomorrow. From then on someone starts at seven.”',
-          why: 'A short question gets a short answer. Lorries, run, tomorrow: that is a neat what, so what, now what, but his answer is somewhere at the back. And “as good as” isn’t true: today it is not sorted.',
+          why: 'He asked if it is sorted today, so the first word is no, followed by when it will be. Start with the lorries and the late run, and he has to look for his answer. “As good as” isn’t true: today it is not sorted yet.',
         },
         {
           q: 'You’re telling Ruud how you solved the queue at another client. Halfway he says: “Yes, but what do you want to do here?” What do you say?',
@@ -512,7 +512,7 @@ export default {
             '“The situation was that a client missed its delivery times, and my task was…”',
           ],
           answer: '“I look at the work in factories and find handier ways with the people there.”',
-          why: 'She can pass this on. “Processes” sounds ordinary enough, but then the neighbour asks: what processes? And save STAR for a job interview, not for over the birthday cake.',
+          why: 'She can picture this, and she can pass it on. “Processes” sounds ordinary enough, but then the neighbour asks: what processes? A story with a situation and a task suits a job interview, not the birthday cake.',
         },
       ],
       situation: {
@@ -632,7 +632,7 @@ export default {
       said: 'What you might hear a director say: “Good story. So what do you want from us now?”',
       recall: [
         {
-          q: 'You’re updating the management team on the help desk. Put your sentences in the order situation, complication, question, answer.',
+          q: 'You’re updating the management team on the help desk. You give your advice once they see why there is something to choose. Put your sentences in an order they can follow.',
           kind: 'order',
           hint: 'Which sentence could they have told you themselves? Start there.',
           items: [
@@ -641,7 +641,7 @@ export default {
             '“Do we wait for it to die down, or do we add someone?”',
             '“I advise one extra intern, until the end of February.”',
           ],
-          why: 'You begin with something familiar, then something changes, and the question follows from that. Your advice answers it, with a number and an end date.',
+          why: 'First something they already know: the situation. Then what changed: the complication. That is why they understand your question, and your advice is the answer to it. Start with the intern, and they don’t know yet what the intern is for.',
         },
         {
           q: 'You’re closing your update on the lab. To which sentence can the management team say yes or no today?',
@@ -670,7 +670,7 @@ export default {
           why: 'They have known for a month that there is something to choose, so the advice can go first. The sentence about last month is better when there are new people at the table: they would miss the reason. Cheaper and closer are your reasons, for afterwards.',
         },
         {
-          q: 'Since September there has been a dedicated mechanic at night, as a trial. The management team approved it then, but has heard nothing about it since. You have two minutes and want the trial to go on. Which sentences do you keep? Pick every correct answer.',
+          q: 'In September the management team approved a trial: a dedicated mechanic at night. Since then they have heard nothing about it. You want them to extend the trial today, and you have two minutes. Which sentences do you keep? Select all that apply.',
           kind: 'all',
           hint: 'Cut a sentence and see if they can still choose.',
           options: [
@@ -685,7 +685,7 @@ export default {
             '“The day shift now borrows him two nights a week.”',
             '“I’m asking you: keep him on nights until March.”',
           ],
-          why: 'One sentence on what they know, one on where it rubs, and your decision. Looking at three ways was solid work, but that choice has been made. The compliment is deserved, but give it to the shift leaders themselves.',
+          why: 'They have heard nothing for months, so you first say again what this is about. Then they hear what goes wrong: the day shift borrows him. Now they can decide on your request. How the trial came about and who helped doesn’t change their decision.',
         },
         {
           q: 'At your second sentence the finance director asks: “And what will that cost?” All you have is one quote of 8,000 euros. The second comes on Friday. What do you say?',

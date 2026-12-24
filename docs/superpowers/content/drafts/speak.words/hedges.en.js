@@ -82,19 +82,19 @@ export default {
           why: '“Could be” lets doubt in, “tiny” makes the point smaller, “yeah?” asks for agreement, and the sorry apologises for simply doing your job.',
         },
         {
-          q: 'You ask your project lead: “Sorry, could I maybe see the plan for next week, or is that a problem?” What shrinks your question? Pick all that apply.',
+          q: 'You ask your project lead: “Sorry, could I maybe see the plan for next week, or is that a problem?” Which pieces can you leave out, so that you sound stronger and your question stays polite and complete? Select all that apply.',
           kind: 'all',
           hint: 'Take a piece out and read the sentence again. Do you lose information, or only hesitation?',
           options: ['“could I”', '“maybe”', '“sorry”', '“for next week”', '“or is that a problem?”'],
           answers: ['“maybe”', '“sorry”', '“or is that a problem?”'],
-          why: 'Without those three the question is whole: “Could I see the plan for next week?” “Could I” is simply asking politely, and “for next week” is information.',
+          why: 'Without those three pieces a good question is left: “Could I see the plan for next week?” “Could I” is simply polite, and without “for next week” he doesn’t know which plan you mean.',
         },
         {
-          q: 'Four colleagues say something about the stock in the warehouse. Which sentence has no word or tail that weakens the message?',
-          hint: 'Run through the four kinds one by one for each sentence.',
+          q: 'Four colleagues say something about the stock in the warehouse. Three of them weaken their sentence with a small word or a tail. In which sentence does that not happen?',
+          hint: 'Leave out the small words in each sentence. Does it then sound firmer, or does nothing change?',
           options: ['The stock count is off again, right?', 'I think the stock count is off again.', 'The stock count is kind of off again.', 'Can we go over the stock count tomorrow?'],
           answer: 'Can we go over the stock count tomorrow?',
-          why: 'A question is not a softener in itself: this one says what you want and when. In the others, “right?”, “I think” and “kind of” weaken the message.',
+          why: 'This sentence simply says what someone wants and when; a question is not weak in itself. In the others, “right?”, “I think” and “kind of” add doubt about something the speaker has seen.',
         },
         {
           q: 'You have decided that you start on Monday. You tell the team: “We start on Monday, right?” How might the team take that?',
@@ -133,11 +133,11 @@ export default {
       title: 'The same sentence, without it',
       pre: [
         {
-          q: 'You want to lose your habitual softeners. What is a handy first step?',
+          q: 'You often say “maybe”, “actually” or “sorry” when there is no need. It weakens your sentences and you want to stop. What is a handy first step?',
           hint: 'Say you start on Monday. What would get in the way of each step?',
-          options: ['Try to cut five small words at the same time', 'Learn a list of bad words off by heart', 'Record yourself and count what comes back', 'Talk more slowly so they disappear by themselves'],
-          answer: 'Record yourself and count what comes back',
-          why: 'First find out what you do, then change it. Slowing down may help, but it does not tell you which word it is.',
+          options: ['Try to cut five small words at the same time', 'Learn a list of bad words off by heart', 'Record yourself and count which word comes most', 'Talk more slowly so they disappear by themselves'],
+          answer: 'Record yourself and count which word comes most',
+          why: 'While you talk, you hardly notice which word you use most. A recording does show it, and then you can practise on that one word. Slowing down may help, but it does not tell you which word it is.',
         },
       ],
       parts: [
@@ -235,15 +235,15 @@ export default {
         },
         {
           q: 'You are practising to stop weakening your sentences. In your first recording you say “maybe” five times. In the second you say “maybe” once and “I guess” four times. What does that say about your progress?',
-          hint: 'Which of the four kinds does each word belong to?',
-          options: ['A clear gain, because “maybe” is almost gone', 'A failure, because “maybe” is still in there', 'Impossible to say without a colleague’s take', 'You have swapped one hedge for another one'],
-          answer: 'You have swapped one hedge for another one',
-          why: 'Count the kind and nothing has changed: “I guess” is a hedge too. One “maybe” is no failure. Now pick a real swap: silence or a plain verb.',
+          hint: 'What does your listener hear when you say “I guess”?',
+          options: ['A clear gain, because “maybe” is almost gone', 'A failure, because “maybe” is still in there', 'Impossible to say without a colleague’s take', 'Little, because you now hedge in other words'],
+          answer: 'Little, because you now hedge in other words',
+          why: 'With “I guess” you sound unsure too, so your sentences are still almost as weak. That one “maybe” is no problem. Next time, leave such words out: say “It takes three days” instead of “I guess it takes three days”.',
         },
       ],
       practice: [
         {
-          q: 'When does “sorry” belong? Pick all that apply.',
+          q: 'At which moments does “sorry” belong? Select all that apply.',
           kind: 'all',
           hint: 'Where did someone else suffer because of something you did?',
           options: ['You ask a question in a project meeting', 'You sent the client the wrong file', 'You want to show your own figures', 'A colleague waited an hour because of your mistake', 'You disagree with a colleague’s idea'],
@@ -273,7 +273,7 @@ export default {
           hint: 'What do you want to happen after your sentence?',
           options: ['I measured this myself. Is everyone okay with it?', 'Sorry, it’s probably nothing, but I had an idea.', 'I have a first idea. What am I missing?', 'You know the workstation. Tell me what to do.'],
           answer: 'I have a first idea. What am I missing?',
-          why: 'You say it is a first idea and ask directly for what they know. That is a hedge with a purpose. Leave your idea out and they have nothing to react to.',
+          why: 'You say it is a first idea and ask what they see. That makes it easy for them to point out a problem. With “it’s probably nothing” they won’t take your idea seriously. And if you mention no idea at all, they have nothing to react to.',
         },
       ],
       parts: [
@@ -407,11 +407,11 @@ export default {
       title: 'Uncertain and firm',
       pre: [
         {
-          q: 'The director asks what a new work sequence will save. You estimate 20 to 35 thousand euros a year. What do you say?',
+          q: 'The director asks what a new work sequence will save. You estimate 35 thousand euros a year if the night shift joins in, and 20 thousand if that fails. What do you say?',
           hint: 'What does the director need in order to decide well on it?',
           options: ['It could go up to 35 thousand euros a year', '20 to 35 thousand, it depends on the night shift', 'Hard to say, the number could still go either way', 'About 27,500 euros a year, on average'],
           answer: '20 to 35 thousand, it depends on the night shift',
-          why: 'The range says how sure you are and the condition says what is going on. A single number hides that, and “up to 35” names only the best case.',
+          why: 'This tells him how sure you are and what it depends on. Give one number, and he thinks it is settled. With “up to 35” he only hears the most favourable amount.',
         },
       ],
       parts: [
@@ -474,18 +474,18 @@ export default {
       said: 'What you hear: “Come on, just give me the number.”',
       recall: [
         {
-          q: 'You estimate that an improvement will bring in 28 thousand euros a year, but that is not certain. The director has to know how loose the figure is, without losing trust in you needlessly. Which sentence fits?',
-          hint: 'Think back to the two ways of showing doubt that the research compared.',
-          options: ['It’s 28 thousand, though it could be a bit higher or lower', 'It’s 28 thousand, with a range of 20 to 35 thousand', 'It’s a good number, though I can’t say how high yet', 'It’s 28 thousand euros, you can simply count on that'],
-          answer: 'It’s 28 thousand, with a range of 20 to 35 thousand',
-          why: 'In British research a range in figures cost little trust, and a vague add-on like “a bit higher or lower” cost more. That was about facts; for an estimate it is a pointer, not proof.',
+          q: 'You estimate that an improvement will bring in 28 thousand euros a year, but that is not certain. The director has to know how uncertain the figure is, and still trust you. Which sentence fits?',
+          hint: 'Say he has to plan with your sentence tomorrow. What can he allow for?',
+          options: ['It’s 28 thousand, though it could be a bit higher or lower', 'It’s 28 thousand, but it could be between 20 and 35 thousand', 'It’s a good number, though I can’t say how high yet', 'It’s 28 thousand euros, you can simply count on that'],
+          answer: 'It’s 28 thousand, but it could be between 20 and 35 thousand',
+          why: 'Two figures show how far off it could be; “a bit higher or lower” does not. In British research such a vague line also cost more trust than a lower and upper limit in figures. That was about facts, so for an estimate it is a pointer, not proof.',
         },
         {
-          q: 'The director asks what your new work sequence will bring in per year. You know that just roughly. In what order do you say these three things?',
+          q: 'The director asks what your new work sequence will bring in per year. You have an estimate, no fixed amount yet. In what order do you say these three things?',
           kind: 'order',
           hint: 'Start with the answer to their question and end with what is still to happen.',
-          items: ['Name the range', 'Say what it depends on', 'Say which measurement will narrow it, and when'],
-          why: 'Their question gets an answer straight away. The condition explains the width and the measurement shows when it shrinks.',
+          items: ['Name the lowest and the highest amount', 'Say what could make it turn out low or high', 'Say when you will have measured that and know more exactly'],
+          why: 'He asked what it brings in, so he hears that first. Then he sees why you name two amounts. With a date he knows when he will hear more.',
         },
         {
           q: 'You told the director that a new work sequence will bring in 20 to 35 thousand euros a year. The figures are that far apart because you have not measured the night shift yet, and you said so. Which sentence helps them most next?',
@@ -504,7 +504,7 @@ export default {
           why: 'You will probably make six hours, so the roster holds even if it disappoints, and the date says when you update it. The midpoint can be defended if upsides and downsides weigh the same, but then say so.',
         },
         {
-          q: 'In your pilot a quote took four to seven days, and you told the client so. They ask: “So it will be four days?” Which replies stick to your range? Pick all that apply.',
+          q: 'In your pilot a quote took four to seven days, and you told the client so. They ask: “So it will be four days?” Which replies stick to your range? Select all that apply.',
           kind: 'all',
           hint: 'Which answers stick to what was measured?',
           options: ['“Four was the fastest in the pilot, it ran up to seven.”', '“Yes, you can count on that.”', '“Plan on seven for now; I’ll update it in two months.”', '“Let’s hope for four days, I’ll do my best.”', '“No idea yet, we’ll see next quarter.”'],

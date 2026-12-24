@@ -321,7 +321,7 @@ export function keepAside(store, state, at) {
 
 // What else of a person is in localStorage. `all` (erase everything): also copies set aside and the login.
 export function removeLeftovers(store, all) {
-  const mine = (k) => k === `${KEY}:backup` || k === 'vp-flame-grew' || k.startsWith('spraakwater:corrupt:') || k.startsWith('vp:testgen:')
+  const mine = (k) => k === `${KEY}:backup` || k === 'vp-flame-grew' || k.startsWith('spraakwater:corrupt:') || k.startsWith('vp:testgen:') || k === 'vp:test:kept'
     || (all && (k.startsWith(KEPT) || k.startsWith('sb-')));
   for (const k of keysOf(store).filter(mine)) drop(store, k);
 }

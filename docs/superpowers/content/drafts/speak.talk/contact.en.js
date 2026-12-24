@@ -16,7 +16,7 @@ export default {
             'You nod and take out your phone, so she need not do anything',
           ],
           answer: 'You say something ordinary about what you can both see, like the queue',
-          why: 'It does not have to be clever. An ordinary sentence already says: I see you there. In this lesson you hear what can come after it, and what you do when nothing comes.',
+          why: 'It does not have to be clever. An ordinary sentence about the queue shows that you have noticed her, and it is easy to say something back. Asking how her whole department is organised is a lot at the coffee machine.',
         },
       ],
       parts: [
@@ -208,7 +208,7 @@ export default {
             'You look at your phone a few times, so he gets the idea',
           ],
           answer: 'You say you have a train to catch and that you enjoyed it',
-          why: 'One honest sentence, and he has nothing to guess. In this lesson you first learn to keep a chat going, and then to end it like this.',
+          why: 'With one honest sentence he knows why you are leaving, and that it isn’t about him. If you don’t come back with your drink, or keep looking at your phone, he has to guess what is wrong.',
         },
       ],
       parts: [
@@ -410,7 +410,7 @@ export default {
           ],
           answer: 'When he looks up or the belt stops, and then briefly',
           lintOk: 'the word list misses the link; every option is something a colleague would really say',
-          why: 'A nod is always possible, a conversation is not. In this lesson you read the place first, and then look at what you ask there.',
+          why: 'He needs his eyes and hands for the bottles, so a conversation disturbs him now. When the belt stops or he looks up, he has a moment. At the end of his shift he probably wants to go home.',
         },
       ],
       parts: [
@@ -582,7 +582,7 @@ export default {
           why: 'She knows who you are and may say no. The machine is a nice subject, but she does not yet know who is asking. “Looking for waste” sounds like an audit, and so does “don’t panic”, in its own way.',
         },
         {
-          q: 'The director asks by the lift: “So, what are they saying downstairs?” One operator told you he is fed up with the new roster. You spoke to nobody else. What is the best thing to say?',
+          q: 'The director asks by the lift: “So, what are they saying downstairs?” You have only spoken to one operator. He is fed up with the new roster and doesn’t know that you might tell the director. What is the best thing to say?',
           hint: 'Whose story is that, and does he know you are standing here?',
           options: [
             '“One of them is fed up with the new roster, I won’t say who.”',
@@ -591,12 +591,12 @@ export default {
             '“The new roster really bothers them, you ought to know that.”',
           ],
           answer: '“I have only spoken to one. What would you like to know from them?”',
-          why: 'You have had one conversation, and he did not ask you to pass it on. Without a name he can still be guessed. “Quite happy” is not true, and “bothers them” turns one man into a whole shift.',
+          why: 'You are honest about how little you know, and what the operator told you stays between the two of you. Without a name the director can still guess who it was. “Quite happy” is not true, and “bothers them” turns one man into a whole shift.',
         },
       ],
       practice: [
         {
-          q: 'Four moments in one morning at the factory. What do you do? Match them.',
+          q: 'You spend a morning in a factory and want to ask an operator something about his work. You see him at four moments. What do you do at each moment?',
           kind: 'match',
           hint: 'For each moment, check whether he can and whether he wants to.',
           pairs: [
@@ -605,7 +605,7 @@ export default {
             ['He is in the break room with his sandwich', 'An ordinary chat, your questions can wait'],
             ['He says: “Not now”', '“Fine, I’ll try this afternoon”'],
           ],
-          why: 'One man, four answers. The break is his: be sociable there, but your list stays in your pocket unless he starts about work himself.',
+          why: 'When his hands are full, you are in his way. When the belt has stopped he has time, but he doesn’t know yet who you are. His break is his own, so leave your questions out of it. And if he says no, you come back later.',
         },
       ],
       situation: {
@@ -639,7 +639,7 @@ export default {
             'Name a rough price, so she knows where she stands',
           ],
           answer: 'Find out whether she wants to go on about it here and now',
-          why: 'Naming a problem is not yet asking for help. You may be right that you can solve it, and she may still just be letting off steam. In this lesson you learn to tell the two apart, and what you do then.',
+          why: 'Someone who mentions a problem is not asking for help yet. Maybe she just wants to complain for a moment. If you start at once on what you do or what it costs, it feels to her as if you want to sell something.',
         },
       ],
       parts: [
@@ -734,7 +734,7 @@ export default {
           why: 'He asks nothing and is already looking elsewhere. Offering help at once turns a sigh into a sales talk. Changing the subject quickly is odd too: he is welcome to go on.',
         },
         {
-          q: 'For the third time that evening a client comes back to her downtime. Now she takes you to a quiet corner and asks: “How do you people tackle something like that?” What fits?',
+          q: 'At a reception a client tells you for the third time about her machine that keeps stopping. Now she takes you to a quiet corner and asks: “How do you people tackle something like that?” What fits?',
           hint: 'Count the signs she is giving.',
           options: [
             'You keep it light: a reception is not meant for work',
@@ -743,7 +743,7 @@ export default {
             'You say you cannot say anything about that without your project lead there',
           ],
           answer: 'You say in two sentences how you start and suggest a time to talk',
-          why: 'She comes back, looks for quiet and asks: now it is a question. A quarter-hour lecture does not suit a corner at a reception. And silence is not needed: you may tell her how you start.',
+          why: 'Now she asks for it herself, in a place where she can talk quietly. So you may answer, and briefly, because it is still a reception. A quarter of an hour of explaining is too long there. No need to say nothing: how you start is no secret.',
         },
         {
           q: 'Over coffee a client mentions a stock problem of the kind your firm often works on. You are junior and want a follow-up. Which sentence is best?',
@@ -760,7 +760,7 @@ export default {
           why: 'She sees the step and can say no. “You know where to find us” is polite and may be enough with a passing contact, but nothing happens. The lunch hides the aim, and a third less is not yours to promise.',
         },
         {
-          q: 'You could help Jolanda. In which of these circumstances do you still not raise an assignment at the reception? Choose all the correct answers.',
+          q: 'At a reception Jolanda tells you about a problem in her company. Your firm could help her. In which situations do you still not bring that up tonight? Select all that apply.',
           kind: 'all',
           hint: 'Look at who can hear it, and at what she herself shows.',
           options: [
@@ -775,7 +775,7 @@ export default {
             'Her biggest competitor is at the same standing table',
             'She says she does not want to hear another word about work tonight',
           ],
-          why: 'Confidence, listeners and her own no come first. Her asking is exactly the opening. And not being a client yet is no objection, as long as you are open.',
+          why: 'You would spread something that is still secret, let a competitor listen in, or act as if you hadn’t heard her “no work tonight”. If she asks herself, it is fine. And it doesn’t matter that she isn’t a client yet, if you say honestly that this is about work.',
         },
         {
           q: 'After every drinks do, a colleague notes down his contacts’ children and hobbies. Next time he brings them up, just before his offer. What is wrong here?',

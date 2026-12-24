@@ -16,7 +16,7 @@ export default {
             '“Have you been able to ring the customer?”',
           ],
           answer: '“How did that whole morning go for you?”',
-          why: 'He can answer the other three with yes or no, and then the talking is yours again. In this lesson you learn to hear that in your own question, before you ask it.',
+          why: 'He can answer the other three with yes or no, and then you have to think of something again. With a question that starts with “how” he tells the story, also about things you had not thought of.',
         },
       ],
       parts: [
@@ -213,7 +213,7 @@ export default {
             '“A disaster? Would a different needle help with that?”',
           ],
           answer: '“What makes that new fabric such a disaster for you?”',
-          why: 'Her word “disaster” wants unpacking. The needle question uses the word too, but with your solution behind it. The other two come from your list. This lesson shows how to pick a hook like that.',
+          why: '“Disaster” is a strong word, and you don’t know yet what she means by it. With the different needle you already offer a solution before you know the problem. The other two questions come from your list and are not about what bothers her.',
         },
       ],
       parts: [
@@ -407,7 +407,7 @@ export default {
             '“So it went wrong this morning at the scales, right?”',
           ],
           answer: '“What did you notice about the feed this morning?”',
-          why: 'You know nothing yet. Start wide, and he tells you what he saw. The other three ask about one thing you are guessing at. This lesson shows the order.',
+          why: 'You know nothing yet, so you let him tell you first what he saw. The other three questions are about one thing you are guessing at. Guess wrong, and he says no, and you still know next to nothing.',
         },
       ],
       parts: [
@@ -555,9 +555,9 @@ export default {
           why: 'Someone can get hurt: place, people and report. A wide question, a summary or a thinking question takes time that isn’t there.',
         },
         {
-          q: 'You asked wide what is going on. Stefan tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Now he is quiet. Which sentences take you further on the birds? Choose every right answer.',
+          q: 'Stefan prepares the feed in a zoo. He tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Which sentences take you further on the birds? Select all that apply.',
           kind: 'all',
-          hint: 'Where in the funnel are you now?',
+          hint: 'What do you not know exactly yet about the birds?',
           options: [
             '“What else is going on in the kitchen?”',
             '“What time did the birds get their feed yesterday?”',
@@ -569,7 +569,7 @@ export default {
             '“What time did the birds get their feed yesterday?”',
             '“Which cart gets to the birds last?”',
           ],
-          why: 'You have the wide part. Now one thing, narrow: what time, or which cart. You check with what he said, and he said nothing about moving it back. A separate cart is your solution, and you don’t even know yet how late “too late” is.',
+          why: 'You now know what is going on, so you ask further about one thing: what time, or which cart. He didn’t say the cold room has to go back, so you can’t sum that up either. A separate cart is your solution, and you don’t even know yet how late “too late” is.',
         },
       ],
       practice: [
@@ -618,7 +618,7 @@ export default {
             '“The team keeps asking: where’s the budget?”',
           ],
           answer: '“The team keeps asking: where’s the budget?”',
-          why: 'She hears why you are asking, then the question itself. This lesson shows what you do next, also if she doesn’t answer.',
+          why: 'She first hears why you are asking, and then the question itself. “Scrapped or not?” sounds like an attack. If you say that people are worried, you ask nothing, and you may get no answer either.',
         },
       ],
       parts: [
@@ -730,7 +730,7 @@ export default {
           why: 'What was told in confidence you don’t bring into the group. She would rather not discuss a rejected proposal with everyone there. The builder, the phone and the day off are for the whole team, and she can simply answer them.',
         },
         {
-          q: 'You ask: “Do we get the extra person in January?” She looks out of the window, five counts of silence. What do you do?',
+          q: 'You ask your director: “Do we get the extra person in January?” She looks out of the window and says nothing for five seconds. What do you do?',
           hint: 'What happens to her answer if you talk now?',
           options: [
             'You add that the person could also start in February',
@@ -739,7 +739,7 @@ export default {
             'You explain once more why you need that person',
           ],
           answer: 'You wait and keep looking at her until she speaks',
-          why: 'She is thinking. February and “I quite understand” give her a way out you didn’t mean to give. Explaining again fills her thinking time with your voice.',
+          why: 'She is probably thinking about your question. If you wait, an answer will come. Mention February yourself, or say you understand, and you give January away before she has said anything. And with more explaining you interrupt her thinking.',
         },
         {
           q: 'You ask the director about the budget. She says: “I don’t want to get ahead of that now.” What is the best next sentence?',
