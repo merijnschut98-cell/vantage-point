@@ -62,13 +62,13 @@ export default {
           id: 'disconnector',
           title: 'Scheider en aardingsschakelaar',
           teach: [
-            'Een scheider mag alleen stroomloos bediend worden. Zijn taak is een veilige, betrouwbare scheiding maken, zodat er achter gewerkt kan worden.\n\nEen aardingsschakelaar verbindt een spanningsloos deel met aarde, zodat als er per ongeluk weer spanning op komt, de stroom naar aarde gaat en niet door een mens. In moderne installaties zitten die functies vaak in één schakelaar, met mechanische vergrendelingen (interlocks) die de verkeerde volgorde blokkeren, zoals een kabel aarden die nog onder spanning staat.',
+            'Een scheider mag alleen stroomloos bediend worden. Zijn taak is een veilige, betrouwbare scheiding maken, zodat er achter gewerkt kan worden.\n\nEen aardingsschakelaar verbindt een spanningsloos deel met aarde, zodat bij onverwachte spanning de stroom naar aarde gaat en niet door een mens. In moderne installaties zitten die functies vaak in één schakelaar, met vergrendelingen (interlocks): aarden kan pas als die schakelaar open is.\n\nOf de kabel spanningsloos is, weet de vergrendeling niet: er kan nog spanning van het andere kabeleind komen. Meet dus altijd eerst.',
           ],
           why: [
-            'Een scheider heeft geen blussysteem: openen onder stroom trekt een boog die niet dooft. Daarom blijft hij simpel en betrouwbaar in de open stand. Een aardingsschakelaar geeft verdwaalde spanning een veilige weg naar de grond.',
+            'Een scheider heeft geen blussysteem: openen onder stroom trekt een boog die niet dooft. Een aardingsschakelaar geeft verdwaalde spanning een veilige weg naar aarde. Een vergrendeling ziet alleen de stand van de eigen schakelaar, niet de spanning op de kabel.',
           ],
           simpler: [
-            'Denk aan een ophaalbrug. Je zet hem pas open als er geen verkeer meer overheen rijdt, en dan staat hij duidelijk open. Een scheider werkt zo: hij maakt een veilige scheiding als er geen stroom loopt. Een slot voorkomt dat iemand de brug opent terwijl er nog verkeer aankomt.',
+            'Denk aan een ophaalbrug. Je zet hem pas open als er geen verkeer meer overheen rijdt, en dan staat hij duidelijk open. Een scheider werkt zo: hij maakt een veilige scheiding als er geen stroom loopt. Het slot let alleen op de slagboom aan jouw kant. Komt er iemand van de overkant? Dat kijk je zelf na.',
           ],
           ask: ['r1'],
         },
@@ -169,7 +169,7 @@ export default {
         { term: 'Lastscheider', def: 'Schakelt normale belasting en kan inschakelen op een fout, maar kan geen kortsluiting onderbreken.' },
         { term: 'Zekering', def: 'Onderbreekt een fout door te smelten, één keer; daarna moet hij vervangen worden.' },
         { term: 'Scheider', def: 'Wordt stroomloos bediend om een veilige scheiding te maken voor werk.' },
-        { term: 'Aardingsschakelaar', def: 'Verbindt een spanningsloos deel met aarde, zodat terugkerende spanning naar aarde gaat en niet door een mens.' },
+        { term: 'Aardingsschakelaar', def: 'Verbindt een deel met aarde nadat is gemeten dat het spanningsloos is, zodat terugkerende spanning naar aarde gaat en niet door een mens.' },
       ],
     },
     {
@@ -259,7 +259,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Stedin ontwerpt een nieuw netstation in een 10 kV-ring. Het kortsluitvermogen op die plek is 250 MVA, de hoogste belasting op de ringkabel 400 A.\n\nToegekende spanning: 10 kV-net, dus apparatuur van 12 kV. Toegekende stroom: 630 A, boven de 400 A. Een kortsluitvermogen van 250 MVA geeft een foutstroom van zo’n 14,4 kA, dus de kortstondig toelaatbare stroom moet minstens dat zijn; de standaard-RMU met 16 kA gedurende 1 s past. De eerste piek is dan zo’n 36 kA, en de plaat zegt 40 kA. Alle vier de waarden liggen boven de belasting, met wat ruimte voor groei.',
+            text: 'Stedin ontwerpt een nieuw netstation in een 10 kV-ring. Het kortsluitvermogen op die plek is 250 MVA, de hoogste belasting op de ringkabel 400 A.\n\nToegekende spanning: 10 kV-net, dus apparatuur van 12 kV. Toegekende stroom: 630 A, boven de 400 A. Een kortsluitvermogen van 250 MVA geeft een foutstroom van zo’n 14,4 kA, dus de kortstondig toelaatbare stroom moet minstens dat zijn; de standaard-RMU met 16 kA gedurende 1 s past. De eerste piek is dan zo’n 36 kA, en de plaat zegt 40 kA. Alle vier de waarden liggen boven wat daar kan optreden, met wat ruimte voor groei.',
           },
           ask: ['r4'],
         },
@@ -550,7 +550,7 @@ export default {
             kind: 'faded',
             text: 'Een HS/MS-onderstation van Liander heeft twee transformatoren van 40 MVA, elk met een impedantie van 12%, die een 10 kV-rail in twee helften voeden. De railkoppeling staat normaal open. De 10 kV-installatie heeft een waarde van 20 kA. De planner wil de koppeling vast sluiten, zodat beide transformatoren de groeiende belasting delen.',
             ask: 'Wat gebeurt er met het kortsluitvermogen, en wat vraag je?',
-            reveal: 'Met een sterk HS-net erachter beperkt één transformator het kortsluitvermogen tot zo’n 333 MVA, ruwweg 19,2 kA: net onder de waarde van 20 kA. Met de koppeling dicht voeden ze allebei de fout: zo’n 667 MVA, ruwweg 38,5 kA, bijna het dubbele van de waarde. Dat zijn bovengrenzen, want het HS-net voegt wat impedantie toe, maar de marge is weg.\n\nVraag: kan de belasting anders verdeeld worden, door velden tussen de helften te verplaatsen? Moet de koppeling toch dicht, welke knop dan: een kortsluitstroombegrenzer in de koppeling, of een nieuwe installatie van 31,5 kA? En wie tekent de kortsluitcontrole af voordat de koppeling dichtgaat?',
+            reveal: 'Met een sterk HS-net erachter beperkt één transformator het kortsluitvermogen tot zo’n 333 MVA, ruwweg 19,2 kA: net onder de waarde van 20 kA. Met de koppeling dicht voeden ze allebei de fout: zo’n 667 MVA, ruwweg 38,5 kA, bijna het dubbele van de waarde. Dat zijn snelle schattingen: de impedantie van het HS-net haalt er iets af, de spanningsfactor uit de norm telt er iets bij op. De marge is hoe dan ook weg.\n\nVraag: kan de belasting anders verdeeld worden, door velden tussen de helften te verplaatsen? Moet de koppeling toch dicht, welke knop dan: een kortsluitstroombegrenzer in de koppeling, of een nieuwe installatie van 31,5 kA? En wie tekent de kortsluitcontrole af voordat de koppeling dichtgaat?',
           },
           ask: ['r1'],
         },
@@ -722,7 +722,7 @@ export default {
           id: 'arc',
           title: 'Blindschema en interne boog',
           teach: [
-            'Ter plaatse zie je een blindschema (mimic diagram) op de voorkant van de installatie: een lijntekening van het circuit met standaanwijzers die laten zien welke schakelaar open, dicht of geaard is. Een drukmeter laat zien of het gas er nog in zit. Vergrendelingen en hangsloten blokkeren verkeerde handelingen.\n\nHet grootste risico is een interne boog, een fout binnen in de kast. Goede installaties zijn daarop beproefd (internal arc classification), zodat de klap weg van de bediener wordt afgevoerd.',
+            'Ter plaatse zie je een blindschema (mimic diagram) op de voorkant van de installatie: een lijntekening van het circuit met standaanwijzers die laten zien welke schakelaar open, dicht of geaard is. Een drukmeter laat zien of het gas er nog in zit. Vergrendelingen en hangsloten blokkeren veel verkeerde handelingen, maar meten geen spanning.\n\nHet grootste risico is een interne boog, een fout binnen in de kast. Goede installaties zijn daarop beproefd (internal arc classification), zodat de klap weg van de bediener wordt afgevoerd.',
           ],
           why: [
             'In een gesloten kast heeft de boog nergens heen: de hitte zet het gas razendsnel onder druk. Zonder uitweg kan de kast openbarsten. Een geteste installatie leidt die druk langs een bekende route, weg van de bediener.',
@@ -1987,7 +1987,7 @@ export default {
           id: 'rules',
           title: 'De vijf veiligheidsregels',
           teach: [
-            'Het meeste werk aan het net gebeurt spanningsloos (dead): het deel waaraan je werkt is uitgeschakeld en veilig gemaakt. Daarvoor geeft de Europese norm EN 50110 (in Nederland NEN-EN 50110) de vijf veiligheidsregels, altijd in deze volgorde.\n\n1. Vrijschakelen, aan alle kanten waar spanning vandaan kan komen. 2. Beveiligen tegen herinschakelen, met een slot en een label.\n\n3. Spanningsloosheid vaststellen, met een spanningzoeker die vlak ervoor op een bekende bron onder spanning is gecontroleerd. 4. Aarden en kortsluiten.\n\n5. Afschermen van delen in de buurt die nog onder spanning staan.',
+            'Het meeste werk aan het net gebeurt spanningsloos (dead): het deel waaraan je werkt is uitgeschakeld en veilig gemaakt. Daarvoor geeft de Europese norm EN 50110 (in Nederland NEN-EN 50110) de vijf veiligheidsregels, altijd in deze volgorde.\n\n1. Vrijschakelen, aan alle kanten waar spanning vandaan kan komen. 2. Beveiligen tegen herinschakelen, met een slot en een label.\n\n3. Spanningsloosheid vaststellen, met een spanningzoeker die vlak ervoor en erna op een bekende spanningsbron is getest. 4. Aarden en kortsluiten.\n\n5. Afschermen van delen in de buurt die nog onder spanning staan.',
           ],
           why: [
             'Elke regel sluit een ander gat: vrijschakelen haalt de bron weg, vergrendelen houdt hem weg, meten bewijst het, aarden vangt wat toch binnenkomt en afschermen dekt wat nog onder spanning staat.',
@@ -2053,7 +2053,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Werk aan een MS-kabel tussen netstation 8 en 9. Het bedrijfsvoeringscentrum en de IV maken een schakelprogramma. Een monteur opent de schakelaars in beide stations (regel 1), vergrendelt ze en hangt labels op (regel 2).\n\nIn beide stations meet hij dat alle drie de aders spanningsloos zijn, na eerst de spanningzoeker op een bron onder spanning te testen (regel 3). Hij sluit de aardingsschakelaars aan beide kanten (regel 4) en schermt delen onder spanning in het netstation af (regel 5). Pas dan geeft de WV de kabel vrij voor de moffenploeg. In de sleuf zoekt de ploeg vóór het doorzagen de juiste kabel op en bewijst weer dat die spanningsloos is, bijvoorbeeld door hem op afstand aan te schieten (spiking).',
+            text: 'Werk aan een MS-kabel tussen netstation 8 en 9. Het bedrijfsvoeringscentrum en de IV maken een schakelprogramma. Een monteur opent de schakelaars in beide stations (regel 1), vergrendelt ze en hangt labels op (regel 2).\n\nIn beide stations meet hij dat alle drie de aders spanningsloos zijn, met een spanningzoeker die hij vooraf en achteraf test (regel 3). Hij sluit de aardingsschakelaars aan beide kanten (regel 4) en schermt delen onder spanning in het netstation af (regel 5). Pas dan geeft de WV de kabel vrij voor de moffenploeg. In de sleuf zoekt de ploeg vóór het doorzagen de juiste kabel op en bewijst weer dat die spanningsloos is, bijvoorbeeld door hem op afstand aan te schieten (spiking).',
           },
           ask: ['r4'],
         },
@@ -2178,7 +2178,7 @@ export default {
             'Dan regel 4. In een moderne RMU doet de aardingsschakelaar het: vergrendeld met de lastscheider, zodat hij alleen dicht kan als de kabelschakelaar open is. Aardingsschakelaars met een inschakelvermogen (klasse E1 of E2 in IEC 62271-102) kunnen een paar keer op een kabel onder spanning inschakelen; klasse E0 niet.\n\nOp de werkplek zelf, zoals een geopende kabel in een sleuf, plaatst de ploeg een aardgarnituur (earthing set): draagbare klemmen en kabels die alle drie de fasen met elkaar en met aarde verbinden, zichtbaar ter plaatse.',
           ],
           why: [
-            'De aardingsschakelaar sluit de kabel kort naar aarde, zodat spanning die toch binnenkomt een weg met zeer lage weerstand vindt. Door de vergrendeling kan hij alleen dicht als de kabelschakelaar open is.',
+            'De aardingsschakelaar sluit de kabel kort naar aarde, zodat spanning die toch binnenkomt een weg met zeer lage weerstand vindt. Door de vergrendeling kan hij alleen dicht als de kabelschakelaar open is. Spanning van het andere eind ziet die niet.',
           ],
           simpler: [
             'Een bliksemafleider geeft de ontlading een dikke, korte route naar de grond, zodat ze niet door het dak en de muren zoekt. Een aarding doet dat voor onverwachte spanning: de stroom kiest de weg met de minste weerstand.',

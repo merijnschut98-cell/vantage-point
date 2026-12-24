@@ -132,7 +132,7 @@ export default {
         "Nagaan of de productgegevens het nieuwe product in flessen tellen, terwijl de oude producten in dozen werden geteld",
         "De MES-telling over de week vergelijken met de pallets die de lijn hebben verlaten"
       ],
-      "why": "Een output die in het systeem stijgt terwijl de pallets gelijk blijven, wijst op instellingen en niet op de lijn. De flessen per cyclus en de eenheid in de productgegevens bepalen hoe een machinesignaal een telling wordt, en de pallets laten zien wat er echt uitkwam. Het nieuwe niveau als nulmeting nemen accepteert de fout, een snellere teller herstelt een verkeerde omrekening niet, en met de hand tellen vervangt de fout door extra werk."
+      "why": "Een output die in het systeem stijgt terwijl de pallets gelijk blijven, wijst op instellingen en niet op de lijn. De flessen per cyclus en de eenheid in de productgegevens bepalen hoe een machinesignaal een telling wordt, en de pallets laten zien wat er echt uitkwam. Het nieuwe niveau als nulmeting nemen accepteert de fout, meer redencodes herstellen een verkeerde omrekening niet, en met de hand tellen vervangt de fout door extra werk."
     },
     {
       "id": "b7",

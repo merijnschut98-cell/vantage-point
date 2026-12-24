@@ -2226,35 +2226,6 @@
         "vtt": "src/content/courses/films/eng.spc.tampering.en.vtt"
       }
     },
-    "eng.switchgear.devices": {
-      "poster": "src/content/courses/films/eng.switchgear.devices.jpg",
-      "nl": {
-        "dur": 190.8,
-        "bytes": 3194873,
-        "scenes": [
-          0,
-          13.77,
-          43.58,
-          75.69,
-          113.51,
-          162.65
-        ],
-        "vtt": "src/content/courses/films/eng.switchgear.devices.nl.vtt"
-      },
-      "en": {
-        "dur": 193.6,
-        "bytes": 3175747,
-        "scenes": [
-          0,
-          13.47,
-          44.72,
-          77.56,
-          117.51,
-          169.12
-        ],
-        "vtt": "src/content/courses/films/eng.switchgear.devices.en.vtt"
-      }
-    },
     "eng.switchgear.protection": {
       "poster": "src/content/courses/films/eng.switchgear.protection.jpg",
       "nl": {

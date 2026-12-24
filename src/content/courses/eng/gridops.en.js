@@ -556,7 +556,7 @@ export default {
             kind: 'faded',
             text: 'A Stedin region has 1,320 connection orders in its work stock and finishes 60 a week. 70 a week come in. The sales team promises new customers 18 weeks.\n\nDelivery reliability has dropped to 40%, and a quarter of the calls are about “where is my connection?”.',
             ask: 'What would you do next?',
-            reveal: 'The lead time is now 22 weeks, so promising 18 weeks is a promise you almost never keep. And the stock grows by 10 orders a week: over a quarter it reaches 1,450, and then the lead time is about 24 weeks.\n\nStep one: promise on measured lead time, and let the customer see the status. That removes failure demand and gives time back. Step two: raise throughput where the bottleneck is, whether that is work preparation or crews. Step three: do not start more orders than you finish.',
+            reveal: 'The lead time is now 22 weeks, so promising 18 weeks is a promise you usually do not keep. And the stock grows by 10 orders a week: over a quarter it reaches 1,450, and then the lead time is about 24 weeks.\n\nStep one: promise on measured lead time, and let the customer see the status. That removes failure demand and gives time back. Step two: raise throughput where the bottleneck is, whether that is work preparation or crews. Step three: do not start more orders than you finish.',
           },
           ask: ['r5'],
         },
@@ -1185,7 +1185,7 @@ export default {
           ask: ['r4'],
         },
       ],
-      said: 'What engineers say: “We were there at half seven, but the switching technician came at ten. Two hours of coffee for four men.”',
+      said: 'What engineers say: “We were there at half past seven, but the switching technician came at ten. Two hours of coffee for four men.”',
       recall: [
         {
           q: 'A crew raises its wrench time without any technicians being added. What is the best description of what that delivers for the grid operator?',
@@ -1962,7 +1962,7 @@ export default {
           id: 'contract',
           title: 'CSP and capacity contract',
           teach: [
-            'The operator pays the price difference between those two orders, the spread. Most businesses do not take part themselves but through a CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; the capacity steering contract (CSC) builds on it. That is surer than hoping for bids.',
+            'The operator pays the price difference between those two orders, the spread. Bids are only allowed through a recognised CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; the capacity steering contract (CSC) builds on it. That is surer than hoping for bids.',
           ],
           why: [
             'In a contract the volume, limit and call time are fixed in advance, and the compensation is agreed. The operator does not have to hope that someone makes a bid at the right moment.',
@@ -2024,7 +2024,7 @@ export default {
           hint: 'CSP stands for congestion service provider. Think about who such a provider works for, and what it does in the market.',
           options: ['It pools customers’ flexible capacity and offers it', 'It matches an order inside the area with one outside', 'It approves the bids on behalf of the regulator ACM', 'It forecasts the load per substation for the operator'],
           answer: 'It pools customers’ flexible capacity and offers it',
-          why: 'Most businesses do not trade themselves; a CSP does it for them, including on GOPACS.',
+          why: 'For redispatch a CSP is required: it places customers’ bids on GOPACS.',
         },
         {
           q: 'What is the advantage of a capacity-limiting contract over redispatch alone?',

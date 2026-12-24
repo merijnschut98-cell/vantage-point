@@ -183,11 +183,19 @@ export default {
       level: 3,
       source: { lesson: 'eng.gridplanning.redundancy', quote: 'Met congestie overal gingen netbeheerders de reserve uitgeven als non-firm capaciteit' },
       kind: 'best',
+<<<<<<< HEAD
       q: 'Een HS/MS-station heeft twee trafo\'s van 40 MVA en piekt op 33 MVA, dus er is nog zo\'n 7 MVA firme ruimte. Een ziekenhuisvleugel vraagt 5 MVA die bij uitval van een trafo gevoed moet blijven. Een batterij-exploitant vraagt ook 5 MVA en kan accepteren dat hij teruggeregeld wordt. Slechts één van de twee past binnen de firme capaciteit. Wat is de beste manier om het aan te bieden?',
       options: ['Beide firm aanbieden, want met beide trafo\'s in bedrijf kan het station 80 MVA dragen', 'Ziekenhuis firm, batterij non-firm: de batterij draait in normaal bedrijf en wordt teruggeregeld als een trafo uitvalt', 'De batterij weigeren tot er een derde trafo staat, want met beide aanvragen zit het station boven zijn firme capaciteit van 40 MVA', 'Beide non-firm aanbieden, zodat niemand een reserve krijgt die de ander niet heeft'],
       answer: 'Ziekenhuis firm, batterij non-firm: de batterij draait in normaal bedrijf en wordt teruggeregeld als een trafo uitvalt',
       close: 'De batterij weigeren tot er een derde trafo staat, want met beide aanvragen zit het station boven zijn firme capaciteit van 40 MVA',
       why: 'Firme capaciteit is wat het station levert met zijn grootste trafo uit: 40 MVA. De ziekenhuisvleugel brengt de belasting op 38 MVA en heeft dat firm nodig. De batterij kan in normaal bedrijf draaien en wordt teruggeregeld als een trafo uit is. Weigeren klopt alleen als het bedrijfsvoeringscentrum haar niet kan terugregelen. Beide firm aanbieden schendt N-1.',
+=======
+      q: 'Een HS/MS-station heeft twee trafo\'s van 40 MVA en piekt op 33 MVA, dus er is nog zo\'n 7 MVA vaste ruimte. Een ziekenhuisvleugel vraagt 5 MVA die bij uitval van een trafo gevoed moet blijven. Een batterij-exploitant vraagt ook 5 MVA en kan accepteren dat hij teruggeregeld wordt. Slechts één van de twee past binnen de vaste capaciteit. Wat is de beste manier om het aan te bieden?',
+      options: ['Beide vast aanbieden, want met beide trafo\'s in bedrijf kan het station 80 MVA dragen', 'Ziekenhuis vast, batterij non-firm: de batterij draait in normaal bedrijf en wordt teruggeregeld als een trafo uitvalt', 'De batterij weigeren tot er een derde trafo staat, want met beide aanvragen zit het station boven zijn vaste capaciteit van 40 MVA', 'Beide non-firm aanbieden, zodat niemand een reserve krijgt die de ander niet heeft'],
+      answer: 'Ziekenhuis vast, batterij non-firm: de batterij draait in normaal bedrijf en wordt teruggeregeld als een trafo uitvalt',
+      close: 'De batterij weigeren tot er een derde trafo staat, want met beide aanvragen zit het station boven zijn vaste capaciteit van 40 MVA',
+      why: 'Vaste capaciteit is wat het station levert met zijn grootste trafo uit: 40 MVA. De ziekenhuisvleugel brengt de belasting op 38 MVA en heeft dat vast nodig. De batterij gaat daar bovenuit (43 MVA) maar niet boven wat beide trafo\'s in normaal bedrijf dragen, dus hij kan non-firm worden aangeboden: normaal bruikbaar, teruggeregeld als een trafo uitvalt of in onderhoud is, mits het bedrijfsvoeringscentrum kan ingrijpen. Beide vast aanbieden schendt N-1, en de batterij weigeren laat capaciteit liggen die het grootste deel van het jaar stilstaat.',
+>>>>>>> clash-eng2
     },
     {
       id: 'b18',
@@ -361,7 +369,7 @@ export default {
       q: 'Een koelhuis zet op verzoek van de netbeheerder zijn vriezers op sommige avonden een paar uur lager en krijgt daar geld voor. Hoe heet de afspraak?',
       options: ['Aftoppen van de aansluiting', 'Een tijdsduurgebonden recht', 'Cable pooling met een buur', 'Een capaciteitssturingscontract'],
       answer: 'Een capaciteitssturingscontract',
-      why: 'Bij een capaciteitssturingscontract beperkt of verhoogt de klant zijn gebruik op afroep of in vaste blokken, tegen een vergoeding, en dat is wat de netbeheerder hier vraagt. Clipping begrenst een zonnepark op ongeveer 70% van de piek en kent geen vergoeding, cable pooling deelt één aansluiting tussen zon en wind, en een tijdsduurgebonden recht is een soort transportgarantie, geen oproep om minder te gebruiken.',
+      why: 'Bij een capaciteitssturingscontract beperkt of verhoogt de klant zijn gebruik op afroep of in vaste blokken, tegen een vergoeding, en dat is wat de netbeheerder hier vraagt. Aftoppen begrenst een zonnepark op ongeveer 70% van de piek en kent geen vergoeding, cable pooling deelt één aansluiting tussen zon en wind, en een tijdsduurgebonden recht is een soort transportgarantie, geen oproep om minder te gebruiken.',
     },
     {
       id: 'b34',
@@ -420,10 +428,19 @@ export default {
       topic: 'flex',
       level: 4,
       source: { lesson: 'eng.gridplanning.deferral', quote: 'En flex vraagt werk: contracten, metingen, een congestiedienstverlener (CSP) en een bedrijfsvoeringscentrum dat elke dag voorspelt en afroept.' },
+<<<<<<< HEAD
       q: 'Een planner laat zien dat flexcontracten van €350.000 per jaar een versterking van €12 miljoen uitstellen, wat bij 4% zo’n €480.000 per jaar bespaart. ‘Dus flex wint,’ zegt de planner. Welke kosten laat de som weg? Kies het beste antwoord.',
       options: ['De prijs van de versterking zelf, die het uitstel niet wegneemt', 'Het werk om flex te draaien: contracten, metingen, een congestiedienstverlener, een bedrijfsvoeringscentrum', 'De disconteringsvoet, die voor flex hoger moet zijn omdat het risicovoller is dan een versterking', 'Het break-evenjaar, dat er nog bij moet zodat de som laat zien wanneer je moet bouwen'],
       answer: 'Het werk om flex te draaien: contracten, metingen, een congestiedienstverlener, een bedrijfsvoeringscentrum',
       why: 'Flex vraagt werk: contracten, metingen, een congestiedienstverlener en een bedrijfsvoeringscentrum dat elke dag voorspelt en afroept. Die kosten horen in de som naast de contractprijs. De prijs van de versterking zit al in de uitstelwaarde, de disconteringsvoet geldt voor beide opties gelijk, en het break-evenjaar is een uitkomst van de som, geen kostenpost erin.',
+=======
+      kind: 'best',
+      q: 'Een planner laat zien dat flexcontracten van €350.000 per jaar een verzwaring van €12 miljoen uitstellen, wat bij 4% zo’n €480.000 per jaar bespaart. ‘Dus flex wint,’ zegt de planner. Welke kosten laat de som weg? Kies het beste antwoord.',
+      options: ['De prijs van de verzwaring zelf, die het uitstel niet wegneemt', 'Het werk om flex te draaien: contracten, metingen, een congestiedienstverlener, een bedrijfsvoeringscentrum', 'De discontovoet, die voor flex hoger moet zijn omdat het risicovoller is dan een verzwaring', 'Het omslagjaar, dat er nog bij moet zodat de som laat zien wanneer je moet bouwen'],
+      answer: 'Het werk om flex te draaien: contracten, metingen, een congestiedienstverlener, een bedrijfsvoeringscentrum',
+      close: 'Het omslagjaar, dat er nog bij moet zodat de som laat zien wanneer je moet bouwen',
+      why: 'Flex vraagt werk: contracten, metingen, een congestiedienstverlener en een bedrijfsvoeringscentrum dat elke dag voorspelt en afroept. Die kosten horen in de som naast de contractprijs. De prijs van de verzwaring zit al in de uitstelwaarde, de discontovoet geldt voor beide opties gelijk, en het omslagjaar is een uitkomst van de som, geen kostenpost erin.',
+>>>>>>> clash-eng2
     },
     {
       id: 'b40',

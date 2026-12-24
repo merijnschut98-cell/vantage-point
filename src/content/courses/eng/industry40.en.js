@@ -824,7 +824,7 @@ export default {
       "recall": [
         {
           "q": "A report needs three fields per stop, and three independent checks each pass most records. What do you expect for the records that pass all three?",
-          "why": "The shares multiply: 0.96 × 0.94 × 0.90 is about 0.81, below even the 90% of the weakest check. Independent checks do not back each other up.",
+          "why": "The shares multiply. If three checks let through 96%, 94% and 90%, then 0.96 × 0.94 × 0.90, about 81%, is left: less than the 90% of the weakest. Independent checks do not back each other up.",
           "options": [
             "About the average of the three pass rates",
             "More than a single check, because the checks support one another",

@@ -279,7 +279,7 @@ export default {
           "id": "request",
           "title": "Een goede regelaanvraag",
           "teach": [
-            "Een goede regelaanvraag is concreet: “Van de MES-server 10.20.8.20 naar de historian 10.20.8.12, poort 1433, alleen lezen, voor de OEE-rapportage, eigenaar: productie-IT.” Zo kan het netwerkteam het risico beoordelen en de regel later weer opruimen.\n\nVage aanvragen (“MES moet bij de historian kunnen”) blijven liggen of worden te ruim ingesteld. Te ruime regels blijven vaak jaren staan, omdat niemand meer weet waarvoor ze dienen."
+            "Een goede regelaanvraag is concreet: “Van de MES-terminal 10.20.5.40 naar de historian 10.20.8.12, poort 1433, alleen lezen, voor de OEE-rapportage, eigenaar: productie-IT.” Zo kan het netwerkteam het risico beoordelen en de regel later weer opruimen.\n\nVage aanvragen (“MES moet bij de historian kunnen”) blijven liggen of worden te ruim ingesteld. Te ruime regels blijven vaak jaren staan, omdat niemand meer weet waarvoor ze dienen."
           ],
           "why": [
             "Wie een regel moet beoordelen, moet het risico kunnen inschatten en de regel later kunnen opruimen. Dat lukt alleen als vastligt wie, wat, waarheen en waarvoor."
@@ -1452,7 +1452,7 @@ export default {
           "id": "limits",
           "title": "Niet alles even kritisch",
           "teach": [
-            "Wat experts bespreken: hoe streng je de RPO en RTO zet per systeem. Niet alles is even kritisch: het MES dat orders naar de lijn stuurt wel, het archief met oude rapporten niet.\n\nTypische fout: één RPO en RTO voor alles, die niemand met productie heeft afgestemd. Scherpe vraag aan IT: “Wanneer hebben jullie voor het laatst het MES uit een back-up teruggezet, en hoe lang duurde dat?” Het antwoord is je echte RTO."
+            "Wat experts bespreken: hoe streng je de RPO en RTO zet per systeem. Niet alles is even kritisch: het MES dat orders naar de lijn stuurt wel, het archief met oude rapporten niet.\n\nTypische fout: één RPO en RTO voor alles, die niemand met productie heeft afgestemd. Scherpe vraag aan IT: “Wanneer hebben jullie voor het laatst het MES uit een back-up teruggezet, en hoe lang duurde dat?” Het antwoord is je echte hersteltijd."
           ],
           "why": [
             "Systemen verschillen in wat verlies kost: een MES dat orders naar de lijn stuurt kost direct productie, een archief niet. Een norm voor alles is dus voor het ene te streng en voor het andere te los."
@@ -3318,7 +3318,7 @@ export default {
             "Het ERP corrigeert de eenheid vanzelf en niets gaat mis"
           ],
           "answer": "Er staan veel te veel stuks in het ERP, zonder foutmelding",
-          "why": "Een mappingfout geeft geen foutmelding, alleen verkeerde getallen. Dozen als stuks boeken geeft veel te veel stuks op voorraad."
+          "why": "Een mappingfout geeft geen foutmelding, alleen verkeerde getallen. Stuks als dozen boeken geeft veel te veel stuks op voorraad."
         },
         {
           hint: 'Denk aan een bak met post die niet bezorgd kon worden. Wat zegt een volle bak over dat kantoor?',

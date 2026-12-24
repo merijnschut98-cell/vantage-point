@@ -132,7 +132,7 @@ export default {
         "Check whether the product data count the new product in bottles while the old products were counted in cases",
         "Compare the MES count for the week with the pallets that left the line"
       ],
-      "why": "Output that rises in the system while the pallets stay the same points at settings, not at the line. The bottles per cycle and the unit of measure in the product data decide how a machine signal becomes a count, and the pallets show what really came out. Taking the new level as the baseline accepts the error, a faster counter does not repair a wrong conversion, and counting by hand replaces the fault with work."
+      "why": "Output that rises in the system while the pallets stay the same points at settings, not at the line. The bottles per cycle and the unit of measure in the product data decide how a machine signal becomes a count, and the pallets show what really came out. Taking the new level as the baseline accepts the error, more reason codes do not repair a wrong conversion, and counting by hand replaces the fault with work."
     },
     {
       "id": "b7",
