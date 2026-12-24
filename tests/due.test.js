@@ -189,6 +189,14 @@ test('a refresh before an event, left halfway: the answers count, it is still of
   assert.deepEqual(b.app.state.courses.eng.prepped, ['ev1']);
 });
 
+test('another device finished the same refresh while this one lay halfway: the event pays once', () => {
+  const part = applyDue(seed(), { subject: 'eng', results: { [id(0)]: true }, lang: 'nl', prep: 'ev1', done: false }, TODAY, 1);
+  const synced = { ...part.state, courses: { ...part.state.courses, eng: { ...part.state.courses.eng, prepped: ['ev1'] } } };
+  const end = applyDue(synced, { subject: 'eng', results: { [id(1)]: true }, lang: 'nl', prep: 'ev1', after: part.run }, TODAY, 2);
+  assert.equal(end.xp, 0);
+  assert.deepEqual(end.state.days, {});
+});
+
 test('to the background on a wrong first try, then finished: the round and the rest of the XP still come', async () => {
   const s = await open(seed(), { questionIds: IDS.slice(0, 2) });
   play(s, 0, 'right'); nextCard(s);

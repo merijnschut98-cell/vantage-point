@@ -231,7 +231,8 @@ export function applyDue(state, { subject, results, sure = {}, lang, maintenance
   const entries = Object.entries(results || {});
   const correct = entries.filter(([, ok]) => ok).length;
   // A repeat refresh for the same event is practice only: no XP, no round.
-  const repeat = after ? after.repeat : !!prep && ((((state.courses || {})[subject] || {}).prepped) || []).includes(prep);
+  // Asked at every call: a part never marks it, so only another device that finished it in between can change the answer.
+  const repeat = !!prep && ((((state.courses || {})[subject] || {}).prepped) || []).includes(prep);
   const right = (after ? after.correct : 0) + correct;
   // A refresh left halfway is still offered, from the start: its XP waits for the end.
   const total = repeat || (prep && !done) ? 0 : Math.min(DUE_XP_MAX, (done ? DUE_XP : 0) + right);
@@ -253,7 +254,7 @@ export function applyDue(state, { subject, results, sure = {}, lang, maintenance
     if (after && !entries.length) return c; // nothing new to log
     return logSession(c, { day: today, kind: 'due', correct, total: entries.length, ts: now, ...(maintenance || prep ? { extra: true } : {}) });
   });
-  return { state: next, xp, goalReached: goalJustReached(state, next, today), run: { correct: right, xp: total, repeat } };
+  return { state: next, xp, goalReached: goalJustReached(state, next, today), run: { correct: right, xp: total } };
 }
 
 // A situation is practice on top of a lesson: XP the first time, no round.
