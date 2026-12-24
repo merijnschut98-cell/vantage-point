@@ -731,7 +731,7 @@ export default {
           why: 'Wat in vertrouwen is verteld, breng je niet in de groep. Over een afgewezen voorstel praat ze liever niet waar iedereen bij is. De aannemer, de telefoon en de vrije dag zijn voor het hele team, en ze kan er gewoon antwoord op geven.',
         },
         {
-          q: 'Je vraagt: “Krijgen we de extra persoon in januari?” Ze kijkt uit het raam, vijf tellen stil. Wat doe je?',
+          q: 'Je vraagt je directeur: “Krijgen we de extra persoon in januari?” Ze kijkt uit het raam en zegt vijf tellen niets. Wat doe je?',
           hint: 'Wat gebeurt er met haar antwoord als jij nu praat?',
           options: [
             'Je voegt toe dat de persoon ook in februari kan komen',
@@ -740,7 +740,7 @@ export default {
             'Je legt nog een keer uit waarom je die persoon nodig hebt',
           ],
           answer: 'Je wacht en blijft haar aankijken tot ze iets zegt',
-          why: 'Ze denkt na. Februari en “ik snap het” geven haar een uitweg die je niet wilde geven. Nog eens uitleggen vult haar denktijd met jouw stem.',
+          why: 'Waarschijnlijk denkt ze na over je vraag. Als je wacht, komt er een antwoord. Noem je zelf februari of zeg je dat je het snapt, dan geef je januari al weg voordat zij iets heeft gezegd. En met nog een uitleg stoor je haar bij het nadenken.',
         },
         {
           q: 'Je vraagt de directeur naar het budget. Zij zegt: “Daar wil ik nu niet op vooruitlopen.” Wat is de beste volgende zin?',

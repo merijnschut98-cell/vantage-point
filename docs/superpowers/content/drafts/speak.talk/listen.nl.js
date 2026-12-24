@@ -97,7 +97,7 @@ export default {
       said: 'Wat je na een goede samenvatting kunt horen: “Ja. En weet je wat ook nog is?”',
       recall: [
         {
-          q: 'Wilma komt binnen. “De lak is afgekeurd.” Ze bladert in haar papieren, alsof ze nog iets zoekt. Jij weet wie er over lak gaat. Wat doe je eerst?',
+          q: 'Wilma van de botenwerf komt bij je binnen. “De lak is afgekeurd.” Ze bladert in haar papieren, alsof ze nog iets zoekt. Jij weet wie er over de lak gaat. Wat doe je eerst?',
           hint: 'Kijk naar wat ze met die papieren doet.',
           options: [
             'Je zegt wie ze kan bellen, dan verliest ze geen tijd',
@@ -106,7 +106,7 @@ export default {
             'Je vat het samen: “De lak is afgekeurd. Klopt dat?”',
           ],
           answer: 'Je kijkt haar aan en wacht tot ze het gevonden heeft',
-          why: 'Ze zoekt nog, dus er komt nog iets. De vraag over de boten is een goede, voor straks. Stel je hem nu, dan gaat het verder over jouw onderwerp. En samenvatten kan pas als er iets samen te vatten is.',
+          why: 'Ze zoekt nog iets, dus haar verhaal is niet af. Als jij nu praat, hoor je misschien nooit wat ze wilde laten zien. Vragen hoeveel boten het zijn is een goede vraag voor straks. Met een naam om te bellen los je iets op wat je nog maar half kent.',
         },
         {
           q: 'Een zeilmaker vertelt: “Ik krijg de maten per mail, per app en op een briefje. Gisteren sneed ik een zeil op de oude maat.” Welke samenvatting geeft terug wat hij zei?',
@@ -163,18 +163,18 @@ export default {
           why: 'Het kost je één eerlijke zin, en je krijgt het stuk dat je mist. Een samenvatting op goed geluk lijkt op luisteren. Maar zegt hij “ja hoor”, dan weet jij nog steeds niet wat er gebeurde.',
         },
         {
-          q: 'Freek vertelt vijf minuten over één klant: eerst wilde die eiken, toen teak, nu toch weer eiken. “En vrijdag moet het gewoon af.” Wat is de beste samenvatting?',
+          q: 'Freek vertelt vijf minuten over één klant: eerst wilde die eiken, toen teak, nu toch weer eiken. “En vrijdag moet het gewoon af.” Je wilt laten horen dat je zijn hele probleem hebt begrepen. Wat is de beste samenvatting?',
           kind: 'best',
           hint: 'Welke zin zou Freek zelf op een briefje zetten?',
           options: [
-            '“Het hout is twee keer veranderd, en vrijdag bleef vrijdag. Klopt dat?”',
-            '“De klant koos eerst eiken, daarna teak en nu weer eiken. Klopt dat?”',
-            '“Je hebt een klant die zelf niet goed weet wat hij wil. Klopt dat?”',
+            '“Het hout is twee keer veranderd, maar het moet nog steeds vrijdag af. Klopt dat?”',
+            '“De klant koos eerst eiken, daarna teak en nu weer eiken hout. Klopt dat?”',
+            '“Je hebt een klant die zelf niet goed weet welk hout hij wil. Klopt dat?”',
             '“Je denkt dat je het vrijdag niet meer gaat redden. Klopt dat?”',
           ],
-          answer: '“Het hout is twee keer veranderd, en vrijdag bleef vrijdag. Klopt dat?”',
-          close: '“De klant koos eerst eiken, daarna teak en nu weer eiken. Klopt dat?”',
-          why: 'Het knelt tussen het wisselen en de vrijdag, en deze zin heeft allebei. De drie soorten hout op een rij klopt ook, en is de beste als je alleen de bestelling wilt nalopen. Maar daar mist de vrijdag, en daar eindigde hij mee. Dat hij het niet redt, heeft hij niet gezegd.',
+          answer: '“Het hout is twee keer veranderd, maar het moet nog steeds vrijdag af. Klopt dat?”',
+          close: '“De klant koos eerst eiken, daarna teak en nu weer eiken hout. Klopt dat?”',
+          why: 'Zijn probleem is dat het hout wisselt en de datum niet, en deze zin noemt allebei. De houtsoorten op een rij zijn handig als je de bestelling wilt nalopen, maar dan mist de vrijdag. Dat hij het niet redt of dat de klant niets weet, zei hij niet.',
         },
       ],
       practice: [
@@ -572,7 +572,7 @@ export default {
           why: 'Zij kan verder zonder iets uit te leggen, en straks kiest ze zelf wat ze vertelt. “Wil je ons vertellen wat er is?” is lief bedoeld, maar nu wachten er vijf anderen op het antwoord. Dan is nee zeggen best moeilijk.',
         },
         {
-          q: 'Een monteur leest je voorstel. “Als ik het opschrijf, weet straks iedereen dat ik het was.” Wie de lijst mag lezen, daar ga jij niet over. Wat kun je zeggen? Kies alle juiste antwoorden.',
+          q: 'Je stelt voor dat monteurs hun fouten op een lijst schrijven, om ervan te leren. Een monteur zegt: “Dan weet straks iedereen dat ik het was.” Wie de lijst mag lezen, beslis jij niet. Wat kun je zeggen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Streep eerst weg wat je niet waar kunt maken.',
           options: [
@@ -587,7 +587,7 @@ export default {
             '“Wie mag het volgens jou niet lezen?”',
             '“Wat gebeurde er de vorige keer dat iemand iets opschreef?”',
           ],
-          why: 'Eén zin geeft zijn zorg terug, de twee vragen gaan een laag dieper. De belofte klinkt het geruststellendst van allemaal, en jij kunt haar niet houden. Dat iedereen fouten maakt is waar, maar het maakt zijn zorg klein.',
+          why: 'Je laat horen dat je zijn zorg begrijpt, of je vraagt waar die vandaan komt. Beloven dat er niets mee gebeurt klinkt het prettigst, maar jij beslist daar niet over. “We maken allemaal wel eens een fout” is waar, maar neemt zijn zorg niet weg.',
         },
       ],
       practice: [
@@ -793,7 +793,7 @@ export default {
           why: 'Jij hebt de eerste fout al op tafel gelegd, en de vraag ligt weer bij hen. “Iedereen maakt fouten” klopt, maar niemand ziet er een van jou. Met die tape geef je zelf het antwoord. En “wie durft er?” maakt van praten een heldendaad.',
         },
         {
-          q: 'Na een lange stilte zegt een uitzendkracht, met de hele ploeg erbij: “Ik weet vaak niet waar ik moet beginnen. Maar dat zal wel aan mij liggen.” Wat kun je het best zeggen?',
+          q: 'In een overleg met de hele ploeg zegt een uitzendkracht: “Ik weet vaak niet waar ik moet beginnen. Maar dat zal wel aan mij liggen.” Je wilt dat de anderen ook gaan praten, zodat niet iedereen naar hem kijkt. Wat zeg je?',
           hint: 'Waar kijken de anderen naar na jouw zin: naar hem, of naar het werk?',
           options: [
             '“Dat ligt echt niet aan jou, joh. Je doet het hartstikke goed.”',
@@ -802,7 +802,7 @@ export default {
             '“Loes, kun jij hem straks na de dagstart nog even laten zien hoe het moet?”',
           ],
           answer: '“Je weet vaak niet waar je moet beginnen. Wie had dat in het begin ook?”',
-          why: 'Je geeft terug wat hij zei, en je maakt het van iedereen. “Goed dat je het zegt” is een prima begin, maar “waar loop je zoal op vast?” houdt hem in het licht. Die vraag stel je straks, met z’n tweeën. Met Loes erbij is het al zíjn probleem.',
+          why: 'Nu hoort hij dat het ook anderen overkwam, en kijkt de ploeg naar het werk in plaats van naar hem. Doorvragen waar hij op vastloopt is goed, maar doe dat straks met z’n tweeën. Als Loes hem apart moet helpen, lijkt het echt aan hem te liggen.',
         },
       ],
       practice: [

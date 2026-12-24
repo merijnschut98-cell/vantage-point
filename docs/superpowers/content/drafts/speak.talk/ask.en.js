@@ -730,7 +730,7 @@ export default {
           why: 'What was told in confidence you don’t bring into the group. She would rather not discuss a rejected proposal with everyone there. The builder, the phone and the day off are for the whole team, and she can simply answer them.',
         },
         {
-          q: 'You ask: “Do we get the extra person in January?” She looks out of the window, five counts of silence. What do you do?',
+          q: 'You ask your director: “Do we get the extra person in January?” She looks out of the window and says nothing for five seconds. What do you do?',
           hint: 'What happens to her answer if you talk now?',
           options: [
             'You add that the person could also start in February',
@@ -739,7 +739,7 @@ export default {
             'You explain once more why you need that person',
           ],
           answer: 'You wait and keep looking at her until she speaks',
-          why: 'She is thinking. February and “I quite understand” give her a way out you didn’t mean to give. Explaining again fills her thinking time with your voice.',
+          why: 'She is probably thinking about your question. If you wait, an answer will come. Mention February yourself, or say you understand, and you give January away before she has said anything. And with more explaining you interrupt her thinking.',
         },
         {
           q: 'You ask the director about the budget. She says: “I don’t want to get ahead of that now.” What is the best next sentence?',
