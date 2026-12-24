@@ -11,6 +11,10 @@
 //   run.open({ questions, ...options of renderFlashQuiz, onStart })   the questions are there: the way on opens. onDone is
 //            called with the last answer, before the result is on screen, so whatever it stores is safe when he leaves then
 //            lookBack: a swipe back goes through the cards he turned in this run before it leaves the questions
+//            silent: a test (see flashquiz.js). handIn is the card behind the last question: what he gave can be changed until
+//            run.handIn() is called there; then onDone({ firstTry, given }), the result, and the cards of after(given) behind it
+//     handIn   { name, nodes: () => [...], hint }: the hand-in card, only with silent. hint: what a swipe on says there
+//     after    (in open) (given) => [{ name, fill(el) }]: the cards behind the result; nothing before the result comes back
 //   run.skip()       past the open question without an answer (a quiet button of the caller, see `quiet` in flashquiz.js)
 //   run.close(exit)  what the cross does: a result that waits behind the last card is shown first, else exit()
 //   run.stop()       the screen's cleanup.    run.cards  { intro, quiz, result }: the card elements
@@ -20,16 +24,18 @@ import { renderFlashQuiz } from './flashquiz.js';
 import { reelPager } from './reelpager.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
 
-export function cardRun(app, { root, main, name, intro = null, result }) {
+export function cardRun(app, { root, main, name, intro = null, handIn = null, result }) {
   const t = app.t;
   const card = (cls, label) => h('section', { class: `card${cls}`, tabindex: '-1', 'aria-label': label });
   const cards = {
     intro: intro ? card('', intro.name) : null,
     quiz: card(' quiz-pane', name), // the focus lands on the card: without a name a screen reader has nothing to say
+    handIn: handIn ? card(' run-done hand-in', handIn.name) : null,
     result: card(' run-done', null),
   };
-  const els = [cards.intro, cards.quiz, cards.result].filter(Boolean);
+  const els = [cards.intro, cards.quiz, cards.handIn, cards.result].filter(Boolean);
   const QUIZ = els.indexOf(cards.quiz);
+  const HAND = els.indexOf(cards.handIn); // -1: none
   const RESULT = els.indexOf(cards.result);
   const arrow = (dir, onclick, hidden = false) => h('button', { type: 'button', class: `btn btn-quiet reel-${dir}`, 'aria-label': t(dir === 'prev' ? 'reelPrevCard' : 'reelNextCard'), hidden, onclick }, ico(dir === 'prev' ? 'chevron-left' : 'chevron-right'));
   const row = (...btns) => h('div', { class: 'reel-row' }, ...btns);
@@ -39,11 +45,17 @@ export function cardRun(app, { root, main, name, intro = null, result }) {
   let waiting = false; // the result waits behind the last card
   let passed = false; // the last question was skipped: there is no turned card to go back to
   let skippedLast = false; // the same, but an earlier one was turned: back from the result shows that one
+  let sent = false; // handed in: the questions are behind him for good
   let heading = null;
+
+  // A test: every question has its answer and he is not at the hand-in card: the cross and back go there first.
+  const toHandIn = () => !!handIn && !sent && !!quiz && quiz.complete() && pager.index() !== HAND;
+  const markStep = () => { if (toHandIn()) main.setAttribute('data-step', '1'); else main.removeAttribute('data-step'); };
 
   function build() {
     if (quiz || !opts) return;
-    const { onStart, onDone, onFace, onSkip, lookBack = false, ...rest } = opts;
+    const { onStart, onDone, onFace, onSkip, after, ...rest } = opts;
+    const lookBack = !!opts.lookBack || !!handIn;
     if (onStart) onStart();
     const box = h('div', { class: 'quiz-box' });
     const next = arrow('next', () => { if (!quiz.next()) pager.next(); }, true);
@@ -61,6 +73,14 @@ export function cardRun(app, { root, main, name, intro = null, result }) {
         cards.quiz.classList.toggle('fc-petrol', f.face === 'back' && !!f.first);
         next.hidden = f.face === 'front';
         if (lookBack && !cards.intro) prev.hidden = quiz.before() < 1;
+        if (handIn) {
+          next.hidden = !f.given;
+          pager.lock(QUIZ, !f.ready);
+          // the card under the last question; under the others it would tell him he is done
+          if (!f.last) cards.handIn.replaceChildren();
+          else if (!cards.handIn.children.length) cards.handIn.replaceChildren(...handIn.nodes(), row(arrow('prev', () => pager.prev())));
+          markStep();
+        }
         if (onFace) onFace(f);
       },
       onSkip: (s) => {
@@ -70,6 +90,7 @@ export function cardRun(app, { root, main, name, intro = null, result }) {
         passed = !skippedLast;
         pager.go(RESULT);
       },
+      ...(handIn ? { silent: true, onEnd: () => pager.go(HAND) } : {}),
     }, box);
   }
 
@@ -78,21 +99,23 @@ export function cardRun(app, { root, main, name, intro = null, result }) {
     waiting = false;
     main.removeAttribute('data-step');
     heading = result(cards.result);
-    if (!passed || cards.intro) cards.result.append(row(arrow('prev', () => pager.prev())));
+    if (sent) { if (els.length > RESULT + 1) cards.result.append(row(arrow('next', () => pager.next()))); } else if (!passed || cards.intro) cards.result.append(row(arrow('prev', () => pager.prev())));
   }
 
   const pager = reelPager(app, {
     axis: 'x',
     surface: root,
     tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state), done: () => app.setState(markSwipeSeen(app.state)) },
-    skip: (i) => i === QUIZ && passed,
+    skip: (i) => (i === QUIZ && passed) || (sent && i < RESULT),
+    lockText: (i) => (i === HAND ? handIn.hint : ''),
     // still loading: a swipe waits; on a turned card it brings the next question, as in a lesson
     beforeNext: (i) => (i < QUIZ ? !opts : i === QUIZ && !!quiz && quiz.next()),
-    beforePrev: (i) => i === QUIZ && !!quiz && !!opts.lookBack && quiz.prev(),
+    beforePrev: (i) => i === QUIZ && !!quiz && (!!opts.lookBack || !!handIn) && quiz.prev(),
     onEnter(i) {
       if (i === QUIZ) build();
       if (i === QUIZ && skippedLast) { skippedLast = false; quiz.prev(); }
       if (i === RESULT) finish();
+      if (handIn) markStep();
       els[i].scrollTop = 0;
       const to = (i === RESULT && heading) || els[i];
       if (typeof to.focus === 'function') to.focus({ preventScroll: true });
@@ -124,7 +147,23 @@ export function cardRun(app, { root, main, name, intro = null, result }) {
       pager.lock(0, false);
     },
     skip: () => !!quiz && quiz.skip(),
-    close(exit) { if (waiting) pager.go(RESULT); else exit(); },
+    handIn() {
+      if (sent || !handIn || !quiz || !quiz.complete()) return;
+      sent = true;
+      const r = quiz.given();
+      if (opts.onDone) opts.onDone(r);
+      const more = opts.after ? opts.after(r.given) : [];
+      more.forEach(({ name: label, fill }, k) => {
+        const el = card('', label);
+        fill(el);
+        el.append(row(arrow('prev', () => pager.prev()), k < more.length - 1 ? arrow('next', () => pager.next()) : null));
+        els.push(el);
+        pager.add(el);
+      });
+      pager.lock(HAND, false);
+      pager.go(RESULT);
+    },
+    close(exit) { if (waiting) pager.go(RESULT); else if (toHandIn()) pager.go(HAND); else exit(); },
     stop() {
       if (stopped) return;
       stopped = true;

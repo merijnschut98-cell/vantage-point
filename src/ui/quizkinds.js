@@ -4,6 +4,8 @@
 // first item placed, one pair fixed, the first letter shown); markWrong puts
 // fc-wrong-part on the wrong parts of a checked answer (cleared on the next
 // change or hint). order and match take ctx.shuffle(items, seed) for their pool.
+// ctx.onChange(value) hears every change: the answer as it stands, or null while it is not complete. ctx.label: the text
+// of the button, where nothing is checked yet (a test).
 // The answer goes out through submit(value). Tap-based, 44 px targets, aria-pressed and a live
 // status line, so a keyboard and a screen reader can do all of it.
 import { h } from './dom.js';
@@ -12,7 +14,8 @@ import {
   shuffled, toggleOption, orderPlace, orderTake, orderLockFirst, matchStart, matchTap, matchLockPair, asPairs,
 } from '../core/questionkinds.js';
 
-const checkBtn = (t, onclick) => h('button', { type: 'button', class: 'btn btn-primary quiz-check', onclick }, t('quizCheck'));
+const checkBtn = (t, onclick, label) => h('button', { type: 'button', class: 'btn btn-primary quiz-check', onclick }, label || t('quizCheck'));
+const quiet = () => {};
 const setDisabled = (b, off) => { b.disabled = off; b.setAttribute('aria-disabled', off ? 'true' : 'false'); };
 const WRONG = 'fc-wrong-part';
 // select() only where the element has it (the fake DOM has none).
@@ -24,10 +27,10 @@ const focusKey = (root, key) => {
 };
 
 // Select all that apply.
-function allBody(q, { t, prev, submit }) {
+function allBody(q, { t, prev, submit, label, onChange = quiet }) {
   let picked = Array.isArray(prev) ? prev.filter((o) => q.options.includes(o)) : [];
-  const check = checkBtn(t, () => { if (picked.length) submit(picked); });
-  const sync = () => setDisabled(check, picked.length === 0);
+  const check = checkBtn(t, () => { if (picked.length) submit(picked); }, label);
+  const sync = () => { setDisabled(check, picked.length === 0); onChange(picked.length ? picked : null); };
   const btns = q.options.map((o) => {
     const on = () => picked.includes(o);
     const b = h('button', { type: 'button', class: `opt opt-tick${on() ? ' chosen' : ''}`, 'aria-pressed': String(on()) },
@@ -54,13 +57,13 @@ function allBody(q, { t, prev, submit }) {
 }
 
 // Fill in the word: an inline input, or chips from a word bank.
-function gapBody(q, { t, prev, submit }) {
+function gapBody(q, { t, prev, submit, label, onChange = quiet }) {
   const [before, after] = q.text.split('___');
   let input = null;
   let chosen = typeof prev === 'string' ? prev : null;
   let slot = null;
-  const check = checkBtn(t, () => { const v = input ? input.value.trim() : chosen; if (v) submit(v); });
-  const sync = () => setDisabled(check, !(input ? input.value.trim() : chosen));
+  const check = checkBtn(t, () => { const v = input ? input.value.trim() : chosen; if (v) submit(v); }, label);
+  const sync = () => { const v = input ? input.value.trim() : chosen; setDisabled(check, !v); onChange(v || null); };
   let bank = null;
   if (q.choices) {
     slot = h('span', { class: 'gap-slot' }, chosen || '…');
@@ -99,7 +102,7 @@ function gapBody(q, { t, prev, submit }) {
 }
 
 // Put in order: tap an item to place it in the next slot, tap a slot to take it back.
-function orderBody(q, { t, prev, submit, shuffle }) {
+function orderBody(q, { t, prev, submit, shuffle, label, onChange = quiet }) {
   const total = q.items.length;
   const pool0 = (shuffle || shuffled)(q.items, q.id || q.q);
   let placed = Array.isArray(prev) ? prev.filter((x) => q.items.includes(x)) : [];
@@ -108,7 +111,7 @@ function orderBody(q, { t, prev, submit, shuffle }) {
   const slots = h('ol', { class: 'order-slots' });
   const pool = h('div', { class: 'order-pool', role: 'group', 'aria-label': t('orderPool') });
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
-  const check = checkBtn(t, () => { if (placed.length === total) submit(placed); });
+  const check = checkBtn(t, () => { if (placed.length === total) submit(placed); }, label);
   const root = h('div', { class: 'kind-order' }, slots, pool, status, h('div', { class: 'quiz-actions' }, check));
 
   function draw(focus) {
@@ -133,6 +136,7 @@ function orderBody(q, { t, prev, submit, shuffle }) {
       },
     }, x)));
     setDisabled(check, placed.length !== total);
+    onChange(placed.length === total ? placed : null);
     if (focus === 'check') check.focus();
     else if (focus && focusKey(root, focus)) { /* focused */ } else if (focus === null) { const first = pool.querySelector('button'); if (first) first.focus(); }
   }
@@ -154,7 +158,7 @@ function orderBody(q, { t, prev, submit, shuffle }) {
 }
 
 // Match pairs: tap an item on the left, then its partner on the right.
-function matchBody(q, { t, prev, submit, shuffle }) {
+function matchBody(q, { t, prev, submit, shuffle, label, onChange = quiet }) {
   const total = q.pairs.length;
   const lefts = q.pairs.map((p) => p[0]);
   const rights = (shuffle || shuffled)(q.pairs.map((p) => p[1]), q.id || q.q);
@@ -163,7 +167,7 @@ function matchBody(q, { t, prev, submit, shuffle }) {
   if (prev != null) for (const [l, r] of asPairs(prev)) s = matchTap(matchTap(s, 'left', l), 'right', r);
   const cols = h('div', { class: 'match-cols' });
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
-  const check = checkBtn(t, () => { if (s.pairs.length === total) submit(s.pairs); });
+  const check = checkBtn(t, () => { if (s.pairs.length === total) submit(s.pairs); }, label);
   const root = h('div', { class: 'kind-match' }, cols, status, h('div', { class: 'quiz-actions' }, check));
 
   function draw(focus) {
@@ -192,6 +196,7 @@ function matchBody(q, { t, prev, submit, shuffle }) {
       h('div', { class: 'match-col', role: 'group', 'aria-label': t('matchLeft') }, lefts.map((v) => item('left', v))),
       h('div', { class: 'match-col', role: 'group', 'aria-label': t('matchRight') }, rights.map((v) => item('right', v))));
     setDisabled(check, s.pairs.length !== total);
+    onChange(s.pairs.length === total ? s.pairs : null);
     if (focus) focusKey(root, focus);
   }
   draw(undefined);
