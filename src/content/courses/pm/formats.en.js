@@ -2217,7 +2217,7 @@ export default {
             'Discuss one idea at a time and let the group respond before the next',
           ],
           answer: 'Defer judgment and aim for many ideas',
-          why: 'Deferring judgment and aiming for many ideas keep the collecting phase open. Judging at once closes it. The four rules you sometimes see are worded differently, so stick to these two.',
+          why: 'Deferring judgment and aiming for many ideas keep the collecting phase open. Judging at once closes it. The four rules you sometimes see are worded differently, so stick to these two. Osborn came from advertising: he is the O in the agency BBDO, where ideas were the merchandise.',
         },
         {
           q: 'Thirty notes from silent writing hang on the wall. A manager proposes writing four headings first and sorting the notes under them. What is the main drawback?',

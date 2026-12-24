@@ -2217,7 +2217,7 @@ export default {
             'Eén idee tegelijk bespreken en de groep laten reageren voor het volgende',
           ],
           answer: 'Oordeel uitstellen en streven naar zo veel mogelijk ideeën',
-          why: 'Oordeel uitstellen en veel ideeën nastreven houden de verzamelfase open. Direct beoordelen sluit die juist af. De vier regels die je soms ziet worden verschillend verwoord, dus houd het bij deze twee.',
+          why: 'Oordeel uitstellen en veel ideeën nastreven houden de verzamelfase open. Direct beoordelen sluit die juist af. De vier regels die je soms ziet worden verschillend verwoord, dus houd het bij deze twee. Osborn kwam uit de reclame: hij is de O van het bureau BBDO, waar ideeën de handel waren.',
         },
         {
           q: 'Dertig briefjes uit het stille schrijven hangen aan de muur. Een manager stelt voor eerst vier kopjes te schrijven en de briefjes daaronder te sorteren. Wat is het grootste nadeel?',

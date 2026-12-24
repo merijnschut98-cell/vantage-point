@@ -167,7 +167,7 @@ export default {
             'We want a dashboard with red and green boxes for the orders',
             'The system prepares a little mail for the planners on weekday mornings',
           ],
-          why: 'A button, a dashboard and a little mail are ways of doing something, not a need. The need is what the planner or shift leader must know or decide, such as the material in stock or the changeover.',
+          why: 'A button, a dashboard and a little mail are ways of doing something, not a need. The need is what the planner or shift leader must know or decide, such as the material in stock or the changeover. “We want a button” usually gets you a button, and the question remains.',
         },
         {
           kind: 'order',
@@ -3047,7 +3047,7 @@ export default {
             'They are experienced employees of a department',
             'They later train their colleagues',
           ],
-          why: 'Key users are experienced employees of a department, help test the system and later train their colleagues. It is not the partner or the vendor who does the UAT.',
+          why: 'Key users are experienced employees of a department, help test the system and later train their colleagues. It is not the partner or the vendor who does the UAT. Let the builder test and everything works: they know exactly which button not to press.',
         },
       ],
       situation: {

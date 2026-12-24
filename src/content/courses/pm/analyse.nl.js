@@ -1066,7 +1066,7 @@ export default {
             "Rond de derde en vierde staaf, waar de lijn 76% en 87% passeert en afvlakt"
           ],
           "answer": "Rond de derde en vierde staaf, waar de lijn 76% en 87% passeert en afvlakt",
-          "why": "De lijn stijgt snel tot 76% en 87% en gaat daarna met kleine stappen naar 100%: daar zit de knik. De eerste staaf is groot, maar dat is geen knik, en bij 50% stijgt de lijn nog steil."
+          "why": "De lijn stijgt snel tot 76% en 87% en gaat daarna met kleine stappen naar 100%: daar zit de knik. De eerste staaf is groot, maar dat is geen knik, en bij 50% stijgt de lijn nog steil. Is “overig” je hoogste staaf, zoek dan eerst uit wat je daar allemaal in hebt gepropt."
         }
       ],
       "practice": [
