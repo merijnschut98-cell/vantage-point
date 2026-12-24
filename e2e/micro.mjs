@@ -1333,7 +1333,7 @@ export const knownCheckSection = (width, { pass, scheme = 'light', reduced = fal
   const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference', deviceScaleFactor: scale, hasTouch: true });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(`${where}: ${e.message}`));
-  const shot = async (name) => { if (!out) return; await page.waitForTimeout(450); await page.screenshot({ path: `${dir || out}/known-${name}-${width}-${scheme}.png`, fullPage: /module|button/.test(name) }); };
+  const shot = async (name) => { if (!out) return; await page.waitForTimeout(name === 'intro' ? 2500 : 450); await page.screenshot({ path: `${dir || out}/known-${name}-${width}-${scheme}.png`, fullPage: /module|button/.test(name) }); };
   const tall = async (sel) => { const b = await page.locator(sel).first().boundingBox(); check(!!b && b.height >= 44, `${sel} is lower than 44 px`); };
   const setUp = async () => {
     await page.waitForFunction(() => window.__app);
