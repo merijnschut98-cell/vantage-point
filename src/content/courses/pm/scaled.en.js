@@ -1344,7 +1344,7 @@ export default {
             'It does not count; you choose the feature with the higher WSJF',
           ],
           answer: 'It does not count; you choose the feature with the higher WSJF',
-          why: 'Sunk costs do not come back, whatever you choose. Only what the work earns per week from now counts. The urge to save money already spent is a well-known thinking error. It is also called the Concorde fallacy, after the supersonic plane that kept being paid for because so much had already gone into it.',
+          why: 'Sunk costs do not come back, whatever you choose. Only what the work earns per week from now counts. Trying to rescue money already spent is also called the Concorde fallacy: that plane kept being paid for because so much had gone into it.',
         },
         {
           q: 'Which feature gets the highest score for time criticality?',

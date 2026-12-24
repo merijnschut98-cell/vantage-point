@@ -1344,7 +1344,7 @@ export default {
             'Het telt niet mee; je kiest de feature met de hogere WSJF',
           ],
           answer: 'Het telt niet mee; je kiest de feature met de hogere WSJF',
-          why: 'Verzonken kosten komen niet terug, wat je ook kiest. Alleen wat het werk nu per week oplevert, telt. De neiging om uitgegeven geld te redden is een bekende denkfout. Die fout heet ook de Concorde-drogreden, naar het supersonische vliegtuig waarvoor betaald bleef worden omdat er al zoveel in zat.',
+          why: 'Verzonken kosten komen niet terug, wat je ook kiest. Alleen wat het werk nu per week oplevert, telt. Geld willen redden dat al weg is, heet ook de Concorde-drogreden: aan dat vliegtuig bleef men betalen omdat er al zoveel in zat.',
         },
         {
           q: 'Welke feature krijgt de hoogste score voor tijdkritiek?',
