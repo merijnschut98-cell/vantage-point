@@ -106,7 +106,7 @@ export default {
           hint: 'Try saying “oh, so...” after each one. Does it work?',
         },
         {
-          q: 'You are reporting that the delivery is a week late. Which ending makes it a core sentence for the man who runs packing?',
+          q: 'You walk over to the team lead of the packing department. You have one sentence: “The delivery is a week late, …” How do you finish it, so that it is of use to him?',
           options: [
             'because the delivery got held up at the supplier',
             'and I have already phoned purchasing about it three times',
@@ -118,15 +118,15 @@ export default {
           hint: 'Think about his Monday morning, not your Friday afternoon.',
         },
         {
-          q: 'Someone asks about your project out of the blue. Put the steps to your core sentence in order.',
+          q: 'Someone suddenly asks how your project is going. You want to answer with one good sentence. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Pick what is true right now',
+            'Pick what is going on in your project now',
             'Work out what the other person will notice',
-            'Say both in one sentence',
-            'Stop and let them ask',
+            'Say the point and its effect in one sentence',
+            'Stop talking and wait for a question',
           ],
-          why: 'This is what Youssef did: his point first, then what it meant for her, then the one sentence, and then he waited for her question.',
+          why: 'First you pick your point, then you work out what the other person will notice. Together that makes one sentence. Then you stop, so they can ask what they still want to know.',
           hint: 'What needs to be in your head before you open your mouth?',
         },
         {
@@ -146,7 +146,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each topic to the core sentence that goes with it.',
+          q: 'You report on three topics in the weekly meeting. Which sentence goes with which topic?',
           kind: 'match',
           pairs: [
             ['Scrap at the press', 'The first parts after a changeover are often bad, so check those separately'],
@@ -263,7 +263,7 @@ export default {
       said: 'What colleagues say after a tight update: “Now I know what you want from me.”',
       recall: [
         {
-          q: 'Your core sentence at the stand-up is: “The new labels are staying on at line 1.” You have time for one more point. What is the best choice?',
+          q: 'At the packing stand-up you have said: “The new labels are staying on at line 1.” You have time for one more sentence. Which sentence is the best?',
           kind: 'best',
           options: [
             '“The supplier had to come out three times for it.”',
@@ -277,7 +277,7 @@ export default {
           hint: 'After each point, what does someone in the circle do differently?',
         },
         {
-          q: 'Match each sentence to what it is.',
+          q: 'You want to shorten your stand-up update and hear these sentences in your recording. What kind of sentence is each one?',
           kind: 'match',
           pairs: [
             ['“Yeah, um, I just wanted to say something about...”', 'Warm-up'],
@@ -301,19 +301,19 @@ export default {
           hint: 'What will he have to justify himself afterwards?',
         },
         {
-          q: 'Your update takes a minute and tomorrow you get half of that. Put your preparation in order.',
+          q: 'Your update takes a minute now, but tomorrow you get just half of that. You are preparing. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Cut the words that tell the listener nothing new',
-            'Still too long? Drop your weakest point',
-            'Record what is left',
+            'Is it still too much? Drop your weakest point',
+            'Record what is left after cutting',
             'Listen back for anything the listener now misses',
           ],
           why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording. Cutting takes time. More than 350 years ago Blaise Pascal wrote that he had only made a letter so long because he had no time to make it shorter. So cut before the stand-up, not during it.',
           hint: 'Which step has to wait until another is finished?',
         },
         {
-          q: 'Forty of your sixty seconds in, you have given your core sentence and three points. What do you do?',
+          q: 'You have a minute for your update at the stand-up. After forty seconds you have given your main message and three points. What do you do?',
           options: [
             'Stop there, and leave the others some room to ask',
             'Add a fourth point that has just occurred to you',
@@ -325,19 +325,19 @@ export default {
           hint: 'Who gains from the twenty seconds that are left?',
         },
         {
-          q: 'You are turning a one-minute update into a half-minute one. What fits? Choose all that apply.',
+          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Choose all that apply.',
           kind: 'all',
           options: [
             'You open straight with your point',
             'You talk at a faster pace than before',
             'You leave out your weakest point',
-            'You keep your detective work for whoever asks',
+            'You tell how you found it out when someone asks',
             'You drop your request for help as well',
           ],
           answers: [
             'You open straight with your point',
             'You leave out your weakest point',
-            'You keep your detective work for whoever asks',
+            'You tell how you found it out when someone asks',
           ],
           why: 'You shorten by choosing: warm-up, detective work and weakest point go. Speaking faster leaves the amount as it was, and without your request you do not get what you need.',
           hint: 'For each choice, ask: is there less material, or just less time?',
@@ -368,7 +368,7 @@ export default {
       title: 'What do you leave out?',
       pre: [
         {
-          q: 'You tell a buyer and an operator about the same packaging fault. What do you think differs between the two accounts?',
+          q: 'Something went wrong with a package. You tell the buyer, who deals with the supplier, and the operator, who does the packing. What differs between your two accounts?',
           options: [
             'Nothing: give both the full story, so neither person misses out',
             'Which parts you pick, because they act on it differently',
@@ -494,10 +494,10 @@ export default {
           hint: 'What would the team leader blame you for if it had been missing?',
         },
         {
-          q: 'A new labelling method is causing errors. Match each listener to what you lead with.',
+          q: 'Since today, packs on one line have been getting the wrong labels. You tell three people. What do you start with for each of them?',
           kind: 'match',
           pairs: [
-            ['The operator on the line', 'Which roll to check before you start'],
+            ['The operator on the line', 'Which roll of labels to check before you start'],
             ['The quality manager', 'How many mislabelled packs may have left the building'],
             ['The planner', 'How many hours the line will be down today'],
           ],
@@ -517,12 +517,12 @@ export default {
           hint: 'Suppose he is called away after your first sentence.',
         },
         {
-          q: 'You are making a new version of the same report for a second listener. Put your steps in order.',
+          q: 'You have told a team lead about a problem. Now you have to tell a buyer about the same thing. Put the steps for that second version in the right order.',
           kind: 'order',
           items: [
             'Ask what this person has to do',
             'Pick the facts that help with that',
-            'Record those facts, in words they know',
+            'Record those facts, in words the other knows',
             'Listen back for danger, decision and doubt',
           ],
           why: 'Listener first, then the choice, then saying it. The check comes last, because only then can you hear what is missing.',
@@ -557,7 +557,7 @@ export default {
       title: 'Brief about something difficult',
       pre: [
         {
-          q: 'A manager asks whether the change succeeded. Partly it did, partly not. What do you think is most likely to come back to bite you?',
+          q: 'A manager asks whether the change you brought in has succeeded. You know that it partly has and partly has not. Which answer can do you the most harm later?',
           options: [
             'An answer that opens with a caveat and so sounds vague',
             'Saying that you do not yet have a good picture',
@@ -687,7 +687,7 @@ export default {
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {
-          q: 'In a meeting you briefly report a half-successful result. A team member told you in confidence that he wants to transfer. What fits? Choose all that apply.',
+          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Choose all that apply.',
           kind: 'all',
           options: [
             'Say that part of it does not work yet',
@@ -705,7 +705,7 @@ export default {
           hint: 'What belongs to the work, and what belongs to him?',
         },
         {
-          q: 'The evening shift now has an extra hour of work a day. You hear yourself on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
+          q: 'Your new way of working gives the evening shift an extra hour of work a day. You practise answering whether it succeeded and hear on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
           options: [
             'Name that hour, and take out “that’ll be fine”',
             'Leave out the evening shift, since you said “partly”',
@@ -746,7 +746,7 @@ export default {
       title: 'Soft, hard or clear',
       pre: [
         {
-          q: 'A colleague sends you the figures late for the second week. After which sentence does she know what is wrong and what you want from her next week?',
+          q: 'A colleague sends you figures every week. They are now late for the second week running. After which sentence does she know what is wrong and what you want from her?',
           hint: 'Imagine you are the colleague. After which sentence do you have nothing left to ask?',
           options: [
             '“Sorry to be a pain again, but could it maybe be a bit earlier?”',
@@ -849,7 +849,7 @@ export default {
           why: 'The first sounds kind, but nobody has to do anything with it. The second invites a defence. The third names something you can check and asks for one thing.',
         },
         {
-          q: 'You say to a warehouse worker: “The pallet was still in the warehouse at quarter past six. (…) Will you put it by the line at six tomorrow?” Which sentence goes on the dots, as ‘what I think’?',
+          q: 'You speak to a warehouse worker: “The pallet was still in the warehouse at quarter past six. (…) Will you put it by the line at six tomorrow?” On the dots you say what you make of it. Which sentence works best there?',
           hint: 'Imagine you are that worker. Which sentence makes you want to help, and which makes you want to defend yourself?',
           options: [
             '“You don’t care much about delivering on time.”',
@@ -875,19 +875,19 @@ export default {
           why: 'She hears what her log led to and what you want today. The sentence about the chart is clear too, and fine when you are in a hurry, but it says nothing about her work. “A star” sounds warm, but the request has gone.',
         },
         {
-          q: 'You listen back to your clear version, and it sounds like an accusation. What do you try first?',
+          q: 'You practise a request to a colleague out loud: “Will you send the figures on Tuesday from now on?” In the recording it sounds like an accusation. What do you try first?',
           hint: 'With each option, look at what happens to your request.',
           options: [
             'Say the same sentence slower, with a calm ending',
             'Put “sorry” in front, so the sentence sounds kinder',
             'Take the day out, so that it is less of a demand',
-            'Add a longer explanation of what the report is for',
+            'Add a longer explanation of what the figures are for',
           ],
           answer: 'Say the same sentence slower, with a calm ending',
           why: 'The accusation is in how you say it. Take out the day or put “sorry” in front, and it may sound softer, but the other person is also less sure what you want.',
         },
         {
-          q: 'In your own recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
+          q: 'You want to speak to a colleague who opens the morning meeting. In your practice recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
           hint: 'Go through the three sentences. After which one does he still not know what to do tomorrow?',
           options: [
             'The last sentence: ask for something concrete, like “Will you open it at half past eight?”',
@@ -901,7 +901,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which sentences are ‘what I see’? Pick every correct answer.',
+          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Pick every correct answer.',
           kind: 'all',
           hint: 'For which sentences could you walk over to something together, or open something, to check?',
           options: [
@@ -1088,7 +1088,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You have just asked or refused something, and you add a few words. Match the words with what they do.',
+          q: 'You ask or refuse something and tack a few words on at the end. What damage does each one do?',
           kind: 'match',
           hint: 'For each one, think what the other person can do now that wasn’t possible before.',
           pairs: [
@@ -1244,7 +1244,7 @@ export default {
           why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {
-          q: 'Your manager said: “I’ve already told them someone will come by on Monday.” What does that mean for your no?',
+          q: 'You have said no to an extra client, because your week is full. Your manager replies: “I’ve already told them someone will come by on Monday.” What does that mean for your no?',
           hint: 'Your reason was a full week. What does his sentence do to that reason?',
           options: [
             'A lot: a client has been promised something, and that comes first',
@@ -1256,7 +1256,7 @@ export default {
           why: 'His promise doesn’t empty your week. He does have a problem, though, so help him look: “Shall we see who could go on Monday?” You hold, and you don’t leave him on his own with it.',
         },
         {
-          q: 'Your manager brings up the bakery for the third time. You ask what is behind it. He says: “I’ve got nobody else for this.” What is the best answer?',
+          q: 'Your manager wants you to take on one more client, a bakery. You have said no twice. He brings it up again: “I’ve got nobody else for this.” What is the best answer?',
           kind: 'best',
           hint: 'For each answer, think what the two of you would say to each other next.',
           options: [
@@ -1435,7 +1435,7 @@ export default {
           why: 'Maybe this is his no, maybe he really will check his diary. You make it easy to say no, and then you will hear it. “Just be direct” asks him to talk the way you do.',
         },
         {
-          q: 'Bas says: “We’ve been friends for ten years. Surely you can let me start?” What is the best answer?',
+          q: 'You are captain of your team and have decided that your friend Bas starts on the bench on Sunday. He says: “We’ve been friends for ten years. Surely you can let me start?” What is the best answer?',
           kind: 'best',
           hint: 'He says two things: one about Sunday and one about the two of you. Which answer leaves neither lying there?',
           options: [
@@ -1561,14 +1561,14 @@ export default {
           why: 'Four softeners in one sentence: you cannot hear whether this is urgent or a passing thought. So it stays on the shelf, which he did not want. One more “maybe” and it is a weather forecast.',
         },
         {
-          q: 'Match each sentence to the kind it contains.',
+          q: 'Four sentences, each weakened in a different way. Which way is in which sentence?',
           kind: 'match',
           hint: 'For each one, ask what the speaker is trying to avoid or get.',
           pairs: [
-            ['“It could be that the line runs late.”', 'Hedge'],
-            ['“Can I add a tiny thing?”', 'Shrinking word'],
-            ['“We start Friday, yeah?”', 'Tag question'],
-            ['“Sorry, I have the figures here.”', 'Needless sorry'],
+            ['“It could be that the line runs late.”', 'Hedge: you keep your options open'],
+            ['“Can I add a tiny thing?”', 'Shrinking word: you make your point small'],
+            ['“We start Friday, yeah?”', 'Tag question: you ask for a yes afterwards'],
+            ['“Sorry, I have the figures here.”', 'Sorry when you did nothing wrong'],
           ],
           why: '“Could be” lets doubt in, “tiny” makes the point smaller, “yeah?” asks for agreement, and the sorry apologises for simply doing your job.',
         },
@@ -1581,11 +1581,11 @@ export default {
           why: 'Without those three the question is whole: “Could I see the plan for next week?” “Could I” is simply asking politely, and “for next week” is information.',
         },
         {
-          q: 'Four colleagues say something about the stock. Which sentence has none of the four kinds in it?',
+          q: 'Four colleagues say something about the stock in the warehouse. Which sentence has no word or tail that weakens the message?',
           hint: 'Run through the four kinds one by one for each sentence.',
           options: ['The stock count is off again, right?', 'I think the stock count is off again.', 'The stock count is kind of off again.', 'Can we go over the stock count tomorrow?'],
           answer: 'Can we go over the stock count tomorrow?',
-          why: 'A question is not a softener in itself: this one says what you want and when. The others have a tag question, a hedge or a shrinking word.',
+          why: 'A question is not a softener in itself: this one says what you want and when. In the others, “right?”, “I think” and “kind of” weaken the message.',
         },
         {
           q: 'You have decided that you start on Monday. You tell the team: “We start on Monday, right?” How might the team take that?',
@@ -1690,7 +1690,7 @@ export default {
       said: 'What you hear: “I never thought I said ‘just’ so much, until I started counting.”',
       recall: [
         {
-          q: 'In your take you count “just” three times, “sorry” once and “maybe” once. What is the best choice for this week?',
+          q: 'You want to lose the words that weaken your sentences. In a recording of yourself you hear “just” three times, “sorry” once and “maybe” once. What is the best thing to practise this week?',
           kind: 'best',
           hint: 'For each choice, ask how often you would really get to practise it this week.',
           options: ['Work on the sorry, because it stands out most', 'Keep an eye on the three words together', 'Tackle “just”, the word that comes up most', 'Wait until more takes show a pattern'],
@@ -1699,14 +1699,14 @@ export default {
           why: '“Just” comes up most, so practising it pays off most. If that one sorry weighs heavily in an important talk, it makes a good second.',
         },
         {
-          q: 'Why do you count when you listen back, and not while you are talking?',
+          q: 'You want to know how often you use words like “just” and “maybe”. Why do you record yourself and count afterwards, instead of while you are talking?',
           hint: 'Compare the two moments. What is different for you as the speaker?',
           options: ['While talking you need your attention for your point', 'On playback you hear how the other person took it', 'It takes a week of takes to have enough to count', 'You count fewer that way, which keeps you motivated'],
           answer: 'While talking you need your attention for your point',
           why: 'Talking, thinking and counting at once goes badly. Afterwards you can calmly hear what you did.',
         },
         {
-          q: 'Match each sentence to what you do with it.',
+          q: 'You want to speak more clearly and hear yourself say these four sentences. What do you do with each one from now on?',
           kind: 'match',
           hint: 'For each one, ask whether something happened that truly calls for an apology, and what the core is.',
           pairs: [
@@ -1725,7 +1725,7 @@ export default {
           why: 'Your idea stays whole, with a plain verb. “That has to change” sounds firm but does not say what you want; the other two go vague or ask permission first.',
         },
         {
-          q: 'In your first take you said “maybe” five times. In the second you say “maybe” once and “I guess” four times. How do you read that?',
+          q: 'You are practising to stop weakening your sentences. In your first recording you say “maybe” five times. In the second you say “maybe” once and “I guess” four times. What does that say about your progress?',
           hint: 'Which of the four kinds does each word belong to?',
           options: ['A clear gain, because “maybe” is almost gone', 'A failure, because “maybe” is still in there', 'Impossible to say without a colleague’s take', 'You have swapped one hedge for another one'],
           answer: 'You have swapped one hedge for another one',
@@ -1833,7 +1833,7 @@ export default {
       said: 'What you hear: “Just tell me what you do know and what you don’t.”',
       recall: [
         {
-          q: 'You are talking with colleagues. Which sentences rightly leave something open? Pick all that apply.',
+          q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Pick all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the speaker does not yet know, or what they want from the other person.',
           options: ['“I don’t know yet if the valve is the cause.”', '“Sorry, I maybe just want to say something.”', '“This is a first draft, please add to it.”', '“I think I took that measurement myself.”', '“I think it goes differently. What did you see?”'],
@@ -1848,7 +1848,7 @@ export default {
           why: 'The fact stands firm and the hedge sits on what is open. Waiting for the end holds back four days of information your lead can use now.',
         },
         {
-          q: 'You can put your idea firmly or openly. Which circumstance argues most strongly for the firm version?',
+          q: 'You have an idea for your department. You can put it firmly (“We are going to do it this way”) or openly (“What do you think?”). When is there most reason to be firm?',
           hint: 'Say someone asks: “Why?” What could you answer?',
           options: ['It is your decision and you have measured it', 'You think it is a good idea and believe in it', 'You expect criticism if you leave room', 'Others often find you too careful'],
           answer: 'It is your decision and you have measured it',
@@ -1871,7 +1871,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A seasoned operator proudly suggests a fix that, by your measurements, does not tackle the waiting. What is the best reply?',
+          q: 'A seasoned operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply, which his fix does not touch. What is the best reply?',
           kind: 'best',
           hint: 'You want your measurement to stand and also to hear what they know.',
           options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Sorry, maybe my data is wrong, I don’t want to be difficult.'],
@@ -1965,21 +1965,21 @@ export default {
       said: 'What you hear: “Come on, just give me the number.”',
       recall: [
         {
-          q: 'You want to tell the director honestly how loose your estimate is, without losing trust needlessly. Which sentence fits the British research?',
+          q: 'You estimate that an improvement will bring in 28 thousand euros a year, but that is not certain. The director has to know how loose the figure is, without losing trust in you needlessly. Which sentence fits?',
           hint: 'Think back to the two ways of showing doubt that the research compared.',
           options: ['It’s 28 thousand, though it could be a bit higher or lower', 'It’s 28 thousand, with a range of 20 to 35 thousand', 'It’s a good number, though I can’t say how high yet', 'It’s 28 thousand euros, you can simply count on that'],
           answer: 'It’s 28 thousand, with a range of 20 to 35 thousand',
-          why: 'A range in figures cost little trust, the vague add-on more. The research was about facts; for a forecast it is a pointer, not proof.',
+          why: 'In British research a range in figures cost little trust, and a vague add-on like “a bit higher or lower” cost more. That was about facts; for an estimate it is a pointer, not proof.',
         },
         {
-          q: 'Put your answer to the director in the order of this lesson.',
+          q: 'The director asks what your new work sequence will bring in per year. You know that just roughly. In what order do you say these three things?',
           kind: 'order',
           hint: 'Start with the answer to their question and end with what is still to happen.',
           items: ['Name the range', 'Say what it depends on', 'Say which measurement will narrow it, and when'],
           why: 'Their question gets an answer straight away. The condition explains the width and the measurement shows when it shrinks.',
         },
         {
-          q: 'Your range is wide because the night shift is not taking part yet. You have told the director so. Which third sentence helps them most?',
+          q: 'You told the director that a new work sequence will bring in 20 to 35 thousand euros a year. The figures are that far apart because you have not measured the night shift yet, and you said so. Which sentence helps them most next?',
           hint: 'What can they put in their diary from your sentence?',
           options: ['I’ll measure nights for three weeks and narrow it on the 14th.', 'I’ll keep an eye on the range and tell you if anything changes.', 'It may also be that we end up getting rather little out of it.', 'But it’s still an estimate, so please be careful with it.'],
           answer: 'I’ll measure nights for three weeks and narrow it on the 14th.',
@@ -2003,7 +2003,7 @@ export default {
           why: 'Both stick to the measurement and give something to plan on; for a lead time, seven is the careful end. A “yes” promises the best outcome, and hoping or waiting gives the client nothing to plan on.',
         },
         {
-          q: 'You have given your planning figure with its basis. The director leans back and says nothing. What do you do?',
+          q: 'The director wants one figure for the budget. You say: “Count on 20 thousand until I have measured the night shift.” They lean back and say nothing. What do you do?',
           hint: 'Is there anything your answer still lacks?',
           options: ['Wait for them to respond', 'Add one more condition', 'Offer a higher number anyway', 'Ask whether that number is okay'],
           answer: 'Wait for them to respond',
@@ -2012,7 +2012,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A week later a management memo says: “will save 35 thousand”. That was your top figure. What do you do?',
+          q: 'You said an improvement will bring in 20 to 35 thousand euros a year, if the night shift joins in. A week later a management memo says: “will bring in 35 thousand”. What do you do?',
           hint: 'Who is making decisions on that number in the meantime?',
           options: ['Wait and see if the number turns out right anyway', 'Explain it in your final report a month from now', 'Stress the uncertainty at the next meeting', 'Send the writer the range and the condition today'],
           answer: 'Send the writer the range and the condition today',
@@ -2153,7 +2153,7 @@ export default {
           why: 'Summing up is not agreeing, so it works when you disagree too. A compliment you don’t mean makes your second sentence hard to believe.',
         },
         {
-          q: 'A colleague wants to rearrange the whole warehouse this weekend. You already said: “You want nobody to have to search any more.” What is the best second sentence?',
+          q: 'A colleague wants to rearrange the whole warehouse this weekend. You have your doubts. You already said: “You want nobody to have to search any more.” What is the best thing to say next?',
           kind: 'best',
           hint: 'See which sentence gives a reason and also does something with what he wants.',
           options: [
@@ -2179,7 +2179,7 @@ export default {
           why: 'Without a reason and another route he can only ask “why not?” or repeat his plan. A compliment or an apology gives him nothing to work with.',
         },
         {
-          q: 'Match each sentence to what it does.',
+          q: 'A colleague makes a proposal for the department and you respond. What are you doing with each of these sentences?',
           kind: 'match',
           hint: 'Read each sentence right to the end. What does the other person know then that they didn’t before?',
           pairs: [
@@ -2311,7 +2311,7 @@ export default {
       said: 'What colleagues say: “It took under a minute, and I knew what to do differently on Wednesday.”',
       recall: [
         {
-          q: 'A colleague promised the client something without checking with you. Put your feedback in the order of this lesson.',
+          q: 'This morning your colleague promised the client a report for Friday without checking with you. So you have to move your visit on Thursday. You raise it with him. Put your sentences in the right order.',
           kind: 'order',
           hint: 'Start with where and when. End with what he can do next time.',
           items: [
@@ -2323,7 +2323,7 @@ export default {
           why: 'First the moment, then what he did, then what it cost you, then what you ask. If you start with the request, he doesn’t know where it comes from.',
         },
         {
-          q: 'You think a colleague reports sloppily. Which sentence belongs in the place of behaviour?',
+          q: 'You think a colleague reports sloppily and are going to give him feedback. You first want to say what he did, without your judgement. Which sentence do you choose?',
           hint: 'With which sentence can the two of you open something and check it?',
           options: [
             '“Your report last week really was rather sloppy.”',
@@ -2347,7 +2347,7 @@ export default {
           why: 'His reply is about himself, so he heard a judgement. A compliment first would not have changed that. Go back to the moment: “I mean Friday, the two totals.”',
         },
         {
-          q: 'A colleague was going to book a meeting room for the talk with the client and forgot. Which effect is best to name?',
+          q: 'Your colleague was going to book a meeting room for a talk with a client and forgot. In your feedback you want to say what came of it. Which sentence is best to use?',
           hint: 'Which consequence did you go through yourself, and can he picture it?',
           options: [
             '“Everyone in the team finds that really very annoying.”',
@@ -2371,7 +2371,7 @@ export default {
           why: 'This sentence has no place. It turns one lorry into a case file, and the other person will talk about those months instead of about counting this afternoon.',
         },
         {
-          q: 'You said about an A3: “You drew a new cart, but it doesn’t say why fitters walk now. Because of that I couldn’t follow the step.” Which request fits after it?',
+          q: 'A colleague shows you his A3. You say: “You drew a new cart, but it doesn’t say why fitters walk now. Because of that I couldn’t follow the step.” Which request do you end with?',
           hint: 'After which request does he know what he will do this afternoon?',
           options: [
             '“Could you take a sharper look at the whole solution?”',
@@ -2385,7 +2385,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each sentence of the feedback to its name.',
+          q: 'You give a colleague feedback about the daily start, in four sentences. Which one is the situation, which the behaviour, which the effect and which the request?',
           kind: 'match',
           hint: 'First find the sentence that asks for something, then the sentence that only names a moment.',
           pairs: [
@@ -2554,7 +2554,7 @@ export default {
           why: 'You switch openly from telling to asking, and you can follow up any answer. Telling again gets another defence, and walking away leaves the schedule tight.',
         },
         {
-          q: 'A learner wants to try a different sequence at one workbench for an hour. You expect it to fail, and still you ask a question. When would you simply tell him instead?',
+          q: 'A learner wants to spend an hour at one workbench doing his steps in a different order. You expect it to fail, but you ask a question so that he learns from it. When would you simply tell him?',
           hint: 'Look for what changes in the situation itself, and not just in the conversation.',
           options: [
             'If a second coach also thinks that his sequence won’t work',
@@ -2566,13 +2566,13 @@ export default {
           why: 'Then a miss suddenly costs a lot, and the room to learn is gone. Someone agreeing with you still leaves it an expectation. And thinking is just what your question was meant to start.',
         },
         {
-          q: 'Match each situation to what you do.',
+          q: 'Sometimes it is better to ask a colleague questions, sometimes better to say what you know. What do you do in each of these situations?',
           kind: 'match',
           hint: 'For each one, see who knows something the other misses, and how much hurry there is.',
           pairs: [
             ['An operator knows the machine better than you, and there is time', 'Ask and listen'],
             ['You have a fact your colleague misses, and it has to happen today', 'Tell it, with your reason'],
-            ['Your questions have been going round for ten minutes', 'Switch aloud to telling'],
+            ['You have asked questions for ten minutes and got nowhere', 'Say aloud: no more questions, this is what I see'],
           ],
           why: 'The choice follows from who knows what and how much time there is. And a choice that isn’t working may be changed.',
         },
@@ -2757,7 +2757,7 @@ export default {
           why: 'Both keep three weeks. The best one shows you heard what he wants and gives a next moment. The short answer fits when he asks a third time and nothing is left to discuss.',
         },
         {
-          q: 'You practised your message and hear: “The good news first: the tests are going fine. Just the handover will be a bit later.” What is the problem?',
+          q: 'You have to tell someone that the handover will be late. You practise out loud and hear: “The good news first: the tests are going fine. Just the handover will be a bit later.” What is the problem?',
           hint: 'Write down what the other person knows for sure after these sentences, and what not yet.',
           options: [
             'The news comes after something good, and it sounds small and vague',
@@ -2771,7 +2771,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You bring bad news that touches the other person. Put the steps in the order of this lesson.',
+          q: 'You have to tell a colleague something that will hit him hard, for example that his contract will not be renewed. Put the steps in the right order.',
           kind: 'order',
           hint: 'Which step can you take only after the other person has said or done something?',
           items: [
