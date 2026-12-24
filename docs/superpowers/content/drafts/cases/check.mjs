@@ -22,7 +22,9 @@ const app = { texts, lessons: new Set(MODULES.flatMap((m) => m.lessons)) };
 // Field and anchor as they would go into CASES.
 export const DRAFTS = [
   { id: 'eng.case.ovenlager', subject: 'eng', field: 'eng.field.run', anchor: 'eng.maintenance', minutes: 11 },
+  { id: 'eng.case.proefje', subject: 'eng', field: 'eng.field.better', anchor: 'eng.improve', minutes: 11 },
   { id: 'pm.case.golive', subject: 'pm', field: 'pm.field.it', anchor: 'pm.itproject', minutes: 11 },
+  { id: 'pm.case.overdracht', subject: 'pm', field: 'pm.field.lifecycle', anchor: 'pm.land', minutes: 11 },
 ];
 
 let bad = 0;
