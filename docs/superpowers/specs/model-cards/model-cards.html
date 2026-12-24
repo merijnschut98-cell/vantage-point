@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iLjcvFpk3h6wTQL5wrw1FvS2c+Bklccy45N4bJjOOKY='; style-src 'sha256-cph6lHrVBYtsqwLP09y2qJq/033qdH1kdn743/diFrI='; font-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sxcHDp+FGt/ILrThEtgSwiEuDdx1yOqs++1lwwbc6OI='; style-src 'sha256-xB5VIV8QtqTLylO44WO73d38+2ic6qQL4sGy5ic/0Kw='; font-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Model cards: prototype</title>
 <style>
@@ -273,6 +273,8 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--heading); font-weigh
   border-bottom: 1px solid var(--border-subtle);
 }
 .brand { display: flex; gap: 8px; align-items: center; color: var(--heading); }
+.top.subject-top { flex-wrap: wrap; row-gap: 0; }
+.subject-top .streak { margin-left: auto; }
 .brand-mark { width: 30px; height: 30px; display: block; flex: none; }
 .mark-dark { display: none; }
 :root[data-theme="dark"] .mark-light { display: none; }
@@ -378,7 +380,7 @@ h1.round-title { margin: 0; }
 .segmented { display: flex; flex-wrap: wrap; background: var(--line); border-radius: var(--radius-md); padding: 4px; gap: 4px; }
 .segmented button {
   flex: 1; border: 0; background: transparent; padding: 8px; border-radius: var(--radius-sm); font-weight: 500; cursor: pointer; min-height: 44px;
-  color: var(--muted); transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+  color: var(--ink-2); transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
 }
 .segmented button.on { background: var(--card); color: var(--heading); font-weight: 600; box-shadow: var(--shadow-card); }
 .segmented button:disabled { opacity: 0.5; cursor: default; }
@@ -1138,7 +1140,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 }
 .reel-card { padding-bottom: 0; scroll-padding-bottom: 56px; overflow-wrap: anywhere; }
 .reel-card .match-item, .reel-card .order-slot { overflow-wrap: anywhere; min-width: 44px; }
-.reel-card > .reel-row { position: sticky; bottom: 0; flex: none; display: flex; align-items: flex-end; height: 40px; margin: auto -8px 0; background: var(--card); z-index: 1; }
+.reel-card > .reel-row { position: sticky; bottom: 0; flex: none; display: flex; align-items: flex-end; height: 40px; margin: auto -8px 0; background: var(--card); outline: 1px solid var(--card); z-index: 1; } 
 .reel-card > .reel-row .btn { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; min-height: 44px; margin: -4px 0 0; padding: 0; color: var(--muted); }
 .reel-card > .reel-row .btn[hidden] { display: none; }
 .reel-card > .reel-row .btn .ico { width: 18px; height: 18px; }
@@ -1158,6 +1160,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .reel-strip p { margin: 0; }
 .reel-hint { position: absolute; left: 16px; right: 16px; bottom: 56px; margin: 0; padding: 8px 12px; text-align: center; background: var(--primary); color: var(--on-primary); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease-standard); }
 .reel-hint:not(:empty) { opacity: 1; }
+.reel-hint:empty { visibility: hidden; transition: none; } 
 @media (prefers-reduced-motion: reduce) {
   .reel-track { transition: none; }
   .reel-hint { transition: none; }
@@ -1301,15 +1304,16 @@ button.trail-stop { cursor: pointer; }
 .shelf-name { max-width: 100%; font-size: var(--text-xs); font-weight: 600; text-align: center; overflow-wrap: anywhere; }
 .shelf-more { margin: 8px 0 0; }
 .streak .flame { color: inherit; }
+.streak .flame-grow { transform-origin: right center; }
 @keyframes deck-pg-back { from { transform: translateX(-440px) rotate(-14deg); opacity: 0; } }
 @keyframes deck-pg-grow { from { transform: scaleX(var(--grow-from, 0)); } }
 .reel-x { touch-action: pan-y; }
-.reel-x .deck-stack { position: relative; height: 100%; transform: none; transition: none; will-change: auto; }
+.reel-x .deck-stack { position: relative; height: 100%; margin: 0; transform: none; transition: none; will-change: auto; }
 html.figure-full-open .top { visibility: hidden; }
 html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: none; transition: none; }
 html.figure-full-open .reel-x .fc { perspective: none; }
-.reel-x .deck-sheet { position: absolute; inset: 4px 8px 12px; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--card); transform: rotate(3deg); z-index: 0; }
-.reel-x .reel-card { position: absolute; inset: 4px 8px 12px; height: auto; border-radius: var(--radius-lg); touch-action: pan-y; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
+.reel-x .deck-sheet { position: absolute; inset: 12px 8px; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--card); transform: rotate(3deg); z-index: 0; }
+.reel-x .reel-card { position: absolute; inset: 12px 8px; height: auto; border-radius: var(--radius-lg); touch-action: pan-y; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
 .reel-x .reel-card.deck-later, .reel-x .reel-card.deck-gone { visibility: hidden; }
 .reel-x .reel-card.deck-under { z-index: 1; }
 .reel-x .reel-card.deck-top { z-index: 2; }
@@ -1325,7 +1329,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .reel-x .reel-hint { z-index: 4; }
 @keyframes deck-pg-nudge { 0%, 100% { transform: none; } 35% { transform: translateX(-28px) rotate(-2deg); } 65% { transform: none; } 80% { transform: translateX(-12px); } }
 .reel-x .reel-card.deck-nudge { animation: deck-pg-nudge 1200ms cubic-bezier(.2,.8,.2,1) 700ms; }
-.reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 4px; left: 72px; right: 72px; margin: 0; padding: 4px 0; color: var(--muted); text-align: center; pointer-events: none; }
+.reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 18px; left: 72px; right: 72px; margin: 0; padding: 4px 0; color: var(--muted); background: var(--card); text-align: center; pointer-events: none; }
 .reel-x .swipe-tip[hidden] { display: none; }
 .screen.lesson.reel-on, .round-top:has(+ .reel-on) { touch-action: pan-y; }
 @media (max-width: 479px) {
@@ -1338,6 +1342,25 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .deck-peek { flex: none; align-self: flex-end; height: 72px; margin-top: auto; margin-bottom: -12px; overflow: hidden; }
 .deck-peek .guide { display: block; }
 .screen.lesson.reel-on .part-bar-wrap.grow .part-bar::after { transform-origin: left center; animation: deck-pg-grow 600ms cubic-bezier(.2,.8,.2,1); }
+.now-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.now-head h1 { margin: 0; }
+.now-list { display: flex; flex-direction: column; gap: 8px; }
+.now-age, .now-meta, .now-asof, .now-sources { margin: 0; }
+.now-old, .now-withdrawn, .now-corrected { margin: 4px 0; overflow-wrap: anywhere; }
+.now-sub { font-size: var(--text-md); margin: 16px 0 0; }
+.now-home:empty { display: none; }
+.now-home.loading { display: block; min-height: 74px; }
+.now-card { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.now-card > * { flex-shrink: 0; }
+.now-heading { overflow-wrap: anywhere; margin: 0; font-size: var(--text-md); }
+.now-story { display: flex; flex-direction: column; gap: 12px; }
+.now-text, .now-care, .now-unknown p, .now-background p, .now-view, .now-answer p, .now-why p { margin: 0; overflow-wrap: anywhere; }
+.now-views, .now-unknown, .now-q { display: flex; flex-direction: column; gap: 8px; }
+.now-label { margin: 0; font-family: inherit; font-size: var(--text-xs); font-weight: 600; color: var(--muted); letter-spacing: normal; text-transform: none; }
+.now-sources { line-height: 2; }
+.now-sources a { color: var(--accent-dark); padding: 8px 0; unicode-bidi: isolate; }
+.now-background summary, .now-why summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--accent-dark); cursor: pointer; }
+.now-q .quiz-q { margin: 0; }
 @keyframes vp-light { from { opacity: 0.35; } }
 @keyframes vp-draw { from { stroke-dashoffset: var(--draw-from, 100); } }
 .guide-line { display: flex; gap: 8px; align-items: center; margin: 8px 0 0; }
@@ -1375,6 +1398,8 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .opener-card .opener-plain { display: flex; flex-direction: column; gap: 8px; }
 .opener-card .guide-say { font-size: var(--text-base); }
 .opener-begin { margin-top: 12px; }
+.btn-chunky.trail-go, .btn.opener-begin { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
+.trail-stop { scroll-margin-bottom: 84px; }
 .path-stub { margin-top: 12px; padding-left: 4px; font-size: var(--text-xs); color: var(--muted); }
 .path-flag { margin-top: 12px; padding-left: 4px; display: inline-flex; align-items: center; color: var(--accent-dark); }
 .path-flag .ico-check { width: 0.9em; height: 0.9em; margin-left: -4px; }
@@ -1879,6 +1904,87 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }
 .account-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
 .account-choice .btn { white-space: normal; }
+.case-card { line-height: 1.45; }
+.case-card > * { margin: 0; flex: none; }
+.case-card > .reel-row { margin: auto -8px 0; }
+.case-head { font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; color: var(--heading); }
+.case-sub { font-size: var(--text-sm); font-weight: 600; color: var(--heading); margin: 4px 0 0; }
+.case-list { padding-left: 20px; }
+.case-list li + li { margin-top: 4px; }
+.case-card p { margin: 0; }
+.case-person p + p { margin-top: 4px; }
+.case-after { background: var(--tint); border-radius: var(--radius-sm); padding: 8px 12px; }
+.case-answer + .case-answer { margin-top: 8px; }
+.case-asked { margin-bottom: 4px; }
+.case-said { padding-left: 16px; }
+.case-if { font-style: italic; }
+.case-dossier summary, .case-rest summary { min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--accent-dark); cursor: pointer; }
+.case-rest > * + * { margin-top: 12px; }
+.case-opt { display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
+.case-opt.case-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--tint); }
+.case-opt:disabled { cursor: default; color: var(--ink); }
+.quiz-opts .case-opt:disabled:not(.case-on) { color: var(--muted); }
+.case-mine { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--accent-dark); }
+.case-mine:empty { display: none; }
+.case-mine .ico, .case-mark .ico, .case-harm .ico { width: 16px; height: 16px; flex: none; }
+.case-card > .reel-row > .case-hint { flex: 1; align-self: center; margin: 0 4px; padding: 4px 0; text-align: center; color: var(--muted); }
+.reel-card.case-step-card > .reel-row { height: auto; min-height: 40px; }
+.case-how { border-top: 1px solid var(--hairline); padding-top: 12px; }
+.case-band { font-family: var(--font-display); font-size: var(--text-xl); color: var(--heading); }
+.case-harm { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid var(--bad); border-radius: var(--radius-sm); color: var(--bad); font-weight: 600; }
+.case-marks { list-style: none; padding: 0; }
+.case-marks li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--hairline); }
+.case-mark { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.case-mark-harm { color: var(--bad); }
+.case-choice { border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 12px; }
+.case-choice > p + p { margin-top: 4px; }
+.case-choice.case-picked { border-color: var(--accent); }
+.case-choice.case-choice-harm { border: 2px solid var(--bad); }
+.case-choice-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.case-takeaway { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.case-takeaway + .case-takeaway { border-top: 1px solid var(--hairline); padding-top: 12px; }
+.case-takeaway .case-lesson { min-height: 44px; padding: 8px 0; text-align: left; }
+.case-end { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.case-block { display: flex; flex-direction: column; gap: 8px; }
+.case-block .card-title { margin: 0; }
+.case-locked { display: flex; align-items: center; gap: 12px; padding: 8px 12px; min-height: 48px; color: var(--muted); }
+.drill-part { display: flex; flex-direction: column; }
+.drill-part .btn { margin-top: 8px; white-space: normal; }
+.drill-part .btn-quiet, .reply-hear, .reply-end.btn-quiet { width: auto; max-width: 100%; align-self: center; color: var(--muted); }
+.drill-title { overflow-wrap: anywhere; }
+.voice-part > .btn, .voice-reply > div > .btn { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+.spoken-row { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.spoken-row .btn, .spoken-screen > .spoken-back { width: auto; max-width: 100%; align-self: center; white-space: normal; color: var(--muted); }
+.spoken-task { overflow-wrap: anywhere; }
+.spoken-scale { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.spoken-scale .btn { width: auto; min-width: 44px; }
+.spoken-scale .btn[aria-pressed='true'], .voice-check .btn[aria-pressed='true'] { background: var(--tint); border-color: var(--accent); }
+.spoken-scale .btn[aria-pressed='true'], .voice-check .btn[aria-pressed='true'] { font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
+.voice-check .btn[aria-pressed='true']::before { content: '\2713\00a0'; content: '\2713\00a0' / ''; }
+.spoken-scale .btn { position: relative; }
+.spoken-scale .btn[aria-pressed='true']::after { content: '\2713'; content: '\2713' / ''; position: absolute; top: 1px; right: 4px; font-size: var(--text-xs); line-height: 1.2; }
+.spoken-rate[hidden] { display: none; }
+.voice-reply { overflow-wrap: break-word; }
+.take-strip { display: block; width: 100%; height: auto; margin: 8px 0; }
+.take-strip-bg { fill: var(--line); }
+.take-strip-phrase { fill: var(--accent); }
+.reply-line, .reply-turn { border-radius: var(--radius-lg); padding: 8px 12px; margin: 0 0 8px; }
+.reply-line { margin-right: 16px; background: var(--tint); border: 1px solid var(--hairline); border-top-left-radius: 2px; }
+.reply-turn { margin-left: 16px; border: 1px dashed var(--muted); border-top-right-radius: 2px; }
+.reply-turn.reply-on { border: 2px solid var(--accent); }
+.reply-who { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--accent-dark); }
+.reply-turn .reply-who { text-align: right; }
+.reply-text { margin: 4px 0; }
+.reply-ear { margin: 4px 0; color: var(--muted); }
+.voice-notes { border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: 8px 12px; margin: 12px 0; overflow-wrap: break-word; }
+.voice-notes p { margin: 0; }
+.reply-state { margin: 4px 0 0; color: var(--muted); }
+.reply-on .reply-state { color: var(--ink); }
+.reply-hear { min-height: 44px; }
+.reply-hear[aria-disabled] { opacity: 0.55; cursor: default; }
+.reply-controls { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 8px 0; }
+.reply-controls p { margin: 0; }
+.reel-card .reply-live-controls { position: sticky; bottom: 40px; z-index: 1; padding: 8px 0; margin: 0; background: var(--card); }
 .mc-page { box-sizing: border-box; max-width: 460px; margin: 0 auto; padding: 4px 16px 0; --reel-offset: 56px; }
 .mc-bar { display: flex; align-items: center; gap: 4px; height: 44px; }
 .mc-count { margin: 0 auto 0 8px; color: var(--muted); font-size: var(--text-sm); }
@@ -2275,16 +2381,18 @@ function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip, surfac
     showTip();
   }
 
+  function unblock() {
+    if (!blockTimer) return;
+    clearTimeout(blockTimer);
+    blockTimer = null;
+    for (const c of cards) c.classList.remove('reel-blocked');
+    hint.textContent = '';
+  }
   function block() {
-    const card = cards[cur];
-    if (blockTimer) clearTimeout(blockTimer);
-    card.classList.add('reel-blocked');
+    unblock();
+    cards[cur].classList.add('reel-blocked');
     hint.textContent = t('reelAnswerFirst');
-    blockTimer = setTimeout(() => {
-      blockTimer = null;
-      card.classList.remove('reel-blocked');
-      hint.textContent = '';
-    }, BLOCK_MS);
+    blockTimer = setTimeout(unblock, BLOCK_MS);
   }
 
   // The button's way on (the caller's Verder): the lock holds, nothing else is asked.
@@ -2387,6 +2495,8 @@ function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip, surfac
     if (dy > 0 ? s.edgeDown : s.edgeUp) page(dy > 0 ? 1 : -1);
   };
   const pt = (p) => [p.clientX || 0, p.clientY || 0];
+  // A swipe may start at the very side. Where the phone's back gesture owns the side it takes the touch over and the
+  // page gets a touchcancel, so one swipe never does both.
   // One finger swipes. A second finger (a pinch) ends the drag, and what is left of it starts none.
   const onTouchStart = (e) => { if (e.touches && e.touches.length > 1) { cancel(); return; } if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
   const onTouchMove = (e) => { const p = e.touches && e.touches[0]; if (p) follow(...pt(p)); };
@@ -2486,7 +2596,7 @@ function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip, surfac
     go,
     index: () => cur,
     count: () => cards.length,
-    lock(i, on = true) { if (on) locked.add(i); else locked.delete(i); if (i === cur && cards.length) showTip(); },
+    lock(i, on = true) { if (on) locked.add(i); else { locked.delete(i); if (i === cur) unblock(); } if (i === cur && cards.length) showTip(); },
     next,
     prev,
     destroy() {
@@ -2513,6 +2623,7 @@ const MODELS = [
     id: 'pm.strategy.disciplines.triangle', // the lesson is in the strategy proposal, not written yet
     shape: 'triangle',
     name: L('Waardedisciplines', 'Value disciplines'),
+    source: 'https://hbr.org/1993/01/customer-intimacy-and-other-value-disciplines',
     by: L('Naar Michael Treacy en Fred Wiersema, 1993. Veel gebruikt, weinig getest.', 'After Michael Treacy and Fred Wiersema, 1993. Widely used, little tested.'),
     alt: L('Driehoek met drie hoeken. Het gekleurde vlak reikt ver naar operational excellence en blijft bij de andere twee op de lijn goed genoeg.', 'Triangle with three corners. The coloured area reaches far towards operational excellence and stays at the good-enough line for the other two.'),
     draw: {
@@ -2532,6 +2643,7 @@ const MODELS = [
     id: 'eng.improve.pdca.cycle',
     shape: 'loop',
     name: L('PDCA', 'PDCA'),
+    source: 'https://en.wikipedia.org/wiki/PDCA',
     by: L('Naar Walter Shewhart (1939) en W. Edwards Deming (vanaf 1950)', 'After Walter Shewhart (1939) and W. Edwards Deming (from 1950)'),
     alt: L('Kring van vier stappen: Plan, Do, Check, Act. Een stippellijn loopt van Plan naar Check: de voorspelling.', 'Ring of four steps: Plan, Do, Check, Act. A dashed line runs from Plan to Check: the prediction.'),
     draw: {
@@ -2544,58 +2656,63 @@ const MODELS = [
       [L('Check', 'Check'), L('Leg het resultaat naast je voorspelling.', 'Put the result next to your prediction.')],
       [L('Act', 'Act'), L('Werkt het? Maak er de standaard van. Zo niet, pas aan en ga nog een ronde.', 'Does it work? Make it the standard. If not, adjust and go round again.')],
     ],
-    work: L('“Als we de koelvloeistof elke dag meten, daalt roest binnen twee weken onder 1%.” Zonder zo’n zin valt er bij Check niets te vergelijken.', '“If we check the coolant every day, rust drops below 1% within two weeks.” Without a sentence like that, there is nothing to compare at Check.'),
+    work: L('“Als we de koelemulsie elke dag meten, zakken roestplekken binnen twee weken onder 1%.” Zonder zo’n zin valt er bij Check niets te vergelijken.', '“If we check the coolant every day, rust spots drop below 1% within two weeks.” Without a sentence like that, there is nothing to compare at Check.'),
   },
   {
     id: 'pm.intake.stakeholders.map',
     shape: 'quad',
-    name: L('Stakeholderkaart', 'Stakeholder map'),
-    by: L('Meestal toegeschreven aan Aubrey Mendelow, 1991', 'Usually credited to Aubrey Mendelow, 1991'),
+    name: L('Stakeholdermap', 'Stakeholder map'),
+    // His paper is in the proceedings of 1981; "1991" in many texts goes back to a citation of that same conference.
+    source: 'https://aisel.aisnet.org/icis1981/',
+    by: L('Meestal toegeschreven aan Aubrey Mendelow, 1981 (vaak staat er 1991)', 'Usually credited to Aubrey Mendelow, 1981 (many texts say 1991)'),
     alt: L('Vier vakken: invloed omhoog, belang naar rechts. Rechtsboven, veel invloed en veel belang: wekelijks betrekken.', 'Four boxes: influence upwards, interest to the right. Top right, high influence and high interest: involve weekly.'),
     draw: {
       y: L('Invloed', 'Influence'), x: L('Belang', 'Interest'), on: 1,
-      cells: [L('Tevreden houden', 'Keep satisfied'), L('Wekelijks betrekken', 'Involve weekly'), L('In de gaten houden', 'Keep an eye on'), L('Goed informeren', 'Keep informed')],
+      cells: [L('Tevreden houden', 'Keep satisfied'), L('Wekelijks betrekken', 'Involve weekly'), L('In de gaten houden', 'Keep an eye on them'), L('Goed informeren', 'Keep informed')],
     },
     parts: [
-      [L('Invloed', 'Influence'), L('Kan deze persoon het project stoppen of versnellen?', 'Can this person stop the project or speed it up?')],
-      [L('Belang', 'Interest'), L('Verandert zijn of haar werk?', 'Does their work change?')],
-      [L('Wekelijks betrekken', 'Involve weekly'), L('Veel van allebei. Deze mensen wil je nooit verrassen.', 'High on both. Never let these people be surprised.')],
-      [L('Goed informeren', 'Keep informed'), L('Weinig invloed, maar zij kennen de details.', 'Little influence, but they know the details.')],
+      [L('Invloed en belang', 'Influence and interest'), L('Kan iemand het project stoppen? Verandert zijn of haar werk?', 'Can someone stop the project? Does their work change?')],
+      [L('Wekelijks betrekken', 'Involve weekly'), L('Veel van allebei. Verras ze nooit.', 'High on both. Never surprise them.')],
+      [L('Tevreden houden', 'Keep satisfied'), L('Korte updates in hun taal.', 'Short updates in their terms.')],
+      [L('Goed informeren', 'Keep informed'), L('Zij kennen de details.', 'They know the details.')],
+      [L('In de gaten houden', 'Keep an eye on them'), L('Weinig van allebei.', 'Low on both.')],
     ],
-    work: L('Bij een netbeheerder beslissen de teamleiders welke ploeg waarheen gaat. Niemand had ze uitgenodigd. Op je kaart staan ze rechtsboven.', 'At a grid operator the team leads decide which crew goes where. Nobody had invited them. On your map they are top right.'),
+    work: L('Bij een netbeheerder beslissen de teamleiders welke ploeg waarheen gaat. Niemand had ze uitgenodigd. Op je map staan ze rechtsboven.', 'At a grid operator the team leads decide which crew goes where. Nobody had invited them. On your map they are top right.'),
   },
   {
     id: 'eng.maintenance.failure.bathtub',
     shape: 'curve',
-    name: L('Badkuipcurve', 'Bathtub curve'),
+    name: L('Badkuipkromme', 'Bathtub curve'),
+    source: 'https://en.wikipedia.org/wiki/Bathtub_curve',
     by: L('Uit de betrouwbaarheidstechniek, geen vaste bedenker', 'From reliability engineering, no single author'),
     alt: L('Lijn in de vorm van een badkuip: eerst veel storingen, dan lang weinig, aan het eind weer meer.', 'Line in the shape of a bathtub: many failures first, then few for a long time, then more again at the end.'),
     draw: {
-      y: L('storingen', 'failures'), x: L('leeftijd', 'age'),
+      y: L('faalkans', 'failure rate'), x: L('leeftijd', 'age'),
       zones: [{ to: 26, label: L('begin', 'early') }, { to: 72, label: L('toeval', 'random') }, { to: 100, label: L('slijtage', 'wear-out') }],
       line: [[2, 94], [8, 58], [16, 32], [26, 20], [40, 16], [56, 16], [72, 21], [83, 40], [92, 68], [98, 94]],
     },
     parts: [
       [L('Begin', 'Early'), L('Fouten bij de montage of een slecht onderdeel. Nieuw is dus niet altijd veilig.', 'Assembly errors or a bad part. So new is not always safe.')],
-      [L('Toeval', 'Random'), L('De kans blijft lang gelijk. Op tijd vervangen helpt hier niet.', 'The chance stays the same for long. Replacing on time does not help here.')],
+      [L('Toeval', 'Random'), L('De kans blijft lang gelijk. Vooraf vervangen helpt hier niet.', 'The chance stays the same for a long time. Replacing in advance does not help here.')],
       [L('Slijtage', 'Wear-out'), L('Het onderdeel wordt oud. Nu helpt vervangen wel.', 'The part gets old. Now replacing does help.')],
-      [L('Let op', 'Note'), L('Lang niet elke machine volgt deze lijn.', 'Far from every machine follows this line.')],
+      [L('Let op', 'Note'), L('Lang niet elke machine volgt deze lijn.', 'Many machines do not follow this line.')],
     ],
     work: L('Na elke grote onderhoudsbeurt valt de pomp in week één uit. Dat is het begin van de badkuip: kijk naar de montage, niet naar de leeftijd.', 'After every major service the pump fails in week one. That is the start of the bathtub: look at the assembly, not at the age.'),
   },
   {
-    id: 'perf.kpis.drivers.tree',
+    id: 'perf.kpis.drivers.read',
     shape: 'tree',
-    name: L('KPI-boom', 'KPI tree'),
-    by: L('Een oud idee: DuPont ontleedde rond 1920 al zo zijn rendement', 'An old idea: around 1920 DuPont already took its return apart like this'),
-    alt: L('Boom met bovenaan de doorlooptijd van een aansluiting, daaronder drie takken met elk twee kleinere takken. Het pad via niet startklaar werk is gekleurd.', 'Tree with the lead time of a connection on top, three branches below it and two smaller ones under each. The path through jobs not ready is coloured.'),
+    name: L('Driverboom', 'Driver tree'),
+    source: 'https://en.wikipedia.org/wiki/DuPont_analysis',
+    by: L('Ook: KPI-boom. Een oud idee: rond 1920 splitste DuPont zijn rendement al op in factoren', 'Also: KPI tree. An old idea: around 1920 DuPont already split its return into factors'),
+    alt: L('Boom met bovenaan de doorlooptijd van een aansluiting, daaronder drie takken met elk twee kleinere takken. Het pad via klussen die niet klaar zijn is gekleurd.', 'Tree with the lead time of a connection on top, three branches below it and two smaller ones under each. The path through jobs not ready is coloured.'),
     draw: {
-      root: L('Doorlooptijd aansluiting', 'Lead time of a connection'),
+      root: L('Doorlooptijd van een nieuwe aansluiting', 'Lead time of a new connection'),
       path: [1, 1],
       branches: [
         { label: L('Voorbereiding', 'Preparation'), leaves: [L('intake en ontwerp', 'intake and design'), L('vergunning', 'permits')] },
-        { label: L('Wachten op ploeg', 'Waiting for a crew'), leaves: [L('te weinig ploegen', 'too few crews'), L('werk niet startklaar', 'jobs not ready')] },
-        { label: L('Uitvoering', 'Doing the job'), leaves: [L('het werk zelf', 'the job itself'), L('meter plaatsen', 'fitting the meter')] },
+        { label: L('Wachten op een ploeg', 'Waiting for a crew'), leaves: [L('te weinig ploegen', 'too few crews'), L('klussen niet klaar', 'jobs not ready')] },
+        { label: L('Uitvoeren', 'Execution'), leaves: [L('de klus zelf', 'the job itself'), L('meter plaatsen', 'fitting the meter')] },
       ],
     },
     parts: [
@@ -2603,10 +2720,10 @@ const MODELS = [
       [L('Van beneden naar boven', 'From bottom to top'), L('Wat verandert er bovenaan als dit beter wordt?', 'What changes at the top if this gets better?')],
       [L('Onderste takken', 'Lowest branches'), L('Hier kan een team iets doen. Geef zo’n tak een eigenaar.', 'Here a team can do something. Give such a branch an owner.')],
     ],
-    work: L('Is meer werk startklaar, dan wacht een ploeg minder en is de klant eerder aangesloten. Dat is het gekleurde pad.', 'If more jobs are ready, a crew waits less and the customer is connected sooner. That is the coloured path.'),
+    work: L('Het gekleurde pad: klussen niet klaar, dus langer wachten op een ploeg, dus een langere doorlooptijd. Zijn meer klussen klaar voor de start, dan is de klant eerder aangesloten.', 'The coloured path: jobs not ready, so a longer wait for a crew, so a longer lead time. If more jobs are ready to start, the customer is connected sooner.'),
   },
   {
-    id: 'speak.words.tone.stones',
+    id: 'speak.words.tone.build',
     shape: 'stones',
     own: true,
     name: L('Zien, denken, willen', 'See, think, want'),
