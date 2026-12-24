@@ -553,7 +553,7 @@ export default {
           hint: 'Leg de twee zinnen naast elkaar: waarover gaan ze?',
           options: [
             'Elke optie wordt op een ander punt beoordeeld',
-            'Er staat niet bij hoe zeker die twee getallen zijn',
+            'Er staat niet bij hoe zeker die kosten en die minuten zijn',
             'Er ontbreekt een derde optie om mee te vergelijken',
             'Er zit geen advies bij van iemand die het werk kent',
           ],

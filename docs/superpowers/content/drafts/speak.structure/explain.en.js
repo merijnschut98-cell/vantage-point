@@ -553,7 +553,7 @@ export default {
           hint: 'Put the two sentences side by side: what are they about?',
           options: [
             'Each option is judged on a different point',
-            'It doesn’t say how certain those two figures are',
+            'It doesn’t say how certain the cost and the fault time are',
             'There is no third option to compare the two with',
             'There is no advice from someone who knows the work',
           ],
