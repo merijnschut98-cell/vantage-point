@@ -149,7 +149,7 @@ Already on branch `struct-app`: `text` on `reply` and `free`, `endPoint`, `decis
 
 | Id | nl | en | Used by |
 |---|---|---|---|
-| `calmerThanFelt` | Klonk je rustiger dan je je voelde? | Did you sound calmer than you felt? | `visible`, `three` |
+| `calmerThanFelt` | Klonk je rustiger dan je je voelde? | Did you sound calmer than you felt? | `visible` |
 | `cameBack` | Vond je de draad terug zonder lang excuus? | Did you find the thread again without a long apology? | `blank`, `floor` |
 | `namedAssumption` | Noemde je wat de vraag ten onrechte aannam? | Did you name what the question wrongly took for granted? | `loaded` |
 | `knowThink` | Hoorde je het verschil tussen wat je weet en wat je denkt? | Could you hear the difference between what you know and what you think? | `dontknow` |
@@ -174,3 +174,5 @@ From the reviews of `speak.words` and `speak.structure`. The check script finds 
 8. Every example, model answer and said line follows the rule of its own lesson.
 9. English is written from the situation, not from the Dutch. A link to another lesson is its exact title in plain text.
 10. The term stands literally in a card of its own lesson, or he cannot tap it.
+11. Every lesson needs at least three kinds of question across recall and practice, and at least two that are `all`, `order`, `match` or `gap`. The validator refuses it otherwise. Plan them from the start: in `nerves` they were added afterwards. In an `all`, let the number of right answers vary and do not put them all at the top.
+12. A lint warning "offtopic" goes away when the wrong option names something from the situation. That usually makes it a better option too.
