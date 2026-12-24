@@ -72,7 +72,7 @@ export default {
           id: 'say',
           title: 'Eerst raden, dan luisteren',
           teach: [
-            'Het MT vraagt: “Hoe zit het met die verdwenen handdoeken?” De cijfers blijven straks in beeld.\n\nGeef jezelf vooraf een cijfer: hoe zenuwachtig ga je klinken, van 1 tot 10? Zeg dan je update, met het nieuws in je eerste zin.\n\nLuister terug alsof het een collega is, en geef weer een cijfer. Vaak is het lager. Is het hoger, kies dan één ding om te veranderen, bijvoorbeeld een tragere eerste zin.',
+            'Het MT vraagt: “Hoe zit het met die verdwenen handdoeken?” De cijfers blijven straks in beeld.\n\nGeef jezelf vooraf een cijfer: hoe zenuwachtig ga je klinken, van 1 tot 10? Zeg dan je update, met het nieuws in je eerste zin.\n\nLuister terug alsof het een collega is, en geef weer een cijfer. Misschien is het lager. Is het hoger, kies dan één ding om te veranderen, bijvoorbeeld een tragere eerste zin.',
           ],
           why: [
             'Jij bent de zaal niet. Maar op een opname hoor je je stem zonder je hartslag erbij, en dat komt aardig in de buurt.',

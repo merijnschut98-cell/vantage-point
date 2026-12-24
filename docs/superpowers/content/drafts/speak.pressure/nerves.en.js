@@ -72,7 +72,7 @@ export default {
           id: 'say',
           title: 'Guess first, then listen',
           teach: [
-            'The management team asks: “What’s the story with those missing towels?” The figures stay on screen.\n\nGive yourself a score beforehand: how nervous will you sound, from 1 to 10? Then give your update, with the news in your first sentence.\n\nListen back as if it were a colleague, and score it again. It’s often lower. If it’s higher, pick one thing to change, such as a slower first sentence.',
+            'The management team asks: “What’s the story with those missing towels?” The figures stay on screen.\n\nGive yourself a score beforehand: how nervous will you sound, from 1 to 10? Then give your update, with the news in your first sentence.\n\nListen back as if it were a colleague, and score it again. It may well be lower. If it’s higher, pick one thing to change, such as a slower first sentence.',
           ],
           why: [
             'You aren’t the room. But in a recording you hear your voice without your heartbeat, and that comes fairly close.',
