@@ -5692,6 +5692,122 @@
       "bend",
       "truth",
       "reply"
+    ],
+    "speak.talk.summary": [
+      "wait",
+      "back",
+      "wrong",
+      "round",
+      "reply"
+    ],
+    "speak.talk.feeling": [
+      "two",
+      "name",
+      "size",
+      "sense",
+      "reply"
+    ],
+    "speak.talk.worry": [
+      "mood",
+      "choose",
+      "under",
+      "leave",
+      "reply"
+    ],
+    "speak.talk.room": [
+      "who",
+      "unsaid",
+      "invite",
+      "bridge",
+      "reply"
+    ],
+    "speak.talk.open": [
+      "closed",
+      "make",
+      "fake",
+      "one",
+      "say"
+    ],
+    "speak.talk.hook": [
+      "list",
+      "word",
+      "which",
+      "round",
+      "reply"
+    ],
+    "speak.talk.funnel": [
+      "broad",
+      "precise",
+      "aim",
+      "start",
+      "round",
+      "coach"
+    ],
+    "speak.talk.upward": [
+      "reason",
+      "place",
+      "quiet",
+      "noanswer",
+      "reply"
+    ],
+    "speak.talk.opener": [
+      "greeting",
+      "see",
+      "detail",
+      "short",
+      "round"
+    ],
+    "speak.talk.exit": [
+      "offer",
+      "take",
+      "stop",
+      "round",
+      "say"
+    ],
+    "speak.talk.floor": [
+      "place",
+      "hands",
+      "curious",
+      "same",
+      "round",
+      "say"
+    ],
+    "speak.talk.business": [
+      "signal",
+      "open",
+      "nottoday",
+      "tactic",
+      "reply"
+    ],
+    "speak.talk.yesand": [
+      "but",
+      "and",
+      "mean",
+      "round",
+      "say"
+    ],
+    "speak.talk.build": [
+      "useful",
+      "add",
+      "problem",
+      "honest",
+      "reply"
+    ],
+    "speak.talk.cool": [
+      "slow",
+      "name",
+      "aim",
+      "break",
+      "stop",
+      "reply"
+    ],
+    "speak.talk.steer": [
+      "weigh",
+      "honour",
+      "park",
+      "question",
+      "round",
+      "reply"
     ]
   }
 }

@@ -17,7 +17,7 @@ test('speak is a course subject with five modules in three tracks', () => {
   assert.deepEqual(TRACKS.speak, ['core', 'use', 'pressure']);
   const own = MODULES.filter((m) => m.subject === 'speak');
   assert.deepEqual(own.map((m) => m.id), SPEAK);
-  assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.words', 'speak.voice', 'speak.structure', 'speak.pressure']);
+  assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.words', 'speak.voice', 'speak.structure', 'speak.talk', 'speak.pressure']);
   assert.deepEqual(own.map((m) => [m.id, m.track, m.level]), [['speak.words', 'core', 1], ['speak.voice', 'core', 1], ['speak.structure', 'use', 2], ['speak.talk', 'use', 2], ['speak.pressure', 'pressure', 3]]);
   assert.deepEqual(metaOf('speak.voice').topics.map((t) => t.id), ['pace', 'pitch', 'breath', 'clarity']);
   assert.equal((metaOf('speak.voice').comingTopics || []).length, 0, 'all four voice topics are written, so none is listed as coming');
