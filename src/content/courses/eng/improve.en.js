@@ -121,7 +121,7 @@ export default {
           why: "The therefore test shows any step that doesn’t follow from the one before.",
         },
         {
-          q: "Why does Toyota call the action a countermeasure rather than a solution?",
+          q: "A team puts something in place to remove a problem on the line. At Toyota such an action is called a countermeasure, not a solution. Why?",
           hint: 'A solution sounds finished. What do you not know yet on the day you put it in?',
           options: [
             "It is a step you test and may change",
@@ -291,7 +291,7 @@ export default {
           why: "The diagram only lists possibilities. Facts about where and when the problem occurs remove the candidates that do not fit, so you do not test them all.",
         },
         {
-          q: "What is Card’s main criticism of the 5 whys?",
+          q: "The 5 whys means asking why again and again about a problem until you reach the cause. What is researcher Alan Card’s main criticism of that method?",
           options: [
             "It takes a lot of time for a busy production team on a normal shift",
             "It gives no figures on how much scrap arises per cause",
@@ -521,7 +521,7 @@ export default {
           why: "Tools, programs, suppliers, people and maintenance jobs are the usual triggers. Same at home: “nobody touched it” usually means somebody did. Ask what changed, not who did it.",
         },
         {
-          q: "A tile press makes glazed floor tiles. Match each note on the problem to the line of the is/is-not table it belongs to.",
+          q: "A tile press has a defect. You describe it in four lines: what, where, when and how much, each with what is and what is not so. On which line does each note belong?",
           kind: "match",
           pairs: [
             ["Hairline cracks in the glaze", "What"],
@@ -705,7 +705,7 @@ export default {
           why: "On/off control rules out coincidence and other changes made at the same time.",
         },
         {
-          q: "The cause of a defect on machine 4 has been removed. Under read-across, what do you do next with machines 5 and 6?",
+          q: "On machine 4 the cause of a defect has been removed and proven. Machines 5 and 6 are of the same type. What do you do there?",
           hint: 'Machines 5 and 6 resemble machine 4 but are not the same one. What do you not know yet about those two?',
           options: [
             "Read the machine 4 8D report aloud at the board to the operators",
@@ -745,7 +745,7 @@ export default {
           why: "The fix has to enter the documents (PFMEA, control plan, work instructions, maintenance plan) and be read across to similar machines and suppliers.",
         },
         {
-          q: "Match each situation to the idea from the lesson that describes it.",
+          q: "You check whether a defect has really been solved. Which term fits each situation?",
           kind: "match",
           pairs: [
             ["Putting the old condition back makes the defect return", "On/off verification"],
@@ -865,14 +865,14 @@ export default {
       said: "What engineers say: “Don’t show me the chart, show me the part.”",
       recall: [
         {
-          q: "Final inspection has set aside fifteen cabinet doors, each with a small dent in the same spot above the lower hinge hole. A colleague says: “The hinge drill works right there, so it makes the dent.” What do you say?",
+          q: "Final inspection has set aside fifteen cabinet doors, each with a small dent in the same spot above the lower hinge hole. A colleague says: “The hinge drill works there, so it makes the dent.” What do you say?",
           options: [
-            "Not yet: one source is likely, but you have to see on the route which it is",
+            "Not yet: one source is likely, but follow the steps to see which it is",
             "Agreed: the drill works closest to that spot, so it must be what hits the door",
             "Not yet: fifteen doors are too few to say that the dents share one source",
             "Agreed: a dent in the same spot comes from a machine, so handling is ruled out",
           ],
-          answer: "Not yet: one source is likely, but you have to see on the route which it is",
+          answer: "Not yet: one source is likely, but follow the steps to see which it is",
           hint: "Compare what has been observed so far with what the colleague concludes.",
           why: "The same spot points to one source, but it does not say which. A fixture, a rack or a way of holding the door can mark it too, so follow the route and look.",
         },
@@ -889,7 +889,7 @@ export default {
           why: "You understand a problem by seeing it where it happens, not from a report.",
         },
         {
-          q: "Which question to an operator opens up the most?",
+          q: "You want to hear from an operator what goes wrong at his machine. Which question is likely to get the most out of him?",
           options: [
             "“Can you show me where you first notice it?”",
             "“Why didn’t you report this problem sooner?”",
@@ -1063,7 +1063,7 @@ export default {
       said: "What engineers say: “Scrap in general we can’t fix. Short shots on cavity 3 of machine 7, that we can fix this week.”",
       recall: [
         {
-          q: "A plant breaks its scrap down by line and then by defect. Line B causes most of the scrap, and short shots are most of line B’s scrap. What is the best conclusion?",
+          q: "A plant splits its scrap first by line and then by type of defect. Line B has the most scrap, mostly moulded parts that did not fill completely (short shots). What do you conclude?",
           options: [
             "The lines share the same cause, namely short shots",
             "Line B should stop until its scrap has gone away",
@@ -1109,23 +1109,23 @@ export default {
           why: "A specific problem at one place has few causes; a plant-wide one mixes dozens.",
         },
         {
-          q: "Put the cuts of a breakdown in the order the lesson uses them.",
+          q: "You only know how much scrap the whole plant has and want to end up at the place where you should go and look. Put the steps in the right order.",
           kind: "order",
           items: [
             "Split the scrap by department",
             "Split the biggest department by machine",
             "Split the biggest machine by defect type",
-            "Find the point of cause at that machine",
+            "Go to that machine and see where the defect first arises",
           ],
-          why: "Each cut zooms in: department, then machine, then defect type, until you reach the place where the problem first occurs.",
+          why: "Each cut zooms in: department, then machine, then defect type, until you reach the place where the problem first occurs (the point of cause).",
         },
         {
-          q: "Which of these are signs of a weak breakdown? Select all that apply.",
+          q: "A team wants to get from “too much scrap in the plant” to one place to work on. Which things show that this is going badly? Select all that apply.",
           kind: "all",
           options: [
             "The target names what, how much and by when",
             "The team goes from “scrap 4.8%” straight to a fishbone",
-            "The count of the pieces is checked against their cost",
+            "The count of rejected pieces is checked against their cost",
             "Scrap is booked per shift, so it cannot be split by machine or defect",
             "The problem being worked on is still “scrap in general”",
           ],
@@ -1287,7 +1287,7 @@ export default {
           why: "A sustained run, about 8 points as a rule of thumb, is unlikely by chance.",
         },
         {
-          q: "A gauge R&R study comes back at 35% of tolerance. What does that mean?",
+          q: "You test how well a gauge measures (gauge R&R). The measurement error turns out to be 35% of the tolerance on the part. What does that mean?",
           options: [
             "The process is running 35% outside its tolerance",
             "35% of the parts produced are scrap",
@@ -1315,7 +1315,7 @@ export default {
           why: "You compare with normal variation, rule out other changes and trust the measurement. A manager’s approval or the best day proves nothing.",
         },
         {
-          q: "Match each term to what it means.",
+          q: "A team wants to know whether a change has really lowered scrap. What does each term it uses mean?",
           kind: "match",
           pairs: [
             ["Normal variation", "The day-to-day movement when nobody touches the process"],
@@ -1493,24 +1493,24 @@ export default {
           why: "Warm-up, tool wear and material lots change over time; random order spreads them over all factors.",
         },
         {
-          q: "Which of these are good practice in a designed experiment? Select all that apply.",
+          q: "An engineer is going to vary several machine settings at once in a trial. What belongs to a good set-up of that trial? Select all that apply.",
           kind: "all",
           options: [
             "Pick levels so close together that the machine hardly changes",
             "Repeat runs to see how much noise there is",
             "Run the combinations in the most convenient order",
             "Pick levels wide enough to show an effect but safe to run",
-            "Screen many factors with a fractional factorial",
+            "Screen many settings with a fraction of all the combinations",
           ],
           answers: [
             "Repeat runs to see how much noise there is",
             "Pick levels wide enough to show an effect but safe to run",
-            "Screen many factors with a fractional factorial",
+            "Screen many settings with a fraction of all the combinations",
           ],
-          why: "Repeats show the noise, wide but safe levels show an effect, and a fractional factorial screens many factors in fewer runs.",
+          why: "Repeats show the noise, wide but safe levels show an effect, and a fraction of all combinations (fractional factorial) screens many settings in fewer runs.",
         },
         {
-          q: "Match each term to its example.",
+          q: "An engineer explains to you how he sets up a trial with machine settings. Which example belongs to each term he uses?",
           kind: "match",
           pairs: [
             ["Level", "A value you test, such as low or high"],
@@ -2075,14 +2075,14 @@ export default {
           why: "Sorting is containment; the process still makes the defect.",
         },
         {
-          q: "Put these 8D steps in the order the team takes them.",
+          q: "A customer has received bad parts and you handle it with an 8D, a fixed series of steps. Put these steps in the right order.",
           kind: "order",
           items: [
-            "Describe the problem in numbers (D2)",
-            "Contain it (D3)",
-            "Find the root cause (D4)",
-            "Choose and prove the permanent action (D5)",
-            "Prevent recurrence (D7)",
+            "Describe the problem in numbers",
+            "Keep the described bad parts away from the customer",
+            "With the customer protected, find the cause",
+            "Choose and prove an action against that cause",
+            "Update documents and similar processes to match it",
           ],
           why: "The problem is described first, then contained, then the cause is found, the permanent action chosen and proven, and finally recurrence is prevented.",
         },
@@ -2106,7 +2106,7 @@ export default {
           why: "D7 updates the FMEA, the control plan and the work instructions and checks sister processes. Retraining and more sorting do not remove the cause.",
         },
         {
-          q: "Who should write the 8D in a plant that wants to find the cause?",
+          q: "After a complaint an 8D is needed, a report on cause and actions in eight steps. The plant really wants to find the cause. Who writes it?",
           options: [
             "The quality department alone, because it is fastest",
             "A team with the operator and the setter, even if it takes longer",
@@ -2157,11 +2157,11 @@ export default {
       title: "Reviewing an A3: mentoring with questions",
       pre: [
         {
-          q: "A team leader’s A3 has a weak analysis. As the reviewer, what helps her most?",
+          q: "A team leader puts her problem, cause and plan on one sheet (an A3). You review it and her analysis of the cause is weak. What helps her most?",
           options: [
             "Rewriting the analysis for her so the A3 becomes stronger",
             "Asking how she knows the cause, and sending her to check",
-            "Approving it, because the countermeasure looks sensible",
+            "Approving the sheet, because the countermeasure looks sensible",
             "Asking the engineering department to take the A3 over",
           ],
           answer: "Asking how she knows the cause, and sending her to check",
@@ -2300,7 +2300,7 @@ export default {
           why: "A good review question sends the owner back to the facts and the prediction. Offering to rewrite or draft a box takes the pen out of their hand.",
         },
         {
-          q: "Match each remark about A3s to the idea behind it.",
+          q: "A mentor reviews an A3, a plan on one sheet, and makes these remarks. What idea is behind each remark?",
           kind: "match",
           pairs: [
             [
@@ -2486,19 +2486,19 @@ export default {
           why: "Small problems belong to daily kaizen; an event pays when many hands must work on one area together.",
         },
         {
-          q: "Put the stages of a kaizen event in the order they happen.",
+          q: "A plant is going to improve one area intensively over a few days (a kaizen event). Put what happens in order.",
           kind: "order",
           items: [
-            "Choose the area, collect data and set the target",
-            "Training and going to see",
-            "Analysis",
-            "Trying changes on the floor",
-            "Standardising and presenting",
+            "Choose the area and set a target from data",
+            "Teach the team the method and go and look together",
+            "Work out why things run the way the team saw",
+            "Try changes against those causes on the floor",
+            "Write down what worked and present it",
           ],
           why: "The preparation weeks come first. Then the days run from training and going to see, through analysis and trying changes, to standardising and presenting.",
         },
         {
-          q: "Match each term to what it means.",
+          q: "A plant is about to start kaizen events, a few days of intensive improvement in one area. What does each term that comes up mean?",
           kind: "match",
           pairs: [
             ["Kaizen", "Improving step by step, by the people who do the work"],
@@ -2565,7 +2565,7 @@ export default {
       title: "Value stream mapping",
       pre: [
         {
-          q: "A bracket spends about 25 days in a plant from steel coil to shipping. Roughly how much of that time is someone actually working on it?",
+          q: "In a plant that works in batches, a bracket takes about 25 days from steel coil to shipping. For roughly how much of that time is it actually being worked on?",
           options: [
             "A few minutes at most",
             "About half of the time",
@@ -2657,14 +2657,14 @@ export default {
       said: "What engineers say: “Twenty-five days of lead time and three minutes of work. The rest is waiting.”",
       recall: [
         {
-          q: "Orders for a bracket drop, but a walk past the welding cell shows the same pile of parts waiting there as last month. What happens to that pile on the timeline of the map?",
+          q: "On a value stream map every stock is shown as a number of days. Orders for a bracket drop, but the pile before welding is as big as last month. What happens to the number of days?",
           options: [
-            "It counts as fewer days, as the customer now takes fewer of these parts",
-            "It counts as the same days, as the pile still holds as many parts as before",
-            "It counts as more days, as welding now spends longer on these parts",
-            "It counts as more days, as the customer now needs longer to use it up",
+            "It becomes fewer days, as the customer now takes fewer of these parts",
+            "It stays the same days, as the pile still holds as many parts as before",
+            "It becomes more days, as welding now spends longer on these parts",
+            "It becomes more days, as the customer now takes longer to use this pile",
           ],
-          answer: "It counts as more days, as the customer now needs longer to use it up",
+          answer: "It becomes more days, as the customer now takes longer to use this pile",
           hint: "Look at how a pile of parts is turned into time on the map.",
           why: "Stock days are the pile set against what the customer takes each day. With the same pile and lower demand, the days and the production lead time go up.",
         },
@@ -2680,7 +2680,7 @@ export default {
           why: "Starting at the customer end keeps the map tied to what the customer actually takes.",
         },
         {
-          q: "What does the timeline at the bottom of the map compare?",
+          q: "Along the bottom of a value stream map, the drawing of all steps from raw material to shipping, runs a timeline. Which two times does it set side by side?",
           options: [
             "Planned and actual processing time per shift",
             "The cost per step and the selling price",
@@ -2951,16 +2951,16 @@ export default {
           why: "Each question does its own job: it asks for evidence, tests an idea fairly, makes an explanation visible or moves the group from blame to facts.",
         },
         {
-          q: "Put these facilitator moves in the order they usually come in a session.",
+          q: "You lead a session to find the cause of a recurring defect, and a senior engineer thinks he already knows it. Put your steps in the right order.",
           kind: "order",
           items: [
-            "Prepare a problem statement with numbers",
-            "Split the board into facts, theories and open questions",
-            "Write the senior engineer’s idea up as the first theory",
-            "Ask what would rule it out",
-            "Link every theory to a test, an owner and a date",
+            "Write down the problem with numbers beforehand",
+            "In the room, set up columns for facts, theories and open questions",
+            "Put what the engineer names in the theories column",
+            "Ask about that theory what would rule it out",
+            "Agree on an owner and a date for that test",
           ],
-          why: "You prepare first, set up the board, then write the expert’s idea up as a theory and test it with a question, and close with a test, an owner and a date for each theory.",
+          why: "You prepare first, set up the board, then write the expert’s idea up as a theory, ask how it could be ruled out and agree who tests that and when.",
         },
       ],
       situation: {
@@ -3106,7 +3106,7 @@ export default {
           why: "A slow response teaches operators not to pull, so a working rule is that the team leader comes within a minute or two.",
         },
         {
-          q: "Spear and Bowen name four rules. Which of them says how improvement should happen?",
+          q: "The researchers Spear and Bowen described Toyota with four rules on how work runs and gets better. Which rule says how improvement should happen?",
           hint: 'Three of the rules are about how the work runs. Look for the one about changing it: who does it, and how?',
           options: [
             "Work is specified in content, sequence, timing and outcome",
@@ -3141,7 +3141,7 @@ export default {
           why: "It shows whether problems become visible and get solved daily, which is what the system is for.",
         },
         {
-          q: "Match each idea to what it does in the system.",
+          q: "At Toyota work is set up so that problems show themselves. What does each of these parts do in that?",
           kind: "match",
           pairs: [
             ["Built-in test", "A check inside the work that shows at once when something deviates"],
@@ -3152,7 +3152,7 @@ export default {
           why: "Each idea has its own place: the test shows the deviation, an unanswered request is a signal, a slow response kills signalling and escalation catches the rest.",
         },
         {
-          q: "An operator pulls the andon for a problem. Which of these fit the daily-improvement routine? Select all that apply.",
+          q: "An operator reports a problem by pulling the signal cord (andon). What fits a plant that learns from such calls every day? Select all that apply.",
           kind: "all",
           options: [
             "A quick fix first",
