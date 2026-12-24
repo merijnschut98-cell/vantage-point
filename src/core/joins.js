@@ -12,6 +12,18 @@ export const obj = (v) => (isObj(v) ? v : {});
 // `start` as a date and look the baseline prompt up by id.
 export const validProgramme = (p) => isObj(p) && isDay(p.start) && isObj(p.baseline) && typeof p.baseline.promptId === 'string';
 
+// An object with its own `toString` or `valueOf` (plain JSON can) throws as soon as it is compared, sorted or
+// made a number, which would stop every start and every sync. It becomes null. The state and its direct fields are
+// only read by name (a map such as days may hold any key), so this starts one level below them. A real state never
+// has such a key and comes through as it was.
+export function defuse(v, depth = 0) {
+  if (v === null || typeof v !== 'object') return v;
+  if (depth > 40) return null; // no real state is this deep
+  if (depth > 1 && (Object.hasOwn(v, 'toString') || Object.hasOwn(v, 'valueOf'))) return null;
+  if (Array.isArray(v)) return v.map((x) => defuse(x, depth + 1));
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, defuse(x, depth + 1)]));
+}
+
 export const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 export function perKey(a, b, pick) {
   const out = Object.fromEntries(Object.entries(obj(a)).filter(([k]) => !UNSAFE_KEYS.has(k)));

@@ -6,7 +6,7 @@ import { cleanSpoken, mergeSpoken } from './spoken.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { BADGES, FILMS_SEEN_CAP } from './badges.js';
 import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, cleanXp, cleanFreezes, cleanStreak, validRound, isMoment, MEDAL_TIERS, mergesOnRestore } from './storage.js';
-import { isObject as isObj, obj, UNSAFE_KEYS, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle, isDay, validProgramme } from './joins.js';
+import { isObject as isObj, obj, UNSAFE_KEYS, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle, isDay, validProgramme, defuse } from './joins.js';
 import { DRILLS } from './progress.js';
 import { cleanLevelChecks, mergeLevelChecks } from './known.js';
 import { cleanCases, mergeCases } from './caserecord.js';
@@ -154,17 +154,6 @@ function laterStreak(a, b) {
   if (!isObj(b) || !b.lastDay) return a;
   if (a.lastDay !== b.lastDay) return a.lastDay > b.lastDay ? a : b;
   return (a.count || 0) >= (b.count || 0) ? a : b;
-}
-
-
-// An object with its own `toString` or `valueOf` (plain JSON can) throws as soon as it is compared, sorted or
-// made a number, which would stop every sync. It becomes null. The row and its direct fields are only read by
-// name (a map such as days may hold any key), so this starts one level below them.
-function defuse(v, depth = 0) {
-  if (v === null || typeof v !== 'object') return v;
-  if (depth > 1 && (Object.hasOwn(v, 'toString') || Object.hasOwn(v, 'valueOf'))) return null;
-  if (Array.isArray(v)) return v.map((x) => defuse(x, depth + 1));
-  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, defuse(x, depth + 1)]));
 }
 
 const finiteOnly = (v) => Object.fromEntries(Object.entries(obj(v)).filter(([, n]) => Number.isFinite(n)));

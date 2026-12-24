@@ -32,6 +32,7 @@ const base = () => ({ ...defaultState(), onboarded: true, xp: 50, weekly: { week
 const course = (x) => ({ courses: { ...defaultState().courses, eng: { ...defaultState().courses.eng, ...x } } });
 const plain = (x) => JSON.parse(JSON.stringify(x)); // as it comes from a file, the server or the phone
 
+const TRAP = { toString: 1, valueOf: 1 };
 const HOSTILE = {
   'a streak whose day is no day': { streak: { count: 3, lastDay: 'zz' } },
   'a streak whose day is a number': { streak: { count: 3, lastDay: 20261224 } },
@@ -47,6 +48,7 @@ const HOSTILE = {
   'known marks from the future': course({ lessons: { 'eng.flow.push': { known: 1e300, unknown: 'x' } } }),
   'cases of the wrong shape': course({ cases: [1], spoken: 'x', folded: 7, title: { rank: 99, ts: 1 } }),
   'an event and a review that are nothing': { events: [null], reviews: { a: null } },
+  'values that cannot be compared or counted': { courseReviews: { 'nl|eng.flow.push#r0': { box: TRAP, due: TRAP, lesson: TRAP, subject: 'eng' } }, ...course({ sessions: [{ day: '2026-12-23', kind: 'due', ts: TRAP }], lessons: { 'eng.flow.push': { opened: TRAP, situation: { pts: 1, ts: TRAP } } } }) },
   'a reminder text that is no text': { plan: { cue: { toString: 1 }, hour: 'x' } },
 };
 const ways = {

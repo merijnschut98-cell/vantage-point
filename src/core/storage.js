@@ -9,7 +9,7 @@ import { cleanKnown, cleanLevelChecks } from './known.js';
 import { cleanCases } from './caserecord.js';
 import { MODULES, ALL_SUBJECTS } from '../content/courses/index.js';
 import { cleanSpoken } from './spoken.js';
-import { isObject, isDay, validPlan, cleanPlans, validProgramme } from './joins.js';
+import { isObject, isDay, validPlan, cleanPlans, validProgramme, defuse } from './joins.js';
 import { foldAliases, foldPlanDraft } from './idalias.js';
 import { ALIAS_WAVES } from '../content/courses/aliases.js';
 
@@ -127,6 +127,7 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   try {
     parsed = JSON.parse(raw);
     if (!isObject(parsed)) throw new Error('not an object');
+    parsed = defuse(parsed);
   } catch {
     try {
       backend.setItem(`spraakwater:corrupt:${Date.now()}`, raw);
@@ -239,7 +240,7 @@ export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   if (!isObject(parsed) || !Array.isArray(parsed.history) || typeof parsed.xp !== 'number' || !Number.isFinite(parsed.xp)) {
     return { ok: false, error: 'shape' };
   }
-  // Damage that load() cannot even read (an object with its own toString where a number belongs) is refused.
+  // Damage that load() cannot even read is refused.
   try {
     const loaded = load({ getItem: () => text, setItem() {} }, modules, waves);
     // load() keeps only rounds that look like rounds. A new object: the loaded state may be the fold's result,
