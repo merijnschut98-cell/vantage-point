@@ -1395,7 +1395,7 @@ export default {
           q: 'The screen in TenneT’s control room shows 49.95 Hz. What does that tell you?',
           options: ['There is slightly too much production for the consumption now', 'The voltage in the LV grid is 5% too low everywhere', 'There is slightly too little production for the consumption', 'A cable somewhere in the MV grid is overloaded'],
           answer: 'There is slightly too little production for the consumption',
-          why: 'Below 50 Hz the generators slow down: demand is slightly larger than supply, and the reserves step in. You do not see an overloaded cable in the frequency, because it is the same across the whole grid.',
+          why: 'Below 50 Hz the generators slow down: demand is slightly larger than supply, and the reserves step in. You do not see an overloaded cable in the frequency, because it is the same across the whole grid. In early 2018 the frequency stayed slightly low for weeks. Clocks that count along with the grid ran almost six minutes slow.',
         },
         {
           q: 'An energy supplier told TenneT that its customers will use 500 MWh together tomorrow. It turns out to be 560 MWh. What happens?',

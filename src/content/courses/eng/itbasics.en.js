@@ -1515,7 +1515,7 @@ export default {
             "How many gigabytes is the nightly MES backup?"
           ],
           "answer": "When was a backup last restored, and how fast?",
-          "why": "Only a restore test proves the backup works, and gives you the real recovery time."
+          "why": "Only a restore test proves the backup works, and gives you the real recovery time. Until the first restore test it is Schrödinger’s backup: it both works and does not."
         },
         {
           "q": "Which statements about RPO and RTO per system are true? Select all that apply.",

@@ -112,7 +112,7 @@ export default {
           q: 'Waarom rekent een planner op een onderstation met een lagere piek per woning dan op een LS-kabel?',
           options: ['Onderstations hebben grotere transformatoren die korte pieken opvangen', 'Hoe groter de groep, hoe kleiner het deel dat tegelijk piekt', 'Op MS-niveau zijn er minder netverliezen', 'Woningen op een onderstation verbruiken minder'],
           answer: 'Hoe groter de groep, hoe kleiner het deel dat tegelijk piekt',
-          why: 'In een grote groep middelen de pieken uit; de factor zakt met het aantal aansluitingen.',
+          why: 'In een grote groep middelen de pieken uit; de factor zakt met het aantal aansluitingen. Het omgekeerde gebeurde in 1990: na de strafschoppen Engeland tegen West-Duitsland sprong de Britse vraag met 2.800 MW, vooral door waterkokers.',
         },
         {
           q: 'Een onderzoek meet 2,3 kW piek per volledig elektrische woning. Waarom rekent een planner toch met een hogere waarde?',

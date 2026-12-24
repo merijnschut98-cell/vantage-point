@@ -1395,7 +1395,7 @@ export default {
           q: 'Op het scherm in de controlekamer van TenneT staat 49,95 Hz. Wat vertelt dat?',
           options: ['Er is net iets te veel productie voor het hele verbruik', 'De spanning in het LS-net is overal 5% te laag', 'Er is net iets te weinig productie voor het verbruik', 'Een kabel in het MS-net is ergens overbelast'],
           answer: 'Er is net iets te weinig productie voor het verbruik',
-          why: 'Onder 50 Hz remmen de generatoren af: de vraag is iets groter dan het aanbod, en de reserves springen bij. Een overbelaste kabel zie je niet aan de frequentie, want die is voor het hele net gelijk.',
+          why: 'Onder 50 Hz remmen de generatoren af: de vraag is iets groter dan het aanbod, en de reserves springen bij. Een overbelaste kabel zie je niet aan de frequentie, want die is voor het hele net gelijk. Begin 2018 bleef de frequentie wekenlang iets te laag. Klokken die op het net meetellen liepen daardoor bijna zes minuten achter.',
         },
         {
           q: 'Een energieleverancier heeft aan TenneT opgegeven dat zijn klanten morgen samen 500 MWh gebruiken. Het wordt 560 MWh. Wat gebeurt er?',

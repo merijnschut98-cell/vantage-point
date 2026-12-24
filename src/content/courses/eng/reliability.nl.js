@@ -2667,7 +2667,7 @@ export default {
             'Per jaar valt ongeveer één op de 100 kabels uit',
           ],
           answer: 'Per jaar valt ongeveer één op de 100 kabels uit',
-          why: 'De MTBF volgt uit de storingen van het park en zegt niets over slijtage. Eén gedeeld door 100 jaar is een faalkans van 1% per jaar.',
+          why: 'De MTBF volgt uit de storingen van het park en zegt niets over slijtage. Eén gedeeld door 100 jaar is een faalkans van 1% per jaar. Op jouw ene kabel zit dus geen garantiebewijs van honderd jaar.',
         },
       ],
       practice: [

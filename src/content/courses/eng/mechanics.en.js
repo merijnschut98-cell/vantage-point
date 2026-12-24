@@ -119,7 +119,7 @@ export default {
           ],
           answer: 'A kilogram figure is no force: it has to be converted into one first',
           hint: 'What does the data sheet give, and what does the label give?',
-          why: 'Loads are forces in N or kN; a label in kg gives a mass, the amount of material. It becomes a force through the pull of gravity (about 1 kN per 100 kg) before it can be set against a force rating.',
+          why: 'Loads are forces in N or kN; a label in kg gives a mass, the amount of material. It becomes a force through the pull of gravity (about 1 kN per 100 kg) before it can be set against a force rating. Handy: a 100 g apple pulls with about 1 N. Newton chose well.',
         },
         {
           q: 'A bolt must be tightened to 60 Nm. The fitter picks a wrench that is twice as long. What is true?',

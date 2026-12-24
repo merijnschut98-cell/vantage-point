@@ -1808,7 +1808,7 @@ export default {
             "Er waren 228 problemen die niemand oploste"
           ],
           "answer": "De meeste alerts zijn ruis en moeten weg",
-          "why": "Een alertprecisie van 5% betekent dat 95% van de alerts tot niets leidde: snoeien en opnieuw afstellen."
+          "why": "Een alertprecisie van 5% betekent dat 95% van de alerts tot niets leidde: snoeien en opnieuw afstellen. Dat is geen alarm meer maar achtergrondmuziek."
         },
         {
           "q": "Welke van deze dingen houden een alertsysteem bruikbaar? Kies alle juiste.",

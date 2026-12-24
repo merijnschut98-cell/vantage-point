@@ -303,7 +303,7 @@ export default {
             'It adds extra symbols that make the line harder to read',
           ],
           answer: 'Product stands still there and cleaning hardly reaches it',
-          why: 'In a side branch without flow, cleaning liquid barely gets in, so product residue stays and germs can grow.',
+          why: 'In a side branch without flow, cleaning liquid barely gets in, so product residue stays and germs can grow. A dead leg is the junk drawer of the plant: you rarely look in it and all sorts of things stay behind.',
         },
         {
           q: 'Operators tell you a bypass shown on the P&ID was removed years ago. What does that mean for your analysis?',

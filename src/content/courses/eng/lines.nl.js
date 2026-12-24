@@ -1486,7 +1486,7 @@ export default {
           q: 'Wat is het verschil tussen een vergissing en een defect?',
           options: ['Een vergissing is de menselijke handeling, een defect het foute product', 'Ze betekenen hetzelfde in een fabriek', 'Een defect komt van een machine, een vergissing van een persoon op de lijn', 'Een vergissing vindt de klant, een defect de operator'],
           answer: 'Een vergissing is de menselijke handeling, een defect het foute product',
-          why: 'Het punt van Shingo: vang de vergissing voordat hij een defect wordt.',
+          why: 'Het punt van Shingo: vang de vergissing voordat hij een defect wordt. Shingo zei eerst baka-yoke, zoiets als idiootbestendig. Een medewerkster barstte daarover in tranen. Sindsdien heet het poka-yoke.',
         },
         {
           q: 'Welke van deze is de sterkste poka-yoke?',

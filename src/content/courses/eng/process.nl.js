@@ -303,7 +303,7 @@ export default {
             'Het maakt de P&ID veel lastiger te lezen voor nieuwe operators',
           ],
           answer: 'Het product staat er stil en de reiniging komt er nauwelijks',
-          why: 'In een zijtak zonder stroming komt reinigingsvloeistof nauwelijks, dus blijven productresten achter en kunnen kiemen groeien.',
+          why: 'In een zijtak zonder stroming komt reinigingsvloeistof nauwelijks, dus blijven productresten achter en kunnen kiemen groeien. Zo’n dood stuk is de rommella van de fabriek: je kijkt er zelden in en er blijft van alles liggen.',
         },
         {
           q: 'Operators vertellen je dat een bypass op de P&ID jaren geleden is verwijderd. Wat betekent dat voor je analyse?',
