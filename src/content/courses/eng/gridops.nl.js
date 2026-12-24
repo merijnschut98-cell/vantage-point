@@ -1391,7 +1391,7 @@ export default {
           q: 'Hoe hoort een netbeheerder meestal van een storing op het laagspanningsnet in een straat?',
           options: ['Via SCADA, dat de LS-kabels in elke straat continu meet', 'Via klanten die bellen en steeds vaker slimme meters en sensoren', 'Via de beveiliging in het onderstation, die de straat bewaakt', 'Via een ploeg die de wijk dagelijks controleert'],
           answer: 'Via klanten die bellen en steeds vaker slimme meters en sensoren',
-          why: 'Het LS-net wordt nauwelijks gemeten. Vaak komt de melding van klanten die bellen, en steeds vaker van slimme meters en sensoren in netstations.',
+          why: 'Het LS-net wordt nauwelijks gemeten. Vaak komt de melding van klanten die bellen, en steeds vaker van slimme meters en sensoren in netstations. De snelste sensor in een straat is soms iemand die net zijn wifi kwijt is.',
         },
       ],
       practice: [

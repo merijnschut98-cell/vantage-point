@@ -1355,7 +1355,7 @@ export default {
             "Een langer vernieuwschema voor de bestaande rapporten"
           ],
           "answer": "Eén gecertificeerd semantisch model dat de rapporten delen",
-          "why": "Verschillende cijfers komen van verschillende definities. Eén gedeeld model houdt één definitie van OEE, ten koste van wat snelheid bij het bouwen van nieuwe rapporten."
+          "why": "Verschillende cijfers komen van verschillende definities. Eén gedeeld model houdt één definitie van OEE, ten koste van wat snelheid bij het bouwen van nieuwe rapporten. Anders begint elk overleg met de vraag van wie deze OEE eigenlijk is."
         }
       ],
       "practice": [

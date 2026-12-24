@@ -2176,7 +2176,7 @@ export default {
             'Save it for the end of the meeting',
           ],
           answer: 'One sentence, then a question that hands it back',
-          why: 'Experience works as a bridge to their story, not as a replacement for it.',
+          why: 'Experience works as a bridge to their story, not as a replacement for it. The story about your previous client is rarely as short as you think.',
         },
         {
           kind: 'match',

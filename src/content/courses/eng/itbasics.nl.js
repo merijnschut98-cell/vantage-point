@@ -1726,7 +1726,7 @@ export default {
             "Het recht om per direct van leverancier te wisselen"
           ],
           "answer": "Een korting op de maandprijs van de dienst",
-          "why": "SLA-vergoedingen zijn meestal servicecredits: een deel van de maandprijs terug, ver onder de echte schade."
+          "why": "SLA-vergoedingen zijn meestal servicecredits: een deel van de maandprijs terug, ver onder de echte schade. Reken ook even mee: 99,9% per maand laat 43 minuten uitval toe, en die vallen niet vanzelf in de pauze."
         },
         {
           "q": "De server van het MES draait 100% van de tijd, maar operators klagen dat orders vaak niet doorkomen. Wat is de beste conclusie?",
