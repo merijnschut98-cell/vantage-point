@@ -41,7 +41,7 @@ export default {
           "The action against the cause, in Improve"
         ]
       ],
-      "why": "The funnel runs from possible to likely to verified; the countermeasure follows in Improve."
+      "why": "An idea from the team may be right, but you do not know that yet. If the figures point at it, the cause is likely. Only when the problem moves along with the cause is it verified. You think up an action after that; do it earlier and you may solve the wrong thing."
     },
     {
       "id": "b3",
@@ -113,11 +113,11 @@ export default {
       level: 3,
       source: { lesson: 'pm.analyse.delivery', quote: 'if you are designing something entirely new, DMADV (Define, Measure, Analyse, Design, Verify) or a stage-gate fits better than DMAIC.' },
       kind: 'best',
-      q: 'A grid operator wants to set up a service that does not exist yet: letting customers sell their own power back. A colleague wants to run it like an ordinary improvement project, with DMAIC. What is the best proposal?',
-      options: ['Choose a design approach, such as DMADV or a stage-gate', 'Keep DMAIC, with a light analysis of the risks', 'Keep DMAIC and first look into the current losses', 'Start building at once and skip the analysis'],
-      answer: 'Choose a design approach, such as DMADV or a stage-gate',
-      close: 'Keep DMAIC, with a light analysis of the risks',
-      why: 'With something wholly new the design comes first: DMADV (Define, Measure, Analyse, Design, Verify) or a stage-gate fits better then. DMAIC with a light analysis wins when you only deliver something that exists, such as a bought system.',
+      q: 'A grid operator wants to set up a service that does not exist yet: customers sell their own power back. A colleague wants to tackle this with DMAIC: measure how it goes now, find the cause and improve that. What is the best proposal?',
+      options: ['Choose a design approach: find out what customers need, design it and then test it', 'Keep DMAIC, with a light analysis of what could go wrong with the new service', 'Keep DMAIC, and first find out properly where most time is being lost now', 'Start building at once, and hear from the first customers what has to change'],
+      answer: 'Choose a design approach: find out what customers need, design it and then test it',
+      close: 'Keep DMAIC, with a light analysis of what could go wrong with the new service',
+      why: 'DMAIC starts with measuring how it goes now, and here there is nothing to measure yet. A design approach, such as DMADV or a stage-gate, starts from what the customer needs. DMAIC with a light analysis wins when you introduce something that already exists, such as a bought system.',
     },
     {
       "id": "b8",
@@ -170,16 +170,16 @@ export default {
         "quote": "Take the evidence to the owner first, in private, with a question: “whose number is this?”."
       },
       "kind": "best",
-      "q": "A verified cause lies in the policy of a manager who is a peer of your sponsor. What is the best first step?",
+      "q": "You have shown that a problem comes from a rule of another department. Its manager is a colleague of your sponsor and knows nothing yet. What is the best first step?",
       "options": [
-        "Put the cause in the report and let the steering group decide",
-        "Ask the sponsor to instruct that manager, since she has the authority",
-        "Show the evidence in private to that manager and ask whose number it is",
-        "Leave the cause out of the report, since it falls outside the scope"
+        "Put the cause in your report and let the steering group decide on it",
+        "Ask the sponsor to speak to that manager, because she has authority",
+        "Show that manager the evidence in private and ask who owns this figure",
+        "Leave the cause out of your report, because that rule is outside your project"
       ],
-      "answer": "Show the evidence in private to that manager and ask whose number it is",
-      "close": "Ask the sponsor to instruct that manager, since she has the authority",
-      "why": "First the owner in private with the question of whose number it is gives them a chance to correct. The sponsor first is the close alternative and wins if the owner has refused before or the sponsor’s authority is needed."
+      "answer": "Show that manager the evidence in private and ask who owns this figure",
+      "close": "Ask the sponsor to speak to that manager, because she has authority",
+      "why": "If the manager hears it first, he can point out mistakes in your figures and come up with a solution himself. In a report or a meeting he feels attacked. Going through the sponsor wins when he has refused before, or when it does not work without her authority."
     },
     {
       "id": "b11",
@@ -339,20 +339,20 @@ export default {
         "quote": "If the “other” bar is above 10%, it hides categories: read the records, name what recurs and count again."
       },
       "kind": "all",
-      "q": "Which signals make you doubt a pareto? Tick all that apply.",
+      "q": "A colleague shows a pareto: a bar chart of which causes happen most often. Which signals make you not trust that chart straight away? Select all that apply.",
       "options": [
-        "The other bar is 25%",
-        "The categories changed halfway through the period",
-        "The chart has no source or period",
-        "The first bar of the pareto is the largest",
-        "The bars are sorted from large to small"
+        "The “other” bar is 25% of the total",
+        "Halfway through the period the kinds of causes changed",
+        "It gives no source or period",
+        "The first bar is much bigger than the rest",
+        "The bars run in order from large to small"
       ],
       "answers": [
-        "The other bar is 25%",
-        "The categories changed halfway through the period",
-        "The chart has no source or period"
+        "The “other” bar is 25% of the total",
+        "Halfway through the period the kinds of causes changed",
+        "It gives no source or period"
       ],
-      "why": "A large other bar, categories that changed halfway and a missing source are reasons for doubt. A largest first bar and a sorted order belong to every pareto."
+      "why": "A big “other” bar can hide an important cause. If the kinds change halfway, you are adding up different things. And without a source or period nobody can check it. A big first bar and the order from large to small are just what belongs in a pareto."
     },
     {
       "id": "b19",
@@ -377,10 +377,10 @@ export default {
       topic: 'pareto',
       level: 4,
       source: { lesson: 'pm.analyse.rescope', quote: 'points at the system: the process as a whole, not at a fault in one place.' },
-      q: 'Your analysis finds six causes that each account for 14 to 20% of the loss. None of them stands out. What do you advise the sponsor?',
-      options: ['Make six improvement plans, one per cause, so that the teams have their own task', 'Choose the two largest causes, since together they account for 40%', 'Reject the count and measure again how the loss comes about', 'Redesign the whole process, make the goal smaller or stop'],
-      answer: 'Redesign the whole process, make the goal smaller or stop',
-      why: 'If no cause stands out, the problem is in the process as a whole. Six separate plans stay six repairs, measuring again does not change that, and 40% is too little to narrow down to two causes.',
+      q: 'Your project has to halve a loss. Your analysis finds six causes, which each account for 14 to 20% of that loss. None of them stands out. What do you advise the sponsor?',
+      options: ['Make six separate improvement plans, so that the teams can work on a cause of their own', 'Tackle the two biggest causes, because together they account for 40% of the loss', 'Throw away the count and measure again, because there should be a biggest cause', 'Redesign the whole process, and otherwise make the goal smaller or stop'],
+      answer: 'Redesign the whole process, and otherwise make the goal smaller or stop',
+      why: 'If six causes are almost equally big, the problem is in the process as a whole. With the two biggest you win 40% at most, so not half. Six separate plans cost a lot and each repair a small piece. If a new design is not possible, a smaller goal or stopping is more honest.',
       variant: 'pm.analyse.rescope#r2',
     },
     {
@@ -434,7 +434,7 @@ export default {
           "A testable hypothesis"
         ]
       ],
-      "why": "A testable hypothesis names a group, a measure and a direction, so that data can prove it wrong. A solution, a judgement and an observation give no cause to check yet."
+      "why": "Whether rush orders go wrong more often can be checked with figures: it is true or it is not. An extra order picker is already a solution, while you do not know the cause yet. That someone does not care is a judgement you cannot measure anything with. And too many returns is the problem itself, not yet an explanation."
     },
     {
       "id": "b23",
@@ -481,14 +481,14 @@ export default {
         "quote": "The median is the middle number when you put them in order."
       },
       "kind": "order",
-      "q": "Put the steps of a before-and-after on a run chart in the right order.",
+      "q": "You want to show whether a new way of working really changes the waiting time. For twelve weeks you measured how it goes now. Put the next steps in the right order.",
       "items": [
-        "Compute the median of the baseline",
-        "Make the change",
-        "Plot the weekly values afterwards on a run chart",
-        "Check whether six or more points in a row lie on one side of the median"
+        "Find the middle value (median) of those twelve weeks",
+        "Introduce the new way of working",
+        "Put the waiting time of the weeks after that in a line graph (run chart)",
+        "See whether six or more weeks in a row are on one side of the median"
       ],
-      "why": "You fix the median before the change, make the change, plot the new weeks and then test for a shift. Choosing the median afterwards bends the result."
+      "why": "You fix the median before anything changes. If you choose it afterwards, you can make the outcome look better than it is. One good week can be chance; six weeks in a row on the same side rarely is. Only then can you speak of a difference."
     },
     {
       "id": "b26",
@@ -572,7 +572,7 @@ export default {
         "lesson": "pm.analyse.tollgate",
         "quote": "Say what you know (measured, with source), how sure you are, what you do not know and what would change your mind."
       },
-      "q": "A pilot of the new intake form ran in one region only, and the returns fell in all six weeks. At the tollgate, which phrasing is best?",
+      "q": "A trial of a new intake form ran in one region, and the returns there fell in all six weeks. The sponsor now decides whether the form is introduced everywhere. Which sentence in your report is best?",
       "options": [
         "“The new intake form lowers returns in the whole department.”",
         "“The form is proven to work, since all six weeks improved.”",
@@ -580,7 +580,7 @@ export default {
         "“In one region the returns fell in all six weeks; the other regions we have not tested yet.”"
       ],
       "answer": "“In one region the returns fell in all six weeks; the other regions we have not tested yet.”",
-      "why": "A count with its limit and what you did not test is honest and usable. “In the whole department” and “proven to work” claim more than one region can show, and “a small indication” says too little for the sponsor to decide."
+      "why": "This sentence says what you saw, where you saw it and what you do not know yet. With that the sponsor can choose, for example a second region. “In the whole department” and “proven to work” promise more than one region can show. And “a small indication” hides how clear it was in that region."
     },
     {
       "id": "b31",
@@ -614,7 +614,7 @@ export default {
         "quote": "A check that exists because there are errors is waste that you can drop only when the cause of the errors is gone; until then it stays."
       },
       "kind": "match",
-      "q": "Match each step to the class it belongs to.",
+      "q": "You look at the steps of a new power connection at a grid operator. Match each step to the kind of work it belongs to.",
       "pairs": [
         [
           "Typing the same data again",
@@ -629,7 +629,7 @@ export default {
           "Value-adding"
         ]
       ],
-      "why": "Overprocessing is waste, a legal requirement is necessary and the work the customer pays for adds value."
+      "why": "The data are already there, so typing them again is of no use to anyone. The customer does not ask for the safety check, but the law does, so you cannot drop it. The design of the connection is what the customer comes and pays for."
     },
     {
       "id": "b33",
@@ -776,15 +776,15 @@ export default {
         "lesson": "pm.analyse.future",
         "quote": "Spare capacity costs money and buys lead time."
       },
-      "q": "At a utilisation of 90% a step has an average wait of 6 days. The wait grows with the factor utilisation ÷ (1 − utilisation), which is 9 at 90% and 3 at 75%. What do you expect at 75%, for the same work?",
+      "q": "A department is busy 90% of the time, and work waits there for 6 days on average. The waiting time grows along with a factor: it is 9 at a utilisation of 90% and 3 at 75%. What do you expect at 75%, for the same work?",
       "options": [
         "About 5 days: utilisation falls by a sixth, so the wait falls too",
         "6 days: below 100% utilisation the wait does not depend on it",
         "About 3 days: the wait halves when utilisation drops 15 points",
-        "About 2 days: the factor falls to a third, paid for in idle hours"
+        "About 2 days: the factor falls to a third, with more idle hours"
       ],
-      "answer": "About 2 days: the factor falls to a third, paid for in idle hours",
-      "why": "The factor falls from 9 to 3, a third, and the wait with it: 6 ÷ 3 = 2 days. That is what spare capacity buys, at the price of hours that stay unused, so put both to the sponsor."
+      "answer": "About 2 days: the factor falls to a third, with more idle hours",
+      "why": "From 9 to 3 is a third, so a third of the waiting is left too: 6 ÷ 3 = 2 days. There is a price: people have nothing to do for a while more often. So put both to the sponsor, the shorter wait and the cost of those empty hours."
     }
   ]
 };
