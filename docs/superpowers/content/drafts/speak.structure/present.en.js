@@ -1,0 +1,757 @@
+// speak.structure (EN), topic present: A short presentation. Draft; the integrator wires it into the app.
+export default {
+  lessons: [
+    {
+      id: 'speak.structure.shape',
+      gist: 'Say first what they will get, make at most three points, and close with something they can do.',
+      title: 'Open, three points, close',
+      pre: [
+        {
+          q: 'At the end of a workshop in the invoicing department you get three minutes. Which sentence do you open with?',
+          hint: 'They want to go home. What should they know after your first sentence?',
+          options: [
+            '“Before I start: thank you for being here this whole afternoon.”',
+            '“We began this afternoon with a walk past the invoice steps.”',
+            '“I’ll tell you what we found and what I need from you.”',
+            '“It was a full afternoon, with plenty to think about afterwards.”',
+          ],
+          answer: '“I’ll tell you what we found and what I need from you.”',
+          why: 'Now they know what is coming and that something will be asked of them. Thanks or a look back can come later, but neither tells anyone where you are heading.',
+        },
+      ],
+      parts: [
+        {
+          id: 'open',
+          title: 'Say what they will get',
+          teach: [
+            'It is a quarter to five. The workshop in the invoicing department is over, someone is looking at his phone, and you get three minutes.\n\nStart with what they will get: “I’ll tell you what we found, and then I’ll ask you one thing.” That is your opening. Now they know why they should stay with you a little longer.\n\nYou know conclusion first from Projects, from “Closing report and presentation”. Here you are the one saying it.',
+          ],
+          why: [
+            'If you don’t know where a story is going, you have to hold on to every sentence until it becomes clear. This comes from practice, not from research.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'This example is made up. Yvonne closes the workshop.\n\n“Three things we found, then one question. One: invoices without an order number sit the longest. Two: nobody knows who chases them. Three: they pile up on Fridays. My question: this week, write down which invoice got you stuck. On Tuesday we lay the notes side by side.”\n\nTom, who heads the department, nods. He knows what is being asked of his people.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'three',
+          title: 'Three points at most',
+          teach: [
+            'There are seven findings on the flip chart. Name all seven and nobody knows which one counts.\n\nPick three at most: the points that belong with your question. You can simply call the others the rest: “I’ll email you the other four on Friday.”\n\nThree is a rule of thumb from practice, not a law. If you have two, then there are two.',
+          ],
+          why: [
+            'Choosing is your job. If everything sounds equally heavy, the listener decides what to remember, and it may be your smallest point.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'close',
+          title: 'A close that asks something',
+          teach: [
+            '“Well, that was about it. Any questions?” That is how a talk drains away. Your close says what happens now, who does something and by when.\n\n“This week, write down where you get stuck. On Tuesday we look at it together.”\n\nWant to collect questions? Do that before your close. Then the last sentence of the afternoon is yours.',
+          ],
+          why: [
+            'People get up after your last sentence. End on an open round of questions and the smallest detail may be what they carry out into the corridor.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'read',
+          title: 'Read a toolbox talk aloud',
+          teach: [
+            'Now out loud. You read a short toolbox talk for the fitters of a grid company. At every bar, stop for one beat.\n\nListen back and check three places. After the opening, do you know what is coming? Can you count the three points? At the end, do you hear what is being asked of you, and by when?',
+          ],
+          why: [
+            'With a text you have nothing to invent. That way you hear how an opening, three points and a close sound when you say them calmly.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Three minutes on reversing on our site. | Then I’ll ask you one thing. | One: last week a van nearly hit a cyclist. | Two: it happened at the gate, where cyclists are hard to see. | Three: from Monday we park with the nose facing out. | My question: start doing it today, | and tell me on Friday where it doesn’t work.',
+            seconds: 45,
+            measure: ['pauses', 'phrases', 'pace'],
+            check: ['pauseAtMarks', 'calmPace', 'clearEnd'],
+            compare: 'previous',
+          },
+          ask: ['r4'],
+        },
+      ],
+      said: 'What you hear after a good close: “Clear. Tuesday it is.”',
+      recall: [
+        {
+          q: 'You have five minutes to explain a new report form to fitters. Which first sentence says what they will get?',
+          hint: 'A fitter in a hurry hears the first sentence. What can he expect after it?',
+          options: [
+            '“A lot has been said about that new form in recent weeks.”',
+            '“I’m Yvonne, and I’ve been working on this form since summer.”',
+            '“The form came after complaints from fitters and planning.”',
+            '“Two things: what changes, and what you do differently on Monday.”',
+          ],
+          answer: '“Two things: what changes, and what you do differently on Monday.”',
+          why: 'They now know what is coming and what it asks of them. Your name and the history are true, but neither tells anyone why to pay attention.',
+        },
+        {
+          q: 'Visitors are about to go into the sorting hall and you have three minutes. What belongs in it, because they will need it inside? Choose all that apply.',
+          kind: 'all',
+          hint: 'Imagine they are inside a minute from now. What must they already know?',
+          options: [
+            'Where they may walk and where not',
+            'How many parcels the sorting hall handles a minute',
+            'That earplugs go in inside the hall',
+            'When the building was put up',
+            'Where to gather if the alarm sounds',
+            'Which system in the sorting hall gives parcels a route',
+          ],
+          answers: ['Where they may walk and where not', 'That earplugs go in inside the hall', 'Where to gather if the alarm sounds'],
+          why: 'Route, earplugs and meeting point are needed inside. Numbers, age and system are nice to tell along the way, at the machine itself.',
+        },
+        {
+          q: 'You have told fitters your three points about the digital work order. Which close can they act on this week?',
+          hint: 'Pick one and ask yourself: who does something differently tomorrow?',
+          options: [
+            '“Those were my three points. Who has something to add?”',
+            '“I hope you’ll get to work on this in the coming weeks.”',
+            '“Thanks for your energy, we really made progress today.”',
+            '“Tomorrow, log your first job by phone; I’ll ring on Friday.”',
+          ],
+          answer: '“Tomorrow, log your first job by phone; I’ll ring on Friday.”',
+          why: 'Who does what, and by when: that can start tomorrow. Hoping they will get to work sounds friendly, but nobody knows what to do.',
+        },
+        {
+          q: 'Put the sentences of a short talk about the front desk in order.',
+          kind: 'order',
+          hint: 'Which sentence announces, and after which one does everyone get up?',
+          items: [
+            '“I’ll tell you what I saw at the desk, and then I’ll ask something.”',
+            '“Between twelve and one the queue reaches the door.”',
+            '“Is anything about that unclear? Tell me now.”',
+            '“My question: next week, try spreading out your breaks.”',
+          ],
+          why: 'First what they will get, then the point, then room for questions and last your request. That way the sentence that sticks is yours.',
+        },
+        {
+          q: 'In your recording of the toolbox talk you hear, after point three: “Yeah, er, so that’s that. Questions?” What do you change the second time?',
+          hint: 'What will the fitters walk out with?',
+          options: [
+            'End on your request, with who does what and by when',
+            'Repeat the three points once more, a bit slower than before',
+            'Thank the group and say you are there for any questions',
+            'Start with the questions, so no close is needed any more',
+          ],
+          answer: 'End on your request, with who does what and by when',
+          why: '“So that’s that” asks nothing. Repeating can help people remember, but without a request the crew still doesn’t know what changes today.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which piece of the close is each sentence? Match them.',
+          kind: 'match',
+          hint: 'Read each one and ask whether it looks ahead, tells something, keeps something back or asks something.',
+          pairs: [
+            ['“I’ll show where visitors get stuck, then ask you something.”', 'Opening'],
+            ['“At the desk there is just one chair for people waiting.”', 'One of the points'],
+            ['“What I saw in the car park, I’ll email on Friday.”', 'What you keep back'],
+            ['“On Monday, send visitors by the side door and report back.”', 'Close'],
+          ],
+          why: 'The opening announces, a point tells what you found, the rest goes in the email and the close asks for something with a moment attached.',
+        },
+      ],
+      situation: {
+        scene: 'Ten visitors stand at the door of a sorting hall. You open the tour. They will see the packing line, the sorter and the loading dock. In the hall they must wear earplugs and stay inside the yellow lines.',
+        ask: 'Open the tour in about half a minute.',
+        model: '“Welcome. I’ll show you three places: packing, sorting and loading. It’s loud in the hall, so earplugs in, and stay inside the yellow lines. Questions? Ask them at every stop. Put your earplugs in now, and we’ll go inside.”',
+        rubric: [
+          'Your first sentences say what they will see',
+          'You name no more than three points or rules at once',
+          'Your last sentence says what they do now',
+        ],
+      },
+      sayIt: 'Think of the next time you have to tell people something. Say your opening sentence and your last sentence out loud.',
+      terms: [
+        { term: 'opening', def: 'Your first sentence or two, in which you say what the listener will get.' },
+        { term: 'close', def: 'The end of your talk: what happens now, who does something and by when.' },
+      ],
+    },
+    {
+      id: 'speak.structure.bridge',
+      gist: 'Put a bridge sentence between two points that says what you just had and what comes now.',
+      title: 'From point to point',
+      pre: [
+        {
+          q: 'You are showing visitors round and have finished at the sorter. Now you are walking to the loading dock. What do you say on the way?',
+          hint: 'Someone at the back stopped listening for a moment. What helps her most?',
+          options: [
+            '“Right, we’ll head over that way now, just follow me.”',
+            '“That was sorting. Now: how a parcel gets out the door.”',
+            '“Is the part about the sorter clear, or was I too fast?”',
+            '“One more thing about the sorter: it also runs at night.”',
+          ],
+          answer: '“That was sorting. Now: how a parcel gets out the door.”',
+          why: 'You close the last part and say what comes next. “That way” says where they walk, not where your story is.',
+        },
+      ],
+      parts: [
+        {
+          id: 'sentence',
+          title: 'The bridge sentence',
+          teach: [
+            'You have told them about the sorter and you want to get to the loading dock. “Er, yes, and then another thing.” The visitors can’t tell whether the last bit is finished.\n\nA bridge sentence says two things: what was that, and what comes now. “That was sorting. Now: how a parcel gets out the door.”\n\nOne sentence is enough. Then simply start the new point.',
+          ],
+          why: [
+            'A listener can’t turn back a page. The bridge sentence tells her that a new part begins, and where to put it.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'This example is made up. Tom gives a tour.\n\nAt the packing tables he tells them how a box is filled. Then: “Now the box is closed. The question is which lorry it belongs on.” At the sorter he answers that. Then: “So every box knows its door. Come along and you’ll see those doors.”\n\nA visitor who glanced at her phone picks up the thread again at every bridge.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'why',
+          title: 'Let them hear the link',
+          teach: [
+            '“And point two” is allowed, but a bridge with a link says more: “So the boxes are sorted. Only: what time do they have to leave?”\n\nThat keeps a thread: every point hangs on the one before or on your opening.\n\nIf you can’t find a link between two points, check whether one of them belongs in this talk at all.',
+          ],
+          why: [
+            'The link is in your head. If you don’t say it, the other person has to make it herself, or she remembers two loose facts.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
+        {
+          id: 'round',
+          title: 'A round of Word bridge',
+          teach: [
+            'Now a round of Word bridge. You get a topic and three words that have little to do with each other. Treat them as your three points and put a bridge sentence between them.\n\nIf you stall, be quiet for a moment. Then say what you just told, then what comes now, and carry on.',
+          ],
+          why: [
+            'With words that odd you can’t lean on the content. What holds your talk together is the sentence in between, and that is what you practise here.',
+          ],
+          drill: { id: 'bridge', promptId: 'topic:t13' },
+          ask: ['r3'],
+        },
+        {
+          id: 'say',
+          title: 'Ninety seconds, three points',
+          teach: [
+            'Record yourself for a minute and a half. Pick three things a new colleague should know about your project. Name them in your opening and put a bridge sentence between them.\n\nA gap is fine: a few beats of silence, then the bridge. More about daring to be quiet is in “Silence as an instrument”.',
+          ],
+          why: [
+            'A pause only sounds like being lost when nothing connecting follows it. The bridge sentence shows that you know where you are.',
+          ],
+          voice: {
+            kind: 'free',
+            seconds: 90,
+            measure: ['pauses', 'pace', 'phrases'],
+            check: ['wholePhrases', 'fewFillers', 'clearEnd'],
+            compare: 'previous',
+          },
+          ask: ['r4', 'c0'],
+        },
+      ],
+      said: 'What visitors say after a good tour: “I always knew where we were.”',
+      recall: [
+        {
+          q: 'You tell fitters first how a new form works and then when it takes effect. Which sentence is the bridge?',
+          hint: 'Look for the sentence that faces both ways.',
+          options: [
+            '“Okay, and now comes my second point for your crew.”',
+            '“That’s how you fill it in. Now: when your crew starts using it.”',
+            '“The form really isn’t difficult, you’ll notice that soon.”',
+            '“Does anyone have a question so far about what I said?”',
+          ],
+          answer: '“That’s how you fill it in. Now: when your crew starts using it.”',
+          why: 'This sentence closes the filling in and opens the start date. With “a second little thing” you know something is coming, but not what.',
+        },
+        {
+          q: 'Which bridge sentences let you hear what one point has to do with the other? Choose all that apply.',
+          kind: 'all',
+          hint: 'After the sentence, can you explain why the second point follows the first?',
+          options: [
+            '“So that’s how big the scrap is. Only: who takes it on?”',
+            '“That was point two, now comes point three on my list.”',
+            '“That waiting costs us a trip. So I’m looking at planning now.”',
+            '“Now a new point, quite separate: the bike shed out the back.”',
+            '“Then I’ve still got a few things here on my note.”',
+          ],
+          answers: ['“So that’s how big the scrap is. Only: who takes it on?”', '“That waiting costs us a trip. So I’m looking at planning now.”'],
+          why: 'In these two the second follows from the first. “Point three” and “something completely different” are clear, but don’t say why this comes now.',
+        },
+        {
+          q: 'Your talk opens with the queue at the canteen till. Point two is the waiting time, point three the new chairs. You can’t find a bridge. What is best?',
+          kind: 'best',
+          hint: 'Lay your third point next to your first sentence.',
+          options: [
+            'Check that the chairs belong with your opening, else drop them',
+            'Say: “One other thing”, and tell them briefly about the chairs',
+            'Make a longer bridge sentence that ties the two together anyway',
+            'Swap the order around, so the chairs come first in your talk',
+          ],
+          answer: 'Check that the chairs belong with your opening, else drop them',
+          close: 'Say: “One other thing”, and tell them briefly about the chairs',
+          why: 'No bridge is often a sign the point doesn’t belong. “One other thing” is honest and works if they really must know today, but check that first.',
+        },
+        {
+          q: 'Halfway through your talk you lose the thread for a moment. Put in order what you do.',
+          kind: 'order',
+          hint: 'First win some time, then look back, then ahead.',
+          items: [
+            'You pause and look at the group',
+            'You say in one sentence what you just told them',
+            'You say what comes now',
+            'You start on that point',
+          ],
+          why: 'The silence gives you air, the look back puts you and them in the same place, and the look ahead brings the next point back.',
+        },
+        {
+          q: 'In your recording you hear four seconds of silence after point one, then: “That was the check-in. Now the waiting room.” What do you make of it?',
+          hint: 'What does a listener know after that second sentence?',
+          options: [
+            'Wrong: next time, fill a silence like that with “let me see”',
+            'Wrong: after a long silence, start again from your first point',
+            'So-so: you should have said sorry for those silent seconds',
+            'Fine: after the silence the listener knows at once where you are',
+          ],
+          answer: 'Fine: after the silence the listener knows at once where you are',
+          why: 'The bridge sentence catches the silence. “Let me see” fills the time, but the listener learns nothing from it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which bridge fits which step? Match them.',
+          kind: 'match',
+          hint: 'Which sentence looks back at something you see, and which at something you know?',
+          pairs: [
+            ['From the problem to the cause', '“That’s what it looks like. Where does it come from?”'],
+            ['From the cause to your proposal', '“Now we know that. What do we do about it?”'],
+            ['From your last point to your close', '“Those were the three. Now my question.”'],
+          ],
+          why: 'Each bridge names what is done and opens what comes: from seeing to explaining, from explaining to acting, from acting to asking.',
+        },
+        {
+          q: 'A friend is showing you his new house. In the kitchen he says: “So no cooking happens here.” Which sentence takes you upstairs with a bridge?',
+          hint: 'A good bridge carries something from one room into the next.',
+          options: [
+            '“Right, up the stairs we go then, mind the little step.”',
+            '“Cooking I don’t do, sleeping I do. Come on, I’ll show you.”',
+            '“There’s new flooring upstairs, by the way, that was a job.”',
+            '“Coffee in the kitchen first, or shall I show you the rest?”',
+          ],
+          answer: '“Cooking I don’t do, sleeping I do. Come on, I’ll show you.”',
+          why: 'From not cooking to sleeping: the room behind and the room ahead share one sentence. Stairs and flooring are true, but the thread is gone.',
+        },
+      ],
+      situation: {
+        scene: 'You are showing visitors through a distribution centre. At the packing tables you have told them how a box is made to size. Now you are walking to the loading dock, where the boxes go into lorries by region.',
+        ask: 'What do you say on the way?',
+        model: '“So every order gets its own box. Only, a full box isn’t a delivered box yet. Come to the dock and you’ll see how it gets into the right lorry.”',
+        rubric: [
+          'You say what you just had',
+          'You say what comes now',
+          'One can hear why the one follows the other',
+        ],
+      },
+      sayIt: 'Tonight, tell someone two things about your day, with a bridge sentence between them that names the link.',
+      terms: [
+        { term: 'bridge sentence', def: 'A sentence between two points: what was that, and what comes now.' },
+        { term: 'thread', def: 'What connects your points to each other and to your opening.' },
+      ],
+    },
+    {
+      id: 'speak.structure.pitch',
+      gist: 'Say what this listener has to hear to say yes: his problem, your solution, what it gives him and one step.',
+      title: 'Pitching a proposal',
+      pre: [
+        {
+          q: 'Small orders go out in boxes that are too big. You want Tom, the packing lead, to say yes to a smaller size. Which sentence do you start with?',
+          hint: 'What annoys Tom himself, leaving your idea aside?',
+          options: [
+            '“I’ve got an idea for a new box size, with a drawing to show you.”',
+            '“Big boxes and waste are a theme across the sector these days.”',
+            '“Your people spend half the day stuffing paper into big boxes.”',
+            '“I’ve measured for two weeks and want to show you the set-up.”',
+          ],
+          answer: '“Your people spend half the day stuffing paper into big boxes.”',
+          why: 'This is his department and his burden. Your idea, your measurements and the sector are material for later, once he is listening.',
+        },
+      ],
+      parts: [
+        {
+          id: 'problem',
+          title: 'Start with his problem',
+          teach: [
+            'You bump into Tom and start on box sizes. He nods politely and looks over your shoulder.\n\nStart with what he finds awkward himself, in his words: “Your people spend half the day stuffing paper into boxes.” Now it is about his department.\n\nOnly then comes your idea, briefly: “For small orders I want one smaller size.”',
+          ],
+          why: [
+            'People say yes more readily to a solution for something that bothers them. Your finest detail is rarely that thing.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'This example is made up. Tom runs packing. Small orders go out in boxes that are too big: his people fill them with paper, and the roll keeps running out. You want to try one smaller size on table three for two weeks. Tom has two minutes.',
+            ask: 'How do you start, and what do you ask him for?',
+            reveal: '“Your people fill half the box with paper, and then the roll is empty again. With a smaller size there is much less of that for small orders. Then someone has to fetch a new roll less often. May I try it on table three for two weeks, from Monday?”',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'benefit',
+          title: 'What will he notice?',
+          teach: [
+            '“A smaller box saves cardboard.” Nice for the buyer. But what does Tom notice?\n\nName the benefit for him: what he will see differently on his own floor. “Someone has to fetch a roll of paper less often.”\n\nIf you aren’t sure, say you will count it during the trial. Don’t promise a number you haven’t got.',
+          ],
+          why: [
+            'The same idea gives each person something different. Hearing someone else’s benefit, the listener has to work out for himself why it matters to him.',
+          ],
+          ask: ['r1', 'c0', 'c1'],
+        },
+        {
+          id: 'step',
+          title: 'Ask for one next step',
+          teach: [
+            'Tom says: “Interesting.” And nothing happens, because you asked for nothing.\n\nAsk for one next step, small enough to say yes to now, with what and when: “May I try it on table three for two weeks, from Monday?”\n\nYou know the written version from Projects, from “Writing the proposal”. Here you have two minutes and no paper.',
+          ],
+          why: [
+            'A whole plan needs thinking over and asking around first. A trial at a single table he can often answer straight away.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'objection',
+          title: 'When he objects',
+          teach: [
+            'Tom says: “Another size? Then my people have to choose again.” That isn’t a no yet. It is what he needs to hear about before he says yes.\n\nAgree where he is right, say what you’ll do about it and ask for your step again: “True. That’s why we try one extra size, on one table. All right?”',
+          ],
+          why: [
+            'An objection shows what is on his mind. Talk past it and it stays there, and it comes back later as a no.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'say',
+          title: 'Your pitch, on the clock',
+          teach: [
+            'Now a round of Structure frames: you pitch an improvement on the shop floor. If the app asks which order fits, pick it yourself.\n\nDecide two things before the clock runs: who is in front of you, and what he should say yes to at the end. Build the rest between those.',
+          ],
+          why: [
+            'If you know whom you are talking to and where you want to end up, you only have to make the middle while the clock runs.',
+          ],
+          drill: { id: 'frame', promptId: 'frame:f10' },
+          ask: ['r4'],
+        },
+      ],
+      said: 'What you hear after a good pitch: “Okay, and what do you need from me?” If you already said it, you hear: “Go ahead.”',
+      recall: [
+        {
+          q: 'You want to try a digital work order at a grid company. You are talking to the head of admin, who gets the hours in late every month. Which first sentence is best?',
+          kind: 'best',
+          hint: 'Who is in front of you, and what bothers her?',
+          options: [
+            '“You wait every month for the hours from the fitters.”',
+            '“The fitters find that paper work order very awkward.”',
+            '“I’d like to run a trial with a digital work order.”',
+            '“Paper is not of this age any more, many people say.”',
+          ],
+          answer: '“You wait every month for the hours from the fitters.”',
+          close: '“The fitters find that paper work order very awkward.”',
+          why: 'She is stuck with the late hours, so that is what she listens to. The fitters’ trouble is a good first sentence for their team leader.',
+        },
+        {
+          q: 'You propose to Tom that the boxes on the rack are arranged by size. Which sentence names the benefit for him?',
+          hint: 'Tom walks round his own department tomorrow. What does he see?',
+          options: [
+            '“The rack then looks tidy, just as we agreed under 5S.”',
+            '“Your new people then grab the wrong box less often.”',
+            '“I can do it myself in one afternoon, with a roll of stickers.”',
+            '“The buyer then sees sooner what he has to reorder.”',
+          ],
+          answer: '“Your new people then grab the wrong box less often.”',
+          why: 'This touches Tom’s people and their work. It is true that the buyer can reorder sooner, but that is the buyer’s benefit, not Tom’s.',
+        },
+        {
+          q: 'You want a fixed bay for empty pallets at the loading dock. The woman in charge there quite likes it. Which last sentence asks for something she can say yes to now?',
+          hint: 'Suppose she says yes. Do you both know what happens on Tuesday?',
+          options: [
+            '“Think it over in peace and let me know what you make of it.”',
+            '“Shall we sit down with everyone about the whole thing sometime?”',
+            '“May I tape off one bay at door four for a week, from Tuesday?”',
+            '“Can you approve bays along the whole loading dock today?”',
+          ],
+          answer: '“May I tape off one bay at door four for a week, from Tuesday?”',
+          why: 'One bay, one week, a start date: that is manageable. Approving the whole hall is a request too, but too big for a short talk.',
+        },
+        {
+          q: 'The woman in charge of the dock says: “A bay like that costs me space.” You want the trial at door four. What is the best answer?',
+          kind: 'best',
+          hint: 'She gets something back on her worry first. Where do you end after that?',
+          options: [
+            '“True. So it’s one bay, at one door. May we try it at door four?”',
+            '“True, I see that. Shall I measure up the space again first?”',
+            '“It isn’t that bad, your people will soon walk round it.”',
+            '“I’ll come to that, first how much time your people gain.”',
+          ],
+          answer: '“True. So it’s one bay, at one door. May we try it at door four?”',
+          close: '“True, I see that. Shall I measure up the space again first?”',
+          why: 'You take her worry seriously, make the trial small and ask for your step. Measuring first is fair if you really have no answer, but here you have one.',
+        },
+        {
+          q: 'Twenty seconds into your pitch you notice you are still telling him how you worked it all out. He looks at his watch. What do you do?',
+          hint: 'What does he need in order to say yes or no in a moment?',
+          options: [
+            'Finish your working-out neatly first, so the story holds up',
+            'Talk faster, so the rest of your pitch still fits in',
+            'Go to what he will notice, and then to what you ask of him',
+            'Stop and say you would rather explain it another time',
+          ],
+          answer: 'Go to what he will notice, and then to what you ask of him',
+          why: 'How you worked it out can wait until he asks. Finishing feels neat, but it eats the time you need for his benefit and your request.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You propose reusable crates between two sites. Which sentences say what the warehouse manager will notice himself? Choose all that apply.',
+          kind: 'all',
+          hint: 'What is the manager standing next to tomorrow, with his own people?',
+          options: [
+            '“Your people have fewer empty boxes to flatten.”',
+            '“Our CO2 figures will look better next year.”',
+            '“Your cardboard skip fills up less quickly.”',
+            '“The supplier of the crates is very keen.”',
+          ],
+          answers: ['“Your people have fewer empty boxes to flatten.”', '“Your cardboard skip fills up less quickly.”'],
+          why: 'Less flattening and a slower-filling skip he sees himself. CO2 figures count too, but someone else notices them.',
+        },
+        {
+          q: 'Who gets which first sentence? Match them.',
+          kind: 'match',
+          hint: 'For each person, think about what is on their desk this week.',
+          pairs: [
+            ['The head of packing', '“Your people fetch new paper rolls all day long.”'],
+            ['The buyer', '“You order filling paper that ends up in the bin.”'],
+            ['Customer service', '“Customers email you about half-empty giant boxes.”'],
+          ],
+          why: 'The idea is the same every time: a smaller box. The first sentence follows from what bothers this person.',
+        },
+      ],
+      situation: {
+        scene: 'In the returns department whole boxes go into the skip, while the packing tables take new ones. You want a one-week trial: stack good boxes separately. Fatma, who runs returns, has her skip emptied twice a day. She says at once: “That’s extra work for us.”',
+        ask: 'Pitch in a few sentences and answer her objection.',
+        model: '“Your skip fills up twice a day with boxes that are still good. I want to stack them separately for the packing tables, so the skip needs emptying less often. (objection) True, stacking is extra. That’s why it’s one week first, and we see whether it is less work or more. May we start on Monday?”',
+        rubric: [
+          'You start with what bothers her now',
+          'You name what she will notice, without a number you haven’t got',
+          'You agree where she is right and ask for one step with a date',
+        ],
+      },
+      sayIt: 'Which idea do you have at work right now? Say out loud who has to say yes, what they will notice and which one step you ask for.',
+      terms: [
+        { term: 'benefit for him', def: 'What the listener himself will notice differently if he says yes.' },
+        { term: 'next step', def: 'Something small, with what and when, that the other person can say yes to now.' },
+      ],
+    },
+    {
+      id: 'speak.structure.cut',
+      gist: 'When you get less time, keep your request and your strongest reason, don’t speed up and hand over the rest.',
+      title: 'When your time is halved',
+      pre: [
+        {
+          q: 'You have ten minutes with the steering group of a haulier. The chair says: “We’re running late, you get three.” What do you do first?',
+          hint: 'What has to happen in that room today, even if nothing else does?',
+          options: [
+            'Click through the slides faster, so they see the whole story',
+            'Ask for your full ten minutes, because it is too important',
+            'Just start at the beginning and stop when the time is up',
+            'Settle what they must decide today, and begin with that',
+          ],
+          answer: 'Settle what they must decide today, and begin with that',
+          why: 'The decision is what your time was for. Start at the beginning and you are often still on the background when the three minutes are gone.',
+        },
+      ],
+      parts: [
+        {
+          id: 'stays',
+          title: 'What stays in',
+          teach: [
+            '“We’ve run over: you get three minutes instead of ten.” You had eight slides.\n\nWhat stays: your request, the strongest reason and the one number or example that carries that reason. That is your core version. Make it in advance, on half a card, even when nobody asks.\n\nThe background, the measuring and the second idea don’t come along.',
+          ],
+          why: [
+            'Under pressure you easily keep whatever comes first or what you worked on hardest. A choice you made at home only needs carrying out.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'This example is made up. Your story for the steering group: how you measured, three causes of waiting at the dock, a proposal for fixed loading times and the planning. Drivers now often wait 40 minutes. The chair says: “We’re running over. Three minutes.”',
+            ask: 'What do you keep, and what do you say first?',
+            reveal: '“I’m asking today for a trial with fixed loading times, four weeks long. Drivers now often wait 40 minutes at the dock. You’ll get the measurements and the causes on one page this afternoon. May the trial start on Monday?”',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'say',
+          title: 'Don’t speed up',
+          teach: [
+            'Don’t talk faster. Squeezing ten minutes into three gives a story nobody follows and that still doesn’t finish.\n\nNor should you say three times that you’ll be brief. Say it once: “Then I’ll give you the question and the reason.” And begin.\n\nNo need to apologise for the agenda. You didn’t make it.',
+          ],
+          why: [
+            'Every sentence about the time comes out of your time. And someone who hears you hurrying listens to the hurry and less to your point.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'slot',
+          title: 'Hand over the rest',
+          teach: [
+            'If the decision won’t fit in three minutes, don’t cram it in. Give what you can and ask for a new moment: “This needs ten minutes with questions. May we do it Tuesday?”\n\nSend the rest today: one page, with a name they can phone.\n\nFor senior management itself, see “In front of the board”.',
+          ],
+          why: [
+            'A yes given in a hurry can be taken back later. A new moment costs a week; a decision that has to be redone usually costs more.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'long',
+          title: 'First the long version',
+          teach: [
+            'Take a proposal from your own work. You have a minute and a half.\n\nSay in your first sentence what you are asking. Then two or three reasons, with bridge sentences between them. End with your request.\n\nRemember your first sentence and your strongest reason. You’ll need them again in a moment, on the clock.',
+          ],
+          why: [
+            'With your request in the first sentence, someone can cut you off anywhere without the most important thing missing.',
+          ],
+          voice: {
+            kind: 'free',
+            seconds: 90,
+            measure: ['pauses', 'pace', 'phrases'],
+            check: ['coreFirst', 'endPoint', 'clearEnd'],
+            compare: 'previous',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'short',
+          title: 'Cut while you talk',
+          teach: [
+            'Same proposal, now thirty seconds. Simply start your long version.\n\nWhen the counter shows 10, the chair in your head says: “Wrap up.” Don’t start again. Finish your sentence, breathe, give your strongest reason, say what you’ll send, and ask your request. Then be quiet.\n\nDidn’t work? Record again.',
+          ],
+          why: [
+            'At home you shorten with a pen. In a meeting it has to happen halfway through your story, and that goes better once you’ve done it aloud.',
+          ],
+          voice: {
+            kind: 'free',
+            seconds: 30,
+            measure: ['pauses', 'pace', 'phrases'],
+            check: ['endPoint', 'calmPace', 'clearEnd'],
+            compare: 'previous',
+          },
+          ask: ['r5', 'c0'],
+        },
+      ],
+      said: 'What a chair may say after a good short version: “Clear. Send that page and we’ll decide.”',
+      recall: [
+        {
+          q: 'You had ten minutes on half-empty return trips and now get three. You are asking for a four-week trial. What belongs in your core version? Choose all that apply.',
+          kind: 'all',
+          hint: 'What must someone know to say yes? The rest can go on paper.',
+          options: [
+            'That you want to combine return trips for four weeks',
+            'How you collected the data on the trips',
+            'That the lorries now often come back half empty',
+            'Who helped to prepare the trial',
+            'How many trips that was last week',
+            'Which other trial ideas you dropped',
+          ],
+          answers: ['That you want to combine return trips for four weeks', 'That the lorries now often come back half empty', 'How many trips that was last week'],
+          why: 'Request, reason and the one number. How you got the data and who helped belongs on the page you send, or waits until someone asks.',
+        },
+        {
+          q: 'You are on the second of three causes when the chair says: “Half a minute left.” What is the best way to go on?',
+          kind: 'best',
+          hint: 'What must be said in those thirty seconds, whatever happens?',
+          options: [
+            '“Then my question: a four-week trial. I’ll send the rest.”',
+            '“Right, I’ll just finish this cause and then get to my question.”',
+            '“Sorry, I prepared too many causes, I’ll try to be quick.”',
+            '“Could I have five more minutes? This really matters.”',
+          ],
+          answer: '“Then my question: a four-week trial. I’ll send the rest.”',
+          close: '“Right, I’ll just finish this cause and then get to my question.”',
+          why: 'Your request is on the table even if you are cut off now. Finishing the cause is fine for half a sentence, but with half a minute you risk missing your request.',
+        },
+        {
+          q: 'Tom hears he gets half the time and wants to keep everything by talking faster. What do you advise him?',
+          hint: 'What use is a story to a listener who can’t follow it?',
+          options: [
+            'Faster is fine, if he pauses between the slides',
+            'Show the slides first and then pick what counts',
+            'Cut until the request, the reason and the number remain',
+            'Say in advance he’ll be quick, so they pay close attention',
+          ],
+          answer: 'Cut until the request, the reason and the number remain',
+          why: 'Saying less is not the same as saying it faster. Pauses between slides help little if the material stays the same.',
+        },
+        {
+          q: 'You get three minutes for a choice between two warehouse layouts, with many questions still open. What do you do?',
+          hint: 'Can anyone choose responsibly in three minutes? If not, what do you need?',
+          options: [
+            'Push for a quick yes, since that is why you’re here today',
+            'Give your advice and strongest reason and ask for a new moment',
+            'Ask the question without a reason and send the reasoning later',
+            'Drop the item and say nothing about it today',
+          ],
+          answer: 'Give your advice and strongest reason and ask for a new moment',
+          why: 'They hear where you stand and get time to choose. A quick yes on a choice with many open questions often comes back.',
+        },
+        {
+          q: 'Your long version builds up and puts the request in the last sentence. Halfway, the chair says: “Wrap up, your time’s gone.” What has the steering group heard?',
+          hint: 'Picture your story in two halves. What is in the second?',
+          options: [
+            'The main reasons, so most of the gain is already in',
+            'A run-up, but not yet what you need from them',
+            'The request too, since it follows from your reasons',
+            'A calmly built picture, because you began at the start',
+          ],
+          answer: 'A run-up, but not yet what you need from them',
+          why: 'With the request at the back, it is the first thing to be lost. Reasons without a request leave the steering group guessing.',
+        },
+        {
+          q: 'In the middle of your story you hear: “Wrap up.” Put in order what you do then.',
+          kind: 'order',
+          hint: 'First the sentence you are on, last the silence.',
+          items: [
+            'You finish your sentence and take a breath',
+            'You give your strongest reason',
+            'You say what you will send today',
+            'You ask your request and stop talking',
+          ],
+          why: 'That way it sounds like a wrap-up and not like panic. The request comes last, and after it you say nothing more.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Your phone is on 3 per cent and you are locked out at your own front door. You ring your housemate. What do you say first?',
+          hint: 'Suppose the phone dies after your first sentence.',
+          options: [
+            '“Hey, it’s me. Guess what happened to my phone this morning.”',
+            '“Quickly, my phone is nearly dead, so listen really carefully.”',
+            '“Remember how I rushed out of the door this morning?”',
+            '“I’m locked out without a key, can you please come and let me in?”',
+          ],
+          answer: '“I’m locked out without a key, can you please come and let me in?”',
+          why: 'If the phone dies now, your housemate knows enough. “Listen carefully” is well meant, but it costs the last per cent.',
+        },
+      ],
+      situation: {
+        scene: 'Toolbox talk at a grid company. You had ten minutes on three things: from Monday everyone drives in by the side gate, there is a new report button in the app, and the Christmas hampers are coming. A fault call comes in: the crew has to leave in two minutes.',
+        ask: 'What do you say, and what do you do with the rest?',
+        model: '“One thing for now: from Monday you drive in by the side gate, the main gate is closing. I’ll put the report button and the hampers in the app this afternoon. Questions about the gate now, the rest tomorrow. So Monday: side gate.”',
+        rubric: [
+          'Your first sentence is the one thing that cannot wait',
+          'You say where the rest can be found',
+          'Your last sentence repeats what they have to do',
+        ],
+      },
+      sayIt: 'Take the next presentation in your diary and write its core version on half a card: request, strongest reason, one number.',
+      terms: [
+        { term: 'core version', def: 'The short form you have ready in advance: your request, your strongest reason and the one number.' },
+        { term: 'overrun', def: 'A meeting takes longer than planned, so your time shrinks.' },
+      ],
+    },
+  ],
+};
