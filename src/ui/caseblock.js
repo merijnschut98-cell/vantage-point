@@ -5,6 +5,7 @@ import { ico } from './icons.js';
 import { CASES } from '../content/cases/index.js';
 import { metaOf } from '../content/courses/index.js';
 import { caseOpen, recordOf } from '../core/caserecord.js';
+import { isDone } from '../core/known.js';
 
 // Open, or started or played before: a module that grows later does not take a case away again.
 export function caseState(state, meta) {
@@ -36,12 +37,31 @@ export function caseRow(app, meta, from = null) {
   });
 }
 
-function section(app, cases, from = null) {
+function section(app, cases, from = null, more = []) {
   if (!cases.length) return null;
   return h('section', { class: 'card case-block' },
     h('h2', { class: 'card-title' }, app.t('casesTitle')),
-    cases.map((c) => caseRow(app, c, from)));
+    cases.map((c) => caseRow(app, c, from)),
+    more.length ? h('details', { class: 'case-more' }, h('summary', {}, app.t('caseMore', more.length)), more.map((c) => caseRow(app, c, from))) : null);
 }
 
-export const caseBlock = (app, subject) => section(app, CASES.filter((c) => c.subject === subject));
+const MAX_SHOWN = 3;
+// How far he is in the module a case waits for, 0 to 1.
+function anchorShare(state, meta) {
+  const ids = metaOf(meta.anchor).lessons;
+  const lessons = state.courses?.[meta.subject]?.lessons || {};
+  return ids.length ? ids.filter((id) => isDone(lessons[id])).length / ids.length : 0;
+}
+
+// A subject has up to six cases, so its block stays short: at most three open ones, what he started first and what
+// he played last. The rest is behind one line. With none open it is the one he is closest to, which says how it opens.
+export function caseBlock(app, subject) {
+  const items = CASES.filter((c) => c.subject === subject).map((c) => ({ c, s: caseState(app.state, c) }));
+  const rank = ({ s }) => (s.started ? 0 : s.played ? 2 : 1);
+  const open = items.filter((x) => x.s.open).sort((a, b) => rank(a) - rank(b));
+  const locked = items.filter((x) => !x.s.open).map((x) => ({ ...x, share: anchorShare(app.state, x.c) })).sort((a, b) => b.share - a.share);
+  const all = [...open, ...locked].map((x) => x.c);
+  const n = open.length ? Math.min(open.length, MAX_SHOWN) : 1;
+  return section(app, all.slice(0, n), null, all.slice(n));
+}
 export const moduleCases = (app, meta, from) => section(app, CASES.filter((c) => c.anchor === meta.id), { from, moduleId: meta.id });
