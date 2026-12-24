@@ -1026,6 +1026,7 @@ export default {
       title: 'Feedback die aankomt',
       pre: [
         {
+          lintOk: 'Meteen en waar de groep bij is, is de gewone fout: de les zegt snel, maar onder vier ogen; alleen de woorden verschillen.',
           q: 'Een senior manager van de klant zat tijdens je workshop steeds op zijn telefoon, en het team zag het. Wanneer geef je het best feedback?',
           options: [
             'Meteen, waar de groep bij is, nu het nog vers is',
@@ -1404,7 +1405,7 @@ export default {
             'Om kritiek op jezelf vragen',
             'Kritiek geven zolang het nog vers is',
             'Lof geven, om krediet op te bouwen',
-            'Een kort beoordelingsgesprek inplannen met het hele team',
+            'Het model aan je team uitleggen',
           ],
           answer: 'Om kritiek op jezelf vragen',
           why: 'Zo laat je zien dat je kunt hebben wat je straks gaat geven.',
@@ -2415,6 +2416,7 @@ export default {
           why: 'Het verschil tussen verwacht en werkelijk is waar het leren zit.',
         },
         {
+          lintOk: 'Een coach die de obstakellijst beheert is een geloofwaardig misverstand: volgens de les is het proces van de leerling.',
           q: 'Waar is de coach bij Toyota Kata eigenaar van?',
           options: [
             'Het proces en de resultaten, want daarvoor wordt hij afgerekend',
@@ -2811,6 +2813,7 @@ export default {
       title: 'Coachen, instrueren of delegeren',
       pre: [
         {
+          lintOk: 'De vijf coachingsvragen komen uit de vorige les; ze op een beginner loslaten is de verleiding die deze vraag test.',
           q: 'Een nieuwe operator heeft nog nooit een omstelling gedaan. Is coachen met vragen nu de beste aanpak?',
           options: [
             'Ja: vragen stellen werkt beter dan vertellen',
@@ -3201,6 +3204,7 @@ export default {
           why: 'Een lange uitademing kan het kalmerende deel van je zenuwstelsel aanzetten, en binnen een minuut of twee kan je hartslag dalen.',
         },
         {
+          lintOk: 'Je verdedigen na een slecht overleg is een echte eerste reactie; de les zegt eerst de feiten en je eigen aandeel.',
           q: 'Wat doe je als eerste na een overleg dat slecht ging?',
           options: [
             'De feiten opschrijven, jouw aandeel, en wat je anders zou doen',
@@ -3327,6 +3331,7 @@ export default {
       title: 'Hoe teams zich ontwikkelen',
       pre: [
         {
+          lintOk: 'Denken dat onenigheid betekent dat de consultant de grip kwijt is, is de echte zorg van een beginner; de les noemt het een normale fase.',
           q: 'Een nieuw projectteam is twee weken beleefd geweest; nu discussiëren mensen over hoe je stilstand meet. Wat betekent dit waarschijnlijk?',
           options: [
             'Misschien een overgang van forming naar storming, en dat is normaal',
@@ -3458,7 +3463,7 @@ export default {
             'Het rust vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams',
             'Het is bedacht door een consultant en niet in onderzoek getoetst',
             'Het gaat over hoe een team begint, maar zegt niets over presteren',
-            'Het is gebaseerd op sportteams, dus het mist deadlines en budgetten',
+            'Het laat weg dat een team ook stopt en een afsluiting nodig heeft',
           ],
           answer: 'Het rust vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams',
           why: 'Tuckman zei dat zelf; de projectteams van Gersick lieten een ander patroon zien.',

@@ -51,9 +51,7 @@
   "pm.stuck": {
     "offtopic": 31
   },
-  "pm.lead": {
-    "offtopic": 14
-  },
+  "pm.lead": {},
   "pm.perform": {},
   "pm.negotiate": {},
   "pm.outside": {
