@@ -100,7 +100,7 @@ export default {
           why: 'It acts on the machine itself, whatever the operator does. Training and signs are administrative; glasses are PPE.',
         },
         {
-          q: 'What is the RI&E?',
+          lintOk: 'An inspection or inspectorate report is what a colleague may take the RI&E to be: all options are safety documents or checks.', q: 'What is the RI&E?',
           hint: 'Think of the employer: what must they know about the work, and what do they do with what they find?',
           options: ['The VCA certificate that contractors need at customer sites', 'The required risk assessment, with a plan of action', 'The yearly inspection of machines by an accredited body', 'The report the inspectorate writes after an accident'],
           answer: 'The required risk assessment, with a plan of action',
@@ -500,7 +500,7 @@ export default {
       title: 'Lean changes and safety: management of change',
       pre: [
         {
-          q: 'A Lean team moves a kanban rack to shorten a walking route. It now partly blocks an emergency exit. Which routine should have caught this before the move?',
+          lintOk: 'An external ISO audit is a real check that might spot the blocked exit, only long after the move.', q: 'A Lean team moves a kanban rack to shorten a walking route. It now partly blocks an emergency exit. Which routine should have caught this before the move?',
           options: ['The escape route check that facilities does twice a year', 'The next external ISO audit', 'A management of change screen', 'The daily 5S round of the team leader'],
           answer: 'A management of change screen',
           why: 'A drill, an audit or a 5S round may spot it afterwards. A change screen asks before the move whether layout, traffic or escape routes are affected.',
@@ -569,7 +569,7 @@ export default {
       said: 'What engineers say: “Before we move anything: has this been through MOC, and when is the pre-startup walk?”',
       recall: [
         {
-          q: 'When a change in work methods or working conditions gives reason to, what does article 5 of the Arbowet require?',
+          lintOk: 'Reporting to the Labour Authority is a real legal duty after serious accidents, easily carried over to changes.', q: 'When a change in work methods or working conditions gives reason to, what does article 5 of the Arbowet require?',
           options: ['A new work instruction for the operators involved', 'A new ISO 45001 certificate', 'A report to the Labour Authority', 'An update of the RI&E'],
           answer: 'An update of the RI&E',
           why: 'The RI&E must keep up with the work. MOC is the routine that makes sure it does, before the change.',
@@ -730,13 +730,13 @@ export default {
           why: 'If the pressure drops or a valve moves, the ram falls. It needs a mechanical block and the pressure bled off.',
         },
         {
-          q: 'What is the step after isolating the energy and releasing stored energy?',
+          lintOk: 'Signing the logbook is a real handover step, only not the one that proves the machine is dead.', q: 'What is the step after isolating the energy and releasing stored energy?',
           options: ['Start the work and do the measuring afterwards', 'Verify zero energy: try a start and read the gauges', 'Remove the locks so the crew can move freely', 'Sign the logbook so the next shift knows'],
           answer: 'Verify zero energy: try a start and read the gauges',
           why: 'You prove it is dead instead of assuming it. A wrong switch or a second source shows up here.',
         },
         {
-          q: 'Four people work on a line that is isolated with a group lockbox. Who puts a personal lock on the lockbox?',
+          lintOk: '"The team leader is responsible, so he locks" is the real misconception that personal locks are meant to prevent.', q: 'Four people work on a line that is isolated with a group lockbox. Who puts a personal lock on the lockbox?',
           hint: 'Suppose one of the four is still inside when the others have finished. What has to protect that person?',
           options: ['The team leader, who is responsible for the crew', 'Only the person who isolated the line', 'Each of the four, with their own lock', 'Nobody: the locked lockbox is enough'],
           answer: 'Each of the four, with their own lock',
@@ -888,13 +888,13 @@ export default {
           why: 'NEN 3140 covers low voltage up to 1,000 V AC; NEN 3840 covers high voltage above it. NEN 1010 is about designing and building low-voltage installations.',
         },
         {
-          q: 'Who leads a specific electrical job on site?',
+          lintOk: 'The safety manager is who many would name as leading risky work; the roles here are IV and WV.', q: 'Who leads a specific electrical job on site?',
           options: ['The IV, the person in control of the installation', 'The WV, the person in control of the work', 'The VOP, the instructed person', 'The safety manager'],
           answer: 'The WV, the person in control of the work',
           why: 'The IV is responsible for the installation as a whole; the WV leads the work at the place where it happens.',
         },
         {
-          q: 'A technician is skilled, but has no written appointment from the employer for this installation. May he work on it as a VP, a skilled person?',
+          lintOk: 'VCA is the safety certificate most contractors hold, so it is easily taken for an electrical appointment.', q: 'A technician is skilled, but has no written appointment from the employer for this installation. May he work on it as a VP, a skilled person?',
           hint: 'Being skilled and holding a role are two things. Who gives the role, and how is it recorded?',
           options: ['Yes: skill and experience are what really count', 'No: he needs the written appointment for it', 'Yes, if a colleague confirms in writing that he is skilled', 'Yes, if he holds a valid VCA safety certificate'],
           answer: 'No: he needs the written appointment for it',
@@ -980,7 +980,7 @@ export default {
       title: 'Permit to work',
       pre: [
         {
-          q: 'Which job most likely needs a written permit to work at a factory?',
+          lintOk: 'Moving a pallet with a reach truck is a risky routine job: it tests that a permit is for non-routine work.', q: 'Which job most likely needs a written permit to work at a factory?',
           options: ['Welding next to a tank that held a flammable liquid', 'Checking the fluid level of a machine on the daily round', 'Walking the floor in a visitor vest with a guest', 'Moving a pallet with the reach truck on the fixed route'],
           answer: 'Welding next to a tank that held a flammable liquid',
           why: 'Hot work near flammable residue is non-routine and can cause a fire or explosion, which is exactly what permits are for.',
@@ -1067,7 +1067,7 @@ export default {
           why: 'Sparks can land in hidden places and start a fire some time later.',
         },
         {
-          q: 'Which test is typically required on the permit before someone enters a tank?',
+          lintOk: 'Wall thickness is a real tank inspection measurement, done for the tank and not for the person entering.', q: 'Which test is typically required on the permit before someone enters a tank?',
           options: ['A wall thickness measurement', 'A gas measurement', 'A vibration measurement', 'A pressure test'],
           answer: 'A gas measurement',
           why: 'A confined space can hold too little oxygen, flammable gas or toxic gas, none of which you can reliably see or smell.',
@@ -1226,7 +1226,7 @@ export default {
           why: 'The energy grows roughly in proportion to arcing time, so a quarter of the time gives roughly a quarter of the energy. A real study checks it.',
         },
         {
-          q: 'What may a crew without live-working training do in the live working zone?',
+          lintOk: 'A short visit with the IV’s permission is the realistic temptation in the live working zone.', q: 'What may a crew without live-working training do in the live working zone?',
           hint: 'The live working zone lies closest to the parts. What does the name ask of anyone who enters it?',
           options: ['Work there, once they wear arc-rated clothing', 'Work in the live working zone as long as a skilled person is watching', 'Enter it briefly for a check, if the IV agrees', 'Nothing: only trained live-working crews enter'],
           answer: 'Nothing: only trained live-working crews enter',
@@ -1389,7 +1389,7 @@ export default {
           why: 'Both of that person’s hands are on the buttons. Anyone else near the press needs other guarding.',
         },
         {
-          q: 'A light curtain keeps tripping, and someone puts a bridge in the cabinet so it no longer stops the machine. What is this called?',
+          lintOk: 'The question asks for a name: resetting after a trip is the neighbouring, permitted action.', q: 'A light curtain keeps tripping, and someone puts a bridge in the cabinet so it no longer stops the machine. What is this called?',
           options: ['Defeating a safety device', 'Validating a safety function', 'Muting by design', 'Resetting after a trip'],
           answer: 'Defeating a safety device',
           why: 'Muting is a designed, controlled pause of a curtain for a set situation; a bridge in the cabinet is defeat.',
@@ -2031,7 +2031,7 @@ export default {
       said: 'What engineers say: “Thanks for reporting it. Let’s go and look at where it happened.”',
       recall: [
         {
-          q: 'What is a near miss?',
+          lintOk: 'An inspection without findings is the other "nothing happened" outcome, the near miss of the word near miss.', q: 'What is a near miss?',
           hint: 'Look at the word near. What did happen, and what only just did not?',
           options: ['An accident that caused a minor injury, like a cut', 'An event that could have caused harm but didn’t', 'An inspection that found nothing wrong', 'A breakdown that stopped production for an hour'],
           answer: 'An event that could have caused harm but didn’t',
@@ -2209,7 +2209,7 @@ export default {
           why: 'It changes the equipment, so it works whatever people do. Training and posters are weaker; blame is no fix.',
         },
         {
-          q: 'Why build a timeline before looking for causes?',
+          lintOk: '"The inspectorate wants a template" is a believable administrative reason for a timeline.', q: 'Why build a timeline before looking for causes?',
           hint: 'A cause has to fit what happened when. What do you need in order to see that?',
           options: ['The inspectorate requires a fixed template', 'It makes the report longer and more complete', 'It shows who was to blame, minute by minute', 'It shows what people saw and knew, in order'],
           answer: 'It shows what people saw and knew, in order',
@@ -2457,7 +2457,7 @@ export default {
       title: 'Safety culture: Safety-II, work as done and the culture ladder',
       pre: [
         {
-          q: 'What does Safety-II, in Hollnagel’s sense, mainly study?',
+          lintOk: 'Looking at careful employees is the behaviour-based view of safety, a real rival to Safety-II.', q: 'What does Safety-II, in Hollnagel’s sense, mainly study?',
           hint: 'Safety-I looks at what goes wrong. What else happens on an ordinary working day that you could study?',
           options: ['The accidents that had the most serious outcome', 'The differences between the procedures of two departments', 'How normal work goes right under varying conditions', 'The personality traits of employees who are careful'],
           answer: 'How normal work goes right under varying conditions',

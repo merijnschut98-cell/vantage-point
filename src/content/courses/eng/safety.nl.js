@@ -100,7 +100,7 @@ export default {
           why: 'Die werkt op de machine zelf, wat de operator ook doet. Training en borden zijn organisatorisch; een bril is een PBM.',
         },
         {
-          q: 'Wat is de RI&E?',
+          lintOk: 'An inspection or inspectorate report is what a colleague may take the RI&E to be: all options are safety documents or checks.', q: 'Wat is de RI&E?',
           hint: 'Denk aan de werkgever: wat moet die van het werk weten, en wat doet hij met wat hij vindt?',
           options: ['Het VCA-certificaat dat aannemers nodig hebben bij klanten', 'De verplichte risicobeoordeling, met een plan van aanpak', 'De jaarlijkse keuring van machines door een erkende instantie', 'Het rapport dat de inspectie na een ongeval schrijft'],
           answer: 'De verplichte risicobeoordeling, met een plan van aanpak',
@@ -185,7 +185,7 @@ export default {
       title: 'De LMRA en werk stilleggen',
       pre: [
         {
-          q: 'Wat is een LMRA?',
+          lintOk: 'A team leader’s safety round is the neighbouring routine: also a short safety check, at the wrong moment and by the wrong person.', q: 'Wat is een LMRA?',
           hint: 'De L en de M staan voor laatste minuut. Waar ben je dan, en wie is daar?',
           options: ['Een korte check door de ploeg vlak voor de start', 'Een veiligheidsronde van de teamleider aan het einde van de dienst', 'Een formulier dat de veiligheidskundige wekelijks invult', 'De risicobeoordeling voor een nieuw gebouw'],
           answer: 'Een korte check door de ploeg vlak voor de start',
@@ -253,7 +253,7 @@ export default {
       said: 'Wat engineers zeggen: “Voordat we beginnen: wat is hier anders dan wat op de werkorder staat?”',
       recall: [
         {
-          q: 'Wie doet de LMRA?',
+          lintOk: 'The safety specialist at planning is the common answer of someone who sees safety as the specialist’s job.', q: 'Wie doet de LMRA?',
           hint: 'Vraag je af wie ziet hoe het er op dat moment echt uitziet, en wie gevaar loopt.',
           options: ['De veiligheidskundige, bij de weekplanning van de klussen', 'De ploeg die de klus doet, ter plaatse, vlak ervoor', 'De planner, bij het opstellen van de werkorder', 'De klant, bij de overdracht als de hele klus klaar is'],
           answer: 'De ploeg die de klus doet, ter plaatse, vlak ervoor',
@@ -500,7 +500,7 @@ export default {
       title: 'Lean-veranderingen en veiligheid: wijzigingsbeheer',
       pre: [
         {
-          q: 'Een leanteam verplaatst een kanbanrek om een looproute te verkorten. Het rek blokkeert nu deels een nooduitgang. Welke routine had dit vóór de verplaatsing moeten vangen?',
+          lintOk: 'An external ISO audit is a real check that might spot the blocked exit, only long after the move.', q: 'Een leanteam verplaatst een kanbanrek om een looproute te verkorten. Het rek blokkeert nu deels een nooduitgang. Welke routine had dit vóór de verplaatsing moeten vangen?',
           options: ['De vluchtwegcontrole die facilitair twee keer per jaar doet', 'De volgende externe ISO-audit', 'Een wijzigingstoets vooraf (MOC)', 'De dagelijkse 5S-ronde van de teamleider'],
           answer: 'Een wijzigingstoets vooraf (MOC)',
           why: 'Een oefening, audit of 5S-ronde ziet het misschien achteraf. Een wijzigingstoets vraagt vóór de verplaatsing of layout, verkeer of vluchtwegen veranderen.',
@@ -569,7 +569,7 @@ export default {
       said: 'Wat engineers zeggen: “Voordat we iets verplaatsen: is dit door wijzigingsbeheer gegaan, en wanneer is de opstartcontrole?”',
       recall: [
         {
-          q: 'Wat eist artikel 5 van de Arbowet als een verandering in werkmethoden of arbeidsomstandigheden daar aanleiding toe geeft?',
+          lintOk: 'Reporting to the Labour Authority is a real legal duty after serious accidents, easily carried over to changes.', q: 'Wat eist artikel 5 van de Arbowet als een verandering in werkmethoden of arbeidsomstandigheden daar aanleiding toe geeft?',
           options: ['Een nieuwe werkinstructie voor de betrokken operators', 'Een nieuw ISO 45001-certificaat', 'Een melding bij de Arbeidsinspectie', 'Een bijgewerkte RI&E'],
           answer: 'Een bijgewerkte RI&E',
           why: 'De RI&E moet bij het werk blijven passen. Wijzigingsbeheer is de routine die dat vóór de verandering regelt.',
@@ -589,7 +589,7 @@ export default {
           why: 'Die bewijst dat de acties uit de risicobespreking klaar zijn voordat mensen in de nieuwe situatie werken.',
         },
         {
-          q: 'Welke verandering in een slankere organisatie kan een barrière weghalen die nooit op papier stond?',
+          lintOk: 'A board for the shift handover is a real lean change; it adds a record and removes no informal barrier by itself.', q: 'Welke verandering in een slankere organisatie kan een barrière weghalen die nooit op papier stond?',
           options: ['Het materiaal met kanban bij de lijn laten bijvullen', 'De ploegoverdracht vastleggen op een magneetbord', 'De chef schrappen die de vergrendelingen controleerde', 'Het gereedschap op schaduwborden aan de lijn hangen'],
           answer: 'De chef schrappen die de vergrendelingen controleerde',
           why: 'Mensen werken vaak als barrière zonder dat het ergens staat. Veranderingen in bezetting horen in de wijzigingstoets.',
@@ -736,7 +736,7 @@ export default {
           why: 'Je bewijst dat hij dood is in plaats van het aan te nemen. Een verkeerde schakelaar of een tweede bron komt hier boven.',
         },
         {
-          q: 'Vier mensen werken aan een lijn die met een groepsslotkast is vergrendeld. Wie hangt er een persoonlijk slot op de slotkast?',
+          lintOk: '"The team leader is responsible, so he locks" is the real misconception that personal locks are meant to prevent.', q: 'Vier mensen werken aan een lijn die met een groepsslotkast is vergrendeld. Wie hangt er een persoonlijk slot op de slotkast?',
           hint: 'Stel dat één van de vier nog binnen is als de anderen klaar zijn. Wat moet hem dan beschermen?',
           options: ['De teamleider, die verantwoordelijk is voor de hele ploeg', 'Alleen degene die de lijn heeft gescheiden', 'Elk van de vier, met een eigen slot', 'Niemand: de afgesloten slotkast is genoeg'],
           answer: 'Elk van de vier, met een eigen slot',
@@ -901,7 +901,7 @@ export default {
           why: 'De IV is verantwoordelijk voor de installatie als geheel; de WV leidt het werk op de plek waar het gebeurt.',
         },
         {
-          q: 'Een monteur is vakkundig, maar heeft geen schriftelijke aanwijzing van de werkgever voor deze installatie. Mag hij er als VP, vakbekwaam persoon, aan werken?',
+          lintOk: 'VCA is the safety certificate most contractors hold, so it is easily taken for an electrical appointment.', q: 'Een monteur is vakkundig, maar heeft geen schriftelijke aanwijzing van de werkgever voor deze installatie. Mag hij er als VP, vakbekwaam persoon, aan werken?',
           hint: 'Vakkundig zijn en een rol hebben zijn twee dingen. Wie geeft de rol, en hoe leg je die vast?',
           options: ['Ja: kunde en ervaring zijn wat uiteindelijk telt', 'Nee: hij heeft de schriftelijke aanwijzing nodig', 'Ja, als een collega schriftelijk bevestigt dat hij vakkundig is', 'Ja, als hij een geldig VCA-diploma heeft'],
           answer: 'Nee: hij heeft de schriftelijke aanwijzing nodig',
@@ -987,7 +987,7 @@ export default {
       title: 'De werkvergunning',
       pre: [
         {
-          q: 'Voor welke klus in een fabriek is het meest waarschijnlijk een schriftelijke werkvergunning nodig?',
+          lintOk: 'Moving a pallet with a reach truck is a risky routine job: it tests that a permit is for non-routine work.', q: 'Voor welke klus in een fabriek is het meest waarschijnlijk een schriftelijke werkvergunning nodig?',
           options: ['Lassen naast een tank waar brandbare vloeistof in zat', 'Het vloeistofpeil van een machine controleren tijdens de ronde', 'Met een gast in bezoekershesje over de vloer lopen', 'Een pallet verplaatsen met de reachtruck op de vaste route'],
           answer: 'Lassen naast een tank waar brandbare vloeistof in zat',
           why: 'Heet werk bij brandbare resten is niet-routinematig en kan brand of een explosie veroorzaken, en daar zijn vergunningen precies voor.',
@@ -1056,7 +1056,7 @@ export default {
       said: 'Wat engineers zeggen: “Is de vergunning getekend, en wie is de afgever als er iets verandert?”',
       recall: [
         {
-          q: 'Wie bevestigt op een werkvergunning dat het gebied klaar is voor de klus?',
+          lintOk: 'The safety specialist is the obvious but wrong person to release the area: that is the issuer.', q: 'Wie bevestigt op een werkvergunning dat het gebied klaar is voor de klus?',
           options: ['De houder, meestal de ploegleider', 'De afgever, vaak van de operatie', 'De veiligheidskundige, bij de dienststart', 'Iedereen uit de ploeg die tekent'],
           answer: 'De afgever, vaak van de operatie',
           why: 'De afgever gaat over het gebied en de scheidingen; de houder neemt de vergunning aan en geeft de ploeg instructie.',
@@ -1156,7 +1156,7 @@ export default {
       title: 'Vlambogen en werken bij spanningvoerende delen in het station',
       pre: [
         {
-          q: 'Welke verandering verlaagt de invallende energie van een mogelijke vlamboog bij een veld het meest?',
+          lintOk: 'A thicker suit is the measure most people reach for; it protects the person and leaves the energy unchanged.', q: 'Welke verandering verlaagt de invallende energie van een mogelijke vlamboog bij een veld het meest?',
           options: ['Een dikker brandwerend pak voor de bediener', 'Een groter, feller waarschuwingsbord op de deur', 'Een tweede bediener die vanuit de deur meekijkt', 'Snellere beveiliging die eerder afschakelt'],
           answer: 'Snellere beveiliging die eerder afschakelt',
           why: 'Een pak beschermt de persoon, maar laat de energie zoals hij is. Een kortere boogduur betekent minder vrijkomende energie.',
@@ -1225,7 +1225,7 @@ export default {
       said: 'Wat engineers zeggen: “Wat is de invallende energie op dit veld, en kunnen we het van buiten schakelen?”',
       recall: [
         {
-          q: 'Een ploeg werkt bij een schakelveld en wil weten tot waar een vlamboog nog een brandwond kan geven. Wat is de vlambooggrens?',
+          lintOk: 'A line marked for visitors is a real boundary on a switchgear floor, easily taken for the arc flash boundary.', q: 'Een ploeg werkt bij een schakelveld en wil weten tot waar een vlamboog nog een brandwond kan geven. Wat is de vlambooggrens?',
           hint: 'Het is een afstand, geen kleding en geen label. Wat moet er op die afstand nog net kunnen gebeuren met de huid?',
           options: ['Waar de energie tot zo’n 1,2 cal/cm² zakt', 'De afstand waarop de beveiliging de boog afschakelt', 'De afstand die een ploeg houdt van een spanningsloze kabel', 'De lijn op de vloer die de IV heeft aangegeven voor bezoekers'],
           answer: 'Waar de energie tot zo’n 1,2 cal/cm² zakt',
@@ -1238,7 +1238,7 @@ export default {
           why: 'De energie groeit ruwweg evenredig met de boogduur, dus een kwart van de tijd geeft ruwweg een kwart van de energie. Een echte studie rekent het na.',
         },
         {
-          q: 'Wat mag een ploeg zonder opleiding voor werken onder spanning in de zone voor werken onder spanning?',
+          lintOk: 'A short visit with the IV’s permission is the realistic temptation in the live working zone.', q: 'Wat mag een ploeg zonder opleiding voor werken onder spanning in de zone voor werken onder spanning?',
           hint: 'Deze zone ligt het dichtst bij de delen. Wat zegt haar naam over het werk daar, en wat vraagt dat van mensen?',
           options: ['Er werken, zolang ze vlamboogwerende kleding dragen', 'Er werken als een vakbekwaam persoon meekijkt', 'Er even in voor een controle, als de IV het goedvindt', 'Niks: alleen opgeleide ploegen gaan erin'],
           answer: 'Niks: alleen opgeleide ploegen gaan erin',
@@ -1401,7 +1401,7 @@ export default {
           why: 'Beide handen van die persoon zitten op de knoppen. Iedereen anders bij de pers heeft andere afscherming nodig.',
         },
         {
-          q: 'Een lichtscherm slaat steeds aan, en iemand zet een brug in de kast zodat het de machine niet meer stopt. Hoe heet dit?',
+          lintOk: 'The question asks for a name: validating a safety function is a neighbouring safety term.', q: 'Een lichtscherm slaat steeds aan, en iemand zet een brug in de kast zodat het de machine niet meer stopt. Hoe heet dit?',
           options: ['Een beveiliging omzeilen', 'Een veiligheidsfunctie valideren', 'Muting volgens ontwerp', 'Resetten na een stop'],
           answer: 'Een beveiliging omzeilen',
           why: 'Muting is een ontworpen, gecontroleerde pauze van een lichtscherm voor een vaste situatie; een brug in de kast is omzeilen.',
@@ -2046,7 +2046,7 @@ export default {
       said: 'Wat engineers zeggen: “Goed dat je het meldt. Laten we gaan kijken waar het gebeurde.”',
       recall: [
         {
-          q: 'Wat is een bijna-ongeval?',
+          lintOk: 'A breakdown that stops production is the other unwanted event people report, mixed up with a near miss.', q: 'Wat is een bijna-ongeval?',
           hint: 'Kijk naar het woord bijna. Wat is er wel gebeurd, en wat net niet?',
           options: ['Een ongeval met licht letsel, zoals een snijwond', 'Iets wat schade had kunnen doen, maar dat niet deed', 'Een inspectie zonder bevindingen', 'Een storing die de productie een uur stilzette'],
           answer: 'Iets wat schade had kunnen doen, maar dat niet deed',
