@@ -1265,3 +1265,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Blind review of cases lasstroom and aansluiting | opus | 31 | 11 min | 195k | 12 of 12 best found; five options rewritten, looked at blind by the integrator |
 | 2026-12-24 | Second reader of 15 model cards, watermelon card added | opus | 48 | 58 min | 285k | 11 repaired; merged as drafts; building into lessons next |
 | 2026-12-24 | 30 best-answer questions in seven Engineering banks | sonnet | - | - | - | blind review next |
+| 2026-12-24 | Review of "Dit ken ik al" as cards | opus | - | - | - | ready; one screen reader gap repaired; 600 random histories sound |
