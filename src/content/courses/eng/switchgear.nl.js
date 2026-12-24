@@ -65,7 +65,7 @@ export default {
             'Een scheider mag alleen stroomloos bediend worden. Zijn taak is een veilige, betrouwbare scheiding maken, zodat er achter gewerkt kan worden.\n\nEen aardingsschakelaar verbindt een spanningsloos deel met aarde, zodat als er per ongeluk weer spanning op komt, de stroom naar aarde gaat en niet door een mens. In moderne installaties zitten die functies vaak in één schakelaar, met mechanische vergrendelingen (interlocks) die de verkeerde volgorde blokkeren, zoals een kabel aarden die nog onder spanning staat.',
           ],
           why: [
-            'Een scheider heeft geen blussysteem: openen onder stroom trekt een boog die niet dooft. Daarom blijft hij simpel en betrouwbaar in de open stand. Een aardingsschakelaar geeft verdwaalde spanning een veilige weg naar de grond.',
+            'Een scheider heeft geen blussysteem: openen onder stroom trekt een boog die niet dooft. Een aardingsschakelaar geeft verdwaalde spanning een veilige weg naar aarde. Een vergrendeling ziet alleen de eigen schakelaar, niet spanning van het andere kabeleind: meet altijd eerst.',
           ],
           simpler: [
             'Denk aan een ophaalbrug. Je zet hem pas open als er geen verkeer meer overheen rijdt, en dan staat hij duidelijk open. Een scheider werkt zo: hij maakt een veilige scheiding als er geen stroom loopt. Een slot voorkomt dat iemand de brug opent terwijl er nog verkeer aankomt.',
@@ -259,7 +259,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Stedin ontwerpt een nieuw netstation in een 10 kV-ring. Het kortsluitvermogen op die plek is 250 MVA, de hoogste belasting op de ringkabel 400 A.\n\nToegekende spanning: 10 kV-net, dus apparatuur van 12 kV. Toegekende stroom: 630 A, boven de 400 A. Een kortsluitvermogen van 250 MVA geeft een foutstroom van zo’n 14,4 kA, dus de kortstondig toelaatbare stroom moet minstens dat zijn; de standaard-RMU met 16 kA gedurende 1 s past. De eerste piek is dan zo’n 36 kA, en de plaat zegt 40 kA. Alle vier de waarden liggen boven de belasting, met wat ruimte voor groei.',
+            text: 'Stedin ontwerpt een nieuw netstation in een 10 kV-ring. Het kortsluitvermogen op die plek is 250 MVA, de hoogste belasting op de ringkabel 400 A.\n\nToegekende spanning: 10 kV-net, dus apparatuur van 12 kV. Toegekende stroom: 630 A, boven de 400 A. Een kortsluitvermogen van 250 MVA geeft een foutstroom van zo’n 14,4 kA, dus de kortstondig toelaatbare stroom moet minstens dat zijn; de standaard-RMU met 16 kA gedurende 1 s past. De eerste piek is dan zo’n 36 kA, en de plaat zegt 40 kA. Alle vier de waarden liggen boven wat daar kan optreden, met wat ruimte voor groei.',
           },
           ask: ['r4'],
         },
@@ -550,7 +550,7 @@ export default {
             kind: 'faded',
             text: 'Een HS/MS-onderstation van Liander heeft twee transformatoren van 40 MVA, elk met een impedantie van 12%, die een 10 kV-rail in twee helften voeden. De railkoppeling staat normaal open. De 10 kV-installatie heeft een waarde van 20 kA. De planner wil de koppeling vast sluiten, zodat beide transformatoren de groeiende belasting delen.',
             ask: 'Wat gebeurt er met het kortsluitvermogen, en wat vraag je?',
-            reveal: 'Met een sterk HS-net erachter beperkt één transformator het kortsluitvermogen tot zo’n 333 MVA, ruwweg 19,2 kA: net onder de waarde van 20 kA. Met de koppeling dicht voeden ze allebei de fout: zo’n 667 MVA, ruwweg 38,5 kA, bijna het dubbele van de waarde. Dat zijn bovengrenzen, want het HS-net voegt wat impedantie toe, maar de marge is weg.\n\nVraag: kan de belasting anders verdeeld worden, door velden tussen de helften te verplaatsen? Moet de koppeling toch dicht, welke knop dan: een kortsluitstroombegrenzer in de koppeling, of een nieuwe installatie van 31,5 kA? En wie tekent de kortsluitcontrole af voordat de koppeling dichtgaat?',
+            reveal: 'Met een sterk HS-net erachter beperkt één transformator het kortsluitvermogen tot zo’n 333 MVA, ruwweg 19,2 kA: net onder de waarde van 20 kA. Met de koppeling dicht voeden ze allebei de fout: zo’n 667 MVA, ruwweg 38,5 kA, bijna het dubbele van de waarde. Dat zijn snelle schattingen: de impedantie van het HS-net haalt er iets af, de spanningsfactor uit de norm telt er iets bij op. De marge is hoe dan ook weg.\n\nVraag: kan de belasting anders verdeeld worden, door velden tussen de helften te verplaatsen? Moet de koppeling toch dicht, welke knop dan: een kortsluitstroombegrenzer in de koppeling, of een nieuwe installatie van 31,5 kA? En wie tekent de kortsluitcontrole af voordat de koppeling dichtgaat?',
           },
           ask: ['r1'],
         },
@@ -1987,7 +1987,7 @@ export default {
           id: 'rules',
           title: 'De vijf veiligheidsregels',
           teach: [
-            'Het meeste werk aan het net gebeurt spanningsloos (dead): het deel waaraan je werkt is uitgeschakeld en veilig gemaakt. Daarvoor geeft de Europese norm EN 50110 (in Nederland NEN-EN 50110) de vijf veiligheidsregels, altijd in deze volgorde.\n\n1. Vrijschakelen, aan alle kanten waar spanning vandaan kan komen. 2. Beveiligen tegen herinschakelen, met een slot en een label.\n\n3. Spanningsloosheid vaststellen, met een spanningzoeker die vlak ervoor op een bekende bron onder spanning is gecontroleerd. 4. Aarden en kortsluiten.\n\n5. Afschermen van delen in de buurt die nog onder spanning staan.',
+            'Het meeste werk aan het net gebeurt spanningsloos (dead): het deel waaraan je werkt is uitgeschakeld en veilig gemaakt. Daarvoor geeft de Europese norm EN 50110 (in Nederland NEN-EN 50110) de vijf veiligheidsregels, altijd in deze volgorde.\n\n1. Vrijschakelen, aan alle kanten waar spanning vandaan kan komen. 2. Beveiligen tegen herinschakelen, met een slot en een label.\n\n3. Spanningsloosheid vaststellen, met een spanningzoeker die vlak ervoor en erna op een bekende spanningsbron is getest. 4. Aarden en kortsluiten.\n\n5. Afschermen van delen in de buurt die nog onder spanning staan.',
           ],
           why: [
             'Elke regel sluit een ander gat: vrijschakelen haalt de bron weg, vergrendelen houdt hem weg, meten bewijst het, aarden vangt wat toch binnenkomt en afschermen dekt wat nog onder spanning staat.',

@@ -65,7 +65,7 @@ export default {
             'A disconnector may only be operated without current. Its job is to create a safe, reliable gap, so people can work behind it.\n\nAn earthing switch connects a dead section to earth, so that if voltage comes back by mistake, the current flows to earth and not through a person. In modern units these functions are often combined in one switch, with mechanical interlocks that block the wrong sequence, such as earthing a cable that is still live.',
           ],
           why: [
-            'A disconnector has no arc-quenching system: opening it under current draws an arc that does not go out. So it stays simple and dependable when open. An earthing switch gives stray voltage a safe path to ground.',
+            'A disconnector has no arc-quenching system: opened under current, its arc does not go out. An earthing switch gives stray voltage a safe path to ground. An interlock sees only its own switch, not the far cable end: test first.',
           ],
           simpler: [
             'Think of a drawbridge. You only raise it when no traffic is crossing, and then it stands clearly open. A disconnector works like that: it makes a safe separation when no current flows. A lock stops anyone raising the bridge while traffic is still coming.',
@@ -259,7 +259,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Stedin designs a new secondary substation on a 10 kV ring. The fault level at that spot is 250 MVA, the highest load on the ring cable is 400 A.\n\nRated voltage: 10 kV network, so 12 kV equipment. Rated current: 630 A, above the 400 A. A fault level of 250 MVA gives a fault current of about 14.4 kA, so the short-time withstand current must be at least that; the standard RMU with 16 kA for 1 s fits. The first peak is then about 36 kA, and the plate says 40 kA. All four ratings sit above the duty, with some room for growth.',
+            text: 'Stedin designs a new secondary substation on a 10 kV ring. The fault level at that spot is 250 MVA, the highest load on the ring cable is 400 A.\n\nRated voltage: 10 kV network, so 12 kV equipment. Rated current: 630 A, above the 400 A. A fault level of 250 MVA gives a fault current of about 14.4 kA, so the short-time withstand current must be at least that; the standard RMU with 16 kA for 1 s fits. The first peak is then about 36 kA, and the plate says 40 kA. All four ratings sit above what can occur there, with some room for growth.',
           },
           ask: ['r4'],
         },
@@ -550,7 +550,7 @@ export default {
             kind: 'faded',
             text: 'An HV/MV substation of Liander has two 40 MVA transformers, each with an impedance of 12%, feeding a 10 kV busbar in two halves. The bus coupler is normally open. The 10 kV switchgear is rated 20 kA. The planner wants to close the coupler permanently, so both transformers share the growing load.',
             ask: 'What happens to the fault level, and what do you ask?',
-            reveal: 'With a strong HV grid behind it, one transformer limits the fault level to about 333 MVA, roughly 19.2 kA: just under the 20 kA rating. With the coupler closed both feed the fault: about 667 MVA, roughly 38.5 kA, almost double the rating. These are upper bounds, because the HV grid adds some impedance, but the margin is gone.\n\nAsk: can the load be shared another way, by moving feeders between halves? If closing is needed, which lever: a fault current limiter in the coupler, or new 31.5 kA switchgear? And who signs off the fault level check before the coupler is closed?',
+            reveal: 'With a strong HV grid behind it, one transformer limits the fault level to about 333 MVA, roughly 19.2 kA: just under the 20 kA rating. With the coupler closed both feed the fault: about 667 MVA, roughly 38.5 kA, almost double the rating. These are quick estimates: the impedance of the HV grid takes a little off, the voltage factor in the standard adds a little. Either way the margin is gone.\n\nAsk: can the load be shared another way, by moving feeders between halves? If closing is needed, which lever: a fault current limiter in the coupler, or new 31.5 kA switchgear? And who signs off the fault level check before the coupler is closed?',
           },
           ask: ['r1'],
         },
@@ -1981,7 +1981,7 @@ export default {
           id: 'rules',
           title: 'The five safety rules',
           teach: [
-            'Most work on the grid is done dead: with the part you work on switched off and made safe. For that, the European standard EN 50110 (Dutch edition NEN-EN 50110) sets five safety rules, always in this order.\n\n1. Disconnect completely, on all sides power can come from. 2. Secure against reconnection, with a lock and a tag.\n\n3. Verify that it is dead, with a tester proven on a known live source just before use. 4. Earth and short-circuit.\n\n5. Protect against adjacent live parts, with shields or barriers.',
+            'Most work on the grid is done dead: with the part you work on switched off and made safe. For that, the European standard EN 50110 (Dutch edition NEN-EN 50110) sets five safety rules, always in this order.\n\n1. Disconnect completely, on all sides power can come from. 2. Secure against reconnection, with a lock and a tag.\n\n3. Verify that it is dead, with a tester proven on a live source before and after. 4. Earth and short-circuit.\n\n5. Protect against adjacent live parts, with shields or barriers.',
           ],
           why: [
             'Each rule closes a different gap: isolating removes the source, locking keeps it away, testing proves it, earthing catches what still gets in and screening covers what is still live.',
