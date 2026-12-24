@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addPlan, answerPlan, skipPlan, openPlans, planStats, applyRecall, applyQuestionId, courseTodayPick } from '../src/core/course.js';
+import { addPlan, answerPlan, skipPlan, openPlans, planStats, applyRecall, applyQuestionId, courseTodayPick, addPlanNote } from '../src/core/course.js';
 import { defaultState, load, KEY } from '../src/core/storage.js';
 import { mergeStates } from '../src/core/sync.js';
 
@@ -192,4 +192,22 @@ test('a plan that expires after two skips is marked expired, unlike a real "no"'
   s = skipPlan(s, { subject: 'eng', id: 'p1' }, '2026-11-04');
   s = skipPlan(s, { subject: 'eng', id: 'p1' }, '2026-11-06');
   assert.equal(s.courses.eng.plans[0].outcome.expired, true);
+});
+
+test('addPlanNote: once, on an answered plan only; a note added later wins the sync whichever side comes first', () => {
+  const base = add(defaultState(), 'eng.flow.a', 'a', MON, 'p1');
+  const at = (s, note, over) => addPlanNote(s, { subject: 'eng', id: 'p1', note, over }, NOW);
+  assert.equal(at(base, 'x'), base, 'not before the choice');
+  const chosen = answerPlan(base, { subject: 'eng', id: 'p1', used: 'yes', note: '' }, NOW);
+  assert.equal(at(chosen, '   '), chosen, 'an empty line stores nothing');
+  const noted = at(chosen, '  went  ok ');
+  assert.equal(plans(noted)[0].outcome.note, 'went ok');
+  assert.equal(plans(noted)[0].outcome.used, 'yes');
+  assert.deepEqual(Object.keys(plans(noted)[0].outcome).sort(), ['note', 'ts', 'used'], 'no new field in what is synced');
+  assert.equal(at(noted, 'other'), noted, 'a second note changes nothing');
+  assert.equal(plans(at(noted, 'went ok, later', 'went ok'))[0].outcome.note, 'went ok, later', 'the screen may finish its own line');
+  assert.equal(plans(at(chosen, 'y'.repeat(300)))[0].outcome.note.length, 160);
+  for (const m of [mergeStates(noted, chosen), mergeStates(chosen, noted)]) assert.equal(plans(m)[0].outcome.note, 'went ok');
+  const expired = skipPlan(skipPlan(base, { subject: 'eng', id: 'p1' }, MON, NOW), { subject: 'eng', id: 'p1' }, THU, NOW);
+  assert.equal(at(expired, 'x'), expired);
 });

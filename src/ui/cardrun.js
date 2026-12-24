@@ -18,6 +18,7 @@
 //     kept, onKeep  (in open, a test) onKeep(values) hears the answers whenever every question has one; kept: such values
 //              from an earlier run. It then opens on the hand-in card
 //     after    (in open) (given) => [{ name, fill(el) }]: the cards behind the result; nothing before the result comes back
+//   run.end()        with an intro, instead of open(): there is nothing to ask, the result is the card after the intro
 //   run.skip()       past the open question without an answer (a quiet button of the caller, see `quiet` in flashquiz.js)
 //   run.close(exit)  what the cross does: a result that waits behind the last card is shown first, else exit()
 //   run.stop()       the screen's cleanup.    run.cards  { intro, quiz, result }: the card elements
@@ -165,6 +166,13 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
       pager.go(HAND);
     },
     to(i) { if (!sent && pager.index() === HAND && quiz.to(i)) pager.go(QUIZ); },
+    end() {
+      if (opts || !cards.intro) return;
+      opts = {};
+      passed = true; // the question card is stepped over, both ways
+      toQuiz.hidden = false;
+      pager.lock(0, false);
+    },
     skip: () => !!quiz && quiz.skip(),
     handIn() {
       if (sent || !handIn || !quiz || !quiz.complete()) return;

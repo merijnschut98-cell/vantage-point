@@ -945,6 +945,16 @@ export function answerPlan(state, { subject, id, used, note }, now) {
   return withPlans(state, subject, (list) => list.map((p) => (p.id === id ? { ...p, outcome: { used, note: collapse(note, PLAN_MAX), ts: now } } : p)));
 }
 
+// The one line about how it went, added after the choice and once: `over` is what the screen itself stored before (it may
+// finish its own line). The answer's time moves on with it, so that the line also wins a sync (mergePlans).
+export function addPlanNote(state, { subject, id, note, over = '' }, now) {
+  const clean = collapse(note, PLAN_MAX);
+  const plan = plansOf(state, subject).find((p) => p.id === id);
+  if (!clean || !plan || !plan.outcome || plan.outcome.expired || plan.outcome.note !== over || clean === over) return state;
+  const outcome = { ...plan.outcome, note: clean, ts: Math.max(now, plan.outcome.ts + 1) };
+  return withPlans(state, subject, (list) => list.map((p) => (p.id === id ? { ...p, outcome } : p)));
+}
+
 // "Ask me later": two days on; the second time it expires, so it never nags a third time.
 export function skipPlan(state, { subject, id }, today, now = dayStart(today)) {
   if (!plansOf(state, subject).some((p) => p.id === id && !p.outcome)) return state;
