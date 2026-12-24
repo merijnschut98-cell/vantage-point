@@ -9,6 +9,7 @@
 // picks, and prints it, so parallel runs in several worktrees never collide.
 // E2E_PORT=nnnn forces a port. The server closes on exit, failure and SIGINT;
 // the script never kills a process it did not start.
+import { cardStill } from './still.mjs';
 import { startServer } from './serve.mjs';
 import { microSections } from './micro.mjs';
 import { createRequire } from 'node:module';
@@ -4507,7 +4508,10 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
 // Gives some answer (right or wrong) to the visible question, whatever its kind: choice, number, select all, fill in
 // the word, order, match. The tests draw from the bank, which holds every kind.
 async function answerAnyKind(p) {
-  const card = p.locator('.quiz-card');
+  await p.waitForTimeout(200); // the moment the tap shows
+  await cardStill(p); // the last card may still be on its way out
+  if (await p.locator('.hand-in.deck-top').count()) return; // that was the last question
+  const card = p.locator('.deck-top .quiz-card');
   if (await card.locator('.quiz-num').count()) { await card.locator('.quiz-num').fill('1'); await card.locator('.quiz-actions .btn-primary').click(); return; }
   if (await card.locator('.kind-all').count()) { await card.locator('.opt-tick').first().click(); await card.locator('.quiz-check').click(); return; }
   if (await card.locator('.kind-gap').count()) {
@@ -4533,9 +4537,9 @@ async function answerAnyKind(p) {
 }
 
 // v18 T2: practice tests. Every pm.plan lesson passed: the module screen shows the topic test stops and the four
-// level tests; a Basis level test is one pass (no hint, no back), scores, stores its record, and the screen shows the score.
+// level tests; a Basis level test has no hints and tells nothing before he hands in, scores, stores its record, and the screen shows the score.
 group('tests');
-await step('practice tests: module screen rows, one pass without hints, score and record, the screen shows the result', async () => {
+await step('practice tests: module screen rows, no hints, handed in, score and record, the screen shows the result', async () => {
   const ids = await (async () => { const c = await browser.newContext(); const pg = await c.newPage(); await pg.goto(BASE); const r = await pg.evaluate(async () => (await import('./src/content/courses/index.js')).MODULES.find((m) => m.id === 'pm.plan').lessons); await c.close(); return r; })();
   const lessons = Object.fromEntries(ids.map((id) => [id, { passed: 1, read: 1 }]));
   // One XP short of the daily goal, so passing the test is the big moment (the goal reached).
@@ -4547,17 +4551,19 @@ await step('practice tests: module screen rows, one pass without hints, score an
   if ((await ms.locator('.level-tests button.test-chip').count()) !== 4) throw new Error('four level tests open');
   await shotP('tests-module-nl');
   await ms.locator('button.test-chip').first().click();
-  await p.locator('.test-start').waitFor();
+  await p.locator('.test-intro .reel-next:visible').waitFor();
   await shotP('tests-intro-nl');
-  await p.locator('.test-start').click();
-  await p.locator('.quiz-card').waitFor();
-  if (await p.locator('.quiz-hint-btn, .quiz-back').count()) throw new Error('a test has no hint and no back');
-  for (let i = 0; i < 40 && !(await p.locator('.quiz-review').count()); i++) await answerAnyKind(p);
-  await p.locator('.quiz-review').waitFor();
-  // the score is stored once the last question is answered, before Finish (closing on the review loses nothing)
-  if (!(await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).courses.pm.tests['pm.plan/level/1']))) throw new Error('no record on the review card');
-  await p.locator('.quiz-review .btn-primary').click();
-  await p.locator('.test-done').waitFor();
+  await p.locator('.test-intro .reel-next').click();
+  await p.locator('.deck-top .quiz-card').waitFor();
+  if (await p.locator('.quiz-hint-btn').count()) throw new Error('a test has no hint');
+  for (let i = 0; i < 40 && !(await p.locator('.hand-in.deck-top').count()); i++) await answerAnyKind(p);
+  await p.locator('.hand-in.deck-top').waitFor();
+  // nothing counts before he hands in
+  if (await p.evaluate(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).courses.pm.tests || {})['pm.plan/level/1'])) throw new Error('a record before he handed in');
+  await cardStill(p);
+  await p.locator('.test-hand').click();
+  await p.locator('.test-done.deck-top').waitFor();
+  await cardStill(p);
   await shotP('tests-done-nl');
   // UI phase 3: the score leads and Andon follows the result (random answers usually miss: a miss lights the middle
   // segment, ochre, and celebrates nothing; a pass celebrates). The goal is one quiet line with the small ring.
@@ -4568,7 +4574,7 @@ await step('practice tests: module screen rows, one pass without hints, score an
   if ((await p.locator('.test-done .celebrate-big').count()) > (passed ? 1 : 0)) throw new Error('a big moment on a missed test, or more than one');
   if (await p.locator('.test-done .celebrate-goal').count()) throw new Error('the goal is a big moment');
   if (!(await p.locator('.test-done .result-count .sr', { hasText: '%' }).count())) throw new Error('the score has no text after the heading');
-  if (!(await p.locator('.test-done > .result-goal:last-child').count())) throw new Error('the goal line is not under the topic bars');
+  if (!(await p.locator('.test-done > .test-bars ~ .result-goal').count())) throw new Error('the goal line is not under the topic bars');
   if (passed) {
     if (!(await p.locator('.test-done img.guide[src$="back.webp"]').count())) throw new Error('Ken does not look out on a pass');
   } else if (!(await p.locator('.test-done img.guide[src$="sit.webp"]').count())) throw new Error('Ken does not show the miss');
@@ -4587,7 +4593,7 @@ await step('practice tests: module screen rows, one pass without hints, score an
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   const rec = saved.courses.pm.tests['pm.plan/level/1'];
   if (!rec || rec.attempts !== 1 || rec.items.length < 4 || rec.items.some((id) => /#b\d+$/.test(id) && (saved.courseReviews || {})[`nl|${id}`])) throw new Error(`test record: ${JSON.stringify(rec)}`);
-  await p.locator('.test-done ~ .btn:last-child').click();
+  await p.locator('.test-done .test-back').click();
   await ms.waitFor();
   if (!(await ms.locator('.test-chip').first().innerText()).includes(`${rec.best}%`)) throw new Error('the level test chip shows the score');
   await c.close();
@@ -4603,7 +4609,7 @@ await step('extra test: button with a key, generated set, Klopt niet, cache, lis
   const open = (p) => p.evaluate(() => window.__app.go('test', { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/topic/breakdown' }));
   const bare = await topicContext(seed({}));
   await open(bare.p);
-  await bare.p.locator('.test-start').waitFor();
+  await bare.p.locator('.test-intro .reel-next:visible').waitFor();
   if (await bare.p.locator('.test-extra').count()) throw new Error('no key: no extra test button');
   await bare.c.close();
   const { c, p, shotP } = await topicContext(seed({ apiKey: 'sk-test' }), { setup: (cx) => cx.route('**/src/vendor/anthropic.js*', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SDK })) });
@@ -4612,29 +4618,25 @@ await step('extra test: button with a key, generated set, Klopt niet, cache, lis
   await p.locator('.test-extra-btn').waitFor();
   await shotP('tests-extra-intro-nl');
   await p.locator('.test-extra-btn').click();
-  await p.locator('.quiz-card').waitFor();
+  await p.locator('.deck-top .quiz-card').waitFor();
   const gen = await p.evaluate(() => JSON.stringify(window.__genReq));
   if (/sk-test/.test(gen) || !gen.includes('pm.plan.wbs')) throw new Error('the request holds the lesson text and no key');
   if ((await p.evaluate(() => window.__coachOpts.apiKey)) !== 'sk-test') throw new Error('the key reaches the SDK');
-  if (await p.locator('.quiz-hint-btn, .quiz-back').count()) throw new Error('an extra test has no hint and no back');
+  if (await p.locator('.quiz-hint-btn').count()) throw new Error('an extra test has no hint');
   // flag every generated question: each is left out and listed
-  for (let i = 0; i < 12 && !(await p.locator('.quiz-review').count()); i++) await p.locator('.quiz-flag').first().click();
-  await p.locator('.quiz-review').waitFor();
-  await shotP('tests-extra-review-nl');
-  // flagged questions are not misses: the review head says "all right", not "review your misses"
-  const head = await p.locator('.quiz-review .card-title').innerText();
-  if (head.trim().toLowerCase() !== (await p.evaluate(() => window.__app.t('quizClean'))).trim().toLowerCase()) throw new Error(`review head counts flagged questions as misses: ${head}`);
-  // the result is applied at the last answer, like the bank tests: closing on the review card loses nothing
-  const early = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).courses.pm.sessions.filter((x) => x.kind === 'extratest').length);
-  if (early !== 1) throw new Error(`the extra test is logged at the last answer, not at Finish (sessions: ${early})`);
-  await p.locator('.quiz-review .btn-primary').click();
-  await p.locator('.test-extra-done').waitFor();
+  for (let i = 0; i < 12 && !(await p.locator('.hand-in.deck-top').count()); i++) { await cardStill(p); await p.locator('.deck-top .quiz-flag').click(); await p.waitForTimeout(50); }
+  await p.locator('.hand-in.deck-top').waitFor();
+  await cardStill(p);
+  await p.locator('.test-hand').click();
+  await p.locator('.test-extra-done.deck-top').waitFor();
+  await cardStill(p);
+  await shotP('tests-extra-done-nl');
   const done = await p.locator('.test-extra-done').innerText();
   if (!/6 gemeld/.test(done)) throw new Error(`done screen: ${done}`);
   const st = await p.evaluate(() => ({ sets: JSON.parse(localStorage.getItem('vp:testgen:v1')), flags: JSON.parse(localStorage.getItem('vp:testgen:flags:v1')), app: JSON.parse(localStorage.getItem('spraakwater:v1')) }));
   if (Object.values(st.sets)[0].length !== 1 || st.flags.length !== 6) throw new Error('cache and flag list');
   if (JSON.stringify([st.sets, st.flags]).includes('sk-test')) throw new Error('the key is in the cache');
-  if (st.app.courses.pm.sessions.filter((x) => x.kind === 'extratest').length !== 1) throw new Error('Finish logs no second session');
+  if (st.app.courses.pm.sessions.filter((x) => x.kind === 'extratest').length !== 1) throw new Error('one session per extra test');
   if (Object.keys(st.app.courseReviews || {}).some((k) => /#g\d+$/.test(k))) throw new Error('generated questions in the reviews');
   await p.evaluate(() => window.__app.go('settings'));
   await p.locator('.flag-item').first().waitFor();

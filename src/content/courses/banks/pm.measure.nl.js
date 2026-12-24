@@ -102,10 +102,10 @@ export default {
       "kind": "order",
       "q": "Je wilt een proces in kaart brengen, met per stap de tijden erbij. Zet de stappen in de goede volgorde.",
       "items": [
-        "Volg één echt item van de eerste tot de laatste stap",
-        "Teken met de mensen die het werk doen de kaart, met een baan per persoon of afdeling",
-        "Zet onder elk vakje werktijd, wachttijd en het aandeel dat in één keer goed is",
-        "Tel de totale doorlooptijd en de totale werktijd op"
+        "Loop zelf mee met één echte aanvraag, van de eerste tot de laatste stap",
+        "Teken wat je zag samen met de mensen die het werk doen: een vakje per stap",
+        "Zet onder elk getekend vakje de werktijd en de wachttijd",
+        "Tel die tijden op tot de totale werktijd en de totale doorlooptijd"
       ],
       "why": "Je loopt eerst zelf mee, tekent dan de kaart met de mensen die het werk doen en zet daarna de cijfers onder elk vakje. De totalen komen als laatste, want dat zijn sommen van die cijfers."
     },
@@ -132,13 +132,13 @@ export default {
       "q": "Over drie dagen wil de stuurgroep van één soort aanvraag zien wie wat doet, waar het werk van de een naar de ander gaat en hoe lang elke stap duurt. Welke kaart is de beste keuze?",
       "options": [
         "Een SIPOC: het hele proces van leverancier tot klant op één pagina",
-        "Een swimlane-kaart met gemeten tijden, getekend met de mensen die het werk doen",
-        "Een waardestroomkaart, met ook de informatiestroom, omdat die het meeste laat zien",
+        "Een swimlane-kaart: een baan per afdeling met de stappen, en per stap de gemeten tijd",
+        "Een waardestroomkaart: de stappen, de tijden en ook hoe informatie door systemen loopt",
         "Een lijst met de stappen uit de procedure, met de streeftijd per stap"
       ],
-      "answer": "Een swimlane-kaart met gemeten tijden, getekend met de mensen die het werk doen",
-      "close": "Een waardestroomkaart, met ook de informatiestroom, omdat die het meeste laat zien",
-      "why": "Een swimlane-kaart heeft een baan per persoon of afdeling, beantwoordt deze vragen en is in uren klaar. Een waardestroomkaart wint als de informatie tussen systemen deel van het probleem is en je dagen de tijd hebt."
+      "answer": "Een swimlane-kaart: een baan per afdeling met de stappen, en per stap de gemeten tijd",
+      "close": "Een waardestroomkaart: de stappen, de tijden en ook hoe informatie door systemen loopt",
+      "why": "Een swimlane-kaart laat zien wie wat doet en waar het werk van baan wisselt, en is in uren klaar. Een SIPOC toont geen tijden, en een procedure zegt hoe het hoort. Een waardestroomkaart kost dagen; die wint als je die hebt en de informatie tussen systemen deel van het probleem is."
     },
     {
       "id": "b8",
@@ -148,16 +148,16 @@ export default {
         "lesson": "pm.measure.vsm",
         "quote": "Neem de familie waar klanten het meest wachten: volume maal doorlooptijd."
       },
-      "q": "Vier aanvraagfamilies delen één team. In welke familie wachten klanten in totaal het meest?",
+      "q": "Een team behandelt vier soorten aanvragen. De klant wacht vanaf zijn aanvraag tot hij antwoord krijgt. Bij welke soort wachten de klanten samen de meeste dagen per jaar?",
       "options": [
-        "Familie E: 40 per jaar, elk 150 werkdagen",
-        "Familie F: 1.500 per jaar, elk 4 werkdagen",
-        "Familie G: 90 per jaar, elk 70 werkdagen",
-        "Familie D: 520 per jaar, elk 14 werkdagen"
+        "Soort E: 40 aanvragen per jaar, die elk 150 werkdagen duren",
+        "Soort F: 1.500 aanvragen per jaar, die elk 4 werkdagen duren",
+        "Soort G: 90 aanvragen per jaar, die elk 70 werkdagen duren",
+        "Soort D: 520 aanvragen per jaar, die elk 14 werkdagen duren"
       ],
-      "answer": "Familie D: 520 per jaar, elk 14 werkdagen",
-      "hint": "Totale wachttijd is volume maal doorlooptijd.",
-      "why": "D: 520 × 14 = 7.280 aanvraagdagen. E: 40 × 150 = 6.000. F: 1.500 × 4 = 6.000. G: 90 × 70 = 6.300. Niet de langste doorlooptijd en niet het grootste volume beslist."
+      "answer": "Soort D: 520 aanvragen per jaar, die elk 14 werkdagen duren",
+      "hint": "Reken per soort het aantal aanvragen maal de dagen per aanvraag.",
+      "why": "Reken per soort het aantal aanvragen maal de dagen. D: 520 × 14 = 7.280. G: 90 × 70 = 6.300. E: 40 × 150 = 6.000. F: 1.500 × 4 = 6.000. Kijk je alleen naar de langste wachttijd (E) of het grootste aantal (F), dan kies je de verkeerde."
     },
     {
       "id": "b9",
@@ -212,7 +212,7 @@ export default {
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
-      "text": "De ___ is de huidige waarde van de projectmaat, gemeten voordat je iets verandert.",
+      "text": "Een offerte duurt nu gemiddeld 12 werkdagen. Dat meet je voordat je iets verandert, zodat je er later mee kunt vergelijken. Die 12 dagen zijn je ___.",
       "accept": [
         "nulmeting"
       ],
@@ -223,7 +223,7 @@ export default {
         "projectopdracht",
         "scope"
       ],
-      "why": "De nulmeting is de huidige waarde van de projectmaat, gemeten vóór elke verandering. De streefwaarde is waar de projectopdracht naartoe wil."
+      "why": "De nulmeting is de waarde van vóór de verandering. Zonder die waarde kun je later niet laten zien wat je project heeft opgeleverd. De streefwaarde is waar je naartoe wilt, bijvoorbeeld 8 dagen."
     },
     {
       id: 'b12',
@@ -293,13 +293,13 @@ export default {
       },
       "q": "Je houdt 20 werkdagen lang aanvragen bij: 9 per dag, gelijk verdeeld over 3 soorten. Daarna wil je de soorten vergelijken en elke soort ook nog per 4 regio’s bekijken. Wat zeg je tegen de sponsor?",
       "options": [
-        "180 records is genoeg om op willekeurig veel factoren tegelijk te splitsen",
-        "60 per type is te weinig om de drie typen met elkaar te vergelijken",
-        "Verzamel maar één type, zodat de 180 records goed vergelijkbaar zijn",
-        "Zo’n 60 per type is genoeg om te vergelijken; 15 per regio is mager"
+        "180 aanvragen is genoeg om op zoveel kenmerken te splitsen als je wilt",
+        "60 per soort is te weinig om de drie soorten met elkaar te vergelijken",
+        "Bekijk maar één soort, zodat je de 180 aanvragen goed kunt vergelijken",
+        "60 per soort is genoeg om te vergelijken, maar 15 per regio is te weinig"
       ],
-      "answer": "Zo’n 60 per type is genoeg om te vergelijken; 15 per regio is mager",
-      "why": "9 × 20 = 180 records, dus zo’n 60 per type: genoeg om de typen te vergelijken. Splits je nog eens naar 4 regio’s, dan heeft elke groep er zo’n 15, te weinig om veel uit af te lezen. Meet langer of splits op minder factoren."
+      "answer": "60 per soort is genoeg om te vergelijken, maar 15 per regio is te weinig",
+      "why": "9 × 20 = 180 aanvragen, dus 60 per soort: genoeg om de soorten te vergelijken. Splits je elke soort ook nog in 4 regio’s, dan heeft elke groep er 15. Dan bepalen een paar toevallige uitschieters het beeld. Meet langer, of splits op minder dingen."
     },
     {
       "id": "b16",
@@ -408,7 +408,7 @@ export default {
         "quote": "Zet bij elke maat het getal, de bron en wie het meet."
       },
       "kind": "all",
-      "q": "Je levert een nieuw systeem op. Sponsor en proceseigenaar tekenen vooraf de acceptatiecriteria: de maten waarop ze het na de overgang controleren. Wat zet je bij elke maat? Kies alle juiste antwoorden.",
+      "q": "Je stapt over op een nieuw systeem, dat minstens zo goed moet werken als het oude. Sponsor en proceseigenaar tekenen vooraf op welke maten ze dat controleren. Wat zet je bij elke maat, zodat ze de meting later kunnen herhalen? Kies alle juiste antwoorden.",
       "options": [
         "Het getal van de huidige situatie",
         "De bron en de definitie waarmee het gemeten is",
@@ -598,7 +598,7 @@ export default {
         "Dat 5% van de tijd van de planners aan herwerk verloren gaat"
       ],
       "answer": "Dat er in 5% van de tijd gewerkt wordt en de rest wachten is",
-      "why": "PCE is bewerkingstijd gedeeld door doorlooptijd, dus 5% betekent dat er maar in 5% van de tijd gewerkt wordt. Items die in één keer goed gaan horen bij het ketenrendement; afgeronde aanvragen per week en tijd aan herwerk meten PCE ook niet."
+      "why": "Procesefficiëntie (PCE) is de tijd dat er echt aan een aanvraag gewerkt wordt, gedeeld door de hele doorlooptijd. Bij 5% wordt er aan een aanvraag die 20 dagen duurt maar 1 dag gewerkt. De winst zit dus vooral in minder wachten, niet in sneller werken."
     },
     {
       "id": "b27",
@@ -615,7 +615,7 @@ export default {
         "De overuren van de medewerkers van de servicedesk",
         "Het aandeel klachten van klanten over het gegeven advies",
         "Het aandeel terugbelverzoeken dat binnen 4 werkuur is afgehandeld",
-        "Het % gesprekken dat met een compleet klantnummer is vastgelegd",
+        "Het aandeel klanten dat via de website om een gesprek vraagt",
         "Het aantal terugbelverzoeken dat per dag binnenkomt"
       ],
       "answers": [
@@ -623,7 +623,7 @@ export default {
         "De overuren van de medewerkers van de servicedesk",
         "Het aandeel klachten van klanten over het gegeven advies"
       ],
-      "why": "Cijfers die bewaken wat slechter kan worden heten tegenmaten: klanten die opnieuw bellen, overuren en klachten over het advies. Het aandeel binnen 4 uur is het doel zelf, een compleet klantnummer een processtap en het aantal verzoeken is de drukte."
+      "why": "Wie haast maakt, kan slordiger adviseren of langer moeten doorwerken. Dat zie je aan klanten die opnieuw bellen, klachten en overuren; zulke cijfers heten tegenmaten. Het aandeel binnen 4 uur is het doel zelf. Hoeveel klanten bellen, en via welke weg, wordt niet slechter doordat jullie sneller terugbellen."
     },
     {
       "id": "b28",
@@ -674,9 +674,9 @@ export default {
         "Hoeveel extra planners het project volgend kwartaal mag aannemen om de doorlooptijd te halen",
         "Of het project de besparingen in het eigen budget mag houden",
         "Of de belofte aan de klant met een dag verlengd mag worden",
-        "Wat telt als besparing, en tegen welk percentage reken je geld dat in voorraad vastzit"
+        "Wat telt voor jou als besparing, en hoeveel is minder voorraad ons per jaar waard"
       ],
-      "answer": "Wat telt als besparing, en tegen welk percentage reken je geld dat in voorraad vastzit",
+      "answer": "Wat telt voor jou als besparing, en hoeveel is minder voorraad ons per jaar waard",
       "why": "De controller beslist wat als besparing telt en wat geld dat in voorraad vastzit waard is. Spreek dat af voordat de nulmeting vastligt, anders komt er later ruzie over het bedrag. De andere vragen komen later of zijn voor anderen."
     },
     {
@@ -686,10 +686,10 @@ export default {
       source: { lesson: 'pm.measure.trust', quote: 'Data kunnen liegen door hoe en wanneer mensen boeken; volg tien records terug naar wat echt gebeurde voordat je erop bouwt.' },
       kind: 'gap',
       q: 'Vul het ontbrekende woord in.',
-      text: 'Een leidinggevende wil de wachttijden uit het systeem eerst een week laten opschonen. Jij stelt voor er tien ___ uit te pakken en bij de behandelaars na te vragen hoe het ging.',
+      text: 'De wachttijden in het systeem lijken niet te kloppen. Een collega wil ze een week lang opschonen. Jij pakt er eerst tien ___ uit: tien aanvragen zoals ze zijn vastgelegd. Daarvan vraag je na hoe het echt ging.',
       accept: ['records', 'items'],
       choices: ['records', 'leveranciers', 'planners', 'systemen', 'gemiddelden'],
-      why: 'Je neemt tien records uit de data en volgt ze terug naar de mensen of de documenten. Dat vertelt je meer dan een week data opschonen.',
+      why: 'Een record is alles wat een systeem over één geval heeft vastgelegd. Vraag er tien na bij de mensen die het werk deden, dan zie je wat er misgaat en hoe vaak. Pas dan weet je of opschonen helpt, en wat je moet herstellen.',
     },
     {
       "id": "b32",
@@ -700,26 +700,26 @@ export default {
         "quote": "Typische manieren waarop data misgaan: handmatige boekingen die later of in bulk gebeuren; een status die aan het eind van de dag of week wordt gezet in plaats van als het werk klaar was; een definitie die veranderde met een nieuw systeem of een nieuwe manager; ontbrekende records, zoals werk buiten het systeem; een redencode die gekozen wordt omdat hij bovenaan de lijst staat."
       },
       "kind": "match",
-      "q": "Koppel elke manier waarop data fout gaan aan het teken dat je zou zien.",
+      "q": "Je controleert of de cijfers uit een systeem kloppen. Elke manier van slordig vastleggen laat een eigen spoor achter. Welk spoor hoort bij welke oorzaak?",
       "pairs": [
         [
-          "Handmatig boeken in bulk",
-          "Tientallen aanvragen krijgen “verstuurd” om 17:00 op één vrijdag"
+          "Iemand vinkt aan het eind van de week alles in één keer af",
+          "Tientallen aanvragen staan op vrijdag om 17:00 als verstuurd"
         ],
         [
-          "Een definitie die met een nieuw systeem veranderde",
+          "Het nieuwe systeem telt vanaf een ander moment dan het oude",
           "De getallen springen op de dag van de overstap"
         ],
         [
-          "Werk buiten het systeem",
-          "Afgeronde items zonder record"
+          "Collega’s doen werk buiten het systeem om",
+          "Er is werk af waarvan in het systeem niets te vinden is"
         ],
         [
-          "Een redencode die bovenaan de keuzelijst staat",
-          "Eén code op veel meer records dan een controle met de hand rechtvaardigt"
+          "Mensen kiezen als reden steeds de bovenste uit de lijst",
+          "Eén reden komt veel vaker voor dan bij een controle met de hand"
         ]
       ],
-      "why": "Elke manier laat zijn eigen spoor na: dezelfde tijdstippen, een sprong bij een overstap, ontbrekende records en een code die zonder reden domineert. Een terugvolgcontrole vindt ze."
+      "why": "Wie alles tegelijk afvinkt, geeft het dezelfde tijd. Telt een systeem anders, dan verspringt het cijfer terwijl het werk hetzelfde bleef. Wat niemand invoert, ontbreekt. En wie steeds de bovenste reden kiest, maakt die reden te groot. Vraag een paar gevallen na, dan zie je welke fout het is."
     },
     {
       "id": "b33",
@@ -729,15 +729,15 @@ export default {
         "lesson": "pm.measure.trust",
         "quote": "Wijzen ze allemaal één kant op, zoals een sluitdatum die te laat is gezet, corrigeer dan of neem een ander veld."
       },
-      "q": "Je hebt tien records teruggevolgd en elke fout ligt in dezelfde richting: de afsluitdatum staat te laat. Wat doe je?",
+      "q": "Je neemt tien aanvragen uit het systeem en vraagt na wanneer ze echt klaar waren. Bij alle tien staat de einddatum in het systeem een paar dagen te laat. Je wilt met deze cijfers de doorlooptijd meten. Wat doe je?",
       "options": [
-        "Corrigeren voor de verschuiving, of een veld gebruiken dat de echte datum bevat",
-        "De fouten als toevallig noteren en doorgaan met de systeemdata zoals die is, ongewijzigd",
-        "De tien records verwijderen en de rest van de data gebruiken zoals die is",
-        "Het systeemgemiddelde rapporteren en een voetnoot over de data toevoegen"
+        "De verschuiving eraf halen, of een veld nemen waar de echte datum in staat",
+        "De fouten als toeval noteren en de datums uit het systeem blijven gebruiken",
+        "De tien aanvragen weglaten en de rest gebruiken zoals die in het systeem staat",
+        "Het gemiddelde uit het systeem melden, met een voetnoot over de datums"
       ],
-      "answer": "Corrigeren voor de verschuiving, of een veld gebruiken dat de echte datum bevat",
-      "why": "Fouten die allemaal één kant op wijzen zijn niet toevallig, dus corrigeer je ervoor of neem je een ander veld. Ze als toeval noteren, de steekproef verwijderen of een voetnoot laat de nulmeting te mooi."
+      "answer": "De verschuiving eraf halen, of een veld nemen waar de echte datum in staat",
+      "why": "Alle tien wijken dezelfde kant op, dus de rest waarschijnlijk ook. Dat is geen toeval maar een vaste fout, en daarvoor kun je corrigeren. Laat je de tien weg of zet je er een voetnoot bij, dan meet je voor de andere aanvragen nog steeds een te lange doorlooptijd."
     },
     {
       "id": "b34",
@@ -785,15 +785,15 @@ export default {
         "lesson": "pm.measure.agree",
         "quote": "Geven twee mensen verschillende codes aan hetzelfde item, dan zeggen de data meer over de mensen dan over het proces."
       },
-      "q": "Twee planners geven in 8 van de 20 gevallen verschillende vertragingscodes aan dezelfde aanvraag. Waarom is dat belangrijk voor de analyse?",
+      "q": "Twee planners kiezen los van elkaar een code voor de reden waarom een aanvraag te laat is. Bij 8 van dezelfde 20 aanvragen kiezen ze een andere code. Jij wilt met die codes de grootste oorzaak vinden. Wat is het probleem?",
       "options": [
-        "De codes zeggen meer over wie ze koos dan over het proces",
-        "De planners hebben meer tijd per aanvraag nodig om zorgvuldig een code te kiezen",
-        "Twintig aanvragen zijn te weinig om hier iets over vertragingen te zeggen",
-        "De codes zijn in grote lijnen goed; de 8 afwijkende aanvragen moeten nog eens bekeken worden"
+        "De code hangt af van wie hem kiest, dus hij zegt weinig over de oorzaak",
+        "De planners hebben per aanvraag meer tijd nodig om een code te kiezen",
+        "Twintig aanvragen zijn te weinig om iets over vertraging te zeggen",
+        "De 8 verschillen zijn losse fouten, dus die moeten ze samen nakijken"
       ],
-      "answer": "De codes zeggen meer over wie ze koos dan over het proces",
-      "why": "Als twee mensen hetzelfde item verschillend coderen, beschrijft de data de mensen en niet het proces. Een pareto op die codes stuurt je naar de verkeerde oorzaak. Alleen de 8 opnieuw bekijken laat de onduidelijke codes staan voor elke volgende aanvraag."
+      "answer": "De code hangt af van wie hem kiest, dus hij zegt weinig over de oorzaak",
+      "why": "Geeft de een dezelfde aanvraag een andere code dan de ander, dan tel je keuzes van mensen en geen oorzaken. Je pakt dan misschien het verkeerde aan. Alleen die 8 nakijken helpt niet: bij de volgende aanvraag zijn de codes nog even onduidelijk."
     },
     {
       "id": "b37",
@@ -823,7 +823,7 @@ export default {
         "lesson": "pm.measure.capability",
         "quote": "Zijn 30 van de 40 offertes binnen, dan is dat 75%, dus 25% defecten: 250.000 per miljoen."
       },
-      "q": "Een nulmeting van 250 schadebeslissingen laat 40.000 defecten per miljoen kansen zien ten opzichte van de eis van een beslissing binnen 5 werkdagen. Wat vertelt deze nulmeting je?",
+      "q": "Je bekijkt 250 schadebeslissingen. Elke beslissing moet binnen 5 werkdagen vallen. In het rapport staat: 40.000 defecten per miljoen kansen (DPMO). Elke beslissing is één kans, en een te late beslissing is een defect. Wat betekent dat voor deze 250?",
       "options": [
         "40 van de 250 beslissingen waren te laat, dat is 16%",
         "4% van de beslissingen was te laat: 10 van de 250",
@@ -860,7 +860,7 @@ export default {
         "quote": "Houd een audit trail bij zodat de eindclaim overeind blijft: waar elk getal vandaan kwam, wie het controleerde, welke versie en wat er gecorrigeerd is."
       },
       "kind": "all",
-      "q": "Wat hoort in een audit trail voor een getal uit de nulmeting? Kies alle juiste antwoorden.",
+      "q": "Later kan iemand twijfelen aan een getal uit je nulmeting. Daarom houd je er een audit trail van bij: een spoor waarmee een ander het getal kan nagaan. Wat hoort daarin? Kies alle juiste antwoorden.",
       "options": [
         "Waar het getal vandaan kwam",
         "Wie het controleerde",

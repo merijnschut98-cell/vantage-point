@@ -844,6 +844,15 @@ details.finder summary::-webkit-details-marker { display: none; }
 .run-on:last-child { margin-bottom: 12px; }
 .card-run .run-on + .reel-row { margin-top: 0; }
 .card-run .due-done { text-align: center; }
+/* a practice test: the hand-in card, the result, and the answer cards that turn on a tap */
+.card-run .hand-in { text-align: center; }
+.card-run .run-on .btn-primary { margin: 8px 0; }
+.card-run .test-done .test-see { margin-bottom: 4px; }
+/* the numbers of the questions on the hand-in card: small and quiet, with room for a finger */
+.test-jump { display: flex; flex-wrap: wrap; justify-content: center; max-width: 330px; margin: 0 auto; }
+.test-jump .btn { min-width: 44px; min-height: 44px; padding: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reel-card.can-turn { cursor: pointer; }
+.answer-turn, .answer-turn + .quiz-flag { min-height: 44px; }
 /* no arrow to show (an open question on the first card): no empty band over the answers */
 .card-run .quiz-pane > .reel-row:not(:has(.btn:not([hidden]))) { position: static; height: 16px; }
 .known-row:has(.known-item:not(:empty)) { margin-top: -8px; }
@@ -1373,7 +1382,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* the gesture, shown once per phone: the card moves a little to the left and back, one line says it */
 @keyframes deck-pg-nudge { 0%, 100% { transform: none; } 35% { transform: translateX(-28px) rotate(-2deg); } 65% { transform: none; } 80% { transform: translateX(-12px); } }
 .reel-x .reel-card.deck-nudge:not(.card-turn-out):not(.card-turn-in) { animation: deck-pg-nudge 1200ms cubic-bezier(.2,.8,.2,1) 700ms; }
-.reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 18px; left: 72px; right: 72px; margin: 0; padding: 4px 0; color: var(--muted); background: var(--card); text-align: center; pointer-events: none; }
+.reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 18px; left: 56px; right: 56px; margin: 0; padding: 4px 0; color: var(--muted); background: var(--card); text-align: center; pointer-events: none; }
 .reel-x .swipe-tip[hidden] { display: none; }
 @media (max-width: 399px) { .reel-x .swipe-tip { font-size: var(--text-xs); } } /* one line, also with large text: two would cover the card's text */
 /* the header and the space around the card take the same sideways swipe */
@@ -1443,10 +1452,9 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .test-chip.passed { color: var(--accent-dark); }
 .test-chip.locked { color: var(--muted); }
 .test-chip.coming { color: var(--muted); }
-.test-extra { margin-top: 12px; }
+.test-extra { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hairline); }
 .test-extra .test-extra-btn { margin: 8px 0; }
 .test-extra-sets { margin-top: 8px; }
-.extra-note { margin: 0 0 8px; }
 .quiz-flag { margin-left: auto; }
 .review-row.flagged { opacity: 0.7; }
 .flag-list { list-style: none; margin: 8px 0; padding: 0; }

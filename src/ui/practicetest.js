@@ -1,10 +1,14 @@
 // The practice test screen and its entry points (v18 T2, design 3.2): the rows of
-// level tests on the module screen, the chip of one test, and the screen itself:
-// an intro, one pass of questions (no hints, no going back), then the result.
+// level tests on the module screen, the chip of one test, and the screen itself, one stack of cards (cardrun.js):
+// the intro, the questions, the hand-in card, the result, and then every question again as an answer card, the misses
+// first. Nothing tells whether an answer is right before he hands in (Merijn, 24 Dec), and until then he can go back
+// and change it. The score is stored when he hands in; a test he leaves before that is not scored. When every question
+// has an answer the answers stay on the device, and the test opens at its hand-in card the next time.
 import { exitTarget, FROM_MODULE } from '../core/moduleexit.js';
 import { h, aiErrorText } from './dom.js';
 import { ico } from './icons.js';
-import { renderQuiz } from './quiz.js';
+import { cardRun } from './cardrun.js';
+import { answerCard } from './answercard.js';
 import { guideSays } from './guide.js';
 import { celebration } from './flairui.js';
 import { goldSteps, storedMedal } from '../core/flair.js';
@@ -15,7 +19,7 @@ import {
   EXTRA_SIZE, extraAvailable, generateExtra, readSets, saveSet, setKey, addFlag, applyExtra, extraScore,
 } from '../core/testgen.js';
 import {
-  specOf, testOpen, testRecord, testStatus, levelTests, topicTests, testPool, composeTest, shownOrder, applyTest, weakestTopic, topicTitleOf, parseTestId, PASS_PCT, GOLD_PCT,
+  specOf, testOpen, testRecord, testStatus, levelTests, topicTests, testPool, composeTest, shownOrder, applyTest, weakestTopic, keepTest, readKept, dropKept, topicTitleOf, parseTestId, PASS_PCT, GOLD_PCT,
 } from '../core/practicetest.js';
 
 const MIN_ITEMS = 4;
@@ -93,7 +97,7 @@ function goldLine(app, res, meta) {
 // The result card (UI phase 3, F2): the score leads (one large figure with a thin bar that marks the
 // pass line), then the sentence and the count; Ken follows the result, never the goal: a miss shows
 // he sits, a pass celebrates. XP and the daily goal are quiet lines under him.
-export function testResultCard(app, res, { meta, spec, subject }) {
+function resultParts(app, res, { meta, spec, subject }) {
   const t = app.t;
   const c = celebration(app, { ...res, xp: res.xp || 0 }, { mark: h('p', { class: 'done-mark' }, ico('notebook-pen')), subject, outcome: res.passed ? 'pass' : 'miss', say: false });
   const topics = topicsOf(meta) || [];
@@ -102,7 +106,8 @@ export function testResultCard(app, res, { meta, spec, subject }) {
     : topics.filter((tp) => res.byTopic[tp.id]).map((tp) => ({ label: tp.title[app.lang] || tp.title.en, ...res.byTopic[tp.id] }));
   const weakId = spec.type === 'level' ? weakestTopic(res.byTopic) : null;
   const pct = Math.max(0, Math.min(100, res.pct));
-  return h('section', { class: `card lesson-done test-done ${res.passed ? 'passed' : 'missed'}${res.passed && c.big ? ' celebrate' : ''}` },
+  const classes = ['lesson-done', 'test-done', res.passed ? 'passed' : 'missed', res.passed && c.big ? 'celebrate' : null].filter(Boolean);
+  return { classes, nodes: [
     h('div', { class: 'result-score', 'aria-hidden': 'true' },
       h('p', { class: 'result-figure mono' }, `${res.pct}%`),
       h('div', { class: 'result-bar' },
@@ -119,7 +124,12 @@ export function testResultCard(app, res, { meta, spec, subject }) {
     h('h3', { class: 'topic-title' }, spec.type === 'topic' ? t('testByLevel') : t('testByTopic')),
     bars(t, rows),
     weakId ? h('p', { class: 'small' }, t('testWeakest', topicTitleOf(meta, weakId, app.lang))) : null,
-    c.goal || null); // the goal: one quiet line under the topic bars (F2)
+    c.goal || null, // the goal: one quiet line under the topic bars (F2)
+  ].filter(Boolean) };
+}
+export function testResultCard(app, res, where) {
+  const { classes, nodes } = resultParts(app, res, where);
+  return h('section', { class: ['card', ...classes].join(' ') }, nodes);
 }
 
 export function renderTest(app, params, root) {
@@ -129,67 +139,130 @@ export function renderTest(app, params, root) {
   const meta = MODULES.find((m) => m.id === moduleId);
   const spec = meta ? specOf(meta, testId) : null;
   if (!meta || !spec) { app.go('home'); return; }
-  const main = h('main', { class: 'screen practice-test' });
+  const seq = app.navSeq;
+  const main = h('main', { class: 'screen lesson practice-test' });
+  let deck = null; // the card run on screen
   root.append(
     h('header', { class: 'top round-top' },
-      h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: exit }, ico('x')),
+      h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: () => (deck ? deck.close(exit) : exit()) }, ico('x')),
       h('div', { class: 'round-title' }, ico('notebook-pen'), ' ', t('testTitle')), h('div', {})),
     main);
   const title = spec.type === 'topic' ? topicTitleOf(meta, spec.topicId, app.lang) : `${meta.title[app.lang] || meta.title.en} · ${testLabel(t, meta, spec, app.lang)}`;
-  const back = () => h('button', { class: 'btn btn-quiet', onclick: exit }, t('backToCourse'));
+  const back = () => h('button', { type: 'button', class: 'btn btn-quiet test-back', onclick: exit }, t('backToCourse'));
+  const closed = (cls, line) => { main.replaceChildren(h('section', { class: `card test-intro${cls}` }, h('h1', { class: 'card-title' }, title), h('p', {}, line)), back()); return undefined; };
 
   // No bank, no test (Merijn, 6 Dec): the lessons' own questions are never a test.
-  if (!hasBank(moduleId)) {
-    main.replaceChildren(h('section', { class: 'card test-intro test-coming' },
-      h('h1', { class: 'card-title' }, title),
-      h('p', {}, t('testComing'))), back());
-    return;
-  }
+  if (!hasBank(moduleId)) return closed(' test-coming', t('testComing'));
+  if (!testOpen(app.state, meta, spec)) return closed('', spec.type === 'topic' ? t('testLockedTopic') : t('testLockedLevel', t(`level_${spec.level}`)));
 
-  if (!testOpen(app.state, meta, spec)) {
-    main.replaceChildren(h('section', { class: 'card test-intro' },
-      h('h1', { class: 'card-title' }, title),
-      h('p', {}, spec.type === 'topic' ? t('testLockedTopic') : t('testLockedLevel', t(`level_${spec.level}`)))), back());
-    return;
+  // ---- one run: the questions, the hand-in card, the result, the answer cards
+  let asked = []; // the questions of the run on screen
+  let was = false; // finished an earlier time
+  function run(intro, result) {
+    if (deck) deck.stop();
+    const mine = cardRun(app, {
+      root, main, name: t('testTitle'), intro, result,
+      handIn: {
+        name: t('testHandTitle'), hint: t('testHandHint'),
+        nodes: () => [
+          h('h2', { class: 'card-title' }, t('testHandTitle')),
+          was ? h('p', {}, t('testHandKept')) : null,
+          h('p', {}, t('testHandLine')),
+          h('p', { class: 'small muted' }, t('testHandCounts')),
+          h('div', { class: 'run-on' }, h('button', { type: 'button', class: 'btn btn-primary btn-big test-hand', onclick: () => mine.handIn() }, t('testHandBtn'))),
+          h('div', { class: 'test-jump', role: 'group', 'aria-label': t('testJump') }, asked.map((_, i) => h('button', { type: 'button', class: 'btn btn-quiet', 'aria-label': t('testJumpTo', i + 1), onclick: () => mine.to(i) }, `${i + 1}`)))].filter(Boolean),
+      },
+    });
+    deck = mine;
   }
+  // The questions come back, the misses first and what he flagged last. quiet(q, face): see answercard.js.
+  const answerCards = (quiet) => (given) => {
+    const groups = [['testMissedN', given.filter((x) => !x.ok && !x.skipped)], ['testRightN', given.filter((x) => x.ok && !x.skipped)], ['testFlaggedN', given.filter((x) => x.skipped)]];
+    return groups.flatMap(([key, list]) => list.map((x, k) => {
+      const count = t(key, k + 1, list.length);
+      return { name: count, fill: (el) => answerCard(app, { ...x, count, quiet: quiet ? (face) => quiet(x.q, face) : undefined }, el) };
+    }));
+  };
+  const seeAnswers = (missed) => h('p', { class: 'small muted test-see' }, t(missed ? 'testSeeMissed' : 'testSeeAll'));
 
   const rec = testRecord(app.state, subject, testId);
-  let bankFails = 0;
-  const note = h('div', { 'aria-live': 'polite' });
-  const start = h('button', { class: 'btn btn-primary btn-big test-start', onclick: () => begin() }, ico('play'), ' ', t('testStart'));
+  let fails = 0;
   // The intro promises the number of questions the draw gives, which a thin bank keeps under spec.size, so
-  // the line is filled once the bank is in; begin() then serves exactly that draw.
+  // the line is filled once the bank is in, and the way on opens then.
   const introText = (n) => (spec.type === 'topic' ? t('testIntroTopic', n)
     : spec.final ? t('testIntroFinal', n) : t('testIntroLevel', n, t(`level_${spec.level}`)));
   const intro = h('p', { 'aria-live': 'polite' });
-  let drawn = null;
-  const draw = () => Promise.all([
-    app.openModule(subject, moduleId),
-    (app.loadBank || loadBank)(moduleId, app.lang, bankFails),
-  ]).then(async ([mod, bank]) => {
-    const pool = testPool(meta, mod.lessons, bank);
-    const pictures = pool.some(hasChart) ? await (app.loadPictures || loadPictures)(moduleId, bankFails) : {};
-    drawn = composeTest(spec, withCharts(pool, pictures), { attempt: rec ? rec.attempts : 0, lastIds: rec ? rec.items : [] });
-    intro.textContent = introText(drawn.length);
-    return drawn;
-  });
-  // begin() takes this first draw. If it fails before Start is tapped, it counts as a failure (the next load
-  // asks for a fresh copy) and is dropped, so the tap retries at once; a draw begin() already took is
-  // handled by begin() itself.
-  let pending = draw();
-  const first = pending;
-  first.catch(() => { if (pending === first) { pending = null; bankFails += 1; } });
-  main.replaceChildren(
-    h('section', { class: 'card test-intro' },
+  const note = h('div', { 'aria-live': 'polite' });
+  let scored = null; // what applyTest gave
+  let begun = false; // he is at the questions of the bank test
+  run({
+    name: `${title}. ${t('testTitle')}`,
+    nodes: [
       h('h1', { class: 'card-title' }, title),
       spec.type === 'level' ? h('p', { class: 'look-back-intro muted small' }, t('lookBackIntro', t(`level_${spec.level}`))) : null,
       guideSays(app.state, { mood: 'idle', size: 48, line: t('guideTest') }),
       intro,
       h('p', { class: 'small muted' }, spec.final ? t(meta.spokenCheck ? 'testRulesFinalSpoken' : 'testRulesFinal', PASS_PCT, GOLD_PCT) : t('testRules', PASS_PCT)),
       h('p', { class: 'small muted' }, t('testMadeUp')),
-      rec ? h('p', { class: 'small test-best' }, t('testBest', rec.best, rec.attempts)) : null),
-    // replaceChildren is the DOM's own: a null child would print "null", so drop the absent AI box.
-    ...[note, start, extraBox(), back()].filter(Boolean));
+      rec ? h('p', { class: 'small test-best' }, t('testBest', rec.best, rec.attempts)) : null,
+      note,
+      extraBox(),
+    ],
+  }, (el) => showDone(el, scored));
+  deck.cards.intro.classList.add('test-intro');
+  const own = deck; // an extra test takes its place
+
+  // A module with a bank must load it: a failed load shows the error and a retry, never a test without it.
+  function load() {
+    return Promise.all([
+      app.openModule(subject, moduleId),
+      (app.loadBank || loadBank)(moduleId, app.lang, fails),
+    ]).then(async ([mod, bank]) => {
+      const pool = testPool(meta, mod.lessons, bank);
+      const pictures = pool.some(hasChart) ? await (app.loadPictures || loadPictures)(moduleId, fails) : {};
+      const questions = composeTest(spec, withCharts(pool, pictures), { attempt: rec ? rec.attempts : 0, lastIds: rec ? rec.items : [] });
+      // Not a failed load: the bank simply has too few questions for this test yet.
+      if (questions.length < MIN_ITEMS) { note.replaceChildren(h('p', { class: 'note test-too-few' }, t('testTooFew'))); return; }
+      intro.textContent = introText(questions.length);
+      if (seq !== app.navSeq || deck !== own) return; // he left, or an extra test took its place
+      asked = questions;
+      const kept = readKept(storage(), testId, questions);
+      was = !!kept;
+      own.open({
+        questions,
+        kept,
+        onStart: () => { begun = true; },
+        onKeep: (values) => keepTest(storage(), testId, questions, values),
+        onDone: ({ firstTry }) => {
+          scored = applyTest(app.state, { subject, testId, questions, results: firstTry, lang: app.lang }, app.today(), Date.now());
+          app.setState(scored.state);
+          if (app.state === scored.state) dropKept(storage()); // not when the device changes hands at this moment
+        },
+        after: answerCards(null),
+      });
+    }).catch(() => {
+      if (seq !== app.navSeq) return;
+      fails += 1; // the next load asks for a fresh copy
+      note.replaceChildren(h('p', { class: 'note' }, t('testLoadError')),
+        h('button', { type: 'button', class: 'btn btn-quiet test-retry', onclick: () => { note.replaceChildren(); load(); } }, t('retry')));
+    });
+  }
+
+  function showDone(el, res) {
+    const { classes, nodes } = resultParts(app, res, { meta, spec, subject });
+    el.classList.add(...classes);
+    const weakId = spec.type === 'level' ? weakestTopic(res.byTopic) : null;
+    const weakSpec = weakId ? specOf(meta, `${meta.id}/topic/${weakId}`) : null;
+    const weak = weakSpec ? testStatus(app.state, meta, weakSpec) : null;
+    el.replaceChildren(...nodes, h('div', { class: 'run-on' },
+      seeAnswers(res.missed.length),
+      weak && weak.open ? h('button', { type: 'button', class: 'btn btn-primary btn-big test-weakest', onclick: () => app.go('test', { subject, moduleId, testId: weak.id, from: params.from === FROM_MODULE ? FROM_MODULE : undefined }) }, t('testWeakestBtn')) : null,
+      // Good enough for gold, and only the recording is open: the way there, small.
+      spec.final && res.gold && goldSteps(app.state, meta).spoken && storedMedal(app.state, subject, moduleId) === 'silver'
+        ? h('button', { type: 'button', class: 'btn btn-quiet small', onclick: () => app.go('piece', { subject, moduleId }) }, ico('mic'), ' ', t('spokenRecord')) : null,
+      back()));
+    return el.querySelector('.card-title');
+  }
 
   // The AI extra test (v18 T3, design 3.3): only on a topic test, with a key and a bank. The sets of the last
   // generations stay on this device for offline use. Nothing here shows or logs the key.
@@ -200,7 +273,7 @@ export function renderTest(app, params, root) {
     const sets = readSets(storage(), key);
     const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
     const msg = h('div', { 'aria-live': 'polite' });
-    const go = h('button', { class: 'btn btn-ghost test-extra-btn', disabled: offline, onclick: () => make() }, ico('brain'), ' ', t('testExtraBtn'));
+    const go = h('button', { type: 'button', class: 'btn btn-primary test-extra-btn', disabled: offline, onclick: () => make() }, ico('brain'), ' ', t('testExtraBtn'));
     const when = (ts) => new Date(ts).toLocaleString(app.lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     async function make() {
       go.disabled = true;
@@ -212,7 +285,11 @@ export function renderTest(app, params, root) {
         });
         if (!res.ok) throw res;
         saveSet(storage(), key, res);
-        beginExtra(res, mod.lessons);
+        if (seq !== app.navSeq) return;
+        if (!begun) { beginExtra(res, mod.lessons); return; }
+        // He started the test meanwhile: that one stays, and the new one waits here on the first card.
+        go.disabled = false;
+        msg.replaceChildren(h('button', { type: 'button', class: 'btn btn-ghost small', onclick: () => retake(res) }, t('testExtraSetLabel', when(res.ts), res.items.length)));
       } catch (res) {
         go.disabled = false;
         const code = res && res.error;
@@ -221,10 +298,11 @@ export function renderTest(app, params, root) {
     }
     async function retake(set) {
       const mod = await app.openModule(subject, moduleId).catch(() => null);
+      if (seq !== app.navSeq) return;
       if (mod) beginExtra(set, mod.lessons);
       else msg.replaceChildren(h('p', { class: 'note' }, t('testLoadError')));
     }
-    return h('section', { class: 'card test-extra' },
+    return h('div', { class: 'test-extra' },
       h('h2', { class: 'card-title' }, t('testExtraTitle')),
       h('p', { class: 'small muted' }, t('testExtraHelp')),
       offline ? h('p', { class: 'note' }, t('testExtraOffline')) : null,
@@ -235,99 +313,59 @@ export function renderTest(app, params, root) {
           h('button', { class: 'btn btn-ghost small', onclick: () => retake(set) }, t('testExtraRetake'), ' · ', t('testExtraSetLabel', when(set.ts), set.items.length)))))) : null);
   }
 
-  // One pass through a generated set. A flagged question is left out of the score and goes on the local list
-  // (Settings, "Gemelde vragen"). The result is applied when the last question is answered (onScore), like the bank
-  // tests: closing on the review card loses nothing. A question flagged later, in the review, still leaves the score
-  // shown at Finish; the lesson it pointed at may already be due today, which costs one extra review at most.
+  // One run through a generated set. A flagged question is left out of the score and goes on the local list (Settings,
+  // "Gemelde vragen"). The result is applied when he hands in, like the bank tests. A question flagged later, on its
+  // answer card, still leaves the score shown on the result; the lesson it pointed at may already be due today, which
+  // costs one extra review at most.
   function beginExtra(set, lessons) {
     // Select-all options are shuffled as in a bank test; a set keeps its order when it is taken again.
     const questions = set.items.map((q) => shownOrder(q, `${set.ts}|${q.id}`));
+    asked = questions;
+    was = false;
     const flagged = new Set();
-    const box = h('div', {});
-    main.replaceChildren(...(set.toppedUp ? [h('p', { class: 'muted small extra-note' }, t('testExtraToppedUp', set.toppedUp, EXTRA_SIZE))] : []), box);
-    let results = null;
-    renderQuiz(app, {
+    let results = {};
+    const score = h('div', { class: 'test-extra-score' });
+    const fill = () => {
+      const res = extraScore(questions, results, flagged);
+      score.replaceChildren(...[
+        res.total ? h('p', { class: 'check-score' }, t('testScore', res.correct, res.total, res.pct)) : null,
+        set.toppedUp ? h('p', { class: 'small muted' }, t('testExtraToppedUp', set.toppedUp, EXTRA_SIZE)) : null,
+        res.flagged ? h('p', { class: 'small' }, t('testExtraFlagged', res.flagged)) : null,
+        res.missed.some((id) => /#g\d+$/.test(id)) ? h('p', { class: 'small' }, t('testExtraMissed')) : null].filter(Boolean));
+      return res;
+    };
+    const flag = (q) => { flagged.add(q.id); addFlag(storage(), { item: set.items.find((x) => x.id === q.id), moduleId, topicId: spec.topicId, lang: app.lang, ts: Date.now() }); };
+    const flagBtn = (q, onclick) => (q.src === 'ai' && !flagged.has(q.id) ? h('button', { type: 'button', class: 'btn btn-quiet small quiz-flag', onclick }, t('testFlag')) : null);
+    run(null, (el) => {
+      el.classList.add('lesson-done', 'test-done', 'test-extra-done');
+      const head = h('h2', { class: 'card-title', tabindex: '-1' }, t('testExtraDone'));
+      const res = fill();
+      el.replaceChildren(head, score, h('p', { class: 'small muted' }, t('testExtraNoRecord')),
+        h('div', { class: 'run-on' },
+          seeAnswers(res.missed.length),
+          h('button', { type: 'button', class: 'btn btn-primary btn-big', onclick: () => app.go('test', params) }, t('testExtraAgain')),
+          back()));
+      return head;
+    });
+    const mine = deck;
+    mine.open({
       questions,
-      onePass: true,
-      flag: {
-        canFlag: (q) => q.src === 'ai',
-        isFlagged: (q) => flagged.has(q.id),
-        onFlag: (q) => { flagged.add(q.id); addFlag(storage(), { item: set.items.find((x) => x.id === q.id), moduleId, topicId: spec.topicId, lang: app.lang, ts: Date.now() }); },
-      },
-      onScore: (firstTry) => {
+      intro: set.toppedUp ? t('testExtraToppedUp', set.toppedUp, EXTRA_SIZE) : '',
+      skipText: t('testFlagged'),
+      quiet: (q) => flagBtn(q, () => { if (mine.skip()) flag(q); }),
+      onDone: ({ firstTry }) => {
         results = firstTry;
         const res = applyExtra(app.state, { subject, moduleId, topicId: spec.topicId, questions, results, flagged: [...flagged], lang: app.lang, lessons }, app.today(), Date.now());
         app.setState(res.state);
       },
-      onDone: () => { if (results) showExtraDone(extraScore(questions, results, flagged), set); },
-    }, box);
-  }
-
-  function showExtraDone(res, set) {
-    main.replaceChildren(h('section', { class: 'card lesson-done test-done test-extra-done' },
-      h('h2', { class: 'card-title', tabindex: '-1' }, t('testExtraDone')),
-      res.total ? h('p', { class: 'check-score' }, t('testScore', res.correct, res.total, res.pct)) : null,
-      set.toppedUp ? h('p', { class: 'small muted' }, t('testExtraToppedUp', set.toppedUp, EXTRA_SIZE)) : null,
-      res.flagged ? h('p', { class: 'small' }, t('testExtraFlagged', res.flagged)) : null,
-      res.missed.some((id) => /#g\d+$/.test(id)) ? h('p', { class: 'small' }, t('testExtraMissed')) : null,
-      h('p', { class: 'small muted' }, t('testExtraNoRecord'))),
-    h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('test', params) }, t('testExtraAgain')),
-    h('button', { class: 'btn btn-ghost', onclick: exit }, t('backToCourse')));
-    const head = main.querySelector('.test-done .card-title');
-    if (head && head.focus) head.focus({ preventScroll: true });
-    if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
-  }
-
-  // A module with a bank must load it: a failed load shows the error and a retry, never a test without it.
-  function begin() {
-    start.disabled = true;
-    note.replaceChildren();
-    const load = pending || draw();
-    pending = null;
-    return load.then((questions) => {
-      if (questions.length < MIN_ITEMS) {
-        // Not a failed load: the bank simply has too few questions for this test yet. Say so, and do not
-        // count it as a bank failure (that counter only asks the loader for a fresh copy).
-        note.replaceChildren(h('p', { class: 'note test-too-few' }, t('testTooFew')));
-        start.disabled = false;
-        return;
-      }
-      const box = h('div', {});
-      main.replaceChildren(box);
-      // The score is written when the last question is answered (onScore), not at Finish:
-      // closing on the review card loses nothing; closing before the last question scores nothing.
-      let res = null;
-      renderQuiz(app, {
-        questions,
-        onePass: true,
-        onScore: (firstTry) => {
-          res = applyTest(app.state, { subject, testId, questions, results: firstTry, lang: app.lang }, app.today(), Date.now());
-          app.setState(res.state);
-        },
-        onDone: () => { if (res) showDone(res); },
-      }, box);
-    }).catch(() => {
-      bankFails += 1;
-      note.replaceChildren(h('p', { class: 'note' }, t('testLoadError')));
-      start.disabled = false;
+      after: answerCards((q) => {
+        if (flagged.has(q.id)) return h('p', { class: 'muted small' }, t('testFlagged'));
+        const b = flagBtn(q, () => { flag(q); b.replaceWith(h('p', { class: 'muted small', role: 'status' }, t('testFlagged'))); fill(); });
+        return b;
+      }),
     });
   }
 
-  function showDone(res) {
-    const card = testResultCard(app, res, { meta, spec, subject });
-    const weakId = spec.type === 'level' ? weakestTopic(res.byTopic) : null;
-    const weakSpec = weakId ? specOf(meta, `${meta.id}/topic/${weakId}`) : null;
-    const weak = weakSpec ? testStatus(app.state, meta, weakSpec) : null;
-    main.replaceChildren(card,
-    ...(weak && weak.open ? [h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('test', { subject, moduleId, testId: weak.id, from: params.from === FROM_MODULE ? FROM_MODULE : undefined }) }, t('testWeakestBtn'))] : []),
-    h('button', { class: `btn ${weak && weak.open ? 'btn-ghost' : 'btn-primary btn-big'}`, onclick: exit }, t('backToCourse')),
-    // Good enough for gold, and only the recording is open: the way there, small.
-    ...(spec.final && res.gold && goldSteps(app.state, meta).spoken && storedMedal(app.state, subject, moduleId) === 'silver'
-      ? [h('button', { class: 'btn btn-quiet small', onclick: () => app.go('piece', { subject, moduleId }) }, ico('mic'), ' ', t('spokenRecord'))] : []));
-    // The result starts at the top (the review card above it was long), and a keyboard or
-    // screen reader user lands on its heading instead of the page body.
-    const head = main.querySelector('.test-done .card-title');
-    if (head && head.focus) head.focus({ preventScroll: true });
-    if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
-  }
+  load();
+  return () => deck.stop();
 }
