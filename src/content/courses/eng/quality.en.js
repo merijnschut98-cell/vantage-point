@@ -583,7 +583,7 @@ export default {
           why: "Flatness is a form tolerance without a datum: how much the surface may undulate, not how it is oriented.",
         },
         {
-          q: "A hole of Ø12.0 to 12.3 mm has position Ø0.1 at MMC and measures 12.2 mm. How much position tolerance is now allowed?",
+          q: "A hole of Ø12.0 to 12.3 mm has a position tolerance of Ø0.1 at MMC, the size with the most material. The hole measures 12.2 mm. How far may the position be off now?",
           options: [
             "Ø0.1, because the bonus does not apply here",
             "Ø0.2, because the bonus is half the hole difference",
@@ -594,7 +594,7 @@ export default {
           why: "MMC is the smallest hole, 12.0 mm. The hole is 0.2 mm larger, so 0.2 mm of bonus on top of 0.1: Ø0.3.",
         },
         {
-          q: "An American customer supplies the drawing, but the European measuring room checks size and form separately. What can that hinge on?",
+          q: "An American customer supplies the drawing. Your European measuring room checks size and form separately, and now there is a dispute about rejected parts. What could cause that?",
           options: [
             "ASME has no datums and ISO does, so a position cannot be measured",
             "ASME assumes the envelope rule, ISO 8015 assumes independence of size and form",
@@ -605,7 +605,7 @@ export default {
           why: "ASME asks for perfect form at MMC by default, ISO checks size and form separately. The same drawing can thus lead to different rejects.",
         },
         {
-          q: "A hole of Ø8.0 to 8.2 mm has position Ø0.2 at MMC. It measures 8.05 mm with a position deviation of Ø0.22. What is the verdict?",
+          q: "A hole of Ø8.0 to 8.2 mm has a position tolerance of Ø0.2 at MMC, the size with the most material. It measures 8.05 mm and its centre is off by Ø0.22. Is the part good?",
           options: [
             "Good: with a 0.05 bonus, Ø0.25 is allowed",
             "Reject: 0.22 is more than the drawn 0.2",
@@ -628,7 +628,7 @@ export default {
           why: "A with three points, then B with two, then C with one: every step fixes one direction.",
         },
         {
-          q: "Match each term to what it limits.",
+          q: "A technical drawing sets demands on form and position. What does each of these terms mean there?",
           kind: "match",
           pairs: [
             ["Flatness", "How much a surface may undulate"],
@@ -775,7 +775,7 @@ export default {
       said: "What engineers say: “Worst case you end up at fifteen hundredths of play, that’s too tight. With RSS it works, but only if those housings really sit in the middle. Show me the Cpk.”",
       recall: [
         {
-          q: "Between a bearing and a retaining ring sits play that is on no drawing, yet the customer notices it. What is that dimension called in a stack-up?",
+          q: "Parts sit in a row inside a housing. Between a bearing and a retaining ring some play is left that is on no drawing, yet the customer notices it. What is that dimension called?",
           options: [
             "The nominal dimension",
             "The general tolerance",
@@ -786,7 +786,7 @@ export default {
           why: "The closing dimension is the gap or overlap at the end of the chain. The single dimensions are on the drawings, the closing dimension itself usually is not.",
         },
         {
-          q: "A designer chooses worst case for a stack-up with many parts. What is the result for the tolerances of the single parts?",
+          q: "Many parts sit in a row and together their sizes decide the play. The designer uses worst case: as if every size were at its worst limit at once. What does that mean for the part tolerances?",
           options: [
             "They may be wider, since worst case is statistically favourable",
             "They become tight and expensive to cover a rare case",
@@ -797,7 +797,7 @@ export default {
           why: "Worst case adds all tolerances, so with many parts each part has to be tight. That covers a chance that is almost zero for centred processes.",
         },
         {
-          q: "A designer hesitates between worst case and RSS for a stack-up. Under which circumstances is RSS a responsible choice?",
+          q: "A designer adds up the tolerances of parts. He can use worst case (everything at its worst limit) or RSS (adding statistically, with a friendlier result). When is RSS responsible?",
           options: [
             "For a safety characteristic with few parts",
             "When the supplier proposes RSS in the quotation",
@@ -808,7 +808,7 @@ export default {
           why: "RSS assumes the parts are centred and normally distributed. If that fails, the result is too optimistic.",
         },
         {
-          q: "A designer applies the 1.5 correction factor to an RSS result. Where does the corrected tolerance land?",
+          q: "RSS adds tolerances statistically. Because processes are rarely exactly centred, engineers often multiply the result by 1.5. Where does the tolerance then sit, compared with RSS and with everything at its worst limit?",
           options: [
             "Between the RSS result and the worst-case result",
             "Below the RSS result, since the factor corrects for centring",
@@ -819,7 +819,7 @@ export default {
           why: "The factor widens the RSS result but stays under worst case: four parts of ±0.1 mm give ±0.2 mm by RSS, ±0.3 mm corrected and ±0.4 mm by worst case.",
         },
         {
-          q: "What often goes wrong in a tolerance stack-up? Select all that apply.",
+          q: "You add up the sizes of parts in a row to see how much play is left, a tolerance stack-up. What often goes wrong in this? Select all that apply.",
           kind: "all",
           options: [
             "Leaving a dimension out of the chain, such as the thickness of a gasket",
@@ -838,7 +838,7 @@ export default {
           why: "A forgotten dimension, a wrong sign and RSS with off-centre parts are the known mistakes. Worst case for safety and asking for the Cpk are good habits.",
         },
         {
-          q: "A second housing gets ±0.30 mm. Worst case gives at least 0.05 mm of play, RSS about 0.19 mm. The requirement is 0.2 mm. What is the conclusion?",
+          q: "Two bearings and a spacer sit in a motor housing. At least 0.2 mm of play must remain. With a looser housing of ±0.30 mm, worst case gives at least 0.05 mm and statistical adding (RSS) about 0.19 mm. What do you conclude?",
           options: [
             "Fine: RSS comes close to the 0.2 mm of play and that is enough",
             "Fine: worst case does not count here",
@@ -851,7 +851,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each stack-up term to what it is.",
+          q: "You work out how much play is left when parts sit in a row. What does each of these terms mean?",
           kind: "match",
           pairs: [
             ["Dimension chain", "The row of dimensions from surface to surface around the gap"],
@@ -1028,7 +1028,7 @@ export default {
           why: "Reacting to common noise adds spread: tampering.",
         },
         {
-          q: "Which of these is a special cause?",
+          q: "Every size coming out of a process varies a little. You separate common causes from special causes. Which of these is a special cause?",
           options: [
             "Small temperature swings over the day",
             "Normal play in the spindle bearings",
@@ -1067,7 +1067,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each term to what it means.",
+          q: "An engineer explains how the sizes coming out of a machine are spread. What does he mean by each of these words?",
           kind: "match",
           pairs: [
             ["Mean", "Where the process sits"],
@@ -1256,7 +1256,7 @@ export default {
           why: "1.33 is a common minimum; 1.67 is often asked for new processes and safety characteristics.",
         },
         {
-          q: "A supplier reports a Cpk of 1.6 but a Ppk of 1.0. What does that point to?",
+          q: "Cpk and Ppk are two scores for how well a process stays within tolerance; each measures the spread differently. A supplier reports a Cpk of 1.6 and a Ppk of 1.0. What does that gap tell you?",
           options: [
             "The mean sits off the nominal size on the drawing",
             "The process wanders over hours and days",
@@ -1451,7 +1451,7 @@ export default {
           why: "The gauge first, then measuring and recording, then stability and only then the Cpk.",
         },
         {
-          q: "A supplier measures many more parts for the same machine and again arrives at a Cpk of 1.33. What changes in the confidence interval?",
+          q: "A supplier reports a Cpk of 1.33 with a confidence interval: the band in which the true value probably lies. He then measures many more parts from the same machine and gets 1.33 again. What changes about that band?",
           options: [
             "The band stays the same because the Cpk stays the same",
             "The band gets wider because more noise enters the data",
@@ -1474,7 +1474,7 @@ export default {
           why: "A process study lets the normal changes in and takes days; the set-up of 50 parts in a row is the machine study.",
         },
         {
-          q: "The machine study and the process study both give a low result for the same machine. Where do you look for the cause?",
+          q: "You study a machine twice: with parts made one after another (machine study) and with parts over several days (process study). Both results are low. Where do you look for the cause?",
           options: [
             "In the machine or the fixture itself",
             "In changing shifts and batches over the weeks",
@@ -1498,7 +1498,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each term to its explanation.",
+          q: "A supplier wants to show with figures that his process is good enough. What does each of these terms mean?",
           kind: "match",
           pairs: [
             ["Cmk", "Cpk from consecutive parts under constant conditions"],
@@ -1545,7 +1545,7 @@ export default {
       title: "Sigma level, DPMO and rolled throughput yield",
       pre: [
         {
-          q: "Six sigma is often translated as 3.4 defects per million opportunities. Is that right for a perfectly centred process with the spec limits at ±6σ?",
+          q: "A process sits exactly in the middle, with each spec limit six standard deviations (sigma) away. You often hear: six sigma means 3.4 defects per million. Is that right here?",
           options: [
             "Yes, then it is simply 3.4 per million",
             "No, then it is about 2,700 per million",
@@ -1666,7 +1666,7 @@ export default {
           why: "Counting per opportunity makes unequal products comparable. It says nothing about who or what causes the defects.",
         },
         {
-          q: "Motorola calculated the sigma table with a shift of the mean. Over which period and how far does that assumption go?",
+          q: "Six sigma is often translated as 3.4 defects per million. Motorola assumed that the mean of a process moves. Over what term and how far?",
           options: [
             "In the long run up to 1.5σ",
             "In the short term up to 0.5σ",
@@ -1677,7 +1677,7 @@ export default {
           why: "The assumption is drift in the long run up to 1.5σ.",
         },
         {
-          q: "A trainer says the 1.5σ shift is a law of nature. What is the best thing to say against that?",
+          q: "Six sigma comes with the assumption that the mean of a process moves 1.5 sigma over time. A trainer calls that a law of nature. What do you say against it?",
           options: [
             "It is right, since Motorola measured it in the factories’ processes",
             "It is an empirical figure: stable processes drift less",
@@ -1688,7 +1688,7 @@ export default {
           why: "The number is an assumption from experience. How well a process is controlled decides how much it drifts.",
         },
         {
-          q: "A line has steps with a first pass yield between 92% and 99%. Which statements about the rolled throughput yield are true? Select all that apply.",
+          q: "At each step of a line, 92% to 99% of products are right first time, without repair. The rolled throughput yield looks at all steps together. Which statements about it are true? Select all that apply.",
           kind: "all",
           options: [
             "It is lower than the first pass yield of the separate steps",
@@ -1718,7 +1718,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each term to its explanation.",
+          q: "A quality report about a production line uses these words. What does each one mean?",
           kind: "match",
           pairs: [
             ["Sigma level", "Number of standard deviations between mean and nearest limit"],
@@ -2184,7 +2184,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each term to its explanation.",
+          q: "At the board where an operator plots his readings on a chart, you hear these words. What does each one mean?",
           kind: "match",
           pairs: [
             ["Control limits", "What the process normally does"],
@@ -2364,12 +2364,12 @@ export default {
           why: "A percentage of defective pieces belongs on a p chart, defects per unit of fixed size on a c chart.",
         },
         {
-          q: "Which practices are pitfalls in choosing and using charts? Select all that apply.",
+          q: "Control charts are graphs with limits that track a process. Which of these practices are pitfalls? Select all that apply.",
           kind: "all",
           options: [
             "A p chart with almost no defects, full of zeros",
             "Limits that move with the number of pieces per day",
-            "A c chart for scratches per car roof",
+            "A c chart for scratches on car roofs of one size",
             "An I-MR chart on skewed data without looking at the histogram",
             "An X-bar/R chart for readings in subgroups",
           ],
@@ -2399,7 +2399,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each chart to what it plots.",
+          q: "Several control charts hang on the shop floor, graphs that track a process. Which data goes on which chart?",
           kind: "match",
           pairs: [
             ["X-bar/R chart", "Subgroup averages and ranges"],
@@ -2569,17 +2569,17 @@ export default {
           why: "Each extra rule adds its own chance of a false alarm, so the total rises.",
         },
         {
-          q: "Which measures reduce false alarms on the shop floor without missing real signals? Select all that apply.",
+          q: "Operators often get false alarms on their control charts: a signal while nothing has changed. What reduces that without missing real signals? Select all that apply.",
           kind: "all",
           options: [
             "Switch on the strictest rules on the charts",
-            "Switch on extra rules where a small shift matters",
+            "Use extra rules only where a small shift matters",
             "Widen the limits to the spec limits",
             "Keep charts for characteristics that affect the customer",
             "Recalculate the limits weekly",
           ],
           answers: [
-            "Switch on extra rules where a small shift matters",
+            "Use extra rules only where a small shift matters",
             "Keep charts for characteristics that affect the customer",
           ],
           why: "Extra rules only where a small shift matters and fewer charts, chosen on importance, reduce false alarms. Stricter rules everywhere, widened limits and weekly recalculation raise false alarms or miss real signals.",
@@ -2621,7 +2621,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each term to its explanation.",
+          q: "You are helping a quality officer set up a control chart. What does each of these terms mean?",
           kind: "match",
           pairs: [
             ["Rational subgroup", "Parts made under conditions as alike as possible"],
@@ -2813,7 +2813,7 @@ export default {
           why: "A nonconformance report records what, how many, which order number, who found it and which decision. Price and private details do not belong in it.",
         },
         {
-          q: "A deviation affects a safety characteristic and the MRB wants to use the parts as they are. Who has to agree to that?",
+          q: "Parts have a deviation on a point that affects safety. The team that decides on such parts (the MRB) wants to use them anyway. Who has to agree to that?",
           hint: 'The parts do not meet the requirement. Whose requirement is it, and how do you record their answer?',
           options: [
             "The shift leader who assesses the deviation",
@@ -2825,7 +2825,7 @@ export default {
           why: "You never release a safety characteristic without the customer; use as is needs a deviation from the customer.",
         },
         {
-          q: "The red cage has been full for weeks with parts waiting for a decision. What is the best question to ask?",
+          q: "The red cage, the locked area for suspect parts, has been full for weeks with parts waiting for a decision. What is the best question to ask?",
           options: [
             "Who put the parts into the cage on the shop floor",
             "How old the oldest part is, and who decides by when",
@@ -2849,7 +2849,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each term to its explanation.",
+          q: "An operator finds a bad part and then these words come up. What does each one mean?",
           kind: "match",
           pairs: [
             ["Quarantine", "Set suspect parts aside and mark them"],
@@ -2995,7 +2995,7 @@ export default {
       said: "What engineers say: “Severity nine and we’re relying on a visual check? That’s a detection of seven at best. We need a poka-yoke there before start of production.”",
       recall: [
         {
-          q: "In a PFMEA session, a missing washer is only found when an operator happens to notice it at the station. No check is built in. Which detection score fits?",
+          q: "In a risk analysis of an assembly, every fault gets a detection score from 1 to 10. A missing washer is only noticed if an operator happens to see it; there is no check. Which score fits?",
           options: [
             "Low, around 2: an operator stands at the station, so someone will notice",
             "Low, around 1: a missing washer has a small effect, so it scores low",
@@ -3007,7 +3007,7 @@ export default {
           why: "Detection is about the chance of catching the fault before it leaves us, with the controls in place now. A glance by whoever passes is a weak control, so the chance is small and the score high: the smaller the chance of finding it, the higher the number. The size of the effect belongs to severity, not detection.",
         },
         {
-          q: "What does a detection score of 1 mean?",
+          q: "In an FMEA, a risk analysis, every fault gets a detection score from 1 to 10. What does a score of 1 mean?",
           hint: 'Think about what this score adds to the risk of the line. When would you want that share to be small?',
           options: [
             "The failure is almost certainly not caught",
@@ -3031,7 +3031,7 @@ export default {
           why: "Severity is about the effect; only changing the design changes the effect.",
         },
         {
-          q: "When does an FMEA yield the most?",
+          q: "An FMEA is a team session in which you list what can go wrong, how bad it is and how you would notice. When does such a session pay off most?",
           options: [
             "Before design and process are fixed",
             "Right after the first customer complaint",
@@ -3053,7 +3053,7 @@ export default {
           why: "Finding risks per process step before launch is a process FMEA.",
         },
         {
-          q: "Which statements about RPN and Action Priority (AP) are true? Select all that apply.",
+          q: "In a risk analysis every fault gets scores for severity, occurrence and detection. To choose what comes first you use a risk number (RPN) or Action Priority (AP). Which statements are true? Select all that apply.",
           kind: "all",
           options: [
             "Very different risks can get the same RPN",
@@ -3070,10 +3070,10 @@ export default {
           why: "The RPN gives different risks the same number. AP gives high, medium or low from a table that looks at severity first. AP is not the same calculation and a low RPN does not make a serious risk safe.",
         },
         {
-          q: "A failure mode scores severity 9, occurrence 3 and detection 8 and is now covered by a visual check. What is the best next step?",
+          q: "In a risk analysis a fault scores, from 1 to 10: severity 9, occurrence 3, detection 8. At present someone only checks it by eye. What is the best next step?",
           options: [
             "Leave the failure mode, the chance is low",
-            "Train the operators again",
+            "Train the operators in detection",
             "Lower the severity score on paper",
             "Introduce automatic detection or a poka-yoke",
           ],
@@ -3083,7 +3083,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each action to the score it lowers.",
+          q: "In a risk analysis a fault gets scores for severity, occurrence and detection. Which action lowers which score?",
           kind: "match",
           pairs: [
             ["Change the design", "Severity"],
@@ -3270,7 +3270,7 @@ export default {
           why: "A control plan says what you check, with which gauge, how often, by whom, and what you do if it goes wrong.",
         },
         {
-          q: "A supplier submits a PPAP with drawing, FMEA, control plan and capability studies. What must that package mainly show?",
+          q: "Before a supplier may deliver in series, he submits a PPAP: drawing, risk analysis (FMEA), control plan and capability studies. What must that package mainly show?",
           options: [
             "That the supplier has a valid ISO certificate",
             "That the drawing is right",
@@ -3309,7 +3309,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each term to its explanation.",
+          q: "You are looking through a supplier’s quality papers for a new part. What does each of these terms mean?",
           kind: "match",
           pairs: [
             ["Repeatability", "Spread when one person measures the same part with the same gauge"],
@@ -3461,7 +3461,7 @@ export default {
       said: "What engineers say: “Training is not an action. Why could that breakage detection be switched off without anyone noticing? That’s your escape point, and it has to be closed.”",
       recall: [
         {
-          q: "In which step of an 8D do you protect the customer with a temporary measure, before the cause is known?",
+          q: "A customer reports a fault and you work it through with 8D, an approach in fixed steps. In which step do you protect the customer with a temporary measure, before you know the cause?",
           options: ["D3, containment", "D4, find the cause", "D5, choose the action", "D7, prevent recurrence"],
           answer: "D3, containment",
           why: "D3 is containment: protecting the customer while you still look for the cause.",
@@ -3518,7 +3518,7 @@ export default {
           why: "A poka-yoke does not depend on attention. Training, signs and visual checks do.",
         },
         {
-          q: "Put these 8D steps in the right order, from the start to the end.",
+          q: "After a customer complaint you work with 8D, a fixed approach. Put these steps in the right order, from start to end.",
           kind: "order",
           items: [
             "D2 describe the problem",
@@ -3532,7 +3532,7 @@ export default {
       ],
       practice: [
         {
-          q: "Match each term to its explanation.",
+          q: "After a complaint you find out how a fault could arise and still leave the building. What does each term mean?",
           kind: "match",
           pairs: [
             ["Escape point", "The first place where the defect should have been found"],
