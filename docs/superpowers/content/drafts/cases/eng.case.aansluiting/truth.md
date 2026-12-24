@@ -3,9 +3,10 @@
 ## What really happens
 
 - Home connections at a grid operator. 40 finished a week (average of eight weeks), about 36 new requests a week, 480 waiting; target under 300 on 1 July (the story starts mid January).
-- District grouping: 46 a week on paper with 30 promised dates moved; 43 with every date kept. The promised dates run out in about six weeks, after which new dates fit the districts and the difference is gone.
+- District grouping: 46 a week on paper with 30 promised dates moved; 43 with every date kept. The promised dates run out in about six weeks, after which new dates fit the districts and the difference is gone. Keeping every date costs about 18 connections in all.
+- Queue on 1 July, from mid January: about 385 if nothing changes; about 275 with every date kept (three weeks at 40, six at 43, fifteen at 46); about 255 with 46 from the start. Both plans reach the target.
 - Part of the customers arranged something: of ten called, four took leave, two also have an installer.
-- An outage takes a crew away for two days: nine promised dates fall. The same in every path.
+- An outage takes two crews away for two days: nine promised dates fall. With 43 a week and four crews that is about two a day per crew. The same in every path.
 
 ## People
 
@@ -37,7 +38,7 @@ s1 d (wait) and s5 d (only the weekly count) are risky without an ending.
 |---|---|---|
 | s1 b two weeks in one district, dates fixed | best | tests the plan without costing anyone an appointment |
 | s1 e Ruud tries it on last month's jobs | ok | tests the 46 cheaply, but only on paper |
-| s1 c start everywhere, inform the 30 afterwards | risky | 30 people count on a day that is gone |
+| s1 c start everywhere, call the 30 that week | risky | the 46 is untested, nobody is asked, a few hear too late |
 | s1 d wait until all current dates are done | risky | new dates keep being given, so it never comes |
 | s2 c how much of 46 stays with dates fixed | best | can sink Ruud's plan |
 | s2 e what customers arranged | best | can sink "moving does little harm" |
@@ -50,7 +51,7 @@ s1 d (wait) and s5 d (only the weekly count) are risky without an ending.
 | s3 d follow the plan, callers first | harm | people sit at home |
 | s4 d call all nine today, arranged first | best | known before the day, most to lose first |
 | s4 b Saturday, Wendy's budget, volunteers | ok | right if most have arranged something |
-| s4 c next district round, letter | risky | weeks away, letter may be late |
+| s4 c next district round, text today | risky | known in time, but weeks away and nobody is asked |
 | s4 a wait and call late | harm | people at home for nothing |
 | s5 b weekly count plus first dates kept | best | shows what the gain costs |
 | s5 a number waiting and waiting time | ok | about the customer, hides broken dates |
@@ -69,4 +70,4 @@ s1 d (wait) and s5 d (only the weekly count) are risky without an ending.
 
 ## Not yet done
 
-Not reviewed. Nobody from a grid operator has read it. No legal connection term is used. Story data without a source: all figures, the half hour of travel, the ten calls.
+Reviewed 24 December 2026 (`docs/superpowers/content/reviews/cases-next3-review.md`). Nobody from a grid operator has read it. No legal connection term is used. Story data without a source: all figures, the hour of travel, the ten calls.
