@@ -430,7 +430,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'You want a planning team to try a new weekly form. Which sentences are honest persuasion? Select all that apply.',
+          q: 'You want a planning team to try a new weekly form. What a sentence says in brackets is not true; the rest is. Which sentences are honest persuasion? Select all that apply.',
           options: [
             'The other teams have already said yes and you are behind (when that is not so)',
             'The Region North team has used it for a while; their planner is happy to tell you how it went',
@@ -688,7 +688,7 @@ export default {
           pairs: [
             [
               'Help',
-              'You take over a planner’s weekly report',
+              'You help a planner who is stuck in their planning file',
             ],
             [
               'Information',
@@ -700,7 +700,7 @@ export default {
             ],
             [
               'Time saved',
-              'You prepare the data a planner would otherwise collect by hand',
+              'You remove a double entry, so a planner has two hours left over every week',
             ],
           ],
           why: 'Currency is anything the other person values and you can give: taking work off their hands, early news, recognition with the directors and saved time.',
@@ -1167,7 +1167,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'You want your feedback and praise to a colleague to achieve something. Match each moment or compliment to what you can expect from it.',
+          q: 'You want your feedback and praise to a colleague to achieve something. Match each moment or compliment to what fits it.',
           pairs: [
             [
               'Just before the other person must present',
@@ -1634,7 +1634,7 @@ export default {
       said: 'What you hear in projects: “I’d like to talk about Monday. I don’t think we see it the same way, and I want to hear how you look at it.”',
       recall: [
         {
-          q: 'A conversation stalls because you keep getting defensive. Stone and Heen say three conversations then run through each other. Which one is mainly at play?',
+          q: 'Stone and Heen see three conversations running through every difficult one. You keep getting defensive. Which conversation is mainly at play?',
           options: [
             'The what-happened conversation: who is right about the facts',
             'The agenda conversation: what gets discussed first',
@@ -1656,7 +1656,7 @@ export default {
           why: 'It names the difference without blaming, so both sides can start from it.',
         },
         {
-          q: 'Someone’s remark hurt your project. What do you speak about, and what do you ask about?',
+          q: 'A remark by a colleague hurt your project and you are going to talk to them. What do you tell them about, and what do you ask about?',
           options: [
             'You state their intent, you ask about the facts',
             'You speak about your impact, you ask about their intent',
@@ -1920,20 +1920,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A colleague calls your analysis “too theoretical”. What helps against the truth trigger? Select all that apply.',
+          q: 'A colleague calls your analysis “too theoretical” and you think at once: that is not true (the truth trigger). What helps then? Select all that apply.',
           options: [
             'Ask what the colleague saw that made it come across so',
             'Refute the label at once with your preparation',
             'Ask how the colleague would have seen it done differently',
             'Agree with the label and promise to make the analysis less theoretical',
-            'Ask what you do that gets in your own way',
+            'Ask what the colleague sees about you that you do not',
           ],
           answers: [
             'Ask what the colleague saw that made it come across so',
             'Ask how the colleague would have seen it done differently',
-            'Ask what you do that gets in your own way',
+            'Ask what the colleague sees about you that you do not',
           ],
-          why: 'You want to know where the label comes from, where it should go and what your blind spot is. Refuting it at once or simply accepting it leaves the observation beneath it untouched.',
+          why: 'Ask where the label comes from and where it should go. Your colleague may see something you cannot see yourself (your blind spot). Refuting it at once or simply accepting it leaves the observation beneath it untouched.',
         },
         {
           kind: 'match',
@@ -2385,7 +2385,7 @@ export default {
           why: 'It is the next step towards the challenge, close enough to experiment towards.',
         },
         {
-          q: 'In Toyota Kata the coach asks five fixed questions, from where you want to go to when you will see what you learned. Which question is the fourth?',
+          q: 'In Toyota Kata the coach asks the learner five fixed questions, always in the same order. Which question is the fourth?',
           options: [
             'What is the actual condition now?',
             'What obstacles do you think are preventing you from reaching the target condition?',
@@ -3956,7 +3956,7 @@ export default {
       said: 'What you hear in projects: “Nobody reports anything here. Either we’re perfect, or people are scared.”',
       recall: [
         {
-          q: 'Edmondson measures whether people dare to speak up with statements scored 1 to 7. On three negative ones, such as “mistakes are held against you here”, an operator scores 3, 5 and 2. What is their average on these, scored as intended?',
+          q: 'Edmondson measures whether people dare to speak up with statements scored 1 to 7. On three negative ones, such as “mistakes are held against you here”, an operator scores 3, 5 and 2. What is their average on these, scored the way the questionnaire intends?',
           options: [
             '3.33',
             '3.67',

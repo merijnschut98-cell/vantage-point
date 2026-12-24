@@ -430,7 +430,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Je wilt dat een planningsteam een nieuw weekformulier probeert. Welke zinnen zijn eerlijk overtuigen? Kies alle juiste antwoorden.',
+          q: 'Je wilt dat een planningsteam een nieuw weekformulier probeert. Wat in een zin tussen haakjes staat, klopt niet; de rest is waar. Welke zinnen zijn eerlijk overtuigen? Kies alle juiste antwoorden.',
           options: [
             'De andere teams hebben al ja gezegd en jullie staan achter (terwijl dat niet zo is)',
             'Het team van regio Noord werkt er al een tijd mee; hun planner vertelt graag hoe het ging',
@@ -687,7 +687,7 @@ export default {
           pairs: [
             [
               'Hulp',
-              'Je neemt de weekrapportage van een planner over',
+              'Je helpt een planner die vastloopt in zijn planbestand',
             ],
             [
               'Informatie',
@@ -699,7 +699,7 @@ export default {
             ],
             [
               'Tijdwinst',
-              'Je zet de data klaar die een planner anders met de hand verzamelt',
+              'Je schrapt een dubbele invoer, zodat een planner elke week twee uur overhoudt',
             ],
           ],
           why: 'Valuta is alles wat de ander waardeert en wat jij kunt geven: werk uit handen nemen, nieuws vooraf, erkenning bij de directie en tijd besparen.',
@@ -1167,7 +1167,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Je wilt dat je feedback en complimenten aan een collega iets opleveren. Koppel elk moment of compliment aan wat ervan te verwachten is.',
+          q: 'Je wilt dat je feedback en complimenten aan een collega iets opleveren. Koppel elk moment of compliment aan wat erbij past.',
           pairs: [
             [
               'Vlak voordat de ander moet presenteren',
@@ -1634,7 +1634,7 @@ export default {
       said: 'Wat je hoort in projecten: “Ik wil het even over maandag hebben. Volgens mij zien we het niet hetzelfde, en ik wil horen hoe jij ernaar kijkt.”',
       recall: [
         {
-          q: 'Een gesprek loopt vast omdat jij steeds in de verdediging schiet. Stone en Heen zeggen dat er dan drie gesprekken door elkaar lopen. Welk speelt hier vooral?',
+          q: 'Stone en Heen zien in elk lastig gesprek drie gesprekken door elkaar lopen. Jij schiet steeds in de verdediging. Welk gesprek speelt dan vooral?',
           options: [
             'Het gesprek over wat er gebeurde: wie gelijk heeft over de feiten',
             'Het agendagesprek: wat er eerst besproken wordt',
@@ -1656,7 +1656,7 @@ export default {
           why: 'Het benoemt het verschil zonder schuld, zodat jullie er allebei vanuit kunnen gaan.',
         },
         {
-          q: 'Iemands opmerking heeft je project geschaad. Waar praat je over, en waar vraag je naar?',
+          q: 'Een opmerking van een collega heeft je project geschaad en je gaat met hem praten. Waarover vertel je, en waarnaar vraag je?',
           options: [
             'Je benoemt zijn bedoeling, je vraagt naar de feiten',
             'Je praat over jouw impact, je vraagt naar zijn bedoeling',
@@ -1920,20 +1920,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een collega noemt je analyse “te theoretisch”. Wat helpt tegen de waarheidstrigger? Kies alle juiste antwoorden.',
+          q: 'Een collega noemt je analyse “te theoretisch” en je denkt meteen: dat klopt niet (de waarheidstrigger). Wat helpt dan? Kies alle juiste antwoorden.',
           options: [
             'Vragen wat de collega zag waardoor het zo overkwam',
             'Het etiket meteen weerleggen met je voorbereiding',
             'Vragen hoe het er volgens de collega anders uit had gezien',
             'Het etiket accepteren en beloven de analyse minder theoretisch te maken',
-            'Vragen wat je doet waarmee je jezelf in de weg zit',
+            'Vragen wat de collega bij jou ziet en jij zelf niet',
           ],
           answers: [
             'Vragen wat de collega zag waardoor het zo overkwam',
             'Vragen hoe het er volgens de collega anders uit had gezien',
-            'Vragen wat je doet waarmee je jezelf in de weg zit',
+            'Vragen wat de collega bij jou ziet en jij zelf niet',
           ],
-          why: 'Je wilt weten waar het etiket vandaan komt en waar het heen moet, en wat je blinde vlek is. Meteen weerleggen of het zomaar accepteren laat de waarneming eronder liggen.',
+          why: 'Vraag waar het etiket vandaan komt en waar het heen moet. Misschien ziet je collega iets wat jij zelf niet ziet (je blinde vlek). Meteen weerleggen of zomaar accepteren laat de waarneming eronder liggen.',
         },
         {
           kind: 'match',
@@ -2384,7 +2384,7 @@ export default {
           why: 'Het is de volgende stap richting de uitdaging, dichtbij genoeg om ernaartoe te experimenteren.',
         },
         {
-          q: 'Bij Toyota Kata stelt de coach vijf vaste vragen, van waar je heen wilt tot wanneer je gaat kijken wat je leerde. Welke vraag is de vierde?',
+          q: 'Bij Toyota Kata stelt de coach de leerling vijf vaste vragen, altijd in dezelfde volgorde. Welke vraag is de vierde?',
           options: [
             'Wat is de huidige toestand?',
             'Welke obstakels houden je volgens jou tegen om de doeltoestand te bereiken?',
@@ -3447,12 +3447,12 @@ export default {
         {
           q: 'Bruce Tuckman beschreef de fases die een team doorloopt. Wat is terechte kritiek op zijn model?',
           options: [
-            'Het rust vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams',
+            'Het rust vooral op therapie-, training- en labgroepen, niet op werkteams',
             'Het is bedacht door een consultant en niet in onderzoek getoetst',
             'Het gaat over hoe een team begint, maar zegt niets over presteren',
             'Het laat weg dat een team ook stopt en een afsluiting nodig heeft',
           ],
-          answer: 'Het rust vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams',
+          answer: 'Het rust vooral op therapie-, training- en labgroepen, niet op werkteams',
           why: 'Tuckman zei dat zelf; de projectteams van Gersick lieten een ander patroon zien.',
         },
         {
@@ -3954,7 +3954,7 @@ export default {
       said: 'Wat je hoort in projecten: “Hier meldt niemand iets. Of we zijn perfect, of mensen zijn bang.”',
       recall: [
         {
-          q: 'Edmondson meet of mensen durven spreken met stellingen van 1 tot 7. Op drie negatieve stellingen, zoals “fouten worden je hier nagedragen”, scoort een operator 3, 5 en 2. Wat is zijn gemiddelde hierop, gerekend zoals bedoeld?',
+          q: 'Edmondson meet of mensen durven spreken met stellingen van 1 tot 7. Op drie negatieve stellingen, zoals “fouten worden je hier nagedragen”, scoort een operator 3, 5 en 2. Wat is zijn gemiddelde op deze drie, gerekend zoals de vragenlijst bedoelt?',
           options: [
             '3,33',
             '3,67',
