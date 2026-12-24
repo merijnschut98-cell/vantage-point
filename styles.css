@@ -1460,13 +1460,14 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .room .reel { height: calc(100vh - var(--reel-offset, 64px) - env(safe-area-inset-bottom)); height: calc(100dvh - var(--reel-offset, 64px) - env(safe-area-inset-bottom)); }
 .room .reel-x .deck-sheet { inset: 8px 12px 12px; transform: rotate(1.5deg); }
 .room .reel-x .reel-card { top: 8px; bottom: 12px; padding: 12px 16px 0; gap: 8px; }
+.room .reel-x .reel-card > .reel-row { margin-left: -16px; margin-right: -16px; padding: 0 8px; } /* edge to edge: a figure or table passing under it does not show beside it */
 .room .teach-text { margin: 0; line-height: 1.5; }
 .room .teach-text p { margin-bottom: 0.6em; }
 .room .teach-text p:last-child { margin-bottom: 0; }
 .room .gist { margin: 0; }
 .room .quiz-q { margin: 0 0 4px; }
 .room .fc-face > p.muted.small, .room .quiz-kind { margin: 0; }
-.room .deck-scene { aspect-ratio: 2 / 1; }
+.room .deck-scene { aspect-ratio: 2 / 1; max-height: 36vh; } /* on its side the phone still shows some text under it */
 .room .deck-peek { margin: -80px 8px 0 0; position: relative; }
 /* the folds under a block side by side; an open panel takes the whole width under them */
 .folds { display: flex; flex-wrap: wrap; column-gap: 16px; border-top: 1px solid var(--border-subtle); }
@@ -1482,7 +1483,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 @media (max-width: 479px) {
   .room .reel-x .reel-card:not(.film-card) { left: 12px; right: 12px; }
 }
-@media (max-width: 349px) { .room .reel-x .reel-card:has(.chart) { padding-left: 8px; padding-right: 8px; } }
+@media (max-width: 349px) { .room .reel-x .reel-card:has(.chart) { padding-left: 8px; padding-right: 8px; } .room .reel-x .reel-card:has(.chart) > .reel-row { margin-left: -8px; margin-right: -8px; } }
 
 /* ---- "Wereld nu" (src/ui/nowpack.js) ---- */
 .now-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
