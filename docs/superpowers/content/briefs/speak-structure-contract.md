@@ -24,7 +24,7 @@ Micro lessons are a proposal; between 3 and 8 per lesson. **Bold** is said out l
 |---|---|---|---|---|---|
 | 1 `first` *Je antwoord in de eerste zin* | Answer the question in sentence one, with one reason. Hear the question behind the question. Say it when you do not know | `sentence`, `behind`, `unknown`, **`say`** | Take 15 s | antwoord eerst, vraag achter de vraag | `pm.outside.stakeholders` |
 | 2 `prep` *Dertig seconden met PREP* | From one sentence to a whole opinion: point, reason, example, point. The example shows the reason, the end repeats the point | `steps`, `proof`, **`round`**, **`thirty`** | Drill `prep` `opinion:o03`; Take 30 s | PREP, passend voorbeeld | none |
-| 3 `pick` *Welk raamwerk past?* | Choose the frame by what the other person wants to know: opinion, experience, news, proposal. See when you need none | `four`, `news`, `same`, **`round`** | Drill `frame` `frame:f03` | raamwerk, STAR, dus wat | none |
+| 3 `pick` *Welk raamwerk past?* | Choose the frame by what the other person wants to know: opinion, experience, news, proposal. See when you need none | `four`, `news`, `same`, **`round`** | Drill `frame` `frame:f03` | raamwerk, dus wat | `speak.structure.star` for STAR |
 | 4 `mt` *Twee minuten voor het MT* | Situation, complication, question, answer, with the decision you need. When the decision goes first. Drop the frame when they interrupt | `build`, `order`, **`round`**, `drop`, **`reply`** | Drill `frame` `frame:f45`; Reply, two lines | SCQA, complicatie | `pm.intake.proposal`, `pm.portfolio.boardroom` |
 
 ### `explain` (Uitleggen)
@@ -33,7 +33,7 @@ Micro lessons are a proposal; between 3 and 8 per lesson. **Bold** is said out l
 |---|---|---|---|---|---|
 | 1 `picture` *Eerst het beeld, dan de term* | Start from something the listener knows, then name the term. Why knowing a lot gets in the way | `known`, `term`, `curse`, **`say`** | Drill `explain` `concept:c02` | beeld, vakterm | `eng.flow.bottleneck` |
 | 2 `floor` *Zestig seconden op de vloer* | From a picture to his own work: what it is, where he sees it, what changes for him today | `where`, `today`, `length`, **`say`** | Drill `real` `work:w02` | eigen werk als voorbeeld | `eng.flow.takt` |
-| 3 `check` *Wat weet hij al?* | Ask first, then choose the depth. Let him use it instead of asking whether it is clear. Where the comparison stops working | `ask`, `depth`, `apply`, `breaks`, **`reply`** | Reply, two lines | instapvraag, toepassingsvraag | `pm.outside.jargon` |
+| 3 `check` *Wat weet hij al?* | Ask first, then choose the depth. Let him use it instead of asking whether it is clear. Where the comparison stops working | `ask`, `depth`, `breaks`, `apply`, **`reply`** | Reply, two lines | instapvraag, toepassingsvraag | `pm.outside.jargon` |
 | 4 `tradeoff` *Een keuze uitleggen* | Two or three options on the same measures, the price of each, your advice. Fair to the option you do not want | `measures`, `fair`, `advice`, **`round`**, **`take`** | Drill `frame` `frame:f51`; Take 90 s on another choice | maatstaf, prijs van een keuze | `pm.run.decisions` |
 
 ### `story` (Verhalen met een punt)
@@ -41,9 +41,9 @@ Micro lessons are a proposal; between 3 and 8 per lesson. **Bold** is said out l
 | Lesson | Teaches, on top of the level below | Micro lessons | Out loud | Terms | Reminder of |
 |---|---|---|---|---|---|
 | 1 `turn` *Begin, draai, punt* | A story needs a moment when something changes, and a reason to tell it. Know the point before you start | `turn`, `point`, `start`, **`say`** | Drill `story` `story:st02` | draai, punt | none |
-| 2 `star` *Vertel wat jij deed* | A true story about your own work: situation, task, action, result. "I" where it was you, "we" where it was the team | `steps`, `i`, `result`, **`say`** | Drill `frame` `frame:f02` | taak, resultaat | `speak.structure.pick` names STAR; do not explain the choice again |
+| 2 `star` *Vertel wat jij deed* | A true story about your own work: situation, task, action, result. "I" where it was you, "we" where it was the team | `steps`, `i`, `result`, **`say`** | Drill `frame` `frame:f02` | STAR, taak, resultaat | none: this lesson introduces STAR. The subject goes level by level, so `star` (2) comes before `pick` (3), and `pick` only refers to it |
 | 3 `detail` *Eén detail, één punt* | Choose: which detail carries the point for this listener, and what goes. When a story does not help and a figure does | `choose`, `cut`, `figure`, **`first`**, **`again`** | Take 60 s, twice | dragend detail | `pm.close.lessonbank` |
-| 4 `move` *Een verhaal dat iets in beweging zet* | A story for a group that has to do something afterwards. Whose story it is, permission, no false drama. When it turns out wrong | `whose`, `group`, `ask`, **`say`**, `repair` | Drill `real` `captain:c36` | toestemming, uitnodiging | none |
+| 4 `move` *Een verhaal dat iets in beweging zet* | A story for a group that has to do something afterwards. Whose story it is, permission, no false drama. When it turns out wrong | `whose`, `group`, `ask`, **`say`**, `repair` | Drill `real` `captain:c36`; the "why" of that talk is a story of his own | toestemming, uitnodiging | none |
 
 ### `present` (Een korte presentatie)
 
@@ -144,6 +144,6 @@ Not needed: a new exercise, a new drill or new prompts. Gold uses what exists: `
 7. **Two right answers.** With frames this happens fast: news with a proposal in it fits two. Let the question say what the listener wants to know.
 8. **The frame as a goal.** Nobody at work says "now my reason". A frame is for the speaker; example sentences sound like talk.
 
-9. **Facts he cannot see while he talks.** A take or Reply is a screen of its own after the card. Give few facts, and let the first line of a Reply repeat the most important one.
+9. **Facts he cannot see while he talks.** A take or Reply is a screen of its own after the card. Give few facts, and let the lines of a Reply give the facts themselves. The card asks him to remember one thing at most.
 
 English is written from the situation, not from the Dutch. Links to other lessons are plain text with the exact title.

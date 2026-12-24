@@ -1,6 +1,6 @@
 # speak.structure, topic `explain` (Uitleggen)
 
-Draft in `explain.nl.js` and `explain.en.js`, 24 December 2026. Not reviewed, not wired in. Pattern: `answer`; shared rules in `docs/superpowers/content/briefs/speak-structure-contract.md`.
+Draft in `explain.nl.js` and `explain.en.js`, 24 December 2026. Reviewed on 24 December 2026 (`docs/superpowers/content/reviews/speak-structure-review.md`), not wired in. Pattern: `answer`; shared rules in `docs/superpowers/content/briefs/speak-structure-contract.md`.
 
 ## For the integrator
 
@@ -51,6 +51,6 @@ The tapped song (`picture` `curse`), the laundry basket with the favourite jumpe
 ## Still unsure
 
 - `picture` `say`: the drill gives a bottleneck. No card explains it; the queue at the till only appears after the round, in the situation.
-- `check` `reply`: the facts (247, 253, 245 to 255) are on the card, and the reply is a screen of its own. Only the requirement is repeated in the second line. Look at it on a phone.
+- `check` `reply`: she names all numbers in her two lines; he only remembers where the lines come from.
 - `floor`: the takt example with the coffee roaster comes after the drill; the operator in the drill is his own.
 - `tradeoff` `take` falls back to the crews from the example when he has no choice of his own.

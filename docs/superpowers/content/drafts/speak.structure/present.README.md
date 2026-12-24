@@ -1,6 +1,6 @@
 # speak.structure, topic `present` (Een korte presentatie)
 
-Draft in `present.nl.js` and `present.en.js`, 24 December 2026. Not reviewed, not wired in. Follows `briefs/speak-structure-contract.md` and the pattern of `answer`.
+Draft in `present.nl.js` and `present.en.js`, 24 December 2026. Reviewed on 24 December 2026 (`docs/superpowers/content/reviews/speak-structure-review.md`), not wired in. Follows `briefs/speak-structure-contract.md` and the pattern of `answer`.
 
 ## For the integrator
 
@@ -12,7 +12,7 @@ Draft in `present.nl.js` and `present.en.js`, 24 December 2026. Not reviewed, no
 | `speak.structure.cut` | 4 | stays, say, slot, long, short | 6 | 1 | free take 90 s, then free take 30 s |
 
 - `cut` uses `endPoint`, which the app does not have yet (see the contract).
-- The live cut (`short`): he starts the long version again in a 30-second take and at 10 on the counter switches to the short end without restarting. It relies on the counter `n / 30 s` that `src/ui/voicepart.js` shows while recording, and on the recorder stopping at 30. Try it once on a phone.
+- The live cut (`short`): he starts the long version again in a 30-second take and wraps up in his third sentence. The cue is in his own talk, so he does not have to watch the counter.
 - The `frame` round in `pitch` has f10; no card before it names that frame or mentions looking for tools.
 - Terms: opening, slot, brugzin, rode draad, voordeel voor hem, volgende stap, kernversie, uitloop (EN: opening, close, bridge sentence, thread, benefit for him, next step, core version, overrun).
 - No film, figure or picture. Practice test and set piece follow when all four topics are there.
@@ -24,8 +24,8 @@ Draft in `present.nl.js` and `present.en.js`, 24 December 2026. Not reviewed, no
 |---|---|---|
 | Problem, solution, benefit | `pitch` | Maker unknown; described by Matt Abrahams, Stanford (opened, below). One line on the back about Monroe |
 
-Suggested back line, nl: “Een langere versie in vijf stappen (aandacht, behoefte, oplossing, voorstelling, actie) komt van Alan Monroe, Purdue University, 1935. Een proef met geschreven boodschappen vond geen verschil in meningsverandering (Micciche, Pryor en Butler, 2000).”
-en: “A longer version in five steps (attention, need, satisfaction, visualisation, action) comes from Alan Monroe, Purdue University, 1935. A test with written messages found no difference in attitude change (Micciche, Pryor and Butler, 2000).”
+Suggested back line, nl: “Een langere versie in vijf stappen (aandacht, behoefte, oplossing, voorstelling, actie) komt van Alan Monroe, Purdue University, 1935. Een proef met geschreven boodschappen vond geen verschil in meningsverandering, ook niet met een groep die iets anders las (Micciche, Pryor en Butler, 2000).”
+en: “A longer version in five steps (attention, need, satisfaction, visualisation, action) comes from Alan Monroe, Purdue University, 1935. A test with written messages found no difference in attitude change, not even with a group that read something else (Micciche, Pryor and Butler, 2000).”
 
 The lessons themselves name neither Monroe nor the card's maker. No other model is introduced here; the shape of a talk (opening, three points, close) and the bridge sentence are craft, so a card would be our own drawing or none (`noModel`).
 
@@ -56,5 +56,5 @@ At most three points; the close asks something and comes after questions; the br
 
 - `bridge` uses the Word bridge drill: three unrelated words standing in for three points. It practises the sentence between two things, not a real talk; the 90-second take does that.
 - No self-check item asks about bridges or about an opening; the takes use `wholePhrases`, `fewFillers`, `clearEnd`, and the card says what to listen for.
-- Whether switching at 10 of 30 seconds is workable on a phone, with the card gone from the screen.
+- Whether the third sentence is the right place to stop within 30 seconds; try it once aloud.
 - The read text in `shape` is a safety toolbox (reversing and cyclists); it is made up.

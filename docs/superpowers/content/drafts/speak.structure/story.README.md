@@ -1,6 +1,6 @@
 # speak.structure, topic `story` (Verhalen met een punt)
 
-Draft in `story.nl.js` and `story.en.js`, 24 December 2026. Not reviewed, not wired in. It follows `answer`; the shared rules are in `docs/superpowers/content/briefs/speak-structure-contract.md`.
+Draft in `story.nl.js` and `story.en.js`, 24 December 2026. Reviewed on 24 December 2026 (`docs/superpowers/content/reviews/speak-structure-review.md`), not wired in. It follows `answer`; the shared rules are in `docs/superpowers/content/briefs/speak-structure-contract.md`.
 
 ## For the integrator
 
@@ -41,7 +41,7 @@ The uncle and his caravan (`turn`, practice); the friend who starts his holiday 
 
 ## Choices
 
-- The contract says not to explain the choice of STAR again because `pick` names it. `pick` is level 3 and `star` level 2, and the subject goes level by level, so `star` comes first for most learners. It introduces the four steps without pointing back.
+- The contract says not to explain the choice of STAR again because `pick` names it. `pick` is level 3 and `star` level 2, and the subject goes level by level, so `star` comes first for most learners. It introduces the four steps and has the term STAR; `pick` points to it. The contract is corrected.
 - About his team: the whole of `move`. Its examples (umpiring, balls, goals) stay away from the season opening, which is the drill's.
 - `say` in `turn` comes after its theory; the story-chain round is made up, the lesson says so.
 - Situations: the first week at a client (`turn`), the fitters' double form (`star`, `detail`), the returned box (`turn`), the cheese warehouse at night (`detail`); small ones of our own besides (archive move, spare-parts store, a cleaning schedule, an order left lying). No danger in any of them.
@@ -50,5 +50,5 @@ The uncle and his caravan (`turn`, practice); the friend who starts his holiday 
 
 - `turn` why: the meta-analysis compared whole texts, not a spoken work anecdote against a spoken explanation.
 - The `frame` drill for `f02` may let him choose the frame at a higher drill level; just after this lesson that choice is easy.
-- The `real` round with `c36` asks for a pep talk, not a story. The part offers a story of his own as an option.
-- The group in `move` is mostly his team; a junior consultant may want one more work group (work cases are in `ask` and `say`).
+- The `real` round with `c36` asks for a pep talk (what, why, one thing). The part makes the "why" a story of his own: his first training session at the club.
+- The group in `move` is mostly his team; a junior consultant may want one more work group (`repair`, `r2`, `r3` and `r4` are at work).

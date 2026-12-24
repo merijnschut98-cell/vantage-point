@@ -1,6 +1,6 @@
 # speak.structure, topic `answer` (Antwoord eerst)
 
-Draft in `answer.nl.js` and `answer.en.js`, 24 December 2026. Not reviewed, not wired in. It is the pattern for `explain`, `story` and `present`; the shared rules are in `docs/superpowers/content/briefs/speak-structure-contract.md`.
+Draft in `answer.nl.js` and `answer.en.js`, 24 December 2026. Reviewed on 24 December 2026 (`docs/superpowers/content/reviews/speak-structure-review.md`), not wired in. It is the pattern for `explain`, `story` and `present`; the shared rules are in `docs/superpowers/content/briefs/speak-structure-contract.md`.
 
 ## For the integrator
 
@@ -44,6 +44,6 @@ One reason and stop; the question behind the question; the example must show the
 ## Still unsure
 
 - The first two takes ask for something from his own work; the 15 seconds are tight if he still has to think of it.
-- `pick` asks him to choose between frames, but STAR is only practised in `story` `star`.
-- `mt` `reply` gives him the facts on a card. In the step view the exercise is a screen of its own, so he has to remember them. The first line repeats one fact to help; look at it on a phone.
+- STAR belongs to `story` `star` (level 2, before `pick`): the term and the steps are taught there, `pick` points to it.
+- `mt` `reply`: the exercise is a screen of its own. The first line now gives the situation, the second his request; the card asks him to remember only his decision.
 - `f03` offers what/so what/now what next to STAR and comparison. After the part `news` that choice is easy.
