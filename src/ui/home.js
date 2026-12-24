@@ -420,7 +420,7 @@ function subjectHeader(app) {
   const t = app.t;
   const s = app.state;
   const streak = isStreakAlive(s.streak, app.today()) ? s.streak.count : 0;
-  return h('header', { class: 'top' },
+  return h('header', { class: 'top subject-top' },
     h('button', { class: 'back-btn', onclick: () => app.setSubject('start') }, ico('chevron-left'), h('span', {}, t('overview'))),
     subjectTitle(t, s, app.subject),
     h('div', { class: `streak${streak ? ' on' : ''}`, title: t('streak', streak) },

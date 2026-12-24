@@ -638,7 +638,32 @@ async function settingsCheck(page, lang, check) {
   check(!bad.length, bad.join('; '));
 }
 
+// All text at k times its size, as Android's font size does: every element's own size, so pixel, rem and token sizes grow alike.
+const scaleText = (page, k) => page.evaluate((k) => {
+  const all = [...document.querySelectorAll('body, body *')];
+  const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+  all.forEach((e, i) => e.style.setProperty('font-size', `${sizes[i] * k}px`, 'important'));
+}, k);
+
+// The header of a subject home with all it can hold (a title, a long streak, freezes): nothing sticks out.
+async function headerCheck(page, lang, check) {
+  for (const rank of [1, 3]) for (const k of [1, 1.3]) for (const w of [320, 360, 412]) {
+    await page.setViewportSize({ width: w, height: 740 });
+    await seed(page, { onboarded: true, ui: { subject: 'speak' }, settings: { lang }, streak: { count: 128, lastDay: new Date().toISOString().slice(0, 10) }, freezes: 2, titles: { speak: { rank, ts: 1 } } });
+    await page.locator('header.top .title-tag').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    if (k !== 1) await scaleText(page, k);
+    const over = await page.evaluate(() => {
+      const top = document.querySelector('header.top');
+      const right = Math.max(...[...top.querySelectorAll('*')].map((e) => e.getBoundingClientRect().right));
+      return Math.round(Math.max(right - (document.documentElement.clientWidth - 16), document.documentElement.scrollWidth - document.documentElement.clientWidth, top.scrollWidth - top.clientWidth));
+    });
+    check(over <= 0, `the header is ${over} px too wide at ${w} px, text ${k}, title ${rank}`);
+  }
+}
+
 const PHONE_CHECKS = [
+  { name: 'subject header fits', run: headerCheck },
   { name: 'settings text 150%', run: settingsCheck },
   ...PICTURE_LESSONS.map((l) => ({ name: `picture-text ${l.lessonId} (${l.kinds.join(', ')})`, run: (page, lang, check) => pictureCheck(page, l, lang, check) })),
   { name: 'end-at-top pm.land.savings (step by step)', run: endCheck, deckOnly: [MODULE] }, // that flow is what a module switched off gets
@@ -675,26 +700,29 @@ fs.mkdirSync(out, { recursive: true });
 const server = await startServer();
 const browser = await playwright.chromium.launch();
 const all = [];
+// LOOK_ONLY=<regex> runs only the screens, checks and deck cards whose name matches, while working on one of them.
+const only = process.env.LOOK_ONLY ? new RegExp(process.env.LOOK_ONLY) : null;
+const wanted = (name) => !only || only.test(name);
 const DESKTOP = { w: 1280, h: 800 };
 let seenScreens = 0;
-for (const size of [...SIZES, DESKTOP]) for (const scheme of SCHEMES) for (const screen of SCREENS.filter((s) => size !== DESKTOP || s.desktop)) {
+for (const size of [...SIZES, DESKTOP]) for (const scheme of SCHEMES) for (const screen of SCREENS.filter((s) => (size !== DESKTOP || s.desktop) && wanted(s.name))) {
   const r = await run(browser, server, out, size, scheme, screen);
   seenScreens += 1;
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
 // Every kind of picture the app has is measured: a new kind needs a lesson in PICTURE_LESSONS.
-if (seenScreens < SCREENS.length * SIZES.length * SCHEMES.length) all.push(`only ${seenScreens} screens were looked at`);
+if (!only && seenScreens < SCREENS.length * SIZES.length * SCHEMES.length) all.push(`only ${seenScreens} screens were looked at`);
 const unmeasured = [...KINDS, 'chart', 'figure'].filter((k) => !PICTURE_LESSONS.some((l) => l.kinds.includes(k)));
 if (unmeasured.length) all.push(`no lesson measures the picture kind(s): ${unmeasured.join(', ')}`);
-for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS) {
+for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS.filter((c) => wanted(c.name))) {
   const r = await phoneCheck(browser, server, lang, one);
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
 server.deckOnly(null);
 // The deck's cards, all at once: each is its own context and takes a few seconds.
-for (const r of await Promise.all(DECK_CARDS.flatMap((c) => [{ w: 360, h: 740, scheme: 'light' }, { w: 412, h: 820, scheme: 'dark' }].map((v) => runDeck(browser, server, out, c, v))))) {
+for (const r of await Promise.all(DECK_CARDS.filter((c) => wanted(`deck ${c.name}`)).flatMap((c) => [{ w: 360, h: 740, scheme: 'light' }, { w: 412, h: 820, scheme: 'dark' }].map((v) => runDeck(browser, server, out, c, v))))) {
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }

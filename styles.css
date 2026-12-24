@@ -148,6 +148,10 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--heading); font-weigh
   border-bottom: 1px solid var(--border-subtle);
 }
 .brand { display: flex; gap: 8px; align-items: center; color: var(--heading); }
+/* A subject's header holds the way back, a title and the streak: on a narrow phone or with large text the
+   streak goes to its own line, on the right. */
+.top.subject-top { flex-wrap: wrap; row-gap: 0; }
+.subject-top .streak { margin-left: auto; }
 .brand-mark { width: 30px; height: 30px; display: block; flex: none; }
 .mark-dark { display: none; }
 :root[data-theme="dark"] .mark-light { display: none; }
