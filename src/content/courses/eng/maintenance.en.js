@@ -378,7 +378,7 @@ export default {
       recall: [
         {
           q: 'A cooling-water pump still runs and sounds normal, but gives too little water for the process, so the product runs warm. Has the pump failed yet?',
-          options: ['Not yet, because the pump simply keeps on turning', 'It is only just starting to, as a sign now shows', 'It cannot be told yet, as the pump’s fault is unproven', 'Yes, it has failed: it no longer does its job'],
+          options: ['Not yet, because the pump simply keeps on turning', 'It is just starting to, as a sign now shows', 'It cannot be told yet, as the pump’s fault is unproven', 'Yes, it has failed: it no longer does its job'],
           answer: 'Yes, it has failed: it no longer does its job',
           hint: 'Ask what the process needs from this pump.',
           why: 'The failure is there as soon as the machine no longer does its job, even if it still runs. On the P-F line that point is called F. Before it, at P, the starting fault could already have been measured.',
