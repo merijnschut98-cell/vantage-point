@@ -21,6 +21,7 @@
 | Flag | Set by | Used |
 |---|---|---|
 | samen | s3 c (risky) | line at s4, ending |
+| doek | s3 a (best) | line at s4 only, no ending |
 | lijst | s3 d (risky) | ending |
 | opgelost | s4 c (harm) | ending |
 | les | s5 d (risky) | ending |
@@ -38,8 +39,8 @@
 | s4 b switch back one Monday | ok | "Best: on/off is the strongest proof" (lesson eng.improve.verify). The doubt is the deliberate scrap. |
 | s5 b give the team the next trial | ok | Could be best; it leaves the water and this round unmentioned. |
 
-The rag test only finds oil or water that is visible. It does not clear the air fully; the case claims no more than that it is a separate check.
+The rag test only finds oil or water that is visible. What it answers: does water get past the filter? Water in the bowl is water the filter caught. Blown straight onto the rag at start-up it would only show the condensate from the weekend, so the line is blown through first (ASTM D4285, see sources.md). In the story the first blast is wet and the rag then stays dry: a strong hint, not proof, so the filter still gets its own Monday.
 
 ## Not yet done
 
-No blind tier check and no domain review (design 5.1). Both are needed before the case goes into src/content/cases.
+Reviewed on 24 December 2026: docs/superpowers/content/reviews/cases-next2-review.md. A powder coater has not read it.

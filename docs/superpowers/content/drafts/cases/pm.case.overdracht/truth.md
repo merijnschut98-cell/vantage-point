@@ -42,4 +42,4 @@ The pm.case.golive draft also ends on a team leaving (its step 5, exit criteria)
 
 ## Not yet done
 
-No blind tier check and no domain review (design 5.1). Both are needed before the case goes into src/content/cases.
+Reviewed on 24 December 2026: docs/superpowers/content/reviews/cases-next2-review.md.
