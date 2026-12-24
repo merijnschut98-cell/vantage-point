@@ -144,7 +144,6 @@ export default {
       topic: 'pipeline',
       level: 4,
       source: { lesson: 'pm.devops.cdflow', quote: 'Continuous delivery: elke versie die door de pipeline komt, kán op elk moment live, maar een mens kiest wanneer.' },
-      kind: 'best',
       q: 'Een bank wil een pipeline voor zijn betaalapp. De compliancemanager protesteert: “Elke wijziging in productie moet door een tweede persoon worden goedgekeurd, dus een pipeline die alles automatisch live zet kan niet.” Wat is het beste antwoord?',
       options: [
         'U hebt gelijk: een pipeline past bij teams die hun wijzigingen zonder menselijke stap live zetten, dus de bank blijft bij handwerk',
@@ -153,7 +152,6 @@ export default {
         'Laat de pipeline de wijziging automatisch live zetten en de tweede persoon achteraf in het logboek kijken of het goed ging',
       ],
       answer: 'De pipeline hoeft niet automatisch live te gaan: de geteste versie staat klaar en de tweede persoon keurt voor het live gaan goed',
-      close: 'Laat de pipeline de wijziging automatisch live zetten en de tweede persoon achteraf in het logboek kijken of het goed ging',
       why: 'Bij continuous delivery staat elke versie uit de pipeline getest klaar en kiest een mens wanneer hij live gaat. De goedkeuring door een tweede persoon past daar prima in, en de pipeline legt de tests vast als bewijs. Alleen continuous deployment zet automatisch live. Goedkeuren voor het bouwen zonder tests, of alleen achteraf kijken, haalt de controle juist weg.',
     },
     {
@@ -240,7 +238,6 @@ export default {
       topic: 'dora',
       level: 2,
       source: { lesson: 'pm.devops.measure', quote: 'Instabiliteit (instability): faalpercentage en herwerkpercentage, hoe goed de deploys gaan.' },
-      kind: 'best',
       q: 'Over een kwartaal stijgt de deployfrequentie van een team van 8 naar 20 per maand en daalt de doorlooptijd van 6 naar 2 dagen. Het faalpercentage blijft 5%, maar het herwerkpercentage stijgt van 4% naar 14%. Welke lezing is de beste?',
       options: [
         'Het faalpercentage bleef gelijk, dus de stabiliteit is niet veranderd en de verbetering kan gerust naar de directie worden gemeld',
@@ -249,7 +246,6 @@ export default {
         'De snelheid is wat telt voor het bedrijf, en meer herwerk is een normale prijs voor het vaker leveren',
       ],
       answer: 'Doorvoer verbeterde en instabiliteit verslechterde: de winst is niet schoon, dus zoek uit waarvoor de ongeplande deploys dienden',
-      close: 'De snelheid is wat telt voor het bedrijf, en meer herwerk is een normale prijs voor het vaker leveren',
       why: 'Deployfrequentie en doorlooptijd (doorvoer) verbeterden, maar het herwerkpercentage, dat bij de instabiliteit hoort, steeg flink terwijl het faalpercentage gelijk bleef. De winst is dus niet schoon: kijk wat de extra ongeplande deploys herstelden. Alleen het faalpercentage lezen verbergt dit, en meer herwerk is geen normale prijs.',
     },
     {
@@ -273,7 +269,6 @@ export default {
       topic: 'dora',
       level: 3,
       source: { lesson: 'pm.devops.benchmark', quote: 'Een team kan snel leveren en toch een dienst hebben die steeds hapert.' },
-      kind: 'best',
       q: 'Een webshopteam deployt tien keer per dag met doorlooptijden onder het uur, maar de shop ligt twee keer per week een paar minuten plat op piekmomenten. Welke lezing tegen DORA is de beste?',
       options: [
         'De storingen laten zien dat tien keer per dag deployen te vaak is voor deze shop, dus het team moet de frequentie halveren',
@@ -282,7 +277,6 @@ export default {
         'Levering en betrouwbaarheid verschillen: kijk naar beschikbaarheid en snelheid van de dienst naast de leveringsmetingen',
       ],
       answer: 'Levering en betrouwbaarheid verschillen: kijk naar beschikbaarheid en snelheid van de dienst naast de leveringsmetingen',
-      close: 'De storingen laten zien dat tien keer per dag deployen te vaak is voor deze shop, dus het team moet de frequentie halveren',
       why: 'DORA ziet betrouwbaarheid, of een dienst doet wat gebruikers verwachten, als een operationele meting naast de leveringsmetingen. Een team kan snel leveren en toch een onbetrouwbare dienst draaien, dus je kijkt naar beide. Niets in de cijfers laat zien dat minder vaak deployen de storingen zou wegnemen.',
     },
     {
@@ -290,7 +284,6 @@ export default {
       topic: 'dora',
       level: 4,
       source: { lesson: 'pm.devops.metricsuse', quote: 'De vraag na een meting is dus niet “hoe krijgen we dit getal omhoog?” maar “welke capability houdt ons tegen?”.' },
-      kind: 'best',
       q: 'Het team van een bagagesysteem op een luchthaven meet een lage deployfrequentie en lange doorlooptijden. De tests duren drie uur, en elke wijziging raakt code die alle delen van het systeem delen. Welke investering pakt de oorzaak het beste aan?',
       options: [
         'De testrun snel maken en de code opsplitsen, zodat onderdelen los van elkaar kunnen veranderen',
@@ -299,7 +292,6 @@ export default {
         'De ontwikkelaars langer laten werken in de weken voor een release',
       ],
       answer: 'De testrun snel maken en de code opsplitsen, zodat onderdelen los van elkaar kunnen veranderen',
-      close: 'Een doel van twintig deploys per maand stellen en de voortgang wekelijks in het managementoverleg rapporteren',
       why: 'DORA-metingen zijn uitkomsten. Ze verbeteren door capabilities zoals testautomatisering en een losgekoppelde architectuur, en de trage tests en de gedeelde code zijn hier de zichtbare oorzaken. Een doel duwt alleen het getal, een releasemanager versnelt één stap terwijl de keten traag blijft, en langer werken bestrijdt het symptoom.',
     },
     {
@@ -411,7 +403,6 @@ export default {
       topic: 'release',
       level: 2,
       source: { lesson: 'pm.devops.flags', quote: 'Daarom horen tijdelijke flags een einddatum te krijgen.' },
-      kind: 'best',
       q: 'Een team heeft 14 release-flags. Negen ervan horen bij functies die al maanden voor iedereen aan staan. Welke actie is de beste?',
       options: [
         'De veertien flags in één configuratiebestand zetten, zodat ze makkelijker te vinden en te beheren zijn',
@@ -420,7 +411,6 @@ export default {
         'Die negen flags en de oude codepaden verwijderen, en nieuwe flags bij het aanmaken een einddatum geven',
       ],
       answer: 'Die negen flags en de oude codepaden verwijderen, en nieuwe flags bij het aanmaken een einddatum geven',
-      close: 'De negen flags laten staan, want ze kunnen later dienen als noodknop voor die functies',
       why: 'Elke flag is een extra pad in de code en de combinaties groeien snel, dus een release-flag die zijn werk gedaan heeft, mag weg. Flags als noodknop zijn ops-flags, die je bewust kiest en die niet zomaar de oude release-flags zijn. Ze in een bestand zetten verandert niets, en alle combinaties testen is niet haalbaar.',
     },
     {
@@ -428,7 +418,6 @@ export default {
       topic: 'release',
       level: 3,
       source: { lesson: 'pm.devops.strategies', quote: 'Bij een rolling update vervang je de servers één voor één, of in kleine groepen.' },
-      kind: 'best',
       q: 'De beeldsoftware van een ziekenhuis draait dag en nacht op twee servers achter een router. Er is geen budget voor een derde server, en er zijn te weinig gebruikers voor een zinvolle procentuele verdeling. Welke manier om een update live te zetten is de beste?',
       options: [
         'Vijf procent van de gebruikers naar de nieuwe versie sturen en het resultaat na een uur beoordelen',
@@ -437,7 +426,6 @@ export default {
         'Beide servers op hetzelfde moment bijwerken in het rustigste uur van de nacht',
       ],
       answer: 'Eén server bijwerken, werk erheen sturen, een tijdje bewaken en daarna de andere bijwerken',
-      close: 'Een volledig duplicaat van de twee servers bouwen en de hele groep gebruikers in één keer overzetten',
       why: 'Een rolling update vraagt geen extra apparatuur, en de impactstraal is één server tegelijk terwijl de andere blijft werken. Blue-green vraagt een complete tweede omgeving, waar het budget niet voor is. Een canary-verdeling heeft genoeg gebruikers nodig om een verschil te zien, en beide servers tegelijk bijwerken zet de hele dienst op het spel.',
     },
     {
@@ -576,7 +564,6 @@ export default {
       topic: 'itsm',
       level: 2,
       source: { lesson: 'pm.devops.sla', quote: 'Alle cijfers halen de afspraak, maar de gebruikers zijn ontevreden, omdat de SLA het verkeerde meet.' },
-      kind: 'best',
       q: 'Een SLA meldt dat 100 procent van de tickets binnen 15 minuten een reactie krijgt. De reacties zijn automatische mails met “wij hebben uw ticket ontvangen”, en de gebruikers in de fabriek zijn nog steeds ontevreden. Welke aanpassing van de SLA is de beste?',
       options: [
         'De responstijd verkorten van 15 naar 5 minuten, zodat gebruikers eerder iets horen dan nu',
@@ -585,7 +572,6 @@ export default {
         'De responstijd vervangen door het aantal tickets dat per week wordt gesloten',
       ],
       answer: 'Reactie definiëren als het moment dat een persoon aan het ticket begint, plus een oplostijd',
-      close: 'De responstijd verkorten van 15 naar 5 minuten, zodat gebruikers eerder iets horen dan nu',
       why: 'Deze SLA staat op groen terwijl de gebruikers ontevreden zijn, omdat hij meet wat makkelijk te meten is. Een echte reactie is dat een persoon aan de storing begint, en de oplostijd zegt wanneer de lijn weer draait. Een kortere automatische reactie verandert niets aan wat de vloer merkt, en het aantal gesloten tickets zegt niets over snelheid.',
     },
     {
@@ -593,7 +579,6 @@ export default {
       topic: 'itsm',
       level: 3,
       source: { lesson: 'pm.devops.postmortem', quote: 'De kern is dat de bespreking schuldvrij (blameless) is: je zoekt naar wat in het systeem de fout mogelijk maakte, niet naar wie hem maakte.' },
-      kind: 'best',
       q: 'In een post-mortem blijkt uit de tijdlijn dat een operator het verkeerde script draaide. Twee scripts hebben bijna dezelfde naam, en het bevestigingsscherm laat niet zien op welke productielijn het script werkt. Welke actie is de beste?',
       options: [
         'De operator een opfriscursus geven over het gebruik van de scripts en van de lijnen',
@@ -602,7 +587,6 @@ export default {
         'Het recht van de operator om scripts te draaien intrekken tot de volgende review heeft plaatsgevonden',
       ],
       answer: 'De scripts hernoemen zodat ze duidelijk verschillen, en de bevestiging de doellijn laten noemen',
-      close: 'De operator een opfriscursus geven over het gebruik van de scripts en van de lijnen',
       why: 'Een schuldvrije review vraagt wat in het systeem de fout mogelijk maakte. Gelijkende namen en een bevestiging die het doel verbergt zijn oorzaken in het systeem die je kunt wegnemen. Training of rechten intrekken wijst naar de persoon, en een tweede kijker voegt een handmatige stap toe zonder de oorzaak weg te nemen.',
     },
     {

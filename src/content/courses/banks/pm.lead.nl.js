@@ -260,12 +260,10 @@ export default {
       topic: 'coaching',
       level: 2,
       source: { lesson: 'pm.lead.kata', quote: 'Een doeltoestand (target condition) beschrijft hoe het proces moet werken op een datum die niet ver weg ligt, tussen een week en drie maanden; beginners beginnen met een week of twee: “Omstellen op pers 4 in minder dan 30 minuten, elke keer, op de 20e.”' },
-      kind: 'best',
       q: 'Je coacht Lotte, teamleider op een bakkerij, met Toyota Kata. Welke doeltoestand is de beste voor de komende twee weken?',
       lintOk: 'a direction instead of a condition, which is the usual first try at a target condition; the bakery is new to the lesson',
       options: ['Minder verlies en minder vertraging bij het opstarten van de ovens in de ochtend', 'Oven 2 gemiddeld onder 25 minuten opstarten, zodra het team zover is', 'Een rustiger en beter georganiseerde bakkerij met minder noodgrepen', 'Oven 2 opstarten in minder dan 25 minuten, elke keer, op de 12e'],
       answer: 'Oven 2 opstarten in minder dan 25 minuten, elke keer, op de 12e',
-      close: 'Oven 2 gemiddeld onder 25 minuten opstarten, zodra het team zover is',
       why: 'Een doeltoestand is concreet en meetbaar, met een datum die niet ver weg ligt. Bij “zodra het team zover is” staat wel een getal, maar geen datum om naartoe te experimenteren. “Minder verlies” en “rustiger” zijn richtingen en geen toestand.',
     },
     {

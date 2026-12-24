@@ -191,11 +191,9 @@ export default {
       topic: "bottleneck",
       level: 3,
       source: { lesson: "eng.flow.toc", quote: "After that the bottleneck often moves, and you start again at step 1." },
-      kind: "best",
       q: "A plant adds a second welder to its bottleneck and output rises by 30 percent. A week later the paint booth, which used to wait for parts, has a queue in front of it that does not clear, and the plant is still short of its orders. What is the best next step?",
       options: ["Buy a second paint booth straight away, because the queue shows where the next investment goes","Release more work to the welders, because they now have capacity the rest of the plant can use","Go back to step one: the bottleneck has probably moved to the booth, so identify it again","Declare the project a success, since the 30 percent target was met, and look again next year"],
       answer: "Go back to step one: the bottleneck has probably moved to the booth, so identify it again",
-      close: "Buy a second paint booth straight away, because the queue shows where the next investment goes",
       why: "After an investment the bottleneck often moves, and you start again at step 1. The booth queue says the constraint is now there, and rules built around the welder, such as release pace and buffers, have to be reviewed. Buying a booth at once skips exploit and subordinate, which cost nothing. Releasing more work to the welders only piles WIP in front of the booth, and a 30 percent gain that leaves orders short is not a finished project.",
     },
     {
@@ -260,7 +258,7 @@ export default {
       options: ["Keep it to about 10 to 20 codes, in the operators’ own words and grouped by the big losses","Start with five broad codes and let the operators write the detail in a free-text note","Use 60 codes, but let the controller choose the right code afterwards from the stop log","Use 60 codes and trim the list after the first quarter, based on which codes are left unused"],
       answer: "Keep it to about 10 to 20 codes, in the operators’ own words and grouped by the big losses",
       close: "Start with five broad codes and let the operators write the detail in a free-text note",
-      why: "A short list in the operators’ own words gets used. With too many codes everyone picks other, and when more than about 10 percent of the downtime is booked as other the list is not working. Five broad codes is too coarse for a Pareto, and a note is hard to total up. Choosing the code afterwards is guesswork.",
+      why: "A short list in the operators’ own words gets used. With too many codes everyone picks other, and when more than about 10 percent of the downtime is booked as other the list is not working. Five broad codes can work for the first few weeks, but are too coarse for a Pareto. Choosing the code afterwards is guesswork.",
     },
     {
       id: "b25",
@@ -310,11 +308,9 @@ export default {
       topic: "oee",
       level: 4,
       source: { lesson: "eng.flow.oeecase", quote: "Only on the bottleneck, with sold orders, do OEE points become extra sales." },
-      kind: "best",
       q: "A plant has a filler that is the bottleneck, with an OEE of 58 percent and all output sold, and a labeller with plenty of spare capacity and an OEE of 45 percent. The biggest branch of the loss tree is small stops on the filler and breakdowns on the labeller. Where does the improvement team best start?",
       options: ["On the labeller, because its OEE of 45 percent is the lowest of the two machines","On both machines at the same time, so that neither becomes the weak spot","On the filler: fewer small stops there become extra good units that can be sold","On the labeller first, because its spare capacity makes it safe to try things out"],
       answer: "On the filler: fewer small stops there become extra good units that can be sold",
-      close: "On the labeller, because its OEE of 45 percent is the lowest of the two machines",
       why: "On the bottleneck with sold orders every OEE point becomes extra sales. On the labeller a higher OEE mostly saves hours, which is worth money but not sales. The lowest percentage is not the best place to start, and splitting the team over two machines delays the one that limits the plant.",
     },
     {
@@ -381,7 +377,7 @@ export default {
       options: ["Ask them to describe the changeover step by step from memory, instead of filming it","Film a younger setter instead, who is less likely to object to being on camera for a day","Say beforehand that the process is filmed, not the person, and let them spot the waste","Film without announcing it, and show management the result before the setter sees it"],
       answer: "Say beforehand that the process is filmed, not the person, and let them spot the waste",
       close: "Ask them to describe the changeover step by step from memory, instead of filming it",
-      why: "The video is the point: it shows steps people no longer see, and the setter knows best where the waste is. Saying out loud that the process and not the person is filmed, and letting them spot the waste themselves, turns resistance into ownership. Describing from memory misses the walking and waiting, and filming in secret or switching person destroys trust.",
+      why: "The video shows steps people no longer see. Saying out loud that the process and not the person is filmed, and letting them spot the waste themselves, turns resistance into ownership. Describing from memory is a fallback if they keep refusing, but it misses the walking and waiting. Filming in secret or switching person destroys trust.",
     },
     {
       id: "b36",
@@ -408,11 +404,9 @@ export default {
       topic: "changeover",
       level: 3,
       source: { lesson: "eng.flow.batch", quote: "There you first work with a changeover time budget: available time minus production time is the time left for changeovers." },
-      kind: "best",
       q: "The bottleneck of a packing plant must run eight products. The planner wants each product every day, but the changeover time budget is already used up. What is the best approach?",
       options: ["Keep the daily rhythm and take the missing time from the planned maintenance windows","Let the budget set the rhythm: run products less often, or cut changeover time","Keep the daily rhythm and run overtime on the machines that are not the bottleneck","Merge the eight products into one big batch, to avoid the changeovers altogether"],
       answer: "Let the budget set the rhythm: run products less often, or cut changeover time",
-      close: "Keep the daily rhythm and take the missing time from the planned maintenance windows",
       why: "On the bottleneck every changeover minute costs output for the whole plant, so the time left after production is a hard budget. Within it you choose between fewer, bigger batches and shorter changeovers. Taking time from maintenance trades a visible loss for hidden ones, overtime elsewhere does not help the bottleneck, and one batch cannot serve eight products.",
     },
     {
@@ -425,7 +419,7 @@ export default {
       options: ["Plan the rush orders on a separate machine so that the wheel stays untouched by them","Let sales decide case by case which of the rush orders may break into the wheel","Drop the wheel and plan on customer orders through the ERP system, for more flexibility","Agree beforehand when a rush may break in, and keep time in each turn for rush orders"],
       answer: "Agree beforehand when a rush may break in, and keep time in each turn for rush orders",
       close: "Plan the rush orders on a separate machine so that the wheel stays untouched by them",
-      why: "A wheel gives calm and predictable changeovers only if it is protected. Agreeing when a rush may break in, and keeping some time per turn for rush orders and breakdowns, stops the whole wheel slipping each time. A separate machine is rarely there, case-by-case decisions are how the wheel erodes, and ERP planning gives random sequences and long cleanings.",
+      why: "A wheel gives calm and predictable changeovers only if it is protected. Agreeing when a rush may break in, and keeping some time per turn for rush orders and breakdowns, stops the whole wheel slipping each time. A separate machine works if you have one with time to spare, which is rare. Case-by-case decisions erode the wheel.",
     },
     {
       id: "b40",

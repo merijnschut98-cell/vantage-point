@@ -335,6 +335,8 @@ Until he answers, the plan follows A in all three.
 7. **The backs fit at 740 px high, but only just** for the longest one. Smaller screens and large phone text will scroll inside the card, which works, but then the turn sign scrolls away with the title. A tap still turns it.
 8. **The strategy proposal** counts 21 cards of its own and waits for this design. Its ids and this data format must be the same; the first strategy card is a good test.
 9. **Without a button in words, the hint has to do the work.** A learner who swipes past the first model card without a tap sees "Tik om te draaien" again on the next one, until he has turned one. The turn sign is small on purpose; on the phone Merijn can judge if it is still noticed.
+10. **"Yes, and" and Viola Spolin.** The link is disputed: Gary Schwartz, who worked with her, says he never heard her propose it and that she would have been against it (https://en.wikipedia.org/wiki/Yes,_and..., opened 24 December 2026). A card does not name her as its maker.
+11. **The question funnel** is said to be "often credited to Kahn and Cannell". That is not confirmed: the pages opened on 24 December 2026 cite them (1968) only on the order of interview topics (https://files.library.nung.edu.ua/chytalnya/6688/files/basic-html/page61.html), and Nielsen Norman Group names no originator for the funnel (https://www.nngroup.com/articles/the-funnel-technique-in-qualitative-user-research/, opened the same day). A card names no maker until a source that says it has been opened.
 
 
 ## Appendix A. The review table

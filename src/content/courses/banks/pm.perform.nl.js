@@ -119,7 +119,6 @@ export default {
         lesson: 'pm.perform.kpicard',
         quote: 'Verander de noemer en het cijfer beweegt terwijl het werk hetzelfde blijft',
       },
-      kind: 'best',
       q: 'Een winkelketen rapporteert derving (goederen die door diefstal en beschadiging verloren gaan) als percentage van de omzet. In de week van een grote actie zakt het cijfer van 1,6% naar 1,1%, terwijl de filiaalmanager zegt dat het verlies in euro’s ongeveer even groot is als anders. Wat is de beste conclusie voor het weekrapport?',
       options: [
         'De derving is met een derde verbeterd, dus de filialen moeten doen wat ze in de actieweek deden',
@@ -128,7 +127,6 @@ export default {
         'Derving is een achterlopende indicator, dus het echte effect van de actie zie je pas in de komende weken',
       ],
       answer: 'Het werk veranderde niet: de omzet steeg en het verlies in euro’s bleef gelijk, dus het lagere percentage zegt niets over beheersing',
-      close: 'De 1,1% is vertekend door de actieweek en moet buiten het maandcijfer blijven, zodat de maandtrend schoon blijft voor de hele keten van filialen',
       why: 'Het cijfer bewoog omdat de basis bewoog: de omzet steeg, het verlies in euro’s niet. Verander je de noemer, dan beweegt het cijfer terwijl het werk hetzelfde blijft. De week buiten het maandcijfer laten verbergt het probleem; beter is de noemer op de KPI-kaart vast te leggen of ook het verlies in euro’s te tonen.',
     },
     {
@@ -182,7 +180,6 @@ export default {
         lesson: 'pm.perform.strategymap',
         quote: 'Elke pijl is een oorzaak-gevolghypothese: een gok dat als het vak aan het begin verbetert, het vak aan het eind volgt.',
       },
-      kind: 'best',
       q: 'Een ziekenhuisgroep tekende “kortere wachttijd voor een eerste polikliniekbezoek” op haar strategiekaart als drijver van “meer verwijzingen van huisartsen”. In twee kwartalen daalde de wachttijd van 21 naar 12 dagen en stegen de verwijzingen met 9%. In dezelfde twee kwartalen sloot een ziekenhuis in de buurt zijn polikliniek. Wat is de beste conclusie?',
       options: [
         'De data passen bij de pijl maar bewijzen hem niet; vergelijk regio’s waar alleen de wachttijd daalde',
@@ -191,7 +188,6 @@ export default {
         'Nog twee kwartalen wachten of de stijging blijft, en dan pas vragen wat er nog meer veranderde, voordat er iets aan de kaart wordt veranderd',
       ],
       answer: 'De data passen bij de pijl maar bewijzen hem niet; vergelijk regio’s waar alleen de wachttijd daalde',
-      close: 'Nog twee kwartalen wachten of de stijging blijft, en dan pas vragen wat er nog meer veranderde, voordat er iets aan de kaart wordt veranderd',
       why: 'Twee dingen veranderden tegelijk, dus de stijging van de verwijzingen is niet alleen aan de kortere wachttijd toe te schrijven. De data zijn consistent met de pijl, die een hypothese is, en een eerlijke toets zoekt plekken waar alleen de wachttijd veranderde. Hem bewezen of fout noemen gaat verder dan de data, en langer wachten haalt de andere verandering niet weg.',
     },
     {
@@ -265,7 +261,6 @@ export default {
         lesson: 'pm.perform.targets',
         quote: 'De ambitie blijft wel van jou: ligt hun voorstel onder hun eigen beste weken, vraag dan waarom.',
       },
-      kind: 'best',
       q: 'Een schadeteam handelt gemiddeld 71% van de claims binnen vijf dagen af; de beste weken dit jaar waren 78 tot 80%. Gevraagd om een doel voor volgend kwartaal stelt het team 68% voor. Welke reactie van de manager is de beste?',
       options: [
         'Het doel op 85% zetten, want de ambitie blijft bij de manager en het team kan zich een kwartaal inspannen',
@@ -274,7 +269,6 @@ export default {
         '68% accepteren, want mensen verdedigen een doel dat ze zelf hebben gesteld, dus de manager moet hun oordeel respecteren en het team vertrouwen',
       ],
       answer: 'Vragen wat er anders was in de weken van 78 tot 80% en wat dat normaal zou maken, en dan een bandbreedte rond 75% afspreken',
-      close: '68% accepteren, want mensen verdedigen een doel dat ze zelf hebben gesteld, dus de manager moet hun oordeel respecteren en het team vertrouwen',
       why: 'Een doel onder de eigen beste weken van het team is te makkelijk, en een doel ver erboven wordt niet geloofd. De beste weken laten zien wat kan; vragen wat ze lieten werken en wat ze normaal zou maken, geeft een geloofwaardig doel én een methode. De ambitie blijft bij de manager, en het eigenaarschap komt doordat het team het doel mee bepaalt.',
     },
     {
@@ -368,7 +362,6 @@ export default {
         lesson: 'pm.perform.hoshin',
         quote: 'en een nieuw plan waar het afwijkt',
       },
-      kind: 'best',
       q: 'In mei laat de maandelijkse check zien dat het doel “verzendfouten halveren” ver achterloopt op het plan. De handscanners die als middel waren afgesproken, zijn niet aangekomen. Wat is de beste stap voor de plantmanager?',
       lintOk: 'collecting more evidence first sounds careful, and the monthly check exists to act before the year is over',
       options: [
@@ -378,7 +371,6 @@ export default {
         'Het plan laten zoals afgesproken en de afdeling in de tweede jaarhelft met extra handmatige controles laten inhalen, zodat het doel overeind blijft',
       ],
       answer: 'Het in het maandoverleg bespreken: uitzoeken wat de vertraging kost, het middel of de timing openlijk aanpassen en het plan vastleggen',
-      close: 'Het plan laten zoals afgesproken en de afdeling in de tweede jaarhelft met extra handmatige controles laten inhalen, zodat het doel overeind blijft',
       why: 'De maandelijkse check is er om te laten zien waar werkelijk en plan verschillen en om dan een nieuw plan te maken. Inhalen met extra controles negeert dat het middel ontbreekt, het doel schrappen verbergt het probleem, en wachten laat zeven maanden van het jaar waarin het doel niet kan bewegen.',
     },
     {
@@ -511,7 +503,6 @@ export default {
         lesson: 'pm.perform.gaming',
         quote: 'Een verkeerde prikkel (perverse incentive) is een beloning die het tegenovergestelde uitlokt van wat je wilde.',
       },
-      kind: 'best',
       q: 'Een ziekenhuis betaalt elke afdeling een bonus voor elke patiënt die vóór 10:00 uur naar huis gaat. Een jaar later: welke bevinding is het beste teken dat dit een verkeerde prikkel is?',
       options: [
         'Het aantal ontslagen vóór 10:00 uur steeg met een derde in het eerste kwartaal na de bonus',
@@ -520,7 +511,6 @@ export default {
         'De gemiddelde opnameduur op de afdelingen daalde over het jaar met een halve dag',
       ],
       answer: 'Heropnames binnen een week namen toe, vooral na ontslag in de vroege ochtend rond 9:00 uur',
-      close: 'De gemiddelde opnameduur op de afdelingen daalde over het jaar met een halve dag',
       why: 'Een verkeerde prikkel beloont gedrag dat het tegenovergestelde is van wat de bedoeling was. Het doel was een soepelere doorstroom en betere zorg; patiënten die binnen een week terugkomen wijzen erop dat ze te vroeg naar huis gingen. Meer vroege ontslagen laat alleen zien dat de bonus werkt, en een kortere opnameduur kan goed of slecht zijn.',
     },
     {
@@ -531,7 +521,6 @@ export default {
         lesson: 'pm.perform.campbell',
         quote: 'Bedank mensen voor het aantal in plaats van het te bestraffen.',
       },
-      kind: 'best',
       q: 'Een bouwbedrijf wil dat voormannen fouten in het werk die ze zelf op de bouwplaats vinden direct melden, voordat de opdrachtgever ze ziet. De directeur stelt voor: elk kwartaal krijgt de bouwplaats met de minste gemelde fouten een bonus. Welke reactie is de beste?',
       options: [
         'De bonus houden, maar bouwplaatsen vergelijken op gemelde fouten per 1.000 gewerkte uren zodat grote bouwplaatsen niet worden benadeeld',
@@ -540,7 +529,6 @@ export default {
         'De bonus schrappen, meldingen als nuttige informatie behandelen en kijken naar de oorzaken en de kosten van de gemelde fouten',
       ],
       answer: 'De bonus schrappen, meldingen als nuttige informatie behandelen en kijken naar de oorzaken en de kosten van de gemelde fouten',
-      close: 'De bonus houden, maar bouwplaatsen vergelijken op gemelde fouten per 1.000 gewerkte uren zodat grote bouwplaatsen niet worden benadeeld',
       why: 'Een bonus voor de minste meldingen beloont zwijgen, dus de meldingen drogen op en het bedrijf verliest waar het van kon leren: een vroeg gevonden fout is goedkoop te herstellen. Vergelijken per 1.000 uur maakt het eerlijker maar laat dezelfde prikkel staan, en een inspecteur controleert meldingen zonder het veiliger te maken ze te doen. Meldingen als informatie behandelen en de oorzaken bestuderen houdt het cijfer informatief.',
     },
     {
@@ -590,7 +578,6 @@ export default {
         lesson: 'pm.perform.coach',
         quote: 'Geef feedback onder vier ogen en kort erna, over specifiek gedrag en het effect ervan',
       },
-      kind: 'best',
       q: 'Je hebt het weekoverleg van een distributiecentrum geobserveerd. De directeur keek tijdens de presentaties van twee teamleiders steeds op zijn telefoon en kwam er daarna niet op terug. De derde teamleider hield zijn rode cijfer kort en stelde geen vragen. Welke feedback aan hem, onder vier ogen, is de beste?',
       options: [
         '“Je was ongeïnteresseerd, en daardoor durven teamleiders minder te laten zien. Het lijkt alsof je telefoon belangrijker is dan hun cijfers, en ik denk dat zij dat ook voelen.”',
@@ -599,7 +586,6 @@ export default {
         '“Meerdere teamleiders vertelden mij dat ze zich niet gehoord voelden. Je moet beter luisteren en minder met je telefoon bezig zijn in de overleggen.”',
       ],
       answer: '“Ik zag je tijdens twee presentaties steeds op je telefoon kijken; daarna hield de derde teamleider zijn rode cijfer kort en vroeg niets. Wat wilde je ermee bereiken?”',
-      close: '“Leg de volgende keer je telefoon weg en toon meer interesse in wat teamleiders presenteren. Dan wordt het overleg voor iedereen een stuk nuttiger.”',
       why: 'Goede feedback noemt specifiek gedrag en het effect, en vraagt dan wat hij wilde bereiken; de uitspraak die zegt wat je zag en wat erop volgde, doet precies dat. “Ongeïnteresseerd” is een oordeel, “meerdere teamleiders vertelden mij” is horen zeggen, en “leg je telefoon weg” is een advies zonder te zeggen wat je zag of wat het veroorzaakte.',
     },
     {
@@ -797,7 +783,6 @@ export default {
         lesson: 'pm.perform.signals',
         quote: 'Leg het doel naast de grenzen: een doel dat erbinnen ligt, haal en mis je bij toeval.',
       },
-      kind: 'best',
       q: 'De wekelijkse klachten van een callcentrum hebben een stabiel gemiddelde van 42 en natuurlijke grenzen van 30 en 54. Het doel is hoogstens 60 klachten per week. Na twaalf groene weken verklaart de directeur het klachtenprobleem opgelost. Wat is de beste reactie?',
       options: [
         'Het ermee eens zijn: twaalf weken achter elkaar onder het doel is een duidelijk teken van verbetering, en het team verdient er waardering voor',
@@ -806,7 +791,6 @@ export default {
         'Het doel ligt buiten de natuurlijke grenzen, dus groen zegt niets; de vraag is of zo’n 42 per week goed genoeg is voor klanten, anders moet het systeem veranderen',
       ],
       answer: 'Het doel ligt buiten de natuurlijke grenzen, dus groen zegt niets; de vraag is of zo’n 42 per week goed genoeg is voor klanten, anders moet het systeem veranderen',
-      close: 'Het doel meteen aanscherpen naar 50, zodat het weer iets zegt',
       why: 'Een doel boven de bovengrens wordt in elke gewone week gehaald, dus een groene week zegt niets en het proces is niet veranderd. De vraag is of het stabiele niveau van zo’n 42 goed genoeg is voor klanten; zo niet, dan moet het systeem veranderen. Een strakker doel van 50 ligt binnen de grenzen en wordt bij toeval gehaald en gemist, en grenzen herberekenen vraagt eerst een echte verandering.',
     },
     {

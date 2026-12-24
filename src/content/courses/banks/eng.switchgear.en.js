@@ -89,7 +89,7 @@ export default {
       options: ['Mechanical class M2 and restrike class C2', 'Mechanical class M2 and restrike class C1', 'Mechanical class M1 and restrike class C2', 'Electrical class E2, which covers frequent cable switching'],
       answer: 'Mechanical class M2 and restrike class C2',
       close: 'Mechanical class M2 and restrike class C1',
-      why: 'Several operations a day add up to thousands within a few years: class M1 (2,000 operations) is soon used up, so M2 (10,000) is the minimum. Switching a long cable is a capacitive duty where the contacts can restrike; C2 has a very low chance of that, C1 a low one. Class E2 is about the number of fault interruptions, not about switching frequency.',
+      why: 'Several operations a day add up to thousands within a few years: class M1 (2,000 operations) is soon used up, so M2 (10,000) is the minimum. Switching a long cable is a capacitive duty where the contacts can restrike; C2 has a very low chance of that, C1 a low one. C1 is defensible for a cable switched rarely.',
     },
     {
       id: 'b9',
@@ -178,11 +178,9 @@ export default {
       topic: 'stations',
       level: 3,
       source: { lesson: 'eng.switchgear.substation', quote: 'Closed, both transformers share the load, and if one trips the other carries on.' },
-      kind: 'best',
       q: 'A 150/10 kV substation runs with the bus coupler open. Transformer 2 trips on an internal fault and its busbar section loses supply. What is the best next step for the control room?',
       options: ['Wait until transformer 2 is repaired, since a busbar section is fed from its own transformer', 'Close the bus coupler at once to feed both sections, and look at the load on transformer 1 afterwards', 'Check that transformer 1 can carry both sections, then close the bus coupler to feed them both', 'Close the incomer of transformer 2 again, since the trip was probably caused by an overload'],
       answer: 'Check that transformer 1 can carry both sections, then close the bus coupler to feed them both',
-      close: 'Close the bus coupler at once to feed both sections, and look at the load on transformer 1 afterwards',
       why: 'The coupler is there for this case: closed, one transformer can carry on for both sections. But transformer 1 now carries the whole load, so first check that it can: a closed coupler on an overloaded transformer causes the next trip. Closing the incomer onto an internal fault is dangerous.',
     },
     {
@@ -387,12 +385,10 @@ export default {
       topic: 'switching',
       level: 3,
       source: { lesson: 'eng.switchgear.bei', quote: 'the receiver repeats the instruction word for word, the sender confirms, and only then is it carried out and reported done' },
-      kind: 'best',
       q: 'The control room says over the radio: “Open switch 14 in station 3 on the Noord ring.” The technician answers: “Understood, opening 14.” What is the best reaction of the control room?',
       options: ['Say nothing, because they have acknowledged the instruction and will report when it is done', 'Ask them to repeat the station number as well, since that is where a mix-up does most harm', 'Let them carry on and check the position of the switch on the mimic diagram afterwards', 'Ask them to repeat the whole instruction word for word, station and ring included, then confirm'],
       answer: 'Ask them to repeat the whole instruction word for word, station and ring included, then confirm',
-      close: 'Ask them to repeat the station number as well, since that is where a mix-up does most harm',
-      why: 'The repeat-back catches the wrong station or switch before it is too late: the receiver repeats the whole instruction, the sender confirms, and only then is it carried out. Asking for the station alone is the runner-up: it covers the likeliest slip but leaves the ring and the action unchecked.',
+      why: 'The repeat-back catches the wrong station or switch before it is too late: the receiver repeats the whole instruction, the sender confirms, and only then is it carried out. Asking for the station alone is not enough: it leaves the ring and the action unchecked.',
     },
     {
       id: 'b37',
@@ -434,7 +430,7 @@ export default {
       options: ['Set the main protection in the middle of that time and accept an occasional trip that takes the whole feeder with it, neighbours included', 'Set the main protection at the same time as the operator’s relay, so that both clear a fault together', 'Take the time delay off the main protection, so that it trips before anything else in the factory', 'Agree the settings together, and widen the time by speeding up the outgoing feeders or by relays that talk to each other'],
       answer: 'Agree the settings together, and widen the time by speeding up the outgoing feeders or by relays that talk to each other',
       close: 'Set the main protection in the middle of that time and accept an occasional trip that takes the whole feeder with it, neighbours included',
-      why: 'When the window is smaller than the tolerances, every setting inside it will sometimes be unselective. The way out is to widen it: faster outgoing feeders, a faster form of protection, or relays that talk over a communication link and trip fast without losing selectivity, agreed with the operator, who has to stay selective too. Accepting an occasional feeder trip is the runner-up: it works until the first fault, and then the neighbours go off.',
+      why: 'When the window is smaller than the tolerances, every setting inside it will sometimes be unselective. The way out is to widen it: faster outgoing feeders, a faster form of protection, or relays that communicate, agreed with the operator. Accepting an occasional trip is defensible only as an agreed stopgap until then, since the neighbours go off too.',
     },
   ],
 };

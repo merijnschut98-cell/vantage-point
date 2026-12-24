@@ -306,7 +306,7 @@ export default {
       options: ['Set up your own tool and mail the technicians a weekly export of the tasks on Friday', 'Ask for read access to their board and keep your tasks in your firm’s tool', 'Ask their IT for a guest account, check your rights and put your tasks on their board', 'Ask the technicians to work in your firm’s tool for this shutdown, because it can do more'],
       answer: 'Ask their IT for a guest account, check your rights and put your tasks on their board',
       close: 'Ask for read access to their board and keep your tasks in your firm’s tool',
-      why: 'Work in what the client already uses, and arrange your guest access and rights first. With read access and a list of your own, the facts sit in two places and one soon falls behind.',
+      why: 'Work in what the client already uses, and arrange your guest access and rights first. Read access with a list of your own wins only when their IT gives no guest accounts: the facts then sit in two places and one soon falls behind.',
     },
     {
       id: 'b27',

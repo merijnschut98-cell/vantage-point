@@ -118,7 +118,6 @@ export default {
         lesson: 'pm.perform.kpicard',
         quote: 'Change the denominator and the number moves while the work stays the same',
       },
-      kind: 'best',
       q: 'A retail chain reports shrinkage (goods lost to theft and damage) as a percentage of sales. In the week of a big promotion the figure drops from 1.6% to 1.1%, while the shop manager says the loss in euros is about the same as usual. What is the best conclusion for the weekly report?',
       options: [
         'Shrinkage improved by a third, so the shops should copy what they did in the promotion week',
@@ -127,7 +126,6 @@ export default {
         'Shrinkage is a lagging indicator, so the true effect of the promotion will show in the coming weeks',
       ],
       answer: 'Nothing changed in the work: sales rose and the euro loss did not, so the lower percentage says nothing about loss control',
-      close: 'The 1.1% is distorted by the promotion week and should be left out of the monthly figure, so that the monthly trend stays clean',
       why: 'The figure moved because its base moved: sales rose, the loss in euros did not. Changing the denominator moves the number while the work stays the same. Leaving the week out of the monthly figure hides the issue; the better fix is to write the base on the KPI card or to show the loss in euros as well.',
     },
     {
@@ -181,7 +179,6 @@ export default {
         lesson: 'pm.perform.strategymap',
         quote: 'Each arrow is a cause-and-effect hypothesis: a bet that if the box at the start improves, the box at the end follows.',
       },
-      kind: 'best',
       q: 'A hospital group drew “shorter wait for a first outpatient visit” as the driver of “more referrals from GPs” on its strategy map. Over two quarters the wait fell from 21 to 12 days and referrals rose 9%. In the same two quarters a nearby hospital closed its outpatient clinic. What is the best conclusion?',
       options: [
         'The data fit the arrow but do not prove it; compare regions where only the wait fell',
@@ -190,7 +187,6 @@ export default {
         'Wait another two quarters to see whether the rise lasts, and only then ask what else changed',
       ],
       answer: 'The data fit the arrow but do not prove it; compare regions where only the wait fell',
-      close: 'Wait another two quarters to see whether the rise lasts, and only then ask what else changed',
       why: 'Two things changed together, so the rise in referrals cannot be pinned on the shorter wait alone. The data are consistent with the arrow, which is a hypothesis, and a fair test looks for places where only the wait changed. Calling it proven or wrong goes beyond the data, and waiting longer does not remove the other change.',
     },
     {
@@ -265,7 +261,6 @@ export default {
         lesson: 'pm.perform.targets',
         quote: 'You still own the ambition: if their proposal is below their own best weeks, ask why.',
       },
-      kind: 'best',
       q: 'A claims team settles on average 71% of claims within five days; its best weeks this year were 78 to 80%. Asked for a target for next quarter, the team proposes 68%. Which response from the manager is best?',
       options: [
         'Set 85% instead, because the ambition is the manager’s to own and the team can stretch for a quarter',
@@ -274,7 +269,6 @@ export default {
         'Accept 68%, because people defend a target they have set themselves, so the manager should respect their judgement',
       ],
       answer: 'Ask what was different in the 78 to 80% weeks and what would make that normal, then agree a range around 75%',
-      close: 'Accept 68%, because people defend a target they have set themselves, so the manager should respect their judgement',
       why: 'A target below the team’s own best weeks is too easy, and a target far above them is not believed. The best weeks show what is possible; asking what made them work, and what would make them normal, gives a believable target and a method. The ambition stays with the manager, and the ownership comes from the team helping to set it.',
     },
     {
@@ -367,7 +361,6 @@ export default {
         lesson: 'pm.perform.hoshin',
         quote: 'and a new plan where it is off track',
       },
-      kind: 'best',
       q: 'In May the monthly check shows that the objective “halve shipping errors” is far behind plan. The handheld scanners agreed as the means have not arrived. What is the best step for the plant manager?',
       options: [
         'Take it to the monthly review: find out what the delay costs, change the means or timing openly, and record the plan',
@@ -376,7 +369,6 @@ export default {
         'Keep the plan as agreed and ask the department to catch up with extra manual checks in the second half, which keeps the target intact',
       ],
       answer: 'Take it to the monthly review: find out what the delay costs, change the means or timing openly, and record the plan',
-      close: 'Keep the plan as agreed and ask the department to catch up with extra manual checks in the second half, which keeps the target intact',
       why: 'The monthly check exists to show where actual and plan differ and to make a new plan when they do. Catching up with extra checks ignores that the means is missing, removing the objective hides the problem, and waiting leaves seven months of the year in which the objective cannot move.',
     },
     {
@@ -509,7 +501,6 @@ export default {
         lesson: 'pm.perform.gaming',
         quote: 'A perverse incentive is a reward that encourages the opposite of what you wanted.',
       },
-      kind: 'best',
       q: 'A hospital pays each ward a bonus for every patient discharged before 10:00. A year later, which finding is the best sign that this is a perverse incentive?',
       options: [
         'The number of discharges before 10:00 rose by a third in the first quarter after the bonus',
@@ -518,7 +509,6 @@ export default {
         'The average stay on the wards fell by half a day over the year',
       ],
       answer: 'Readmissions within a week rose, mostly after discharges around 9:00',
-      close: 'The average stay on the wards fell by half a day over the year',
       why: 'A perverse incentive rewards behaviour opposite to what was intended. The aim was smoother flow and better care; patients who come back within a week suggest they were sent home before they were ready. More early discharges only shows that the bonus works, and a shorter stay could be good or bad.',
     },
     {
@@ -529,7 +519,6 @@ export default {
         lesson: 'pm.perform.campbell',
         quote: 'Thank people for the count instead of punishing it.',
       },
-      kind: 'best',
       q: 'A construction firm wants site foremen to report faults in the work that they find themselves, before the client sees them. The director proposes: every quarter the site with the fewest reported faults gets a bonus. Which reaction is best?',
       options: [
         'Keep the bonus, but compare sites on reported faults per 1,000 hours worked so that large sites are not penalised',
@@ -538,7 +527,6 @@ export default {
         'Drop the bonus, treat reports as useful information, and look at the causes and the cost of the reported faults',
       ],
       answer: 'Drop the bonus, treat reports as useful information, and look at the causes and the cost of the reported faults',
-      close: 'Keep the bonus, but compare sites on reported faults per 1,000 hours worked so that large sites are not penalised',
       why: 'A bonus for the fewest reports rewards silence, so reports dry up and the firm loses what it could have learned: a fault found early is cheap to fix. Comparing per 1,000 hours makes it fairer but keeps the same incentive, and an inspector checks reports without making it safer to file them. Treating reports as information and studying the causes keeps the number informational.',
     },
     {
@@ -588,7 +576,6 @@ export default {
         lesson: 'pm.perform.coach',
         quote: 'Give feedback privately and soon after, about specific behaviour and its effect',
       },
-      kind: 'best',
       q: 'You observed the weekly review of a distribution centre. The director kept looking at their phone during the presentations of two team leaders and did not come back to what the team leaders said. The third team leader kept their red number short and asked no questions. Which feedback to the director, in private, is best?',
       options: [
         '“You were uninterested, and that makes team leaders less willing to show things. It looks as if your phone matters more than their numbers, and I think they feel that too.”',
@@ -597,7 +584,6 @@ export default {
         '“Several team leaders told me they did not feel heard. You should listen better and spend less time on your phone in the reviews.”',
       ],
       answer: '“I saw you looking at your phone during two presentations; after that the third team leader kept their red number short and asked nothing. What did you want from it?”',
-      close: '“Next time, put your phone away and show more interest in what the team leaders present. It would make the review a lot more useful for everyone.”',
       why: 'Good feedback names specific behaviour and its effect, and then asks what they wanted to achieve; the statement that says what you saw and what followed does exactly that. “Uninterested” is a judgement, “several team leaders told me” is hearsay, and “put your phone away” is advice without saying what you saw or what it caused.',
     },
     {
@@ -795,7 +781,6 @@ export default {
         lesson: 'pm.perform.signals',
         quote: 'Compare the target with the limits: a target inside them will be met and missed by chance.',
       },
-      kind: 'best',
       q: 'A call centre’s weekly complaints have a stable average of 42 and natural limits of 30 and 54. The target is at most 60 complaints a week. After twelve green weeks, the director declares the complaint problem solved. What is the best response?',
       options: [
         'Agree: twelve weeks in a row below target is a clear sign of improvement, and the team deserves credit for it',
@@ -804,7 +789,6 @@ export default {
         'The target lies beyond the natural limits, so green says nothing; the question is whether about 42 a week is good enough for customers',
       ],
       answer: 'The target lies beyond the natural limits, so green says nothing; the question is whether about 42 a week is good enough for customers',
-      close: 'Tighten the target to 50 at once, so that it says something again, and review it after a quarter',
       why: 'A target above the upper limit is met in every normal week, so a green week carries no information and the process has not changed. The question is whether the stable level of about 42 is good enough for customers; if not, the system must change. A tighter target of 50 would sit inside the limits and be met and missed by chance, and recomputing limits needs a real change first.',
     },
     {

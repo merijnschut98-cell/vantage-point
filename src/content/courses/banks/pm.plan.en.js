@@ -174,11 +174,9 @@ export default {
       topic: 'schedule',
       level: 2,
       source: { lesson: 'pm.plan.method', quote: 'Experts doubt whether pilots prove much: a pilot with extra attention often scores better than the rollout will.' },
-      kind: 'best',
       q: 'A pilot of a new checklist in one region scored well, but the pilot team had extra attention from the project team. What is the best way to treat the result?',
       options: ['Report it as proof that the rollout will score the same, since a pilot has an end date and a way back', 'Call the result probably too rosy, or repeat it with the same people and conditions as the rollout will have', 'Discard it, because a pilot in one region is no guide to the rollout in the other regions', 'Extend the pilot by a few weeks, so that the extra attention fades away and the result settles down'],
       answer: 'Call the result probably too rosy, or repeat it with the same people and conditions as the rollout will have',
-      close: 'Extend the pilot by a few weeks, so that the extra attention fades away and the result settles down',
       why: 'A pilot with extra attention often scores better than the rollout will, so the result is probably too rosy. Either say so, or run the pilot with the same people and conditions as the rollout. Extending it a little does not remove the effect of the extra attention, discarding it throws away a useful trial, and calling it proof ignores the difference between the pilot and the rollout.',
     },
     {
