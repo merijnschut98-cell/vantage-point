@@ -1215,3 +1215,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Onder druk" and "Gesprek" wired in, hidden | opus | - | - | - | started, on top of struct-app |
 | 2026-12-24 | "Gesprek" practice test, blind review | sonnet | - | - | - | 39 of 40; six with a second answer or a missing fact repaired |
 | 2026-12-24 | "Structuren" final review and opening | opus | 75 | 106 min | 360k | open; next lesson, cut-off button and nine options repaired |
+| 2026-12-24 | Compact card layout review (card-room) | opus | 65 | 132 min | 266k | A and B can go live; nine faults repaired; waits for Merijn's choice |
+| 2026-12-24 | Playful touches, third 22 | sonnet | 38 | 12 min | 231k | review running |
+| 2026-12-24 | Long cards batch 2 (Projecten, 107 texts) | sonnet | 32 | 12 min | 210k | review running |
+| 2026-12-24 | v799 release (Structuren, long and split cards) | opus (main) | - | - | - | 3274 pass, all browser suites 0 |
