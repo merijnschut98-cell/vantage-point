@@ -691,6 +691,7 @@ export default {
       title: 'Loading, temperature and ageing',
       pre: [
         {
+          lintOk: 'Operations count for switches, so it seems to hold here too; for a transformer heat is what counts.',
           q: 'What mainly determines how fast a transformer ages?',
           options: ['The temperature of its paper insulation', 'Its calendar age, counted in years', 'The number of switching actions it has made', 'The number of years since its last maintenance'],
           answer: 'The temperature of its paper insulation',
@@ -1127,6 +1128,7 @@ export default {
           why: 'The rate of change matters as much as the level: a fourfold rise in two months shows an active fault, and acetylene points to arcing.',
         },
         {
+          lintOk: 'Water in oil is a real test on the same oil sample, so it tempts; furans come from the paper.',
           q: 'For a 35-year-old transformer the owner wants to estimate the remaining life from an oil analysis. What does the furan result tell them?',
           options: ['How far the paper has broken down', 'Whether the tap changer is arcing right now', 'How much water the oil can still absorb', 'The fire point of the oil in the tank'],
           answer: 'How far the paper has broken down',
@@ -1467,6 +1469,7 @@ export default {
           why: 'Paper in oil insulates well only while it stays dry and sealed, so the lead sheath keeps moisture out. The steel armour is what protects against damage.',
         },
         {
+          lintOk: 'Lightning is a well-known cause of faults; for cables in the ground digging wins by far.',
           q: 'What is the most common external cause of cable damage?',
           options: ['Lightning strikes on overhead parts', 'Frost heaving the ground in winter', 'Rodents gnawing through the sheath', 'Digging by excavators and drills'],
           answer: 'Digging by excavators and drills',
@@ -1717,6 +1720,7 @@ export default {
       title: 'Testing cables before they fail',
       pre: [
         {
+          lintOk: 'Going by age is what many planners do when they lack data; it says little about one section.',
           q: 'An operator wants to know which of its old PILC cable sections are closest to failure, without digging. Which measurement gives the most direct information?',
           options: ['A visual check of the cable route from the street', 'Looking up the age of the section in the records', 'Measuring the copper resistance of the conductor', 'A partial-discharge measurement on the cable'],
           answer: 'A partial-discharge measurement on the cable',
@@ -2501,10 +2505,10 @@ export default {
           why: 'A transformer stays in the grid for decades, so its losses and failures cost more than a purchase-price gap, and delivery time decides whether a project goes ahead. That is why award criteria go beyond price.',
         },
         {
-          q: 'Which EU rules apply when a Dutch grid operator tenders transformers above the threshold?',
-          options: ['The Utilities Directive (2014/25/EU)', 'The Ecodesign Regulation for losses', 'No EU rules: grid operators buy freely', 'The Machinery Regulation for equipment'],
+          q: 'Which EU rules decide how a Dutch grid operator must tender transformers above the threshold?',
+          options: ['The Utilities Directive (2014/25/EU)', 'The Ecodesign Regulation for losses', 'No EU rules: grid operators buy freely', 'The general Public Procurement Directive (2014/24/EU)'],
           answer: 'The Utilities Directive (2014/25/EU)',
-          why: 'Grid operators are utilities; above the threshold they must tender under the Utilities Directive. Ecodesign sets the loss limits, not the procedure.',
+          why: 'Grid operators are utilities; above the threshold they must tender under the Utilities Directive. Directive 2014/24/EU is for ordinary public contracts. Ecodesign sets the loss limits, not the procedure.',
         },
         {
           q: 'In a framework contract, why do buyers often index copper and steel prices?',

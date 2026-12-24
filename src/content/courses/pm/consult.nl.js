@@ -491,6 +491,7 @@ export default {
           why: 'Als je verdient aan een hoger besparingscijfer, is je analyse van dat cijfer niet meer neutraal.',
         },
         {
+          lintOk: 'Betaalafspraken horen ook bij een gesprek over de fee; ze komen na de waarde, niet ervoor.',
           q: 'Wat spreek je in het waardegesprek met de klant af voordat je een fee noemt?',
           hint: 'Bedenk wat duidelijk moet zijn voordat de klant een bedrag hoog of laag kan noemen.',
           options: ['Je dagtarief, het aantal dagen en de reiskosten', 'De doelen, hoe ze gemeten worden, en wat ze waard zijn', 'Wat de klant in het verleden aan adviseurs betaalde', 'Hoe de fee wordt gefactureerd en wanneer die betaald wordt'],

@@ -454,6 +454,7 @@ export default {
           why: 'Nullastverlies loopt het hele jaar, wat de belasting ook is; belastingverlies groeit met de belasting in het kwadraat, dus bij dubbele stroom is het vier keer zo groot.',
         },
         {
+          lintOk: 'Ook een bedrag per kW en ook over de levensduur te rekenen; het gaat om verlies, niet om onderhoud.',
           q: 'Een inkoper vergelijkt twee offertes met verlieskapitalisatie en ziet in de formule een A-waarde staan. Waar staat die A-waarde voor?',
           hint: 'De inkoper wil één bedrag om twee offertes te vergelijken. Wat kost elke transformator hem nog naast de aankoopprijs?',
           options: ['De prijs van één kW transformatorvermogen', 'De waarde vandaag van één kW nullastverlies over de levensduur', 'De jaarlijkse onderhoudskosten van één kW transformatorvermogen', 'De boete per kW die een leverancier boven de Ecodesigngrens betaalt'],
@@ -691,6 +692,7 @@ export default {
       title: 'Belasting, temperatuur en veroudering',
       pre: [
         {
+          lintOk: 'Schakelhandelingen tellen bij schakelaars, dus het lijkt ook hier te gelden; bij een transformator telt warmte.',
           q: 'Wat bepaalt vooral hoe snel een transformator veroudert?',
           options: ['De temperatuur van de papierisolatie', 'Zijn leeftijd in kalenderjaren', 'Het aantal schakelhandelingen dat hij maakte', 'Het aantal jaren sinds het laatste onderhoud'],
           answer: 'De temperatuur van de papierisolatie',
@@ -956,12 +958,14 @@ export default {
           why: 'Bij normale cyclische belasting van een distributietransformator begrenst de gids de stroom op 1,5 keer nominaal en de topolie op 105 °C, naast de hotspot van 120 °C. Bij noodbelasting liggen de grenzen hoger.',
         },
         {
+          lintOk: 'Zonnepanelen leveren gelijkstroom, dus dit klinkt technisch; de omvormer maakt er wisselstroom van.',
           q: 'Waarom is een lange zonnepiek op een hete zomermiddag vaak zwaarder voor een station dan een korte winterpiek van dezelfde grootte?',
           options: ['Zonnestroom is gelijkstroom, die de wikkelingen meer verwarmt', 'Warme lucht, en een piek lang genoeg om de olie op te warmen', 'De aftakschakelaar staat ’s zomers in een heel andere stand', 'Zomerlucht bevat meer vocht, wat de isolatie sneller aantast'],
           answer: 'Warme lucht, en een piek lang genoeg om de olie op te warmen',
           why: 'Warme lucht koelt slechter, en een piek van uren laat de olie op volle temperatuur komen; een korte winterpiek in koude lucht niet.',
         },
         {
+          lintOk: 'Een regelschakelaar die vastloopt door hitte is een geloofwaardige schade; de les noemt gasbellen in de isolatie.',
           q: 'Wat kan er gebeuren boven een hotspot van zo’n 140 °C, ook kortstondig?',
           options: ['De olie wordt stroperig en stroomt niet meer naar de ribben', 'De aftakschakelaar blokkeert vast in zijn huidige stand', 'De nullastverliezen stijgen blijvend', 'Er ontstaan gasbellen die een doorslag kunnen geven'],
           answer: 'Er ontstaan gasbellen die een doorslag kunnen geven',
@@ -1467,6 +1471,7 @@ export default {
           why: 'Papier in olie isoleert alleen goed zolang het droog en afgesloten blijft, dus houdt de loodmantel het vocht buiten. Het stalen pantser beschermt tegen beschadiging.',
         },
         {
+          lintOk: 'Bliksem is een bekende oorzaak van storingen; bij kabels in de grond wint graafwerk ruim.',
           q: 'Wat is de meest voorkomende externe oorzaak van kabelschade?',
           options: ['Blikseminslag op bovengrondse delen', 'Vorst die de grond in de winter optilt', 'Knaagdieren die door de mantel knagen', 'Graafwerk door graafmachines'],
           answer: 'Graafwerk door graafmachines',
@@ -1540,6 +1545,7 @@ export default {
       title: 'Kabelstoringen en herstel',
       pre: [
         {
+          lintOk: 'Aggregaten zijn wat mensen bij een grote storing zien staan; omschakelen brengt de meesten eerder terug.',
           q: 'Een MS-kabel valt uit en 2.000 klanten zitten zonder stroom. Wat brengt de meesten van hen meestal als eerste terug?',
           options: ['Omschakelen, zodat ze van de andere kant gevoed worden', 'Het beschadigde stuk kabel meteen repareren', 'Mobiele aggregaten bij de getroffen straten neerzetten', 'De fout eerst opsporen met een stootgenerator, daarna pas omschakelen'],
           answer: 'Omschakelen, zodat ze van de andere kant gevoed worden',
@@ -1824,6 +1830,7 @@ export default {
           why: 'Tan delta meet verliezen over de hele isolatie; losse zwakke plekken vind je met PD.',
         },
         {
+          lintOk: 'Verwart de twee kabelsoorten: de test werkt ook op papier, het bezwaar is de extra belasting.',
           q: 'Waarom kan een offline test op verhoogde spanning omstreden zijn bij oude GPLK-kabel?',
           options: ['Hij kan een zwakke mof laten falen', 'Hij verdrijft vocht en maakt de kabel beter', 'Hij werkt wel op XLPE, maar niet op papier', 'Hij vraagt een langere onderbreking dan de reparatie zelf'],
           answer: 'Hij kan een zwakke mof laten falen',
@@ -1999,6 +2006,7 @@ export default {
           why: 'De uitgedroogde grond geleidt warmte slechter, dus de kabel wordt nog heter.',
         },
         {
+          lintOk: 'Meten en beveiligen worden vaak verward: DTS meet de temperatuur en schakelt zelf niets.',
           q: 'Een netbeheerder laat naast een zwaar belast MS-tracé een glasvezel voor DTS meelopen. Wat voegt DTS toe aan het tracé?',
           hint: 'Wat begrenst dit zwaar belaste tracé, en waar erlangs kan dat het ergst zijn?',
           options: ['Elke meter een temperatuurmeting', 'Een meting van partiële ontlading langs het tracé', 'Automatisch afschakelen bij oververhitting', 'Een tweede, parallelle kabel als reserve'],
@@ -2154,12 +2162,14 @@ export default {
           why: 'Een ontwerp dat niet past bij de straat geeft herstelwerk: opnieuw tekenen, mogelijk een nieuwe vergunning en een nieuwe plek in de ploegplanning. Dat kost veel meer dan de gewonnen week. De capaciteitscheck gaat over ruimte op het net, niet over wat er in de straat ligt.',
         },
         {
+          lintOk: 'TenneT is de naam die iedereen kent; kleine aansluitingen hangen aan het lokale net.',
           q: 'Hoe wordt een kleine aansluiting tot 3 × 80 A meestal aangesloten?',
           options: ['Rechtstreeks op de MS-ring in de straat', 'Op de LS-kabel in de straat voor de deur', 'Op een eigen kleine transformator ter plaatse', 'Op het hoogspanningsnet van TenneT'],
           answer: 'Op de LS-kabel in de straat voor de deur',
           why: 'Kleine aansluitingen hangen aan het lokale LS-net.',
         },
         {
+          lintOk: 'Toetst of je grootte aan spanningsniveau koppelt; dit is het ene uiterste, het 150 kV-net het andere.',
           q: 'Wat krijgt een grote klant van een paar honderd kVA of meer meestal?',
           options: ['Een gewone huisaansluiting van 3 × 25 A, als een woning', 'Twee of drie aansluitingen van 3 × 80 A naast elkaar', 'Een directe aansluiting op het 150 kV-net van TenneT', 'Een MS-aansluiting met een eigen station of MS-ruimte'],
           answer: 'Een MS-aansluiting met een eigen station of MS-ruimte',
@@ -2501,10 +2511,11 @@ export default {
           why: 'Een transformator blijft tientallen jaren in het net, dus zijn verliezen en storingen kosten meer dan een verschil in aanschafprijs, en de levertijd bepaalt of een project doorgaat. Daarom gaan gunningscriteria verder dan prijs.',
         },
         {
-          q: 'Welke EU-regels gelden als een Nederlandse netbeheerder transformatoren boven de drempel aanbesteedt?',
-          options: ['De Speciale-sectorenrichtlijn (2014/25/EU)', 'De Ecodesignverordening voor verliezen', 'Geen: netbeheerders kopen vrij in', 'De Machineverordening voor technische apparatuur'],
+          lintOk: 'De bekendste aanbestedingsrichtlijn, maar voor gewone overheidsopdrachten; netbeheerders vallen onder de speciale sectoren.',
+          q: 'Welke EU-regels bepalen hoe een Nederlandse netbeheerder transformatoren boven de drempel moet aanbesteden?',
+          options: ['De Speciale-sectorenrichtlijn (2014/25/EU)', 'De Ecodesignverordening voor verliezen', 'Geen: netbeheerders kopen vrij in', 'De algemene aanbestedingsrichtlijn (2014/24/EU)'],
           answer: 'De Speciale-sectorenrichtlijn (2014/25/EU)',
-          why: 'Netbeheerders vallen onder de speciale sectoren; boven de drempel moeten ze volgens die richtlijn aanbesteden. Ecodesign stelt de verliesgrenzen, niet de procedure.',
+          why: 'Netbeheerders vallen onder de speciale sectoren; boven de drempel moeten ze volgens die richtlijn aanbesteden. Richtlijn 2014/24/EU is voor gewone overheidsopdrachten. Ecodesign stelt de verliesgrenzen, niet de procedure.',
         },
         {
           q: 'Waarom indexeren kopers in een raamcontract vaak de koper- en staalprijzen?',

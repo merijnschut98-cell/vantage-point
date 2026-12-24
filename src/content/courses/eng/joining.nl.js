@@ -321,6 +321,7 @@ export default {
           why: 'Een deel van de boogwarmte gaat verloren aan de omgeving. Voor MAG rekent EN 1011-1 met een rendement van 0,8 en voor TIG met 0,6.',
         },
         {
+          lintOk: 'Volt en ampère blijven gelijk, dus wie de snelheid vergeet denkt dat de warmte ook gelijk blijft.',
           q: 'De lasser gaat van 400 naar 200 mm per minuut, met dezelfde volt en ampère. Wat gebeurt er met de warmte-inbreng?',
           options: [
             'Die halveert',
@@ -531,6 +532,7 @@ export default {
           why: 'Het certificaat moet elke zes maanden bevestigd worden; wie langer dan zes maanden niet binnen het bereik last, verliest het.',
         },
         {
+          lintOk: 'De lasstroom staat ook in de lasmethode, dus controleren lijkt logisch; het gas zelf is hier de variabele die verandert.',
           q: 'De productie wil van argon met 18% CO₂ overstappen op zuiver CO₂ bij een gekwalificeerde lasmethode. Wat checkt de lasingenieur?',
           options: [
             'Niets: het gas hoort niet bij de lasmethode',
@@ -1241,6 +1243,7 @@ export default {
       title: 'Laspunten controleren: peeltest, ultrasoon en adaptieve regeling',
       pre: [
         {
+          lintOk: 'Een vreemde breuk wijten aan de test is een gewone reflex; de les leest er een te klein of bros punt in.',
           q: 'Bij een peeltest scheurt een laspunt dwars door het lasvlak in plaats van een knoopje uit de plaat te trekken. Wat zegt dat?',
           options: [
             'Het punt is verdacht: te klein of te bros',
@@ -1364,6 +1367,7 @@ export default {
           why: 'Zonder doorgesmolten lens komt het geluid niet in de onderste plaat.',
         },
         {
+          lintOk: 'De elektrode wordt echt warm, dus meten lijkt logisch; de regeling volgt weerstand of kapbeweging.',
           q: 'Een adaptieve regeling stuurt het punt bij terwijl het wordt gelast. Welk signaal gebruikt de regeling daarvoor?',
           options: [
             'De weerstand of de kapbeweging',
@@ -1736,12 +1740,13 @@ export default {
       said: 'Wat engineers zeggen: “Van buiten ziet hij er prachtig uit, maar het ultrasoon onderzoek laat geen binding op de flank zien, de schuine kant van de plaat: de las is daar nooit in opgesmolten. Ze hebben veel te snel gelast.”',
       recall: [
         {
+          lintOk: 'Een verkeerde spanning is een echte oorzaak van lasfouten; te hoog geeft juist meer warmte, geen koude flank.',
           q: 'Bij de lassen van één lasser vindt ultrasoon onderzoek bindingsfouten op de flank, terwijl gas en draad in orde zijn. Welke oorzaak past het best?',
           options: [
             'De toorts stond van de flank af gericht',
             'De lasspanning stond te hoog',
             'De draad was te dik voor de toorts',
-            'De platen waren te veel voorgewarmd vooraf',
+            'De platen waren te sterk voorgewarmd',
           ],
           answer: 'De toorts stond van de flank af gericht',
           why: 'Staat de toorts van de flank af, dan verwarmt de boog die flank te weinig om te smelten, en blijft het lasmetaal er alleen tegenaan liggen. Hoe de bovenkant eruitziet zegt daar niets over.',
@@ -1866,6 +1871,7 @@ export default {
       title: 'Lasinspectie, LMB en LMK',
       pre: [
         {
+          lintOk: 'Vier papieren die in dezelfde lasmap zitten; wie de afkorting niet kent haalt rapport en instructie door elkaar.',
           q: 'Wat is een LMB (lasmethodebeschrijving, in het Engels WPS)?',
           hint: 'Lees de naam voluit. Welke van de vier papieren gebruikt een lasser, welke een keurder en welke een tekenaar?',
           options: [
@@ -1985,6 +1991,7 @@ export default {
           why: 'UT vindt platte fouten binnenin de las, zoals bindingsfouten.',
         },
         {
+          lintOk: 'De twee namen omgedraaid, precies de verwisseling die op de vloer voorkomt.',
           q: 'Wat is het verschil tussen een LMK (WPQR) en een LMB (WPS)?',
           hint: 'Eén van de twee ontstaat in het lab, de andere ligt op de werkplek. Welke vraag beantwoordt elk?',
           options: [
@@ -2939,15 +2946,16 @@ export default {
       title: 'Aandraaimethoden en de spreiding in voorspanning',
       pre: [
         {
+          lintOk: 'De grofste methode, als ondergrens naast twee manieren om op moment aan te draaien; één makkelijke fout van de drie.',
           q: 'Welke aandraaimethode geeft de kleinste spreiding in voorspanning?',
           options: [
             'Op moment met een klikmomentsleutel',
-            'Met een slagmoersleutel op een hoge stand',
+            'Op moment met een elektronische sleutel',
             'Op gevoel, met een gewone ratel',
             'Hoek- of vloeigrensgestuurd',
           ],
           answer: 'Hoek- of vloeigrensgestuurd',
-          why: 'VDI 2230 geeft voor aandraaien op moment een aanhaalfactor van 1,4 tot 1,6, voor hoek en vloeigrens 1,2 tot 1,4. Lager is minder spreiding.',
+          why: 'VDI 2230 geeft voor aandraaien op moment een aanhaalfactor van 1,4 tot 1,6, voor hoek en vloeigrens 1,2 tot 1,4. Lager is minder spreiding. Een elektronische sleutel meet het moment beter, maar de wrijving blijft verschillen.',
         },
       ],
       parts: [
@@ -3364,13 +3372,13 @@ export default {
         {
           q: 'Waarom kun je aluminium niet zomaar aan staal puntlassen?',
           options: [
-            'Het is te duur per las',
+            'De zinklaag op het staal houdt de stroom tegen',
             'Aluminium is te zacht voor een laslens van staal',
-            'Ze vormen een brosse laag en smelten ver uiteen',
-            'Het mag wel, maar de cyclustijd is veel te lang',
+            'Brosse menglaag, en de smeltpunten liggen ver uiteen',
+            'Aluminium geleidt slecht, dus het punt wordt niet warm',
           ],
-          answer: 'Ze vormen een brosse laag en smelten ver uiteen',
-          why: 'Aluminium smelt rond 660 °C, staal rond 1.500 °C, en waar ze mengen ontstaan brosse ijzer-aluminiumkristallen.',
+          answer: 'Brosse menglaag, en de smeltpunten liggen ver uiteen',
+          why: 'Aluminium smelt rond 660 °C, staal rond 1.500 °C, en waar ze mengen ontstaan brosse ijzer-aluminiumkristallen. Aluminium geleidt stroom juist goed, en zink ook.',
         },
       ],
       parts: [
@@ -3593,6 +3601,7 @@ export default {
       title: 'Lijmen in productie: voorbehandelen, doseren, uitharden',
       pre: [
         {
+          lintOk: 'Een slechte uitkomst wijten aan de test is een gewone reflex; het kale deel wijst op de hechting.',
           q: 'Een lijmverbinding breekt in de test. Op het ene deel zit alle lijm, het andere is kaal. Wat zegt dat?',
           options: [
             'De lijm was sterker dan het deel waarop hij zat',
@@ -4023,6 +4032,7 @@ export default {
       title: 'Een verbindingsmethode kiezen: materialen, corrosie, demontage en kosten',
       pre: [
         {
+          lintOk: 'Twee metalen in hetzelfde water: denken dat ze gelijk opgaan is het misverstand dat deze vraag test.',
           q: 'Aluminium en staal raken elkaar in een natte omgeving. Welk metaal corrodeert?',
           options: ['Het staal', 'Het aluminium', 'Allebei evenveel', 'Geen van beide'],
           answer: 'Het aluminium',

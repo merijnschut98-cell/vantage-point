@@ -168,9 +168,9 @@ export default {
       pre: [
         {
           q: 'A plant measures 900 kW during production and 350 kW on a Sunday with no production at all. What does the 350 kW mainly show?',
-          options: ['A fault in the main electricity meter', 'The power of the office lighting', 'Losses in the grid operator’s cables', 'Base load: partly needed, partly waste'],
+          options: ['A fault in the main electricity meter', 'The power the plant has contracted', 'The monthly peak the grid operator charges for', 'Base load: partly needed, partly waste'],
           answer: 'Base load: partly needed, partly waste',
-          why: 'Some base load is needed (cooling, IT, safety); the rest is often compressors, fans and machines left on.',
+          why: 'Some base load is needed (cooling, IT, safety); the rest is often compressors, fans and machines left on. The monthly peak is the highest quarter-hour, and here that falls during production.',
         },
       ],
       parts: [
@@ -266,7 +266,7 @@ export default {
         },
         {
           q: 'A Dutch plant in a congested grid area wants to install a large electric boiler. What is the first question?',
-          options: ['Which boiler brand has the best efficiency rating', 'Whether the kW fit the contracted capacity', 'How many kWh it will use in a year', 'Which supplier can deliver it fastest'],
+          options: ['Whether its steam is cheaper than from a gas boiler', 'Whether the kW fit the contracted capacity', 'How many kWh it will use in a year', 'How much CO₂ it will save the plant'],
           answer: 'Whether the kW fit the contracted capacity',
           why: 'With congestion, the limit is kW capacity on the connection, not the energy price; if it doesn’t fit, ask whether it can run when the grid has room.',
         },
@@ -424,9 +424,9 @@ export default {
         },
         {
           q: 'A plant with many VFDs has a capacitor bank whose fuses keep blowing. What is the most likely cause?',
-          options: ['The bank is too small for the plant’s load', 'The grid frequency drifts during the day', 'The motors are overloaded on the night shift', 'Resonance with drive harmonics: no detuning'],
+          options: ['The bank is too small for the plant’s load', 'The starting current of the motors on the drives', 'The bank overcompensates and feeds back', 'Resonance with drive harmonics: no detuning'],
           answer: 'Resonance with drive harmonics: no detuning',
-          why: 'Capacitors and the transformer resonate near the 5th or 7th harmonic; a detuned bank moves that resonance below them.',
+          why: 'Capacitors and the transformer resonate near the 5th or 7th harmonic; a detuned bank moves that resonance below them. Motors on a drive actually start gently, and overcompensation mainly raises the voltage.',
         },
         {
           q: 'Which of these loads cause a low power factor? Choose all that apply.',
@@ -1090,6 +1090,7 @@ export default {
       title: 'A motor repair-or-replace policy',
       pre: [
         {
+          lintOk: 'With a new motor the bill for connecting it stands out; over 15 years electricity is far more.',
           q: 'A motor runs most of the year for 15 years. Which cost is usually the biggest over its life?',
           options: ['The electricity it uses', 'Its purchase price', 'Repairs and rewinds', 'Installation and cabling'],
           answer: 'The electricity it uses',
@@ -1404,6 +1405,7 @@ export default {
       title: 'VFDs and energy: where they save',
       pre: [
         {
+          lintOk: 'A quarter is the right factor for the pressure; mixing up the pump laws is what this question tests.',
           q: 'A pump runs at half its speed, set by a variable frequency drive. Roughly what happens to its flow?',
           options: ['It stays the same', 'It drops to about half', 'It drops to about a quarter', 'It drops to about an eighth'],
           answer: 'It drops to about half',
@@ -1978,7 +1980,7 @@ export default {
         },
         {
           q: 'One machine needs 7.5 bar; everything else works at 6 bar. The network runs at 8 bar. What is the best approach?',
-          options: ['Keep the whole network at 8 bar, to be safe', 'Boost that machine locally, lower the rest', 'Raise the network to 9 bar for some margin', 'Add a second compressor so 8 bar holds'],
+          options: ['Keep the whole network at 8 bar, to be safe', 'Boost that machine locally, lower the rest', 'Set the network to 7.5 bar, as that machine needs', 'Add a second compressor so 8 bar holds'],
           answer: 'Boost that machine locally, lower the rest',
           why: 'A booster or a bigger supply line for that one machine lets the network drop; one demanding user shouldn’t set the pressure, and the energy cost, for the whole plant.',
         },
@@ -2138,6 +2140,7 @@ export default {
           why: 'Speed is flow divided by area: 0.0005 m³/s on 0.01 m² gives 50 mm/s. The load sets the pressure, not the speed.',
         },
         {
+          lintOk: 'Thick oil and high pressure are often linked in people’s minds; the load sets the pressure.',
           q: 'In a hydraulic system, what sets the pressure?',
           options: ['The size and speed of the pump', 'The load, up to the relief valve setting', 'The volume of oil in the tank', 'The viscosity grade of the oil used'],
           answer: 'The load, up to the relief valve setting',
@@ -2298,9 +2301,9 @@ export default {
         },
         {
           q: 'One packaging machine needs very dry air. An engineer proposes a desiccant dryer at −40 °C dew point for the whole plant. What do you ask first?',
-          options: ['Which compressor brand fits the dryer best', 'Whether the dryer can be placed outside', 'Whether the plant pressure can go up a bar', 'Which users really need air that dry'],
+          options: ['How much air such a dryer uses for itself', 'Whether the dryer can be placed outside', 'Whether a refrigerant dryer also reaches −40 °C', 'Which users really need air that dry'],
           answer: 'Which users really need air that dry',
-          why: 'A desiccant dryer uses part of the air to regenerate; drying everything for one user wastes energy. A local dryer may do.',
+          why: 'A desiccant dryer uses part of the air to regenerate; drying everything for one user wastes energy. A local dryer may do. A refrigerant dryer gets no lower than about +3 °C.',
         },
         {
           q: 'System A delivers air at 6 kW per m³/min, system B at 9. The electricity price is the same. What is right?',

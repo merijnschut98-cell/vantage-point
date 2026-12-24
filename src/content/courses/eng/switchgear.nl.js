@@ -338,6 +338,7 @@ export default {
       title: 'Hoe een vermogensschakelaar stroom onderbreekt',
       pre: [
         {
+          lintOk: 'Wie relais en schakelaar door elkaar haalt, denkt dat het uitschakelsignaal de stroom al stopt; dan loopt hij nog.',
           q: 'Op welk moment stopt een vermogensschakelaar in een wisselstroomnet echt de stroom?',
           options: ['Bij een stroomnuldoorgang, als de boog dooft', 'Op het moment dat de contacten uit elkaar gaan', 'Als het beveiligingsrelais zijn uitschakelsignaal geeft', 'Nadat de stroom is teruggebracht tot de belastingstroom'],
           answer: 'Bij een stroomnuldoorgang, als de boog dooft',
@@ -604,6 +605,7 @@ export default {
           why: 'Een waarde is alleen bewezen als het ontwerp op die stroom beproefd is; er stevig uitzien is geen bewijs.',
         },
         {
+          lintOk: 'Dat de toezichthouder zo’n geval beslist klinkt logisch als twee klanten botsen; de les legt het bij de eigenaar.',
           q: 'De gasmotoren van een nieuwe klant verhogen het kortsluitvermogen bij de aansluiting van een buurman tot boven de waarde van diens installatie. Wie besluit over de eigen installatie van de buurman?',
           options: ['De nieuwe klant, die de verandering veroorzaakt', 'De buurman, als eigenaar van de installatie', 'De installateur die de installatie ooit bouwde', 'De toezichthouder ACM, per geval'],
           answer: 'De buurman, als eigenaar van de installatie',
@@ -761,11 +763,12 @@ export default {
           why: 'De RMU koppelt het netstation in de ring en voedt de transformator.',
         },
         {
+          lintOk: 'Dat nieuwere techniek ook goedkoper is, is een gewone gok; de les noemt de compacte bouw als voordeel.',
           q: 'Wat is het grootste voordeel van een gasgeïsoleerde installatie ten opzichte van een luchtgeïsoleerde?',
           hint: 'Bedenk wat voorkomt dat delen onder spanning overslaan, en wat er verandert als dat materiaal beter wordt.',
-          options: ['Hij is veel compacter', 'Hij is goedkoper in aanschaf', 'Hij is goedkoper af te voeren', 'Hij is makkelijker op locatie te repareren'],
+          options: ['Hij is veel compacter', 'Hij is goedkoper in aanschaf', 'Hij onderbreekt zwaardere kortsluitingen', 'Hij is makkelijker op locatie te repareren'],
           answer: 'Hij is veel compacter',
-          why: 'SF6 isoleert veel beter dan lucht, dus de delen kunnen dichter op elkaar.',
+          why: 'SF6 isoleert veel beter dan lucht, dus de delen kunnen dichter op elkaar. Hoe zwaar een kortsluiting mag zijn, hangt af van de vermogensschakelaar, niet van het isolatiegas.',
         },
         {
           q: 'Wat gebruiken SF6-vrije MS-alternatieven meestal?',
@@ -827,6 +830,7 @@ export default {
       title: 'Distributieautomatisering',
       pre: [
         {
+          lintOk: 'Wachten op de reparatie is wat wie de ring niet kent verwacht; de voeding kan van de andere kant komen.',
           q: 'Een MS-ring heeft in een paar netstations schakelaars die op afstand bediend worden. Hoe lang duurt het na een kabelstoring meestal om de meeste klanten terug te schakelen?',
           options: ['Zo’n dag, tot de ploeg de fout gevonden heeft', 'Minuten in plaats van één à twee uur', 'Even lang als zonder automatisering', 'Pas als de kabel gerepareerd is'],
           answer: 'Minuten in plaats van één à twee uur',
@@ -925,12 +929,14 @@ export default {
           why: 'Foutstroom loopt van de bron tot aan de fout, niet verder.',
         },
         {
+          lintOk: 'Afstand klinkt als de reden om iets op afstand te bedienen; het gaat om plekken die de ring goed verdelen.',
           q: 'Waarom automatiseren netbeheerders niet elk netstation?',
-          options: ['De wet verbiedt afstandsbediening van schakelaars in netstations', 'Afstandsbediening werkt het best in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
+          options: ['Het kan pas als de hele ring eerst met zelfherstellende logica is uitgerust', 'Afstandsbediening werkt het best in stations die ver van het onderstation liggen', 'Kortsluitverklikkers geven in de andere stations al dezelfde tijdwinst', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
           answer: 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel',
-          why: 'Twee of drie schakelpunten verdelen de ring in stukken die je los kunt terugschakelen.',
+          why: 'Twee of drie schakelpunten verdelen de ring in stukken die je los kunt terugschakelen. Een verklikker wijst het defecte stuk aan, maar schakelen moet daar nog met de hand.',
         },
         {
+          lintOk: 'Relais en ringlogica worden vaak verward: de logica schakelt na de beveiliging, zij vervangt die niet.',
           q: 'Een netbeheerder voert een zelfherstellende ring in voor zijn MS-net. Wat doet die ring bij een kabelstoring?',
           hint: 'Bedenk wat een ploeg moet doen voordat het licht weer brandt, lang voordat de kapotte kabel hersteld is.',
           options: ['Hij vindt, scheidt en herstelt automatisch, vaak binnen een minuut', 'Hij repareert het defecte kabelstuk zelf, zonder dat er een monteur nodig is', 'Hij voorkomt storingen door kabels die te warm lopen vooraf af te schakelen', 'Hij vervangt de beveiligingsrelais in het onderstation door software'],
@@ -1086,6 +1092,7 @@ export default {
           why: 'Dicht werken beide secties en hun transformatoren samen; de prijs is een hoger kortsluitvermogen.',
         },
         {
+          lintOk: 'De koeling van de transformator lijkt ook vitaal bij een storing; zij draait op de gewone voeding, niet op de batterij.',
           q: 'Een monteur zoekt uit welke delen van een onderstation aan de stationsbatterij hangen. Welke zijn dat?',
           hint: 'Vraag je af welke delen nog moeten werken als de wisselspanning weg is, om te beveiligen en te schakelen.',
           options: ['De relais, de uitschakelspoelen en de verbinding voor afstandsbediening', 'De vermogenstransformator en zijn koeling', 'De kantoorcomputers van het bedrijfsvoeringscentrum', 'De meters waarmee de netbeheerder zijn klanten afrekent'],
@@ -1093,6 +1100,7 @@ export default {
           why: 'De batterij voedt wat bij een fout moet werken: relais, uitschakelspoelen en afstandsbediening. De transformator en de kantoorapparatuur draaien op de gewone voeding.',
         },
         {
+          lintOk: 'Een verouderde instelling is een echte verborgen fout uit deze module, maar de bewaking kijkt naar de bedrading.',
           q: 'Een veld heeft een stille fout in zijn uitschakelcircuit. Wat meldt de uitschakelcircuitbewaking?',
           hint: 'Kijk naar de naam: er wordt een circuit bewaakt. Wat kan er met een circuit misgaan zonder dat iemand het merkt?',
           options: ['Een beveiligingsinstelling die niet meer bij het nieuwe net past', 'Een schakelaar die te veel schakelingen heeft gedaan', 'Een fout op het veld voordat het relais hem ziet', 'Een onderbreking in de bedrading van relais naar uitschakelspoel'],
@@ -1438,10 +1446,11 @@ export default {
           why: 'Anders schakelt hij af bij normale belasting of mist hij echte fouten.',
         },
         {
+          lintOk: 'De aardingsweerstand wordt echt gemeten, bij een inspectie; het woord aarde leidt je erheen, maar het relais kijkt naar stroom.',
           q: 'Wat meet aardfoutbeveiliging meestal?',
-          options: ['De spanning tussen twee van de fasen', 'De temperatuur van de kabelisolatie', 'De som van de drie fasestromen', 'De arbeidsfactor van de belasting'],
+          options: ['De spanning tussen twee van de fasen', 'De stroom in de zwaarst belaste fase', 'De som van de drie fasestromen', 'De aardingsweerstand van het station'],
           answer: 'De som van de drie fasestromen',
-          why: 'In een gezond net is de som nul; stroom die naar aarde weglekt maakt hem ongelijk aan nul.',
+          why: 'In een gezond net is de som nul; stroom die naar aarde weglekt maakt hem ongelijk aan nul. Kijken of de stroom in een fase te hoog wordt, is het werk van de overstroombeveiliging.',
         },
         {
           q: 'Er komt een nieuw zonnepark op een streng (uitgaande MS-kabel). Wat moet er met de beveiliging gebeuren?',
@@ -1597,9 +1606,9 @@ export default {
         },
         {
           q: 'Wat is de reservefunctie van tijdselectiviteit?',
-          options: ['Het meldt de fout aan het bedrijfsvoeringscentrum, zodat een monteur kan komen', 'Het herstelt de voeding automatisch binnen een minuut', 'Als het dichtstbijzijnde apparaat faalt, schakelt de volgende erboven de fout alsnog af', 'Het schakelt de hele streng meteen af, zodat de fout niet kan doorlopen'],
+          options: ['Als het dichtstbijzijnde apparaat afschakelt, komt de voeding van de andere kant van de ring', 'Als het dichtstbijzijnde apparaat faalt, krijgt het na de tijdtrap een tweede uitschakelsignaal', 'Als het dichtstbijzijnde apparaat faalt, schakelt de volgende erboven de fout alsnog af', 'Het schakelt de hele streng meteen af, zodat de fout niet kan doorlopen'],
           answer: 'Als het dichtstbijzijnde apparaat faalt, schakelt de volgende erboven de fout alsnog af',
-          why: 'Het relais erboven staat net wat trager ingesteld en werkt dus als reserve.',
+          why: 'Het relais erboven staat net wat trager ingesteld en werkt dus als reserve. Die reserve is er voor het afschakelen van de fout, niet voor de voeding van klanten.',
         },
         {
           q: 'Koppel elke term aan wat hij betekent.',
@@ -1904,6 +1913,7 @@ export default {
           why: 'Het park levert zelf een deel van de foutstroom, dus het relais in het onderstation ziet minder en kan een fout ver weg missen of te laat afschakelen.',
         },
         {
+          lintOk: 'De directe trap hoger zetten is de voor de hand liggende ingreep; het relais ziet dan nog steeds niet welke kant de stroom op loopt.',
           q: 'Een park op een streng zorgt dat een gezonde streng onterecht afschakelt. Welke verandering aan de beveiliging lost dat meestal op?',
           options: ['Een hogere directe trap op de velden in het station', 'Richtingsgevoelige overstroombeveiliging op de streng', 'Een grotere zekering in het transformatorveld van het park', 'Het park afschakelen bij een spanningsdip'],
           answer: 'Richtingsgevoelige overstroombeveiliging op de streng',
@@ -2317,7 +2327,7 @@ export default {
           id: 'actions',
           title: 'Bedieningshandelingen en aanwijzing',
           teach: [
-            'Niet elke handeling vraagt een aanwijzing. Volgens NEN 3840 mag een bedieningshandeling (operating action) die gevaar kan opleveren, zoals een MS-vermogensschakelaar uitrijden, alleen door iemand die ervoor is opgeleid en aangewezen. Een drukknop indrukken op een bedieningslessenaar op afstand is niet zo’n handeling.\n\nDe schriftelijke aanwijzing zegt ook of iemand uit zichzelf mag schakelen of alleen op opdracht van de IV of WV. Hoe een schakelprogramma (switching plan) geschreven en goedgekeurd wordt, staat in Netbedrijf en assetmanagement.',
+            'Niet elke handeling vraagt een aanwijzing. Volgens NEN 3840 mag een bedieningshandeling (operating action) die gevaar kan opleveren, zoals een MS-vermogensschakelaar uitrijden, alleen door iemand die ervoor is opgeleid en aangewezen. Een drukknop indrukken op een bedieningslessenaar is niet zo’n handeling.\n\nDe schriftelijke aanwijzing zegt ook of iemand uit zichzelf mag schakelen of alleen op opdracht van de IV of WV. Hoe een schakelprogramma (switching plan) geschreven en goedgekeurd wordt, staat in Netbedrijf en assetmanagement.',
           ],
           why: [
             'De aanwijzing hangt aan het gevaar van de handeling: wie een vermogensschakelaar uitrijdt, staat dicht bij energie die bij een fout vrijkomt. Een knop op afstand heeft die blootstelling niet.',
@@ -2386,11 +2396,12 @@ export default {
           why: 'BEI bouwt op de normen en vervangt ze niet; het geeft één aanwijzingsbeleid en werkwijze over de netbeheerders heen.',
         },
         {
+          lintOk: 'SF6 klinkt gevaarlijk, dus ook het aflezen van de meter lijkt een taak voor een aangewezen persoon; er wordt niets bediend.',
           q: 'Welke van deze is een bedieningshandeling die volgens NEN 3840 een opgeleid, aangewezen persoon vraagt?',
           hint: 'Stel je elke handeling voor. Waar staat de persoon, en wat gebeurt er met hem als het misgaat?',
-          options: ['Een MS-vermogensschakelaar uitrijden', 'Een drukknop op een lessenaar op afstand indrukken', 'De SF6-drukmeter aflezen', 'De schakelteller opschrijven'],
+          options: ['Een MS-vermogensschakelaar uitrijden', 'Een drukknop op een bedieningslessenaar indrukken', 'De SF6-drukmeter aflezen', 'De stand van een schakelaar controleren op het blindschema'],
           answer: 'Een MS-vermogensschakelaar uitrijden',
-          why: 'Een MS-vermogensschakelaar uitrijden kan gevaarlijk misgaan; een drukknop op een bedieningslessenaar indrukken is niet zo’n handeling.',
+          why: 'Een MS-vermogensschakelaar uitrijden kan gevaarlijk misgaan; een drukknop op een bedieningslessenaar indrukken is niet zo’n handeling. Wie een stand of druk afleest, bedient niets.',
         },
         {
           q: 'Voordat het werk begint draagt de IV de werkplek schriftelijk over aan de WV. Wat staat er in die overdracht?',
@@ -2455,6 +2466,7 @@ export default {
       title: 'De eigen MS-installatie van de klant',
       pre: [
         {
+          lintOk: 'De leverancier is de partij die een klant kent van de rekening; de verantwoordelijkheid ligt bij de eigenaar.',
           q: 'Een fabriek heeft een eigen 10 kV-installatie achter zijn netaansluiting. Wie is verantwoordelijk voor de veilige bedrijfsvoering van die installatie?',
           options: ['Het bedrijf zelf, dat een eigen IV moet aanwijzen', 'De netbeheerder, want hij zit op zijn net', 'De installateur die hem bouwde, zijn hele leven lang', 'De energieleverancier die de stroom verkoopt'],
           answer: 'Het bedrijf zelf, dat een eigen IV moet aanwijzen',
@@ -2549,13 +2561,15 @@ export default {
           why: 'De hoofdbeveiliging van de klant moet sneller afschakelen dan het relais van de netbeheerder, met minstens een tijdtrap verschil. Dat is selectiviteit over de grens heen.',
         },
         {
+          lintOk: 'De terreingrens is een logische gok voor een eigendomsgrens; de les wijst naar de aansluitovereenkomst.',
           q: 'Wat scheidt bij een MS-aansluiting de apparatuur van de netbeheerder van die van de klant?',
           options: ['De hoofdzekering in de eigen LS-verdeelkast van het gebouw', 'De meter van de energieleverancier in de MS-ruimte', 'De eigendomsgrens die in het contract is vastgelegd', 'Het hek rond het fabrieksterrein'],
           answer: 'De eigendomsgrens die in het contract is vastgelegd',
           why: 'De aansluitovereenkomst legt de grens vast; daarachter is de klant eigenaar van de installatie en ervoor verantwoordelijk.',
         },
         {
-          q: 'Tegen welk veiligheidsniveau beoordeelt de IV een oude MS-installatie bij een inspectie?',
+          lintOk: 'De handleiding is waar je bij onderhoud naar kijkt; de norm neemt het veiligheidsniveau van nu.',
+          q: 'Tegen welk veiligheidsniveau beoordeelt de IV volgens NEN 3840 een oude MS-installatie bij een inspectie?',
           options: ['Het niveau van het bouwjaar', 'Het niveau in de handleiding van de fabrikant', 'Het niveau dat de netbeheerder aan zijn kant hanteert', 'De stand der techniek van nu'],
           answer: 'De stand der techniek van nu',
           why: 'NEN 3840 beoordeelt de installatie tegen het niveau van nu; een afwijking is een gebrek waarvan de IV het risico beoordeelt.',

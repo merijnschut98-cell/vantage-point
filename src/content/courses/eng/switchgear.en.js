@@ -430,6 +430,7 @@ export default {
           why: 'It rises within microseconds; the gap must already insulate, or the arc re-ignites.',
         },
         {
+          lintOk: 'Air-blast is a real way to put out an arc, so it tempts; in a vacuum there is no air to blow.',
           q: 'A grid operator picks vacuum breakers for an MV station. Why does vacuum interrupt MV currents so well?',
           options: ['Vacuum conducts no current, so no arc forms', 'The arc is blown out by a jet of compressed air', 'Its metal vapour condenses within microseconds', 'The contacts open much wider than in other breakers'],
           answer: 'Its metal vapour condenses within microseconds',
@@ -604,6 +605,7 @@ export default {
           why: 'A rating is only proven if the design was tested at that current; looking solid is no proof.',
         },
         {
+          lintOk: 'A regulator deciding between two customers sounds logical; the lesson puts the decision with the owner.',
           q: 'A new customer’s gas engines will raise the fault level at a neighbour’s connection above the neighbour’s switchgear rating. Who decides on the neighbour’s own switchgear?',
           options: ['The new customer, who caused the change', 'The neighbour, as owner of the installation', 'The installer who built the board in the past', 'The regulator ACM, case by case'],
           answer: 'The neighbour, as owner of the installation',
@@ -763,11 +765,12 @@ export default {
         {
           q: 'What is the main advantage of gas-insulated switchgear over air-insulated?',
           hint: 'Think about what stops live parts from flashing over, and what changes when that material gets better.',
-          options: ['It is much more compact', 'It is cheaper to buy', 'It is cheaper to dispose of', 'It is easier to repair on site'],
+          options: ['It is much more compact', 'It is cheaper to buy', 'It breaks heavier short circuits', 'It is easier to repair on site'],
           answer: 'It is much more compact',
-          why: 'SF6 insulates far better than air, so parts can sit closer together.',
+          why: 'SF6 insulates far better than air, so parts can sit closer together. How heavy a short circuit may be depends on the circuit breaker, not on the insulating gas.',
         },
         {
+          lintOk: 'Oil really was used for both jobs in older switchgear; the SF6-free types of today do it differently.',
           q: 'What do SF6-free MV alternatives typically use?',
           options: ['Oil for both insulation and arc quenching', 'A higher operating voltage, so less current flows through the contacts', 'Another F-gas with a lower GWP, under pressure in a sealed tank', 'Vacuum to interrupt the arc and dry air or solid insulation'],
           answer: 'Vacuum to interrupt the arc and dry air or solid insulation',
@@ -926,11 +929,12 @@ export default {
         },
         {
           q: 'Why do operators not automate every secondary substation?',
-          options: ['The law bans remote control of switches in secondary substations', 'Remote control works best in stations far from the substation', 'More remote-controlled switches make the ring slower to switch', 'It costs too much; key stations in the right places already give most of the benefit'],
+          options: ['The whole ring first has to be fitted with self-healing logic', 'Remote control works best in stations far from the substation', 'Fault indicators already save the same amount of time in the other stations', 'It costs too much; key stations in the right places already give most of the benefit'],
           answer: 'It costs too much; key stations in the right places already give most of the benefit',
-          why: 'Two or three switch points split the ring into sections that can be restored separately.',
+          why: 'Two or three switch points split the ring into sections that can be restored separately. An indicator points to the faulty section, but switching there is still done by hand.',
         },
         {
+          lintOk: 'Relays and ring logic are easily confused: the logic acts after the protection and does not replace it.',
           q: 'A grid operator introduces a self-healing ring for its MV network. What does that ring do after a cable fault?',
           hint: 'Think of what a crew has to do before the lights are back on, long before the damaged cable is repaired.',
           options: ['Locates, isolates and restores automatically, often within a minute', 'Repairs the faulty cable section itself, without a technician', 'Prevents faults by switching off cables that run too warm beforehand', 'Replaces the protection relays in the substation with software'],
@@ -1439,9 +1443,9 @@ export default {
         },
         {
           q: 'What does earth-fault protection typically measure?',
-          options: ['The voltage between two of the phases', 'The temperature of the cable insulation', 'The sum of the three phase currents', 'The power factor of the feeder load'],
+          options: ['The voltage between two of the phases', 'The current in the most heavily loaded phase', 'The sum of the three phase currents', 'The resistance of the earthing in the station'],
           answer: 'The sum of the three phase currents',
-          why: 'In a healthy network the sum is zero; current leaking to earth makes it non-zero.',
+          why: 'In a healthy network the sum is zero; current leaking to earth makes it non-zero. Watching for too much current in a phase is the job of overcurrent protection.',
         },
         {
           q: 'A new solar park is connected to a feeder. What should happen to the protection?',
@@ -1597,9 +1601,9 @@ export default {
         },
         {
           q: 'What is the backup function of time grading?',
-          options: ['It reports the fault to the control room, so that a technician can come', 'It restores the supply automatically within a minute', 'If the nearest device fails, the next one upstream still clears the fault', 'It trips the whole feeder immediately, so that the fault cannot run on'],
+          options: ['If the nearest device trips, the supply comes in from the other side of the ring', 'If the nearest device fails, it gets a second trip signal after the grading step', 'If the nearest device fails, the next one upstream still clears the fault', 'It trips the whole feeder immediately, so that the fault cannot run on'],
           answer: 'If the nearest device fails, the next one upstream still clears the fault',
-          why: 'The upstream relay is set slightly slower, so it acts as backup.',
+          why: 'The upstream relay is set slightly slower, so it acts as backup. It is a backup for clearing the fault, not for supplying customers.',
         },
         {
           q: 'Match each term to what it means.',
@@ -2317,7 +2321,7 @@ export default {
           id: 'actions',
           title: 'Operating actions and appointment',
           teach: [
-            'Not every action needs an appointment. Under NEN 3840, an operating action that can be dangerous, such as racking out an MV breaker, may only be done by someone trained and appointed for it. Pressing a push button on a remote control desk is not such an action.\n\nThe written appointment also says whether the person may switch on their own initiative or only on an order from the IV or WV. How a switching plan is written and approved is in Grid operations and assets.',
+            'Not every action needs an appointment. Under NEN 3840, an operating action that can be dangerous, such as racking out an MV breaker, may only be done by someone trained and appointed for it. Pressing a push button on a control desk is not such an action.\n\nThe written appointment also says whether the person may switch on their own initiative or only on an order from the IV or WV. How a switching plan is written and approved is in Grid operations and assets.',
           ],
           why: [
             'The appointment follows the danger of the action: whoever racks out a circuit breaker stands close to energy that is released in a fault. A button at a distance has no such exposure.',
@@ -2386,11 +2390,12 @@ export default {
           why: 'BEI builds on the standards, it does not replace them; it gives one appointment policy and way of working across operators.',
         },
         {
+          lintOk: 'SF6 sounds dangerous, so even reading the gauge seems a job for an appointed person; nothing is operated.',
           q: 'Which of these is an operating action that needs a trained, appointed person under NEN 3840?',
           hint: 'Picture each action as it is carried out. Where is the person, and what happens to them if it goes wrong?',
-          options: ['Racking out an MV circuit breaker', 'Pressing a push button on a remote desk', 'Reading the SF6 pressure gauge', 'Writing down the operations counter'],
+          options: ['Racking out an MV circuit breaker', 'Pressing a push button on a control desk', 'Reading the SF6 pressure gauge', 'Checking a switch position on the mimic diagram'],
           answer: 'Racking out an MV circuit breaker',
-          why: 'Racking out an MV breaker can go dangerously wrong; pressing a push button on a control desk is not such an action.',
+          why: 'Racking out an MV breaker can go dangerously wrong; pressing a push button on a control desk is not such an action. Reading a position or a pressure operates nothing.',
         },
         {
           q: 'Before work starts, the IV hands the work site over to the WV in writing. What does that handover contain?',
@@ -2455,6 +2460,7 @@ export default {
       title: 'The customer’s own MV installation',
       pre: [
         {
+          lintOk: 'The supplier is the party a customer knows from the bill; the responsibility lies with the owner.',
           q: 'A factory has its own 10 kV installation behind its grid connection. Who is responsible for the safe operation of that installation?',
           options: ['The company itself, which must appoint its own IV', 'The grid operator, because it is on its grid', 'The installer who built it, for its whole life', 'The energy supplier that sells the electricity'],
           answer: 'The company itself, which must appoint its own IV',
@@ -2555,7 +2561,7 @@ export default {
           why: 'The connection agreement sets the boundary; behind it the customer owns the installation and is responsible for it.',
         },
         {
-          q: 'Against which safety level does the IV judge an old MV installation at inspection?',
+          q: 'Under NEN 3840, against which safety level does the IV judge an old MV installation at inspection?',
           options: ['The level of the year it was built', 'The level in the manufacturer’s manual', 'The level the grid operator uses on its side', 'Today’s state of the art'],
           answer: 'Today’s state of the art',
           why: 'NEN 3840 judges the installation against today’s level; a deviation is a defect whose risk the IV judges.',
