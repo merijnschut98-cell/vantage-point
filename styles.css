@@ -1202,6 +1202,10 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 /* what does need a button (check, record, start) is no wider than its words */
 .reel-x .reel-card .btn-primary, .btn-chunky.trail-go, .btn.opener-begin { width: auto; min-width: 144px; max-width: 100%; align-self: center; min-height: 48px; padding: 8px 20px; }
 .btn-chunky.trail-go { display: block; margin-left: auto; margin-right: auto; box-shadow: none; }
+/* The one button of a lesson's introduction stays on the screen: a long trail or large text scrolls behind it.
+   The ring in the page colour keeps it apart from what passes under it. */
+.btn-chunky.trail-go, .btn.opener-begin { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
+.trail-stop { scroll-margin-bottom: 84px; }
 .reel-card.reel-blocked { border-color: var(--accent); }
 .lesson .reel-card { margin: 0; }
 /* a card focused by script after a tap shows no ring; focused from the keyboard it does (inside, the reel clips) */
