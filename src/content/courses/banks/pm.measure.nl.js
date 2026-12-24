@@ -167,15 +167,15 @@ export default {
         "lesson": "pm.measure.exposes",
         "quote": "Vraag elke eigenaar: “Wie doet deze stap en heeft deze kaart gezien?” en “Van wie is dit getal voor de wachttijd?” Correcties die je aanneemt maken de kaart sterker."
       },
-      "q": "Je kaart van het proces laat zien dat werk lang wacht bij de afdeling Ontwerp. De manager daar vindt de kaart oneerlijk: zijn mensen zijn niet traag. Cijfers laat hij niet zien. Wat doe je, zodat de kaart sterk blijft?",
+      "q": "Je kaart van het proces laat zien dat werk lang wacht bij de afdeling Ontwerp. De manager daar vindt de kaart oneerlijk: zijn mensen zijn niet traag. Cijfers heeft hij er niet bij. Wat doe je, zodat de kaart sterk blijft?",
       "options": [
         "De wachttijd bij Ontwerp weglaten tot de analyse de oorzaak heeft gevonden",
         "De kaart eerst aan de sponsor laten zien, omdat die de knoop doorhakt",
-        "Zijn verbeteringen overnemen waar hij cijfers bij heeft, en de rest laten staan",
+        "Aanpassen wat hij met cijfers kan laten zien, en de rest laten staan",
         "Zijn afdeling op de kaart ‘gedeeld’ noemen, zodat niemand eruit springt"
       ],
-      "answer": "Zijn verbeteringen overnemen waar hij cijfers bij heeft, en de rest laten staan",
-      "why": "Een verbetering die met cijfers te laten zien is maakt de kaart sterker en geeft de manager inspraak. De wachttijd weglaten verbergt het probleem, eerst naar de sponsor gaan neemt zijn inspraak weg en een andere naam verbergt wie er wacht."
+      "answer": "Aanpassen wat hij met cijfers kan laten zien, en de rest laten staan",
+      "why": "Een correctie die met cijfers te laten zien is maakt de kaart sterker en geeft de manager inspraak. De wachttijd weglaten verbergt het probleem, eerst naar de sponsor gaan neemt zijn inspraak weg en een andere naam verbergt wie er wacht."
     },
     {
       "id": "b10",
@@ -229,11 +229,11 @@ export default {
       id: 'b12',
       topic: 'baseline',
       level: 1,
-      source: { lesson: 'pm.measure.baseline', quote: 'Maak het exact met een operationele definitie: wat telt mee, hoe wordt het gemeten, wanneer en uit welke bron.' },
-      q: 'Twee planners tellen de orders die vorige maand te laat waren. De ene komt op 42, de andere op 57. Wat ontbreekt er vooral?',
-      options: ['Een langere meetperiode, zodat de verschillen tussen de planners uitmiddelen', 'Een streefwaarde in de projectopdracht, zodat ze weten waar ze op sturen', 'Een afspraak wat als te laat telt, hoe je het meet en uit welke bron', 'De mediaan in plaats van het totaal, omdat die minder last heeft van uitschieters'],
-      answer: 'Een afspraak wat als te laat telt, hoe je het meet en uit welke bron',
-      why: 'Verschillende uitkomsten bij dezelfde orders wijzen op een ontbrekende operationele definitie: wat telt mee, hoe en wanneer meet je, en uit welke bron. Langer meten of anders rekenen helpt niet zolang ze iets anders tellen.',
+      source: { lesson: 'pm.measure.baseline', quote: 'meet dan een paar weken oud en nieuw naast elkaar, zodat je de twee lijnen kunt koppelen' },
+      q: 'Halverwege je project komt er een nieuw systeem, dat de start van een aanvraag anders vastlegt. Je nulmeting is met het oude gedaan. Wat doe je?',
+      options: ['Een paar weken oud en nieuw naast elkaar meten, om de twee te koppelen', 'De nulmeting weggooien en met het nieuwe systeem opnieuw gaan tellen', 'Met het nieuwe systeem doormeten en het verschil als verbetering tellen', 'Wachten met meten tot iedereen aan het nieuwe systeem gewend is'],
+      answer: 'Een paar weken oud en nieuw naast elkaar meten, om de twee te koppelen',
+      why: 'Door oud en nieuw naast elkaar te meten zie je hoeveel verschil de andere definitie maakt en blijft je nulmeting bruikbaar. Anders lijkt een andere manier van tellen op een verbetering.',
     },
     {
       "id": "b13",
@@ -472,10 +472,10 @@ export default {
       "options": [
         "Vier weken lang met de hand nieuwe cijfers bijhouden, met je eigen definitie",
         "De systeemcijfers zo gebruiken en de vertraging noemen in het rapport aan de sponsor",
-        "Tien offertes nakijken op te laat invoeren, en de systeemcijfers met die vertraging gebruiken",
+        "Bij tien offertes nagaan hoe laat ze zijn ingevoerd, en met die vertraging rekenen",
         "De systeemcijfers gebruiken en van de datum in het systeem twee dagen aftrekken"
       ],
-      "answer": "Tien offertes nakijken op te laat invoeren, en de systeemcijfers met die vertraging gebruiken",
+      "answer": "Bij tien offertes nagaan hoe laat ze zijn ingevoerd, en met die vertraging rekenen",
       "close": "Vier weken lang met de hand nieuwe cijfers bijhouden, met je eigen definitie",
       "why": "Tien offertes nakijken kost weinig en laat zien of de vertraging steeds ongeveer even groot is. Dan blijven 18 maanden cijfers bruikbaar. Zelf bijhouden wint als de vertraging sterk schommelt. Zomaar twee dagen aftrekken neemt iets aan wat niemand controleerde."
     },
@@ -715,7 +715,7 @@ export default {
           "Afgeronde items zonder record"
         ],
         [
-          "Een redencode die bovenaan de lijst staat",
+          "Een redencode die bovenaan de keuzelijst staat",
           "Eén code op veel meer records dan een controle met de hand rechtvaardigt"
         ]
       ],

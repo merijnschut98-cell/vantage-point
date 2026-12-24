@@ -167,14 +167,14 @@ export default {
         "lesson": "pm.measure.exposes",
         "quote": "Ask each owner: “Who works this step and has seen this map?” and “Whose number is this waiting time?” Corrections you accept make the map stronger."
       },
-      "q": "Your process map shows that work waits a long time at the design department. The manager there calls the map unfair: his people are not slow. He shows no figures. What do you do, so that the map stays strong?",
+      "q": "Your process map shows that work waits a long time at the design department. The manager there calls the map unfair: his people are not slow. He brings no figures. What do you do, so that the map stays strong?",
       "options": [
         "Leave out the waiting at design until the analysis has found the cause",
         "Show the map to the sponsor first, because the sponsor makes the call",
-        "Take on his corrections where he has figures for them, and keep the rest",
+        "Change what he can show with figures, and keep the rest",
         "Label his department ‘shared’ on the map, so that nobody stands out"
       ],
-      "answer": "Take on his corrections where he has figures for them, and keep the rest",
+      "answer": "Change what he can show with figures, and keep the rest",
       "why": "A correction backed by figures makes the map stronger and gives the manager a say. Leaving out the wait hides the problem, going to the sponsor first removes his say and another label hides who is waiting."
     },
     {
@@ -229,11 +229,11 @@ export default {
       id: 'b12',
       topic: 'baseline',
       level: 1,
-      source: { lesson: 'pm.measure.baseline', quote: 'Make it exact with an operational definition: what counts, how it is measured, when and from which source.' },
-      q: 'Two planners count the orders that were late last month. One gets 42, the other 57. What is mainly missing?',
-      options: ['A longer measuring period, so that the differences between the planners even out', 'A target in the charter, so that they know what they are steering towards', 'An agreement on what counts as late, how you measure it and from which source', 'The median instead of the total, because it suffers less from outliers'],
-      answer: 'An agreement on what counts as late, how you measure it and from which source',
-      why: 'Different results for the same orders point to a missing operational definition: what counts, how and when you measure it, and from which source. Measuring longer or calculating differently does not help while they count different things.',
+      source: { lesson: 'pm.measure.baseline', quote: 'measure old and new side by side for a few weeks, so you can link the two lines' },
+      q: 'Halfway through your project a new system arrives that records the start of a request differently. Your baseline was measured with the old one. What do you do?',
+      options: ['Measure old and new side by side for a few weeks, to link the two', 'Throw away the baseline and start counting again with the new system', 'Carry on with the new system and count the difference as improvement', 'Stop measuring until everyone is used to the new system'],
+      answer: 'Measure old and new side by side for a few weeks, to link the two',
+      why: 'Measuring old and new side by side shows how much difference the other definition makes and keeps your baseline usable. Otherwise another way of counting looks like an improvement.',
     },
     {
       "id": "b13",
@@ -715,7 +715,7 @@ export default {
           "Finished items that have no record"
         ],
         [
-          "A reason code that is first in the list",
+          "A reason code that is first in the drop-down list",
           "One code on far more records than a check by hand supports"
         ]
       ],
