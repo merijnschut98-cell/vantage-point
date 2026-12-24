@@ -2155,7 +2155,7 @@ export default {
           "why": "Dots that rise together mean that both go up. If they lie close to a line, the relation is strong. A wide cloud is a weak relation. What causes it, the chart does not say."
         },
         {
-          "q": "Normally 8 requests per week are late: the median, the middle number. After an improvement there are 6, 5, 7, 8, 5, 6 and 4. The rule is: six weeks in a row below the median is a real change. How do you read these seven weeks?",
+          "q": "Normally 8 requests per week are late: the median, the middle number. After an improvement there are 6, 5, 7, 8, 5, 6 and 4. The rule is: six weeks in a row below the median is a real change. A week exactly on the median does not count. How do you read these seven weeks?",
           "options": [
             "No: the week with 8 breaks the run, so at most three weeks in a row remain",
             "No: seven weeks is too short, you need at least ten",
@@ -2618,7 +2618,7 @@ export default {
           ],
           "answer": "€27,000",
           "why": "One planner costs €78,000 divided by 52, so €1,500 a week. Three planners for six weeks: €27,000. €9,000 is for one planner, €4,500 is for one week. An amount like this helps the sponsor to say yes to a trial.",
-          "hint": "Turn the yearly cost into the cost of the weeks actually worked."
+          "hint": "First work out what one planner costs per week. Then think of the number of planners and weeks."
         },
         {
           "q": "Next week you present why requests are late. The design director, the most senior person in the room, already says: “It is simply a shortage of people.” How do you prevent their opinion from replacing the investigation?",

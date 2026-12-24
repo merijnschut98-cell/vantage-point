@@ -2155,7 +2155,7 @@ export default {
           "why": "Stippen die samen omhoog lopen, betekenen dat beide stijgen. Liggen ze dicht langs een lijn, dan is het verband sterk. Een brede wolk is een zwak verband. Waardoor het komt, zegt de grafiek niet."
         },
         {
-          "q": "Normaal zijn er 8 aanvragen per week te laat: de mediaan, het middelste getal. Na een verbetering zijn het er 6, 5, 7, 8, 5, 6 en 4. De regel is: zes weken op rij onder de mediaan is een echte verandering. Hoe lees je deze zeven weken?",
+          "q": "Normaal zijn er 8 aanvragen per week te laat: de mediaan, het middelste getal. Na een verbetering zijn het er 6, 5, 7, 8, 5, 6 en 4. De regel is: zes weken op rij onder de mediaan is een echte verandering. Een week precies op de mediaan telt niet mee. Hoe lees je deze zeven weken?",
           "options": [
             "Nee: de week met 8 onderbreekt de reeks, dus er blijven hooguit drie weken op rij over",
             "Nee: zeven weken is te kort, je hebt er minstens tien nodig",
@@ -2618,7 +2618,7 @@ export default {
           ],
           "answer": "€ 27.000",
           "why": "Eén planner kost € 78.000 gedeeld door 52, dus € 1.500 per week. Drie planners, zes weken lang: € 27.000. Bij € 9.000 reken je met één planner, bij € 4.500 met één week. Zo’n bedrag helpt de sponsor om ja te zeggen tegen een proef.",
-          "hint": "Reken de jaarkosten om naar de kosten van de weken die echt gewerkt worden."
+          "hint": "Reken eerst uit wat één planner per week kost. Denk dan aan het aantal planners en weken."
         },
         {
           "q": "Volgende week presenteer je waarom aanvragen te laat zijn. De ontwerpdirecteur, de hoogste baas in de zaal, zegt nu al: “Het is gewoon een tekort aan mensen.” Hoe voorkom je dat zijn mening het onderzoek vervangt?",
