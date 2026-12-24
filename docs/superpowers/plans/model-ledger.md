@@ -1188,3 +1188,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | World opening review | opus | 55 | 63 min | 314k | ready for Merijn's yes; three important findings fixed |
 | 2026-12-24 | "Structuren" review of sixteen lessons | opus | 39 | 10 min | 354k | good after repairs; questions easy: sharpened after |
 | 2026-12-24 | "Structuren" practice test, 40 items | sonnet | - | - | - | draft; fresh blind review follows |
+| 2026-12-24 | "Structuren" lesson questions sharpened (97 of 102) | opus | - | - | - | fresh blind check follows |
