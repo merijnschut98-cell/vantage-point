@@ -54,3 +54,34 @@ Sources opened on 24 December: https://gcallah.github.io/DevOps/reviews/LeanSoft
 | pm.consult resistance example | asked twice for more data | "the third time we go back" | can both be true |
 | pm.portfolio bank b3 | en adds "in four months" | nl does not | harmless |
 | all | premortem | pre-mortem | spelling |
+
+## Review and decisions (24 December)
+
+Merged with `bank-weak`; where both sides rewrote an explanation, the clearer sentence stays, nl = en.
+
+**The repairs, read again:** the changed texts are true, the sums hold and each question has one right answer (or the right set). Corrected: pm.intake b21 now says that the decision only becomes final when the works council consents; pm.lead b25 has the runner-up without a date (from bank-weak).
+
+**Sources opened on 24 December**
+- Works council: https://maxius.nl/wet-op-de-ondernemingsraden/artikel27 (article 27, paragraph 1b: working and rest times need consent; paragraph 3: not where the collective agreement covers it; paragraph 5: void without consent when the council invokes it) and https://www.rendement.nl/instemmingsrecht-artikel-27-wor/nieuws/instemmingsrecht-or-bij-wijziging-rooster.html (a structural roster change).
+- Wastes: https://en.wikipedia.org/wiki/Lean_software_development (2003: motion, extra processes, no relearning) and https://dev.to/danlebrero/book-notes-implementing-lean-software-development-5180 (second book: relearning, hand-offs, task switching, delays).
+- Premortem: Klein's article (https://comprobo24.github.io/assignments/performing_a_project_premortem.pdf) says the ability "to correctly identify reasons" rises by 30%. That the 1989 paper counted reasons rests on the comment in the film source; the paper itself was not opened.
+- PRINCE2: https://www.ilxgroup.com/uk/blog/what-does-the-change-from-themes-to-practices-in-prince2-7-mean-for-you-and-your-organisation and https://www.knowledgetrain.co.uk/project-management/prince2/prince2-course/prince2-7th-edition (themes became practices, September 2023). PeopleCert's own page does not explain it.
+
+**Decided**
+
+| Point | Now |
+|---|---|
+| Trust formula | nabijheid (intimacy) and eigenbelang (self-orientation) in pm.consult, its bank and blueprint too |
+| Takeover | the model answer follows the worked example: sponsor, documents, team, status, day five; question r4 says sponsor and documents for the first two days |
+| Define | projectopdracht, in en "project charter" (was order, mandate and charter); "mandate" stays for the authority; the picture label follows |
+| RACI | one A: the sponsor for the project's result, the project lead for the plan and the risk picture |
+| Meegaandheid | stays in pm.lead (minimal effort); in pm.consult it is "jaknikken" / "nodding along", with Block's word once |
+| PRINCE2 | practices, "used to be called themes"; no version number, a test forbids it in pm.approach |
+| Premortem | one spelling, as Klein writes it |
+| Small | cap contract in a day rate; the resistance example counts two requests; b3 without "in four months" |
+
+**Kept:** the 85% and 95% in pm.consult.proposal, as the lesson has it.
+
+**Lint rule `byplace`:** too narrow and too wide at once. It now also sees "answer C", "option 2", "the last two options", "the bottom option" and three ordinals in a row; it lets pass "his first answer", "as a last option", "the first option that comes up", a unit after the number, and what the question itself calls the second option. Not seen: an ordinal alone ("the third blames"). In the content that is nearly always a step, a number or a sentence, so a reviewer has to catch it. The brief for generated questions now asks for the option's words.
+
+**Left:** film sources `films/pm.plan.risk` (spells pre-mortem; not in the app) need the new spelling and lesson quotes when they are built again. eng.cost.cashflow r4 is repaired on another branch; its line in the lint baseline goes with it. pm.case.omstellen (nl) says "het charter" where the lessons say projectopdracht.
