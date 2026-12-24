@@ -50,8 +50,9 @@ import { renderListenback } from './ui/listenback.js';
 import { renderModule } from './ui/modulescreen.js';
 import { renderLevelCheck } from './ui/levelcheck.js';
 import { renderBadges } from './ui/badges.js';
+import { routeLeave, inRound, stayHome, resumeAtBoot, startSayItDrill } from './ui/drillround.js';
+import { watchBack } from './ui/backnav.js';
 import { renderNow } from './ui/nowpack.js';
-import { routeLeave, inRound, stayHome, watchBack, resumeAtBoot, startSayItDrill } from './ui/drillround.js';
 
 const SCREENS = {
   home: renderHome,

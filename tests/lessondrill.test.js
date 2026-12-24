@@ -15,18 +15,13 @@ import { drillModule, DRILL, DRILL_PART, LESSON_ID } from './fixtures/drill-samp
 
 installFakeDom();
 const { renderLesson } = await import('../src/ui/lesson.js');
-const { backToLesson, stayHome, routeLeave, resumeAtBoot, watchBack, startDrillPart } = await import('../src/ui/drillround.js');
+const { backToLesson, stayHome, routeLeave, resumeAtBoot, startDrillPart } = await import('../src/ui/drillround.js');
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const t = translator('nl');
 const META = [{ id: 'speak.sample', subject: 'speak', lessons: [LESSON_ID] }];
 const params = { subject: 'speak', moduleId: 'speak.sample', lessonId: LESSON_ID };
 
-function fakeHistory() {
-  const h = { entries: [null], backs: 0, get state() { return this.entries.at(-1); }, pushState(s) { this.entries.push(s); }, back() { this.backs += 1; if (this.entries.length > 1) this.entries.pop(); } };
-  globalThis.history = h;
-  return h;
-}
 
 function fakeApp(state = defaultState(), mod = normaliseModule(drillModule('nl'))) {
   const calls = [];
@@ -87,7 +82,6 @@ test('the visit record is untrusted: cleaned by shape on load, and only a fresh 
 
 test('the drill screen: the line about speech recognition, a start button, and Next only once it is done', async () => {
   const { app, calls } = fakeApp();
-  fakeHistory();
   const root = await toDrill(app);
   assert.ok(root.textContent.includes(t('drillSpeechNote')));
   assert.ok(root.textContent.includes(t('drill_real')));
@@ -105,7 +99,6 @@ test('the drill screen: the line about speech recognition, a start button, and N
 
 test('Start opens the round with exactly that prompt and remembers the way back', async () => {
   const { app, calls } = fakeApp();
-  const hist = fakeHistory();
   const root = await toDrill(app);
   byText(root, t('drillStart')).click();
   assert.equal(calls.at(-1)[0], 'round');
@@ -114,13 +107,11 @@ test('Start opens the round with exactly that prompt and remembers the way back'
   assert.deepEqual(app.lessonRound, { subject: 'speak', lessonId: LESSON_ID, back: true });
   assert.equal(app.state.ui.drillVisit.pending, true);
   assert.equal(app.state.ui.drillVisit.partId, DRILL_PART);
-  assert.equal(hist.entries.length, 2, 'one history entry, so the back button has something to pop');
 
-  // leaving the round early (the cross, or Skip): home becomes the lesson, and the entry goes
+  // leaving the round early (the cross, Skip or the phone's back, which presses the cross): home becomes the lesson
   const [screen, p] = routeLeave(app, 'round', 'home', {}, META);
   assert.equal(screen, 'lesson');
   assert.deepEqual(p, params);
-  assert.equal(hist.entries.length, 1);
   assert.deepEqual(routeLeave(app, 'round', 'feedback', { a: 1 }), ['feedback', { a: 1 }], 'round to feedback stays in the round');
   assert.deepEqual(routeLeave(app, 'lesson', 'home', {}), ['home', {}], 'only the round screens redirect');
 
@@ -132,44 +123,6 @@ test('Start opens the round with exactly that prompt and remembers the way back'
   const kept = app.state.ui.drillVisit.guesses;
   byText(back, t('drillStart')).click();
   assert.deepEqual(app.state.ui.drillVisit.guesses, kept, 'the guess is back in the lesson, a second round keeps it too');
-});
-
-test('the phone’s back button: popstate in the round goes back to the lesson, elsewhere it does nothing', () => {
-  const { app, calls } = fakeApp();
-  const root = { dataset: { screen: 'round' } };
-  let handler = null;
-  watchBack(app, root, { addEventListener: (ev, fn) => { if (ev === 'popstate') handler = fn; } });
-  handler();
-  assert.equal(calls.length, 0, 'an ordinary round is left alone');
-  app.lessonRound = { subject: 'speak', lessonId: LESSON_ID, back: true };
-  handler();
-  assert.deepEqual(calls.at(-1), ['home', undefined]);
-  root.dataset.screen = 'lesson';
-  handler();
-  assert.equal(calls.length, 1);
-});
-
-test('a round started before our own history.back() has landed is not broken off by it, and gets its entry', () => {
-  const { app, calls } = fakeApp();
-  const pops = [];
-  const hist = { entries: [null], get state() { return this.entries.at(-1); }, pushState(s) { this.entries.push(s); }, back() { pops.push(() => { this.entries.pop(); handler(); }); } };
-  globalThis.history = hist;
-  const root = { dataset: { screen: 'lesson' } };
-  let handler = null;
-  watchBack(app, root, { addEventListener: (ev, fn) => { handler = fn; } });
-  const visit = { ...params, partId: DRILL_PART, guesses: [], done: false };
-  startDrillPart(app, visit, DRILL);
-  root.dataset.screen = 'round';
-  routeLeave(app, 'round', 'home', {}, META); // the cross: back() is on its way
-  app.lessonRound = null;
-  startDrillPart(app, visit, DRILL); // and he starts again at once
-  const n = calls.length;
-  pops.shift()();
-  assert.equal(calls.length, n, 'the second round goes on');
-  assert.deepEqual(hist.entries, [null, { vpDrill: 1 }], 'with something for the back button to pop');
-  hist.entries.pop();
-  handler();
-  assert.deepEqual(calls.at(-1), ['home', undefined], 'his own back still leaves it');
 });
 
 // The lesson as a reel (core/reel.js): the same part, on a card.
@@ -184,7 +137,6 @@ test('the reel has a card for the drill: locked until the round or “I said it 
   const visit = (done) => ({ ...REEL, partId: DRILL_PART, guesses: ['Watt'], done, pending: true, ts: Date.now() });
   // back from a round broken off: straight on the drill card, still locked
   const { app, calls } = fakeApp({ ...defaultState(), ui: { drillVisit: visit(false) } });
-  fakeHistory();
   const root = await open(app, REEL);
   const pane = root.querySelector('.drill-pane');
   assert.ok(pane && pane.querySelector('.drill-start'), 'the drill card, not the trail');
@@ -205,11 +157,8 @@ test('the reel has a card for the drill: locked until the round or “I said it 
 
 test('after a reload halfway the lesson opens on the same part, with the guesses and the done state kept', async () => {
   const { app, calls } = fakeApp({ ...defaultState(), ui: { drillVisit: { subject: 'speak', moduleId: 'speak.sample', lessonId: LESSON_ID, partId: DRILL_PART, guesses: ['Watt'], done: true, pending: true, ts: Date.now() } } });
-  const hist = fakeHistory();
-  hist.pushState({ vpDrill: 1 });
   assert.equal(resumeAtBoot(app, META), true);
   assert.deepEqual(calls.at(-1), ['lesson', params]);
-  assert.equal(hist.entries.length, 1);
   const root = await open(app);
   assert.ok(root.querySelector('.drill-part'));
   assert.equal(primary(root).disabled, false);
@@ -219,7 +168,6 @@ test('after a reload halfway the lesson opens on the same part, with the guesses
 
 test('the part gives its XP as any part, and finishing its questions forgets the visit', async () => {
   const { app } = fakeApp();
-  fakeHistory();
   const root = await toDrill(app);
   byText(root, t('drillSaid')).click();
   await tick();
@@ -245,7 +193,6 @@ test('the part gives its XP as any part, and finishing its questions forgets the
 
 test('a prompt that cannot be rebuilt: only “I said it out loud”, and the lesson goes on', async () => {
   const { app } = fakeApp(defaultState(), normaliseModule(drillModule('nl', { id: 'real', promptId: 'work:zz9' })));
-  fakeHistory();
   const root = await toDrill(app);
   assert.equal(byText(root, t('drillStart')), undefined);
   assert.ok(root.textContent.includes(t('drillGone')));
@@ -256,7 +203,6 @@ test('a prompt that cannot be rebuilt: only “I said it out loud”, and the le
 
 test('a long round keeps the visit fresh, and a "Say it" round of the done card is not sent to a lesson', () => {
   const { app } = fakeApp({ ...defaultState(), ui: { drillVisit: { ...params, partId: DRILL_PART, guesses: [], done: false, pending: true, ts: Date.now() - VISIT_TTL - 1000 } } });
-  fakeHistory();
   app.lessonRound = { subject: 'speak', lessonId: LESSON_ID, back: false };
   assert.deepEqual(routeLeave(app, 'round', 'home', {}, META), ['home', {}]);
   app.lessonRound.back = true;
@@ -275,7 +221,6 @@ test('a part he passed before: the way on is open, the drill can be done again',
 
 test('home reached another way (a shared link): the next start does not go back to the lesson, what was done stays', () => {
   const { app } = fakeApp({ ...defaultState(), ui: { drillVisit: { ...params, partId: DRILL_PART, guesses: ['Watt'], done: true, pending: true, ts: Date.now() } } });
-  fakeHistory();
   stayHome(app);
   assert.equal(resumeAtBoot(app, META), false);
   assert.equal(visitOf(app.state, LESSON_ID, Date.now()).done, true);
@@ -287,7 +232,6 @@ test('home reached another way (a shared link): the next start does not go back 
 
 test('backToLesson without a usable record goes home', () => {
   const { app } = fakeApp();
-  fakeHistory();
   assert.deepEqual(backToLesson(app, META), ['home', {}]);
 });
 

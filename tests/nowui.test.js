@@ -256,3 +256,16 @@ test('who speaks for himself follows the list of sites, not the pack', async () 
   assert.match(root.querySelector('.now-sources').textContent, /ASML, 23 dec \(eigen verklaring\) · NOS, 23 dec$/);
   stop();
 });
+
+test('back: from an item to the list, from the list home, as the button says', async () => {
+  const app = makeApp();
+  const list = await render(app);
+  assert.equal(list.root.querySelector('[data-step]'), null);
+  list.root.querySelector('[data-back]').click();
+  assert.deepEqual(app.went.at(-1)[0], 'home');
+  const deck = await render(app, { packId: PACK, itemId: 'i3' });
+  assert.equal(deck.root.querySelector('[data-step]').getAttribute('data-step'), '1');
+  deck.root.querySelector('[data-back]').click();
+  assert.deepEqual(app.went.at(-1), ['now', { packId: PACK }]);
+  deck.stop();
+});
