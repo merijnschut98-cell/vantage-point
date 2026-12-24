@@ -1252,7 +1252,7 @@ export default {
           why: 'The second task can start while the first is still running. That wins time without extra money. If something still changes in the first task, you do have to redo work. Extra technicians cost money you do not have, and with a new plan the project is just as late.',
         },
         {
-          q: 'A project has a contingency reserve for known risks and a management reserve for what nobody saw coming. Two late deliveries have used up the contingency reserve. Now an unexpected problem costs 10 thousand euros. Who decides whether that comes out of the management reserve?',
+          q: 'A project has a contingency reserve for known risks and a management reserve for what nobody saw coming. The contingency reserve has been used up. Now an unexpected problem costs 10 thousand euros. Who decides whether that comes out of the management reserve?',
           options: ['The sponsor, because the management reserve sits outside the project manager’s budget', 'The project manager, because they manage the contingency reserve and this falls under their budget', 'The steering group, but after a new baseline plan is approved', 'The supplier, through a claim for the late deliveries'],
           answer: 'The sponsor, because the management reserve sits outside the project manager’s budget',
           why: 'The project manager is in charge of the project budget, and the contingency reserve is part of that. The management reserve sits outside it, because nobody could say beforehand what the money would be needed for. That is why the sponsor decides about it case by case.',

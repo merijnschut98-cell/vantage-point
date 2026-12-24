@@ -3905,7 +3905,7 @@ export default {
           "lintOk": "Een kleine wens er even bij nemen is de gewone verleiding tijdens herstel; de les zet hem op een lijst voor later.",
           "q": "Je project was vastgelopen. Met de sponsor heb je een kort plan gemaakt met alleen het werk dat echt nodig is. Dan vraagt een afdeling om iets extra’s. Het is handig, maar het project kan zonder. Wat doe je meestal?",
           "options": [
-            "Meteen oppakken als hij klein genoeg is",
+            "Het meteen doen als het klein genoeg is",
             "Het hele plan met de sponsor opnieuw opstellen",
             "Het ruilen tegen nodig werk dat even groot is",
             "Het opschrijven en bewaren tot het plan af is"

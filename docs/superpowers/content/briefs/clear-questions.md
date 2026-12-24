@@ -29,6 +29,17 @@ Read `k1.txt` from top to bottom. Do not open `key.json`. Mark each question at 
 3. **Term.** Is every professional word on the card explained there, unless the word itself is what is asked? You know the jargon; the reader does not have to. If not: S.
 4. **Why.** Cover the feedback and explain in one sentence why the right answer follows from the scene. If you need the lesson for that, or if the feedback itself does not explain it, it is S.
 
+**Write the proof down.** For every question: your answer and one sentence why it follows from this card. "I know that" is not a proof. In the second round of five Projects modules (24 December) this found 227 of 649 questions, after a first reader had marked most of them clear. Three things hide behind a card that reads easily:
+
+- **The fact is missing.** The answer rests on something the scene does not say. Put that fact on the card, as something you see or hear, not as the conclusion.
+- **The name does the work.** "Welke zone is dit volgens Edmondson?" with four names as options tests a list. Give every option its meaning ("De angstzone: er wordt veel gevraagd en mensen durven niet te praten"); the reader then decides by reasoning and learns the name.
+- **The feedback states a rule.** "Een sponsor die vroeg een duidelijke vraag krijgt, kan het project los krijgen" repeats the answer. Say what happens if you do it, and what goes wrong with the most tempting other option.
+
+An example (pm.lead.difficult#r2):
+
+- Before: "Een opmerking van een collega heeft je project geschaad en je gaat met hem praten. Waarover vertel je, en waarnaar vraag je?" Right: "Je praat over jouw impact, je vraagt naar zijn bedoeling".
+- After: "Een collega zei in de stuurgroep dat jouw cijfers niet klopten. Daardoor ligt je project stil. Je gaat met hem praten en wilt geen ruzie. Wat is de beste opening?" Right: "“Door je opmerking ligt mijn project stil. Wat wilde je bereiken?”"
+
 In doubt between C and S: S. Write `$S/k1/marks.json`: `{ "1": "C", "2": "S", ... }`, every number once. Then:
 
 ```
@@ -135,6 +146,16 @@ Measured 24 December, by one reader, in Dutch. "To repair" is S plus V.
 | pm.close | 131 | 26 | 3 | done, 28 rewritten |
 | pm.stuck | 138 | 28 | 4 | done, 32 rewritten |
 | pm.lead | 135 | 33 | 6 | done, 34 rewritten |
+
+Second round, with the four checks and a written proof per question (24 December). "Explanation only" is feedback that did not say why.
+
+| Module | Questions | Not clear | Rewritten | Explanation only |
+|---|---|---|---|---|
+| pm.run | 127 | 47 | 47 | 17 |
+| pm.intake | 118 | 30 | 30 | 8 |
+| pm.plan | 131 | 55 | 55 | 7 |
+| pm.stuck | 138 | 39 | 39 | 7 |
+| pm.lead | 135 | 56 | 56 | 6 |
 
 To do, in this order (number of questions):
 

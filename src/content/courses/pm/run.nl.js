@@ -479,7 +479,7 @@ export default {
         },
         {
           q: 'Een project meldt een SPI van 0,9 en een CPI van 1,1. De SPI vergelijkt het tempo met het plan. De CPI vergelijkt het werk dat af is met wat het kostte. Welke conclusie past bij die twee cijfers?',
-          options: ['Het project loopt achter en de kosten liggen ook hoger dan begroot', 'Het project is vooruit, maar de kosten liggen hoger dan begroot', 'Het project loopt achter, maar het werk kost minder dan begroot', 'Het project is vooruit en de kosten liggen lager dan begroot'],
+          options: ['Het project loopt achter en de kosten liggen ook hoger dan begroot', 'Het project ligt vóór op het plan, maar de kosten liggen hoger dan begroot', 'Het project loopt achter, maar het werk kost minder dan begroot', 'Het project ligt vóór op het plan en de kosten liggen lager dan begroot'],
           answer: 'Het project loopt achter, maar het werk kost minder dan begroot',
           why: 'Bij allebei betekent 1: volgens plan. Met een SPI van 0,9 is er minder af dan gepland. Met een CPI van 1,1 leverde elke uitgegeven euro 1,10 euro aan begroot werk op. Het project is dus te langzaam, maar goedkoper dan begroot.',
         },
@@ -1252,7 +1252,7 @@ export default {
           why: 'De tweede taak kan al beginnen terwijl de eerste nog loopt. Dat wint tijd zonder extra geld. Verandert er nog iets in de eerste taak, dan moet je wel werk overdoen. Extra monteurs kosten geld dat er niet is, en met een nieuw plan is het project nog even laat.',
         },
         {
-          q: 'Een project heeft een risicoreserve voor bekende risico’s en een managementreserve voor wat niemand zag aankomen. De risicoreserve is op, door twee late leveringen. Nu kost een onverwacht probleem 10 duizend euro. Wie besluit of dat uit de managementreserve komt?',
+          q: 'Een project heeft een risicoreserve voor bekende risico’s en een managementreserve voor wat niemand zag aankomen. De risicoreserve is helemaal gebruikt. Nu kost een onverwacht probleem 10 duizend euro. Wie besluit of dat uit de managementreserve komt?',
           options: ['De sponsor, want de managementreserve valt buiten het budget van de projectleider', 'De projectleider, omdat hij de risicoreserve beheert en dit onder zijn budget valt', 'De stuurgroep, maar pas nadat er een nieuw basisplan is goedgekeurd', 'De leverancier, via een claim voor de late leveringen'],
           answer: 'De sponsor, want de managementreserve valt buiten het budget van de projectleider',
           why: 'De projectleider gaat over zijn eigen budget, en daar zit de risicoreserve in. De managementreserve staat daarbuiten, omdat niemand vooraf kon zeggen waar het geld voor nodig is. Daarom beslist de sponsor er per keer over.',
