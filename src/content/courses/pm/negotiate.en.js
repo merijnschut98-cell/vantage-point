@@ -3127,7 +3127,7 @@ export default {
           "why": "Sorry, maybe, just and “if that’s okay” water down your message. “This won’t work” and “My proposal is Tuesday” put the position first."
         },
         {
-          "q": "You rewrite an email to a client so it sounds clear and respectful. What do you do for each writing rule?",
+          "q": "Four writing rules help you sound clear and respectful in business writing. What do you do for each rule?",
           "kind": "match",
           "pairs": [
             [

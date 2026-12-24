@@ -3127,7 +3127,7 @@ export default {
           "why": "Sorry, misschien, even en “als dat goed is” zwakken je boodschap af. “Dit lukt niet” en “Mijn voorstel is dinsdag” zetten het standpunt voorop."
         },
         {
-          "q": "Je herschrijft een mail aan een klant zodat hij duidelijk en respectvol klinkt. Wat doe je bij elke schrijfregel?",
+          "q": "Vier schrijfregels helpen je om in zakelijke tekst duidelijk en respectvol te zijn. Wat doe je bij elke regel?",
           "kind": "match",
           "pairs": [
             [
