@@ -53,6 +53,12 @@ test('every number of themes works: two, three, five, six', () => {
   }
 });
 
+test('a subject without a map shows its tracks, by their name in both languages', () => {
+  const x = themesOf('eng', { map: null });
+  assert.ok(x.length > 1 && x.every((y) => y.title.nl && y.title.en));
+  assert.equal(x.find((y) => y.id === 'eng.track.discrete').title.nl, 'Maakindustrie');
+});
+
 test('the head says the subject and how many lessons of how many are passed', () => {
   for (const sub of ['pm', 'eng', 'perf']) {
     const s = standing(defaultState(), sub);

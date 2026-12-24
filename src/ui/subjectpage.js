@@ -5,6 +5,7 @@
 // shows the same card at the same place. The page writes no progress by itself.
 import { h, enableOnFail } from './dom.js';
 import { ico } from './icons.js';
+import { STRINGS } from '../i18n.js';
 import { progressBar } from './home.js';
 import { MODULES, FIELDS, TRACKS, moduleOf, isComing, lessonTotal } from '../content/courses/index.js';
 import { mapFor } from '../content/courses/maps/index.js';
@@ -31,10 +32,9 @@ export function themesOf(subject, { modules = MODULES, fields = FIELDS, map = ma
   // Which themes: the zones of the map. Their order: that of the fields (the design's: a project from start to finish first).
   const themes = map
     ? zoneGroups(subject, map, fields, modules).sort((x, y) => fields.indexOf(x.field) - fields.indexOf(y.field)).map((z) => ({ id: z.field.id, title: z.field.title || z.label, modules: z.modules }))
-    : TRACKS[subject].map((track) => ({ id: `${subject}.track.${track}`, title: { en: translatedTrack(track), nl: translatedTrack(track) }, modules: modules.filter((m) => m.subject === subject && m.track === track) }));
+    : TRACKS[subject].map((track) => ({ id: `${subject}.track.${track}`, title: { en: STRINGS.en[`track_${track}`], nl: STRINGS.nl[`track_${track}`] }, modules: modules.filter((m) => m.subject === subject && m.track === track) }));
   return themes.map((x) => ({ ...x, modules: x.modules.filter(Boolean) })).filter((x) => x.modules.length);
 }
-const translatedTrack = (track) => track.charAt(0).toUpperCase() + track.slice(1);
 
 // What the grid shows: a card per theme, or with one theme a card per module of it.
 export function subjectCards(subject, themes = themesOf(subject)) {
