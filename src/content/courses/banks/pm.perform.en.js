@@ -10,14 +10,14 @@ export default {
         quote: 'A leading indicator moves before the result and points to what to do',
       },
       kind: 'order',
-      q: 'A bakery chain wants an early warning on whether tomorrow’s shelves will be full. Put these four figures in order, from the earliest warning to the latest result.',
+      q: 'A bakery chain wants to see in time that there will be too little bread on the shelves. Put these four figures in order, from the earliest warning to the latest result.',
       items: [
         'Share of tomorrow’s flour orders confirmed with the supplier',
         'Ovens loaded on time at 04:00 this morning',
         'Loaves sold out before 16:00 today',
         'Customer complaints about empty shelves last month',
       ],
-      why: 'The further a figure sits before the result, the more time you have to act on it. Confirmed flour orders come before the baking, oven starts come before the shelf is stocked, sold-out loaves already show a miss, and complaints only arrive last.',
+      why: 'If too little flour is ordered for tomorrow, you can still order more today. If the ovens start late, you know this afternoon will be tight. Once the bread is sold out, it is too late for today. And last month’s complaints only tell you what already went wrong.',
     },
     {
       id: 'b2',
@@ -36,7 +36,7 @@ export default {
         'Number of agents on the roster per week of the quarter',
       ],
       answer: 'Share of closed tickets that the user reopens within seven days',
-      why: 'Closing tickets fast can be bought by closing them too early, and the reopen rate shows exactly that. The age of open tickets shows whether hard cases pile up, which is useful but says nothing about the quality of the closed ones. Arrivals and roster size describe the load, not a guard.',
+      why: 'If an agent closes a ticket too early, the user opens it again. So that share shows whether fast is also good. The age of open tickets shows whether work is left lying, but not whether closed work is right. New tickets and the rota only say how busy it is.',
     },
     {
       id: 'b3',
@@ -77,7 +77,7 @@ export default {
         quote: 'Look for the branch with the biggest gap to a realistic level, and stop where a team can act weekly.',
       },
       kind: 'mc',
-      q: 'A lunch restaurant splits its daily revenue into seats × turns per seat × average spend per guest. It has 40 seats, like a similar restaurant nearby. Its seats turn 1.4 times at lunch against 2.2 nearby, and its average spend is €14 against €15. Which first step is best?',
+      q: 'A lunch restaurant with 40 seats compares itself with one of the same size nearby. Each seat serves 1.4 guests per lunch, against 2.2 there. A guest spends €14 on average, against €15 there. It wants more revenue. What is the best first step?',
       options: [
         'Find out why a table turns only 1.4 times, for example how slowly tables are cleared and orders come out',
         'Raise the menu prices until the average spend reaches €15 per guest',
@@ -85,7 +85,7 @@ export default {
         'Open an hour longer for lunch, so that the seats get used more often',
       ],
       answer: 'Find out why a table turns only 1.4 times, for example how slowly tables are cleared and orders come out',
-      why: 'The turns branch has by far the biggest gap to a realistic level (1.4 against 2.2, about 36% lower), while the spend is only about 7% lower. In a multiplied tree the biggest gap is worth the most, and the first job is to find what holds the turns back. Prices and promotions work on a small branch.',
+      why: 'Each seat gets 0.8 guests fewer than nearby: that is almost the whole difference. Spending differs by just €1. So first find out why tables stay occupied or empty for so long. Higher prices or a promotion work on the small difference, and opening longer costs money while you do not know the cause.',
     },
     {
       id: 'b5',
@@ -118,15 +118,15 @@ export default {
         lesson: 'pm.perform.kpicard',
         quote: 'Change the denominator and the number moves while the work stays the same',
       },
-      q: 'A retail chain reports shrinkage (goods lost to theft and damage) as a percentage of sales. In the week of a big promotion the figure drops from 1.6% to 1.1%, while the shop manager says the loss in euros is about the same as usual. What is the best conclusion for the weekly report?',
+      q: 'A retail chain measures what percentage of sales is lost to theft and damage. In a promotion week it drops from 1.6% to 1.1%. The loss in euros stayed about the same. What is the best conclusion for the weekly report?',
       options: [
-        'Shrinkage improved by a third, so the shops should copy what they did in the promotion week',
-        'Nothing changed in the work: sales rose and the euro loss did not, so the lower percentage says nothing about loss control',
-        'The 1.1% is distorted by the promotion week and should be left out of the monthly figure, so that the monthly trend stays clean',
-        'Shrinkage is a lagging indicator, so the true effect of the promotion will show in the coming weeks',
+        'A third less was lost, so the shops should copy what they did in the week of the promotion',
+        'More was sold and just as much was lost, so the lower percentage does not mean the shops did better',
+        'The 1.1% is distorted by the promotion, so leave that week out to keep the monthly trend clean',
+        'The loss shows up later, so wait a few weeks and draw a conclusion about the promotion then',
       ],
-      answer: 'Nothing changed in the work: sales rose and the euro loss did not, so the lower percentage says nothing about loss control',
-      why: 'The figure moved because its base moved: sales rose, the loss in euros did not. Changing the denominator moves the number while the work stays the same. Leaving the week out of the monthly figure hides the issue; the better fix is to write the base on the KPI card or to show the loss in euros as well.',
+      answer: 'More was sold and just as much was lost, so the lower percentage does not mean the shops did better',
+      why: 'As much was stolen and damaged as usual; the shops just sold more. If you divide the same loss by higher sales, the percentage goes down. So nobody did anything better. That is why the report should also show the loss in euros. Leaving the week out hides it, and waiting does not change the sum.',
     },
     {
       id: 'b7',
@@ -176,11 +176,11 @@ export default {
         quote: 'Each arrow is a cause-and-effect hypothesis: a bet that if the box at the start improves, the box at the end follows.',
       },
       kind: 'best',
-      q: 'A care group thinks that shorter waiting times bring more referrals. Waiting time fell and referrals rose 9%, but in the same period a nearby hospital closed its outpatient clinic. In other regions of the group nothing closed. What is the best step to test your assumption?',
+      q: 'A care group thinks: shorter waiting times bring more referrals. Waiting time fell and referrals rose 9%. But in the same period a nearby hospital closed its outpatient clinic. In other regions nothing closed. What is the best way to test the assumption?',
       options: ['Ask the GPs who now refer more often why they choose this group', 'Report the assumption as proven, because both figures moved the right way', 'Compare the regions where waiting time fell and nothing closed nearby', 'Drop the assumption, because the closure already explains the rise well enough'],
       answer: 'Compare the regions where waiting time fell and nothing closed nearby',
       close: 'Ask the GPs who now refer more often why they choose this group',
-      why: 'The other regions separate the waiting time from the closure: that tests the link with figures. Asking GPs helps when there are no such regions, or to understand why. Calling the link proven or wrong goes further than these figures allow.',
+      why: 'Two things happened at once, so you do not know which of them caused the rise. Look where only the waiting time fell: if referrals rise there too, your idea holds. Asking GPs wins when there is no region to compare with. Saying yes or no now is a guess.',
     },
     {
       id: 'b10',
@@ -206,7 +206,7 @@ export default {
         'Floor area of the head office, in square metres',
         'Number of newsletters sent to staff per year',
       ],
-      why: 'Days to the first visit, a second visit and training to finish in one visit all drive or hold back the speed of installation, so each has an arrow to the strategy. Lease cars, office floor area and newsletters have no arrow to it: they belong in the report, not on the scorecard.',
+      why: 'The customer wants a working installation fast. How long the first visit takes to come, whether a second visit is needed and whether fitters can do it in one go determine that speed. The office, the lease cars and the newsletter make no installation faster, so managers need not steer on them for this strategy.',
     },
     {
       id: 'b11',
@@ -262,7 +262,7 @@ export default {
         'Accept 68%, because people defend a target they have set themselves, so the manager should respect their judgement',
       ],
       answer: 'Ask what was different in the 78 to 80% weeks and what would make that normal, then agree a range around 75%',
-      why: 'A target below the team’s own best weeks is too easy, and a target far above them is not believed. The best weeks show what is possible; asking what made them work, and what would make them normal, gives a believable target and a method. The ambition stays with the manager, and the ownership comes from the team helping to set it.',
+      why: 'The team has already had weeks of 80%, so 68% is lower than it does now. Find out together what was different in those good weeks; then you have a target and a way to get there. Simply imposing 85% feels out of reach, and a bonus above 75% does not improve a target that is too low.',
     },
     {
       id: 'b14',
@@ -273,7 +273,7 @@ export default {
         quote: 'the level at which we stop and look for a cause',
       },
       kind: 'mc',
-      q: 'A pharmacy has a target range of 91 to 95% of prescriptions filled within 30 minutes, and a trigger at any week below 88%. The last four weeks gave 93, 90, 87 and 94%. In which week should the team stop and look for a cause?',
+      q: 'A pharmacy wants 91 to 95% of prescriptions ready within 30 minutes every week. Only below 88% does the team stop to look for a cause. The last four weeks were 93, 90, 87 and 94%. In which week did it have to?',
       options: [
         'Week 1 (93%)',
         'Week 2 (90%)',
@@ -281,7 +281,7 @@ export default {
         'Week 4 (94%)',
       ],
       answer: 'Week 3 (87%)',
-      why: 'Week 2 is below the target range but above the trigger: normal variation, nothing to investigate yet. Only week 3 falls below the trigger, the level at which the team stops and looks for a cause. Weeks 1 and 4 are inside the range.',
+      why: 'Only week 3, at 87%, is below 88. Week 2 was slightly low at 90%, but such a small swing simply happens. If you look for a cause every time, you lose a lot of time and usually find nothing. Weeks 1 and 4 were fine.',
     },
     {
       id: 'b15',
@@ -292,7 +292,7 @@ export default {
         quote: 'people who fell short of a specific goal, especially those who came close, overstated their results more often than people told to do their best',
       },
       kind: 'mc',
-      q: 'Four warehouse teams each got the same specific, hard target: 98% of orders picked without error. The month ends with team A at 99.1%, team B at 91%, team C at 98.2% and team D at 97.6%. Whose reported figure would you check most carefully?',
+      q: 'Four warehouse teams have to pack 98% of orders without error. On the last day team A is at 99.1%, team B at 91%, team C at 98.2% and team D at 97.6%. Each team reports its own final figure tomorrow. Who is most tempted to make it look better?',
       options: [
         'Team A (99.1%)',
         'Team B (91%)',
@@ -300,7 +300,7 @@ export default {
         'Team D (97.6%)',
       ],
       answer: 'Team D (97.6%)',
-      why: 'People who fall just short of a specific goal are the most likely to overstate their result, as experiments on goals have shown. Teams A and C hit the target, and team B is so far away that it may simply have given up. Team D missed by little, which is where the pressure to round up is highest.',
+      why: 'Team D is 0.4 points short. Leaving a few errors uncounted is then enough to meet the target. Research shows that people just below a target more often make their result look better. Teams A and C are there already, and for team B the gap is too big to close unnoticed. So look at how D counts.',
     },
     {
       id: 'b16',
@@ -344,7 +344,7 @@ export default {
         'It becomes an objective of the utilities team, with its own measure and owner',
       ],
       answer: 'It becomes an objective of the utilities team, with its own measure and owner',
-      why: 'In hoshin kanri the means of one level become the objectives of the level below. The utilities team gets the heat recovery as its own objective, with a measure and an owner, so the plant manager does not have to run it themselves. It does not become a second plant objective, and nothing says it has to leave the plant.',
+      why: 'In hoshin kanri each level asks: what can we do about this? The plant manager wants to use less energy, and the utilities team is in charge of heat. So ‘reusing heat’ becomes their objective, with its own measure. If the manager keeps it, less happens, and a second big objective divides attention.',
     },
     {
       id: 'b18',
@@ -359,7 +359,7 @@ export default {
       options: ['Work out the effect in the monthly meeting and openly move the timing', 'Leave the plan as it is and catch up the backlog after delivery', 'Talk with the warehouse again about a different way to reach this goal', 'Lower this year’s goal now to what the warehouse reaches without scanners'],
       answer: 'Work out the effect in the monthly meeting and openly move the timing',
       close: 'Talk with the warehouse again about a different way to reach this goal',
-      why: 'The scanners are coming and the goal can still be met: then you adjust only the timing, openly and in the plan. Talking again about a different way (catchball) is right when the scanners are not coming or come far too late. Quietly catching up hides the gap, and lowering the goal is too early.',
+      why: 'The scanners are coming, just later. So say in the monthly review what that means and put the new dates in the plan. Looking for another way together wins when the scanners do not come at all. Saying nothing and catching up later surprises everyone in December, and lowering the annual target is not needed yet.',
     },
     {
       id: 'b19',
@@ -443,7 +443,7 @@ export default {
         'Carry on with the planner’s number, since their is the official report and there is little time left',
       ],
       answer: 'Pause the cause discussion, ask one person to check both numbers against the shipping records, and restart from the agreed figure',
-      why: 'Without agreed facts, a discussion of causes becomes an argument about the data. Parking the cause step until one person has checked both figures against the shipping records brings the team back to facts at the next review. Picking a figure by rank or by caution settles nothing, and discussing two sets of numbers doubles the argument.',
+      why: 'As long as nobody knows which number is right, talking about causes is pointless. One person can check it; the others need not wait for that. Picking the lowest or the official figure looks quick, but it may be wrong. And looking for causes for two figures is double work.',
     },
     {
       id: 'b23',
@@ -454,7 +454,7 @@ export default {
         quote: 'Separate a one-off, a cause that won’t come back, like a storm, from a pattern, a cause that keeps returning, like materials late every Monday.',
       },
       kind: 'mc',
-      q: 'Over eight weeks a catering firm delivered nine lunch orders late. The notes give these causes: two different sick drivers, one flat tyre, one road closure, one wrong address on an order, and four times a driver who had to wait more than half an hour at the security gate of the same customer. Which cause is the pattern that the weekly review should make a commitment for?',
+      q: 'A caterer delivered nine lunches late. Four times the driver had to wait long at the gate of the same customer. Twice a driver was ill. The rest: a flat tyre, a road closure and a wrong address. For which cause do you agree an action?',
       options: [
         'Two drivers who called in sick in different weeks',
         'The wait at the security gate of one customer',
@@ -462,7 +462,7 @@ export default {
         'A wrong address on one order',
       ],
       answer: 'The wait at the security gate of one customer',
-      why: 'A pattern is a cause that keeps coming back, and four of the nine late deliveries came from the same wait at one gate. Sickness in different weeks, a flat tyre, a closed road and a wrong address are one-offs: you accept them and do not build a commitment on them.',
+      why: 'Four of the nine times it went wrong at the same gate, and without an action it will happen again next week. So call the customer. A flat tyre, a road closure and a wrong address happened once, and you cannot stop people falling ill. Making a rule for those costs more than it brings.',
     },
     {
       id: 'b24',
@@ -473,7 +473,7 @@ export default {
         quote: 'cherry-picking, doing the easy jobs to hit a count and leaving the hard ones',
       },
       kind: 'mc',
-      q: 'A housing association sets a target of 90% of repair requests closed within ten days. After a month the figure is 93%, yet tenants complain more than before. Staff admit that they close the quick jobs first and leave the awkward ones. Which extra figure would show this?',
+      q: 'A housing association wants to close 90% of repairs within ten days. The figure is now 93%, but tenants complain more. Staff do the quick jobs first and leave the awkward ones. Which extra figure shows that?',
       options: [
         'Age of the oldest repair requests that are still open',
         'Total number of repair requests received per month across the districts',
@@ -481,7 +481,7 @@ export default {
         'Share of repairs completed at the first visit',
       ],
       answer: 'Age of the oldest repair requests that are still open',
-      why: 'Closing the easy jobs first meets the count while the awkward ones keep waiting. The age of the oldest open requests exposes exactly those. Requests received and cost per repair say nothing about waiting, and completion at the first visit measures the quality of the repair, not what is left behind.',
+      why: 'The awkward jobs are left, and you do not see them in the 93%. If you look at how old the oldest open requests are, they stand out at once. How many requests come in, what a repair costs and whether it is right first time say nothing about who is still waiting.',
     },
     {
       id: 'b25',
@@ -499,7 +499,7 @@ export default {
         'The average stay on the wards fell by half a day over the year',
       ],
       answer: 'Readmissions within a week rose, mostly after discharges around 9:00',
-      why: 'A perverse incentive rewards behaviour opposite to what was intended. The aim was smoother flow and better care; patients who come back within a week suggest they were sent home before they were ready. More early discharges only shows that the bonus works, and a shorter stay could be good or bad.',
+      why: 'The idea was that beds become free earlier, without harm to patients. If they come back within a week, they went home too early, to earn the bonus. More people leaving before ten o’clock was the intention. And happy wards say nothing about the care.',
     },
     {
       id: 'b26',
@@ -517,7 +517,7 @@ export default {
         'Drop the bonus, treat reports as useful information, and look at the causes and the cost of the reported faults',
       ],
       answer: 'Drop the bonus, treat reports as useful information, and look at the causes and the cost of the reported faults',
-      why: 'A bonus for the fewest reports rewards silence, so reports dry up and the firm loses what it could have learned: a fault found early is cheap to fix. Comparing per 1,000 hours makes it fairer but keeps the same incentive, and an inspector checks reports without making it safer to file them. Treating reports as information and studying the causes keeps the number informational.',
+      why: 'Whoever reports a fault loses the bonus. Foremen then stay silent, and the client finds the fault, when repair is much dearer. If reporting has no consequences, you learn where things often go wrong. Counting per 1,000 hours or adding an inspector changes nothing: reporting still costs you the bonus.',
     },
     {
       id: 'b27',
@@ -536,7 +536,7 @@ export default {
         'Developers need more training in fixing faults, as the customer reports show',
       ],
       answer: 'The number drives a review and moves without the work improving: bugs get closed without being solved',
-      why: 'When a number drives an important decision such as a review, people close bugs as “works as intended” or merge them, and the count falls without the work improving. That is Campbell’s law at work: the number is corrupted and the work it monitors suffers too. Faster fixing would also lower the complaints, and the counts say nothing about training.',
+      why: 'The number of open bugs halved, but customers see the same faults. So developers close them without solving them, because their review depends on it. This is called Campbell’s law: when a lot depends on a figure, people start improving the figure instead of the work.',
     },
     {
       id: 'b28',
@@ -556,7 +556,7 @@ export default {
       ],
       answer: 'The pass rate rose from 78% to 91%, while results in an independent national test stayed flat',
       close: 'The pass rate rose from 78% to 91%, and teachers say they now spend less time on topics that are not examined',
-      why: 'Campbell’s law predicts that the figure moves without the real result moving along. To see that you need a second measurement with no money attached, and the national test is one. What teachers say points the same way, and is the best evidence when there is no independent test.',
+      why: 'Teachers were paid for the pass rate, and only that rose. On a test that nothing depended on, pupils knew no more than before. That shows the figure got better and the learning did not. What teachers say themselves points the same way, and wins when there is no independent test.',
     },
     {
       id: 'b29',
@@ -566,7 +566,7 @@ export default {
         lesson: 'pm.perform.coach',
         quote: 'Give feedback privately and soon after, about specific behaviour and its effect',
       },
-      q: 'You observed the weekly review of a distribution centre. The director kept looking at their phone during the presentations of two team leaders and did not come back to what the team leaders said. The third team leader kept their red number short and asked no questions. Which feedback to the director, in private, is best?',
+      q: 'In a weekly review the director kept looking at a phone while two team leaders showed their figures. After that the third team leader mentioned the red number only briefly and asked nothing. You give the director feedback in private. What is the best thing to say?',
       options: [
         '“You were uninterested, and that makes team leaders less willing to show things. It looks as if your phone matters more than their numbers, and I think they feel that too.”',
         '“I saw you looking at your phone during two presentations; after that the third team leader kept their red number short and asked nothing. What did you want from it?”',
@@ -574,7 +574,7 @@ export default {
         '“Several team leaders told me they did not feel heard. You should listen better and spend less time on your phone in the reviews.”',
       ],
       answer: '“I saw you looking at your phone during two presentations; after that the third team leader kept their red number short and asked nothing. What did you want from it?”',
-      why: 'Good feedback names specific behaviour and its effect, and then asks what they wanted to achieve; the statement that says what you saw and what followed does exactly that. “Uninterested” is a judgement, “several team leaders told me” is hearsay, and “put your phone away” is advice without saying what you saw or what it caused.',
+      why: 'You name what you saw and what happened next. The director cannot deny that, and the question makes them think for themselves. ‘You were uninterested’ is your judgement, so they will defend themselves. They cannot check what others said. And only giving a tip does not show what the behaviour did.',
     },
     {
       id: 'b30',
@@ -589,7 +589,7 @@ export default {
       options: ['Start an improvement project per red figure, with the director as sponsor', 'Lower the targets until the team meets them, so the meeting can move on', 'Attach consequences to red again, so people act on it faster', 'Keep reporting safe and agree an owner and date for each red figure'],
       answer: 'Keep reporting safe and agree an owner and date for each red figure',
       close: 'Start an improvement project per red figure, with the director as sponsor',
-      why: 'Cause and measure are already there; what is missing is the high standard: an owner and a date, without losing safety. An improvement project wins when the cause is unknown or the system must change. Lowering targets gives up, and punishment kills reporting.',
+      why: 'Everyone already knows what has to be done, but it belongs to nobody. So give each red figure one name and a date, and stay calm if it disappoints. An improvement project wins when the cause is still unknown. Punishing red makes people hide problems again, and lower targets solve nothing.',
     },
     {
       id: 'b31',
@@ -676,7 +676,7 @@ export default {
         'Move the whole stand-up to a weekly slot, so that the numbers can be discussed together',
       ],
       answer: 'Review it when the survey results arrive, in the next monthly review, and keep the stand-up for what changes daily',
-      why: 'A number that changes twice a year gives nothing new to react to in a daily meeting; looking at it daily only produces noise and frustration. It belongs in a rhythm that matches how fast it can change. Polling five colleagues daily adds noise, and a weekly stand-up loses the daily numbers.',
+      why: 'A score that comes twice a year is the same tomorrow as today. Reading it out every day bores people, and nobody can do anything with it. Discuss it when it is new. Asking five people a day mostly depends on whom you meet, and a weekly stand-up misses what goes wrong today.',
     },
     {
       id: 'b35',
@@ -714,7 +714,7 @@ export default {
         'The year is red as soon as the latest month is red, whatever the months before looked like',
       ],
       answer: 'The year is ahead of plan: 415 requests against 400, even though the last two months are red',
-      why: 'Year to date, the plant has had 112 + 108 + 99 + 96 = 415 requests against 4 × 100 = 400 planned, so the year is ahead of plan even though March and April are red. The year-to-date column shows the year, which a single colour can hide in either direction; the two red months still deserve attention because they show a downward trend.',
+      why: 'Add up all months: 112 + 108 + 99 + 96 = 415, and the plan was 4 × 100 = 400. So the year is 15 requests ahead. Still it is smart to look at March and April, because the number is falling. One colour per month does not show how the whole year stands.',
     },
     {
       id: 'b37',
@@ -725,7 +725,7 @@ export default {
         quote: 'discuss the red rows, plus green rows that look too good to be true',
       },
       kind: 'all',
-      q: 'A plant’s monthly review looks at a sheet that shows each figure as green or red month by month (the bowling chart). You want to spend time just on what deviates. Which rows do you discuss? Select all that apply.',
+      q: 'Each month a plant marks every figure green (plan met) or red (plan missed). The monthly review gives time only to what clearly deviates from the plan, also when it is better. Which rows do you discuss? Select all that apply.',
       options: [
         'Delivery: red three months in a row',
         'Scrap: green month after month, within 0.1 point of the plan',
@@ -738,7 +738,7 @@ export default {
         'Energy per unit: green, 35% better than plan since March, and nobody can say why',
         'Cost per unit: red in April, green in the months before',
       ],
-      why: 'Management by exception spends the time on red rows and on green rows that look too good to be true. Three red months in a row and a red April both need a countermeasure, and an unexplained gain of 35% may be a change in counting or a one-off. A row that is green and close to plan has nothing to decide.',
+      why: 'Deliveries have been late for three months and costs were too high in April: something has to happen there. And 35% better while nobody knows why is suspicious: perhaps the counting has changed. Scrap and maintenance run to plan, so the review has nothing to decide about them.',
     },
     {
       id: 'b38',
@@ -749,7 +749,7 @@ export default {
         quote: 'The natural process limits are the average plus and minus 2.66 times the average moving range',
       },
       kind: 'mc',
-      q: 'Over eight weeks 40, 44, 38, 43, 41, 46, 39 and 42 complaints came in. The average is about 41.6, and from one week to the next the number differs by 4.6 on average (the average moving range). In week 9 there are 56. Is that a signal that something special happened?',
+      q: 'You get 41.6 complaints a week on average. From week to week that differs by 4.6 on average (the moving range). Normally a week stays within 2.66 times that range above or below the average. Week 9 brings 56, after 42 in week 8. Is something special going on?',
       options: [
         'Yes: 56 is above the upper natural limit of about 54, so look for a special cause',
         'No: 56 is 14 above the average, which is normal swing',
@@ -757,7 +757,7 @@ export default {
         'No: a signal needs at least eight points on one side of the average',
       ],
       answer: 'Yes: 56 is above the upper natural limit of about 54, so look for a special cause',
-      why: 'The natural process limits are the average plus and minus 2.66 times the average moving range: 41.6 + 2.66 × 4.6 ≈ 53.8. A value of 56 lies above it, so it is a signal; look for a special cause. The jump of 14 stays under the range limit of about 15, but that is a separate test, and a run of eight is only one of the rules, not a requirement.',
+      why: 'Work out the limit: 41.6 + 2.66 × 4.6 = about 54. With 56 you are above it, so look for what was different that week. One point outside the limit is enough; you need not wait for eight weeks. The jump of 14 is a different test, and it does not cancel this signal.',
     },
     {
       id: 'b39',
@@ -772,7 +772,7 @@ export default {
       options: ['Tighten the target to 50, so that a green week means something again', 'Ask whether 42 a week is good enough, and if not change the system', 'Replace the target with the limits, so that a real change stands out', 'Have the team explain in the meeting the weeks above the average'],
       answer: 'Ask whether 42 a week is good enough, and if not change the system',
       close: 'Replace the target with the limits, so that a real change stands out',
-      why: 'The target lies above the upper limit, so green says nothing here. Customers are unhappy: the question is whether the level is good enough, and another level needs another system. Steering on the limits is fine when 42 is enough. Fifty is met and missed by chance, and explaining single weeks is noise.',
+      why: 'With a target of 60 and normally 30 to 54 complaints, every week is green, even if nothing improves. Customers find 42 too many, so the work itself has to change. Watching the normal limits wins when 42 is good enough. A target of 50 is green one week and red the next by chance.',
     },
     {
       id: 'b40',

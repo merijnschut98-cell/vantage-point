@@ -10,14 +10,14 @@ export default {
         quote: 'Een voorlopende indicator beweegt vóór het resultaat en laat zien wat je moet doen',
       },
       kind: 'order',
-      q: 'Een bakkerijketen wil vroeg gewaarschuwd worden of de schappen morgen vol liggen. Zet deze vier cijfers op volgorde, van de vroegste waarschuwing tot het laatste resultaat.',
+      q: 'Een bakkerijketen wil op tijd zien aankomen dat er te weinig brood in de schappen ligt. Zet deze vier cijfers op volgorde, van de vroegste waarschuwing naar het laatste resultaat.',
       items: [
         'Aandeel van de bloembestellingen voor morgen dat bij de leverancier is bevestigd',
         'Ovens vanochtend om 04:00 op tijd gevuld',
         'Broden die vandaag vóór 16:00 waren uitverkocht',
         'Klachten over lege schappen van vorige maand',
       ],
-      why: 'Hoe eerder een cijfer vóór het resultaat beweegt, hoe meer tijd je hebt om te handelen. Bevestigde bloembestellingen komen vóór het bakken, ovenstarts vóór het vullen van het schap, uitverkochte broden laten al een misser zien en klachten komen als laatste binnen.',
+      why: 'Is er voor morgen te weinig bloem besteld, dan kun je vandaag nog bijbestellen. Gaan de ovens te laat aan, dan weet je dat het vanmiddag krap wordt. Is het brood op, dan is het voor vandaag te laat. En klachten van vorige maand vertellen alleen wat er al misging.',
     },
     {
       id: 'b2',
@@ -36,7 +36,7 @@ export default {
         'Aantal medewerkers op het rooster per week van het kwartaal',
       ],
       answer: 'Aandeel gesloten tickets dat de gebruiker binnen zeven dagen heropent',
-      why: 'Snel tickets sluiten kun je afdwingen door ze te vroeg te sluiten, en het heropenpercentage laat precies dat zien. De leeftijd van open tickets toont of lastige gevallen zich ophopen, wat nuttig is maar niets zegt over de kwaliteit van wat al gesloten is. Binnenkomst en roosteromvang beschrijven de belasting, niet een bewaker.',
+      why: 'Sluit een medewerker een ticket te vroeg, dan opent de gebruiker het opnieuw. Aan dat aandeel zie je dus of snel ook goed is. De leeftijd van open tickets laat zien of er werk blijft liggen, maar niet of gesloten werk klopt. Nieuwe tickets en het rooster zeggen alleen hoe druk het is.',
     },
     {
       id: 'b3',
@@ -77,7 +77,7 @@ export default {
         quote: 'Zoek de tak met het grootste gat ten opzichte van een realistisch niveau, en stop waar een team wekelijks kan handelen.',
       },
       kind: 'mc',
-      q: 'Een lunchrestaurant splitst zijn dagomzet in stoelen × bezettingen per stoel × gemiddelde besteding per gast. Het heeft 40 stoelen, net als een vergelijkbaar restaurant verderop. De stoelen worden bij de lunch 1,4 keer bezet tegenover 2,2 daar, en de gemiddelde besteding is €14 tegenover €15. Welke eerste stap is de beste?',
+      q: 'Een lunchrestaurant met 40 stoelen vergelijkt zich met een even groot restaurant verderop. Per lunch zitten er op elke stoel 1,4 gasten, daar 2,2. Een gast besteedt gemiddeld €14, daar €15. Het wil meer omzet. Wat is de beste eerste stap?',
       options: [
         'Uitzoeken waarom een tafel maar 1,4 keer bezet wordt, bijvoorbeeld hoe traag tafels worden afgeruimd en bestellingen uitgaan',
         'De menuprijzen verhogen tot de gemiddelde besteding €15 per gast is',
@@ -85,7 +85,7 @@ export default {
         'Een uur langer open zijn voor de lunch, zodat de stoelen vaker worden gebruikt',
       ],
       answer: 'Uitzoeken waarom een tafel maar 1,4 keer bezet wordt, bijvoorbeeld hoe traag tafels worden afgeruimd en bestellingen uitgaan',
-      why: 'De tak bezettingen heeft veruit het grootste gat met een realistisch niveau (1,4 tegenover 2,2, zo’n 36% lager), terwijl de besteding maar zo’n 7% lager ligt. In een vermenigvuldigde boom levert het grootste gat het meest op, en het eerste werk is uitzoeken wat de bezetting tegenhoudt. Prijzen en acties werken op een kleine tak.',
+      why: 'Per stoel komen er 0,8 gasten minder dan verderop: daar zit bijna het hele verschil. De besteding scheelt maar €1. Zoek dus eerst uit waarom tafels zo lang bezet of leeg blijven. Hogere prijzen of een actie werken aan het kleine verschil, en langer open zijn kost geld terwijl je de oorzaak niet kent.',
     },
     {
       id: 'b5',
@@ -119,15 +119,15 @@ export default {
         lesson: 'pm.perform.kpicard',
         quote: 'Verander de noemer en het cijfer beweegt terwijl het werk hetzelfde blijft',
       },
-      q: 'Een winkelketen rapporteert derving (goederen die door diefstal en beschadiging verloren gaan) als percentage van de omzet. In de week van een grote actie zakt het cijfer van 1,6% naar 1,1%, terwijl de filiaalmanager zegt dat het verlies in euro’s ongeveer even groot is als anders. Wat is de beste conclusie voor het weekrapport?',
+      q: 'Een winkelketen meet hoeveel procent van de omzet verloren gaat door diefstal en schade. In een actieweek zakt dat van 1,6% naar 1,1%. Het verlies in euro’s bleef ongeveer gelijk. Wat is de beste conclusie voor het weekrapport?',
       options: [
-        'De derving is met een derde verbeterd, dus de filialen moeten doen wat ze in de actieweek deden',
-        'Het werk veranderde niet: de omzet steeg en het verlies in euro’s bleef gelijk, dus het lagere percentage zegt niets over beheersing',
-        'De 1,1% is vertekend door de actieweek en moet buiten het maandcijfer blijven, zodat de maandtrend schoon blijft voor de hele keten van filialen',
-        'Derving is een achterlopende indicator, dus het echte effect van de actie zie je pas in de komende weken',
+        'Er is een derde minder verloren gegaan, dus de winkels moeten doen wat ze in de actieweek deden',
+        'Er werd meer verkocht en evenveel verloren, dus het lagere percentage zegt niet dat de winkels het beter deden',
+        'De 1,1% is vertekend door de actieweek, dus laat die week weg om de maandtrend zuiver te houden',
+        'Het verlies van een actieweek zie je later, dus wacht een paar weken en trek dan pas een conclusie',
       ],
-      answer: 'Het werk veranderde niet: de omzet steeg en het verlies in euro’s bleef gelijk, dus het lagere percentage zegt niets over beheersing',
-      why: 'Het cijfer bewoog omdat de basis bewoog: de omzet steeg, het verlies in euro’s niet. Verander je de noemer, dan beweegt het cijfer terwijl het werk hetzelfde blijft. De week buiten het maandcijfer laten verbergt het probleem; beter is de noemer op de KPI-kaart vast te leggen of ook het verlies in euro’s te tonen.',
+      answer: 'Er werd meer verkocht en evenveel verloren, dus het lagere percentage zegt niet dat de winkels het beter deden',
+      why: 'Er is evenveel gestolen en beschadigd als anders; er is alleen meer verkocht. Deel je hetzelfde verlies door een hogere omzet, dan wordt het percentage lager. Niemand deed dus iets beter. Zet daarom ook het verlies in euro’s in het rapport. De week weglaten verbergt het, en wachten verandert niets aan de rekensom.',
     },
     {
       id: 'b7',
@@ -177,11 +177,11 @@ export default {
         quote: 'Elke pijl is een oorzaak-gevolghypothese: een gok dat als het vak aan het begin verbetert, het vak aan het eind volgt.',
       },
       kind: 'best',
-      q: 'Een zorggroep denkt dat kortere wachttijden meer verwijzingen opleveren. De wachttijd daalde en de verwijzingen stegen 9%, maar in dezelfde tijd sloot een ziekenhuis in de buurt zijn polikliniek. In andere regio’s van de groep sloot niets. Wat is de beste stap om je aanname te toetsen?',
-      options: ['Aan huisartsen die nu meer verwijzen vragen waarom ze voor de groep kiezen', 'De aanname als bewezen melden, omdat beide cijfers de goede kant op gingen', 'De regio’s vergelijken waar de wachttijd daalde en niets in de buurt sloot', 'De aanname schrappen, omdat de sluiting de stijging al genoeg verklaart'],
+      q: 'Een zorggroep denkt: kortere wachttijden leveren meer verwijzingen op. De wachttijd daalde en de verwijzingen stegen 9%. Maar in dezelfde tijd sloot een ziekenhuis in de buurt zijn polikliniek. In andere regio’s sloot niets. Wat is de beste manier om de aanname te toetsen?',
+      options: ['Aan huisartsen vragen waarom hun verwijzingen naar deze zorggroep stegen', 'De aanname als bewezen melden, omdat beide cijfers de goede kant op gingen', 'De regio’s vergelijken waar de wachttijd daalde en niets in de buurt sloot', 'De aanname schrappen, omdat de sluiting de stijging al genoeg verklaart'],
       answer: 'De regio’s vergelijken waar de wachttijd daalde en niets in de buurt sloot',
-      close: 'Aan huisartsen die nu meer verwijzen vragen waarom ze voor de groep kiezen',
-      why: 'De andere regio’s scheiden de wachttijd van de sluiting: zo toets je het verband met cijfers. Huisartsen vragen helpt als zulke regio’s ontbreken, of om te begrijpen waarom. Het verband bewezen of fout noemen gaat verder dan deze cijfers toelaten.',
+      close: 'Aan huisartsen vragen waarom hun verwijzingen naar deze zorggroep stegen',
+      why: 'Er gebeurden twee dingen tegelijk, dus je weet niet welk van de twee de stijging gaf. Kijk waar alleen de wachttijd daalde: stijgen de verwijzingen daar ook, dan klopt je idee. Huisartsen vragen wint als er geen regio is om mee te vergelijken. Nu al ja of nee zeggen is gokken.',
     },
     {
       id: 'b10',
@@ -206,7 +206,7 @@ export default {
         'Vloeroppervlak van het hoofdkantoor in vierkante meter',
         'Aantal nieuwsbrieven dat per jaar aan het personeel wordt gestuurd',
       ],
-      why: 'Dagen tot het eerste bezoek, een tweede bezoek en opleiding om in één bezoek af te ronden bepalen of remmen allemaal de installatiesnelheid, dus elk heeft een pijl naar de strategie. Leaseauto’s, kantoorvloeroppervlak en nieuwsbrieven hebben geen pijl ernaartoe: ze horen in de rapportage, niet op de scorecard.',
+      why: 'De klant wil snel een werkende installatie. Hoe lang het duurt tot het eerste bezoek, of er een tweede nodig is en of monteurs het in één keer kunnen, bepaalt die snelheid. Het kantoor, de leaseauto’s en de nieuwsbrief maken geen installatie sneller, dus daar hoeven managers bij deze strategie niet op te sturen.',
     },
     {
       id: 'b11',
@@ -262,7 +262,7 @@ export default {
         '68% accepteren, want mensen verdedigen een doel dat ze zelf hebben gesteld, dus de manager moet hun oordeel respecteren en het team vertrouwen',
       ],
       answer: 'Vragen wat er anders was in de weken van 78 tot 80% en wat dat normaal zou maken, en dan een bandbreedte rond 75% afspreken',
-      why: 'Een doel onder de eigen beste weken van het team is te makkelijk, en een doel ver erboven wordt niet geloofd. De beste weken laten zien wat kan; vragen wat ze lieten werken en wat ze normaal zou maken, geeft een geloofwaardig doel én een methode. De ambitie blijft bij de manager, en het eigenaarschap komt doordat het team het doel mee bepaalt.',
+      why: 'Het team haalde al weken van 80%, dus 68% is lager dan het nu al doet. Zoek samen uit wat er in die goede weken anders was; dan heb je een doel én een manier om er te komen. Gewoon 85% opleggen voelt onhaalbaar, en een bonus boven 75% maakt een te laag doel niet beter.',
     },
     {
       id: 'b14',
@@ -273,7 +273,7 @@ export default {
         quote: 'het niveau waarop we stoppen en een oorzaak zoeken',
       },
       kind: 'mc',
-      q: 'Een apotheek heeft als bandbreedte dat 91 tot 95% van de recepten binnen 30 minuten wordt klaargemaakt, met een actiegrens bij elke week onder de 88%. De laatste vier weken waren 93, 90, 87 en 94%. In welke week moet het team stoppen en een oorzaak zoeken?',
+      q: 'Een apotheek wil dat elke week 91 tot 95% van de recepten binnen 30 minuten klaar is. Pas onder de 88% stopt het team om een oorzaak te zoeken. De laatste vier weken waren 93, 90, 87 en 94%. In welke week moest dat?',
       options: [
         'Week 1 (93%)',
         'Week 2 (90%)',
@@ -281,7 +281,7 @@ export default {
         'Week 4 (94%)',
       ],
       answer: 'Week 3 (87%)',
-      why: 'Week 2 ligt onder de bandbreedte maar boven de actiegrens: gewone schommeling, nog niets om uit te zoeken. Alleen week 3 zakt onder de actiegrens, het niveau waarop het team stopt en een oorzaak zoekt. Week 1 en 4 liggen binnen de bandbreedte.',
+      why: 'Alleen week 3 zit met 87% onder de 88. Week 2 was met 90% iets te laag, maar zo’n kleine schommeling komt gewoon voor. Ga je daar elke keer een oorzaak voor zoeken, dan ben je veel tijd kwijt en vind je meestal niets. Week 1 en 4 waren goed.',
     },
     {
       id: 'b15',
@@ -292,7 +292,7 @@ export default {
         quote: 'logen mensen die een specifiek doel niet haalden, vooral als ze er dichtbij zaten, vaker over hun resultaat dan mensen die alleen hun best moesten doen',
       },
       kind: 'mc',
-      q: 'Vier magazijnteams kregen hetzelfde specifieke, moeilijke doel: 98% van de orders foutloos gepickt. De maand eindigt met team A op 99,1%, team B op 91%, team C op 98,2% en team D op 97,6%. Van wie zou je het gerapporteerde cijfer het scherpst controleren?',
+      q: 'Vier magazijnteams moeten 98% van de orders foutloos inpakken. Op de laatste dag staat team A op 99,1%, team B op 91%, team C op 98,2% en team D op 97,6%. Elk team geeft morgen zelf zijn eindcijfer door. Bij wie is de verleiding het grootst om dat iets mooier te maken?',
       options: [
         'Team A (99,1%)',
         'Team B (91%)',
@@ -300,7 +300,7 @@ export default {
         'Team D (97,6%)',
       ],
       answer: 'Team D (97,6%)',
-      why: 'Mensen die een specifiek doel net niet halen, overdrijven hun resultaat het vaakst, zo bleek uit experimenten met doelen. Team A en C haalden het doel, en team B zit er zo ver onder dat het misschien gewoon is afgehaakt. Team D miste het met weinig, en daar is de druk om af te ronden het grootst.',
+      why: 'Team D komt 0,4 punt tekort. Een paar fouten niet tellen is dan genoeg om het doel te halen. Uit onderzoek blijkt dat mensen vlak onder een doel hun resultaat vaker mooier maken. Team A en C zijn er al, en bij team B is het gat te groot om ongemerkt te dichten. Bekijk dus vooral hoe D telt.',
     },
     {
       id: 'b16',
@@ -345,7 +345,7 @@ export default {
         'Het wordt een doel van het team utiliteiten, met een eigen cijfer en een eigenaar',
       ],
       answer: 'Het wordt een doel van het team utiliteiten, met een eigen cijfer en een eigenaar',
-      why: 'In hoshin kanri worden de middelen van het ene niveau de doelen van het niveau eronder. Het team utiliteiten krijgt de warmteterugwinning als eigen doel, met een cijfer en een eigenaar, zodat de plantmanager het niet zelf hoeft te draaien. Het wordt geen tweede doel van de fabriek, en nergens staat dat het de fabriek moet verlaten.',
+      why: 'Bij hoshin kanri vraagt elk niveau: wat kunnen wij hieraan doen? De plantmanager wil minder energie gebruiken, en het team utiliteiten gaat over warmte. Dus wordt ‘warmte hergebruiken’ hun doel, met een eigen cijfer. Houdt de manager het zelf, dan gebeurt er minder, en een tweede groot doel verdeelt de aandacht.',
     },
     {
       id: 'b18',
@@ -360,7 +360,7 @@ export default {
       options: ['In het maandoverleg de gevolgen bepalen en de planning openlijk verschuiven', 'Het plan laten staan en na de levering de achterstand inhalen', 'Met het magazijn opnieuw overleggen over een andere manier om dit doel te halen', 'Het jaardoel nu verlagen tot wat het magazijn zonder scanners haalt'],
       answer: 'In het maandoverleg de gevolgen bepalen en de planning openlijk verschuiven',
       close: 'Met het magazijn opnieuw overleggen over een andere manier om dit doel te halen',
-      why: 'De scanners komen en het doel blijft haalbaar: dan pas je alleen de timing aan, openlijk en in het plan. Opnieuw overleggen over een andere manier (catchball) is goed als de scanners niet of veel te laat komen. Stil inhalen verzwijgt de afwijking, en het doel verlagen is te vroeg.',
+      why: 'De scanners komen, alleen later. Zeg dus in het maandoverleg wat dat betekent en zet de nieuwe datums in het plan. Samen een andere manier zoeken wint als de scanners helemaal niet komen. Niets zeggen en later inhalen verrast iedereen in december, en het jaardoel verlagen is nog niet nodig.',
     },
     {
       id: 'b19',
@@ -444,7 +444,7 @@ export default {
         'Doorgaan met het cijfer van de planner, want dat is het officiële rapport en er is weinig tijd meer',
       ],
       answer: 'De oorzaak even parkeren, één persoon beide cijfers laten controleren met de verzendgegevens en dan met het afgesproken cijfer verdergaan',
-      why: 'Zonder afgesproken feiten wordt een gesprek over oorzaken een ruzie over de data. De oorzaak even parkeren tot iemand beide cijfers met de verzendgegevens heeft gecontroleerd, brengt het team bij het volgende overleg terug bij de feiten. Een cijfer kiezen op rang of uit voorzichtigheid lost niets op, en twee reeksen bespreken verdubbelt de ruzie.',
+      why: 'Zolang niemand weet welk aantal klopt, heeft praten over oorzaken geen zin. Eén persoon kan het nakijken; de rest hoeft daar niet op te wachten. Het laagste of het officiële cijfer kiezen lijkt snel, maar misschien is het fout. En oorzaken zoeken voor twee cijfers is dubbel werk.',
     },
     {
       id: 'b23',
@@ -455,7 +455,7 @@ export default {
         quote: 'Houd een eenmalige oorzaak, die niet terugkomt, zoals een storm, apart van een patroon, een oorzaak die steeds terugkomt, zoals materiaal dat elke maandag te laat is.',
       },
       kind: 'mc',
-      q: 'Een cateringbedrijf leverde in acht weken negen lunchbestellingen te laat. De notities noemen deze oorzaken: twee verschillende zieke chauffeurs, één lekke band, één wegafsluiting, één verkeerd adres op een bestelling, en vier keer een bezorger die bij dezelfde klant ruim een half uur moest wachten bij de beveiligingspoort. Welke oorzaak is het patroon waarvoor het wekelijkse overleg een afspraak moet maken?',
+      q: 'Een cateraar leverde negen lunches te laat. Vier keer moest de bezorger lang wachten bij de poort van dezelfde klant. Twee keer was een chauffeur ziek. De rest: een lekke band, een wegafsluiting en een verkeerd adres. Voor welke oorzaak maak je een afspraak?',
       options: [
         'Twee chauffeurs die in verschillende weken ziek waren',
         'De wachttijd bij de beveiligingspoort van één klant',
@@ -463,7 +463,7 @@ export default {
         'Een verkeerd adres op één bestelling',
       ],
       answer: 'De wachttijd bij de beveiligingspoort van één klant',
-      why: 'Een patroon is een oorzaak die steeds terugkomt, en vier van de negen te late leveringen kwamen door dezelfde wachttijd bij één poort. Ziekte in verschillende weken, een lekke band, een afgesloten weg en een verkeerd adres zijn eenmalig: die accepteer je en bouw je geen afspraak op.',
+      why: 'Vier van de negen keer ging het bij dezelfde poort mis, en zonder afspraak gebeurt dat volgende week weer. Bel dus de klant. Een lekke band, een wegafsluiting en een verkeerd adres kwamen één keer voor, en ziek worden houd je niet tegen. Daar een regel voor maken kost meer dan het oplevert.',
     },
     {
       id: 'b24',
@@ -474,7 +474,7 @@ export default {
         quote: 'de krenten uit de pap halen (cherry-picking), de makkelijke klussen doen om een aantal te halen en de lastige laten liggen',
       },
       kind: 'mc',
-      q: 'Een woningcorporatie stelt als doel dat 90% van de reparatieverzoeken binnen tien dagen wordt afgehandeld. Na een maand is het cijfer 93%, maar huurders klagen meer dan eerst. Medewerkers geven toe dat ze de snelle klussen het eerst afhandelen en de lastige laten liggen. Welk extra cijfer zou dit laten zien?',
+      q: 'Een woningcorporatie wil 90% van de reparaties binnen tien dagen afhandelen. Het cijfer is nu 93%, maar huurders klagen meer. Medewerkers doen de snelle klussen eerst en laten de lastige liggen. Welk extra cijfer laat dat zien?',
       options: [
         'Leeftijd van de oudste reparatieverzoeken die nog openstaan',
         'Totaal aantal reparatieverzoeken dat per maand in de wijken binnenkomt',
@@ -482,7 +482,7 @@ export default {
         'Aandeel reparaties dat bij het eerste bezoek klaar is',
       ],
       answer: 'Leeftijd van de oudste reparatieverzoeken die nog openstaan',
-      why: 'De makkelijke klussen eerst afhandelen haalt het aantal terwijl de lastige blijven wachten. De leeftijd van de oudste openstaande verzoeken legt precies die bloot. Binnenkomende verzoeken en kosten per reparatie zeggen niets over wachten, en een reparatie bij het eerste bezoek meet de kwaliteit van de klus, niet wat er blijft liggen.',
+      why: 'De lastige klussen blijven liggen, en die zie je niet in de 93%. Kijk je hoe oud de oudste open verzoeken zijn, dan vallen ze meteen op. Hoeveel verzoeken binnenkomen, wat een reparatie kost en of hij in één keer goed is, zegt niets over wie er nog steeds wacht.',
     },
     {
       id: 'b25',
@@ -500,7 +500,7 @@ export default {
         'De gemiddelde opnameduur op de afdelingen daalde over het jaar met een halve dag',
       ],
       answer: 'Heropnames binnen een week namen toe, vooral na ontslag in de vroege ochtend rond 9:00 uur',
-      why: 'Een verkeerde prikkel beloont gedrag dat het tegenovergestelde is van wat de bedoeling was. Het doel was een soepelere doorstroom en betere zorg; patiënten die binnen een week terugkomen wijzen erop dat ze te vroeg naar huis gingen. Meer vroege ontslagen laat alleen zien dat de bonus werkt, en een kortere opnameduur kan goed of slecht zijn.',
+      why: 'De bedoeling was dat bedden eerder vrijkomen, zonder dat patiënten er last van hebben. Komen ze binnen een week terug, dan gingen ze te vroeg naar huis, om de bonus te halen. Dat er meer mensen vóór tien uur weggaan, was juist de bedoeling. En blije afdelingen zeggen niets over de zorg.',
     },
     {
       id: 'b26',
@@ -518,7 +518,7 @@ export default {
         'De bonus schrappen, meldingen als nuttige informatie behandelen en kijken naar de oorzaken en de kosten van de gemelde fouten',
       ],
       answer: 'De bonus schrappen, meldingen als nuttige informatie behandelen en kijken naar de oorzaken en de kosten van de gemelde fouten',
-      why: 'Een bonus voor de minste meldingen beloont zwijgen, dus de meldingen drogen op en het bedrijf verliest waar het van kon leren: een vroeg gevonden fout is goedkoop te herstellen. Vergelijken per 1.000 uur maakt het eerlijker maar laat dezelfde prikkel staan, en een inspecteur controleert meldingen zonder het veiliger te maken ze te doen. Meldingen als informatie behandelen en de oorzaken bestuderen houdt het cijfer informatief.',
+      why: 'Wie een fout meldt, verliest de bonus. Voormannen zwijgen dan, en de opdrachtgever vindt de fout zelf, als herstellen veel duurder is. Meld je zonder gevolgen, dan leer je waar het vaak misgaat. Tellen per 1.000 uur of een inspecteur erbij verandert niets: melden kost je nog steeds de bonus.',
     },
     {
       id: 'b27',
@@ -537,7 +537,7 @@ export default {
         'Ontwikkelaars hebben meer training nodig in het herstellen van fouten, zoals de klantmeldingen laten zien, want dezelfde fouten komen terug',
       ],
       answer: 'Het cijfer stuurt een beoordeling en beweegt zonder dat het werk beter wordt: bugs worden gesloten zonder opgelost te zijn',
-      why: 'Als een cijfer een belangrijk besluit stuurt, zoals een beoordeling, worden bugs gesloten als “werkt zoals bedoeld” of samengevoegd en daalt het aantal zonder dat het werk beter wordt. Dat is de wet van Campbell: het cijfer wordt vervalst en het werk dat het volgt lijdt er ook onder. Sneller oplossen zou de klachten ook verlagen, en de aantallen zeggen niets over training.',
+      why: 'Het aantal open bugs halveerde, maar klanten zien dezelfde fouten. Ontwikkelaars sluiten ze dus zonder ze op te lossen, omdat hun beoordeling ervan afhangt. Dat noemen we de wet van Campbell: hangt er veel van een cijfer af, dan gaan mensen het cijfer verbeteren in plaats van het werk.',
     },
     {
       id: 'b28',
@@ -557,7 +557,7 @@ export default {
       ],
       answer: 'Het slagingspercentage steeg van 78% naar 91%, terwijl de resultaten van een onafhankelijke landelijke toets gelijk bleven',
       close: 'Het slagingspercentage steeg van 78% naar 91%, en docenten zeggen nu minder tijd te besteden aan onderwerpen die niet worden geëxamineerd',
-      why: 'De wet van Campbell voorspelt dat het cijfer beweegt zonder dat het echte resultaat meegaat. Daarvoor heb je een tweede meting nodig waar geen geld aan hangt, en de landelijke toets is dat. Wat docenten vertellen wijst dezelfde kant op, en is het beste bewijs als er geen onafhankelijke toets bestaat.',
+      why: 'De docenten kregen geld voor het slagingspercentage, en alleen dat steeg. Op een toets waar niets van afhing, kenden leerlingen niet meer dan eerst. Dat laat zien dat het cijfer beter werd en het leren niet. Wat docenten zelf vertellen wijst dezelfde kant op, en wint als er geen onafhankelijke toets is.',
     },
     {
       id: 'b29',
@@ -567,7 +567,7 @@ export default {
         lesson: 'pm.perform.coach',
         quote: 'Geef feedback onder vier ogen en kort erna, over specifiek gedrag en het effect ervan',
       },
-      q: 'Je hebt het weekoverleg van een distributiecentrum geobserveerd. De directeur keek tijdens de presentaties van twee teamleiders steeds op zijn telefoon en kwam er daarna niet op terug. De derde teamleider hield zijn rode cijfer kort en stelde geen vragen. Welke feedback aan hem, onder vier ogen, is de beste?',
+      q: 'In een weekoverleg keek de directeur steeds op zijn telefoon terwijl twee teamleiders hun cijfers lieten zien. Daarna noemde de derde teamleider zijn rode cijfer maar kort en vroeg hij niets. Je geeft de directeur onder vier ogen feedback. Wat zeg je het best?',
       options: [
         '“Je was ongeïnteresseerd, en daardoor durven teamleiders minder te laten zien. Het lijkt alsof je telefoon belangrijker is dan hun cijfers, en ik denk dat zij dat ook voelen.”',
         '“Ik zag je tijdens twee presentaties steeds op je telefoon kijken; daarna hield de derde teamleider zijn rode cijfer kort en vroeg niets. Wat wilde je ermee bereiken?”',
@@ -575,7 +575,7 @@ export default {
         '“Meerdere teamleiders vertelden mij dat ze zich niet gehoord voelden. Je moet beter luisteren en minder met je telefoon bezig zijn in de overleggen.”',
       ],
       answer: '“Ik zag je tijdens twee presentaties steeds op je telefoon kijken; daarna hield de derde teamleider zijn rode cijfer kort en vroeg niets. Wat wilde je ermee bereiken?”',
-      why: 'Goede feedback noemt specifiek gedrag en het effect, en vraagt dan wat hij wilde bereiken; de uitspraak die zegt wat je zag en wat erop volgde, doet precies dat. “Ongeïnteresseerd” is een oordeel, “meerdere teamleiders vertelden mij” is horen zeggen, en “leg je telefoon weg” is een advies zonder te zeggen wat je zag of wat het veroorzaakte.',
+      why: 'Je noemt wat je zag en wat er daarna gebeurde. Dat kan hij niet ontkennen, en met de vraag denkt hij zelf na. ‘Je was ongeïnteresseerd’ is jouw oordeel, dus dan gaat hij zich verdedigen. Wat anderen zeiden kan hij niet nagaan. En alleen een tip geven laat niet zien wat zijn gedrag deed.',
     },
     {
       id: 'b30',
@@ -590,7 +590,7 @@ export default {
       options: ['Per rood cijfer een verbeterproject starten, met de directeur als sponsor', 'De doelen verlagen tot het team ze haalt, zodat het overleg vooruit kan', 'Weer gevolgen verbinden aan rood, zodat mensen er sneller werk van maken', 'Veilig melden houden en per rood cijfer een eigenaar en datum afspreken'],
       answer: 'Veilig melden houden en per rood cijfer een eigenaar en datum afspreken',
       close: 'Per rood cijfer een verbeterproject starten, met de directeur als sponsor',
-      why: 'Oorzaak en maatregel zijn er al; wat ontbreekt is de hoge norm: een eigenaar en een datum, zonder de veiligheid te verliezen. Een verbeterproject wint als de oorzaak onbekend is of het systeem moet veranderen. Doelen verlagen geeft op, en straf doodt het melden.',
+      why: 'Iedereen weet al wat er moet gebeuren, maar het is van niemand. Geef elk rood cijfer dus één naam en een datum, en blijf rustig als het tegenvalt. Een verbeterproject wint als de oorzaak nog onbekend is. Straf bij rood zorgt dat mensen problemen weer verbergen, en lagere doelen lossen niets op.',
     },
     {
       id: 'b31',
@@ -677,7 +677,7 @@ export default {
         'De hele stand-up naar een wekelijks moment verplaatsen, zodat de cijfers samen kunnen worden besproken',
       ],
       answer: 'Het bespreken als de enquêteresultaten binnen zijn, in het eerstvolgende maandoverleg, en de stand-up houden voor wat dagelijks verandert',
-      why: 'Een cijfer dat twee keer per jaar verandert, geeft in een dagelijks overleg niets nieuws om op te reageren; het elke dag bekijken levert alleen ruis en frustratie op. Het hoort in een ritme dat past bij hoe snel het kan veranderen. Elke dag vijf collega’s peilen voegt ruis toe, en een wekelijkse stand-up verliest de dagelijkse cijfers.',
+      why: 'Een score die twee keer per jaar komt, is morgen hetzelfde als vandaag. Elke dag voorlezen verveelt, en niemand kan er iets mee. Bespreek hem als hij nieuw is. Elke dag vijf mensen vragen hangt vooral af van wie je treft, en een wekelijkse stand-up mist wat vandaag misgaat.',
     },
     {
       id: 'b35',
@@ -715,7 +715,7 @@ export default {
         'Het jaar is rood zodra de laatste maand rood is, ongeacht hoe de maanden daarvoor waren',
       ],
       answer: 'Het jaar ligt voor op het plan: 415 aanvragen tegenover 400, ook al zijn de laatste twee maanden rood',
-      why: 'Year-to-date heeft de fabriek 112 + 108 + 99 + 96 = 415 aanvragen gehad tegenover 4 × 100 = 400 gepland, dus het jaar ligt voor op het plan ook al zijn maart en april rood. De year-to-date-kolom laat het jaar zien, wat één kleur in beide richtingen kan verbergen; de twee rode maanden verdienen wel aandacht omdat ze een neerwaartse trend laten zien.',
+      why: 'Tel alle maanden op: 112 + 108 + 99 + 96 = 415, en het plan was 4 × 100 = 400. Het jaar ligt dus 15 aanvragen voor. Toch is het slim om naar maart en april te kijken, want het aantal daalt. Eén kleur per maand laat niet zien hoe het hele jaar ervoor staat.',
     },
     {
       id: 'b37',
@@ -726,7 +726,7 @@ export default {
         quote: 'bespreek de rode regels, plus groene regels die te mooi lijken om waar te zijn',
       },
       kind: 'all',
-      q: 'Het maandoverleg van een fabriek kijkt naar een overzicht met per cijfer elke maand groen of rood (de bowlingkaart). Je wilt alleen tijd geven aan wat afwijkt. Welke regels bespreek je? Kies alles wat klopt.',
+      q: 'Een fabriek zet per maand bij elk cijfer groen (plan gehaald) of rood (niet gehaald). In het maandoverleg krijgt alleen tijd wat duidelijk van het plan afwijkt, ook als het beter is. Welke regels bespreek je? Kies alle juiste antwoorden.',
       options: [
         'Levering: rood in de afgelopen drie maanden achter elkaar',
         'Uitval: maandelijks groen, binnen 0,1 punt van het plan',
@@ -739,7 +739,7 @@ export default {
         'Energie per eenheid: groen, sinds maart 35% beter dan plan, en niemand weet waarom',
         'Kosten per eenheid: rood in april, de maanden ervoor groen',
       ],
-      why: 'Sturen op uitzonderingen besteedt de tijd aan rode regels en aan groene regels die te mooi lijken om waar te zijn. Drie rode maanden achter elkaar en een rode april vragen allebei een tegenmaatregel, en een onverklaarde winst van 35% kan een verandering in de telling of een eenmalige uitschieter zijn. Een regel die groen is en dicht bij het plan zit, heeft niets te besluiten.',
+      why: 'Leveringen zijn al drie maanden te laat en de kosten waren in april te hoog: daar moet iets gebeuren. En 35% beter zonder dat iemand weet waarom, is verdacht: misschien wordt er anders geteld. Uitval en onderhoud lopen volgens plan, dus daar hoeft het overleg niets over te besluiten.',
     },
     {
       id: 'b38',
@@ -750,7 +750,7 @@ export default {
         quote: 'De natuurlijke procesgrenzen zijn het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik',
       },
       kind: 'mc',
-      q: 'In acht weken kwamen er 40, 44, 38, 43, 41, 46, 39 en 42 klachten binnen. Het gemiddelde is ongeveer 41,6, en van week op week verschilt het gemiddeld 4,6 (het gemiddelde bewegend bereik). In week 9 zijn er 56 klachten. Is dat een signaal dat er iets bijzonders is?',
+      q: 'Je krijgt gemiddeld 41,6 klachten per week. Van week op week verschilt dat gemiddeld 4,6 (het bewegend bereik). Normaal blijft een week binnen 2,66 keer dat bereik boven of onder het gemiddelde. In week 9 zijn het er 56, na 42 in week 8. Is er iets bijzonders aan de hand?',
       options: [
         'Ja: 56 ligt boven de bovenste natuurlijke grens van ongeveer 54, dus zoek een bijzondere oorzaak',
         'Nee: 56 ligt 14 boven het gemiddelde, dat is gewone schommeling',
@@ -758,7 +758,7 @@ export default {
         'Nee: een signaal vraagt minstens acht punten aan één kant van het gemiddelde',
       ],
       answer: 'Ja: 56 ligt boven de bovenste natuurlijke grens van ongeveer 54, dus zoek een bijzondere oorzaak',
-      why: 'De natuurlijke procesgrenzen zijn het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik: 41,6 + 2,66 × 4,6 ≈ 53,8. Een waarde van 56 ligt erboven, dus het is een signaal; zoek een bijzondere oorzaak. De sprong van 14 blijft onder de bovengrens van het bewegend bereik van ongeveer 15, maar dat is een aparte toets, en een reeks van acht is maar één van de regels, geen vereiste.',
+      why: 'Reken de grens uit: 41,6 + 2,66 × 4,6 = ongeveer 54. Met 56 zit je daarboven, dus zoek wat er die week anders was. Eén punt buiten de grens is al genoeg; je hoeft niet op acht weken te wachten. De sprong van 14 is een andere toets, en die spreekt dit signaal niet tegen.',
     },
     {
       id: 'b39',
@@ -773,7 +773,7 @@ export default {
       options: ['Het doel aanscherpen naar 50, zodat een groene week weer iets betekent', 'Vragen of 42 per week goed genoeg is, en zo niet het systeem veranderen', 'Het doel vervangen door de grenzen, zodat een echte verandering opvalt', 'Weken boven het gemiddelde in het overleg door het team laten uitleggen'],
       answer: 'Vragen of 42 per week goed genoeg is, en zo niet het systeem veranderen',
       close: 'Het doel vervangen door de grenzen, zodat een echte verandering opvalt',
-      why: 'Het doel ligt boven de bovengrens, dus groen zegt hier niets. Klanten zijn ontevreden: de vraag is of het niveau goed genoeg is, en een ander niveau vraagt een ander systeem. Sturen op de grenzen is goed als 42 volstaat. Vijftig haal en mis je bij toeval, en losse weken uitleggen is ruis.',
+      why: 'Met een doel van 60 en normaal 30 tot 54 klachten is elke week groen, ook als er niets verbetert. Klanten vinden 42 te veel, dus moet het werk zelf anders. Kijken naar de normale grenzen wint als 42 goed genoeg is. Een doel van 50 is de ene week toevallig groen en de andere rood.',
     },
     {
       id: 'b40',
