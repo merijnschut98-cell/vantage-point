@@ -11,6 +11,7 @@ import { baselineDue } from './programme.js';
 import { challengePrompt } from './share.js';
 import { dayKey } from './progress.js';
 import { nextLessonPick, nextCourseLesson, resumeLesson, lastWorkedIn, lessonStarted } from './course.js';
+import { cleanLevelChecks } from './known.js';
 
 function seedOf(s) {
   let h = 2166136261;
@@ -103,7 +104,9 @@ export function startNext(state, today, content, lang, now = Date.now(), modules
 }
 
 // Has he done anything yet, anywhere? The tour is offered until then.
-export const neverWorked = (state) => !(state.history || []).length && SUBJECTS.every((s) => !lastWorkedIn(state, s));
+// A level check, passed or not, is a start too.
+const checkedAnything = (state) => Object.values(state.courses || {}).some((c) => Object.keys(cleanLevelChecks(c && c.levelChecks)).length);
+export const neverWorked = (state) => !(state.history || []).length && !checkedAnything(state) && SUBJECTS.every((s) => !lastWorkedIn(state, s));
 
 // One-shot notices on home, decided once before the screen is drawn, with a
 // single state update (nothing calls setState while rendering): the gentle
