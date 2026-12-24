@@ -1291,11 +1291,11 @@ export default {
           why: 'Vroeg escaleren met opties laat ruimte om te handelen; laat escaleren meldt alleen schade.',
         },
         {
-          lintOk: 'Stille onenigheid met het doel is de eerste verklaring die een collega geeft; de les wijst op ontbrekend mandaat.',
-          q: 'Eén lid van de stuurgroep legt zich nooit ergens op vast. Wat is de meest waarschijnlijke reden?',
+          lintOk: 'Stille onenigheid is de eerste verklaring die een collega geeft; de vraag zegt dat hij de voorstellen goed vindt, en de les wijst op mandaat.',
+          q: 'Eén lid van de stuurgroep legt zich nooit ergens op vast, ook niet bij voorstellen die hij goed vindt. Wat is de meest waarschijnlijke reden?',
           options: ['Hij is niet geïnteresseerd', 'De stukken komen te laat en zijn te onduidelijk', 'Hij is het stilletjes niet eens met het projectdoel', 'Hij mist mandaat van zijn eigen baas'],
           answer: 'Hij mist mandaat van zijn eigen baas',
-          why: 'Wie zijn afdeling niet kan committeren, ontloopt besluiten; los het mandaat op, niet de persoon.',
+          why: 'Wie zijn afdeling niet kan committeren, ontloopt besluiten, ook als hij het voorstel goed vindt. Los het mandaat op, niet de persoon.',
         },
       ],
       practice: [
@@ -1441,11 +1441,11 @@ export default {
           why: 'De investering is € 585k + € 45k = € 630k en de jaarlijkse besparing 12 × € 15k = € 180k: 630 ÷ 180 = 3,5 jaar. 0,3 deelt andersom, 3,25 laat de installatie weg en 42 telt de maanden als jaren.',
         },
         {
-          lintOk: 'De andere antwoorden zijn echte planningstermen, gekozen als verwisselbare namen; de vraag test of je de juiste naam kent.',
+          lintOk: 'Gefaseerd investeren lijkt op opknippen, maar dan ziet het bevoegde niveau het hele bedrag; de uitleg noemt dat verschil.',
           q: 'Een manager knipt een investering van € 400k op in acht aanvragen van € 50k, elk binnen zijn eigen goedkeuringsgrens. Hoe heet dit?',
-          options: ['Rolling wave-planning', 'Fast-tracking', 'Salamitactiek', 'Capaciteitstoewijzing'],
+          options: ['Gefaseerd investeren', 'Fast-tracking', 'Salamitactiek', 'Sturen binnen tolerantie'],
           answer: 'Salamitactiek',
-          why: 'Eén investering in plakjes snijden verbergt hem voor het niveau dat erover hoort te beslissen.',
+          why: 'Eén investering in plakjes snijden verbergt hem voor het niveau dat erover hoort te beslissen. Bij gefaseerd investeren ziet dat niveau wel het hele bedrag.',
         },
         {
           q: 'Waarom moeten poortwachters de mensen zijn die over het geld en de mensen gaan?',
@@ -2173,11 +2173,10 @@ export default {
           why: 'Een vol kwartaal is € 120k: 24 + 72 + 120 + 120 = € 336k. € 96k stopt na twee kwartalen, € 216k mist het vierde en € 288k middelt drie percentages over het jaar.',
         },
         {
-          lintOk: 'Voorraadwaarde is een achterlopende indicator: precies de verwisseling die deze vraag test.',
           q: 'Je wilt na de livegang van een ERP-planningsmodule vroeg zien of de baten komen. Welke indicator is voorlopend?',
-          options: ['De voorraadwaarde aan het eind van het boekjaar', 'De leverbetrouwbaarheid naar klanten, gemeten over het hele jaar', 'De daling van de totale voorraadkosten over het jaar', 'Het aandeel orders dat elke week in het systeem gepland wordt'],
+          options: ['De voorraadwaarde aan het eind van elke maand', 'De leverbetrouwbaarheid naar klanten, elke week gemeten', 'De daling van de voorraadkosten per kwartaal', 'Het aandeel orders dat elke week in het systeem gepland wordt'],
           answer: 'Het aandeel orders dat elke week in het systeem gepland wordt',
-          why: 'Die beweegt vroeg en laat zien of de bedrijfsverandering plaatsvindt; de andere zijn eindresultaten.',
+          why: 'Dat aandeel beweegt vroeg en laat zien of mensen echt anders werken. Voorraad en leverbetrouwbaarheid zijn eindresultaten, ook als je ze vaak meet.',
         },
         {
           q: 'Alle projecten samen claimen € 2 miljoen aan besparingen; de kostenregels in de P&L bewogen € 0,8 miljoen. Wat check je eerst?',
@@ -2312,7 +2311,7 @@ export default {
       said: 'Wat je hoort in investeringscommissies: “Deze is anders. We hebben hem echt heel goed doordacht.”',
       recall: [
         {
-          lintOk: 'Een andere bekende denkfout als keuze; wie de namen niet kent kan hem kiezen.',
+          lintOk: 'Sunk-costdenken is een echte denkfout bij investeringen, maar gaat over doorgaan om wat al is uitgegeven, niet over bewust ophogen.',
           q: 'Een manager blaast de baten bewust op om capex te winnen van andere afdelingen. Hoe heet dit?',
           options: ['Strategisch mooier voorstellen', 'Optimismebias', 'Ankeren op de cijfers van vorig jaar', 'Sunk-costdenken'],
           answer: 'Strategisch mooier voorstellen',
@@ -2332,12 +2331,11 @@ export default {
           why: 'De eerdere projecten leverden 1,5 ÷ 2,0 = 75%, en 75% van € 640k is € 480k. € 640k houdt de belofte aan, € 160k is het deel dat tekortschoot en € 853k deelt door 75% in plaats van te vermenigvuldigen.',
         },
         {
-          lintOk: 'De evaluatie als oordeel over de projectmanager zien is een echte zorg op de vloer; de les gebruikt haar voor nieuwe cases.',
           q: 'Waarom houd je 12 tot 18 maanden na de opstart een evaluatie na de investering?',
           hint: 'Vraag je af wat je na een jaar weet dat bij de goedkeuring nog onbekend was.',
-          options: ['Om te beslissen over de bonus van de projectmanager', 'Om de leverancier te beoordelen voor de volgende aanbesteding', 'Om het project opnieuw op te starten als de baten tegenvallen', 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases'],
+          options: ['Om te beoordelen hoe goed de projectleider het deed', 'Om het project af te sluiten en het team te ontbinden', 'Om het project opnieuw op te starten als de baten tegenvallen', 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases'],
           answer: 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases',
-          why: 'Zo bouw je de referentieklasse op die de volgende businesscases realistischer maakt.',
+          why: 'Zo bouw je de referentieklasse op die de volgende businesscases realistischer maakt. Het project zelf is dan al lang afgesloten.',
         },
       ],
       practice: [

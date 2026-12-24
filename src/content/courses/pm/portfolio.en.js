@@ -1289,10 +1289,10 @@ export default {
           why: 'Early escalation with options leaves room to act; late escalation only reports damage.',
         },
         {
-          q: 'One steering group member never commits to anything. What is the most likely reason?',
+          q: 'One steering group member never commits to anything, not even to proposals they like. What is the most likely reason?',
           options: ['They are not interested', 'The papers arrive too late and are too unclear', 'They quietly disagree with the project goal', 'They lack a mandate from their own boss'],
           answer: 'They lack a mandate from their own boss',
-          why: 'People who cannot commit their department avoid deciding; fix the mandate, not the person.',
+          why: 'People who cannot commit their department avoid deciding, even when they like the proposal. Fix the mandate, not the person.',
         },
       ],
       practice: [
@@ -1438,11 +1438,11 @@ export default {
           why: 'The investment is €585k + €45k = €630k and the yearly saving 12 × €15k = €180k: 630 ÷ 180 = 3.5 years. 0.3 divides the wrong way round, 3.25 leaves out the installation, and 42 counts the months as years.',
         },
         {
-          lintOk: 'The other options are real planning terms, chosen as names one could confuse; the question tests knowing the right name.',
+          lintOk: 'Fast-tracking is a real planning term (tasks partly in parallel) that sounds like getting round a slow approval.',
           q: 'A manager splits a €400k investment into eight requests of €50k, each within their own approval limit. What is this called?',
-          options: ['Rolling wave planning', 'Fast-tracking', 'Salami slicing', 'Capacity allocation'],
+          options: ['Phased investment', 'Fast-tracking', 'Salami slicing', 'Managing within tolerance'],
           answer: 'Salami slicing',
-          why: 'Cutting one investment into slices hides it from the level that should decide on it.',
+          why: 'Cutting one investment into slices hides it from the level that should decide on it. With phased investment that level does see the full amount.',
         },
         {
           q: 'Why should gatekeepers be the people who own the money and the people?',
@@ -2170,9 +2170,9 @@ export default {
         },
         {
           q: 'After go-live of an ERP planning module you want to see early whether the benefits are coming. Which indicator is a leading one?',
-          options: ['The total stock value at the end of the financial year', 'On-time delivery to customers over the full year', 'The fall in total stock holding cost over the year', 'The share of orders planned in the system each week'],
+          options: ['The stock value at the end of each month', 'On-time delivery to customers, measured every week', 'The fall in stock holding cost per quarter', 'The share of orders planned in the system each week'],
           answer: 'The share of orders planned in the system each week',
-          why: 'It moves early and shows whether the business change happens; the others are end results.',
+          why: 'That share moves early and shows whether people really work differently. Stock and on-time delivery are end results, even when you measure them often.',
         },
         {
           q: 'All projects together claim €2M in savings; the cost lines in the P&L moved €0.8M. What do you check first?',
@@ -2327,9 +2327,9 @@ export default {
         {
           q: 'Why hold a post-investment review 12–18 months after start-up?',
           hint: 'Ask what is known after a year that was not known at approval.',
-          options: ['To decide on the bonus of the project manager', 'To assess the supplier for the next tender', 'To restart the project if the benefits come in too low', 'To compare actual with promised and feed future cases'],
+          options: ['To judge how well the project lead did the job', 'To close the project and release the team', 'To restart the project if the benefits come in too low', 'To compare actual with promised and feed future cases'],
           answer: 'To compare actual with promised and feed future cases',
-          why: 'It builds the reference class that makes the next business cases more realistic.',
+          why: 'It builds the reference class that makes the next business cases more realistic. The project itself was closed long before.',
         },
       ],
       practice: [
