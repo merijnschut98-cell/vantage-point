@@ -90,26 +90,26 @@ export default {
       "said": "Wat de OT-engineer zegt: “Dat is een niveau-3-vraag. Mijn PLC weet niets van orders, die weet alleen dat de mal dicht is.”",
       "recall": [
         {
-          "q": "Welk systeem hoort volgens ISA-95 op niveau 4?",
+          "q": "De norm ISA-95 deelt het werk van een fabriek in niveaus in: van niveau 0, het proces zelf, tot niveau 4, het verst van de machine. Welk systeem hoort op niveau 4?",
           "options": [
-            "Het ERP met klantorders, inkoop en voorraad",
-            "Het MES dat orders per lijn en per dienst vrijgeeft",
-            "Het SCADA-scherm in de controlekamer van de fabriek",
-            "De PLC die de machine stap voor stap aanstuurt"
+            "Het ERP, met klantorders, inkoop en voorraad",
+            "Het MES, dat orders per lijn en dienst verdeelt",
+            "SCADA, waarop de controlekamer de machines volgt",
+            "De PLC, die de machine stap voor stap aanstuurt"
           ],
-          "answer": "Het ERP met klantorders, inkoop en voorraad",
-          "why": "Niveau 4 is de bedrijfsplanning in maanden, weken en dagen. MES is niveau 3, SCADA en PLC zijn niveau 2 (de PLC soms 1)."
+          "answer": "Het ERP, met klantorders, inkoop en voorraad",
+          "why": "Het ERP plant voor het hele bedrijf, in dagen, weken en maanden. Het merkt niets van één cyclus van een machine en staat er dus het verst vanaf. Het MES zit een niveau lager: dat verdeelt het werk van vandaag. SCADA en PLC werken vlak bij de machine."
         },
         {
-          "q": "Wat is het nuttigste kenmerk om een systeem op een ISA-95-niveau te plaatsen?",
+          "q": "De norm ISA-95 zet fabriekssystemen in niveaus, van vlak bij de machine tot het hele bedrijf. Je krijgt een nieuw systeem en wilt weten op welk niveau het hoort. Waar kijk je het eerst naar?",
           "options": [
-            "De leverancier van de software en het licentiemodel",
-            "De tijdschaal waarop het systeem beslissingen neemt",
-            "Het aantal gebruikers dat dagelijks inlogt op het systeem",
-            "De plek in het gebouw waar de server staat"
+            "Welke leverancier het maakt en hoe de licentie werkt",
+            "Of het beslist over seconden, over diensten of over weken",
+            "Hoeveel gebruikers per dag op het systeem inloggen",
+            "In welk gebouw en in welke kast de server staat"
           ],
-          "answer": "De tijdschaal waarop het systeem beslissingen neemt",
-          "why": "Seconden en sneller is niveau 1 en 2, dagen tot seconden is niveau 3, maanden tot dagen is niveau 4."
+          "answer": "Of het beslist over seconden, over diensten of over weken",
+          "why": "Een systeem dat in seconden reageert, stuurt of bewaakt een machine: niveau 1 of 2. Beslist het over de orders van vandaag, dan is het niveau 3, en over weken en maanden niveau 4. De plek van de server zegt niets: een systeem kan verhuizen en toch hetzelfde werk doen."
         },
         {
           hint: 'Denk aan de grens tussen de fabriek en kantoor. Welke twee moeten daar iets aan elkaar doorgeven?',
@@ -218,15 +218,15 @@ export default {
       "title": "ISA-95 en het Purdue-model: twee kaarten van dezelfde fabriek",
       "pre": [
         {
-          "q": "Een security-consultant zegt: “De historian moet naar niveau 3.5.” Welk model gebruikt die consultant?",
+          "q": "Een beveiligingsadviseur zegt: “De database met machinewaarden moet naar niveau 3.5, tussen fabriek en kantoor.” Je kent alleen hele niveaus, van 0 tot 4. Welk model gebruikt hij?",
           "options": [
-            "Het ISA-95-functiemodel voor de grens tussen MES en ERP",
-            "Het OSI-model met zeven lagen voor netwerkprotocollen",
-            "Het V-model voor het testen van software en machines",
-            "Het Purdue-model, met de industriële DMZ op 3.5"
+            "ISA-95, dat taken verdeelt tussen fabriek en kantoor",
+            "Het OSI-model, dat netwerkverkeer in zeven lagen beschrijft",
+            "Het V-model, dat ontwerp en testen aan elkaar koppelt",
+            "Het Purdue-model, dat het netwerk in afgeschermde delen verdeelt"
           ],
-          "answer": "Het Purdue-model, met de industriële DMZ op 3.5",
-          "why": "ISA-95 kent geen niveau 3.5. In het Purdue-model, zoals security-mensen het gebruiken, is 3.5 het tussennetwerk tussen fabriek en kantoor."
+          "answer": "Het Purdue-model, dat het netwerk in afgeschermde delen verdeelt",
+          "why": "Hij praat over een plek in het netwerk, niet over een taak. Beveiligers gebruiken daarvoor het Purdue-model en hebben er niveau 3.5 aan toegevoegd: een tussennetwerk (DMZ), waar kantoor de cijfers ophaalt zonder bij de machines te komen. ISA-95 verdeelt taken en kent geen 3.5."
         }
       ],
       "parts": [
@@ -301,15 +301,15 @@ export default {
       "said": "Wat de netwerkbeheerder zegt: “Functioneel mag het niveau 3 zijn, maar in mijn netwerk komt niets van buiten verder dan 3.5.”",
       "recall": [
         {
-          "q": "Wat is het belangrijkste verschil tussen ISA-95 en het Purdue-model zoals security-mensen het gebruiken?",
+          "q": "ISA-95 en het Purdue-model tekenen een fabriek allebei in niveaus, van machine tot bedrijf. In een overleg gebruikt productie ISA-95 en een beveiliger Purdue. Wat is het belangrijkste verschil in hoe zij ze gebruiken?",
           "options": [
-            "ISA-95 beschrijft taken, Purdue vooral netwerkdelen",
-            "ISA-95 is ouder dan Purdue en vervangt het helemaal",
-            "Purdue heeft vier niveaus en ISA-95 heeft er zes",
-            "Purdue gaat over ERP, ISA-95 over PLC’s"
+            "ISA-95 verdeelt de taken, Purdue het netwerk",
+            "ISA-95 is de oude versie, Purdue de nieuwe",
+            "ISA-95 is voor kantoor, Purdue voor de fabriek",
+            "ISA-95 gaat over machines, Purdue over software"
           ],
-          "answer": "ISA-95 beschrijft taken, Purdue vooral netwerkdelen",
-          "why": "ISA-95 is een functiemodel; Purdue wordt vooral als netwerkarchitectuur gebruikt, met de DMZ op 3.5."
+          "answer": "ISA-95 verdeelt de taken, Purdue het netwerk",
+          "why": "Met ISA-95 vraag je welk systeem welk werk doet, zoals orders verdelen. Met Purdue vraag je in welk deel van het netwerk een systeem staat en wie erbij mag. Daardoor kan een productiesysteem in de cloud qua taak op niveau 3 zitten en qua netwerk ergens anders."
         },
         {
           hint: 'De vraag gaat over de taak, niet over de plek. Wat doet een MES, ongeacht waar de server staat?',
@@ -325,29 +325,29 @@ export default {
         },
         {
           hint: 'Een half niveau is geen laag met eigen werk. Welke van deze is een tussenstation en niet een systeem dat zelf een taak doet?',
-          "q": "Wat staat er in het Purdue-model op niveau 3.5?",
+          "q": "Beveiligers tekenen het fabrieksnetwerk volgens het Purdue-model: niveau 0 tot 3 is de fabriek, niveau 4 en 5 zijn kantoor en bedrijf. Later kwam daar niveau 3.5 bij. Wat staat daar?",
           "options": [
-            "De sensoren en actuatoren aan de machines zelf",
-            "De industriële DMZ tussen fabriek en kantoor",
-            "Het ERP en de andere centrale bedrijfssystemen",
-            "Het SCADA-systeem in de controlekamer"
+            "De sensoren en motoren van de machines in de fabriek",
+            "Een tussennetwerk waar beide kanten gegevens ophalen",
+            "Het bedrijfssysteem (ERP) met de orders",
+            "De schermen waarop de controlekamer de lijn volgt"
           ],
-          "answer": "De industriële DMZ tussen fabriek en kantoor",
-          "why": "Niveau 3.5 is later toegevoegd als tussennetwerk: kantoor en fabriek praten allebei met de DMZ, niet rechtstreeks met elkaar."
+          "answer": "Een tussennetwerk waar beide kanten gegevens ophalen",
+          "why": "Kantoor wil cijfers uit de fabriek, maar een besmette kantoor-pc mag niet bij de machines komen. Daarom zet je een kopie van de cijfers in een netwerk ertussen, de industriële DMZ. Kantoor en fabriek praten allebei met de DMZ, niet rechtstreeks met elkaar."
         },
         {
-          "q": "Een leverancier toont een plaat met keurige Purdue-lagen. Wat vraag je om te checken of die lagen echt bestaan?",
+          "q": "Een leverancier toont een plaat van jullie netwerk: machines, productiesystemen en kantoor in keurig gescheiden lagen (het Purdue-model). Wat vraag je om te zien of die scheiding echt bestaat?",
           "options": [
-            "Hoeveel lagen er op de plaat staan",
-            "Welke firewallregels de lagen scheiden",
-            "Of de plaat volgens de huisstijl is gemaakt",
-            "Welke versie van ISA-95 de leverancier gebruikt"
+            "Hoeveel systemen er in totaal in de lagen staan",
+            "Welk verkeer de firewall tussen de lagen tegenhoudt",
+            "Welke leverancier de tekening heeft gemaakt en wanneer",
+            "Welke versie van het model hij heeft gebruikt"
           ],
-          "answer": "Welke firewallregels de lagen scheiden",
-          "why": "Lagen op papier zeggen niets. Pas de regels tussen de netwerkdelen laten zien of de scheiding echt is."
+          "answer": "Welk verkeer de firewall tussen de lagen tegenhoudt",
+          "why": "Een lijn op een tekening houdt niets tegen; een firewall wel. Laat hij zien welk verkeer erdoor mag en de rest wordt geweigerd, dan is de scheiding echt. Mag alles erdoor, dan heb je in de praktijk één groot netwerk, hoe netjes de plaat ook is."
         },
         {
-          "q": "Security-mensen werken met het Purdue-model. Welke vragen kun je daarmee beantwoorden? Kies alle juiste antwoorden.",
+          "q": "Beveiligers gebruiken het Purdue-model als kaart van het fabrieksnetwerk: het verdeelt het netwerk in delen, van de machines tot het kantoor. Welke vragen beantwoord je met zo’n kaart? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "In welk netwerkdeel een systeem staat",
@@ -360,28 +360,28 @@ export default {
             "In welk netwerkdeel een systeem staat",
             "Welk verkeer tussen twee netwerkdelen mag"
           ],
-          "why": "Purdue wordt gebruikt als netwerkkaart: waar een systeem staat en wat tussen netwerkdelen mag. Taken en de informatie ertussen zijn de vragen van ISA-95."
+          "why": "Een netwerkkaart laat zien waar iets staat en welke grens verkeer over moet, dus daarmee bepaal je wat de firewall doorlaat. Wat er voor een order gedaan moet worden en welke gegevens daarbij horen, zijn vragen over werk. Daarvoor gebruik je de norm ISA-95."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elk deel van het Purdue-model aan wat het is.",
+          "q": "Het Purdue-model tekent het netwerk van een bedrijf in niveaus. Hoe lager het nummer, hoe dichter bij de machine. Wat hoort bij welk niveau?",
           "kind": "match",
           "pairs": [
             [
               "Niveau 0 tot 3",
-              "De fabriek zelf, zoals bij ISA-95"
+              "De fabriek zelf, met machines en productiesystemen"
             ],
             [
               "Niveau 4",
-              "Het kantoornetwerk van de site"
+              "Het kantoornetwerk van die ene vestiging"
             ],
             [
               "Niveau 5",
-              "Het bedrijfsnetwerk met de centrale systemen en de verbinding naar internet"
+              "Het netwerk van het hele bedrijf, met de verbinding naar internet"
             ]
           ],
-          "why": "Niveau 0 tot 3 is de fabriek, niveau 4 het kantoornetwerk van de site en niveau 5 het bedrijfsnetwerk met de verbinding naar internet."
+          "why": "De nummers lopen van de machine naar buiten: eerst de fabriek, dan het kantoor ernaast, dan het hele bedrijf en internet. Dat helpt bij beveiliging: een aanval komt vaak van buiten binnen, dus tussen niveau 3 en 4 hoort de strengste controle."
         }
       ],
       "situation": {
@@ -509,16 +509,16 @@ export default {
       "said": "Wat de data-engineer zegt: “Eerst de namenlijst, dan de dashboards. Anders bouw ik voor elke site een vertaaltabel.”",
       "recall": [
         {
-          "q": "De norm ISA-95 deelt een bedrijf met zijn apparatuur in lagen in. Zet ze op volgorde, van groot naar klein.",
+          "q": "Om machines van meerdere fabrieken te vergelijken, geef je ze een adres in lagen, volgens de norm ISA-95. Zet de lagen op volgorde, van groot naar klein.",
           "kind": "order",
           "items": [
-            "Onderneming",
-            "Site",
-            "Gebied",
-            "Werkcentrum",
-            "Werkeenheid"
+            "Onderneming: het hele bedrijf",
+            "Site: één vestiging",
+            "Gebied: één hal of afdeling van die vestiging",
+            "Werkcentrum: één lijn in die hal",
+            "Werkeenheid: één machine van die lijn"
           ],
-          "why": "De hiërarchie loopt van het hele bedrijf tot het kleinste stuk apparatuur waarop je data verzamelt."
+          "why": "Elke laag ligt binnen de vorige, net als land, stad, straat en huisnummer. Zo weet je bij een meting van een pers ook meteen bij welke lijn, hal en vestiging die hoort. Dan kun je optellen per lijn of per fabriek zonder namen met de hand te vertalen."
         },
         {
           "lintOk": "Dit zijn taken van de niveaus onder het MES; niveau 2 en 3 worden vaak door elkaar gehaald.",
@@ -533,26 +533,26 @@ export default {
           "why": "Deel 3 van ISA-95 beschrijft deze vier gebieden. Inkoop, verkoop en financiën horen bij niveau 4."
         },
         {
-          "q": "Een fabriek bouwt de apparatuurhiërarchie van ISA-95 op voor het MES. Wat is daarin een werkeenheid?",
+          "q": "De norm ISA-95 geeft elk apparaat een adres in lagen: onderneming, site, gebied, werkcentrum, werkeenheid. Je richt daarmee het productiesysteem (MES) in. Wat vul je in bij de laatste laag, de werkeenheid?",
           "options": [
-            "Een groep apparatuur die samen één eindproduct maakt",
-            "Een vestiging van het bedrijf met een eigen directie",
-            "Een geplande productieorder met een vaste start- en einddatum",
-            "Het kleinste apparaat waarop je data verzamelt"
+            "De lijn waarop een product van begin tot eind wordt gemaakt",
+            "De vestiging waar de machine staat, met haar eigen naam",
+            "De order die op dit moment op de machine loopt",
+            "De losse machine waarvan je de cijfers wilt bijhouden"
           ],
-          "answer": "Het kleinste apparaat waarop je data verzamelt",
-          "why": "Bijvoorbeeld één pers of één oven. Lijnen en cellen zijn werkcentra, een vestiging is een site."
+          "answer": "De losse machine waarvan je de cijfers wilt bijhouden",
+          "why": "De werkeenheid is de kleinste laag: bijvoorbeeld één pers of één oven. Daar meet je stilstand en aantallen. Vul je er een hele lijn in, dan zie je later wel dat de lijn stilstond, maar niet door welke machine. De lijn is een laag hoger, het werkcentrum."
         },
         {
-          "q": "Waarom loont een vaste naamgevingsconventie in een groep met meerdere sites?",
+          "q": "Een groep met drie fabrieken spreekt af dat elke machine overal op dezelfde manier een naam krijgt: site, hal, lijn, machine. Wat levert dat vooral op?",
           "options": [
-            "Anders kan het onderhoud de machines niet meer aan een locatie koppelen",
-            "Dan is data van alle sites direct met elkaar te vergelijken",
-            "Zo hoeft het onderhoud geen eigen systeem meer te hebben",
-            "Het maakt het inkopen van onderdelen per site goedkoper"
+            "Onderhoud kan de machines weer aan een vestiging koppelen",
+            "Je kunt cijfers van de drie fabrieken direct naast elkaar zetten",
+            "Onderhoud heeft voor de storingen geen eigen systeem meer nodig",
+            "De fabrieken kunnen hun onderdelen voortaan goedkoper inkopen"
           ],
-          "answer": "Dan is data van alle sites direct met elkaar te vergelijken",
-          "why": "Met dezelfde lagen in dezelfde volgorde vind je overal dezelfde machine op dezelfde plek in het pad."
+          "answer": "Je kunt cijfers van de drie fabrieken direct naast elkaar zetten",
+          "why": "Staat in elke naam op dezelfde plek de lijn en de machine, dan kan een rapport zelf alle persen vinden en vergelijken. Zonder die afspraak moet iemand steeds uitzoeken dat “Pers 2” hier hetzelfde soort machine is als “P02-TLB” daar."
         },
         {
           "q": "Een leverancier zegt dat zijn productiesysteem (MES) “alles doet”. Welke vraag laat zien wat je echt krijgt?",
@@ -745,7 +745,7 @@ export default {
             "Een site mag zelf beslissen over beveiligingsregels"
           ],
           "answer": "Hoe lang een site zonder centrale systemen draait",
-          "why": "Het is een eis aan de architectuur, bijvoorbeeld acht uur zonder cloud kunnen doordraaien."
+          "why": "Valt de verbinding met de cloud weg, dan wil je weten of de fabriek nog uren kan doorwerken of meteen stilstaat. Dat spreek je vooraf af, bijvoorbeeld acht uur, want het bepaalt welke systemen je ter plekke moet hebben. Met een eigen leverancier of eigen budget heeft het niets te maken."
         },
         {
           "q": "Een fabriek verhuist haar productiesysteem (MES) naar de cloud. Tussen de machines en de cloud komt een zogeheten edge-laag. Wat doet die?",
@@ -805,7 +805,7 @@ export default {
               "Het cloudplatform"
             ]
           ],
-          "why": "Milliseconden horen in de PLC, taken die een weggevallen verbinding moeten overleven horen aan de edge, en rapporten over sites kunnen in de cloud."
+          "why": "Een pers stoppen kan niet wachten op een bericht heen en weer, dus dat doet de besturing ernaast. Zonder internet moet de lijn nog weten wat ze moet maken: orders en recepten staan daarom ook in de fabriek. Een rapport over vijf sites heeft geen haast en juist alle gegevens bij elkaar nodig."
         }
       ],
       "situation": {
@@ -1016,7 +1016,7 @@ export default {
               "Stuurt de machine"
             ]
           ],
-          "why": "Het ERP heeft de order van de klant, het MES verdeelt het werk over lijnen en diensten, SCADA bewaakt de installatie en de PLC stuurt de machine."
+          "why": "De taken lopen van klant naar machine. Het ERP weet dat een klant vrijdag 5.000 doppen wil. Het MES geeft die order aan een lijn en een dienst. De PLC laat de machine bewegen, en op SCADA ziet iemand in de controlekamer of alles goed loopt."
         }
       ],
       "situation": {
@@ -1163,7 +1163,7 @@ export default {
             "De stuklijsten en routings van nieuwe producten"
           ],
           "answer": "De prestaties: wat er gemaakt en verbruikt is",
-          "why": "Omlaag gaan planning en stamdata, omhoog de prestaties: gemaakt, afgekeurd, verbruikt, uren."
+          "why": "Het ERP zit op kantoor en kan niet zien wat er op de lijn gebeurt. Het geeft de plannen en de stuklijsten naar beneden en wacht op antwoord: hoeveel is er gemaakt, afgekeurd en verbruikt? Met dat antwoord werkt het de voorraad bij."
         },
         {
           "q": "Een order gaat van het kantoorsysteem via het productiesysteem naar de besturing van de machine. Wat is daarbij een recept?",
@@ -1210,7 +1210,7 @@ export default {
             "Het MES stuurt een terugmelding naar het ERP",
             "Het ERP boekt de goederenontvangst"
           ],
-          "why": "De telling begint bij de PLC, het MES verzamelt en meldt terug, en het ERP boekt."
+          "why": "Elke stap heeft de vorige nodig. Zonder telling heeft het MES niets te verzamelen, en zonder die verzamelde cijfers valt er niets terug te melden. Pas na die melding weet het ERP hoeveel er bij de voorraad komt. Een telfout onderaan komt dus vanzelf in de voorraad terecht."
         },
         {
           "q": "Waardoor kan de voorraad in het bedrijfssysteem (ERP) afwijken van wat er echt in het schap ligt? Kies alle juiste antwoorden.",
@@ -1366,15 +1366,15 @@ export default {
           "why": "Een teller die ver van het maximum staat, kan niet overlopen. Een herstart of reset is de waarschijnlijke oorzaak, en de stuks daarvoor zijn niet bekend."
         },
         {
-          "q": "Waarom is een cumulatieve teller robuuster dan een teller die na elke uitlezing op nul gaat?",
+          "q": "Een koppeling leest elke minuut hoeveel stuks een machine maakte. Teller 1 loopt gewoon door, zoals een kilometerteller. Teller 2 springt na elke minuut terug naar nul. De verbinding hapert één keer. Waarom is teller 1 dan beter?",
           "options": [
-            "Een gemiste uitlezing wordt bij de volgende ingehaald",
-            "De teller telt sneller, omdat er niet gewacht hoeft te worden",
-            "De teller kan niet overlopen, hoe lang de machine ook draait",
-            "De teller vraagt minder uitlezingen aan de PLC, dus is er minder verkeer"
+            "De gemiste stuks zitten nog in de volgende stand",
+            "Teller 1 telt sneller, want hij hoeft niet te wachten",
+            "Teller 1 loopt niet vol, hoe lang de machine ook draait",
+            "Teller 1 vraagt minder verkeer tussen machine en systeem"
           ],
-          "answer": "Een gemiste uitlezing wordt bij de volgende ingehaald",
-          "why": "Het verschil tussen twee standen klopt altijd. Een nulzettende teller verliest de stuks van een gemiste uitlezing."
+          "answer": "De gemiste stuks zitten nog in de volgende stand",
+          "why": "Stond teller 1 op 500 en twee minuten later op 540, dan zijn het 40 stuks, ook als je de stand ertussen mist. Teller 2 is dan al teruggezet, dus de stuks van de gemiste minuut zijn weg. Een doorlopende teller heet cumulatief; ook die begint ooit weer bij nul."
         },
         {
           "q": "Een MES ontvangt een waarde van een PLC. Welk tijdstip heet de brontijdstempel van die waarde?",
@@ -1412,15 +1412,15 @@ export default {
       ],
       "practice": [
         {
-          "q": "Een machinebesturing (PLC) geeft elk gemaakt stuk door aan het productiesysteem (MES) en wacht op bevestiging, een handshake. Zet de stappen in volgorde.",
+          "q": "Een machinebesturing (PLC) geeft elk gemaakt stuk door aan het productiesysteem (MES). Ze spreken af dat er geen stuk verloren mag gaan. Zet de stappen in volgorde.",
           "kind": "order",
           "items": [
-            "De PLC zet “nieuw stuk klaar” en de gegevens",
-            "Het MES leest de gegevens",
-            "Het MES zet “ontvangen”",
-            "De PLC maakt het volgende stuk klaar"
+            "De PLC zet de gegevens van het stuk klaar en meldt dat",
+            "Het MES ziet die melding en leest de gegevens",
+            "Het MES bevestigt dat het de gegevens gelezen heeft",
+            "De PLC ziet de bevestiging en zet het volgende stuk klaar"
           ],
-          "why": "De PLC biedt een stuk aan, het MES leest en bevestigt het, en pas dan gaat de PLC door naar het volgende stuk."
+          "why": "De PLC mag de gegevens pas overschrijven als zeker is dat het MES ze heeft. Zou hij niet op de bevestiging wachten, dan raakt een stuk kwijt zodra het MES even traag is. Dit heen-en-weer heet een handshake."
         },
         {
           "q": "Een koppeling haalt tellingen en meetwaarden uit de besturing van een machine. Wat doet een goede koppeling in elke situatie?",
@@ -1439,7 +1439,7 @@ export default {
               "De data bufferen en later doorsturen met de brontijd"
             ]
           ],
-          "why": "Een sprong omlaag is overloop of reset, een kapotte sensor krijgt een slechte vlag, en bij een onderbreking blijft de data bewaard en gaat later door met het tijdstip waarop ze is vastgelegd."
+          "why": "Een teller kan niet echt teruglopen, dus een lagere stand betekent dat hij opnieuw begon. Een kapotte sensor geeft wel een getal, maar dat mag niet meetellen: vandaar de vlag. En wat tijdens een storing gemeten is, wil je later zien op het moment dat het gebeurde, niet toen het aankwam."
         }
       ],
       "situation": {
@@ -1585,15 +1585,15 @@ export default {
           "why": "Een goed plan bewaart berichten zolang een systeem uitvalt, geeft de vloer een terugval en zet vastgelopen berichten waar iemand kijkt. Elk stuk apart sturen of beide systemen stamdata laten wijzigen maakt het erger."
         },
         {
-          "q": "Welk systeem is meestal het leidend systeem voor stuklijsten en routings?",
+          "q": "De stuklijst (welke materialen) en de routing (welke bewerkingen) van een product staan in meer dan één systeem. In welk systeem hoor je een wijziging meestal te doen, zodat de rest volgt?",
           "options": [
-            "Het ERP",
-            "Het MES",
-            "De PLC",
-            "De historian"
+            "In het ERP, het bedrijfssysteem",
+            "In het MES, het productiesysteem",
+            "In de PLC, die de orders uitvoert",
+            "In de historian, het archief van meetwaarden"
           ],
-          "answer": "Het ERP",
-          "why": "Stamdata worden meestal in het ERP beheerd. Het MES krijgt een kopie; wijzigen in de kopie geeft twee waarheden."
+          "answer": "In het ERP, het bedrijfssysteem",
+          "why": "Inkoop, kostprijs en planning rekenen met deze gegevens, en die zitten in het ERP. Het MES krijgt een kopie bij de order. Wijzig je alleen die kopie, dan koopt inkoop nog in op de oude stuklijst en weet niemand meer welke klopt."
         },
         {
           hint: 'Vraag je af waar het ERP mee plant en boekt. Heeft het daarvoor elke dop apart nodig?',
@@ -1650,7 +1650,7 @@ export default {
               "Een benoemde interface-eigenaar"
             ]
           ],
-          "why": "Een vastgelopen bericht heeft een wachtrij nodig waar iemand kijkt, afwijking een afstemming met een grens, en een storing ’s nachts een eigenaar die aanspreekbaar is."
+          "why": "Een foutwachtrij helpt alleen als iemand hem bekijkt, anders stapelen de berichten zich op. Getallen kunnen ook zonder foutmelding uit elkaar lopen; dat zie je pas als je ze naast elkaar legt. En breekt er ’s nachts iets, dan moet vooraf vaststaan wie je belt."
         }
       ],
       "situation": {
@@ -1689,15 +1689,15 @@ export default {
       "title": "Tags en de historian",
       "pre": [
         {
-          "q": "Een temperatuur verandert de hele dienst nauwelijks, maar wordt elke seconde opgeslagen. Wat is daarvan het gevolg?",
+          "q": "Een fabriek bewaart meetwaarden in een speciale database, de historian. Eén temperatuur verandert de hele dienst nauwelijks, maar wordt elke seconde opgeslagen. Wat is het gevolg?",
           "options": [
-            "De historian slaat duizenden bijna gelijke waarden op",
+            "De database bewaart duizenden bijna gelijke waarden",
             "De temperatuur wordt daardoor veel nauwkeuriger geregeld",
             "De historian moet vaker een back-up maken van de data",
             "De operator ziet de waarde later op het scherm"
           ],
-          "answer": "De historian slaat duizenden bijna gelijke waarden op",
-          "why": "Een vast interval van één seconde geeft 86.400 waarden per dag, ook als er niets gebeurt. Daarom gebruiken historians een deadband en compressie."
+          "answer": "De database bewaart duizenden bijna gelijke waarden",
+          "why": "Eén waarde per seconde is 86.400 per dag, ook als er niets gebeurt. Dat kost ruimte en maakt zoeken trager, zonder dat je iets extra’s weet. Daarom stel je vaak een drempel in: pas als de waarde genoeg verandert, wordt hij bewaard."
         }
       ],
       "parts": [
@@ -1772,21 +1772,21 @@ export default {
       "said": "Wat de procesengineer zegt: “Die druk wil ik onbewerkt. Comprimeer de tanktemperaturen maar, daar gebeurt toch niets snel.”",
       "recall": [
         {
-          "q": "Waardoor hoeft de database voor machinewaarden (historian) minder waarden op te slaan? Kies alle juiste antwoorden.",
+          "q": "Een database met machinewaarden loopt vol: een oventemperatuur die bijna niet verandert, wordt elke seconde bewaard. Hoe zorg je dat er minder waarden in komen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een deadband op een trage temperatuurtag",
-            "Een korter sample-interval",
-            "Compressie zoals swinging door",
-            "Een kwaliteit bij de opgeslagen waarde",
-            "Report by exception"
+            "Een waarde pas bewaren als hij meer dan 0,5 °C afwijkt",
+            "De oven twee keer per seconde uitlezen",
+            "Punten weglaten die op een rechte lijn liggen",
+            "Bij de waarde opslaan of de sensor goed werkte",
+            "De besturing laten melden als er iets verandert"
           ],
           "answers": [
-            "Een deadband op een trage temperatuurtag",
-            "Compressie zoals swinging door",
-            "Report by exception"
+            "Een waarde pas bewaren als hij meer dan 0,5 °C afwijkt",
+            "Punten weglaten die op een rechte lijn liggen",
+            "De besturing laten melden als er iets verandert"
           ],
-          "why": "Een deadband, compressie en report by exception bewaren alleen de waarden die ertoe doen. Een korter interval slaat meer op, en een kwaliteit voegt informatie toe in plaats van weg te halen."
+          "why": "Drie van deze ideeën slaan over wat niets nieuws zegt. Ze heten deadband (een drempel), compressie en report by exception (alleen melden bij verandering). Vaker uitlezen geeft juist meer waarden. Opslaan of de sensor goed werkte is nuttig, maar scheelt geen enkele waarde."
         },
         {
           hint: 'Een temperatuur die stil staat, trilt toch een beetje. Wat wil je met die kleine schommelingen niet hoeven doen?',
@@ -1802,15 +1802,15 @@ export default {
         },
         {
           "lintOk": "Minimum, maximum en gemiddelde zie je in elke trend; ze worden berekend en horen niet bij één opgeslagen waarde.",
-          "q": "Welke drie delen horen bij elke opgeslagen tagwaarde?",
+          "q": "Een database bewaart jarenlang meetwaarden, bijvoorbeeld de temperatuur van een oven. Je wilt later een grafiek maken en weten of je die kunt vertrouwen. Welke drie dingen moeten dan bij elke meting staan?",
           "options": [
-            "Naam, eenheid en leverancier",
-            "Minimum, maximum en gemiddelde",
-            "Waarde, tijdstip en kwaliteit",
-            "Order, product en operator"
+            "De naam van de oven, de eenheid van de meting en de leverancier",
+            "De laagste, de hoogste en de gemiddelde temperatuur",
+            "De temperatuur, het tijdstip en of de sensor goed werkte",
+            "De order, het product en de operator van dat moment"
           ],
-          "answer": "Waarde, tijdstip en kwaliteit",
-          "why": "Zonder tijdstip weet je niet wanneer, zonder kwaliteit niet of je de waarde kunt vertrouwen."
+          "answer": "De temperatuur, het tijdstip en of de sensor goed werkte",
+          "why": "Zonder tijdstip kun je geen grafiek tekenen. En zonder kwaliteitskenmerk zie je niet dat 0 °C kwam doordat de sensor kapot was. De naam en de eenheid zijn ook nodig, maar die leg je één keer vast, niet bij elke meting."
         },
         {
           "q": "Met een deadband bewaar je kleine veranderingen niet. Waarom stel je die voor een belangrijke drukmeting in een kwaliteitsproces vaak niet of maar klein in?",
@@ -1857,7 +1857,7 @@ export default {
               "Een drempel die een nieuwe waarde moet overschrijden om bewaard te worden"
             ]
           ],
-          "why": "Een tag is een benoemde meting, de historian bewaart de waarden in de tijd, het sample-interval bepaalt hoe vaak er wordt gelezen en de deadband beslist welke waarden bewaard blijven."
+          "why": "Neem een oventemperatuur. De tag is de naam van die meting, zodat je hem terugvindt. Het sample-interval zegt dat je bijvoorbeeld elke seconde kijkt. De deadband zegt dat je alleen bewaart wat genoeg veranderd is. De historian bewaart het resultaat, zodat je na maanden nog kunt terugzoeken."
         }
       ],
       "situation": {
@@ -2008,15 +2008,15 @@ export default {
           "why": "Zoals EUROMAP 77 voor spuitgieten: elke machine van die soort biedt dezelfde waarden op dezelfde manier aan."
         },
         {
-          "q": "Een OPC UA-koppeling die maanden werkte, stopt op een dag zonder dat iemand iets wijzigde. Wat is een bekende oorzaak?",
+          "q": "Een machine en het productiesysteem wisselen al maanden gegevens uit via OPC UA, een standaard voor machinedata. Ze bewijzen aan elkaar wie ze zijn met een digitaal certificaat. Vandaag stopt de verbinding, terwijl niemand iets wijzigde. Wat controleer je het eerst?",
           "options": [
-            "De machine heeft te veel stuks gemaakt",
-            "De standaardpoort 4840 is versleten",
-            "Een certificaat is over de einddatum heen",
-            "De companion specification is te oud geworden"
+            "Of de machine meer stuks maakte dan gepland",
+            "Of de machine een nieuwere kabel nodig heeft",
+            "Of de einddatum van het certificaat voorbij is",
+            "Of de standaard intussen een nieuwe versie kreeg"
           ],
-          "answer": "Een certificaat is over de einddatum heen",
-          "why": "Client en server herkennen elkaar met certificaten met een einddatum. Zet die einddatum in de onderhoudsplanning."
+          "answer": "Of de einddatum van het certificaat voorbij is",
+          "why": "Een certificaat geldt tot een vaste datum, net als een paspoort. Daarna vertrouwen de twee elkaar niet meer en weigeren ze de verbinding, ook al is er niets veranderd. Zet die datum in de onderhoudsplanning. Een nieuwe versie van de standaard laat een bestaande verbinding gewoon werken."
         },
         {
           hint: 'Vergelijk elke minuut vragen of er post is met een bel aan de deur. Wat scheelt dat?',
@@ -2028,7 +2028,7 @@ export default {
             "De server meldt zelf veranderingen, met minder verkeer"
           ],
           "answer": "De server meldt zelf veranderingen, met minder verkeer",
-          "why": "Bij polling vraagt de client steeds opnieuw, ook als er niets veranderd is."
+          "why": "Bij steeds opnieuw vragen krijg je meestal hetzelfde antwoord, en gebeurt er iets tussen twee vragen in, dan hoor je het later. Met een abonnement stuurt de machinekant alleen een bericht als er iets verandert. De beveiliging met certificaten blijft gewoon nodig."
         },
         {
           "q": "Tijdens het opstarten van een machine wordt de OPC UA-beveiliging uitgezet. Wat is het gebruikelijke risico?",
@@ -2064,7 +2064,7 @@ export default {
               "Een digitaal identiteitsbewijs voor client en server"
             ]
           ],
-          "why": "De client vraagt, de server biedt aan, het informatiemodel geeft de data betekenis en certificaten bewijzen wie wie is."
+          "why": "Het MES (client) vraagt, de machine (server) antwoordt. Alleen een getal als 213 zegt niets; het informatiemodel vertelt dat het de temperatuur van zone 1 in graden is. Het certificaat voorkomt dat een onbekend apparaat zich voordoet als het MES."
         },
         {
           "q": "Machines delen gegevens vaak via de standaard OPC UA. Wat zit daarin ingebouwd? Kies alle juiste antwoorden.",
@@ -2129,15 +2129,15 @@ export default {
       "title": "MQTT, de broker en Sparkplug",
       "pre": [
         {
-          "q": "Bij MQTT sturen machines hun data naar één centraal punt, en systemen die de data willen, halen het daar. Hoe heet dat centrale punt?",
+          "q": "Met MQTT sturen machines hun meldingen naar één centraal punt. Een dashboard geeft daar door welke meldingen het wil en krijgt ze dan toegestuurd. Wat is dat centrale punt?",
           "options": [
-            "De historian",
-            "De firewall",
-            "De broker",
-            "De PLC"
+            "De historian, die meetwaarden jarenlang bewaart",
+            "De firewall, die berichten doorlaat of weigert",
+            "De broker, die berichten aanneemt en verdeelt",
+            "De PLC, die de bewegingen van de machine stuurt"
           ],
-          "answer": "De broker",
-          "why": "De broker ontvangt alle berichten en stuurt ze door naar wie zich erop heeft geabonneerd."
+          "answer": "De broker, die berichten aanneemt en verdeelt",
+          "why": "De broker werkt als een postkantoor: machines leveren af, en wie zich heeft aangemeld krijgt een kopie. Een machine hoeft dus niet te weten wie er meeleest, en een nieuw dashboard vraagt geen wijziging aan de machine. Een historian bewaart de waarden, maar verdeelt ze niet."
         }
       ],
       "parts": [
@@ -2215,15 +2215,15 @@ export default {
       "said": "Wat de OT-architect zegt: “OPC UA aan de machine, MQTT naar de rest. En geen broker zonder certificaten.”",
       "recall": [
         {
-          "q": "Een apparaat valt uit en verdwijnt onverwacht van het netwerk. Welke MQTT-functie meldt automatisch dat het weg is?",
+          "q": "Machines sturen berichten via MQTT naar een centraal punt, de broker. Een apparaat valt zonder stroom en kan zelf niets meer melden. Hoe komt het dashboard toch te weten dat het weg is?",
           "options": [
-            "Retained message",
-            "Last will",
-            "De wildcard #",
-            "QoS 2"
+            "De broker geeft het laatste bericht van het apparaat nog eens door",
+            "De broker verstuurt een bericht dat het apparaat vooraf had klaargelegd",
+            "Het dashboard heeft zich geabonneerd op de berichten van de andere apparaten",
+            "Het apparaat verstuurt zijn berichten met de strengste aflevergarantie"
           ],
-          "answer": "Last will",
-          "why": "Een last will wordt bij de broker bewaard zodra het apparaat verbinding maakt, en verstuurd als het apparaat verdwijnt zonder af te melden."
+          "answer": "De broker verstuurt een bericht dat het apparaat vooraf had klaargelegd",
+          "why": "Bij het aanmelden geeft het apparaat alvast een bericht af: “ik ben weg”. Verdwijnt het zonder af te melden, dan verstuurt de broker dat. Dit heet de last will, het testament. Het laatste gewone bericht zou juist de indruk geven dat alles nog draait."
         },
         {
           hint: 'MQTT kent twee wildcards die zich verschillend gedragen. Kijk waar deze staat: wat komt ervoor en wat erna?',
@@ -2235,7 +2235,7 @@ export default {
             "Het laatste bewaarde bericht van een topic"
           ],
           "answer": "Precies één laag van het topic",
-          "why": "+ vervangt één laag; # vervangt alle lagen eronder."
+          "why": "Op de plek van de + mag één willekeurige naam staan, dus het dashboard krijgt de status van pers1, pers2 en elke andere machine direct onder lijn1. Wil je alles eronder, hoe diep ook, dan gebruik je een #. Zo hoef je niet voor elke machine een apart abonnement te maken."
         },
         {
           "q": "Met MQTT sturen machines berichten via een centraal punt. Twee machinebouwers bouwen hun berichten elk anders op. Wat voegt Sparkplug aan MQTT toe?",
@@ -2246,34 +2246,34 @@ export default {
             "Versleuteling, die MQTT zelf niet kan gebruiken"
           ],
           "answer": "Een vaste opbouw van topics, berichten en status",
-          "why": "MQTT laat de inhoud open; Sparkplug legt die vast en regelt de status van apparaten."
+          "why": "MQTT bepaalt alleen hoe een bericht reist, niet hoe het eruitziet. Met Sparkplug gebruiken beide bouwers dezelfde adressen en dezelfde vorm, en melden hun apparaten op dezelfde manier of ze aan of uit staan. Versleutelen kan MQTT zelf al, en bewaren doet een historian."
         },
         {
-          "q": "Een nieuw dashboard start op en moet meteen de huidige status van elke machine tonen, niet wachten op het volgende bericht. Welke MQTT-functie helpt?",
+          "q": "Machines sturen via MQTT een bericht als hun status verandert. Een centraal punt, de broker, geeft die door. Je zet een nieuw dashboard aan, maar een machine die al uren draait, stuurt nu niets. Hoe toont het dashboard toch meteen de status?",
           "options": [
-            "Last will",
-            "QoS 0",
-            "De wildcard # onder een topic",
-            "Retained message"
+            "De broker meldt dat de machine onverwacht is weggevallen",
+            "De machine stuurt haar berichten zonder aflevergarantie",
+            "Het dashboard abonneert zich op de hele fabriek tegelijk",
+            "De broker bewaart het laatste bericht en geeft dat meteen"
           ],
-          "answer": "Retained message",
-          "why": "De broker bewaart het laatste bericht op het topic en geeft het meteen aan een nieuwe lezer."
+          "answer": "De broker bewaart het laatste bericht en geeft dat meteen",
+          "why": "Staat een bericht als ‘retained’ ingesteld, dan houdt de broker het laatste exemplaar vast voor nieuwe lezers. Zonder die instelling blijft het scherm leeg tot de machine van status verandert. Je op alles abonneren helpt niet: ook dan wacht je op het volgende bericht."
         },
         {
-          "q": "Een fabriek gebruikt OPC UA en MQTT, twee manieren om machinegegevens te delen. Welke verdeling is zinvol?",
+          "q": "OPC UA beschrijft precies wat elke machinewaarde betekent. MQTT stuurt kleine berichten naar iedereen die meeleest. Een fabriek wil machines uitlezen en de cijfers daarna aan tien systemen geven. Welke verdeling is logisch?",
           "options": [
-            "MQTT bij de machine en OPC UA voor het ERP",
-            "Hetzelfde protocol bij de machine, in de cloud en bij het ERP",
-            "OPC UA dicht bij de machine en MQTT voor veel lezers",
-            "OPC UA voor orders en MQTT voor het scherm van de operator"
+            "MQTT om de machine uit te lezen, OPC UA om de cijfers te verspreiden",
+            "OPC UA voor allebei, want een tweede manier maakt het onnodig lastig",
+            "OPC UA om de machine uit te lezen, MQTT om de cijfers te verspreiden",
+            "OPC UA voor de orders, MQTT voor het scherm van de operator"
           ],
-          "answer": "OPC UA dicht bij de machine en MQTT voor veel lezers",
-          "why": "OPC UA heeft het sterke informatiemodel dicht bij de machine, en MQTT is licht en goed in data van veel bronnen naar veel lezers sturen."
+          "answer": "OPC UA om de machine uit te lezen, MQTT om de cijfers te verspreiden",
+          "why": "Bij de machine wil je weten wat een getal is: welke meting, welke eenheid. Dat levert OPC UA. Daarna moeten veel systemen hetzelfde krijgen, en MQTT stuurt één bericht naar alle lezers. OPC UA voor alles kan, maar dan heeft elk systeem een eigen verbinding met de machine nodig."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elke MQTT-term aan wat het doet.",
+          "q": "MQTT is een manier waarop machines berichten delen via een centraal punt, een beetje zoals een krant met abonnees. Wat doet elk onderdeel?",
           "kind": "match",
           "pairs": [
             [
@@ -2293,7 +2293,7 @@ export default {
               "Het adres van een bericht, met lagen gescheiden door schuine strepen"
             ]
           ],
-          "why": "Een publisher stuurt, een subscriber vraagt, de broker geeft berichten door en het topic zegt waar een bericht bij hoort."
+          "why": "Een pers stuurt zijn status als publisher naar de broker, met een topic erbij, zoals fabriek/lijn1/pers2/status. De broker kijkt wie zich op dat topic heeft geabonneerd en stuurt het door. De pers en het dashboard hoeven elkaar dus niet te kennen."
         },
         {
           "q": "Machines sturen berichten via MQTT naar een centraal punt, de broker. Je wilt dat ze allemaal dezelfde regels volgen. Wat legt Sparkplug daarvoor vast bovenop MQTT? Kies alle juiste antwoorden.",
@@ -2310,7 +2310,7 @@ export default {
             "De opbouw van berichten",
             "Een apparaat dat bij opstarten meldt welke waarden het heeft"
           ],
-          "why": "Sparkplug legt vast hoe topics en berichten zijn opgebouwd en laat een apparaat melden wat het aanbiedt. Met verbindingssnelheid of prijs heeft het niets te maken."
+          "why": "MQTT vervoert berichten, maar zegt niet wat erin staat. Dan noemt de ene bouwer een teller ‘count’ en de andere ‘aantal’, en moet je elke machine apart inrichten. Met een vaste opbouw en een aanmelding met alle waarden herkent een systeem een nieuwe machine vanzelf. Snelheid en prijs hangen van andere keuzes af."
         }
       ],
       "situation": {
@@ -2539,7 +2539,7 @@ export default {
               "Een handeling die precies één keer moet gebeuren, met bevestiging"
             ]
           ],
-          "why": "Een hub vervangt directe koppelingen, een UNS draagt vooral de huidige toestand, en een transactie heeft nog steeds een eigen bevestiging nodig."
+          "why": "Met tien systemen rechtstreeks aan elkaar krijg je al snel tientallen koppelingen; via een hub heeft elk systeem er één. Een hub is handig voor de huidige toestand: mis je een bericht, dan komt er zo een nieuw. Een transactie, zoals een order, mag je niet missen en ook niet dubbel krijgen."
         }
       ],
       "situation": {
@@ -2672,15 +2672,15 @@ export default {
         {
           hint: 'De R doet het werk, de C wordt geraadpleegd, de I geïnformeerd. Welke rol mist er dan nog?',
           "lintOk": "Wie de afkorting niet kent, vult bij de A een woord in dat past bij een taakverdeling; dit is zo’n woord.",
-          "q": "Wat betekent de A in een RACI-tabel?",
+          "q": "In een RACI-tabel zet je per taak met één letter wie wat doet: R voert uit, C geeft advies, I wordt geïnformeerd. Waar staat de A voor?",
           "options": [
-            "Assistent: helpt bij de uitvoering",
-            "Aanspreekpunt: de contactpersoon voor de klant",
-            "Adviseur: wordt om advies gevraagd",
-            "Accountable: één eindverantwoordelijke"
+            "Assistent: helpt R bij het uitvoeren",
+            "Aanspreekpunt: beantwoordt vragen van klanten",
+            "Adviseur: denkt mee voordat er iets gebeurt",
+            "Accountable: is eindverantwoordelijk"
           ],
-          "answer": "Accountable: één eindverantwoordelijke",
-          "why": "Per taak is er precies één A. Meer dan één betekent in de praktijk niemand."
+          "answer": "Accountable: is eindverantwoordelijk",
+          "why": "Er moet per taak één persoon zijn die uiteindelijk ja of nee zegt en erop wordt aangesproken: dat is de A. Zet je er twee neer, dan wachten ze op elkaar en doet niemand het. Advies geven hoort al bij de C."
         },
         {
           "q": "Wat doet een systeemintegrator?",
@@ -2750,24 +2750,24 @@ export default {
               "Levert de machine met besturing"
             ]
           ],
-          "why": "IT doet de kantoorkant, de OT-afdeling de besturingssystemen, onderhoud de machines, en de machinebouwer levert de machine zelf."
+          "why": "Een storing op de lijn kan bij vier partijen horen. Ligt het netwerk eruit, dan bel je IT. Doet de besturing raar, dan OT. Is een lager versleten, dan onderhoud. En klopt het ontwerp of de software van de machine niet, dan is de bouwer aan zet."
         },
         {
-          "q": "Welke uitspraken over een RACI-tabel kloppen?",
+          "q": "Een RACI-tabel laat per taak zien wie wat doet, met de letters R, A, C en I. Je maakt er een voor het updaten van lijn-pc’s. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "R is de partij die het werk doet",
-            "De A moet het werk zelf uitvoeren",
-            "C wordt gevraagd voordat de taak is gedaan",
-            "I hoort het erna en beslist niet",
-            "C is de klant van de taak"
+            "R is wie de update uitvoert",
+            "A moet de update zelf uitvoeren",
+            "C wordt vooraf om advies gevraagd",
+            "I hoort dat het gebeurt en beslist niet mee",
+            "C is de klant die voor de update betaalt"
           ],
           "answers": [
-            "R is de partij die het werk doet",
-            "C wordt gevraagd voordat de taak is gedaan",
-            "I hoort het erna en beslist niet"
+            "R is wie de update uitvoert",
+            "C wordt vooraf om advies gevraagd",
+            "I hoort dat het gebeurt en beslist niet mee"
           ],
-          "why": "R doet het werk, A staat ervoor in, C wordt geraadpleegd en I wordt op de hoogte gehouden. De A hoeft het werk niet te doen."
+          "why": "De letters verdelen het werk: R doet het, C (consulted) adviseert vooraf en I (informed) krijgt bericht. A (accountable) is verantwoordelijk dat het goed gebeurt, maar kan het werk aan een ander overlaten. Zo weet je bij een kapotte pc wie je belt."
         }
       ],
       "situation": {
@@ -2919,15 +2919,15 @@ export default {
           "why": "De bouwer test of de software met de patch blijft werken. Andere patches kunnen de ondersteuning kosten."
         },
         {
-          "q": "Een oude HMI-pc kan niet meer gepatcht worden. Welke compenserende maatregel past het best?",
+          "q": "De pc waarmee een operator een oude machine bedient, krijgt geen beveiligingsupdates meer. Vervangen kan pas over een jaar. Wat verkleint het risico tot die tijd het best?",
           "options": [
-            "De pc elke dag een keer volledig herstarten",
-            "Een nieuwere virusscanner installeren die de bouwer niet kent",
-            "De pc elke maand een nieuw wachtwoord geven",
-            "Een eigen netwerkzone met alleen het nodige verkeer"
+            "De pc iedere nacht helemaal uitzetten en daarna herstarten",
+            "Een nieuwe virusscanner installeren zonder de bouwer te vragen",
+            "De pc elke maand een nieuw en langer wachtwoord geven",
+            "De pc een eigen netwerkdeel geven met alleen het nodige verkeer"
           ],
-          "answer": "Een eigen netwerkzone met alleen het nodige verkeer",
-          "why": "Afschermen maakt het lek moeilijk bereikbaar. Een onbekende virusscanner kan de bedieningssoftware zelf verstoren."
+          "answer": "De pc een eigen netwerkdeel geven met alleen het nodige verkeer",
+          "why": "Het lek blijft, dus zorg je dat bijna niemand erbij kan. Zo’n maatregel in plaats van een update heet een compenserende maatregel. Een wachtwoord helpt weinig tegen een lek in de software zelf, en een virusscanner die de bouwer niet kent, kan de bediening verstoren."
         },
         {
           hint: 'Denk aan een automodel waar de fabrikant mee stopt. Wat verandert er voor jou meteen, en wat pas veel later?',
@@ -2943,15 +2943,15 @@ export default {
           "why": "De verkoop stopt als eerste. De PLC’s draaien gewoon door, maar vervanging wordt steeds moeilijker en duurder. Tijd om te plannen."
         },
         {
-          "q": "Midden in de maand wordt een ernstig beveiligingslek bekendgemaakt, ruim voor het volgende patchvenster. Wat doe je?",
+          "q": "Jullie installeren beveiligingsupdates op lijn-pc’s één keer per maand, als de lijn gepland stilstaat. Vandaag wordt een ernstig lek bekend. De volgende geplande stilstand is over drie weken. Wat doe je?",
           "options": [
-            "Wachten op het volgende patchvenster zonder het aan iemand te vragen",
-            "De pc’s die nacht patchen voordat iemand het weet",
-            "Samen met productie en de bouwer beslissen of het eerder moet",
-            "De pc’s uitzetten tot het patchvenster"
+            "Drie weken wachten en het lek dan pas aan productie en de bouwer melden",
+            "De pc’s vannacht updaten en productie morgen informeren",
+            "Vandaag met productie en de bouwer beslissen of het eerder moet",
+            "De pc’s uitzetten tot de geplande stilstand over drie weken"
           ],
-          "answer": "Samen met productie en de bouwer beslissen of het eerder moet",
-          "why": "Kritieke lekken wachten niet altijd op het venster. De beslissing neem je samen met productie, die de stilstand draagt, en de bouwer, die weet wat de patch met de software doet. Op je telefoon kun je wekenlang op “herinner me morgen” tikken. Bij een ernstig lek op de vloer hoort uitstellen een besluit te zijn dat iemand vandaag bewust neemt."
+          "answer": "Vandaag met productie en de bouwer beslissen of het eerder moet",
+          "why": "Wachten én meteen updaten hebben allebei een risico: een aanval of een lijn die niet meer start. Productie weet wat stilstand kost, en de bouwer weet of zijn software de update verdraagt. Samen kiezen jullie bewust. Uitstellen mag, maar niet zoals op je telefoon, met steeds “herinner me morgen”."
         }
       ],
       "practice": [
@@ -2972,24 +2972,24 @@ export default {
               "Alleen vrijgegeven patches installeren"
             ]
           ],
-          "why": "Een pc die niet gepatcht kan worden, vraagt een compenserende maatregel, een herstart hoort in een gepland venster, en een ongeteste patch kan de software breken, daarom installeer je alleen vrijgegeven patches."
+          "why": "Komt er geen update meer, dan blijft het lek en scherm je de pc af. Vraagt een update een herstart, dan plan je die als de lijn toch stilstaat. En de bouwer test eerst of zijn software het verdraagt: anders los je een lek op en krijg je een stilstaande machine terug."
         },
         {
-          "q": "Van elk systeem in de fabriek, zoals een PLC, houd je de levenscyclusstatus bij. Welke van deze zijn zulke statussen? Kies alle juiste antwoorden.",
+          "q": "Voor elke machinebesturing (PLC) houd je bij hoe lang de fabrikant hem nog verkoopt en ondersteunt. Zo zie je op tijd wat je moet vervangen. Welke van deze zeggen daar iets over? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Actief",
-            "Vrijgegeven",
-            "Fase-uit",
-            "Niet meer leverbaar",
-            "Compenserend"
+            "De fabrikant verkoopt hem nog gewoon",
+            "De machinebouwer keurde de laatste update goed",
+            "De verkoop stopt, onderdelen zijn er nog",
+            "Hij is niet meer te koop, ook geen onderdelen",
+            "De besturing staat in een eigen netwerkzone"
           ],
           "answers": [
-            "Actief",
-            "Fase-uit",
-            "Niet meer leverbaar"
+            "De fabrikant verkoopt hem nog gewoon",
+            "De verkoop stopt, onderdelen zijn er nog",
+            "Hij is niet meer te koop, ook geen onderdelen"
           ],
-          "why": "Een systeem is actief, in fase-uit of niet meer leverbaar. Vrijgegeven gaat over patches en compenserend over maatregelen."
+          "why": "Verkoop en onderdelen bepalen of je een kapotte besturing nog kunt vervangen. De drie statussen heten actief, fase-uit en niet meer leverbaar. Een goedgekeurde update en een eigen netwerkzone gaan over beveiliging: daarmee koop je geen nieuw onderdeel."
         }
       ],
       "situation": {
@@ -3189,7 +3189,7 @@ export default {
             "Wat akkoord is, wordt eerst getest",
             "Wat de test doorstaat, gaat de machine in"
           ],
-          "why": "Een wijziging begint met een aanvraag, daarna volgen de beoordeling en de goedkeuring, en pas na een test wordt ze uitgevoerd."
+          "why": "Zonder reden kun je de risico’s niet beoordelen, en zonder die beoordeling weet niemand waarvoor hij akkoord geeft. Testen komt voor de machine, omdat een fout in een test niets stilzet en op de draaiende lijn wel."
         },
         {
           "q": "Je wilt grip op wijzigingen in de programma’s van machinebesturingen. Wat betekent elke term?",
@@ -3212,7 +3212,7 @@ export default {
               "Mag meteen, met beoordeling achteraf binnen een vaste termijn"
             ]
           ],
-          "why": "Versiebeheer bewaart de geschiedenis, de referentieversie is de maat, een online wijziging gebeurt op een draaiende machine, en een spoedwijziging wordt achteraf beoordeeld."
+          "why": "Na een storing vergelijk je het programma in de machine met de referentieversie: elk verschil is een wijziging die iemand deed. Versiebeheer vertelt wie en wanneer. Een online wijziging is riskant, want een fout werkt meteen door. Bij spoed mag het akkoord snel, maar je kijkt het later alsnog na."
         }
       ],
       "situation": {
@@ -3361,7 +3361,7 @@ export default {
             "De overheid die de regels controleert"
           ],
           "answer": "Het bedrijf dat de installatie bezit en gebruikt",
-          "why": "De asseteigenaar blijft eindverantwoordelijk, ook als leveranciers en integrators het werk doen."
+          "why": "De eigenaar gebruikt de installatie elke dag en heeft de schade als het misgaat, dus hij beslist welk risico hij accepteert. De integrator en de fabrikant hebben eigen taken bij het bouwen en leveren, maar zij kunnen die keuze niet voor hem maken."
         },
         {
           hint: 'Een stuurgroep stuurt. Welke van deze vier is sturen en niet zelf uitvoeren?',
@@ -3373,18 +3373,18 @@ export default {
             "De OT-projecten in de fabrieken uitvoeren en opleveren"
           ],
           "answer": "Samen standaarden vaststellen en knopen doorhakken",
-          "why": "Het is het vaste overleg waar de partijen samen beslissen over standaarden en conflicten."
+          "why": "IT, OT, productie en onderhoud willen soms iets anders, bijvoorbeeld wie er op afstand mag inloggen. Zonder gezamenlijk overleg beslist elke fabriek voor zichzelf of blijft het liggen. De projecten zelf en het inkopen doen de fabrieken; de stuurgroep zorgt dat ze dezelfde regels volgen."
         },
         {
-          "q": "Een fabriek betaalt OT-vervangingen nu uit losse projecten. Waarom is een levenscyclusbudget nodig voor OT?",
+          "q": "Een fabriek vervangt oude besturingen en lijn-pc’s pas als ze kapotgaan, en zoekt dan geld bij een lopend project. De technisch manager wil elk jaar een vast bedrag opzijzetten. Wat is zijn beste argument?",
           "options": [
-            "Omdat OT-systemen na tien jaar vervangen moeten worden",
-            "Omdat de kosten anders in pieken komen, na storingen",
-            "Omdat zo de OT-systemen in één grote ronde vervangen kunnen worden",
-            "Omdat het de licenties van het MES en de historian betaalt"
+            "Dan worden de systemen vast na tien jaar vervangen",
+            "Nu komt de rekening ineens, en vaak midden in een storing",
+            "Dan kunnen de systemen in één grote ronde vervangen worden",
+            "Nu betaalt de fabriek dubbel voor de licenties van de software"
           ],
-          "answer": "Omdat de kosten anders in pieken komen, na storingen",
-          "why": "OT gaat lang mee; zonder jaarlijkse reservering staat er ineens een grote rekening, en meestal op het slechtste moment."
+          "answer": "Nu komt de rekening ineens, en vaak midden in een storing",
+          "why": "Deze systemen gaan lang mee, dus jaren kost het niets en dan ineens veel. Komt dat bij een storing, dan betaal je ook spoedkosten en stilstand. Met een jaarlijks bedrag, een levenscyclusbudget, kies je zelf het moment. Vast na tien jaar vervangen hoeft niet: het ene systeem slijt sneller dan het andere."
         },
         {
           "q": "Een stuurgroep wil weten of de afspraken tussen IT en de fabriekstechniek (OT) worden nagekomen. Welk cijfer laat dat zien?",
@@ -3434,7 +3434,7 @@ export default {
               "Een jaarlijkse reservering om systemen aan het eind van hun leven te vervangen"
             ]
           ],
-          "why": "Governance is het geheel van afspraken, de stuurgroep is waar ze worden gemaakt, en het levenscyclusbudget betaalt de vervangingen."
+          "why": "Zonder governance kiest elke fabriek iets anders en voelt niemand zich verantwoordelijk. De stuurgroep is de plek waar IT, OT, productie en onderhoud die afspraken samen maken. Het budget zorgt dat een afspraak als “vervangen voor het kapotgaat” ook betaald kan worden."
         }
       ],
       "situation": {
