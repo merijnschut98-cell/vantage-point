@@ -16,6 +16,7 @@ import { buildGenRequest } from '../src/core/testgen.js';
 installFakeDom();
 const { renderFlashQuiz } = await import('../src/ui/flashquiz.js');
 const { renderLesson } = await import('../src/ui/lesson.js');
+const { CONFIRM_MS, FLIP_MS } = await import('../src/ui/flashcard.js');
 const { DECK_OFF } = await import('../src/core/reel.js');
 const pictures = { 'm.x.cut': CHARTS.mislead, 'm.x.fore': CHARTS.fore, 'm.x.table': { kind: 'table' } };
 const q = { q: 'x', why: 'w', options: ['a1', 'b1', 'c1', 'd1'], answer: 'a1', chart: 'm.x.cut' };
@@ -62,7 +63,7 @@ test('the card: letters of a select-all stay in order in the series, and the bac
   renderFlashQuiz(app, { questions: [all], series: true, onDone() {} }, box);
   assert.deepEqual([...box.querySelectorAll('.opt-text')].map((b) => b.textContent), ['A', 'B', 'C', 'D']);
   box.querySelectorAll('.opt')[0].click(); box.querySelectorAll('.opt')[2].click(); box.querySelector('.quiz-check').click();
-  await new Promise((r) => setTimeout(r, 500));
+  await new Promise((r) => setTimeout(r, CONFIRM_MS + FLIP_MS + 60));
   assert.ok(box.querySelector('.fc-back .chart-again'));
 });
 test('the bank command reads the picture file of the module', async () => {
