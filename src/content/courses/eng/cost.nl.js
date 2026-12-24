@@ -1943,7 +1943,7 @@ export default {
             "Noch de kosten noch het geld verschijnt voordat het product is geleverd",
           ],
           answer: "Het geld gaat in maart uit, maar de kosten komen pas in de P&L bij verkoop",
-          why: "Materiaal betaal je bij inkoop maar boek je als kosten als het product verkocht is, dus kasgeld en P&L bewegen in verschillende maanden. Je vakantiegeld laat hetzelfde gat zien: je bouwt het elke maand op en je werkgever boekt het dan als kosten, maar bij de meeste mensen staat het pas in mei of juni op de bank.",
+          why: "Materiaal betaal je bij inkoop maar boek je als kosten als het product verkocht is, dus kasgeld en P&L bewegen in verschillende maanden. Je vakantiegeld laat zo’n gat andersom zien: je bouwt het elke maand op en je werkgever boekt het dan als kosten, maar bij de meeste mensen staat het pas in mei of juni op de bank.",
         },
         {
           hint: 'Denk aan je eigen geld: welke uitgave is na het betalen op, en welke laat iets achter dat van jou is?',

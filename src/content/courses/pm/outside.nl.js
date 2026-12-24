@@ -2876,7 +2876,7 @@ export default {
             "Dat 90% van de waarde al uit de eerste 10% van het werk komt"
           ],
           "answer": "Dat de laatste 10% net zo lang kan duren als de eerste 90%",
-          "why": "Toegeschreven aan Tom Cargill, bekend gemaakt door Jon Bentley (1985): “bijna klaar” kan lang duren. “Bijna klaar” is de projectversie van het appje “ik ben onderweg”, verstuurd vanaf de bank. Vraag dus wat er nog tussen zit."
+          "why": "Toegeschreven aan Tom Cargill, bekend gemaakt door Jon Bentley (1985): “bijna klaar” kan lang duren. “Bijna klaar” is de projectversie van het appje “ik ben onderweg”, verstuurd vanaf de bank. Vraag dus wat er nog moet gebeuren."
         },
         {
           "q": "Je leest in een rapport van een leverancier het woord “watermeloenstatus”. Wat bedoelt de schrijver daarmee?",

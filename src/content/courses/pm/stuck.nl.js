@@ -2638,7 +2638,7 @@ export default {
             "Een manager die zelf een datum en een naam noemt bij het besluit in de zaal"
           ],
           "answer": "Een toezegging zonder naam en datum, met nieuwe vragen erachteraan",
-          "why": "Een vage toezegging laat iemand ja zeggen zonder iets te hoeven doen. De nieuwe vragen houden het besluit open. De naam komt uit de Amerikaanse politiek. Gaat het Congres uiteen binnen de tien dagen die de president heeft om te tekenen, dan houdt hij een wet tegen door simpelweg niet te tekenen. Geen luid nee, en het Congres kan er niet overheen stemmen."
+          "why": "Een vage toezegging laat iemand ja zeggen zonder iets te hoeven doen. De nieuwe vragen houden het besluit open. De term pocket veto komt uit de Amerikaanse politiek. Gaat het Congres uiteen binnen de tien dagen die de president heeft om te tekenen, dan houdt hij een wet tegen door niet te tekenen. Hij hoeft geen nee te zeggen, en het Congres kan er niet overheen stemmen."
         },
         {
           "q": "Iemand knikt in de stuurgroep, maar je vermoedt dat de eigen baas er anders over denkt. Welke vraag aan die persoon helpt het meest?",

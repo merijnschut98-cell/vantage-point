@@ -2939,7 +2939,7 @@ export default {
             "Switch the PCs off until the day of the next patch window"
           ],
           "answer": "Decide with production and the builder if it must happen sooner",
-          "why": "Critical holes do not always wait for the window. The decision is taken with production, who bear the stop, and the builder, who knows what the patch does to the software. On your phone you can tap “remind me tomorrow” for weeks. With a serious hole on the floor, waiting is a decision, and someone takes it knowingly today."
+          "why": "Critical holes do not always wait for the window. The decision is taken with production, who bear the stop, and the builder, who knows what the patch does to the software. On your phone you can tap “remind me tomorrow” for weeks. With a serious vulnerability on the shop floor, waiting should be a decision that someone knowingly takes today."
         }
       ],
       "practice": [

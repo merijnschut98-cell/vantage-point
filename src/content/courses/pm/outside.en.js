@@ -2876,7 +2876,7 @@ export default {
             "That 90% of the value comes from the first 10% of work"
           ],
           "answer": "That the last 10% can take as long as the first 90%",
-          "why": "Credited to Tom Cargill, popularised by Jon Bentley (1985): “almost done” can last a long time. “Almost done” is the project version of the text “on my way”, sent from the sofa. So ask what is still in between."
+          "why": "Credited to Tom Cargill, popularised by Jon Bentley (1985): “almost done” can last a long time. “Almost done” is the project version of the text “on my way”, sent from the sofa. So ask what is still left to do."
         },
         {
           "q": "You read “watermelon status” in a report from a supplier. What does the writer mean by that?",

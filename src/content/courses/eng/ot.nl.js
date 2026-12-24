@@ -2939,7 +2939,7 @@ export default {
             "De pc’s uitzetten tot het patchvenster"
           ],
           "answer": "Samen met productie en de bouwer beslissen of het eerder moet",
-          "why": "Kritieke lekken wachten niet altijd op het venster. De beslissing nemen je samen met productie, die de stilstand draagt, en de bouwer, die weet wat de patch met de software doet. Op je telefoon kun je wekenlang op “herinner me morgen” tikken. Bij een ernstig lek op de vloer is uitstellen een besluit, dat iemand vandaag bewust neemt."
+          "why": "Kritieke lekken wachten niet altijd op het venster. De beslissing nemen je samen met productie, die de stilstand draagt, en de bouwer, die weet wat de patch met de software doet. Op je telefoon kun je wekenlang op “herinner me morgen” tikken. Bij een ernstig lek op de vloer hoort uitstellen een besluit te zijn dat iemand vandaag bewust neemt."
         }
       ],
       "practice": [
