@@ -117,7 +117,7 @@ export default {
             "The technical reviews, so quality is checked independently"
           ],
           "answer": "The process: who decides what, when, and how progress is shown",
-          "why": "The expert owns how it works; you own how the work gets done and whether it serves the goal."
+          "why": "The experts know how to do it, but none of them watches the whole by default. That is your job: you make sure decisions are made in time and that you can see how it is going. If you judge the technology yourself, you pretend to be able to do something you can’t."
         },
         {
           "q": "You lead a technical project with experts. Who decides the scope, meaning what the project delivers, and who decides the technical solution?",
@@ -128,7 +128,7 @@ export default {
             "Scope to you and the sponsor, the solution to the experts"
           ],
           "answer": "Scope to you and the sponsor, the solution to the experts",
-          "why": "What the project delivers is a business choice; how it is built is a technical one."
+          "why": "What has to be delivered depends on what the client needs and wants to pay for. You and the sponsor know that. How to build it, the experts know better. If you let them choose what is delivered as well, you may get something beautiful that nobody needs."
         },
         {
           "lintOk": "A status email or signing off the design yourself is how people try to keep grip; the lesson asks for an owner and a visible check.",
@@ -162,7 +162,7 @@ export default {
             "Check the technical choices yourself before the experts go ahead"
           ],
           "answer": "Decide what the project is for and see that everyone works towards it",
-          "why": "A director decides what the work is for and keeps everyone pointed at it; the experts own the content."
+          "why": "A director says what story the film tells, and the cameraman chooses the lens. In the same way you say what the robot cell has to be able to do, and the engineers choose how. If you check their choices without knowing the subject, you hold everyone up."
         }
       ],
       "practice": [
@@ -183,7 +183,7 @@ export default {
               "You make sure it exists"
             ]
           ],
-          "why": "The solution is theirs, the scope is yours with the sponsor, and seeing that each deliverable has a visible check is your way to keep grip."
+          "why": "The experts know how to build the cell safely, so you don’t choose that. You and the sponsor know what it is needed for and when. And because you can’t judge the technology, you make sure another professional checks the work."
         },
         {
           "q": "You lead a software project, but you cannot program yourself. What can you still check yourself? Select all that apply.",
@@ -357,26 +357,26 @@ export default {
       "said": "What you hear in projects: “Sorry, stupid question maybe, but what happens if that system goes down?” Often the best question in the room.",
       "recall": [
         {
-          "q": "What is intellectual humility?",
+          "q": "A colleague says that a project leader working outside his own field needs intellectual humility. What does someone like that do?",
           "options": [
-            "Knowing and saying that your view might be wrong or incomplete",
-            "Keeping your opinion to yourself until the experts have spoken",
-            "Going along with the experts, since they know the field better",
-            "Not asking questions in meetings, to save the experts’ time"
+            "He says what he thinks, and also that he may be missing something",
+            "He keeps his opinion to himself until the experts have finished",
+            "He goes along with the experts, as they know the field better",
+            "He asks no questions in meetings, which saves the experts time"
           ],
-          "answer": "Knowing and saying that your view might be wrong or incomplete",
-          "why": "It is about the limits of your knowledge, not about having no view."
+          "answer": "He says what he thinks, and also that he may be missing something",
+          "why": "It is fine to have a view, as long as you add what you are not sure of. Then experts dare to correct you before something goes wrong. If you keep quiet or just echo them, nobody hears your view of the project."
         },
         {
-          "q": "What did Dunning and Kruger find, in short?",
+          "q": "You have been working for three weeks on a project in a field that is new to you. You think: I get it now. What does the research of Dunning and Kruger warn you about?",
           "options": [
-            "Experts tended to underestimate how long their own tasks would take",
-            "People with the least skill tended to overestimate their score the most",
-            "Beginners rated themselves accurately once they had some feedback",
-            "The most skilled people overestimated their score more than the beginners did"
+            "Experienced people usually underestimate how long their work takes",
+            "Someone who knows little often doesn’t notice how much he misses",
+            "Beginners judge themselves well as soon as they get some feedback",
+            "Experienced people often overrate themselves more than beginners"
           ],
-          "answer": "People with the least skill tended to overestimate their score the most",
-          "why": "Little knowledge also means little sense of what you are missing."
+          "answer": "Someone who knows little often doesn’t notice how much he misses",
+          "why": "To see what you don’t know, you need to know something about the field already. In their study it was the people with the lowest scores who thought they had done much better. So have an expert check what you think you understand."
         },
         {
           "q": "In a meeting about a new machine you do not understand a technical choice. You want to ask about it without looking clueless. How do you do that?",
@@ -390,15 +390,15 @@ export default {
           "why": "Say, for example: “I want to understand the risk. What does this mean for the date?” The group then hears that you are thinking about the project, and that is your role. If you email later, the decision may already be made without you understanding it."
         },
         {
-          "q": "A project lead who does not know a field asks the experts many questions. What makes such humility fake?",
+          "q": "A project leader doesn’t know his experts’ field and often says: “I’m just a layman here.” That sounds humble. How can you tell he is using it as an easy way out?",
           "options": [
-            "Asking but never learning, so experts keep repeating themselves",
-            "Asking so few questions that experts assume you already know it",
-            "Admitting a mistake only after someone else has pointed it out",
-            "Saying “I don’t know” to avoid taking a position in a meeting"
+            "He asks the same questions each week and doesn’t remember the answers",
+            "He asks an expert to check his summary of the work for mistakes",
+            "He says honestly that he was wrong and adjusts his planning",
+            "He says what he thinks and asks whether he is overlooking something"
           ],
-          "answer": "Asking but never learning, so experts keep repeating themselves",
-          "why": "Real humility learns; asking the same thing again costs them time and you credibility."
+          "answer": "He asks the same questions each week and doesn’t remember the answers",
+          "why": "Someone who is really humble wants to learn. If he keeps asking the same thing, the experts have to explain it again each week, and they stop taking him seriously. Admitting a mistake or letting others correct you shows that you are learning."
         },
         {
           "q": "In your first week an engineer shows the plant layout. You notice that two buildings are linked by a very long cable run, and you wonder why. What does a beginner’s mind do?",
@@ -629,7 +629,7 @@ export default {
             "Knowing plan, risks and decisions best, and being open about gaps"
           ],
           "answer": "Knowing plan, risks and decisions best, and being open about gaps",
-          "why": "You can’t compete on content, so you lead on the process and on honesty."
+          "why": "The experts will always know more about the technology than you do, and that need not be a problem. They want you to know what has to happen when, and who decides what. If you say honestly what you don’t know, they explain it. If you pretend, they soon notice."
         },
         {
           "q": "You keep telling an expert “the sponsor wants this”. What is the problem with that borrowed authority?",
@@ -640,7 +640,7 @@ export default {
             "Experts don’t know who the sponsor is"
           ],
           "answer": "It works once and weakens you every time after",
-          "why": "People learn that you have no reasons of your own, only someone else’s weight."
+          "why": "The first time he still does it, because the sponsor matters. After that he thinks: you have no reason of your own, so I had better talk to the sponsor directly. Explain why something is needed, and he will listen even when the sponsor isn’t there."
         },
         {
           "q": "You broke a promise to an expert. What repairs trust fastest?",
@@ -690,21 +690,21 @@ export default {
           "why": "Being believed and doing what you say build trust, and follow-up makes that visible. Self-orientation works the other way: the more you seem focused on yourself, the less the rest counts."
         },
         {
-          "q": "Which of these damage trust with experts? Select all that apply.",
+          "q": "You lead experts and don’t know their field yourself. So they need to be able to trust you. What destroys that trust? Select all that apply.",
           "kind": "all",
           "options": [
-            "Using “the sponsor wants this” again and again",
-            "Sending the minutes on the same day",
-            "Letting an agreed date slip without warning",
-            "Telling bad news on the day you know it",
-            "Looking mainly for a green status for your manager"
+            "You keep saying: “the sponsor wants this”",
+            "You send the minutes round on the same day",
+            "You let an agreed date slip and say nothing",
+            "You tell bad news on the day that you hear it",
+            "You mainly care how you look to your manager"
           ],
           "answers": [
-            "Using “the sponsor wants this” again and again",
-            "Letting an agreed date slip without warning",
-            "Looking mainly for a green status for your manager"
+            "You keep saying: “the sponsor wants this”",
+            "You let an agreed date slip and say nothing",
+            "You mainly care how you look to your manager"
           ],
-          "why": "Borrowed authority, silent slips and a focus on your own image all damage trust. Same-day minutes and prompt bad news build it."
+          "why": "If you keep saying the sponsor wants it, experts think you have no reason of your own. If a date slips without a word, they stop counting on you. And if you mainly want to look good, you hear about problems late. Being quick and open helps."
         }
       ],
       "situation": {
@@ -915,7 +915,7 @@ export default {
             "The team starts acting on the decision straight away"
           ],
           "answer": "It is recorded with who decided, when and why",
-          "why": "A decision nobody records was, in practice, never made: the log holds who decided, when and why."
+          "why": "In a month, everyone remembers that talk differently. If it says who decided, when and why, the discussion doesn’t start again. A nod is no use later, and if the team is already at work, still nobody knows who decided it."
         }
       ],
       "practice": [
@@ -943,20 +943,20 @@ export default {
           "why": "One person answers for the result, and the RACI table shows who that is and who does the work. The risk register holds what can still go wrong. In the decision log you look up what was agreed, so that you do not have the same discussion twice."
         },
         {
-          "q": "Which of these stay with you when you delegate to experts? Select all that apply.",
+          "q": "Experts are building a robot cell and you lead the project. You hand over a lot of work. What stays your job? Select all that apply.",
           "kind": "all",
           "options": [
-            "The goal of the project",
-            "The technical test of the safety stops",
-            "The risk register and the talk about what is acceptable",
-            "The technical design of the switchboard",
-            "How the technical solution is programmed"
+            "Guarding what the project is meant for",
+            "Testing whether the emergency stops work technically",
+            "Keeping the list of risks and discussing what you accept",
+            "Deciding how the switchboard is put together technically",
+            "Deciding how the robot’s controls are programmed"
           ],
           "answers": [
-            "The goal of the project",
-            "The risk register and the talk about what is acceptable"
+            "Guarding what the project is meant for",
+            "Keeping the list of risks and discussing what you accept"
           ],
-          "why": "The goal and the risk register stay yours. The test, the wiring and the code belong to the experts."
+          "why": "Each expert looks mainly at his own part. Someone has to see whether the whole still fits the goal, and which risks the client is willing to take: that is you. If you meddle with the switchboard, the code or the test of the emergency stops, you do work they were trained for."
         }
       ],
       "situation": {
@@ -1133,7 +1133,7 @@ export default {
             "Who signs the scope off"
           ],
           "answer": "What is explicitly not included",
-          "why": "Misunderstandings sit in what one party assumes is included and the other doesn’t."
+          "why": "What you will deliver is usually neatly on paper. But the client often assumes something extra, such as the training or cleaning up old data, and doesn’t say so. If you write down what is not included, you notice at once, and not only at the end."
         },
         {
           "q": "Why ask experts about risks one by one rather than in a group?",
@@ -1166,26 +1166,26 @@ export default {
             "Scope: what is and is not included"
           ],
           "answer": "Dependency: the work waits on something from someone else",
-          "why": "The test cannot start until someone else delivers the cable, which is exactly what a dependency is."
+          "why": "If the cable is late, the test is late too, however hard the supplier works. So write down who lays the cable and when, and ask about it often. An assumption is something else: there you take it that something is true without having checked it."
         }
       ],
       "practice": [
         {
-          "q": "Which of these are good ways to ask about risk? Select all that apply.",
+          "q": "You start a project with experts and want to know what can go wrong. How do you ask about that well? Select all that apply.",
           "kind": "all",
           "options": [
-            "Ask the experts separately",
-            "Ask what has gone wrong on similar jobs",
-            "Ask the whole group and take the first answer",
-            "Ask “Any risks?” and move on if nobody speaks",
-            "Ask what worries them most"
+            "You talk to the experts one by one",
+            "You ask what went wrong on jobs that are like this one",
+            "You ask the group and take over the first answer",
+            "You ask “Any risks?” and move on if nobody responds",
+            "You ask what worries them most"
           ],
           "answers": [
-            "Ask the experts separately",
-            "Ask what has gone wrong on similar jobs",
-            "Ask what worries them most"
+            "You talk to the experts one by one",
+            "You ask what went wrong on jobs that are like this one",
+            "You ask what worries them most"
           ],
-          "why": "Separate questions, a look at similar jobs and “what worries you” bring out real risks. A group answer follows the senior voice, and “Any risks?” invites a quick no."
+          "why": "One to one, people dare to say what they would keep to themselves in the group. In a group, people soon echo the most experienced person. To “Any risks?”, no is the easiest answer. If you ask about worries or earlier jobs, something does come up."
         },
         {
           "q": "At the start of a project you write down these four things. Which description goes with each?",
@@ -1366,27 +1366,27 @@ export default {
       "said": "What you hear in projects: “It worked in the test environment.” The next question: “And how do we know it will work on the line?”",
       "recall": [
         {
-          "q": "What happens in a premortem?",
+          "q": "Your project starts next week. A colleague recommends a premortem, to discover now what can go wrong. What does your team do then?",
           "hint": "Compare it with a post-mortem: what changes when you move such a session in time?",
           "options": [
-            "The team reviews what went wrong after the project ended",
-            "The supplier walks the team through its test results",
-            "The sponsor lists the risks she wants the team to manage closely",
-            "The team imagines the project has failed and writes down why"
+            "It discusses what went wrong on the previous project",
+            "It goes through the test results with the supplier",
+            "It asks the sponsor which risks need to be watched during the project",
+            "It pretends the project has failed and writes down what caused that"
           ],
-          "answer": "The team imagines the project has failed and writes down why",
-          "why": "Imagined hindsight makes it easier to name causes; writing alone first keeps it honest."
+          "answer": "It pretends the project has failed and writes down what caused that",
+          "why": "If you pretend it has already gone wrong, you naturally look for causes and people dare to name a painful one too. Let everyone write alone first, so nobody echoes the boss. Looking back at the previous project is a review: useful, but it is about another project."
         },
         {
-          "q": "Your team imagines that the project has already failed and thinks of why. In a 1989 study people found more reasons in this kind of way than by simply looking ahead. How big was the difference, roughly?",
+          "q": "Your team pretends the project has already failed and thinks of the causes. This gives you more reasons than simply looking ahead: about 30% in a 1989 study. Now there are 25 notes on the wall. What do you do with them?",
           "options": [
-            "About 80%: almost twice as many reasons",
-            "About 30%: well worth making time for",
-            "Hardly anything: it mainly lifts the mood",
-            "About 5%: too little to make time for"
+            "Put the whole pile in the plan: the more, the better",
+            "Pick the most serious ones and agree who does what about them",
+            "Throw them away, as the session was mainly good for the mood",
+            "Keep them for the review at the end of the project"
           ],
-          "answer": "About 30%: well worth making time for",
-          "why": "If something has already happened, you naturally look for the cause, and more comes up. The figure comes from Mitchell, Russo and Pennington (1989), cited by Klein (2007). They counted how many reasons people gave, not how good those were."
+          "answer": "Pick the most serious ones and agree who does what about them",
+          "why": "Many notes don’t make the project safer yet: the researchers counted how many reasons people gave, not how good those were. So choose what would really hurt and give it an owner. If you keep it all for the end, it is too late to do anything about it."
         },
         {
           "q": "Which is the strongest evidence that a scanner works on the line?",
@@ -1398,19 +1398,19 @@ export default {
             "“Here is the report of the test on line 2”"
           ],
           "answer": "“Here is the report of the test on line 2”",
-          "why": "Tested here, in the real conditions, and written down: the top of the ladder."
+          "why": "This was tested in the place where the scanner really has to work, and someone wrote it down. In the office there is no dust, noise or hurry, and at another client the line may be quite different. “Pretty sure” is what someone thinks, not evidence."
         },
         {
-          "q": "What is a single point of failure?",
+          "q": "At a factory, each truck has to cross the same weighbridge, and there is only one. An expert calls that bridge a single point of failure. What does he mean?",
           "hint": "Think of why a passenger plane has more than one engine.",
           "options": [
-            "The risk with the highest score on the project’s risk register",
-            "A risk that has no owner or mitigation",
-            "One part, person or supplier whose failure stops everything",
-            "A test that fails and blocks the next milestone"
+            "The bridge has the highest score on the list of risks",
+            "Nobody owns the bridge or arranges its maintenance",
+            "If the bridge breaks, everything stops, as there is no spare",
+            "The bridge was rejected, and so the milestone moves back"
           ],
-          "answer": "One part, person or supplier whose failure stops everything",
-          "why": "One server, one expert, one cable: no backup means one failure stops the whole."
+          "answer": "If the bridge breaks, everything stops, as there is no spare",
+          "why": "If one thing fails and nothing can take over, all the work stops. It can also be one person, or one supplier. Look for such spots early and arrange a backup. The chance of it going wrong may well be small; what counts is how big the consequences are."
         },
         {
           "q": "The installer tells you the new cable route is safe and on schedule. You cannot judge the technology. Which pair of questions does the most work for you?",
@@ -1426,21 +1426,21 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which of these are single points of failure? Select all that apply.",
+          "q": "In a factory you look for single points of failure: places where everything stops if one thing or one person drops out. Which of these five are they? Select all that apply.",
           "kind": "all",
           "options": [
             "One server with no backup",
-            "The interface that a single programmer understands",
+            "An interface that only one programmer understands",
             "A cable run that has a spare route beside it",
             "One cable feeding the whole factory",
-            "A supplier whose work another plant can take over"
+            "A supplier whose work someone else can take over"
           ],
           "answers": [
             "One server with no backup",
-            "The interface that a single programmer understands",
+            "An interface that only one programmer understands",
             "One cable feeding the whole factory"
           ],
-          "why": "A single point of failure is one part, person or supplier whose failure stops everything. A spare route or a second plant takes that risk away."
+          "why": "With the server, the programmer and the cable, there is nobody and nothing to take over. If that programmer is ill and the interface breaks, everyone waits for him. A spare route or a second supplier solves that: the work goes on, perhaps a bit more slowly."
         },
         {
           "q": "You test a plan without knowing the technology. Which description goes with each term?",
@@ -1703,20 +1703,20 @@ export default {
           "why": "People often estimate their own work too short. So ask for a low and a high number, and look at how long something similar took before. A second expert estimates apart from the first, or he will echo him. If they differ a lot, you ask why."
         },
         {
-          "q": "Which of these are good signs in an estimate? Select all that apply.",
+          "q": "An expert estimates for you how long his work will take. How can you tell he has thought about it properly? Select all that apply.",
           "kind": "all",
           "options": [
-            "It has not changed in months",
-            "It comes as a low and a high figure",
-            "It says “three weeks if nothing goes wrong”",
-            "It rests on how long similar jobs took",
-            "It was given as a single round number"
+            "His estimate has not changed for months",
+            "He gives a low and a high number",
+            "He says: “three weeks, if nothing goes wrong”",
+            "He tells you how long work like this took before",
+            "He gives a nice round number straight away"
           ],
           "answers": [
-            "It comes as a low and a high figure",
-            "It rests on how long similar jobs took"
+            "He gives a low and a high number",
+            "He tells you how long work like this took before"
           ],
-          "why": "A range and a basis in similar jobs show a forecast with its uncertainty. A figure that never moves, a best case and one round number point to hope."
+          "why": "A low and a high number show how uncertain it is, and earlier work shows how it really went. “If nothing goes wrong” hardly ever happens. And if he learns nothing along the way, or a round number comes at once, it is mostly a guess."
         }
       ],
       "situation": {
@@ -1919,7 +1919,7 @@ export default {
             "Asking the expert for the one sentence the sponsor must really remember"
           ],
           "answer": "Translating so loosely the meaning shifts: “so it’s basically fine?”",
-          "why": "A loose translation invites a polite yes and loses the risk."
+          "why": "To a question like that, yes is the easiest answer, even if it is only half true. The sponsor then thinks all is well, and only hears about the risk when it goes wrong. So repeat exactly what you understood, and ask the expert what is wrong with it."
         },
         {
           "q": "On a project with many specialists, when does jargon become a problem?",
@@ -1930,7 +1930,7 @@ export default {
             "When a supplier uses terms that are not in the contract"
           ],
           "answer": "When decisions are made in it and outsiders do not understand them",
-          "why": "Jargon is precise for insiders; it only becomes a problem when decisions are made in it and the people who must follow them cannot."
+          "why": "Among themselves, experts talk faster and more precisely in jargon, so that is fine. But if someone has to take or carry out a decision he doesn’t understand, he agrees to something he doesn’t want, or does it wrong. At that moment, ask for plain words."
         }
       ],
       "practice": [
@@ -1966,7 +1966,7 @@ export default {
             "After that, ask what the point means for date, cost and risk",
             "Finally, explain point and consequences back, as to the sponsor"
           ],
-          "why": "You restate and check first, then ask for the consequence, then explain the result back so the expert can fix it."
+          "why": "First you have to be sure you understand it, or you ask further about something that is wrong. Then you ask what it means for date and money, because that is what the sponsor wants to know. If you tell it back at the end, the expert can step in one last time."
         }
       ],
       "situation": {
@@ -2132,7 +2132,7 @@ export default {
             "The work itself, step by step, as far as you can follow it"
           ],
           "answer": "The results, and that a qualified second person checked them",
-          "why": "You check outcomes and make sure the four-eyes check exists, without being the second pair of eyes."
+          "why": "You can’t see whether a calculation is right. You can see whether the machine does what was agreed, and whether another professional has checked the work. So ask who that was and when. A nice CV says something about the past, not about this work."
         },
         {
           "q": "What is the four-eyes principle?",
@@ -2144,18 +2144,18 @@ export default {
             "Experts work with a junior who watches over their shoulder"
           ],
           "answer": "Important work is checked by a second qualified person",
-          "why": "A second qualified check catches what the first person can’t see in their own work."
+          "why": "You easily read past your own mistake, because you know what should have been there. Someone else does see it. That person has to know the field, though: a junior who looks on learns from it, but may miss the very mistake that matters."
         },
         {
-          "q": "Which items get a full check in risk-based checking?",
+          "q": "You don’t have enough time to go through all the experts’ work. So you choose for each item how strictly you check: this is called risk-based checking. What do you check completely?",
           "options": [
-            "The items equally, so nobody feels singled out",
-            "The newest items, because they are untested",
-            "Whatever the expert says is most important",
-            "Safety, money, and anything you can’t undo"
+            "The same amount per item, so nobody feels singled out",
+            "The newest work, because it has not been tested yet",
+            "Whatever the expert himself finds most important",
+            "Safety, money and whatever you can’t undo"
           ],
-          "answer": "Safety, money, and anything you can’t undo",
-          "why": "Check hardest where a mistake hurts most; spot-check the routine."
+          "answer": "Safety, money and whatever you can’t undo",
+          "why": "That is where a mistake does the most harm: someone gets hurt, a lot of money is gone or you can’t repair it. Of ordinary work you look at a few pieces. If you check everything equally strictly, too little time is left for what can really go wrong."
         },
         {
           "q": "You want a second person to check the experts’ important work. When do you agree these checks with them?",
@@ -2205,21 +2205,21 @@ export default {
           "why": "You do not need to know the field to check. For important work let a second expert look, look yourself mainly where a mistake does much harm, and take a small sample of the rest. If you check everything, you have no time for what really matters."
         },
         {
-          "q": "Which of these deserve a full check, not a spot check? Select all that apply.",
+          "q": "With ordinary work by experts you look at a few pieces; that is called a spot check. For which work is that too little, so you have it all checked? Select all that apply.",
           "kind": "all",
           "options": [
-            "The emergency stops on a robot cell",
-            "The colour of a routine label",
+            "The emergency stops of a robot cell",
+            "The colour of a label that an expert chose",
             "A large payment to a supplier",
-            "The page numbers of a routine document",
-            "Anything you cannot undo afterwards"
+            "The page numbers of an expert’s document",
+            "An old machine that will be scrapped for good"
           ],
           "answers": [
-            "The emergency stops on a robot cell",
+            "The emergency stops of a robot cell",
             "A large payment to a supplier",
-            "Anything you cannot undo afterwards"
+            "An old machine that will be scrapped for good"
           ],
-          "why": "Safety, money and anything you cannot undo get a full check. Routine items such as label colours and page numbers get a spot check."
+          "why": "If an emergency stop doesn’t work, someone can get hurt, and a spot check is no use. A large payment is hard to get back, and so is a scrapped machine. If a label or page number is wrong, you simply correct it."
         }
       ],
       "situation": {
@@ -2408,15 +2408,15 @@ export default {
         },
         {
           "lintOk": "Forwarding the whole thread seems thorough and is common; it steers the second expert, which the lesson warns against.",
-          "q": "How do you brief a second-opinion expert?",
+          "q": "Two experts disagree about a big choice. You ask a third one, who is not involved at all, for a second opinion: his own judgement. What do you give him?",
           "options": [
-            "Tell them which side you lean towards, to save time",
-            "Give them the cheaper option, to keep it focused",
-            "On the question and the criteria, not on who said what",
-            "Forward the whole email thread so that they see the views"
+            "Which side you lean towards, as that saves him time",
+            "The cheapest option, as that keeps it short",
+            "The question and what a good solution has to meet",
+            "The emails of the two experts, so he knows who thinks what"
           ],
-          "answer": "On the question and the criteria, not on who said what",
-          "why": "An independent view only helps if it is not steered."
+          "answer": "The question and what a good solution has to meet",
+          "why": "If he knows who thinks what, or what you hope for, he soon picks a side. If you give him only the question and the requirements, he looks at it with fresh eyes. So if he ends up with the same answer as one of the two, that really means something."
         },
         {
           "q": "Two experts disagree about replacing a pump. You ask each of them: “What would change your mind?” What does this show?",
@@ -2455,20 +2455,20 @@ export default {
           "why": "First agree on what you look at, then you see where the experts really differ. An estimate cannot be checked yet, so ask what it rests on. Points and weights make the comparison visible. If it remains a big, hard choice, you ask someone from outside."
         },
         {
-          "q": "Which of these are good uses of a second opinion? Select all that apply.",
+          "q": "Your experts disagree. You can ask an outside expert for a second opinion, but that costs time and money. When is it really useful? Select all that apply.",
           "kind": "all",
           "options": [
-            "For a big choice that is hard to undo",
-            "To settle a small choice that can be undone",
-            "After briefing the expert on the question and the criteria",
-            "After telling the expert which side you favour",
-            "To get a vote that decides in favour of the cheaper option"
+            "When the choice is big and hard to undo",
+            "When the choice is small and you can easily undo it",
+            "When you give him the question and the requirements, no more",
+            "When he hears from you beforehand which side you prefer",
+            "When you want someone to vote for the cheapest option"
           ],
           "answers": [
-            "For a big choice that is hard to undo",
-            "After briefing the expert on the question and the criteria"
+            "When the choice is big and hard to undo",
+            "When you give him the question and the requirements, no more"
           ],
-          "why": "A second opinion fits big, hard-to-undo choices and works when the expert is briefed on the question and criteria, not on sides."
+          "why": "With a big choice that is fixed, a mistake costs more than an extra opinion. With a small choice you simply try it out. If the expert knows what you want to hear, you get your own opinion back, and you pay for it."
         }
       ],
       "situation": {
@@ -2632,7 +2632,7 @@ export default {
             "Moving between tasks and losing time getting back into each"
           ],
           "answer": "Moving between tasks and losing time getting back into each",
-          "why": "Every switch costs time to get back up to speed."
+          "why": "If you are interrupted in the middle of a hard job, you then have to find out where you were. If that happens a few times a day, a lot of time is gone without the work moving on. So ask an expert for half a day in one go rather than for loose half hours."
         },
         {
           "q": "You need an expert for two half-days a week. How do you ask for his time?",
@@ -2678,7 +2678,7 @@ export default {
             "Can you also work evenings on this project?"
           ],
           "answer": "What would make this project worth your time?",
-          "why": "It asks which of autonomy, mastery or purpose matters to them, and treats the expert as a person, not a resource."
+          "why": "You ask what matters to him: being free to choose, getting better at something, or work that serves a purpose. With that answer you can shape the task so that he enjoys doing it. If you only ask for hours, hours are what you get."
         }
       ],
       "practice": [
@@ -2706,21 +2706,21 @@ export default {
           "why": "An expert who keeps switching loses time before he is up to speed again. A timebox gives him a quiet block. He stays keen on the work if he may decide how to do it and sees what it is good for."
         },
         {
-          "q": "Which of these tend to kill an expert’s motivation? Select all that apply.",
+          "q": "An expert enjoyed working on your project, but now he does the bare minimum. What may have caused that? Select all that apply.",
           "kind": "all",
           "options": [
-            "Priorities that change without explanation",
-            "Meetings with a clear purpose",
-            "Advice that is overruled without being told why",
-            "Credit given by name in front of the sponsor",
-            "Meetings that serve no purpose"
+            "His tasks changed a few times and nobody said why",
+            "In the meetings it was clear what had to be decided",
+            "His advice was not followed and he didn’t hear why",
+            "You mentioned his name to the sponsor when something went well",
+            "He sat in meetings that led to nothing"
           ],
           "answers": [
-            "Priorities that change without explanation",
-            "Advice that is overruled without being told why",
-            "Meetings that serve no purpose"
+            "His tasks changed a few times and nobody said why",
+            "His advice was not followed and he didn’t hear why",
+            "He sat in meetings that led to nothing"
           ],
-          "why": "Unexplained changes, overruled advice and pointless meetings take away autonomy, mastery and purpose. Credit by name and useful meetings do the opposite."
+          "why": "An expert wants to make his own choices, be good at his work and know what it is for. If his work changes without explanation, it seems as if his opinion doesn’t count. You are free not to follow his advice, but then tell him why."
         }
       ],
       "situation": {
@@ -2922,7 +2922,7 @@ export default {
             "Ask specific questions and ask for evidence"
           ],
           "answer": "Ask specific questions and ask for evidence",
-          "why": "One flag is a reason to ask, not proof; questions and evidence show whether there is a problem."
+          "why": "Perhaps the demo was postponed because someone was ill. You hear that if you ask what doesn’t work yet and whether you can see it. If you go straight to the sponsor, you start a fight over what may be nothing. If you wait for two more signals, you may be too late."
         },
         {
           "q": "You cannot judge the technical work. Which of these can still warn you that a project is in trouble?",
@@ -2933,7 +2933,7 @@ export default {
             "How many meetings the team holds each week"
           ],
           "answer": "How people talk and report, such as always saying “almost done”",
-          "why": "Trouble shows in how people talk and report before it shows in the plan, and you can see that without judging the technical work."
+          "why": "If someone says for three weeks that it is almost finished, he is probably stuck, and you can hear that without technical knowledge. A neat drawing or many hours say nothing about whether it works. Then ask: what exactly is not finished yet, and what can I see already?"
         }
       ],
       "practice": [
@@ -2961,21 +2961,21 @@ export default {
           "why": "A red flag is a reason to ask further, such as “90% done” for weeks. The last part is often the hardest. A green status is easily filled in, even when the team knows better. A demo shows what really works, so ask for one."
         },
         {
-          "q": "Which of these are red flags that call for specific questions? Select all that apply.",
+          "q": "You can’t judge the technical work in your project, but you do see what happens around you. Which signals make you ask further? Select all that apply.",
           "kind": "all",
           "options": [
-            "A key person leaves without a clear handover",
-            "Tests that keep being postponed",
-            "A team that shows a working demo regularly",
-            "A supplier that keeps changing its contact person",
-            "A plan that lists the next steps for the week"
+            "An important expert leaves and hands over little",
+            "The tests keep being postponed by a week",
+            "The team regularly shows something that works",
+            "You keep getting a different contact person at the supplier",
+            "The plan says what will happen this week"
           ],
           "answers": [
-            "A key person leaves without a clear handover",
-            "Tests that keep being postponed",
-            "A supplier that keeps changing its contact person"
+            "An important expert leaves and hands over little",
+            "The tests keep being postponed by a week",
+            "You keep getting a different contact person at the supplier"
           ],
-          "why": "A leaving key person, postponed tests and changing contacts warn of trouble. A regular working demo and a clear weekly plan are good signs."
+          "why": "If an expert leaves, his knowledge is gone. A test that keeps moving might have failed. And with a new contact person each time, nobody knows any more what was agreed. It need not be wrong, so ask further. Seeing something work is a good sign."
         }
       ],
       "situation": {
@@ -3034,7 +3034,7 @@ export default {
             "“We’ve spent 70% of the budget, right in line with the plan for this month.”"
           ],
           "answer": "“Four of six milestones are done with test reports; the fifth is due Friday.”",
-          "why": "Completed milestones with evidence are checkable; percentages and effort are not."
+          "why": "You can ask for four test reports and count them. A number like 70% is what someone thinks, and the last part often takes longest. Working hard and spending money don’t say whether anything is finished either: both can happen while nothing works yet."
         }
       ],
       "parts": [
@@ -3149,7 +3149,7 @@ export default {
             "When the budget set aside for it has been spent"
           ],
           "answer": "When its evidence exists, such as a signed test report",
-          "why": "Evidence makes progress checkable without judging the content."
+          "why": "You can read a signed report, even if you know nothing about the technology. If the expert says it is finished, he may mean: apart from a few details. So agree in advance which evidence you want to see. Then there is no argument later."
         },
         {
           "lintOk": "Software versus hardware is a believable guess at two look-alike abbreviations; the difference is where and when.",
@@ -3377,26 +3377,26 @@ export default {
       "said": "What you hear in projects: “Let’s wait until we know more.” Sometimes wise. Often expensive.",
       "recall": [
         {
-          "q": "What is a one-way door decision?",
+          "q": "A new machine has to be ordered for your project. A colleague says: “Careful, this decision is a one-way door.” What does he mean?",
           "options": [
-            "A decision that one person has to make",
-            "A decision that has to be made in a single meeting",
-            "An irreversible decision, hard or costly to undo",
-            "A yes-or-no decision with no middle option"
+            "That one person has to make this decision",
+            "That you have to decide it in one meeting",
+            "That it will be hard or costly to undo",
+            "That the decision is yes or no, not in between"
           ],
-          "answer": "An irreversible decision, hard or costly to undo",
-          "why": "Think of a door that locks behind you, such as selling an old machine or signing a ten-year contract. Take more time for those. If you can easily undo a choice, you decide quickly. The image comes from Jeff Bezos, the founder of Amazon."
+          "answer": "That it will be hard or costly to undo",
+          "why": "You go through a door that locks behind you. With such a decision you take more time and look for more evidence first. If you can easily go back, you decide quickly. The image comes from Jeff Bezos, the founder of Amazon."
         },
         {
-          "q": "Your team keeps wanting to find out one more thing before it decides. According to Jeff Bezos, the founder of Amazon, you can choose sooner with most decisions. How much of the information you would like is enough, in his view?",
+          "q": "Your team is choosing a new meeting tool and can easily switch later. You know about 70% of what you would like to know. What would Jeff Bezos, the founder of Amazon, advise?",
           "options": [
-            "About 50%: half is enough for a good guess",
-            "About 100%: choosing sooner is too risky",
-            "About 70%: enough to choose and still in time",
-            "About 30%: being fast matters more than knowing"
+            "Buy both tools, so you don’t have to decide now",
+            "Put off the decision until you know about 90%",
+            "Choose now, and switch if it turns out badly",
+            "Give the choice to the sponsor, as you don’t know enough"
           ],
-          "answer": "About 70%: enough to choose and still in time",
-          "why": "If you wait for 90%, you are usually too late according to Bezos, and a wrong choice can often still be repaired. It is a rule of thumb from his shareholder letter for 2016. If a decision is hard to reverse, you do take more time."
+          "answer": "Choose now, and switch if it turns out badly",
+          "why": "By his rule of thumb, about 70% is enough for most decisions. If you wait for 90%, you are usually too late, and here a wrong choice is easy to repair. If you can’t undo something, do take more time."
         },
         {
           "q": "A decision goes beyond what you may decide and has to go to the sponsor. How do you bring it to them?",
@@ -3407,7 +3407,7 @@ export default {
             "Early, with options and a recommendation"
           ],
           "answer": "Early, with options and a recommendation",
-          "why": "Early keeps options open; a recommendation saves the sponsor’s thinking time."
+          "why": "If you come early, there is still something to choose. If you give options and your advice, the sponsor doesn’t have to work out what is possible. If you wait until you are sure it is going wrong, the best solutions are often no longer possible."
         },
         {
           "q": "A decision has been made and you announce it. Jeffrey Pfeffer, who writes about power, advises coming across as strong. How do you do that?",
@@ -3536,7 +3536,7 @@ export default {
             "With the conclusion: the new date, what it means for him, your plan"
           ],
           "answer": "With the conclusion: the new date, what it means for him, your plan",
-          "why": "Senior people want the point first; the background comes if they ask for it."
+          "why": "He wants to know whether his plans still hold, and that depends on the new date. Once he has it, he listens calmly to the rest. If you start with the technology or with who did it, he sits waiting for the bad news and you seem to be hiding it."
         }
       ],
       "parts": [
@@ -3641,7 +3641,7 @@ export default {
             "Use three slides at most, one idea per slide"
           ],
           "answer": "Conclusion first, then the main reasons, then the detail",
-          "why": "Barbara Minto: senior readers decide from the first lines whether to read on."
+          "why": "A busy manager may only read two lines. If your conclusion is there, he knows enough and reads on if he wants to know why. If you start with the background, he has stopped before he knows what you need from him."
         },
         {
           "q": "You have to announce a decision that not everyone likes. What does Jeffrey Pfeffer, who writes about power and influence, advise?",
@@ -3652,7 +3652,7 @@ export default {
             "Wait until everyone agrees before announcing it"
           ],
           "answer": "Announce it plainly and confidently, without over-explaining",
-          "why": "People judge competence partly from how confident you appear."
+          "why": "If you sound unsure or say sorry, people think the decision may still change, and the discussion starts again. If you wait until everyone agrees, nothing happens. You can be calm and clear and still give one sentence on why."
         },
         {
           "lintOk": "Hedging everything to be safe is the habit the lesson warns against.",
@@ -3675,7 +3675,7 @@ export default {
             "Ending with what you need from the reader"
           ],
           "answer": "Forwarding the expert’s email with “see below”",
-          "why": "It hands the translation work to people who can’t do it."
+          "why": "The email is full of jargon, so the reader doesn’t understand what it means for him. He then does nothing with it, or gets it wrong. Write two sentences yourself: what changes and what he has to do. The email can go with it as an attachment."
         },
         {
           "q": "A delay affects the factory director, the line operators and the supplier’s engineers. How do you tell them?",
@@ -3787,7 +3787,7 @@ export default {
             "Take an online course in electrical engineering first"
           ],
           "answer": "Find the ten words the project keeps using and learn why each matters",
-          "why": "A small core vocabulary lets you follow the meetings fast; depth can come later."
+          "why": "The same words come back in each meeting. If you know them, you can follow the talk and ask good questions. A whole book or a course takes weeks, and much of it you don’t need for this project. If you wait for the kick-off, you won’t understand much there."
         }
       ],
       "parts": [
@@ -3914,7 +3914,7 @@ export default {
             "Because his corrections show what you misunderstood"
           ],
           "answer": "Because his corrections show what you misunderstood",
-          "why": "Correcting a picture is quick for them and very instructive for you."
+          "why": "You draw what you think happens. If the expert crosses something out, you see at once where you were wrong. It costs him a few minutes. If you ask him to explain, you may nod and not notice that you have misunderstood something."
         },
         {
           "q": "You start a project in a field you don’t know. Which is a typical failure when learning it?",
@@ -3928,15 +3928,15 @@ export default {
           "why": "A book contains everything, but not what matters for this project. You hear that from the people who work on it. So talk to them in the first week, and then read on with a purpose. A list or drawing that is not finished actually helps that conversation."
         },
         {
-          "q": "You start on a project in a field you don’t know. What is the point of a 30-60-90 plan?",
+          "q": "You start on a project in a field you don’t know. Your boss asks for a 30-60-90 plan, named after your first 30, 60 and 90 days. What use is it to you?",
           "options": [
-            "To become a recognised expert in the field within three months",
-            "To plan deliberately what you will learn and do, stage by stage",
-            "To show the sponsor how many hours you will spend learning",
-            "To leave it to the experts to decide what you need to know"
+            "After three months you are a recognised expert in the field",
+            "You choose beforehand what you learn and do in each period",
+            "You show the sponsor how many hours you spend on learning",
+            "You let the experts decide what you need to know"
           ],
-          "answer": "To plan deliberately what you will learn and do, stage by stage",
-          "why": "The plan makes learning deliberate: you choose what to learn in each stage, so you can follow the field fast without becoming an expert."
+          "answer": "You choose beforehand what you learn and do in each period",
+          "why": "There is too much to learn, so you have to choose. First the most important words and people, more later. That way you can soon follow the work. You won’t become an expert in three months, and you don’t need to: that is what the experts are for."
         }
       ],
       "practice": [
