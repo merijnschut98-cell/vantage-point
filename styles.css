@@ -1320,6 +1320,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .reel-x .reel-card.card-turn-out .fc-face, .reel-x .reel-card.card-turn-in .fc-face { transform: none; animation: none; }
 .reel-x .card-copy * { animation: none; } /* a copy that slides off (slideOff) plays nothing again */
 .reel-x .reel-card.card-copy { animation-timing-function: cubic-bezier(.25,.4,.3,1); } /* on from the finger, like .deck-flung */
+.reel-x .reel-card.card-copy.deck-under ~ .deck-under { visibility: hidden; } /* on the way back the card he leaves is the one that sinks (slideBack), not the empty one that waits */
 .reel-x .reel-card.card-turn-out ~ .deck-under, .reel-x .reel-card.card-turn-in ~ .deck-under { visibility: hidden; }
 .fc-xp { animation: deck-fc-xp 260ms cubic-bezier(.2,.8,.2,1); }
 .fc-count { margin: 0; font-size: var(--text-xs); color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
