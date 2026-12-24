@@ -71,8 +71,8 @@ function lessonRow(app, meta, topic, lv) {
   const level = t(`level_${lv.level}`);
   const kind = lv.state !== 'todo' ? 'done' : lv.next ? 'next' : lv.open ? 'open' : 'later';
   const title = h('span', { class: 'ls-title' });
-  const sub = h('span', { class: 'ls-sub', 'aria-live': 'polite' });
-  const spoken = h('span', { class: 'sr' }, `${t(`chipState_${lv.state}`)}. `);
+  const sub = h('span', { class: 'ls-sub' });
+  const spoken = h('span', { class: 'sr' }, `${t(kind === 'later' ? 'chipState_later' : `chipState_${lv.state}`)}. `);
   const line = [level, kind === 'next' ? h('span', { class: 'ls-now' }, t('chipNext').toLowerCase()) : null,
     lv.partial ? h('span', {}, h('span', { 'aria-hidden': 'true' }, `${lv.partial.done}/${lv.partial.total}`), h('span', { class: 'sr' }, t('partsDone', lv.partial.done, lv.partial.total))) : null].filter(Boolean);
   const say = (bits) => sub.replaceChildren(...bits.flatMap((b, i) => (i ? [' · ', b] : [b])));
@@ -80,11 +80,12 @@ function lessonRow(app, meta, topic, lv) {
   const row = {
     lv, title, first: null,
     grown: (n) => say([...line, h('span', { class: 'ls-grown' }, t('grownNew', n))]),
+    say,
     reset: () => { if (kind === 'later') say(line); },
   };
   row.el = h('button', {
     type: 'button', class: `ls-row ls-${kind}${lv.partial ? ' ls-started' : ''}`, 'data-lesson': lv.lessonId,
-    onclick: () => { if (kind === 'later') row.closed(() => say([row.first()])); else openLesson(app, meta, lv.lessonId); },
+    onclick: () => { if (kind === 'later') row.closed(); else openLesson(app, meta, lv.lessonId); },
   },
   h('span', { class: 'ls-mark', 'aria-hidden': 'true' }, kind === 'done' ? ico(lv.state === 'owned' ? 'check-check' : 'check') : null),
   h('span', { class: 'ls-text' }, title, spoken, sub));
@@ -111,21 +112,23 @@ function learnHere(app, meta, topic) {
   return [btn, box];
 }
 
-// The chapters. The one with the next lesson is open; opening another shuts it. `loaded`: lessonsOf's promise.
-export function chapters(app, meta, model = pathModel(app.state, meta, app.lang), loaded = lessonsOf(app, meta)) {
+// The chapters. The one with the next lesson is open, or the one he left open (`left`: its topic id, null when all were
+// shut); opening another shuts it. `loaded`: lessonsOf's promise.
+export function chapters(app, meta, model = pathModel(app.state, meta, app.lang), loaded = lessonsOf(app, meta), left = undefined) {
   const t = app.t;
   const all = [];
   const rows = [];
+  const status = h('p', { class: 'sr', role: 'status' }); // says it too: a change inside a button is not read out
   const el = h('div', { class: 'topics chapters' }, model.topics.map((topic, i) => {
     const list = topic.lessons.map((lv) => lessonRow(app, meta, topic, lv));
     rows.push(...list);
     const first = list.find((r) => r.lv.state === 'todo');
     for (const r of list) {
       r.first = () => t('lessonFirst', first.title.textContent || t(`level_${first.lv.level}`));
-      r.closed = (say) => { rows.forEach((x) => x.reset()); say(); };
+      r.closed = () => { rows.forEach((x) => x.reset()); r.say([r.first()]); status.textContent = r.first(); };
     }
     const f = fold({
-      cls: 'topic-row', id: `chapter-${topic.id}`, open: topic.lessons.some((lv) => lv.next),
+      cls: 'topic-row', id: `chapter-${topic.id}`, open: left === undefined ? topic.lessons.some((lv) => lv.next) : topic.id === left,
       head: [h('span', { class: 'ch-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'ch-name' }, nameOf(app, topic)),
         h('span', { class: 'ch-bars' }, topic.lessons.map((lv) => h('i', { class: lv.state !== 'todo' ? 'on' : '' })), h('span', { class: 'sr' }, t('chapterDone', topic.passed, topic.total)))],
       body: [list.map((r) => r.el), learnHere(app, meta, topic)],
@@ -133,7 +136,7 @@ export function chapters(app, meta, model = pathModel(app.state, meta, app.lang)
     });
     all.push(f);
     return f.el;
-  }));
+  }), status);
   loaded.then((lessons) => {
     for (const r of rows) {
       const lesson = lessons && lessons.get(r.lv.lessonId);

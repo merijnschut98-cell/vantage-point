@@ -73,6 +73,25 @@ try {
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'start' && w.vp === 0, `then the start screen ${JSON.stringify(w)}`);
   await left('after the chain');
 
+  // back from a lesson lands on the module page where he left it: the same chapter open, at the same height
+  await open();
+  await tap('.start-tile-eng');
+  await app(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.gridbasics' }));
+  await tap('.topic-row:nth-child(3) .ch-head');
+  await page.waitForTimeout(500);
+  await app(() => window.scrollTo(0, 320));
+  const spot = () => app(() => ({ open: [...document.querySelectorAll('.topic-row')].findIndex((c) => c.classList.contains('is-open')), top: Math.round(document.querySelectorAll('.topic-row')[2].getBoundingClientRect().top), y: window.scrollY }));
+  const before = await spot();
+  await tap('.topic-row:nth-child(3) .ls-row');
+  await page.locator('.trail-go').waitFor();
+  await back();
+  const after = await spot();
+  check(before.y > 0 && before.open === 2 && after.open === 2 && Math.abs(after.top - before.top) <= 2, `back from a lesson: ${JSON.stringify(before)} became ${JSON.stringify(after)}`);
+  await app(() => window.scrollTo(0, 0));
+  await tap('.lesson-back');
+  await app(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.gridbasics' }));
+  check((await spot()).y === 0, 'opened from the subject: at the top');
+
   // back and the cross go to the same place: a lesson opened from the start screen returns there
   for (const how of ['back', 'cross']) {
     await open();

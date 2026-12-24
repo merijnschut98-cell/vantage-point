@@ -67,7 +67,9 @@ test('a tap opens a lesson, with the way back to the module; on a later one it s
   const sub = (i) => rows[i].querySelector('.ls-sub').textContent;
   rows[3].click();
   assert.equal(sub(3), `Eerst komt: ${titleOf('eng.flow.balance')}`);
-  assert.equal(rows[3].querySelector('.ls-sub').getAttribute('aria-live'), 'polite');
+  assert.equal(el.querySelector('[role="status"]').textContent, sub(3), 'read out: a change inside a button is not');
+  assert.match(rows[3].textContent, /gaat later open/);
+  assert.doesNotMatch(rows[1].textContent, /gaat later open/);
   rows[2].click();
   assert.equal(sub(3), 'Expert', 'one such line at a time');
   assert.match(sub(2), /^Eerst komt: /);
@@ -127,7 +129,8 @@ test('a damaged lesson record is a lesson not done, and nothing breaks', async (
 
 test('"What you learn here" reads the level texts of the topic at the first tap and folds away again', async () => {
   const { default: texts } = await import('../src/content/courses/openers.eng.js');
-  const { el } = await draw(defaultState());
+  const { el, app } = await draw(defaultState());
+  const before = JSON.stringify(app.state);
   const btn = el.querySelector('.learn-btn');
   const box = el.querySelector('.learn-text');
   assert.equal(btn.textContent, 'Wat je hier leert');
@@ -138,6 +141,7 @@ test('"What you learn here" reads the level texts of the topic at the first tap 
   assert.deepEqual([...box.querySelectorAll('p')].map((p) => p.textContent), [2, 3, 4].map((n) => texts[`eng.flow/${META.topics[0].id}`][n].nl));
   btn.click();
   assert.equal(box.hidden, true);
+  assert.equal(JSON.stringify(app.state), before, 'reading it does not mark a level as seen: Ken still says it before the lesson');
 });
 
 test('the words of the page exist in both languages', () => {
