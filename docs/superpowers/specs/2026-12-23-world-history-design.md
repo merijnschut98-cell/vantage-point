@@ -27,59 +27,240 @@ Adapted from world design 2.1 and addendum 3:
 - **Gevorderd**: where historians and societies disagree, and the Dutch and European part in it, each view in its holders' terms.
 - **Expert**: how we know (sources, counts and their limits), how the past is used as an argument today, and the questions that test such an argument.
 
-## 2. The topics and their lessons
+## 2. The four turning points, and why these four
 
-Four topics, sixteen lessons. Each line says what the lesson teaches that the level below does not, then "today".
+Merijn chose "four turning points" on 24 December. The first version already named four, and they stay. This section gives the case for them, and says what the revision made stronger.
+
+| Turning point | Roughly | What changed for good |
+|---|---|---|
+| 1. De grote versnelling / The great acceleration | 1750 to 1900 | Income per person starts to grow, on coal, steam and the factory |
+| 2. Rijken en hun einde / Empires and their end | 1600 to 1975 | A few European states rule much of the world, and then stop |
+| 3. Twee wereldoorlogen / Two world wars | 1914 to 1945 | Europe destroys its own lead; the Netherlands is occupied |
+| 4. Koude Oorlog en daarna / The Cold War and after | 1945 to about 2000 | Two blocs, their end, and the 1990s in which today's map of Europe was drawn |
+
+### 2.1 The test: the sentences he hears
+
+A turning point earns its place when it explains sentences he hears at work, in the news or at a client's table. Twelve such sentences, and the topic that lets him answer:
+
+| He hears | Where | Topic |
+|---|---|---|
+| "AI is the new industrial revolution." | a client's strategy day | 1 |
+| "Automation destroys jobs." / "It always worked out in the end." | the shop floor, the canteen | 1 |
+| "The energy transition will go as fast as the earlier ones." | an energy client | 1 |
+| "China emits the most, so why should we pay?" | the canteen, a climate summit in the news | 1 |
+| "China is only taking back its old place." | a talk on supply chains | 1 |
+| "We got rich from the colonies." / "That was 5 percent, it hardly mattered." | a birthday, 1 July in the news | 2 |
+| "Those borders were drawn with a ruler, that is why there is war." | the news | 2 |
+| "Countries are poor because of bad institutions." | a consultant's slide | 2 |
+| "This is the thirties again." / "This is Weimar." | a column, a talk show | 3 |
+| "The West promised Russia that NATO would not grow." | any talk about Ukraine | 4 |
+| "This is a new Cold War." | news on chips, China and the United States | 4 |
+| "We won the Cold War." | a commentator | 4 |
+
+Five of the twelve land in the first topic. That is on purpose: it is the one closest to his trade.
+
+### 2.2 Why each one, for a Dutch Lean consultant in industry and energy
+
+1. **The great acceleration is the history of his own work.** The factory, the divided task, the clock, the machine that pays when labour is dear: Lean is a late answer to questions that began here. His energy clients live with its other legacy: an economy built on coal, then oil and gas, and the bill for the carbon. The topic gives him three things no other module does: how long it took before workers gained from machines, what the record says about earlier energy changes, and three honest ways to count who emitted what.
+2. **Empires and their end is the Dutch debate he cannot avoid.** Apologies, 1 July, the war in Indonesia and the veterans, the question whether the country "got rich from it". Colleagues and clients have family from Suriname, the Caribbean islands, Indonesia and the Moluccas. And it explains the map: most member states of the United Nations were not independent states in 1945 (51 members then, 193 now: writer opens, un.org refused on 24 December).
+3. **The two world wars are the comparison everyone reaches for.** "The thirties", "Weimar", "1938" are arguments about today. The topic gives him the chain of causes with its exits, the two debates historians really have, and a way to test any comparison. It is also the Dutch memory of 4 and 5 May.
+4. **The Cold War and after is the background of most foreign news.** NATO, Russia and Ukraine, Taiwan, "a new Cold War" over chips. The 1990s decided which countries his clients now build factories in and buy from.
+
+### 2.3 Why four is enough, and what four cannot do
+
+The four form one chain: the acceleration gave a few states the means to rule others; rivalry between those states is one of the causes historians give for the first war; the wars ended their empires and left two blocs; the end of the blocs left the world of today. Each topic starts where the one before made it possible, so the module reads as one story and not as four separate ones.
+
+What the four do not explain, and he does meet: the Middle East; the years after 2001; the financial crisis of 2008; China's own history; the oil crisis of 1973. Section 7 says where each returns. None of them is squeezed into a lesson here.
+
+### 2.4 What the revision of 24 December made stronger
+
+- **The energy line is new** (accel Expert). The first version had the bill for coal but not the question his energy clients ask: how fast can a change of energy source go? The lesson now shows what the record says (new sources came on top of the old ones) and two readings of it.
+- **The link to his trade is said out loud** (accel Werkkennis): when a machine pays, and how long before workers gained. Ford, Taylor and Toyota stay in Engineering and are linked.
+- **Empire Gevorderd was too full** (four subjects). Restitution of objects leaves the lesson and goes to "Wereld nu", where it is news. The date of Indonesian independence, 1945 or 1949, is added, with what the prime minister said in 2023.
+- **Every lesson now has its one question, its micro lessons, its card or picture and its playful touch** (section 3), so a writer does not have to design anything.
+
+## 3. The sixteen lessons
+
+Four topics, each with the levels Basis, Werkkennis, Gevorderd and Expert. Per topic first the overview: what each level teaches that the level below does not, and where he sees it today. Then one block per lesson with:
+
+- **Question**: the one question the lesson answers.
+- **Micro lessons**: three to eight, with the part id the files use and a working title. The writer may sharpen a title, not add or drop a part without saying why in the README.
+- **Card or picture**: a model card (the design of 23 December: a drawing on the front, the parts on the back, turned by a tap) where the lesson introduces a way of thinking he can reuse; otherwise a chart or map; otherwise nothing, with the reason.
+- **Playful touch**: one, true, with its source. Rule: **never in a micro lesson about an atrocity** (the Holocaust, slavery, the war in Indonesia, partition, Srebrenica), and Ken the wolf never appears there. Section 13 asks Merijn whether that line is right.
+
+Lesson ids follow the pattern of `world.money` (`world.money.money`, `world.money.measure`): `world.history.<word>`.
 
 ### Topic 1: De grote versnelling / The great acceleration (`accel`)
 
-| Level | Teaches | You see this today when ... |
-|---|---|---|
-| Basis | For centuries living standards barely grew, and the gaps between regions were small compared with what came later; then income per person bent upward, first in Britain. Steam, coal, the factory. [S1] | someone shows the "hockey stick" chart, or calls AI "a new industrial revolution". |
-| Werkkennis | Why there and then, as a mechanism: dear labour and cheap coal made machines pay. And what followed: cities, factory work, child labour, and the first laws against it (the Dutch Kinderwetje of 1874 banned factory work under twelve; it was weakened in parliament and hardly inspected). In London, craftsmen's real wages rose sharply only after about 1830. [S2][S3] | people argue whether automation takes jobs or raises pay, and how long that takes. |
-| Gevorderd | Why Europe and not China or India: four answers that historians hold (wages and coal; a culture of useful knowledge; state and culture; coal plus colonies), and the later catch-up of Japan, then China and India. In the reconstructions, income per person in India and in China fell while European powers dominated them; how much of that their rule caused is disputed, and the lesson says so. [S1][S2] | someone says "China is only returning to its old place", or "the West got rich because of its culture" or "because of its colonies". |
-| Expert | How we know incomes of 1700: reconstructions (the Maddison Project), thin before 1800. The historical bill for coal: three honest ways to count emissions (per year now, added up since 1751, per person) and what each answers. [S1][S4][S5] | a climate summit argues over who pays, or a slide compares GDP "since the year 1000". |
+| Level | Lesson | Teaches | You see this today when ... |
+|---|---|---|---|
+| Basis | `world.history.takeoff` | For centuries living standards barely grew, and the gaps between regions were small compared with what came later; then income per person bent upward, first in Britain. Steam, coal, the factory. [S1][S51] | someone shows the "hockey stick" chart, or calls AI "a new industrial revolution". |
+| Werkkennis | `world.history.factory` | Why there and then, as a mechanism: dear labour and cheap coal made machines pay. And what followed: cities, factory work, child labour, and the first laws against it (the Dutch Kinderwetje of 1874 banned factory work under twelve; it was weakened in parliament and hardly inspected). In London, craftsmen's real wages rose sharply only after about 1830. [S2][S3] | people argue whether automation takes jobs or raises pay, and how long that takes. |
+| Gevorderd | `world.history.whyeurope` | Why Europe and not China or India: four answers that historians hold (wages and coal; a culture of useful knowledge; state and culture; coal plus colonies), and the later catch-up of Japan, then China and India. In the reconstructions, income per person in India and in China fell while European powers dominated them; how much of that their rule caused is disputed, and the lesson says so. [S1][S2][S51] | someone says "China is only returning to its old place", or "the West got rich because of its culture" or "because of its colonies". |
+| Expert | `world.history.count` | How we know incomes of 1700: reconstructions (the Maddison Project), thin before 1800. Three honest ways to count emissions (per year now, added up since 1750, per person) and what each answers. And what the record says about changes of energy source: new sources came on top of the old ones, and two readings of what that means for the pace now. [S4][S51][S52][S53][S55] | a climate summit argues over who pays, an energy client says "the last transition took sixty years", or a slide compares GDP "since the year 1000". |
+
+**Basis: `world.history.takeoff`. De knik in de lijn / The bend in the line**
+
+- Question: when did ordinary people start to get richer, and where did it begin?
+- Micro lessons (5): `flat` Centuries with almost no growth · `bend` The bend: Britain first · `steam` Coal, steam and the factory in one picture · `spread` Who followed, and when · `words` The words: industrial revolution, income per person, hockey stick.
+- Numbers the lesson may use, from the data file itself [S51], rounded, in dollars of 2011 per person per year: United Kingdom about 2,400 in 1700, 4,300 in 1850, 7,600 in 1900; Japan about 1,600 in 1870 and 21,400 in 1980; China about 800 in 1950 and 19,200 in 2022. The text says each time that the early figures are reconstructions.
+- Picture: the hockey stick chart, one line each for the United Kingdom, Japan, China and India. No model card: the chart is the picture (`noModel`, "the chart itself shows it").
+- Playful touch: the time machine (sample question Basis 2 in section 8): you land in the fourteenth century and may pick a village in England, China or India. True by [S1]: the gaps between regions were small.
+
+**Werkkennis: `world.history.factory`. Waarom daar, en wat het met werk deed / Why there, and what it did to work**
+
+- Question: why did machines pay in Britain first, and how long was it before workers gained?
+- Micro lessons (6): `pay` Dear labour, cheap coal: when a machine pays · `works` From workshop to factory: the clock and the divided task · `city` Cities and children at work · `law` The first laws, and why they did little at first · `wait` Wages rose late · `news` "Automation takes jobs": what this case can and cannot tell you.
+- Model card (own, after Robert Allen's argument in [S2]): **"Wanneer loont een machine? / When does a machine pay?"** A two by two: wages low or high against energy cheap or dear; the machine pays in one corner. Back: the four corners in one sentence each, and one example from his work (a robot cell that pays in the Netherlands and not yet in a low-wage plant). The back says in one line that this is one of four explanations (the next lesson).
+- Link, one sentence each: Taylor, Ford and Toyota are taught in `eng.flow` and `eng.improve`.
+- Playful touch: two mill owners and one inventor. One owner is in Lancashire, where labour is dear and coal is cheap; the other where labour is cheap and coal is dear. The inventor offers both the same spinning machine. Who buys? True by [S2], which makes this comparison; the writer takes the second country from [S2] and not from memory.
+
+**Gevorderd: `world.history.whyeurope`. Waarom Europa, en niet China of India? / Why Europe, and not China or India?**
+
+- Question: why did it start in north-west Europe, and what does each answer leave unexplained?
+- Micro lessons (7): `puzzle` The puzzle: small gaps, then a wide one · `prices` Answer one: wages and coal · `ideas` Answer two: useful knowledge · `state` Answer three: state and culture · `colony` Answer four: coal close by, and colonies · `fell` India and China: the measured line and the disputed cause · `catch` Catch-up, and the sentence "China is only returning to its old place".
+- Numbers for `fell` [S51], rounded: India about 1,160 in 1700 and 850 in 1870; China about 1,540 in 1700, 860 in 1850 and 800 in 1950. The lesson gives the line and then the dispute about the cause; it does not put the two in one sentence.
+- Model card (own, from [S2]): **"Vier antwoorden op één vraag / Four answers to one question"**, a tree: the question at the root, four branches with the author's name and year, and under each what it leaves unexplained. The back says that historians combine them.
+- Playful touch: "hoger of lager" with a Dutch sting. Around 1600, which was richer per person in this table, England or the Netherlands? True by [S51]: the Netherlands, by far (about 4,300 against about 1,700). Then the real question: the richest country of 1600 was not the first to industrialise, so which of the four answers can explain that? (The early Dutch figures may rest on the province of Holland alone; the writer reads the database notes and says so if they do.)
+
+**Expert: `world.history.count`. Hoe we het weten, en wie de rekening krijgt / How we know, and who gets the bill**
+
+- Question: how solid are numbers about 1700, and what can history say about who pays for the climate and how fast energy can change?
+- Micro lessons (7): `rebuild` Income in 1700: how it is reconstructed · `slide` A slide with "GDP since the year 1000": three questions to ask · `now` Count one: what is emitted this year · `sum` Count two: added up since 1750 · `head` Count three: per person · `added` Energy: the new came on top of the old · `pace` "How fast can it go?": two readings, and what to ask at a client.
+- Numbers, all for 2025, the newest year in the dataset on 24 December 2026 [S52], each with "(stand 2025)" and a `checkBy`: share of this year's CO2: China 32 percent, United States 13, India 8, the 27 EU countries 6. Share of everything added up since 1750: United States 23 percent, the 27 EU countries 16, China 16. Per person per year: United States 14.5 tonnes, China 8.8, the EU 5.4, India 2.2. Note for the writer: the first version gave the EU 22 percent; that was the EU of 28 countries up to 2017, in [S5].
+- Numbers for `added` [S53], world, in terawatt-hours: coal 97 in 1800, about 5,700 in 1900, about 45,900 in 2024, the highest in the series; wood and other traditional fuels about 5,600 in 1800 and about 11,100 in 2024. Coal, oil and gas together were about 81 percent of the 2024 total in this count. The early figures are estimates, and the lesson says so.
+- The two readings in `pace`: the historian Fressoz: there has never been a transition, only additions, so the word misleads [S55]. Against that, his reviewer Tooze: the book stops in the early 1990s and looks from the West, while the last twenty-five years and Asia are where the answer lies [S55]. A third voice often quoted at energy clients, Smil ("transitions take generations"), could not be opened; the writer opens his own text or leaves him out.
+- Model card (own): **"Drie manieren om uitstoot te tellen / Three ways to count emissions"**, three small bar panels (now, added up, per person) for the same four economies, and on the back what question each count answers and who tends to argue from it. This replaces the chart of the first version: no picture twice.
+- Picture: world energy by source from 1800 to today, stacked, from [S53].
+- Playful touch: the canteen bet. "World coal use: higher in 1900, when coal ran almost everything, or in 2024?" True by [S53]: 2024, about eight times as much.
 
 ### Topic 2: Rijken en hun einde / Empires and their end (`empire`)
 
-| Level | Teaches | You see this today when ... |
-|---|---|---|
-| Basis | What a colonial empire was; the Dutch one in Asia and the Atlantic, with enslaved people in both. The transatlantic slave trade: about 12.5 million people taken from Africa, about 10.7 million of whom arrived alive; Dutch ships carried about one in twenty (the Canon gives 500,000 and 600,000). Abolition in 1860 in the Dutch East Indies and on 1 July 1863 in Suriname and the Caribbean islands. [S6][S7][S48] | 1 July (Keti Koti) is in the news, or a street name or statue is debated. |
-| Werkkennis | How it worked and why it ended. In 1863 the owners received the payment (300 guilders per person in Suriname, 200 on the islands), and the freed people in Suriname between 15 and 60 had to work ten more years under state supervision. After 1945: Indonesia declares independence on 17 August 1945, two large Dutch military operations, the United Nations orders a stop, transfer of sovereignty on 27 December 1949. About 100,000 Indonesians and about 5,000 Dutch soldiers died, as estimates. [S7][S8][S42] | people disagree whether slavery ended in 1863 or 1873, or what "politionele acties" means. |
-| Gevorderd | The Dutch reckoning and its sides: the 2022 research on the war in Indonesia and the cabinet's response; the apologies of 2022 and 2023 for slavery; the study that put slavery-based activity at 5.2 percent of the Republic's economy in 1770 (not in the Golden Age, a century earlier), and how that one number is read three ways; the decision of 2023 to return 478 objects. [S9][S10][S11][S13][S38][S39][S40][S41] | an apology, a restitution or a veterans' protest is in the news. |
-| Expert | Testing two one-sentence explanations of today's world. "It is the colonial borders": British India in 1947 and the borders of Africa, what the evidence shows and what it does not. "It is the institutions the colonisers left": the claim of the 2024 economics laureates, and why a correlation is not yet a cause. And how we know, when the archive was written by the ruler. [S14][S37][S47] | a border conflict is "explained" in one sentence, or a consultant's slide links prosperity to "good institutions". |
+| Level | Lesson | Teaches | You see this today when ... |
+|---|---|---|---|
+| Basis | `world.history.colony` | What a colonial empire was; the Dutch one in Asia and the Atlantic, with enslaved people in both. The transatlantic slave trade: about 12.5 million people taken from Africa, about 10.7 million of whom arrived alive; Dutch ships carried about one in twenty (the Canon gives 500,000 and 600,000). Abolition in 1860 in the Dutch East Indies and on 1 July 1863 in Suriname and the Caribbean islands. [S6][S7][S48] | 1 July (Keti Koti) is in the news, or a street name or statue is debated. |
+| Werkkennis | `world.history.ending` | How it worked and why it ended. In 1863 the owners received the payment (300 guilders per person in Suriname, 200 on the islands), and the freed people in Suriname between 15 and 60 had to work ten more years under state supervision. After 1945: Indonesia declares independence on 17 August 1945, two large Dutch military operations, the United Nations orders a stop, transfer of sovereignty on 27 December 1949. About 100,000 Indonesians and about 5,000 Dutch soldiers died, as estimates. [S7][S8][S42] | people disagree whether slavery ended in 1863 or 1873, or what "politionele acties" means. |
+| Gevorderd | `world.history.reckoning` | The Dutch reckoning and its sides: the 2022 research on the war in Indonesia and the cabinet's response; which date counts, 1945 or 1949; the apologies of 2022 and 2023 for slavery; the study that put slavery-based activity at 5.2 percent of the Republic's economy in 1770 (not in the Golden Age, a century earlier), and how that one number is read three ways. [S9][S10][S11][S38][S39][S40][S41][S57][S58] | an apology or a veterans' protest is in the news, or someone at a birthday quotes "5 percent". |
+| Expert | `world.history.legacy` | Testing two one-sentence explanations of today's world. "It is the colonial borders": British India in 1947 and the borders of Africa, what the evidence shows and what it does not. "It is the institutions the colonisers left": the claim of the 2024 economics laureates, and why a correlation is not yet a cause. And how we know, when the archive was written by the ruler. [S14][S37][S47][S56] | a border conflict is "explained" in one sentence, or a consultant's slide links prosperity to "good institutions". |
 
-**The cut of empire Expert (settled).** The first version held three border cases, the institutions debate and the archive question: five subjects in at most eight micro lessons, with the most sensitive case getting about two of them. The lesson is now seven micro lessons:
+**Basis: `world.history.colony`. Wat een koloniaal rijk was / What a colonial empire was**
 
-1. The one-sentence explanation, and why it deserves a test.
-2. India 1947: what happened (about ten million refugees, up to a million killed, as estimates [S14]).
-3. India 1947: how the British, the Indian and the Pakistani accounts differ (writer opens each side's own account).
-4. Africa: most borders date from European agreements of the late 1800s; a 2016 study finds that the homelands of peoples split by a border saw about 57 percent more political violence between 1997 and 2013 than those left whole [S47]. What that shows and what it does not: a pattern across many places, not the cause of any one war.
-5. Institutions: what the laureates claim [S37].
-6. Institutions: the committee's own warning that a correlation "does not necessarily mean that one is the cause of the other" [S37], and what critics say (writer opens one critic).
-7. How we know when the ruler wrote the archive.
+- Question: what was a colonial empire, and what was the Dutch one?
+- Micro lessons (6): `empire` Empire and colony, and the map around 1914 · `dutch` The Dutch empire: Asia and the Atlantic · `trade` The transatlantic slave trade · `east` Slavery in Asia too · `end` Abolition: 1860 and 1 July 1863 · `words` The words: enslaved people and slaves, colony, Keti Koti.
+- Picture: two world maps side by side, empires around 1914 and states today. No model card: the lesson introduces no model (`noModel` is not needed).
+- Playful touch, in `dutch` only: "welk land": which of these four places was never under Dutch rule? The writer picks the four from the Canon window on the VOC and the WIC and confirms each one there; that window was not opened for this design. If it does not carry four clear cases, the lesson has no playful touch.
+
+**Werkkennis: `world.history.ending`. Hoe het werkte en hoe het eindigde / How it worked and how it ended**
+
+- Question: how did the empire pay, and why did it end within a few decades after 1945?
+- Micro lessons (6): `profit` How a colony paid: forced crops and plantations · `paid` 1863: who received the money · `year` 1863 or 1873: two counts of one ending · `claim` 17 August 1945 and the war that followed · `transfer` 27 December 1949, the dead, and two names for one war · `wave` The wave: dozens of new states in thirty years.
+- For `profit` the writer opens the Canon window on Max Havelaar or on the cultivation system; nothing was opened for it here.
+- Picture: a line of time from 1945 to 1949 with both names above it ("politionele acties", the Dutch term of the time; "war of independence"). No model card.
+- Playful touch, in `wave` only: "hoger of lager": the United Nations began in 1945 with 51 members. How many are there now, more or fewer than 150? Planned answer 193; un.org refused on 24 December, so the writer opens the UN's own page first.
+
+**Gevorderd: `world.history.reckoning`. Nederland kijkt terug / The Netherlands looks back**
+
+- Question: what has the Netherlands said about its colonial past since 2020, and who disagrees about what?
+- Micro lessons (7): `research` 2022: what the researchers found about the war in Indonesia · `cabinet` What the cabinet answered, and the veterans · `date` 1945 or 1949: which date counts · `sorry` The apologies for slavery, and those who find them late or too much · `number` 5.2 percent in 1770: what the study says · `three` One number, three readings · `settled` What is settled, and what the app does not judge.
+- New in `date`: in the debate of 14 June 2023 the prime minister said the Netherlands sees the proclamation of 17 August 1945 "zonder voorbehoud als hét historische feit"; the transfer of sovereignty stays 27 December 1949; he said the cabinet's apologies are also meant for the Indisch and Moluccan communities [S57]. That part of the Moluccan community objected is reported by NOS (found in a search, not opened: writer opens).
+- Picture: one small bar figure, 5.2 percent of the Republic and 10.36 percent of Holland, both for 1770 [S38]. No model card.
+- Out since the first version: the return of 478 objects in 2023. It is news that moves; "Wereld nu" carries it.
+- Playful touch: none that is a game. The light form is the scene: the birthday table of sample question Gevorderd 1 (section 8), where an uncle quotes "5 percent". No Ken.
+
+**Expert: `world.history.legacy`. Wat rijken achterlieten: twee verklaringen getest / What empires left: two explanations tested**
+
+- Question: do "the colonial borders" or "the institutions" explain why countries are at war or poor, and how would you know?
+- Micro lessons (7): `sentence` The one-sentence explanation, and why it deserves a test · `india` India 1947: what happened · `accounts` India 1947: how three accounts differ · `africa` Africa: borders that split peoples, and what a pattern can show · `claim` Institutions: what the laureates claim · `doubt` Institutions: the committee's own warning, and a critic · `archive` How we know when the ruler wrote the archive.
+- Facts: India 1947: about ten million refugees and up to a million killed in the British museum's figures [S14]; a UN refugee report gives fourteen million displaced (seen in a search, the page refused: writer opens), so the lesson gives a range. Africa: the 2016 study finds about 57 percent more political violence between 1997 and 2013 in the homelands of peoples split by a border [S47]: a pattern across many places, not the cause of any one war. The critic is now named: Albouy (2012) found that 36 of the 64 countries in the laureates' sample were given death rates of settlers from other countries, and that the result weakens when this is repaired [S56].
+- Model card (own): **"Drie proeven voor een verklaring in één zin / Three tests for a one-sentence explanation"**, three steps: does it hold in other places; what else could explain it; who wrote the record. Example on the back from his work: a slide that says plants with a daily stand-up have a higher OEE.
+- Picture: two small border maps, British India in 1947 and one African border that splits a people. Plain lines.
+- Playful touch, in `claim` or `doubt` only: Ken presents a slide, "Good institutions, rich country", with one neat line through the dots. You may ask one question. A best-answer question; the runner-up ("which countries are missing from the sample?") is a good question too, and the feedback says when it would be the better one.
 
 ### Topic 3: Twee wereldoorlogen / Two world wars (`wars`)
 
-| Level | Teaches | You see this today when ... |
-|---|---|---|
-| Basis | Two wars in outline and what set the second apart. The Netherlands stayed neutral in the first and took in over a million Belgian refugees; in the second it was occupied, and for the Dutch East Indies the war ended only with Japan's surrender in August 1945 (the Japanese occupation there: writer opens). The Holocaust: the systematic murder of six million European Jews by Nazi Germany with its allies and collaborators, who also murdered millions of others; of about 140,000 Jews in the Netherlands about 104,000 did not survive (102,000 is the figure usually given; 104,000 adds those who died inside the Netherlands). [S8][S18][S19][S20] | the war is commemorated, or a family learns what a grandparent did in it. |
-| Werkkennis | The chain from one war to the next in Germany: the peace treaty and reparations, hyperinflation, some calmer years in which the republic brought its debts and its economy back under control, then the world crisis and austerity, rule by emergency decree, and conservatives who brought Hitler into government expecting to control him. At each step other choices existed. [S21] | someone says "this is Weimar again" or "the thirties are back". |
-| Gevorderd | Two debates among historians, neither of them about whether it happened. Who caused the first war: the treaty's verdict, the "accident" view between the wars, Fischer's case against Germany in the 1960s, Clark's refusal to name one guilty state, and the historians who are not convinced by Clark. And why three in four Jews in the Netherlands did not survive against about 38 percent in Belgium and 25 percent in France: the explanations historians give, and the open question of how much weight Dutch officials and police carry. [S20][S22][S46] | the collaboration archive (about 425,000 people investigated) is in the news with the fight over privacy, or a book on 1914 is discussed. [S23] |
-| Expert | The past as an argument: when "it is 1938" or "it is Weimar" helps and when it misleads, with a way to test any comparison (what must be true now, as it was then). How we know: perpetrators' own records, court judgments, testimony, and how a number of victims is established. The difference between a debate among historians and denial. [S19][S20][S21] | a politician or columnist reaches for a war comparison to win an argument about today. |
+| Level | Lesson | Teaches | You see this today when ... |
+|---|---|---|---|
+| Basis | `world.history.twowars` | Two wars in outline and what set the second apart. The Netherlands stayed neutral in the first and took in over a million Belgian refugees; in the second it was occupied, and the Dutch East Indies were occupied by Japan until its surrender on 15 August 1945. The Holocaust: the systematic murder of six million European Jews by Nazi Germany with its allies and collaborators, who also murdered millions of others; of about 140,000 Jews in the Netherlands about 104,000 did not survive (102,000 is the figure usually given; 104,000 adds those who died inside the Netherlands). [S18][S19][S20][S62] | the war is commemorated, or a family learns what a grandparent did in it. |
+| Werkkennis | `world.history.weimar` | The chain from one war to the next in Germany: the peace treaty and reparations, hyperinflation, some calmer years in which the republic brought its debts and its economy back under control, then the world crisis and austerity, rule by emergency decree, and conservatives who brought Hitler into government expecting to control him. At each step other choices existed. [S21] | someone says "this is Weimar again" or "the thirties are back". |
+| Gevorderd | `world.history.debates` | Two debates among historians, neither of them about whether it happened. Who caused the first war: the treaty's verdict, the "accident" view between the wars, Fischer's case against Germany in the 1960s, Clark's refusal to name one guilty state, and the historians who are not convinced by Clark. And why three in four Jews in the Netherlands did not survive against about 38 percent in Belgium and 25 percent in France: the explanations historians give, and the open question of how much weight Dutch officials and police carry. [S20][S22][S23][S46] | the collaboration archive (about 425,000 people investigated) is in the news with the fight over privacy, or a book on 1914 is discussed. |
+| Expert | `world.history.analogy` | The past as an argument: when "it is 1938" or "it is Weimar" helps and when it misleads, with a way to test any comparison (what must be true now, as it was then). How we know: perpetrators' own records, court judgments, testimony, and how a number of victims is established. The difference between a debate among historians and denial. [S19][S20][S21] | a politician or columnist reaches for a war comparison to win an argument about today. |
+
+**Basis: `world.history.twowars`. Twee oorlogen in grote lijnen / Two wars in outline**
+
+- Question: what happened in the two world wars, and what did they mean for the Netherlands?
+- Micro lessons (6): `first` The first war in outline · `neutral` The Netherlands stays out, and takes in a million Belgians · `second` The second war, and what set it apart · `occupied` The Netherlands occupied · `shoah` The Holocaust · `asia` The Dutch East Indies, and 15 August 1945.
+- For `asia`: the Canon says only that the Indies were still occupied by Japan in May 1945 and that Japan surrendered on 15 August 1945 [S62]. Numbers of people interned and of dead were found only in a search and differ between sources (NIOD refused again), so the lesson gives no number unless the writer opens NIOD's own page.
+- Picture: two lines of time, one per war, each with a second line below it for the Netherlands. No model card.
+- Playful touch, in `neutral` only: a Dutch newspaper from 1916 with four headlines; which one cannot be in it? The one that cannot is about a German occupation, which belongs to the second war. The three that can come from [S18] and from nowhere else.
+
+**Werkkennis: `world.history.weimar`. Van de ene oorlog naar de andere / From one war to the next**
+
+- Question: how did a democracy end in a dictatorship within fourteen years, and was that bound to happen?
+- Micro lessons (6): `treaty` The peace treaty and the bill · `money` Money that became worthless · `calm` The calmer years · `crash` The world crisis, and austerity · `decree` Rule by decree, and the men who thought they could control Hitler · `choice` At each step another choice existed: reading "this is Weimar".
+- Model card (own): **"De keten met afslagen / The chain with exits"**, a chain of five links from 1918 to 1933, each with a side road ("what else could have happened") and the calmer years drawn in. Example on the back from his work: a root cause chain that reads as fate until you ask at each step what else could have been done. This is the cause chain picture of the first version, moved to the card.
+- Playful touch: the dominoes (sample question Werkkennis 2 in section 8), with its own warning: real dominoes cannot stop, and these did stop for some years. True by [S21].
+
+**Gevorderd: `world.history.debates`. Waar historici over twisten / What historians argue about**
+
+- Question: who caused the first war, and why did so few Jews in the Netherlands survive: what do historians say, and what is beyond debate?
+- Micro lessons (7): `notabout` What these debates are not about · `verdict` 1919: the treaty's verdict, and the "accident" view after it · `fischer` Fischer: a war that was wanted · `clark` Clark, and the historians he did not convince · `rates` The Netherlands, Belgium and France: three very different rates · `why` What historians give as explanations · `archive` The collaboration archive: open it or protect the families?
+- Model card (own, from [S22][S46]): **"Vier oordelen over 1914 / Four verdicts on 1914"**, a line over time with four points (1919, between the wars, 1961, 2012) and one line on the back saying that the debate has always followed the politics of its day, in Mombauer's words.
+- Picture: three bars, the share of Jews who did not survive in the Netherlands, Belgium and France [S20], with a neutral title.
+- Playful touch, in the part on 1914 only: "the pendulum", a match of the four verdicts with their moment. Nothing playful in `rates`, `why` or `archive`.
+
+**Expert: `world.history.analogy`. Het verleden als argument / The past as an argument**
+
+- Question: when does a comparison with the thirties help, and how do you test one?
+- Micro lessons (6): `use` Why people reach for 1938 and Weimar · `test` The test: what must be true now, as it was then · `munich` "It is 1938": what happened then, and what the comparison assumes · `know` How we know: the perpetrators' own records, courts, witnesses · `count` How a number of victims is established · `denial` A debate among historians is not denial.
+- For `munich` nothing was opened; the writer opens the museum's article on the Munich agreement [S19 is the same encyclopedia] or drops the part and the lesson has five.
+- Model card (own): **"Een vergelijking testen / Testing a comparison"**, a sheet with two columns, then and now, and a row per condition; the comparison holds as far as the rows match. Example on the back from his work: "this project is just like the one at the other plant".
+- Playful touch, in `use` or `test` only: Ken's jar (sample question Expert 2 in section 8): a coin each time someone says "this is Weimar all over again".
 
 ### Topic 4: Koude Oorlog en daarna / The Cold War and after (`coldwar`)
 
-| Level | Teaches | You see this today when ... |
-|---|---|---|
-| Basis | Two blocs with rival systems that never fought each other directly; a divided Europe and a divided Asia (the People's Republic of China from 1949, its rivals on Taiwan; Korea, writer opens); how it ended between 1989 and 1991. [S24][S25][S49] | NATO, "the East bloc", Taiwan or "a new Cold War" comes up. |
-| Werkkennis | Why it stayed cold and where it did not: each side could destroy the other, so they fought through others (Vietnam, Afghanistan), and came closest to war over Cuba in October 1962. Why the Soviet Union fell apart: reforms that loosened control, republics that wanted out, a failed coup in August 1991. [S24][S25][S50] | a war is called a "proxy war", a crisis is compared with Cuba, or people ask whether a great power can collapse. |
-| Gevorderd | The 1990s seen from several capitals. The sentence "not one inch eastward" of February 1990: what the records show, what the treaty says, and four readings. Srebrenica, July 1995: what courts established, and the Dutch part in it. [S26][S27][S29][S30][S43][S44][S45] | the war in Ukraine is explained by "broken promises", or Srebrenica is commemorated in July. |
-| Expert | Who or what ended the Cold War: several answers, each with what it explains and what it does not. How we know: minutes and memos opened decades later, memoirs, and why a memo of a conversation is not a treaty. Testing "a new Cold War" for the United States and China: what fits and what does not. [S25][S26][S27] | a commentator says "we won the Cold War" or "this is Cold War 2.0". |
+| Level | Lesson | Teaches | You see this today when ... |
+|---|---|---|---|
+| Basis | `world.history.blocs` | Two blocs with rival systems that never fought each other directly; a divided Europe and a divided Asia (the People's Republic of China from 1949, its rivals on Taiwan; Korea, where the war of 1950 to 1953 ended in an armistice and not in a peace treaty); how it ended between 1989 and 1991. [S24][S25][S49][S61] | NATO, "the East bloc", Taiwan, Korea or "a new Cold War" comes up. |
+| Werkkennis | `world.history.proxy` | Why it stayed cold and where it did not: each side could destroy the other, so they fought through others (Vietnam, Afghanistan), and came closest to war over Cuba in October 1962. Why the Soviet Union fell apart: reforms that loosened control, republics that wanted out, a failed coup in August 1991. [S24][S25][S50] | a war is called a "proxy war", a crisis is compared with Cuba, or people ask whether a great power can collapse. |
+| Gevorderd | `world.history.nineties` | The 1990s seen from several capitals. The sentence "not one inch eastward" of February 1990: what the records show, what the treaty says, four readings, and why countries asked to join. Srebrenica, July 1995: what courts established, and the Dutch part in it. [S26][S27][S29][S30][S43][S44][S45][S59][S60] | the war in Ukraine is explained by "broken promises", or Srebrenica is commemorated in July. |
+| Expert | `world.history.whoended` | Who or what ended the Cold War: several answers, each with what it explains and what it does not. How we know: minutes and memos opened decades later, memoirs, and why a memo of a conversation is not a treaty. Testing "a new Cold War" for the United States and China: what fits and what does not. [S25][S26][S27] | a commentator says "we won the Cold War" or "this is Cold War 2.0". |
 
-Level check: in every topic Basis gives the outline, Werkkennis the causes, Gevorderd the disagreement and the Dutch part, Expert the evidence and the use of the past. No topic needs a merge.
+**Basis: `world.history.blocs`. Twee blokken / Two blocs**
 
-## 3. Borders with the other five modules
+- Question: what was the Cold War, and how did it end?
+- Micro lessons (6): `two` Two systems, two blocs · `wall` A divided Europe, a divided Germany · `asia` A divided Asia: China, Taiwan, Korea · `cold` Why it is called cold · `end` 1989 to 1991: how it ended · `words` The words: NATO, the East bloc, the Iron Curtain.
+- Picture: Europe in the 1980s with the two blocs. No model card.
+- Playful touch, in `cold`: "wie schreef het": the words "cold war" stand in an essay of October 1945. Who wrote it: a general, a president, a Soviet diplomat, or the writer of Animal Farm? True by [S63]: George Orwell, in Tribune, 19 October 1945. The lesson does not say he was the first; the source does not say that.
+
+**Werkkennis: `world.history.proxy`. Waarom het koud bleef, en waar niet / Why it stayed cold, and where it did not**
+
+- Question: why did the two never fight each other, and why did the Soviet Union fall apart?
+- Micro lessons (6): `terror` Each side could destroy the other · `proxy` Fighting through others: Vietnam, Afghanistan · `cuba` October 1962: the closest it came · `reform` Reforms that loosened the grip · `out` Republics that wanted out, and a failed coup · `read` Reading "proxy war" and "another Cuba" in the news.
+- Model card (own): **"Hoe een oorlog via anderen in elkaar zit / How a proxy war is built"**, a triangle: two patrons at the top corners, the battlefield at the bottom, with what flows down (money, weapons, advisers) and what does not (their own armies against each other). The back says in one line that the people fighting have reasons of their own, so "proxy" is a view and not a full description.
+- Playful touch, in `terror`: two neighbours who each hold the key to the other's house and a can of petrol. Why does neither strike a match? The picture is true to the mechanism [S24], and the feedback names where it fails, as with the dominoes: neighbours can talk it out; in 1962 the two had no direct line.
+
+Note for the writer: the last clause, on the missing direct line in 1962, has no opened source. Open one or end the feedback at "neighbours can talk it out".
+
+**Gevorderd: `world.history.nineties`. De jaren negentig vanuit meerdere hoofdsteden / The 1990s from several capitals**
+
+- Question: was a promise broken in 1990, and what happened at Srebrenica?
+- Micro lessons (7): `said` 9 February 1990: what was said · `treaty` What went into the treaty, and what did not · `readers` One sentence, four readers · `witness` The witness, quoted whole · `joiners` Why countries asked to join · `fell` Srebrenica: what the courts established · `dutch` The Dutch part.
+- New for `joiners`, since gov.pl kept refusing: NATO's own study of 1995 says enlargement "will threaten no-one" and that there is "no fixed or rigid list of criteria" [S59]; and the foreign ministers of the seven countries that joined in 2004 wrote in 2024 that the twentieth century was "neither generous nor peaceful" for them, that joining meant "moving out of a grey zone", and that "every European nation has a right to choose its security arrangements" [S60]. Both are parties (rule 9) and are quoted as such.
+- Model card (own): **"Van gesprek tot verdrag / From talk to treaty"**, steps: said in a talk; written in a memo of that talk; said in public; signed in a treaty; ratified. Each step binds more. Example on the back from his work: what a client's director said in a meeting against what the contract says. The Expert lesson points to this card (`seeModel`).
+- Picture: NATO members in 1990 and today, two panels.
+- Playful touch, in `readers` only: the match of four readers with their reading (sample question Gevorderd 2 in section 8). Nothing playful in `fell` or `dutch`.
+
+**Expert: `world.history.whoended`. Wie won, en is er een nieuwe? / Who won, and is there a new one?**
+
+- Question: who or what ended the Cold War, and does "a new Cold War" fit the United States and China?
+- Micro lessons (6): `four` Four answers to "who ended it" · `explain` What each explains, and what it leaves out · `papers` How we know: papers opened decades later, and memoirs · `new` "Cold War 2.0": what fits · `misfit` What does not fit · `ask` The questions that test the comparison.
+- For `new` and `misfit` the facts about today come from the linked lesson `world.money.geo` and from nowhere else, so that no new fact about today enters a lasting history lesson.
+- Card: none of its own. It points to "Testing a comparison" (wars Expert) and "From talk to treaty" (coldwar Gevorderd) with `seeModel`.
+- Playful touch, in `four`: one trophy, four names engraved on it: pressure from the West, reform from the top in Moscow, the people of Eastern Europe and the republics, an economy that could not carry the arms race. A match of each claim with what it explains best; the feedback says that historians combine them.
+
+**Level check.** In every topic Basis gives the outline, Werkkennis the causes, Gevorderd the disagreement and the Dutch part, Expert the evidence and the use of the past. No topic needs a merge. Micro lessons: 101 in all, between five and seven per lesson. Model cards: nine, all our own. Best-answer questions sit mostly at Gevorderd and Expert, and each says in plain words why the best answer beats the runner-up and when the runner-up would be right.
+
+## 4. Borders with the other five modules
 
 Rule: **the concept lives in the other module; history holds the case.** A history lesson names the concept in one sentence and links; it does not teach it again. The other modules keep "the history their topics need" (world design 2.2) and link back.
 
@@ -103,7 +284,7 @@ Two doubles the review found and removed: "what income per person leaves out" (i
 
 Check before writing each history topic: the writer reads the linked lessons that exist and lists any sentence that would double. "Wereld nu" hooks: a pack item may point at a history lesson through `lesson:`; current wars and elections stay in the packs.
 
-## 4. Neutrality in practice
+## 5. Neutrality in practice
 
 The rules of world design 4.2 apply. Added for history:
 
