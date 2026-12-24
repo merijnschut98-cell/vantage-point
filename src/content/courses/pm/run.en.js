@@ -7,10 +7,10 @@ export default {
       title: 'Honest status',
       pre: [
         {
-          q: 'By the agreed definitions a milestone is three weeks late, and the team expects to catch up with its own actions. Which status do you report?',
+          q: 'A milestone is three weeks late. The team expects to catch up with its own actions. The sponsor wants the colour to show whether something is going on and whether to step in. Which status do you report?',
           options: ['Green, because the project’s end date has not been missed yet', 'Amber, because there is a risk but the team can recover on its own', 'Red, because a milestone that slips three weeks needs the steering group', 'Green, until the team is sure the actions will not work'],
           answer: 'Amber, because there is a risk but the team can recover on its own',
-          why: 'Amber: there is a risk, but the team can recover with its own actions. Red is for what cannot be done without the steering group stepping in. Leaving it green hides the risk.',
+          why: 'Amber says: there is a problem, but the team solves it itself. Red says: it will not work without the steering group. With green the sponsor does not know that something is going on.',
         },
       ],
       parts: [
@@ -98,16 +98,16 @@ export default {
       said: 'What you hear in projects: “Let’s keep it amber for now. If we say red, the director will be all over us.”',
       recall: [
         {
-          q: 'What does red mean in a status with agreed definitions?',
+          q: 'Your project reports the status of each milestone in green, amber or red. It has been agreed what each colour asks of the steering group. What does red mean?',
           options: ['The project has failed and has to be stopped', 'Someone has made a mistake and has to explain it', 'The team is behind, but will catch up with its own actions', 'We will miss the milestone unless the steering group acts'],
           answer: 'We will miss the milestone unless the steering group acts',
-          why: 'Red is a request for a decision or help from the steering group. The team catching up by itself is amber; failure or blame are judgements the colour does not make.',
+          why: 'Red asks the steering group for a decision or for help. If the team catches up by itself, it is amber. Red does not say that the project has failed or that someone is to blame; then nobody would dare to report it.',
         },
         {
           q: 'A project was reported green for five months and jumps to red two weeks before the deadline. What makes this so expensive?',
           options: ['By then most of the options for correcting course are gone', 'The team loses motivation because the project looked fine for so long', 'The colours can no longer be compared with those of other projects', 'Reporting the bad news takes more time than earlier updates did'],
           answer: 'By then most of the options for correcting course are gone',
-          why: 'Bad news late leaves only damage control; early it is cheap and options remain. Motivation or comparable colours do not set the price.',
+          why: 'Early on you can still move things, ask for help or do less. Two weeks before the deadline that is hardly possible, and what is still possible costs a lot. A disappointed team is a pity, but that is not where the bill comes from.',
         },
         {
           q: 'You have to tell the steering group bad news about a late delivery. In what order do you bring it?',
@@ -126,7 +126,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Your project reports each milestone as green, amber or red, with agreed meanings for each colour. Which of these situations are amber? Select all that apply.',
+          q: 'The colour of a milestone shows the directors whether they are needed. Green is on schedule. Amber is behind, but the team solves it itself. Red means it will not work without the directors. Which situations are amber? Select all that apply.',
           kind: 'all',
           options: [
             'A milestone is two weeks behind and the team plans overtime to catch up',
@@ -138,7 +138,7 @@ export default {
             'A milestone is two weeks behind and the team plans overtime to catch up',
             'A supplier reports a week of delay, which the team can absorb by bringing another order forward',
           ],
-          why: 'Amber is a risk the team recovers with its own actions. A delay only the directors can solve is red, and on schedule is green.',
+          why: 'With overtime or a different order the team makes up the delay itself, so that is amber. If the directors have to force something, it is red. If all is on schedule, it is green.',
         },
         {
           q: 'You report bad news about the pilot. Match each part of your report to the sentence that belongs to it.',
@@ -189,10 +189,10 @@ export default {
       title: 'Preparing the steering group',
       pre: [
         {
-          q: 'You are preparing Tuesday’s steering group, with an extra mechanic as the decision. What do you send the members, and when?',
+          q: 'On Tuesday the steering group decides whether to add an extra mechanic. You are preparing that meeting. What do you send the members, and when?',
           options: ['The slides on the morning itself, so the status is current', 'The underlying reports and the decision a week ahead, so nobody misses anything', 'Two working days ahead, one A4 with the status and a decision note', 'The slides at the start of the meeting, so everyone reads at the same time'],
           answer: 'Two working days ahead, one A4 with the status and a decision note',
-          why: 'The steering pack is one page of status plus a decision note for each decision, two working days ahead. More cannot be read, later is not prepared.',
+          why: 'Everyone reads one A4, and in two working days the members can still ask something before they decide. A pile of reports often stays unread. What arrives on the day itself cannot be prepared.',
         },
       ],
       parts: [
@@ -278,10 +278,10 @@ export default {
           why: 'Nemawashi: speak to a member briefly in advance and take their concern, here the cost, into the proposal. Answering only in the room turns the meeting into a surprise.',
         },
         {
-          q: 'Your steering group lasts 60 minutes and has a status update and two decisions. How do you set the agenda?',
-          options: ['The status first, so everyone is at the same level before the decisions', 'The decisions in the middle, between the status and any other business', 'The two decisions at the top, since the status was in the pack', 'The decisions at the end, once everyone has heard the context'],
-          answer: 'The two decisions at the top, since the status was in the pack',
-          why: 'People are still fresh and there is still time; the status was already in the pack. Status first looks tidy but uses up the time the decisions need.',
+          q: 'Your steering group lasts 60 minutes, with a status update and two decisions. The members received the status on paper two days ago. How do you set the agenda?',
+          options: ['The status first, so everyone is at the same level before the decisions', 'The decisions in the middle, between the status and any other business', 'The two decisions at the top, since the members already have the status', 'The decisions at the end, once everyone has heard the context'],
+          answer: 'The two decisions at the top, since the members already have the status',
+          why: 'At the start there is still time and everyone is fresh. The members could already read the status. If you start with it, it easily runs over and leaves too little time for the decisions.',
         },
         {
           kind: 'best',
@@ -326,7 +326,7 @@ export default {
             'The plan against reality',
             'The decisions asked for',
           ],
-          why: 'The sheet shows goal, position and decisions. Minutes and hour lists are detail the members do not need in order to choose.',
+          why: 'The steering group meets in order to choose. For that it has to know what the project must achieve, how it is doing and which decision you ask for. Minutes and lists of names do not help with that.',
         },
         {
           q: 'A new colleague asks what the terms around the steering group mean. Match each term to its description.',
@@ -337,7 +337,7 @@ export default {
             ['Decision note', 'One page about one decision, with options and advice'],
             ['No-surprises rule', 'Nobody hears bad news for the first time in the room'],
           ],
-          why: 'Each term takes the steering group one step towards no surprises: talking beforehand, a short note, a fixed decision point and bad news in advance.',
+          why: 'All four prevent the steering group from being surprised in the meeting. The members have been spoken to beforehand, have read the proposal on one A4, know when the decision is made and already know the bad news.',
         },
       ],
       situation: {
@@ -464,30 +464,30 @@ export default {
       said: 'What you hear in projects: “We’re at 90%.” For three weeks now.',
       recall: [
         {
-          q: 'After eight weeks a project has a planned value of 40,000 euros, an earned value of 34,000 and an actual cost of 50,000. What is the SPI?',
+          q: 'After eight weeks 40,000 euros’ worth of work should have been done (the planned value). Work worth 34,000 euros is done (the earned value), and that cost 50,000. The SPI compares the pace with the plan. What is the SPI?',
           options: ['1.18', '0.68', '0.80', '0.85'],
           answer: '0.85',
           hint: 'The SPI is about the schedule. Which two of the three amounts say something about that?',
-          why: 'SPI = EV / PV = 34,000 / 40,000 = 0.85: you are behind schedule. The actual cost belongs to the CPI.',
+          why: 'You divide what is done by what should have been done: 34,000 / 40,000 = 0.85. That is below 1, so you are behind. The 50,000 is for another figure, the CPI: that one is about cost.',
         },
         {
-          q: 'Another project has a planned value of 40,000 euros, an earned value of 52,000 and an actual cost of 65,000. The sponsor asks how much budgeted work each euro spent has bought. What is the CPI?',
+          q: 'According to plan 40,000 euros’ worth of work should have been done in a project. Work worth 52,000 euros is done, and that cost 65,000. The sponsor asks how much budgeted work each euro spent has delivered. What is that figure, the CPI?',
           options: ['0.80', '1.30', '0.62', '1.25'],
           answer: '0.80',
           hint: 'The CPI is about cost: what did the money that was spent deliver?',
-          why: 'CPI = EV / AC = 52,000 / 65,000 = 0.80: each euro buys 80 cents of budgeted work, even though this project is ahead of schedule.',
+          why: 'You divide the work that is done by what it cost: 52,000 / 65,000 = 0.80. So each euro delivered 80 cents of budgeted work. That the project is ahead of the plan does not change that.',
         },
         {
-          q: 'A project reports an SPI of 0.9 and a CPI of 1.1. Which conclusion fits those two figures together?',
+          q: 'A project reports an SPI of 0.9 and a CPI of 1.1. The SPI compares the pace with the plan. The CPI compares the work that is done with what it cost. Which conclusion fits those two figures?',
           options: ['The project is behind and the costs are also higher than budgeted', 'The project is ahead, but the costs are higher than budgeted', 'The project is behind, but the work costs less than budgeted', 'The project is ahead and the costs are lower than budgeted'],
           answer: 'The project is behind, but the work costs less than budgeted',
-          why: 'An SPI below 1 means behind schedule; a CPI above 1 means each euro spent buys more than a euro of budgeted work. The combination is behind but cheap.',
+          why: 'For both, 1 means: as planned. With an SPI of 0.9 less is done than planned. With a CPI of 1.1 each euro spent delivered 1.10 euros of budgeted work. So the project is too slow, but cheaper than budgeted.',
         },
         {
-          q: 'The team says a work package is “80% done”, but it has not been delivered. How do you count it in the earned value if you use the 0/100 rule?',
+          q: 'You measure progress by adding up the budget of the work that is done, by the 0/100 rule. The team says a work package is “80% done”, but it has not been delivered. For how much do you count it?',
           options: ['For 80% of its budget, because the team knows the work best', 'For nothing: it only counts once it is finished and accepted', 'For half, as with the 50/50 rule, until the package is delivered', 'For 80% of its budget, with a note that it is not accepted yet'],
           answer: 'For nothing: it only counts once it is finished and accepted',
-          why: 'The 0/100 rule counts a package only when it is finished and accepted. Half belongs to the 50/50 rule; the team’s percentages are exactly the feeling the rule replaces.',
+          why: '0/100 means: nothing until the package is finished and accepted, and after that the whole budget. That it is “80% done” remains an estimate by the team that you cannot check. Counting half belongs to a different agreement, the 50/50 rule.',
         },
         {
           q: 'Earned value measures progress by counting finished work against the budget. In an improvement project at a factory the work is hard to cut into pieces and much of it is about new behaviour. How do you best use earned value then?',
@@ -511,10 +511,10 @@ export default {
             ['AC', 'What has really been spent'],
             ['CPI', 'EV divided by AC'],
           ],
-          why: 'PV, EV and AC are the three amounts; the CPI is the ratio between what the work delivered and what it cost.',
+          why: 'With the first three you compare the plan, the work that is done and the money that is spent. The CPI shows how much budgeted work each euro spent delivered. Below 1 the work is more expensive than budgeted.',
         },
         {
-          q: 'A project reports an SPI of 1.1 and a CPI of 0.8. Which conclusion fits those two numbers together?',
+          q: 'A project reports an SPI of 1.1 and a CPI of 0.8. The SPI compares the pace with the plan. The CPI compares the work that is done with what it cost. Which conclusion fits those two numbers?',
           options: [
             'Fast but expensive: the work runs ahead, but delivers less per euro than budgeted',
             'Slow and expensive: the work runs behind and also costs more than budgeted',
@@ -522,46 +522,46 @@ export default {
             'Slow but frugal: the work runs behind, but costs less than budgeted',
           ],
           answer: 'Fast but expensive: the work runs ahead, but delivers less per euro than budgeted',
-          why: 'SPI above 1 means ahead of schedule; CPI below 1 means the work costs more than budgeted. The combination is fast but expensive.',
+          why: 'For both, 1 means: as planned. With an SPI of 1.1 more is done than planned. With a CPI of 0.8 each euro spent delivered just 80 cents of budgeted work. So it is going fast, but it is expensive.',
         },
         {
-          q: 'A project is nearly finished, but months late. The SPI stands at 1.0 and someone says all is well. Which statements are correct? Select all that apply.',
+          q: 'A project is nearly finished, but months late. The SPI compares the work that is done with the work that should have been done, and stands at 1.0. Someone says all is well. Which statements are correct? Select all that apply.',
           kind: 'all',
           options: [
             'At the end of a project the SPI goes to 1, even with months of delay',
             'An SPI of 1 at the end proves the project was finished on time',
-            'You look at the date as well as the SPI',
-            'The SPI measures how much planned work is earned, not when that happened',
+            'You also have to look at the end date, besides the SPI',
+            'The SPI measures how much of the planned work is done, not when it was finished',
           ],
           answers: [
             'At the end of a project the SPI goes to 1, even with months of delay',
-            'You look at the date as well as the SPI',
-            'The SPI measures how much planned work is earned, not when that happened',
+            'You also have to look at the end date, besides the SPI',
+            'The SPI measures how much of the planned work is done, not when it was finished',
           ],
-          why: 'At the end all planned work is earned, so the SPI is 1, however late it was finished. An SPI of 1 therefore proves nothing about time.',
+          why: 'At the end all the planned work is done. You then divide two equal numbers, so the SPI is 1, however late it was finished. Whether the project is on time shows in the date.',
         },
         {
-          q: 'You want to calculate a project’s SPI honestly. Put the steps in a sensible order.',
+          q: 'You want to measure honestly whether a project is on pace. You compare the value of the work that is done (EV) with that of the work that should have been done (PV). The result is called SPI. Put the steps in order.',
           kind: 'order',
           items: [
-            'Agree a hard rule per work package, such as the 0/100 rule',
-            'Let a package count only when it is finished and accepted',
-            'Add up the budget of the finished packages: that is the EV',
+            'Agree when a work package counts, for example once it has been accepted',
+            'Find out which packages count under that agreement',
+            'Add up the budget of those packages: that is the EV',
             'Divide the EV by the PV: that is the SPI',
           ],
-          why: 'First the rule, then what counts, then add up to the EV, and only then can you calculate the SPI.',
+          why: 'If you first agree what counts, nobody can add in half-finished work afterwards. With that agreement you know which packages to add up. Once you have that amount, you can divide it by what should have been done.',
         },
         {
-          q: 'A manager wants to log the team’s hours every week as a work package in an improvement project so earned value can be calculated. What do you say?',
+          q: 'With earned value you measure progress: you count the budget of the work that is done. For this a manager wants to log the team’s hours every week in an improvement project. What do you say?',
           hint: 'Think about what the calculation needs as input, and what each answer costs the team.',
           options: [
-            'Keep it light: count delivered work packages, because hours say little about what is done',
-            'Make it heavy: the more hours you book, the more precise the SPI becomes',
+            'Keep it light: count delivered packages, because hours say little about what is done',
+            'Make it heavy: the more hours you book, the more precisely you see progress',
             'Skip it: earned value works once the team estimates the hours themselves',
             'Do it per team member: then the sponsor sees who is behind',
           ],
-          answer: 'Keep it light: count delivered work packages, because hours say little about what is done',
-          why: 'In improvement work what has been delivered counts. Booking hours makes it heavy without showing what is done.',
+          answer: 'Keep it light: count delivered packages, because hours say little about what is done',
+          why: 'You want to know how much work is done. A delivered package can be counted, but forty booked hours may have delivered nothing. Logging hours costs the team time and does not answer your question.',
         },
       ],
       situation: {
@@ -602,10 +602,10 @@ export default {
       title: 'Management by exception',
       pre: [
         {
-          q: 'The steering group gave the project manager a cost tolerance of plus 10%. You are now 4% over budget, but the forecast comes out at 12% over. When do you report this?',
-          options: ['When the spending is really more than 10% above budget', 'Now, because the forecast of 12% falls outside the tolerance', 'In the next progress report, because 4% is within the agreement', 'At the end, when you know whether the forecast comes true'],
-          answer: 'Now, because the forecast of 12% falls outside the tolerance',
-          why: 'You escalate on the forecast, not only once the limit has really been crossed. Then there are still options.',
+          q: 'The steering group accepts that the project costs at most 10% more than budgeted. You are now 4% over budget, but you expect to end up at 12%. When do you report this?',
+          options: ['When the spending is really more than 10% above budget', 'Now, because the expected 12% falls outside what was agreed', 'In the next progress report, because 4% is within the agreement', 'At the end, when you know whether the forecast comes true'],
+          answer: 'Now, because the expected 12% falls outside what was agreed',
+          why: 'Now the steering group can still choose: adjust, give more money or do less. If you wait until the money has really been spent, most of those choices are gone. That is why what you expect counts, and not just what you have already spent.',
         },
       ],
       parts: [
@@ -693,24 +693,24 @@ export default {
       said: 'What you hear in projects: “We haven’t gone over yet, so there’s nothing to report.”',
       recall: [
         {
-          q: 'A stage has a budget (BAC) of 240 thousand euros. So far work worth 96 thousand is done (EV) and 120 thousand has been spent (AC). The efficiency stays the same. What forecast (EAC) do you report?',
+          q: 'A stage has a budget (BAC) of 240 thousand euros. So far work worth 96 thousand is done (EV) and that cost 120 thousand (AC). The rest turns out just as expensive in proportion. What final cost (EAC) do you forecast?',
           options: ['192 thousand euros', '300 thousand euros', '240 thousand euros', '264 thousand euros'],
           answer: '300 thousand euros',
           hint: 'First find out how much work each euro has delivered so far, and carry that through to the whole budget.',
-          why: 'CPI = 96 / 120 = 0.8; EAC = BAC / CPI = 240 / 0.8 = 300 thousand euros. Spending still below the budget does not mean the forecast is.',
+          why: 'Each euro spent delivered 96 / 120 = 0.80 euros of work; that is called the CPI. If that goes on, all the work together costs 240 / 0.80 = 300 thousand euros. You are still below the budget now, but you will end up above it.',
         },
         {
-          q: 'Your forecast falls outside the cost tolerance and you write an exception report. The project manager wants to keep it short and name only the extra amount. What must not be missing?',
+          q: 'Your project will cost more than the margin the steering group gave you. In an exception report you ask them how to go on. The project manager wants to keep it short and name just the extra amount. What must not be missing?',
           options: ['An overview of the hours per week, so the steering group can explain the overrun', 'The new schedule with the full task list, so the steering group reviews the plan again', 'The measures the team has already taken, with the project manager’s apology', 'The cause, the consequences, the options and your recommendation, next to the amount'],
           answer: 'The cause, the consequences, the options and your recommendation, next to the amount',
-          why: 'The steering group must be able to choose; for that it needs cause, consequences, options and a recommendation. The amount alone leaves nothing to choose, an hours or schedule overview is detail.',
+          why: 'With just an amount the steering group cannot choose: it does not know what caused it, what it means and what can still be done. Hours per week and a full task list are too much detail for that choice.',
         },
         {
-          q: 'A stage has a budget of 160 thousand euros and a cost tolerance of plus 5%. The forecast comes out at 175 thousand. By how much is the forecast above the tolerance limit?',
+          q: 'A stage has a budget of 160 thousand euros and may go at most 5% over it: the cost tolerance. The forecast comes out at 175 thousand. By how much is the forecast above that limit?',
           options: ['15 thousand euros', '23 thousand euros', '7 thousand euros', '8 thousand euros'],
           answer: '7 thousand euros',
           hint: 'First work out where the limit lies, then compare the forecast with it.',
-          why: 'Limit = 160 × 1.05 = 168; 175 − 168 = 7 thousand euros above it (15 above the budget).',
+          why: 'The limit is 160 × 1.05 = 168 thousand euros. The forecast is 175 − 168 = 7 thousand above it. The 15 thousand is the difference from the budget itself, but you may go 5% over that.',
         },
         {
           q: 'A stage has a budget of 200 thousand euros (BAC). The finished work was budgeted at 100 thousand (EV) and cost 110 thousand (AC). That was due to one expensive measurement, which will not recur. Which final cost (EAC) do you forecast?',
@@ -721,7 +721,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You explain to a new colleague how tolerances run through a project. Match each role, and the progress report, with what belongs to it.',
+          q: 'A tolerance is how far a project may deviate from the plan without asking permission first. You explain to a new colleague who gives which tolerance. Match each role, and the progress report, with what belongs to it.',
           kind: 'match',
           pairs: [
             ['Management above the project', 'Sets the project tolerance'],
@@ -729,7 +729,7 @@ export default {
             ['Project manager', 'Gives each team a smaller tolerance per work package'],
             ['Progress report', 'Short update while the project stays within the limits'],
           ],
-          why: 'Tolerances run from top to bottom getting smaller, and within the limits a short report is enough.',
+          why: 'Each level gives the level below a part of its own room, so the margin gets smaller on the way down. As long as the project stays within the limits, a short update is enough.',
         },
         {
           q: 'The steering group sets tolerances for a project. Which of these are examples of tolerances? Select all that apply.',
@@ -738,21 +738,21 @@ export default {
             'Costs may deviate 10% from the budget',
             'The steering group meets on the first Tuesday of the month',
             'The end date may slip two weeks',
-            'No must-have part of the scope may drop out',
+            'Extra wishes may drop out, the must-have parts may not',
             'The project manager sends a progress report on Fridays',
           ],
           answers: [
             'Costs may deviate 10% from the budget',
             'The end date may slip two weeks',
-            'No must-have part of the scope may drop out',
+            'Extra wishes may drop out, the must-have parts may not',
           ],
-          why: 'A tolerance is a permitted deviation from the plan, such as in cost, time or scope. A meeting day and a reporting moment are not a deviation.',
+          why: 'A tolerance says how far you may deviate from the plan without asking first: in money, in time or in what you deliver. A meeting day and a report are agreements about how you keep in touch, not room to deviate.',
         },
         {
-          q: 'A project has a budget (BAC) of 60 thousand euros and a CPI of 0.75. The efficiency stays the same. Which forecast (EAC) goes with that?',
+          q: 'A project has a budget (BAC) of 60 thousand euros. Each euro spent delivers just 75 cents of budgeted work: the CPI is 0.75. That stays the same until the end. What final cost (EAC) do you arrive at?',
           options: ['45 thousand euros', '80 thousand euros', '60 thousand euros', '75 thousand euros'],
           answer: '80 thousand euros',
-          why: 'EAC = BAC / CPI = 60 / 0.75 = 80 thousand euros. Multiplying gives 45 and makes the overrun disappear.',
+          why: 'You want to get 60 thousand euros’ worth of work done, and each euro delivers 0.75. Then you need 60 / 0.75 = 80 thousand euros. With 45 thousand someone multiplied; then the project would get cheaper, while the money in fact delivers too little.',
         },
         {
           q: 'You forecast the final cost of a project like this: what has been spent (AC) plus the remaining work at budget. In which situations is that way of working it out right? Select all that apply.',
@@ -767,29 +767,29 @@ export default {
             'A one-off overrun, such as one expensive measurement',
             'A supplier added a one-off surcharge to the work and now charges normally again',
           ],
-          why: 'That assumption fits a one-off setback. With structurally more expensive work the overrun continues and BAC divided by CPI fits.',
+          why: 'Here you calculate as if the rest of the work goes by the budget. That is right after a one-off setback. If the work stays more expensive, so will the rest. Then you divide the whole budget by the CPI: how much work each euro spent delivers.',
         },
         {
-          q: 'You notice the forecast falls outside the cost tolerance. Put your steps in a sensible order.',
+          q: 'The steering group allows your project to cost at most 10% more than budgeted. Halfway through you doubt whether you will manage. Put your steps in a sensible order.',
           kind: 'order',
           items: [
-            'Calculate the forecast (EAC) and say which assumption you use',
-            'Compare the forecast with the limit of the tolerance',
-            'Write the exception report with cause, consequences, options and advice',
-            'Put the report to the steering group, after informing those involved',
+            'Calculate the expected final cost (EAC) and say which assumption you use',
+            'Compare that final cost with the 10% limit',
+            'If it goes over, write a report with cause, consequences, options and advice',
+            'Put that report to the steering group, after informing those involved',
           ],
-          why: 'First the forecast and its assumption, then the test against the limit, then the report, and only then the steering group.',
+          why: 'You can compare with the limit once you know the expected final cost. A report is needed if you go over it: the exception report. With it the steering group can choose how to go on.',
         },
         {
-          q: 'The forecast of a phase comes out just above the tolerance limit. The project manager wants to “adjust” the CPI a little so the forecast falls just below. What do you say?',
+          q: 'The expected final cost of a stage is just above the limit agreed by the steering group. The project manager wants to “adjust” a number in the calculation so that it falls just below. What do you say?',
           options: [
             'That is fine, as long as you back the adjustment in the report with an extra sentence',
-            'Report the forecast with cause, options and advice; an adjusted forecast removes the reason for the limit',
+            'Report the forecast with cause, options and advice; the limit is there so you can still steer in time',
             'Wait until the spending really reaches the limit, then there is no discussion about the forecast',
-            'Let the steering group pick the CPI it finds most plausible',
+            'Let the steering group pick the number it finds most plausible',
           ],
-          answer: 'Report the forecast with cause, options and advice; an adjusted forecast removes the reason for the limit',
-          why: 'The limit exists to escalate early. Adjusting until you fall just below hides exactly what the steering group needs to know.',
+          answer: 'Report the forecast with cause, options and advice; the limit is there so you can still steer in time',
+          why: 'The limit was agreed so that the steering group hears about it while there is still something to choose. If you adjust the number until it fits, they hear about it once the money is gone.',
         },
       ],
       situation: {
@@ -925,10 +925,10 @@ export default {
           why: 'Scope has to be weighed against time, cost and goal, and that is up to the sponsor. Not you, and not whoever asks.',
         },
         {
-          q: 'A client asks for line 4 as well. You answer: “Yes, and this is what it costs.” What do you achieve?',
+          q: 'A client asks whether you will take on line 4 too. That is not part of the project. You answer: “We can, and this is what it costs in time and money.” What do you achieve?',
           options: ['The trade-off becomes visible, so the right person can choose', 'You politely refuse the request, so the client carries the responsibility', 'You record that the extra work falls outside the agreement and keep the schedule', 'You name the price and then decide with the team whether it fits'],
           answer: 'The trade-off becomes visible, so the right person can choose',
-          why: 'You do not block; you show what you give up to get something else, and the sponsor chooses. Deciding on scope yourself is not something you do alone.',
+          why: 'You do not say no, but you show what the extra work costs. Then the sponsor can choose whether line 4 is worth that. Deciding it yourself with the team is not possible, because the sponsor decides what is in the project.',
         },
         {
           q: 'According to the plan your project is on schedule, but every week you are hours short. You suspect scope creep: work that nobody agreed to is slipping in unnoticed. What points to that most strongly?',
@@ -953,18 +953,18 @@ export default {
             ['Change request', 'A written request with its impact, decided by the sponsor'],
             ['Goal sentence', 'One line that says what the project must achieve'],
           ],
-          why: 'Scope creep and gold plating are two sides of unnoticed growth; the change request and the goal sentence are your tools against it.',
+          why: 'With scope creep and gold plating the work grows without anyone deciding it: through requests from others, or through the team itself. A change request makes it a decision. The goal sentence shows whether the extra work belongs.',
         },
         {
-          q: 'A client asks whether line 4 can be added to your project. Put your response in a sensible order.',
+          q: 'A client asks whether line 4 can be added to your project. That was not agreed. Put your response in a sensible order.',
           kind: 'order',
           items: [
-            'Test the request against the goal sentence',
-            'Work out what it costs in time, money, risk and goal',
-            'Answer the client: “Yes, and this is the cost.”',
-            'Let the sponsor choose',
+            'Check whether the request fits the goal of the project',
+            'If it fits, work out what it costs in time, money and risk',
+            'Give the client that answer: “Yes, and this is the cost.”',
+            'Let the sponsor choose, now that the price is known',
           ],
-          why: 'First the test against the goal, then the price, then the trade-off to the client, and finally the sponsor chooses.',
+          why: 'If the request does not fit the goal, there is nothing to work out. If it does, the price shows the client what the extra work means. The sponsor chooses, because time, money and goal are theirs to weigh.',
         },
       ],
       situation: {
@@ -1091,10 +1091,10 @@ export default {
           why: 'A change affects more than money; the decider needs the whole picture. Requester, date and earlier changes belong in the log, not in the impact analysis.',
         },
         {
-          q: 'The sponsor wants to approve every change personally. What is the advantage of delegated authority with limits per person?',
+          q: 'The sponsor wants to approve every change in the project personally. You propose to agree per person up to how many days of work they may say yes themselves. What is the advantage of that?',
           options: ['Small changes are decided quickly and big ones reach the right person', 'The project stays within the agreed scope, because no more changes come in', 'The steering group also gets the small changes put to it for approval', 'The consultant gets more say over what belongs in the scope'],
           answer: 'Small changes are decided quickly and big ones reach the right person',
-          why: 'The process stays light and what matters reaches whoever is responsible. Authority does not prevent changes and does not make the consultant the decider.',
+          why: 'A small request then does not have to wait for the sponsor, who keeps time for the big ones. It does not mean fewer changes, and the consultant does not get an extra say.',
         },
         {
           q: 'You want to spend fifteen minutes a week with the project manager on new change requests. What is the purpose?',
@@ -1114,18 +1114,18 @@ export default {
             'Implement the approved change',
             'Tell those involved that the change has been made and what it means',
           ],
-          why: 'First capture, then the impact, then the decision, then implement, and finally communicate.',
+          why: 'In the log the request does not get lost. Whoever decides has to know what it costs and brings, so you find that out first. You can only implement it after a yes. And at the end you can say what has really changed.',
         },
         {
-          q: 'You do the weekly triage of change requests. Match each outcome to when it fits.',
+          q: 'Every week you sort the new change requests of your project. Match each outcome, and the change log, with what belongs to it.',
           kind: 'match',
           pairs: [
-            ['Yes straight away', 'Small, within the mandate and fits the goal sentence'],
+            ['Yes straight away', 'Small, you may approve it yourself and it fits the goal'],
             ['Analyse', 'Bigger or uncertain: look at the impact first'],
             ['No straight away', 'The request falls outside the goal of the project'],
             ['Change log', 'One list with every request, its impact and the decision'],
           ],
-          why: 'Triage sorts quickly into yes, analyse or no; the log keeps what became of each request.',
+          why: 'A small request that fits does not have to wait. What falls outside the goal needs no analysis. That leaves time for the requests whose consequences you do not know yet. In the log you can see later what happened to each request.',
         },
       ],
       situation: {
@@ -1165,10 +1165,10 @@ export default {
       title: 'Replanning and reserves',
       pre: [
         {
-          q: 'A project is three weeks behind on the critical path. Two tasks on that path are now planned in sequence. What usually costs the least money to win back time?',
+          q: 'A project is three weeks behind on the critical path: the chain of tasks that together sets the end date. Two of those tasks are now planned one after the other. How do you usually win back time for the least money?',
           options: ['Running the two tasks partly at the same time, at more risk of rework', 'Putting extra people on both tasks, so they both finish sooner', 'Speeding up a task outside the critical path, so the total gets shorter', 'Replanning the project from scratch, with a new baseline plan'],
           answer: 'Running the two tasks partly at the same time, at more risk of rework',
-          why: 'Overlapping (fast-tracking) costs mostly risk, not money. Extra people (crashing) cost money, and speeding up outside the critical path does not change the end date.',
+          why: 'Overlapping tasks (fast-tracking) costs little extra money, but you do run the risk of having to redo work. Extra people (crashing) cost money. If you speed up a task outside the critical path, the end date stays the same.',
         },
       ],
       parts: [
@@ -1246,50 +1246,50 @@ export default {
           why: '10 / 40 = 25%: well below the 55% of work done, so the reserve is not running out faster than the work.',
         },
         {
-          q: 'The critical path is two weeks behind and there is no money left, but two tasks now in sequence could partly overlap. Which lever fits?',
-          options: ['Crashing with extra technicians on the critical path, at extra cost', 'Speeding up a task outside the critical path, at little cost', 'Fast-tracking: overlapping the tasks, at more risk of rework', 'Adjusting the baseline plan to the new end date, so the delay disappears'],
-          answer: 'Fast-tracking: overlapping the tasks, at more risk of rework',
-          why: 'Fast-tracking costs little money but more risk, and fits when there is no money. Crashing costs money; speeding up off the critical path does not help; quietly changing the baseline makes the delay vanish only on paper.',
+          q: 'The tasks that set your project’s end date are two weeks behind. There is no money left. One of those tasks now waits until the previous one is completely finished, but it needs just the first part of it. What do you do?',
+          options: ['Put extra technicians on those tasks (crashing), so they finish sooner', 'Speed up a task that does not set the end date, because that costs little', 'Let the two tasks overlap (fast-tracking), with more risk of rework', 'Adjust the plan to a new end date, so the delay is gone'],
+          answer: 'Let the two tasks overlap (fast-tracking), with more risk of rework',
+          why: 'The second task can start while the first is still running. That wins time without extra money. If something still changes in the first task, you do have to redo work. Extra technicians cost money you do not have, and with a new plan the project is just as late.',
         },
         {
-          q: 'Two late deliveries have used up the contingency reserve. An unforeseen problem costs another 10 thousand. Who decides it comes out of the management reserve?',
+          q: 'A project has a contingency reserve for known risks and a management reserve for what nobody saw coming. The contingency reserve has been used up. Now an unexpected problem costs 10 thousand euros. Who decides whether that comes out of the management reserve?',
           options: ['The sponsor, because the management reserve sits outside the project manager’s budget', 'The project manager, because they manage the contingency reserve and this falls under their budget', 'The steering group, but after a new baseline plan is approved', 'The supplier, through a claim for the late deliveries'],
           answer: 'The sponsor, because the management reserve sits outside the project manager’s budget',
-          why: 'The management reserve is for what nobody saw coming and sits outside the cost baseline; using it needs a decision from the sponsor. The project manager manages only the contingency reserve.',
+          why: 'The project manager is in charge of the project budget, and the contingency reserve is part of that. The management reserve sits outside it, because nobody could say beforehand what the money would be needed for. That is why the sponsor decides about it case by case.',
         },
         {
-          q: 'After an exception report the project is structurally two weeks behind and the steering group chooses a new course. What do you do with the baseline plan?',
-          options: ['Adjust the plan month by month, so the colours stay green', 'Get a new baseline plan approved and keep the old one', 'Leave the old baseline as it is and update the forecast', 'Replace the old baseline and discard it, the new one is the truth'],
-          answer: 'Get a new baseline plan approved and keep the old one',
-          why: 'A structural change of course calls for an approved new baseline plan, with the old one kept to show how the project changed. Adjusting monthly to stay green means you no longer measure anything.',
+          q: 'A project stays two weeks behind and the steering group therefore chooses another approach. You still compare progress with the baseline plan, the plan approved at the start. What do you do with that baseline plan?',
+          options: ['Adjust the plan month by month, so the colours stay green', 'Get a new plan approved and keep the old one to look back at', 'Leave the old baseline as it is and update the forecast', 'Replace the old baseline and discard it, the new one is the truth'],
+          answer: 'Get a new plan approved and keep the old one to look back at',
+          why: 'The old plan is about an approach nobody follows any more, so you cannot compare progress with it. A new plan needs approval, otherwise anyone could wipe out a delay. You keep the old one so you can show what changed.',
         },
       ],
       practice: [
         {
-          q: 'A project is behind and the steering group considers a new baseline plan. Which situations justify it? Select all that apply.',
+          q: 'A project is behind its baseline plan, the approved plan you compare progress with. The steering group considers a new baseline plan. In which situations is that justified? Select all that apply.',
           kind: 'all',
           options: [
-            'The deviation is structural and the steering group chooses a new course after an exception report',
+            'The project stays behind and the steering group therefore chooses another approach',
             'The project manager wants the colours in the report to turn green again',
-            'The project has taken a new course that the steering group has approved',
+            'The project is going in another direction and the steering group has approved that',
             'A supplier is a week late, but the team makes it up without a decision by the steering group',
           ],
           answers: [
-            'The deviation is structural and the steering group chooses a new course after an exception report',
-            'The project has taken a new course that the steering group has approved',
+            'The project stays behind and the steering group therefore chooses another approach',
+            'The project is going in another direction and the steering group has approved that',
           ],
-          why: 'A new baseline plan belongs to a structural deviation with an approved new course. Wanting green or a small delay the team makes up does not justify it.',
+          why: 'If the steering group chooses another approach, you are comparing progress with a plan nobody carries out any more. Then a new plan is needed. With a small delay, or a wish to see green again, a new plan just hides that you are behind.',
         },
         {
-          q: 'You explain how to speed up the critical path and what the reserves do. Match each term to its description.',
+          q: 'You explain how to speed up a project that is behind, and which two money reserves there are. Match each term to its description.',
           kind: 'match',
           pairs: [
-            ['Contingency reserve', 'For known risks, inside the cost baseline, managed by the project manager'],
-            ['Management reserve', 'For the unforeseen, outside the cost baseline, decided by the sponsor'],
-            ['Crashing', 'Extra people, overtime or money on critical-path tasks'],
+            ['Contingency reserve', 'Money for known risks, which the project manager decides about'],
+            ['Management reserve', 'Money for what nobody saw coming, which the sponsor decides about'],
+            ['Crashing', 'Extra people, overtime or money on the tasks that set the end date'],
             ['Fast-tracking', 'Doing tasks partly at the same time, with more risk of rework'],
           ],
-          why: 'The two reserves differ in who decides about them; crashing costs money and fast-tracking costs risk.',
+          why: 'Known risks were estimated beforehand, so that reserve is in the project manager’s budget. What nobody foresaw is for the sponsor to decide. Crashing mostly costs money; with fast-tracking you run the risk of having to redo work.',
         },
       ],
       situation: {
@@ -1425,10 +1425,10 @@ export default {
           why: 'Sunk costs do not change with your decision. Only what is still to come counts; stopping is not failing if you do it well and learn from it.',
         },
         {
-          q: 'You are helping a sponsor at the start of a twelve-month improvement project. They think kill criteria are unnecessary: “we’ll decide when the time comes.” Which argument is strongest?',
-          options: ['Kill criteria replace the business case, so it does not need updating', 'PRINCE2 requires kill criteria for projects with a fixed budget', 'With kill criteria the steering group is sure the project stays within budget', 'Escalation of commitment plays a part mid-project; in advance it does not'],
-          answer: 'Escalation of commitment plays a part mid-project; in advance it does not',
-          why: 'Agreeing in advance is easier than in the middle of the project, where you invest more and more because you chose the course yourself. Kill criteria do not replace the business case and do not guarantee a budget.',
+          q: 'You are helping a sponsor at the start of a twelve-month improvement project. You want to agree now when you would stop it. The sponsor thinks such kill criteria are unnecessary: “We’ll decide when the time comes.” Which argument is strongest?',
+          options: ['Kill criteria replace the business case, so it does not need updating', 'PRINCE2 requires kill criteria for projects with a fixed budget', 'With kill criteria the steering group is sure the project stays within budget', 'Halfway through it is hard to give up your own plan; beforehand you judge more soberly'],
+          answer: 'Halfway through it is hard to give up your own plan; beforehand you judge more soberly',
+          why: 'People who have put months of time and money into their own plan easily carry on, even when stopping is better. That is called escalation of commitment. At the start it does not play a part yet. Kill criteria do not guarantee a budget and do not replace the business case.',
         },
         {
           q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor in private?',
@@ -1462,7 +1462,7 @@ export default {
             ['Kill criteria', 'Conditions agreed beforehand under which the project stops or is reviewed'],
             ['Continued justification', 'The project must stay worth it at every moment'],
           ],
-          why: 'The first two are traps that keep bad projects alive; kill criteria and continued justification are your protection against them.',
+          why: 'Because of money already spent, and pride in one’s own plan, bad projects go on too long. That is why you agree beforehand when to stop, and keep asking whether the project is still worth it.',
         },
       ],
       situation: {
@@ -1627,7 +1627,7 @@ export default {
             ['Steering group', 'Decisions by the sponsor and senior managers, every four to six weeks'],
             ['Minutes', 'Record with only decisions and actions, sent the same day'],
           ],
-          why: 'Each meeting has its own pace and question; the minutes record what was decided and who does what.',
+          why: 'The team meets often and briefly, so a blocker does not stay around for long. The steering group does not meet often and is there to decide. In the minutes everyone can read back what was decided and who does what.',
         },
         {
           q: 'You have something for the steering group that it may have to decide on. Put the steps of preparing it in a sensible order.',
@@ -1638,7 +1638,7 @@ export default {
             'Make the decision note with the question, the options, your advice and the deadline',
             'Send the agenda and the note two days before',
           ],
-          why: 'First you decide what kind of item it is, then you phrase it as a question, then you work it out and send it in time.',
+          why: 'The steering group only has to say yes or no to a decision, so first you work out what kind of item it is. The question sets which options and advice belong in the note. And with two days to read it, the members can prepare.',
         },
       ],
       situation: {
@@ -1747,7 +1747,7 @@ export default {
           q: 'A planner has not delivered the analysis. How do you open the conversation with them?',
           options: ['“I saw the analysis isn’t there yet. Why didn’t you do it?”', '“I saw the analysis isn’t there yet. What is in the way?”', '“I saw the analysis isn’t there yet. Do you still have time for this project?”', '“I saw the analysis isn’t there yet. Shall I discuss it with your line manager?”'],
           answer: '“I saw the analysis isn’t there yet. What is in the way?”',
-          why: 'It looks for the obstacle instead of someone to blame, and usually finds it. Why-questions invite defence; involving the line manager can come only after you have told them.',
+          why: 'This question looks for what is holding them back, not for someone to blame. “Why didn’t you do it?” sounds like a reproach, and then people defend themselves. Involving their manager can come later, once you have told them so yourself.',
         },
         {
           q: 'You want a team member to keep a commitment. Which approach works best?',
@@ -1779,7 +1779,7 @@ export default {
             ['You are going to ask the line manager for hours', 'Tell the team member first that you will do so'],
             ['The work is done', 'Name the person out loud before senior people'],
           ],
-          why: 'At every step you stand beside the person: find the obstacle, be honest about the line manager and make the result visible.',
+          why: 'First ask what is holding them back. If they have too little time, the task has to shrink or they need more time. If you go to their manager for that, they hear it from you first. And once the work is done, others may know who did it.',
         },
         {
           q: 'A team member promises to do a task. What helps to make sure it really happens? Select all that apply.',
@@ -1796,7 +1796,7 @@ export default {
             'Writing the commitment on the board and checking it at the next meeting',
             'Making the task small and specific, with a clear moment',
           ],
-          why: 'Small, specific, in their own words and in public: that makes the promise theirs and it gets followed up.',
+          why: 'You start sooner on something small and clear. People who promise something aloud in front of colleagues want to live up to it. And if they know you will ask about it next week, it does not get left. An email to their boss feels like telling tales.',
         },
       ],
       situation: {
@@ -1839,7 +1839,7 @@ export default {
           q: 'Sales says: “Rush orders must be fitted in the same week.” Planning says: “The weekly schedule stays as it is.” What is the best first step?',
           options: ['Split the difference and do half of the rush orders the same week', 'Let the plant manager decide which of the two is right', 'Ask both sides separately what they need it for', 'Pick the side that can show the best data'],
           answer: 'Ask both sides separately what they need it for',
-          why: 'Behind positions there are interests, and interests can often both be met. Splitting the difference solves nothing and choosing sides checkmates the other.',
+          why: 'Both say what they want, but not yet why. Perhaps sales is worried about one big customer and planning about fewer changeovers; then both may be possible. Splitting the difference or picking a winner works better once you know that.',
         },
       ],
       parts: [
@@ -1921,7 +1921,7 @@ export default {
           q: 'You want to address the data analyst because the data was not ready twice this month for the planning meeting. How do you open the conversation?',
           options: ['With what you saw: “This month the data wasn’t ready on Monday twice.”', 'With a judgement: “You’ve not been reliable with your deadlines lately.”', 'With your concern: “I notice you’re less involved in the planning meeting.”', 'With a question: “How do you think it’s been going lately?”'],
           answer: 'With what you saw: “This month the data wasn’t ready on Monday twice.”',
-          why: 'There is little to argue about with facts; judgements invite defence. Asking for their view is step three, after the facts and the impact.',
+          why: 'That the data was not ready twice is something they can check. “Not reliable” and “less involved” are judgements, and people defend themselves against those. Do ask for their view, but once they know what it is about.',
         },
         {
           q: 'Two team members clash in the weekly meeting about who gets priority on line 1; both have good arguments. What do you do first?',
@@ -1932,10 +1932,10 @@ export default {
         {
           kind: 'best',
           q: 'In the weekly meeting a client manager says, in front of their whole team, that your project delivers nothing. You have figures that contradict that. What is the best reaction?',
-          options: ['Show the figures, so the team sees the project does deliver something', 'Acknowledge their unhappiness and propose twenty minutes tomorrow to go through it', 'Say nothing back and talk to the sponsor about their remark in the break', 'Ask which points they are unhappy about and go through them in the meeting straight away'],
-          answer: 'Acknowledge their unhappiness and propose twenty minutes tomorrow to go through it',
-          close: 'Ask which points they are unhappy about and go through them in the meeting straight away',
-          why: 'You do not defend yourself in the room and you show you take it seriously. Going through it at once in the meeting is fine if the chair asks and everyone needs to hear it, but it stays in public.',
+          options: ['Show the figures, so the team sees the project does deliver something', 'Acknowledge their unhappiness and propose to talk about it together for twenty minutes tomorrow', 'Say nothing back and talk to the sponsor about their remark in the break', 'Ask which points they are unhappy about and discuss them in the meeting straight away'],
+          answer: 'Acknowledge their unhappiness and propose to talk about it together for twenty minutes tomorrow',
+          close: 'Ask which points they are unhappy about and discuss them in the meeting straight away',
+          why: 'They said it in front of their whole team. If you bring out figures there, you embarrass them and it becomes an argument. Tomorrow, just the two of you, they can say what is bothering them. Discussing it at once is better if the chair asks and everyone needs to hear it.',
         },
       ],
       practice: [
@@ -1945,10 +1945,10 @@ export default {
           pairs: [
             ['Position', '“No more stops during the week.”'],
             ['Interest', '“We can’t miss the Thursday delivery.”'],
-            ['Objective criterion', 'Downtime hours and missed deliveries, agreed beforehand'],
-            ['BATNA', 'With no agreement maintenance risks a breakdown and production a missed delivery'],
+            ['Objective criterion', '“Let’s count how many hours the line stands still and how many deliveries we miss.”'],
+            ['BATNA', '“If there is no agreement, we will have the Thursday order made somewhere else.”'],
           ],
-          why: 'The position says what, the interest says why; the criterion is a fact both accept, and the BATNA is what looms without an agreement.',
+          why: 'The position is what someone demands, the interest is why. An objective criterion is a measure both sides find fair. The BATNA is the best you can do yourself if there is no agreement. If that is expensive, it pays to keep talking.',
         },
         {
           q: 'A colleague keeps delivering his data too late and you are going to raise it with him. Put the steps of that conversation in the right order.',
@@ -1959,7 +1959,7 @@ export default {
             'Ask for their view and listen',
             'Agree the next step together',
           ],
-          why: 'First the fact, then the effect, then their view. Only then do you agree the next step together.',
+          why: 'There is no need to argue about a fact, so that is a calm start. The effect shows him why you bring it up. Then ask for his side, because there may be something you do not know. If you agree a step before that, you may solve the wrong thing.',
         },
       ],
       situation: {
@@ -2092,20 +2092,20 @@ export default {
           q: 'Your programme has three workstreams and the leads’ meeting lasts 90 minutes with the details of each stream. What should the weekly meeting of the workstream leads mainly be about?',
           options: ['The progress of the workstreams, so the project manager misses nothing', 'The dependencies: who is waiting on whom this week', 'The actions from the last steering group and who carries them out', 'The capacity of the workstreams, so the work is shared fairly'],
           answer: 'The dependencies: who is waiting on whom this week',
-          why: 'Within a workstream the lead steers; the risk sits at the seams, where one workstream waits for another. The details belong in the workstream’s own stand-up.',
+          why: 'What happens within one workstream, the lead sorts out with their own team. When one workstream waits for another, they can solve that together. That is what you need the leads in one room for.',
         },
         {
           kind: 'best',
-          q: 'All three workstreams report green, but the data delivery to the planners has already slipped twice. The leads do not yet know whether they can fix it themselves. Which status is best for the programme for now?',
-          options: ['Green, because the three workstreams are on track themselves', 'Red, because slipping twice points to a structural problem', 'Green or amber, depending on what the workstream leads say', 'Amber: the handover between the workstreams is not working'],
-          answer: 'Amber: the handover between the workstreams is not working',
+          q: 'The three subprojects of your programme report green. Yet a delivery from one to another has already slipped twice. The leads do not yet know whether they can solve that themselves. Red means the steering group must step in. Which status is best for the programme now?',
+          options: ['Green, because the three subprojects are on track themselves', 'Red, because slipping twice points to a structural problem', 'Green or amber, depending on what the subproject leads say', 'Amber, because it goes wrong between the subprojects'],
+          answer: 'Amber, because it goes wrong between the subprojects',
           close: 'Red, because slipping twice points to a structural problem',
-          why: 'The whole can be red while every part is green; the handover deserves its own status. Red wins as soon as it turns out the leads cannot fix it themselves and the steering group must act.',
+          why: 'Each part can be green while the whole gets stuck, because one subproject is waiting for another. Green would hide that. Red is the best colour as soon as it turns out that the leads cannot solve it themselves and the steering group is needed.',
         },
       ],
       practice: [
         {
-          q: 'Two small teams of 4 people are merged into one team of 8. What happens to the number of communication channels?',
+          q: 'In a team of 4 there are 6 different pairs who can talk to each other: 6 communication channels. Two such teams are merged into one team of 8. What happens to the total number of channels?',
           kind: 'mc',
           options: [
             'It doubles from 6 per team to 12 for the whole',
@@ -2114,7 +2114,7 @@ export default {
             'It halves, because there is now one leader',
           ],
           answer: 'It rises from 12 for the two teams together to 28',
-          why: 'Two teams of 4 have 12 channels together; one team of 8 has 28. The extra channels sit between the two groups.',
+          why: 'Two teams of 4 have 12 channels together. One team of 8 has 8 × 7 / 2 = 28, because everyone now also deals with the four people from the other team.',
         },
         {
           q: 'You explain a programme’s meeting system. Match each meeting to who attends.',
@@ -2141,22 +2141,22 @@ export default {
             'The date by which that delivery is needed',
             'Which delivery has already slipped and who is waiting for it',
           ],
-          why: 'The board shows the seams: who delivers, when and who is waiting. The details belong with the workstream itself.',
+          why: 'On this board you want to see where workstreams wait for each other: who delivers, when, and who is affected if it slips. Each workstream tracks its own tasks; here they would make those agreements impossible to find.',
         },
         {
-          q: 'A lead says in the leads meeting: “We are on schedule.” Which question do you ask?',
+          q: 'You lead a programme with a few subprojects. In the weekly meeting one of the subproject leads says: “We are on schedule.” You want to know whether the programme as a whole is doing well too. Which question do you ask?',
           kind: 'mc',
           options: [
-            'What is your workstream waiting on from another this week?',
-            'Can you show the detailed plan of your workstream?',
+            'What does your subproject need from another this week?',
+            'Can you show the detailed plan of your subproject?',
             'How many hours did your team work this week?',
             'How many tasks does your team have open?',
           ],
-          answer: 'What is your workstream waiting on from another this week?',
-          why: 'The risk sits at the seams. This question brings the dependencies up, even if the workstream itself is green.',
+          answer: 'What does your subproject need from another this week?',
+          why: 'A subproject can be on schedule itself and still get stuck because it is waiting for another. You do not hear that when everyone reports their own status and nothing else. Hours, open tasks and a detailed plan are again about that one subproject.',
         },
         {
-          q: 'You redesign the meetings of a programme. You start with what the workstreams need from each other and then arrange the meetings from the bottom (the team) upwards. Put the steps in order.',
+          q: 'A programme consists of a few subprojects, the workstreams. You redesign the meetings. You start with what the workstreams need from each other and then arrange the meetings from the bottom (the team) upwards. Put the steps in order.',
           kind: 'order',
           items: [
             'Put the dependencies on one board',
@@ -2164,7 +2164,7 @@ export default {
             'Set up a leads meeting with only the workstream leads',
             'Send everyone else a written update',
           ],
-          why: 'First you make the seams visible, then give each level its meeting, and whoever needs not attend reads the update.',
+          why: 'First you want to see where workstreams wait for each other. Then each team gets its own stand-up, and what affects several teams goes to the leads’ meeting. Whoever does not need to attend reads the update.',
         },
         {
           q: 'Every workstream reports green, but the delivery from one to the other has slipped. What is the project manager’s best answer?',
@@ -2176,7 +2176,7 @@ export default {
             'Remove the delivery from the programme board to limit the status',
           ],
           answer: 'Give the handover a status of its own and weigh it in the whole',
-          why: 'The whole can be red while each part is green. The handover deserves a status of its own, so nobody can hide it.',
+          why: 'Each workstream can have its own work in order while the delivery between them is late. Between two green colours nobody sees that. If that delivery gets a colour of its own, the sponsor knows where it goes wrong.',
         },
       ],
       situation: {
@@ -2312,13 +2312,13 @@ export default {
           options: ['60%', '18%', '36%', '40%'],
           answer: '60%',
           hint: 'Which group is the question about?',
-          why: '18 / 30 = 60%. Closed lines do not count. That is far more than a quarter, so the log is not working.',
+          why: 'You look at the open issues: 18 out of 30 is 60%. The 20 closed lines do not count. If more than half are overdue, the problems are on the list, but they are not being solved.',
         },
         {
-          q: 'An issue about access to the new system has been open for three weeks with no new action. Where do you take it now?',
-          options: ['To the sponsor, because a decision that nobody takes is missing', 'To the shift leader, who should follow the issue up better', 'To the team, with a new action for next week', 'To the risk register, because it evidently isn’t really happening yet'],
+          q: 'Your project team needs access to a new system. That has been on the list of problems for three weeks. The team asked twice, but IT and production point at each other. Where do you take it now?',
+          options: ['To the sponsor, because a decision that nobody takes is missing', 'To the shift leader, who should follow the problem up better', 'To the team, with a new action for next week', 'To the risk register, because it evidently isn’t really happening yet'],
           answer: 'To the sponsor, because a decision that nobody takes is missing',
-          why: 'An issue open for three weeks without action is a decision nobody takes; then it belongs with the sponsor. A new action for the team repeats what has not worked for three weeks.',
+          why: 'The team cannot solve this itself. Someone above IT and production has to decide, and the sponsor can make that happen. A new action for the team repeats what has not worked for three weeks. The risk register is for what may still happen, and this is already going on.',
         },
       ],
       practice: [
@@ -2328,10 +2328,10 @@ export default {
           pairs: [
             ['A supplier may deliver late', 'Put it on the risk register'],
             ['The supplier says the delivery will be two weeks late', 'Put it in the issue log, with an owner'],
-            ['The issue asks for an extension of the scope', 'Also file a change request'],
-            ['An issue has been open three weeks with no new action', 'Take it to the sponsor as an open decision'],
+            ['A problem can be solved, but then the scope has to grow', 'Also file a change request'],
+            ['A problem has been open three weeks with no new action', 'Take it to the sponsor as an open decision'],
           ],
-          why: 'A risk may still happen and stays on the risk register; an issue is happening now and goes in the log, with an owner.',
+          why: 'A risk may still happen; an issue is happening now and needs someone to solve it. A larger scope needs its own decision, so a change request goes with it. If nothing happens for weeks, a decision is usually missing.',
         },
         {
           q: 'A new problem comes in for your project’s issue log, the list of problems that are happening now. The owner helps decide how urgent it is. Put the steps in order.',
@@ -2342,7 +2342,7 @@ export default {
             'Set the priority on consequence and urgency',
             'Agree the next action and a date',
           ],
-          why: 'First you record it, then you make it someone’s, then you decide how important it is and what the next step is.',
+          why: 'What is not on the list gets lost. The owner comes before the priority, because they know what harm the problem does. And how urgent it is sets the date you agree.',
         },
       ],
       situation: {
@@ -2385,7 +2385,7 @@ export default {
           q: 'A manager keeps postponing a decision “until we have more data”. Which question helps most?',
           options: ['“When will you decide, and can that still be this week?”', '“Shall I collect the data you still lack for this decision?”', '“What would you need to see to decide one way or the other?”', '“Is there someone else who can take this decision?”'],
           answer: '“What would you need to see to decide one way or the other?”',
-          why: 'It turns vague doubt into a concrete condition, or shows that no data would change the decision.',
+          why: 'From the answer you learn which figure is still missing, and you can go and get it. Or they notice that no figure would change their choice; then they can decide now. Just collecting more data only stretches the delay.',
         },
       ],
       parts: [
@@ -2523,7 +2523,7 @@ export default {
             ['Default option', 'Determines what happens if nobody decides'],
             ['Decision note', 'Puts options, criteria and recommendation on one page'],
           ],
-          why: 'Each tool removes another piece of delay: unclarity, getting stuck, standstill and vague questions.',
+          why: 'Decisions are left lying because the question is vague, because nobody chooses or because two people cannot agree. There is a tool for each of those. The decision log keeps you from discussing it all over again later.',
         },
       ],
       situation: {
@@ -2563,10 +2563,10 @@ export default {
       title: 'Escalating in tiers: tier meetings and obeya',
       pre: [
         {
-          q: 'In a plant with tiered meetings a shift leader cannot solve a problem themselves. What happens according to the agreement?',
-          options: ['They wait for the monthly meeting, where it is discussed with the rest', 'They look for a solution themselves and report it when it is done', 'They take it to the tier above within the agreed time', 'They email the director, who can solve it faster than the tiers in between'],
-          answer: 'They take it to the tier above within the agreed time',
-          why: 'Tiered meetings are built on fixed escalation: what one tier cannot solve goes quickly to the next.',
+          q: 'In a plant there is a short meeting per level every day: first the shifts, then the department heads, then the directors. A shift leader has a problem they cannot solve themselves. What is supposed to happen?',
+          options: ['They wait for the monthly meeting, where it is discussed with the rest', 'They look for a solution themselves and report it when it is done', 'They take it to the level above them within the time that was agreed', 'They email the director, who can solve it faster than the tiers in between'],
+          answer: 'They take it to the level above them within the time that was agreed',
+          why: 'This is called tiered meetings. Because each level meets daily, a problem reaches someone who can solve it within a few days. Until the monthly meeting it would lie still for weeks. If they email the director, the department heads know nothing about it.',
         },
       ],
       parts: [
@@ -2647,10 +2647,10 @@ export default {
           why: 'Otherwise tier 2 becomes a second tier 1 and only costs time. Only what the tier below could not solve goes up.',
         },
         {
-          q: 'A planner raised a problem in the stand-up. It moved up and the highest meeting said no to their proposal. Why must the planner still be told that “no”?',
-          options: ['Because the rejection has to be in the issue log for the next audit', 'Because otherwise they raise the problem at tier 1 again', 'Because otherwise people stop escalating and problems stay put', 'Because otherwise tier 3 gets the feeling that tier 1 is not doing its job'],
-          answer: 'Because otherwise people stop escalating and problems stay put',
-          why: 'Without feedback escalating feels like throwing something into a black hole and people stop. A higher tier always sends an answer back, even if it is no.',
+          q: 'A planner raised a problem in the team’s stand-up, with a proposal. It moved up all the way to the steering group, and they said no. Why must the planner still be told that “no”?',
+          options: ['Because the rejection has to be in the issue log for the next audit', 'Because otherwise they raise the problem in the stand-up again', 'Because otherwise people stop reporting problems and leave them', 'Because otherwise the steering group thinks the team is not doing its job'],
+          answer: 'Because otherwise people stop reporting problems and leave them',
+          why: 'People who never hear anything back think reporting is pointless and do not do it next time. Then the problems the steering group could have solved are left too. So a no with a reason is better than silence.',
         },
         {
           q: 'A grid operator has the boards of three workstreams spread over three rooms and escalations take weeks. Which space solves that best?',
@@ -2672,15 +2672,15 @@ export default {
           why: 'Each level picks up what the level below did not solve, and the obeya makes everything visible in one room.',
         },
         {
-          q: 'You make an issue in the project visible on the boards. Put the steps in the right order.',
+          q: 'A team runs into a problem it cannot solve itself. In this project such a problem moves up level by level, with an agreed time per level. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'The team reports the issue in the workstream’s stand-up',
-            'After the agreed time it goes to the project manager and the workstream leads',
-            'Then it goes to the sponsor or steering group',
-            'The higher level sends an answer back down',
+            'The team reports the problem in its own stand-up',
+            'If it is not solved after the agreed time, it goes to the project manager',
+            'If the project manager cannot solve it in time either, it goes to the sponsor',
+            'The sponsor decides and the team gets an answer',
           ],
-          why: 'Each level has a fixed time; only when it is over does it go up. The answer always comes back, even if it is no.',
+          why: 'Each level gets a fixed time. If the problem is not solved by then, it goes one level up. An answer always comes back, even if it is no: people who hear nothing back do not report the next problem.',
         },
       ],
       situation: {
@@ -2721,9 +2721,9 @@ export default {
       pre: [
         {
           q: 'An automation supplier delivers two weeks late. Your project manager wants to call the supplier’s director straight away. What is usually the better first step?',
-          options: ['Call the supplier’s director: starting higher speeds up the decision', 'First talk to the supplier’s project manager, per the escalation matrix', 'Send a notice of default, so the deadline starts running formally at once', 'Wait until the delivery is there and then assess the damage'],
-          answer: 'First talk to the supplier’s project manager, per the escalation matrix',
-          why: 'Whoever goes straight to the top damages the relationship at the level where the work happens and has no step left afterwards.',
+          options: ['Call the supplier’s director: starting higher speeds up the decision', 'First talk to the supplier’s project manager, who knows the work', 'Send a formal letter with a final deadline, so it starts running at once', 'Wait until the delivery is there and then assess the damage'],
+          answer: 'First talk to the supplier’s project manager, who knows the work',
+          why: 'The project manager there can often arrange something straight away. If you call their director first, you go over their head while you still need them. And if the director does not solve it, there is no higher step left.',
         },
       ],
       parts: [
@@ -2817,15 +2817,15 @@ export default {
         },
         {
           q: 'A supplier delivers your production cell six weeks late. Your shared issue list shows that two of those weeks are due to your own plant sending drawings late. The production manager wants the full penalty. What do you advise?',
-          options: ['Let purchasing or a lawyer split the blame by week; the plant’s two weeks carry no penalty', 'Demand the full penalty and, if there is an objection, use the joint issue log as evidence', 'Demand the penalty for four weeks and send the notice of default yourself by email', 'Waive the penalty, to avoid damaging the relationship with the supplier on the next project'],
+          options: ['Let purchasing or a lawyer split the blame by week; the plant’s two weeks carry no penalty', 'Demand the full penalty and, if there is an objection, use the joint list as evidence', 'Demand the penalty for four weeks and give the supplier a final deadline yourself by email', 'Waive the penalty, to avoid damaging the relationship with the supplier on the next project'],
           answer: 'Let purchasing or a lawyer split the blame by week; the plant’s two weeks carry no penalty',
-          why: 'For delay the supplier cannot be blamed for, no penalty is due; and a notice of default is legal work for which you bring in purchasing or lawyers. The log helps to separate the weeks, not to demand the full penalty.',
+          why: 'For the two weeks the plant caused itself, you cannot ask the supplier for a penalty. How you claim the rest is legal work for purchasing or a lawyer. The joint list shows whose weeks are whose, so it does not support a full penalty.',
         },
         {
-          q: 'Plant and supplier each keep their own issue log and in the project meeting the dates for the same delivery differ. What does a joint log change?',
+          q: 'Plant and supplier each keep their own list of problems, an issue log. In the project meeting they give different dates for the same delivery. What changes with one joint log?',
           options: ['The supplier also solves the issues that lie with the plant from now on', 'The plant sets the priority of the supplier’s issues from now on', 'The contract requires the log to be shared, so conflicts disappear', 'Both parties start from the same facts and talk about solutions'],
           answer: 'Both parties start from the same facts and talk about solutions',
-          why: 'Two logs give two truths; one log makes the conversation about solutions. A joint log changes nothing about who solves an issue or about the contract.',
+          why: 'With two lists the meeting is about which date is right. With one list that is clear and you can talk about the solution. Who solves a problem and what the contract says do not change.',
         },
       ],
       practice: [
@@ -2838,23 +2838,23 @@ export default {
             ['Penalty clause', 'Agreed amount for late delivery'],
             ['Notice of default', 'Formal letter with a last period'],
           ],
-          why: 'The log and matrix keep the conversation fair and level; the penalty and notice of default are the legal safety net.',
+          why: 'The joint log and the escalation matrix help you work it out together. The penalty clause and the notice of default are there for when that fails. Then you need purchasing or a lawyer.',
         },
         {
           q: 'A supplier to your project is late. Which steps are sensible? Select all that apply.',
           kind: 'all',
           options: [
             'Call the supplier’s director straight away',
-            'Have the project managers talk first, following the escalation matrix',
-            'Have purchasing or a lawyer assess the contract part',
+            'Have the two project managers talk to each other first',
+            'Have a lawyer or purchasing look at what the contract says',
             'Ask what the supplier needs to hit the date',
           ],
           answers: [
-            'Have the project managers talk first, following the escalation matrix',
-            'Have purchasing or a lawyer assess the contract part',
+            'Have the two project managers talk to each other first',
+            'Have a lawyer or purchasing look at what the contract says',
             'Ask what the supplier needs to hit the date',
           ],
-          why: 'Start at the level of the work, leave the contract to specialists and help the other side solve the problem. Calling a director comes later.',
+          why: 'The project managers know the work and can often arrange something together. Asking what the supplier needs brings a solution closer. The contract is work for purchasing or a lawyer. You call the director later, if the project managers cannot sort it out.',
         },
       ],
       situation: {
