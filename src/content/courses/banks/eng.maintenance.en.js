@@ -7,7 +7,7 @@ export default {
       id: "b1",
       topic: "strategy",
       level: 1,
-      source: { lesson: "eng.maintenance.strategies", quote: "Corrective maintenance, also called reactive maintenance, run-to-failure or breakdown maintenance: you fix a machine only when it breaks." },
+      source: { lesson: "eng.maintenance.strategies", quote: "Corrective maintenance, also called run-to-failure or breakdown maintenance: you fix a machine only when it breaks." },
       q: "A laundry has two machines to plan for: the main tunnel washer, which stops every garment in the building when it fails, and a coffee machine in the staff room. Which pairing of strategies makes the most sense?",
       options: ["Washer: repair it when it breaks, with a fast crew on call; coffee machine: a full overhaul once a year","Both machines: the same fixed monthly service, so that one simple plan covers the whole site","Washer: planned checks on its condition, so repairs fall in quiet hours; coffee machine: repair it when it breaks","Washer: replace its main parts once a year without looking at them; coffee machine: sensors on the motor and bearings to be sure"],
       answer: "Washer: planned checks on its condition, so repairs fall in quiet hours; coffee machine: repair it when it breaks",

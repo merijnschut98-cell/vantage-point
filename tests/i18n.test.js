@@ -38,7 +38,8 @@ test('flashcard copy exists in nl and en', () => {
 
 // Counters read right with one of a thing: [key, arguments, English, Dutch].
 const ONE = [
-  ["voice_fact_phrases", [2, "1"], "2 phrases, usually 1 second long", "2 zinsstukken, meestal 1 seconde lang"],
+  ["voice_fact_phrases", [2, 1], "2 phrases, usually 1 second long", "2 zinsstukken, meestal 1 seconde lang"],
+  ["voice_fact_before", [1, 1], "Answer 1: you started after 1 second", "Antwoord 1: je begon na 1 seconde"],
   ["voice_fact_pitch", ["1"], "Your voice moved about 1 semitone", "Je stem bewoog ongeveer 1 halve toon"],
   ["speakPracticeCount", [1], "1 drill", "1 oefening"],
   ["partsDone", [0, 1], "0 of 1 micro lesson done", "0 van 1 microles klaar"],
