@@ -1180,3 +1180,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Hard cases review | opus | 61 | 103 min | 316k | live after fixes (a swipe could fix a choice without warning) |
 | 2026-12-24 | Playful touches review, second 20 | sonnet | 71 | 64 min | 258k | 7 kept, 12 changed, 1 cut |
 | 2026-12-24 | "Structuren": contract and first topic | opus | - | - | - | pattern for three writers |
+| 2026-12-24 | Long cards: measured, twenty examples shortened | sonnet | - | - | - | 3241 pass; layout around the text is the larger gain |
