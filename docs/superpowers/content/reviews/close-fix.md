@@ -133,6 +133,7 @@ Two more explanations named "the runner-up" of an item that no longer has one; r
 
 ## Consequences
 
+- The drafts of speak.structure and world.money got the same change, because the build script writes the bank from the draft.
 - eng.safety has no `best` item left.
 - Topics with two question kinds instead of three (a warning, not an error): quality capability, mechanics failure, safety risk and culture, machining milling, cnc and workholding, joining defects, moulding materials, lines robots, industry40 integration, transformers supply, voice breath. A later writer can add one `best` item there with a runner-up that really holds. The test of the transformers bank now allows two kinds for the topic supply.
 
