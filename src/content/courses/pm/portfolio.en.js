@@ -82,6 +82,7 @@ export default {
           why: 'The board decides on the seams between projects; project detail drowns that out.',
         },
         {
+          lintOk: 'Losing the goals at the kick-off is a common belief about why programmes fail; the lesson points to the seams between projects.',
           q: 'Where do most programme failures happen?',
           options: ['Inside the largest project of the programme', 'In the teams that are given too few people', 'At the seams between projects', 'At the kick-off, when the goals are set'],
           answer: 'At the seams between projects',
@@ -679,7 +680,7 @@ export default {
         },
         {
           q: 'Why rank by value per scarce day rather than by total value?',
-          options: ['It shows what each day of your bottleneck people buys', 'It favours the biggest projects, which carry the strategy', 'It shows which department gets the largest share of the budget', 'It makes the risk of each project irrelevant'],
+          options: ['It shows what each day of your bottleneck people buys', 'It favours the biggest projects, which carry the strategy', 'It puts the smallest projects first, as they finish soonest', 'It makes the risk of each project irrelevant'],
           answer: 'It shows what each day of your bottleneck people buys',
           why: 'The scarce people are the constraint, so their days are the currency.',
         },
@@ -690,6 +691,7 @@ export default {
           why: 'It makes the trade-off visible and gives the choice to the person who owns both.',
         },
         {
+          lintOk: 'Budgets spread too thin is what a colleague would say first; the lesson says scarce people are the limit and switching eats time.',
           q: 'Why do twelve projects at half speed deliver less than six at full speed?',
           options: ['The budgets get split into pieces too small to use', 'The project managers are overloaded by the extra reporting', 'Switching and waiting eat the time', 'They don’t; the total output is the same'],
           answer: 'Switching and waiting eat the time',
@@ -1287,10 +1289,10 @@ export default {
           why: 'Early escalation with options leaves room to act; late escalation only reports damage.',
         },
         {
-          q: 'One steering group member never commits to anything. What is the most likely reason?',
+          q: 'One steering group member never commits to anything, not even to proposals they like. What is the most likely reason?',
           options: ['They are not interested', 'The papers arrive too late and are too unclear', 'They quietly disagree with the project goal', 'They lack a mandate from their own boss'],
           answer: 'They lack a mandate from their own boss',
-          why: 'People who cannot commit their department avoid deciding; fix the mandate, not the person.',
+          why: 'People who cannot commit their department avoid deciding, even when they like the proposal. Fix the mandate, not the person.',
         },
       ],
       practice: [
@@ -1436,10 +1438,11 @@ export default {
           why: 'The investment is €585k + €45k = €630k and the yearly saving 12 × €15k = €180k: 630 ÷ 180 = 3.5 years. 0.3 divides the wrong way round, 3.25 leaves out the installation, and 42 counts the months as years.',
         },
         {
+          lintOk: 'Fast-tracking is a real planning term (tasks partly in parallel) that sounds like getting round a slow approval.',
           q: 'A manager splits a €400k investment into eight requests of €50k, each within their own approval limit. What is this called?',
-          options: ['Rolling wave planning', 'Fast-tracking', 'Salami slicing', 'Capacity allocation'],
+          options: ['Phased investment', 'Fast-tracking', 'Salami slicing', 'Managing within tolerance'],
           answer: 'Salami slicing',
-          why: 'Cutting one investment into slices hides it from the level that should decide on it.',
+          why: 'Cutting one investment into slices hides it from the level that should decide on it. With phased investment that level does see the full amount.',
         },
         {
           q: 'Why should gatekeepers be the people who own the money and the people?',
@@ -1566,6 +1569,7 @@ export default {
       said: 'What you hear in projects: “What exactly are you asking us to decide?”',
       recall: [
         {
+          lintOk: 'Opening with method or progress is how many papers really start; the lesson puts the decision needed at the top.',
           q: 'You are writing a paper for the board that may only be one page. What goes at the top?',
           options: ['The background of the project', 'The decision you need', 'Your method and approach', 'A summary of the progress so far'],
           answer: 'The decision you need',
@@ -1642,6 +1646,7 @@ export default {
       title: 'Independent assurance and the PMO',
       pre: [
         {
+          lintOk: 'The supplier is on site daily and seems to see most, but has a stake in green; that is what this question tests.',
           q: 'A €6M ERP programme has reported green for nine months. Who is best placed to tell the board whether that green is real?',
           options: ['The programme manager, who knows the details of the programme best', 'The ERP supplier, whose consultants are on site daily', 'Someone independent of the programme, such as a reviewer', 'The finance department, which checks the programme’s invoices'],
           answer: 'Someone independent of the programme, such as a reviewer',
@@ -1857,6 +1862,7 @@ export default {
       said: 'What you hear in projects: “The project is closed. So who is watching the number now?”',
       recall: [
         {
+          lintOk: 'Seeing the consultant who designed it as owner is a real mistake, especially for a consultant; the lesson puts it in the line.',
           q: 'Who should own the benefit of a project?',
           options: ['The project lead who delivered the change', 'The consultant who designed the solution', 'The line manager whose KPI or budget carries it', 'The finance department that books the result monthly'],
           answer: 'The line manager whose KPI or budget carries it',
@@ -2164,9 +2170,9 @@ export default {
         },
         {
           q: 'After go-live of an ERP planning module you want to see early whether the benefits are coming. Which indicator is a leading one?',
-          options: ['The total stock value at the end of the financial year', 'On-time delivery to customers over the full year', 'The fall in total stock holding cost over the year', 'The share of orders planned in the system each week'],
+          options: ['The stock value at the end of each month', 'On-time delivery to customers, measured every week', 'The fall in stock holding cost per quarter', 'The share of orders planned in the system each week'],
           answer: 'The share of orders planned in the system each week',
-          why: 'It moves early and shows whether the business change happens; the others are end results.',
+          why: 'That share moves early and shows whether people really work differently. Stock and on-time delivery are end results, even when you measure them often.',
         },
         {
           q: 'All projects together claim €2M in savings; the cost lines in the P&L moved €0.8M. What do you check first?',
@@ -2321,9 +2327,9 @@ export default {
         {
           q: 'Why hold a post-investment review 12–18 months after start-up?',
           hint: 'Ask what is known after a year that was not known at approval.',
-          options: ['To decide on the bonus of the project manager', 'To assess the supplier for the next tender', 'To restart the project if the benefits come in too low', 'To compare actual with promised and feed future cases'],
+          options: ['To judge how well the project lead did the job', 'To close the project and release the team', 'To restart the project if the benefits come in too low', 'To compare actual with promised and feed future cases'],
           answer: 'To compare actual with promised and feed future cases',
-          why: 'It builds the reference class that makes the next business cases more realistic.',
+          why: 'It builds the reference class that makes the next business cases more realistic. The project itself was closed long before.',
         },
       ],
       practice: [

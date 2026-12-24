@@ -131,6 +131,7 @@ export default {
           "why": "What the project delivers is a business choice; how it is built is a technical one."
         },
         {
+          "lintOk": "A status email or signing off the design yourself is how people try to keep grip; the lesson asks for an owner and a visible check.",
           "q": "What does every deliverable need, so you have grip without the content knowledge?",
           "options": [
             "A detailed technical specification you write yourself",
@@ -884,15 +885,15 @@ export default {
           "why": "One A means it is clear who answers for the result."
         },
         {
-          "q": "A supplier says he will handle the risks himself. Why is “the supplier handles the risks” dangerous?",
+          "q": "A supplier says he will handle the risks himself. What is the biggest danger of that?",
           "options": [
-            "Suppliers rarely know enough about the risks of the client",
+            "You are then no longer accountable when things go wrong",
             "The client loses its right to a warranty that way",
             "The supplier will later charge for that as extra work",
             "The risks then get managed against the supplier’s goals"
           ],
           "answer": "The risks then get managed against the supplier’s goals",
-          "why": "The supplier’s goal, such as finishing on budget, isn’t always the client’s goal."
+          "why": "The supplier’s goal, such as finishing on budget, isn’t always the client’s goal. And you stay accountable: you delegate tasks, not answering for the result."
         },
         {
           "q": "An expert says: “We’ll skip that test, it’s technical.” What is the better reading?",
@@ -1112,6 +1113,7 @@ export default {
       "said": "What you hear in projects: “That’s not in scope.” Good to hear early; terrible to hear at go-live.",
       "recall": [
         {
+          "lintOk": "A familiar project sequence (goals, stakeholders and reviews) as an alternative to the five question areas.",
           "q": "What are the five areas of the question set, in order?",
           "options": [
             "Budget, resources, milestones, quality, communication",
@@ -1620,15 +1622,16 @@ export default {
       "said": "What you hear in projects: “Three weeks, if nothing goes wrong.” Something always does.",
       "recall": [
         {
+          "lintOk": "Sunk costs is a real thinking error in projects, about carrying on and not about estimating; the question tests telling the names apart.",
           "q": "An expert estimates his own task at four weeks, while similar tasks kept running late. Which thinking error is this?",
           "options": [
-            "Budget bias: planning first and sorting out the money later",
+            "Anchoring: sticking to the first number that was mentioned",
             "The planning fallacy: judging your own task too rosily",
-            "Horizon error: planning so far ahead that the plan goes stale",
-            "Caution: sizing risks so big that plans carry too much buffer"
+            "Confirmation bias: mostly seeing what supports your view",
+            "Sunk costs: carrying on because of what was already put in"
           ],
           "answer": "The planning fallacy: judging your own task too rosily",
-          "why": "Named by Kahneman and Tversky (1979); experts are not immune."
+          "why": "Named by Kahneman and Tversky (1979); experts are not immune. You recognise it by this: similar tasks ran late, and still the estimate for one’s own task comes out low."
         },
         {
           "q": "An optimistic estimate of 4 weeks, most likely 6, pessimistic 14. What is the weighted three-point estimate (PERT)?",
@@ -1768,6 +1771,7 @@ export default {
       "title": "Translating jargon back",
       "pre": [
         {
+          "lintOk": "Wanting to check the calculation yourself is the half-expert temptation the first lesson warns against.",
           "q": "The grid engineer says: “The short-circuit level at the connection point is too high for that switchgear.” What is the best reply for a project leader?",
           "options": [
             "“Okay, noted. Let’s keep going for now and pick this up again at the next meeting.”",
@@ -1883,6 +1887,7 @@ export default {
           "why": "A checklist for active listening; Paraphrasing and Inquiry do most of the translating work."
         },
         {
+          "lintOk": "Other useful question sets (owner and blocker, repeated why, scope and sign-off) that do not lead to date, cost and risk.",
           "q": "An expert uses jargon you don’t follow. Which three questions turn it into a project consequence?",
           "options": [
             "Who owns it, what does it need, where is it stuck?",
@@ -2378,6 +2383,7 @@ export default {
           "why": "Agreed criteria turn the argument into a comparison you can follow."
         },
         {
+          "lintOk": "Schedule figures and contract wording are real points of dispute; the lesson says the gap usually sits in judgements.",
           "q": "Where do most expert disagreements sit?",
           "options": [
             "In judgements and assumptions",
@@ -2401,6 +2407,7 @@ export default {
           "why": "How much cost counts against risk is a business priority, not a technical fact."
         },
         {
+          "lintOk": "Forwarding the whole thread seems thorough and is common; it steers the second expert, which the lesson warns against.",
           "q": "How do you brief a second-opinion expert?",
           "options": [
             "Tell them which side you lean towards, to save time",
@@ -2639,17 +2646,19 @@ export default {
           "why": "Blocks reduce switching and are easier to protect than a percentage."
         },
         {
+          "lintOk": "Recognition, colleagues and prospects are what people name themselves when asked what motivates them; Pink names three others.",
           "q": "You want to motivate a team of knowledge workers. Which three drivers does Daniel Pink name for knowledge work?",
           "options": [
-            "Money, status and security",
-            "Rules, rewards and deadlines",
+            "Recognition, good colleagues and career prospects",
+            "Rules, rewards and tight deadlines",
             "Feedback, targets and bonuses",
             "Autonomy, mastery and purpose"
           ],
           "answer": "Autonomy, mastery and purpose",
-          "why": "From Drive (2009), building on Deci and Ryan’s self-determination theory."
+          "why": "From Drive (2009), building on Deci and Ryan’s self-determination theory. Recognition and prospects are pleasant, but Pink looks for the drivers in the work itself."
         },
         {
+          "lintOk": "Giving autonomy over scope to create ownership sounds sensible; the lesson keeps scope with the project.",
           "q": "An expert wants to know what he is free to decide. Where do you give an expert autonomy?",
           "options": [
             "On the scope, so he feels ownership",
@@ -2893,6 +2902,7 @@ export default {
           "why": "Green outside, red inside."
         },
         {
+          "lintOk": "A sudden rise in meetings is a warning sign a colleague might name; it is not one of the three red flags.",
           "q": "Which of the three red flags is the strongest after months of building?",
           "options": [
             "No demo of anything working",
@@ -3118,16 +3128,17 @@ export default {
       "said": "What you hear in projects: “We’re at 70%.” The better question: “70% of what, and what can you show me?”",
       "recall": [
         {
+          "lintOk": "Too coarse is a believable objection to a percentage, but a yes-or-no milestone is coarser still; the lesson says it is an opinion.",
           "q": "Why is percent complete a weak measure outside your field?",
           "hint": "Picture a supplier telling you a part is 70% done. What would you want to ask?",
           "options": [
             "It is too coarse to base a decision on",
             "A percentage says nothing about cost",
-            "Suppliers calculate it differently, so you can’t compare",
+            "It usually comes out too low, because experts play it safe",
             "It is an opinion and tends to stall near 90%"
           ],
           "answer": "It is an opinion and tends to stall near 90%",
-          "why": "You can’t check it, and the last part of the work usually takes longest."
+          "why": "You can’t check it, and the last part of the work usually takes longest. That makes the work look further along than it is."
         },
         {
           "q": "When does a milestone count as done?",
@@ -3141,6 +3152,7 @@ export default {
           "why": "Evidence makes progress checkable without judging the content."
         },
         {
+          "lintOk": "Software versus hardware is a believable guess at two look-alike abbreviations; the difference is where and when.",
           "q": "What is the difference between FAT and SAT?",
           "options": [
             "FAT is at the supplier before shipping; SAT after installation on site",
@@ -3515,6 +3527,7 @@ export default {
       "title": "Communicating with stakeholders",
       "pre": [
         {
+          "lintOk": "Opening with an apology or with how it happened is common; the lesson says start with the conclusion.",
           "q": "You need to tell the factory director that energising slips by four weeks. How do you open?",
           "options": [
             "With the technical background, so he understands why it slipped",
@@ -3642,6 +3655,7 @@ export default {
           "why": "People judge competence partly from how confident you appear."
         },
         {
+          "lintOk": "Hedging everything to be safe is the habit the lesson warns against.",
           "q": "You report a status to the sponsor. What should you hedge?",
           "options": [
             "The facts, not the forecast",

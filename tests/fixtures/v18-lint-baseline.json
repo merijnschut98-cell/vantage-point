@@ -48,26 +48,16 @@
   "eng.gridplanning": {
     "offtopic": 17
   },
-  "pm.stuck": {
-    "offtopic": 31
-  },
-  "pm.lead": {
-    "offtopic": 14
-  },
+  "pm.stuck": {},
+  "pm.lead": {},
   "pm.perform": {},
   "pm.negotiate": {},
-  "pm.outside": {
-    "offtopic": 31
-  },
-  "pm.portfolio": {
-    "offtopic": 21
-  },
+  "pm.outside": {},
+  "pm.portfolio": {},
   "pm.consult": {
     "offtopic": 1
   },
-  "pm.agile": {
-    "offtopic": 31
-  },
+  "pm.agile": {},
   "pm.devops": {
     "offtopic": 1
   },

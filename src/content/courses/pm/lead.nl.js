@@ -1026,6 +1026,7 @@ export default {
       title: 'Feedback die aankomt',
       pre: [
         {
+          lintOk: 'Meteen en waar de groep bij is, is de gewone fout: de les zegt snel, maar onder vier ogen; alleen de woorden verschillen.',
           q: 'Een senior manager van de klant zat tijdens je workshop steeds op zijn telefoon, en het team zag het. Wanneer geef je het best feedback?',
           options: [
             'Meteen, waar de groep bij is, nu het nog vers is',
@@ -1404,7 +1405,7 @@ export default {
             'Om kritiek op jezelf vragen',
             'Kritiek geven zolang het nog vers is',
             'Lof geven, om krediet op te bouwen',
-            'Een kort beoordelingsgesprek inplannen met het hele team',
+            'Het model aan je team uitleggen',
           ],
           answer: 'Om kritiek op jezelf vragen',
           why: 'Zo laat je zien dat je kunt hebben wat je straks gaat geven.',
@@ -2407,14 +2408,15 @@ export default {
           q: 'De leerling zegt dat het karretje 6 minuten scheelde, niet de 10 die ze verwachtte. Wat vraag je dan?',
           options: [
             'Wat heb je van het verschil geleerd?',
-            'Waarom had je de plek van het karretje niet beter gepland?',
+            'Hoe halen we die andere 4 minuten er alsnog uit?',
             'Zal ik zeggen wat ik zou doen?',
             'Zullen we het karretje laten vallen en iets anders proberen?',
           ],
           answer: 'Wat heb je van het verschil geleerd?',
-          why: 'Het verschil tussen verwacht en werkelijk is waar het leren zit.',
+          why: 'Het verschil tussen verwacht en werkelijk is waar het leren zit. De ontbrekende minuten zijn pas aan de beurt bij de volgende stap.',
         },
         {
+          lintOk: 'Een coach die de obstakellijst beheert is een geloofwaardig misverstand: volgens de les is het proces van de leerling.',
           q: 'Waar is de coach bij Toyota Kata eigenaar van?',
           options: [
             'Het proces en de resultaten, want daarvoor wordt hij afgerekend',
@@ -2811,6 +2813,7 @@ export default {
       title: 'Coachen, instrueren of delegeren',
       pre: [
         {
+          lintOk: 'De vijf coachingsvragen komen uit een eerdere les; ze op een beginner loslaten is de verleiding die deze vraag test.',
           q: 'Een nieuwe operator heeft nog nooit een omstelling gedaan. Is coachen met vragen nu de beste aanpak?',
           options: [
             'Ja: vragen stellen werkt beter dan vertellen',
@@ -3170,13 +3173,13 @@ export default {
         {
           q: 'Welke opening klinkt het zelfverzekerdst in een overleg met senioren?',
           options: [
-            '“Sorry, misschien een domme vraag, maar…”',
+            '“Mag ik misschien even iets vragen over de cijfers?”',
             '“Ik ben maar de consultant, maar…”',
             '“Ik heb één vraag over de cijfers:”',
-            '“Misschien zit ik ernaast, maar wellicht…”',
+            '“Ik wil jullie niet ophouden, maar nog één ding over de cijfers:”',
           ],
           answer: '“Ik heb één vraag over de cijfers:”',
-          why: 'Excuses en voorbehouden maken je kleiner voordat je iets gezegd hebt.',
+          why: 'Excuses en voorbehouden maken je kleiner voordat je iets gezegd hebt. Ook een beleefd “mag ik misschien” of “ik wil jullie niet ophouden” doet dat.',
         },
         {
           q: 'Een senior manager vraagt iets wat je niet weet. Wat is het beste antwoord?',
@@ -3204,12 +3207,12 @@ export default {
           q: 'Wat doe je als eerste na een overleg dat slecht ging?',
           options: [
             'De feiten opschrijven, jouw aandeel, en wat je anders zou doen',
-            'Meteen de ander bellen om het uit te praten, nog voordat je zelf rustig bent',
-            'Iedereen uitleggen waarom het eigenlijk niet aan jou lag',
+            'De ander meteen bellen om het uit te praten',
+            'Het laten rusten en er volgende week op terugkomen',
             'Een lange mail sturen waarin je het overleg samenvat en je punten herhaalt',
           ],
           answer: 'De feiten opschrijven, jouw aandeel, en wat je anders zou doen',
-          why: 'Feiten stoppen het malen in je hoofd en geven je een concrete volgende stap.',
+          why: 'Feiten stoppen het malen in je hoofd en geven je een concrete volgende stap, zoals een kort bericht. Bel je meteen, dan praat je vanuit de emotie; na een week ligt het verhaal al vast.',
         },
         {
           kind: 'all',
@@ -3327,12 +3330,13 @@ export default {
       title: 'Hoe teams zich ontwikkelen',
       pre: [
         {
+          lintOk: 'Denken dat onenigheid betekent dat de consultant de grip kwijt is, is de echte zorg van een beginner; de les noemt het een normale fase.',
           q: 'Een nieuw projectteam is twee weken beleefd geweest; nu discussiëren mensen over hoe je stilstand meet. Wat betekent dit waarschijnlijk?',
           options: [
             'Misschien een overgang van forming naar storming, en dat is normaal',
-            'Het team faalt en heeft nieuwe leden nodig',
+            'Het team is te vroeg begonnen en moet elkaar eerst beter leren kennen',
             'De consultant heeft de grip op de overleggen verloren en moet ingrijpen',
-            'Het team presteert al en test elkaar voor de zekerheid',
+            'De groep past slecht bij elkaar en botst nu de beleefdheid eraf is',
           ],
           answer: 'Misschien een overgang van forming naar storming, en dat is normaal',
           why: 'Na een beleefde start is onenigheid over de aanpak een gewone volgende fase, en die kan gezond zijn.',
@@ -3458,7 +3462,7 @@ export default {
             'Het rust vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams',
             'Het is bedacht door een consultant en niet in onderzoek getoetst',
             'Het gaat over hoe een team begint, maar zegt niets over presteren',
-            'Het is gebaseerd op sportteams, dus het mist deadlines en budgetten',
+            'Het laat weg dat een team ook stopt en een afsluiting nodig heeft',
           ],
           answer: 'Het rust vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams',
           why: 'Tuckman zei dat zelf; de projectteams van Gersick lieten een ander patroon zien.',

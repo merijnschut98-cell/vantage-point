@@ -7,15 +7,15 @@ export default {
       "title": "Naming the problem",
       "pre": [
         {
-          "q": "On your project, actions slip for everyone on the team, by about the same amount, week after week. What is the most likely cause?",
+          "q": "The goal is clear and you ask about the actions every week. Yet they slip for everyone on the team, by about the same amount. What is the most likely cause?",
           "options": [
-            "Resistance to the change itself",
-            "An unclear goal for the work",
+            "Resistance to the change",
+            "Too little pressure from the sponsor",
             "People don’t have the hours",
-            "A weak project lead overall"
+            "A weak project lead"
           ],
           "answer": "People don’t have the hours",
-          "why": "When everyone slips evenly, it is usually capacity: too few hours for the work. Resistance shows up in some people, not all."
+          "why": "When everyone slips evenly, it is usually capacity: too few hours for the work. Resistance shows up in some people, not all, and more pressure does not free up hours."
         }
       ],
       "parts": [
@@ -378,6 +378,7 @@ export default {
           "why": "An open question about what stays unspoken brings up information that never comes out in the group."
         },
         {
+          "lintOk": "Doubting the sum is a real first reaction to a high PPC with slipping milestones; the lesson points to what PPC measures.",
           "q": "A team hits a PPC of 90% week after week, but the milestones keep slipping. What is a likely explanation?",
           "options": [
             "The sponsor set the milestones too ambitiously",
@@ -1073,6 +1074,7 @@ export default {
       "said": "What you hear in projects: “I need a number, not a range. Just give me your best guess.”",
       "recall": [
         {
+          "lintOk": "Putting it in writing seems reliable; the lesson says trust comes from a specific moment you keep, not from the channel.",
           "q": "You promise a client you will come back with the answer. What makes that promise worth trusting?",
           "options": [
             "You keep the timing vague, so you keep room to move",
@@ -1084,6 +1086,7 @@ export default {
           "why": "A kept promise builds trust; a vague one sounds like avoidance. “We should grab a coffee some time” is a promise nobody has to keep. “Thursday at ten” is one you do."
         },
         {
+          "lintOk": "Apologising with a promise, or reassuring, are the usual first messages; the lesson asks for facts and a next moment.",
           "q": "A supplier reports that tomorrow’s delivery will not arrive and you do not yet know why. What do you put in your first message to the client?",
           "options": [
             "A full analysis of the cause, with the evidence attached",
@@ -1106,6 +1109,7 @@ export default {
           "why": "Honest about the uncertainty, and still useful for the client’s decision."
         },
         {
+          "lintOk": "A cynical but common reading of saying what you don't know; the lesson says it shows judgement.",
           "q": "Why do senior people trust a consultant who separates what they know, think and don’t know?",
           "options": [
             "It shows judgement about how solid each claim is",
@@ -1348,6 +1352,7 @@ export default {
           "why": "For how their organisation works, the client is the best source."
         },
         {
+          "lintOk": "Escalation and sounding out the plan are believable hidden motives for the question; the lesson gives routes and ownership.",
           "q": "Why ask the client “Who would you talk to about this?”",
           "options": [
             "It tells you whom to escalate to later on",
@@ -1473,6 +1478,7 @@ export default {
       "title": "Acting under uncertainty",
       "pre": [
         {
+          "lintOk": "Rolling out and watching is what many teams really do; the lesson asks for a small test with a measure first.",
           "q": "You’re not sure whether a new planning rule will help. Which approach is usually best?",
           "options": [
             "Analyse more data until you are sure",
@@ -1615,12 +1621,12 @@ export default {
           "q": "Your team wants to experiment quickly. Which part never belongs in such an experiment?",
           "options": [
             "How planners confirm material",
-            "Where the planning board hangs",
-            "The order of the agenda items in the meeting",
+            "The order in which crews get their jobs",
+            "Who calls the customer when a job runs late",
             "The steps of a switching procedure"
           ],
           "answer": "The steps of a switching procedure",
-          "why": "Safety procedures, such as the steps for switching grid parts off and on safely, are not tested by trial and error."
+          "why": "Safety procedures, such as the steps for switching grid parts off and on safely, are not tested by trial and error. The other three you can simply undo after a bad week."
         },
         {
           "q": "A team tests a new way of working and introduces a second change at the same time. What goes wrong?",
@@ -2330,15 +2336,16 @@ export default {
         {
           "q": "What is the first thing to do when a client pushes hard?",
           "options": [
-            "Explain calmly why the delay isn’t your fault",
+            "Explain what caused the delay in the first place",
             "Promise to do your very best to make it work",
             "Slow down, acknowledge it, say when you’ll call back",
-            "Escalate immediately to their own boss to get support"
+            "Put two options forward at once and let them choose"
           ],
           "answer": "Slow down, acknowledge it, say when you’ll call back",
-          "why": "Calm and a clear moment to return beats defending or promising in the heat of it."
+          "why": "Calm and a clear moment to return beats defending or promising in the heat of it. Options come after that, once you know the facts."
         },
         {
+          "lintOk": "All four are questions one really asks under pressure; only asking what must be shown reaches the need.",
           "q": "Which question often reveals that the real need is smaller than the demand?",
           "options": [
             "“What do you need to show on Monday?”",
@@ -2592,6 +2599,7 @@ export default {
           "why": "With a name, a date and a visible result, a vague yes can no longer hide."
         },
         {
+          "lintOk": "Asking whether someone agrees produces the yes that later becomes a pocket veto; the question tests that difference.",
           "q": "Which question in a conversation before the steering group helps prevent a pocket veto?",
           "options": [
             "“Do you agree with the plan?”",
@@ -2650,12 +2658,12 @@ export default {
           "q": "Someone nods in the steering group, but you suspect their own boss thinks differently. Which question to that person helps most?",
           "options": [
             "“Who else needs to be behind this?”",
-            "“Can you promise me you will carry it out?”",
+            "“Are you fully behind this yourself?”",
             "“Why did you not say this in the meeting?”",
             "“Shall I ask your boss myself?”"
           ],
           "answer": "“Who else needs to be behind this?”",
-          "why": "Asking who else needs to be behind it brings the real decider into view without blaming anyone; the other questions press or go around the person."
+          "why": "Asking who else needs to be behind it brings the real decider into view without blaming anyone. Asking about their own support gets you another yes; the other two blame or go around the person."
         }
       ],
       "practice": [
@@ -3492,6 +3500,7 @@ export default {
       "title": "Resetting a failing project",
       "pre": [
         {
+          "lintOk": "Putting the decision off is what really happens in reset talks; knowing it is no success is what is tested.",
           "q": "Which outcome of a reset conversation, an honest talk with the sponsor about a failing project, can count as a success?",
           "options": [
             "Stopping the project",
@@ -3599,10 +3608,10 @@ export default {
         {
           "q": "In a reset conversation you also name your own part in the honest assessment. Why?",
           "options": [
-            "The sponsor can then not hold it against you later",
+            "Then the sponsor cannot hold it against you later",
             "It makes the rest of the assessment credible",
-            "It protects the client from questions of blame",
-            "The conversation can then skip the other causes"
+            "It keeps the people on your team out of the assessment",
+            "It softens the bad news for the sponsor"
           ],
           "answer": "It makes the rest of the assessment credible",
           "why": "When you name your own mistakes, the sponsor trusts your view of the rest."
@@ -3610,13 +3619,13 @@ export default {
         {
           "q": "You have to tell the sponsor the project can’t be saved as it runs. Whom do you talk to before that?",
           "options": [
-            "A few key people from the project team",
-            "The sponsor’s boss",
+            "Your project team",
+            "The steering group",
             "Your own manager",
-            "The client, so they are not surprised"
+            "Nobody, the sponsor first"
           ],
           "answer": "Your own manager",
-          "why": "Your firm should not be surprised, and your manager can help you prepare."
+          "why": "Your firm should not be surprised, and your manager can help you prepare. If the team or the steering group hears it earlier, it may reach the sponsor before you do."
         },
         {
           "q": "After a reset you write the new agreement, the re-contract. What goes into it?",
@@ -3887,15 +3896,16 @@ export default {
           "why": "MoSCoW only works if a large part is not a must; that is the room for setbacks."
         },
         {
+          "lintOk": "Slipping in a small wish is the usual temptation during recovery; the lesson puts it on a list for later.",
           "q": "During the recovery a new wish comes in. What do you usually do?",
           "options": [
             "Pick it up straight away if it is small enough",
             "Draw up the whole recovery plan again",
-            "Let the sponsor choose between the wish and the recovery",
+            "Swap it for an equally large must have in the recovery",
             "Put it on a list for after the recovery"
           ],
           "answer": "Put it on a list for after the recovery",
-          "why": "Keeping new wishes out protects the must haves and the team."
+          "why": "Keeping new wishes out protects the must haves and the team. Swapping out a must have hits the very thing you need for the result."
         },
         {
           "q": "Which agreement do you make in advance in case the recovery does not work?",

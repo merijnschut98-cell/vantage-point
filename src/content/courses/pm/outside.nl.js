@@ -131,6 +131,7 @@ export default {
           "why": "Wat het project oplevert is een zakelijke keuze; hoe het gebouwd wordt een technische."
         },
         {
+          "lintOk": "Een statusmail of zelf tekenen voor het ontwerp is hoe mensen grip proberen te houden; de les vraagt een eigenaar en zichtbare controle.",
           "q": "Wat heeft elke oplevering nodig, zodat je grip hebt zonder de inhoud te kennen?",
           "options": [
             "Een uitgebreide technische specificatie die je zelf schrijft",
@@ -642,6 +643,7 @@ export default {
           "why": "Mensen leren dat je geen eigen redenen hebt, alleen het gewicht van een ander."
         },
         {
+          "lintOk": "Uitgebreid uitleggen is de gewone reflex na een gemiste belofte; de les zegt dat vertrouwen via nagekomen beloftes terugkomt.",
           "q": "Je bent een belofte aan een expert niet nagekomen. Wat herstelt het vertrouwen het snelst?",
           "options": [
             "Het kort benoemen, en daarna de volgende beloftes precies nakomen",
@@ -758,6 +760,7 @@ export default {
       "title": "Wat je nooit uit handen geeft",
       "pre": [
         {
+          "lintOk": "Programmeur en veiligheidskundige zijn de logische technische beslissers; de les legt het aanvaarden van risico bij de eindverantwoordelijke.",
           "q": "De automatiseringsleverancier stelt voor de tweede veiligheidstest te schrappen “omdat de eerste goed ging”. Wie hoort dat uiteindelijk te beslissen?",
           "options": [
             "De leverancier, want die kent de cel het best",
@@ -873,6 +876,7 @@ export default {
           "why": "Geef je die weg, dan rapporteer je over het project in plaats van het te leiden."
         },
         {
+          "lintOk": "Twee of zoveel als nodig zijn de echte misverstanden over de A in RACI.",
           "q": "Je maakt een RACI voor een oplevering. Hoeveel mensen zijn daarin Accountable voor een taak?",
           "options": [
             "Precies één",
@@ -884,15 +888,16 @@ export default {
           "why": "Eén A betekent dat duidelijk is wie voor het resultaat instaat."
         },
         {
-          "q": "Een leverancier zegt dat hij de risico’s zelf regelt. Waarom is “de leverancier regelt de risico’s” gevaarlijk?",
+          "lintOk": "Verlies van garantie is een geloofwaardige zakelijke zorg bij risico’s bij de leverancier; de les wijst op verschil in doelen.",
+          "q": "Een leverancier zegt dat hij de risico’s zelf regelt. Wat is het grootste gevaar daarvan?",
           "options": [
-            "Leveranciers weten zelden genoeg van de risico’s van de klant",
+            "Dan ben jij niet langer eindverantwoordelijk als het misgaat",
             "De klant verliest daardoor het recht op garantie",
             "De leverancier brengt dat later als meerwerk in rekening",
             "Dan worden de risico’s beheerst tegen de doelen van de leverancier"
           ],
           "answer": "Dan worden de risico’s beheerst tegen de doelen van de leverancier",
-          "why": "Het doel van de leverancier, zoals binnen budget blijven, is niet altijd het doel van de klant."
+          "why": "Het doel van de leverancier, zoals binnen budget blijven, is niet altijd het doel van de klant. En jij blijft eindverantwoordelijk: je delegeert taken, niet het instaan voor het resultaat."
         },
         {
           "q": "Een expert zegt: “Die test slaan we over, dat is technisch.” Wat is de betere lezing?",
@@ -1112,6 +1117,7 @@ export default {
       "said": "Wat je hoort in projecten: “Dat zit niet in de scope.” Fijn om vroeg te horen; vreselijk om bij livegang te horen.",
       "recall": [
         {
+          "lintOk": "Bekende reeksen uit projectwerk (de bouwfasen, doelen en stakeholders) als alternatief voor de vijf vraaggebieden.",
           "q": "Wat zijn de vijf gebieden van de vragenset, op volgorde?",
           "options": [
             "Budget, middelen, mijlpalen, kwaliteit, communicatie",
@@ -1134,6 +1140,7 @@ export default {
           "why": "Misverstanden zitten in wat de ene partij erbij denkt en de andere niet."
         },
         {
+          "lintOk": "Vertrouwelijkheid is een geloofwaardige reden om apart te vragen; de les noemt de invloed van de senior stem.",
           "q": "Waarom vraag je experts één voor één naar risico’s in plaats van in een groep?",
           "options": [
             "Zo weet je wie welk risico op zijn naam krijgt",
@@ -1516,6 +1523,7 @@ export default {
       "title": "Schattingen toetsen zonder vakkennis",
       "pre": [
         {
+          "lintOk": "Een vaste opslag van 50% is een bekende vuistregel die experts noemen; de les vraagt bandbreedte en eerdere klussen.",
           "q": "Een programmeur schat de koppeling op “drie weken”. Jij kunt de code niet beoordelen. Wat is de nuttigste volgende stap?",
           "options": [
             "Vragen om een bandbreedte en naar eerdere vergelijkbare koppelingen",
@@ -1620,15 +1628,16 @@ export default {
       "said": "Wat je hoort in projecten: “Drie weken, als er niks misgaat.” Er gaat altijd iets mis.",
       "recall": [
         {
+          "lintOk": "Verzonken kosten is een echte denkfout in projecten, over doorgaan en niet over schatten; de vraag test of je de namen uit elkaar houdt.",
           "q": "Een expert schat zijn eigen taak op vier weken, terwijl vergelijkbare taken steeds uitliepen. Welke denkfout is dit?",
           "options": [
-            "Budgetbias: eerst plannen en pas later het geld regelen",
+            "Het ankereffect: blijven hangen bij het eerste getal dat viel",
             "De planningsdrogreden: je eigen taak te rooskleurig inschatten",
-            "Horizonfout: zo ver vooruit plannen dat het plan veroudert",
-            "Voorzichtigheid: risico’s zo groot inschatten dat er te veel buffer komt"
+            "De bevestigingsfout: vooral zien wat je mening steunt",
+            "Verzonken kosten: doorgaan om wat er al in gestoken is"
           ],
           "answer": "De planningsdrogreden: je eigen taak te rooskleurig inschatten",
-          "why": "Benoemd door Kahneman en Tversky (1979); experts zijn er niet immuun voor."
+          "why": "Benoemd door Kahneman en Tversky (1979); experts zijn er niet immuun voor. Je herkent hem hieraan: vergelijkbare taken liepen uit, en toch valt de schatting voor de eigen taak laag uit."
         },
         {
           "q": "Een optimistische schatting van 4 weken, meest waarschijnlijk 6, pessimistisch 14. Wat is de gewogen driepuntsschatting (PERT)?",
@@ -1653,6 +1662,7 @@ export default {
           "why": "Eerdere uitkomsten van vergelijkbaar werk zijn een betere toets dan alleen redeneren vanuit het plan."
         },
         {
+          "lintOk": "De kortste of langste schatting nemen doen projectleiders echt; de les vraagt eerst naar het verschil.",
           "q": "Twee experts geven onafhankelijke schattingen: 4 weken en 10 weken. Wat doe je?",
           "options": [
             "Vragen wat de een ziet dat de ander niet ziet",
@@ -1768,6 +1778,7 @@ export default {
       "title": "Jargon terugvertalen",
       "pre": [
         {
+          "lintOk": "Zelf de berekening willen nalopen is de verleiding om halve expert te worden, waar de eerste les voor waarschuwt.",
           "q": "De netengineer zegt: “Het kortsluitvermogen op het aansluitpunt is te hoog voor die schakelinstallatie.” Wat is het beste antwoord voor een projectleider?",
           "options": [
             "“Oké, genoteerd. Laten we doorgaan en het volgend overleg weer oppakken.”",
@@ -1883,6 +1894,7 @@ export default {
           "why": "Een checklist voor actief luisteren; parafraseren en doorvragen (Inquiry) doen het meeste vertaalwerk."
         },
         {
+          "lintOk": "Andere bekende drietallen (eigenaar en blokkade, vijf keer waarom, scope en aftekenen): nuttige vragen die niet tot datum, kosten en risico leiden.",
           "q": "Een expert gebruikt jargon dat je niet volgt. Welke drie vragen maken er een gevolg voor het project van?",
           "options": [
             "Wie is eigenaar, wat is er nodig, waar zit het vast?",
@@ -2378,6 +2390,7 @@ export default {
           "why": "Afgesproken criteria maken van de ruzie een vergelijking die je kunt volgen."
         },
         {
+          "lintOk": "Planningscijfers en contracttekst zijn echte twistpunten in projecten; de les zegt dat het verschil meestal in oordelen zit.",
           "q": "Waar zitten de meeste meningsverschillen tussen experts?",
           "options": [
             "In oordelen en aannames",
@@ -2389,6 +2402,7 @@ export default {
           "why": "Feiten kun je controleren; experts verschillen in wat ze betekenen en wat er gaat gebeuren."
         },
         {
+          "lintOk": "Wie de spreadsheet bouwt bepaalt in de praktijk vaak stil de gewichten; de les legt die bij de sponsor.",
           "q": "Wie hoort de gewichten in een gewogen score vast te stellen?",
           "hint": "Bedenk wie ermee moet leven als prijs zwaarder gaat tellen dan kwaliteit.",
           "options": [
@@ -2639,15 +2653,16 @@ export default {
           "why": "Blokken verminderen het wisselen en zijn makkelijker te beschermen dan een percentage."
         },
         {
+          "lintOk": "Waardering, collega’s en doorgroeien zijn wat mensen zelf noemen als hun gevraagd wordt wat motiveert; Pink noemt drie andere.",
           "q": "Je wilt een team van kenniswerkers motiveren. Welke drie drijfveren noemt Daniel Pink voor kenniswerk?",
           "options": [
-            "Geld, status en zekerheid",
+            "Waardering, fijne collega’s en doorgroeikansen",
             "Regels, beloningen en strakke deadlines",
             "Feedback, doelen en bonussen",
             "Autonomie, meesterschap en zingeving"
           ],
           "answer": "Autonomie, meesterschap en zingeving",
-          "why": "Uit Drive (2009), voortbouwend op de zelfdeterminatietheorie van Deci en Ryan."
+          "why": "Uit Drive (2009), voortbouwend op de zelfdeterminatietheorie van Deci en Ryan. Waardering en doorgroeien zijn prettig, maar Pink zoekt de drijfveren in het werk zelf."
         },
         {
           "q": "Een expert wil weten waar hij vrij in is. Waarin geef je een expert autonomie?",
@@ -3016,6 +3031,7 @@ export default {
       "title": "Voortgang meten zonder vakkennis",
       "pre": [
         {
+          "lintOk": "Extra uren melden is een heel gewone voortgangsmelding; de les meet aan wat aantoonbaar af is.",
           "q": "Welke voortgangsmelding geeft je de meeste grip als je het werk niet kunt beoordelen?",
           "options": [
             "“We zitten op 70% gereed, iets voor op wat we gepland hadden.”",
@@ -3118,16 +3134,17 @@ export default {
       "said": "Wat je hoort in projecten: “We zitten op 70%.” De betere vraag: “70% van wat, en wat kun je me laten zien?”",
       "recall": [
         {
+          "lintOk": "Te grof is een geloofwaardig bezwaar tegen een percentage, maar een mijlpaal van ja of nee is nog grover; de les zegt dat het een mening is.",
           "q": "Waarom is percentage gereed buiten je vak een zwakke maat?",
           "hint": "Stel dat een leverancier zegt dat een onderdeel voor 70% klaar is. Wat zou je dan willen vragen?",
           "options": [
             "Het is te grof om er een besluit op te baseren",
             "Een percentage zegt niets over de kosten",
-            "Leveranciers rekenen het allemaal anders uit, dus je kunt niet vergelijken",
+            "Het valt meestal te laag uit, omdat experts zich indekken",
             "Het is een mening en blijft vaak rond de 90% hangen"
           ],
           "answer": "Het is een mening en blijft vaak rond de 90% hangen",
-          "why": "Je kunt het niet controleren, en het laatste deel van het werk duurt meestal het langst."
+          "why": "Je kunt het niet controleren, en het laatste deel van het werk duurt meestal het langst. Daardoor lijkt het werk juist verder dan het is."
         },
         {
           "q": "Wanneer telt een mijlpaal als af?",
@@ -3515,6 +3532,7 @@ export default {
       "title": "Communiceren met stakeholders",
       "pre": [
         {
+          "lintOk": "Beginnen met excuses of met hoe het ontstond doen veel mensen; de les zegt begin met de conclusie.",
           "q": "Je moet de fabrieksdirecteur vertellen dat het inschakelen vier weken opschuift. Hoe begin je?",
           "options": [
             "Met de technische achtergrond, zodat hij goed snapt waarom het uitloopt",

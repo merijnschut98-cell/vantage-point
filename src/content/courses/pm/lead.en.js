@@ -635,6 +635,7 @@ export default {
           why: 'Help, information, visibility or time saved: you trade what they value for what you need.',
         },
         {
+          lintOk: 'Starting with the people already in favour is the usual mistake this question tests; the card calls them \'for\', not \'in favour\'.',
           q: 'You want to push through a change and do not have time for everyone. Whom do you usually try to win first?',
           options: [
             'The most senior person in the room, because the rest of the team follows their lead',
@@ -1404,7 +1405,7 @@ export default {
             'Ask for criticism of yourself',
             'Give criticism while it is still fresh',
             'Give praise, to build up credit',
-            'Schedule a short appraisal conversation with the whole team',
+            'Explain the model to your team',
           ],
           answer: 'Ask for criticism of yourself',
           why: 'It shows you can take what you are about to give.',
@@ -2144,6 +2145,7 @@ export default {
           why: '“That sounds frustrating” reflects; “so the forms cost more than they saved” paraphrases.',
         },
         {
+          lintOk: 'A believable other reason against \'why\' questions; the lesson\'s reason is that they sound like blame.',
           q: 'Why avoid “why” questions when emotions run high?',
           options: [
             'They are too vague; people don’t know what you want to hear',
@@ -2404,15 +2406,16 @@ export default {
           why: 'Target, actual, obstacles, next step with a prediction, then when we go and see.',
         },
         {
+          lintOk: 'The coach handing out his own answer is the pitfall the card names; only the words differ.',
           q: 'The learner says the trolley saved 6 minutes, not the 10 she expected. What do you ask next?',
           options: [
             'What did you learn from the difference?',
-            'Why didn’t you plan the trolley’s place better?',
+            'How do we still get those other 4 minutes?',
             'Shall I tell you what I would do?',
             'Shall we drop the trolley and try something else?',
           ],
           answer: 'What did you learn from the difference?',
-          why: 'The gap between expected and actual is where the learning is.',
+          why: 'The gap between expected and actual is where the learning is. The missing minutes get their turn in the next step.',
         },
         {
           q: 'What does the coach own in Toyota Kata?',
@@ -3168,15 +3171,16 @@ export default {
       said: 'What you hear in projects: “I don’t know yet. I’ll come back to you on Thursday.”',
       recall: [
         {
+          lintOk: 'A common self-shrinking opening of a junior consultant; exactly the kind of hedge the lesson warns about.',
           q: 'Which opening sounds most confident in a meeting with senior people?',
           options: [
-            '“Sorry, this may be a stupid question, but…”',
+            '“Could I maybe just ask something about the numbers?”',
             '“I’m just the consultant, but…”',
             '“I have one question about the numbers:”',
-            '“I could be wrong, but maybe…”',
+            '“I don’t want to hold you up, but one thing about the numbers:”',
           ],
           answer: '“I have one question about the numbers:”',
-          why: 'Apologies and hedges shrink you before you’ve said anything.',
+          why: 'Apologies and hedges shrink you before you’ve said anything. A polite “could I maybe” or “I don’t want to hold you up” does the same.',
         },
         {
           q: 'A senior manager asks something you don’t know. What is the best answer?',
@@ -3204,12 +3208,12 @@ export default {
           q: 'What do you do first after a meeting that went badly?',
           options: [
             'Write down the facts, your part, and what you’d do differently',
-            'Call the other person right away to talk it out, before you have calmed down yourself',
-            'Explain to everyone why it wasn’t really your fault',
+            'Call the other person right away to talk it out',
+            'Let it rest and come back to it next week',
             'Send a long e-mail summarising the meeting and repeating your points',
           ],
           answer: 'Write down the facts, your part, and what you’d do differently',
-          why: 'Facts calm the replaying in your head and give you a concrete next step.',
+          why: 'Facts calm the replaying in your head and give you a concrete next step, such as a short message. Call right away and the emotion does the talking; after a week the story has already set.',
         },
         {
           kind: 'all',
@@ -3330,9 +3334,9 @@ export default {
           q: 'A new project team has been polite for two weeks; now people argue about how to measure downtime. What does this most likely mean?',
           options: [
             'Possibly a move from forming into storming, which is normal',
-            'The team is failing and needs new members',
+            'The team started too early and needs to get to know one another first',
             'The consultant has lost control of the meetings and should step in',
-            'The team is already performing and is testing one another to be safe',
+            'The group is a poor match and clashes now that the politeness is gone',
           ],
           answer: 'Possibly a move from forming into storming, which is normal',
           why: 'After a polite start, disagreement about methods is a common next phase, and it can be healthy.',
@@ -3453,12 +3457,13 @@ export default {
           hint: 'Count the team’s own time, from its first week to its deadline.',
         },
         {
+          lintOk: 'A believable criticism of a well-known management model; the card says Tuckman built it on a review of research.',
           q: 'What is a fair criticism of Tuckman’s model?',
           options: [
             'It rests mainly on therapy, training and lab groups, not work teams',
             'It was invented by a consultant and not tested in research',
             'It deals with how a team starts, but says nothing about performing',
-            'It was based on sports teams, so it misses deadlines and budgets',
+            'It leaves out that teams also stop and need a proper ending',
           ],
           answer: 'It rests mainly on therapy, training and lab groups, not work teams',
           why: 'Tuckman said so himself; Gersick’s project teams showed a different pattern.',
@@ -3697,6 +3702,7 @@ export default {
           why: 'Without trust there is no open conflict, and without conflict no real commitment.',
         },
         {
+          lintOk: 'A believable warning sign that says nothing about commitment; the card names actions without owners and reopened decisions.',
           q: 'Your team seems to agree, but little happens. Which is a sign of missing commitment?',
           options: [
             'Heated discussions in the meeting about the method',
@@ -3974,6 +3980,7 @@ export default {
           hint: 'Check what a high score on these statements means before you add them up.',
         },
         {
+          lintOk: 'A reply people really give; it closes the subject instead of thanking and asking, which the card teaches.',
           q: 'Someone raises a problem in your meeting. Which response best builds psychological safety?',
           options: [
             '“Why didn’t you raise this earlier?”',

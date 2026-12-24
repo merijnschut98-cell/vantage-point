@@ -94,6 +94,7 @@ export default {
           why: 'Vermenigvuldig de drie kansen: 0,95 × 0,85 × 0,75 = 0,61. Alleen het zwakste project (75%) of het gemiddelde (85%) vergeet dat alle drie het moeten halen, en door de drie risico’s van 100% af te trekken combineer je de kansen niet goed.',
         },
         {
+          lintOk: 'Alleen het kritieke pad volgen is een echte projectreflex; de les vraagt per afhankelijkheid een eigenaar, datum en gevolg.',
           q: 'Wat moet er in elke regel van een afhankelijkhedenlijst staan?',
           hint: 'Denk aan de laatste keer dat je op een ander team wachtte. Wat had je vooraf willen weten?',
           options: ['Een eigenaar, een datum, en wat er gebeurt als het uitloopt', 'Vooral de punten op het kritieke pad (de keten taken die de einddatum bepaalt)', 'Een risicoscore volgens de standaardmatrix van het programma', 'De namen van beide teams en hun projectleiders'],
@@ -153,6 +154,7 @@ export default {
       title: 'Een programma sturen met MSP',
       pre: [
         {
+          lintOk: 'Het programmabureau verzamelt de cijfers en lijkt daarom verantwoordelijk; de les legt dat bij de SRO.',
           q: 'Wie is in MSP, de Britse programmamethode, eindverantwoordelijk voor de baten van een programma?',
           hint: 'Vraag bij elke rol wat je die persoon kunt verwijten als de baten uitblijven.',
           options: ['De Senior Responsible Owner, een senior manager uit de business', 'De programmamanager, die het dagelijkse werk en de planning draait', 'De projectmanagers samen, per project voor zijn eigen deel ervan', 'Het programmabureau, dat de rapportages en cijfers verzamelt'],
@@ -679,7 +681,7 @@ export default {
         },
         {
           q: 'Waarom rangschik je op waarde per schaarse dag en niet op totale waarde?',
-          options: ['Het laat zien wat elke dag van je bottleneckmensen oplevert', 'Het bevoordeelt de grootste projecten, die de strategie dragen', 'Het laat zien welke afdeling het grootste deel van het budget krijgt', 'Dan doet het risico van elk project er niet meer toe'],
+          options: ['Het laat zien wat elke dag van je bottleneckmensen oplevert', 'Het bevoordeelt de grootste projecten, die de strategie dragen', 'Het zet de kleinste projecten voorop, want die zijn het snelst af', 'Dan doet het risico van elk project er niet meer toe'],
           answer: 'Het laat zien wat elke dag van je bottleneckmensen oplevert',
           why: 'De schaarse mensen zijn de beperking, dus hun dagen zijn de munteenheid.',
         },
@@ -690,6 +692,7 @@ export default {
           why: 'Het maakt de afweging zichtbaar en legt de keuze bij degene die over allebei gaat.',
         },
         {
+          lintOk: 'Versnipperd budget is wat een collega eerst noemt; volgens de les zijn schaarse mensen de grens en kost schakelen en wachten de tijd.',
           q: 'Waarom leveren twaalf projecten op halve snelheid minder op dan zes op volle snelheid?',
           options: ['De budgetten worden in te kleine stukjes verdeeld', 'De projectmanagers raken overbelast door extra rapportages', 'Schakelen en wachten eten de tijd op', 'Dat is niet zo; de totale output is hetzelfde'],
           answer: 'Schakelen en wachten eten de tijd op',
@@ -903,6 +906,7 @@ export default {
       title: 'Kosten van vertraging: wat wachten kost',
       pre: [
         {
+          lintOk: 'Allebei tegelijk op halve snelheid is de gewone reflex van een portfolio; juist die kost bij deze vraag geld.',
           q: 'Twee capexprojecten hebben elk 3 maanden van hetzelfde engineeringteam nodig. Project A bespaart € 40k per maand zodra het live is, project B € 10k per maand. Welke volgorde kost het minst?',
           options: ['B eerst, omdat dat het kleinere en veiligere project is', 'Maakt niet uit, want de totale besparing is uiteindelijk gelijk', 'A eerst, want wachten kost bij A het meest per maand', 'Allebei op halve snelheid, zodat ze allebei eerder verdienen'],
           answer: 'A eerst, want wachten kost bij A het meest per maand',
@@ -1287,10 +1291,11 @@ export default {
           why: 'Vroeg escaleren met opties laat ruimte om te handelen; laat escaleren meldt alleen schade.',
         },
         {
-          q: 'Eén lid van de stuurgroep legt zich nooit ergens op vast. Wat is de meest waarschijnlijke reden?',
+          lintOk: 'Stille onenigheid is de eerste verklaring die een collega geeft; de vraag zegt dat hij de voorstellen goed vindt, en de les wijst op mandaat.',
+          q: 'Eén lid van de stuurgroep legt zich nooit ergens op vast, ook niet bij voorstellen die hij goed vindt. Wat is de meest waarschijnlijke reden?',
           options: ['Hij is niet geïnteresseerd', 'De stukken komen te laat en zijn te onduidelijk', 'Hij is het stilletjes niet eens met het projectdoel', 'Hij mist mandaat van zijn eigen baas'],
           answer: 'Hij mist mandaat van zijn eigen baas',
-          why: 'Wie zijn afdeling niet kan committeren, ontloopt besluiten; los het mandaat op, niet de persoon.',
+          why: 'Wie zijn afdeling niet kan committeren, ontloopt besluiten, ook als hij het voorstel goed vindt. Los het mandaat op, niet de persoon.',
         },
       ],
       practice: [
@@ -1436,10 +1441,11 @@ export default {
           why: 'De investering is € 585k + € 45k = € 630k en de jaarlijkse besparing 12 × € 15k = € 180k: 630 ÷ 180 = 3,5 jaar. 0,3 deelt andersom, 3,25 laat de installatie weg en 42 telt de maanden als jaren.',
         },
         {
+          lintOk: 'Gefaseerd investeren lijkt op opknippen, maar dan ziet het bevoegde niveau het hele bedrag; de uitleg noemt dat verschil.',
           q: 'Een manager knipt een investering van € 400k op in acht aanvragen van € 50k, elk binnen zijn eigen goedkeuringsgrens. Hoe heet dit?',
-          options: ['Rolling wave-planning', 'Fast-tracking', 'Salamitactiek', 'Capaciteitstoewijzing'],
+          options: ['Gefaseerd investeren', 'Fast-tracking', 'Salamitactiek', 'Sturen binnen tolerantie'],
           answer: 'Salamitactiek',
-          why: 'Eén investering in plakjes snijden verbergt hem voor het niveau dat erover hoort te beslissen.',
+          why: 'Eén investering in plakjes snijden verbergt hem voor het niveau dat erover hoort te beslissen. Bij gefaseerd investeren ziet dat niveau wel het hele bedrag.',
         },
         {
           q: 'Waarom moeten poortwachters de mensen zijn die over het geld en de mensen gaan?',
@@ -1566,6 +1572,7 @@ export default {
       said: 'Wat je hoort in projecten: “Waar vraag je ons nu precies over te beslissen?”',
       recall: [
         {
+          lintOk: 'Methode of voortgang bovenaan zetten is hoe veel stukken echt beginnen; de les zet het gevraagde besluit bovenaan.',
           q: 'Je schrijft een stuk voor het MT dat maar één pagina mag zijn. Wat zet je bovenaan?',
           options: ['De achtergrond van het project', 'Het besluit dat je nodig hebt', 'Je methode en aanpak', 'Een samenvatting van de voortgang'],
           answer: 'Het besluit dat je nodig hebt',
@@ -1642,6 +1649,7 @@ export default {
       title: 'Onafhankelijke toetsing en het PMO',
       pre: [
         {
+          lintOk: 'De leverancier is dagelijks ter plekke en lijkt het beste zicht te hebben, maar heeft belang bij groen; dat test deze vraag.',
           q: 'Een ERP-programma van € 6 miljoen meldt al negen maanden groen. Wie kan de directie het best vertellen of dat groen echt is?',
           options: ['De programmamanager, die de details van het programma het best kent', 'De ERP-leverancier, wiens consultants dagelijks op locatie zijn', 'Iemand die los staat van het programma, zoals een reviewer', 'De afdeling finance, die de facturen van het programma controleert'],
           answer: 'Iemand die los staat van het programma, zoals een reviewer',
@@ -1790,6 +1798,7 @@ export default {
       title: 'Van output naar baten',
       pre: [
         {
+          lintOk: 'Scopewijzigingen tijdens het ontwerp zijn een geloofwaardige verklaring voor verloren baten; de les wijst op het jaar na de afsluiting.',
           q: 'Wanneer gaan de meeste baten van een project verloren?',
           options: ['Tijdens het ontwerp, als de scope wordt aangepast', 'In het jaar nadat het project is afgesloten', 'Tijdens de pilot, als de eerste tegenvallers opduiken', 'Bij het schrijven van de businesscase (kosten en baten op papier)'],
           answer: 'In het jaar nadat het project is afgesloten',
@@ -1857,6 +1866,7 @@ export default {
       said: 'Wat je hoort in projecten: “Het project is afgesloten. Wie houdt dat getal nu eigenlijk in de gaten?”',
       recall: [
         {
+          lintOk: 'De consultant die het bedacht als eigenaar zien is een echte vergissing, zeker voor een consultant; de les legt het bij de lijn.',
           q: 'Wie hoort eigenaar te zijn van de baten van een project?',
           options: ['De projectleider die de verandering opleverde', 'De consultant die de oplossing ontwierp', 'De lijnmanager op wiens KPI of budget het landt', 'De afdeling finance die het resultaat maandelijks boekt'],
           answer: 'De lijnmanager op wiens KPI of budget het landt',
@@ -2164,9 +2174,9 @@ export default {
         },
         {
           q: 'Je wilt na de livegang van een ERP-planningsmodule vroeg zien of de baten komen. Welke indicator is voorlopend?',
-          options: ['De voorraadwaarde aan het eind van het boekjaar', 'De leverbetrouwbaarheid naar klanten, gemeten over het hele jaar', 'De daling van de totale voorraadkosten over het jaar', 'Het aandeel orders dat elke week in het systeem gepland wordt'],
+          options: ['De voorraadwaarde aan het eind van elke maand', 'De leverbetrouwbaarheid naar klanten, elke week gemeten', 'De daling van de voorraadkosten per kwartaal', 'Het aandeel orders dat elke week in het systeem gepland wordt'],
           answer: 'Het aandeel orders dat elke week in het systeem gepland wordt',
-          why: 'Die beweegt vroeg en laat zien of de bedrijfsverandering plaatsvindt; de andere zijn eindresultaten.',
+          why: 'Dat aandeel beweegt vroeg en laat zien of mensen echt anders werken. Voorraad en leverbetrouwbaarheid zijn eindresultaten, ook als je ze vaak meet.',
         },
         {
           q: 'Alle projecten samen claimen € 2 miljoen aan besparingen; de kostenregels in de P&L bewogen € 0,8 miljoen. Wat check je eerst?',
@@ -2301,12 +2311,14 @@ export default {
       said: 'Wat je hoort in investeringscommissies: “Deze is anders. We hebben hem echt heel goed doordacht.”',
       recall: [
         {
+          lintOk: 'Sunk-costdenken is een echte denkfout bij investeringen, maar gaat over doorgaan om wat al is uitgegeven, niet over bewust ophogen.',
           q: 'Een manager blaast de baten bewust op om capex te winnen van andere afdelingen. Hoe heet dit?',
           options: ['Strategisch mooier voorstellen', 'Optimismebias', 'Ankeren op de cijfers van vorig jaar', 'Sunk-costdenken'],
           answer: 'Strategisch mooier voorstellen',
           why: 'Bewust opblazen om goedkeuring te krijgen; optimisme is de eerlijke variant.',
         },
         {
+          lintOk: 'Speelt met het woord referentie: referentieklanten van de leverancier zijn iets anders dan een referentieklasse.',
           q: 'Je schat de doorlooptijd van een nieuw capexproject. Waar laat een referentieklasseprognose je dan naar kijken?',
           options: ['Het gedetailleerde plan van dit ene project, taak voor taak', 'Het oordeel van de meest ervaren engineer op locatie', 'Hoe een groep vergelijkbare eerdere projecten echt uitpakte', 'De referentieklanten die de leverancier aandraagt'],
           answer: 'Hoe een groep vergelijkbare eerdere projecten echt uitpakte',
@@ -2321,9 +2333,9 @@ export default {
         {
           q: 'Waarom houd je 12 tot 18 maanden na de opstart een evaluatie na de investering?',
           hint: 'Vraag je af wat je na een jaar weet dat bij de goedkeuring nog onbekend was.',
-          options: ['Om te beslissen over de bonus van de projectmanager', 'Om de leverancier te beoordelen voor de volgende aanbesteding', 'Om het project opnieuw op te starten als de baten tegenvallen', 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases'],
+          options: ['Om te beoordelen hoe goed de projectleider het deed', 'Om het project af te sluiten en het team te ontbinden', 'Om het project opnieuw op te starten als de baten tegenvallen', 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases'],
           answer: 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases',
-          why: 'Zo bouw je de referentieklasse op die de volgende businesscases realistischer maakt.',
+          why: 'Zo bouw je de referentieklasse op die de volgende businesscases realistischer maakt. Het project zelf is dan al lang afgesloten.',
         },
       ],
       practice: [

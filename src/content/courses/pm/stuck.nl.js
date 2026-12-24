@@ -7,15 +7,16 @@ export default {
       "title": "Het probleem benoemen",
       "pre": [
         {
-          "q": "In je project lopen de acties bij iedereen in het team uit, ongeveer evenveel, week na week. Wat is de meest waarschijnlijke oorzaak?",
+          "lintOk": "Een zwakke projectleider de schuld geven is de gewone eerste verklaring; de les wijst bij gelijk uitlopen op capaciteit.",
+          "q": "Het doel is helder en je vraagt elke week naar de acties. Toch lopen ze bij iedereen in het team uit, ongeveer evenveel. Wat is de meest waarschijnlijke oorzaak?",
           "options": [
             "Weerstand tegen de verandering",
-            "Een onduidelijk doel",
+            "Te weinig druk van de sponsor",
             "Mensen hebben de uren niet",
             "Een zwakke projectleider"
           ],
           "answer": "Mensen hebben de uren niet",
-          "why": "Loopt iedereen gelijkmatig uit, dan is het meestal capaciteit: te weinig uren voor het werk. Weerstand zie je bij sommige mensen, niet bij allemaal."
+          "why": "Loopt iedereen gelijkmatig uit, dan is het meestal capaciteit: te weinig uren voor het werk. Weerstand zie je bij sommige mensen, niet bij allemaal, en meer druk maakt geen uren vrij."
         }
       ],
       "parts": [
@@ -109,6 +110,7 @@ export default {
           "why": "Als niemand hetzelfde succes voor ogen heeft, kan elke uitkomst opnieuw worden bestreden."
         },
         {
+          "lintOk": "Nog een teamsessie is de gewone reflex; de les vraagt bij een mensenprobleem om een gesprek onder vier ogen.",
           "q": "Het doel en de volgende stappen zijn helder, maar één belangrijke manager mist steeds zijn acties en zegt niks. Wat is de juiste eerste zet?",
           "options": [
             "Meteen naar de sponsor escaleren",
@@ -378,6 +380,7 @@ export default {
           "why": "Een open vraag naar wat onbesproken blijft, haalt informatie boven die in de groep niet komt."
         },
         {
+          "lintOk": "Twijfelen aan de rekensom is een echte eerste reactie op een hoge PPC met schuivende mijlpalen; de les wijst op wat PPC meet.",
           "q": "Een team haalt week na week een PPC van 90%, maar de mijlpalen schuiven. Wat is een waarschijnlijke verklaring?",
           "options": [
             "De mijlpalen zijn door de sponsor te ambitieus gezet",
@@ -1073,6 +1076,7 @@ export default {
       "said": "Wat je hoort in projecten: “Ik heb een getal nodig, geen bandbreedte. Geef me gewoon je beste gok.”",
       "recall": [
         {
+          "lintOk": "Schriftelijk vastleggen lijkt betrouwbaar; volgens de les gaat het om een concreet moment dat je nakomt, niet om het kanaal.",
           "q": "Je zegt een klant toe dat je met het antwoord terugkomt. Wat maakt die toezegging vertrouwen waard?",
           "options": [
             "Je laat de timing vaag, zodat je ruimte houdt",
@@ -1084,6 +1088,7 @@ export default {
           "why": "Een nagekomen belofte bouwt vertrouwen; een vage klinkt als ontwijken. “We moeten snel eens koffie doen” is een belofte die niemand hoeft na te komen. “Donderdag om tien uur” wel."
         },
         {
+          "lintOk": "Excuses met een belofte, of geruststellen, zijn de gewone eerste berichten; de les vraagt feiten en een volgend moment.",
           "q": "Een leverancier meldt dat de levering van morgen niet komt en je weet nog niet waarom. Wat zet je in je eerste bericht aan de klant?",
           "options": [
             "Een volledige analyse van de oorzaak, met het bewijs erbij",
@@ -1601,6 +1606,7 @@ export default {
           "why": "Het is moeilijk terug te draaien en raakt veel mensen; omkeerbare veranderingen kun je testen."
         },
         {
+          "lintOk": "Pas bij een tegenvaller over stoppen praten is wat in de praktijk gebeurt; de les vraagt het criterium vooraf.",
           "q": "Je start een experiment met een nieuwe planningsregel. Wanneer spreek je af welke uitkomst doorgaan of stoppen betekent?",
           "options": [
             "Voordat het experiment begint",
@@ -1615,12 +1621,12 @@ export default {
           "q": "Je team wil snel experimenteren. Welk onderdeel hoort nooit in zo’n experiment thuis?",
           "options": [
             "Hoe planners materiaal bevestigen",
-            "Waar het planbord hangt",
-            "De volgorde van de agendapunten in het overleg",
+            "De volgorde waarin ploegen hun klussen krijgen",
+            "Wie de klant belt als een klus uitloopt",
             "De stappen van een schakelprocedure"
           ],
           "answer": "De stappen van een schakelprocedure",
-          "why": "Veiligheidsprocedures, zoals de stappen om netdelen veilig uit en in te schakelen, test je niet met vallen en opstaan."
+          "why": "Veiligheidsprocedures, zoals de stappen om netdelen veilig uit en in te schakelen, test je niet met vallen en opstaan. De andere drie kun je na een slechte week gewoon terugdraaien."
         },
         {
           "q": "Een team test een nieuwe werkwijze en voert tegelijk een tweede wijziging in. Wat gaat er mis?",
@@ -2118,6 +2124,7 @@ export default {
           "why": "Alleen is hij eerlijker over wat hem tegenhoudt."
         },
         {
+          "lintOk": "Het in het teamoverleg aankaarten is een gewone stap voor escaleren; de les zegt het hem eerst zelf te zeggen.",
           "q": "Het gesprek levert niks op. Wat doe je voordat je escaleert naar de sponsor?",
           "options": [
             "Zijn mensen direct benaderen",
@@ -2328,17 +2335,19 @@ export default {
       "said": "Wat je hoort in projecten: “Het kan me niet schelen hoe, maandag moet dit af zijn. Anders bel ik je baas.”",
       "recall": [
         {
+          "lintOk": "Uitleggen hoe het kwam is de eerste reflex onder druk en voelt als verdedigen; de les vraagt tempo eruit, erkennen en terugbellen.",
           "q": "Wat doe je als eerste als een klant flink druk zet?",
           "options": [
-            "Uitleggen waarom de vertraging niet jouw schuld is",
+            "Uitleggen waardoor de vertraging is ontstaan",
             "Beloven dat je je uiterste best doet om het te halen",
             "Tempo eruit, druk erkennen, zeggen wanneer je terugbelt",
-            "Meteen naar zijn eigen baas escaleren om steun te krijgen"
+            "Meteen twee opties voorleggen en hem laten kiezen"
           ],
           "answer": "Tempo eruit, druk erkennen, zeggen wanneer je terugbelt",
-          "why": "Rust en een duidelijk terugbelmoment werken beter dan verdedigen of beloven in het heetst van de strijd."
+          "why": "Rust en een duidelijk terugbelmoment werken beter dan verdedigen of beloven in het heetst van de strijd. Opties komen daarna, als je de feiten kent."
         },
         {
+          "lintOk": "Alle vier zijn vragen die je onder druk echt stelt; alleen de vraag wat hij moet laten zien raakt de behoefte.",
           "q": "Welke vraag laat vaak zien dat de echte behoefte kleiner is dan de eis?",
           "options": [
             "“Wat moet je maandag kunnen laten zien?”",
@@ -2350,6 +2359,7 @@ export default {
           "why": "Achter een eis met een deadline zit vaak iets concreets dat iemand moet zien."
         },
         {
+          "lintOk": "Afwegingen binnen het team houden omdat daar de kennis zit is een geloofwaardige keuze; de les legt ze bij de stuurgroep.",
           "q": "Waar horen afwegingen tussen tijd, scope en risico?",
           "options": [
             "Bij de manager die er het meest last van heeft",
@@ -2580,6 +2590,7 @@ export default {
       "said": "Wat je hoort in projecten: “Ja, ja, prima, doen we. Stuur me de details maar even.”",
       "recall": [
         {
+          "lintOk": "Vertrouwen op de notulen is een echte vergissing: algemene toezeggingen staan daar ook in.",
           "q": "Een manager zegt in het overleg “ja, dat regel ik”. Wat maakt van die toezegging een specifieke toezegging?",
           "hint": "Denk aan een belofte die vaag bleef. Wat kon die persoon later nog zeggen?",
           "options": [
@@ -2592,6 +2603,7 @@ export default {
           "why": "Met naam, datum en een zichtbaar resultaat kan een vage ja zich niet meer verstoppen."
         },
         {
+          "lintOk": "Vragen of iemand het eens is levert het ja op dat later een stil veto wordt; dat onderscheid test de vraag.",
           "q": "Welke vraag in een gesprek vóór de stuurgroep helpt een stil veto te voorkomen?",
           "options": [
             "“Ben je het eens met het plan?”",
@@ -2650,12 +2662,12 @@ export default {
           "q": "Iemand knikt in de stuurgroep, maar je vermoedt dat de eigen baas er anders over denkt. Welke vraag aan die persoon helpt het meest?",
           "options": [
             "“Wie moet hier nog meer achter staan?”",
-            "“Kun je me beloven dat je het uitvoert?”",
+            "“Sta je hier zelf helemaal achter?”",
             "“Waarom zei je dit niet in het overleg?”",
             "“Zal ik het zelf aan je baas vragen?”"
           ],
           "answer": "“Wie moet hier nog meer achter staan?”",
-          "why": "Vragen wie er nog meer achter moet staan brengt de echte beslisser in beeld zonder iemand te beschuldigen; de andere vragen drukken of gaan om de persoon heen."
+          "why": "Vragen wie er nog meer achter moet staan brengt de echte beslisser in beeld zonder iemand te beschuldigen. Naar de eigen steun vragen levert weer een ja op; de andere twee verwijten iets of gaan om de persoon heen."
         }
       ],
       "practice": [
@@ -2989,6 +3001,7 @@ export default {
       "title": "Wat je van je sponsor nodig hebt",
       "pre": [
         {
+          "lintOk": "De juiste projectleider kiezen is een geloofwaardige sponsortaak; in de enquêtes van Prosci staat zichtbaar meedoen bovenaan.",
           "q": "Welke activiteit van de sponsor draagt volgens enquêtes van het adviesbureau Prosci het meest bij aan het slagen van een verandering?",
           "options": [
             "Actief en zichtbaar meedoen",
@@ -3241,6 +3254,7 @@ export default {
       "title": "Weer in beweging: kleine successen",
       "pre": [
         {
+          "lintOk": "Een bonus is wat veel managers noemen om energie terug te geven; het onderzoek wijst op merkbare vooruitgang.",
           "q": "Een team zit al weken vast en is moe. Wat geeft volgens het onderzoek van Teresa Amabile de meeste energie terug?",
           "options": [
             "Een teamuitje na het halen van de volgende mijlpaal",
@@ -3492,6 +3506,7 @@ export default {
       "title": "Een vastgelopen project herstarten",
       "pre": [
         {
+          "lintOk": "Het besluit uitstellen is wat in herstartgesprekken echt gebeurt; dat de les dat niet als succes ziet, is de kennis hier.",
           "q": "Welke uitkomst van een herstartgesprek, een eerlijk gesprek met de sponsor over een vastgelopen project, kan een succes zijn?",
           "options": [
             "Het project stoppen",
@@ -3601,8 +3616,8 @@ export default {
           "options": [
             "Dan kan de sponsor het je later niet meer verwijten",
             "Het maakt de rest van de analyse geloofwaardig",
-            "Het beschermt de klant tegen schuldvragen",
-            "Zo kun je de andere oorzaken in het gesprek overslaan"
+            "Het houdt de mensen in je team buiten de analyse",
+            "Het maakt het slechte nieuws voor de sponsor minder hard"
           ],
           "answer": "Het maakt de rest van de analyse geloofwaardig",
           "why": "Als jij je eigen fouten noemt, vertrouwt de sponsor je kijk op de rest."
@@ -3610,13 +3625,13 @@ export default {
         {
           "q": "Je moet de sponsor vertellen dat het project niet te redden is zoals het loopt. Met wie praat je daarvóór?",
           "options": [
-            "Met een paar sleutelpersonen uit het projectteam",
-            "Met de baas van de sponsor",
+            "Met je projectteam",
+            "Met de stuurgroepleden",
             "Met je eigen manager",
-            "Met de klant, zodat die niet wordt verrast"
+            "Met niemand, hij hoort het eerst"
           ],
           "answer": "Met je eigen manager",
-          "why": "Je bureau mag niet verrast worden, en je manager kan je helpen voorbereiden."
+          "why": "Je bureau mag niet verrast worden, en je manager kan je helpen voorbereiden. Hoort het team of de stuurgroep het eerder, dan kan het de sponsor bereiken voordat jij er bent."
         },
         {
           "q": "Wat staat er in een goede nieuwe afspraak na een herstart?",
@@ -3887,15 +3902,16 @@ export default {
           "why": "MoSCoW werkt alleen als een groot deel geen must is; dat is de ruimte voor tegenvallers."
         },
         {
+          "lintOk": "Een kleine wens er even bij nemen is de gewone verleiding tijdens herstel; de les zet hem op een lijst voor later.",
           "q": "Tijdens het herstel komt een nieuwe wens binnen. Wat doe je meestal?",
           "options": [
             "Meteen oppakken als hij klein genoeg is",
             "Het hele herstelplan opnieuw opstellen",
-            "De sponsor laten kiezen tussen wens en herstel",
+            "In het herstel ruilen tegen een even grote must have",
             "Op een lijst zetten voor na het herstel"
           ],
           "answer": "Op een lijst zetten voor na het herstel",
-          "why": "Nieuwe wensen buiten de deur houden beschermt de must haves en het team."
+          "why": "Nieuwe wensen buiten de deur houden beschermt de must haves en het team. Ruilen met een must have raakt juist wat je voor het resultaat nodig hebt."
         },
         {
           "q": "Welke afspraak maak je vooraf voor het geval het herstel niet werkt?",
