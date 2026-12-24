@@ -2386,7 +2386,7 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'A packaging line changeover takes 50 minutes. You film one and split it: 15 minutes looking for change parts and tools, 15 minutes swapping 6 change parts held by bolts, and 20 minutes adjusting and running trial boxes.\n\nStep 1: looking for parts is external work. Put the parts on a cart before the stop: 50 − 15 = 35 minutes.\n\nStep 2: locating pins and quick-release clamps cut the swap from 15 to 10 minutes, and because the parts now sit right first time, adjusting drops from 20 to 5. The changeover is 10 + 5 = 15 minutes.\n\nWith 2 changeovers per shift, the line gains 2 × 35 = 70 minutes of running time per shift.',
+          text: 'A packaging line changeover takes 50 minutes. You film one and split it: 15 minutes looking for change parts and tools, 20 minutes swapping 6 change parts held by bolts, and 15 minutes adjusting and running trial boxes.\n\nStep 1: looking for parts is external work. Put the parts on a cart before the stop: 50 − 15 = 35 minutes.\n\nStep 2: locating pins and quick-release clamps cut the swap from 20 to 10 minutes, and because the parts now sit right first time, adjusting drops from 15 to 5. The changeover is 10 + 5 = 15 minutes.\n\nWith 2 changeovers per shift, the line gains 2 × 35 = 70 minutes of running time per shift.',
         },
         ask: ['r5'],
       },
