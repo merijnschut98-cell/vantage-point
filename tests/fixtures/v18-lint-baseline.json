@@ -40,9 +40,7 @@
   "pm.negotiate": {},
   "pm.outside": {},
   "pm.portfolio": {},
-  "pm.consult": {
-    "offtopic": 1
-  },
+  "pm.consult": {},
   "pm.agile": {},
   "pm.devops": {
     "offtopic": 1
