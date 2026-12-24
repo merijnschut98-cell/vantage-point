@@ -86,10 +86,10 @@ export default {
       source: { lesson: "eng.joining.metallurgy", quote: "Meer warmte-inbreng en voorwarmen verlengen t8/5; dikke plaat verkort hem, omdat de massa de warmte wegtrekt." },
       kind: "best",
       q: "Bij dikke staalplaten voor persframes worden de warmtebeïnvloede zones te hard en scheurgevoelig. De verbinding kan niet veranderen, en de lassers zitten al vlak onder de hoogste warmte-inbreng die de LMB toestaat. Wat is de beste aanpassing?",
-      options: ["De las direct na het lassen met water koelen, zodat de zone kort heet is","De warmte-inbreng verhogen, zodat de zone langzamer afkoelt","De platen voorwarmen vóór het lassen, zodat de zone langzamer afkoelt","De warmte-inbreng verlagen, zodat er minder warmte in het staal komt"],
-      answer: "De platen voorwarmen vóór het lassen, zodat de zone langzamer afkoelt",
-      close: "De warmte-inbreng verhogen, zodat de zone langzamer afkoelt",
-      why: "Voorwarmen en meer warmte-inbreng verlengen allebei de afkoeltijd. Meer warmte zou hier al snel buiten de LMB vallen, dus blijft voorwarmen over. Is er nog ruimte binnen de LMB, dan is meer warmte-inbreng goed: dat kan een deel van het voorwarmen besparen.",
+      options: ["De las direct na het lassen met water koelen, zodat de zone kort heet is","De warmte-inbreng binnen de LMB verhogen, zodat de zone langzamer afkoelt","De platen voorwarmen en dat in de LMB zetten, zodat de zone langzamer afkoelt","De warmte-inbreng verlagen, zodat er minder warmte in het staal komt"],
+      answer: "De platen voorwarmen en dat in de LMB zetten, zodat de zone langzamer afkoelt",
+      close: "De warmte-inbreng binnen de LMB verhogen, zodat de zone langzamer afkoelt",
+      why: "Allebei laten ze de las langzamer afkoelen, en dat voorkomt harde zones. Maar de lassers zitten al bijna op de grens van de LMB, dus meer warmte-inbreng levert weinig op. Zat er nog veel ruimte onder die grens, dan was dat de betere eerste stap: voorwarmen kost branders, gas en tijd.",
     },
     // ---- spot: puntlassen ----
     {
@@ -152,10 +152,10 @@ export default {
       source: { lesson: "eng.joining.spotquality", quote: "Welke punten zijn kritisch, bijvoorbeeld bij gordels en stoelen?" },
       kind: "best",
       q: "Op een lijn worden de laspunten van een rempedaalbeugel en van een sierclip even vaak met de beitel opengebroken. De fabriek wil deze maand minder slopen zonder meer risico. Niemand in de ploeg heeft ooit met ultrageluid gemeten. Wat is het beste voorstel?",
-      options: ["De controle van de sierclip stoppen en de rempedaalpunten houden zoals nu","Een deel van het slopen van beide onderdelen vervangen door meten met ultrageluid","De controle van beide onderdelen met hetzelfde aandeel verlagen, zonder verder iets te veranderen","De rempedaalpunten vaker controleren en de sierclip een stuk minder vaak"],
-      answer: "De rempedaalpunten vaker controleren en de sierclip een stuk minder vaak",
+      options: ["De rempedaalpunten minder vaak controleren en de sierclip houden zoals nu","Een deel van het slopen van beide onderdelen vervangen door meten met ultrageluid","De controle van beide onderdelen met hetzelfde aandeel verlagen, zonder verder iets te veranderen","De rempedaalpunten vaker controleren en de sierclip zoveel minder dat het totaal daalt"],
+      answer: "De rempedaalpunten vaker controleren en de sierclip zoveel minder dat het totaal daalt",
       close: "Een deel van het slopen van beide onderdelen vervangen door meten met ultrageluid",
-      why: "Een slecht punt op een rempedaal weegt veel zwaarder dan op een sierclip, dus verschuif controles daarheen. Ultrasoon vraagt een getrainde operator wiens metingen met gesloopte delen zijn vergeleken. Is die er, dan is een deel van het slopen ultrasoon meten een goede stap.",
+      why: "Een slecht laspunt op een rempedaal is veel erger dan op een sierclip, dus verschuif de controles daarheen. Dat kan meteen. Voor ultrasoon meten heb je een getrainde operator nodig, wiens metingen met gesloopte delen zijn vergeleken. Is die er, dan is een deel van het slopen vervangen een goede stap.",
     },
     {
       id: "b15",
