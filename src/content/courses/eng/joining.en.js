@@ -9,6 +9,7 @@ export default {
       title: 'MIG/MAG and TIG welding',
       pre: [
         {
+          lintOk: 'AC and DC is a real difference between welding processes, so it tempts; between MIG and MAG it is the gas.',
           q: 'MIG and MAG welding use the same machine and the same kind of wire. What is the difference?',
           options: [
             'The wire diameter used in the torch',
@@ -2937,12 +2938,12 @@ export default {
           q: 'Which tightening method gives the smallest scatter in preload?',
           options: [
             'Torque with a click wrench',
-            'Tightening with an impact wrench',
+            'Torque with an electronic wrench',
             'Tightening by feel',
             'Angle or yield control',
           ],
           answer: 'Angle or yield control',
-          why: 'VDI 2230 gives a tightening factor of 1.4 to 1.6 for torque control and 1.2 to 1.4 for angle and yield control. Lower means less scatter.',
+          why: 'VDI 2230 gives a tightening factor of 1.4 to 1.6 for torque control and 1.2 to 1.4 for angle and yield control. Lower means less scatter. An electronic wrench measures torque better, but the friction still varies.',
         },
       ],
       parts: [
@@ -3359,13 +3360,13 @@ export default {
         {
           q: 'Why can’t you simply spot weld aluminium to steel?',
           options: [
-            'It is too expensive per weld',
+            'The zinc coating on the steel blocks the current',
             'Aluminium is too soft to hold a weld nugget',
             'They form a brittle compound and melt far apart',
-            'It is allowed, but the cycle time is far too long',
+            'Aluminium conducts poorly, so the spot does not heat up',
           ],
           answer: 'They form a brittle compound and melt far apart',
-          why: 'Aluminium melts around 660 °C, steel around 1,500 °C, and where they mix they form brittle iron-aluminium crystals.',
+          why: 'Aluminium melts around 660 °C, steel around 1,500 °C, and where they mix they form brittle iron-aluminium crystals. Aluminium in fact conducts current well, and so does zinc.',
         },
       ],
       parts: [
@@ -3475,6 +3476,7 @@ export default {
           why: 'Peel concentrates the load on a thin line at the edge of the bond.',
         },
         {
+          lintOk: 'Rivets are often thought of as removable, like bolts; a self-piercing rivet is not made to come out.',
           q: 'What is the main advantage of self-piercing rivets in aluminium car bodies?',
           hint: 'Compare with spot welding and with an ordinary rivet. What does each of those do to the aluminium?',
           options: [
@@ -4233,6 +4235,7 @@ export default {
       title: 'The robot welding cell: what is in it and why',
       pre: [
         {
+          lintOk: 'Much about robot cells is fixed by safety standards, so a rule sounds likely; the reason is time.',
           q: 'Why do many robot welding cells have two stations?',
           options: [
             'For two different welding processes at the same time',

@@ -17,9 +17,7 @@
   "eng.machining": {
     "offtopic": 38
   },
-  "eng.joining": {
-    "offtopic": 14
-  },
+  "eng.joining": {},
   "eng.moulding": {
     "offtopic": 28,
     "duplicate": 0
