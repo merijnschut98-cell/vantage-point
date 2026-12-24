@@ -611,7 +611,7 @@ export default {
         lesson: 'eng.fluids.steam',
         quote: 'Condenseert 1 kg van ongeveer 7 bar(g), dan komt er zo’n 2.050 kJ vrij, bij een vaste temperatuur van ongeveer 170 °C.'
       },
-      q: 'Een voedingsmiddelenfabriek verwarmt een product tot 95 °C met stoom van 3 bar(g), die condenseert bij zo’n 143 °C. Een project stelt voor in plaats daarvan water van 90 °C uit een warmteterugwinlus te gebruiken, omdat die warmte gratis is. Wat is het probleem?',
+      q: 'Een voedingsmiddelenfabriek verwarmt een product tot 95 °C met stoom van 3 bar(g), die condenseert bij zo’n 144 °C. Een project stelt voor in plaats daarvan water van 90 °C uit een warmteterugwinlus te gebruiken, omdat die warmte gratis is. Wat is het probleem?',
       options: [
         'Heet water draagt per kilogram meer warmte dan condenserende stoom, dus de verwarmer moet kleiner worden gemaakt',
         'Heetwaterlussen hebben bij de verwarmer een condenspot nodig, dus het project bespaart geen apparatuur en ook geen onderhoud',

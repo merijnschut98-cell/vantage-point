@@ -29,3 +29,5 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | **eng.process** | | | | |
 | scheduling, example | Alternating plain (2) and nut (1) four times: 12 changes, 4 of them allergen cleans | "4 allergen cleans and 7 rinses: 87.5 hours"; the campaign next to it does count the last clean of the week | 2 | Done, nl and en: 8 rinses, 88 hours (72 + 4 × 3 + 8 × 0.5) |
 | bank b15 | Option: "The time constant of the loop halves, so the controller reacts too slowly" | Explanation spoke of "a slower time constant" | 3 | Done, nl and en: a loop whose time constant halves reacts faster, not slower |
+| **eng.fluids** | | | | |
+| steam, recall 4 against bank b32 | Steam at 3 bar(g) condenses at about 144 °C | "about 143 °C" | 1 | Done, nl and en: 144 °C in both |
