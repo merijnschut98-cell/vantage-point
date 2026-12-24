@@ -1773,6 +1773,9 @@ button.theme-row { cursor: pointer; }
   .theme-grid > .theme-card:last-child:nth-child(odd):not(:nth-child(5)) { grid-column: auto; }
   .theme-grid > .theme-card:last-child:nth-child(odd) .theme-pic { aspect-ratio: 4 / 3; }
   .speak-home .theme-pic, .speak-home .theme-grid > .theme-card:last-child:nth-child(odd) .theme-pic { aspect-ratio: 5 / 2; }
+  /* Three plus two: the two wider ones get lower pictures, so both rows are about as high. */
+  .theme-grid[data-count="5"] > .theme-card.theme-card:nth-child(n+4) .theme-pic { aspect-ratio: 2 / 1; }
+  .speak-home .theme-grid[data-count="5"] > .theme-card.theme-card:nth-child(n+4):nth-child(n) .theme-pic { aspect-ratio: 4 / 1; }
   .theme-rows { columns: 2; column-gap: 32px; }
   .subject-page > .subject-quiet, .subject-page > .case-block, .subject-page > .now-home { width: 100%; max-width: 672px; margin-left: auto; margin-right: auto; }
   /* The tour page: three subject cards in a row, the film below at a size that stays inside the column. */
