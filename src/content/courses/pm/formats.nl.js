@@ -204,7 +204,7 @@ export default {
             'Ze levert een uitkomst op die je kunt fotograferen',
             'Ze duurt zo’n twee tot drie uur',
           ],
-          why: 'Eén doel, een zichtbare uitkomst en twee tot drie uur zijn de kenmerken. Voortgang melden en besluiten door de sponsor horen bij een overleg.',
+          why: 'In een werksessie maken mensen samen iets, zoals een kaart, een lijst of een plan. Dat lukt met één doel en genoeg tijd, en aan het eind kun je het op de foto zetten. Gaat het over voortgang, of beslist de sponsor voor de groep, dan is het een gewoon overleg.',
         },
       ],
       practice: [
@@ -394,12 +394,12 @@ export default {
           why: 'Met deze vijf weet iedereen wat hij morgen doet en met wie. Een begroting of planning maak je niet met de hele groep in een uur. Dat werk doe je erna, en over budget en stuurgroep gaat de sponsor.',
         },
         {
-          q: 'Twee dagen voor de start van je project heb je één pagina gestuurd met het doel, de scope, wie er komt en waarom, en de agenda. Waarvoor heb je in de startbijeenkomst zelf nog wel tijd nodig?',
+          q: 'Twee dagen voor de start van je project heb je één pagina gestuurd met het doel, de scope, wie er komt en waarom, en de agenda. In de startbijeenkomst gebruik je de tijd voor wat jullie nog samen moeten afspreken. Wat hoort daarbij?',
           options: [
             'Doornemen in welke volgorde de agenda de blokken opsomt',
             'Doornemen waarom ieder van hen is uitgenodigd',
             'Doornemen wie het werk overneemt als een teamlid ziek is',
-            'Doornemen hoe de doelzin van die pagina is ontstaan',
+            'Doornemen wat volgens de pagina buiten het project valt',
           ],
           answer: 'Doornemen wie het werk overneemt als een teamlid ziek is',
           why: 'Het doel, de scope, wie er komt en waarom, en de agenda kun je vooraf lezen. Wie voor wie invalt is een werkafspraak: die bestaat pas als de mensen in de zaal het erover eens zijn.',
@@ -436,7 +436,7 @@ export default {
               'Wat gebeurt er morgen?',
             ],
           ],
-          why: 'Elk blok heeft één vraag: de sponsor geeft het waarom, jij het doel en de scope, de rollen zeggen wie wat doet en de eerste stappen wat er morgen gebeurt.',
+          why: 'Mensen willen eerst weten waarom ze hieraan beginnen. Van de sponsor klinkt dat het sterkst, want die wilde het project. Jij vertelt wat er wel en niet bij hoort. Daarna weet ieder wat zijn taak is. Zonder eerste stappen gaat de groep naar huis en gebeurt er morgen niets.',
         },
         {
           q: 'De eerste bijeenkomst van je project is voorbij. Binnen 24 uur stuur je rond wat jullie samen hebben afgesproken. Wat staat erin? Kies alle juiste antwoorden.',
@@ -646,7 +646,7 @@ export default {
             'Rapporteren: er gaat geen voortgang naar de sponsor',
           ],
           answer: 'Leren: niets kijkt terug op het resultaat of op de werkwijze',
-          why: 'Besluiten loopt via stuurgroep en sponsorgesprek, afstemmen via stand-up en weekoverleg. Leren (demo, terugblik) ontbreekt. Rapporteren is geen van de drie taken.',
+          why: 'Een demo laat zien of het resultaat bevalt, een terugblik of de samenwerking beter kan. Zonder die twee maak je dezelfde fouten opnieuw. Besluiten en voortgang lopen via de stuurgroep en de sponsorgesprekken. Het dagelijkse werk stem je af in de stand-up en het weekoverleg.',
         },
         {
           q: 'Bij een weekoverleg zitten vijf mensen samen in een zaal en doet één collega online mee. Je wilt dat iedereen op gelijke voet meedoet. Wat doe je?',
@@ -1257,7 +1257,7 @@ export default {
             'Ze haalt de mensen erbij die de kennis hebben',
             'Ze heeft één duidelijk doel',
           ],
-          why: 'Een zichtbare uitkomst, de mensen met de kennis en één doel zijn de drie kenmerken. Voortgang delen en een agenda voor de volgende keer horen bij een overleg.',
+          why: 'De mensen die het werk kennen, maken samen iets af. Zonder hen moet je gokken, en met twee doelen komt vaak geen van beide af. Voortgang delen kan in een kort overleg of een bericht. Daar hoef je geen werksessie voor te houden.',
         },
       ],
       practice: [
@@ -1502,7 +1502,7 @@ export default {
               'Hoe het proces nu echt verloopt',
             ],
           ],
-          why: 'De zwembaan scheidt de rollen, een overdracht is de grens tussen twee rollen, een wachttijd is stilstand en de huidige situatie is de werkelijkheid.',
+          why: 'Met een rij per rol zie je meteen waar het werk van de een naar de ander gaat. Juist daar blijft het vaak liggen, dus schrijf je de wachttijd erbij. Teken je hoe het zou moeten gaan in plaats van hoe het nu gaat, dan verdwijnt dat wachten uit beeld.',
         },
         {
           q: 'Bij een brown-papersessie tekent een groep haar eigen werkproces op een groot vel papier aan de muur. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
@@ -1519,7 +1519,7 @@ export default {
             'Er bestaat geen vaste norm voor deze werkwijze',
             'De groep tekent het proces van links naar rechts',
           ],
-          why: 'Eerst de huidige situatie, geen vaste norm en van links naar rechts kloppen. De groep plakt de stappen zelf; jij bewaakt het proces.',
+          why: 'Teken je eerst hoe het nu gaat, dan ziet de groep zelf waar het hapert. Begin je met het ideaal, dan sla je dat over. Van links naar rechts volg je het werk in de tijd. De groep plakt zelf, want zo verbeteren mensen elkaar. Er is geen officiële norm, dus je mag de aanpak aanpassen.',
         },
         {
           q: 'Een groep plakt de stappen van een aanvraag op de muur. De een start bij de mail van de klant, de ander pas bij de bestelling. Na een uur hangt er ook werk van Verkoop bij. Wat had je vooraf moeten doen?',
@@ -1714,13 +1714,13 @@ export default {
         {
           q: 'Tien collega’s werken in drie landen en kunnen alleen online samenkomen. Hoe breng je het proces van hun werk het best in kaart?',
           options: [
-            'Op een digitaal bord met zwembanen, in blokken van hooguit 90 minuten',
-            'Brown paper op één vestiging, met de rest via een camera in de ruimte',
+            'Op een digitaal bord, in online blokken van hooguit 90 minuten',
+            'Op papier in één zaal, waarbij de online collega’s via een camera meekijken',
             'Met een vragenlijst per afdeling, waarna jij zelf de kaart tekent',
             'Met tien losse interviews, waarna jij één kaart opstelt',
           ],
-          answer: 'Op een digitaal bord met zwembanen, in blokken van hooguit 90 minuten',
-          why: 'Brown paper vraagt een muur en een groep in één ruimte; online gebruik je een digitaal bord. Een camera in de zaal maakt de anderen tweederangs, en vragenlijsten of interviews laten de groep het zelf niet zien.',
+          answer: 'Op een digitaal bord, in online blokken van hooguit 90 minuten',
+          why: 'Op een digitaal bord kan iedereen zelf stappen plakken en verschuiven, in welk land ook. Je houdt het kort, want online raakt de aandacht sneller op. Met een camera kijken de anderen vooral toe. Teken jij de kaart zelf, dan ontdekt de groep niet samen waar het misgaat.',
         },
         {
           q: 'Je hebt deelnemers gevraagd vooraf hun eigen processtappen op te schrijven. Hoe plan je het begin van de sessie?',
@@ -2020,24 +2020,24 @@ export default {
               'Je spreekt regels voor veiligheid af',
             ],
           ],
-          why: 'Elke situatie heeft een eigen antwoord: vaststaande uitkomsten noem je presentatie, een eigen belang meld je, deel zijn van het probleem vraagt een buitenstaander en kwetsbaarheid vraagt regels.',
+          why: 'Staat de uitkomst vast, dan is meedenken schijn, dus zeg dat eerlijk. Een voorkeur die je verzwijgt, merkt de groep vaak toch. Hoor je zelf bij het probleem, dan durven mensen minder te zeggen. En wordt zichtbaar wie fouten maakt, dan praten ze pas als dat veilig is.',
         },
         {
-          q: 'Je spreekt het contract voor een sessie af met de sponsor. Wat leg je vast? Kies alle juiste antwoorden.',
+          q: 'Je gaat een sessie begeleiden voor een sponsor. Vooraf maken jullie samen een paar afspraken, zodat de groep straks weet waar ze aan toe is. Wat spreken jullie af? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Wat vaststaat en wat open is',
+            'Wat al vaststaat en waarover de groep nog mag meedenken',
             'Welke geeltjes de groep gebruikt',
             'Wat er met de uitkomst gebeurt',
             'Wie er beslist',
-            'Hoeveel mensen de sponsor uitnodigt voor de sessie',
+            'Hoe laat de pauze begint en hoe lang die duurt',
           ],
           answers: [
-            'Wat vaststaat en wat open is',
+            'Wat al vaststaat en waarover de groep nog mag meedenken',
             'Wat er met de uitkomst gebeurt',
             'Wie er beslist',
           ],
-          why: 'Het contract legt vast wat vaststaat en wat open is, wat er met de uitkomst gebeurt en wie beslist. Geeltjes en aantallen uitgenodigden zijn uitvoering.',
+          why: 'Denkt een groep mee over iets wat al besloten is, dan voelen mensen zich niet serieus genomen. Daarom moet vooraf duidelijk zijn wat nog open is, wie er beslist en wat er met de ideeën gebeurt. Dit heet wel het contract voor een sessie. De geeltjes en de pauze regel je zelf.',
         },
         {
           q: 'Je gaat met een team tekenen hoe hun werk loopt. In dit team krijgen mensen snel de schuld van fouten. Wat spreek je vooraf af?',
@@ -2240,7 +2240,7 @@ export default {
             'Nee, want een groep levert slechtere besluiten dan één ervaren persoon',
           ],
           answer: 'Nee: het antwoord ligt voor de hand en het besluit is van hem',
-          why: 'Een groepsmethode kost tijd; is het antwoord bekend en het besluit van één persoon, dan beslist die gewoon. Dat groepen slechter beslissen is niet wat de les zegt.',
+          why: 'Een sessie kost de tijd van het hele team, en hier valt weinig uit te zoeken. De manager kiest een dag en legt kort uit waarom. Een groep is wel zinvol als je de kennis van meer mensen nodig hebt. Groepen beslissen dus niet slechter: hier zijn ze gewoon niet nodig.',
         },
         {
           q: 'Een groep verzamelt ideeën om minder pakketten kwijt te raken. Koppel elk begrip aan wat je dan in de zaal ziet gebeuren.',
@@ -2266,7 +2266,7 @@ export default {
           why: 'Praat er één tegelijk, dan gaan ideeën verloren. Daarom laat je mensen eerst schrijven. Kritiek bewaar je voor later, want na één “te duur” houden anderen hun idee voor zich. Daarna orden je, zodat je niet drie keer over hetzelfde stemt.',
         },
         {
-          q: 'Wanneer is een groepsmethode de moeite waard? Kies alle juiste antwoorden.',
+          q: 'Je kunt een vraag zelf beantwoorden, of een groep bij elkaar halen om samen ideeën te bedenken. Wanneer is zo’n groep de tijd waard? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Het antwoord is al bekend bij de eigenaar',
@@ -2280,7 +2280,7 @@ export default {
             'Mensen moeten het resultaat straks zelf dragen',
             'Het besluit is nog niet genomen en de uitkomst ligt open',
           ],
-          why: 'Een groep loont bij veel kennis, bij draagvlak en bij een open uitkomst. Is het antwoord bekend, of de vraag eenvoudig of dringend, dan beslist één persoon.',
+          why: 'Een groep kost veel uren. Die verdien je terug als je kennis van meer mensen nodig hebt, of als zij straks met de uitkomst moeten werken. Is het antwoord al bekend of heeft de vraag haast, dan kan één persoon beslissen. En staat het besluit al vast, dan vraag je voor niets om ideeën.',
         },
       ],
       practice: [
@@ -2695,7 +2695,7 @@ export default {
             'Ja, maar dan beslist de eigenaar zelf, want consent is een adviesbesluit',
           ],
           answer: 'Ja: consent vraagt geen beargumenteerd bezwaar, geen enthousiasme',
-          why: 'Consent vraagt dat niemand een beargumenteerd bezwaar heeft, dat is minder dan consensus (iedereen kan ermee leven) en iets anders dan een meerderheid of een adviesbesluit.',
+          why: 'Bij consent is de vraag niet “vind je dit het beste?” maar “heb je een bezwaar dat het werk schaadt?”. Deze collega heeft dat niet, dus jullie kunnen verder. Dat scheelt lang praten over smaak. Stemmen of de eigenaar laten beslissen, zijn andere manieren.',
         },
         {
           q: 'Negen planners kiezen tussen drie indelingen, met meerderheid als afgesproken regel. A krijgt 4 stemmen, B 3 en C 2. Wat volgt daaruit?',
@@ -2742,7 +2742,7 @@ export default {
             ],
             [
               'Groter, maar na een proef nog terug te draaien',
-              'Het team stemt, en de meeste stemmen tellen',
+              'Jullie proberen het, tenzij iemand een bezwaar heeft dat het werk schaadt',
             ],
             [
               'Moeilijk terug te draaien, en het raakt veel mensen',
@@ -2753,7 +2753,7 @@ export default {
               'Jullie praten door tot iedereen ermee kan leven',
             ],
           ],
-          why: 'Een klein besluit is geen lang overleg waard. Kun je straks niet meer terug, dan wil je eerst horen wat je over het hoofd ziet: dat heet een adviesbesluit. Doorpraten tot iedereen het steunt, consensus, kost de meeste tijd. Bewaar dat voor als het echt nodig is.',
+          why: 'Een klein besluit is geen lang overleg waard. Kun je na een proef terug, dan is het genoeg dat niemand een zwaar bezwaar heeft: consent. Kun je niet meer terug, dan wil je eerst horen wat je over het hoofd ziet: een adviesbesluit. Doorpraten tot iedereen het steunt, consensus, kost de meeste tijd.',
         },
         {
           q: 'Welke maatregelen helpen als een dominante stem de zaal stuurt? Kies alle juiste antwoorden.',
@@ -2770,7 +2770,7 @@ export default {
             'Laat de hoogste in rang als laatste spreken',
             'Nodig stille mensen bij naam uit',
           ],
-          why: 'Stil schrijven, de hoogste als laatste en stille mensen uitnodigen halen de sturing weg. Handopsteken laat mensen de ander volgen.',
+          why: 'Schrijven mensen eerst stil, dan staat hun eigen idee al op papier voordat ze de luide stem horen. Spreekt de hoogste in rang eerst, dan praten anderen die vaak na. Bij handopsteken gebeurt hetzelfde: mensen kijken eerst wat de rest doet.',
         },
       ],
       practice: [
@@ -3732,7 +3732,7 @@ export default {
             'Dat een review in een vaste zaal moet met de belanghebbenden erbij',
           ],
           answer: 'Dat het een werksessie is en geen poort waar het werk eerst nog door moet',
-          why: 'De Scrum Guide (2020) noemt de review een werksessie en geen poort die werk door moet voor het waarde oplevert. Dat nemen we hier over, als uitgangspunt en niet als voorschrift.',
+          why: 'De Scrum-gids van 2020 wil dat mensen samen naar het werk kijken en bespreken wat er daarna moet gebeuren. Moet de sponsor eerst goedkeuren, dan ligt het werk stil tot de demo. Een planbord is geen Scrum, maar het idee helpt hier ook: haal reacties op en ga door.',
         },
         {
           q: 'Aan het eind van een demo stel je de gebruikers een vraag. Koppel elke vraag aan wat je daarmee van hen vraagt.',

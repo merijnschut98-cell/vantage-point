@@ -204,7 +204,7 @@ export default {
             'It produces a result you can photograph',
             'It takes about two to three hours',
           ],
-          why: 'One goal, a visible result and two to three hours are the traits. Reporting progress and decisions by the sponsor belong to a meeting.',
+          why: 'In a workshop people make something together, such as a map, a list or a plan. That works with one goal and enough time, and at the end you can take a photo of it. If it is about progress, or the sponsor decides for the group, it is an ordinary meeting.',
         },
       ],
       practice: [
@@ -394,12 +394,12 @@ export default {
           why: 'With these five, people know what they do tomorrow and with whom. You do not make a budget or a schedule with the whole group in an hour. You do that work afterwards, and budget and steering group are up to the sponsor.',
         },
         {
-          q: 'Two days before your project starts, you sent one page with the goal, the scope, who is coming and why, and the agenda. What still needs time in the kick-off meeting itself?',
+          q: 'Two days before your project starts, you sent one page with the goal, the scope, who is coming and why, and the agenda. In the kick-off you use the time for what you still have to agree together. What belongs there?',
           options: [
             'Going through the order in which the agenda blocks come',
             'Going through why people on the list were invited',
             'Going through who covers when a team member falls sick',
-            'Going through how the goal sentence on the page was drafted',
+            'Going through what falls outside the project on the page',
           ],
           answer: 'Going through who covers when a team member falls sick',
           why: 'The goal, the scope, who is coming and why, and the agenda can be read in advance. Who covers for whom is a working agreement: it only exists once the people in the room agree on it.',
@@ -436,7 +436,7 @@ export default {
               'What happens tomorrow?',
             ],
           ],
-          why: 'Each block has one question: the sponsor gives the why, you the goal and scope, the roles say who does what and the first steps what happens tomorrow.',
+          why: 'People first want to know why they are starting this. It sounds strongest from the sponsor, who wanted the project. You tell them what is part of it and what is not. Then each person learns their task. Without first steps the group goes home and nothing happens tomorrow.',
         },
         {
           q: 'The first meeting of your project is over. Within 24 hours you send round what you agreed together. What is in it? Select all that apply.',
@@ -646,7 +646,7 @@ export default {
             'Reporting: no progress goes to the sponsor',
           ],
           answer: 'Learning: nothing looks back at the result or the way of working',
-          why: 'Deciding runs through the steering group and sponsor check-in, coordinating through the stand-up and weekly. Learning (demo, retrospective) is missing. Reporting is not one of the three tasks.',
+          why: 'A demo shows whether people like the result, a retrospective whether you can work together better. Without those two you repeat the same mistakes. Decisions and progress go through the steering group and the sponsor check-ins. You align the daily work in the stand-up and the weekly.',
         },
         {
           q: 'In a weekly meeting five people sit together in a room and one colleague joins online. You want everyone to take part on an equal footing. What do you do?',
@@ -1257,7 +1257,7 @@ export default {
             'It brings in the people who hold the knowledge',
             'It has one clear purpose',
           ],
-          why: 'A visible output, the people with the knowledge and one purpose are the three traits. Sharing progress and an agenda for the next time belong to a meeting.',
+          why: 'The people who know the work finish something together. Without them you have to guess, and with two goals often neither gets done. You can share progress in a short meeting or a message. You do not need a workshop for that.',
         },
       ],
       practice: [
@@ -1502,7 +1502,7 @@ export default {
               'How the process really runs now',
             ],
           ],
-          why: 'The swim lane separates the roles, a handover is the border between two roles, a waiting time is standstill and the as-is is reality.',
+          why: 'With a row per role you see at once where work passes from one to the other. That is often where it gets stuck, so you write the waiting time next to it. If you draw how it should go instead of how it goes now, that waiting disappears from view.',
         },
         {
           q: 'In a brown paper session a group draws its own work process on a large sheet on the wall. Which statements about it are right? Select all that apply.',
@@ -1519,7 +1519,7 @@ export default {
             'There is no fixed standard for this way of working',
             'The group draws the process from left to right',
           ],
-          why: 'The current situation first, no fixed standard and left to right are right. The group sticks the steps itself; you guard the process.',
+          why: 'If you first draw how it goes now, the group sees for itself where it falters. If you start with the ideal, you skip that. From left to right you follow the work through time. The group sticks the steps itself, because that way people correct each other. There is no official standard, so you may adapt the approach.',
         },
         {
           q: 'A group sticks the steps of a request on the wall. One starts at the customer’s email, another not until the order. After an hour there is work from Sales as well. What should you have done beforehand?',
@@ -1714,13 +1714,13 @@ export default {
         {
           q: 'Ten colleagues work in three countries and can only meet online. What is the best way to map their work process?',
           options: [
-            'On a digital board with swim lanes, in blocks of at most 90 minutes',
-            'Brown paper at one site, with the others through a camera in the room',
+            'On a digital board, in online blocks of at most 90 minutes',
+            'On paper in one room, with the online colleagues watching by camera',
             'With a questionnaire per department, after which you draw the process map yourself',
             'With ten separate interviews, after which you draw up one process map',
           ],
-          answer: 'On a digital board with swim lanes, in blocks of at most 90 minutes',
-          why: 'Brown paper needs a wall and a group in one space; online you use a digital board. A camera in the room makes the others second-rate, and questionnaires or interviews do not let the group see it itself.',
+          answer: 'On a digital board, in online blocks of at most 90 minutes',
+          why: 'On a digital board everyone can place and move steps themselves, whatever country they are in. You keep it short, because attention fades sooner online. With a camera the others mostly look on. If you draw the map yourself, the group does not discover together where things go wrong.',
         },
         {
           q: 'You asked participants to write down their own process steps beforehand. How do you plan the start of the session?',
@@ -2020,24 +2020,24 @@ export default {
               'You agree rules for safety',
             ],
           ],
-          why: 'Each situation has its own answer: fixed outcomes are a presentation, a stake is declared, being part of the problem needs an outsider and vulnerability needs rules.',
+          why: 'If the outcome is fixed, asking for ideas is a pretence, so be honest about it. A preference you hide is often noticed anyway. If you are part of the problem yourself, people dare to say less. And if it shows who makes mistakes, they will talk once that is safe.',
         },
         {
-          q: 'You agree the contract for a session with the sponsor. What do you fix? Select all that apply.',
+          q: 'You are going to lead a session for a sponsor. Beforehand the two of you make a few agreements, so that the group knows where it stands. What do you agree? Select all that apply.',
           kind: 'all',
           options: [
-            'What is fixed and what is open',
+            'What is already fixed and what the group can still help shape',
             'Which sticky notes the group uses',
             'What happens to the output',
             'Who decides',
-            'How many people the sponsor invites to the session',
+            'What time the break starts and how long it lasts',
           ],
           answers: [
-            'What is fixed and what is open',
+            'What is already fixed and what the group can still help shape',
             'What happens to the output',
             'Who decides',
           ],
-          why: 'The contract fixes what is fixed and what is open, what happens to the output and who decides. Sticky notes and numbers invited are execution.',
+          why: 'If a group thinks along about something that has already been decided, people feel they are not taken seriously. So it must be clear beforehand what is still open, who decides and what happens to the ideas. This is sometimes called the contract for a session. The sticky notes and the break you arrange yourself.',
         },
         {
           q: 'You are going to draw with a team how their work runs. In this team people quickly get blamed for mistakes. What do you agree beforehand?',
@@ -2240,7 +2240,7 @@ export default {
             'No, because a group produces worse decisions than one experienced person',
           ],
           answer: 'No: the answer is obvious and the decision is theirs',
-          why: 'A group method costs time; if the answer is known and the decision belongs to one person, that person simply decides. The lesson does not say that groups decide worse.',
+          why: 'A session costs the whole team’s time, and there is little to find out here. The manager picks a day and briefly explains why. A group does make sense when you need the knowledge of more people. So groups do not decide worse: they are simply not needed here.',
         },
         {
           q: 'A group collects ideas to lose fewer parcels. Match each term to what you then see happening in the room.',
@@ -2266,7 +2266,7 @@ export default {
           why: 'If one person talks at a time, ideas get lost. That is why you let people write first. You save criticism for later, because after one “too expensive” others keep their idea to themselves. Then you sort, so that you do not vote on the same thing three times.',
         },
         {
-          q: 'When is a group method worth the time? Select all that apply.',
+          q: 'You can answer a question yourself, or bring a group together to think up ideas. When is such a group worth the time? Select all that apply.',
           kind: 'all',
           options: [
             'The owner already knows the answer',
@@ -2280,7 +2280,7 @@ export default {
             'People have to carry the result themselves afterwards',
             'The decision is not yet taken and the outcome is open',
           ],
-          why: 'A group pays off with much knowledge, support and an open outcome. If the answer is known, or the question simple or urgent, one person decides.',
+          why: 'A group costs many hours. You earn them back if you need the knowledge of more people, or if they have to work with the result later. If the answer is known or the question is urgent, one person can decide. And if the decision is already fixed, you ask for ideas for nothing.',
         },
       ],
       practice: [
@@ -2690,12 +2690,12 @@ export default {
           q: 'A team of seven chooses between two rosters. One colleague says: “I would not choose it, but I have no objection that hinders the work.” Does that count as agreement under consent?',
           options: [
             'No: under consent everyone must name the proposal as their first choice',
-            'Yes: consent asks for no reasoned objection, not enthusiasm',
+            'Yes: consent asks for no reasoned objection, it does not ask for enthusiasm',
             'No: under consent two thirds of those present must support the proposal',
             'Yes, but then the owner decides alone, because consent is an advice process',
           ],
-          answer: 'Yes: consent asks for no reasoned objection, not enthusiasm',
-          why: 'Consent asks that nobody has a reasoned objection, which is less than consensus (everyone can live with it) and different from a majority or an advice process.',
+          answer: 'Yes: consent asks for no reasoned objection, it does not ask for enthusiasm',
+          why: 'Under consent the question is not “do you think this is best?” but “do you have an objection that harms the work?”. This colleague does not, so you can go ahead. That saves a long talk about taste. Voting or letting the owner decide are other ways.',
         },
         {
           q: 'Nine planners choose between three layouts under an agreed majority rule. A gets 4 votes, B gets 3 and C gets 2. What follows?',
@@ -2742,7 +2742,7 @@ export default {
             ],
             [
               'Larger, but still reversible after a trial',
-              'The team votes, and the most votes count',
+              'You try it, unless someone has an objection that harms the work',
             ],
             [
               'Hard to reverse, and it affects many people',
@@ -2753,7 +2753,7 @@ export default {
               'You keep talking until everyone can live with it',
             ],
           ],
-          why: 'A small decision is not worth a long meeting. If you cannot go back later, you first want to hear what you are overlooking: that is called an advice process. Talking until everyone supports it, consensus, takes the most time. Save that for when it is really needed.',
+          why: 'A small decision is not worth a long meeting. If you can go back after a trial, it is enough that nobody has a serious objection: consent. If you cannot go back, you first want to hear what you are overlooking: an advice process. Talking until everyone supports it, consensus, takes the most time.',
         },
         {
           q: 'Which measures help when a dominant voice steers the room? Select all that apply.',
@@ -2770,7 +2770,7 @@ export default {
             'Let the highest in rank speak last',
             'Invite quiet people by name',
           ],
-          why: 'Silent writing, the highest in rank last and inviting quiet people remove the steering. A show of hands lets people follow others.',
+          why: 'If people first write silently, their own idea is on paper before they hear the loud voice. If the highest in rank speaks first, others often follow. The same happens with a show of hands: people first look at what the rest do.',
         },
       ],
       practice: [
@@ -3732,7 +3732,7 @@ export default {
             'That a review must take place in a fixed room with the stakeholders present',
           ],
           answer: 'That it is a working session, not a gate the work must pass',
-          why: 'The Scrum Guide (2020) calls the review a working session and not a gate that work must pass before it can deliver value. We take that over here, as a principle and not as a rule.',
+          why: 'The 2020 Scrum Guide wants people to look at the work together and discuss what should happen next. If the sponsor has to approve first, the work stands still until the demo. A planning board is not Scrum, but the idea helps here too: gather reactions and carry on.',
         },
         {
           q: 'At the end of a demo you ask the users a question. Match each question to what you are asking of them with it.',
