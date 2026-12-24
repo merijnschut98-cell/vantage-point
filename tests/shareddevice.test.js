@@ -435,6 +435,13 @@ test('erase everything: progress, copies, recordings and the login go; the row s
   assert.equal(w.row(A).xp, 900);
 });
 
+test('a recording made while the clock was ahead goes with the rest when the phone changes hands', async () => {
+  const w = world({ state: stateA({ syncOwner: A }) });
+  await w.recordings.save({ id: 9e12, ts: 9e12, drill: 'minute' }, 'audio of A');
+  await w.accounts.erase();
+  assert.equal((await w.recordings.list()).length, 0);
+});
+
 test('a recording B makes before the cleaning is done survives it', async () => {
   const w = world({ state: { ...rowB(), settings: { ...defaultState().settings, syncOwner: B, syncEmail: B, leftovers: { at: 5000 } } } });
   await w.booted;

@@ -361,14 +361,15 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
   }
 
   // After the write in startOver, and at the next start when the app closed before it was done.
-  async function tidy() {
+  // atOnce: nothing of the next person is there yet, so every recording goes, also one made while the clock was ahead.
+  async function tidy(atOnce = false) {
     const mark = getState().settings.leftovers;
     if (!mark || !Number.isFinite(mark.at)) return;
     removeLeftovers(store, mark.all === true);
     if (mark.all) set({ leftovers: { at: mark.at } });
     if (recordings.available) {
       const list = await recordings.list();
-      const old = list.filter((r) => r.ts < mark.at);
+      const old = atOnce ? list : list.filter((r) => r.ts < mark.at);
       let done = true;
       if (old.length === list.length) done = await recordings.clear();
       else for (const r of old) done = (await recordings.remove(r.id)) && done;
@@ -389,7 +390,7 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
       return false;
     }
     if (email === '' && login) await Promise.race([cloud.signOut(), wait(3000)]);
-    await Promise.race([tidy(), wait(3000)]);
+    await Promise.race([tidy(true), wait(3000)]);
     restart();
     return true;
   }
