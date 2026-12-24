@@ -24,7 +24,7 @@ Micro lessons are a proposal; between 3 and 8 per lesson. **Bold** is said out l
 |---|---|---|---|---|---|
 | 1 `first` *Je antwoord in de eerste zin* | Answer the question in sentence one, with one reason. Hear the question behind the question. Say it when you do not know | `sentence`, `behind`, `unknown`, **`say`** | Take 15 s | antwoord eerst, vraag achter de vraag | `pm.outside.stakeholders` |
 | 2 `prep` *Dertig seconden met PREP* | From one sentence to a whole opinion: point, reason, example, point. The example shows the reason, the end repeats the point | `steps`, `proof`, **`round`**, **`thirty`** | Drill `prep` `opinion:o03`; Take 30 s | PREP, passend voorbeeld | none |
-| 3 `pick` *Welk raamwerk past?* | Choose the frame by what the other person wants to know: opinion, experience, news, proposal. See when you need none | `four`, `news`, `same`, **`round`** | Drill `frame` `frame:f03` | raamwerk, STAR, wat dus wat wat nu, probleem oplossing voordeel | none |
+| 3 `pick` *Welk raamwerk past?* | Choose the frame by what the other person wants to know: opinion, experience, news, proposal. See when you need none | `four`, `news`, `same`, **`round`** | Drill `frame` `frame:f03` | raamwerk, STAR, dus wat | none |
 | 4 `mt` *Twee minuten voor het MT* | Situation, complication, question, answer, with the decision you need. When the decision goes first. Drop the frame when they interrupt | `build`, `order`, **`round`**, `drop`, **`reply`** | Drill `frame` `frame:f45`; Reply, two lines | SCQA, complicatie | `pm.intake.proposal`, `pm.portfolio.boardroom` |
 
 ### `explain` (Uitleggen)
@@ -85,7 +85,7 @@ Lessons here start f45 and f51. `badnews` belongs with `speak.words.badnews` and
 
 | Topic | Its situations | Not |
 |---|---|---|
-| `answer` | Friday's deadline; new planners who first work along on the floor; meetings of half an hour; lorries waiting at the gate; test results from the laboratory at a food plant; a yes or no question in a corridor | attendance at the stand-up (only the drill), lead time and ERP (only the drill) |
+| `answer` | Friday's deadline; new planners who first work along on the floor; meetings of half an hour; lorries waiting at the gate; release of a batch by the laboratory at a food plant; compressed air leaks; applications for a new connection at a grid company | attendance at the stand-up (only the drill), lead time and ERP (only the drill) |
 | `explain` | Queue at a ferry or a supermarket till; takt time at a coffee roaster; control chart with an R&D engineer; one specialised crew or two regional crews at a grid company; the penalty corner for a friend who does not know hockey (**team, one question**) | extra shift or buffer (only the drill) |
 | `story` | First day at a client; a cheese warehouse at night; fitters at a grid company who fill in a form twice; the returned box with a note from a customer; the season opening (**team, the lesson `move`**) | training in general (`speak.words`) |
 | `present` | Closing a workshop at an invoice department; toolbox talk at a grid company; packaging waste; the steering group of a logistics company; a tour for visitors | looking for tools (only the drill); actions "done" and a guest lecture (`speak.words`) |
