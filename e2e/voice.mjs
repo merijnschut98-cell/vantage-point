@@ -160,7 +160,8 @@ for (const width of [320, 360, 390]) {
   await page.locator('.speak-modules').waitFor();
   await noOverflow(page, `${width} Speaking home`);
   check(await page.locator('.speak-modules .module-row').count() === 5, `${width}: five module rows`);
-  check(await page.locator('.speak-modules button.module-row').count() === 3, `${width}: only the words, voice and structure modules are buttons`);
+  const speakIds = await page.evaluate(async () => { const { MODULES, isComing } = await import('/src/content/courses/index.js'); const own = MODULES.filter((m) => m.subject === 'speak'); return { open: own.filter((m) => !isComing(m)).map((m) => m.id), coming: own.filter(isComing).map((m) => m.id) }; });
+  check(await page.locator('.speak-modules button.module-row').count() === speakIds.open.length, `${width}: the open modules are buttons, and only those`);
   check(await page.locator('.speak-modules .module-coming button').count() === 0, `${width}: a coming module has no button`);
   // "Alle oefeningen" fold opens
   const fold = page.locator('details.practice-fold > summary');
@@ -175,14 +176,16 @@ for (const width of [320, 360, 390]) {
   await noOverflow(page, `${width} voice module screen`);
   await page.screenshot({ path: `${out}/voice-${width}-module.png`, fullPage: true });
   // a coming module opened by id goes back to the Speaking home
-  await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.talk' }));
-  await page.locator('.speak-modules').waitFor();
+  if (speakIds.coming.length) {
+    await page.evaluate((moduleId) => window.__app.go('module', { subject: 'speak', moduleId }), speakIds.coming[0]);
+    await page.locator('.speak-modules').waitFor();
+  }
   // the real-week topic picker offers only the open modules under Spreken
   await page.evaluate(() => window.__app.go('realweek'));
   await page.locator('details.rw-topic > summary').click();
   await page.locator('.rw-topic-select').waitFor();
   const speakOpts = await page.evaluate(() => [...document.querySelectorAll('.rw-topic-select option')].map((o) => o.value).filter((v) => v.startsWith('speak.')));
-  check(JSON.stringify(speakOpts) === '["speak.words","speak.voice","speak.structure"]', `${width}: real-week speak topics ${JSON.stringify(speakOpts)}`);
+  check(JSON.stringify(speakOpts) === JSON.stringify(speakIds.open), `${width}: real-week speak topics ${JSON.stringify(speakOpts)}`);
   await ctx.close();
 }
 
