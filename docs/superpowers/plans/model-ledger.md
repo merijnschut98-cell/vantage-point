@@ -1202,3 +1202,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Onder druk" topic quick | sonnet | 46 | 19 min | 261k | draft; module review follows |
 | 2026-12-24 | "Onder druk" topic defend | sonnet | - | - | - | draft; module review follows |
 | 2026-12-24 | "Onder druk" topic hard | sonnet | - | - | - | draft; module review started |
+| 2026-12-24 | "Onder druk" review of sixteen lessons | opus | - | - | - | good after repairs; blind 126 of 128, one wrong key found |
