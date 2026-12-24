@@ -175,10 +175,10 @@ export default {
               "Capacity problem"
             ]
           ],
-          "why": "Arguing over the solution points to the goal, going in circles to the way, one person’s silence to a person, and full diaries to capacity."
+          "why": "A new proposal every time and no choice points to the goal: nobody knows what to choose on. Waiting for figures points to the way, one person’s silence to a person, and full diaries to capacity."
         },
         {
-          "q": "A project can be stuck because people do not join in, nobody has time, the way is unknown or the goal is unclear. Several apply at once. In which order do you tackle them?",
+          "q": "A project is stuck on four things at once: the goal is unclear, nobody knows how, people do not join in and nobody has time. You always start with what you need in order to solve the next one. In which order?",
           "kind": "order",
           "items": [
             "Unclear goal",
@@ -1411,7 +1411,7 @@ export default {
           "why": "Method and politics sit with experience, technical facts with a specialist, the organisation with the client and earlier experiences with peers."
         },
         {
-          "q": "Put the steps of asking for help well in order.",
+          "q": "You are stuck and want to ask for help well, without bothering anyone too early. Put the steps in order.",
           "kind": "order",
           "items": [
             "Try two approaches yourself",
@@ -2346,7 +2346,7 @@ export default {
         },
         {
           "lintOk": "All four are questions one really asks under pressure; only asking what must be shown reaches the need.",
-          "q": "Which question often reveals that the real need is smaller than the demand?",
+          "q": "A client angrily demands that everything is ready next week. Which question often reveals that less is really needed?",
           "options": [
             "“What do you need to show on Monday?”",
             "“Why didn’t you tell me about this earlier?”",
@@ -2357,14 +2357,14 @@ export default {
           "why": "Behind a deadline demand there is often a specific thing to show someone."
         },
         {
-          "q": "Where do trade-offs between time, scope and risk belong?",
+          "q": "A client wants the project finished sooner. Then something has to give: more risk, or delivering less (scope). Where is that choice made?",
           "options": [
             "With the manager who is hit the hardest",
             "Within the project team, where the knowledge is",
             "With the consultant, who has the overview",
-            "In the steering group, with the sponsor"
+            "In the steering group, together with the sponsor"
           ],
-          "answer": "In the steering group, with the sponsor",
+          "answer": "In the steering group, together with the sponsor",
           "why": "Those are sponsor decisions, taken with the full picture."
         },
         {
@@ -2614,15 +2614,15 @@ export default {
           "q": "A manager committed to something but does not do it, even after a one-on-one talk. You now bring it to the steering group, the managers who steer the project. How do you do that?",
           "options": [
             "As an accusation, so the room sees who is stopping it",
-            "Don’t bring it up, solve it outside the steering group itself",
-            "As a fact with its effect, and whether the decision stands",
+            "You don’t raise it there, you solve it outside the meeting",
+            "As a fact with its effect, asking whether the decision stands",
             "Through a colleague of that person, so you spare them"
           ],
-          "answer": "As a fact with its effect, and whether the decision stands",
+          "answer": "As a fact with its effect, asking whether the decision stands",
           "why": "That keeps it about the decision, not the person, and lets the steering group choose."
         },
         {
-          "q": "A colleague thinks every conversation behind the scenes about a decision is dirty politics. Where is the line between ordinary work and a dirty game?",
+          "q": "A colleague thinks every conversation behind the scenes about a decision is dirty politics. Which rule draws the line between ordinary work and a dirty game?",
           "options": [
             "Bringing nothing back to the steering group",
             "No conversations in advance with members",
@@ -2684,7 +2684,7 @@ export default {
             "Decisions sound different in the minutes than in the room",
             "An open objection with arguments",
             "Commitments without name and date",
-            "A manager who starts before the decision",
+            "A manager who gets started before the decision is taken",
             "A department that shares the results"
           ],
           "answers": [
@@ -2904,12 +2904,12 @@ export default {
         {
           "q": "Two department heads disagreed and you put the choice on one page to their boss. One of them now feels betrayed. What is the most likely cause?",
           "options": [
-            "You went to the boss without them knowing the page",
+            "You went to the boss before they had seen the page",
             "You backed the choice honestly with numbers",
-            "You gave your advice apart, under the options",
+            "You gave your advice separately, below the options",
             "The boss was above both departments of the firm"
           ],
-          "answer": "You went to the boss without them knowing the page",
+          "answer": "You went to the boss before they had seen the page",
           "why": "What someone has not seen and approved feels like it happened behind their back. Escalating together prevents that."
         }
       ],
@@ -3674,7 +3674,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You and your sponsor are restarting a stuck project. Match each term that comes up to what it means.",
           "kind": "match",
           "pairs": [
             [

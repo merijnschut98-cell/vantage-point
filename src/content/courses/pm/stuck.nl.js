@@ -177,10 +177,10 @@ export default {
               "Capaciteitsprobleem"
             ]
           ],
-          "why": "Ruzie over de oplossing wijst op het doel, rondjes draaien op de weg, de stilte van één persoon op een mens en volle agenda’s op capaciteit."
+          "why": "Steeds een nieuw voorstel en geen keuze wijst op het doel: niemand weet waarop je kiest. Wachten op cijfers wijst op de weg, de stilte van één persoon op een mens en volle agenda’s op capaciteit."
         },
         {
-          "q": "Een project kan vastzitten doordat mensen niet meedoen, niemand tijd heeft, de weg onbekend is of het doel onduidelijk is. Er spelen er meer tegelijk. In welke volgorde pak je ze aan?",
+          "q": "Een project zit vast op vier dingen tegelijk: het doel is onduidelijk, niemand weet hoe, mensen doen niet mee en niemand heeft tijd. Je begint steeds met wat je nodig hebt om het volgende te kunnen oplossen. In welke volgorde?",
           "kind": "order",
           "items": [
             "Onduidelijk doel",
@@ -1411,7 +1411,7 @@ export default {
           "why": "Methode en politiek zitten bij ervaring, technische feiten bij een specialist, de organisatie bij de klant en eerdere ervaringen bij gelijken."
         },
         {
-          "q": "Zet de stappen van goed hulp vragen in volgorde.",
+          "q": "Je zit vast en wilt straks goed om hulp vragen, zonder iemand te vroeg te storen. Zet de stappen in volgorde.",
           "kind": "order",
           "items": [
             "Twee aanpakken zelf proberen",
@@ -2348,7 +2348,7 @@ export default {
         },
         {
           "lintOk": "Alle vier zijn vragen die je onder druk echt stelt; alleen de vraag wat hij moet laten zien raakt de behoefte.",
-          "q": "Welke vraag laat vaak zien dat de echte behoefte kleiner is dan de eis?",
+          "q": "Een klant eist boos dat alles volgende week klaar is. Welke vraag laat vaak zien dat er in werkelijkheid minder nodig is?",
           "options": [
             "“Wat moet je maandag kunnen laten zien?”",
             "“Waarom heb je me dit niet eerder gezegd?”",
@@ -2360,14 +2360,14 @@ export default {
         },
         {
           "lintOk": "Afwegingen binnen het team houden omdat daar de kennis zit is een geloofwaardige keuze; de les legt ze bij de stuurgroep.",
-          "q": "Waar horen afwegingen tussen tijd, scope en risico?",
+          "q": "Een klant wil het project eerder af. Dan moet er iets wijken: meer risico, of minder opleveren (scope). Waar wordt die keuze gemaakt?",
           "options": [
             "Bij de manager die er het meest last van heeft",
             "Binnen het projectteam, waar de kennis zit",
             "Bij de consultant, die het overzicht heeft",
-            "In de stuurgroep, met de sponsor"
+            "In de stuurgroep, samen met de sponsor"
           ],
-          "answer": "In de stuurgroep, met de sponsor",
+          "answer": "In de stuurgroep, samen met de sponsor",
           "why": "Dat zijn besluiten voor de sponsor, genomen met het hele beeld."
         },
         {
@@ -2626,7 +2626,7 @@ export default {
           "why": "Zo gaat het over het besluit, niet over de persoon, en kan de stuurgroep kiezen."
         },
         {
-          "q": "Een collega vindt elk gesprek achter de schermen over een besluit vies politiek spel. Waar ligt de grens tussen gewoon werk en vies spel?",
+          "q": "Een collega vindt elk gesprek achter de schermen over een besluit vies politiek spel. Welke regel trekt de grens tussen gewoon werk en vies spel?",
           "options": [
             "Niets terugbrengen naar de stuurgroep",
             "Geen gesprekken vooraf met stuurgroepleden",
@@ -2688,7 +2688,7 @@ export default {
             "Besluiten klinken in het verslag anders dan in de kamer",
             "Een open bezwaar met argumenten",
             "Toezeggingen zonder naam en datum",
-            "Een manager die voor het besluit al begint",
+            "Een manager die al begint voordat het besluit genomen is",
             "Een afdeling die de resultaten deelt"
           ],
           "answers": [
@@ -3680,7 +3680,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat het betekent.",
+          "q": "Je herstart met je sponsor een project dat vastzit. Koppel elke term die daarbij valt aan wat hij betekent.",
           "kind": "match",
           "pairs": [
             [
