@@ -261,7 +261,7 @@ export default {
       id: 'b24',
       topic: 'cables',
       level: 2,
-      source: { lesson: 'eng.transformers.faults', quote: 'Ze openen de schakelaars aan beide kanten van dat stuk en sluiten het normaal openpunt, zodat het gezonde deel van de andere kant gevoed wordt.' },
+      source: { lesson: 'eng.transformers.faults', quote: 'Dan gaat de vermogensschakelaar in het onderstation weer in voor de stations vóór de fout, en het normaal openpunt dicht voor de stations erachter.' },
       q: 'Een streng vanuit onderstation S loopt langs de stations 1 tot en met 6 op een rij; het normaal openpunt ligt tussen station 6 en station 7 van een andere streng. De vermogensschakelaar bij S valt uit. De kortsluitverklikkers bij station 1, 2 en 3 laten zien dat er foutstroom langskwam; die bij 4, 5 en 6 niet. Welke schakelreeks geeft de meeste klanten het snelst weer stroom?',
       options: ['De kabel tussen 3 en 4 afscheiden, de vermogensschakelaar bij S weer sluiten en het openpunt sluiten om 4, 5 en 6 te voeden', 'Het openpunt meteen sluiten, zodat de zes stations van de andere streng gevoed worden en de kabel later pas wordt afgescheiden', 'De vermogensschakelaar bij S direct weer sluiten, want de foutstroom is gestopt', 'De schakelaars aan beide kanten van de kabel tussen 4 en 5 openen en dan het openpunt sluiten'],
       answer: 'De kabel tussen 3 en 4 afscheiden, de vermogensschakelaar bij S weer sluiten en het openpunt sluiten om 4, 5 en 6 te voeden',

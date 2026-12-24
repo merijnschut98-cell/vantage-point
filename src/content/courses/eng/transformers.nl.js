@@ -1571,10 +1571,10 @@ export default {
           id: 'switch',
           title: 'Het stuk vinden, de levering herstellen',
           teach: [
-            'Monteurs rijden naar de stations en lezen kortsluitverklikkers af, kastjes die laten zien of er foutstroom langs is gekomen. De fout zit tussen de laatste verklikker die hem zag en de eerste die niks zag.\n\nZe openen de schakelaars aan beide kanten van dat stuk en sluiten het normaal openpunt, zodat het gezonde deel van de andere kant gevoed wordt. De meeste klanten hebben binnen één à twee uur weer stroom, sneller waar op afstand geschakeld kan worden.',
+            'Monteurs rijden naar de stations en lezen kortsluitverklikkers af, kastjes die laten zien of er foutstroom langs is gekomen. De fout zit tussen de laatste verklikker die hem zag en de eerste die niks zag.\n\nZe openen de schakelaars aan beide kanten van dat stuk. Dan gaat de vermogensschakelaar in het onderstation weer in voor de stations vóór de fout, en het normaal openpunt dicht voor de stations erachter. De meeste klanten hebben binnen één à twee uur weer stroom.',
           ],
           why: [
-            'Een kortsluitverklikker springt om bij foutstroom. De fout zit tussen de laatste die sprong en de volgende die niet sprong. Schakel je dat stuk vrij en sluit je het openpunt, dan voedt de andere kant de rest.',
+            'Een kortsluitverklikker springt om bij foutstroom. De fout zit tussen de laatste die sprong en de volgende die niet sprong. Is dat stuk vrijgeschakeld, dan voedt het onderstation het deel ervoor en de andere kant het deel erachter.',
           ],
           simpler: [
             'Zie een rij dominostenen die omvalt tot waar iets de rij stopt. De laatste steen die omviel en de steen daarna die bleef staan wijzen het stuk aan waar het misging. Haal je dat stuk weg en sluit je de rij van de andere kant aan, dan is de rest vrij.',
@@ -1662,11 +1662,11 @@ export default {
           items: [
             'De vermogensschakelaar schakelt de streng af en het bedrijfsvoeringscentrum ziet het',
             'Monteurs lezen kortsluitverklikkers af en vinden het foute stuk',
-            'Ze openen de schakelaars rond het stuk en sluiten het normaal openpunt',
+            'Ze openen de schakelaars rond het stuk, daarna krijgen de gezonde delen weer stroom',
             'Een reflectiemeter en een stootgenerator vinden de exacte plek',
             'Het beschadigde stuk wordt eruit gehaald, gemoft en getest',
           ],
-          why: 'Eerst valt de streng uit, dan vind je het stuk en geef je de meeste klanten stroom van de andere kant, en pas daarna zoek je de exacte plek en repareer je.',
+          why: 'Eerst valt de streng uit, dan vind je het stuk en geef je de gezonde delen van beide kanten weer stroom, en pas daarna zoek je de exacte plek en repareer je.',
         },
         {
           q: 'Koppel elk apparaat aan zijn taak bij een kabelstoring.',
@@ -1782,7 +1782,7 @@ export default {
           id: 'rates',
           title: 'Storingsfrequentie en moftypes',
           teach: [
-            'Metingen en de storingsregistratie samen geven de storingsfrequentie: storingen per 100 km kabel per jaar, per kabeltype, moftype en leeftijd. Moffen domineren meestal. Sommige moftypes uit bepaalde jaren duiken steeds weer op: een typeprobleem, dat je als campagne aanpakt, niet één voor één.\n\nTer plaatse zie je een meetwagen bij het station, kabels losgekoppeld van de RMU, en een telefoontje naar het bedrijfsvoeringscentrum voordat de testspanning erop gaat.',
+            'Metingen en de storingsregistratie samen geven de storingsfrequentie: storingen per 100 km kabel per jaar, per kabeltype, moftype en leeftijd. Moffen domineren meestal. Sommige moftypes uit bepaalde jaren duiken steeds weer op: een typeprobleem, dat je als campagne aanpakt, niet één voor één.\n\nVoor een offline test geeft eerst de installatieverantwoordelijke (IV) toestemming. Pas als de kabel spanningsloos en geaard is, koppelt de ploeg hem los van de RMU. Vlak voordat de testspanning erop gaat, belt ze het bedrijfsvoeringscentrum.',
           ],
           why: [
             'Tellen per 100 km per jaar maakt kabeltypes en netten van verschillende lengte vergelijkbaar. Uitsplitsen naar moftype toont welk type steeds faalt. Een terugkerend moftype wijst op een ontwerp- of montagefout, en die pak je bij alle stuks tegelijk aan.',
@@ -1851,12 +1851,13 @@ export default {
           q: 'Zet de stappen van een offline kabeltest op volgorde.',
           kind: 'order',
           items: [
-            'Koppel de kabel los van de RMU',
-            'Bel het bedrijfsvoeringscentrum',
+            'Vraag de installatieverantwoordelijke (IV) om toestemming',
+            'Koppel de spanningsloze, geaarde kabel los van de RMU',
+            'Meld het bedrijfsvoeringscentrum dat de testspanning erop gaat',
             'Zet de testspanning op vanuit de meetwagen',
             'Lees de PD- en tan delta-uitkomsten van de test af',
           ],
-          why: 'De kabel wordt eerst losgekoppeld, het bedrijfsvoeringscentrum wordt gebeld voordat de testspanning erop gaat, en de PD- en tan delta-uitkomsten komen uit de test zelf.',
+          why: 'Zonder toestemming van de IV begint er niets. Daarna gaat de kabel los, het bedrijfsvoeringscentrum hoort het vlak voordat de testspanning erop gaat, en de PD- en tan delta-uitkomsten komen uit de test zelf.',
         },
         {
           q: 'Een netbeheerder meet jaarlijks partiële ontlading op zijn oude kabels. Welke van deze dingen is een typische fout in zo’n programma?',

@@ -1568,10 +1568,10 @@ export default {
           id: 'switch',
           title: 'Find the section, restore supply',
           teach: [
-            'Technicians drive to the stations and read fault indicators, small devices that show whether fault current passed them. The fault lies between the last indicator that saw it and the first that did not.\n\nThey open the switches on both sides of that section and close the normally open point, so the healthy part is fed from the other side. Most customers are back within one to two hours, faster where switching is remote.',
+            'Technicians drive to the stations and read fault indicators, small devices that show whether fault current passed them. The fault lies between the last indicator that saw it and the first that did not.\n\nThey open the switches on both sides of that section. Then the substation breaker goes back in for the stations before the fault, and the normally open point closes for the stations beyond it. Most customers are back within one to two hours.',
           ],
           why: [
-            'A fault indicator flips when fault current passes. The fault lies between the last indicator that flipped and the next that did not. Isolate that section and close the open point, and the other side feeds the rest.',
+            'A fault indicator flips when fault current passes. The fault lies between the last indicator that flipped and the next that did not. Isolate it, and the substation feeds the part before it and the other side the part beyond.',
           ],
           simpler: [
             'Picture a row of dominoes that falls until something stops the row. The last stone that fell and the next that stayed up mark the stretch where it went wrong. Remove that stretch and connect the row from the other side, and the rest is free.',
@@ -1659,11 +1659,11 @@ export default {
           items: [
             'The breaker trips the feeder and the control room sees it',
             'Technicians read fault indicators and find the faulty section',
-            'They open the switches around the section and close the normally open point',
+            'They open the switches around the section, then the healthy parts get power again',
             'A reflectometer and a surge generator find the exact spot',
             'The damaged piece is cut out, jointed and tested',
           ],
-          why: 'First the feeder trips, then you find the section and restore most customers from the other side, and only then you find the exact spot and repair it.',
+          why: 'First the feeder trips, then you find the section and restore the healthy parts from both sides, and only then you find the exact spot and repair it.',
         },
         {
           q: 'Match each device to its job in a cable fault.',
@@ -1780,7 +1780,7 @@ export default {
           id: 'rates',
           title: 'Fault rates and joint types',
           teach: [
-            'Measurements and the outage registration together give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nOn site you see a test van at the station, cables disconnected from the ring main unit, and a phone call to the control room before the test voltage goes on.',
+            'Measurements and outage records give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nFor an offline test, the person in control of the installation (IV) first gives permission. Once the cable is dead and earthed, the crew disconnects it from the RMU. Just before test voltage goes on, they call the control room.',
           ],
           why: [
             'Counting per 100 km per year makes cable types and networks of different length comparable. Splitting by joint type shows which type keeps failing. A recurring joint type points to a design or assembly flaw, fixable in all units together.',
@@ -1848,12 +1848,13 @@ export default {
           q: 'Put the steps of an offline cable test in order.',
           kind: 'order',
           items: [
-            'Disconnect the cable from the ring main unit',
-            'Phone the control room',
+            'Ask the person in control of the installation (IV) for permission',
+            'Disconnect the dead, earthed cable from the ring main unit',
+            'Tell the control room that the test voltage is about to go on',
             'Put the test voltage on from the test van',
             'Read the PD and tan delta results from the test',
           ],
-          why: 'The cable is disconnected first, the control room is called before the test voltage goes on, and the PD and tan delta results come out of the test itself.',
+          why: 'Nothing starts without permission from the IV. Then the cable is disconnected, the control room hears it just before the test voltage goes on, and the PD and tan delta results come out of the test itself.',
         },
         {
           q: 'An operator measures partial discharge on its old cables once a year. Which of these is a typical mistake in such a programme?',
