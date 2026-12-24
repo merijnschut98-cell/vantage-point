@@ -158,7 +158,11 @@ test('every screen has a control for back, or is one that goes to the start scre
     if (WITHOUT.includes(screen)) continue;
     const file = new RegExp(`import \\{[^}]*\\b${fn}\\b[^}]*\\} from '\\./(ui/[^']+)'`).exec(appJs);
     assert.ok(file, `${screen}: where is ${fn}?`);
-    assert.match(read(`src/${file[1]}`), /round-top|data-back|back-btn/, `${screen} has no cross, back button or data-back`);
+    // a screen that loads its own file later (the hard cases) needs one in the loader's error card and in the file
+    const later = /import\(`\.\/([\w-]+\.js)/.exec(read(`src/${file[1]}`));
+    for (const f of [file[1], ...(later ? [`ui/${later[1]}`] : [])]) {
+      assert.match(read(`src/${f}`), /round-top|data-back|back-btn/, `${screen}: ${f} has no cross, back button or data-back`);
+    }
   }
 });
 

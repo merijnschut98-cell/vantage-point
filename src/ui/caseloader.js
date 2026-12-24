@@ -17,7 +17,7 @@ export function loadCaseScreen(app, params, root) {
     root.replaceChildren(h('main', { class: 'screen' }, h('section', { class: 'card' },
       h('p', {}, app.t('loadError')),
       h('button', { type: 'button', class: 'btn btn-primary', onclick: () => app.go('case', params) }, app.t('retry')),
-      h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => app.go('home') }, app.t('backToCourse')))));
+      h('button', { type: 'button', class: 'btn btn-quiet', 'data-back': '', onclick: () => app.go('home') }, app.t('backToCourse')))));
   });
   return () => { left = true; if (cleanup) cleanup(); };
 }
