@@ -1179,3 +1179,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Security part c brought up to date | opus | - | - | - | 3178 pass; small update 0.17 MB instead of 30; waits for the phone check |
 | 2026-12-24 | Hard cases review | opus | 61 | 103 min | 316k | live after fixes (a swipe could fix a choice without warning) |
 | 2026-12-24 | Playful touches review, second 20 | sonnet | 71 | 64 min | 258k | 7 kept, 12 changed, 1 cut |
+| 2026-12-24 | "Structuren": contract and first topic | opus | - | - | - | pattern for three writers |
