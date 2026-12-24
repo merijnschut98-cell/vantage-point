@@ -60,7 +60,18 @@ export function defaultState() {
 export const MEDAL_TIERS = ['bronze', 'silver', 'gold'];
 const GOAL_XP = [20, 30, 50];
 const SPEAK_GROUPS = ['basics', 'structure', 'conversation', 'pressure'];
-const isTs = (v) => typeof v === 'number' && Number.isFinite(v);
+// A moment a Date can hold: a larger number throws as soon as it is written as a date, and takes the screen down.
+export const isMoment = (v) => typeof v === 'number' && v >= 0 && v <= 8.64e15;
+const isTs = isMoment;
+// Numbers and days the app counts with at every start. A damaged one would stop the app each time it opens: an XP
+// total beyond counting never ends, a day that is no day throws. The caps are far above anything real.
+const XP_MAX = 1e9;
+const FREEZES_MAX = 100;
+const count = (v, max) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(0, v)) : 0);
+export const cleanXp = (v) => count(v, XP_MAX);
+export const cleanFreezes = (v) => count(v, FREEZES_MAX);
+export const cleanStreak = (v) => (isObject(v) && isDay(v.lastDay) ? { count: count(v.count, XP_MAX), lastDay: v.lastDay } : { count: 0, lastDay: null });
+export const validRound = (e) => isObject(e) && isMoment(e.ts) && isObject(e.metrics);
 export const cleanXpDays = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([d, n]) => isDay(d) && typeof n === 'number' && Number.isFinite(n) && n >= 0));
 export const cleanGoal = (v) => (isObject(v) && GOAL_XP.includes(v.xp) && isTs(v.ts) ? { xp: v.xp, ts: v.ts } : { xp: 30, ts: 0 });
 const validMedal = (m) => isObject(m) && MEDAL_TIERS.includes(m.tier) && isTs(m.ts);
@@ -129,11 +140,16 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   // Retired colour themes (default, ocean, forest, night) follow the system now.
   if (!THEMES.includes(merged.settings.theme)) merged.settings.theme = 'auto';
   merged.settings.context = typeof merged.settings.context === 'string' ? merged.settings.context.slice(0, 400) : '';
-  if (!Array.isArray(merged.history)) merged.history = [];
-  if (!Array.isArray(merged.events)) merged.events = [];
+  if (!['nl', 'en'].includes(merged.settings.lang)) merged.settings.lang = base.settings.lang;
+  merged.xp = cleanXp(merged.xp);
+  merged.freezes = cleanFreezes(merged.freezes);
+  merged.streak = cleanStreak(merged.streak);
+  if (typeof merged.plan.cue !== 'string') merged.plan.cue = '';
+  merged.history = (Array.isArray(merged.history) ? merged.history : []).filter(validRound);
+  merged.events = (Array.isArray(merged.events) ? merged.events : []).filter(isObject);
   // Course topics on an event (v9): a list of module ids; old events stay as they were.
   merged.events = merged.events.map((e) => (isObject(e) && 'topics' in e ? { ...e, topics: strings(e.topics) } : e));
-  if (!isObject(merged.reviews)) merged.reviews = {};
+  merged.reviews = Object.fromEntries(Object.entries(isObject(merged.reviews) ? merged.reviews : {}).filter(([, r]) => isObject(r)));
   merged.voiceLog = cleanVoiceLog(merged.voiceLog);
   if (!isObject(merged.friendAsks)) merged.friendAsks = {};
   if (!isObject(merged.friendRatings)) merged.friendRatings = {};
@@ -142,7 +158,7 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
     const c = isObject(courses[k]) ? courses[k] : {};
     const { dueSkip, folded, title, levelChecks, cases, spoken, ...rest } = c;
     const ct = cleanCourseTitle(title);
-    return [k, { ...rest, ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}), ...('cases' in c ? { cases: cleanCases(cases) } : {}), ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...('spoken' in c ? { spoken: cleanSpoken(spoken) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
+    return [k, { ...rest, ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}), ...('cases' in c ? { cases: cleanCases(cases) } : {}), ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...('spoken' in c ? { spoken: cleanSpoken(spoken) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: (Array.isArray(c.sessions) ? c.sessions : []).filter(isObject), plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
   }));
   merged.unclear = cleanUnclear(parsed.unclear);
   merged.xpDays = cleanXpDays(parsed.xpDays);
@@ -226,9 +242,9 @@ export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   // Damage that load() cannot even read (an object with its own toString where a number belongs) is refused.
   try {
     const loaded = load({ getItem: () => text, setItem() {} }, modules, waves);
-    // Keep only rounds that look like rounds: an object with a timestamp and metrics. A new object: the loaded
-    // state may be the fold's result, which is never changed in place.
-    const state = { ...loaded, history: loaded.history.filter((e) => isObject(e) && typeof e.ts === 'number' && isObject(e.metrics)) };
+    // load() keeps only rounds that look like rounds. A new object: the loaded state may be the fold's result,
+    // which is never changed in place.
+    const state = { ...loaded };
     const days = Object.values(state.days).filter((n) => n > 0).length;
     return { ok: true, state, summary: { rounds: state.history.length, days, xp: state.xp } };
   } catch {
