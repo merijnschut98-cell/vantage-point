@@ -1,5 +1,5 @@
-// The fifteen cards in the order of the design's first batch, and one way to draw them. The value disciplines come last:
-// their lesson is not written yet. Number 15 of the batch, the watermelon project, is not drawn yet.
+// The fifteen cards in the order of the design's first batch, and one way to draw them. The value disciplines come last, as
+// number 16: their lesson is not written yet.
 import { MODELS as SIX } from '../../../specs/model-cards/models.js';
 import { modelSvg } from '../../../specs/model-cards/shapes.js';
 import { SHAPES, toSvg } from './shapes.js';
@@ -9,17 +9,18 @@ import safety from './eng.safety.js';
 import intake from './pm.intake.js';
 import approach from './pm.approach.js';
 import close from './pm.close.js';
+import run from './pm.run.js';
 import kpis from './perf.kpis.js';
 
 const six = (id) => SIX.find((m) => m.id === id);
-const all = { ...improve, ...flow, ...safety, ...intake, ...approach, ...close, ...kpis };
-const nine = (id) => ({ id, ...all[id] });
+const all = { ...improve, ...flow, ...safety, ...intake, ...approach, ...close, ...run, ...kpis };
+const draft = (id) => ({ id, ...all[id] });
 
-export const NINE = ['eng.improve.fishbone.bones', 'eng.flow.oee.three', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'perf.kpis.steer.views'].map(nine);
+export const DRAFTS = ['eng.improve.fishbone.bones', 'eng.flow.oee.three', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'perf.kpis.steer.views', 'pm.run.status.melon'].map(draft);
 export const MODELS = [
-  six('eng.improve.pdca.cycle'), six('pm.intake.stakeholders.map'), six('perf.kpis.drivers.tree'),
-  ...NINE,
-  six('eng.maintenance.failure.bathtub'), six('speak.words.tone.stones'), six('pm.strategy.disciplines.triangle'),
+  six('eng.improve.pdca.cycle'), six('pm.intake.stakeholders.map'), six('perf.kpis.drivers.read'),
+  ...DRAFTS.slice(0, 9),
+  six('eng.maintenance.failure.bathtub'), six('speak.words.tone.build'), DRAFTS[9], six('pm.strategy.disciplines.triangle'),
 ];
 
 // The six come from the prototype as a string: read as XML, never as HTML. Without names their bold and small labels go,

@@ -1,4 +1,4 @@
-/* On top of docs/superpowers/specs/model-cards/cards.css, only what the nine new drawings need. App tokens only. */
+/* On top of docs/superpowers/specs/model-cards/cards.css, only what the ten new drawings need. App tokens only. */
 .mc-big { font-size: 22px; font-weight: 600; }
 .mc-spine { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
 .mc-bone { stroke: var(--accent); stroke-width: 2.5; }
@@ -12,3 +12,10 @@
 .mc-stripe { fill: var(--ink); }
 .mc-head-m { fill: var(--muted); }
 .mc-head-bone { fill: var(--bone); }
+/* the watermelon: the same green and red in light and dark; the thin edge keeps it apart from a dark card */
+.mc-rind { fill: var(--green-600); stroke: var(--good); stroke-width: 1.5; }
+.mc-rind-line { fill: none; stroke: var(--green-300); stroke-opacity: .7; stroke-width: 5; stroke-linecap: round; }
+.mc-rind-plate { fill: var(--green-600); }
+.mc-pith { fill: var(--green-100); }
+.mc-flesh { fill: var(--danger-500); }
+.mc-seed { fill: var(--green-900); }

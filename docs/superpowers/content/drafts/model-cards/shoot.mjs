@@ -13,7 +13,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const page0 = pathToFileURL(resolve(here, 'model-cards-15.html')).href;
 const out = resolve(here, 'screenshots');
 mkdirSync(out, { recursive: true });
-const N = 15;
+const N = 16;
 const bad = new Set();
 const browser = await pw.chromium.launch();
 

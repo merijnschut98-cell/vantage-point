@@ -15,11 +15,11 @@ export default {
       note: L('begin in het midden', 'start in the middle'),
     },
     parts: [
-      [L('Suppliers', 'Suppliers'), L('Leveranciers, ook binnen je bedrijf.', 'Who supplies, inside or outside.')],
+      [L('Suppliers', 'Suppliers'), L('Wie levert, ook intern.', 'Who supplies, also internally.')],
       [L('Inputs', 'Inputs'), L('Wat zij aan het proces leveren.', 'What they supply to the process.')],
       [L('Process', 'Process'), L('Vier tot zeven hoofdstappen. De eerste en de laatste zijn je projectgrens.', 'Four to seven main steps. The first and the last are your project boundary.')],
       [L('Outputs', 'Outputs'), L('Wat eruit komt.', 'What comes out.')],
-      [L('Customers', 'Customers'), L('Klanten, ook binnen je bedrijf.', 'Who it is for, inside or outside.')],
+      [L('Customers', 'Customers'), L('Wie het krijgt, ook intern.', 'Who receives it, also internally.')],
     ],
     work: L('Voor de één begint “het aansluitproces” bij de aanvraag, voor de ander bij het dossier. Spreek eerst de eerste en de laatste stap af.', 'For one person “the connection process” starts at the request, for another at the file. First agree on the first and the last step.'),
   },

@@ -21,18 +21,18 @@ export default {
     },
     parts: [
       [L('Beschikbaarheid', 'Availability'), L('Verlies 1 en 2: storingen, en omstellen en afstellen.', 'Losses 1 and 2: breakdowns, and setups and adjustments.')],
-      [L('Performance', 'Performance'), L('3 en 4: microstops, verlaagde snelheid.', '3 and 4: small stops, reduced speed.')],
-      [L('Kwaliteit', 'Quality'), L('5 en 6: opstart- en productieafkeur.', '5 and 6: start-up, production rejects.')],
+      [L('Performance', 'Performance'), L('Verlies 3 en 4: microstops en verlaagde snelheid.', 'Losses 3 and 4: small stops and reduced speed.')],
+      [L('Kwaliteit', 'Quality'), L('Verlies 5 en 6: opstart- en productieafkeur.', 'Losses 5 and 6: start-up and production rejects.')],
       [L('OEE', 'OEE'), L('Wat overblijft. Vermenigvuldig de drie, neem nooit het gemiddelde.', 'What is left. Multiply the three, never average them.')],
     ],
-    work: L('Van 450 minuten blijven er 285 over: OEE 63%. Beschikbaarheid en performance kosten elk 75 minuten, kwaliteit maar 15. Praat dus eerst over die eerste twee.', 'Of 450 minutes, 285 are left: OEE 63%. Availability and performance cost 75 minutes each, quality only 15. So talk about those first two first.'),
+    work: L('Van 450 minuten blijven er 285 over: OEE 63%. Beschikbaarheid en performance kosten elk 75, kwaliteit 15. Begin bij die twee.', 'Of 450 minutes, 285 are left: OEE 63%. Availability and performance cost 75 each, quality 15. Start with those two.'),
   },
 
   // Order of the steps also on https://www.allaboutlean.com/smed-theory/; Shingo's years on https://en.wikipedia.org/wiki/Shigeo_Shingo.
   // The numbers are those of the mould change in the micro lesson "batch": 25 fetching, 20 heating, 15 water (later 5), 30 trial shots.
   'eng.flow.changeover.smed': {
     shape: 'stopbars',
-    name: L('SMED', 'SMED'),
+    name: L('SMED: snel omstellen', 'SMED: quick changeover'),
     by: L('Naar Shigeo Shingo, vanaf de jaren vijftig. Of hij of Toyota eerst was, is omstreden.', 'After Shigeo Shingo, from the 1950s on. Whether he or Toyota was first is disputed.'),
     source: 'https://en.wikipedia.org/wiki/Single-minute_exchange_of_die',
     alt: L('Vier balken. De stop krimpt van 90 naar 65, 45 en 35 minuten, doordat werk naar vóór de stop schuift.', 'Four bars. The stop shrinks from 90 to 65, 45 and 35 minutes, because work moves to before the stop.'),
@@ -49,11 +49,11 @@ export default {
       ],
     },
     parts: [
-      [L('Alles in de stop', 'All in the stop'), L('Film het en markeer: intern (machine staat stil) of extern (machine draait).', 'Film it and mark: internal (machine stopped) or external (machine running).')],
-      [L('Extern werk eruit', 'External work out'), L('Haal gereedschap vóór de stop.', 'Fetch tools before the stop.')],
-      [L('Intern wordt extern', 'Internal to external'), L('Warm de matrijs vooraf op.', 'Heat the mould beforehand.')],
-      [L('Stroomlijnen', 'Streamline'), L('Bijvoorbeeld snelspanners in plaats van bouten.', 'For example quick clamps instead of bolts.')],
+      [L('Alles in de stop', 'All in the stop'), L('Stap 1 en 2: film het, markeer intern (stilstand) en extern (draait).', 'Steps 1 and 2: film it, mark internal (stopped) and external (running).')],
+      [L('Extern werk eruit', 'External work out'), L('Stap 3: haal gereedschap vóór de stop.', 'Step 3: fetch tools before the stop.')],
+      [L('Intern wordt extern', 'Internal to external'), L('Stap 4: warm de matrijs vooraf op.', 'Step 4: heat the mould beforehand.')],
+      [L('Stroomlijnen', 'Streamline'), L('Stap 5: snelspanners, geen bouten.', 'Step 5: quick clamps, no bolts.')],
     ],
-    work: L('Een matrijswissel van 90 minuten. Klaarzetten scheelt er 25, voorverwarmen 20, snelkoppelingen 10. Er blijven 35 over, waarvan 30 aan proefschoten: je volgende vraag.', 'A mould change of 90 minutes. Setting out saves 25, preheating 20, quick couplings 10. That leaves 35, of which 30 are trial shots: your next question.'),
+    work: L('Matrijswissel van 90 minuten. Klaarzetten scheelt er 25, voorverwarmen 20, snelkoppelingen 10. Er blijven 35 over, waarvan 30 aan proefschoten. SMED mikt op onder de 10: je volgende vraag.', 'Mould change of 90 minutes. Setting out saves 25, preheating 20, quick couplings 10. That leaves 35, of which 30 are trial shots. SMED aims for under 10: your next question.'),
   },
 };

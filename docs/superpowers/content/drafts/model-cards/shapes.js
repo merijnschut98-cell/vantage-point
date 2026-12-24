@@ -1,4 +1,4 @@
-// The nine new drawings of the model cards, draft: data in, a tree of plain nodes out, and toSvg() makes real SVG nodes of
+// The ten new drawings of the model cards, draft: data in, a tree of plain nodes out, and toSvg() makes real SVG nodes of
 // it with createElementNS and textContent. No markup string and no innerHTML anywhere, so a label can never become markup.
 // The drawing is 300 units wide, about its real width on a 360 px phone, and up to 370 high, as in the prototype
 // (docs/superpowers/specs/model-cards/shapes.js). Colour and type come from the classes in cards.css there and extra.css here.
@@ -208,7 +208,7 @@ function stopbars(m, L) {
   m.bars.forEach((b, i) => {
     const y = 52 + i * pitch;
     const stop = b.mixed + b.in;
-    out.push(name(x0 + 8, y - 13, `${i + 1}. ${L(b.label)}`, { width: 188, anchor: 'start', cls: 'mc-m' }));
+    out.push(name(x0 + 8, y - 13, L(b.label), { width: 188, anchor: 'start', cls: 'mc-m' }));
     if (b.out) out.push(rect(x0 - b.out * scale, y, b.out * scale, h, 'mc-ext', 0));
     out.push(rect(x0, y, stop * scale, h, 'mc-node-on', 0));
     // external work that is still hidden in the stop, in two pieces between the internal work
@@ -237,7 +237,32 @@ function cross(m, L) {
   return [out, 332];
 }
 
-export const SHAPES = { fishbone, shrink, columns, steps, funnel, streammap, blocks, stopbars, cross };
+// The watermelon: the whole one shows its rind (the report), the cut one its flesh (the project). The two colours are the
+// meaning here, so they are the same in light and dark, and each stands next to its word.
+function melon(m, L) {
+  const disc = (cx, cy, r, cls) => el('circle', { class: cls, cx, cy, r });
+  const [a, b] = [[100, 98, 92], [196, 252, 96]];
+  const out = [disc(...a, 'mc-rind')];
+  // stripes bend with the ball: the middle one is straight
+  for (const s of [-72, -48, -24, 0, 24, 48, 72]) {
+    const y = Math.sqrt(92 * 92 - s * s) - 5;
+    const x = r1(a[0] + s);
+    out.push(path(`M${x} ${r1(a[1] - y)}Q${r1(a[0] + s * 1.35)} ${a[1]} ${x} ${r1(a[1] + y)}`, 'mc-rind-line'));
+  }
+  out.push(disc(...b, 'mc-rind'), disc(b[0], b[1], 87, 'mc-pith'), disc(b[0], b[1], 80, 'mc-flesh'));
+  for (let i = 0; i < 12; i++) {
+    const t = (i / 12) * 2 * Math.PI + 0.26;
+    const [x, y] = [b[0] + Math.cos(t) * 62, b[1] + Math.sin(t) * 62];
+    out.push(el('ellipse', { class: 'mc-seed', cx: r1(x), cy: r1(y), rx: 5, ry: 2.8, transform: `rotate(${r1((t * 180) / Math.PI)} ${r1(x)} ${r1(y)})` }));
+  }
+  // a quiet plate under the word, so that the stripes do not run through it
+  if (m.outside) out.push(el('g', { class: 'mc-names' }, [rect(a[0] - 46, a[1] - 24, 92, 48, 'mc-rind-plate', 8)]), name(a[0], a[1], L(m.outside), { width: 90, cls: 'mc-b mc-on' }));
+  out.push(name(b[0], b[1], L(m.inside), { width: 90, cls: 'mc-b mc-on' }));
+  out.push(name(202, 62, L(m.report), { width: 96, anchor: 'start', cls: 'mc-b' }), name(90, 292, L(m.project), { width: 88, anchor: 'end', cls: 'mc-b' }));
+  return [out, 352];
+}
+
+export const SHAPES = { fishbone, shrink, columns, steps, funnel, streammap, blocks, stopbars, cross, melon };
 
 function toNode(n) {
   const node = document.createElementNS(NS, n.tag);

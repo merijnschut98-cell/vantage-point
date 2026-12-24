@@ -44,7 +44,7 @@ export default {
       [L('Procesblok en datablok', 'Process box and data box'), L('Eén stap, met de cijfers eronder.', 'One step, with its figures below.')],
       [L('Voorraad', 'Stock'), L('Driehoek met een I: delen die wachten.', 'Triangle with an I: parts that wait.')],
       [L('Duwen', 'Push'), L('Gestreepte pijl: gemaakt volgens planning, of het nu nodig is of niet.', 'Striped arrow: made to a schedule, whether it is needed now or not.')],
-      [L('Tijdlijn', 'Timeline'), L('Boven wachten, onder werken.', 'Waiting on top, working below.')],
+      [L('Tijdlijn', 'Timeline'), L('Boven wachten, onder werken. Hier twee stappen van de vier.', 'Waiting on top, working below. Two of the four steps here.')],
     ],
     work: L('Een beugel wacht 6 dagen op 45 seconden lassen. Vraag dus eerst waarom er zoveel ligt, voordat iemand een snellere lasmachine wil.', 'A bracket waits 6 days for 45 seconds of welding. So first ask why so much is lying there, before anyone wants a faster welder.'),
   },

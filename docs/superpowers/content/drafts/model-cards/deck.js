@@ -1,4 +1,4 @@
-// The page with fifteen cards: the six of the prototype and the nine drafts, in the app's own card stack
+// The page with fifteen cards: the first batch and the value disciplines (six from the prototype and ten drafts), in the app's own card stack
 // (src/ui/reelpager.js). After docs/superpowers/specs/model-cards/deck.js, plus a button for the drawing without names.
 // Nothing is stored: the hints come back every time the page is opened, so that they can be seen.
 import { reelPager } from '../../../../../src/ui/reelpager.js';

@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+uQCRfVi7p3k7axuGql0YIN2GHAnnB7/bLh4uj8/DkY='; style-src 'sha256-Nu6x0c8NWhPTNqsmxPvule07Mk0y9naCOcY9EuhHPsY='; font-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0GGOdJJn2HfYU0vXZAX+7nWUv+72O4aqKJkUbakCx4='; style-src 'sha256-A8Dz15cuGj3D/fti+nK91gs278n73idtDm6jgON5qMI='; font-src data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Model cards: the first fifteen, draft</title>
 <style>
@@ -1304,6 +1304,7 @@ button.trail-stop { cursor: pointer; }
 .shelf-name { max-width: 100%; font-size: var(--text-xs); font-weight: 600; text-align: center; overflow-wrap: anywhere; }
 .shelf-more { margin: 8px 0 0; }
 .streak .flame { color: inherit; }
+.streak .flame-grow { transform-origin: right center; }
 @keyframes deck-pg-back { from { transform: translateX(-440px) rotate(-14deg); opacity: 0; } }
 @keyframes deck-pg-grow { from { transform: scaleX(var(--grow-from, 0)); } }
 .reel-x { touch-action: pan-y; }
@@ -1974,6 +1975,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .reply-who { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--accent-dark); }
 .reply-turn .reply-who { text-align: right; }
 .reply-text { margin: 4px 0; }
+.reply-ear { margin: 4px 0; color: var(--muted); }
 .voice-notes { border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: 8px 12px; margin: 12px 0; overflow-wrap: break-word; }
 .voice-notes p { margin: 0; }
 .reply-state { margin: 4px 0 0; color: var(--muted); }
@@ -2058,6 +2060,12 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-stripe { fill: var(--ink); }
 .mc-head-m { fill: var(--muted); }
 .mc-head-bone { fill: var(--bone); }
+.mc-rind { fill: var(--green-600); stroke: var(--good); stroke-width: 1.5; }
+.mc-rind-line { fill: none; stroke: var(--green-300); stroke-opacity: .7; stroke-width: 5; stroke-linecap: round; }
+.mc-rind-plate { fill: var(--green-600); }
+.mc-pith { fill: var(--green-100); }
+.mc-flesh { fill: var(--danger-500); }
+.mc-seed { fill: var(--green-900); }
 </style>
 </head>
 <body>
@@ -2635,6 +2643,7 @@ const MODELS = [
     id: 'pm.strategy.disciplines.triangle', // the lesson is in the strategy proposal, not written yet
     shape: 'triangle',
     name: L('Waardedisciplines', 'Value disciplines'),
+    source: 'https://hbr.org/1993/01/customer-intimacy-and-other-value-disciplines',
     by: L('Naar Michael Treacy en Fred Wiersema, 1993. Veel gebruikt, weinig getest.', 'After Michael Treacy and Fred Wiersema, 1993. Widely used, little tested.'),
     alt: L('Driehoek met drie hoeken. Het gekleurde vlak reikt ver naar operational excellence en blijft bij de andere twee op de lijn goed genoeg.', 'Triangle with three corners. The coloured area reaches far towards operational excellence and stays at the good-enough line for the other two.'),
     draw: {
@@ -2654,6 +2663,7 @@ const MODELS = [
     id: 'eng.improve.pdca.cycle',
     shape: 'loop',
     name: L('PDCA', 'PDCA'),
+    source: 'https://en.wikipedia.org/wiki/PDCA',
     by: L('Naar Walter Shewhart (1939) en W. Edwards Deming (vanaf 1950)', 'After Walter Shewhart (1939) and W. Edwards Deming (from 1950)'),
     alt: L('Kring van vier stappen: Plan, Do, Check, Act. Een stippellijn loopt van Plan naar Check: de voorspelling.', 'Ring of four steps: Plan, Do, Check, Act. A dashed line runs from Plan to Check: the prediction.'),
     draw: {
@@ -2666,58 +2676,63 @@ const MODELS = [
       [L('Check', 'Check'), L('Leg het resultaat naast je voorspelling.', 'Put the result next to your prediction.')],
       [L('Act', 'Act'), L('Werkt het? Maak er de standaard van. Zo niet, pas aan en ga nog een ronde.', 'Does it work? Make it the standard. If not, adjust and go round again.')],
     ],
-    work: L('“Als we de koelvloeistof elke dag meten, daalt roest binnen twee weken onder 1%.” Zonder zo’n zin valt er bij Check niets te vergelijken.', '“If we check the coolant every day, rust drops below 1% within two weeks.” Without a sentence like that, there is nothing to compare at Check.'),
+    work: L('“Als we de koelemulsie elke dag meten, zakken roestplekken binnen twee weken onder 1%.” Zonder zo’n zin valt er bij Check niets te vergelijken.', '“If we check the coolant every day, rust spots drop below 1% within two weeks.” Without a sentence like that, there is nothing to compare at Check.'),
   },
   {
     id: 'pm.intake.stakeholders.map',
     shape: 'quad',
-    name: L('Stakeholderkaart', 'Stakeholder map'),
-    by: L('Meestal toegeschreven aan Aubrey Mendelow, 1991', 'Usually credited to Aubrey Mendelow, 1991'),
+    name: L('Stakeholdermap', 'Stakeholder map'),
+    // His paper is in the proceedings of 1981; "1991" in many texts goes back to a citation of that same conference.
+    source: 'https://aisel.aisnet.org/icis1981/',
+    by: L('Meestal toegeschreven aan Aubrey Mendelow, 1981 (vaak staat er 1991)', 'Usually credited to Aubrey Mendelow, 1981 (many texts say 1991)'),
     alt: L('Vier vakken: invloed omhoog, belang naar rechts. Rechtsboven, veel invloed en veel belang: wekelijks betrekken.', 'Four boxes: influence upwards, interest to the right. Top right, high influence and high interest: involve weekly.'),
     draw: {
       y: L('Invloed', 'Influence'), x: L('Belang', 'Interest'), on: 1,
-      cells: [L('Tevreden houden', 'Keep satisfied'), L('Wekelijks betrekken', 'Involve weekly'), L('In de gaten houden', 'Keep an eye on'), L('Goed informeren', 'Keep informed')],
+      cells: [L('Tevreden houden', 'Keep satisfied'), L('Wekelijks betrekken', 'Involve weekly'), L('In de gaten houden', 'Keep an eye on them'), L('Goed informeren', 'Keep informed')],
     },
     parts: [
-      [L('Invloed', 'Influence'), L('Kan deze persoon het project stoppen of versnellen?', 'Can this person stop the project or speed it up?')],
-      [L('Belang', 'Interest'), L('Verandert zijn of haar werk?', 'Does their work change?')],
-      [L('Wekelijks betrekken', 'Involve weekly'), L('Veel van allebei. Deze mensen wil je nooit verrassen.', 'High on both. Never let these people be surprised.')],
-      [L('Goed informeren', 'Keep informed'), L('Weinig invloed, maar zij kennen de details.', 'Little influence, but they know the details.')],
+      [L('Invloed en belang', 'Influence and interest'), L('Kan iemand het project stoppen? Verandert zijn of haar werk?', 'Can someone stop the project? Does their work change?')],
+      [L('Wekelijks betrekken', 'Involve weekly'), L('Veel van allebei. Verras ze nooit.', 'High on both. Never surprise them.')],
+      [L('Tevreden houden', 'Keep satisfied'), L('Korte updates in hun taal.', 'Short updates in their terms.')],
+      [L('Goed informeren', 'Keep informed'), L('Zij kennen de details.', 'They know the details.')],
+      [L('In de gaten houden', 'Keep an eye on them'), L('Weinig van allebei.', 'Low on both.')],
     ],
-    work: L('Bij een netbeheerder beslissen de teamleiders welke ploeg waarheen gaat. Niemand had ze uitgenodigd. Op je kaart staan ze rechtsboven.', 'At a grid operator the team leads decide which crew goes where. Nobody had invited them. On your map they are top right.'),
+    work: L('Bij een netbeheerder beslissen de teamleiders welke ploeg waarheen gaat. Niemand had ze uitgenodigd. Op je map staan ze rechtsboven.', 'At a grid operator the team leads decide which crew goes where. Nobody had invited them. On your map they are top right.'),
   },
   {
     id: 'eng.maintenance.failure.bathtub',
     shape: 'curve',
-    name: L('Badkuipcurve', 'Bathtub curve'),
+    name: L('Badkuipkromme', 'Bathtub curve'),
+    source: 'https://en.wikipedia.org/wiki/Bathtub_curve',
     by: L('Uit de betrouwbaarheidstechniek, geen vaste bedenker', 'From reliability engineering, no single author'),
     alt: L('Lijn in de vorm van een badkuip: eerst veel storingen, dan lang weinig, aan het eind weer meer.', 'Line in the shape of a bathtub: many failures first, then few for a long time, then more again at the end.'),
     draw: {
-      y: L('storingen', 'failures'), x: L('leeftijd', 'age'),
+      y: L('faalkans', 'failure rate'), x: L('leeftijd', 'age'),
       zones: [{ to: 26, label: L('begin', 'early') }, { to: 72, label: L('toeval', 'random') }, { to: 100, label: L('slijtage', 'wear-out') }],
       line: [[2, 94], [8, 58], [16, 32], [26, 20], [40, 16], [56, 16], [72, 21], [83, 40], [92, 68], [98, 94]],
     },
     parts: [
       [L('Begin', 'Early'), L('Fouten bij de montage of een slecht onderdeel. Nieuw is dus niet altijd veilig.', 'Assembly errors or a bad part. So new is not always safe.')],
-      [L('Toeval', 'Random'), L('De kans blijft lang gelijk. Op tijd vervangen helpt hier niet.', 'The chance stays the same for long. Replacing on time does not help here.')],
+      [L('Toeval', 'Random'), L('De kans blijft lang gelijk. Vooraf vervangen helpt hier niet.', 'The chance stays the same for a long time. Replacing in advance does not help here.')],
       [L('Slijtage', 'Wear-out'), L('Het onderdeel wordt oud. Nu helpt vervangen wel.', 'The part gets old. Now replacing does help.')],
-      [L('Let op', 'Note'), L('Lang niet elke machine volgt deze lijn.', 'Far from every machine follows this line.')],
+      [L('Let op', 'Note'), L('Lang niet elke machine volgt deze lijn.', 'Many machines do not follow this line.')],
     ],
     work: L('Na elke grote onderhoudsbeurt valt de pomp in week één uit. Dat is het begin van de badkuip: kijk naar de montage, niet naar de leeftijd.', 'After every major service the pump fails in week one. That is the start of the bathtub: look at the assembly, not at the age.'),
   },
   {
-    id: 'perf.kpis.drivers.tree',
+    id: 'perf.kpis.drivers.read',
     shape: 'tree',
-    name: L('KPI-boom', 'KPI tree'),
-    by: L('Een oud idee: DuPont ontleedde rond 1920 al zo zijn rendement', 'An old idea: around 1920 DuPont already took its return apart like this'),
-    alt: L('Boom met bovenaan de doorlooptijd van een aansluiting, daaronder drie takken met elk twee kleinere takken. Het pad via niet startklaar werk is gekleurd.', 'Tree with the lead time of a connection on top, three branches below it and two smaller ones under each. The path through jobs not ready is coloured.'),
+    name: L('Driverboom', 'Driver tree'),
+    source: 'https://en.wikipedia.org/wiki/DuPont_analysis',
+    by: L('Ook: KPI-boom. Een oud idee: rond 1920 splitste DuPont zijn rendement al op in factoren', 'Also: KPI tree. An old idea: around 1920 DuPont already split its return into factors'),
+    alt: L('Boom met bovenaan de doorlooptijd van een aansluiting, daaronder drie takken met elk twee kleinere takken. Het pad via klussen die niet klaar zijn is gekleurd.', 'Tree with the lead time of a connection on top, three branches below it and two smaller ones under each. The path through jobs not ready is coloured.'),
     draw: {
-      root: L('Doorlooptijd aansluiting', 'Lead time of a connection'),
+      root: L('Doorlooptijd van een nieuwe aansluiting', 'Lead time of a new connection'),
       path: [1, 1],
       branches: [
         { label: L('Voorbereiding', 'Preparation'), leaves: [L('intake en ontwerp', 'intake and design'), L('vergunning', 'permits')] },
-        { label: L('Wachten op ploeg', 'Waiting for a crew'), leaves: [L('te weinig ploegen', 'too few crews'), L('werk niet startklaar', 'jobs not ready')] },
-        { label: L('Uitvoering', 'Doing the job'), leaves: [L('het werk zelf', 'the job itself'), L('meter plaatsen', 'fitting the meter')] },
+        { label: L('Wachten op een ploeg', 'Waiting for a crew'), leaves: [L('te weinig ploegen', 'too few crews'), L('klussen niet klaar', 'jobs not ready')] },
+        { label: L('Uitvoeren', 'Execution'), leaves: [L('de klus zelf', 'the job itself'), L('meter plaatsen', 'fitting the meter')] },
       ],
     },
     parts: [
@@ -2725,10 +2740,10 @@ const MODELS = [
       [L('Van beneden naar boven', 'From bottom to top'), L('Wat verandert er bovenaan als dit beter wordt?', 'What changes at the top if this gets better?')],
       [L('Onderste takken', 'Lowest branches'), L('Hier kan een team iets doen. Geef zo’n tak een eigenaar.', 'Here a team can do something. Give such a branch an owner.')],
     ],
-    work: L('Is meer werk startklaar, dan wacht een ploeg minder en is de klant eerder aangesloten. Dat is het gekleurde pad.', 'If more jobs are ready, a crew waits less and the customer is connected sooner. That is the coloured path.'),
+    work: L('Het gekleurde pad: klussen niet klaar, dus langer wachten op een ploeg, dus een langere doorlooptijd. Zijn meer klussen klaar voor de start, dan is de klant eerder aangesloten.', 'The coloured path: jobs not ready, so a longer wait for a crew, so a longer lead time. If more jobs are ready to start, the customer is connected sooner.'),
   },
   {
-    id: 'speak.words.tone.stones',
+    id: 'speak.words.tone.build',
     shape: 'stones',
     own: true,
     name: L('Zien, denken, willen', 'See, think, want'),
@@ -2944,7 +2959,7 @@ return { W, wrap, SHAPE_NAMES, modelSvg };
 })();
 // docs/superpowers/content/drafts/model-cards/shapes.js
 const m7 = (() => {
-// The nine new drawings of the model cards, draft: data in, a tree of plain nodes out, and toSvg() makes real SVG nodes of
+// The ten new drawings of the model cards, draft: data in, a tree of plain nodes out, and toSvg() makes real SVG nodes of
 // it with createElementNS and textContent. No markup string and no innerHTML anywhere, so a label can never become markup.
 // The drawing is 300 units wide, about its real width on a 360 px phone, and up to 370 high, as in the prototype
 // (docs/superpowers/specs/model-cards/shapes.js). Colour and type come from the classes in cards.css there and extra.css here.
@@ -3154,7 +3169,7 @@ function stopbars(m, L) {
   m.bars.forEach((b, i) => {
     const y = 52 + i * pitch;
     const stop = b.mixed + b.in;
-    out.push(name(x0 + 8, y - 13, `${i + 1}. ${L(b.label)}`, { width: 188, anchor: 'start', cls: 'mc-m' }));
+    out.push(name(x0 + 8, y - 13, L(b.label), { width: 188, anchor: 'start', cls: 'mc-m' }));
     if (b.out) out.push(rect(x0 - b.out * scale, y, b.out * scale, h, 'mc-ext', 0));
     out.push(rect(x0, y, stop * scale, h, 'mc-node-on', 0));
     // external work that is still hidden in the stop, in two pieces between the internal work
@@ -3183,7 +3198,32 @@ function cross(m, L) {
   return [out, 332];
 }
 
-const SHAPES = { fishbone, shrink, columns, steps, funnel, streammap, blocks, stopbars, cross };
+// The watermelon: the whole one shows its rind (the report), the cut one its flesh (the project). The two colours are the
+// meaning here, so they are the same in light and dark, and each stands next to its word.
+function melon(m, L) {
+  const disc = (cx, cy, r, cls) => el('circle', { class: cls, cx, cy, r });
+  const [a, b] = [[100, 98, 92], [196, 252, 96]];
+  const out = [disc(...a, 'mc-rind')];
+  // stripes bend with the ball: the middle one is straight
+  for (const s of [-72, -48, -24, 0, 24, 48, 72]) {
+    const y = Math.sqrt(92 * 92 - s * s) - 5;
+    const x = r1(a[0] + s);
+    out.push(path(`M${x} ${r1(a[1] - y)}Q${r1(a[0] + s * 1.35)} ${a[1]} ${x} ${r1(a[1] + y)}`, 'mc-rind-line'));
+  }
+  out.push(disc(...b, 'mc-rind'), disc(b[0], b[1], 87, 'mc-pith'), disc(b[0], b[1], 80, 'mc-flesh'));
+  for (let i = 0; i < 12; i++) {
+    const t = (i / 12) * 2 * Math.PI + 0.26;
+    const [x, y] = [b[0] + Math.cos(t) * 62, b[1] + Math.sin(t) * 62];
+    out.push(el('ellipse', { class: 'mc-seed', cx: r1(x), cy: r1(y), rx: 5, ry: 2.8, transform: `rotate(${r1((t * 180) / Math.PI)} ${r1(x)} ${r1(y)})` }));
+  }
+  // a quiet plate under the word, so that the stripes do not run through it
+  if (m.outside) out.push(el('g', { class: 'mc-names' }, [rect(a[0] - 46, a[1] - 24, 92, 48, 'mc-rind-plate', 8)]), name(a[0], a[1], L(m.outside), { width: 90, cls: 'mc-b mc-on' }));
+  out.push(name(b[0], b[1], L(m.inside), { width: 90, cls: 'mc-b mc-on' }));
+  out.push(name(202, 62, L(m.report), { width: 96, anchor: 'start', cls: 'mc-b' }), name(90, 292, L(m.project), { width: 88, anchor: 'end', cls: 'mc-b' }));
+  return [out, 352];
+}
+
+const SHAPES = { fishbone, shrink, columns, steps, funnel, streammap, blocks, stopbars, cross, melon };
 
 function toNode(n) {
   const node = document.createElementNS(NS, n.tag);
@@ -3255,7 +3295,7 @@ const dflt = {
       [L('Procesblok en datablok', 'Process box and data box'), L('Eén stap, met de cijfers eronder.', 'One step, with its figures below.')],
       [L('Voorraad', 'Stock'), L('Driehoek met een I: delen die wachten.', 'Triangle with an I: parts that wait.')],
       [L('Duwen', 'Push'), L('Gestreepte pijl: gemaakt volgens planning, of het nu nodig is of niet.', 'Striped arrow: made to a schedule, whether it is needed now or not.')],
-      [L('Tijdlijn', 'Timeline'), L('Boven wachten, onder werken.', 'Waiting on top, working below.')],
+      [L('Tijdlijn', 'Timeline'), L('Boven wachten, onder werken. Hier twee stappen van de vier.', 'Waiting on top, working below. Two of the four steps here.')],
     ],
     work: L('Een beugel wacht 6 dagen op 45 seconden lassen. Vraag dus eerst waarom er zoveel ligt, voordat iemand een snellere lasmachine wil.', 'A bracket waits 6 days for 45 seconds of welding. So first ask why so much is lying there, before anyone wants a faster welder.'),
   },
@@ -3288,18 +3328,18 @@ const dflt = {
     },
     parts: [
       [L('Beschikbaarheid', 'Availability'), L('Verlies 1 en 2: storingen, en omstellen en afstellen.', 'Losses 1 and 2: breakdowns, and setups and adjustments.')],
-      [L('Performance', 'Performance'), L('3 en 4: microstops, verlaagde snelheid.', '3 and 4: small stops, reduced speed.')],
-      [L('Kwaliteit', 'Quality'), L('5 en 6: opstart- en productieafkeur.', '5 and 6: start-up, production rejects.')],
+      [L('Performance', 'Performance'), L('Verlies 3 en 4: microstops en verlaagde snelheid.', 'Losses 3 and 4: small stops and reduced speed.')],
+      [L('Kwaliteit', 'Quality'), L('Verlies 5 en 6: opstart- en productieafkeur.', 'Losses 5 and 6: start-up and production rejects.')],
       [L('OEE', 'OEE'), L('Wat overblijft. Vermenigvuldig de drie, neem nooit het gemiddelde.', 'What is left. Multiply the three, never average them.')],
     ],
-    work: L('Van 450 minuten blijven er 285 over: OEE 63%. Beschikbaarheid en performance kosten elk 75 minuten, kwaliteit maar 15. Praat dus eerst over die eerste twee.', 'Of 450 minutes, 285 are left: OEE 63%. Availability and performance cost 75 minutes each, quality only 15. So talk about those first two first.'),
+    work: L('Van 450 minuten blijven er 285 over: OEE 63%. Beschikbaarheid en performance kosten elk 75, kwaliteit 15. Begin bij die twee.', 'Of 450 minutes, 285 are left: OEE 63%. Availability and performance cost 75 each, quality 15. Start with those two.'),
   },
 
   // Order of the steps also on https://www.allaboutlean.com/smed-theory/; Shingo's years on https://en.wikipedia.org/wiki/Shigeo_Shingo.
   // The numbers are those of the mould change in the micro lesson "batch": 25 fetching, 20 heating, 15 water (later 5), 30 trial shots.
   'eng.flow.changeover.smed': {
     shape: 'stopbars',
-    name: L('SMED', 'SMED'),
+    name: L('SMED: snel omstellen', 'SMED: quick changeover'),
     by: L('Naar Shigeo Shingo, vanaf de jaren vijftig. Of hij of Toyota eerst was, is omstreden.', 'After Shigeo Shingo, from the 1950s on. Whether he or Toyota was first is disputed.'),
     source: 'https://en.wikipedia.org/wiki/Single-minute_exchange_of_die',
     alt: L('Vier balken. De stop krimpt van 90 naar 65, 45 en 35 minuten, doordat werk naar vóór de stop schuift.', 'Four bars. The stop shrinks from 90 to 65, 45 and 35 minutes, because work moves to before the stop.'),
@@ -3316,12 +3356,12 @@ const dflt = {
       ],
     },
     parts: [
-      [L('Alles in de stop', 'All in the stop'), L('Film het en markeer: intern (machine staat stil) of extern (machine draait).', 'Film it and mark: internal (machine stopped) or external (machine running).')],
-      [L('Extern werk eruit', 'External work out'), L('Haal gereedschap vóór de stop.', 'Fetch tools before the stop.')],
-      [L('Intern wordt extern', 'Internal to external'), L('Warm de matrijs vooraf op.', 'Heat the mould beforehand.')],
-      [L('Stroomlijnen', 'Streamline'), L('Bijvoorbeeld snelspanners in plaats van bouten.', 'For example quick clamps instead of bolts.')],
+      [L('Alles in de stop', 'All in the stop'), L('Stap 1 en 2: film het, markeer intern (stilstand) en extern (draait).', 'Steps 1 and 2: film it, mark internal (stopped) and external (running).')],
+      [L('Extern werk eruit', 'External work out'), L('Stap 3: haal gereedschap vóór de stop.', 'Step 3: fetch tools before the stop.')],
+      [L('Intern wordt extern', 'Internal to external'), L('Stap 4: warm de matrijs vooraf op.', 'Step 4: heat the mould beforehand.')],
+      [L('Stroomlijnen', 'Streamline'), L('Stap 5: snelspanners, geen bouten.', 'Step 5: quick clamps, no bolts.')],
     ],
-    work: L('Een matrijswissel van 90 minuten. Klaarzetten scheelt er 25, voorverwarmen 20, snelkoppelingen 10. Er blijven 35 over, waarvan 30 aan proefschoten: je volgende vraag.', 'A mould change of 90 minutes. Setting out saves 25, preheating 20, quick couplings 10. That leaves 35, of which 30 are trial shots: your next question.'),
+    work: L('Matrijswissel van 90 minuten. Klaarzetten scheelt er 25, voorverwarmen 20, snelkoppelingen 10. Er blijven 35 over, waarvan 30 aan proefschoten. SMED mikt op onder de 10: je volgende vraag.', 'Mould change of 90 minutes. Setting out saves 25, preheating 20, quick couplings 10. That leaves 35, of which 30 are trial shots. SMED aims for under 10: your next question.'),
   },
 };
 
@@ -3333,11 +3373,12 @@ const m10 = (() => {
 const L = (nl, en) => ({ nl, en });
 
 const dflt = {
+  // The Arbowet has the same order in four steps (source, collective, individual, PPE): https://www.rendement.nl/arbeidsomstandigheden/nieuws/maatregelen-volgens-de-arbeidshygienische-strategie.html
   // Order and names also on https://en.wikipedia.org/wiki/Hierarchy_of_hazard_controls. The NIOSH page itself refused us (403).
   'eng.safety.risk.strategy': {
     shape: 'funnel',
     name: L('Arbeidshygiënische strategie', 'Hierarchy of controls'),
-    by: L('Naar de National Safety Council (VS), jaren vijftig', 'After the National Safety Council (US), 1950s'),
+    by: L('Naar de National Safety Council (VS), jaren 50. Arbowet: zelfde volgorde.', 'After the National Safety Council (US), 1950s. Dutch law: same order.'),
     source: 'https://blog.thinkreliability.com/what-is-the-hierarchy-of-controls',
     alt: L('Piramide op zijn punt met vijf lagen, van breed naar smal: weghalen, vervangen, technische maatregel, organisatorisch, PBM.', 'Pyramid standing on its tip with five layers, from wide to narrow: eliminate, substitute, engineering control, administrative, PPE.'),
     altBare: L('Piramide op zijn punt met vijf lagen, de bovenste gekleurd, zonder namen.', 'Pyramid standing on its tip with five layers, the top one coloured, without names.'),
@@ -3352,7 +3393,7 @@ const dflt = {
       [L('Organisatorisch', 'Administrative'), L('Procedures, training en borden. Mensen moeten eraan denken.', 'Procedures, training and signs. People have to remember.')],
       [L('PBM', 'PPE'), L('Handschoenen, bril, masker.', 'Gloves, glasses, mask.')],
     ],
-    work: L('Een oplosmiddel geeft operators hoofdpijn. Iemand stelt maskers voor. Vraag eerst: kan het met een reiniger op waterbasis?', 'A solvent gives operators headaches. Someone suggests masks. Ask first: would a water-based cleaner do?'),
+    work: L('Een oplosmiddel geeft operators hoofdpijn. Iemand stelt maskers voor. Vraag eerst: kan een reiniger op waterbasis ook?', 'A solvent gives operators headaches. Someone suggests masks. Ask first: would a water-based cleaner do?'),
   },
 };
 
@@ -3377,11 +3418,11 @@ const dflt = {
       note: L('begin in het midden', 'start in the middle'),
     },
     parts: [
-      [L('Suppliers', 'Suppliers'), L('Leveranciers, ook binnen je bedrijf.', 'Who supplies, inside or outside.')],
+      [L('Suppliers', 'Suppliers'), L('Wie levert, ook intern.', 'Who supplies, also internally.')],
       [L('Inputs', 'Inputs'), L('Wat zij aan het proces leveren.', 'What they supply to the process.')],
       [L('Process', 'Process'), L('Vier tot zeven hoofdstappen. De eerste en de laatste zijn je projectgrens.', 'Four to seven main steps. The first and the last are your project boundary.')],
       [L('Outputs', 'Outputs'), L('Wat eruit komt.', 'What comes out.')],
-      [L('Customers', 'Customers'), L('Klanten, ook binnen je bedrijf.', 'Who it is for, inside or outside.')],
+      [L('Customers', 'Customers'), L('Wie het krijgt, ook intern.', 'Who receives it, also internally.')],
     ],
     work: L('Voor de één begint “het aansluitproces” bij de aanvraag, voor de ander bij het dossier. Spreek eerst de eerste en de laatste stap af.', 'For one person “the connection process” starts at the request, for another at the file. First agree on the first and the last step.'),
   },
@@ -3456,8 +3497,38 @@ const dflt = {
 
 return { dflt };
 })();
-// docs/superpowers/content/drafts/model-cards/perf.kpis.js
+// docs/superpowers/content/drafts/model-cards/pm.run.js
 const m14 = (() => {
+// Model cards of pm.run, draft. Sources opened on 24 December 2026.
+const L = (nl, en) => ({ nl, en });
+
+const dflt = {
+  // Shop talk without a known author: the page below only repeats a saying its writer had heard. The drawing is our own.
+  'pm.run.status.melon': {
+    shape: 'melon',
+    name: L('Het watermeloenproject', 'The watermelon project'),
+    by: L('Projecttaal, geen bekende bedenker. Eigen tekening.', 'Project slang, no known author. Our own drawing.'),
+    source: 'https://learn.microsoft.com/en-us/archive/blogs/anitag/theres-no-room-for-watermelons',
+    alt: L('Twee watermeloenen. De hele is groen van buiten: het rapport. De doorgesneden is rood van binnen: het project.', 'Two watermelons. The whole one is green outside: the report. The cut one is red inside: the project.'),
+    altBare: L('Een hele groene watermeloen en een doorgesneden watermeloen met rood vruchtvlees, zonder namen.', 'A whole green watermelon and a cut watermelon with red flesh, without names.'),
+    draw: {
+      outside: L('groen van buiten', 'green outside'), inside: L('rood van binnen', 'red inside'),
+      report: L('het rapport', 'the report'), project: L('het project', 'the project'),
+    },
+    parts: [
+      [L('Groen van buiten', 'Green outside'), L('Het rapport zegt: we liggen op koers.', 'The report says: we are on track.')],
+      [L('Rood van binnen', 'Red inside'), L('Het project haalt het zo niet.', 'The project will not make it this way.')],
+      [L('Hoe dat komt', 'How it happens'), L('Mensen hopen het in te halen en zijn bang dat de boodschapper de schuld krijgt.', 'People hope to catch up and fear the messenger will take the blame.')],
+      [L('Meld het vroeg', 'Report it early'), L('Dan kan de sponsor nog mensen of tijd regelen.', 'Then the sponsor can still arrange people or time.')],
+    ],
+    work: L('Een project staat al maanden op groen. Vraag niet “gaat het goed?”, maar: “Welke mijlpaal is op tijd gehaald, en wat ontbreekt er nog?”', 'A project has been green for months. Do not ask “is it going well?”, but: “Which milestone was reached on time, and what is still missing?”'),
+  },
+};
+
+return { dflt };
+})();
+// docs/superpowers/content/drafts/model-cards/perf.kpis.js
+const m15 = (() => {
 // Model cards of perf.kpis, draft. Source opened on 24 December 2026. The KPI tree is one of the six in the prototype.
 const L = (nl, en) => ({ nl, en });
 
@@ -3466,21 +3537,22 @@ const dflt = {
   'perf.kpis.steer.views': {
     shape: 'cross',
     name: L('Balanced scorecard', 'Balanced scorecard'),
-    by: L('Naar Robert Kaplan en David Norton, 1992', 'After Robert Kaplan and David Norton, 1992'),
+    by: L('Naar Kaplan en Norton, 1992. Leren en groeien heette toen “innovatie en leren”.', 'After Kaplan and Norton, 1992. Learning and growth was then “innovation and learning”.'),
     source: 'https://steinbeis-bi.de/images/artikel/hbr_1992.pdf',
-    alt: L('Het doel in het midden, met vier invalshoeken eromheen: financieel, klant, interne processen, leren en groeien.', 'The goal in the middle, with four views around it: financial, customer, internal processes, learning and growth.'),
+    alt: L('Visie en strategie in het midden, met vier invalshoeken eromheen: financieel, klant, interne processen, leren en groeien.', 'Vision and strategy in the middle, with four views around it: financial, customer, internal processes, learning and growth.'),
     altBare: L('Een cirkel in het midden met vier vakken eromheen, zonder namen.', 'A circle in the middle with four boxes around it, without names.'),
     draw: {
-      middle: L('doel', 'goal'),
+      middle: L('visie en strategie', 'vision and strategy'),
       top: L('Financieel', 'Financial'), left: L('Klant', 'Customer'), right: L('Interne processen', 'Internal processes'), bottom: L('Leren en groeien', 'Learning and growth'),
     },
     parts: [
-      [L('Klant', 'Customer'), L('Hoe zien klanten ons? Bijvoorbeeld: leverbetrouwbaarheid.', 'How do customers see us? For example: delivery reliability.')],
-      [L('Interne processen', 'Internal processes'), L('Waarin moeten we uitblinken? Bijvoorbeeld: uitval in de perslijn.', 'What must we excel at? For example: scrap on the press line.')],
-      [L('Leren en groeien', 'Learning and growth'), L('Kunnen we blijven verbeteren? Bijvoorbeeld: operators die zelf kunnen omstellen.', 'Can we keep improving? For example: operators who can change over on their own.')],
-      [L('Financieel', 'Financial'), L('Hoe zien aandeelhouders ons? Bijvoorbeeld: marge per order.', 'How do shareholders see us? For example: margin per order.')],
+      [L('Visie en strategie', 'Vision and strategy'), L('Het doel, zoals betrouwbaar leveren.', 'The goal, such as reliable delivery.')],
+      [L('Klant', 'Customer'), L('Hoe zien klanten ons? (leverbetrouwbaarheid)', 'How do customers see us? (delivery reliability)')],
+      [L('Interne processen', 'Internal processes'), L('Waarin moeten we uitblinken? (uitval)', 'What must we excel at? (scrap)')],
+      [L('Leren en groeien', 'Learning and growth'), L('Kunnen we blijven verbeteren? (operators die zelf omstellen)', 'Can we keep improving? (operators who can change over)')],
+      [L('Financieel', 'Financial'), L('Hoe zien aandeelhouders ons? (marge per order)', 'How do shareholders see us? (margin per order)')],
     ],
-    work: L('Een onderdelenfabrikant heeft als doel: betrouwbaar leveren. Leg de cijfers van het maandoverleg naast de vier vakken. Onder welk vak staat nog niets?', 'A parts manufacturer has one goal: deliver reliably. Lay the numbers of the monthly meeting next to the four boxes. Which box has nothing under it yet?'),
+    work: L('Leg de cijfers van het maandoverleg naast de vier vakken. Welk vak blijft leeg?', 'Lay the numbers of the monthly meeting next to the four boxes. Which box stays empty?'),
   },
 };
 
@@ -3488,8 +3560,8 @@ return { dflt };
 })();
 // docs/superpowers/content/drafts/model-cards/fifteen.js
 const m4 = (() => {
-// The fifteen cards in the order of the design's first batch, and one way to draw them. The value disciplines come last:
-// their lesson is not written yet. Number 15 of the batch, the watermelon project, is not drawn yet.
+// The fifteen cards in the order of the design's first batch, and one way to draw them. The value disciplines come last, as
+// number 16: their lesson is not written yet.
 const { MODELS: SIX } = m5;
 const { modelSvg } = m6;
 const { SHAPES, toSvg } = m7;
@@ -3499,17 +3571,18 @@ const safety = m10.dflt;
 const intake = m11.dflt;
 const approach = m12.dflt;
 const close = m13.dflt;
-const kpis = m14.dflt;
+const run = m14.dflt;
+const kpis = m15.dflt;
 
 const six = (id) => SIX.find((m) => m.id === id);
-const all = { ...improve, ...flow, ...safety, ...intake, ...approach, ...close, ...kpis };
-const nine = (id) => ({ id, ...all[id] });
+const all = { ...improve, ...flow, ...safety, ...intake, ...approach, ...close, ...run, ...kpis };
+const draft = (id) => ({ id, ...all[id] });
 
-const NINE = ['eng.improve.fishbone.bones', 'eng.flow.oee.three', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'perf.kpis.steer.views'].map(nine);
+const DRAFTS = ['eng.improve.fishbone.bones', 'eng.flow.oee.three', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'perf.kpis.steer.views', 'pm.run.status.melon'].map(draft);
 const MODELS = [
-  six('eng.improve.pdca.cycle'), six('pm.intake.stakeholders.map'), six('perf.kpis.drivers.tree'),
-  ...NINE,
-  six('eng.maintenance.failure.bathtub'), six('speak.words.tone.stones'), six('pm.strategy.disciplines.triangle'),
+  six('eng.improve.pdca.cycle'), six('pm.intake.stakeholders.map'), six('perf.kpis.drivers.read'),
+  ...DRAFTS.slice(0, 9),
+  six('eng.maintenance.failure.bathtub'), six('speak.words.tone.build'), DRAFTS[9], six('pm.strategy.disciplines.triangle'),
 ];
 
 // The six come from the prototype as a string: read as XML, never as HTML. Without names their bold and small labels go,
@@ -3525,10 +3598,10 @@ function drawModel(model, lang, { names = true } = {}) {
   return svg;
 }
 
-return { NINE, MODELS, drawModel };
+return { DRAFTS, MODELS, drawModel };
 })();
 // docs/superpowers/content/drafts/model-cards/modelcard.js
-const m15 = (() => {
+const m16 = (() => {
 // One model card: the drawing on the front, the meaning on the back. A tap turns it, and turns it back.
 // The turn is the one of the quiz cards (src/ui/flashcard.js): the front goes edge on, the back comes in, 225 ms each.
 // Draft version of docs/superpowers/specs/model-cards/modelcard.js: the drawing is built from nodes (no innerHTML), and
@@ -3635,14 +3708,14 @@ return { HALF_MS, modelCard };
 })();
 // docs/superpowers/content/drafts/model-cards/deck.js
 const m0 = (() => {
-// The page with fifteen cards: the six of the prototype and the nine drafts, in the app's own card stack
+// The page with fifteen cards: the first batch and the value disciplines (six from the prototype and ten drafts), in the app's own card stack
 // (src/ui/reelpager.js). After docs/superpowers/specs/model-cards/deck.js, plus a button for the drawing without names.
 // Nothing is stored: the hints come back every time the page is opened, so that they can be seen.
 const { reelPager } = m1;
 const { h } = m2;
 const { ico } = m3;
 const { MODELS } = m4;
-const { modelCard } = m15;
+const { modelCard } = m16;
 
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
