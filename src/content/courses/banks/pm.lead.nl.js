@@ -221,7 +221,7 @@ export default {
       kind: 'match',
       q: 'Koppel elke zin aan het onderdeel van MORE PIES.',
       pairs: [['Reflecteren', '“Je klinkt zat van die extra formulieren.”'], ['Parafraseren', '“Dus het nieuwe formulier kost tien minuten per batch en niemand leest het.”'], ['Inquiry (doorvragen)', '“Je zei dat het bord te veel tijd kost. Wat kost precies de tijd?”'], ['Experience (ervaring)', '“Ik zag eens een nachtploeg zo’n formulier binnen een week laten vallen. Wat zou ervoor zorgen dat deze blijft hangen?”']],
-      why: 'Reflecteren geeft het gevoel terug en parafraseren de inhoud. Een open vraag begint met wat of hoe, en empathie laat zien dat je snapt waarom het ertoe doet.',
+      why: 'Reflecteren geeft het gevoel terug en parafraseren de inhoud. Doorvragen gaat één laag dieper, en een eigen ervaring is één zin die het gesprek teruggeeft.',
     },
     {
       id: 'b22',
@@ -242,7 +242,7 @@ export default {
       q: 'Welke vragen zijn open vragen? Vink alle juiste aan.',
       options: ['Wat zou je als eerste veranderen?', 'Wat maakte dat je gisteren de lijn stopte?', 'Heb je de checklist gisteren gebruikt?', 'Hoe liep de overdracht van gisteravond voor jou?', 'Wat valt je op aan de nieuwe indeling?', 'Is het schema voor volgende week haalbaar?'],
       answers: ['Hoe liep de overdracht van gisteravond voor jou?', 'Wat maakte dat je gisteren de lijn stopte?', 'Wat zou je als eerste veranderen?', 'Wat valt je op aan de nieuwe indeling?'],
-      why: 'Een open vraag begint met wat of hoe en laat de ander het verhaal vertellen. De andere drie beantwoord je met ja of nee, en dan blijft het verhaal achter.',
+      why: 'Een open vraag begint met wat of hoe en laat de ander het verhaal vertellen. De andere twee beantwoord je met ja of nee, en dan blijft het verhaal achter.',
     },
     {
       id: 'b24',
@@ -385,7 +385,7 @@ export default {
       q: 'Welke uitspraken over hoe teams door de fasen van Tuckman gaan, passen bij de les? Vink alle juiste aan.',
       options: ['Teams doorlopen de fasen in dezelfde volgorde, volgens hetzelfde schema', 'Sommige teams slaan storming helemaal over en gaan meteen samenwerken', 'Zodra een team presteert, blijft het in die fase, ook als er leden wisselen', 'Gersick zag dat projectteams geleidelijk en gelijkmatig veranderen', 'Een team dat storming oversloeg, moet in een ruzie worden geduwd', 'De fasen zijn een vocabulaire om over het team te praten, geen planning'],
       answers: ['Sommige teams slaan storming helemaal over en gaan meteen samenwerken', 'De fasen zijn een vocabulaire om over het team te praten, geen planning'],
-      why: 'Tuckmans fasen zijn een vocabulaire, geen planning: teams slaan storming over, vallen terug als er iemand bijkomt of weggaat, of stormen en presteren tegelijk. “We moeten in week 4 in norming zitten” is niet nuttig; “ik denk dat we storming zitten” wel. Een team hoeft niet in een conflict geduwd te worden dat het nooit had.',
+      why: 'Tuckmans fasen zijn een vocabulaire, geen planning: teams slaan storming over, vallen terug als er iemand bijkomt of weggaat, of stormen en presteren tegelijk. “We moeten in week 4 in norming zitten” is niet nuttig; “ik denk dat we in storming zitten” wel. Een team hoeft niet in een conflict geduwd te worden dat het nooit had.',
     },
     {
       id: 'b37',

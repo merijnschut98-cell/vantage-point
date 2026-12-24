@@ -221,7 +221,7 @@ export default {
       kind: 'match',
       q: 'Match each sentence to the part of MORE PIES it belongs to.',
       pairs: [['Reflecting', '“You sound fed up with these extra forms.”'], ['Paraphrasing', '“So the new form adds ten minutes per batch and nobody reads it.”'], ['Inquiry', '“You said the board takes too long. What exactly takes the time?”'], ['Experience', '“I once saw a night shift drop a form like this within a week. What would make this one stick?”']],
-      why: 'Reflecting gives the feeling back and paraphrasing the content. An open question starts with what or how, and empathy shows that you understand why it matters.',
+      why: 'Reflecting gives the feeling back and paraphrasing the content. Inquiry goes one layer deeper, and your own experience is one sentence that hands the conversation back.',
     },
     {
       id: 'b22',
@@ -242,7 +242,7 @@ export default {
       q: 'Which questions are open questions? Tick all that apply.',
       options: ['What would you change first?', 'What made you stop the line yesterday?', 'Did you use the checklist yesterday?', 'How did last night’s handover go for you?', 'What stands out to you in the new layout?', 'Is next week’s schedule feasible?'],
       answers: ['How did last night’s handover go for you?', 'What made you stop the line yesterday?', 'What would you change first?', 'What stands out to you in the new layout?'],
-      why: 'An open question starts with what or how and lets the other person tell the story. You answer the other three with yes or no, and then the story stays behind.',
+      why: 'An open question starts with what or how and lets the other person tell the story. You answer the other two with yes or no, and then the story stays behind.',
     },
     {
       id: 'b24',
