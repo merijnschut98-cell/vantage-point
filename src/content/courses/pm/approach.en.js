@@ -329,7 +329,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'You take over a running project and want to see whether the work is going as intended. Which document shows that best?',
+          q: 'You take over a running project. You want to see where the work now differs from what was once agreed. What shows you that best?',
           options: [
             'The plan as the sponsor and the client approved it',
             'The steering group’s decision log since the start',
@@ -338,7 +338,7 @@ export default {
           ],
           answer: 'The last three status reports, next to the project charter',
           close: 'The steering group’s decision log since the start',
-          why: 'The charter says what was intended, the status reports say how far the work is now. Side by side you see the difference. The decision log is the better choice when you want to know why the project went another way, but it does not say how far the work is.',
+          why: 'The charter says what was agreed, the status reports say how far the work is now. Side by side you see the difference. The plan alone shows what was intended. The decision log is the better choice when you want to know why the project went another way.',
         },
         {
           q: 'The team works with its own schedule in Excel that is newer than the schedule in the project file. Against which do you measure progress?',
@@ -395,8 +395,8 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'You read the documents of a running project: first what was intended, then how it went, and last what can still go wrong. Put them in the order in which you read them.',
-          items: ['The project charter', 'The plan', 'The last three status reports', 'The decision list, with the decisions behind those reports', 'The risk list'],
+          q: 'You take over a running project and read five documents to understand what is going on. Each document answers one question. Put them in the order in which you read them.',
+          items: ['The project charter: what must the project deliver?', 'The plan: how and when will that assignment be carried out?', 'The status reports: where does the work differ from that plan?', 'The decision list: what was decided about those differences?', 'The risk list: what can still go wrong after those decisions?'],
           why: 'A report says little if you do not know the intention and the plan: you cannot see what is different. For each difference you look up which decision was behind it. With that story in mind you can judge which risks still matter.',
         },
       ],
@@ -791,7 +791,7 @@ export default {
             ['Gate', 'A fixed decision point where it is decided whether the project continues'],
             ['Tolerance', 'The margin in time or money within which you may adjust yourself'],
           ],
-          why: 'The PMO is the department, a gate the decision point it prescribes, and the tolerance the margin within which you may adjust before you have to go back to the decision-maker.',
+          why: 'They belong together. The PMO watches over the projects, and at a gate a project can be stopped. Between two gates you may adjust things yourself, as long as you stay within your tolerance. If you are about to go over it, you first go back to whoever decides.',
         },
         {
           q: 'A client guides its people through a change with Prosci, a well-known method for change management. It runs next to your project phases. Which three steps does that method have?',
@@ -1031,13 +1031,13 @@ export default {
             ['Lean improvement', 'People on the floor improve their own work with small trials'],
             ['DMAIC', 'Five fixed phases, from a problem to a lasting result'],
           ],
-          why: 'Each family has its own basic idea: plan up front, short rounds, small experiments by the people on the floor, or a fixed structure of five phases.',
+          why: 'Predictive works well when you know in advance what has to come, agile when you find that out along the way. Lean improvement suits small problems in people’s own work. You use DMAIC when you first have to measure a problem to find its cause.',
         },
         {
-          q: 'A project leader combines fixed milestones with short rounds inside them. What is such an approach called?',
+          q: 'A project leader fixes the milestones for the whole year in advance. In between, the team works in short rounds of two weeks. What is this approach called?',
           options: ['Predictive', 'Agile', 'Hybrid', 'Lean improvement'],
           answer: 'Hybrid',
-          why: 'A mix of families, such as fixed milestones with short rounds inside, is called hybrid. Predictive and agile are the two families combined here.',
+          why: 'Planning it all in advance is called predictive, and short rounds belong to agile. If you use them together in one project, it is called hybrid. Lean improvement is something else: there people improve their own work with small trials.',
         },
         {
           kind: 'all',
@@ -1223,16 +1223,16 @@ export default {
           why: 'The Measure phase delivers the starting figure, the baseline. Without it you cannot say later whether things improved. The causes come in Analyse, the trial in Improve, and the goal was already set after Define.',
         },
         {
-          q: 'A team has brought the quote time from 6 to 3.4 days and wants to close. The team leader says: “It works, control is unnecessary.” What is your answer?',
+          q: 'A team now makes a quote in 3.4 days instead of 6. The team leader says: “It works, so we can skip the last phase, control.” What is that phase still needed for?',
           hint: 'Test each answer against the words “it works”: what do those words leave open?',
           options: [
-            'Without an owner and a fixed measurement the figure slides back once attention fades',
-            'The three-week test is too short; control is extra time to really prove the solution',
-            'Control is extra time to push the improvement down towards 3 days',
-            'Control is needed so that the sponsor gets an extra decision point on the budget',
+            'To arrange an owner and a fixed measurement, or the gain slips away',
+            'To test the solution longer, since three weeks do not prove much',
+            'To bring the quote time down even more, for example to 3 days',
+            'To let the sponsor take another decision about the budget',
           ],
-          answer: 'Without an owner and a fixed measurement the figure slides back once attention fades',
-          why: 'An improvement without an owner and measurement often disappears again; that is why control is a phase of its own. The test belongs to improve, and an extra decision point or further gain is not its purpose.',
+          answer: 'To arrange an owner and a fixed measurement, or the gain slips away',
+          why: 'After a project, attention moves to something else and the old way of working often creeps back. So in the control phase you agree who keeps following the figure and what they do when it rises. Testing is part of improving itself, and getting even faster is a new goal.',
         },
         {
           q: 'A team counts where purchase orders wait and finds that most of the time goes on one manager’s signature. Which next step fits?',
@@ -1247,15 +1247,15 @@ export default {
           hint: 'Think about which phase comes after finding where the work waits.',
         },
         {
-          q: 'A manager wants one department improved within a single working week, with the people who work there. Which improvement route fits that size?',
+          q: 'A manager wants one department to improve something within a single working week, together with the people who work there. Which way of improving fits?',
           options: [
-            'A DMAIC project of several months with a four-week baseline',
-            'An A3 by one owner who takes a few weeks',
-            'A PRINCE2 project with five gates and a steering group',
-            'A three-day kaizen event with the team',
+            'A DMAIC project: five phases, starting with weeks of measuring',
+            'An A3: one person works it out on one sheet in a few weeks',
+            'A PRINCE2 project: a steering group decides after a phase',
+            'A kaizen event: the whole team makes changes for three days',
           ],
-          answer: 'A three-day kaizen event with the team',
-          why: 'Size and duration decide the route: a few days and one area is a kaizen event; an A3 is for one owner over weeks, DMAIC for a fixed structure over months.',
+          answer: 'A kaizen event: the whole team makes changes for three days',
+          why: 'A kaizen event is short and you do it with the team, so it fits into a working week. DMAIC and an A3 are better when you still have to find the cause: that takes weeks or months. PRINCE2 is for large projects with a steering group.',
         },
         {
           q: 'A team takes 6 working days on average over a quote. You want to know where those days go, before you change anything. How do you approach that?',
@@ -1500,11 +1500,11 @@ export default {
           q: 'A sponsor finds the approach you propose too light for a ten-week project. What is your strongest argument?',
           options: [
             'A heavier approach gives the sponsor more chances to steer',
-            'A light approach that team and sponsor really use works better than a heavy one nobody follows',
+            'A light approach people use works better than a heavy one they ignore',
             'A light approach is cheaper, and cost counts for more than the result',
             'A light approach fits a small team, even if the sponsor thinks otherwise',
           ],
-          answer: 'A light approach that team and sponsor really use works better than a heavy one nobody follows',
+          answer: 'A light approach people use works better than a heavy one they ignore',
           why: 'The best method is the one that sponsor and team stick to. A heavy approach that nobody follows delivers less than a light one that is used.',
         },
         {
@@ -1685,15 +1685,15 @@ export default {
           why: 'Something always changes in a project. If the report stays the same for months, someone fills it in because they have to. That is called method theatre. Problems are then noticed when it is too late. Adding a form does not solve that.',
         },
         {
-          q: 'In a steering group folder of twelve documents you want to show which exist only for the form. Which question do you ask of each document?',
+          q: 'A steering group receives a folder with twelve documents. You think that some of them are made for nothing. Which question shows that for each document?',
           options: [
             'Who approved the document last and when?',
-            'Does the document fit the PMO’s template?',
+            'Does the document fit the fixed template?',
             'Is the document read by the steering group before the meeting?',
-            'Which decision did this take or prevent?',
+            'Which decision was taken or prevented because of this?',
           ],
-          answer: 'Which decision did this take or prevent?',
-          why: 'Documents exist to make decisions possible; if there is no decision, it is theatre. Being read is not yet taking a decision, and approval or template say nothing about what the document did.',
+          answer: 'Which decision was taken or prevented because of this?',
+          why: 'A document exists to make a decision possible. If nobody can name such a decision, the document can probably go. That it was read or approved does not mean that anybody did something with it.',
         },
         {
           q: 'You start on a project at a client. The project office asks which certificates you have and which methods you know. What is the best thing to conclude from that?',
@@ -2850,7 +2850,7 @@ export default {
             ['ITSM, the management of IT', 'When does something change in a running system?'],
             ['The team’s task board', 'Who does what today?'],
           ],
-          why: 'Each system has one job: the ERP the costs, the PPM system the state of the projects, the ITSM system the planned changes in IT, and the task board the daily work.',
+          why: 'If you look in the wrong system, you get no answer or half of one. The task board knows who is at work today, but not what that costs. The records of money and hours know the costs, but do not show whether this project is behind the others.',
         },
       ],
       situation: {
@@ -3125,15 +3125,15 @@ export default {
       title: 'What lives where: working tool and system of record',
       pre: [
         {
-          q: 'Your board says green, the PMO report says red and the steering group meets the day after tomorrow. What do you do first?',
+          q: 'According to your board the project is going well: it is on green. According to the project office’s report it is on red. The steering group meets the day after tomorrow. What do you do first?',
           options: [
-            'Find out which system each figure comes from and how it is counted there',
-            'Adopt the PMO report and adjust your board to it to avoid discussion',
-            'Ask the sponsor which of the two figures they believe',
+            'Find out which system each colour comes from and how it is set there',
+            'Adopt the report and adjust your board to it to avoid discussion',
+            'Ask the sponsor whether they believe the board or the report',
             'Wait a week until the report has refreshed again and then compare once more',
           ],
-          answer: 'Find out which system each figure comes from and how it is counted there',
-          why: 'First find out why they differ: source, moment and definition. Only then do you decide which figure counts officially; adopting red or choosing on belief does not answer that.',
+          answer: 'Find out which system each colour comes from and how it is set there',
+          why: 'Two sources often differ because they were updated at different times or count “done” differently. Once you know where the difference is, you also know which colour is right. If you simply adopt red or let the sponsor choose, you are guessing.',
         },
       ],
       parts: [
@@ -3248,7 +3248,7 @@ export default {
           why: 'Perhaps the figure is from last week, or the report counts something as done after an approval. Then the difference is explained at once. Who made the report or where green starts is useful too, but it does not explain where the 60% comes from.',
         },
         {
-          q: 'On your task board 18 of the 20 tasks are done, but the client’s report says 60%. There are four possible causes. Which do you check first, because it takes just one glance?',
+          q: 'On your task board 18 of the 20 tasks are done, but the client’s report says 60%. That difference can have four causes. You can check one of them with a single glance at the report itself, so you start there. Which one?',
           options: [
             'Whether the report counts “done” differently from your board',
             'Whether hours were booked on another project code',
@@ -3270,15 +3270,15 @@ export default {
           why: 'The task board may be quick and rough, because the administration has the last word. Retyping costs time and gives typing errors, so you want to be rid of it. And without a fixed last day the figure keeps changing while the report has already gone out.',
         },
         {
-          q: 'Your board says 18 of 20 tasks are done, but the client’s system counts it differently. Which one counts as official?',
+          q: 'The steering group asks how many tasks are done. Your team’s board says 18, the client’s system says 15. The client steers all its projects with that system. Which figure do you give, and why?',
           options: [
-            'The team’s board, because it is the most current',
-            'The average of the board and the client’s system',
-            'The board, as long as the team agrees about the tasks',
-            'The system of record, because it keeps the official figures',
+            '18, because the team’s board has the latest state',
+            'Between 15 and 18, because both sources count',
+            '18, because the team agrees on what is done',
+            '15, because that system is official for the client',
           ],
-          answer: 'The system of record, because it keeps the official figures',
-          why: 'The system of record keeps the official figures and has the last word when sources differ. Your board stays your working tool for daily work.',
+          answer: '15, because that system is official for the client',
+          why: 'The system the client steers by is called the system of record: when sources differ, it has the last word. Otherwise each project picks the figure that suits it best. Do mention that your board says 18, and find out where the difference comes from.',
         },
         {
           kind: 'all',

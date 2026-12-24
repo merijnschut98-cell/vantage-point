@@ -333,7 +333,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Je neemt een lopend project over en wilt zien of het werk loopt zoals het bedoeld was. Welk stuk laat dat het beste zien?',
+          q: 'Je neemt een lopend project over. Je wilt zien waar het werk nu afwijkt van wat ooit is afgesproken. Waarmee zie je dat het beste?',
           options: [
             'Het plan zoals sponsor en klant het hebben goedgekeurd',
             'De besluitenlijst van de stuurgroep sinds de start',
@@ -342,7 +342,7 @@ export default {
           ],
           answer: 'De laatste drie statusrapporten, naast de opdracht gelegd',
           close: 'De besluitenlijst van de stuurgroep sinds de start',
-          why: 'In de opdracht staat wat de bedoeling was, in de statusrapporten hoe ver het werk nu is. Naast elkaar zie je het verschil. De besluitenlijst is de betere keuze als je wilt weten waaróm het project anders loopt, maar daarin staat niet hoe ver het werk is.',
+          why: 'In de opdracht staat wat is afgesproken, in de statusrapporten hoe ver het werk nu is. Naast elkaar zie je het verschil. Het plan alleen laat zien wat de bedoeling was. De besluitenlijst is de betere keuze als je wilt weten waaróm het project anders loopt.',
         },
         {
           q: 'Het team werkt met een eigen planning in Excel die nieuwer is dan de planning in het projectdossier. Waartegen meet je de voortgang?',
@@ -399,8 +399,8 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Je leest de stukken van een lopend project: eerst wat de bedoeling was, dan hoe het liep, en als laatste wat er nog mis kan gaan. Zet ze in de volgorde waarin je ze leest.',
-          items: ['De projectopdracht', 'Het plan', 'De laatste drie statusrapporten', 'De besluitenlijst, met de besluiten achter die rapporten', 'De risicolijst'],
+          q: 'Je neemt een lopend project over en leest vijf stukken om te begrijpen wat er speelt. Elk stuk beantwoordt één vraag. Zet ze in de volgorde waarin je ze leest.',
+          items: ['De projectopdracht: wat moet het project opleveren?', 'Het plan: hoe en wanneer wordt die opdracht uitgevoerd?', 'De statusrapporten: waar wijkt het werk af van dat plan?', 'De besluitenlijst: wat is er over die afwijkingen besloten?', 'De risicolijst: wat kan er na die besluiten nog misgaan?'],
           why: 'Een rapport zegt weinig als je de bedoeling en het plan niet kent: je ziet dan niet wat er afwijkt. Bij een afwijking zoek je op welk besluit erachter zat. Pas met dat verhaal in je hoofd kun je beoordelen welke risico’s nog spelen.',
         },
       ],
@@ -795,7 +795,7 @@ export default {
             ['Gate', 'Een vast besluitmoment waarop wordt besloten of het project doorgaat'],
             ['Tolerantie', 'De marge in tijd of geld waarbinnen je zelf mag bijsturen'],
           ],
-          why: 'Het PMO is de afdeling, een gate het besluitmoment dat zij voorschrijft, en de tolerantie de marge waarbinnen jij mag bijsturen voordat je terug moet naar de besluitnemer.',
+          why: 'Ze hangen samen. Het PMO ziet toe op de projecten en bij een gate kan een project worden gestopt. Tussen twee gates mag je zelf bijsturen, zolang je binnen je tolerantie blijft. Dreig je daar overheen te gaan, dan ga je eerst terug naar wie erover beslist.',
         },
         {
           q: 'Een klant begeleidt zijn mensen bij een verandering met Prosci, een bekende methode voor verandermanagement. Dat loopt naast jouw projectfasen. Uit welke drie stappen bestaat die methode?',
@@ -1035,13 +1035,13 @@ export default {
             ['Lean-verbeteren', 'Mensen op de werkvloer verbeteren hun eigen werk met kleine proeven'],
             ['DMAIC', 'Vijf vaste fasen, van een probleem naar een blijvend resultaat'],
           ],
-          why: 'Elke familie heeft een eigen grondgedachte: vooraf plannen, korte rondes, kleine experimenten door de werkvloer, of een vaste structuur in vijf fasen.',
+          why: 'Voorspellend werkt goed als je vooraf weet wat er moet komen, agile als je dat onderweg ontdekt. Lean-verbeteren past bij kleine problemen in het eigen werk. DMAIC gebruik je als je een probleem eerst moet meten om de oorzaak te vinden.',
         },
         {
-          q: 'Een projectleider combineert vaste mijlpalen met korte rondes erbinnen. Hoe heet zo’n aanpak?',
+          q: 'Een projectleider legt de mijlpalen voor het hele jaar vooraf vast. Daartussen werkt het team in korte rondes van twee weken. Hoe heet deze aanpak?',
           options: ['Voorspellend', 'Agile', 'Hybride', 'Lean-verbeteren'],
           answer: 'Hybride',
-          why: 'Een mengvorm van families, zoals vaste mijlpalen met korte rondes erbinnen, heet hybride. Voorspellend en agile zijn de twee families die hier gecombineerd worden.',
+          why: 'Alles vooraf plannen heet voorspellend werken, en korte rondes horen bij agile. Gebruik je ze samen in één project, dan heet dat hybride. Lean-verbeteren is iets anders: daar verbeteren mensen hun eigen werk met kleine proeven.',
         },
         {
           kind: 'all',
@@ -1227,16 +1227,16 @@ export default {
           why: 'De fase Meten levert het startgetal op, de nulmeting. Zonder dat getal kun je later niet zeggen of het beter ging. De oorzaken komen in Analyseren, de proef in Verbeteren, en het doel lag al vast na Definiëren.',
         },
         {
-          q: 'Een team heeft de offertetijd van 6 naar 3,4 dagen gebracht en wil sluiten. De teamleider zegt: “Het werkt, borgen is overbodig.” Wat is je antwoord?',
+          q: 'Een team maakt een offerte nu in 3,4 dagen in plaats van 6. De teamleider zegt: “Het werkt, dus de laatste fase, borgen, slaan we over.” Waarvoor is die fase toch nodig?',
           hint: 'Houd elk antwoord naast de woorden “het werkt”: wat laten die woorden open?',
           options: [
-            'Zonder eigenaar, vaste meting en afspraken zakt het getal terug zodra de aandacht weg is',
-            'De test van drie weken is te kort; borgen is extra tijd om de oplossing echt te bewijzen',
-            'Borgen is extra tijd om de verbetering nog verder naar 3 dagen te brengen',
-            'Borgen is nodig zodat de sponsor een extra besluitmoment over het budget krijgt',
+            'Om een eigenaar en een vaste meting te regelen, anders zakt de winst weer weg',
+            'Om de oplossing langer te testen, want na drie weken is er nog geen bewijs',
+            'Om de offertetijd nog verder omlaag te brengen, bijvoorbeeld naar 3 dagen',
+            'Om de sponsor nog een extra besluit over het budget te laten nemen',
           ],
-          answer: 'Zonder eigenaar, vaste meting en afspraken zakt het getal terug zodra de aandacht weg is',
-          why: 'Een verbetering zonder eigenaar en meting verdwijnt vaak weer; dat is waarom borgen een eigen fase is. De test hoort bij verbeteren en een extra besluitmoment of verdere winst is niet het doel.',
+          answer: 'Om een eigenaar en een vaste meting te regelen, anders zakt de winst weer weg',
+          why: 'Na een project gaat de aandacht naar iets anders, en dan sluipt de oude werkwijze vaak terug. Daarom spreek je bij het borgen af wie het getal blijft volgen en wat die doet als het oploopt. Testen hoort bij het verbeteren zelf, en nog sneller worden is een nieuw doel.',
         },
         {
           q: 'Een team telt waar inkooporders wachten en ziet dat de meeste tijd opgaat aan de handtekening van één manager. Welke volgende stap past?',
@@ -1251,15 +1251,15 @@ export default {
           hint: 'Bedenk welke fase volgt nadat je weet waar het werk wacht.',
         },
         {
-          q: 'Een manager wil één afdeling binnen één werkweek laten verbeteren, met de mensen die er werken. Welke verbeterweg past bij die maat?',
+          q: 'Een manager wil dat één afdeling binnen één werkweek iets verbetert, met de mensen die er werken. Welke manier van verbeteren past daarbij?',
           options: [
-            'Een DMAIC-project van enkele maanden met een nulmeting van vier weken',
-            'Een A3 van één eigenaar die er enkele weken over doet',
-            'Een PRINCE2-project met vijf gates en een stuurgroep',
-            'Een kaizenevent van drie dagen met het team',
+            'Een DMAIC-project: vijf fasen, met eerst een paar weken meten',
+            'Een A3: één persoon zoekt het in enkele weken uit op één vel',
+            'Een PRINCE2-project: een stuurgroep beslist na iedere fase',
+            'Een kaizenevent: drie dagen lang aanpakken met het hele team',
           ],
-          answer: 'Een kaizenevent van drie dagen met het team',
-          why: 'Maat en duur bepalen de weg: een paar dagen en één gebied is een kaizenevent; een A3 is voor één eigenaar in weken, DMAIC voor een vaste structuur over maanden.',
+          answer: 'Een kaizenevent: drie dagen lang aanpakken met het hele team',
+          why: 'Een kaizenevent is kort en je doet het met het team, dus het past in een werkweek. DMAIC en een A3 zijn beter als je de oorzaak nog moet uitzoeken: dat kost weken of maanden. PRINCE2 is voor grote projecten met een stuurgroep.',
         },
         {
           q: 'Een team doet gemiddeld 6 werkdagen over een offerte. Je wilt weten waar die dagen blijven, voordat je iets verandert. Hoe pak je dat aan?',
@@ -1495,11 +1495,11 @@ export default {
           q: 'Een sponsor vindt dat je voorgestelde aanpak te licht is voor een project van tien weken. Wat is je sterkste argument?',
           options: [
             'Een zwaardere aanpak geeft de sponsor meer gelegenheid om bij te sturen',
-            'Een lichte aanpak die het team en de sponsor echt gebruiken, werkt beter dan een zware die niemand volgt',
+            'Een lichte aanpak die mensen gebruiken, werkt beter dan een zware die niemand volgt',
             'Een lichte aanpak is goedkoper, en kosten tellen zwaarder dan het resultaat',
             'Een lichte aanpak past bij een klein team, ook als de sponsor er anders over denkt',
           ],
-          answer: 'Een lichte aanpak die het team en de sponsor echt gebruiken, werkt beter dan een zware die niemand volgt',
+          answer: 'Een lichte aanpak die mensen gebruiken, werkt beter dan een zware die niemand volgt',
           why: 'De beste methode is die waar sponsor en team zich aan houden. Een zware aanpak die niemand volgt, levert minder op dan een lichte die wel wordt gebruikt.',
         },
         {
@@ -1680,15 +1680,15 @@ export default {
           why: 'In een project verandert altijd wel iets. Blijft het rapport maanden gelijk, dan vult iemand het in omdat het moet. Dat heet methodetheater. Problemen vallen dan pas op als het te laat is. Nog een formulier erbij lost dat niet op.',
         },
         {
-          q: 'Je wilt in een stuurgroepmap van twaalf documenten laten zien welke alleen voor de vorm bestaan. Welke vraag stel je bij ieder document?',
+          q: 'Een stuurgroep krijgt een map met twaalf documenten. Je denkt dat een deel ervan voor niets wordt gemaakt. Met welke vraag laat je dat per document zien?',
           options: [
             'Wie heeft het document als laatste goedgekeurd en wanneer?',
-            'Past het document in het sjabloon van het PMO?',
+            'Past het document in het vaste sjabloon?',
             'Wordt het document door de stuurgroep gelezen vóór de vergadering?',
             'Welk besluit is hierdoor genomen of voorkomen?',
           ],
           answer: 'Welk besluit is hierdoor genomen of voorkomen?',
-          why: 'Documenten bestaan om besluiten mogelijk te maken; is er geen besluit, dan is het theater. Gelezen worden is nog geen besluit nemen, en goedkeuring of sjabloon zeggen niets over wat het document deed.',
+          why: 'Een document is er om een besluit mogelijk te maken. Kan niemand zo’n besluit noemen, dan kan het document waarschijnlijk weg. Dat het gelezen of goedgekeurd is, zegt nog niet dat iemand er iets mee deed.',
         },
         {
           q: 'Je begint aan een project bij een klant. Het projectbureau vraagt welke certificaten je hebt en welke methoden je kent. Wat maak je daar het best uit op?',
@@ -2847,7 +2847,7 @@ export default {
             ['ITSM, het beheer van de IT', 'Wanneer verandert er iets aan een werkend systeem?'],
             ['Het takenbord van het team', 'Wie doet vandaag wat?'],
           ],
-          why: 'Elk systeem heeft één taak: het ERP de kosten, het PPM-systeem de stand van de projecten, het ITSM-systeem de geplande wijzigingen in de IT, en het takenbord het dagelijkse werk.',
+          why: 'Zoek je in het verkeerde systeem, dan krijg je geen of een half antwoord. Het takenbord weet wie er vandaag aan het werk is, maar niet wat dat kost. De administratie kent de kosten, maar laat niet zien of dit project achterloopt op de andere.',
         },
       ],
       situation: {
@@ -3134,15 +3134,15 @@ export default {
       title: 'Wat leeft waar: werktool en systeem van vastlegging',
       pre: [
         {
-          q: 'Jouw bord zegt groen, het PMO-rapport zegt rood en de stuurgroep is overmorgen. Wat doe je als eerste?',
+          q: 'Volgens jouw bord loopt het project goed: het staat op groen. Volgens het rapport van het projectbureau staat het op rood. Overmorgen vergadert de stuurgroep. Wat doe je als eerste?',
           options: [
-            'Nagaan uit welk systeem elk getal komt en hoe het daar wordt geteld',
-            'Het PMO-rapport overnemen en je bord daaraan aanpassen om discussie te voorkomen',
-            'De sponsor vragen welk van de twee getallen hij gelooft',
+            'Nagaan uit welk systeem elke kleur komt en hoe die daar wordt bepaald',
+            'Het rapport overnemen en je bord daaraan aanpassen om discussie te voorkomen',
+            'De sponsor vragen of hij het bord of het rapport gelooft',
             'Een week wachten tot het rapport weer ververst is en dan opnieuw vergelijken',
           ],
-          answer: 'Nagaan uit welk systeem elk getal komt en hoe het daar wordt geteld',
-          why: 'Eerst uitzoeken waarom ze verschillen: bron, moment en definitie. Pas dan beslis je welk getal officieel telt; het overnemen van rood of kiezen op geloof beantwoordt dat niet.',
+          answer: 'Nagaan uit welk systeem elke kleur komt en hoe die daar wordt bepaald',
+          why: 'Twee bronnen verschillen vaak omdat ze op een ander moment zijn bijgewerkt of “klaar” anders tellen. Weet je waar het verschil zit, dan weet je ook welke kleur klopt. Neem je rood zomaar over of laat je de sponsor kiezen, dan gok je.',
         },
       ],
       parts: [
@@ -3257,7 +3257,7 @@ export default {
           why: 'Misschien is het cijfer van vorige week, of telt het rapport iets pas als klaar na een goedkeuring. Dan is het verschil meteen verklaard. Wie het rapport maakte of waar groen begint, is ook nuttig, maar verklaart niet waar de 60% vandaan komt.',
         },
         {
-          q: 'Op jouw takenbord zijn 18 van de 20 taken klaar, maar het rapport van de klant zegt 60%. Er zijn vier mogelijke oorzaken. Welke controleer je als eerste, omdat het je maar één blik kost?',
+          q: 'Op jouw takenbord zijn 18 van de 20 taken klaar, maar het rapport van de klant zegt 60%. Dat verschil kan vier oorzaken hebben. Eén ervan controleer je met één blik op het rapport zelf, dus daar begin je mee. Welke is dat?',
           options: [
             'Of het rapport “klaar” anders telt dan jouw bord',
             'Of er uren op een andere projectcode zijn geboekt',
@@ -3279,15 +3279,15 @@ export default {
           why: 'Het takenbord mag snel en slordig zijn, want de administratie heeft het laatste woord. Overtypen kost tijd en geeft tikfouten, dus dat wil je weg hebben. En zonder vaste laatste dag blijft het cijfer veranderen terwijl het rapport al is verstuurd.',
         },
         {
-          q: 'Je bord zegt dat 18 van 20 taken klaar zijn, maar het systeem van de klant telt het anders. Welke telt als officieel?',
+          q: 'De stuurgroep vraagt hoeveel taken er klaar zijn. Op het bord van je team staan er 18, in het systeem van de klant 15. De klant stuurt al zijn projecten met dat systeem. Welk getal geef je, en waarom?',
           options: [
-            'Het bord van het team, want dat is het meest actueel',
-            'Het gemiddelde van het bord en het systeem van de klant',
-            'Het bord, zolang het team het eens is over de taken',
-            'Het systeem van vastlegging, want dat bewaart de officiële cijfers',
+            '18, want op het teambord staat de nieuwste stand',
+            'Tussen de 15 en 18, want beide bronnen tellen mee',
+            '18, want het team is het eens over wat klaar is',
+            '15, want dat systeem telt voor de klant als officieel',
           ],
-          answer: 'Het systeem van vastlegging, want dat bewaart de officiële cijfers',
-          why: 'Het systeem van vastlegging bewaart de officiële cijfers en heeft het laatste woord als bronnen verschillen. Je bord blijft je werktool voor het dagelijkse werk.',
+          answer: '15, want dat systeem telt voor de klant als officieel',
+          why: 'Het systeem waarop de klant stuurt, heet het systeem van vastlegging: bij verschil heeft het ’t laatste woord. Anders kiest ieder project het getal dat het mooist uitkomt. Vertel er wel bij dat jouw bord 18 zegt, en zoek uit waar het verschil zit.',
         },
         {
           kind: 'all',
