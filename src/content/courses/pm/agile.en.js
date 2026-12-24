@@ -1061,10 +1061,10 @@ export default {
           options: [
             'It costs too much, because you pay two salaries for one job',
             'The Scrum Guide forbids it and certification bodies check it',
-            'Nobody holds up a mirror to whoever decides what is built',
+            'Nobody challenges the person who decides what gets built',
             'There are twice as many meetings to attend',
           ],
-          answer: 'Nobody holds up a mirror to whoever decides what is built',
+          answer: 'Nobody challenges the person who decides what gets built',
           why: 'The roles pull in different directions: value and speed against a healthy process. Combined, the process usually loses.',
         },
         {
@@ -1088,7 +1088,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Scrum describes who takes care of what and calls these accountabilities. Match each term to what goes with it.',
+          q: 'You explain to a new team how Scrum divides the work. Match each term to what goes with it.',
           pairs: [
             [
               'Product Owner',
@@ -3661,7 +3661,7 @@ export default {
           why: 'A thicker band means more items at once in that step: more goes in than comes out.',
         },
         {
-          q: 'You coach a Kanban team that looks at the board every day. Why do you steer daily by work item age?',
+          q: 'You coach a Kanban team that looks at the board every day. Why do you watch work item age daily, the time an open item has been under way?',
           options: [
             'It reassures the manager that everyone is busy',
             'Cycle time comes only at the end; age warns earlier',
@@ -3674,7 +3674,7 @@ export default {
         {
           kind: 'all',
           lintOk: 'Full scheduling and ranking people are the utilisation habits the lesson sets against managing flow.',
-          q: 'You help a team manage the flow of work, not how busy people are. Which questions do you ask then? Select all that apply.',
+          q: 'You help a team manage the flow of work, not how busy people are. The team has an SLE, the time within which an item is usually done. Which questions do you ask then? Select all that apply.',
           options: [
             'How do we schedule everybody fully?',
             'What is our SLE and how many items are above half of it?',

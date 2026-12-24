@@ -1062,10 +1062,10 @@ export default {
           options: [
             'Het kost te veel, want je betaalt twee salarissen voor één baan',
             'De Scrum Guide verbiedt het en certificeerders controleren het',
-            'Niemand houdt wie beslist wat er gebouwd wordt een spiegel voor',
+            'Niemand spreekt degene tegen die bepaalt wat er gebouwd wordt',
             'Je hebt dan twee keer zoveel vergaderingen',
           ],
-          answer: 'Niemand houdt wie beslist wat er gebouwd wordt een spiegel voor',
+          answer: 'Niemand spreekt degene tegen die bepaalt wat er gebouwd wordt',
           why: 'De rollen trekken verschillende kanten op: waarde en tempo tegenover een gezond proces. Gecombineerd verliest het proces meestal.',
         },
         {
@@ -1089,7 +1089,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Scrum beschrijft wie waarvoor zorgt en noemt dat verantwoordelijkheden. Koppel elk begrip aan wat erbij hoort.',
+          q: 'Je legt een nieuw team uit hoe Scrum het werk verdeelt. Koppel elk begrip aan wat erbij hoort.',
           pairs: [
             [
               'Product Owner',
@@ -3664,7 +3664,7 @@ export default {
           why: 'Een dikkere band betekent meer items tegelijk in die stap: er gaat meer in dan uit.',
         },
         {
-          q: 'Je begeleidt een Kanban-team dat dagelijks naar het bord kijkt. Waarom stuur je dagelijks op work item age?',
+          q: 'Je begeleidt een Kanban-team dat dagelijks naar het bord kijkt. Waarom let je elke dag op de work item age, de tijd dat een open item al onderweg is?',
           options: [
             'Het stelt de manager gerust dat iedereen bezig is',
             'Cycle time ken je pas aan het eind; leeftijd waarschuwt eerder',
@@ -3676,7 +3676,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Je helpt een team sturen op de doorstroming van werk (flow), niet op drukte. Welke vragen stel je dan? Kies alle juiste antwoorden.',
+          q: 'Je helpt een team sturen op de doorstroming van werk (flow), niet op drukte. Het team heeft een SLE, de tijd waarbinnen een item meestal af is. Welke vragen stel je dan? Kies alle juiste antwoorden.',
           options: [
             'Hoe plannen we iedereen volledig in?',
             'Wat is onze SLE en hoeveel items staan boven de helft ervan?',
