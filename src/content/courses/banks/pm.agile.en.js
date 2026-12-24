@@ -41,9 +41,9 @@ export default {
       source: { lesson: 'pm.agile.principles', quote: 'Working software means something a user can use now, not “the code is done, just testing left”.' },
       kind: 'best',
       q: 'The steering committee of a bottling plant asks how far a new traceability tool is. Which update is, by the principles, the best measure of progress?',
-      options: ['The code for the screens is written and reviewed by the lead developer; testing still has to be done', 'Eighty percent of the planned hours have been spent, and the budget is still on track for the quarter', 'Since Monday the operators on line 2 scan crates with the tool; line 3 follows next week', 'The 46 tasks in the project plan are marked as started'],
+      options: ['The code for the screens is written and reviewed by the lead developer; testing and integration still have to be done', 'Eighty percent of the planned hours have been spent, and the budget is still on track for the quarter', 'Since Monday the operators on line 2 scan crates with the tool; line 3 follows next week', 'The 46 tasks in the project plan are marked as started'],
       answer: 'Since Monday the operators on line 2 scan crates with the tool; line 3 follows next week',
-      close: 'The code for the screens is written and reviewed by the lead developer; testing still has to be done',
+      close: 'The code for the screens is written and reviewed by the lead developer; testing and integration still have to be done',
       why: 'Working software is the primary measure of progress: something a user can use now. Code that is written but untested comes close, but it is not usable yet. Hours spent and tasks started say how much activity there was, not what a user can do today.',
     },
     {
@@ -148,7 +148,7 @@ export default {
       kind: 'order',
       q: 'A beverage team works in a two-week sprint. Put these moments in the order in which they first take place.',
       items: ['Sprint Planning on the Monday of week 1', 'The first Daily Scrum', 'Sprint Review with the shift leaders', 'Sprint Retrospective'],
-      why: 'Sprint Planning opens the sprint, and the Daily Scrum starts the next working day. The Sprint Review shows what is done to the stakeholders, and the Sprint Retrospective is the last event of the sprint.',
+      why: 'Sprint Planning opens the sprint, and then there is a Daily Scrum every working day. The Sprint Review shows what is done to the stakeholders, and the Sprint Retrospective is the last event of the sprint.',
     },
     {
       id: 'b15',
@@ -399,6 +399,7 @@ export default {
       source: { lesson: 'pm.agile.flowmetrics', quote: 'It holds for averages over a period, not for a single item.' },
       kind: 'all',
       q: 'A team lead wants to use Little’s law. Which statements are correct? Select all that apply.',
+      lintOk: 'forecasting is what people hope the law does; the lesson says it links averages over a past period',
       options: ['It connects averages over a period, not the duration of one item', 'It needs a roughly stable system: what comes in also goes out', 'At equal throughput, halving the average WIP halves the average cycle time', 'It predicts the end date of next quarter’s backlog', 'It still holds well when the pile of work in progress grows week after week', 'It gives the maximum time any item will take'],
       answers: ['It connects averages over a period, not the duration of one item', 'It needs a roughly stable system: what comes in also goes out', 'At equal throughput, halving the average WIP halves the average cycle time'],
       why: 'Little’s law is a relationship between averages afterwards, for a stable system, and at equal throughput halving the WIP halves the cycle time. It is not a forecasting machine, it fails when the WIP grows substantially, and it says nothing about the longest item.',

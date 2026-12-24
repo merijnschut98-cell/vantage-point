@@ -618,7 +618,7 @@ export default {
         "That 5% of the planners’ time is lost on rework"
       ],
       "answer": "That work happens in 5% of the time and the rest is waiting",
-      "why": "PCE is process time divided by lead time, so 5% means work happens in only 5% of the time. The first option describes the rolled yield and the others are not what PCE measures."
+      "why": "PCE is process time divided by lead time, so 5% means work happens in only 5% of the time. Items right the first time describe the rolled yield; requests finished per week and time lost on rework are not what PCE measures either."
     },
     {
       "id": "b27",

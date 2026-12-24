@@ -104,7 +104,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator wants 92% of orders on time and has five projects running. Which belong in a programme for this goal? Select all that apply.',
+          q: 'A factory wants 92% of orders on time at the customer; now it is 82%. Five projects are running. Which belong in a programme for this goal? Select all that apply.',
           kind: 'all',
           options: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A project that lowers the energy use of the presses', 'A change in how sales promise delivery dates, so promises match what planning can deliver', 'A new leave system for the planners'],
           answers: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A change in how sales promise delivery dates, so promises match what planning can deliver'],

@@ -392,7 +392,7 @@ export default {
           id: 'worth',
           title: 'De fee volgt de waarde',
           teach: [
-            'Bij prijzen op waarde (value pricing) bepaalt wat het resultaat waard is de fee, niet het aantal dagen. Alan Weiss, de bekendste voorstander, geeft een vuistregel: de klant moet de fee minstens tien keer terugverdienen. Dat is het rendement op investering (ROI): wat de klant eraan overhoudt, gedeeld door de fee.\n\nRekenen doe je voorzichtig: tel maar een deel van de verwachte baat, afgestemd met de controller, degene bij financiën die de cijfers bewaakt.',
+            'Bij prijzen op waarde (value pricing) bepaalt wat het resultaat waard is de fee, niet het aantal dagen. Alan Weiss, de bekendste voorstander, geeft een vuistregel: de klant moet de fee minstens tien keer terugverdienen. Dat is het rendement op investering (ROI): wat het de klant oplevert, gedeeld door de fee.\n\nRekenen doe je voorzichtig: tel maar een deel van de verwachte baat, afgestemd met de controller, degene bij financiën die de cijfers bewaakt.',
           ],
           why: [
             'Een fee is voor de klant alleen een investering als er veel meer voor terugkomt. Een tienvoud geeft ruimte voor tegenvallers, zoals een baat die lager uitvalt dan gehoopt.',
@@ -502,12 +502,12 @@ export default {
           q: 'Wat hoort bij welk begrip?',
           kind: 'match',
           pairs: [
-            ['Rendement op investering', 'Wat de klant overhoudt, gedeeld door de fee'],
+            ['Rendement op investering', 'Wat het de klant oplevert, gedeeld door de fee'],
             ['Waardegesprek', 'Doelen, meting en waarde, besproken vóór de prijs'],
             ['Succesfee', 'Een deel van de fee hangt af van het resultaat'],
             ['Toerekening', 'Laten zien welk deel van het resultaat van jou kwam'],
           ],
-          why: 'Het rendement is wat de klant overhoudt gedeeld door de fee, het waardegesprek gaat over doelen en waarde vóór de prijs, een succesfee hangt aan het resultaat, en toerekening laat zien welk deel van jou kwam.',
+          why: 'Het rendement is wat het de klant oplevert gedeeld door de fee, het waardegesprek gaat over doelen en waarde vóór de prijs, een succesfee hangt aan het resultaat, en toerekening laat zien welk deel van jou kwam.',
         },
         {
           q: 'De klant biedt 20% van de besparing over twee jaar, zonder vaste fee. Welke bezwaren zijn terecht? Kies alle juiste antwoorden.',
@@ -740,7 +740,7 @@ export default {
         },
         {
           term: 'Nacalculatie met plafond',
-          def: 'Werken tegen uurtarief met een maximum waarboven je stopt of opnieuw afspreekt.',
+          def: 'Werken tegen dagtarief met een maximum waarboven je stopt of opnieuw afspreekt.',
         },
         {
           term: 'Betaalschema',
@@ -754,7 +754,7 @@ export default {
     },
     {
       id: 'pm.consult.trust',
-      gist: 'Vertrouwen is geloofwaardigheid plus betrouwbaarheid plus intimiteit, gedeeld door zelfgerichtheid; gebruik de formule om te zien welk deel zwak is.',
+      gist: 'Vertrouwen is geloofwaardigheid plus betrouwbaarheid plus nabijheid, gedeeld door eigenbelang; gebruik de formule om te zien welk deel zwak is.',
       title: 'De vertrouwde adviseur',
       pre: [
         {
@@ -769,12 +769,12 @@ export default {
           id: 'equation',
           title: 'Waar vertrouwen uit bestaat',
           teach: [
-            'Waar bestaat vertrouwen uit? Het boek The Trusted Advisor (2000) van Maister, Green en Galford geeft een denkmodel, de vertrouwensformule (trust equation): vertrouwen = (geloofwaardigheid + betrouwbaarheid + intimiteit) gedeeld door zelfgerichtheid.\n\nDe cijfers die je invult zijn schattingen. Je gebruikt de formule om te zien welk deel zwak is.',
-            'Vier woorden, vier vragen. Geloofwaardigheid: weet je waar je het over hebt? Betrouwbaarheid: doe je wat je zegt? Intimiteit: durven ze je te vertellen wat hen echt dwarszit? Zelfgerichtheid: ben je bezig met hen, of met jezelf, je fee en slim overkomen?\n\nZelfgerichtheid staat onder de streep. Is die groot, dan maakt dat de rest klein.',
+            'Waar bestaat vertrouwen uit? Het boek The Trusted Advisor (2000) van Maister, Green en Galford geeft een denkmodel, de vertrouwensformule (trust equation): vertrouwen = (geloofwaardigheid + betrouwbaarheid + nabijheid) gedeeld door eigenbelang.\n\nDe cijfers die je invult zijn schattingen. Je gebruikt de formule om te zien welk deel zwak is.',
+            'Vier woorden, vier vragen. Geloofwaardigheid: weet je waar je het over hebt? Betrouwbaarheid: doe je wat je zegt? Nabijheid (intimacy): durven ze je te vertellen wat hen echt dwarszit? Eigenbelang (self-orientation): ben je bezig met hen, of met jezelf, je fee en slim overkomen?\n\nEigenbelang staat onder de streep. Is het groot, dan maakt dat de rest klein.',
           ],
           why: [
             'Vertrouwen is het gevoel dat iemand het goed met je voorheeft én het kan. Daarom tellen kunde en daden mee, en werkt eigenbelang als een rem.',
-            'Een deler werkt als een rem: ook als de rest hoog is, wordt het totaal klein zodra zelfgerichtheid groot is. Een klant die vermoedt dat jouw eigenbelang voorgaat, gaat aan al het andere twijfelen wat je zegt.',
+            'Een deler werkt als een rem: ook als de rest hoog is, wordt het totaal klein zodra het eigenbelang groot is. Een klant die vermoedt dat je vooral voor jezelf werkt, gaat aan al het andere twijfelen wat je zegt.',
           ],
           simpler: [
             'Denk aan de monteur van je auto. Je vertrouwt hem als hij zijn vak kent, doet wat hij belooft en eerlijk is over wat nodig is. Maar vermoed je dat hij vooral extra onderdelen wil verkopen, dan telt zijn kunde ineens niet meer.',
@@ -798,28 +798,28 @@ export default {
         },
         {
           id: 'intimacy',
-          title: 'Intimiteit: wat ze je toevertrouwen',
+          title: 'Nabijheid: wat ze je toevertrouwen',
           teach: [
-            'Intimiteit is het moeilijkst en het waardevolst. Je merkt het als de sponsor zegt: “Onder ons, ik weet niet of mijn plantmanager dit kan dragen.”\n\nJe verdient het door dingen voor je te houden, door eerlijk te zijn over je eigen twijfels, en door oprechte interesse in de persoon: “Wanneer is dit voor jou een goed jaar?” Gebruik wat ze je vertellen nooit tegen iemand.',
+            'Nabijheid is het moeilijkst en het waardevolst. Je merkt het als de sponsor zegt: “Onder ons, ik weet niet of mijn plantmanager dit kan dragen.”\n\nJe verdient het door dingen voor je te houden, door eerlijk te zijn over je eigen twijfels, en door oprechte interesse in de persoon: “Wanneer is dit voor jou een goed jaar?” Gebruik wat ze je vertellen nooit tegen iemand.',
           ],
           why: [
             'Mensen vertellen iets kwetsbaars alleen aan wie het niet tegen hen gebruikt. Eén doorverteld geheim sluit de deur voor al het andere.',
           ],
           simpler: [
-            'Een kapper of een buurvrouw aan wie je dingen kwijt kunt omdat je weet dat het daar blijft: dat is intimiteit. Wie één keer een geheim doorvertelt, hoort daarna niets meer. Veilig kunnen praten is de kern.',
+            'Een kapper of een buurvrouw aan wie je dingen kwijt kunt omdat je weet dat het daar blijft: dat is nabijheid. Wie één keer een geheim doorvertelt, hoort daarna niets meer. Veilig kunnen praten is de kern.',
           ],
           ask: ['r1'],
         },
         {
           id: 'self',
-          title: 'Zelfgerichtheid en wat je eraan doet',
+          title: 'Eigenbelang en wat je eraan doet',
           teach: [
-            'Zelfgerichtheid zie je in kleine dingen: elk gesprek naar je volgende fase sturen, over Vantage praten, gelijk willen hebben, hun zinnen afmaken. De oplossing is makkelijk gezegd en lastig gedaan: langer luisteren, nog één vraag stellen, en soms minder werk adviseren dan je zou kunnen verkopen.\n\n“Voor dit stuk heb je ons niet nodig; dat kan je planner.” Die zin verdient zich vele keren terug.',
+            'Eigenbelang zie je in kleine dingen: elk gesprek naar je volgende fase sturen, over Vantage praten, gelijk willen hebben, hun zinnen afmaken. De oplossing is makkelijk gezegd en lastig gedaan: langer luisteren, nog één vraag stellen, en soms minder werk adviseren dan je zou kunnen verkopen.\n\n“Voor dit stuk heb je ons niet nodig; dat kan je planner.” Die zin verdient zich vele keren terug.',
             'De formule is een manier van denken, geen meting. Gebruik hem om te diagnosticeren: is het vertrouwen laag, vraag dan welk deel zwak is.\n\nWat junior adviseurs het vaakst verkeerd doen: ze investeren in geloofwaardigheid, meer slides en meer analyse, terwijl de klant wacht op betrouwbaarheid en een luisterend oor. Een scherpe vraag na een overleg: “Wie praatte het meest, en over wiens probleem?”',
           ],
           why: [
-            'Zelfgerichtheid voel je als de ander merkt dat het gesprek eigenlijk over jou gaat. Wie vooral aan zijn volgende fase denkt, luistert minder, en dat hoort de klant.',
-            'Je investeert het liefst in wat je al goed kunt, zoals analyse, want dat voelt veilig. Maar extra analyse helpt weinig als betrouwbaarheid of zelfgerichtheid het vertrouwen remt.',
+            'Eigenbelang voel je als de ander merkt dat het gesprek eigenlijk over jou gaat. Wie vooral aan zijn volgende fase denkt, luistert minder, en dat hoort de klant.',
+            'Je investeert het liefst in wat je al goed kunt, zoals analyse, want dat voelt veilig. Maar extra analyse helpt weinig als te weinig betrouwbaarheid of te veel eigenbelang het vertrouwen remt.',
           ],
           simpler: [
             'Een verkoper die steeds het duurste model aanprijst, ook als je naar iets simpels vraagt, merk je meteen. Een verkoper die zegt: dit hoeft u niet te kopen, krijgt je vertrouwen. Dat tweede is wat vertrouwen bouwt.',
@@ -832,7 +832,7 @@ export default {
           title: 'Een relatie die wankelt',
           example: {
             kind: 'worked',
-            text: 'Zes weken in een project bij een netbeheerder. Je analyse is sterk. Maar de sponsor heeft twee van je tweewekelijkse overleggen afgezegd, en een teamleider vertelt je dat ze je laatste rapport “een hoop slides” noemde. Terugkijkend heb je presentaties van 25 pagina’s twee dagen te laat gestuurd, en in overleggen vooral gepresenteerd.\n\nWat je nu doet, nu de sponsor twee overleggen heeft afgezegd. Geloofwaardigheid is het probleem niet; betrouwbaarheid en intimiteit wel, en in je lange presentaties zit zelfgerichtheid.\n\nVerander het ritme: een update van één A4, dezelfde dag, elke keer. Vraag de sponsor om 30 minuten, niet om te presenteren maar om te luisteren: “Ik heb het gevoel dat onze updates je niet helpen. Wat zou wel nuttig zijn?” Vraag dan wat haar bezighoudt buiten dit project. Houd de volgende drie beloftes klein en op tijd. Vraag het haar over een maand nog eens.',
+            text: 'Zes weken in een project bij een netbeheerder. Je analyse is sterk. Maar de sponsor heeft twee van je tweewekelijkse overleggen afgezegd, en een teamleider vertelt je dat ze je laatste rapport “een hoop slides” noemde. Terugkijkend heb je presentaties van 25 pagina’s twee dagen te laat gestuurd, en in overleggen vooral gepresenteerd.\n\nWat je nu doet, nu de sponsor twee overleggen heeft afgezegd. Geloofwaardigheid is het probleem niet; betrouwbaarheid en nabijheid wel, en in je lange presentaties zit ook eigenbelang.\n\nVerander het ritme: een update van één A4, dezelfde dag, elke keer. Vraag de sponsor om 30 minuten, niet om te presenteren maar om te luisteren: “Ik heb het gevoel dat onze updates je niet helpen. Wat zou wel nuttig zijn?” Vraag dan wat haar bezighoudt buiten dit project. Houd de volgende drie beloftes klein en op tijd. Vraag het haar over een maand nog eens.',
             split: 'Wat je nu doet',
           },
           ask: ['r3'],
@@ -852,7 +852,7 @@ export default {
           why: 'Hoe geloofwaardig je ook bent, een klant die voelt dat je voor jezelf werkt, houdt zich in.',
         },
         {
-          q: 'De sponsor vertelt je in vertrouwen dat ze twijfelt aan haar plantmanager. Wat bouwt intimiteit op?',
+          q: 'De sponsor vertelt je in vertrouwen dat ze twijfelt aan haar plantmanager. Wat bouwt nabijheid op?',
           options: [
             'Het aan de baas van de sponsor doorgeven, zodat die kan ingrijpen',
             'Het tegen de plantmanager zeggen zodat hij kan verbeteren',
@@ -863,7 +863,7 @@ export default {
           why: 'Een vertrouwen dat je bewaart, maakt het volgende vertrouwen mogelijk.',
         },
         {
-          q: 'Wat verraadt het duidelijkst veel zelfgerichtheid?',
+          q: 'Wat verraadt het duidelijkst veel eigenbelang?',
           options: ['Vragen naar de doelen van de klant voor dit jaar', 'De notulen dezelfde dag sturen', 'Elk overleg naar je volgende fase sturen', 'Toegeven dat je een getal niet weet'],
           answer: 'Elk overleg naar je volgende fase sturen',
           why: 'Het laat de klant zien dat je belangstelling bij je volgende factuur ligt.',
@@ -877,7 +877,7 @@ export default {
             'Zo ontloop je de lastige delen van het werk',
           ],
           answer: 'Het klantbelang gaat dan zichtbaar vóór je fee',
-          why: 'Lage zelfgerichtheid is zichtbaar en zeldzaam, en klanten onthouden het.',
+          why: 'Weinig eigenbelang is zichtbaar en zeldzaam, en klanten onthouden het.',
         },
         {
           q: 'Welk deel van de vertrouwensformule hoort bij welke vraag?',
@@ -885,10 +885,10 @@ export default {
           pairs: [
             ['Geloofwaardigheid', 'Weet je waar je het over hebt?'],
             ['Betrouwbaarheid', 'Doe je wat je zegt?'],
-            ['Intimiteit', 'Durven ze je te vertellen wat hen dwarszit?'],
-            ['Zelfgerichtheid', 'Ben je bezig met jezelf in plaats van met hen?'],
+            ['Nabijheid', 'Durven ze je te vertellen wat hen dwarszit?'],
+            ['Eigenbelang', 'Ben je bezig met jezelf in plaats van met hen?'],
           ],
-          why: 'Geloofwaardigheid gaat over weten waar je het over hebt, betrouwbaarheid over doen wat je zegt, intimiteit over durven vertellen, en zelfgerichtheid over wie er centraal staat.',
+          why: 'Geloofwaardigheid gaat over weten waar je het over hebt, betrouwbaarheid over doen wat je zegt, nabijheid over durven vertellen, en eigenbelang over wie er centraal staat.',
         },
         {
           q: 'Welke gewoontes bouwen betrouwbaarheid op? Kies alle juiste antwoorden.',
@@ -924,7 +924,7 @@ export default {
       terms: [
         {
           term: 'Vertrouwensformule',
-          def: 'Geloofwaardigheid plus betrouwbaarheid plus intimiteit, gedeeld door zelfgerichtheid (Maister, Green en Galford, 2000).',
+          def: 'Geloofwaardigheid plus betrouwbaarheid plus nabijheid, gedeeld door eigenbelang (Maister, Green en Galford, 2000).',
         },
         {
           term: 'Geloofwaardigheid',
@@ -935,11 +935,11 @@ export default {
           def: 'Of je doet wat je zegt, op het moment dat je het zei.',
         },
         {
-          term: 'Intimiteit',
+          term: 'Nabijheid',
           def: 'Hoe veilig de klant zich voelt om je te vertellen wat hem echt dwarszit.',
         },
         {
-          term: 'Zelfgerichtheid',
+          term: 'Eigenbelang',
           def: 'Hoeveel je bezig bent met jezelf, je fee en gelijk krijgen in plaats van met de klant.',
         },
       ],
@@ -1168,7 +1168,7 @@ export default {
           id: 'forms',
           title: 'De vormen van weerstand',
           teach: [
-            'Block noemt veel vormen. Een stroom details, of de vraag om nog meer details. Tijd: “nu even niet”. Onuitvoerbaarheid: “dat werkt hier niet”. Stilte. Moraliseren: “mensen moeten gewoon hun werk doen”. Aandringen op oplossingen: “zeg ons gewoon wat we moeten doen”. Aanval.\n\nEen van de lastigste is meegaandheid (compliance): overal ja op zeggen, en dan verandert er niks.',
+            'Block noemt veel vormen. Een stroom details, of de vraag om nog meer details. Tijd: “nu even niet”. Onuitvoerbaarheid: “dat werkt hier niet”. Stilte. Moraliseren: “mensen moeten gewoon hun werk doen”. Aandringen op oplossingen: “zeg ons gewoon wat we moeten doen”. Aanval.\n\nEen van de lastigste is jaknikken (Block noemt het compliance): overal ja op zeggen, en dan verandert er niks.',
           ],
           why: [
             'Een angst zoekt een uitweg die sociaal acceptabel is. Details, tijdgebrek of “dat werkt hier niet” klinken redelijk, maar houden de verandering op afstand.',
@@ -1211,7 +1211,7 @@ export default {
             kind: 'faded',
             text: 'Week 6 bij een levensmiddelenfabriek. Je data laat zien dat de meeste planningswijzigingen uit het eigen wekelijkse productieoverleg van de sponsor komen: besluiten daar gooien de planning drie dagen vooruit om. Je presenteerde het twee weken geleden.\n\nSindsdien vroeg de sponsor twee keer om meer data, en afgelopen vrijdag zei hij: “Interessant, maar hier niet uitvoerbaar. Onze klanten zijn anders.” De teamleiders vragen je er niet meer naar.',
             ask: 'Wat zou jij nu doen?',
-            reveal: 'Herken de vorm: meer details, daarna onuitvoerbaarheid. De bevinding raakt zijn eigen overleg, dus controle en gezicht staan op het spel.\n\nVraag een halfuur met hem alleen. Benoem het neutraal: “Dit is de derde keer dat we teruggaan naar de data. Mijn gevoel is dat de conclusie ongemakkelijk is, omdat hij over jouw overleg gaat. Klopt dat?” Zwijg dan.\n\nAls hij antwoordt, geef hem de regie: “Hoe zou jij het willen testen? Bijvoorbeeld de planning vier weken lang twee dagen vooruit bevriezen, en jij bepaalt wat een uitzondering is.”',
+            reveal: 'Herken de vorm: meer details, daarna onuitvoerbaarheid. De bevinding raakt zijn eigen overleg, dus controle en gezicht staan op het spel.\n\nVraag een halfuur met hem alleen. Benoem het neutraal: “We zijn twee keer teruggegaan naar de data, en nu is het hier niet uitvoerbaar. Mijn gevoel is dat de conclusie ongemakkelijk is, omdat hij over jouw overleg gaat. Klopt dat?” Zwijg dan.\n\nAls hij antwoordt, geef hem de regie: “Hoe zou jij het willen testen? Bijvoorbeeld de planning vier weken lang twee dagen vooruit bevriezen, en jij bepaalt wat een uitzondering is.”',
           },
           ask: ['r5'],
         },
@@ -1249,8 +1249,8 @@ export default {
         },
         {
           q: 'Welke vorm van weerstand lijkt het meest op steun, zodat je hem pas merkt als er na het overleg niets gebeurt?',
-          options: ['Aanval: openlijke kritiek op je methode en je data', 'Moraliseren over hoe anderen zich horen te gedragen', 'Een stroom details over hoe het proces echt werkt', 'Meegaandheid: overal ja op, en er verandert niks'],
-          answer: 'Meegaandheid: overal ja op, en er verandert niks',
+          options: ['Aanval: openlijke kritiek op je methode en je data', 'Moraliseren over hoe anderen zich horen te gedragen', 'Een stroom details over hoe het proces echt werkt', 'Jaknikken: overal ja op, en er verandert niks'],
+          answer: 'Jaknikken: overal ja op, en er verandert niks',
           why: 'Het klinkt als steun, dus je merkt het pas als er niets gebeurt.',
         },
         {
@@ -1260,9 +1260,9 @@ export default {
             ['“Nu even niet”', 'Tijd'],
             ['“Dat werkt hier niet”', 'Onuitvoerbaarheid'],
             ['“Zeg ons gewoon wat we moeten doen”', 'Aandringen op een oplossing'],
-            ['Overal ja op zeggen, daarna niks doen', 'Meegaandheid'],
+            ['Overal ja op zeggen, daarna niks doen', 'Jaknikken'],
           ],
-          why: '“Nu even niet” is tijd, “dat werkt hier niet” is onuitvoerbaarheid, “zeg ons gewoon wat we moeten doen” is aandringen op een oplossing en ja zeggen zonder iets te doen is meegaandheid.',
+          why: '“Nu even niet” is tijd, “dat werkt hier niet” is onuitvoerbaarheid, “zeg ons gewoon wat we moeten doen” is aandringen op een oplossing en ja zeggen zonder iets te doen is jaknikken.',
         },
         {
           q: 'Wat doe je volgens Block bij weerstand? Kies alle juiste antwoorden.',
@@ -1308,7 +1308,7 @@ export default {
           def: 'Beschrijven wat je ziet gebeuren, zonder verwijt of interpretatie.',
         },
         {
-          term: 'Meegaandheid',
+          term: 'Jaknikken',
           def: 'Overal mee instemmen zonder ernaar te handelen; een vorm van weerstand die op steun lijkt.',
         },
       ],
@@ -2363,7 +2363,7 @@ export default {
           why: 'Een tweede project kost een paar uur praten, de klant kent je werk al, en een nieuwe klant kost maanden aan gesprekken en offertes. Resultaat laten zien blijft nodig bij elke klant.',
         },
         {
-          q: 'Zet de stappen van de directeur-in-spe uit het voorbeeld in volgorde.',
+          q: 'Zet de stappen uit het voorbeeld in volgorde.',
           kind: 'order',
           items: ['Feliciteer haar en vraag haar voor een koffie', 'Vraag hoe de omstellingen zich houden', 'Noem het onderhoudsprobleem dat je zag', 'Stel bij interesse een korte diagnose voor'],
           why: 'Eerst feliciteren en koffie, dan het oude resultaat bespreken, dan het aangrenzende probleem noemen, en pas bij interesse een korte diagnose voorstellen.',
@@ -2538,7 +2538,7 @@ export default {
           kind: 'all',
           options: ['Het werk valt buiten je positie', 'De klant is groot en heeft een bekende naam', 'De sponsor wil bevestiging in plaats van verandering', 'De prijs werkt bij een perfect verloop'],
           answers: ['Het werk valt buiten je positie', 'De sponsor wil bevestiging in plaats van verandering', 'De prijs werkt bij een perfect verloop'],
-          why: 'Buiten je positie, een sponsor die bevestiging wil en een prijs die alleen werkt als alles meezit zijn redenen. Een krappe agenda alleen is dat niet automatisch: besluit op je positie.',
+          why: 'Buiten je positie, een sponsor die bevestiging wil en een prijs die alleen werkt als alles meezit zijn redenen. Een grote klant met een bekende naam is er geen: besluit op je positie.',
         },
         {
           q: 'In het voorbeeld heb je al 60 dagen geboekt en biedt een ingenieursbureau 100 dagen aan. Waarom is dat een probleem?',
@@ -2575,7 +2575,7 @@ export default {
           ],
           answer: 'Ik help netbeheerders het afzegpercentage van hun klussen omlaag te brengen',
           close: 'Ik help industriële bedrijven efficiënter te worden',
-          why: 'De eerste zin is smal en laat zien voor wie je werkt en welk probleem je oplost, dus is hij makkelijk te onthouden en door te vertellen. Een brede zin blijft vaag.',
+          why: 'De zin over netbeheerders is smal en laat zien voor wie je werkt en welk probleem je oplost, dus is hij makkelijk te onthouden en door te vertellen. Een brede zin blijft vaag.',
         },
         {
           q: 'Zet de onderdelen van een case van één A4 in de goede volgorde.',

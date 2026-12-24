@@ -220,7 +220,7 @@ export default {
       q: 'An activity has total float of 3 weeks and free float of 0. Which statement is true?',
       options: ['A slip moves the end at once, the next task after 3 weeks', 'The task is on the critical path and may not slip a single day', 'A slip affects neither the next task nor the end, for up to 3 weeks', 'A slip moves the next task at once, the end after 3 weeks'],
       answer: 'A slip moves the next task at once, the end after 3 weeks',
-      why: 'Total float protects the end date; free float protects the next task. With free float 0 the next task starts later at any slip, but the end moves only once the 3 weeks of total float are used. The first option swaps the two; the task is critical only at total float 0.',
+      why: 'Total float protects the end date; free float protects the next task. With free float 0 the next task starts later at any slip, but the end moves only once the 3 weeks of total float are used. “The end moves at once” swaps the two; the task is critical only at total float 0.',
     },
     {
       id: 'b20',
@@ -508,7 +508,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.plan.risk', quote: 'You turn the top ones into register lines' },
       kind: 'order',
-      q: 'Put the steps of a pre-mortem in the right order.',
+      q: 'Put the steps of a premortem in the right order.',
       items: ['Present the failure as a fact: “Imagine the project has failed.”', 'Everyone writes down alone why it failed', 'Collect one reason per person per round', 'Turn the top reasons into lines in the risk register'],
       why: 'First the failure as a fact, then everyone writes alone, then collect one reason per person per round, and only then turn the top reasons into lines with an owner and an action.',
     },

@@ -153,7 +153,7 @@ export default {
       q: 'A job advert asks for “experience with the ICB method”. A colleague asks how to apply that method in his project. What do you answer?',
       options: ['The ICB describes what a project manager must be able to do; it is not a step plan for your project', 'You go through the phases of the ICB in order and ask the sponsor to agree between the phases', 'You get the IPMA certificate first, because after that you may use the ICB in a project', 'You cannot: the ICB is IPMA’s exam, and an exam is not something you apply in a project'],
       answer: 'The ICB describes what a project manager must be able to do; it is not a step plan for your project',
-      why: 'The ICB of IPMA is, like the PMBOK Guide, a body of knowledge and not a method. Phases, themes and roles belong to a method such as PRINCE2. A certificate proves an exam, not a way of working.',
+      why: 'The ICB of IPMA is, like the PMBOK Guide, a body of knowledge and not a method. Stages, practices and roles belong to a method such as PRINCE2. A certificate proves an exam, not a way of working.',
     },
     {
       id: 'b14',

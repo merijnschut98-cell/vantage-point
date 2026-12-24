@@ -86,10 +86,10 @@ export default {
     },
     resources: {
       1: L(
-        ['Een bruikbare risicoregel herkennen (gebeurtenis, eigenaar, actie met datum) en de pre-mortem kennen.'],
-        ['Recognise a usable risk line (event, owner, action with a date) and know the pre-mortem.'],
-        ['Een afdeling kan risico-eigenaar zijn', '“Monitoren” is een beheersmaatregel', 'Een gevoelig risico zet je letterlijk in de lijst', 'Een pre-mortem kijkt terug op het vorige project'],
-        ['A department can be risk owner', '“Monitor” is a mitigation', 'You write a sensitive risk literally in the register', 'A pre-mortem looks back at the previous project'],
+        ['Een bruikbare risicoregel herkennen (gebeurtenis, eigenaar, actie met datum) en de premortem kennen.'],
+        ['Recognise a usable risk line (event, owner, action with a date) and know the premortem.'],
+        ['Een afdeling kan risico-eigenaar zijn', '“Monitoren” is een beheersmaatregel', 'Een gevoelig risico zet je letterlijk in de lijst', 'Een premortem kijkt terug op het vorige project'],
+        ['A department can be risk owner', '“Monitor” is a mitigation', 'You write a sensitive risk literally in the register', 'A premortem looks back at the previous project'],
       ),
       2: L(
         ['Een RACI opstellen en conflicten of ontbrekende rollen erin ontdekken; de rol van de sponsor uitschrijven.'],

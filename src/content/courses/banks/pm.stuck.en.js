@@ -121,7 +121,7 @@ export default {
       options: ['We are still looking into it, and I will get back to you as soon as I know more about what happened.', 'The export is missing lines 3 to 6. I’m checking with IT whether it is a setting, and you will have an update by 11:00.', 'The export is missing lines 3 to 6, probably because of last night’s system update. I’ll fix it and let you know once it is done.', 'The export has a hiccup that is being handled, so there is no reason to worry about the baseline.'],
       answer: 'The export is missing lines 3 to 6. I’m checking with IT whether it is a setting, and you will have an update by 11:00.',
       close: 'The export is missing lines 3 to 6, probably because of last night’s system update. I’ll fix it and let you know once it is done.',
-      why: 'A holding statement says what you know, what you are doing and when you will report back, without a cause you have not confirmed. The third reply names a cause that may turn out wrong and has no moment; the first has no fact and no moment; the fourth reassures without giving a fact.',
+      why: 'A holding statement says what you know, what you are doing and when you will report back, without a cause you have not confirmed. “Probably because of last night’s system update” names a cause that may turn out wrong and has no moment; “still looking into it” has no fact and no moment; “no reason to worry” reassures without giving a fact.',
     },
     {
       id: 'b12',
@@ -160,9 +160,9 @@ export default {
       level: 3,
       source: { lesson: 'pm.stuck.experiment', quote: 'Typical failures: no comparison group, two changes at once, or a test team that gets so much attention it works there and nowhere else.' },
       q: 'A rail maintenance team wants to know whether a new daily briefing cuts rework. Which test is the soundest?',
-      options: ['The whole network starts the briefing and a new rework form together, and compares with last quarter', 'One depot tests it for a year, and everybody decides afterwards based on how it felt', 'Two crews use it for three weeks while the others carry on, with a stop rule set up front', 'The crews try it for a week, and the team lead decides afterwards whether it worked'],
+      options: ['The whole network starts the briefing and a new rework form together, and compares with last quarter', 'The most eager depot does it with extra guidance and compares its rework with the other depots', 'Two crews use it for three weeks while the others carry on, with a stop rule set up front', 'The crews try it for a week, and the team lead decides afterwards whether it worked'],
       answer: 'Two crews use it for three weeks while the others carry on, with a stop rule set up front',
-      why: 'A small, time-boxed test with a comparison group and a stop criterion agreed beforehand tells you whether it works. Changing two things at once, or having no comparison and no pre-agreed measure, leaves you with an opinion instead of evidence.',
+      why: 'A small, time-boxed test with a comparison group and a stop criterion agreed beforehand tells you whether it works. With two changes at once you cannot tell which one did it. In an eager depot with extra guidance, the attention may make the difference. A verdict afterwards, without a comparison, is an opinion.',
     },
     {
       id: 'b16',
@@ -171,6 +171,7 @@ export default {
       source: { lesson: 'pm.stuck.experiment', quote: 'An irreversible decision, like buying a machine, changing a shift contract or announcing a reorganisation, deserves slow, careful analysis.' },
       kind: 'all',
       q: 'Which of these decisions deserve slow, careful analysis rather than a quick test? Tick all that apply.',
+      lintOk: 'the template test is the reversible decision that the learner has to tell from the irreversible ones; the report is new to the lesson',
       options: ['Trying a shorter stand-up at a different time of day', 'Signing a three-year lease on a larger warehouse', 'Ending the contracts of 25 night-shift operators', 'Letting two planners swap regions for a month', 'Testing a new template for the weekly report', 'Selling the old coating line'],
       answers: ['Signing a three-year lease on a larger warehouse', 'Ending the contracts of 25 night-shift operators', 'Selling the old coating line'],
       why: 'A decision that is hard or costly to undo, in money or in trust, deserves slow analysis. Stand-up times, region swaps and report templates can be undone next month, so test them instead of debating them.',
@@ -346,7 +347,7 @@ export default {
       options: ['Hi, a quick update ahead of Thursday: things are going fairly well, with a few points we can talk through.', 'Progress: two changeovers are shorter and the board is live. Risk: the pilot district is not chosen. A choice would help.', 'Decision requested: pilot district A or B by Friday. My advice is A. Without a choice the pilot slips a week.', 'Following our last talk: the team finished the board and the changeover card, and I would like to discuss next steps.'],
       answer: 'Decision requested: pilot district A or B by Friday. My advice is A. Without a choice the pilot slips a week.',
       close: 'Progress: two changeovers are shorter and the board is live. Risk: the pilot district is not chosen. A choice would help.',
-      why: 'Starting with the decision you ask, with your advice and what it unblocks, lets the sponsor act even if they read only the first line. The second draft buries the request under progress and a risk, and the other two give them nothing to decide.',
+      why: 'Starting with the decision you ask, with your advice and what it unblocks, lets the sponsor act even if they read only the first line. The progress note buries the request under progress and a risk, and the quick update and the follow-up give them nothing to decide.',
     },
     {
       id: 'b33',

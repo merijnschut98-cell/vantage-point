@@ -26,7 +26,7 @@ export default {
         "A stronger board grade, such as double wall, would stop the damage and the complaints at once",
       ],
       answer: "Today's pallets show crushed bottom layers and intact top layers, so the lowest boxes carry the weight",
-      why: "A good answer to a why is something seen and checked that adds information. The first only repeats the problem, the second is a guess nobody checked, and the fourth is a solution, not a cause. The pallet observation shows where the force acts, so the next why can ask why those layers carry so much.",
+      why: "A good answer to a why is something seen and checked that adds information. Damage somewhere on the way only repeats the problem, hard braking is an unchecked guess, and stronger board is a solution, not a cause. The pallet observation shows where the force acts, so you can next ask why those layers carry so much.",
     },
     {
       id: "b3",
@@ -60,7 +60,7 @@ export default {
       ],
       answer: "Wrinkles over 10 mm on about 5 percent of packs from wrapper 3 since week 21, under 1 percent before",
       close: "Wrapper 3 needs a new sealing jaw, because most of the wrinkles start at the jaw on that machine",
-      why: "A sharp statement says what, where, how many and since when, so that every why starts from the same, checked fact. The first and the last are vague, and the third already contains a solution before a single why has been asked.",
+      why: "A sharp statement says what, where, how many and since when, so that every why starts from the same, checked fact. “A recurring problem” and “too many packs” are vague, and the new sealing jaw is already a solution before a single why has been asked.",
     },
     {
       id: "b5",
@@ -215,7 +215,7 @@ export default {
         "Bring oven line 2 up to the level of the best line of the bakery as soon as that can be done",
       ],
       answer: "Oven line 2 unplanned stops from 12 to under 4 a week by 1 June, counted on the shift board",
-      why: "A target says what, how much and by when, as a result. The second sentence is an action chosen before any analysis, and the third has no number or date. The last has a vague standard and no moment to check it.",
+      why: "A target says what, how much and by when, as a result. Installing a second proofer is an action chosen before any analysis, “a clear margin” has no number or date, and “the level of the best line” is a vague standard with no moment to check it.",
     },
     {
       id: "b15",
