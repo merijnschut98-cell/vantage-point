@@ -493,6 +493,9 @@ function withPart(state, pick, modules) {
 // Werkkennis. Null when every lesson of the subject is passed.
 export function recommendedModule(state, subject, modules = MODULES) {
   const lessons = passedIn(state, subject);
+  // Speaking: a module he has begun is finished before the next one is proposed.
+  const begun = subject === 'speak' && roadOrder(subject, modules).find((m) => m.lessons.some((l) => isDone(lessons[l])) && !m.lessons.every((l) => isDone(lessons[l])));
+  if (begun) return begun.id;
   const id = breadthOrder(subject, modules).find((l) => !isDone(lessons[l]));
   return id ? moduleOf(id) : null;
 }
