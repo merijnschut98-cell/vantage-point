@@ -130,6 +130,7 @@ export default {
           why: 'It is one of the four values. The other three options turn values round: the manifesto puts the left-hand item first. By the closing line documentation has value too, but working software weighs more. The manifesto was written at Snowbird, a ski resort in Utah. Three days in the mountains, four values: not every away day manages that.',
         },
         {
+          lintOk: 'Clashing with a fixed budget is a common mix-up between waterfall and agile; the lesson names learning too late.',
           q: 'What is the biggest risk of the waterfall approach for software?',
           options: [
             'You learn late that it is the wrong thing, when change is costly',
@@ -141,6 +142,7 @@ export default {
           why: 'Users often only know what they want when they see something. In a waterfall they see it at the end.',
         },
         {
+          lintOk: '5S, large batches and annual budgets are real Lean or business ideas a Lean consultant knows; none is a short learning loop.',
           q: 'Which Lean idea most resembles an agile iteration?',
           options: [
             'A 5S audit: sorting and tidying the workplace',
@@ -346,6 +348,7 @@ export default {
           why: 'Principle 10. Every extra feature costs building, testing and maintenance: over-processing in Lean terms.',
         },
         {
+          lintOk: 'Reading debt literally, as money carried over, is the mistake this term question tests.',
           q: 'What is technical debt?',
           hint: 'In this comparison, what would be the loan and what the interest?',
           options: [
@@ -841,6 +844,7 @@ export default {
           why: 'Common in manufacturing for product development, and easy to combine with iterations for software.',
         },
         {
+          lintOk: 'Asking about Scrum or Kanban and the tool is what many ask first; the lesson says to ask about the contract.',
           q: 'A supplier wants to work agile for a fixed price and a fixed scope. What is the best question?',
           options: [
             '“Can you do it cheaper if we drop the documentation from the scope?”',
@@ -1749,6 +1753,7 @@ export default {
           why: 'Every decision then waits on someone else, and the team stands still or guesses.',
         },
         {
+          lintOk: 'Hybrid is a real term from the earlier lesson that one could wrongly stick on phases inside sprints.',
           q: 'A team analyses in week 1, builds in week 2 and tests in the next sprint. What is that called?',
           options: [
             'Kanban',
@@ -2181,6 +2186,7 @@ export default {
       said: 'What engineers say: “Cut it to one machine and standard profiles first. The exceptions come after.”',
       recall: [
         {
+          lintOk: 'Specific comes from SMART, a memory aid almost everyone knows, which makes the mix-up believable.',
           q: 'What does the S in INVEST stand for?',
           options: [
             'Small: fits easily in a sprint',
@@ -2203,6 +2209,7 @@ export default {
           why: 'A user can already try each vertical slice. A database layer on its own gives nobody anything.',
         },
         {
+          lintOk: 'The Guide has artefacts and commitments; someone unsure that there are three could believe in a fourth.',
           q: 'Is the Definition of Ready in the Scrum Guide?',
           options: [
             'No, it is a common addition',
@@ -2214,6 +2221,7 @@ export default {
           why: 'The Guide only says items are ready for selection when they can be done within one sprint. The checklist is a team agreement.',
         },
         {
+          lintOk: 'Letting the budget holder size work is common in firms; the Guide puts it with the Developers.',
           q: 'Who sizes backlog items according to the Scrum Guide?',
           options: [
             'The Product Owner, who knows the value',
@@ -2657,6 +2665,7 @@ export default {
           why: 'At the initial idea the range runs from 0.25 to 4 times the estimate. The upper end is 4 × 9 = 36 months, the lower end 0.25 × 9 = 2.25 months.',
         },
         {
+          lintOk: 'An adjusted best guess is often presented as a forecast; it carries no probability, which is what is tested.',
           q: 'A steering committee asks for a probabilistic forecast of the delivery date. Which answer is that?',
           hint: 'A forecast is about something nobody knows yet. Check how each answer deals with that.',
           options: [
@@ -2669,6 +2678,7 @@ export default {
           why: 'The sponsor sees the uncertainty and chooses how much certainty is needed.',
         },
         {
+          lintOk: 'Murphy\'s law, one of the other well-known laws this question asks him to tell apart from Goodhart\'s.',
           q: 'A manager rewards teams on their velocity, the numbers rise, but the work does not get better. What does Goodhart’s law say about that?',
           options: [
             'Work expands to fill the time available',
@@ -2680,6 +2690,7 @@ export default {
           why: 'People serve the measure, such as estimating more generously to push up velocity. The first option is Parkinson’s law, the second Brooks’s law, the third Murphy’s law.',
         },
         {
+          lintOk: 'Budget divided by weekly cost is the usual finance sum; the simulation uses the team\'s own throughput.',
           q: 'You use Monte Carlo to simulate when the backlog will be done. Where do the numbers in that simulation come from?',
           options: [
             'The budget divided by weekly cost',
@@ -2899,6 +2910,7 @@ export default {
           why: 'Consumption pulls production. That is pull: make nothing before there is demand.',
         },
         {
+          lintOk: 'Mistaking Kanban for a software package or Gantt planning really happens; the question tests that mix-up.',
           q: 'How does the Kanban Guide define Kanban?',
           hint: 'Picture a team that starts using Kanban next Monday. What changes, and what may stay as it is?',
           options: [
@@ -3509,6 +3521,7 @@ export default {
       title: 'Managing flow: expectations, ageing and utilisation',
       pre: [
         {
+          lintOk: 'Staying the same or rising in proportion are the two intuitions without queueing knowledge; the lesson shows the steep curve.',
           q: 'A manager wants his PLC programmers 100% busy, so not a minute is lost. According to queueing theory, what happens to the waiting time for new work?',
           options: [
             'It gets shorter, because nobody is ever idle',
@@ -3660,6 +3673,7 @@ export default {
         },
         {
           kind: 'all',
+          lintOk: 'Full scheduling and ranking people are the utilisation habits the lesson sets against managing flow.',
           q: 'Which questions make you credible when managing flow? Select all that apply.',
           options: [
             'How do we schedule everybody fully?',

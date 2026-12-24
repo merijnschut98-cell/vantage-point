@@ -7,6 +7,7 @@ export default {
       title: 'Wat agile is, en waarom het bestaat',
       pre: [
         {
+          lintOk: 'Een standaardpakket kopen is een echte en snelle route; maar ongewijzigd uitrollen laat de mismatch juist laat en duur zien.',
           q: 'Een afdeling laat een app bouwen waarmee monteurs storingen doorgeven. Bij welke aanpak merkt de afdeling het eerst als de app niet past bij hun werk?',
           options: [
             'Een half jaar specificeren en bouwen, en dan alles in één keer opleveren',
@@ -130,6 +131,7 @@ export default {
           why: 'Het is een van de vier waarden. De andere drie draaien waarden om: het manifest zet steeds het linkerdeel voorop. Documentatie heeft volgens de slotzin ook waarde, maar werkende software weegt zwaarder. Het manifest ontstond in Snowbird, een skioord in Utah. Drie dagen in de bergen en dan vier waarden: dat haalt niet elke heidag.',
         },
         {
+          lintOk: 'Niet te combineren met een vast budget is een gangbare verwarring tussen waterval en agile; de les noemt het late ontdekken.',
           q: 'Wat is het grootste risico van de watervalaanpak bij software?',
           options: [
             'Je merkt pas laat dat het het verkeerde is, als veranderen duur is',
@@ -141,6 +143,7 @@ export default {
           why: 'Gebruikers weten vaak pas wat ze willen als ze iets zien. In een waterval zien ze het pas aan het eind.',
         },
         {
+          lintOk: '5S, grote series en jaarbudgetten zijn echte Lean- of bedrijfsideeën die een Lean-consultant kent; geen ervan is een korte leerlus.',
           q: 'Welk Lean-idee lijkt het meest op een agile iteratie?',
           options: [
             'Een 5S-audit: de werkplek sorteren en opruimen',
@@ -346,6 +349,7 @@ export default {
           why: 'Principe 10. Elke extra functie kost bouwen, testen en onderhoud: overbewerking in Lean-termen.',
         },
         {
+          lintOk: 'Schuld letterlijk als geld lezen dat doorschuift is de fout die deze begripsvraag test.',
           q: 'Wat is technische schuld?',
           hint: 'Wat zou in deze vergelijking de lening zijn en wat de rente?',
           options: [
@@ -841,6 +845,7 @@ export default {
           why: 'Gangbaar in de maakindustrie voor productontwikkeling, en goed te combineren met iteraties voor software.',
         },
         {
+          lintOk: 'Vragen naar Scrum of Kanban en de tool is wat veel mensen eerst doen; de les zegt naar het contract te vragen.',
           q: 'Een leverancier wil agile werken tegen een vaste prijs voor een vaste scope. Wat is de beste vraag?',
           options: [
             '“Kan het goedkoper als we de documentatie bij de scope laten vallen?”',
@@ -1040,6 +1045,7 @@ export default {
           why: '“Development Team” was de term van 2017; sinds 2020 zijn de Developers onderdeel van één Scrum Team. Een projectleider komt in Scrum niet voor.',
         },
         {
+          lintOk: 'De Product Owner zit in het Scrum Team, dus meebouwen is een geloofwaardig misverstand over de rol.',
           q: 'Wat doet de Product Owner?',
           hint: 'Denk aan de ene vraag die deze rol steeds beantwoordt terwijl het team bouwt.',
           options: [
@@ -1749,6 +1755,7 @@ export default {
           why: 'Elk besluit wacht dan op iemand anders, en het team staat stil of gokt.',
         },
         {
+          lintOk: 'Hybride is een echte term uit de vorige les die hier verkeerd geplakt kan worden op fases in een sprint.',
           q: 'Een team analyseert in week 1, bouwt in week 2 en test in de volgende sprint. Hoe heet dat?',
           options: [
             'Kanban',
@@ -2080,6 +2087,7 @@ export default {
       title: 'Refinement: de backlog klaar maken',
       pre: [
         {
+          lintOk: 'Knippen in database, logica en scherm is precies de horizontale fout die de les noemt.',
           q: 'Een story is zo groot dat het team er vier sprints over zou doen. Wat doe je in refinement?',
           options: [
             'Laten staan en het team er vier sprints voor geven',
@@ -2181,6 +2189,7 @@ export default {
       said: 'Wat engineers zeggen: “Knip hem eerst op één machine en alleen standaardprofielen. Die uitzonderingen komen daarna.”',
       recall: [
         {
+          lintOk: 'Specific komt uit SMART, een ezelsbrug die bijna iedereen kent; daarom is de verwisseling geloofwaardig.',
           q: 'Waar staat de S in INVEST voor?',
           options: [
             'Small: past ruim in een sprint',
@@ -2203,6 +2212,7 @@ export default {
           why: 'Elk verticaal plakje kan een gebruiker al proberen. Een databaselaag alleen levert niemand iets op.',
         },
         {
+          lintOk: 'De Guide heeft artefacten en toezeggingen; wie niet weet dat het er drie zijn, kan een vierde geloven.',
           q: 'Staat de Definition of Ready in de Scrum Guide?',
           options: [
             'Nee, het is een gangbare aanvulling',
@@ -2214,6 +2224,7 @@ export default {
           why: 'De Guide zegt alleen dat items klaar zijn om te kiezen als ze binnen één sprint af kunnen. De checklist is een teamafspraak.',
         },
         {
+          lintOk: 'De manager die het budget draagt laat schatten is in bedrijven gewoon; de Guide legt het bij de Developers.',
           q: 'Wie schat de grootte van backlog-items volgens de Scrum Guide?',
           options: [
             'De Product Owner, die de waarde kent',
@@ -2657,6 +2668,7 @@ export default {
           why: 'Bij het eerste idee loopt de bandbreedte van 0,25 tot 4 keer de schatting. De bovengrens is 4 × 9 = 36 maanden, de ondergrens 0,25 × 9 = 2,25 maanden.',
         },
         {
+          lintOk: 'Een gecorrigeerde beste gok wordt vaak als voorspelling gepresenteerd; er staat geen kans bij, en dat test de vraag.',
           q: 'Een stuurgroep vraagt om een probabilistische voorspelling van de opleverdatum. Welk antwoord is dat?',
           hint: 'Een voorspelling gaat over iets wat nog niemand weet. Kijk hoe elk antwoord daarmee omgaat.',
           options: [
@@ -2680,6 +2692,7 @@ export default {
           why: 'Mensen gaan de maat bedienen, zoals ruimer schatten om de velocity op te krikken. Het eerste antwoord is de wet van Parkinson, het tweede de wet van Brooks, het derde de wet van Murphy.',
         },
         {
+          lintOk: 'Budget delen door weekkosten is de gewone financiële rekensom; de simulatie gebruikt de eigen throughput van het team.',
           q: 'Je simuleert met Monte Carlo wanneer de backlog af is. Waar komen de getallen in die simulatie vandaan?',
           options: [
             'Het budget gedeeld door de weekkosten',
@@ -2786,6 +2799,7 @@ export default {
       title: 'Kanban: het werk zichtbaar maken',
       pre: [
         {
+          lintOk: 'Push is het tegendeel van pull en de logische verwisseling bij deze term.',
           q: 'Een fabriek maakt een onderdeel pas als de volgende stap erom vraagt, niet op voorspelling. Hoe heet dat principe?',
           options: [
             'Push: een plan bepaalt wat er gemaakt wordt',
@@ -2888,6 +2902,7 @@ export default {
       said: 'Wat engineers zeggen: “Dat bord hebben we al, maar niemand werkt het bij. Het hangt er voor de audit.”',
       recall: [
         {
+          lintOk: 'Een kaart op de werkvloer als prikkaart zien is een geloofwaardige gok voor wie het oorspronkelijke kanban niet kent.',
           q: 'Waar diende een kanbankaart bij Toyota oorspronkelijk voor?',
           options: [
             'Een kwaliteitslabel dat laat zien dat een onderdeel is goedgekeurd',
@@ -2899,6 +2914,7 @@ export default {
           why: 'Verbruik trekt productie aan. Dat is pull: niets maken voordat er vraag is.',
         },
         {
+          lintOk: 'Kanban verwarren met een softwarepakket of een Gantt-planning komt echt voor; die verwisseling test de vraag.',
           q: 'Hoe definieert de Kanban Guide Kanban?',
           hint: 'Stel je een team voor dat maandag met Kanban begint. Wat verandert er, en wat mag blijven zoals het is?',
           options: [
@@ -3509,6 +3525,7 @@ export default {
       title: 'Sturen op flow: verwachtingen, veroudering en bezetting',
       pre: [
         {
+          lintOk: 'Gelijk blijven of evenredig meestijgen zijn de twee intuïties van wie wachtrijen niet kent; de les laat de steile curve zien.',
           q: 'Een manager wil zijn PLC-programmeurs 100% bezet hebben, zodat er geen minuut verloren gaat. Wat gebeurt er volgens de wachtrijtheorie met de wachttijd voor nieuw werk?',
           options: [
             'Die wordt korter, want niemand staat ooit stil',

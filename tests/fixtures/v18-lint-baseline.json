@@ -59,9 +59,7 @@
   "pm.consult": {
     "offtopic": 1
   },
-  "pm.agile": {
-    "offtopic": 31
-  },
+  "pm.agile": {},
   "pm.devops": {
     "offtopic": 1
   },
