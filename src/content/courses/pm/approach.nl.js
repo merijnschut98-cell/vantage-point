@@ -11,10 +11,10 @@ export default {
           options: [
             'Een plan voor de oplossing maken, met taken en data voor het komende jaar',
             'Een paar weken meten hoe lang de werkvoorbereiding op dit moment duurt',
-            'Afspreken wat precies het probleem is, en wie het project wil en betaalt',
+            'Afspreken wat het probleem is, en wie het project wil en betaalt',
             'De overdracht voorbereiden aan wie de werkvoorbereiding straks beheert',
           ],
-          answer: 'Afspreken wat precies het probleem is, en wie het project wil en betaalt',
+          answer: 'Afspreken wat het probleem is, en wie het project wil en betaalt',
           why: '“Sneller” kan van alles zijn: minder werk per aanvraag, of minder wachten. Weet je dat niet, dan meet je misschien het verkeerde of maak je een plan voor het verkeerde. En zonder iemand die het project wil en betaalt, neemt straks niemand de besluiten.',
         },
       ],
@@ -140,10 +140,10 @@ export default {
           options: [
             'Of er een planning is waarmee je de voortgang later kunt vergelijken',
             'Welke manager het budget beheert en straks de grote besluiten neemt',
-            'Of iemand die dat mag, jou heeft gevraagd en toestemming gaf om te starten',
+            'Of iemand die dat mag, je toestemming gaf om te starten',
             'Of het probleem is afgesproken, met een doel in getallen erbij',
           ],
-          answer: 'Of iemand die dat mag, jou heeft gevraagd en toestemming gaf om te starten',
+          answer: 'Of iemand die dat mag, je toestemming gaf om te starten',
           why: 'Een mandaat is de opdracht en de bevoegdheid om te beginnen. Zonder mandaat kan een afdeling je hulp gewoon weigeren. De manager die het geeft, heet de sponsor. Een planning en een doel heb je ook nodig, maar daarmee mag je nog niet starten.',
         },
         {
@@ -985,10 +985,10 @@ export default {
           options: [
             'Een handboek dat beschrijft wat een projectleider allemaal moet weten',
             'Een manier om met kleine teams in korte sprints te werken',
-            'Een projectmethode met vaste fasen, rollen en afspraken over het werk',
+            'Een projectmethode met vaste fasen, rollen en regels',
             'Een certificaat dat een projectleider na een examen krijgt',
           ],
-          answer: 'Een projectmethode met vaste fasen, rollen en afspraken over het werk',
+          answer: 'Een projectmethode met vaste fasen, rollen en regels',
           why: 'PRINCE2 vertelt hoe je een project aanpakt: wie beslist, in welke fasen en wat je bijhoudt. Een handboek met kennis is bijvoorbeeld de PMBOK Guide. Je kunt wel examen doen in PRINCE2, maar dan bewijst het papier dat je de methode kent. Het is niet de methode zelf.',
         },
         {
@@ -1903,12 +1903,12 @@ export default {
         {
           q: 'Je houdt de taken van je project bij in een spreadsheet. Een collega vindt dat je een echte projecttool nodig hebt. Wanneer is je spreadsheet nog genoeg?',
           options: [
-            'Zolang taken niet op elkaar wachten en weinig mensen de lijst bijwerken',
+            'Zolang taken los van elkaar staan en weinig mensen hem bijwerken',
             'Zolang het project binnen een jaar klaar is en binnen het budget blijft',
             'Zolang één persoon de cijfers in de lijst maandelijks controleert',
             'Zolang het team in hetzelfde gebouw zit en elkaar vaak spreekt',
           ],
-          answer: 'Zolang taken niet op elkaar wachten en weinig mensen de lijst bijwerken',
+          answer: 'Zolang taken los van elkaar staan en weinig mensen hem bijwerken',
           why: 'Een spreadsheet laat niet zien wat er opschuift als één taak uitloopt. En werken er veel mensen in, dan overschrijven ze elkaars werk. Dan is een tool de moeite waard. Hoe lang het project duurt of waar het team zit, verandert daar niets aan.',
         },
         {
@@ -2131,12 +2131,12 @@ export default {
         {
           q: 'Op je takenbord zijn zes kaarten te laat. Vijf daarvan staan in de kolom “Wachten op klant”. Wat doe je met die vijf?',
           options: [
-            'Met de klant doornemen wat er nog mist, en per kaart een datum afspreken',
+            'Met de klant doornemen wat er mist, en per kaart een datum kiezen',
             'De klant vragen om een latere einddatum en de kaarten laten staan',
             'De sponsor melden dat de klant te laat is en intussen iets anders doen',
             'De datums van de kaarten twee weken opschuiven en dan weer kijken',
           ],
-          answer: 'Met de klant doornemen wat er nog mist, en per kaart een datum afspreken',
+          answer: 'Met de klant doornemen wat er mist, en per kaart een datum kiezen',
           why: 'Alleen de klant kan deze vijf losmaken, en misschien weet hij niet eens dat jullie op hem wachten. In één gesprek hoor je wat er per kaart ontbreekt. Schuif je de datum op, dan weet je dat over twee weken nog steeds niet.',
           hint: 'Bedenk wat de naam van de kolom je vertelt over waar het werk stilvalt.',
         },
@@ -3249,11 +3249,11 @@ export default {
           q: 'Het projectbureau van je klant heeft een rapport waarin je project op rood staat: 60% van het werk zou klaar zijn. Volgens jou is het meer. Wat vraag je als eerste?',
           options: [
             'Wie het rapport heeft gemaakt en met welk programma dat is gedaan',
-            'Uit welk systeem de 60% komt, van welke dag en wat er meetelt',
+            'Uit welk systeem de 60% komt, van welke dag en wat meetelt',
             'Vanaf welk percentage het rapport een project op groen zet',
             'Van wie het rapport is en wie er iets in mag veranderen',
           ],
-          answer: 'Uit welk systeem de 60% komt, van welke dag en wat er meetelt',
+          answer: 'Uit welk systeem de 60% komt, van welke dag en wat meetelt',
           why: 'Misschien is het cijfer van vorige week, of telt het rapport iets pas als klaar na een goedkeuring. Dan is het verschil meteen verklaard. Wie het rapport maakte of waar groen begint, is ook nuttig, maar verklaart niet waar de 60% vandaan komt.',
         },
         {
@@ -3357,12 +3357,12 @@ export default {
         {
           q: 'Twee managers van de klant lezen hetzelfde rapport, maar noemen een ander getal voor de uren op jouw project. De een telt reistijd mee, de ander niet. Overmorgen komt dit in de stuurgroep. Wat helpt het meest?',
           options: [
-            'Uitzoeken wie bij de klant bepaalt wat “uren” in dit rapport betekent',
+            'Uitzoeken wie bij de klant bepaalt wat “uren” hier betekent',
             'Het rapport opnieuw laten bouwen, met één filter voor de twee managers',
             'De maker van het rapport laten zeggen welk van de twee getallen klopt',
             'De twee getallen naast elkaar in het rapport zetten, met uitleg erbij',
           ],
-          answer: 'Uitzoeken wie bij de klant bepaalt wat “uren” in dit rapport betekent',
+          answer: 'Uitzoeken wie bij de klant bepaalt wat “uren” hier betekent',
           why: 'De managers rekenen niet fout, ze bedoelen iets anders. Daar moet iemand over beslissen die dat mag: de data-eigenaar. De maker van het rapport weet hoe het is gebouwd, maar gaat niet over de betekenis. Met twee getallen naast elkaar begint de ruzie in de stuurgroep opnieuw.',
         },
       ],
@@ -3490,9 +3490,9 @@ export default {
             'Van IT horen dat ze de koppeling met de nieuwe versie hebben getest',
             'In de uitleg van de leverancier lezen wat er in de nieuwe versie verandert',
             'Het projectbureau vragen hoe rapporten het bij de vorige overstap deden',
-            'Je rapport vast op de nieuwe versie laten draaien en de cijfers vergelijken',
+            'Je rapport vast op de nieuwe versie draaien en vergelijken',
           ],
-          answer: 'Je rapport vast op de nieuwe versie laten draaien en de cijfers vergelijken',
+          answer: 'Je rapport vast op de nieuwe versie draaien en vergelijken',
           why: 'Een geteste koppeling betekent dat er gegevens doorkomen. Een veld kan toch een andere naam of betekenis hebben, en dan staat er een fout getal in je rapport. Dat zie je pas als je de oude en nieuwe uitkomst naast elkaar legt.',
           hint: 'Vraag bij elke optie wat er op de dag van de overstap nog anders kan uitpakken.',
         },

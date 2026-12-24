@@ -11,10 +11,10 @@ export default {
           options: [
             'Make a plan for the solution, with tasks and dates for the coming year',
             'Spend a few weeks measuring how long job preparation takes at the moment',
-            'Agree what exactly the problem is, and who wants and pays for the project',
+            'Agree what the problem is, and who wants and pays for the project',
             'Prepare the handover to whoever will run job preparation afterwards',
           ],
-          answer: 'Agree what exactly the problem is, and who wants and pays for the project',
+          answer: 'Agree what the problem is, and who wants and pays for the project',
           why: '“Faster” can mean many things: less work per request, or less waiting. If you do not know which, you may measure the wrong thing or plan for the wrong thing. And without someone who wants and pays for the project, nobody will take the decisions later.',
         },
       ],
@@ -140,10 +140,10 @@ export default {
           options: [
             'Whether there is a schedule to compare your progress with later on',
             'Which manager holds the budget and will take the big decisions',
-            'Whether someone with the authority asked you and gave you leave to start',
+            'Whether someone with the authority gave you leave to start',
             'Whether the problem has been agreed, with a goal in numbers',
           ],
-          answer: 'Whether someone with the authority asked you and gave you leave to start',
+          answer: 'Whether someone with the authority gave you leave to start',
           why: 'A mandate is the assignment and the authority to begin. Without one, a department can simply refuse to help you. The manager who gives it is called the sponsor. You need a schedule and a goal too, but those do not give you permission to start.',
         },
         {
@@ -767,9 +767,9 @@ export default {
             'A fixed price with a generous margin, and a plan in outline',
             'A fixed price per phase, agreed now before the work starts',
             'A plan in outline, which the team adds to while the work goes on',
-            'First a short, separate assignment, and then decide again together',
+            'First a short, separate assignment, then decide again',
           ],
-          answer: 'First a short, separate assignment, and then decide again together',
+          answer: 'First a short, separate assignment, then decide again',
           why: 'A price for something you do not know is a gamble: one of the two pays too much. With a short first assignment you find out where the time goes. After that you both know what the rest is worth, or that it is better to stop.',
         },
         {
@@ -981,10 +981,10 @@ export default {
           options: [
             'A handbook that describes what a project manager has to know',
             'A way of working with small teams in short sprints',
-            'A project method with fixed stages, roles and working agreements',
+            'A project method with fixed stages, roles and rules',
             'A certificate that a project manager gets after an exam',
           ],
-          answer: 'A project method with fixed stages, roles and working agreements',
+          answer: 'A project method with fixed stages, roles and rules',
           why: 'PRINCE2 tells you how to run a project: who decides, in which stages and what you keep track of. A handbook of knowledge is, for example, the PMBOK Guide. You can take an exam in PRINCE2, but the paper then proves that you know the method. It is not the method itself.',
         },
         {
@@ -1345,11 +1345,11 @@ export default {
           q: 'A grid operator wants an app in which fitters plan their work. The fitters do not really know yet what they need. You have a fixed team, and the contract leaves open what exactly is made. Which approach fits?',
           options: [
             'First make a complete design, have it approved and then build it',
-            'Short rounds, in which fitters keep trying out something that works',
+            'Short rounds, in which fitters keep trying something that works',
             'First an approved design, and short rounds once the building starts',
             'First measure for four weeks how the fitters plan their work today',
           ],
-          answer: 'Short rounds, in which fitters keep trying out something that works',
+          answer: 'Short rounds, in which fitters keep trying something that works',
           why: 'People who do not know yet what they want find out when they have something in their hands. In short rounds you can then adjust, and this contract allows it. An approved design fixes choices that the fitters could not make yet.',
         },
       ],
@@ -1908,12 +1908,12 @@ export default {
         {
           q: 'You keep the tasks of your project in a spreadsheet. A colleague thinks you need a real project tool. When is your spreadsheet still enough?',
           options: [
-            'As long as tasks do not wait for each other and few people update the list',
+            'As long as tasks do not depend on each other and few people update it',
             'As long as the project is done within a year and stays within budget',
             'As long as one person checks the figures in the list once a month',
             'As long as the team sits in the same building and talks often',
           ],
-          answer: 'As long as tasks do not wait for each other and few people update the list',
+          answer: 'As long as tasks do not depend on each other and few people update it',
           why: 'A spreadsheet does not show what shifts when one task runs late. And if many people work in it, they overwrite each other’s work. Then a tool is worth it. How long the project lasts or where the team sits changes nothing about that.',
         },
         {
@@ -2139,12 +2139,12 @@ export default {
         {
           q: 'On your task board six cards are overdue. Five of them are in the column “Waiting for client”. What do you do with those five?',
           options: [
-            'Go through what is still missing with the client, and agree a date per card',
+            'Go through what is missing with the client, and agree a date per card',
             'Ask the client for a later end date and leave the cards where they are',
             'Tell the sponsor that the client is late and do something else meanwhile',
             'Move the dates on the cards back two weeks and look again then',
           ],
-          answer: 'Go through what is still missing with the client, and agree a date per card',
+          answer: 'Go through what is missing with the client, and agree a date per card',
           why: 'Just the client can free these five, and perhaps they do not even know that you are waiting for them. In one conversation you hear what is missing for each card. If you move the date, in two weeks you still will not know.',
           hint: 'Think about what the name of the column tells you about where the work stops.',
         },
@@ -3240,11 +3240,11 @@ export default {
           q: 'Your client’s project office has a report in which your project is red: 60% of the work is said to be done. You think it is more. What do you ask first?',
           options: [
             'Who made the report and which program they used for it',
-            'Which system the 60% comes from, of which day and what counts',
+            'Which system and day the 60% comes from and what counts',
             'From which percentage the report turns a project green',
             'Who the report belongs to and who may change something in it',
           ],
-          answer: 'Which system the 60% comes from, of which day and what counts',
+          answer: 'Which system and day the 60% comes from and what counts',
           why: 'Perhaps the figure is from last week, or the report counts something as done after an approval. Then the difference is explained at once. Who made the report or where green starts is useful too, but it does not explain where the 60% comes from.',
         },
         {
@@ -3348,12 +3348,12 @@ export default {
         {
           q: 'Two of the client’s managers read the same report but quote a different figure for the hours on your project. One counts travel time, the other does not. The day after tomorrow this comes up in the steering group. What helps most?',
           options: [
-            'Find out who at the client decides what “hours” means in this report',
+            'Find out who at the client decides what “hours” means here',
             'Have the report rebuilt, with one filter for the two managers',
             'Have the maker of the report say which of the two figures is right',
             'Put the two figures side by side in the report, with an explanation',
           ],
-          answer: 'Find out who at the client decides what “hours” means in this report',
+          answer: 'Find out who at the client decides what “hours” means here',
           why: 'The managers are not calculating wrongly, they mean something different. Someone with the authority must decide on that: the data owner. The maker of the report knows how it was built, but not what it should mean. With two figures side by side the argument starts again in the steering group.',
         },
       ],
