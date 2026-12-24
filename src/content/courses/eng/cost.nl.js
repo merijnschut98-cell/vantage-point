@@ -1072,7 +1072,7 @@ export default {
             "De order vult capaciteit die de fabriek later nodig heeft",
             "Andere klanten vragen dezelfde prijs",
           ],
-          why: "De twee risico’s uit de les zijn dat de order capaciteit gebruikt die je later nodig hebt en dat andere klanten dezelfde prijs willen. De vaste kosten worden niet dubbel betaald en variabele kosten worden geen vaste kosten.",
+          why: "De risico’s zijn dat de order capaciteit gebruikt die je later nodig hebt en dat andere klanten dezelfde prijs willen. De vaste kosten worden niet dubbel betaald en variabele kosten worden geen vaste kosten.",
         },
         {
           q: "Je gaat na of een productlijn geld verdient. Wat betekent elke term daarbij?",
@@ -1556,7 +1556,7 @@ export default {
             "Opslag en marge door elkaar halen in één spreadsheet",
             "Zo vaak goedkope orders aannemen dat de vaste kosten niet gedekt zijn",
           ],
-          why: "Kostprijs-plus op verspilling, door elkaar gehaalde percentages en te vaak op dekkingsbijdrage prijzen zijn de drie fouten uit de les. Beginnen bij de marktprijs en vragen welke ondergrens geldt, zijn juist goede gewoontes.",
+          why: "Kostprijs-plus op verspilling, door elkaar gehaalde percentages en te vaak op dekkingsbijdrage prijzen zijn de drie fouten. Beginnen bij de marktprijs en vragen welke ondergrens geldt, zijn juist goede gewoontes.",
         },
       ],
       situation: {
@@ -2425,9 +2425,9 @@ export default {
             "Tel de rente als jaarlijkse kosten mee, net als in het uurtarief",
             "Tel de rente één keer mee in jaar nul, bovenop de investering",
             "Gebruik de rente als discontovoet in plaats van het drempelrendement",
-            "Laat de rente weg: de discontovoet dekt die al",
+            "Laat de rente weg, want de discontovoet dekt die al volledig",
           ],
-          answer: "Laat de rente weg: de discontovoet dekt die al",
+          answer: "Laat de rente weg, want de discontovoet dekt die al volledig",
           why: "De discontovoet is de prijs van geld; rente in de kasstromen zou die dubbel tellen.",
         },
         {
@@ -2658,14 +2658,14 @@ export default {
           options: [
             "De drempel voor het hele pakket verhogen",
             "Het volledige plan in één keer goedkeuren",
-            "Een pilotcel",
-            "Een lease in plaats van kopen",
+            "Eerst één cel als pilot",
+            "Een opzegbare lease in plaats van kopen",
             "De case opnieuw indienen met een langere levensduur",
             "Een eerste fase van een groter plan",
           ],
           answers: [
-            "Een pilotcel",
-            "Een lease in plaats van kopen",
+            "Eerst één cel als pilot",
+            "Een opzegbare lease in plaats van kopen",
             "Een eerste fase van een groter plan",
           ],
           why: "Een pilotcel, een lease en een eerste fase laten je leren voordat je je vastlegt. Een hogere drempel, goedkeuring in één keer of een langere levensduur voegen geen informatie toe.",
@@ -3340,10 +3340,10 @@ export default {
           options: [
             "Ze negeert materiaal, en dat is het grootste deel van de kosten",
             "Ze laat overhead niet meer toe in de jaarrekening onder IFRS",
-            "Ze beloont voorraad maken, die overhead parkeert",
+            "Ze beloont voorraad maken, want daarin wordt overhead geparkeerd",
             "Ze verlaagt de gerapporteerde winst zodra er voorraad wordt opgebouwd",
           ],
-          answer: "Ze beloont voorraad maken, die overhead parkeert",
+          answer: "Ze beloont voorraad maken, want daarin wordt overhead geparkeerd",
           why: "Meer maken dan je verkoopt schuift overhead naar de voorraad en tilt de winst op, en dat duwt naar grote series en hoge bezetting.",
         },
         {

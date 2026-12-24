@@ -1072,7 +1072,7 @@ export default {
             "The order fills capacity the plant needs later",
             "Other customers ask for the same price",
           ],
-          why: "The two risks the lesson names are that the order uses capacity you need later and that other customers want the same price. The fixed costs are not paid twice and variable costs do not turn into fixed ones.",
+          why: "The risks are that the order uses capacity you need later and that other customers want the same price. The fixed costs are not paid twice and variable costs do not turn into fixed ones.",
         },
         {
           q: "You check whether a product line makes money. What does each term mean there?",
@@ -1556,7 +1556,7 @@ export default {
             "Mixing up mark-up and margin in one spreadsheet",
             "Taking so many cheap orders that fixed costs are not covered",
           ],
-          why: "Cost-plus on waste, mixed-up percentages and pricing at contribution too often are the three mistakes the lesson names. Starting from the market price and asking which floor applies are the right habits.",
+          why: "Cost-plus on waste, mixed-up percentages and pricing at contribution too often are the three mistakes. Starting from the market price and asking which floor applies are the right habits.",
         },
       ],
       situation: {
@@ -2658,14 +2658,14 @@ export default {
           options: [
             "Raising the hurdle rate across the board",
             "Approving the full plan at once",
-            "A pilot cell",
-            "A lease instead of buying",
+            "One pilot cell first",
+            "A lease you can cancel, instead of buying",
             "Resubmitting the case with a longer life",
             "A first phase of a larger plan",
           ],
           answers: [
-            "A pilot cell",
-            "A lease instead of buying",
+            "One pilot cell first",
+            "A lease you can cancel, instead of buying",
             "A first phase of a larger plan",
           ],
           why: "A pilot cell, a lease and a first phase let you learn before committing. A higher hurdle, approval at once or a longer life add no information.",
