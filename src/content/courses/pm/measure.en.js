@@ -332,7 +332,7 @@ export default {
           q: 'Door to door, the three steps of your unit pass 90%, 95% and 95% complete and accurate. End to end adds two steps outside your unit, at 80% and 85%. The sponsor wants the map that shows why customers get incomplete work. Which width do you choose, and why?',
           options: ['Door to door: the 81% is what your unit owns, so it is the number you can change', 'End to end: the rolled %C&A drops from about 81% to 55%, and the drop is outside your unit', 'Door to door: the outside steps average 82.5%, close to your own, so they add little', 'Either width: a rolled %C&A is a product, so the order and width of the steps do not matter'],
           answer: 'End to end: the rolled %C&A drops from about 81% to 55%, and the drop is outside your unit',
-          why: 'Door to door is 0.90 × 0.95 × 0.95 = 0.81; end to end multiplies in 0.80 × 0.85 and gives 0.55. The question is what customers get, so the map must include where the loss happens. What your unit owns comes after you have seen it, an average hides the multiplication, and the order of steps does not matter but their number does.',
+          why: 'Door to door is 0.90 × 0.95 × 0.95 = 0.81; end to end multiplies in 0.80 × 0.85 and gives 0.55. The question is what customers get, so the map must include where the loss happens. What your unit owns comes afterwards, an average hides the multiplication, and order does not matter but the number of steps does.',
         },
         {
           q: 'The permit step of the municipality takes 10 of the 20 days of family C. The municipality has not agreed to be mapped. How do you show the step on an end-to-end map?',

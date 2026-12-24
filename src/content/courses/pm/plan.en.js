@@ -681,7 +681,7 @@ export default {
           ],
           answer: 'The quality criteria: what the team lead checks',
           close: 'The purpose of the product: why we train them',
-          why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and this is where you answer “who says this is good, and how can they tell?”. The purpose is useful too and wins when nobody knows why the product is needed; for trained work planners the purpose is clear, the checkable end point is not.',
+          why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and here you answer “who says this is good, and how can they tell?”. The purpose is useful too and wins when nobody knows why it is needed; for trained work planners it is clear, the checkable end point is not.',
         },
         {
           q: 'The pilot of a new packing method cannot start without a test report from an outside lab. Your team needs that report first, to set up the packing machine. The lab asks what date you need it by. What do you answer?',
@@ -3545,7 +3545,7 @@ export default {
           ],
           answer: 'Write down with them what they do, such as deciding on scope within a week',
           close: 'Have the team write down what the sponsor should do and then put that to them',
-          why: 'Concrete tasks with a deadline, written down together with them: then the role is checkable and they have said yes to it themselves. Having the team write down its expectations is good too and wins when you can’t meet them for weeks, but without their own commitment it stays a wish. Having them read a role from the method is generic and asks them to commit to nothing.',
+          why: 'Concrete tasks with a deadline, written down together: then the role is checkable and they have said yes themselves. Having the team write down its expectations is good too and wins if you can’t meet the sponsor for weeks, but without their commitment it stays a wish. Reading a role from the method is generic and commits them to nothing.',
         },
         {
           q: 'Which statements about a RACI are right? Select all that apply.',

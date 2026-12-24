@@ -332,7 +332,7 @@ export default {
           q: 'Deur tot deur geven de drie stappen van jouw eenheid 90%, 95% en 95% compleet en juist door. End to end komen er twee stappen buiten jouw eenheid bij, met 80% en 85%. De sponsor wil de kaart die laat zien waarom klanten onvolledig werk krijgen. Welke breedte kies je, en waarom?',
           options: ['Deur tot deur: die 81% is van jouw eenheid, dus dat getal kun je veranderen', 'End to end: het gerolde %C&A zakt van zo’n 81% naar 55%, en die daling ligt buiten jouw eenheid', 'Deur tot deur: de stappen erbuiten halen gemiddeld 82,5%, dicht bij die van jou, dus ze voegen weinig toe', 'Allebei: een gerold %C&A is een product, dus volgorde en breedte van de stappen doen er niet toe'],
           answer: 'End to end: het gerolde %C&A zakt van zo’n 81% naar 55%, en die daling ligt buiten jouw eenheid',
-          why: 'Deur tot deur is 0,90 × 0,95 × 0,95 = 0,81; end to end vermenigvuldigt daar 0,80 × 0,85 mee en geeft 0,55. De vraag is wat klanten krijgen, dus de kaart moet tonen waar het verlies ontstaat. Wat van jouw eenheid is komt pas nadat je het gezien hebt, een gemiddelde verbergt de vermenigvuldiging, en de volgorde van de stappen doet er niet toe, hun aantal wel.',
+          why: 'Deur tot deur is 0,90 × 0,95 × 0,95 = 0,81; end to end vermenigvuldigt 0,80 × 0,85 mee en geeft 0,55. De vraag is wat klanten krijgen, dus de kaart moet tonen waar het verlies ontstaat. Wat van jouw eenheid is komt daarna, een gemiddelde verbergt de vermenigvuldiging, en niet de volgorde van de stappen telt, wel hun aantal.',
         },
         {
           q: 'De vergunningstap van de gemeente kost 10 van de 20 dagen van familie C. De gemeente heeft niet toegestemd om in kaart te komen. Hoe toon je de stap op een end-to-end-kaart?',

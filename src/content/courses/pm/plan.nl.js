@@ -681,7 +681,7 @@ export default {
           ],
           answer: 'De kwaliteitscriteria: wat de teamleider controleert',
           close: 'Het doel van het product: waarom we hen trainen',
-          why: 'Een groot deel van een productbeschrijving gaat over kwaliteit: zonder criterium weet niemand wanneer het af is, en de vraag “wie zegt dat dit goed is, en waaraan ziet hij dat?” beantwoord je hier. Het doel is ook nuttig en wint als niemand weet waarom het product er moet komen; bij getrainde werkvoorbereiders is het doel duidelijk, het controleerbare eindpunt niet.',
+          why: 'Een groot deel van een productbeschrijving gaat over kwaliteit: zonder criterium weet niemand wanneer het af is, en de vraag “wie zegt dat dit goed is, en waaraan ziet hij dat?” beantwoord je hier. Het doel is ook nuttig en wint als niemand weet waarom het product nodig is; bij getrainde werkvoorbereiders is dat duidelijk, het controleerbare eindpunt niet.',
         },
         {
           q: 'De pilot van een nieuwe inpakmethode kan niet starten zonder een testrapport van een extern lab. Je team heeft dat rapport eerst nodig om de inpakmachine in te stellen. Het lab vraagt wanneer je het nodig hebt. Wat antwoord je?',
@@ -3545,7 +3545,7 @@ export default {
           ],
           answer: 'Met hem opschrijven wat hij doet, zoals binnen een week beslissen over scope',
           close: 'Het team laten opschrijven wat de sponsor moet doen en dat aan hem voorleggen',
-          why: 'Concrete taken met een termijn, samen met hem opgeschreven: dan is de rol controleerbaar en heeft hij er zelf ja tegen gezegd. Het team laten opschrijven wat het verwacht is ook goed en wint als je hem pas over weken spreekt, maar zonder zijn eigen toezegging blijft het een wens. Een rol uit de methode laten lezen is algemeen en vraagt hem niets toe te zeggen.',
+          why: 'Concrete taken met een termijn, samen opgeschreven: dan is de rol controleerbaar en heeft hij er zelf ja op gezegd. Het team zijn verwachtingen laten opschrijven is ook goed en wint als je hem pas over weken spreekt, maar zonder zijn toezegging blijft het een wens. Een rol uit de methode laten lezen is algemeen en vraagt geen toezegging.',
         },
         {
           q: 'Welke uitspraken over een RACI kloppen? Kies alle juiste antwoorden.',

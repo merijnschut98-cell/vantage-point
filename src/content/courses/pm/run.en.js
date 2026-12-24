@@ -914,7 +914,7 @@ export default {
           options: ['Ask the steering group for more weeks for order entry, with a new plan and its cost', 'Look into the credit check on the side and report it to the steering group at the end', 'Ask the steering group to add the credit check to the scope, with a new plan and cost', 'Agree with the head of the order desk to swap part of order entry for the credit check'],
           answer: 'Ask the steering group to add the credit check to the scope, with a new plan and cost',
           hint: 'Think about what the data says about the goal.',
-          why: 'With order entry only, the goal is out of reach, so a change is justified: the credit check has to come into the scope. You ask the steering group beforehand, with a new plan. More weeks for order entry do not touch the waiting. Working on it on the side, or swapping with someone who does not decide, lets the scope move unnoticed.',
+          why: 'With order entry only, the goal is out of reach, so a change is justified: the credit check must come into scope. You ask the steering group beforehand, with a new plan. More weeks for order entry do not touch the waiting. Working on it on the side, or swapping with someone who does not decide, moves the scope unnoticed.',
         },
         {
           q: 'A department head at the client asks for a substantial extension of the project. Who takes the decision?',
