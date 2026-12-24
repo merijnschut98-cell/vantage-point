@@ -3727,11 +3727,11 @@ export default {
           q: 'Een manager wil dat de sponsor bij de demo aan het planbord het werk goedkeurt, “zoals bij de review in Scrum”. Wat zegt de officiële Scrum-gids over zo’n review?',
           options: [
             'Dat een review een poort is, waarin de sponsor het resultaat vrijgeeft',
-            'Dat het een werksessie is en geen poort waar het werk eerst door moet',
+            'Dat het een werksessie is en geen poort waar het werk eerst nog door moet',
             'Dat een review voor software geldt en niet op de vloer',
             'Dat een review in een vaste zaal moet met de belanghebbenden erbij',
           ],
-          answer: 'Dat het een werksessie is en geen poort waar het werk eerst door moet',
+          answer: 'Dat het een werksessie is en geen poort waar het werk eerst nog door moet',
           why: 'De Scrum Guide (2020) noemt de review een werksessie en geen poort die werk door moet voor het waarde oplevert. Dat nemen we hier over, als uitgangspunt en niet als voorschrift.',
         },
         {
