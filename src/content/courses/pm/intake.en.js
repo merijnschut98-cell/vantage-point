@@ -1997,7 +1997,7 @@ export default {
             'What is in and out of scope',
             'Who accepts or rejects the result and on what evidence',
           ],
-          why: 'First what has to improve and how you measure it, then the starting number; only then can you fill in the goal from X to Y. Then the borders of the work, and last who signs and on what evidence.',
+          why: 'First the goal, then the starting number you measure against, then the borders of the work, and last who signs and on what evidence. That is the order in which you decide them together.',
         },
       ],
       situation: {

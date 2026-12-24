@@ -1094,7 +1094,7 @@ export default {
         },
         {
           term: 'Certificaat',
-          def: 'Bewijs dat iemand een cursus heeft gevolgd en een examen heeft gehaald.',
+          def: 'Bewijs dat iemand een examen heeft gehaald.',
         },
         {
           term: 'DMAIC',
@@ -2051,7 +2051,7 @@ export default {
           id: 'card',
           title: 'Drie dingen op elke kaart',
           teach: [
-            'Elke kaart heeft drie dingen. Een eigenaar (owner): één naam, geen groep. Een datum waarop het klaar moet zijn. En een klaar-criterium (done criterion): hoe zien we dat het af is? Bijvoorbeeld: “bedrading getest en handtekening van de elektricien”.\n\nVijf minuten per kaart, tijdens het inrichten.',
+            'Elke kaart heeft drie dingen. Een eigenaar (owner): één naam, geen groep. Een datum waarop het klaar moet zijn. En een klaar-criterium (done criterion): hoe zien we dat het af is? Bijvoorbeeld: “bedrading getest en handtekening van de elektricien”.\n\nTwee minuten per kaart, tijdens het inrichten.',
           ],
           why: [
             'Elk ontbrekend ding laat een gat. Zonder eigenaar denkt iedereen dat een ander het doet, zonder datum komt er geen signaal als het laat is, en zonder klaar-criterium ruziet het team over wat klaar betekent.',
@@ -2357,7 +2357,7 @@ export default {
           why: 'De regels van de klant komen eerst: wat niet mag, hoef je niet te vergelijken. Dashboards, prijs en wat andere projecten gebruiken komen daarna.',
         },
         {
-          q: 'Zes van de twaalf teamleden werken al in Jira, de andere zes in jouw bord. Het project is halverwege. Wat doe je?',
+          q: 'Acht van de twaalf teamleden werken al in Jira, de andere vier in jouw bord. Het project is halverwege. Wat doe je?',
           options: [
             'Het hele team deze week naar één van de twee tools laten verhuizen',
             'De twee administraties naast elkaar bijhouden, met een controle per week',

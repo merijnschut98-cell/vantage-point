@@ -1090,7 +1090,7 @@ export default {
         },
         {
           term: 'Certificate',
-          def: 'Proof that someone followed a course and passed an exam.',
+          def: 'Proof that someone passed an exam.',
         },
         {
           term: 'DMAIC',
@@ -2059,7 +2059,7 @@ export default {
           id: 'card',
           title: 'Three things on a card',
           teach: [
-            'Each card has three things. An owner: one name, not a group. A date by which it must be done. And a done criterion: how do we see that it is finished? For example: “wiring tested and signed by the electrician”.\n\nFive minutes per card, during set-up.',
+            'Each card has three things. An owner: one name, not a group. A date by which it must be done. And a done criterion: how do we see that it is finished? For example: “wiring tested and signed by the electrician”.\n\nTwo minutes per card, during set-up.',
           ],
           why: [
             'Every missing thing leaves a gap. Without an owner everyone thinks someone else does it, without a date there is no signal when it is late, and without a done criterion the team argues about what done means.',
@@ -2370,7 +2370,7 @@ export default {
           why: 'The client’s rules come first: what is not allowed, you need not compare. Dashboards, price and what other projects use come after.',
         },
         {
-          q: 'Six of the twelve team members already work in Jira, the other six in your board. The project is halfway. What do you do?',
+          q: 'Eight of the twelve team members already work in Jira, the other four in your board. The project is halfway. What do you do?',
           options: [
             'Move the whole team to one of the two tools this week',
             'Keep both administrations side by side, with a weekly check',
