@@ -81,7 +81,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A meat products plant is replacing its MES (Manufacturing Execution System, the system that runs orders on the floor and records production). Three workshops with planners, shift leaders and quality produce 240 wishes.\n\nStep 1: remove duplicates. 60 lines say the same thing in other words, so 180 remain.\nStep 2: rewrite solutions as needs. “Excel export of orders” becomes R-031: “The planner sees tomorrow’s orders per line, with materials and their stock.”\nStep 3: make it testable. “Fast labels” becomes R-047, a non-functional requirement: “The label prints within 3 seconds after the last box is weighed, in 95 out of 100 tests.”\nStep 4: check each line against the to-be process. 36 lines serve no step in it and are parked.\n\nResult: 144 requirements, each with an ID, a source and a test.',
+            text: 'A meat products plant is replacing its MES (Manufacturing Execution System, the system that runs orders on the floor and records production). Three workshops with planners, shift leaders and quality produce 240 wishes.\n\nStep 1: remove duplicates. 60 lines say the same thing in other words, so 180 remain.\nStep 2: rewrite solutions as needs. “Excel export of orders” becomes R-031: “The planner sees tomorrow’s orders per line, with materials and their stock.”\nStep 3 with the MES wishes: make them testable. “Fast labels” becomes R-047, a non-functional requirement: “The label prints within 3 seconds after the last box is weighed, in 95 out of 100 tests.”\nStep 4: check each line against the to-be process. 36 lines serve no step in it and are parked.\n\nResult: 144 requirements, each with an ID, a source and a test.',
+            split: 'Step 3 with the MES',
           },
           ask: [
             'r4',
@@ -278,7 +279,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A plastics injection moulder is introducing an MES. Until go-live the team has 300 person-days of build capacity. The 40 requirements have been sorted with MoSCoW: Musts 210 days, Shoulds 30 days, Coulds 60 days. Exactly 300, but with no room to spare.\n\nStep 1, check: Musts are 210 / 300 = 70% of the effort, above DSDM’s 60%.\nStep 2, test every Must with “do we postpone go-live without it?”. Six requirements, together 45 days, have a workable workaround, such as a weekly report that the planner can make by hand for a while. They move to Should.\nStep 3, new split: Musts 165 days (55%), Shoulds 75 days (25%), Coulds 60 days (20%).\n\nThe MVP cut line now sits under the Musts: 165 days, covering order to shipment on line 1. The Coulds are the reserve.',
+            text: 'A plastics injection moulder is introducing an MES. Until go-live the team has 300 person-days of build capacity. The 40 requirements have been sorted with MoSCoW: Musts 210 days, Shoulds 30 days, Coulds 60 days. Exactly 300, but with no room to spare.\n\nStep 1, check: Musts are 210 / 300 = 70% of the effort, above DSDM’s 60%.\nStep 2 for the MES requirements: test every Must with “do we postpone go-live without it?”. Six requirements, together 45 days, have a workable workaround, such as a weekly report that the planner can make by hand for a while. They move to Should.\nStep 3, new split: Musts 165 days (55%), Shoulds 75 days (25%), Coulds 60 days (20%).\n\nThe MVP cut line now sits under the Musts: 165 days, covering order to shipment on line 1. The Coulds are the reserve.',
+            split: 'Step 2 for the MES',
           },
           ask: [
             'r2',
@@ -552,7 +554,8 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A metal parts maker has finished its fit-to-standard workshops for a SaaS ERP. There are 60 gaps.\n\nStep 1, sort: 25 can be solved by changing the process to the standard, 20 by configuration, 15 need customisation.\nStep 2, cost of the 15 customisations: building takes about 10 person-days each, 150 days. The vendor updates twice a year; checking and retesting one customisation takes about 1 day per update. Over 5 years that is 15 × 2 × 5 = 150 days. Total: 300 person-days.\nStep 3: the design authority tests each of the 15 against the line “differentiator, legal requirement or major customer demand”. Four pass: two customer label formats, a calculation for the company’s own patented product and a customs report.',
+            text: 'A metal parts maker has finished its fit-to-standard workshops for a SaaS ERP. There are 60 gaps.\n\nStep 1, sort: 25 can be solved by changing the process to the standard, 20 by configuration, 15 need customisation.\nStep 2, cost of the 15 customisations: building takes about 10 person-days each, 150 days. The vendor updates twice a year; checking and retesting one customisation takes about 1 day per update. Over 5 years that is 15 × 2 × 5 = 150 days. Total: 300 person-days.\nStep 3 for the SaaS ERP: the design authority tests each of the 15 customisations (each 10 days to build and 1 day per update, with 2 updates a year over 5 years) against the line “differentiator, legal requirement or major customer demand”. Four pass: two customer label formats, a calculation for the company’s own patented product and a customs report.',
+            split: 'Step 3 for the SaaS ERP',
             ask: 'What does it cost now, and what happens with the other 11?',
             reveal: 'Four customisations cost 4 × 10 = 40 days to build and 4 × 2 × 5 = 40 days of retesting over 5 years: 80 person-days instead of 300, a saving of 220. The other 11 are solved by changing the process, sometimes with a configuration or a small report. Each decision goes in the decision log with the reason, so the discussion does not return after go-live.',
           },
@@ -1062,7 +1065,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A bakery group with four bakeries chooses a SaaS ERP for 120 users.\n\nThe subscription: 120 users × €95 per user per month = €11,400 per month, so €136,800 a year. The contract runs for 3 years: €410,400.\nThe implementation partner quotes €350,000 for set-up: configuration, data migration, interfaces with the ovens’ control system and the label printers, testing and training.\n\nThen the project lead makes one table with three columns, vendor, partner and bakery group, and a row per task. Three rows have no owner at first: cleaning the article data, the interface with the transport planner’s system, and training the night shift. Those turn out to belong to the bakery group itself, and get a name before the contract is signed.',
+            text: 'A bakery group with four bakeries chooses a SaaS ERP for 120 users.\n\nThe subscription: 120 users × €95 per user per month = €11,400 per month, so €136,800 a year. The contract runs for 3 years: €410,400.\nThe implementation partner quotes €350,000 for set-up: configuration, data migration, interfaces with oven control and label printers, testing and training.\n\nThen the project lead makes one table with three columns, vendor, partner and bakery group, and a row per task. Three rows have no owner at first: cleaning the article data, the interface with the transport planner’s system, and training the night shift. Those belong to the bakery group itself and get a name before the contract is signed.',
           },
           ask: [
             'r6',
@@ -1313,7 +1316,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A cable manufacturer compares two MES vendors on its shortlist. The weights were fixed before the proposals came in: functional fit 35%, total cost 25%, partner 20%, technology 20%.\n\nVendor A scores 4, 3, 4, 3. Weighted: 0.35 × 4 + 0.25 × 3 + 0.20 × 4 + 0.20 × 3 = 1.40 + 0.75 + 0.80 + 0.60 = 3.55.\nVendor B scores 5, 2, 3, 4. Weighted: 1.75 + 0.50 + 0.60 + 0.80 = 3.65.\n\nB leads by 0.10. As a check, the team tries other reasonable weights: fit 30% and partner 25%. Then A scores 1.20 + 0.75 + 1.00 + 0.60 = 3.55 and B 1.50 + 0.50 + 0.75 + 0.80 = 3.55. A tie.\n\nSo the decimals do not decide. The team goes back to the demo scenario where they differed most, the recall, and calls a second reference for each.',
+            text: 'A cable manufacturer compares two MES vendors on its shortlist. The weights were fixed before the proposals came in: functional fit 35%, total cost 25%, partner 20%, technology 20%.\n\nVendor A scores 4, 3, 4, 3. Weighted: 0.35 × 4 + 0.25 × 3 + 0.20 × 4 + 0.20 × 3 = 1.40 + 0.75 + 0.80 + 0.60 = 3.55.\nVendor B scores 5, 2, 3, 4. Weighted: 1.75 + 0.50 + 0.60 + 0.80 = 3.65.\n\nOn the MES shortlist, vendor B leads vendor A by 0.10. As a check, the team tries other reasonable weights: fit 30% and partner 25%. Then A scores 1.20 + 0.75 + 1.00 + 0.60 = 3.55 and B 1.50 + 0.50 + 0.75 + 0.80 = 3.55. A tie.\n\nSo the decimals do not decide. The team goes back to the demo scenario where they differed most, the recall, and calls a second reference for each.',
+            split: 'On the MES shortlist',
           },
           ask: [
             'r5',
@@ -2242,7 +2246,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A metal parts maker is moving to a new ERP. This is the second mock migration.\n\nCleaning: the old system has 12,480 articles. 2,530 have not been used for five years and go to the archive. So 9,950 should be migrated.\nLoad: 9,871 arrive. 9,950 − 9,871 = 79 rejected. The cause: 52 have no unit of measure, 27 have a drawing number that already exists.\nStock value: the old system says €4,212,000, the new one €4,198,500. The difference is €13,500, 0.32%. It turns out to be exactly the stock of the 79 rejected articles.\n\nAction: engineering fixes the 27 duplicates, purchasing fills in the 52 units, each with a date before the third mock migration. The target for that trial: 0 rejected and a stock difference of €0, signed off by the controller.',
+            text: 'A metal parts maker is moving to a new ERP. This is the second mock migration.\n\nCleaning: the old system has 12,480 articles. 2,530 have not been used for five years and go to the archive. So 9,950 should be migrated.\nLoad: 9,871 arrive. 9,950 − 9,871 = 79 rejected. The cause: 52 have no unit of measure, 27 have a drawing number that already exists.\nStock value: the old system says €4,212,000, the new one €4,198,500. The difference is €13,500, 0.32%. It turns out to be exactly the stock of the 79 rejected articles.\n\nAction after the second mock migration: engineering fixes the 27 duplicate drawing numbers, purchasing fills in the 52 missing units, each with a date before the third mock migration. The target for that trial: 0 rejected and a stock difference of €0, signed off by the controller.',
+            split: 'Action after the second',
           },
           ask: [
             'r3',
@@ -2465,7 +2470,8 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A snack maker switches to a new ERP and MES over one weekend. The cutover plan, timed in the dress rehearsal:\n\nFriday 18:00 freeze in the old system. 18:00–21:00 final stock count. 21:00–06:00 migration of open orders and stock (7.5 hours in the dress rehearsal, plus a 20% margin: 9 hours). Saturday 06:00–12:00 reconciliation. Saturday 12:00 go/no-go 1. Saturday 12:00–20:00 interfaces on, test orders, test labels. Saturday 20:00 to Sunday 08:00 key users run the main scenarios and the team fixes defects. Sunday 08:00 go/no-go 2, which is also the rollback point: restoring the old system takes 10 hours. Monday 06:00 first shift on the new system.\n\nSaturday 11:30: the stock difference is 0.2%, within the agreed tolerance of 0.5%. But the interface with the checkweighers fails.',
+            text: 'A snack maker switches to a new ERP and MES over one weekend. The cutover plan, timed in the dress rehearsal:\n\nFriday 18:00 freeze in the old system. 18:00–21:00 final stock count. 21:00–06:00 migration of open orders and stock (7.5 hours in the dress rehearsal, plus a 20% margin: 9 hours). Saturday 06:00–12:00 reconciliation. Saturday 12:00 go/no-go 1. Saturday 12:00–20:00 interfaces on, test orders, test labels. Saturday 20:00 to Sunday 08:00 key users run the main scenarios and the team fixes defects. Sunday 08:00 go/no-go 2, which is also the rollback point: restoring the old system takes 10 hours. Monday 06:00 first shift on the new system.\n\nAt 11:30 on the cutover Saturday, half an hour before go/no-go 1: the stock difference is 0.2%, within the agreed tolerance of 0.5%. But the interface with the checkweighers fails.',
+            split: 'At 11:30 on the cutover',
             ask: 'What do you advise at go/no-go 1, and what has to be true by Sunday 08:00?',
             reveal: 'Go, with a condition. The checkweigher interface is only needed from Monday 06:00, so there is a window until Sunday 08:00 to fix it. By then it must work, or a manual workaround must be tested: operators enter weights by hand, checked by a second person. If neither is true at 08:00, it is no-go: the old system is restored by about 18:00 on Sunday, well before Monday’s first shift. The decision, with the reason, goes in the cutover log.',
           },
@@ -2922,7 +2928,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A food producer plans the UAT for its new ERP. Four processes are tested: order to cash, production, purchasing and quality. Together they have 120 test scripts, including the awkward cases: a quality hold, a recall, a rush order with a shortage.\n\nEffort: one script takes 1.5 hours on average, including preparing the data. 120 × 1.5 = 180 hours for the first round.\nCapacity: 8 key users, each freed for half of a 36-hour week, so 18 hours. 8 × 18 = 144 hours per week.\nTime: 180 / 144 = 1.25 weeks.\n\nThe project lead plans two weeks for round 1, to leave room for defects and waiting, and one week for round 2: retesting what failed. The backfill for the key users is arranged with the shift leaders before the UAT starts.',
+            text: 'A food producer plans the UAT for its new ERP. Four processes are tested: order to cash, production, purchasing and quality. Together they have 120 test scripts, including the awkward cases: a quality hold, a recall, a rush order with a shortage.\n\nEffort: one script takes 1.5 hours on average, including preparing the data. 120 × 1.5 = 180 hours for the first round.\nCapacity: 8 key users, each freed for half of a 36-hour week, so 18 hours. 8 × 18 = 144 hours per week.\nTime: 180 / 144 = 1.25 weeks.\n\nThe sum for the UAT says 1.25 weeks, yet the project lead plans two weeks for round 1, to leave room for defects and waiting, and one week for round 2: retesting what failed. The backfill for the key users is arranged with the shift leaders before the UAT starts.',
+            split: 'The sum for the UAT',
           },
           ask: [
             'r2',
@@ -3185,7 +3192,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Day 8 of the UAT for a new MES at a plastics processor. Of the 120 test scripts, 112 have been run and 101 passed. There are 23 open defects.\n\nTriage: 6 are not faults in the system: 3 are wrong test data, 2 are a training gap, 1 is a new wish that goes to the change process. 17 remain: severity 1: 2 (a work order cannot be closed; the label misses the batch number), severity 2: 5, severity 3: 7, severity 4: 3. Check: 2 + 5 + 7 + 3 = 17.\n\nThe exit criteria: all 120 scripts run, at least 95% passed, no open severity 1. 95% of 120 is 114, so 13 more scripts must pass, and both severity-1 defects must be fixed, retested and covered by a regression set. The partner gets both severity-1 defects first, with a date.',
+            text: 'Day 8 of the UAT for a new MES at a plastics processor. Of the 120 test scripts, 112 have been run and 101 passed. There are 23 open defects.\n\nTriage: 6 are not faults in the system: 3 are wrong test data, 2 are a training gap, 1 is a new wish that goes to the change process. 17 remain: severity 1: 2 (a work order cannot be closed; the label misses the batch number), severity 2: 5, severity 3: 7, severity 4: 3. Check: 2 + 5 + 7 + 3 = 17.\n\nThe exit criteria of this UAT, with 101 scripts passed so far: all 120 scripts run, at least 95% passed, no open severity 1. 95% of 120 is 114, so 13 more scripts must pass, and both severity-1 defects must be fixed, retested and covered by a regression set. The partner gets both severity-1 defects first, with a date.',
+            split: 'The exit criteria of this UAT',
           },
           ask: [
             'r0',
