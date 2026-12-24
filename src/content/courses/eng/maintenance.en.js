@@ -89,9 +89,9 @@ export default {
         },
         {
           q: 'When is run-to-failure a sound choice?',
-          options: ['When the asset sits on the bottleneck of the line', 'When the failure could hurt someone nearby', 'When failure is cheap, safe and quick to fix', 'When spare parts take months to arrive on site'],
+          options: ['When the machine sits on the bottleneck of the line', 'When the failure could hurt someone nearby', 'When failure is cheap, safe and quick to fix', 'When spare parts take months to arrive on site'],
           answer: 'When failure is cheap, safe and quick to fix',
-          why: 'Then the cost of preventing the failure is higher than the failure itself.',
+          why: 'Think of a lamp in an office: you replace it when it fails, because preventing it costs more than the failure. If someone can get hurt, the whole line stops or a part takes months, then failure is dangerous or expensive.',
         },
         {
           q: 'A sensor measures the vibration of a pump each day. Approach 1 repairs as soon as the vibration goes over a limit. Approach 2, predictive maintenance, does something extra with the same readings. What?',
@@ -265,8 +265,8 @@ export default {
         {
           q: 'Which of these parts mostly wear with age, so that their age helps to predict when they fail? Select all that apply.',
           kind: 'all',
-          options: ['A brake pad', 'An electronic control board', 'A cutting tool', 'A belt that wears'],
-          answers: ['A brake pad', 'A cutting tool', 'A belt that wears'],
+          options: ['A brake pad', 'An electronic control board', 'A cutting tool', 'A drive belt'],
+          answers: ['A brake pad', 'A cutting tool', 'A drive belt'],
           why: 'What rubs or cuts loses material at a steady pace, so age predicts the end. Electronics mostly fail at random.',
         },
       ],
@@ -535,9 +535,9 @@ export default {
           why: '(40 + 15) / 250 = 22%: both groups can go. The 55 is a number of tasks, not a percentage.',
         },
         {
-          q: 'A 2-hour PM runs monthly on 30 pumps. After the review it runs quarterly. How do the PM hours on these pumps change?',
-          options: ['The PM hours stay the same, just spread differently', 'The PM hours are cut by a quarter', 'The PM hours are cut by half', 'The PM hours are cut by two thirds'],
-          answer: 'The PM hours are cut by two thirds',
+          q: 'A preventive job of 2 hours is planned every month on each of 30 pumps. After a review of the plan that becomes every quarter. How do the hours for this job change?',
+          options: ['The hours stay the same, just spread differently', 'The hours are cut by a quarter', 'The hours are cut by half', 'The hours are cut by two thirds'],
+          answer: 'The hours are cut by two thirds',
           why: 'Twelve runs a year become four, so two thirds of the hours are freed: 480 of the 720 hours.',
         },
         {
@@ -559,7 +559,7 @@ export default {
           kind: 'all',
           options: ['Inspect the pump and report oddities to the shift lead', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly for wear and leaks', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Walk along the conveyor and adjust it if needed'],
           answers: ['Measure vibration on both motor bearings, act above 4.5 mm/s', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C'],
-          why: 'A good task names what to measure, where, with which tool and the value that tells you to act. “Report oddities” and the other vague lines leave all of that open.',
+          why: 'A good task names what to measure, where, and the value at which you have to act. Then everyone does the same. “Report oddities”, “regularly” and “if needed” leave that open: every technician reads them differently.',
         },
         {
           q: 'You have deleted a good number of preventive jobs from a plant’s plan. What do you do to keep that safe?',
@@ -624,9 +624,9 @@ export default {
       pre: [
         {
           q: 'In TPM (Total Productive Maintenance, a Japanese approach to equipment care), who does the daily cleaning, inspection, lubrication and tightening of a machine?',
-          options: ['The operator', 'The maintenance technician', 'A dedicated lubrication crew', 'The team leader'],
+          options: ['The operator', 'The technician', 'A dedicated lubrication crew', 'The team leader'],
           answer: 'The operator',
-          why: 'Autonomous maintenance gives basic care to the people who run the machine every day.',
+          why: 'The operator is at the machine all day and is the first to notice a leak, a noise or a loose bolt. This is called autonomous maintenance. The technician teaches the operator and keeps time for harder work.',
         },
       ],
       parts: [
@@ -709,7 +709,7 @@ export default {
           q: 'Operators have made a good start on looking after their own machine. What most often kills that afterwards?',
           options: ['Reports left untouched for months', 'Too many operators taking part', 'Checklists that are too short', 'Too many visual controls at the line'],
           answer: 'Reports left untouched for months',
-          why: 'Operators hang a tag on each fault. When nothing happens with it for months, they stop reporting.',
+          why: 'Operators hang a tag on the machine for each fault they find. When nothing happens with it for months, reporting seems pointless and they stop. So deal with reports quickly, above all at the start, the small ones too.',
         },
         {
           q: 'TPM is an approach in which operators and technicians care for the machines together. The aim: they run well, safely and without loss. What belongs to that aim? Select all that apply.',
@@ -840,7 +840,7 @@ export default {
           q: 'One grease gun gives more grease per stroke than another. You note on the maintenance sheet how much grease a bearing needs. How do you write that amount down?',
           options: ['As a feeling: until grease pushes out of the seal', 'As strokes, after weighing one stroke of that gun', 'As the volume of the nipple on the bearing', 'As the same number of strokes whatever the gun is'],
           answer: 'As strokes, after weighing one stroke of that gun',
-          why: 'Too much grease is as bad as too little, and guns differ, so you weigh what one stroke gives and write the amount in strokes.',
+          why: 'Too much grease is as bad as too little, and grease guns differ. So weigh what one stroke of this gun gives and convert the amount into strokes. Then everyone gives the bearing the same.',
         },
         {
           q: 'What is a match mark across a nut and bolt for?',
@@ -1140,7 +1140,7 @@ export default {
           q: 'TPM knows six big machine losses, such as breakdowns and changeovers. The Japanese institute JIPM later made them sixteen. What are the extra losses about?',
           options: ['Losses in the sales forecast and the order book of the plant', 'Losses of people’s time and of resources such as energy', 'Losses in the warranty and the resale value of the machine', 'Losses from paperwork in the quality department’s files'],
           answer: 'Losses of people’s time and of resources such as energy',
-          why: 'The 16 major losses add losses of people’s time and of resources to the equipment losses.',
+          why: 'The first six are about time and parts that a machine loses. But a plant also loses people’s hours, for instance through waiting and searching, and resources such as energy, material and tools. With the list of sixteen you see those losses too.',
         },
         {
           q: 'TPM splits the work over eight teams called pillars. Which pillar makes sure new machines are easy to clean, inspect and change over?',
@@ -1152,7 +1152,7 @@ export default {
           q: 'A client runs TPM, a programme in which eight teams called pillars tackle machine losses. The board wants to know whether it really works. Which check tells the most?',
           options: ['How many pillar meetings were held this year', 'Whether each pillar has a loss target in hours or euros', 'How many operators have taken the TPM training course', 'Whether the pillar boards are kept up to date on the wall'],
           answer: 'Whether each pillar has a loss target in hours or euros',
-          why: 'TPM is about reducing losses; activity counts say nothing about results.',
+          why: 'TPM exists to make losses smaller. With a target in hours or euros you can check whether that works. Meetings, training and tidy boards show that people are busy, not that a machine stands still less.',
         },
         {
           q: 'A plant wants to take better care of its machines with eight teams. It starts with 5S: tidying up, giving everything a fixed place and keeping it clean. Why is that a good start for those teams?',
@@ -1232,7 +1232,7 @@ export default {
           q: 'A plant has 8 technicians working 40-hour weeks and a maintenance backlog (approved work not yet done) of 3,200 hours. Is that healthy?',
           options: ['Yes, about 2 weeks of work', 'Yes, about 4 weeks of work', 'Can’t say without the OEE', 'No, about 10 weeks of work'],
           answer: 'No, about 10 weeks of work',
-          why: '3,200 / (8 × 40) = 10 weeks. Two to four weeks is the usual healthy range.',
+          why: '3,200 / (8 × 40) = 10 weeks. Two to four weeks usually counts as healthy: enough to plan ahead, and short enough that nothing is left for long. At ten weeks a postponed job can turn into a breakdown.',
         },
       ],
       parts: [
@@ -1340,7 +1340,7 @@ export default {
           why: 'Without a decision nobody puts time into it. You can only pick a date once you know how many hours and parts are needed; otherwise the technician stands waiting. The note afterwards helps if the same leak comes back.',
         },
         {
-          q: 'A technician finishes a job and fills in the feedback on the work order. Which of these belong in it?',
+          q: 'A technician finishes a job and fills in the feedback on the work order. Which of these belong in it? Select all that apply.',
           kind: 'all',
           options: ['How the technician rates the planner', 'What was found on the machine', 'The price of the machine when new', 'What was done to fix it', 'The name of the CMMS supplier'],
           answers: ['What was found on the machine', 'What was done to fix it'],
@@ -1473,7 +1473,7 @@ export default {
           q: 'A maintenance crew gets 98% of each week’s schedule done, but the pile of approved work keeps growing. What is the most likely explanation?',
           options: ['The technicians are working far too slowly', 'The maintenance system calculates that percentage wrongly', 'The schedule asks too little of the team', 'Break-in work has been removed completely'],
           answer: 'The schedule asks too little of the team',
-          why: 'A near-perfect score with a growing backlog means the schedule is not asking much; load it to the forecast hours.',
+          why: 'Plan little and you finish almost everything. The score then looks good, but more work comes in than goes out. Schedule as much work as there are hours available. The score may well drop a little then.',
         },
         {
           q: 'A pump seal swap is done every year, and each year a technician prepares it from scratch. What should the planner do?',
@@ -1614,7 +1614,7 @@ export default {
           q: 'A technician on a breakdown asks the store for a stocked part and the shelf is empty. What does this miss most likely cause?',
           options: ['A drop in the number of preventive jobs', 'A wait for the part, a longer repair time or a rush order', 'A higher stock count in the system', 'A cheaper price for the stocked part from the supplier'],
           answer: 'A wait for the part, a longer repair time or a rush order',
-          why: 'A miss means a waiting technician, a longer MTTR or a rush order. The service level measures how often requests are filled straight from the shelf.',
+          why: 'The technician cannot go on and the machine stands still longer, or someone pays extra for a rush. That is why a store measures its service level: how often a requested part comes straight from the shelf.',
         },
         {
           q: 'Parts leave the store without being booked out in the system. What happens to the reorder?',
@@ -1786,7 +1786,7 @@ export default {
           q: 'In the first days after a big shutdown the line has several leaks and two bearing failures. What is the most likely cause?',
           options: ['The equipment was simply worn out before the stop', 'Production is running the line too fast after the stop', 'The shutdown was planned too long in advance', 'Faults brought in while refitting during the shutdown'],
           answer: 'Faults brought in while refitting during the shutdown',
-          why: 'Heavy intervention brings maintenance-induced failure; a punch list and a staged start-up catch part of it.',
+          why: 'In a big shutdown a lot is opened and closed again. A crooked gasket or a badly fitted bearing then shows in the first days. So go through all open points before the start and start up step by step, and you find some of them earlier.',
         },
         {
           q: 'A plant manager asks what makes an hour of a shutdown so expensive. What is the best answer?',
@@ -2181,7 +2181,7 @@ export default {
           q: 'A performance board is going to show the share of preventive jobs done on time. What do you have to agree on first?',
           options: ['Which colour the jobs will get on that board', 'Which technician is blamed when jobs run late', 'How late a job may be and still count as on time', 'Whether this share replaces the OEE figure on the board'],
           answer: 'How late a job may be and still count as on time',
-          why: 'That window changes the number a lot, for the same work.',
+          why: 'If a job that is three days late still counts as on time, the share is much higher than when one day is already late. The work is the same. So without a fixed agreement you cannot compare months and departments.',
         },
       ],
       parts: [
@@ -2422,7 +2422,7 @@ export default {
           q: 'A plant cuts 15% from its maintenance budget and costs drop at once. What do you look at over the next year to see what it really does?',
           options: ['Whether costs stay at the lower level', 'On-time preventive jobs and breakdown hours', 'Whether the spare parts stock value also falls', 'Whether the maintenance budget can be cut by another 15%'],
           answer: 'On-time preventive jobs and breakdown hours',
-          why: 'The effect of skipped PMs shows months later as breakdowns, often at a higher price than the saving.',
+          why: 'A bearing that no longer gets grease often fails months later. So at first you just see the saving. That is why you watch whether preventive jobs are still done on time and whether breakdown hours rise. Those breakdowns often cost more than you saved.',
         },
         {
           q: 'A plant replaces a few motors each year. It used to pay for them from the maintenance budget. Now it books them as an investment and spreads the cost over ten years. What happens to the maintenance budget?',
@@ -2434,7 +2434,7 @@ export default {
           q: 'To save money, a plant skips its preventive maintenance for a whole year. What usually happens next?',
           options: ['Maintenance cost stays low over the next years', 'Breakdowns come next year and cost more than saved', 'The cost of unreliability drops straight away', 'The replacement asset value of the plant falls'],
           answer: 'Breakdowns come next year and cost more than saved',
-          why: 'Skipped PMs show up as breakdowns later, with lost margin, rush parts, overtime and scrap on top of the repair.',
+          why: 'Wear goes on, even when nobody looks. Later the breakdowns come, with lost margin, rush parts, overtime and scrap on top of the repair. So this year’s low costs are mostly costs you push ahead of you.',
         },
       ],
       practice: [
@@ -2450,9 +2450,9 @@ export default {
           why: 'The repair itself is often the smallest amount: standstill and urgency cost more. For the finance department it also matters how you book something. You pay for a new machine over years, for a repair at once. And with the price as new you compare plants of different sizes.',
         },
         {
-          q: 'A finance controller asks what the cost of unreliability includes beyond the repair. What do you list?',
+          q: 'A finance controller asks what the cost of unreliability includes beyond the repair. What do you list? Select all that apply.',
           kind: 'all',
-          options: ['Lost margin when the bottleneck stops', 'The price of new machines', 'Rush parts and overtime', 'The yearly insurance of the plant', 'The yearly cost of the maintenance system licence'],
+          options: ['Lost margin when the bottleneck stops', 'The price of new machines', 'Rush parts and overtime', 'The yearly insurance of the plant', 'The yearly licence of the maintenance system'],
           answers: ['Lost margin when the bottleneck stops', 'Rush parts and overtime'],
           why: 'The cost of unreliability is what failures cost beyond the repair: lost margin on the bottleneck, rush parts, overtime and scrap.',
         },

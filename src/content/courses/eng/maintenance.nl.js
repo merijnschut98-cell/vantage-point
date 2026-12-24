@@ -94,9 +94,9 @@ export default {
         },
         {
           q: 'Wanneer is laten draaien tot het stuk gaat een verstandige keuze?',
-          options: ['Als de asset op de bottleneck van de lijn zit', 'Als de storing iemand in de buurt ernstig kan verwonden', 'Als uitval goedkoop, veilig en snel te verhelpen is', 'Als reserveonderdelen maanden levertijd hebben'],
+          options: ['Als de machine op de bottleneck van de lijn zit', 'Als de storing iemand in de buurt ernstig kan verwonden', 'Als uitval goedkoop, veilig en snel te verhelpen is', 'Als reserveonderdelen maanden levertijd hebben'],
           answer: 'Als uitval goedkoop, veilig en snel te verhelpen is',
-          why: 'Dan kost het voorkomen van de storing meer dan de storing zelf.',
+          why: 'Denk aan een lamp in een kantoor: die vervang je als hij stuk is, want voorkomen kost meer dan de storing. Kan iemand gewond raken, stopt de hele lijn of duurt een onderdeel maanden, dan is uitval juist gevaarlijk of duur.',
         },
         {
           q: 'Een sensor meet elke dag de trilling van een pomp. Aanpak 1 repareert zodra de trilling boven een grens komt. Aanpak 2, predictief onderhoud, doet iets extra’s met dezelfde metingen. Wat?',
@@ -108,7 +108,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke van deze zijn nadelen van preventief onderhoud met een vast interval? Selecteer alles wat past.',
+          q: 'Welke van deze zijn nadelen van preventief onderhoud met een vast interval? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het vraagt sensoren op de lagers', 'Goede onderdelen worden weggegooid', 'Het wacht op de storing voordat er gewerkt wordt', 'Een machine openmaken kan een fout veroorzaken, zoals vuil'],
           answers: ['Goede onderdelen worden weggegooid', 'Een machine openmaken kan een fout veroorzaken, zoals vuil'],
@@ -269,10 +269,10 @@ export default {
       practice: [
         {
           lintOk: 'Veel mensen denken dat elektronica ook met de jaren slijt; de les zegt dat die meestal willekeurig faalt.',
-          q: 'Welke van deze onderdelen slijten meestal met de leeftijd, zodat de leeftijd helpt voorspellen wanneer ze falen? Selecteer alles wat past.',
+          q: 'Welke van deze onderdelen slijten meestal met de leeftijd, zodat de leeftijd helpt voorspellen wanneer ze falen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een remblok', 'Een elektronische besturingskaart', 'Een snijgereedschap', 'Een riem die slijt'],
-          answers: ['Een remblok', 'Een snijgereedschap', 'Een riem die slijt'],
+          options: ['Een remblok', 'Een elektronische besturingskaart', 'Een snijgereedschap', 'Een aandrijfriem'],
+          answers: ['Een remblok', 'Een snijgereedschap', 'Een aandrijfriem'],
           why: 'Wat schuurt of snijdt verliest gelijkmatig materiaal, dus de leeftijd voorspelt het einde. Elektronica faalt meestal willekeurig.',
         },
       ],
@@ -543,9 +543,9 @@ export default {
           why: '(40 + 15) / 250 = 22%: beide groepen kunnen weg. De 55 is een aantal taken, geen percentage.',
         },
         {
-          q: 'Een PM-taak van 2 uur loopt maandelijks op 30 pompen. Na de doorlichting wordt het per kwartaal. Hoe veranderen de PM-uren op deze pompen?',
-          options: ['De PM-uren blijven gelijk, maar anders verdeeld', 'De PM-uren dalen met een kwart', 'De PM-uren dalen met de helft', 'De PM-uren dalen met twee derde'],
-          answer: 'De PM-uren dalen met twee derde',
+          q: 'Een preventieve taak van 2 uur staat elke maand gepland op elk van 30 pompen. Na een doorlichting van het plan wordt dat elk kwartaal. Hoe veranderen de uren voor deze taak?',
+          options: ['De uren blijven gelijk, maar anders verdeeld', 'De uren dalen met een kwart', 'De uren dalen met de helft', 'De uren dalen met twee derde'],
+          answer: 'De uren dalen met twee derde',
           why: 'Twaalf keer per jaar wordt vier keer, dus twee derde van de uren komt vrij: 480 van de 720 uur.',
         },
         {
@@ -562,11 +562,11 @@ export default {
           why: 'RCM is grondig maar traag; het nalopen van bestaande taken (PMO) is snel. Dus loont RCM waar uitval het meest pijn doet of nog geen taken bestaan.',
         },
         {
-          q: 'Welke van deze taakregels zijn specifiek genoeg om uit te voeren en te beoordelen? Selecteer alles wat past.',
+          q: 'Welke van deze taakregels zijn specifiek genoeg om uit te voeren en te beoordelen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Pomp inspecteren en bijzonderheden melden bij de ploegleider', 'Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Tandwielkast regelmatig controleren op slijtage en lekkage', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C', 'Transportband nalopen en zo nodig bijstellen'],
           answers: ['Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C'],
-          why: 'Een goede taak noemt wat je meet, waar, met welk gereedschap en de waarde die zegt dat je moet handelen. “Bijzonderheden melden” en de andere vage regels laten dat alles open.',
+          why: 'Een goede taak noemt wat je meet, waar, en bij welke waarde je moet handelen. Dan doet iedereen hetzelfde. “Bijzonderheden melden”, “regelmatig” en “zo nodig” laten dat open: elke monteur vult het anders in.',
         },
         {
           lintOk: 'De winst meteen incasseren is wat een directie vaak vraagt; het laat niet zien of er een verkeerde taak is geschrapt.',
@@ -633,9 +633,9 @@ export default {
         {
           lintOk: 'Fabrieken hebben vaak iemand die alle smeerpunten doet, dus het lijkt logisch; TPM legt het bij de operator.',
           q: 'Wie doet bij TPM (Total Productive Maintenance, een Japanse aanpak voor machinezorg) het dagelijkse schoonmaken, inspecteren, smeren en aandraaien van een machine?',
-          options: ['De operator', 'De onderhoudsmonteur', 'Een vaste smeerploeg', 'De teamleider'],
+          options: ['De operator', 'De monteur', 'Een vaste smeerploeg', 'De teamleider'],
           answer: 'De operator',
-          why: 'Autonoom onderhoud legt de basiszorg bij de mensen die de machine elke dag bedienen.',
+          why: 'De operator staat de hele dag bij de machine en merkt een lek, geluid of losse bout als eerste. Dit heet autonoom onderhoud. De monteur leert het de operator en houdt zelf tijd over voor lastiger werk.',
         },
       ],
       parts: [
@@ -719,7 +719,7 @@ export default {
           q: 'Operators zijn net goed begonnen met zelf voor hun machine te zorgen. Wat breekt dat daarna het vaakst af?',
           options: ['Meldingen die maanden blijven liggen', 'Te veel operators die meedoen', 'Checklists die te kort zijn', 'Te veel visuele hulpmiddelen aan de lijn'],
           answer: 'Meldingen die maanden blijven liggen',
-          why: 'Operators hangen bij een gebrek een kaartje (label). Als er maanden niets mee gebeurt, stoppen ze met melden.',
+          why: 'Operators hangen een kaartje aan de machine bij elk gebrek dat ze vinden. Gebeurt er maanden niets mee, dan lijkt melden zinloos en stoppen ze ermee. Pak dus vooral in het begin meldingen snel op, ook de kleine.',
         },
         {
           q: 'TPM is een aanpak waarbij operators en monteurs samen voor de machines zorgen. Het doel: ze draaien goed, veilig en zonder verlies. Wat hoort bij dat doel? Kies alle juiste antwoorden.',
@@ -853,7 +853,7 @@ export default {
           q: 'De ene vetspuit geeft per pompslag meer vet dan de andere. Je zet op de onderhoudslijst hoeveel vet een lager moet krijgen. Hoe schrijf je die hoeveelheid op?',
           options: ['Als een gevoel: tot er vet uit de afdichting komt', 'Als slagen, nadat je een slag van die spuit gewogen hebt', 'Als het volume van de smeernippel op het lager', 'Als een vast aantal slagen, welke spuit het ook is'],
           answer: 'Als slagen, nadat je een slag van die spuit gewogen hebt',
-          why: 'Te veel vet is even slecht als te weinig, en pistolen verschillen, dus weeg je wat een slag geeft en schrijf je de hoeveelheid in slagen op.',
+          why: 'Te veel vet is even slecht als te weinig, en vetspuiten verschillen. Weeg dus wat één slag van deze spuit geeft en reken de hoeveelheid om naar slagen. Dan geeft iedereen het lager evenveel.',
         },
         {
           q: 'Waar dient een merkstreep over moer en bout voor?',
@@ -1156,7 +1156,7 @@ export default {
           q: 'TPM kent zes grote verliezen aan machines, zoals storingen en omstellen. Het Japanse instituut JIPM maakte er later zestien van. Waar gaan de extra verliezen over?',
           options: ['Verliezen in de verkoopprognose en het orderboek', 'Mensuren en middelen zoals energie en gereedschap', 'Verliezen van de garantie en de restwaarde van de machine', 'Verliezen door papierwerk op de kwaliteitsafdeling'],
           answer: 'Mensuren en middelen zoals energie en gereedschap',
-          why: 'De 16 grote verliezen voegen verliezen van mensuren en van middelen toe aan de machineverliezen.',
+          why: 'De eerste zes gaan over tijd en stuks die een machine verliest. Maar een fabriek verliest ook mensuren, bijvoorbeeld door wachten en zoeken, en middelen zoals energie, materiaal en gereedschap. Met de lijst van zestien zie je die verliezen ook.',
         },
         {
           q: 'TPM verdeelt het werk over acht teams (pijlers). Welke pijler zorgt dat nieuwe machines makkelijk schoon te maken, te inspecteren en om te stellen zijn?',
@@ -1168,7 +1168,7 @@ export default {
           q: 'Een klant werkt aan TPM, een programma waarin acht teams (pijlers) de verliezen aan machines aanpakken. De directie wil weten of het echt werkt. Welke controle zegt het meest?',
           options: ['Hoeveel pijlervergaderingen er dit jaar zijn geweest', 'Of elke pijler een verliesdoel in uren of euro’s heeft', 'Hoeveel operators de TPM-training inmiddels hebben gevolgd', 'Of de pijlerborden netjes bijgewerkt aan de wand hangen'],
           answer: 'Of elke pijler een verliesdoel in uren of euro’s heeft',
-          why: 'TPM gaat over verliezen verkleinen; activiteiten tellen zegt niets over resultaat.',
+          why: 'TPM is er om verliezen kleiner te maken. Met een doel in uren of euro’s kun je nagaan of dat lukt. Vergaderingen, trainingen en nette borden laten zien dat mensen druk zijn, niet dat een machine minder stilstaat.',
         },
         {
           q: 'Een fabriek wil met acht teams haar machines beter verzorgen. Ze begint met 5S: opruimen, alles een vaste plek geven en schoonhouden. Waarom is dat een goed begin voor die teams?',
@@ -1248,7 +1248,7 @@ export default {
           q: 'Een fabriek heeft 8 monteurs met een werkweek van 40 uur en een onderhoudsbacklog (goedgekeurd werk dat nog niet gedaan is) van 3.200 uur. Is dat gezond?',
           options: ['Ja, zo’n 2 weken werk', 'Ja, zo’n 4 weken werk', 'Niet te zeggen zonder de OEE', 'Nee, zo’n 10 weken werk'],
           answer: 'Nee, zo’n 10 weken werk',
-          why: '3.200 / (8 × 40) = 10 weken. Twee tot vier weken is de gangbare gezonde bandbreedte.',
+          why: '3.200 / (8 × 40) = 10 weken. Twee tot vier weken geldt meestal als gezond: genoeg om vooruit te plannen, en kort genoeg dat niets lang blijft liggen. Bij tien weken kan een uitgestelde klus een storing worden.',
         },
       ],
       parts: [
@@ -1356,7 +1356,7 @@ export default {
           why: 'Zonder besluit steekt niemand er tijd in. Een datum kun je pas kiezen als je weet hoeveel uren en onderdelen nodig zijn; anders staat de monteur te wachten. De notitie achteraf helpt als hetzelfde lek terugkomt.',
         },
         {
-          q: 'Een monteur rondt een klus af en vult de terugkoppeling op de werkorder in. Welke dingen horen daarin?',
+          q: 'Een monteur rondt een klus af en vult de terugkoppeling op de werkorder in. Welke dingen horen daarin? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Hoe de monteur de werkvoorbereider beoordeelt', 'Wat er op de machine gevonden is', 'De nieuwprijs van de machine', 'Wat er gedaan is om het te herstellen', 'De naam van de leverancier van het CMMS'],
           answers: ['Wat er op de machine gevonden is', 'Wat er gedaan is om het te herstellen'],
@@ -1494,7 +1494,7 @@ export default {
           q: 'Een onderhoudsploeg haalt elke week 98% van wat voor die week is ingepland, maar de stapel goedgekeurd werk blijft groeien. Wat is de waarschijnlijkste verklaring?',
           options: ['De monteurs werken veel te langzaam', 'Het onderhoudssysteem rekent dat percentage verkeerd uit', 'De planning vraagt te weinig van het team', 'Spoedwerk is helemaal verdwenen uit de fabriek'],
           answer: 'De planning vraagt te weinig van het team',
-          why: 'Een bijna perfecte score bij een groeiende backlog betekent dat de planning weinig vraagt; vul haar tot de beschikbare uren.',
+          why: 'Wie weinig inplant, haalt bijna alles. De score lijkt dan mooi, maar er komt meer werk bij dan er af gaat. Plan zoveel werk in als er uren beschikbaar zijn. De score mag dan best iets zakken.',
         },
         {
           q: 'Een afdichting van een pomp wordt elk jaar gewisseld, en elk jaar bereidt een monteur dat opnieuw voor. Wat moet de werkvoorbereider doen?',
@@ -1635,7 +1635,7 @@ export default {
           q: 'Een monteur bij een storing vraagt het magazijn om een voorraaddeel en het schap is leeg. Wat veroorzaakt zo’n misser waarschijnlijk?',
           options: ['Minder preventieve klussen in het jaarplan', 'Wachten op het deel, een langere reparatie of spoedbestelling', 'Een hogere voorraadtelling in het systeem', 'Een lagere prijs van het voorraaddeel bij de leverancier'],
           answer: 'Wachten op het deel, een langere reparatie of spoedbestelling',
-          why: 'Een misser betekent een wachtende monteur, een langere MTTR of een spoedbestelling. De servicegraad meet hoe vaak aanvragen direct uit het schap komen.',
+          why: 'De monteur kan niet verder en de machine staat langer stil, of iemand betaalt extra voor spoed. Daarom meet een magazijn de servicegraad: hoe vaak een gevraagd deel direct van het schap komt.',
         },
         {
           q: 'Onderdelen verlaten het magazijn zonder dat ze in het systeem worden afgeboekt. Wat gebeurt er met de bestelling?',
@@ -1805,9 +1805,9 @@ export default {
         },
         {
           q: 'In de eerste dagen na een grote shutdown heeft de lijn meerdere lekken en twee lagerstoringen. Wat is de waarschijnlijkste oorzaak?',
-          options: ['De installatie was voor de stop gewoon versleten', 'Productie laat de lijn na de stop te snel draaien', 'De shutdown is te lang van tevoren gepland', 'Montagefouten uit de shutdown zelf'],
-          answer: 'Montagefouten uit de shutdown zelf',
-          why: 'Zware ingrepen geven storingen door onderhoud; een restpuntenlijst en een gefaseerde opstart vangen een deel daarvan.',
+          options: ['De installatie was voor de stop gewoon versleten', 'Productie laat de lijn na de stop te snel draaien', 'De shutdown is te lang van tevoren gepland', 'Montagefouten die tijdens de shutdown zijn gemaakt'],
+          answer: 'Montagefouten die tijdens de shutdown zijn gemaakt',
+          why: 'In een grote stop gaat veel open en weer dicht. Een scheve pakking of een verkeerd gemonteerd lager merk je dan in de eerste dagen. Loop daarom voor de start alle open punten na en start stap voor stap op, dan vind je een deel eerder.',
         },
         {
           q: 'Een plantmanager vraagt waarom een uur van een shutdown zo duur is. Wat is het beste antwoord?',
@@ -2203,7 +2203,7 @@ export default {
           q: 'Op een prestatiebord komt straks het percentage preventieve taken dat op tijd is gedaan. Wat moet je daarvoor eerst afspreken?',
           options: ['Welke kleur de taken op dat bord krijgen', 'Welke monteur de schuld krijgt als taken te laat zijn', 'Hoe laat een taak mag zijn en nog als op tijd telt', 'Of dit percentage het OEE-getal op het bord vervangt'],
           answer: 'Hoe laat een taak mag zijn en nog als op tijd telt',
-          why: 'Die marge verandert het getal flink, voor hetzelfde werk.',
+          why: 'Telt een taak die drie dagen te laat is nog als op tijd, dan is het percentage veel hoger dan wanneer één dag al te laat is. Het werk is hetzelfde. Zonder vaste afspraak kun je maanden en afdelingen dus niet vergelijken.',
         },
       ],
       parts: [
@@ -2445,7 +2445,7 @@ export default {
           q: 'Een fabriek schrapt 15% van het onderhoudsbudget en de kosten dalen meteen. Waar kijk je het jaar daarna naar om te zien wat het echt doet?',
           options: ['Of de kosten op het lagere niveau blijven', 'Tijdige preventieve taken en storingsuren', 'Of de waarde van de reservedelenvoorraad ook daalt', 'Of het onderhoudsbudget nog eens 15% omlaag kan'],
           answer: 'Tijdige preventieve taken en storingsuren',
-          why: 'Het effect van geschrapte PM’s zie je maanden later als storingen, vaak tegen een hogere prijs dan de besparing.',
+          why: 'Een lager dat geen vet meer krijgt, valt vaak pas maanden later uit. Eerst zie je dus alleen de besparing. Let daarom op of de preventieve taken nog op tijd gebeuren en of de storingsuren oplopen. Die storingen kosten vaak meer dan je bespaarde.',
         },
         {
           q: 'Een fabriek vervangt elk jaar een paar motoren. Vroeger betaalde ze die uit het onderhoudsbudget. Nu boekt ze ze als investering en verdeelt ze de kosten over tien jaar. Wat gebeurt er met het onderhoudsbudget?',
@@ -2457,7 +2457,7 @@ export default {
           q: 'Om geld te besparen slaat een fabriek een jaar lang het preventief onderhoud over. Wat gebeurt daarna meestal?',
           options: ['De onderhoudskosten blijven de komende jaren laag', 'Volgend jaar komen storingen, duurder dan de besparing', 'De kosten van onbetrouwbaarheid dalen meteen', 'De vervangingswaarde van de fabriek daalt'],
           answer: 'Volgend jaar komen storingen, duurder dan de besparing',
-          why: 'Geschrapte PM’s komen later terug als storingen, met gemiste marge, spoedonderdelen, overwerk en afkeur bovenop de reparatie.',
+          why: 'De slijtage gaat door, ook als niemand kijkt. Later komen de storingen, met gemiste marge, spoedonderdelen, overwerk en afkeur bovenop de reparatie. De lage kosten van dit jaar zijn dus vooral kosten die je doorschuift.',
         },
       ],
       practice: [
@@ -2473,9 +2473,9 @@ export default {
           why: 'De reparatie zelf is vaak het kleinste bedrag: stilstand en spoed kosten meer. Voor de financiële afdeling telt ook hoe je iets boekt. Een nieuwe machine betaal je over jaren, een reparatie meteen. En met de nieuwprijs vergelijk je fabrieken van verschillende grootte.',
         },
         {
-          q: 'Een financieel controller vraagt wat de kosten van onbetrouwbaarheid naast de reparatie omvatten. Wat noem je?',
+          q: 'Een financieel controller vraagt wat de kosten van onbetrouwbaarheid naast de reparatie omvatten. Wat noem je? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Gemiste marge als de bottleneck stilstaat', 'De prijs van nieuwe machines', 'Spoedonderdelen en overwerk', 'De jaarlijkse verzekering van de fabriek', 'De jaarlijkse kosten van de licentie van het systeem'],
+          options: ['Gemiste marge als de bottleneck stilstaat', 'De prijs van nieuwe machines', 'Spoedonderdelen en overwerk', 'De jaarlijkse verzekering van de fabriek', 'De jaarlijkse licentie van het onderhoudssysteem'],
           answers: ['Gemiste marge als de bottleneck stilstaat', 'Spoedonderdelen en overwerk'],
           why: 'De kosten van onbetrouwbaarheid zijn wat storingen kosten naast de reparatie: gemiste marge op de bottleneck, spoedonderdelen, overwerk en afkeur.',
         },
