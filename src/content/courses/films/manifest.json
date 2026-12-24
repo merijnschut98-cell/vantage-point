@@ -1652,22 +1652,22 @@
     "eng.joining.weldcell": {
       "poster": "src/content/courses/films/eng.joining.weldcell.jpg",
       "nl": {
-        "dur": 143.8,
-        "bytes": 3270956,
+        "dur": 144.0,
+        "bytes": 18483003,
         "scenes": [
           0,
-          28.19,
-          92.34
+          28.37,
+          92.62
         ],
         "vtt": "src/content/courses/films/eng.joining.weldcell.nl.vtt"
       },
       "en": {
-        "dur": 158.3,
-        "bytes": 3512344,
+        "dur": 158.1,
+        "bytes": 21671477,
         "scenes": [
           0,
-          30.95,
-          101.61
+          30.84,
+          101.23
         ],
         "vtt": "src/content/courses/films/eng.joining.weldcell.en.vtt"
       }
