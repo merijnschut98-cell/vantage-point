@@ -260,8 +260,8 @@ export default {
           hint: 'First find the sentence that is an answer even without the others.',
           items: [
             '“Yes, ring him every week, even when nothing is going on.”',
-            '“Then he hears things from us and not from someone else.”',
-            '“In April he read in the haulier’s email that his order was late.”',
+            '“Because then he hears things from us and not from someone else.”',
+            '“Take April: he read in the haulier’s email that his order was late.”',
             '“So: ring him every week, even if it’s two minutes.”',
           ],
           why: 'First what you think, then why, then the time it went wrong. With “so” you come back to your point.',
@@ -432,9 +432,9 @@ export default {
           kind: 'match',
           hint: 'For each question, first say in one word what he wants to hear.',
           pairs: [
-            ['“Would you let everyone work from home on Fridays?”', 'What is going on, what it means, what now'],
+            ['“Would you let everyone work from home on Fridays?”', 'Point, reason, example, point'],
             ['“Tell me about a job that went badly at first.”', 'Situation, task, action, result'],
-            ['“I saw an email about the move. What’s happening?”', 'What, so what, now what'],
+            ['“I saw an email about the move. What’s happening?”', 'What is going on, what it means, what now'],
             ['“You had an idea for that overfull archive?”', 'Problem, solution, benefit'],
           ],
           why: 'Would you: an opinion. Tell me about: something you’ve been through. What’s happening: news. An idea: a proposal.',
@@ -463,7 +463,7 @@ export default {
           why: 'First what is happening, then what it means, then what you do and what he can do. Start with the request, and he will ask at once: why?',
         },
         {
-          q: 'You spent a day with the cleaners. At the afternoon round the bins are still empty, and you think that round can go. The head of facilities asks: “So, should I change anything in the rota?” What is the best first sentence?',
+          q: 'You spent a day with the cleaners. At the midday round the bins are still empty, and you think that round can go. The head of facilities asks: “So, should I change anything in the rota?” What is the best first sentence?',
           kind: 'best',
           hint: 'What kind of question is this: what you saw, or what you make of it?',
           options: [

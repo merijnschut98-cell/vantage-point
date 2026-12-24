@@ -296,7 +296,7 @@ export default {
           ],
           answer: 'Kijken of de stoelen bij je opening horen, en ze anders weglaten',
           close: 'Zeggen: “Iets anders nog”, en kort over de stoelen vertellen',
-          why: 'Geen brug is vaak een teken dat het punt er niet bij hoort. “Iets anders nog” is eerlijk en werkt als ze het echt vandaag moeten weten, maar kijk dat eerst na.',
+          why: 'Vind je geen overgang, dan hoort het punt er vaak niet bij. “Iets anders nog” is eerlijk en werkt als ze het echt vandaag moeten weten, maar kijk dat eerst na.',
         },
         {
           q: 'Halverwege je praatje weet je even niet meer hoe het verder gaat. Zet in volgorde wat je doet.',
@@ -487,7 +487,7 @@ export default {
           why: 'Eén vak, een week, een startdag: dat is te overzien. “Binnenkort bij een paar deuren” klinkt net zo klein, maar na haar ja moeten jullie nog afspreken waar en wanneer. Vakken voor het hele perron zijn te groot voor een kort gesprek.',
         },
         {
-          q: 'Je wilt bij laaddeur vier een week lang een vak voor lege pallets afplakken. De chef van het laadperron zegt: “Zo’n vak kost me ruimte.” Wat is het beste antwoord?',
+          q: 'Je wilt bij laaddeur vier een week lang een vak voor lege pallets afplakken. De chef van het laadperron is niet meteen voor. Ze zegt: “Zo’n vak kost me ruimte.” Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Ze krijgt eerst iets terug op haar zorg. Waar eindig je daarna?',
           options: [
@@ -727,8 +727,8 @@ export default {
           items: [
             'Je maakt je zin af en haalt adem',
             'Je noemt je sterkste reden',
-            'Je zegt wat je vandaag nastuurt',
-            'Je stelt je vraag en bent stil',
+            'Je zegt nog kort wat je vandaag nastuurt',
+            'Je sluit af met je vraag en bent dan stil',
           ],
           why: 'Je reden komt vóór de rest, voor als ze je weer afbreken. Je vraag kennen ze al; nu is het je slot, en daarna zeg je niets meer.',
         },

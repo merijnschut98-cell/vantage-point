@@ -313,8 +313,8 @@ export default {
      "hint": "Zoek eerst de zin die ook zonder de andere een antwoord is.",
      "items": [
       "“Ja, bel hem elke week, ook als er niets speelt.”",
-      "“Dan hoort hij het van ons en niet van een ander.”",
-      "“In april las hij in een mail van de vervoerder dat zijn order later kwam.”",
+      "“Want dan hoort hij het van ons en niet van een ander.”",
+      "“Neem april: toen las hij in een mail van de vervoerder dat zijn order later kwam.”",
       "“Dus: elke week bellen, al is het twee minuten.”"
      ],
      "why": "Eerst wat je vindt, dan waarom, dan de keer dat het misging. Met “dus” kom je terug bij je punt."
@@ -377,7 +377,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je neefje van zestien wil tot één uur op een feest blijven. Hij zegt: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke laatste zin maakt zijn verhaal af?",
+     "q": "Je neefje van zestien wil tot één uur op een feest blijven. Hij zegt tegen zijn vader: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke laatste zin maakt zijn verhaal af?",
      "hint": "Zijn vader heeft zijn mond al open. Wat moet hij als laatste horen?",
      "options": [
       "“En om elf uur wordt het daar net een beetje leuk.”",
@@ -507,7 +507,7 @@ export default {
      "pairs": [
       [
        "“Zou jij iedereen op vrijdag thuis laten werken?”",
-       "Wat er is, wat het betekent, wat nu"
+       "Punt, reden, voorbeeld, punt"
       ],
       [
        "“Vertel eens over een klus die flink tegenzat.”",
@@ -515,7 +515,7 @@ export default {
       ],
       [
        "“Ik zag een mail over de verhuizing. Wat speelt er?”",
-       "Wat, dus wat, wat nu"
+       "Wat er is, wat het betekent, wat nu"
       ],
       [
        "“Jij had een idee voor dat volle archief?”",
@@ -1203,7 +1203,7 @@ export default {
      "kind": "order",
      "hint": "Begin met de zin die uitlegt wat het ding is.",
      "items": [
-      "“Een kaartje is een bestelling: maak er weer een bak vol bij.”",
+      "“Een kaartje is een bestelling voor een nieuwe volle bak.”",
       "“Zo’n kaartje zit onder in de bak met de doppen: kijk, dat gele.”",
       "“Zie je het daar liggen? Hang het dan vanaf vandaag op het bord.”"
      ],
@@ -2943,7 +2943,7 @@ export default {
      ],
      "answer": "Kijken of de stoelen bij je opening horen, en ze anders weglaten",
      "close": "Zeggen: “Iets anders nog”, en kort over de stoelen vertellen",
-     "why": "Geen brug is vaak een teken dat het punt er niet bij hoort. “Iets anders nog” is eerlijk en werkt als ze het echt vandaag moeten weten, maar kijk dat eerst na."
+     "why": "Vind je geen overgang, dan hoort het punt er vaak niet bij. “Iets anders nog” is eerlijk en werkt als ze het echt vandaag moeten weten, maar kijk dat eerst na."
     },
     {
      "q": "Halverwege je praatje weet je even niet meer hoe het verder gaat. Zet in volgorde wat je doet.",
@@ -3165,7 +3165,7 @@ export default {
      "why": "Eén vak, een week, een startdag: dat is te overzien. “Binnenkort bij een paar deuren” klinkt net zo klein, maar na haar ja moeten jullie nog afspreken waar en wanneer. Vakken voor het hele perron zijn te groot voor een kort gesprek."
     },
     {
-     "q": "Je wilt bij laaddeur vier een week lang een vak voor lege pallets afplakken. De chef van het laadperron zegt: “Zo’n vak kost me ruimte.” Wat is het beste antwoord?",
+     "q": "Je wilt bij laaddeur vier een week lang een vak voor lege pallets afplakken. De chef van het laadperron is niet meteen voor. Ze zegt: “Zo’n vak kost me ruimte.” Wat is het beste antwoord?",
      "kind": "best",
      "hint": "Ze krijgt eerst iets terug op haar zorg. Waar eindig je daarna?",
      "options": [
@@ -3452,8 +3452,8 @@ export default {
      "items": [
       "Je maakt je zin af en haalt adem",
       "Je noemt je sterkste reden",
-      "Je zegt wat je vandaag nastuurt",
-      "Je stelt je vraag en bent stil"
+      "Je zegt nog kort wat je vandaag nastuurt",
+      "Je sluit af met je vraag en bent dan stil"
      ],
      "why": "Je reden komt vóór de rest, voor als ze je weer afbreken. Je vraag kennen ze al; nu is het je slot, en daarna zeg je niets meer."
     }

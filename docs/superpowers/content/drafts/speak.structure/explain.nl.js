@@ -300,7 +300,7 @@ export default {
           kind: 'order',
           hint: 'Begin met de zin die uitlegt wat het ding is.',
           items: [
-            '“Een kaartje is een bestelling: maak er weer een bak vol bij.”',
+            '“Een kaartje is een bestelling voor een nieuwe volle bak.”',
             '“Zo’n kaartje zit onder in de bak met de doppen: kijk, dat gele.”',
             '“Zie je het daar liggen? Hang het dan vanaf vandaag op het bord.”',
           ],

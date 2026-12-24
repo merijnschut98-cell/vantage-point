@@ -260,8 +260,8 @@ export default {
           hint: 'Zoek eerst de zin die ook zonder de andere een antwoord is.',
           items: [
             '“Ja, bel hem elke week, ook als er niets speelt.”',
-            '“Dan hoort hij het van ons en niet van een ander.”',
-            '“In april las hij in een mail van de vervoerder dat zijn order later kwam.”',
+            '“Want dan hoort hij het van ons en niet van een ander.”',
+            '“Neem april: toen las hij in een mail van de vervoerder dat zijn order later kwam.”',
             '“Dus: elke week bellen, al is het twee minuten.”',
           ],
           why: 'Eerst wat je vindt, dan waarom, dan de keer dat het misging. Met “dus” kom je terug bij je punt.',
@@ -324,7 +324,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je neefje van zestien wil tot één uur op een feest blijven. Hij zegt: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke laatste zin maakt zijn verhaal af?',
+          q: 'Je neefje van zestien wil tot één uur op een feest blijven. Hij zegt tegen zijn vader: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke laatste zin maakt zijn verhaal af?',
           hint: 'Zijn vader heeft zijn mond al open. Wat moet hij als laatste horen?',
           options: [
             '“En om elf uur wordt het daar net een beetje leuk.”',
@@ -432,9 +432,9 @@ export default {
           kind: 'match',
           hint: 'Zeg bij elke vraag eerst in één woord wat hij wil horen.',
           pairs: [
-            ['“Zou jij iedereen op vrijdag thuis laten werken?”', 'Wat er is, wat het betekent, wat nu'],
+            ['“Zou jij iedereen op vrijdag thuis laten werken?”', 'Punt, reden, voorbeeld, punt'],
             ['“Vertel eens over een klus die flink tegenzat.”', 'Situatie, taak, actie, resultaat'],
-            ['“Ik zag een mail over de verhuizing. Wat speelt er?”', 'Wat, dus wat, wat nu'],
+            ['“Ik zag een mail over de verhuizing. Wat speelt er?”', 'Wat er is, wat het betekent, wat nu'],
             ['“Jij had een idee voor dat volle archief?”', 'Probleem, oplossing, voordeel'],
           ],
           why: 'Zou jij: een mening. Vertel eens: iets wat je hebt meegemaakt. Wat speelt er: nieuws. Een idee: een voorstel.',

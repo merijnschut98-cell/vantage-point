@@ -296,7 +296,7 @@ export default {
           ],
           answer: 'Check that the chairs belong with your opening, else drop them',
           close: 'Say: “One other thing”, and tell them briefly about the chairs',
-          why: 'No bridge is often a sign the point doesn’t belong. “One other thing” is honest and works if they really must know today, but check that first.',
+          why: 'If you can’t find that sentence, the point often doesn’t belong. “One other thing” is honest and works if they really must know today, but check that first.',
         },
         {
           q: 'Halfway through your talk you lose the thread for a moment. Put in order what you do.',
@@ -340,11 +340,11 @@ export default {
           hint: 'A good bridge carries something from one room into the next.',
           options: [
             '“Right, up the stairs we go then, mind the little step.”',
-            '“Cooking I don’t do, sleeping I do. Come on, I’ll show you.”',
+            '“Cooking, no. Sleeping, yes. Come on, I’ll show you where.”',
             '“There’s new flooring upstairs, by the way, that was a job.”',
             '“Coffee in the kitchen first, or shall I show you the rest?”',
           ],
-          answer: '“Cooking I don’t do, sleeping I do. Come on, I’ll show you.”',
+          answer: '“Cooking, no. Sleeping, yes. Come on, I’ll show you where.”',
           why: 'From not cooking to sleeping: the room behind and the room ahead share one sentence. The step and the flooring are useful to know, but the thread is gone.',
         },
       ],
@@ -463,7 +463,7 @@ export default {
           why: 'She is stuck with the late hours, so that is what she listens to. The fitters’ trouble is a good first sentence for their team leader, and the late jobs for the planner. Ask for the trial once she has recognised her problem.',
         },
         {
-          q: 'Tom runs the packing department. You suggest to him sorting the boxes on the rack by size. Which sentence names a benefit for him?',
+          q: 'Tom runs the packing department. You suggest sorting the boxes on his rack by size. Which sentence names a benefit for him?',
           hint: 'Tom walks round his own department tomorrow. What does he see?',
           options: [
             '“Your people don’t have to do a thing, I’ll put up the stickers.”',
@@ -487,7 +487,7 @@ export default {
           why: 'One bay, one week, a start date: that is manageable. “A few doors sometime soon” sounds just as small, but after her yes you still have to agree where and when. Bays along the whole dock are too big for a short talk.',
         },
         {
-          q: 'You want to tape off a bay for empty pallets at loading door four for a week. The loading dock supervisor says: “A bay like that costs me space.” What is the best answer?',
+          q: 'You want to tape off a bay for empty pallets at loading door four for a week. The loading dock supervisor has doubts. She says: “A bay like that costs me space.” What is the best answer?',
           kind: 'best',
           hint: 'She gets something back on her worry first. Where do you end after that?',
           options: [
@@ -727,8 +727,8 @@ export default {
           items: [
             'You finish your sentence and take a breath',
             'You give your strongest reason',
-            'You say what you will send today',
-            'You make your request again and stop talking',
+            'You briefly say what you will send today',
+            'You close with your request and then stay silent',
           ],
           why: 'Your reason goes before the rest, in case they cut you off again. They know your request already; now it is your close, and after it you say nothing more.',
         },

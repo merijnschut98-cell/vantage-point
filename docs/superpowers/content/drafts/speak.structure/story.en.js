@@ -252,7 +252,7 @@ export default {
           why: 'First the place, then what you had to do, then what you did, then what was different afterwards.',
         },
         {
-          q: 'You tell about moving the archive in four parts: the situation, your task, what you did and the result. Which sentence is your task?',
+          q: 'You are telling someone about moving the archive in four parts: the situation, your task, what you did and the result. Which sentence is your task?',
           hint: 'What was on your plate before you had done anything at all?',
           options: [
             '“I had to make sure nobody spent a day without their files.”',
@@ -325,10 +325,10 @@ export default {
           options: [
             'Yes, but then you stop after the action and drop the result',
             'No, because those four parts are for something that succeeded',
-            'Yes, with as result what happened and what you now do differently',
+            'Yes, and the result is what happened and what you now do differently',
             'Yes, if you mainly tell them which parts of it did go well',
           ],
-          answer: 'Yes, with as result what happened and what you now do differently',
+          answer: 'Yes, and the result is what happened and what you now do differently',
           why: 'A result is what came after, also when it disappointed. Stop after the action, and the other person asks at once: and then? Mainly tell what went well, and you’re answering another question.',
         },
       ],
@@ -451,7 +451,7 @@ export default {
           kind: 'match',
           hint: 'What can each of them do after the story?',
           pairs: [
-            ['The fitters’ planner', 'He drove an hour and a half for nothing'],
+            ['The engineers’ planner', 'He drove an hour and a half for nothing'],
             ['The person who runs the customer system', 'The system still had the old address'],
             ['The head of customer service', 'The customer had taken a day off for it'],
           ],
@@ -708,7 +708,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to ask your team to cancel earlier, and to tell them that Dennis had to referee alone on Saturday. Dennis says: “Go ahead, but leave my name out.” The whole team knows he had to referee. What do you say?',
+          q: 'You want to ask your team to cancel earlier, and to tell them that Dennis had to umpire alone on Saturday. Dennis says: “Go ahead, but leave my name out.” The whole team knows he had to umpire. What do you say?',
           hint: 'Can you promise what he asks?',
           options: [
             '“They know you were umpiring. Still fine, or shall I drop it?”',

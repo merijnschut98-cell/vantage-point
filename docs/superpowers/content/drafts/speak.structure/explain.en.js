@@ -300,7 +300,7 @@ export default {
           kind: 'order',
           hint: 'Start with the sentence that says what the thing is.',
           items: [
-            '“A card is an order: make another full bin of these.”',
+            '“A card is an order for a new full bin.”',
             '“A card like that sits at the bottom of the bin with the caps: look, the yellow one.”',
             '“See it lying there? Then, from today, hang it on the board.”',
           ],
@@ -654,7 +654,7 @@ export default {
           options: [
             '“How often an outage lasts more than four hours, for each option.”',
             '“The average drive of the crew to an outage, for each option.”',
-            '“The yearly cost of fitters and vans, for each option.”',
+            '“The yearly cost of engineers and vans, for each option.”',
             '“How many outages a crew can handle in a day, for each option.”',
           ],
           answer: '“How often an outage lasts more than four hours, for each option.”',
@@ -667,7 +667,7 @@ export default {
           options: [
             '“That crew is cheaper, although customers do wait longer for power.”',
             '“That crew does this work every week, so it spots faults sooner.”',
-            '“That crew has been here for years, and the fitters are used to it.”',
+            '“That crew has been here for years, and the engineers are used to it.”',
             '“That crew is a fine choice, as long as we accept the long drives.”',
           ],
           answer: '“That crew does this work every week, so it spots faults sooner.”',
