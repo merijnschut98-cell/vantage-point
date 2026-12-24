@@ -148,7 +148,7 @@ test('a running event shows its time; a party\'s own statement is named as such'
   stop();
 });
 
-test('the card on the subject home: items and last day, new until one is read, quiet when nothing is live', async () => {
+test('the card on the subject home: items and last day, new until one is read', async () => {
   const app = makeApp();
   const card = nowCard(app);
   await card.ready;
@@ -162,10 +162,32 @@ test('the card on the subject home: items and last day, new until one is read, q
   await seen.ready;
   assert.ok(!/nieuw\b/.test(seen.textContent));
   assert.match(seen.textContent, /1 van 8 gelezen/);
-  const none = nowCard(makeApp({ day: '2027-03-01' }));
-  await none.ready;
-  assert.match(none.textContent, /volgende pack komt eraan/);
-  assert.equal(none.querySelector('button'), null);
+});
+
+// Merijn's subject opens before the first pack: with nothing to read there is no card, no line and no empty place.
+test('without a live pack the subject home shows nothing of it, not even a place kept while it loads', async () => {
+  for (const opts of [{ index: [] }, { day: '2027-03-01' }]) {
+    const none = nowCard(makeApp(opts));
+    assert.equal(none.classList.contains('loading'), false);
+    await none.ready;
+    assert.equal(none.childNodes.length, 0);
+    assert.equal(none.classList.contains('loading'), false);
+  }
+  // with a live pack its place is kept from the moment the index is there
+  const app = makeApp();
+  let give;
+  app.nowSource.pack = () => new Promise((r) => { give = r; });
+  const card = nowCard(app);
+  await new Promise((r) => { setTimeout(r, 0); });
+  assert.equal(card.classList.contains('loading'), true);
+  give(samplePack());
+  await card.ready;
+  assert.equal(card.classList.contains('loading'), false);
+  assert.ok(card.querySelector('.row-card'));
+});
+
+test('the index is empty until the first pack is approved', async () => {
+  assert.deepEqual((await import('../src/content/courses/world/now/index.js')).default, []);
 });
 
 test('only World knowledge asks for the card, and the app knows the screen', () => {
