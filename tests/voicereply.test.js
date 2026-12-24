@@ -117,6 +117,7 @@ test('a reply with a text: the facts are there from the start, while he records 
   btn(vp, t('replyStart')).click();
   await wait(20);
   assert.ok(facts(), 'recording');
+  assert.equal(vp.el.querySelectorAll('.reply-live-controls').length, 1, 'the buttons of a running exchange stay in view (styles.css)');
   btn(vp, t('replyNext')).click();
   assert.equal(shown(vp).length, 2);
   assert.ok(facts(), 'after the first answer');

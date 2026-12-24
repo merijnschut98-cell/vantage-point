@@ -142,6 +142,14 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     if (recording) marks.push(elapsed());
     draw();
     announce();
+    showTurn();
+  }
+  // The line he answers comes to the top of the card, so it and the facts are on screen; the buttons stay in view
+  // by themselves while he records (styles.css). Without recording: the buttons come into view, as they scroll along.
+  function showTurn() {
+    const card = recording && typeof root.closest === 'function' ? root.closest('.reel-card') : null;
+    const line = [...body.querySelectorAll('.reply-line')].at(-1);
+    if (card && line && line.getBoundingClientRect) { card.scrollTop += line.getBoundingClientRect().top - card.getBoundingClientRect().top - 12; return; }
     const controls = body.querySelector('.reply-controls');
     if (controls && controls.scrollIntoView) controls.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
@@ -264,6 +272,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     stayAwake(mine);
     if (voiceOn) { mutedFrom = 0; settle(sayNo); }
     draw();
+    if (reply) showTurn();
     timer = setInterval(() => {
       const secs = elapsed() - mutedSeconds(); // the limit counts listening time only
       if (secs >= v.seconds) { stopRecorder(); return; }
@@ -307,7 +316,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
       out.push(h('p', { class: 'muted small' }, t('voiceSelfNote')),
         last ? h('button', { type: 'button', class: 'btn btn-primary btn-big', 'data-f': 'main', onclick: () => { said = true; changed(); } }, t('voiceSaidIt')) : next('btn-primary btn-big'));
     }
-    return out.length ? h('div', { class: 'reply-controls' }, out) : null;
+    return out.length ? h('div', { class: `reply-controls${recording ? ' reply-live-controls' : ''}` }, out) : null;
   }
 
   function draw() {
@@ -320,11 +329,14 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     // read, shadow: the words to say. reply, free: the facts to look at while he finds his own words.
     if (v.text && (reply || v.kind === 'free')) kids.push(h('div', { class: 'voice-notes' }, h('p', { class: 'reply-who' }, t('voiceNotes')), h('p', { lang: app.lang }, v.text)));
     else if (v.text) kids.push(h('p', { class: 'voice-text', lang: app.lang }, ...voiceTextNodes(v.text)));
-    kids.push(h('p', { class: 'muted small voice-privacy' }, t('voicePrivacy')));
+    // During an exchange the buttons come first: he taps them while he talks.
+    const privacy = h('p', { class: 'muted small voice-privacy' }, t('voicePrivacy'));
+    if (!(reply && recording)) kids.push(privacy);
     if (notice) kids.push(h('p', { class: 'notice', role: 'status' }, notice));
     if (reply) {
       const c = controls();
       if (c) kids.push(c);
+      if (recording) kids.push(privacy);
     } else if (recording) {
       timerText = h('span', {}, `${Math.floor(elapsed())} / ${v.seconds} s`);
       kids.push(h('p', { class: 'voice-timer', role: 'timer' }, ico('mic'), ' ', timerText),

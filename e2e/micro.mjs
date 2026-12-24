@@ -1293,6 +1293,9 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await page.waitForFunction(() => window.__tracks[0].enabled, null, { timeout: 4000 });
       await page.waitForTimeout(2500);
       await look('second turn', 'turn');
+      // under long facts and large text the buttons of the exchange stay in view, wherever the card is scrolled
+      const seen = await page.evaluate(() => { const c = document.querySelector('.voice-reply').closest('.reel-card'); const b = document.querySelector('.reply-next').getBoundingClientRect(); if (!c) return null; c.scrollTop = 0; const r = document.querySelector('.reply-next').getBoundingClientRect(); return { top: r.top, bottom: r.bottom, card: c.getBoundingClientRect().bottom - 40, b: b.bottom }; });
+      check(!seen || (seen.bottom <= seen.card + 1 && seen.b <= seen.card + 1), `the next line can be tapped without scrolling: ${JSON.stringify(seen)}`);
       await btn('Volgende zin').focus();
       await page.keyboard.press('Enter');
       check(await page.evaluate(() => document.activeElement.classList.contains('reply-end')), 'the keyboard goes on to the button that is left');
