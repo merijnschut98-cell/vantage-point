@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { removeLeftovers } from '../src/core/syncer.js';
 
-const PERSON = ['spraakwater:v1:backup', 'spraakwater:corrupt:1', 'vp:testgen:v1', 'vp:testgen:flags:v1', 'vp-flame-grew'];
+const PERSON = ['spraakwater:v1:backup', 'spraakwater:corrupt:1', 'vp:testgen:v1', 'vp:testgen:flags:v1', 'vp-flame-grew', 'vp:test:kept'];
 const ONLY_ERASE = ['spraakwater:v1:kept:a@example.com', 'sb-x-auth-token'];
 const DEVICE = ['vp:filmMuted', 'vp:filmSpeed', 'spraakwater:micTrack'];
 const STATE = ['spraakwater:v1']; // replaced as a whole

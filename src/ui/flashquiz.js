@@ -177,7 +177,8 @@ export function renderFlashQuiz(app, {
     draw(faces[to], motion);
     say('');
     report();
-    focusQuestion();
+    // after a swipe or an arrow key the focus is still on the card: then the new question is read out
+    if (!focusQuestion()) { const q = faces[to].querySelector('.quiz-q'); say([countText(), q ? q.textContent : ''].filter(Boolean).join('. ')); }
   }
   function onward() {
     if (!atEnd()) { show(index + 1, 'card-rise'); return; }

@@ -1823,9 +1823,26 @@ export const testSection = (width, { scheme = 'light', reduced = false, big = fa
     for (const how of ['cross', 'back']) {
       await swipe(-1);
       await page.locator(`${top} .fc-count`).waitFor();
+      if (how === 'cross') { await swipe(-1); await swipe(-1); await page.locator(`${top} .fc-count`, { hasText: new RegExp(`^\\D*${total - 2} `) }).waitFor(); }
       if (how === 'cross') await page.locator('.round-top .icon-btn').click(); else await page.goBack();
       await page.locator(`${top}.hand-in`).waitFor({ timeout: 5000 }).catch(() => check(false, `the ${how} did not go to the hand-in card`));
     }
+    check(await page.locator('.test-hand:visible').count() === 1, 'an empty hand-in card');
+    // a number goes to that question; a swipe on from there is back at the card
+    await tall('.test-jump .btn');
+    await cardStill(page);
+    await page.locator('.test-jump .btn').first().click();
+    await page.locator(`${top} .fc-count`, { hasText: /1 (van|of)/ }).waitFor();
+    await silent('question 1 again');
+    await swipe(1);
+    await page.locator(`${top}.hand-in`).waitFor();
+    // the app closed before he handed in: the test opens where he was
+    await page.reload();
+    await page.waitForFunction(() => window.__app);
+    await page.evaluate(([m, test, subject]) => { window.__app.go('module', { subject, moduleId: m }); window.__app.go('test', { subject, moduleId: m, testId: `${m}/${test}`, from: 'module' }); }, [mod, id, mod.split('.')[0]]);
+    await page.locator(`${top}.hand-in`).waitFor();
+    await noOverflow(page, where, check);
+    await shot('hand-in-kept');
     check((await tests()).length === 0, 'a score before he handed in');
     await cardStill(page);
     await page.locator('.test-hand').click();
