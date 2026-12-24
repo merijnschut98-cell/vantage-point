@@ -296,7 +296,7 @@ The rules of world design 4.2 apply. Added for history:
 6. **A comparison is a claim.** Putting two events in one lesson under one heading says they are alike. A lesson may do that only where the likeness is itself the thing being tested (wars Expert, coldwar Expert, empire Expert), never as its silent frame.
 7. **A witness is quoted whole.** When a source quotes half of what someone said, the writer finds the rest (see Gorbachev below).
 8. **Views come in an order that lets none win.** Not "one side, then three rebuttals". Where the order must be something, it is the order in time.
-9. **A source that is a party is named as one.** The US Office of the Historian is a government's account, and its "Milestones" pages carry a notice that they are retired and no longer maintained. RBTH is a Russian outlet (the writer checks who publishes it). Each may carry a fact that a second source confirms; none decides a contested point alone.
+9. **A source that is a party is named as one.** The US Office of the Historian is a government's account, and its "Milestones" pages carry a notice that they are retired and no longer maintained. RBTH is a Russian outlet (the writer checks who publishes it). NATO's study of 1995 and the joint article of the seven foreign ministers are the words of parties as well, and the US National Archives is a government's archive. Each may carry a fact that a second source confirms; none decides a contested point alone.
 
 ### Israel and Palestine: not in this module
 
@@ -503,67 +503,229 @@ Four items carry a small chart (one panel, section 10): the income lines, the th
 
 **Blueprint.** `world.history.blueprint.js` gives per topic and level one aim and three traps, as in `world.money.blueprint.js`. The traps for this module are known in advance: mixing up the two wars; reading a chain of causes as fate; taking a pattern for a cause; taking a spoken assurance for a treaty; quoting half a witness; reading one count of emissions as the only one.
 
-## 6. Pictures, maps, charts and films
+## 10. Pictures, model cards, paintings and films
 
-Static pictures that earn their place (at most two per lesson, writing checklist):
+**Everything is a card** (Merijn, 24 December). Every micro lesson is a card that a swipe takes to the next; every question is a card that turns after the answer; a model card turns on a tap. Views on a contested point stand on one card each where they are longer than two sentences, in the order of time, so that the learner swipes through them at the same pace and none gets the last word by standing alone at the end. Card length: at most 90 words on a read card (writing checklist).
 
-1. **The hockey stick**: income per person over the long run for Britain, Japan, China and India, one line each, on the chart component. Data: Maddison Project [S4]. Used in accel Basis and Gevorderd. The text says the early part is a reconstruction.
-2. **Ways to count emissions**: small bar panels (now per year; added up since 1751; per person) for the same four or five economies. Data: Our World in Data [S5]. Accel Expert.
-3. **Two world maps side by side**: empires around 1914 and states today. Empire Basis.
-4. **Two small border maps**: British India in 1947, and one African border that splits a people. Empire Expert. Plain lines.
-5. **A cause chain**: boxes and arrows from 1918 to 1933, with a side branch at each box ("what else could have happened") and the calmer years drawn in. Wars Werkkennis.
-6. **Europe in two panels**: the two blocs in the 1980s; NATO members in 1990 and today. Coldwar Basis and Gevorderd.
+**Charts and maps** (at most two pictures per lesson):
 
-Paintings (on request, Merijn generates): one header painting for the module, and one of Ken the wolf in an archive reading room for the "how we know" lessons. Prompts are written at build time, one or two stacked. **No paintings of atrocities, of victims, or of real persons**, and no archive photographs (rights, and the tone of the app). Ken does not appear in a lesson on the Holocaust, on slavery, on Srebrenica or on Israel and Palestine, and those lessons carry no playful question.
+1. **The hockey stick**: income per person over the long run for the United Kingdom, Japan, China and India, one line each. Data: Maddison Project [S4][S51]. In `takeoff`; `whyeurope` points back to it. The text says the early part is a reconstruction.
+2. **Energy by source**, world, 1800 to 2024, stacked. Data: [S53]. In `count`.
+3. **Two world maps side by side**: empires around 1914 and states today. In `colony`.
+4. **A line of time 1945 to 1949** with both names for the war. In `ending`.
+5. **One small bar figure**: 5.2 percent and 10.36 percent, 1770. In `reckoning`.
+6. **Two small border maps**: British India in 1947, and one African border that splits a people. In `legacy`. Plain lines.
+7. **Two lines of time**, one per war, with the Netherlands below each. In `twowars`.
+8. **Three bars**: the Netherlands, Belgium, France. In `debates`. Neutral title.
+9. **Europe in the 1980s**, two blocs. In `blocs`.
+10. **NATO members in 1990 and today**, two panels. In `nineties`.
 
-Films: **none in v1**, as in the world design. By the film rule one candidate exists, since it is "a chart that changes over time": Europe's borders moving from 1914 through 1923, 1945 and 1991 to today. Two static panels do most of the work, so it waits until Merijn has seen the module.
+**Model cards** (nine, all our own drawings and words, `own: true`, each with the source of the idea on the back):
 
-## 7. Place on the map, build order, size, risks
+| Card | Lesson, micro lesson | Shape | He can reuse it for |
+|---|---|---|---|
+| When does a machine pay? | `factory`, `pay` | two by two | an automation business case |
+| Four answers to one question | `whyeurope`, `puzzle` | tree | any "why did this happen" with rival causes |
+| Three ways to count emissions | `count`, `now` | bars | any number where the unit decides the winner |
+| Three tests for a one-sentence explanation | `legacy`, `sentence` | steps | a slide that claims a cause |
+| The chain with exits | `weimar`, `treaty` | chain | a root cause chain that reads as fate |
+| Four verdicts on 1914 | `debates`, `verdict` | line over time | seeing that experts' views move with their time |
+| Testing a comparison | `analogy`, `test` | sheet | "this project is just like that one" |
+| How a proxy war is built | `proxy`, `proxy` | triangle | reading the word in the news |
+| From talk to treaty | `nineties`, `treaty` | steps | what was said in a meeting against what the contract says |
 
-**Map.** `world.history` is a place in the zone "Geld, macht en bedrijven / Money, power and business", after `world.business`, shown as `coming` until it is written. It leans on Money and Power, so it reads best after them. The zone then has four places; `checkMap` must pass with that.
+Seven lessons have no card of their own: the four Basis lessons, `ending`, `reckoning` and `whoended`. They teach events and views, not a way of thinking that needs a drawing; `whoended` points to two cards of other lessons. Each of those lessons says so in `noModel` where a model name would otherwise raise a warning.
 
-**Build order.** Last of the six lasting modules, after `world.power` (D3). Reasons: half its links go to Power; the neutrality rules and the opus review have by then been tried on politics; and the "Wereld nu" hooks exist. Within the module: accel first (least contested, most charts), then wars, then coldwar, then empire (most Dutch debate), then `ispal` if D2 = a.
+The folder `src/content/courses/models/` is not on the development branch on 24 December. Until it is, a writer keeps the card data in the drafts folder and leaves `model:` out of the lesson (section 11).
 
-**Size.** 16 lessons in 4 topics, or 20 in 5 if D2 = a (the validator allows up to eight topics in a module; the other modules have four). Each lesson 3 to 8 micro lessons. One writer run and one review run per topic (`sonnet`), a bank with its review, six or seven figures and two painting prompts. Opus review for the first topic written (first of a new pattern), for empire Gevorderd, empire Expert, wars Gevorderd and coldwar Gevorderd, and for all of `ispal`. Calculations: none needed; the bank holds at most two simple one-step items if any.
+**Paintings** (Merijn generates them; subjects only here, the full requests are written per topic, in the form of the `world.money` set in `gemini-image-kit.md`). One per lesson, without people, without text, without flags or symbols, and **never an atrocity, a victim or a real person**. No archive photographs (rights, and the tone of the app).
 
-**Risks.**
+| Lesson | Subject |
+|---|---|
+| takeoff | A long flat country road that suddenly climbs a steep hill, a mill chimney at the top |
+| factory | A brick spinning mill beside a canal, a tall chimney, an empty handloom in a cottage window in front |
+| whyeurope | Four different old keys beside one lock on a wooden table, a globe behind |
+| count | An old coal power station with wind turbines and solar panels in the same view |
+| colony | An old sea chart on a table with a brass divider and a ship's lantern |
+| ending | An empty flagpole in front of a white office building at dawn, a suitcase on the steps |
+| reckoning | An empty stone plinth in a city park in autumn, benches around it |
+| legacy | A perfectly straight fence line crossing a winding river and footpaths in a dry landscape |
+| twowars | A row of poplars along a field with an overgrown concrete bunker, poppies at the edge |
+| weimar | A wheelbarrow full of blank paper notes in front of a bakery window with one loaf |
+| debates | A reading-room table with open archive boxes and tied folders, a green lamp, an empty chair |
+| analogy | A pair of spectacles on an old blank newspaper beside a modern phone with a dark screen |
+| blocs | A wall with a watchtower dividing one street, the same lamp posts on both sides, snow |
+| proxy | A chessboard in mid-game between two empty chairs, snow outside the window |
+| nineties | A piece of broken concrete wall on a pavement, weeds growing through, a modern tram behind |
+| whoended | A deserted border post with the barrier left open, grass growing in the road |
 
-1. **A wrong or loaded sentence on a war or on slavery** costs more trust than any other error in the app. Limits: section 4; the per-lesson table goes into each writer brief; opus review on the hardest lessons; Merijn reads the first contested lesson before the rest (D4).
-2. **Sources that would not open.** Two sessions now met refusals: britannica.com, niod.nl, the research programme's own site, 1914-1918-online, gov.pl and the Israeli government's sites. The UN, UNRWA and Nobel pages opened in the review with an ordinary request. A writer opens the primary page or leaves the claim out; the per-lesson table marks each case as "writer opens".
+One picture of Ken the wolf: Ken at a table in an archive reading room with an open box of papers, for the "how we know" parts (`count`, `papers`). That makes seventeen. Nothing waits for a painting; a lesson goes live with the tinted placeholder.
+
+**Films: none.** One candidate exists by the film rule, since it is a picture that changes over time: Europe's borders moving from 1914 through 1923, 1945 and 1991 to today. Two still panels do most of the work, so it waits until Merijn has used the module.
+
+## 11. The plan: what is built, in which order, by whom
+
+Written so that a cheaper model can carry it out without asking. Everything a writer needs is in this document; a brief below only says which parts.
+
+### 11.1 Where the code stands
+
+Nothing in shared code has to be built. On the development branch `world.history` is already a place on the map (`src/content/courses/maps/world.js`), an entry in `src/content/courses/index.js` with `coming: true` and the four `comingTopics` (`accel`, `empire`, `wars`, `coldwar`), and it has its intro text in `src/content/courses/introtext.js`. The module needs only content files.
+
+### 11.2 Order of work
+
+| Step | What | Who (model) | Result |
+|---|---|---|---|
+| 0 | Merijn answers the three choices of section 13 | Merijn | a line in `docs/superpowers/plans/2026-12-22-rulings.md` |
+| 1 | Topic `accel`: source run, then writer, then review | `haiku`, `sonnet`, `opus` | brief A |
+| 2 | Topic `wars` | `haiku`, `sonnet`, `sonnet` plus `opus` on `debates` | brief B |
+| 3 | If choice 2 = a: Merijn reads `world.history.debates` on his phone | Merijn | go, or changes |
+| 4 | Topic `coldwar` | `haiku`, `sonnet`, `sonnet` plus `opus` on `nineties` | brief C |
+| 5 | Topic `empire`, last, because it has the most Dutch debate and the lessons learned in steps 1 to 4 | `haiku`, `sonnet`, `sonnet` plus `opus` on `reckoning` and `legacy` | brief D |
+| 6 | The bank, after all four topics are merged | `sonnet` writer, `sonnet` reviewer | brief E |
+| 7 | Final review of the whole module | `opus` | `docs/superpowers/content/reviews/world.history-final-review.md` |
+| 8 | Painting requests, per topic as it is merged | integrator | a set `world.history` in `docs/superpowers/content/briefs/gemini-image-kit.md` |
+
+Topics are written one after the other, not side by side: they share the two lesson files. A topic goes live when its review is done; the module does not wait for all four. After each agent: one line in `docs/superpowers/plans/model-ledger.md`. The integrator pushes, after the checks, and bumps `CACHE` and `VERSION` once per push; no agent does.
+
+About fourteen agent runs: four source runs, four writers, four reviews with four extra readings by `opus`, a bank writer, a bank reviewer and one final review.
+
+### 11.3 The same for every topic
+
+**Worktree.** `git worktree add -b history-<topic> .claude/worktrees/history-<topic> claude/improvisation-practice-game-voon91`, made after the previous topic is merged.
+
+**The source run (`haiku`, read-only, no files).** Opens every URL that sections 3, 5, 6 and 15 name for the topic, and every "writer opens" of that topic. Reports per source: does it open; the sentence that carries the fact, quoted; the date on the page. A source that will not open is reported as such. It writes nothing; the integrator pastes the report into the writer's brief.
+
+**The writer (`sonnet`) reads first:** `CLAUDE.md`; `docs/superpowers/content/writing-checklist.md`; `docs/superpowers/content/question-standard.md`; this document, sections 1, 3 (the topic), 4 (the rows of the topic), 5, 6 and 8; `docs/superpowers/specs/2026-12-23-model-cards-design.md`, sections 3, 4 and 7; the live `src/content/courses/world/money.nl.js` for the shape of a lesson; and the linked lessons that exist.
+
+**The writer makes these files:**
+
+| File | What |
+|---|---|
+| `src/content/courses/world/history.nl.js`, `src/content/courses/world/history.en.js` | The four lessons of the topic, appended (the first topic creates the files). Same shape and the same key positions in both languages. |
+| `src/content/courses/openers.world.js` | The level openers for the topic, appended. |
+| `src/content/courses/pictures/world.history.js` | The charts and maps of the topic (section 10). |
+| `src/content/courses/models/world.history.js` | The model cards of the topic, only if the folder exists on the branch. If not: `docs/superpowers/content/drafts/world.history/models.js`, no `model:` in the lesson, and the cards listed in the README under "to wire". |
+| `src/content/courses/index.js` | In the `world.history` entry: move the topic from `comingTopics` to `topics` with its four `levels`; add `lessons`, `questions` and `parts` with exactly the ids of section 3; with the first topic, remove `coming: true` and add `checkBy: '2027-12-01'`. |
+| `sw.js` | The new files in `SHELL`. No change to `CACHE`. |
+| `docs/superpowers/content/drafts/world.history/README-<topic>.md` | The lessons table (id, level, title, parts); a table "claim, lesson, source, date opened" for every fact; the views and who holds them; the swap test in writing for each contested lesson; what was left out because no source opened. |
+
+**Rules that are easy to miss.**
+
+- A fact comes from a source opened in that session, with its URL in the README. A fact from memory goes out. A "writer opens" that does not open: claim less or leave it out, and say so in the README.
+- A number of dead, enslaved or displaced is a round figure or a range, with who counted.
+- No question has a year or a name as its key without a why. No question has a moral verdict as its key.
+- Tap answers; at most one gap per lesson, one short word.
+- At Gevorderd and Expert at least two best-answer questions per lesson. The runner-up is defensible and never unsafe; the feedback says why the best one wins and when the runner-up would be right.
+- The playful touch of section 3 goes in the micro lesson named there and nowhere near an atrocity. If its source does not open, the lesson has none.
+- Views in the order of time, each in its holders' words, about the same length.
+- Volatile facts get "(stand <maand jaar>)".
+- No Israel and Palestine: no case, no example, no map, not as "you see this today".
+- A read card has at most 90 words in each language.
+
+**Checks that must pass before the writer reports** (in the worktree, after a commit): `node src/content/courses/validate.js`; `npm test`; `node scripts/lintquestions.js`; `node scripts/cardwords.mjs --over` lists nothing new; `bash scripts/shellcheck.sh`. The writer does not push.
+
+**The review** (a fresh agent, never the writer) writes `docs/superpowers/content/reviews/world.history-<topic>-review.md`. It opens every source again and compares every number; runs the swap test itself on each contested lesson and writes down the result; reads each contested card as each named side would; checks the nine rules of section 5 one by one; checks every hint with the options covered; reads the whole lesson file against the linked lessons for doubles. Findings go back to the writer once; the third time the same point comes back, a model one tier higher takes it.
+
+### 11.4 The briefs
+
+**Brief A: topic `accel`** (first, review by `opus` because it is the first of a new pattern)
+
+- Lessons: `world.history.takeoff`, `world.history.factory`, `world.history.whyeurope`, `world.history.count`, as in section 3.
+- Sources to open first: [S1] to [S5], [S51] to [S55], [S64].
+- Numbers: only those of section 3, and the writer reads them again from the data files of [S51], [S52] and [S53].
+- Contested rows of section 5: accel Gevorderd, accel Expert.
+- Linked lessons to read for doubles: `world.money.gdp`, `world.money.cycle`, `world.money.wages`, `world.money.broad`; `eng.flow` and `eng.improve` for Ford and Toyota.
+- Pictures: the hockey stick; energy by source. Cards: When does a machine pay; Four answers to one question; Three ways to count emissions.
+- Stop and claim less if: Smil's own text does not open (leave him out); the database notes show that the early Dutch figures are for Holland only (say so in the card).
+
+**Brief B: topic `wars`** (review by `sonnet`; `opus` reads `debates` as well)
+
+- Lessons: `world.history.twowars`, `world.history.weimar`, `world.history.debates`, `world.history.analogy`.
+- Sources to open first: [S18] to [S23], [S46], [S62]; then try NIOD, the Deutsches Historisches Museum and 1914-1918-online again.
+- Contested rows of section 5: wars Werkkennis and Expert, wars Gevorderd.
+- Linked lessons: `world.money.money` (what inflation is); `world.power` on how democracies weaken, if it exists by then. If it does not, the lesson uses no term from it.
+- Pictures: two lines of time; three bars. Cards: The chain with exits; Four verdicts on 1914; Testing a comparison.
+- Stop and claim less if: no source for the Japanese occupation opens (no number); nothing on Munich opens (`analogy` gets five micro lessons).
+- Never: a wrong option that denies or shrinks the Holocaust; Ken or a playful touch in `shoah`, `rates`, `why`, `archive`, `know`, `count` or `denial`.
+
+**Brief C: topic `coldwar`** (review by `sonnet`; `opus` reads `nineties` as well)
+
+- Lessons: `world.history.blocs`, `world.history.proxy`, `world.history.nineties`, `world.history.whoended`.
+- Sources to open first: [S24] to [S30], [S43] to [S45], [S49], [S50], [S59] to [S61], [S63]; then the treaty on Germany of 12 September 1990, the 2007 judgment of the International Court of Justice, the Supreme Court's judgment of 19 July 2019, and one non-American source for each claim that rests on the US Office of the Historian.
+- Contested rows of section 5: coldwar Gevorderd, coldwar Expert.
+- Linked lessons: `world.money.geo` (the only source of facts about today in `whoended`); `world.power` on NATO and deterrence, if it exists.
+- Pictures: Europe in the 1980s; NATO members in 1990 and today. Cards: How a proxy war is built; From talk to treaty.
+- Never: half a quote from the witness (rule 7); Ken or a playful touch in `fell` or `dutch`; a living office holder by name.
+
+**Brief D: topic `empire`** (last; review by `sonnet`; `opus` reads `reckoning` and `legacy` as well)
+
+- Lessons: `world.history.colony`, `world.history.ending`, `world.history.reckoning`, `world.history.legacy`.
+- Sources to open first: [S6] to [S11], [S14], [S37] to [S42], [S47], [S48], [S56] to [S58]; then the Canon windows on the VOC and WIC and on Max Havelaar, the UN's page on its membership, the book "Over de grens" itself, NOS on the Moluccan reaction of June 2023, the UN refugee report on 1947 and one Indian and one Pakistani source.
+- Contested rows of section 5: empire Basis and Werkkennis, empire Gevorderd, empire Expert.
+- Linked lessons: `world.business` on the share, `world.earth` on straight borders and the resource curse, if they exist.
+- Pictures: two world maps; the line of time; the bar figure; two border maps. Card: Three tests for a one-sentence explanation.
+- Words: "tot slaaf gemaakten / enslaved people" in the app's voice, the other word once with who uses it; both names for the war of 1945 to 1949.
+- Never: Ken or a playful touch outside `dutch`, `wave`, `claim` and `doubt`; restitution of objects; a verdict on whether apologies are right.
+
+**Brief E: the bank** (`sonnet` writes, a fresh `sonnet` reviews)
+
+- Files: `src/content/courses/banks/world.history.nl.js`, `src/content/courses/banks/world.history.en.js`, `src/content/courses/banks/world.history.blueprint.js`; charts for test questions in `src/content/courses/pictures/world.history.js`; `world.history` added to `src/content/courses/banklist.js`; the three bank files in `SHELL` in `sw.js`; `docs/superpowers/content/drafts/world.history/README-bank.md` with one row per item.
+- Everything in section 9. Read both lesson files whole before writing one item.
+- Checks: the same five, and the validator's bank rules.
+- Review: `docs/superpowers/content/reviews/world.history-bank-review.md`. The reviewer answers every item without the lessons first and marks the ones that common sense solves; two weak wrong options in one item means a rewrite.
+
+### 11.5 Done means
+
+Sixteen lessons live in both languages; 44 bank items; nine model cards wired or listed "to wire"; every fact in a README with its source and date; four topic reviews, a bank review and a final review in `docs/superpowers/content/reviews/`; the set of painting requests in the image kit; `checkBy` set; nothing about Israel and Palestine anywhere in the module (the final reviewer searches for it).
+
+## 12. Risks
+
+1. **A wrong or loaded sentence on a war or on slavery** costs more trust than any other error in the app. Limits: section 5; the per-lesson table goes into each writer brief; `opus` reads the hardest lessons; Merijn reads one hard lesson before the last two topics (choice 2).
+2. **Sources that would not open.** Three sessions now met refusals (section 6.4). A writer opens the primary page or leaves the claim out; section 3 marks each case as "writer opens", and the source run of step 1 finds out before the writer starts.
 3. **A Western and Dutch angle.** Chosen on purpose (it is his daily world), and said openly in the lessons. The swap test catches the worst of it.
-4. **Doubles with Power and Money.** Limits: section 3, and the writer's check against the linked lessons.
+4. **Doubles with Power, Money and Earth.** Limits: section 4, and the writer's check against the linked lessons.
 5. **Trivia creep.** A reviewer rejects any question whose key is a year or a name without a why.
-6. **Staleness.** History changes slowly, but three facts move: the emissions shares, the state of the collaboration archive, and restitution. Each gets "(stand <maand jaar>)" and a `checkBy`.
-7. **Level 4 turning into a method course.** "How we know" is taught on the case of that topic only, never as theory.
-8. **Two full lessons.** Empire Gevorderd carries four subjects (Indonesia, the apologies, the 5.2 percent, restitution) and coldwar Gevorderd two (1990 and Srebrenica). Each fits in six to eight micro lessons only if every subject gets one or two and no more; the writer brief gives the split.
+6. **Staleness.** History changes slowly, but three facts move: the emission shares and the energy figures (new every year), and the state of the collaboration archive. Each gets "(stand <maand jaar>)", and the module gets a `checkBy`.
+7. **Level 4 turning into a method course.** "How we know" is taught on the case of that topic only, never as theory. The model cards carry the reusable part.
+8. **Full lessons.** Six lessons have seven micro lessons. `reckoning` carries three subjects and `nineties` two; each subject gets the parts section 3 gives it and no more.
+9. **The playful touch in the wrong place.** One joke beside a number of dead undoes the module. Limit: section 3 names the micro lesson for each touch, the briefs name the parts where nothing playful may stand, and the reviewer checks both.
+10. **A model card that claims too much.** "When does a machine pay" is one of four explanations; "How a proxy war is built" is a view. Each such card says so on the back in one line.
 
-## 8. Decisions for Merijn
+## 13. Choices for Merijn
 
-Answer with a letter. The recommended option is first.
+Three are left. Answer with a letter; the recommended option is first.
 
-**D1. Which turning points does the module teach?**
-- a. Four: the great acceleration, empires and their end, the two world wars, the Cold War and after (recommended)
-- b. The same four now, and a topic "after 2001" (terror, Iraq, the 2008 crisis, the internet) written later
-- c. Swap the great acceleration for "after 2001"; the story of how the world got rich then stays thin
+**1. When is this module written?**
+- a. After "Macht en politiek" (recommended: half its links go there, and the rules for contested subjects have then been tried on politics first)
+- b. Now, as the next World module after "Geld en economie"
+- c. Last of all World modules
 
-**D2. Where do Israel and Palestine go?**
-- a. A short topic of their own, four lessons, from 1947 back to its causes and forward to 1967, each people in its own words; the present stays in "Wereld nu"; written last, and you read the first lesson before the rest (recommended: it is in the news every week, and one third of a lesson cannot be fair to both sides)
-- b. Not in the lasting lessons at all; only in "Wereld nu" when it is in the news (the safe choice, and you then get no background)
-- c. As first proposed: one of three cases in one Expert lesson on what empires left behind (not advised: the review found that this frame takes a side)
+**2. How much do you read before it is all live?**
+- a. One hard lesson, "Waar historici over twisten" (the debates on 1914 and on the Holocaust in the Netherlands), before the last two topics are written; the rest goes live after the strict review (recommended)
+- b. Nothing first: the strict review only, and you see each topic when it is live
+- c. Every contested lesson before it goes live (five lessons, slower)
 
-**D3. When is this module written?**
-- a. Last of the six, after Power and politics (recommended)
-- b. Right after the pilot module, Money and the economy
-- c. Together with Power and politics, by a second writer
+**3. Playful questions and Ken in the lessons with war and slavery**
+- a. Never on a card about an atrocity, allowed on the other cards of the same lesson (recommended: the lesson stays light where it can, and the hard cards stay quiet)
+- b. Not at all in a lesson that has such a card (that is eight of the sixteen lessons)
+- c. As in every other module, wherever the writer sees a chance
 
-**D4. How much do you read before it goes live?**
-- a. The strictest review on the hardest lessons, and you read the first contested lesson before the others are written (recommended)
-- b. Only the strict review; you see the module when it is finished
-- c. You read every contested lesson before it goes live (slower)
+**Decided for you; say so if you disagree.**
 
-**Settled for you, say so if you disagree:** dead people may be named, people in office never; the app says "tot slaaf gemaakten / enslaved people" and gives the other word once; no films and no archive photographs in v1; no Ken and no playful question in the lessons on the Holocaust, slavery, Srebrenica, and Israel and Palestine; the empire Expert lesson tests two explanations instead of telling three cases; China and Asia get a place in the Cold War lessons instead of a topic.
+- The four turning points stay as they were named; the name "De grote versnelling" stays, although some writers use those words for the years after 1950.
+- New in the first topic: what the record says about earlier changes of energy source, because your energy clients ask it.
+- The return of colonial objects left the lessons and goes to "Wereld nu". The oil crisis of 1973 is told in "Aarde en kaart", from the energy side.
+- Israel and Palestine: nowhere in the module, also not as an example.
+- Nine model cards, all our own drawings. Sixteen paintings and one of Ken, asked per topic.
+- The test has 44 questions, none of them a lesson question with changed numbers.
+- Order of writing: the great acceleration, the wars, the Cold War, the empires last.
+- Dead people may be named; people in office never. The app says "tot slaaf gemaakten / enslaved people" and gives the other word once. No films and no archive photographs.
 
-## 9. Review (23 December 2026)
+## 14. Review history
+
+### Review of 23 December 2026
+
+Section numbers and decision letters in this part are those of the version of 23 December: its section 4 is now section 5, and its decisions D1 to D4 are answered or replaced (section 13).
 
 A second agent read the proposal as each side of each contested lesson would, opened the sources again, and changed the document. What changed and why:
 
@@ -595,7 +757,29 @@ A second agent read the proposal as each side of each contested lesson would, op
 
 **Still uncertain.** See the "writer opens" marks; the Maddison numbers for India and China were read through the textbook, not from the data file; the Dutch position on the 1947 plan was not looked up; whether a fifth topic is worth four more lessons is Merijn's call, and the safe choice b costs nothing to build.
 
-## 10. Sources
+### Revision of 24 December 2026
+
+After Merijn's answers of that morning ("Four turning points"; Israel and Palestine "Only in the weekly news").
+
+**Taken out.** The fifth topic on Israel and Palestine, its maps, its row in every table, and the decision that asked about it. The sources that only it used stay in the list, marked as not used.
+
+**Added.**
+- Section 2: why these four, tested against twelve sentences he hears.
+- Section 3: per lesson the one question, the micro lessons with part ids (101 in all), a model card or picture, and a playful touch with its source.
+- The energy line in `count`, with data read from the files on 24 December; the emission shares renewed to 2025 (the first version had the EU of 28 countries up to 2017).
+- The date of Indonesian independence in `reckoning`, with the prime minister's words of June 2023.
+- A named critic of the institutions claim (Albouy, 2012); the reasons of the countries that joined NATO in their own ministers' words; Korea from an opened source; the Canon's own sentence on the Dutch East Indies.
+- Section 6 (which facts need two sources, and the state of each), section 9 (the test bank), section 11 (the plan with five briefs and exact file names).
+
+**Changed.**
+- Empire Gevorderd from four subjects to three: restitution went to "Wereld nu".
+- The rule "no Ken and no playful question in the lessons on the Holocaust, slavery and Srebrenica" became "not on a card about an atrocity", because every lesson now gets one playful touch (CLAUDE.md, 23 December) and half the lessons would otherwise have none. Merijn is asked (choice 3).
+- The cause chain of the Weimar lesson and the emission panels moved from pictures to model cards (no picture twice).
+- The four old decisions: two are answered, two are asked again in plain words, one is new.
+
+**Still uncertain.** Section 6.4 lists what would not open. The largest doubts: whether three subjects fit `reckoning` and seven micro lessons fit `count` without long cards; whether the playful touches in `colony` and `ending` survive their source check; and that the income figures before 1800 rest on one family of reconstructions, which the lessons must say.
+
+## 15. Sources
 
 Opened on 23 December 2026. "W" = opened by the writer, "R" = opened again or first by the reviewer.
 
@@ -649,5 +833,26 @@ Opened on 23 December 2026. "W" = opened by the writer, "R" = opened again or fi
 - [S48] Slave Voyages, "Trans-Atlantic Slave Trade: understanding the database" (methodology essay with the estimates). https://legacy.slavevoyages.org/blog/methodology-trans-atlantic (R)
 - [S49] Office of the Historian, "The Chinese Revolution of 1949" (retired series). https://history.state.gov/milestones/1945-1952/chinese-rev (R)
 - [S50] Office of the Historian, "The Cuban Missile Crisis, October 1962" (retired series). https://history.state.gov/milestones/1961-1968/cuban-missile-crisis (R)
+
+Opened on 24 December 2026 for the revision ("D" = by the writer of the revision):
+
+- [S51] Our World in Data, "GDP per capita", Maddison Project Database 2023 (Bolt and Van Zanden), data file. https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database (D, the data file read for the United Kingdom, the Netherlands, China, India and Japan)
+- [S52] Our World in Data, CO2 data files, newest year 2025: share of cumulative emissions https://ourworldindata.org/grapher/share-of-cumulative-co2 ; share of annual emissions https://ourworldindata.org/grapher/annual-share-of-co2-emissions ; per person https://ourworldindata.org/grapher/co-emissions-per-capita (D, the data files)
+- [S53] Our World in Data, "Global primary energy consumption by source", data file, world, 1800 to 2024. https://ourworldindata.org/grapher/global-energy-substitution (D, the data file; the chart's own source note was not read)
+- [S54] Hannah Ritchie, "How have the world's energy sources changed over the last two centuries?", Our World in Data, 1 Dec 2021. https://ourworldindata.org/global-energy-200-years (D, through the fetch tool's summary with quotes)
+- [S55] Adam Tooze, "Trouble Transitioning", review of Jean-Baptiste Fressoz, *More and More and More* (Allen Lane, 2024), London Review of Books 47:1, 23 Jan 2025. https://lrb.co.uk/the-paper/v47/n01/adam-tooze/trouble-transitioning (D, summary with quotes; the book itself not opened)
+- [S56] David Y. Albouy, "The Colonial Origins of Comparative Development: An Empirical Investigation: Comment", American Economic Review 102(6), 2012, 3059-76. https://www.aeaweb.org/articles?id=10.1257/aer.102.6.3059 (D, the abstract)
+- [S57] Tweede Kamer, "Onderzoek onafhankelijkheid, dekolonisatie, geweld en oorlog Indonesië", summary of the debate of 14 June 2023. https://www.tweedekamer.nl/kamerstukken/plenaire_verslagen/kamer_in_het_kort/onderzoek-onafhankelijkheid-dekolonisatie-geweld (D)
+- [S58] Amsterdam University Press, page for "Over de grens. Nederlands extreem geweld in de Indonesische onafhankelijkheidsoorlog, 1945-1949" (2022, open access). https://www.aup.nl/en/book/9789463726382/over-de-grens (D, the publisher's page; the book at https://library.oapen.org/handle/20.500.12657/53172 did not answer)
+- [S59] NATO, "Study on NATO Enlargement", 3 Sept 1995. https://www.nato.int/cps/en/natohq/official_texts_24733.htm (D, the first 100,000 characters)
+- [S60] "20 years on: a choice of destiny, NATO stands united and strong", joint article by the foreign ministers of Estonia, Latvia, Lithuania, Bulgaria, Romania, Slovakia and Slovenia, 29 Mar 2024, on the site of the Latvian foreign ministry. https://www.mfa.gov.lv/en/article/20-years-choice-destiny-nato-stands-united-and-strong (D)
+- [S61] US National Archives, Prologue magazine, Summer 2003, on the Korean armistice agreement. https://www.archives.gov/publications/prologue/2003/summer/korean-war-armistice (D)
+- [S62] Canon van Nederland, "Tweede Wereldoorlog". https://www.canonvannederland.nl/nl/tweedewereldoorlog (D)
+- [S63] George Orwell, "You and the Atom Bomb", Tribune, 19 Oct 1945, at the Orwell Foundation. https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/you-and-the-atom-bomb/ (D)
+- [S64] Princeton University Press, page for Kenneth Pomeranz, *The Great Divergence* (the publisher's description, not the book). https://press.princeton.edu/books/paperback/9780691217185/the-great-divergence (D)
+
+Found in a search on 24 December but not opened, so nothing rests on them: UNHCR, *The State of the World's Refugees 2000*, chapter 3 (403); NOS, "Molukkers woedend over erkenning Indonesische onafhankelijkheid in 1945", https://nos.nl/l/2478980 ; the official report of the sitting of 14 June 2023, https://zoek.officielebekendmakingen.nl/h-tk-20222023-93-3.pdf ; NIOD's page with the numbers of the Japanese occupation (429).
+
+No longer used since the ruling of 24 December (Israel and Palestine are not in this module): [S15], [S16], [S17], [S31] to [S36].
 
 Refused or failed in both sessions, so nothing rests on them: britannica.com (403); niod.nl and ind45-50.org (429); encyclopedia.1914-1918-online.net (503); gov.pl; gov.il, embassies.gov.il and knesset.gov.il; the Open University pages for a plain request (they opened through the fetch tool); the prime minister's speech of 26 January 2020 on the wartime government (404, so it is not in the design).
