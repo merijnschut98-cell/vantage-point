@@ -1341,7 +1341,7 @@ export default {
      ],
      "answer": "Laying the fault line’s call records next to the system",
      "close": "Asking the technicians whether their urgent jobs are in the system",
-     "why": "The call records arise outside the system. They also show the job that never got in. You cannot rely on someone’s memory. In the same way you do not find a lost sock by checking the drawer: you start at the laundry."
+     "why": "The call records arise outside the system. They also show the job that never got in. You cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry."
     },
     {
      "kind": "best",

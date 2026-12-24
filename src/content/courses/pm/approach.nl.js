@@ -352,7 +352,7 @@ export default {
             'Tegen het plan dat de vorige projectleider het laatst heeft toegelicht',
           ],
           answer: 'Tegen het plan waarmee sponsor en klant formeel akkoord zijn gegaan',
-          why: 'Je meet tegen het vastgesteld plan (plan of record): daarover zijn de partijen het eens. Een nieuwere of realistischer planning is pas het plan van het project als sponsor en klant haar hebben goedgekeurd. Ook niet als hij planning_v7_definitief_echt.xlsx heet.',
+          why: 'Je meet tegen het vastgesteld plan (plan of record): daarover zijn de partijen het eens. Een nieuwere of realistischer planning is pas het plan van het project als sponsor en klant haar hebben goedgekeurd. Ook niet als het bestand planning_v7_definitief_echt.xlsx heet.',
         },
         {
           q: 'Zes weken nadat je een project hebt overgenomen, vraagt de sponsor of het beter gaat. In je eerste week deed je een statuscheck. Wat doe je nu?',

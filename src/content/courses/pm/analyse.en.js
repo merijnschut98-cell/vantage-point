@@ -1066,7 +1066,7 @@ export default {
             "Around the third and fourth bar, where the line passes 76% and 87% and flattens"
           ],
           "answer": "Around the third and fourth bar, where the line passes 76% and 87% and flattens",
-          "why": "The line rises fast to 76% and 87% and then creeps to 100% in small steps: that is the bend. The first bar is large, but that is no bend, and at 50% the line is still rising steeply. If “other” is your tallest bar, first find out what you have stuffed into it."
+          "why": "The line rises fast to 76% and 87% and then creeps to 100% in small steps: that is the bend. The first bar is large, but that is no bend, and at 50% the line is still rising steeply."
         }
       ],
       "practice": [

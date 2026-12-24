@@ -2402,7 +2402,7 @@ export default {
             'Laat de P weg en teken direct een waardestroomkaart met tijden per stap',
           ],
           answer: 'Terug naar 4 tot 7 hoofdstappen; het doel is de grenzen afspreken, niet het proces tekenen',
-          why: 'Een SIPOC met veel te veel stappen is een veelgemaakte fout: het doel is afspreken waar het proces begint en eindigt. De gedetailleerde kaart met tijden maak je later, in Measure. Heb je er behangpapier voor nodig, dan ben je al aan het meten.',
+          why: 'Een SIPOC met veel te veel stappen is een veelgemaakte fout: het doel is afspreken waar het proces begint en eindigt. De gedetailleerde kaart met tijden maak je later, in Measure. Heb je er een rol behang voor nodig, dan zit je al in Measure.',
         },
         {
           q: 'Bij een netbeheerder blijft werk dagenlang liggen, maar niemand weet waar precies. Welk eerste meetpunt wijst de SIPOC aan?',

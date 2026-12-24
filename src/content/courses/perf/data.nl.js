@@ -1341,7 +1341,7 @@ export default {
      ],
      "answer": "De belregistratie van de storingsdienst naast het systeem leggen",
      "close": "De monteurs vragen of hun spoedklussen goed in het systeem staan",
-     "why": "De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen. Zo vind je ook een kwijtgeraakte sok niet door de la na te kijken: je begint bij de was."
+     "why": "De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was."
     },
     {
      "kind": "best",

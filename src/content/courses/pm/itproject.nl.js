@@ -167,7 +167,7 @@ export default {
             'We willen een dashboard met rode en groene vakjes voor de orders',
             'Het systeem zet iedere ochtend een mailtje klaar voor de planners',
           ],
-          why: 'Een knop, een dashboard en een mailtje zijn manieren om iets te doen, geen behoefte. De behoefte is wat de planner of ploegleider moet weten of beslissen, zoals het materiaal in huis of de omstelling. “We willen een knop” levert meestal een knop op, en de vraag blijft.',
+          why: 'Een knop, een dashboard en een mailtje zijn manieren om iets te doen, geen behoefte. De behoefte is wat de planner of ploegleider moet weten of beslissen, zoals het materiaal in huis of de omstelling. Wie om een knop vraagt, krijgt een knop en houdt zijn probleem.',
         },
         {
           kind: 'order',
@@ -3047,7 +3047,7 @@ export default {
             'Ze zijn ervaren medewerkers van een afdeling',
             'Ze trainen later hun collega’s',
           ],
-          why: 'Key users zijn ervaren medewerkers van een afdeling, helpen het systeem testen en trainen later hun collega’s. Niet de partner of de leverancier doet de UAT. Laat de bouwer testen en alles werkt: hij weet precies welke knop hij niet moet indrukken.',
+          why: 'Key users zijn ervaren medewerkers van een afdeling, helpen het systeem testen en trainen later hun collega’s. Niet de partner of de leverancier doet de UAT. Laat de bouwer testen en alles werkt: hij stapt vanzelf over de losse stoeptegel heen.',
         },
       ],
       situation: {

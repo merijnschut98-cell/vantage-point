@@ -348,7 +348,7 @@ export default {
             'Against the plan the previous project manager last explained',
           ],
           answer: 'Against the plan the sponsor and client formally approved',
-          why: 'You measure against the plan of record: the parties agreed on it. A newer or more realistic schedule only becomes the project’s plan once the sponsor and the client have approved it. Not even if it is called plan_v7_final_really.xlsx.',
+          why: 'You measure against the plan of record: the parties agreed on it. A newer or more realistic schedule only becomes the project’s plan once the sponsor and the client have approved it. Not even if the file is called plan_v7_final_really.xlsx.',
         },
         {
           q: 'Six weeks after you took over a project, the sponsor asks whether things are better. In your first week you did a status check. What do you do now?',
