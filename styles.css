@@ -1440,7 +1440,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 
 /* The roomy card (CARD_ROOM in src/core/reel.js, class .room on the screen, .room-top on its header): the text gets the
    height that stood around it. The title, the place and the progress line share the header. A done stretch of the
-   line jumps back to its micro lesson: its tap area runs from the line down to the card (28 px), never over the words above,
+   line jumps back to its micro lesson: its tap area runs from the line down to the card's edge (24 px), never over the words above,
    so a tap on the title or the place cannot jump. The trail behind the cross does the same with full-size targets. Body text keeps its size. */
 .top.room-top { padding: calc(6px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left)); gap: 4px; border-bottom: 0; }
 .room-top > div:last-child:not(.round-head) { display: none; }
@@ -1457,7 +1457,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .round-head .part-bar::before, .round-head .part-bar::after { top: 5px; }
 .round-head .part-bar-wrap::after { top: 1px; }
 .round-head .part-seg, .round-head .part-jump { min-height: 12px; }
-.round-head .part-jump::before { inset: 0 0 -16px; }
+.round-head .part-jump::before { inset: 0 0 -12px; }
 .screen.lesson.reel-on.room { padding-top: 0; padding-bottom: 0; }
 .room .reel { height: calc(100vh - var(--reel-offset, 64px) - env(safe-area-inset-bottom)); height: calc(100dvh - var(--reel-offset, 64px) - env(safe-area-inset-bottom)); }
 .room .reel-x .deck-sheet { inset: 8px 12px 12px; transform: rotate(1.5deg); }

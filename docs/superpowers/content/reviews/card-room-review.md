@@ -10,7 +10,7 @@
 
 ## Found and repaired
 
-1. **Serious.** The tap area of the progress line (44 px) lay over the place line and the lower edge of the title: a tap there jumped back to a finished micro lesson. It now starts at the line and ends at the card (28 px high, the whole width of the stretch). That is under our 44 px, on purpose: there is no free 44 px without covering words or the card, and the trail behind the cross offers the same jump at full size.
+1. **Serious.** The tap area of the progress line (44 px) lay over the place line and the lower edge of the title: a tap there jumped back to a finished micro lesson. It now starts at the line and ends at the card's edge (24 px high, the whole width of the stretch). That is under our 44 px, on purpose: there is no free 44 px without covering words or the card, and the trail behind the cross offers the same jump at full size.
 2. **Serious.** 'now' was not today's html: the why button had two extra spans, on the deck and in the old step-by-step flow. The plain button is back; the roomy card passes its own label.
 3. **Medium.** At 360 px, 301 of 832 Dutch titles were cut with "…", at 320 px 436. A title now gets two lines from 700 px window height, and a tap on the title or the place shows all of both, on every size.
 4. **Medium.** English showed only "Why" under 480 px. Now "Why is that?" in A and "Why?" in B; Dutch keeps "Waarom werkt het zo?" in A and gets "Waarom?" in B.

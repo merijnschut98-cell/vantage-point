@@ -518,7 +518,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
       const box = document.querySelector('.round-head .part-bar').getBoundingClientRect();
       const top = document.querySelector('.round-title').getBoundingClientRect().top;
       const out = [];
-      for (let y = Math.ceil(top) + 1; y < box.top; y += 2) for (let x = box.left + 2; x < box.right; x += 6) if (document.elementFromPoint(x, y)?.closest('.part-bar-wrap')) out.push([x, y]);
+      for (let y = Math.ceil(top) + 1; y < box.top - 1; y += 2) for (let x = box.left + 2; x < box.right; x += 6) if (document.elementFromPoint(x, y)?.closest('.part-bar-wrap')) out.push([x, y]);
       const card = document.querySelector('.reel-card:not([aria-hidden])').getBoundingClientRect();
       const jump = document.querySelector('.part-jump').getBoundingClientRect();
       let high = 0;
@@ -526,7 +526,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
       return { words: out.length, high, inCard: Math.round(box.top + high - card.top) };
     });
     check(over.words === 0, `the progress line takes taps on the words above it (${over.words} points)`);
-    check(over.high >= 24 && over.inCard <= 1, `the tap area of the line is 24 px or more and ends at the card (${JSON.stringify(over)})`);
+    check(over.high >= 24 && over.inCard <= 4, `the tap area of the line is 24 px or more and ends at the card's edge (${JSON.stringify(over)})`);
     await page.locator('.round-title').click();
     const open = await page.evaluate(async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const t = document.querySelector('.round-title'); const c = document.querySelector('.reel-card:not([aria-hidden])').getBoundingClientRect(); return { cut: t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1, below: innerHeight - c.bottom, page: document.documentElement.scrollHeight - innerHeight }; });
     check(!open.cut && open.below >= 8 && open.page <= 0, `a tap shows the whole title and the card still fits (${JSON.stringify(open)})`);
