@@ -70,15 +70,9 @@ export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
 // card slides off with what was on it, from where the finger let go, and the card comes up from under it. Call it before
 // the host gets its new face; false when there is no deck. The copy is a picture only: nobody can reach or hear it.
 export function slideOff(host) {
-  const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
-  if (!card || reducedMotion() || typeof card.cloneNode !== 'function' || typeof getComputedStyle !== 'function') return false;
-  const at = card.classList.contains('card-turn-in') ? 'none' : getComputedStyle(card).transform; // still turning: from its place, not on its side
-  const copy = card.cloneNode(true);
-  copy.setAttribute('inert', '');
-  copy.setAttribute('aria-hidden', 'true');
-  copy.classList.remove('deck-top');
-  for (const k of ['card-rise', 'deck-back', 'card-turn-out', 'card-turn-in']) { copy.classList.remove(k); card.classList.remove(k); }
-  copy.classList.add('card-copy');
+  const made = copyCard(host);
+  if (!made) return false;
+  const { card, copy, at } = made;
   copy.classList.add('card-off');
   copy.style.setProperty('--from', at);
   card.after(copy);
@@ -87,6 +81,38 @@ export function slideOff(host) {
   card.classList.add('card-rise');
   later(() => copy.remove(), MOVE_MS);
   return true;
+}
+
+// The same for the way back: the card before comes in from the left over a copy of the one on screen, which sinks back
+// into the stack from where the finger let go. Call it before the host gets its face back; false when there is no deck.
+export function slideBack(host) {
+  const made = copyCard(host);
+  if (!made) return false;
+  const { card, copy, at } = made;
+  copy.classList.add('deck-under');
+  copy.style.transform = at;
+  card.after(copy);
+  copy.scrollTop = card.scrollTop;
+  if (card.style.removeProperty) card.style.removeProperty('--from'); // from the side, not from where another move began
+  void copy.offsetWidth;
+  card.classList.add('deck-back');
+  copy.style.transform = '';
+  later(() => copy.remove(), MOVE_MS);
+  return true;
+}
+
+// A dead picture of the host's deck card, and where the card is now. The card itself is ready for its next move.
+function copyCard(host) {
+  const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
+  if (!card || reducedMotion() || typeof card.cloneNode !== 'function' || typeof getComputedStyle !== 'function') return null;
+  const at = card.classList.contains('card-turn-in') ? 'none' : getComputedStyle(card).transform; // still turning: from its place, not on its side
+  const copy = card.cloneNode(true);
+  copy.setAttribute('inert', '');
+  copy.setAttribute('aria-hidden', 'true');
+  copy.classList.remove('deck-top');
+  for (const k of ['card-rise', 'deck-back', 'card-turn-out', 'card-turn-in']) { copy.classList.remove(k); card.classList.remove(k); }
+  copy.classList.add('card-copy');
+  return { card, copy, at };
 }
 
 // Restart the buzz; under reduced motion only clear it (the brick outline and label carry the wrong try).
