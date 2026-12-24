@@ -1430,6 +1430,7 @@ export default {
           why: 'The plan describes the scenarios, the bottlenecks, the measures, what they cost and what will not be done in time, at least ten years ahead. The ACM’s annual report and customers’ opinions do not belong in it.',
         },
         {
+          lintOk: 'Acting on complaints is how many people picture a regulator; the plans are reviewed in a fixed round.',
           q: 'How often does the ACM review the investment plans under the Energy Act?',
           hint: 'The reviews follow the plans themselves. How often does a grid operator have to publish a new one?',
           options: ['Every year, with the tariffs', 'Every two years, per plan round', 'Every five years, per regulatory period', 'When a customer or municipality files a complaint'],
@@ -1443,6 +1444,7 @@ export default {
           why: 'Article 5.8 of the Energy Act; in April 2026 the ACM made such a report for six grid operators.',
         },
         {
+          lintOk: 'Replacing old cables is a well-known worry about grids; the ACM pointed at something else.',
           q: 'What did the ACM find in April 2026 that grid operators still take too little account of in their plans?',
           options: ['The replacement of old cables and transformers', 'Smarter use of the existing grid', 'The growth in the number of solar panels', 'The cost of permits and land'],
           answer: 'Smarter use of the existing grid',
@@ -1602,6 +1604,7 @@ export default {
           why: 'Building for demand that does not arrive costs money without benefit; that is why planners prefer steps that fit every scenario.',
         },
         {
+          lintOk: 'No regret is often read as little money lost; the lesson means useful in every scenario.',
           q: 'What is a no-regret measure in grid planning?',
           hint: 'The plan has several scenarios. What is a planner afraid of after spending money on a measure?',
           options: ['A measure no resident objects to', 'The cheapest option on the shortlist', 'A step that is useful in every scenario', 'A measure that needs no permit or consultation at all'],
@@ -1769,10 +1772,10 @@ export default {
           why: 'When people are scarcer than money, MW per team-year shows what a project yields per unit of scarcity. The cost in euros then says less.',
         },
         {
-          q: 'Customers are queuing for grid capacity and the ACM has set up a framework. What does the ACM’s prioritisation framework actually decide?',
-          options: ['Which projects in the investment plan are built first', 'The order of customers in the queue', 'The level of grid tariffs per customer group', 'Which grid operator gets a new area'],
+          q: 'The ACM has drawn up a prioritisation framework for the grid operators. What does that framework actually decide?',
+          options: ['Which projects in the investment plan are built first', 'The order of customers in the queue', 'The level of grid tariffs per customer group', 'Which customers must curtail first'],
           answer: 'The order of customers in the queue',
-          why: 'It is about who gets free capacity first, not about the order of building.',
+          why: 'It is about who gets free capacity first, not about the order of building. Curtailment is agreed separately, in contracts.',
         },
         {
           q: 'Why do grid operators increasingly rank on people rather than money?',
@@ -1791,9 +1794,9 @@ export default {
         {
           q: 'A planner prioritises bottlenecks in a region. Which pitfalls belong to that? Select all that apply.',
           kind: 'all',
-          options: ['A small set of criteria with weights someone can explain', 'Most projects are labelled urgent', 'Weights nobody can explain', 'A list that is adjusted once new facts come in', 'A ranking that is overturned over and over'],
+          options: ['A project moved up so that digging is shared', 'Most projects are labelled urgent', 'Weights nobody can explain', 'A second figure, such as MW per team-year', 'A ranking that is overturned over and over'],
           answers: ['Most projects are labelled urgent', 'Weights nobody can explain', 'A ranking that is overturned over and over'],
-          why: 'Pitfalls are that everything is urgent, that weights nobody can explain and that the ranking is constantly overturned. A small set of criteria and a list that changes once new facts come in help instead.',
+          why: 'Pitfalls are that everything is urgent, that nobody can explain the weights and that the ranking is constantly overturned. Bundling with replacement work and a second figure per scarce unit are good reasons to deviate from the score.',
         },
       ],
       practice: [
@@ -1842,6 +1845,7 @@ export default {
       title: 'From plan to built grid',
       pre: [
         {
+          lintOk: 'Scarce copper makes the news, so it tempts as the cause; the lesson points at people and crews.',
           q: 'A grid operator doubles its budget for grid expansion. Why does that not give twice as much built grid?',
           options: ['The number of people and crews that can do the work', 'Contractors who raise their rates when there is more work', 'The ACM, which releases the extra money after a year', 'Copper and aluminium becoming scarcer with the demand'],
           answer: 'The number of people and crews that can do the work',
@@ -2288,10 +2292,10 @@ export default {
           why: 'Trim those few hours and you can use the grid far better in all the others.',
         },
         {
-          q: 'What is the biggest practical risk of flex contracts?',
-          options: ['They require the customer to get a heavier grid connection', 'The customer doesn’t really curtail when needed', 'They raise the voltage at the end of the feeder', 'They require a new substation'],
+          q: 'What is the biggest practical risk of flex contracts for a grid operator?',
+          options: ['They require the customer to get a heavier grid connection', 'The customer doesn’t really curtail when needed', 'The national balance is upset by the curtailment', 'The cable may not be reinforced during the contract'],
           answer: 'The customer doesn’t really curtail when needed',
-          why: 'Flex is only real if it is delivered and measured; otherwise the cable gets overloaded anyway.',
+          why: 'Flex is only real if it is delivered and measured; otherwise the cable gets overloaded anyway. Reinforcement can simply go on meanwhile, and with redispatch a matching bid keeps the balance.',
         },
         {
           q: 'Match each contract to what it provides.',
@@ -2459,9 +2463,9 @@ export default {
         },
         {
           q: 'A battery signs a contract that guarantees transport 85% of the time. What does it give up?',
-          options: ['Its feed-in, until the contract ends', 'Guarantee in the remaining 15% of the time', 'Its right to a connection to TenneT’s grid', 'Nothing: it is free extra room'],
+          options: ['Its feed-in, until the contract ends', 'Guarantee in the remaining 15% of the time', '15% of its power, throughout the year', 'Its freedom to trade on the day-ahead market'],
           answer: 'Guarantee in the remaining 15% of the time',
-          why: 'In those hours the grid operator may limit it, which is why it can be connected sooner.',
+          why: 'In those hours the grid operator may limit it, which is why it can be connected sooner. The 15% is about hours, not about less power; outside them it is free to trade.',
         },
         {
           q: 'A grid operator uses a battery at a bottleneck. Where does it help the grid? Select all that apply.',

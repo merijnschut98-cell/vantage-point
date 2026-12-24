@@ -39,9 +39,7 @@
     "offtopic": 15
   },
   "eng.switchgear": {},
-  "eng.gridplanning": {
-    "offtopic": 17
-  },
+  "eng.gridplanning": {},
   "pm.stuck": {},
   "pm.lead": {},
   "pm.perform": {},

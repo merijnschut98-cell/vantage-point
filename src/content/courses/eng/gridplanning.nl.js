@@ -7,6 +7,7 @@ export default {
       title: 'Van woning tot station: gelijktijdigheid',
       pre: [
         {
+          lintOk: 'De helft nemen klinkt voorzichtig en verstandig; de les laat zien dat de echte piek nog veel lager ligt.',
           q: 'Een straat heeft 100 woningen met elk een aansluiting van 3 × 25 A, zo’n 17 kVA. Met welke piek voor de hele straat rekent een netplanner traditioneel, als de huizen op gas verwarmen?',
           options: ['Zo’n 100 tot 150 kVA, ver onder de som', 'Zo’n 850 kVA: de helft van die som, voor de zekerheid', 'Zo’n 1.700 kVA: de som van de aansluitingen', 'Zo’n 17 kVA: zo groot als één enkele aansluiting'],
           answer: 'Zo’n 100 tot 150 kVA, ver onder de som',
@@ -109,6 +110,7 @@ export default {
           why: 'Elke categorie heeft een eigen factor, dus planners rekenen per categorie: warmtepompen draaien bij kou bijna tegelijk, laadpalen verspreiden zich, zonnepanelen leveren op dezelfde zonnige middag.',
         },
         {
+          lintOk: 'Minder verlies op MS is waar, maar verklaart de lagere piek per woning niet: de juiste zin bij de verkeerde vraag.',
           q: 'Waarom rekent een planner op een onderstation met een lagere piek per woning dan op een LS-kabel?',
           options: ['Onderstations hebben grotere transformatoren die korte pieken opvangen', 'Hoe groter de groep, hoe kleiner het deel dat tegelijk piekt', 'Op MS-niveau zijn er minder netverliezen', 'Woningen op een onderstation verbruiken minder'],
           answer: 'Hoe groter de groep, hoe kleiner het deel dat tegelijk piekt',
@@ -1338,6 +1340,7 @@ export default {
       title: 'Het investeringsplan',
       pre: [
         {
+          lintOk: 'De branchevereniging bundelt de cijfers van netbeheerders, dus toetsen lijkt haar werk; dat doet de toezichthouder.',
           q: 'Wie toetst onder de Energiewet de investeringsplannen van de Nederlandse netbeheerders?',
           options: ['Netbeheer Nederland, de branchevereniging', 'Het ministerie van Klimaat en Groene Groei', 'De ACM, de toezichthouder op de netten', 'De provincies, voor hun deel van het land'],
           answer: 'De ACM, de toezichthouder op de netten',
@@ -1443,6 +1446,7 @@ export default {
           why: 'Artikel 5.8 van de Energiewet; in april 2026 deed de ACM zo’n melding voor zes netbeheerders.',
         },
         {
+          lintOk: 'Vervanging van oude kabels is een bekend zorgpunt bij netten; de ACM wees op iets anders.',
           q: 'Wat vond de ACM in april 2026 dat netbeheerders nog te weinig meenemen in hun plannen?',
           options: ['De vervanging van oude kabels en trafo’s', 'Slimmer gebruik van het bestaande net', 'De groei van het aantal zonnepanelen', 'De kosten van vergunningen en grond'],
           answer: 'Slimmer gebruik van het bestaande net',
@@ -1602,6 +1606,7 @@ export default {
           why: 'Bouwen voor vraag die uitblijft kost geld zonder baat; daarom beginnen planners liever met stappen die in elk scenario passen.',
         },
         {
+          lintOk: 'Geen spijt wordt vaak gelezen als weinig geld kwijt; de les bedoelt nuttig in elk scenario.',
           q: 'Wat is een no-regretmaatregel in netplanning?',
           hint: 'Het plan heeft meerdere scenario’s. Waar is een planner bang voor nadat hij geld aan een maatregel heeft uitgegeven?',
           options: ['Een maatregel waar geen bewoner bezwaar tegen maakt', 'De goedkoopste optie op de korte lijst', 'Een stap die in elk scenario nuttig is', 'Een maatregel waarvoor geen vergunning of inspraak nodig is'],
@@ -1769,10 +1774,11 @@ export default {
           why: 'Als mensen schaarser zijn dan geld, laat MW per teamjaar zien wat een project per eenheid schaarste oplevert. De kosten in euro’s zeggen dan minder.',
         },
         {
-          q: 'Klanten staan in de rij voor netcapaciteit en de ACM heeft een kader opgesteld. Wat bepaalt het prioriteringskader van de ACM eigenlijk?',
-          options: ['Welke projecten in het investeringsplan eerst gebouwd worden', 'De volgorde van klanten in de wachtrij voor capaciteit', 'De hoogte van de nettarieven per klantgroep', 'Welke netbeheerder een nieuw gebied krijgt'],
+          lintOk: 'De ACM stelt echt de nettarieven vast, dus het lijkt haar onderwerp; dit kader gaat over de wachtrij.',
+          q: 'De ACM heeft voor de netbeheerders een prioriteringskader opgesteld. Wat bepaalt dat kader eigenlijk?',
+          options: ['Welke projecten in het investeringsplan eerst gebouwd worden', 'De volgorde van klanten in de wachtrij voor capaciteit', 'De hoogte van de nettarieven per klantgroep', 'Welke klanten bij congestie als eerste terugregelen'],
           answer: 'De volgorde van klanten in de wachtrij voor capaciteit',
-          why: 'Het gaat over wie als eerste vrije capaciteit krijgt, niet over de bouwvolgorde.',
+          why: 'Het gaat over wie als eerste vrije capaciteit krijgt, niet over de bouwvolgorde. Terugregelen spreekt de netbeheerder apart af, in contracten.',
         },
         {
           q: 'Waarom rangschikken netbeheerders steeds vaker op mensen in plaats van op geld?',
@@ -1791,9 +1797,9 @@ export default {
         {
           q: 'Een planner prioriteert knelpunten in een regio. Welke valkuilen horen daarbij? Kies alle juiste.',
           kind: 'all',
-          options: ['Een kleine set criteria met gewichten die iemand kan uitleggen', 'Projecten worden bijna allemaal als urgent bestempeld', 'Gewichten die niemand kan uitleggen', 'Een lijst die pas wordt aangepast als er nieuwe feiten zijn', 'Een ranglijst die telkens opnieuw wordt omgegooid'],
+          options: ['Een project dat eerder gaat omdat bundelen graafwerk scheelt', 'Projecten worden bijna allemaal als urgent bestempeld', 'Gewichten die niemand kan uitleggen', 'Een tweede getal naast de score, zoals MW per teamjaar', 'Een ranglijst die telkens opnieuw wordt omgegooid'],
           answers: ['Projecten worden bijna allemaal als urgent bestempeld', 'Gewichten die niemand kan uitleggen', 'Een ranglijst die telkens opnieuw wordt omgegooid'],
-          why: 'Valkuilen zijn dat alles urgent is, dat gewichten niemand kan uitleggen en dat de ranglijst steeds wordt omgegooid. Een kleine set criteria en een lijst die pas bij nieuwe feiten verandert helpen juist.',
+          why: 'Valkuilen zijn dat alles urgent is, dat niemand de gewichten kan uitleggen en dat de ranglijst steeds wordt omgegooid. Bundelen met vervanging en een tweede getal per schaarse eenheid zijn juist goede redenen om van de score af te wijken.',
         },
       ],
       practice: [
@@ -1842,6 +1848,7 @@ export default {
       title: 'Van plan naar gebouwd net',
       pre: [
         {
+          lintOk: 'Duur en schaars koper haalt het nieuws, dus het lijkt de oorzaak; de les wijst mensen en ploegen aan.',
           q: 'Een netbeheerder verdubbelt zijn budget voor netuitbreiding. Waarom levert dat niet twee keer zoveel gebouwd net op?',
           options: ['Het aantal mensen en ploegen dat het werk kan doen', 'Aannemers die bij meer werk hun tarieven verhogen', 'De ACM die het extra geld pas na een jaar vrijgeeft', 'Koper en aluminium die door de vraag schaarser worden'],
           answer: 'Het aantal mensen en ploegen dat het werk kan doen',
@@ -1935,6 +1942,7 @@ export default {
           why: 'De voorbereiding is een capaciteit: mensen maal klussen per week maal werkweken. Herstelwerk kost elke keer opnieuw voorbereidingstijd en verlaagt wat er netto uitkomt.',
         },
         {
+          lintOk: 'Een wettelijke plicht is een geloofwaardige reden voor standaarden; hij verklaart alleen niet waarom het sneller gaat.',
           q: 'Waarom versnellen standaardontwerpen de uitbreiding van het net van een netbeheerder?',
           options: ['De ACM verplicht ze sinds de Energiewet', 'Minder ontwerp, inkoop in bulk, snellere ploegen', 'Ze maken een graafvergunning overbodig', 'Ze maken kabel per meter goedkoper bij de fabriek'],
           answer: 'Minder ontwerp, inkoop in bulk, snellere ploegen',
@@ -2275,6 +2283,7 @@ export default {
           why: 'Aftoppen is een vaste vorm van terugregelen: de kleinere aansluiting houdt park A ook tegen als de streng ruimte heeft. Park B regelt terug als erom gevraagd wordt, dus bij ruimte op de streng kan het volop leveren.',
         },
         {
+          lintOk: 'Capaciteitskaarten zijn ook een gezamenlijk product van de netbeheerders; ze worden met GOPACS verward.',
           q: 'Waar wordt GOPACS vooral voor gebruikt?',
           hint: 'GOPACS is iets wat de netbeheerders delen. Welk probleem kunnen ze alleen met hulp van marktpartijen oplossen?',
           options: ['Capaciteitskaarten van het net publiceren', 'Aansluitkosten factureren aan nieuwe klanten', 'Redispatch inkopen als er congestie is', 'Kabelwerk van de netbeheerders plannen'],
@@ -2288,10 +2297,10 @@ export default {
           why: 'Snijd je in die paar uur, dan kun je het net in alle andere uren veel beter benutten.',
         },
         {
-          q: 'Wat is het grootste praktische risico van flexcontracten?',
-          options: ['Ze vragen de klant om een zwaardere netaansluiting', 'De klant regelt niet echt terug als het moet', 'Ze verhogen de spanning aan het eind van de streng', 'Ze vragen om een nieuw onderstation'],
+          q: 'Wat is voor een netbeheerder het grootste praktische risico van flexcontracten?',
+          options: ['Ze vragen de klant om een zwaardere netaansluiting', 'De klant regelt niet echt terug als het moet', 'De landelijke balans raakt verstoord zodra de klant terugregelt', 'De kabel mag tijdens de looptijd van het contract niet worden verzwaard'],
           answer: 'De klant regelt niet echt terug als het moet',
-          why: 'Flex is alleen echt als het geleverd en gemeten wordt; anders raakt de kabel alsnog overbelast.',
+          why: 'Flex is alleen echt als het geleverd en gemeten wordt; anders raakt de kabel alsnog overbelast. Verzwaren mag ondertussen gewoon doorgaan, en bij redispatch houdt een tegenbod de balans in orde.',
         },
         {
           q: 'Koppel elk contract aan wat het regelt.',
@@ -2459,9 +2468,9 @@ export default {
         },
         {
           q: 'Een batterij tekent een contract dat 85% van de tijd transport garandeert. Wat levert hij in?',
-          options: ['Zijn invoeding, tot het contract afloopt', 'Garantie in de overige 15% van de tijd', 'Zijn recht op een aansluiting op het net van TenneT', 'Niets: het is gratis extra ruimte'],
+          options: ['Zijn invoeding, tot het contract afloopt', 'Garantie in de overige 15% van de tijd', '15% van zijn vermogen, het hele jaar door', 'Zijn vrijheid om op de day-aheadmarkt te handelen'],
           answer: 'Garantie in de overige 15% van de tijd',
-          why: 'In die uren mag de netbeheerder hem beperken, en daarom kan hij eerder aangesloten worden.',
+          why: 'In die uren mag de netbeheerder hem beperken, en daarom kan hij eerder aangesloten worden. De 15% gaat over uren, niet over een kleiner vermogen; daarbuiten mag hij gewoon handelen.',
         },
         {
           q: 'Een netbeheerder zet een batterij in bij een knelpunt. Waar helpt die het net? Kies alle juiste.',
