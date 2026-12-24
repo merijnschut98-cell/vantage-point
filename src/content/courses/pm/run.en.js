@@ -2470,7 +2470,7 @@ export default {
           q: 'In month four someone asks: “Who actually decided that?” Why do you keep a decision log?',
           options: ['To show in an audit that the project complied with the rules', 'To stop closed discussions from being reopened later', 'To record who gets the blame if a decision turns out badly', 'To make the minutes of the meeting unnecessary'],
           answer: 'To stop closed discussions from being reopened later',
-          why: 'You can show what was decided, by whom and why, and which options were rejected. It is not a blame register and does not replace the minutes.',
+          why: 'You can show what was decided, by whom and why, and which options were rejected. It is not a blame register and does not replace the minutes. By month four, everyone fondly remembers the version they wanted themselves.',
         },
         {
           q: 'Two department heads cannot agree on the order of the lines and the decision is stuck. You are going to escalate. What do you do?',

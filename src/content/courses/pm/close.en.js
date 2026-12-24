@@ -2977,7 +2977,7 @@ export default {
             "Pick six and put the rest in the lessons report, without owners"
           ],
           "answer": "Pick three, each with an owner and a place in the template or the checklist",
-          "why": "Three lessons that land in the work change more than eighteen that stay in a report. Six lessons without an owner get no further than the report, and every lesson added makes follow-up heavier."
+          "why": "Three lessons that land in the work change more than eighteen that stay in a report. Six lessons without an owner get no further than the report, and every lesson added makes follow-up heavier. Eighteen lessons on sticky notes are, a month later, mainly eighteen sticky notes."
         }
       ],
       "practice": [

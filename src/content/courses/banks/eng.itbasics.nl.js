@@ -186,7 +186,7 @@ export default {
       q: "Een fabriek bewaart nachtelijke back-ups van haar bestandsserver op een netwerkschijf in dezelfde serverruimte. Elke vrijdag zet de IT-manager bovendien een kopie op een tape die hij naar een bankkluis brengt. In een nacht van woensdag versleutelt ransomware, draaiend met het beheerdersaccount, de bestandsserver en de netwerkschijf. Welke back-up is nog bruikbaar?",
       options: ["De tape in de kluis, want de ransomware kon er via het netwerk of met het beheerdersaccount niet bij","De nachtelijke kopie op de netwerkschijf, want die schijf is een ander apparaat dan de bestandsserver","De nieuwste nachtelijke kopie, want ransomware heeft een dag nodig voordat hij aan back-ups begint","Ook de tape: met beheerdersrechten wijzigt de ransomware ook wat extern wordt bewaard"],
       answer: "De tape in de kluis, want de ransomware kon er via het netwerk of met het beheerdersaccount niet bij",
-      why: "Ransomware met beheerdersrechten versleutelt elke back-up die hij kan bereiken, en de netwerkschijf is met dat account bereikbaar. Een kopie die buiten bereik staat, zoals een tape in een kluis, overleeft het (net als een kopie die een tijd niet te wijzigen is). De prijs is dat de tape een week oud is: er gaat tot een week aan data verloren.",
+      why: "Ransomware met beheerdersrechten versleutelt elke back-up die hij kan bereiken, en de netwerkschijf is met dat account bereikbaar. Een kopie die buiten bereik staat, zoals een tape in een kluis, overleeft het (net als een kopie die een tijd niet te wijzigen is). De prijs is dat de tape van vrijdag is: alles van daarna, zo’n vijf dagen, gaat verloren.",
     },
     {
       id: "b18",

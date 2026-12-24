@@ -487,7 +487,7 @@ export default {
             'Dat de doos met een andere vervoerder terugkwam',
             'Dat de handleiding in mei nog helemaal is vernieuwd',
           ],
-          why: 'Het briefje en de plek van de handleiding dragen het punt. Dat hij in mei is vernieuwd, gaat ook over de handleiding, maar niet over waar hij ligt. Haal je dat weg, samen met de lunch en de vervoerder, dan valt er niets om.',
+          why: 'Het briefje en de plek van de handleiding dragen het punt. Dat hij in mei is vernieuwd, gaat ook over de handleiding, maar niet over waar hij ligt. Haal je dat weg, samen met de lunch en de vervoerder, dan valt er niets om. Die lunch was vast goed, alleen doet hij niets voor je punt.',
         },
         {
           q: 'Je vertelde over die nacht. De plantmanager vraagt: “Is dat nou een keer of gebeurt dat vaker?” Je hebt vier meldingen sinds september geteld. Wat zeg je?',

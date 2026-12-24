@@ -2951,7 +2951,7 @@ export default {
             "De pc’s uitzetten tot het patchvenster"
           ],
           "answer": "Samen met productie en de bouwer beslissen of het eerder moet",
-          "why": "Kritieke lekken wachten niet altijd op het venster. De beslissing nemen je samen met productie, die de stilstand draagt, en de bouwer, die weet wat de patch met de software doet. Op je telefoon kun je wekenlang op “herinner me morgen” tikken. Bij een ernstig lek op de vloer hoort uitstellen een besluit te zijn dat iemand vandaag bewust neemt."
+          "why": "Kritieke lekken wachten niet altijd op het venster. De beslissing neem je samen met productie, die de stilstand draagt, en de bouwer, die weet wat de patch met de software doet. Op je telefoon kun je wekenlang op “herinner me morgen” tikken. Bij een ernstig lek op de vloer hoort uitstellen een besluit te zijn dat iemand vandaag bewust neemt."
         }
       ],
       "practice": [
@@ -2965,14 +2965,14 @@ export default {
             ],
             [
               "Een herstart legt de lijn stil",
-              "Patchen in een geplant patchvenster"
+              "Patchen in een gepland patchvenster"
             ],
             [
               "Een patch kan de software van de bouwer breken",
               "Alleen vrijgegeven patches installeren"
             ]
           ],
-          "why": "Een pc die niet gepatcht kan worden, vraagt een compenserende maatregel, een herstart hoort in een gepland venster, en een ongetest patch kan de software breken, daarom installeer je alleen vrijgegeven patches."
+          "why": "Een pc die niet gepatcht kan worden, vraagt een compenserende maatregel, een herstart hoort in een gepland venster, en een ongeteste patch kan de software breken, daarom installeer je alleen vrijgegeven patches."
         },
         {
           "q": "Welke van deze zijn levenscyclusstatussen van een systeem?",

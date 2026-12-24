@@ -253,7 +253,7 @@ export default {
       id: 'b24',
       topic: 'cables',
       level: 2,
-      source: { lesson: 'eng.transformers.faults', quote: 'They open the switches on both sides of that section and close the normally open point, so the healthy part is fed from the other side.' },
+      source: { lesson: 'eng.transformers.faults', quote: 'Then the substation breaker goes back in for the stations before the fault, and the normally open point closes for the stations beyond it.' },
       q: 'A feeder from substation S runs past stations 1 to 6 in a line; its normally open point lies between station 6 and station 7 of another feeder. The breaker at S trips. The fault indicators at stations 1, 2 and 3 show that fault current passed; those at 4, 5 and 6 do not. Which switching restores the most customers soonest?',
       options: ['Isolate the cable between 3 and 4, close the breaker at S again, and close the open point to feed 4, 5 and 6', 'Close the open point at once, so that the six stations are fed from the other feeder and the cable can be isolated later', 'Close the breaker at S again straight away, since the fault current has stopped flowing', 'Open the switches on both sides of the cable between 4 and 5, then close the open point'],
       answer: 'Isolate the cable between 3 and 4, close the breaker at S again, and close the open point to feed 4, 5 and 6',
@@ -320,7 +320,7 @@ export default {
       q: 'A 10 kV cable route has a table rating of 300 A at 15 °C soil. On about ten winter evenings a year the feeder carries 330 A for three hours. The soil there is moist and about 8 °C, the route has no crossings and the cable is 20 years old. What is the best first step?',
       options: ['Add the 30 A to the rating, since the table already holds a large margin', 'Reinforce the route at once, since a load above the table rating is not allowed on a cable that is already 20 years old', 'Move the peaks to the summer, when the warmer ground conducts heat better', 'Calculate the conductor temperature for this peak and the real soil: cold soil and a short peak may leave room'],
       answer: 'Calculate the conductor temperature for this peak and the real soil: cold soil and a short peak may leave room',
-      why: 'The table rating assumes 15 °C soil and a continuous load. Moist soil at 8 °C and a peak of three hours, which a slowly heating cable can absorb, may leave room for 330 A, but only a calculation or a DTS measurement shows it. Reinforcing at once may be wasted money; adding the 30 A unchecked ignores the age of the cable; warm summer ground conducts heat worse, not better.',
+      why: 'The table rating assumes 15 °C soil and a continuous load. Moist soil at 8 °C and a peak of three hours, which a slowly heating cable can absorb, may leave room for 330 A, but only a calculation or a DTS measurement shows it. Reinforcing at once may be wasted money; adding the 30 A unchecked counts on a margin nobody has calculated; warm summer ground leaves less room for heat, not more.',
     },
     // ---- supply: Connections, standards and supply ----
     {

@@ -2165,7 +2165,7 @@ export default {
             'Het bewaren voor het eind van het overleg',
           ],
           answer: 'Eén zin, en dan een vraag die het teruggeeft',
-          why: 'Ervaring werkt als brug naar hun verhaal, niet als vervanging ervan.',
+          why: 'Ervaring werkt als brug naar hun verhaal, niet als vervanging ervan. Het verhaal over je vorige klant is zelden zo kort als je denkt.',
         },
         {
           kind: 'match',

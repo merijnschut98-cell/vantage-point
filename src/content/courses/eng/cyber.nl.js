@@ -1211,7 +1211,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Een voedingsfabriek heeft kantoor, een DMZ, fabrieksbrede systemen (MES, historian), drie productielijnen en een ammoniakkoeling met een veiligheidssysteem.\n\nStap 1, zones: kantoor, DMZ, fabriekssystemen, lijn 1, lijn 2, lijn 3, koeling met veiligheidssysteem: zeven zones. Stap 2, conduits: kantoor–DMZ, DMZ–fabriekssystemen, fabriekssystemen naar elke lijn (drie), fabriekssystemen–koeling: zes conduits. Stap 3: de koeling stuurt alleen meetwaarden naar buiten, dus daar komt een data-diode. Stap 4: per conduit noteren welke poorten en welke richting."
+            "text": "Een voedingsfabriek heeft kantoor, een DMZ, fabrieksbrede systemen (MES, historian), drie productielijnen en een ammoniakkoeling met een veiligheidssysteem.\n\nStap 1, zones: kantoor, DMZ, fabriekssystemen, lijn 1, lijn 2, lijn 3, koeling, veiligheidssysteem van de koeling: acht zones. Stap 2, conduits: kantoor–DMZ, DMZ–fabriekssystemen, fabriekssystemen naar elke lijn (drie), fabriekssystemen–koeling, koeling–veiligheidssysteem: zeven conduits. Stap 3: de koeling stuurt alleen meetwaarden naar buiten, dus daar komt een data-diode. Stap 4: per conduit noteren welke poorten en welke richting."
           },
           "ask": [
             "r1"
@@ -1414,7 +1414,7 @@ export default {
           ],
           "example": {
             "kind": "faded",
-            "text": "Een celzone heeft als doelniveau, per fundamentele eis van 1 tot 7: 2, 2, 2, 1, 3, 2, 2. Het nieuwe HMI dat je wilt plaatsen heeft als capaciteitsniveau: 1, 2, 2, 1, 2, 2, 2. Eis 1 (identificatie en authenticatie) blijft achter omdat het HMI alleen een gedeelde login kent.",
+            "text": "Een celzone heeft als doelniveau, per fundamentele eis van 1 tot 7: 2, 2, 2, 1, 3, 2, 2. De nieuwe HMI die je wilt plaatsen heeft als capaciteitsniveau: 1, 2, 2, 1, 2, 2, 2. Eis 1 (identificatie en authenticatie) blijft achter omdat de HMI alleen een gedeelde login kent.",
             "ask": "Bij welke fundamentele eisen schiet het HMI tekort, en welke maatregel past bij elk?",
             "reveal": "Twee gaten: eis 1 (capaciteit 1, doel 2) en eis 5, beperkte datastroom (capaciteit 2, doel 3).\n\nEis 1: persoonlijke logins via een centrale voorziening, of een compenserende maatregel zoals inloggen met een badge op een laag ervoor. Eis 5: oplossen op zoneniveau, met een conduit met strikte firewallregels of een data-diode. De andere vijf eisen worden gehaald."
           },
@@ -1894,7 +1894,7 @@ export default {
             "Experts discussiëren over de lasten voor middelgrote bedrijven tegen de noodzaak, nu ransomware fabrieken stillegt.\n\nTypische fout: het zien als een IT-project. De wet legt de verantwoordelijkheid juist bij het bestuur, en de maatregelen raken ook inkoop, productie en HR. Scherpe vraag: “Hebben we vastgesteld of we onder de Cyberbeveiligingswet vallen, en staan we geregistreerd bij het NCSC?”"
           ],
           "why": [
-            "De maatregelen raken inkoop, productie en HR, en alleen de directie kan daar overheen beslissen. Daarom legt de wet de verantwoordelijkheid bij de directie, en schiet een puur IT-aanpak tekort."
+            "De maatregelen raken inkoop, productie en HR, en alleen de directie kan daar overheen beslissen. Daarom legt de wet de verantwoordelijkheid bij de directie, en schiet een pure IT-aanpak tekort."
           ],
           "simpler": [
             "Denk aan veiligheid op het werk. Die hoort niet bij één afdeling; de directeur is aanspreekbaar en elke afdeling doet mee. De cyberwet behandelt beveiliging net zo: de directie is verantwoordelijk, en de eerste stappen gaan over wie het beheert en wat er ontbreekt."
@@ -2696,7 +2696,7 @@ export default {
       "situation": {
         "scene": "Vrijdagmiddag bij een machinebouwer: IT vermoedt dat een aanvaller binnen is, maar weet het nog niet zeker. De IT-manager wil maandag pas beslissen of het gemeld moet worden: “Eerst zekerheid.”",
         "ask": "Wat adviseer je?",
-        "model": "Als het significant is, loopt de klok van 24 uur al sinds IT het vermoeden kreeg, en maandag is te laat. Laten we nu met directie en IT beslissen of het significant kan zijn. Zo ja, dan sturen we vandaag een korte vroegtijdige waarschuwing; die mag onvolledig zijn en vullen we binnen 72 uur aan.",
+        "model": "Wachten tot maandag kan niet: zodra we weten dat het incident significant is, loopt de klok van 24 uur, ook in het weekend. Laten we nu met directie en IT beslissen of het significant kan zijn. Zo ja, dan sturen we vandaag een korte vroegtijdige waarschuwing; die mag onvolledig zijn en vullen we binnen 72 uur aan.",
         "rubric": [
           "Legt uit dat de klok loopt vanaf bewustwording",
           "Stelt een snelle beslissing over significant voor, met directie",
@@ -3091,7 +3091,7 @@ export default {
           "options": [
             "Een training waarin operators leren hoe het crisisteam het incidentplan uitvoert",
             "Een echte aanval laten uitvoeren door een extern bedrijf",
-            "Een herstelsoefening waarbij de back-ups op een testserver worden teruggezet",
+            "Een hersteloefening waarbij de back-ups op een testserver worden teruggezet",
             "Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken"
           ],
           "answer": "Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken",

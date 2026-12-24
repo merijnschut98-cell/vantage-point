@@ -3172,7 +3172,7 @@ export default {
             'Help with review, so an item gets done',
           ],
           answer: 'Help with review, so an item gets done',
-          why: 'Swarming: finishing together instead of starting something new. That way something gets done sooner.',
+          why: 'Swarming: finishing together instead of starting something new. That way something gets done sooner. Kanban teams have a line for it: stop starting, start finishing.',
         },
         {
           q: 'Why does a WIP limit make the bottleneck visible?',

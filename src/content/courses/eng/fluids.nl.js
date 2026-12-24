@@ -445,7 +445,7 @@ export default {
           q: 'Een operator wil een klep in een lange vloeistofleiding in een seconde laten dichtgaan. Waarom laten engineers zulke kleppen juist langzaam sluiten?',
           options: ['Om de zitting van de klep te sparen, die sneller slijt als hij dichtklapt', 'Omdat snelle kleppen veel duurder zijn in aanschaf', 'Om de debietmeter in de leiding genoeg tijd te geven om te stabiliseren', 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt'],
           answer: 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt',
-          why: 'Snel sluiten zet de vloeistof plotseling stil; de drukstoot volgens Joukowsky kan tientallen bar halen.',
+          why: 'Snel sluiten zet de vloeistof plotseling stil; de drukstoot volgens Joukowsky kan tientallen bar halen. Thuis hoor je het soms: de wasmachine klapt een klep dicht en de leiding geeft een bonk.',
         },
         {
           q: 'Welke uitspraken over regelkleppen in een koelwatercircuit met een centrifugaalpomp kloppen? Kies alles wat past.',

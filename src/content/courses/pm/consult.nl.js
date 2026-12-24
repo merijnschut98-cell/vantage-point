@@ -1404,7 +1404,7 @@ export default {
             'Dan kun je de diagnose helemaal overslaan',
           ],
           answer: 'Klanten vertellen je dan eerder wat er echt speelt',
-          why: 'In een persoonlijke relatie met vertrouwen komt het echte probleem eerder boven.',
+          why: 'In een persoonlijke relatie met vertrouwen komt het echte probleem eerder boven. Artsen kennen het als het deurknopfenomeen: de echte klacht komt met de hand al op de klink.',
         },
         {
           q: 'Een verandering is te rommelig om vooraf helemaal uit te plannen. Wat is in die situatie een adaptieve stap?',

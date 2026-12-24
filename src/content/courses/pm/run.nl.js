@@ -2470,7 +2470,7 @@ export default {
           q: 'In maand vier vraagt iemand: “Wie heeft dat eigenlijk besloten?” Waarom houd je een besluitenlijst bij?',
           options: ['Om bij een audit te laten zien dat het project aan de regels voldeed', 'Om te voorkomen dat afgesloten discussies later weer opengaan', 'Om vast te leggen wie de schuld krijgt als een besluit verkeerd uitpakt', 'Om het verslag van het overleg overbodig te maken'],
           answer: 'Om te voorkomen dat afgesloten discussies later weer opengaan',
-          why: 'Je kunt laten zien wat er besloten is, door wie en waarom, en welke opties afvielen. Het is geen schuldregister en geen vervanging van het verslag.',
+          why: 'Je kunt laten zien wat er besloten is, door wie en waarom, en welke opties afvielen. Het is geen schuldregister en geen vervanging van het verslag. In maand vier herinnert iedereen zich graag de versie die hij zelf wilde.',
         },
         {
           q: 'Twee afdelingshoofden komen er niet uit over de volgorde van de lijnen en het besluit loopt vast. Jij gaat escaleren. Wat doe je?',

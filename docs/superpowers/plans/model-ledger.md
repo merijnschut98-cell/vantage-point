@@ -1251,3 +1251,15 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Hard cases overdracht and proefje written | sonnet | 49 | 26 min | 265k | blind review next |
 | 2026-12-24 | "Also defensible": 554 bank items read, 366 lose the mark | opus | 69 | 33 min | 155k | conflicts with dev, back to the same agent |
 | 2026-12-24 | Design: everything in cards | fable | 74 | 82 min | 292k | one or two choices for Merijn |
+| 2026-12-24 | Playful touches, fourth batch (20 lessons) | sonnet | 54 | 114 min | 259k | reviewed by the integrator, three wordings changed, merged |
+| 2026-12-24 | Switchgear interlock sentence, review of 27 grid and IT repairs | opus | 57 | 56 min | 313k | merged; film re-render by the integrator, upload by Merijn |
+| 2026-12-24 | "Dit ken ik al" as cards, 30 XP, all levels | opus | 98 | 115 min | 353k | built; opus review running |
+| 2026-12-24 | Review of the storage and sync hardening | opus | 49 | 75 min | 284k | merge; four small gaps repaired; healthy states proved identical |
+| 2026-12-24 | Best-answer questions: 499 read, 391 stay, 176 explanations say why the best wins | opus | 56 | 24 min | 205k | review next |
+| 2026-12-24 | Review of four hard cases (two partly blind) | opus | 25 | 9 min | 224k | good after repairs; one more truly blind look running |
+| 2026-12-24 | Truly blind look at two cases (shuffled, no hints) | opus | - | 3 min | - | useful; repairs sent back |
+| 2026-12-24 | Review of 176 best-answer explanations and 108 removed labels | opus | 41 | 21 min | 343k | merge; 9 repairs, 2 labels back |
+| 2026-12-24 | 38 best-answer questions in eight Projects banks | sonnet | 30 | 24 min | 349k | blind review next |
+| 2026-12-24 | Hard cases lasstroom and aansluiting written | sonnet | 51 | 14 min | 241k | blind review next |
+| 2026-12-24 | Blind review of 38 Projects best-answer questions | opus | 25 | 10 min | 255k | 37 of 38 best equal; 21 repaired; second blind look by the integrator |
+| 2026-12-24 | Blind review of cases lasstroom and aansluiting | opus | 31 | 11 min | 195k | 12 of 12 best found; five options rewritten, looked at blind by the integrator |

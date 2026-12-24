@@ -445,7 +445,7 @@ export default {
           q: 'An operator wants a valve on a long liquid line to close in one second. Why do engineers make such valves close slowly instead?',
           options: ['To spare the valve seat, which wears faster when it slams shut', 'Because fast-acting valves cost far more to buy', 'To give the flow meter in the line enough time to settle down', 'To avoid a surge that bursts gaskets and loosens supports'],
           answer: 'To avoid a surge that bursts gaskets and loosens supports',
-          why: 'A fast closure stops the liquid suddenly; the Joukowsky surge can reach tens of bar.',
+          why: 'A fast closure stops the liquid suddenly; the Joukowsky surge can reach tens of bar. You sometimes hear it at home: the washing machine snaps a valve shut and the pipe gives a thud.',
         },
         {
           q: 'Which statements about control valves in a cooling water circuit with a centrifugal pump are right? Choose all that apply.',

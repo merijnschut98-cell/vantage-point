@@ -3216,7 +3216,7 @@ export default {
             'A stainless steel: 17% chromium, 12% nickel, 2% molybdenum',
           ],
           answer: 'A stainless steel: 17% chromium, 12% nickel, 2% molybdenum',
-          why: 'X marks a high-alloyed steel with plain percentages; the 2 at the start is 0.02% carbon. It is 1.4404, known as 316L.',
+          why: 'X marks a high-alloyed steel with plain percentages; the 2 at the start is 0.02% carbon. It is 1.4404, known as 316L. Stainless bolts show the family too: A4 is the 316 side, with molybdenum, A2 the 304 side.',
         },
         {
           q: 'A designer chooses EN AW-6082-T6 for a welded aluminium frame. What is true about the name and the welding? Select all that apply.',
