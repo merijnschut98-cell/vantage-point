@@ -122,7 +122,7 @@ export default {
       q: 'A consultant proposes a fee of which 40% is a success fee on savings that she helps to calculate. Which safeguard for her independence is best?',
       options: [
         'Agree in writing, before the work starts, that the client’s controller sets the method and does the calculation',
-        'Add a sentence to the final report stating that part of her fee depends on the savings, so that readers can see the interest',
+        'Add a sentence to the final report stating that part of her fee depends on the savings',
         'Have a colleague from her own firm review the savings calculation before it is invoiced',
         'Round savings figures down by a tenth, so that the client sees a cautious claim, however the project turns out'
       ],

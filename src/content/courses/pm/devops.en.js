@@ -3679,7 +3679,7 @@ export default {
             'A poster that says how the failure must be reported',
             'A request for permission to change the system',
             'One sheet with the problem, the cause and the approach',
-            'A list of failures that keep coming back, from serious to less serious',
+            'A list of the team’s failures, from serious to less serious',
           ],
           answer: 'One sheet with the problem, the cause and the approach',
           why: 'One sheet (as big as two sheets of A4) forces you to be brief and to make the steps fit. At Toyota you discuss it with a coach, who keeps asking. It is about the thinking, not the filling in.',
