@@ -13,7 +13,7 @@ export default {
       q: "Marieke and Tom read the same text. Counting the pauses, Marieke’s speaking pace is lower than Tom’s. With the pauses left out, they are about equally fast. Why is that?",
       options: ["Marieke uses longer words than Tom, so the syllables take more time to pronounce","Tom had read the text more often, which raises the speaking rate","Marieke pauses more, and between the pauses the two talk about equally fast","One of the two measurements is wrong, as they both measure the same speaking pace"],
       answer: "Marieke pauses more, and between the pauses the two talk about equally fast",
-      why: "The speaking rate counts the pauses in and the articulation rate leaves them out. If the second is equal and the first is lower, there are more or longer pauses. Both numbers count syllables, so word length plays no part, and the two measurements do not contradict each other.",
+      why: "With the pauses counted in it is called the speaking rate, without them the articulation rate. If only the speaking rate is lower, the difference lies in more or longer pauses. It is not the words, because they read the same text. Nor do the two measurements contradict each other: they measure different things.",
     },
     {
       id: "b2",
@@ -54,7 +54,7 @@ export default {
       q: "After a take a colleague says: “I said ‘um’ right before my key point, so that take failed.” What is the best answer?",
       options: ["Right, a take with an “um” does not count, so you record it again from the start","Replace it with a small word such as “so” or “you know”, which sounds more finished","An “um” is no mistake: listen back to where it was and swap it for silence next time","Say that sentence faster next time, so that the “um” is hardly heard by the listener"],
       answer: "An “um” is no mistake: listen back to where it was and swap it for silence next time",
-      why: "In the free exercise an “um” is not a mistake. You listen back to where it sat and try to replace it with silence in the next take: finish the phrase, close your mouth and breathe in calmly through your nose. Another filler or speaking faster does not remove the problem.",
+      why: "An “um” is not a mistake, but a silence sounds calmer. Listen back to where it was and try to be silent there next time: finish the phrase, close your mouth and breathe in calmly through your nose. Another filler or speaking faster does not remove the problem.",
     },
     {
       id: "b6",
@@ -85,7 +85,7 @@ export default {
       q: "A colleague wants the key number to stand out and drags every word of it out. What is the best tip?",
       options: ["Drag the words out even longer, so that the number cannot be missed","Say the number at the normal pace but louder than the rest, so it stands out from the sentence around it","Slow down the words before the number, so that the number itself can go briskly and listeners notice the change","Give the vowels a little more time and let a silence before the number do the work"],
       answer: "Give the vowels a little more time and let a silence before the number do the work",
-      why: "Slower is not dragging. You give the vowels a little more time and let the silence before the number do the work. Dragging the words out just sounds sluggish, and the lesson does not ask for a louder number: the slower pace with a silence is what shows that it counts.",
+      why: "If you drag out every word, it all sounds equally slow and the number does not stand out. Talking louder quickly sounds angry. Give the vowels of the number a little more time and be silent for a moment just before it: then the listener hears that something important is coming.",
     },
     {
       id: "b9",
@@ -127,9 +127,9 @@ export default {
       level: 4,
       source: {"lesson":"speak.voice.silence","quote":"Someone listening in a second language needs more time for each group."},
       kind: "match",
-      q: "How long you stay silent depends on who is listening and what is going on. Match each situation to what you then do with your silences and sentences.",
-      pairs: [["A colleague who reads silence as disapproval","Keep your silences shorter"],["Listeners who follow in a second language","Shorter chunks per sentence and slightly longer pauses"],["A crisis or heavy time pressure","Keep the silence short, or name it"],["You just made your own proposal and the room is quiet","Say it and stop, do not repeat or soften it"]],
-      why: "Silence is a choice that you tune to who is listening. People who read silence as disapproval get shorter silences. Listeners in a second language need shorter chunks and longer pauses. Under time pressure or in a crisis you keep the silence short or name it. And after a proposal of your own you say it and stop: filling the silence with repeating or softening makes your proposal smaller.",
+      q: "How long you stay silent depends on who is listening and what is going on. Match each situation with the best thing to do.",
+      pairs: [["A colleague who reads silence as disapproval","Stay silent for less time, so he does not think you disagree"],["Listeners who follow in a second language","Talk in shorter chunks, with slightly longer pauses"],["A crisis or heavy time pressure","Keep the silence short, or say you are thinking, as there is a rush"],["You just made your own proposal and the room is quiet","Wait, and do not repeat or soften your proposal"]],
+      why: "If someone reads silence as disapproval, shorter silences help. Someone listening in a second language needs more time instead. In a rush you keep the silence short, or say that you are thinking, so nobody believes you are stuck. After a proposal of your own you wait: repeating or softening makes it smaller.",
     },
     // ---- pitch ----
     {
@@ -180,10 +180,11 @@ export default {
       topic: "pitch",
       level: 2,
       source: {"lesson":"speak.voice.stress","quote":"Going louder alone can quickly sound like getting angry, and it costs your voice more effort."},
-      q: "A colleague wants the most important words, the key words, to stand out, so he keeps saying them louder. After a long meeting his voice is tired, and the team finds that he sounds angry. What do you advise?",
-      options: ["Keep the pitch even and say the key words faster, so they slide into the sentence, which relaxes the voice","Give the key word a slight rise in pitch and a little more time, and keep the volume moderate","Make just the single most important word louder, and keep the others at normal volume, so the emphasis is clear","Lower the voice on the key words and keep the speed the same"],
-      answer: "Give the key word a slight rise in pitch and a little more time, and keep the volume moderate",
-      why: "You can make a word stand out with pitch, length or volume, but mostly the first two. Going louder alone quickly sounds like anger and costs your voice more effort. A slight rise on the vowel of the key word and a fraction longer is usually enough.",
+      kind: "mc",
+      q: "A colleague records the same sentence twice. First he says “nine o’clock” much louder than the rest. Then he says it slightly higher and slightly longer. Both times the hour stands out. Why do you recommend the second way?",
+      options: ["A higher voice sounds more expert than a voice that stays on one note","Louder soon sounds angry, and it takes more effort from your voice too","Higher and longer makes the whole sentence calmer, other words included","Louder stands out less, as the listener gets used to the volume at once"],
+      answer: "Louder soon sounds angry, and it takes more effort from your voice too",
+      why: "You can make a word stand out with pitch, length or volume. A little higher and a little longer is usually enough, and it simply sounds friendly. If a word mostly gets louder, a listener soon hears anger, and after a lot of talking it tires your voice.",
     },
     {
       id: "b18",
@@ -256,9 +257,9 @@ export default {
       level: 1,
       source: {"lesson":"speak.voice.breath","quote":"Do not force anything and do not squeeze out the last air."},
       q: "A colleague wants to prepare their lungs before a talk by holding their breath for half a minute and then breathing fast a few times. What is the best advice?",
-      options: ["Skip both: breathe low and calmly, and do the gentle warm-up instead","Do the hold at a comfortable length, then breathe normally again, and repeat it once more before the talk","Skip the breath hold, but breathe in deeply and fast a few times to fill up before you start","Breathe fast first, then hold, so the lungs are properly filled"],
-      answer: "Skip both: breathe low and calmly, and do the gentle warm-up instead",
-      why: "In the exercises you breathe in calmly, as you always do, and you do not force anything. Breath holds and fast breathing are no part of it: the aim is a calm, even stream of air. Low, calm breathing and a short, gentle warm-up give the voice a good base.",
+      options: ["Skip both: breathe low and calmly, and hum softly for a moment instead","Do the hold at a comfortable length, then breathe normally again, and repeat it once more before the talk","Skip the breath hold, but breathe in deeply and fast a few times to fill up before you start","Breathe fast first, then hold, so the lungs are properly filled"],
+      answer: "Skip both: breathe low and calmly, and hum softly for a moment instead",
+      why: "Talking works best on a calm, even stream of air. Holding your breath and breathing fast do the opposite: they force your breath. Breathing low and calmly and humming softly for a moment get your voice ready to talk.",
     },
     {
       id: "b25",
@@ -344,7 +345,7 @@ export default {
       q: "A colleague has been hoarse for a week and suddenly has trouble breathing. What is the best advice?",
       options: ["Rest the voice for a few days and drink plenty of water first, then see how it goes","Call the GP for an appointment this week, as with any lasting hoarseness","Wait until the hoarseness has lasted three weeks, then contact the GP, and rest meanwhile","Get urgent help straight away; this is not a matter of waiting for three weeks"],
       answer: "Get urgent help straight away; this is not a matter of waiting for three weeks",
-      why: "The three weeks apply to hoarseness without other signs. With trouble breathing you do not wait and you do not make an appointment for later: you get urgent help straight away. The lesson gives general information, not medical advice.",
+      why: "The three weeks apply to hoarseness without other signs. With trouble breathing you do not wait and you do not make an appointment for later: you get urgent help straight away. This is general information, not medical advice.",
     },
     // ---- clarity ----
     {
@@ -353,10 +354,10 @@ export default {
       level: 1,
       source: {"lesson":"speak.voice.volume","quote":"It only shows how much of the take you were making sound."},
       kind: "mc",
-      q: "After the hum exercise a colleague looks at the app and says: “So the app shows that my voice resonates well.” What is true?",
-      options: ["The app judges resonance from the pitch of the hum, so the colleague is right about it","The app measures resonance when the hum is held for the full fifteen seconds in one go","It cannot measure resonance; it only shows how much of the take you made sound","The app compares the hum with a norm and shows a score for it"],
-      answer: "It cannot measure resonance; it only shows how much of the take you made sound",
-      why: "Resonance is the colour and carrying power of your voice, formed in throat, mouth and nose. The app cannot measure it: it shows how much of the take you were making sound. You judge the feeling yourself: does the hum tickle at your lips and nose?",
+      q: "A colleague hums for a while and records it with an app. Then he says: “The app shows that my voice resonates well, so it sounds nice and full.” What is true?",
+      options: ["The app hears from the pitch how full your voice sounds, so the colleague is right","The app measures how full your voice sounds if you hold the hum for fifteen seconds","The app cannot measure that; it only shows in which part of the take you made sound","The app compares the hum with a norm and gives a score for how full it sounds"],
+      answer: "The app cannot measure that; it only shows in which part of the take you made sound",
+      why: "How full your voice sounds is formed in your throat, mouth and nose. An app cannot measure that: it only sees when you were making sound. You can feel it yourself, though: with a soft hum it tickles at your lips and nose.",
     },
     {
       id: "b34",

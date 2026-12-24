@@ -13,7 +13,7 @@ export default {
       q: "Marieke en Tom lezen dezelfde tekst. Met de pauzes meegeteld ligt het spreektempo van Marieke lager dan dat van Tom. Laat je de pauzes weg, dan zijn ze ongeveer even snel. Hoe komt dat?",
       options: ["Marieke gebruikt langere woorden dan Tom, dus de lettergrepen duren langer om te zeggen","Tom had de tekst vaker gelezen, waardoor de spreeksnelheid bij hem hoger uitkomt","Marieke pauzeert meer, en tussen de pauzes praten de twee ongeveer even snel","Een van de twee metingen klopt niet, want ze meten allebei hetzelfde spreektempo"],
       answer: "Marieke pauzeert meer, en tussen de pauzes praten de twee ongeveer even snel",
-      why: "De spreeksnelheid rekent de pauzes mee en de articulatiesnelheid laat ze weg. Is de tweede gelijk en de eerste lager, dan zijn er meer of langere pauzes. Beide getallen tellen lettergrepen, dus woordlengte speelt geen rol, en de twee metingen spreken elkaar niet tegen.",
+      why: "Met de pauzes meegeteld heet het de spreeksnelheid, zonder pauzes de articulatiesnelheid. Is alleen de spreeksnelheid lager, dan zit het verschil dus in meer of langere pauzes. Aan de woorden ligt het niet, want ze lezen dezelfde tekst. De twee metingen spreken elkaar ook niet tegen: ze meten iets anders.",
     },
     {
       id: "b2",
@@ -54,7 +54,7 @@ export default {
       q: "Na een opname zegt een collega: “Ik zei ‘eh’ vlak voor mijn kernpunt, dus die opname is mislukt.” Wat is het beste antwoord?",
       options: ["Klopt, een opname met een “eh” telt niet mee, dus neem hem helemaal opnieuw op","Vervang hem door een woordje als “dus” of “weet je”, dat klinkt afgeronder","Een “eh” is geen fout: luister terug waar hij zat en vervang hem door stilte","Zeg die zin de volgende keer sneller, zodat de “eh” nauwelijks te horen is"],
       answer: "Een “eh” is geen fout: luister terug waar hij zat en vervang hem door stilte",
-      why: "In de vrije oefening is een “eh” geen fout. Je luistert terug waar hij zat en probeert hem bij de volgende opname te vervangen door stilte: maak je zinsstuk af, sluit je mond en adem rustig in door je neus. Een ander stopwoord of sneller praten haalt het probleem niet weg.",
+      why: "Een “eh” is geen fout, maar een stilte klinkt rustiger. Luister terug waar hij zat en probeer daar de volgende keer stil te zijn: maak je zinsstuk af, sluit je mond en adem rustig in door je neus. Een ander stopwoord of sneller praten haalt het probleem niet weg.",
     },
     {
       id: "b6",
@@ -85,7 +85,7 @@ export default {
       q: "Een collega wil dat het kerngetal opvalt en rekt daarom elk woord ervan uit. Wat is de beste tip?",
       options: ["Rek de woorden nog verder uit, zodat het getal niet te missen is","Zeg het getal in het gewone tempo maar luider dan de rest, zodat het opvalt in de zin eromheen","Praat de woorden vóór het getal langzamer, zodat het getal zelf vlot kan gaan en de wisseling opvalt","Geef de klinkers wat meer tijd en laat een stilte vóór het getal het werk doen"],
       answer: "Geef de klinkers wat meer tijd en laat een stilte vóór het getal het werk doen",
-      why: "Trager is niet slepen. Je neemt de klinkers wat meer tijd en laat de stilte vóór het getal het werk doen. De woorden uitrekken klinkt alleen traag, en de les vraagt niet om een luider getal: het langzamere tempo met een stilte laat horen dat het telt.",
+      why: "Rek je elk woord uit, dan klinkt alles even traag en valt het getal niet op. Harder praten klinkt al snel boos. Geef de klinkers van het getal iets meer tijd en wees er vlak vóór even stil: dan hoort de luisteraar dat er iets belangrijks komt.",
     },
     {
       id: "b9",
@@ -127,9 +127,9 @@ export default {
       level: 4,
       source: {"lesson":"speak.voice.silence","quote":"Wie in een tweede taal luistert, heeft meer tijd nodig voor elke groep."},
       kind: "match",
-      q: "Hoe lang je stil bent, hangt af van wie luistert en wat er speelt. Koppel elke situatie aan wat je dan met je stiltes en zinnen doet.",
-      pairs: [["Een collega die stilte als afkeuring leest","Houd je stiltes korter"],["Luisteraars die in een tweede taal meeluisteren","Kortere stukken per zin en iets langere pauzes"],["Een crisis of grote tijdsdruk","Houd de stilte kort, of benoem haar"],["Je deed net een eigen voorstel en het is stil in de zaal","Zeg het en zwijg, niet herhalen of verzachten"]],
-      why: "Stilte is een keuze die je afstemt op wie luistert. Wie stilte als afkeuring leest, krijgt kortere stiltes. Luisteraars in een tweede taal hebben kortere stukken en langere pauzes nodig. Bij tijdsdruk of in een crisis houd je de stilte kort of benoem je haar. En na een eigen voorstel zeg je het en zwijg je: de stilte vullen met herhalen of verzachten maakt je voorstel kleiner.",
+      q: "Hoe lang je stil bent, hangt af van wie luistert en wat er speelt. Koppel elke situatie aan wat je dan het beste doet.",
+      pairs: [["Een collega die stilte als afkeuring leest","Korter stil zijn, zodat hij niet denkt dat je het oneens bent"],["Luisteraars die in een tweede taal meeluisteren","In kortere stukken praten, met iets langere pauzes"],["Een crisis of grote tijdsdruk","Kort stil zijn, of zeggen dat je even nadenkt, want er is haast"],["Je deed net een eigen voorstel en het is stil in de zaal","Wachten, en je voorstel niet herhalen of verzachten"]],
+      why: "Wie stilte als afkeuring leest, help je met kortere stiltes. Wie in een tweede taal luistert, heeft juist meer tijd nodig. Bij haast ben je kort stil, of je zegt dat je nadenkt, zodat niemand denkt dat je vastzit. Na een eigen voorstel wacht je: herhalen of verzachten maakt het kleiner.",
     },
     // ---- pitch ----
     {
@@ -180,10 +180,11 @@ export default {
       topic: "pitch",
       level: 2,
       source: {"lesson":"speak.voice.stress","quote":"Alleen harder gaan kan snel klinken als boos worden, en kost je stem meer moeite."},
-      q: "Een collega wil de belangrijkste woorden, de kernwoorden, laten opvallen en zegt ze daarom steeds harder. Na een lang overleg is zijn stem moe, en het team vindt dat hij boos klinkt. Wat raad je aan?",
-      options: ["Houd de toon gelijk en zeg de kernwoorden sneller, zodat ze in de zin opgaan, wat de stem ontspant","Geef het kernwoord een lichte stijging in toon en iets meer tijd, met gematigd volume","Maak het ene belangrijkste woord luider en houd de andere woorden op normaal volume, zodat het opvalt","Zet de stem lager op de kernwoorden en houd het tempo hetzelfde"],
-      answer: "Geef het kernwoord een lichte stijging in toon en iets meer tijd, met gematigd volume",
-      why: "Je kunt een woord laten opvallen met toon, lengte of volume, maar vooral met de eerste twee. Alleen harder gaan klinkt snel als boosheid en kost je stem meer moeite. Een lichte stijging op de klinker van het kernwoord en een fractie langer is meestal genoeg.",
+      kind: "mc",
+      q: "Een collega neemt dezelfde zin twee keer op. Eerst zegt hij “negen uur” veel harder dan de rest. Daarna zegt hij het iets hoger en iets langer. Beide keren valt de tijd op. Waarom raad je hem de tweede manier aan?",
+      options: ["Een hogere stem klinkt deskundiger dan een stem die op één toon blijft","Harder klinkt al snel boos, en het kost je stem ook nog meer moeite","Hoger en langer maakt je hele zin rustiger, ook de woorden eromheen","Harder valt minder op, want de luisteraar went meteen aan het volume"],
+      answer: "Harder klinkt al snel boos, en het kost je stem ook nog meer moeite",
+      why: "Je kunt een woord laten opvallen met toon, lengte of volume. Een beetje hoger en een beetje langer is meestal genoeg, en het klinkt gewoon vriendelijk. Wordt een woord vooral harder, dan hoort een luisteraar al snel boosheid, en na veel praten wordt je stem er moe van.",
     },
     {
       id: "b18",
@@ -256,9 +257,9 @@ export default {
       level: 1,
       source: {"lesson":"speak.voice.breath","quote":"Forceer niets en pers de laatste lucht er niet uit."},
       q: "Een collega wil de longen voor een praatje voorbereiden door een halve minuut de adem in te houden en daarna een paar keer snel te ademen. Wat is het beste advies?",
-      options: ["Laat beide achterwege: adem laag en rustig, en doe in plaats daarvan de zachte warming-up","Doe het inhouden zolang het comfortabel is en adem daarna weer normaal, en herhaal dat nog een keer voor het praatje","Laat het inhouden achterwege, maar adem een paar keer diep en snel in om je te vullen voordat je begint","Adem eerst snel en houd dan in, zodat de longen goed gevuld zijn"],
-      answer: "Laat beide achterwege: adem laag en rustig, en doe in plaats daarvan de zachte warming-up",
-      why: "Bij de oefeningen adem je rustig in, zoals je altijd doet, en forceer je niets. Adem inhouden en snel ademen horen er niet bij: het gaat om een rustige, gelijkmatige luchtstroom. Laag, rustig ademen en een korte, zachte warming-up geven je stem een goede basis.",
+      options: ["Laat beide achterwege: adem laag en rustig, en neurie in plaats daarvan even zacht","Doe het inhouden zolang het comfortabel is en adem daarna weer normaal, en herhaal dat nog een keer voor het praatje","Laat het inhouden achterwege, maar adem een paar keer diep en snel in om je te vullen voordat je begint","Adem eerst snel en houd dan in, zodat de longen goed gevuld zijn"],
+      answer: "Laat beide achterwege: adem laag en rustig, en neurie in plaats daarvan even zacht",
+      why: "Praten gaat het best op een rustige, gelijkmatige luchtstroom. Met je adem inhouden en snel ademen forceer je juist je adem. Laag en rustig ademen en even zacht neuriën maken je stem klaar om te praten.",
     },
     {
       id: "b25",
@@ -344,7 +345,7 @@ export default {
       q: "Een collega is een week schor en heeft plotseling moeite met ademen. Wat is het beste advies?",
       options: ["De stem een paar dagen rust geven en eerst veel water drinken","De huisarts bellen voor een afspraak deze week, zoals bij aanhoudende schorheid","Wachten tot de schorheid drie weken duurt en dan de huisarts bellen","Meteen de huisarts bellen, of 112 als het ernstig is; niet drie weken wachten"],
       answer: "Meteen de huisarts bellen, of 112 als het ernstig is; niet drie weken wachten",
-      why: "De drie weken gelden voor schorheid zonder andere signalen. Bij moeite met ademen wacht je niet en maak je geen afspraak voor later: je belt meteen de huisarts, of 112 als het ernstig is. De les geeft algemene informatie, geen medisch advies.",
+      why: "De drie weken gelden voor schorheid zonder andere signalen. Bij moeite met ademen wacht je niet en maak je geen afspraak voor later: je belt meteen de huisarts, of 112 als het ernstig is. Dit is algemene informatie, geen medisch advies.",
     },
     // ---- clarity ----
     {
@@ -353,10 +354,10 @@ export default {
       level: 1,
       source: {"lesson":"speak.voice.volume","quote":"Hij laat alleen zien welk deel van de opname je geluid maakte."},
       kind: "mc",
-      q: "Na de neuriënoefening kijkt een collega naar de app en zegt: “Dus de app laat zien dat mijn stem goed resoneert.” Wat klopt?",
-      options: ["De app beoordeelt klank aan de hoogte van de neuriën, dus de collega heeft gelijk in dit geval","De app meet klank als je het neuriën de volle vijftien seconden volhoudt zonder te stoppen","Hij kan klank niet meten; hij laat alleen zien welk deel van de opname je geluid maakte","De app vergelijkt het neuriën met een norm en toont er een score voor"],
-      answer: "Hij kan klank niet meten; hij laat alleen zien welk deel van de opname je geluid maakte",
-      why: "Klank is de kleur en draagkracht van je stem, gevormd in keel, mond en neus. De app kan haar niet meten: hij laat zien welk deel van de opname je geluid maakte. Het gevoel beoordeel je zelf: kriebelt het neuriën bij je lippen en neus?",
+      q: "Een collega neuriet een tijdje en neemt dat op met een app. Daarna zegt hij: “De app laat zien dat mijn stem goed resoneert, dus lekker vol klinkt.” Wat klopt?",
+      options: ["De app hoort aan de toonhoogte hoe vol je stem klinkt, dus de collega heeft gelijk","De app meet hoe vol je stem klinkt als je het neuriën vijftien seconden volhoudt","De app kan dat niet meten; hij toont alleen in welk deel van de opname je geluid maakte","De app vergelijkt het neuriën met een norm en geeft een score voor hoe vol het klinkt"],
+      answer: "De app kan dat niet meten; hij toont alleen in welk deel van de opname je geluid maakte",
+      why: "Hoe vol je stem klinkt, wordt gevormd in je keel, mond en neus. Een app kan dat niet meten: hij ziet alleen wanneer je geluid maakte. Je kunt het zelf wel voelen: bij zacht neuriën kriebelt het bij je lippen en neus.",
     },
     {
       id: "b34",
