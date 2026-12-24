@@ -73,7 +73,7 @@ export default {
       said: 'What a colleague may say after a long story: “Right… and then?”',
       recall: [
         {
-          q: 'Four colleagues tell you about their morning. Who is telling a story with a turn? Choose all that apply.',
+          q: 'A story has a turn when something goes differently from what the teller thought. Four colleagues talk about their morning. Who tells a story like that? Choose all that apply.',
           kind: 'all',
           hint: 'Where had the speaker expected something else?',
           options: [
@@ -115,7 +115,7 @@ export default {
           why: 'A time, a place and someone looking for something: you’re in it at once. “Something funny” works at the kitchen table, but it promises a laugh instead of a point. And with the neighbours in your first sentence, the turn is gone.',
         },
         {
-          q: 'Put this story in the order start, turn, point.',
+          q: 'You briefly tell a colleague something that happened to you at a client. Put the three sentences in a good order.',
           kind: 'order',
           hint: 'Which sentence can you only say once the other two have happened?',
           items: [
@@ -140,7 +140,7 @@ export default {
       ],
       practice: [
         {
-          q: 'At a birthday your uncle has reached “and then” number seven about his caravan. Which question rescues him, kindly?',
+          q: 'At a birthday your uncle is telling about his caravan trip and has reached the seventh “and then”. Which question helps him along, kindly?',
           hint: 'He may no longer know where he was heading either.',
           options: [
             '“Hang on, how old was that caravan, roughly speaking?”',
@@ -252,7 +252,7 @@ export default {
           why: 'First the place, then what you had to do, then what you did, then what was different afterwards.',
         },
         {
-          q: 'You’re telling about an archive move. Which sentence is your task?',
+          q: 'You are telling someone about moving the archive in four parts: the situation, your task, what you did and the result. Which sentence is your task?',
           hint: 'What was on your plate before you had done anything at all?',
           options: [
             '“I had to make sure nobody spent a day without their files.”',
@@ -306,7 +306,7 @@ export default {
           why: 'She knows how far it is and what you’re still doing. “Most of them” is true, but next week she finds out for herself that one is missing. And whether it’s the person, or that he won’t, you don’t know yet: you’ll hear on Monday.',
         },
         {
-          q: 'You play back your one-minute recording. After forty seconds you’re still on the state the client was in. What do you change?',
+          q: 'You are practising the story of a problem you solved for a client. In your one-minute recording you are still describing what state the client was in after forty seconds. What do you change?',
           hint: 'Which of the four pieces was the question about?',
           options: [
             'I split the minute fairly: four pieces of fifteen seconds',
@@ -320,15 +320,15 @@ export default {
       ],
       practice: [
         {
-          q: 'You’re asked: “Tell me about something that failed.” Can you use the same four pieces?',
+          q: 'You usually tell about your work in four parts: situation, task, action and result. Now someone asks: “Tell me about something that failed.” Can you use the same four parts?',
           hint: 'What could you give as the result if it didn’t work?',
           options: [
             'Yes, but then you stop after the action and drop the result',
-            'No, because STAR is meant for something that worked in the end',
-            'Yes, with as result what happened and what you now do differently',
+            'No, because those four parts are for something that succeeded',
+            'Yes, and the result is what happened and what you now do differently',
             'Yes, if you mainly tell them which parts of it did go well',
           ],
-          answer: 'Yes, with as result what happened and what you now do differently',
+          answer: 'Yes, and the result is what happened and what you now do differently',
           why: 'A result is what came after, also when it disappointed. Stop after the action, and the other person asks at once: and then? Mainly tell what went well, and you’re answering another question.',
         },
       ],
@@ -447,18 +447,18 @@ export default {
       said: 'What you may hear after a story full of details: “And what are you trying to tell me?”',
       recall: [
         {
-          q: 'A fitter stood at an empty house: the customer had moved in April. Match each listener to the detail you keep for them.',
+          q: 'An engineer turned up at an empty house: the client had moved in April. You tell three people, with one detail for each. Which detail suits whom?',
           kind: 'match',
           hint: 'What can each of them do after the story?',
           pairs: [
-            ['The fitters’ planner', 'He drove an hour and a half for nothing'],
+            ['The engineers’ planner', 'He drove an hour and a half for nothing'],
             ['The person who runs the customer system', 'The system still had the old address'],
             ['The head of customer service', 'The customer had taken a day off for it'],
           ],
           why: 'The planner has lost the trip, whoever runs the system can have the address updated, and customer service has something to put right with the customer.',
         },
         {
-          q: 'The plant manager has one minute and wants to know why the morning ran late. What is the best sentence to start with?',
+          q: 'The morning ran late in a cheese warehouse, and by now you know why. The plant manager has one minute. What is the best first sentence?',
           kind: 'best',
           hint: 'Which detail answers his question, and which one is about the fix?',
           options: [
@@ -490,7 +490,7 @@ export default {
           why: 'The note and the place of the manual carry the point. That it was rewritten in May is about the manual too, but not about where it is. Take that out, along with lunch and the carrier, and nothing falls over. The lunch was surely good; it just does nothing for your point.',
         },
         {
-          q: 'You have told about that night. The plant manager asks: “Was that one time or does it happen more often?” You counted four reports since September. What do you say?',
+          q: 'You told the plant manager about a night when a machine stood still for four hours. He asks: “Was that once, or does it happen more often?” You have counted four reports since September. What do you say?',
           hint: 'What does he need in order to compare it with his other problems?',
           options: [
             '“More often, and this time it even took four hours.”',
@@ -641,7 +641,7 @@ export default {
       said: 'What a teammate may say: “Couldn’t you have asked me first?”',
       recall: [
         {
-          q: 'On Thursday you want to tell something. Match each story to what you do first.',
+          q: 'On Thursday you want to ask your sports team for something and tell a story with it. What do you do first with each of these stories?',
           kind: 'match',
           hint: 'For each story, look at who is in it and what they have already said.',
           pairs: [
@@ -708,7 +708,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Dennis says: “Go ahead and tell it, but not with my name.” Your whole team knows he had to umpire on Saturday. What do you say to him?',
+          q: 'You want to ask your team to cancel earlier, and to tell them that Dennis had to umpire alone on Saturday. Dennis says: “Go ahead, but leave my name out.” The whole team knows he had to umpire. What do you say?',
           hint: 'Can you promise what he asks?',
           options: [
             '“They know you were umpiring. Still fine, or shall I drop it?”',

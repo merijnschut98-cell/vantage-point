@@ -115,18 +115,18 @@ export default {
           why: 'A pause gives the listener time and lets the important part stand out. A short silence usually reads as calm, not as losing the thread.',
         },
         {
-          q: 'Put the steps of your pace measurement in the right order.',
+          q: 'You do your first pace check: you record yourself, and the app shows how fast you talk and where you pause. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Read the fixed text aloud at your own pace',
             'Look at your pauses and syllables per second',
-            'Listen to your recording',
-            'Keep it as your baseline for later',
+            'Listen back for what you saw in the app',
+            'Keep it as your baseline, with a note of what you heard',
           ],
           why: 'Record first, then look, then listen, and only then keep it as the point later takes are compared with.',
         },
         {
-          q: 'You see your picture and your number is higher than a colleague’s. What is the best next step?',
+          q: 'You have recorded yourself and see in the app how fast you talk. Your number is higher than a colleague’s. What is the best next step?',
           options: [
             'Listening back and seeing what changes for you',
             'Slowing down to talk as slowly as the colleague with the lower number',
@@ -269,7 +269,7 @@ export default {
           why: 'A silence before and after sets the key point apart, and then it sticks. Talking louder helps a little, and is right when the back row cannot hear you. But if you carry on straight away, nobody gets time to remember the Friday.',
         },
         {
-          q: 'Match what you see or hear with what it means in the practice text.',
+          q: 'You practise with a text to put silences where you want them. What does each of these mean while you do that?',
           kind: 'match',
           pairs: [
             ['A bar in the text', 'Hold here for a count'],
@@ -291,7 +291,7 @@ export default {
           why: 'A silence keeps your turn without a sound. Another filler word is still a filler.',
         },
         {
-          q: 'Daan’s second take has no more pauses than the first, but sounds better. What is the best explanation here?',
+          q: 'Daan records his weekly update twice. The second time he does not pause more often than the first, but it sounds better. What is the best explanation?',
           options: ['The pauses now sit at his key point', 'He now talks much slower than before', 'His microphone was closer to his mouth', 'His second take was shorter than the first'],
           answer: 'The pauses now sit at his key point',
           why: 'What matters is where the pauses sit, not how many there are. They now sit before and after what he wants them to remember.',
@@ -441,7 +441,7 @@ export default {
           why: 'Context without risk can go briskly. What they must remember or answer gets time.',
         },
         {
-          q: 'In the example the request went as fast as the context. What is the best adjustment?',
+          q: 'You have two minutes with management. First you explain what is going on, then you ask for an extra shift. In your recording you say that request as fast as the rest. What is the best change?',
           kind: 'best',
           options: [
             'Say the request slower, with silence before and after it',
@@ -581,7 +581,7 @@ export default {
           why: 'Listeners in a second language and delay ask for more time per group. Talking faster and language jokes make it harder.',
         },
         {
-          q: 'Put in the right order how you use your pace profile.',
+          q: 'You want to see over the weeks how your pace and your pauses change, using your own recordings. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Record a baseline with the fixed text',
@@ -592,7 +592,7 @@ export default {
           why: 'You only compare with your own baseline, with the same text, and end with one habit rather than a pile of numbers.',
         },
         {
-          q: 'Match the choice with what it usually does.',
+          q: 'A silence can do different things in a conversation. What does it usually do in each of these cases?',
           kind: 'match',
           pairs: [
             [
@@ -612,7 +612,7 @@ export default {
           why: 'Silence works when you choose it and tune it. Under time pressure it becomes a source of pressure itself.',
         },
         {
-          q: 'In the example someone asks sharply who makes the decision. What is the captain’s best reaction?',
+          q: 'You are captain and tell your team that the break times are moving. Someone asks sharply: “And whose decision is that?” What is your best response?',
           options: [
             'Stay quiet for two counts and then calmly say who decides',
             'Explain at once why planning left no other choice',
@@ -781,7 +781,7 @@ export default {
           why: 'Movement on the key word gives the listener something to follow. Louder makes everything louder, not livelier.',
         },
         {
-          q: 'What is true about the siren? Choose all that apply.',
+          q: 'You do the voice exercise called the siren, to see how far your pitch can move. What is true about it? Choose all that apply.',
           kind: 'all',
           options: [
             'You glide smoothly up and down',
@@ -797,13 +797,13 @@ export default {
           why: 'A smooth line without squeezing is the exercise. Squeezing or pushing through pain harms your voice and teaches you nothing.',
         },
         {
-          q: 'Put the steps of your pitch measurement in the right order.',
+          q: 'You let the app measure how far your voice can go from low to high. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Say a soft siren on “oo”',
             'Look at how many semitones your voice moved',
-            'Listen back to your take',
-            'Note your number to compare with later',
+            'Listen back for what the app showed',
+            'Note your number, along with what you heard on playback',
           ],
           why: 'First record, then look, then listen, and only then keep it as a point to compare later takes with.',
         },
@@ -972,7 +972,7 @@ export default {
           why: 'Stress is a contrast. Without calm words around it there is nothing to stand out from.',
         },
         {
-          q: 'Lotte reads again, now with stress, and her number goes up. What is the best conclusion?',
+          q: 'Lotte reads a message twice. The second time she stresses the key words, and the app shows that her pitch moved more. What can she conclude from that?',
           options: [
             'Her voice moved more; she hears later if it sounds better',
             'A bigger number means the take has clearly got better',
@@ -986,7 +986,7 @@ export default {
       practice: [
         {
           hint: 'First look at what your team already knows before you start to speak.',
-          q: 'Your team knows that a trial was running and that a delivery was planned. You read out: “The trial worked, but the delivery will be later.” You may make at most two words bold. Which ones? Choose all that apply.',
+          q: 'Your team knows a trial was running and a delivery was planned. You read out: “The trial worked, but the delivery comes later.” Which two words are news to them, so you make them bold? Choose all that apply.',
           kind: 'all',
           options: ['“trial”', '“worked”', '“delivery”', '“later”', '“but”'],
           answers: ['“worked”', '“later”'],
@@ -1141,10 +1141,10 @@ export default {
           why: 'The statement says what you want, the question leaves room. Saying it louder does not change the ending.',
         },
         {
-          q: 'Put the steps of your exercise in the right order.',
+          q: 'You practise saying a sentence so that it sounds finished. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Say the sentence',
+            'Start your sentence on your normal pitch',
             'Let your voice drop on the last word, as if you put in a full stop',
             'Hold still for a count',
             'Listen whether the end sounded finished',
@@ -1266,7 +1266,7 @@ export default {
       said: 'What experienced speakers say: “I now always start on my own note, and the rest follows.”',
       recall: [
         {
-          q: 'What often happens to your voice under tension? What is the best response?',
+          q: 'You are tense, just before you say something. What often happens to your voice then, and what helps?',
           options: [
             'It rises; breathe out and start on your own note',
             'It drops; go higher to make up for the lower pitch',
@@ -1277,7 +1277,7 @@ export default {
           why: 'Tension lifts your pitch. Breathing out and starting on your own note is the reset.',
         },
         {
-          q: 'Match the message to the melody that fits.',
+          q: 'Your melody can fit your message or work against it. What goes with each of these?',
           kind: 'match',
           pairs: [
             ['A decision or bad news', 'Lower, slower, little movement'],
@@ -1304,7 +1304,7 @@ export default {
           why: 'Every language has its own melody. Whoever brings their own melody along sometimes sounds different to others than intended.',
         },
         {
-          q: 'When reading the message twice, what is the best way to do the second version?',
+          q: 'You practise one message twice: first with weight, as if it were bad news, then with energy, as if you were kicking off something fun. What do you do differently the second time?',
           options: [
             'More movement in your voice and a touch faster',
             'Much louder than the first time',
@@ -1315,13 +1315,13 @@ export default {
           why: 'Energy lives in movement and pace, not in loudness. Slower and lower is the version for weight.',
         },
         {
-          q: 'Put in the right order how you build your melody profile.',
+          q: 'You want to find out how your voice usually goes up and down when you speak. Put the steps over a few weeks in the right order.',
           kind: 'order',
           items: [
             'Always record the same text',
             'After a few weeks, look at what keeps coming back',
             'Choose one habit to keep',
-            'Then record the same text again and compare',
+            'Then record again, with that habit, and compare',
           ],
           why: 'A profile is in what keeps coming back over weeks, not in one day. End with one habit instead of a pile of numbers.',
         },
@@ -1496,7 +1496,7 @@ export default {
           why: 'First loosen the body and breathe calmly, then make soft sound, and only then a sentence with a generous mouth.',
         },
         {
-          q: 'Jorn sees that his aaa is shorter than his sss. What is the best conclusion for him?',
+          q: 'Jorn times how long he can hold a relaxed ‘sss’ on one breath, and then an ‘aaa’. His ‘aaa’ is shorter. What is best for him to do?',
           options: [
             'He has to train his lungs daily until the two numbers finally end up the same',
             'He checks for tension in shoulders and throat and compares with yesterday',
@@ -1641,7 +1641,7 @@ export default {
           why: 'A breath group usually coincides with a thought group, so breath and meaning stay together.',
         },
         {
-          q: 'Where do you breathe best? Choose all that apply.',
+          q: 'You are reading a text aloud. Where is it best to breathe? Choose all that apply.',
           kind: 'all',
           options: [
             'Right between an article and its noun',
@@ -1688,7 +1688,7 @@ export default {
           why: 'What is short and attached to a fixed moment, you do more often than a long exercise you have to schedule.',
         },
         {
-          q: 'Match each signal to what it means in Fatma’s text.',
+          q: 'Fatma reads out her weekly update, with marks where she wants to breathe. What does each of these mean?',
           kind: 'match',
           pairs: [
             ['Your pace speeds up in a stretch', 'The stretch is probably too long for one breath'],
@@ -1883,7 +1883,7 @@ export default {
       practice: [
         {
           hint: 'For each colleague, check which number belongs to which part of the breath.',
-          q: 'Colleagues count their breaths before a meeting. Who is doing the long exhale? Choose all that apply.',
+          q: 'Some colleagues want to calm down before a meeting and count their breathing. Who breathes in the way that helps with that? Choose all that apply.',
           kind: 'all',
           options: [
             'Sam: in for three counts and out for five',
@@ -2049,13 +2049,13 @@ export default {
           why: 'Close by, the distance is smaller, so your voice has less to bridge. The noise itself stays the same.',
         },
         {
-          q: 'Put the steps of your morning-and-evening comparison in the right order.',
+          q: 'You want to know whether your voice sounds different after a working day than in the morning. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Record the siren in the morning',
             'Do the same siren at the end of the day in the same place',
             'Look at the two pictures side by side',
-            'Listen for whether the end of the day sounds weaker or rougher',
+            'Listen whether you hear that difference yourself: weaker or rougher',
           ],
           why: 'First two recordings made the same way, then look side by side and finally listen yourself, because the app does not measure medically.',
         },
@@ -2206,7 +2206,7 @@ export default {
           why: 'Volume is only how loud you sound. Projection and resonance are about how well your voice reaches the listener.',
         },
         {
-          q: 'How do you recognise a forward voice?',
+          q: 'Speakers say your voice should sit “forward”, so that it carries better. How can you tell that it does?',
           options: [
             'Your throat feels tight and your voice sounds hard',
             'You hum as loudly as you can and feel it in your chest',
@@ -2245,7 +2245,7 @@ export default {
           why: 'A loose jaw and active lips and tongue make the consonants sharp. An almost closed mouth or haste makes them slack.',
         },
         {
-          q: 'Put the steps of the distance exercise in the right order.',
+          q: 'You practise with one sentence how to make your voice travel further without shouting. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Read the sentence as if talking to someone next to you',
@@ -2256,7 +2256,7 @@ export default {
           why: 'You go from near to far, so you feel what changes, and only listen back at the end.',
         },
         {
-          q: 'What does Emre learn from his recording?',
+          q: 'Emre says the same sentence at three distances. At the farthest he first starts shouting. Then he breathes calmly and opens his jaw more, and that sounds better. What does he learn from this?',
           options: [
             'Further away needs clearer, not louder',
             'He has to speak more softly from now on',
@@ -2426,12 +2426,12 @@ export default {
             'Read the sentence slowly with sharp consonants',
             'Repeat until every word is clear',
             'Only then make the pace a little faster',
-            'Listen back for whether every consonant was there',
+            'Listen back for whether every consonant survived the faster pace',
           ],
           why: 'First slow and right, then raise the pace, and only then listen back for whether the consonants were still there.',
         },
         {
-          q: 'What helps you keep your endings strong? Choose all that apply.',
+          q: 'You want the last words of your sentences to be heard well and to stick. What helps with that? Choose all that apply.',
           kind: 'all',
           options: [
             'Breathing on until the last word',
@@ -2448,7 +2448,7 @@ export default {
           why: 'Breathing on and finishing the last consonant keep the word clear, and the silence after lets it land. Swallowing it or getting longer works against you.',
         },
         {
-          q: 'What does the app show when you read with strong endings?',
+          q: 'In the app you read a text to practise keeping your sentences strong to the end. What does the app show afterwards?',
           options: [
             'Whether your last words were understandable to the listener at the back',
             'How much decibel volume you reached in total',
@@ -2459,7 +2459,7 @@ export default {
           why: 'The app compares your own endings with your own middle. Whether words are understandable and how many decibels you reach, it cannot hear.',
         },
         {
-          q: 'Match each problem to what Lotte does about it.',
+          q: 'Lotte is practising clear speech. What goes with each of these three things?',
           kind: 'match',
           pairs: [
             ['Endings too soft', 'Breathe on and finish the last consonant'],
@@ -2472,7 +2472,7 @@ export default {
       practice: [
         {
           hint: 'For each part, think about what the back row needs to catch the final word.',
-          q: 'You read a text with strong endings. Match each part to what you do with it.',
+          q: 'You practise a text in which every sentence must sound good to the end. What do you do with each of these?',
           kind: 'match',
           pairs: [
             ['Your tone', 'May fall, so the sentence sounds finished'],
@@ -2635,7 +2635,7 @@ export default {
           why: 'Pauses let the echo die away and an aimed voice reaches the back row. Speaking more softly mostly makes your voice weaker.',
         },
         {
-          q: 'Match each situation to the adjustment.',
+          q: 'Not every place calls for the same way of speaking. What do you do where?',
           kind: 'match',
           pairs: [
             ['Loud machine', 'Close by, short sentences and asking for a repeat'],
@@ -2645,18 +2645,18 @@ export default {
           why: 'Each place takes something different away: noise the soft sounds, echo the sharpness, a line the high sounds. A different adjustment fits each.',
         },
         {
-          q: 'Put the steps of the double exercise in the right order.',
+          q: 'You read the same message twice: as for a hall and as on a noisy shop floor. Put the steps of this exercise in the right order.',
           kind: 'order',
           items: [
             'Read the message for the hall: aimed, slower, with pauses',
-            'Read the same message for the floor: close, short, sharp',
+            'Then read the same message for the floor: close, short, sharp',
             'Look at the volume and pace of both side by side',
-            'Listen for whether the floor version sounded clearer or just louder',
+            'Listen whether the difference was real clarity or just volume',
           ],
           why: 'First two recordings for two places, then look side by side and listen for whether the difference was clarity and not just volume.',
         },
         {
-          q: 'Why do you also write the most important point on a board in the example?',
+          q: 'You hold a short briefing next to a running machine, for people wearing ear protection. Why do you also write the main point on a board?',
           options: [
             'Because a voice in noise does not always get the message across',
             'Because the rules on hearing protection require it for meetings on the floor',
@@ -2810,7 +2810,7 @@ export default {
           why: 'You build and spread your energy: rest, a reset and work for the group. Carrying on without a break or getting louder wears your voice out instead.',
         },
         {
-          q: 'You see a striking number in one recording and are alarmed. What is the best reaction?',
+          q: 'You record yourself every few weeks. One recording gives you a fright: a number is very different from what you expect. What is best to do?',
           options: [
             'Stop recording, it is not useful anyway',
             'Compare the number with a colleague’s number',
@@ -2821,12 +2821,12 @@ export default {
           why: 'One recording depends on your day and your room. The trend over weeks shows whether something really changes, and you compare with yourself.',
         },
         {
-          q: 'Match each goal to what you do with pace, pitch and volume.',
+          q: 'You are running a workshop. What do you do for each of these three?',
           kind: 'match',
           pairs: [
             ['An important point', 'A little slower, a little lower, with a pause'],
             ['Building energy', 'A bit faster, more movement, slight variation in volume'],
-            ['The third hour', 'Rest, water, a short reset and letting the group work'],
+            ['The third hour, when everyone is tired', 'Rest, water, a short reset and letting the group work'],
           ],
           why: 'Each goal asks for its own mix. There is no fixed pattern, you choose per moment.',
         },
@@ -2836,10 +2836,10 @@ export default {
           items: [
             'Breathe out and in calmly before you start',
             'Say why, then the goal, then who does what',
-            'Leave a pause before your key point',
+            'To close: first a pause, then your key point',
             'Listen back as someone else',
           ],
-          why: 'First calm, then the content with a pause at the key point, and only then listening with someone else’s ears.',
+          why: 'First calm, then the content, and your key point last, after a pause. Only then do you listen with someone else’s ears.',
         },
         {
           q: 'After six weeks Marcel picks just two points of attention to work on. Why is that sensible?',

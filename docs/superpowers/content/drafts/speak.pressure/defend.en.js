@@ -274,7 +274,7 @@ export default {
           why: 'You can only sum up once he has finished. His yes comes before your opinion, or he hears your answer while still thinking: that is not what I said.',
         },
         {
-          q: 'You want returns to be processed in the morning from now on. The biggest lorry leaves at eleven. Which is the best objection to think of yourself beforehand?',
+          q: 'You want returns to be handled in the mornings from now on. The biggest lorry leaves at eleven. You think in advance about what can be said against your plan. Which objection is it best to prepare for?',
           kind: 'best',
           hint: 'Which objection stops your plan if it is true?',
           options: [
@@ -318,7 +318,7 @@ export default {
           why: 'Measuring, asking and having an honest answer ready make your case stronger. Dropping the number or the word “quiet” hides the spot. Whoever digs will still find it, and believe the rest less.',
         },
         {
-          q: 'In your practice debate the against side sounded far weaker than the for side: you got no further than “some people don’t want that”. What do you do next time?',
+          q: 'You practise out loud: first the case for your proposal, then the case against. Against, you got no further than “some people don’t want that”, much weaker than the case for. What do you do next time?',
           hint: 'What did you need in the second half and not have to hand?',
           options: [
             'Work out beforehand what a sharp opponent would say first',
@@ -509,7 +509,7 @@ export default {
           why: 'You have the time, so you can bring the answer with you. Waiting may turn out fine, but if someone raises it, the decision may be made before you know anything. Naming it and moving on plants the doubt yourself.',
         },
         {
-          q: 'You have just told Yvonne: “True, the kitchen gets the numbers later.” Which sentence is the best one to end on?',
+          q: 'You propose that patients choose their lunch in the morning. Yvonne from the kitchen says she will then know the numbers later. You have just said: “That’s right, the kitchen hears the numbers later.” Which sentence do you best end with?',
           hint: 'What should she still have in mind afterwards: her point, or something else?',
           options: [
             '“So that’s certainly something we need to look at carefully.”',
@@ -660,7 +660,7 @@ export default {
       said: 'What a client might say months later: “You disagreed with me, and I could just stay in my chair.”',
       recall: [
         {
-          q: 'Your advice: someone by the cardboard container on Saturdays, because visitors throw other waste in. Which make a usable tipping point? Choose all the correct answers.',
+          q: 'You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Choose all that apply.',
           kind: 'all',
           hint: 'Which ones can you check, and which really touch the reason for your advice?',
           options: [
@@ -704,7 +704,7 @@ export default {
           why: 'She is partly right, and the missing piece gets added before anything is decided. A private word is considerate if it can wait; here the decision comes first. “That isn’t right” sets her against her own people.',
         },
         {
-          q: 'Weighing slips and photos show the haulier rejected clean containers on three Saturdays. That was your tipping point. Ingrid looks at you. What do you say?',
+          q: 'You advised putting someone at the cardboard bin, and said beforehand: if the rejections are not caused by visitors, my advice changes. Now it turns out the haulier rejected clean containers on three Saturdays. Ingrid looks at you. What do you say?',
           hint: 'What should she know after your sentence, apart from the fact that you have come round?',
           options: [
             '“That changes my advice: first we go through the checks together.”',
@@ -734,7 +734,7 @@ export default {
           why: 'Plainer words, her measure and the good news make the picture more complete. An appendix that is not sent and “sometimes” take the finding out in practice.',
         },
         {
-          q: 'Ingrid holds her ground: “That paragraph goes, I’m paying for this report.” The count is correct. What do you do?',
+          q: 'Your report for Ingrid, the client, has a paragraph with a count that is correct. She says: “That paragraph comes out, I’m paying for this report.” What do you do?',
           hint: 'Who on your side should know about this before anything changes?',
           options: [
             'Take it out, since the client decides about their own report',
