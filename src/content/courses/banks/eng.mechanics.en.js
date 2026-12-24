@@ -96,7 +96,7 @@ export default {
       options: ["It has settled at about 240 MPa: use that value; the first run was about a quarter too low","The peak stress still moves, so refine once more before relying on 238 MPa","It keeps climbing, so it is a singularity: model the real radius of the fillet and run it again","Take the average of the three runs, about 218 MPa, as the best estimate"],
       answer: "It has settled at about 240 MPa: use that value; the first run was about a quarter too low",
       close: "The peak stress still moves, so refine once more before relying on 238 MPa",
-      why: "The steps shrink: from the first to the second run the peak jumps by a quarter, from the second to the third by only about 3 percent. A peak that settles when the mesh is refined is real, so about 240 MPa is the value to use, and the coarse first run read low because big elements smooth a peak away. A singularity would keep climbing with every refinement. Averaging the runs mixes in the poor mesh and gives a number that is simply wrong. One more refinement can go in the file, but it is not needed to use the result.",
+      why: "The steps get smaller: first the peak jumps by a quarter, then by only about 3 percent. A peak that settles like that is real and usable. Refining once more is right when the last step was still large. A singularity keeps rising with every refinement, and an average mixes in the mesh that was too coarse.",
     },
     {
       id: "b10",

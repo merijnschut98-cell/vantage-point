@@ -96,7 +96,7 @@ export default {
       options: ["Hij is gestabiliseerd op zo’n 240 MPa: gebruik die waarde; de eerste run zat ongeveer een kwart te laag","De piekspanning beweegt nog, dus verfijn nog eens voordat je op 238 MPa vertrouwt","Hij blijft stijgen, dus het is een singulariteit: modelleer de echte radius van de overgang en draai opnieuw","Neem het gemiddelde van de drie runs, zo’n 218 MPa, als beste schatting"],
       answer: "Hij is gestabiliseerd op zo’n 240 MPa: gebruik die waarde; de eerste run zat ongeveer een kwart te laag",
       close: "De piekspanning beweegt nog, dus verfijn nog eens voordat je op 238 MPa vertrouwt",
-      why: "De stappen worden kleiner: van de eerste naar de tweede run springt de piek een kwart omhoog, van de tweede naar de derde nog maar zo’n 3 procent. Een piek die stabiliseert bij een fijner mesh is echt, dus zo’n 240 MPa is de waarde om te gebruiken, en de grove eerste run las te laag omdat grote elementen een piek gladstrijken. Een singulariteit blijft bij elke verfijning stijgen. Het gemiddelde van de runs mengt het slechte mesh erdoor en geeft een getal dat simpelweg fout is. Nog een verfijning mag in het dossier, maar is niet nodig om het resultaat te gebruiken.",
+      why: "De stappen worden kleiner: eerst springt de piek een kwart omhoog, daarna nog maar zo’n 3 procent. Een piek die zo stabiliseert, is echt en bruikbaar. Nog eens verfijnen is goed als de laatste stap nog groot was. Een singulariteit blijft bij elke verfijning stijgen, en een gemiddelde mengt het te grove mesh erdoor.",
     },
     {
       id: "b10",

@@ -320,12 +320,10 @@ export default {
       topic: 'protection',
       level: 4,
       source: { lesson: 'eng.switchgear.studies', quote: 'In de praktijk hoort bij een aansluitaanvraag voor een park een beveiligingsstudie; instellingen veranderen; relais worden vervangen door richtingsgevoelige.' },
-      kind: 'best',
       q: 'Een windpark van 30 MW vraagt aansluiting aan op een 20 kV-onderstation waarvan de strengen niet-richtingsgevoelige overstroomrelais uit de jaren negentig hebben. Wat is het beste wat de netbeheerder kan doen voordat hij de aansluiting tekent?',
       options: ['Vertrouwen op de eigen beveiliging van het park, want een omvormer levert maar 1 tot 1,5 keer zijn nominale stroom in een fout', 'De beveiligingsstudie opnieuw doen voor het onderstation en de strengen ernaast, en richtingsgevoelige relais plannen waar die nodig blijken', 'Eerst de relais van de strengen door richtingsgevoelige vervangen en de gevolgen bestuderen als het park draait', 'Het park vragen om ontheffing van fault ride-through, zodat het bij het eerste teken van een fout afschakelt'],
       answer: 'De beveiligingsstudie opnieuw doen voor het onderstation en de strengen ernaast, en richtingsgevoelige relais plannen waar die nodig blijken',
-      close: 'Eerst de relais van de strengen door richtingsgevoelige vervangen en de gevolgen bestuderen als het park draait',
-      why: 'Een park verandert de richting en de grootte van foutstromen, dus verblinding en onterecht afschakelen op de strengen ernaast moeten vóór de aansluiting worden bestudeerd, en relais worden vervangen waar de studie dat laat zien. Blind relais vervangen is de runner-up: het lost misschien het probleem op, maar zonder te weten welke relais en instellingen. Fault ride-through is een plicht, geen ontheffing waard.',
+      why: 'Een park verandert de richting en de grootte van foutstromen. Daardoor kunnen relais een fout missen of onterecht afschakelen, dus dat bestudeer je vóór de aansluiting. Eerst relais vervangen en pas studeren als het park draait, is te laat: je weet dan niet welke relais en welke instellingen nodig waren. Fault ride-through is een plicht, geen ontheffing waard.',
     },
 
     // ---- switching: Veilig schakelen ----

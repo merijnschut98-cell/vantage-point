@@ -957,7 +957,6 @@ export default {
         },
         {
           q: 'Two spot welds look identical from the outside: same dent, same colour. One has a good nugget, the other is a stick weld. What is the best way to find the bad one?',
-          kind: 'best',
           options: [
             'By looking closely at the dent and the colour',
             'By testing a sample: chisel, peel, ultrasonic',
@@ -965,7 +964,6 @@ export default {
             'By counting how many welds the gun has made',
           ],
           answer: 'By testing a sample: chisel, peel, ultrasonic',
-          close: 'By pressing a thumb against the spot',
           why: 'The nugget sits between the sheets, so the outside shows nothing about it. Only a chisel or peel test, or an ultrasonic check, reveals a stick weld.',
         },
       ],
@@ -1570,7 +1568,6 @@ export default {
         {
           q: 'Purchasing picks another steel supplier with a different coating for the same sheet combination. What is the best proposal?',
           hint: 'Note what changes and what stays the same. Where is the coating during a spot, and what could that affect?',
-          kind: 'best',
           options: [
             'Leave the current: it is the same thickness anyway',
             'Measure the weld window for that combination again',
@@ -1578,7 +1575,6 @@ export default {
             'Consider aluminium for this sheet right away',
           ],
           answer: 'Measure the weld window for that combination again',
-          close: 'Leave the current: it is the same thickness anyway',
           why: 'A different coating shifts the limits of the window. Only measuring shows whether the current setting is still inside the window, before the fault is in production.',
         },
       ],
@@ -1796,7 +1792,7 @@ export default {
           ],
           answer: 'Compare the new program settings with the WPS',
           close: 'Send the night shift on a welding course',
-          why: 'The defect follows the shift and the program, so the settings are the suspect. Compare them with the WPS before you look at people or at the requirement.',
+          why: 'The defects arrived together with the new program, so the settings are the first suspect. Comparing them with the WPS is quickly done. A course for the night shift is the best step only if the settings are right and the defects stay with a few welders.',
         },
       ],
       practice: [
@@ -2010,7 +2006,6 @@ export default {
         },
         {
           q: 'A welder is sent to weld a joint vertical-up, but the only WPS on the floor was qualified for the flat position. What does the welding coordinator say is the best action?',
-          kind: 'best',
           options: [
             'Stop: get a WPS and qualification that cover vertical-up',
             'Carry on: the position does not change the procedure',
@@ -2018,7 +2013,6 @@ export default {
             'Use the flat WPS but raise the current for the position',
           ],
           answer: 'Stop: get a WPS and qualification that cover vertical-up',
-          close: 'Carry on: the position does not change the procedure',
           why: 'Position is an essential variable: a qualification only covers the positions that were tested. Without a WPS that covers vertical-up the weld is not covered, however good it looks.',
         },
       ],
@@ -2209,7 +2203,6 @@ export default {
         },
         {
           q: 'An NDT test of a weld in high-strength steel was done by a colleague without certification, right after welding. What is the best next step?',
-          kind: 'best',
           options: [
             'Let the test stand: the colleague is experienced',
             'Retest by a certified operator after hold time',
@@ -2217,7 +2210,6 @@ export default {
             'Approve the weld without a new test',
           ],
           answer: 'Retest by a certified operator after hold time',
-          close: 'Let the test stand: the colleague is experienced',
           why: 'A test without certification or right after welding does not count, because the operator may misread the echo and a hydrogen crack only appears later. A new test after the hold time solves both.',
         },
       ],
@@ -2429,7 +2421,7 @@ export default {
           ],
           answer: 'Put the repairs in a Pareto by defect and pattern',
           close: 'Organise a welding course for the welders',
-          why: 'A Pareto shows which defect and which pattern give the most repairs, so you tackle what pays off most first. A course without that data rarely fixes anything.',
+          why: 'You do not know yet which defect causes the rise. A Pareto shows which defect and which pattern cost the most repairs, so where to start. A welding course is the right step if it shows that most defects come from the welders’ manual work.',
         },
       ],
       practice: [
@@ -2628,7 +2620,6 @@ export default {
         },
         {
           q: 'A fitter finds a bolt stamped A2-70 in a joint where the drawing shows zinc-plated class 8.8. What does the stamp tell you is the best reading?',
-          kind: 'best',
           options: [
             'Stainless and stronger than 8.8, so the same torque works',
             'Stainless at 700 MPa, so it needs its own torque',
@@ -2636,7 +2627,6 @@ export default {
             'A nut class that fits the 8.8 bolt',
           ],
           answer: 'Stainless at 700 MPa, so it needs its own torque',
-          close: 'Zinc-plated, with a thread 70 mm long',
           why: 'A2 means stainless steel and 70 stands for a tensile strength of 700 MPa, below the 800 of an 8.8. Stainless also rubs differently in the thread, so it needs its own tightening torque.',
         },
       ],
@@ -2866,7 +2856,6 @@ export default {
         },
         {
           q: 'A supplier delivers the same bolts with a new black coating instead of zinc. The line keeps the old torque. What is the best first check for the engineer?',
-          kind: 'best',
           options: [
             'The preload the old torque now gives, as the friction changed',
             'Nothing, as long as the strength class on the head is the same',
@@ -2874,7 +2863,6 @@ export default {
             'Whether the nutrunner uses more current than before',
           ],
           answer: 'The preload the old torque now gives, as the friction changed',
-          close: 'Nothing, as long as the strength class on the head is the same',
           why: 'A different coating changes the friction in the thread and under the head. The same torque then gives a different preload, so the new combination has to be checked before it goes on the line.',
         },
       ],
@@ -3291,7 +3279,6 @@ export default {
         },
         {
           q: 'To save weight, a designer swaps a long, slim bolt for a short, thick one of the same class in the same joint. What is the best description of what happens to the load factor Φ?',
-          kind: 'best',
           options: [
             'Φ rises: the bolt takes more of the alternating force',
             'Φ falls, because a thicker bolt is stronger',
@@ -3299,7 +3286,6 @@ export default {
             'Φ changes when the preload changes',
           ],
           answer: 'Φ rises: the bolt takes more of the alternating force',
-          close: 'Φ falls, because a thicker bolt is stronger',
           why: 'Φ is the bolt stiffness divided by the total stiffness. A short, thick bolt is stiffer, so Φ goes up and the bolt takes a larger share of the swing, which shortens its fatigue life.',
         },
       ],
@@ -3523,7 +3509,7 @@ export default {
           why: 'Clinching presses the sheets into each other, without an extra part, hole or heat. It is usually weaker than a spot weld, but cheap and fast.',
         },
         {
-          q: 'Two brackets of the same high-strength steel must be joined cheaply. They never have to come apart and need no sealing. What is the best usual choice?',
+          q: 'Two brackets of the same high-strength steel must be joined cheaply and carry a heavy load. They never have to come apart and need no sealing. What is the best usual choice?',
           kind: 'best',
           options: [
             'A weld: same steel, strong and cheap',
@@ -3533,7 +3519,7 @@ export default {
           ],
           answer: 'A weld: same steel, strong and cheap',
           close: 'Clinching the sheets without a weld',
-          why: 'For the same high-strength steel with no need to seal or take apart, welding gives the strongest joint at the lowest cost. Adhesive with rivets and bolts solve problems that this joint does not have.',
+          why: 'The joint carries a heavy load, and for the same high-strength steel welding gives the strongest joint at the lowest cost. Clinching is cheap too, but carries less: it wins for thin, painted sheet under a low load. Adhesive with rivets and bolts solve problems that this joint does not have.',
         },
       ],
       practice: [
@@ -3954,7 +3940,6 @@ export default {
         },
         {
           q: 'A cross-section of a self-piercing rivet shows a good interlock, but the head sits far above the sheet and little thickness is left under the rivet. What is the best description of your worry?',
-          kind: 'best',
           options: [
             'Corrosion at the joint, not its strength',
             'The strength of the joint, because the interlock is poor',
@@ -3962,7 +3947,6 @@ export default {
             'The cycle time of the setting tool',
           ],
           answer: 'Corrosion at the joint, not its strength',
-          close: 'The strength of the joint, because the interlock is poor',
           why: 'The interlock decides strength, and that is fine here. A high head and a thin remaining bottom sheet mainly decide whether water gets in, so the risk is corrosion.',
         },
       ],
@@ -4377,7 +4361,6 @@ export default {
         },
         {
           q: 'In a two-station cell the operator is always done loading before the robot has finished welding. Which change is best to raise the output per hour?',
-          kind: 'best',
           options: [
             'Shorten the welding time per part',
             'Put a faster operator on the loading side',
@@ -4385,7 +4368,6 @@ export default {
             'Slow the table down to spare the mechanism',
           ],
           answer: 'Shorten the welding time per part',
-          close: 'Put a faster operator on the loading side',
           why: 'The robot welds longer than the operator needs to load, so welding sets the pace. Only a shorter welding time per part raises output; a faster operator or an extra station only adds waiting.',
         },
         {
@@ -4595,7 +4577,6 @@ export default {
         },
         {
           q: 'A shop welds long beams from one end to the other in one go, and every beam comes out bent the same way. What is the best change?',
-          kind: 'best',
           options: [
             'Tack first, then weld from the middle outward',
             'Weld faster so that the heat has less time to spread',
@@ -4603,7 +4584,6 @@ export default {
             'Straighten the beams afterwards with a press',
           ],
           answer: 'Tack first, then weld from the middle outward',
-          close: 'Weld faster so that the heat has less time to spread',
           why: 'Welding in one direction pulls the shrinkage forces one way, so the beam bends. Tacking and welding from the middle outward lets the forces on both sides cancel. Straightening afterwards only treats the symptom, on every beam again.',
         },
       ],
@@ -4823,7 +4803,7 @@ export default {
           ],
           answer: 'First find out where the other time goes',
           close: 'Make the robot weld faster per part',
-          why: 'The factor is low because of time without an arc, such as loading, waiting and changing. Welding faster does not change that, so you first find out where that time goes.',
+          why: 'At forty percent the arc burns less than half of the time. The rest goes to loading, waiting and changing, and welding faster does not change that. Welding faster becomes the best step when the arc already burns almost all the time.',
         },
       ],
       practice: [
@@ -5025,7 +5005,6 @@ export default {
         },
         {
           q: 'A steel fabricator wants to quote for a stadium in a high execution class. What is the best first proposal?',
-          kind: 'best',
           options: [
             'Quote right away and adjust the system later',
             'First check which class the stadium needs',
@@ -5033,7 +5012,6 @@ export default {
             'Have the welders get a new certificate',
           ],
           answer: 'First check which class the stadium needs',
-          close: 'Ask the customer to lower the class to save costs',
           why: 'The class decides the part of ISO 3834, the level of the coordinator and the amount of NDT. Only when you know that can you put the costs in the quote.',
         },
         {

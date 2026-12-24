@@ -64,11 +64,11 @@ export default {
       level: 2,
       source: { lesson: 'eng.gridops.chain', quote: 'A simple readiness check stops crews arriving at jobs that cannot be done.' },
       kind: 'best',
-      q: 'On Friday afternoon the planner fills next week\'s schedule. Job X, a joint replacement for 80 customers, has a switching plan, a crew and material, but the permit is only expected on Wednesday. Job Y, a lower-priority cable job, is complete on design, permit, material, switching plan and crew. What is the best way to plan the crew for Monday and Tuesday?',
+      q: 'On Friday afternoon the planner fills next week\'s schedule. Job X, a joint replacement for 80 customers, has a switching plan, a crew and material, but no permit yet: it comes on Monday, or not until Wednesday. Job Y, a lower-priority cable job, is complete on design, permit, material, switching plan and crew. What is the best way to plan the crew for Monday and Tuesday?',
       options: ['Plan job X and tell the customers, then swap in job Y if the permit turns out late', 'Leave the crew without a job until the permit for job X arrives, to keep the priority order', 'Plan job X and have the crew prepare the cable route already, so the permit can follow', 'Plan job Y on those days, and let job X enter the schedule once its permit is in hand'],
       answer: 'Plan job Y on those days, and let job X enter the schedule once its permit is in hand',
       close: 'Plan job X and tell the customers, then swap in job Y if the permit turns out late',
-      why: 'A job enters the schedule only when design, permit, material, switching plan and crew are all ready. Job Y is ready and uses the crew. Announcing job X first and swapping later is the close second, but if the date then moves, 80 customers get a second letter, the most expensive kind of failure. Leaving the crew idle wastes capacity, and starting on a route without a permit breaks the readiness rule itself.',
+      why: 'A job enters the schedule only when everything is ready, the permit included. Job Y is ready and keeps the crew at work. Announcing job X and swapping later is fine when the permit is almost certain to arrive on Monday; here it may be Wednesday, and then 80 customers get a second letter.',
     },
     {
       id: 'b7',

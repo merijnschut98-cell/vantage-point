@@ -1034,7 +1034,7 @@ export default {
           options: ['That the plan was realistic, not that the crews worked harder', 'That the crews worked harder than the crews in other regions', 'That there was little break-in work and faults stayed away', 'That the customers are happy with the plan of the region'],
           answer: 'That the plan was realistic, not that the crews worked harder',
           close: 'That there was little break-in work and faults stayed away',
-          why: 'Schedule compliance says how many of the scheduled jobs were done as planned. A high figure shows that the plan matched what was possible, not that everyone worked hard.',
+          why: 'Schedule compliance says what share of the planned jobs was done as planned. So a high number shows that the plan matched what was possible. Little emergency work may have helped, but you can only conclude that once you also see the fault figures of the region.',
         },
         {
           q: 'A crew leader sees a better order for next week’s jobs, but it is a frozen week. May the crew leader change the plan?',
@@ -1189,10 +1189,8 @@ export default {
       recall: [
         {
           q: 'A crew raises its wrench time without any technicians being added. What is the best description of what that delivers for the grid operator?',
-          kind: 'best',
           options: ['Less work, because technicians then have to work faster', 'The same work, but with more control over the technicians', 'More work with the same people, so fewer recruits are needed', 'More work, but after recruiting extra technicians first'],
           answer: 'More work with the same people, so fewer recruits are needed',
-          close: 'More work, but after recruiting extra technicians first',
           why: 'Wrench time is the share of the shift in which a technician does real hands-on work. Raising that share gets more work out of the same people: a gain that comes faster than recruiting.',
         },
         {
@@ -1555,7 +1553,7 @@ export default {
           options: ['Take the outage off the map until the cause is known', 'Adjust the restoration time whenever the technician reports in', 'Give an honest, generous estimate instead of an optimistic time', 'Call the customers as soon as the technician sets off'],
           answer: 'Give an honest, generous estimate instead of an optimistic time',
           close: 'Adjust the restoration time whenever the technician reports in',
-          why: 'An overly optimistic time that keeps moving does more harm than an honest generous estimate. Measuring how often the expected restoration time was right within half an hour shows how the control room is doing.',
+          why: 'The time has already moved three times, and each time customers waited for nothing. One ample, honest estimate would have prevented that. Adjusting after a message from the technician is right when he has found the cause, so that the new time really holds.',
         },
       ],
       practice: [
@@ -1689,7 +1687,7 @@ export default {
           options: ['The chance of failure per year of both cables, from fault statistics', 'The age of both cables, according to the register', 'The chance of failure times the effect, on several business values', 'The purchase price of a replacement cable per metre'],
           answer: 'The chance of failure times the effect, on several business values',
           close: 'The chance of failure per year of both cables, from fault statistics',
-          why: 'Risk is chance times effect. A cable that rarely fails but feeds a hospital can carry a higher risk than a cable that often fails with few customers.',
+          why: 'Risk is probability of failure times effect, and it is the effect that differs here: a hospital against a few customers. So the cable that rarely fails can still be the bigger risk. The probability of failure alone is enough when a fault would be equally bad on both cables.',
         },
         {
           q: 'Two identical transformers are equally old and have the same test results, but one gets a much higher replacement priority. What explains that best?',

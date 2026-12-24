@@ -289,10 +289,8 @@ export default {
         },
         {
           q: 'Een berekening geeft 0,5 bar drukval voor een leiding; een meting bij hetzelfde debiet geeft 0,9 bar. Wat is de beste reactie?',
-          kind: 'best',
           options: ['De berekening aanhouden: het Moody-diagram is nauwkeurig genoeg', 'De meting vertrouwen en uitzoeken waar het extra verlies zit', 'Het gemiddelde van beide nemen, 0,7 bar, als drukval', 'Een grotere pomp bestellen voor het verschil'],
           answer: 'De meting vertrouwen en uitzoeken waar het extra verlies zit',
-          close: 'Het gemiddelde van beide nemen, 0,7 bar, als drukval',
           why: 'Een gemeten drukval wint van elke berekening: de wrijvingsfactoren zijn schattingen en de echte ruwheid na jaren is gokwerk. Een verschil van bijna het dubbele wijst op een verlies dat je kunt vinden en verhelpen, voordat je geld uitgeeft aan een pomp.',
         },
       ],
@@ -458,10 +456,8 @@ export default {
         },
         {
           q: 'Een regelklep staat vrijwel het hele jaar op 20% open, terwijl de pomp op vol toerental draait. Wat is de beste eerste vraag?',
-          kind: 'best',
           options: ['Hoeveel druk verstookt die klep, en kan een lager pomptoerental dat werk doen?', 'Kan de klep langzamer sluiten, zodat er geen drukstoot komt?', 'Kan de pomp een maat groter, zodat de klep meer te regelen heeft?', 'Welke Kv staat op het typeplaatje, en past er een grotere klep?'],
           answer: 'Hoeveel druk verstookt die klep, en kan een lager pomptoerental dat werk doen?',
-          close: 'Kan de klep langzamer sluiten, zodat er geen drukstoot komt?',
           why: 'Een klep die vrijwel altijd bijna dicht staat, verstookt veel pompenergie. Een toerenregeling zet de druk waar die nodig is en laat de klep alleen fijn bijregelen. Een grotere pomp of klep maakt het verlies groter, en het sluitgedrag van de klep gaat over drukstoten, een ander probleem.',
         },
       ],
@@ -627,7 +623,7 @@ export default {
           options: ['Wat kost elke variant over de levensduur, pompenergie meegerekend?', 'Welke variant is het goedkoopst in aanschaf?', 'Welke variant houdt de snelheid tussen 1 en 3 m/s?', 'Welke variant vraagt de minste ondersteuning?'],
           answer: 'Wat kost elke variant over de levensduur, pompenergie meegerekend?',
           close: 'Welke variant houdt de snelheid tussen 1 en 3 m/s?',
-          why: 'De economische diameter is waar aanschaf en pompenergie samen het laagst zijn. De ontwerpsnelheid is een vuistregel voor die optelsom, en de aanschafprijs alleen is de typische fout: het project kiest de goedkoopste leiding en geeft de productie een pomprekening mee.',
+          why: 'Hier staan aanschaf en pompenergie tegenover elkaar, en alleen de kosten over de levensduur tellen die op. Een snelheid tussen 1 en 3 m/s is een vuistregel: goed voor een snelle eerste maat, maar beide leidingen kunnen eraan voldoen. Wie alleen naar de aanschaf kijkt, geeft de productie een pomprekening mee.',
         },
       ],
       practice: [
@@ -947,7 +943,7 @@ export default {
           options: ['Het toerental verlagen: het vermogen zakt dan veel sterker dan bij smoren', 'De afsluiter dichtknijpen: dat is snel en goedkoop, en de pomp neemt dan ook minder op', 'Een tweede pomp parallel zetten en allebei op vol toerental laten draaien', 'Een kleinere motor plaatsen en verder niets veranderen'],
           answer: 'Het toerental verlagen: het vermogen zakt dan veel sterker dan bij smoren',
           close: 'De afsluiter dichtknijpen: dat is snel en goedkoop, en de pomp neemt dan ook minder op',
-          why: 'Smoren verlaagt het vermogen maar een beetje, omdat de afsluiter de extra opvoerhoogte verstookt. Toerenregeling volgt de derdemachtswet en bespaart in een wrijvingscircuit veel meer.',
+          why: 'De pomp moet voortaan minder leveren, dus de besparing telt jarenlang. In een circuit met alleen wrijving zakt het vermogen bij een lager toerental met de derde macht. Smoren bespaart maar een beetje, want de afsluiter verstookt de extra druk. Dichtknijpen is goed als het maar voor een paar dagen is.',
         },
         {
           q: 'Koppel elke term aan wat hij betekent.',
@@ -1114,10 +1110,8 @@ export default {
         },
         {
           q: 'Een pomp heeft bij het ontwerpdebiet een NPSHr van 4,0 m en bij ontwerp een NPSHa van 4,3 m. Wat is de beste conclusie?',
-          kind: 'best',
           options: ['De pomp is veilig, want NPSHa ligt boven NPSHr', 'De pomp heeft meteen een grotere waaier nodig', 'Er is geen risico zolang de pomp niet knettert', 'De marge is krap: toets ook bij laagste niveau en heetste dag'],
           answer: 'De marge is krap: toets ook bij laagste niveau en heetste dag',
-          close: 'De pomp is veilig, want NPSHa ligt boven NPSHr',
           why: 'NPSHr is gemeten op het punt waar de opvoerhoogte al 3% is gezakt, dus een marge van enkele procenten is te weinig. Het Hydraulic Institute adviseert grofweg 1,1 tot 2 keer NPSHr, en NPSHa moet gelden voor het slechtste geval, niet voor het ontwerp.',
         },
       ],
@@ -1282,7 +1276,7 @@ export default {
           options: ['Een zuinigere pomp bestellen en de oude weghalen', 'De waaier laten afdraaien, want pompen zijn vaak te groot', 'Een toerenregelaar bestellen op basis van het vermogen op het typeplaatje', 'Debiet, druk en vermogen meten, zodat je kWh per m³ en het echte werkpunt kent'],
           answer: 'Debiet, druk en vermogen meten, zodat je kWh per m³ en het echte werkpunt kent',
           close: 'De waaier laten afdraaien, want pompen zijn vaak te groot',
-          why: 'Met een opklembare debietmeter, twee drukmeters en een vermogensmeter ken je in een dag het echte werkpunt en rendement. Pas dan weet je of afdraaien, toerenregeling of niets de goede keuze is.',
+          why: 'De fabriek dénkt dat de pomp te veel gebruikt; niemand heeft het gemeten. Met debiet, druk en vermogen ken je het echte werkpunt. De waaier afdraaien is goed als de meting laat zien dat de pomp altijd te veel levert, maar terugdraaien kan niet, dus eerst meten.',
         },
       ],
       practice: [
@@ -1599,10 +1593,8 @@ export default {
         },
         {
           q: 'Een wisselaar haalt zijn temperatuur niet meer. Wat is de beste eerste vraag?',
-          kind: 'best',
           options: ['Kunnen we meteen een grotere wisselaar bestellen?', 'Hoeveel platen of buizen zitten er volgens de tekening in?', 'Is het koelmedium kouder dan waarvoor hij ontworpen is?', 'Wat is U nu, vergeleken met U vlak na reinigen?'],
           answer: 'Wat is U nu, vergeleken met U vlak na reinigen?',
-          close: 'Kunnen we meteen een grotere wisselaar bestellen?',
           why: 'U vertelt of de wand vervuild is. Zakt U, dan kost reinigen minder dan een nieuwe wisselaar; zakt U niet, zoek dan bij het debiet, het koelmedium of lucht of condensaat die oppervlak blokkeren.',
         },
       ],
@@ -1769,10 +1761,8 @@ export default {
         },
         {
           q: 'Een controleberekening geeft bij een nadering van 2 °C een U die van dag tot dag sterk schommelt. Wat is de beste verklaring?',
-          kind: 'best',
           options: ['De vervuiling wisselt sterk van dag tot dag, dus U schommelt mee met het product', 'Een correctiefactor boven 1 op de LMTD, die van dag tot dag met de stroming verandert', 'Sensoren die 0,5 °C ernaast zitten: bij zo’n krappe nadering laat dat U sterk schommelen', 'De U van een wisselaar is van nature niet constant, dus schommelen is normaal'],
           answer: 'Sensoren die 0,5 °C ernaast zitten: bij zo’n krappe nadering laat dat U sterk schommelen',
-          close: 'De vervuiling wisselt sterk van dag tot dag, dus U schommelt mee met het product',
           why: 'Bij een nadering van 2 °C is een fout van 0,5 °C een kwart van het verschil, en dat werkt rechtstreeks door in de berekende U. Vervuiling verandert langzaam, over weken, niet van dag tot dag.',
         },
       ],
@@ -1932,10 +1922,8 @@ export default {
         },
         {
           q: 'Een fabriek heeft vier terugwinlussen. Wat is de beste eerste vraag bij een rondgang?',
-          kind: 'best',
           options: ['Hoeveel platen zitten er per wisselaar, volgens de tekening?', 'Kunnen de lussen nog een wisselaar extra krijgen, zodat er meer terugkomt?', 'Welke lus heeft op papier het laagste regeneratierendement?', 'Welke terugwinwisselaars zijn echt in bedrijf, en welke temperatuur halen ze vandaag?'],
           answer: 'Welke terugwinwisselaars zijn echt in bedrijf, en welke temperatuur halen ze vandaag?',
-          close: 'Welke lus heeft op papier het laagste regeneratierendement?',
           why: 'Een typische fout is een terugwinwisselaar die jaren geleden dichtsloeg en nu gebypasst wordt, terwijl iedereen denkt dat hij werkt. Metingen van vandaag vertellen meer dan tekeningen en ontwerpwaarden.',
         },
       ],
@@ -2269,7 +2257,7 @@ export default {
           options: ['Wat kost het leidingwater plus lozing per jaar?', 'Welke temperatuur heeft de pomp echt nodig, en kan koeltorenwater die leveren?', 'Kan het leidingwater nog kouder, zodat de pomp zuiniger draait?', 'Kan de vacuümpomp zonder koeling draaien?'],
           answer: 'Welke temperatuur heeft de pomp echt nodig, en kan koeltorenwater die leveren?',
           close: 'Wat kost het leidingwater plus lozing per jaar?',
-          why: 'De scherpe vraag is welke temperatuur de gebruiker echt nodig heeft en waar zijn koude vandaan komt. De kosten per jaar zijn nuttig om de verbetering te onderbouwen, maar komen na die vraag.',
+          why: 'De kosten weten helpt pas als er iets te kiezen valt. Eerst moet duidelijk zijn hoe koud de pomp het echt nodig heeft, want dan weet je of koeltorenwater volstaat. De jaarkosten zijn de beste vraag als het alternatief al vaststaat en je de investering moet onderbouwen.',
         },
       ],
       situation: {
@@ -2418,10 +2406,8 @@ export default {
         {
           q: 'Een fabriek wil weten waar haar stoom blijft: er wordt veel meer geproduceerd dan er bij de afdelingen aankomt. Wat is de beste aanpak?',
           hint: 'Vraag bij elke optie wat je daarna echt weet dat je nu niet weet.',
-          kind: 'best',
           options: ['Het ketelrendement van het typeplaatje aannemen en de rest als stoomverbruik zien', 'Stoom per afdeling meten en tegen de productie zetten: het onverklaarde gat is het verlies', 'Een grotere ketel plaatsen, zodat het stoomgat bij de afdelingen niet opvalt', 'De stoomdruk verlagen zodat er minder stoom verloren kan gaan'],
           answer: 'Stoom per afdeling meten en tegen de productie zetten: het onverklaarde gat is het verlies',
-          close: 'Het ketelrendement van het typeplaatje aannemen en de rest als stoomverbruik zien',
           why: 'Een stoombalans zet de geproduceerde stoom tegen de gemeten stoom per afdeling, en het onverklaarde gat is vaak groter dan iemand dacht. Aannames over het rendement verstoppen dat gat in plaats van het te tonen.',
         },
       ],
@@ -2586,7 +2572,7 @@ export default {
           options: ['Moeten we een nieuwe lekdetectiecampagne starten?', 'Wie kijkt wekelijks naar dit getal, en wat doet die als het stijgt?', 'Welke maatregel heeft de langste terugverdientijd?', 'Hoeveel kost de volgende compressor als het verbruik zo blijft stijgen?'],
           answer: 'Wie kijkt wekelijks naar dit getal, en wat doet die als het stijgt?',
           close: 'Moeten we een nieuwe lekdetectiecampagne starten?',
-          why: 'Besparingen zakken weg: een gedicht lek komt terug. Ze blijven alleen met een eigenaar, een getal op het bord en een controle in de routine. Een nieuwe campagne zonder die borging levert hetzelfde verval.',
+          why: 'De campagne werkte, maar het verbruik loopt terug: dan ontbreekt de borging. Een besparing blijft alleen met een eigenaar, een getal op het bord en een vaste controle. Een nieuwe campagne is goed als die er al zijn en het getal toch stijgt; anders begint hetzelfde verval opnieuw.',
         },
       ],
       practice: [

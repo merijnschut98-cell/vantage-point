@@ -147,10 +147,8 @@ export default {
       practice: [
         {
           q: 'Klanten aan het eind van een lange LS-kabel melden op winteravonden een te lage spanning. De aftakschakelaar van het station staat in de middenstand. Wat is de beste eerste stap?',
-          kind: 'best',
           options: ['De winterspanning aan het verre eind meten en dan één stap hoger plannen, met bericht aan de klanten', 'De aftakking nu één stap verzetten: het is een klus van twee minuten en klanten merken het niet', 'De transformator vervangen door de volgende maat groter, zodat de spanning stijgt', 'De klanten vragen op winteravonden minder stroom te gebruiken'],
           answer: 'De winterspanning aan het verre eind meten en dan één stap hoger plannen, met bericht aan de klanten',
-          close: 'De aftakking nu één stap verzetten: het is een klus van twee minuten en klanten merken het niet',
           why: 'Een aftakking zonder belasting (off-load) kan alleen verzet worden als de transformator uit staat, dus elke klant van het station krijgt een korte geplande onderbreking. Meet eerst, zodat de stap omhoog geen zomerprobleem veroorzaakt, en plan het werk met bericht vooraf.',
         },
       ],
@@ -489,10 +487,8 @@ export default {
       practice: [
         {
           q: 'Een inkoper wil de A-waarde verlagen omdat de energieprijs dit jaar tijdelijk is gedaald. Wat is het beste antwoord?',
-          kind: 'best',
           options: ['Laat A weg en gun op de aanschafprijs, want de energieprijs schommelt toch', 'Verlaag A, want de verliezen kosten nu minder en een lagere A drukt de totale kosten', 'Baseer A op de verwachte prijs over de levensduur en toets de keuze bij een hoge en een lage prijs', 'Zet B gelijk aan A, zodat de schommeling in de energieprijs uitmiddelt'],
           answer: 'Baseer A op de verwachte prijs over de levensduur en toets de keuze bij een hoge en een lage prijs',
-          close: 'Verlaag A, want de verliezen kosten nu minder en een lagere A drukt de totale kosten',
           why: 'A is de waarde vandaag van een kilowatt die veertig jaar lang verloren gaat, dus één goedkoop jaar zegt er weinig over. Wie A meebeweegt met de prijs van dit jaar, koopt transformatoren die tientallen jaren te veel verliezen. Toets de rangorde bij een hoge en een lage prijs.',
         },
       ],
@@ -663,7 +659,7 @@ export default {
           options: ['Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken eerst na', 'Doe het meteen en kijk na één zomer of de spanning binnen de band bleef', 'Niet doen: omvormers mogen op laagspanning geen blindvermogen opnemen', 'Zet liever de aftakschakelaar van het station twee stappen lager'],
           answer: 'Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken eerst na',
           close: 'Doe het meteen en kijk na één zomer of de spanning binnen de band bleef',
-          why: 'Q(U) helpt wat, maar LS-kabels zijn vooral weerstand, dus blindvermogen verlaagt de spanning daar maar beperkt en geeft extra stroom en verliezen. Een zomer afwachten kan, maar zonder berekening weet je niet of het genoeg is. Twee aftakstappen lager brengt de winteravond onder de band.',
+          why: 'LS-kabels zijn vooral weerstand, dus blindvermogen verlaagt de spanning daar maar beperkt en geeft extra stroom en verliezen. Op deze lange, volle kabel is dat misschien te weinig, dus eerst rekenen. Meteen proberen past als de spanning maar net boven de band komt. Twee aftakstappen lager brengt de winteravond onder de band.',
         },
       ],
       situation: {
@@ -826,12 +822,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Een netbeheerder wil 30.000 gesloten netstationtransformatoren op vervanging rangschikken. Olie bemonsteren is niet praktisch. Wat is de beste basis voor de ranglijst?',
+          q: 'Een netbeheerder wil 30.000 gesloten netstationtransformatoren op vervanging rangschikken. Olie bemonsteren is niet praktisch, maar de belasting per station is gemeten. Wat is de beste basis voor de ranglijst?',
           kind: 'best',
           options: ['Leeftijd, uren boven het vermogen en storingsdata van het type', 'De leeftijd van de transformator, want de oudste faalt het eerst', 'Een visuele controle op roest en lekkage, eens per paar jaar', 'Het aantal slimme meters dat op het station is aangesloten'],
           answer: 'Leeftijd, uren boven het vermogen en storingsdata van het type',
           close: 'De leeftijd van de transformator, want de oudste faalt het eerst',
-          why: 'Gesloten units worden zelden bemonsterd, dus netbeheerders beslissen op leeftijd, gemeten belasting en storingsdata. Leeftijd alleen is de typische fout: ze negeert hoe heet de transformator echt gedraaid heeft.',
+          why: 'De belasting is hier gemeten, dus je kunt zien hoe zwaar elke transformator echt gewerkt heeft. Een jonge die vaak te heet werd, kan er slechter aan toe zijn dan een oude die rustig draaide. Alleen op leeftijd rangschikken is een noodgreep als je geen metingen en geen storingsdata hebt.',
         },
       ],
       situation: {
@@ -1003,7 +999,7 @@ export default {
           options: ['Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?', 'Welke transformator van 630 kVA is het snelst leverbaar?', 'Mag de aftakschakelaar een stap hoger, zodat de stroom daalt?', 'Hoe lang duurt die piek, en wat doet de hotspot dan, gemeten over een heel jaar?'],
           answer: 'Hoe lang duurt die piek, en wat doet de hotspot dan, gemeten over een heel jaar?',
           close: 'Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?',
-          why: 'Een korte piek op een koude avond kan de belastingsgids prima doorstaan; het gaat om hoe lang hij duurt en wat de hotspot en de veroudering doen. De leeftijd telt mee, maar zegt niet of deze piek kwaad doet. Een aftakstap verandert de spanning, niet de belasting.',
+          why: 'Een korte piek op een koude avond kan de transformator prima doorstaan. Of deze piek kwaad doet, hangt af van hoe lang hij duurt en hoe heet de hotspot wordt. De leeftijd is de goede tweede vraag: doet de piek kwaad, dan gaat een oude voor. Een aftakstap verandert de spanning, niet de belasting.',
         },
       ],
       situation: {
@@ -1168,10 +1164,8 @@ export default {
       practice: [
         {
           q: 'Een transformator van 40 jaar heeft schone gaswaarden, maar de furaananalyse wijst op een DP van zo’n 250. Wat is de beste conclusie voor de beheerder?',
-          kind: 'best',
           options: ['Blijf jaarlijks bemonsteren: zonder stijgende gassen is er nog niets aan de hand', 'Het papier is bijna op: plan vervanging en beperk zware belasting', 'Droog de olie, dan herstelt het papier zich vanzelf', 'Vertrouw op de Duvaldriehoek, want furanen zeggen weinig over de restlevensduur'],
           answer: 'Het papier is bijna op: plan vervanging en beperk zware belasting',
-          close: 'Blijf jaarlijks bemonsteren: zonder stijgende gassen is er nog niets aan de hand',
           why: 'Een DP rond 250 ligt dicht bij het einde, rond 200, waar papier bros wordt. Gassen zeggen iets over actieve fouten, niet over hoe ver het papier is afgebroken. Olie drogen remt de veroudering, maar maakt de ketens in het papier niet weer lang.',
         },
       ],
@@ -1344,7 +1338,7 @@ export default {
           options: ['De Britse CNAIM-methode overnemen, met de Britse gewichten erbij', 'De leeftijd zwaarder laten wegen, zodat er geen storingen nodig zijn', 'De fabrikant om een faalkans per type vragen, op basis van eigen tests', 'De gezamenlijke storingscijfers uit Nestor, over het hele Nederlandse bestand'],
           answer: 'De gezamenlijke storingscijfers uit Nestor, over het hele Nederlandse bestand',
           close: 'De Britse CNAIM-methode overnemen, met de Britse gewichten erbij',
-          why: 'Nestor bundelt de storingen van alle Nederlandse netbeheerders, dus er zijn genoeg gevallen om tegen te kalibreren. CNAIM is een goede methode, maar gewichten uit een ander land en net vervangen de eigen kalibratie niet. Leeftijd zwaarder laten wegen maakt van de index een leeftijdslijst.',
+          why: 'Er zijn te weinig eigen storingen, en Nestor telt die van alle Nederlandse netbeheerders op: zelfde soort net, genoeg gevallen. CNAIM is een goede methode om een index mee op te zetten als je er nog geen hebt, maar Britse gewichten vervangen je eigen kalibratie niet. Leeftijd zwaarder wegen maakt er een leeftijdslijst van.',
         },
       ],
       situation: {
@@ -1512,10 +1506,8 @@ export default {
       practice: [
         {
           q: 'Een aannemer wil een MS-mof in de regen afmaken, omdat de ploeg morgen elders ingepland staat. Wat is de beste reactie van de werkvoorbereider?',
-          kind: 'best',
           options: ['Doorwerken, maar de mof na afloop extra lang laten testen', 'Stoppen en de sleuf eerst overdekken en droog maken, ook als dat een dag kost', 'Doorwerken: een mof is waterdicht zodra de krimpkousen zitten', 'Een andere monteur laten afmaken, zodat de ploeg op tijd weg kan'],
           answer: 'Stoppen en de sleuf eerst overdekken en droog maken, ook als dat een dag kost',
-          close: 'Doorwerken, maar de mof na afloop extra lang laten testen',
           why: 'Vocht in een mof geeft vaak pas jaren later een storing, en een test na afloop vangt dat meestal niet. Een dag uitstel is goedkoper dan een storing met een gat, twee moffen en uren onderbreking. De krimpkousen sluiten het vocht juist in.',
         },
       ],
@@ -1690,10 +1682,8 @@ export default {
       practice: [
         {
           q: 'Een MS-ring draait na een storing al drie dagen zonder reserve, omdat de reparatie wacht op een vergunning. Wat is de beste stap voor de bedrijfsvoering?',
-          kind: 'best',
           options: ['Wachten: de klanten hebben weer stroom, dus er is geen haast', 'De ring weer sluiten via het beschadigde stuk, zodat er weer reserve is', 'De reparatie voorrang geven en gepland werk op die ring uitstellen', 'De klanten op die ring een brief sturen over mogelijke onderbrekingen'],
           answer: 'De reparatie voorrang geven en gepland werk op die ring uitstellen',
-          close: 'Wachten: de klanten hebben weer stroom, dus er is geen haast',
           why: 'Zonder reserve geeft een tweede storing een lange onderbreking, dus de reparatie verdient voorrang en extra schakelwerk op die ring kan beter wachten. Klanten hebben weer stroom, maar het risico is hoger dan normaal. Een beschadigd stuk inschakelen kan meteen een nieuwe kortsluiting geven.',
         },
       ],
@@ -1872,7 +1862,7 @@ export default {
           options: ['De moffen van dat type vervangen zodra er een faalt', 'Uitzoeken waar dat moftype ligt en het als campagne aanpakken', 'De kabels uit die jaren vervangen, te beginnen bij de oudste', 'Wachten tot de storingsfrequentie van het hele net stijgt'],
           answer: 'Uitzoeken waar dat moftype ligt en het als campagne aanpakken',
           close: 'De moffen van dat type vervangen zodra er een faalt',
-          why: 'Een moftype dat steeds terugkomt is een typeprobleem, dus je zoekt alle exemplaren op en pakt ze in één campagne aan, op volgorde van risico. Wachten tot er een faalt kost elke keer een onderbreking en een spoedklus. Hele kabels vervangen is duur terwijl de mof het probleem is.',
+          why: 'Dit type faalt drie keer zo vaak, dus de volgende storing is een kwestie van tijd. In één campagne kies je zelf de volgorde en plan je het werk. Wachten kost elke keer een onderbreking en een spoedklus. Pas vervangen na een storing is goed bij een type dat niet vaker faalt dan de rest.',
         },
       ],
       situation: {
@@ -2040,7 +2030,7 @@ export default {
           options: ['Ja, zolang de geleider niet boven 90 °C komt', 'Ja, de belastbaarheid hoort bij de kabel en is overal gelijk', 'Nee, een kabel voert in de praktijk hooguit de helft van zijn tabelwaarde', 'Dat hangt af van de ligging: diepte, grond en naburige kabels'],
           answer: 'Dat hangt af van de ligging: diepte, grond en naburige kabels',
           close: 'Ja, zolang de geleider niet boven 90 °C komt',
-          why: 'De 300 A geldt voor de aannames van de tabel. Op het echte tracé bepalen diepte, grond en naburige kabels hoe goed de warmte weg kan, en dus bij welke stroom de geleider 90 °C haalt. De grens van 90 °C klopt, maar zegt nog niet welke stroom daarbij hoort.',
+          why: 'Die 300 A geldt voor de aannames van de tabel, en dit is een nieuw tracé. Daar bepalen diepte, grond en naburige kabels hoe goed de warmte weg kan. De grens van 90 °C klopt, en is het goede antwoord op de vraag hoe heet de geleider mag worden, maar zegt niet of 300 A daaronder blijft.',
         },
       ],
       situation: {
@@ -2208,10 +2198,8 @@ export default {
       practice: [
         {
           q: 'Een klant met een kleine zakelijke aansluiting zegt dat de netbeheerder wettelijk binnen 18 weken moet leveren. Wat is het beste antwoord?',
-          kind: 'best',
           options: ['Dat geldt nog voor kleine aansluitingen; grote aansluitingen hebben nu ACM-termijnen', 'De vaste termijn is in 2025 geschrapt; nu geldt een redelijke termijn', 'Dat klopt: 18 weken geldt voor kleine en grote aansluitingen', 'Er geldt helemaal geen termijn meer voor de netbeheerder'],
           answer: 'De vaste termijn is in 2025 geschrapt; nu geldt een redelijke termijn',
-          close: 'Dat geldt nog voor kleine aansluitingen; grote aansluitingen hebben nu ACM-termijnen',
           why: 'De vaste wettelijke termijn van 18 weken is in februari 2025 geschrapt. Voor kleine aansluitingen vraagt de wet nu een redelijke termijn; grote aansluitingen hebben de ACM-termijnen van 26 en 52 weken. Een termijn is er dus nog wel, alleen geen vaste.',
         },
       ],
@@ -2378,10 +2366,8 @@ export default {
       practice: [
         {
           q: 'Een projectleider vraagt voor een krappe binnenstadslocatie een kleiner station dan de standaard. Wat is de beste reactie?',
-          kind: 'best',
           options: ['Goedkeuren: binnensteden zijn bijzonder, dus daar geldt de standaard niet', 'Weigeren: een standaard staat geen afwijkingen toe', 'De afwijking via het uitzonderingsproces laten aanvragen, met reden', 'De monteurs ter plaatse een passende oplossing laten bedenken'],
           answer: 'De afwijking via het uitzonderingsproces laten aanvragen, met reden',
-          close: 'Goedkeuren: binnensteden zijn bijzonder, dus daar geldt de standaard niet',
           why: 'Een krappe locatie kan een echte uitzondering zijn, maar die loopt via het proces: aanvragen, goedkeuren en vastleggen met de reden. Zo blijft zichtbaar hoe vaak de standaard niet past. Zonder proces wordt elke binnenstad een ontwerp op maat.',
         },
       ],
@@ -2549,12 +2535,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Bij een aanbesteding is één leverancier 8% goedkoper dan de rest en kan hij het hele volume leveren. Wat is de beste keuze?',
+          q: 'Bij een aanbesteding is één leverancier 8% goedkoper dan de rest en kan hij het hele volume leveren. De levertijd is ruim een jaar. Wat is de beste keuze?',
           kind: 'best',
           options: ['Gunnen aan meerdere leveranciers, ook als dat iets duurder is, om het risico te spreiden', 'Gunnen aan de goedkoopste, met een stevige boeteclausule voor late levering', 'Gunnen aan de goedkoopste leverancier, want 8% op duizenden transformatoren scheelt miljoenen', 'Opnieuw aanbesteden tot de prijzen van de leveranciers dichter bij elkaar liggen'],
           answer: 'Gunnen aan meerdere leveranciers, ook als dat iets duurder is, om het risico te spreiden',
           close: 'Gunnen aan de goedkoopste, met een stevige boeteclausule voor late levering',
-          why: 'Met levertijden van een jaar of meer kan één brand of staking bij een enkele leverancier honderden aansluitingen ophouden. Een boeteclausule geeft geld terug, maar geen transformatoren. Multi-sourcing kost iets meer en spreidt dat risico.',
+          why: 'Bij een levertijd van ruim een jaar houdt één brand of staking bij een enkele leverancier honderden aansluitingen op. Een boete geeft geld terug, maar geen transformatoren. Gunnen aan de goedkoopste met een boeteclausule is goed bij spullen die een ander binnen een paar weken kan leveren.',
         },
       ],
       situation: {
@@ -2716,12 +2702,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Bij het verzwaren van een straat gaat een transformator van 400 kVA uit 2015 eruit voor een van 630 kVA. Wat is de beste bestemming voor de oude?',
+          q: 'Bij het verzwaren van een straat gaat een transformator van 400 kVA uit 2015 eruit voor een van 630 kVA. Het magazijn heeft al genoeg reserves van deze maat. Wat is de beste bestemming voor de oude?',
           kind: 'best',
           options: ['Als reserve in het magazijn leggen, voor storingen aan transformatoren', 'Afvoeren voor recycling: hij is al tien jaar oud', 'De transformator terugverkopen aan de fabrikant voor de nieuwprijs', 'Laten keuren en elders opnieuw plaatsen, waar 400 kVA genoeg is'],
           answer: 'Laten keuren en elders opnieuw plaatsen, waar 400 kVA genoeg is',
           close: 'Als reserve in het magazijn leggen, voor storingen aan transformatoren',
-          why: 'Een gezonde transformator van tien jaar heeft nog decennia te gaan, en opnieuw plaatsen kan tot een jaar levertijd schelen. Een paar als storingsreserve houden kan ook, maar een hele golf aan uitgaande transformatoren hoort weer aan het werk. Afvoeren gooit levensduur weg.',
+          why: 'Een gezonde transformator van tien jaar kan nog decennia mee, en opnieuw plaatsen scheelt tot een jaar levertijd. Het magazijn heeft al reserves genoeg, dus daar zou hij alleen staan. Als reserve bewaren is de beste keuze als er te weinig van deze maat liggen. Afvoeren gooit levensduur weg.',
         },
       ],
       situation: {

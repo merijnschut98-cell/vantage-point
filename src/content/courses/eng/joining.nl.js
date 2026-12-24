@@ -968,7 +968,6 @@ export default {
         },
         {
           q: 'Twee laspunten zien er van buiten hetzelfde uit: dezelfde deuk, dezelfde kleur. Het ene heeft een goede lens, het andere is een plaklas. Wat is de beste manier om het slechte punt te vinden?',
-          kind: 'best',
           options: [
             'Door de deuk en de kleur nauwkeuriger te bekijken',
             'Door een steekproef te testen: beitel, peel of ultrasoon',
@@ -976,7 +975,6 @@ export default {
             'Door te tellen hoeveel punten de tang vandaag heeft gelast',
           ],
           answer: 'Door een steekproef te testen: beitel, peel of ultrasoon',
-          close: 'Door met je duim op het punt te drukken',
           why: 'De lens zit tussen de platen, dus de buitenkant zegt er niets over. Alleen een beitel- of peeltest of een ultrasone meting laat een plaklas zien.',
         },
       ],
@@ -1583,7 +1581,6 @@ export default {
         {
           q: 'Inkoop kiest een andere staalleverancier met een andere coating voor dezelfde plaatcombinatie. Wat is het beste voorstel?',
           hint: 'Let op wat er verandert en wat gelijk blijft. Waar zit de coating tijdens een punt, en wat kan dat uitmaken?',
-          kind: 'best',
           options: [
             'De stroom laten staan: het is toch dezelfde dikte',
             'Het lasvenster voor die combinatie opnieuw meten',
@@ -1591,7 +1588,6 @@ export default {
             'Meteen aluminium voor deze plaat overwegen',
           ],
           answer: 'Het lasvenster voor die combinatie opnieuw meten',
-          close: 'De stroom laten staan: het is toch dezelfde dikte',
           why: 'Een andere coating verschuift de grenzen van het venster. Alleen meten laat zien of de huidige stroom nog binnen het venster ligt, voordat de fout in de productie zit.',
         },
       ],
@@ -1810,7 +1806,7 @@ export default {
           ],
           answer: 'De nieuwe programma-instellingen met de LMB vergelijken',
           close: 'De nachtploeg een cursus lassen laten volgen',
-          why: 'De fout volgt de ploeg en het programma, dus de instellingen zijn de verdachte. Vergelijk ze met de LMB voordat je naar mensen of de eis kijkt.',
+          why: 'De fouten kwamen samen met het nieuwe programma, dus de instellingen zijn de eerste verdachte. Ze met de LMB vergelijken is snel gedaan. Een cursus voor de nachtploeg is pas de beste stap als de instellingen kloppen en de fouten bij een paar lassers blijven.',
         },
       ],
       practice: [
@@ -2021,7 +2017,6 @@ export default {
         },
         {
           q: 'Een lasser moet een verbinding verticaal opgaand lassen, maar de enige LMB op de vloer is gekwalificeerd voor de onderhandse positie. Wat is de beste reactie van de lascoördinator?',
-          kind: 'best',
           options: [
             'Stoppen: zorg voor een LMB en kwalificatie die verticaal opgaand dekken',
             'Doorgaan: de positie verandert de lasmethode niet',
@@ -2029,7 +2024,6 @@ export default {
             'De onderhandse LMB gebruiken, maar de stroom voor de positie verhogen',
           ],
           answer: 'Stoppen: zorg voor een LMB en kwalificatie die verticaal opgaand dekken',
-          close: 'Doorgaan: de positie verandert de lasmethode niet',
           why: 'De positie is een essentiële variabele: een kwalificatie dekt alleen de geteste posities. Zonder LMB die verticaal opgaand dekt, is de las niet gedekt, hoe goed hij er ook uitziet.',
         },
       ],
@@ -2220,7 +2214,6 @@ export default {
         },
         {
           q: 'Een NDO-test van een las in hogesterktestaal is door een collega zonder certificaat gedaan, vlak na het lassen. Wat is het beste vervolg?',
-          kind: 'best',
           options: [
             'De test laten staan: de collega is ervaren',
             'Hertesten door een gecertificeerde operator',
@@ -2228,7 +2221,6 @@ export default {
             'De las goedkeuren zonder nieuwe test',
           ],
           answer: 'Hertesten door een gecertificeerde operator',
-          close: 'De test laten staan: de collega is ervaren',
           why: 'Een test zonder certificaat of vlak na het lassen telt niet, want de operator kan het echobeeld verkeerd lezen en een waterstofscheur komt pas later. Een nieuwe test na de wachttijd lost beide op.',
         },
       ],
@@ -2440,7 +2432,7 @@ export default {
           ],
           answer: 'De reparaties in een pareto zetten per fout en patroon',
           close: 'Een lascursus voor de lassers organiseren',
-          why: 'Een pareto laat zien welke fout en welk patroon de meeste reparaties geven, dus je pakt eerst wat het meeste oplevert. Een cursus zonder die data lost zelden iets op.',
+          why: 'Je weet nog niet welke fout de stijging geeft. Een pareto laat zien welke fout en welk patroon de meeste reparaties kosten, dus waar je moet beginnen. Een lascursus is de goede stap als daaruit blijkt dat de meeste fouten uit het handwerk van de lassers komen.',
         },
       ],
       practice: [
@@ -2639,7 +2631,6 @@ export default {
         },
         {
           q: 'Een monteur vindt een bout met A2-70 in een verbinding waarvan de tekening verzinkt klasse 8.8 toont. Wat is de beste lezing van die stempel?',
-          kind: 'best',
           options: [
             'Rvs en sterker dan 8.8, dus hetzelfde moment werkt',
             'Rvs van 700 MPa, dus het vraagt een eigen moment',
@@ -2647,7 +2638,6 @@ export default {
             'Een moerklasse die bij de 8.8 bout past',
           ],
           answer: 'Rvs van 700 MPa, dus het vraagt een eigen moment',
-          close: 'Verzinkt, met een draad van 70 mm lang',
           why: 'A2 betekent roestvast staal en 70 staat voor een treksterkte van 700 MPa, lager dan de 800 van een 8.8. Rvs wrijft ook anders in de draad, dus het vraagt een eigen aanhaalmoment.',
         },
       ],
@@ -2877,7 +2867,6 @@ export default {
         },
         {
           q: 'Een leverancier levert dezelfde bouten met een nieuwe zwarte coating in plaats van zink. De lijn houdt het oude moment aan. Wat is de beste eerste controle voor de engineer?',
-          kind: 'best',
           options: [
             'Welke voorspanning het oude moment nu geeft: de wrijving is anders',
             'Niets, zolang de sterkteklasse op de kop gelijk is',
@@ -2885,7 +2874,6 @@ export default {
             'Of de schroefspindel meer stroom verbruikt dan eerst',
           ],
           answer: 'Welke voorspanning het oude moment nu geeft: de wrijving is anders',
-          close: 'Niets, zolang de sterkteklasse op de kop gelijk is',
           why: 'Een andere coating verandert de wrijving in de draad en onder de kop. Hetzelfde moment geeft dan een andere voorspanning, dus de nieuwe combinatie moet worden gecontroleerd voordat hij de lijn op gaat.',
         },
       ],
@@ -3303,7 +3291,6 @@ export default {
         },
         {
           q: 'Om gewicht te besparen vervangt een ontwerper in dezelfde verbinding een lange, slanke bout door een korte, dikke van dezelfde klasse. Wat is de beste beschrijving van wat er met de krachtfactor Φ gebeurt?',
-          kind: 'best',
           options: [
             'Φ stijgt: de bout neemt meer van de wisselkracht op',
             'Φ daalt, want een dikkere bout is veel sterker dan een slanke',
@@ -3311,7 +3298,6 @@ export default {
             'Φ verandert als de voorspanning verandert',
           ],
           answer: 'Φ stijgt: de bout neemt meer van de wisselkracht op',
-          close: 'Φ daalt, want een dikkere bout is veel sterker dan een slanke',
           why: 'Φ is de stijfheid van de bout gedeeld door de totale stijfheid. Een korte, dikke bout is stijver, dus Φ stijgt en de bout neemt een groter deel van de wisseling op, waardoor hij sneller vermoeit.',
         },
       ],
@@ -3534,7 +3520,7 @@ export default {
           why: 'Clinchen drukt de platen in elkaar, zonder extra onderdeel, gat of warmte. Het is meestal zwakker dan een laspunt, maar goedkoop en snel.',
         },
         {
-          q: 'Twee beugels van hetzelfde hogesterktestaal moeten goedkoop worden verbonden. Ze hoeven nooit uit elkaar en hoeven niet af te dichten. Wat is de beste gebruikelijke keuze?',
+          q: 'Twee beugels van hetzelfde hogesterktestaal moeten goedkoop worden verbonden en dragen een zware last. Ze hoeven nooit uit elkaar en hoeven niet af te dichten. Wat is de beste gebruikelijke keuze?',
           kind: 'best',
           options: [
             'Lassen: dat is sterk en de laagste prijs',
@@ -3544,7 +3530,7 @@ export default {
           ],
           answer: 'Lassen: dat is sterk en de laagste prijs',
           close: 'De platen clinchen zonder las',
-          why: 'Voor hetzelfde hogesterktestaal zonder behoefte aan afdichten of demonteren geeft lassen de sterkste verbinding tegen de laagste kosten. Lijm met nagels en bouten lossen problemen op die deze verbinding niet heeft.',
+          why: 'De verbinding wordt zwaar belast, en voor hetzelfde hogesterktestaal geeft lassen de sterkste verbinding tegen de laagste kosten. Clinchen kost ook weinig, maar draagt minder: dat wint bij dunne, gelakte plaat met een lage belasting. Lijm met nagels en bouten lossen problemen op die deze verbinding niet heeft.',
         },
       ],
       practice: [
@@ -3966,7 +3952,6 @@ export default {
         },
         {
           q: 'Op een doorsnede van een zelfponsende nagel zit de insluiting goed, maar de kop staat ver boven de plaat en onder de nagel blijft weinig dikte over. Waar maak je je het beste zorgen over?',
-          kind: 'best',
           options: [
             'Corrosie bij de verbinding, niet de sterkte',
             'De sterkte van de verbinding, want de insluiting is slecht',
@@ -3974,7 +3959,6 @@ export default {
             'De kleur van de nagel',
           ],
           answer: 'Corrosie bij de verbinding, niet de sterkte',
-          close: 'De sterkte van de verbinding, want de insluiting is slecht',
           why: 'De insluiting bepaalt de sterkte, en die is hier goed. Een hoge kop en weinig restdikte bepalen vooral of er water bij kan, dus het risico is corrosie.',
         },
       ],
@@ -4386,7 +4370,6 @@ export default {
         },
         {
           q: 'In een cel met twee stations is de operator altijd klaar met laden voordat de robot is uitgelast. Welke wijziging is de beste om de output per uur te verhogen?',
-          kind: 'best',
           options: [
             'De lastijd per onderdeel verkorten',
             'Een snellere operator op de laadkant zetten',
@@ -4394,7 +4377,6 @@ export default {
             'De tafel langzamer laten draaien om slijtage te sparen',
           ],
           answer: 'De lastijd per onderdeel verkorten',
-          close: 'Een snellere operator op de laadkant zetten',
           why: 'De robot last langer dan de operator nodig heeft om te laden, dus de lastijd bepaalt het tempo. Alleen een kortere lastijd per onderdeel verhoogt de output; een snellere operator of een extra station geeft alleen meer wachttijd.',
         },
         {
@@ -4604,7 +4586,6 @@ export default {
         },
         {
           q: 'Een bedrijf last lange liggers in één keer van het ene eind naar het andere, en elke ligger komt even krom uit. Wat is de beste wijziging?',
-          kind: 'best',
           options: [
             'Eerst hechten, dan vanuit het midden naar buiten lassen',
             'Sneller lassen zodat de warmte minder tijd heeft om te verspreiden',
@@ -4612,7 +4593,6 @@ export default {
             'De liggers achteraf rechtrekken met een pers',
           ],
           answer: 'Eerst hechten, dan vanuit het midden naar buiten lassen',
-          close: 'Sneller lassen zodat de warmte minder tijd heeft om te verspreiden',
           why: 'Lassen in één richting trekt de krimpkrachten één kant op, dus de ligger buigt. Hechten en vanuit het midden naar buiten lassen laat de krachten aan beide kanten elkaar opheffen. Achteraf richten bestrijdt alleen het symptoom, bij elke ligger opnieuw.',
         },
       ],
@@ -4835,7 +4815,7 @@ export default {
           ],
           answer: 'Eerst uitzoeken waar de overige tijd heen gaat',
           close: 'De robot sneller laten lassen per stuk',
-          why: 'De factor is laag door tijd zonder boog, zoals laden, wachten en wisselen. Sneller lassen verandert dat niet, dus eerst zoek je uit waar die tijd heen gaat.',
+          why: 'Bij veertig procent brandt de boog minder dan de helft van de tijd. De rest gaat op aan laden, wachten en wisselen, en daar verandert sneller lassen niets aan. Sneller lassen wordt de beste stap als de boog al bijna de hele tijd brandt.',
         },
       ],
       practice: [
@@ -5037,7 +5017,6 @@ export default {
         },
         {
           q: 'Een staalbouwer wil offreren voor een stadion in een hoge uitvoeringsklasse. Wat is het beste eerste voorstel?',
-          kind: 'best',
           options: [
             'Meteen offreren en het systeem later aanpassen',
             'Eerst nagaan welke klasse het stadion vraagt',
@@ -5045,7 +5024,6 @@ export default {
             'De lassers een nieuw certificaat laten halen',
           ],
           answer: 'Eerst nagaan welke klasse het stadion vraagt',
-          close: 'De klant vragen de klasse te verlagen om kosten te besparen',
           why: 'De klasse bepaalt het deel van ISO 3834, het niveau van de coördinator en de hoeveelheid NDO. Pas als je dat weet, kun je de kosten in de offerte zetten.',
         },
         {
