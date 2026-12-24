@@ -82,9 +82,11 @@ test('a damaged backup is refused or cleaned: no later sync throws, with sync on
   assert.deepEqual(failures.slice(0, 12), [], `${failures.length} failures`);
 });
 
-test('a backup that cannot even be read is refused with the shape message, not thrown', () => {
-  const text = JSON.stringify({ ...rich(), courseReviews: { a: { box: TRAP } } });
-  assert.deepEqual(parseBackup(text), { ok: false, error: 'shape' });
+test('a backup with a value that cannot be counted is read without it, not thrown and not refused', () => {
+  const read = parseBackup(JSON.stringify({ ...rich(), courseReviews: { a: { box: TRAP, due: '2026-12-01' } } }));
+  assert.equal(read.ok, true);
+  assert.deepEqual(read.state.courseReviews, { a: { box: 1, due: '2026-12-01' } });
+  assert.equal(read.state.xp, rich().xp);
 });
 
 test('a valid backup, also an old one, comes through unchanged', () => {
