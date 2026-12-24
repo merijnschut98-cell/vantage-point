@@ -431,14 +431,13 @@ export function renderLesson(app, params, root) {
 
     // The example's body, for a card of the old flow and for the reel's card alike. A faded example asks
     // first and reveals; a worked one just goes on. A faded example calls afterReveal(revealEl) once the answer shows.
-    function exampleContent(afterReveal) {
-      const ex = lesson.example;
+    function exampleContent(afterReveal, ex = lesson.example, pics = picturesOf('example')) {
       const level = place && place.level;
       if (ex.kind === 'faded') {
         const input = h('textarea', { class: 'text-input', rows: 3, placeholder: t('lessonWhatNextPh'), 'aria-label': ex.ask });
         const reveal = h('div', {});
         return [
-          prose('teach-text', ex.text, terms), picturesOf('example'),
+          prose('teach-text', ex.text, terms), pics,
           h('p', { class: 'example-ask' }, h('b', {}, ex.ask)),
           input,
           reveal, filmLink(level),
@@ -451,7 +450,7 @@ export function renderLesson(app, params, root) {
             },
           }, t('reveal'))];
       }
-      return [prose('teach-text', ex.text, terms), picturesOf('example'), filmLink(level)];
+      return [prose('teach-text', ex.text, terms), pics, filmLink(level)];
     }
 
     // The example: a card, and its way on.
@@ -792,8 +791,11 @@ export function renderLesson(app, params, root) {
           body.push(host, ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
         } else if (c.kind === 'example') {
           el.classList.add('example-card');
-          if (c.faded && lesson.example.kind === 'faded') {
-            const ex = lesson.example;
+          // A split example is two cards: the first only reads, the second closes it as the whole one does, pictures too.
+          const ex = c.pieces ? { ...lesson.example, text: c.text } : lesson.example;
+          const pics = c.pieces && c.piece === 0 ? [] : picturesOf('example');
+          if (c.pieces && c.piece === 0) body.push(prose('teach-text', ex.text, terms));
+          else if (c.faded && ex.kind === 'faded') {
             const host = h('div', { class: 'fc' });
             const input = h('textarea', { class: 'text-input fc-grow', rows: 2, maxlength: 600, placeholder: t('lessonWhatNextPh'), 'aria-label': ex.ask });
             autoGrow(input);
@@ -812,13 +814,13 @@ export function renderLesson(app, params, root) {
                 ...(lastRead(i) && isLastPart(i) ? endExtras() : [])), { confirm: false });
             };
             host.append(h('div', { class: 'fc-face fc-front fc-open' },
-              prose('teach-text', ex.text, terms), picturesOf('example'),
+              prose('teach-text', ex.text, terms), pics,
               h('p', { class: 'example-ask' }, h('b', {}, ex.ask)),
               input,
               h('button', { type: 'button', class: 'btn btn-ghost fc-turn', onclick: turn }, t('fcTurn')),
               filmLink(level)));
             body.push(host);
-          } else body.push(...exampleContent(() => unlock(i)), ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
+          } else body.push(...exampleContent(() => unlock(i), ex, pics), ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
         } else if (c.kind === 'quiz') {
           el.classList.add('quiz-pane');
           const questions = charted(partQuizFor(lesson, c.part, mod, guesses));

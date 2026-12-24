@@ -1115,7 +1115,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'This morning’s working session at a food manufacturer. The operations director, 55 and your sponsor, answered every question you put to their team leads. After the fourth time, the leads went quiet. They need to own the actions; you have a short slot with the director after lunch.\n\nStep 1, permission and their goal: “Can I share something from this morning? It’s about getting the team leads to own this, which you asked me for.”\n\nStep 2, SBI. S: “When I asked the team leads about the changeover data,” B: “you answered the first four questions yourself.” I: “After that, Peter and Sandra said nothing, and I need their commitment on the actions.”\n\nStep 3, ask and stop talking: “How did you see it?” They agree, so you offer: “Next time, could they answer first, and you add to it after?”',
+            text: 'This morning’s working session at a food manufacturer. The operations director, 55 and your sponsor, answered every question you put to their team leads. After the fourth time, the leads went quiet. They need to own the actions; you have a short slot with the director after lunch.\n\nStep 1, permission and their goal: “Can I share something from this morning? It’s about getting the team leads to own this, which you asked me for.”\n\nStep 2, the director agrees. You give feedback with SBI (situation, behaviour, impact) on the questions they answered for their team leads. S: “When I asked the team leads about the changeover data,” B: “you answered the first four questions yourself.” I: “After that, team leads Peter and Sandra said nothing, and I need their commitment on the actions.”\n\nStep 3, ask and stop talking: “How did you see it?” They agree, so you offer: “Next time, could they answer first, and you add to it after?”',
+            split: 'Step 2',
           },
           ask: [
             'r5',
@@ -2117,7 +2118,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Team meeting at a grid operator. You’ve just shown the plan. A senior work preparer, who gets drawings, permits and material ready for each job, says loudly: “We did a project like this three years ago. Nothing changed, we just got more forms.” The room goes quiet and everyone looks at you.\n\nMood: tense, so you don’t meet it with defensiveness. Reflect: “So you’ve seen this before, and it gave you more work.” Silence: you wait five seconds.\n\nOpen question: “What happened then? What made it end in forms?” Paraphrase their answer: “So the problem was that the preparers weren’t asked, and the forms came from head office.”\n\nEmpathy: “I get why you’re sceptical.” Then you commit: “I’d like you to tell me when you see this one heading the same way. Could you look at the check with me on Thursday?”',
+            text: 'Team meeting at a grid operator. You’ve just shown the plan. A senior work preparer, who gets drawings, permits and material ready for each job, says loudly: “We did a project like this three years ago. Nothing changed, we just got more forms.” The room goes quiet and everyone looks at you.\n\nYou answer the sceptical work preparer. Mood: tense, so you don’t meet it with defensiveness. Reflect: “So you’ve seen this before, and it gave you more work.” Silence: you wait five seconds.\n\nOpen question: “What happened then? What made it end in forms?” Paraphrase their answer: “So the problem was that the preparers weren’t asked, and the forms came from head office.”\n\nEmpathy: “I get why you’re sceptical.” Then you commit: “I’d like you to tell me when you see this one heading the same way. Could you look at the check with me on Thursday?”',
+            split: 'You answer',
           },
           ask: [
             'r3',
@@ -3151,7 +3153,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'You presented first results to the management team of a manufacturer. After two minutes the finance director cut in: “These numbers don’t match ours.” You lost your thread, rushed through the rest and finished early. Now you’re back at your desk, replaying it.\n\nStep 1, facts: their number and yours differ, probably a different period or definition. You check: their figure covers the whole plant, yours one line.\n\nStep 2, your part: you didn’t state your source and definitions at the start, and you didn’t pause when they cut in.\n\nStep 3, act today. You e-mail them: “You raised a fair point about the numbers. Ours use the line’s downtime log for March; I’d like fifteen minutes to align them with yours before the next management team meeting.” You ask your manager how it came across, and write down the line for next time: “Good point. Which figure do you have?”',
+            text: 'You presented first results to the management team of a manufacturer. After two minutes the finance director cut in: “These numbers don’t match ours.” You lost your thread, rushed through the rest and finished early. Now you’re back at your desk, replaying it.\n\nStep 1, facts: the finance director’s number and yours differ, probably a different period or definition. You check: their figure covers the whole plant, yours one line.\n\nStep 2, your part: you didn’t state your source and definitions at the start, and you didn’t pause when they cut in.\n\nStep 3, act today. You e-mail them: “You raised a fair point about the numbers. Ours use the line’s downtime log for March; I’d like fifteen minutes to align them with yours before the next management team meeting.” You ask your manager how it came across, and write down the line for next time: “Good point. Which figure do you have?”',
+            split: 'Step 1',
           },
           ask: [
             'r3',

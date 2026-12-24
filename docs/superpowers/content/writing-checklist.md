@@ -21,7 +21,7 @@ Lessons from the last passes. Every rewritten slot must avoid each of these; che
 
 ## Card length (24 December)
 
-At most 90 words on a read card, 120 in an example and in its answer, 60 in an explanation, in nl and en. `node scripts/cardwords.mjs --over` lists the long ones; `npm test` fails on a new one. Over the limit: cut what teaches nothing or make a second card; never turn sentences into notes. When a listed text comes within the limit, remove its line from `tests/fixtures/long-cards-pending.json`; never add one.
+At most 90 words on a read card, 120 in an example and in its answer, 60 in an explanation, in nl and en. `node scripts/cardwords.mjs --over` lists the long ones; `npm test` fails on a new one. Over the limit: cut what teaches nothing or make a second card (an example: `split:` with the first words of card 2, in nl and en; card 1 ends with a whole sentence, card 2 names what it is about and reads on its own); never turn sentences into notes. When a listed text comes within the limit, remove its line from `tests/fixtures/long-cards-pending.json`; never add one.
 
 ## Added 22 Dec: lessons from the reviews of the first performance topics
 1. Say each spoken line aloud as that person. Rewrite lines that describe the conversation instead of taking part in it.

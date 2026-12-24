@@ -6,6 +6,7 @@ import { KINDS, kindOf, gapKey } from '../../core/questionkinds.js';
 import { KINDS as PICTURE_KINDS, pictureLabels } from '../../ui/picture.js';
 import { checkChart, chartWords, checkChartQuestion, hasChart } from '../../core/chart.js';
 import { flatLesson } from '../../core/micro.js';
+import { splitExample, EXAMPLE_WORDS } from '../../core/reel.js';
 import { DRILLS } from '../../core/progress.js';
 import { drillPrompt } from '../../core/lessondrill.js';
 import promptsEn from '../prompts.en.js';
@@ -101,6 +102,24 @@ function checkPushback(p, at, errs) {
   if (!Array.isArray(p.rubric) || p.rubric.length !== 3 || !p.rubric.every(str)) errs.push(`${at}: pushback rubric needs exactly 3 lines`);
 }
 
+// A long example on two cards: `split` = the first words of the second, standing once in the text after its start.
+function checkSplit(ex, at, errs) {
+  const halves = splitExample(ex);
+  if (halves.length !== 2) { errs.push(`${at}: example split must be words that stand once in the example text, after its start`); return; }
+  if (!/[.!?][”"’')]*$/.test(halves[0])) errs.push(`${at}: the first card of the example must end with a whole sentence`);
+  halves.forEach((half, k) => {
+    const n = words(half) + (k === 1 && ex.kind === 'faded' ? words(ex.ask || '') : 0);
+    if (n > EXAMPLE_WORDS) errs.push(`${at}: the ${k ? 'second' : 'first'} card of the example has ${n} words (max ${EXAMPLE_WORDS})`);
+  });
+}
+
+// en and nl split the same example, and only one that is too long for one card in at least one of them.
+function checkSplitParity(a, b, errs) {
+  const [x, y] = [a, b].map((l) => flatLesson(l).example || {});
+  if (('split' in x) !== ('split' in y)) { errs.push(`${a.id}: example split in one language only`); return; }
+  if ('split' in x && [x, y].every((ex) => words(ex.text || '') + words(ex.ask || '') <= EXAMPLE_WORDS)) errs.push(`${a.id}: example split is not needed, the example fits one card (max ${EXAMPLE_WORDS} words)`);
+}
+
 // tier: the lesson's level, from its place in a topic, else the module level.
 export function checkLesson(l, meta, lang, errs, tier = meta.level) {
   const at = `${lang} ${l.id}`;
@@ -126,6 +145,7 @@ export function checkLesson(l, meta, lang, errs, tier = meta.level) {
   if (ex.kind === 'worked' && tier >= 3) errs.push(`${at}: level 3–4 uses a faded example`);
   if (!str(ex.text)) errs.push(`${at}: example text missing`);
   if (ex.kind === 'faded' && !(str(ex.ask) && str(ex.reveal))) errs.push(`${at}: faded example needs ask and reveal`);
+  if ('split' in ex) checkSplit(ex, at, errs);
   if (!str(l.said)) errs.push(`${at}: said missing`);
   // the kernzin (17 Nov): optional during the rollout (tests/gist.test.js), one sentence of at most 25 words
   if ('gist' in l && !(str(l.gist) && words(l.gist) <= 25 && /[.!?]$/.test(l.gist.trim()))) errs.push(`${at}: gist must be one sentence of at most 25 words`);
@@ -861,6 +881,7 @@ export function validateModule(en, nl, meta, opts = {}) {
     const a = ((en && en.lessons) || []).find((l) => l.id === id);
     const b = ((nl && nl.lessons) || []).find((l) => l.id === id);
     if (!a || !b) continue;
+    checkSplitParity(a, b, errs);
     if ((a.recall || []).length !== (b.recall || []).length) errs.push(`${id}: recall counts differ between en and nl`);
     if ((a.pre || []).length !== (b.pre || []).length) errs.push(`${id}: pre counts differ between en and nl`);
     if ((a.practice || []).length !== (b.practice || []).length) errs.push(`${id}: practice counts differ between en and nl`);
