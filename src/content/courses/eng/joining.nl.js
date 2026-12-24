@@ -571,7 +571,7 @@ export default {
             'Welke kwalificatie (LMK) erachter zit',
             'Welke lasser deze las mag maken',
           ],
-          why: 'Gedekt betekent dat de las bij een LMB hoort, dat een LMK die LMB onderbouwt en dat de lasser gekwalificeerd is voor deze las. Uiterlijk of toortskleur zegt daar niets over.',
+          why: 'Gedekt betekent dat de las bij een LMB hoort, dat een LMK die LMB onderbouwt en dat de lasser gekwalificeerd is voor deze las. Het uiterlijk of de gebruikte toorts zegt daar niets over.',
         },
       ],
       situation: {

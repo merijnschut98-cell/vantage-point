@@ -15,9 +15,10 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | cutting / bank b33 | HSS runs at about 30 m/min in steel | At 75 m/min HSS is already comfortable | 1, 4 | Done: b33 now 600 rpm, 30 m/min |
 | **eng.joining** | | | | |
 | weldrca, example | 41 of 62 metres | "over two thirds of the repairs" (it is 66 percent) | 2 | Done: "about two thirds" |
-| wps, first practice question (en) | Option: which torch the welder prefers | Explanation: "torch colour says nothing" | 3 | Done in English; the Dutch is checked below |
+| wps, first practice question | Option: which torch the welder prefers | Explanation: "torch colour says nothing" | 3 | Done in both languages |
 | rivets, recall 5 | Option: estimating the head height by eye | Explanation: "the colour of the head says nothing" | 3 | Done |
 | **eng.moulding** | | | | |
 | drying, recall 1 | 0.02 percent of a kilo is 0.2 grams | "a few grams per hundred kilos" (it is 20) | 2 | Done: twenty grams |
 | drying, first practice question | Order: log the values, then go through the four points | Explanation: go through the dryer, then record | 1 | Done: same order |
 | **eng.drawings** | nothing found | | | |
+| **eng.spc** | nothing found | | | |
