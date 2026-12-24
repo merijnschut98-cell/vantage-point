@@ -14,7 +14,7 @@ import { creditXp, isPerfect, goalJustReached } from './xp.js';
 import { awardFlair } from './flair.js';
 import { judge, answerText, valueText } from './questionkinds.js';
 import { testPick, freshTestPick } from './testrules.js';
-import { isDone, isKnown, showsKnown } from './known.js';
+import { isDone, byCheck } from './known.js';
 import { LESSON_TOTAL_XP, LESSON_BONUS_XP, PARTS_XP, partXp, partDone, partsDone, nextPart, partIdsOf, lastPartTs, anyPart, settleParts, validPart, CARD_XP, CARD_HALF, AGAIN_ID, cleanAgain, pendingAgain } from './micro.js';
 
 const LESSON_XP = LESSON_TOTAL_XP;
@@ -338,11 +338,11 @@ export function markSayIt(state, subject, lessonId, now) {
   });
 }
 
-// Mastery per module: learn → practise (every lesson passed) → own (every
+// Mastery per module: learn → practise (every lesson finished) → own (every
 // recall question owned in this language).
 export function moduleMastery(state, meta, lang) {
   const lessons = (((state.courses || {})[meta.subject]) || { lessons: {} }).lessons;
-  if (!meta.lessons.every((id) => lessons[id] && lessons[id].passed)) return 'learn';
+  if (!meta.lessons.every((id) => isDone(lessons[id]))) return 'learn';
   const reviews = state.courseReviews || {};
   const owned = meta.lessons.every((id) => Array.from({ length: (meta.questions || {})[id] || 0 },
     (_, i) => ((reviews[`${lang}|${id}#r${i}`] || {}).box || 0) >= 4).every(Boolean));
@@ -358,9 +358,6 @@ const lastTouched = (p) => Math.max((p && p.opened) || 0, (p && p.read) || 0, (p
 // Opened, or a micro lesson done: he has started this lesson.
 const started = (p) => !!(p && (p.opened || anyPart(p)));
 
-// Marked known and not opened since: nothing to resume.
-const settled = (p) => isKnown(p) && lastTouched(p) <= p.known;
-
 // The lesson touched last among ids (first in order on ties), or null.
 function mostRecent(lessons, ids) {
   let recent = null;
@@ -369,13 +366,13 @@ function mostRecent(lessons, ids) {
   return recent;
 }
 
-// A lesson he opened and left before passing it, when that is the last thing
+// A lesson he opened and left before finishing it, when that is the last thing
 // he did in this subject: the course home brings him straight back (v16).
 export function resumeLesson(state, subject, modules = MODULES) {
   const lessons = passedIn(state, subject);
   const ids = modules.filter((m) => m.subject === subject).flatMap((m) => m.lessons);
   const id = mostRecent(lessons, ids);
-  if (!id || lessons[id].passed || !started(lessons[id]) || settled(lessons[id])) return null;
+  if (!id || isDone(lessons[id]) || !started(lessons[id])) return null;
   return { moduleId: moduleOf(id), lessonId: id };
 }
 
@@ -430,16 +427,15 @@ export function nextLesson(state, meta) {
   const lessons = passedIn(state, meta.subject);
   const done = (id) => isDone(lessons[id]);
   const recent = mostRecent(lessons, meta.lessons);
-  if (recent && !lessons[recent].passed && started(lessons[recent]) && !settled(lessons[recent])) return recent;
+  if (recent && !done(recent) && started(lessons[recent])) return recent;
   return moduleBreadth(meta).find((id) => !done(id)) || null;
 }
 
-// One level of a topic: todo (not finished), passed (done or marked known), or owned
-// (done himself and every recall question at the owned box in this language).
+// One level of a topic: todo (not finished), passed (finished), or owned (finished and
+// every recall question at the owned box in this language).
 export function levelState(state, subject, lessonId, count, lang) {
   const p = passedIn(state, subject)[lessonId];
   if (!isDone(p)) return 'todo';
-  if (showsKnown(p)) return 'passed';
   const reviews = state.courseReviews || {};
   const owned = count > 0 && Array.from({ length: count }, (_, i) => ((reviews[`${lang}|${lessonId}#r${i}`] || {}).box || 0) >= OWNED_BOX).every(Boolean);
   return owned ? 'owned' : 'passed';
@@ -459,7 +455,7 @@ export function topicRows(state, meta, lang) {
   const lessons = passedIn(state, meta.subject);
   const passed = (id) => isDone(lessons[id]);
   return metaTopics.map((t) => {
-    const levels = t.levels.map((lessonId, i) => ({ lessonId, level: i + 1, state: levelState(state, meta.subject, lessonId, (meta.questions || {})[lessonId] || 0, lang), ...(showsKnown(lessons[lessonId]) ? { known: true } : {}) }));
+    const levels = t.levels.map((lessonId, i) => ({ lessonId, level: i + 1, state: levelState(state, meta.subject, lessonId, (meta.questions || {})[lessonId] || 0, lang) }));
     return { id: t.id, title: t.title, passed: levels.filter((l) => l.state !== 'todo').length, levels: levels.filter((_, i) => levelVisible(t.levels, i, passed)) };
   });
 }
@@ -485,7 +481,7 @@ function withPart(state, pick, modules) {
   if (!ids) return pick;
   const lessons = passedIn(state, meta.subject);
   const index = nextPart(lessons, pick.lessonId, ids);
-  return { ...pick, part: { index, total: ids.length, partId: ids[index], resume: partsDone(lessons, pick.lessonId, ids) > 0 && !(lessons[pick.lessonId] || {}).passed } };
+  return { ...pick, part: { index, total: ids.length, partId: ids[index], resume: partsDone(lessons, pick.lessonId, ids) > 0 && !isDone(lessons[pick.lessonId]) } };
 }
 
 // The module of the subject's next lesson, breadth-first by level (see
@@ -573,7 +569,7 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES, 
   if (test) return test;
   const lessons = passedIn(state, subject);
   const all = modules.filter((m) => m.subject === subject).flatMap((m) => m.lessons.map((lessonId) => ({ moduleId: m.id, lessonId })));
-  const done = all.filter((x) => lessons[x.lessonId] && lessons[x.lessonId].passed);
+  const done = all.filter((x) => isDone(lessons[x.lessonId]));
   const sit = done.find((x) => !lessons[x.lessonId].situation);
   if (sit) return { reason: 'situation', ...sit };
   const say = done.find((x) => !lessons[x.lessonId].sayIt);
@@ -606,7 +602,8 @@ export function lastWorkedIn(state, subject, modules = MODULES) {
 // Has he done anything in this lesson yet (opened it, or a micro lesson of it)?
 export const lessonStarted = (state, subject, lessonId) => started(passedIn(state, subject)[lessonId]);
 
-// Recall questions from passed lessons of the event's modules: lowest box
+// Recall questions from finished lessons of the event's modules (of a lesson he finished by the level check
+// only the questions he has met: the others may lean on a text he never read): lowest box
 // first (owned last), then soonest due, then id. None when fewer than three.
 export function prepQuestions(state, event, lang, today, max = 5, modules = MODULES) {
   const reviews = state.courseReviews || {};
@@ -616,9 +613,9 @@ export function prepQuestions(state, event, lang, today, max = 5, modules = MODU
     const meta = modules.find((m) => m.id === mid);
     if (!meta) return [];
     const lessons = passedIn(state, meta.subject);
-    return meta.lessons.filter((id) => lessons[id] && lessons[id].passed)
+    return meta.lessons.filter((id) => isDone(lessons[id]))
       .filter((id) => isLive({ lessonId: id }, meta.subject, modules, live(meta.subject)))
-      .flatMap((id) => Array.from({ length: (meta.questions || {})[id] || 0 }, (_, i) => `${id}#r${i}`));
+      .flatMap((id) => Array.from({ length: (meta.questions || {})[id] || 0 }, (_, i) => `${id}#r${i}`).filter((q) => !byCheck(lessons[id]) || reviews[`${lang}|${q}`]));
   });
   if (ids.length < PREP_MIN) return [];
   const at = (id) => reviews[`${lang}|${id}`] || {};
@@ -637,7 +634,7 @@ function prepPick(state, subject, lang, today, modules, waves = ALIAS_WAVES) {
     if (questionIds.length) return { reason: 'prep', eventId: ev.id, moduleId: topics[0], questionIds, eventText: ev.text };
     // Nothing learned yet for this topic: its first lesson, for this event.
     const lessons = passedIn(state, subject);
-    const fresh = topics.map((id) => modules.find((m) => m.id === id)).find((m) => !m.lessons.some((id) => lessons[id] && lessons[id].passed));
+    const fresh = topics.map((id) => modules.find((m) => m.id === id)).find((m) => !m.lessons.some((id) => isDone(lessons[id])));
     if (fresh) return placed({ reason: 'lesson', moduleId: fresh.id, lessonId: nextLesson(state, fresh), why: 'prepLesson', eventId: ev.id }, modules);
   }
   return null;

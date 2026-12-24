@@ -1,10 +1,13 @@
 // The flash quiz: the questions of one card as flashcards. A wrong tap buzzes and locks that option,
 // a right tap flips the card to the why. Choice kinds (mc, best) tap; the check kinds (all, order, match, gap)
 // and numbers outline what is wrong on a check; after two wrong checks a reveal link shows the answer.
+// once: one answer counts (a level check, a test). The first answer turns the card, right or wrong, and the back
+// shows which: his answer beside the right one when it was wrong. No second try, no hint, no reveal.
+// from: the questions before this index were answered earlier (a check he goes on with): it starts at this one.
 // No innerHTML: every content string goes in as a text node. Runs on the fake DOM (one selector per call).
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { startCard, tryCard, revealCard, cardXp, cardFirstTry, canReveal, againOrder } from '../core/cards.js';
+import { startCard, tryCard, answerOnce, revealCard, cardXp, cardFirstTry, canReveal, againOrder } from '../core/cards.js';
 import { questionHint } from '../core/hint.js';
 import { kindOf, shuffled, valueText } from '../core/questionkinds.js';
 import { flipTo, buzz, markWrongOption, backFace, selectAll } from './flashcard.js';
@@ -16,7 +19,7 @@ import { lettered } from '../core/chart.js';
 const WRONG = 'fc-wrong-part';
 
 export function renderFlashQuiz(app, {
-  questions, termsOf = () => [], stakeOf = () => 'earn', comesBack = false, series = false, intro = '',
+  questions, termsOf = () => [], stakeOf = () => 'earn', comesBack = false, series = false, intro = '', once = false, from = 0,
   onCard = null, onFace = null, onDone,
 }, box) {
   const t = app.t;
@@ -24,7 +27,7 @@ export function renderFlashQuiz(app, {
   const firstTry = {};
   const sure = {};
   const results = [];
-  let index = 0;
+  let index = from;
   let card = null;
   let hinted = false;
   let showing = 'none'; // 'front' | 'back' | 'none'
@@ -47,6 +50,8 @@ export function renderFlashQuiz(app, {
     return total >= 2 ? t('fcCount', index + 1, total) : '';
   };
 
+  const attemptOne = once ? answerOnce : tryCard;
+
   function backFor(q, c, value) {
     const stake = stakeOf(q);
     const first = cardFirstTry(c);
@@ -61,12 +66,13 @@ export function renderFlashQuiz(app, {
       else note = t('againNone');
     }
     return backFace(app, {
-      result: revealed ? 'revealed' : first ? 'first' : 'retry',
+      result: c.wrong ? 'wrong' : revealed ? 'revealed' : first ? 'first' : 'retry',
       count: countText(),
       chip,
-      heading: revealed ? t('fcAnswer') : first ? t('fcRight') : t('fcRightTry', c.tries),
+      heading: c.wrong ? t('fcWrong') : revealed ? t('fcAnswer') : first ? t('fcRight') : t('fcRightTry', c.tries),
       question: q.q,
-      answer: !revealed && 'guess' in q ? guessSteps(t, q, value) : [answerNode(q), chartAgain(t, q, app.lang)],
+      answer: c.wrong ? [h('p', { class: 'fc-yours small' }, t('quizYours', valueText(q, value))), h('p', { class: 'fc-label' }, t('fcAnswer')), answerNode(q), chartAgain(t, q, app.lang)]
+        : !revealed && 'guess' in q ? guessSteps(t, q, value) : [answerNode(q), chartAgain(t, q, app.lang)],
       why: q.why || '',
       note,
     });
@@ -81,7 +87,7 @@ export function renderFlashQuiz(app, {
     sure[q.id] = !hinted && !card.revealed;
     results.push({ id: q.id, xp });
     const last = index === total - 1;
-    fire(onCard, { q, card, xp, firstTry: first });
+    fire(onCard, { q, card, xp, firstTry: first, last });
     if (last && !doneFired) {
       doneFired = true;
       fire(onDone, { firstTry: { ...firstTry }, sure: { ...sure }, cards: results.slice() });
@@ -105,11 +111,12 @@ export function renderFlashQuiz(app, {
   // A check on a check kind or a number; mark(grade) outlines what is wrong.
   function attempt(q, value, mark, offer) {
     if (flipping || showing !== 'front' || card.done) return;
-    const r = tryCard(card, q, value);
+    const r = attemptOne(card, q, value);
     if (!r.grade) return;
     card = r.card;
     if (!r.ok) {
       if (mark) mark(r.grade);
+      if (once) { settle(q, value); return; }
       buzz(host);
       say(t('fcWrongCheck'));
       if (offer) offer();
@@ -130,7 +137,7 @@ export function renderFlashQuiz(app, {
       ? h('p', { class: 'quiz-guess muted small' }, ico('repeat'), ' ', hasGuess ? t('quizGuessWas', valueText(q, q.guess)) : t('quizGuessBack'))
       : null;
     const panel = h('div', { class: 'quiz-hint', 'aria-live': 'polite' });
-    const hint = questionHint(q, termsOf(q) || []);
+    const hint = once ? null : questionHint(q, termsOf(q) || []);
     let applyHint = null;
     let strikeOpt = null;
     let actions = null; // where the reveal link goes, under the check button
@@ -178,13 +185,14 @@ export function renderFlashQuiz(app, {
         b.addEventListener('click', () => {
           if (flipping || card.done || showing !== 'front') return;
           if (b.getAttribute('aria-disabled') === 'true' || b.classList.contains('struck')) return;
-          const r = tryCard(card, q, o);
+          const r = attemptOne(card, q, o);
           if (!r.grade) return;
           card = r.card;
           if (!r.ok) {
             b.classList.remove('chosen');
             b.removeAttribute('aria-pressed');
             markWrongOption(t, b);
+            if (once) { settle(q, o); return; }
             buzz(host);
             say(t('fcWrongLive'));
             return;

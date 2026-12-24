@@ -67,7 +67,7 @@ export function markWrongOption(t, btn) {
 export function backFace(app, { result, count = '', chip = '', heading, question = '', answer = null, why = '', note = '', ken = true }) {
   titleSeq += 1;
   const id = `fc-title-${titleSeq}`;
-  const wolf = ken ? guide(app.state, { mood: result === 'first' ? 'cheer' : 'idle', size: 72 }) : null;
+  const wolf = ken ? guide(app.state, { mood: result === 'first' ? 'cheer' : result === 'wrong' ? 'wrong' : 'idle', size: 72 }) : null;
   const t = app.t;
   return h('div', { class: 'fc-face fc-back', role: 'group', 'data-result': result, 'aria-labelledby': id },
     h('p', { class: 'fc-count' }, h('span', {}, count), chip ? h('span', { class: 'fc-xp' }, chip) : null),

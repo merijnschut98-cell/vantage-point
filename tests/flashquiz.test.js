@@ -490,3 +490,40 @@ test('a wrong option that was the preselected guess loses its pick', () => {
   assert.equal(w.classList.contains('chosen'), false);
   assert.equal(w.getAttribute('aria-pressed'), null);
 });
+
+test('once: every kind turns on its first answer; wrong shows his answer and the right one, and nothing can be tried again', () => still(() => {
+  const why = 'Daarom';
+  const kinds = [
+    { id: 'a#r0', q: 'Een?', options: ['juist', 'fout'], answer: 'juist', why },
+    { id: 'a#r1', q: 'Beste?', kind: 'best', options: ['juist', 'fout'], answer: 'juist', why },
+    { id: 'a#r2', q: 'Alle?', kind: 'all', options: ['juist', 'ook', 'fout'], answers: ['juist', 'ook'], why },
+    { id: 'a#r3', q: 'Woord?', kind: 'gap', text: 'Een ___ woord', choices: ['juist', 'fout'], accept: ['juist'], why },
+    { id: 'a#r4', q: 'Getal?', number: 5, tol: 0, unit: 'm', why },
+    { id: 'a#r5', q: 'Volgorde?', kind: 'order', items: ['een', 'twee', 'drie'], why },
+    { id: 'a#r6', q: 'Paren?', kind: 'match', pairs: [['a', '1'], ['b', '2']], why },
+  ];
+  for (const q of kinds) {
+    const { box, ctl, seen } = run({ questions: [q], once: true, stakeOf: () => 'none' });
+    assert.equal(box.querySelector('.quiz-hint-btn'), null, q.q);
+    const tap = (s) => [...box.querySelectorAll('button')].find((b) => b.textContent.startsWith(s)).click();
+    if (q.kind === 'order') { for (const x of ['drie', 'een', 'twee']) tap(x); } else if (q.kind === 'match') { tap('a'); tap('2'); tap('b'); tap('1'); } else if ('number' in q) { box.querySelector('input').value = '7'; } else tap('fout');
+    const check = box.querySelector('.quiz-check');
+    if (check) check.click();
+    const back = box.querySelector('.fc-back');
+    assert.equal(back.getAttribute('data-result'), 'wrong', q.q);
+    assert.ok(back.querySelector('.fc-yours').textContent.length > 4, q.q);
+    assert.ok(back.querySelector('.fc-answer').textContent.includes(q.answer || (q.answers || q.items || q.accept || ['5'])[0]) || q.kind === 'match', q.q);
+    assert.ok(back.textContent.includes(why));
+    assert.equal(box.querySelector('.fc-reveal'), null);
+    assert.deepEqual(seen.done[0].firstTry, { [q.id]: false });
+    assert.equal(seen.cards[0].xp, 0);
+    assert.equal(ctl.next(), false);
+  }
+}));
+
+test('from: the quiz starts at a later question and counts on', () => {
+  const { box, seen } = run({ from: 1, once: true });
+  assert.equal(text(box, '.fc-count'), 'Vraag 2 van 2');
+  still(() => opt(box, 'juist').click());
+  assert.deepEqual(Object.keys(seen.done[0].firstTry), ['eng.fx.b#r0']);
+});

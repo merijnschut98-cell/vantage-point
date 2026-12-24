@@ -1,19 +1,21 @@
 // "Dit ken ik al" (23 Dec): eight questions from the lessons of one level of a module that he has not done;
 // pass and those lessons count as finished (known.js says what that means). Pure.
 //
-// Only Basis (1) and Werkkennis (2). The questions are the lessons' own recall questions, never the bank: that
+// Every level, each once the one below it is finished in every topic (Merijn, 24 Dec). The questions are the lessons' own recall questions, never the bank: that
 // stays fresh for the practice test.
 import { countRound, scheduleRecall, recallQuestions } from './course.js';
 import { shownOrder } from './practicetest.js';
 import { shuffled } from './questionkinds.js';
-import { isDone, showsKnown, isStamp, CHECK_SIZE, cleanLevelChecks } from './known.js';
+import { isDone, byCheck, isStamp, CHECK_SIZE, cleanLevelChecks, cleanRuns } from './known.js';
+import { awardFlair, goalJustReached } from './flair.js';
 import { anyPart } from './micro.js';
-import { levelTestId } from './testrules.js';
+import { levelTestId, topicTestId } from './testrules.js';
 import { SUBJECT_BAR, topicsOf, isComing, isRetiring, placeOf } from '../content/courses/index.js';
 
 export { CHECK_SIZE };
 export const CHECK_MIN = 5;
-export const CHECK_LEVELS = [1, 2];
+export const CHECK_LEVELS = [1, 2, 3, 4];
+export const CHECK_XP = 30; // once per level of a module: the daily goal of a new learner
 const SESSIONS_CAP = 200;
 
 const courseOf = (state, subject) => (((state && state.courses) || {})[subject]) || {};
@@ -55,13 +57,13 @@ export function standsAlone(q) {
 }
 
 // ---- When the check is offered ----
-// Basis or Werkkennis of a topic module that is open (not to come, not retiring), while that level still has a
-// lesson to finish; Werkkennis only once Basis is finished in every topic. Never for a subject that is not on
+// A level of a topic module that is open (not to come, not retiring), while that level still has a lesson to
+// finish, and only once the level below it is finished in every topic. Never for a subject that is not on
 // screen: a written module of a hidden subject (World knowledge) stays closed until the bar has it.
 export function checkOpen(state, meta, level, bar = SUBJECT_BAR) {
   if (!meta || !bar.includes(meta.subject) || !CHECK_LEVELS.includes(level) || !topicsOf(meta) || isComing(meta) || isRetiring(meta)) return false;
   const lessons = lessonsOf(state, meta.subject);
-  if (level === 2 && !topicsOf(meta).every((t) => isDone(lessons[t.levels[0]]))) return false;
+  if (level > 1 && !topicsOf(meta).every((t) => isDone(lessons[t.levels[level - 2]]))) return false;
   return atLevel(meta, level).some((x) => !isDone(lessons[x.lessonId]));
 }
 const attemptOf = (state, meta, level) => cleanLevelChecks(courseOf(state, meta.subject).levelChecks)[keyOf(meta.id, level)] || null;
@@ -99,20 +101,64 @@ export function composeCheck(state, meta, level, mod) {
   return shuffled(out.map((q) => q.id), `${seed}|order`).map((id) => shownOrder(out.find((q) => q.id === id), `${seed}|${id}`));
 }
 
+// ---- Left halfway ----
+// The check of today he left: { day, n, items, given }, or null (known.js says what it holds).
+export const runOf = (state, meta, level, day) => cleanRuns(((state || {}).ui || {}).knownRuns, day)[keyOf(meta.id, level)] || null;
+
+// Its questions as they were asked, or null when this version of the app no longer has one of them.
+export function resumeCheck(run, meta, level, mod) {
+  const all = atLevel(meta, level).flatMap((x) => {
+    const lesson = ((mod && mod.lessons) || []).find((l) => l.id === x.lessonId);
+    return lesson ? recallQuestions(lesson).map((q) => ({ ...q, topic: x.topicId, lessonId: x.lessonId })) : [];
+  });
+  const list = run.items.map((id) => all.find((q) => q.id === id));
+  return list.every(Boolean) ? list.map((q) => shownOrder(q, `${keyOf(meta.id, level)}|${run.n}|${q.id}`)) : null;
+}
+
+const withRuns = (state, runs) => {
+  const { knownRuns, ...ui } = state.ui || {};
+  return { ...state, ui: Object.keys(runs).length ? { ...ui, knownRuns: runs } : ui };
+};
+
+// An answer before the last one. The first one writes the attempt of the day; every one is kept on this device.
+export function keepAnswer(state, { meta, level, questions, results }, day) {
+  const key = keyOf(meta.id, level);
+  const runs = cleanRuns((state.ui || {}).knownRuns, day);
+  const prev = attemptOf(state, meta, level);
+  const was = runs[key];
+  const old = was && was.items.join() === questions.map((q) => q.id).join() ? was : null;
+  const run = { day, n: old ? old.n : prev ? prev.n : 0, items: questions.map((q) => q.id), given: { ...results } };
+  const next = old ? state : withAttempt(state, meta, level, questions, day);
+  return withRuns(next, { ...runs, [key]: run });
+}
+
+function withAttempt(state, meta, level, questions, day) {
+  const prev = attemptOf(state, meta, level);
+  const c = courseOf(state, meta.subject);
+  const record = { day, n: (prev ? prev.n : 0) + 1, items: questions.map((q) => q.id) };
+  return { ...state, courses: { ...(state.courses || {}), [meta.subject]: { ...c, levelChecks: { ...(c.levelChecks || {}), [keyOf(meta.id, level)]: record } } } };
+}
+
 // At most one wrong: 7 of 8.
 export const checkPassed = (correct, total) => total >= CHECK_MIN && correct >= total - 1;
 
-// A finished check. It counts as one round for the day streak, with no XP; the answered questions go into
-// spaced review as after a lesson; the attempt is kept (one a day). Passed: every unfinished lesson of this
-// level is marked known. Nothing else moves: no `passed`, no `perfect`, no lesson session, no medal or title.
-export function applyCheck(state, { subject, meta, level, questions, results, sure = {}, lang }, today, now) {
-  if (!checkOpen(state, meta, level) || triedToday(state, meta, level, today)) return null;
+// The XP of a level is given once: the lessons it finished carry the mark, also after an undo.
+export const xpGiven = (state, meta, level) => atLevel(meta, level).some((x) => isStamp((lessonsOf(state, meta.subject)[x.lessonId] || {}).knownXp));
+
+// A finished check. Passed or not, it counts as one round and keeps the day and the streak; the answered questions
+// go into spaced review as after a lesson; the attempt is kept (one a day; day: the day it began). Passed: every
+// unfinished lesson of this level is marked known, the level gives its 30 XP once, and the medals, titles and the
+// level-up that follow come as after a lesson. His own records stay as they are: no `passed`, no `perfect`.
+export function applyCheck(state, { subject, meta, level, questions, results, sure = {}, lang, day = null }, today, now) {
+  const began = day || today;
+  const run = runOf(state, meta, level, began);
+  if (!checkOpen(state, meta, level) || (!run && triedToday(state, meta, level, today))) return null;
   const correct = questions.filter((q) => results[q.id] === true).length;
   const passed = checkPassed(correct, questions.length);
   const missed = questions.filter((q) => results[q.id] !== true).map((q) => ({ topicId: q.topic, lessonId: q.lessonId }))
     .filter((x, i, all) => all.findIndex((y) => y.lessonId === x.lessonId) === i);
-  const prev = attemptOf(state, meta, level);
-  let next = countRound(state, today, 0);
+  const xp = passed && !xpGiven(state, meta, level) ? CHECK_XP : 0;
+  let next = countRound(run ? state : withAttempt(state, meta, level, questions, began), today, xp);
   let reviews = next.courseReviews || {};
   for (const lessonId of new Set(questions.map((q) => q.lessonId))) {
     const firstTry = Object.fromEntries(questions.filter((q) => q.lessonId === lessonId && q.id in results).map((q) => [q.id, results[q.id]]));
@@ -124,32 +170,39 @@ export function applyCheck(state, { subject, meta, level, questions, results, su
     for (const { lessonId } of atLevel(meta, level)) {
       const rec = lessons[lessonId] || {};
       if (isDone(rec)) continue;
-      lessons[lessonId] = { ...rec, known: Math.max(now, (isStamp(rec.unknown) ? rec.unknown : 0) + 1) };
+      lessons[lessonId] = { ...rec, known: Math.max(now, (isStamp(rec.unknown) ? rec.unknown : 0) + 1), ...(xp ? { knownXp: now } : {}) };
     }
   }
-  const record = { day: today, n: (prev ? prev.n : 0) + 1, items: questions.map((q) => q.id) };
   next = { ...next, courseReviews: reviews, courses: { ...(next.courses || {}), [subject]: {
     ...c,
     lessons,
-    levelChecks: { ...(c.levelChecks || {}), [keyOf(meta.id, level)]: record },
     sessions: [{ day: today, kind: 'known', moduleId: meta.id, correct, total: questions.length, ts: now }, ...(c.sessions || [])].slice(0, SESSIONS_CAP),
   } } };
-  return { state: next, passed, correct, total: questions.length, missed };
+  const { [keyOf(meta.id, level)]: _done, ...runs } = cleanRuns((next.ui || {}).knownRuns, began);
+  next = withRuns(next, runs);
+  const won = awardFlair(next, now, undefined, { finished: true });
+  return {
+    state: won.state, passed, correct, total: questions.length, missed, xp,
+    badges: won.badges, medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, ken: won.ken,
+    goalReached: goalJustReached(state, won.state, today),
+  };
 }
 
 // ---- Undo ----
 // Offered while something at this level is marked known and nothing is built on it: no lesson of a higher level
-// in this module done, marked or started, and no level test of this level or higher taken.
+// in this module done, marked or started, no level test of this level or higher taken, and no topic test (those
+// open on all four levels). The XP stays given, once; a medal or title that came with it stays too, as every medal
+// and title does (nothing earned is taken away, and the rules give it only once).
 export function canUndo(state, meta, level) {
   if (!meta || !CHECK_LEVELS.includes(level) || !topicsOf(meta)) return false;
   const lessons = lessonsOf(state, meta.subject);
-  if (!atLevel(meta, level).some((x) => showsKnown(lessons[x.lessonId]))) return false;
+  if (!atLevel(meta, level).some((x) => byCheck(lessons[x.lessonId]))) return false;
   const tests = courseOf(state, meta.subject).tests || {};
   const builtOn = meta.lessons.some((id) => {
     const p = placeOf(id, [meta]);
     return p && p.level > level && (isDone(lessons[id]) || anyPart(lessons[id]));
   });
-  return !builtOn && ![1, 2, 3, 4].some((n) => n >= level && tests[levelTestId(meta.id, n)]);
+  return !builtOn && !CHECK_LEVELS.some((n) => n >= level && tests[levelTestId(meta.id, n)]) && !topicsOf(meta).some((t) => tests[topicTestId(meta.id, t.id)]);
 }
 
 // Takes the marks of this level back. Lessons he did himself are not touched; the reviews stay.
@@ -159,7 +212,7 @@ export function undoCheck(state, meta, level, now) {
   const lessons = { ...c.lessons };
   for (const { lessonId } of atLevel(meta, level)) {
     const rec = lessons[lessonId];
-    if (showsKnown(rec)) lessons[lessonId] = { ...rec, unknown: Math.max(now, rec.known + 1) };
+    if (byCheck(rec)) lessons[lessonId] = { ...rec, unknown: Math.max(now, rec.known + 1) };
   }
   return { ...state, courses: { ...state.courses, [meta.subject]: { ...c, lessons } } };
 }

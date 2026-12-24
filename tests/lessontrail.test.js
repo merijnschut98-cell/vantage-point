@@ -168,18 +168,19 @@ test('the trail sub line wraps instead of clipping', async () => {
   }
 });
 
-test('a lesson finished with “I know this already” shows every stop as known, not as still to do', () => {
+test('a lesson finished with “I know this already” shows every stop as done, like any other lesson', () => {
   const known = stateWith({}, { known: 1000 });
   const m = trailModel(known, noTest, lesson);
   assert.deepEqual(m.stops.map((s) => s.state), ['done', 'done', 'done', 'done']);
-  assert.ok(m.stops.every((s) => s.known));
+  assert.deepEqual(m, trailModel(stateWith({}, { passed: 1000 }), noTest, lesson), 'no other look');
   assert.equal(m.nowIndex, -1);
   assert.equal(m.start, 0);
   const el = lessonTrail(app(known), { lesson, model: m, onStart: () => {} });
   const subs = [...el.querySelectorAll('.trail-sub')].map((n) => n.textContent);
-  assert.deepEqual(subs, Array(4).fill(t('knownLabel')));
-  assert.ok(el.querySelector('.trail-stop.done').getAttribute('aria-label').includes(t('knownLabel')));
-  // undone again: to do; done by himself after the check: plain done
+  assert.deepEqual(subs, Array(4).fill(t('trailDone')));
+  // undone again: to do; doing it himself after all: on from the part he had reached
   assert.equal(trailModel(stateWith({}, { known: 1000, unknown: 2000 }), noTest, lesson).nowIndex, 0);
-  assert.ok(trailModel(stateWith({}, { known: 1000, passed: 2000 }), noTest, lesson).stops.every((s) => !s.known));
+  const busy = trailModel(stateWith({ [lesson.parts[0].id]: { ts: 1500, ok: true } }, { known: 1000 }), noTest, lesson);
+  assert.equal(busy.start, busy.stops[1].card);
+  assert.equal(busy.goOn, 1);
 });
