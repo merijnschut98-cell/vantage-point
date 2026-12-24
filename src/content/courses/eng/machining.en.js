@@ -2621,7 +2621,7 @@ export default {
         {
           q: 'What does the ISO code CNMG 120408 say about the insert? Choose all that apply.',
           kind: 'all',
-          options: ['The shape of the insert', 'The thickness of the insert', 'The price of the insert', 'The speed at which it runs', 'The corner radius of the tip'],
+          options: ['The shape of the insert', 'The thickness of the insert', 'The speed at which it runs', 'The price of the insert', 'The corner radius of the tip'],
           answers: ['The shape of the insert', 'The thickness of the insert', 'The corner radius of the tip'],
           why: 'The code gives shape, thickness and corner radius. Price and speed are not in it.',
         },

@@ -2577,7 +2577,7 @@ export default {
         },
         {
           lintOk: 'A mould that rarely runs is the one easy option beside large numbers and press breakdowns.', q: 'Waar loont een kostbaar bewakingssysteem voor een matrijs het eerst terug?',
-          options: ['Bij medische of veiligheidsdelen', 'Bij goedkope producten in heel grote aantallen', 'Bij de pers met de meeste storingen', 'Bij matrijzen die zelden draaien'],
+          options: ['Bij medische of veiligheidsdelen', 'Bij goedkope producten die je achteraf makkelijk sorteert', 'Bij de pers met de meeste storingen', 'Bij matrijzen die zelden draaien'],
           answer: 'Bij medische of veiligheidsdelen',
           why: 'Waar een slecht product duur is, verdient het systeem zich snel terug. Bij goedkope producten kost de bewaking al snel meer dan de afkeur, en storingen aan de pers lost het niet op.',
         },

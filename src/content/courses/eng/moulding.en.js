@@ -2576,7 +2576,7 @@ export default {
         },
         {
           q: 'Where does an expensive monitoring system for a mould pay off first?',
-          options: ['On medical or safety parts', 'On cheap parts in very large numbers', 'On the press with the most breakdowns', 'On moulds that rarely run'],
+          options: ['On medical or safety parts', 'On cheap parts that are easy to sort afterwards', 'On the press with the most breakdowns', 'On moulds that rarely run'],
           answer: 'On medical or safety parts',
           why: 'Where a bad part is costly, the system pays itself back quickly. On cheap parts the monitoring soon costs more than the scrap, and it does not solve breakdowns of the press.',
         },

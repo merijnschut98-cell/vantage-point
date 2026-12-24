@@ -2050,7 +2050,7 @@ export default {
           hint: 'Kijk naar het woord bijna. Wat is er wel gebeurd, en wat net niet?',
           options: ['Een ongeval met licht letsel, zoals een snijwond', 'Iets wat schade had kunnen doen, maar dat niet deed', 'Een ongeval met schade aan spullen, maar zonder letsel', 'Een storing die de productie een uur stilzette'],
           answer: 'Iets wat schade had kunnen doen, maar dat niet deed',
-          why: 'Het bevat dezelfde lessen als een ongeval, zonder dat er iemand gewond raakt of iets kapotgaat. Is er al schade aan spullen, dan was het een ongeval.',
+          why: 'Het bevat dezelfde lessen als een ongeval, zonder dat er iemand gewond raakt. Bij een bijna-ongeval liep het net goed af; schade aan spullen telt in deze les ook als schade.',
         },
         {
           q: 'Waarom bewijzen lage cijfers voor licht letsel niet dat er geen ernstige ongevallen gaan gebeuren?',

@@ -2034,7 +2034,7 @@ export default {
           hint: 'Look at the word near. What did happen, and what only just did not?',
           options: ['An accident that caused a minor injury, like a cut', 'An event that could have caused harm but didn’t', 'An accident that damaged equipment but hurt nobody', 'A breakdown that stopped production for an hour'],
           answer: 'An event that could have caused harm but didn’t',
-          why: 'It carries the same lessons as an accident, without anyone getting hurt or anything breaking. If equipment is already damaged, it was an accident.',
+          why: 'It carries the same lessons as an accident, without anyone getting hurt. In a near miss things only just ended well; in this lesson damage to equipment counts as harm too.',
         },
         {
           q: 'Why are low minor-injury numbers no proof that serious accidents won’t happen?',
@@ -2210,7 +2210,7 @@ export default {
         {
           lintOk: '"The inspectorate wants a template" is a believable administrative reason for a timeline.', q: 'Why build a timeline before looking for causes?',
           hint: 'A cause has to fit what happened when. What do you need in order to see that?',
-          options: ['The inspectorate requires a fixed template', 'It points to the last event as the cause', 'It shows who left the procedure, and when', 'It shows what people saw and knew, in order'],
+          options: ['The inspectorate requires a fixed report template', 'It points to the last event as the cause', 'It shows who left the procedure, and when', 'It shows what people saw and knew, in order'],
           answer: 'It shows what people saw and knew, in order',
           why: 'Causes only make sense against what people knew at each moment, not against what you know now. If you look for who deviated or stop at the last event, you miss why it seemed logical.',
         },

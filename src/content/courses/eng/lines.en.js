@@ -2325,7 +2325,7 @@ export default {
           q: 'On an automated line, which part of a changeover often takes the longest?',
           options: ['Selecting the new variant on the screen and confirming the order', 'Unscrewing and swapping the change parts', 'Running the old variant off the line', 'Adjusting and running trial products until a good one'],
           answer: 'Adjusting and running trial products until a good one',
-          why: 'Trial and tweak often takes a large share of a changeover, because the settings are not right first time. In Shingo’s figures it was about half of the time; the removing and mounting itself only about 5%.',
+          why: 'Trial and tweak often takes a large share of a changeover, because the settings are not right first time.',
         },
       ],
       parts: [

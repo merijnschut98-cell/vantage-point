@@ -2325,7 +2325,7 @@ export default {
           q: 'Welk deel van het omstellen duurt op een geautomatiseerde lijn vaak het langst?',
           options: ['De nieuwe variant kiezen op het scherm en de order bevestigen', 'De formaatdelen losschroeven en wisselen', 'De lijn leegdraaien van de oude variant', 'Bijstellen en proefproducten maken tot een goed product'],
           answer: 'Bijstellen en proefproducten maken tot een goed product',
-          why: 'Proberen en bijstellen kost vaak een groot deel van het omstellen, omdat de instellingen niet in één keer goed zijn. Bij Shingo was dat ongeveer de helft van de tijd; het losnemen en monteren zelf maar zo’n 5%.',
+          why: 'Proberen en bijstellen kost vaak een groot deel van het omstellen, omdat de instellingen niet in één keer goed zijn.',
         },
       ],
       parts: [
@@ -3667,7 +3667,7 @@ export default {
         {
           hint: 'Een robotfabrikant levert alleen de arm. Wat moet er allemaal nog gebeuren voordat er een werkende cel staat, en wie doet dat?',
           lintOk: 'Writing the requirements is the customer’s job and easily taken for the integrator’s.', q: 'Wat doet een integrator?',
-          options: ['Hij maakt de robotarm en levert die aan de cel', 'Hij ontwerpt, bouwt en programmeert de hele cel', 'Hij schrijft de eisen waar de cel aan moet voldoen', 'Hij financiert de investering van de cel'],
+          options: ['Hij maakt de robotarm', 'Hij ontwerpt, bouwt en programmeert de hele cel', 'Hij schrijft de eisen waar de cel aan moet voldoen', 'Hij financiert de investering van de cel'],
           answer: 'Hij ontwerpt, bouwt en programmeert de hele cel',
           why: 'De robotfabrikant levert de arm; de integrator maakt er een werkende cel van.',
         },

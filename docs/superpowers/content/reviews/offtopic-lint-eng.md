@@ -75,3 +75,24 @@ Question texts changed in six: `lines.stoppages#r3` ("meestal"), `machining.proc
 Other fact added from outside the lesson: `lines.linechange#p0`, Shingo's shares of setup time, about 50% for trial runs and adjustments and 5% for removing and mounting (nraoiekc.blogspot.com/2012/06/smed-system-shigeo-shingos-explanation.html, a summary of his book, opened 24 Dec 2026).
 
 Seen, not changed: in `machining.toolbasics#c1` the English options 3 and 4 (price, speed) stand in the other order than the Dutch ones. That was so before this work, both are wrong options, and answers are judged by text.
+
+## Fresh judgement of the final options (24 December)
+
+43 questions with changed options or text, answered blind (options shuffled, no key): 43 of 43. The `lintOk` lines were visible to the judge and point at some traps.
+
+Repaired:
+
+- `moulding.defectdata#r1`: "cheap parts in very large numbers" could be defended (volume pays for monitoring). Now cheap parts that are easy to sort afterwards.
+- `safety.incidents#r0`: the explanation said any damage makes it an accident. ISO 45001 draws the line at injury and ill health, so the sentence now says how this lesson counts damage.
+- `lines.linechange#p0`: Shingo's shares are dropped. The book could not be opened, and the table on Wikipedia names no source. This replaces the "other fact added" above.
+- nl = en or language: `machining.millstrategy#r2`, `machining.deephole#r3`, `machining.quality#r1`, `lines.autobasics#r3`, `safety.investigate#r3`.
+- `machining.toolbasics#c1`: English options in the Dutch order (answers are compared as text).
+
+Source checks, all opened 24 December 2026:
+
+- `safety.arcflash#p0`: holds. Incident energy follows fault current, arcing time and distance (osha.gov/laws-regs/regulations/standardnumber/1926/1926SubpartVAppE; library.e.abb.com arc flash mitigation paper). A mat or a shorter job is none of these.
+- `machining.fiveaxis#r2`: holds. Angled holes on several faces are positional 3+2 work, impeller blades need simultaneous (okuma.com/blog/3-plus-2-versus-5-axis).
+- `machining.deephole#r3`: holds. Boring bars: about 4 x D steel, 6 x D carbide, 10 to 14 x D damped (sandvik.coromant.com turning application guide), far below 40 x D. The explanation names no number.
+- `lines.linechange#p0`: not confirmed, see above.
+
+Seen, not changed: `machining.capable#r1` "the measuring system" (a drifting gauge would also move the measured average; the key adds the cause the lesson teaches). `lines.linechange#p0`: in the lesson's worked example swapping (20 min) takes longer than adjusting (15 min), while the key says adjusting often takes longest.

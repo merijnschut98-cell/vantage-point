@@ -1013,7 +1013,7 @@ export default {
         },
         {
           q: 'Je frest een diepe sleuf in staal met een trochoïdale baan. Waarom gebruikt die baan een kleine snedebreedte?',
-          options: ['Om het programma korter en de machine eenvoudiger te houden', 'Omdat de machine een grotere snedebreedte niet aankan', 'Omdat de spaan zo dikker wordt en de frees minder snel schraapt', 'Warmte en kracht blijven laag, dus de hele snijkant kan met hoge voeding snijden'],
+          options: ['Om het programma korter en de machine eenvoudiger te houden', 'Omdat de machine een grotere snedebreedte in staal niet aankan', 'Omdat de spaan zo dikker wordt en de frees minder snel schraapt', 'Warmte en kracht blijven laag, dus de hele snijkant kan met hoge voeding snijden'],
           answer: 'Warmte en kracht blijven laag, dus de hele snijkant kan met hoge voeding snijden',
           why: 'Elke tand snijdt maar kort, dus hij koelt af tussen twee hapjes. Daardoor kun je diep en snel snijden.',
         },
@@ -1628,7 +1628,7 @@ export default {
         },
         {
           q: 'Een gat moet 40 × D diep en heel recht worden. Waar denk je aan?',
-          options: ['Een langere spiraalboor zonder pikken', 'Een kanonboor met hogedrukkoeling', 'Een hardmetalen spiraalboor met extra voeding', 'Voorboren en kotteren met een lange staaf'],
+          options: ['Een veel langere spiraalboor zonder pikken', 'Een kanonboor met hogedrukkoeling', 'Een hardmetalen spiraalboor met extra voeding', 'Voorboren en kotteren met een lange staaf'],
           answer: 'Een kanonboor met hogedrukkoeling',
           why: '40 × D is voorbij wat de meeste spiraalboren halen; een kanonboor is gemaakt voor heel diepe, rechte gaten. Een kotterstaaf van die lengte buigt en trilt.',
         },
@@ -3394,7 +3394,7 @@ export default {
         {
           q: 'Een gedraaid deel heeft een regelmatig golvend patroon van chattersporen. Wat is de waarschijnlijkste oorzaak?',
           hint: 'Let op het woord regelmatig. Welke van de oorzaken kan zo’n ritme maken terwijl het gereedschap snijdt?',
-          options: ['Trilling door te veel uitsteek of een dunne wand', 'Het verkeerde materiaal is vóór de start in de machine geladen', 'Te veel koelvloeistof over het gereedschap', 'Een voeding die te hoog is voor een nabewerking'],
+          options: ['Trilling door te veel uitsteek of een dunne wand', 'De verkeerde materiaalsoort is in de machine geladen', 'Te veel koelvloeistof over het gereedschap', 'Een voeding die te hoog is voor een nabewerking'],
           answer: 'Trilling door te veel uitsteek of een dunne wand',
           why: 'Chatter is een trillingsprobleem: de stijfheid van gereedschap en werkstuk, en het toerental.',
         },
