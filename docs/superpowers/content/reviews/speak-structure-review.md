@@ -95,3 +95,30 @@ Not opened again: Abrahams, Borton, Minto, the control chart sources. No claim i
 ## Not checked
 
 The spoken parts on a real phone, and the lessons in the app itself.
+
+## Second pass, after the sharper wrong options (24 December 2026)
+
+A fresh reader answered all 102 choice questions (Dutch, shuffled, no keys, before reading a lesson): 97 right.
+
+| Level | Right |
+|---|---|
+| 1 Basis | 21 of 23 |
+| 2 Werkkennis | 25 of 25 |
+| 3 Gevorderd | 26 of 26 |
+| 4 Expert | 25 of 28 |
+
+One thing was not blind: the first dump showed the `close` field of ten questions, which names the nearest wrong option. The reader saw those lines before the dump was made again without them.
+
+Three misses were the reader's own (`first` r3, `picture` r3, `tradeoff` r3): the key holds. Five questions had a second option that could be defended. All are repaired, in both languages:
+
+| Question | Second option | Repair |
+|---|---|---|
+| `tradeoff` p0 | "how much cheaper and how much faster": one crew cheaper already means two dearer, so the amounts were what was missing | The stem gives a cost for one option and a time for the other; that wrong option is now about how certain they are |
+| `mt` r3 | leaving out "since September": the management team knows it | The stem says they heard nothing since they approved it |
+| `prep` r2 | the half day | The colleague asks whether it happens more often |
+| `pick` r3 | "that depends": the reason in the key was not in the stem | The stem says what was seen |
+| `mt` r4 | a range of costs | The stem says one quote is all there is |
+
+The writer's five doubts: `mt` r4 repaired as above. `shape` r2, `pitch` r4 and `star` r4 stand: the other options miss what the lesson before them asks (who does what and when; no new long explanation; no guess about a person). `check` r4 stands: the three wrong options are true of football too; the hockey rule was checked in the first pass, and the explanation teaches it.
+
+The English of all 102 was read with the key marked; six small wording fixes. Basis does not read as a trick exam: most of its questions were plain to answer, and its two misses were careless reading.
