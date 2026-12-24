@@ -121,7 +121,7 @@ export default {
             'Read the fixed text aloud at your own pace',
             'Look at your pauses and syllables per second',
             'Listen back for what you saw in the app',
-            'Keep it as your baseline for later',
+            'Keep it as your baseline, with a note of what you heard',
           ],
           why: 'Record first, then look, then listen, and only then keep it as the point later takes are compared with.',
         },
@@ -803,7 +803,7 @@ export default {
             'Say a soft siren on “oo”',
             'Look at how many semitones your voice moved',
             'Listen back for what the app showed',
-            'Note your number to compare with later',
+            'Note your number, along with what you heard on playback',
           ],
           why: 'First record, then look, then listen, and only then keep it as a point to compare later takes with.',
         },
@@ -1496,7 +1496,7 @@ export default {
           why: 'First loosen the body and breathe calmly, then make soft sound, and only then a sentence with a generous mouth.',
         },
         {
-          q: 'Jorn holds a relaxed ‘sss’ on one breath for as long as it goes, and then an ‘aaa’. His ‘aaa’ is shorter. What is best for him to do?',
+          q: 'Jorn times how long he can hold a relaxed ‘sss’ on one breath, and then an ‘aaa’. His ‘aaa’ is shorter. What is best for him to do?',
           options: [
             'He has to train his lungs daily until the two numbers finally end up the same',
             'He checks for tension in shoulders and throat and compares with yesterday',
@@ -2426,7 +2426,7 @@ export default {
             'Read the sentence slowly with sharp consonants',
             'Repeat until every word is clear',
             'Only then make the pace a little faster',
-            'Listen back for whether every consonant was there',
+            'Listen back for whether every consonant survived the faster pace',
           ],
           why: 'First slow and right, then raise the pace, and only then listen back for whether the consonants were still there.',
         },
@@ -2645,11 +2645,11 @@ export default {
           why: 'Each place takes something different away: noise the soft sounds, echo the sharpness, a line the high sounds. A different adjustment fits each.',
         },
         {
-          q: 'You read the same message twice: as on a noisy shop floor and as for a hall. Put the steps of this exercise in the right order.',
+          q: 'You read the same message twice: as for a hall and as on a noisy shop floor. Put the steps of this exercise in the right order.',
           kind: 'order',
           items: [
             'Read the message for the hall: aimed, slower, with pauses',
-            'Read the same message for the floor: close, short, sharp',
+            'Then read the same message for the floor: close, short, sharp',
             'Look at the volume and pace of both side by side',
             'Listen whether the difference was real clarity or just volume',
           ],
@@ -2836,10 +2836,10 @@ export default {
           items: [
             'Breathe out and in calmly before you start',
             'Say why, then the goal, then who does what',
-            'Leave a pause before your key point',
+            'To close: first a pause, then your key point',
             'Listen back as someone else',
           ],
-          why: 'First calm, then the content with a pause at the key point, and only then listening with someone else’s ears.',
+          why: 'First calm, then the content, and your key point last, after a pause. Only then do you listen with someone else’s ears.',
         },
         {
           q: 'After six weeks Marcel picks just two points of attention to work on. Why is that sensible?',

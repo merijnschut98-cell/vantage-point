@@ -125,7 +125,7 @@ export default {
             'Lees de vaste tekst hardop in je eigen tempo',
             'Bekijk je pauzes en lettergrepen per seconde',
             'Luister terug of je hoort wat je in de app zag',
-            'Bewaar het als je basislijn voor later',
+            'Bewaar het als basislijn, met erbij wat je bij het luisteren hoorde',
           ],
           why: 'Eerst opnemen, dan kijken, dan luisteren, en pas daarna bewaren als punt om latere opnames mee te vergelijken.',
         },
@@ -815,7 +815,7 @@ export default {
             'Zeg een zachte sirene op “oe”',
             'Kijk hoeveel halve tonen je stem bewoog',
             'Luister terug of je hoort wat de app liet zien',
-            'Noteer je getal om later mee te vergelijken',
+            'Noteer je getal, met erbij wat je bij het terugluisteren hoorde',
           ],
           why: 'Eerst opnemen, dan kijken, dan luisteren, en pas daarna bewaren als punt om latere opnames mee te vergelijken.',
         },
@@ -1508,7 +1508,7 @@ export default {
           why: 'Eerst het lichaam losmaken en rustig ademen, dan zacht geluid maken, en pas daarna een zin met een ruime mond.',
         },
         {
-          q: 'Jorn houdt na één inademing een ontspannen ‘sss’ aan, zolang dat gaat, en daarna een ‘aaa’. Zijn ‘aaa’ duurt korter. Wat kan hij het best doen?',
+          q: 'Jorn meet hoe lang hij na één inademing een ontspannen ‘sss’ aanhoudt, en daarna een ‘aaa’. Zijn ‘aaa’ duurt korter. Wat kan hij het best doen?',
           options: [
             'Hij moet zijn longen dagelijks trainen tot de twee getallen gelijk zijn',
             'Hij let op spanning in schouders en keel en vergelijkt met gisteren',
@@ -2438,7 +2438,7 @@ export default {
             'Lees de zin langzaam met scherpe medeklinkers',
             'Herhaal tot elk woord helder is',
             'Maak het tempo pas dan wat sneller',
-            'Luister terug of elke medeklinker er was',
+            'Luister terug of je ook sneller nog elke medeklinker hoort',
           ],
           why: 'Eerst langzaam en goed, dan het tempo opvoeren en pas daarna terugluisteren of de medeklinkers er nog waren.',
         },
@@ -2653,11 +2653,11 @@ export default {
           why: 'Elke plek haalt iets anders weg: lawaai de zachte klanken, galm de scherpte, een lijn de hoge klanken. Daar past een andere aanpassing bij.',
         },
         {
-          q: 'Je leest dezelfde boodschap twee keer: zoals op een lawaaierige werkvloer en zoals voor een zaal. Zet de stappen van die oefening in de goede volgorde.',
+          q: 'Je leest dezelfde boodschap twee keer: zoals voor een zaal en zoals op een lawaaierige werkvloer. Zet de stappen van die oefening in de goede volgorde.',
           kind: 'order',
           items: [
             'Lees de boodschap voor de zaal: gericht, langzamer, met pauzes',
-            'Lees dezelfde boodschap voor de vloer: dichtbij, kort, scherp',
+            'Lees daarna dezelfde boodschap voor de vloer: dichtbij, kort, scherp',
             'Bekijk volume en tempo van beide naast elkaar',
             'Luister of het verschil echt duidelijkheid was of alleen volume',
           ],
@@ -2848,10 +2848,10 @@ export default {
           items: [
             'Adem rustig uit en in voor je begint',
             'Zeg waarom, dan het doel, dan wie wat doet',
-            'Laat een pauze vallen voor je kernpunt',
+            'Sluit af: eerst een pauze, dan je kernpunt',
             'Luister terug als iemand anders',
           ],
-          why: 'Eerst rust, dan de inhoud met een pauze op het kernpunt, en pas daarna luisteren met de oren van een ander.',
+          why: 'Eerst rust, dan de inhoud, en je kernpunt als slot na een pauze. Pas daarna luister je met de oren van een ander.',
         },
         {
           q: 'Marcel kiest na zes weken maar twee aandachtspunten om aan te werken. Waarom is dat verstandig?',
