@@ -9,7 +9,8 @@ const tNl = translator('nl');
 const fakeApp = () => ({ t: tNl, lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-21', go() {}, setState(s) { this.state = s; } });
 const app = fakeApp;
 const { h } = await import('../src/ui/dom.js');
-const { flipTo, buzz, selectAll, markWrongOption, backFace, autoGrow, CONFIRM_MS, FLIP_MS } = await import('../src/ui/flashcard.js');
+const { flipTo, slideOff, buzz, selectAll, markWrongOption, backFace, autoGrow, CONFIRM_MS, FLIP_MS } = await import('../src/ui/flashcard.js');
+const { MOVE_MS } = await import('../src/ui/motion.js');
 const setReduce = (on) => { globalThis.window.matchMedia = (q) => ({ matches: on && /reduce/.test(q) }); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -55,6 +56,30 @@ test('flipTo in the deck: a turn ends how the card came up, a second turn keeps 
   assert.ok(a.card.classList.contains('card-turn-out'), 'the end of the first turn leaves the second alone');
   await sleep(2 * FLIP_MS + 80);
   assert.ok(!/card-turn/.test(a.card.getAttribute('class') || a.card.className));
+});
+test('slideOff: a dead copy of the card goes off and the card comes up; nothing without a deck or with less motion', async () => {
+  setReduce(false);
+  const had = globalThis.getComputedStyle;
+  globalThis.getComputedStyle = () => ({ transform: 'matrix(1, 0, 0, 1, -90, 0)' });
+  try {
+    const host = h('div', { class: 'fc' }); const card = h('section', { class: 'reel-card deck-top deck-back' }, host);
+    const box = h('div', {}, card);
+    let from = '';
+    const copy = h('section', { class: 'reel-card deck-top deck-back' });
+    copy.style.setProperty = (k, v) => { if (k === '--from') from = v; };
+    card.cloneNode = () => copy;
+    card.after = (n) => box.append(n);
+    assert.equal(slideOff(host), true);
+    assert.equal(copy.getAttribute('aria-hidden'), 'true'); assert.equal(copy.getAttribute('inert'), '');
+    assert.ok(copy.classList.contains('card-off') && !copy.classList.contains('deck-top') && !copy.classList.contains('deck-back'));
+    assert.equal(from, 'matrix(1, 0, 0, 1, -90, 0)', 'from where the finger let go');
+    assert.ok(card.classList.contains('card-rise') && card.classList.contains('deck-top'));
+    await sleep(MOVE_MS + 40);
+    assert.equal(box.children.length, 1, 'the copy is gone');
+    assert.equal(slideOff(h('div', { class: 'fc' })), false);
+    setReduce(true);
+    assert.equal(slideOff(host), false);
+  } finally { globalThis.getComputedStyle = had; setReduce(false); }
 });
 test('flipTo, reduced motion: the back is there at once with the fade, and no timer was set', () => {
   setReduce(true);

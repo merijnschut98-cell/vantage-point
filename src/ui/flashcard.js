@@ -3,7 +3,7 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { guide } from './guide.js';
-import { reducedMotion } from './motion.js';
+import { reducedMotion, MOVE_MS } from './motion.js';
 
 export const CONFIRM_MS = 150;
 export const FLIP_MS = 300; // half a turn: the front goes out, then the back comes in
@@ -64,6 +64,29 @@ export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
       if (card) later(() => { back.classList.remove('fc-in'); mark(''); }, FLIP_MS); // together, or the face would turn once more on its own
     }, FLIP_MS);
   }, confirm ? CONFIRM_MS : 0);
+}
+
+// The next question comes on the same card of the deck, and has to look like the next card all the same: a copy of the
+// card slides off with what was on it, from where the finger let go, and the card comes up from under it. Call it before
+// the host gets its new face; false when there is no deck. The copy is a picture only: nobody can reach or hear it.
+export function slideOff(host) {
+  const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
+  if (!card || reducedMotion() || typeof card.cloneNode !== 'function' || typeof getComputedStyle !== 'function') return false;
+  const at = card.classList.contains('card-turn-in') ? 'none' : getComputedStyle(card).transform; // still turning: from its place, not on its side
+  const copy = card.cloneNode(true);
+  copy.setAttribute('inert', '');
+  copy.setAttribute('aria-hidden', 'true');
+  copy.classList.remove('deck-top');
+  for (const k of ['card-rise', 'deck-back', 'card-turn-out', 'card-turn-in']) { copy.classList.remove(k); card.classList.remove(k); }
+  copy.classList.add('card-copy');
+  copy.classList.add('card-off');
+  copy.style.setProperty('--from', at);
+  card.after(copy);
+  copy.scrollTop = card.scrollTop;
+  void card.offsetWidth;
+  card.classList.add('card-rise');
+  later(() => copy.remove(), MOVE_MS);
+  return true;
 }
 
 // Restart the buzz; under reduced motion only clear it (the brick outline and label carry the wrong try).

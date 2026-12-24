@@ -1311,6 +1311,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .reel-x .reel-card.card-turn-out { transform: perspective(1800px) scale(.9) rotateY(90deg); transition: none; animation: deck-turn-out 300ms cubic-bezier(.5,0,.9,.6); }
 .reel-x .reel-card.card-turn-in { animation: deck-turn-in 300ms cubic-bezier(.1,.4,.4,1); }
 .reel-x .reel-card.card-turn-out .fc-face, .reel-x .reel-card.card-turn-in .fc-face { transform: none; animation: none; }
+.reel-x .card-copy * { animation: none; } /* a copy that slides off (slideOff) plays nothing again */
 .reel-x .reel-card.card-turn-out ~ .deck-under, .reel-x .reel-card.card-turn-in ~ .deck-under { visibility: hidden; }
 .fc-xp { animation: deck-fc-xp 260ms cubic-bezier(.2,.8,.2,1); }
 .fc-count { margin: 0; font-size: var(--text-xs); color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
