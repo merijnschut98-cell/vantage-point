@@ -704,18 +704,21 @@ const scaleText = (page, k) => page.evaluate((k) => {
 
 // The header of a subject home with all it can hold (a title, a long streak, freezes): nothing sticks out.
 async function headerCheck(page, lang, check) {
-  for (const rank of [1, 3]) for (const k of [1, 1.3]) for (const w of [320, 360, 412]) {
-    await page.setViewportSize({ width: w, height: 740 });
+  for (const rank of [1, 3]) {
     await seed(page, { onboarded: true, ui: { subject: 'speak' }, settings: { lang }, streak: { count: 128, lastDay: new Date().toISOString().slice(0, 10) }, freezes: 2, titles: { speak: { rank, ts: 1 } } });
-    await page.locator('header.top .title-tag').waitFor();
-    await page.evaluate(() => document.fonts.ready);
-    if (k !== 1) await scaleText(page, k);
-    const over = await page.evaluate(() => {
-      const top = document.querySelector('header.top');
-      const right = Math.max(...[...top.querySelectorAll('*')].map((e) => e.getBoundingClientRect().right));
-      return Math.round(Math.max(right - (document.documentElement.clientWidth - 16), document.documentElement.scrollWidth - document.documentElement.clientWidth, top.scrollWidth - top.clientWidth));
-    });
-    check(over <= 0, `the header is ${over} px too wide at ${w} px, text ${k}, title ${rank}`);
+    for (const k of [1, 1.3]) for (const w of [320, 360, 412]) {
+      await page.setViewportSize({ width: w, height: 740 });
+      await page.evaluate(() => window.__app.go('home')); // drawn afresh: no scaled sizes are left over
+      await page.locator('header.top .title-tag').waitFor();
+      if (k !== 1) await scaleText(page, k);
+      const over = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const top = document.querySelector('header.top');
+        const right = Math.max(...[...top.querySelectorAll('*')].map((e) => e.getBoundingClientRect().right));
+        return Math.round(Math.max(right - (document.documentElement.clientWidth - 16), document.documentElement.scrollWidth - document.documentElement.clientWidth, top.scrollWidth - top.clientWidth));
+      });
+      check(over <= 0, `the header is ${over} px too wide at ${w} px, text ${k}, title ${rank}`);
+    }
   }
 }
 
