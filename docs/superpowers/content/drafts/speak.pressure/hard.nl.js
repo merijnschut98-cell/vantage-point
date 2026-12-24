@@ -89,18 +89,18 @@ export default {
           kind: 'all',
           hint: 'Weet ze na de tweede zin waar ze aan toe is?',
           options: [
-            '“Snap ik. Nee, deze proef ging om de gewone dozen.”',
+            '“Snap ik. Dat bewijst deze proef niet, die ging om de gewone dozen.”',
             '“De koeling, ja. Daar zitten weer heel eigen regels aan.”',
             '“De koeling, ja. Nog niet, die testen we in maart apart.”',
             '“Snap ik. Eerst even hoe we die proef hebben opgezet.”',
             '“De koeling, ja. Dat weet ik niet, die zat niet in de proef.”',
           ],
           answers: [
-            '“Snap ik. Nee, deze proef ging om de gewone dozen.”',
+            '“Snap ik. Dat bewijst deze proef niet, die ging om de gewone dozen.”',
             '“De koeling, ja. Nog niet, die testen we in maart apart.”',
             '“De koeling, ja. Dat weet ik niet, die zat niet in de proef.”',
           ],
-          why: 'Nee, nog niet en weet ik niet zijn alle drie een antwoord. “Daar zitten eigen regels aan” klinkt deskundig, maar ze weet nog niet of het nu geldt. Hoe de proef was opgezet, komt pas als ze ernaar vraagt.',
+          why: 'Niet bewezen, nog niet en weet ik niet zijn alle drie een antwoord. “Daar zitten eigen regels aan” klinkt deskundig, maar ze weet nog niet of het nu geldt. Hoe de proef was opgezet, komt pas als ze ernaar vraagt.',
         },
         {
           q: 'Gijs vroeg wat de tweede tafel kost. Je zei: “Twee uur werk per middag.” Hij kijkt nog even bedenkelijk. Wat zeg je?',
@@ -305,7 +305,7 @@ export default {
             'Petra vraagt of dit de klant van aanstaande vrijdag raakt',
             'Een drukker zegt fel dat zijn ploeg de schuld krijgt',
           ],
-          why: 'Een nieuw feit, een vraag van de directeur en iemand die boos is, gaan voor. De drukke dinsdag kan na je zin, en een grapje over de koffie vraagt hooguit een glimlach.',
+          why: 'Een nieuw feit en een vraag van de directeur gaan voor. Wie fel zegt dat zijn ploeg de schuld krijgt, hoort je uitleg pas als hij zelf is gehoord. De drukke dinsdag kan na je zin, en een grapje over de koffie vraagt hooguit een glimlach.',
         },
         {
           q: 'Niels is klaar over de pers die vlekken geeft. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin neem je het woord terug?',
@@ -320,7 +320,7 @@ export default {
           why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de pers te praten, geeft het hele verhaal weg.',
         },
         {
-          q: 'Je legde Petra iets uit, maar zij is net de gang op voor een telefoontje. Niels onderbreekt je voor de derde keer, weer over de machine. Wat is het beste?',
+          q: 'Je legt de ploeg iets uit. Petra, de directeur, is net de gang op voor een telefoontje. Niels onderbreekt je voor de derde keer, weer over de machine. Wat is het beste?',
           kind: 'best',
           hint: 'Wat heb je de vorige twee keer al geprobeerd?',
           options: [

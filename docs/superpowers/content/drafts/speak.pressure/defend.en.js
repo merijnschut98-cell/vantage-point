@@ -704,7 +704,7 @@ export default {
           why: 'She is partly right, and the missing piece gets added before anything is decided. A private word is considerate if it can wait; here the decision comes first. “That isn’t right” sets her against her own people.',
         },
         {
-          q: 'You advised putting someone at the cardboard bin, and said beforehand: if the rejections are not caused by visitors, my advice changes. Now it turns out the carrier rejected clean containers on three Saturdays. Ingrid looks at you. What do you say?',
+          q: 'You advised putting someone at the cardboard bin, and said beforehand: if the rejections are not caused by visitors, my advice changes. Now it turns out the haulier rejected clean containers on three Saturdays. Ingrid looks at you. What do you say?',
           hint: 'What should she know after your sentence, apart from the fact that you have come round?',
           options: [
             '“That changes my advice: first we go through the checks together.”',

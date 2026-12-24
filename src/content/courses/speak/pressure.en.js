@@ -1949,18 +1949,18 @@ export default {
      "kind": "all",
      "hint": "After the second sentence, does she know where she stands?",
      "options": [
-      "“I see. No, this trial was about the ordinary boxes.”",
+      "“I see. This trial doesn’t show that, it was about ordinary boxes.”",
       "“Chilled, yes. Those come with rules of their very own.”",
       "“Chilled, yes. Not yet, we test those separately in March.”",
       "“I see. First a bit about how we set up the trial.”",
       "“Chilled, yes. I don’t know, they weren’t in the trial.”"
      ],
      "answers": [
-      "“I see. No, this trial was about the ordinary boxes.”",
+      "“I see. This trial doesn’t show that, it was about ordinary boxes.”",
       "“Chilled, yes. Not yet, we test those separately in March.”",
       "“Chilled, yes. I don’t know, they weren’t in the trial.”"
      ],
-     "why": "No, not yet and I don’t know are all three an answer. “Rules of their very own” sounds expert, but she still doesn’t know whether this applies now. How the trial was set up can wait until she asks."
+     "why": "Not shown, not yet and I don’t know are all three an answer. “Rules of their very own” sounds expert, but she still doesn’t know whether this applies now. How the trial was set up can wait until she asks."
     },
     {
      "q": "Gijs asked what the second table costs. You said: “Two hours of work each afternoon.” He still looks doubtful. What do you say?",
@@ -2207,7 +2207,7 @@ export default {
       "Petra asks whether this affects the customer of next Friday",
       "A printer says sharply that his team is getting the blame"
      ],
-     "why": "A new fact, a question from the director and someone who is angry come first. The busy Tuesday can follow your sentence, and a coffee joke asks for a smile at most."
+     "why": "A new fact and a question from the director come first. Someone who says sharply that his team is getting the blame only hears you once he has been heard. The busy Tuesday can follow your sentence, and a coffee joke asks for a smile at most."
     },
     {
      "q": "Niels has finished about the press that leaves smudges. You were on the second cause: the files arrive late. Which sentence takes the floor back?",
@@ -2222,7 +2222,7 @@ export default {
      "why": "His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away."
     },
     {
-     "q": "You were explaining something to Petra, but she has just stepped into the corridor to take a call. Niels interrupts you for the third time, about the machine again. What is best?",
+     "q": "You are explaining something to the team. Petra, the director, has just stepped into the corridor to take a call. Niels interrupts you for the third time, about the machine again. What is best?",
      "kind": "best",
      "hint": "What have you already tried the last two times?",
      "options": [
@@ -3623,7 +3623,7 @@ export default {
      "why": "She is partly right, and the missing piece gets added before anything is decided. A private word is considerate if it can wait; here the decision comes first. “That isn’t right” sets her against her own people."
     },
     {
-     "q": "You advised putting someone at the cardboard bin, and said beforehand: if the rejections are not caused by visitors, my advice changes. Now it turns out the carrier rejected clean containers on three Saturdays. Ingrid looks at you. What do you say?",
+     "q": "You advised putting someone at the cardboard bin, and said beforehand: if the rejections are not caused by visitors, my advice changes. Now it turns out the haulier rejected clean containers on three Saturdays. Ingrid looks at you. What do you say?",
      "hint": "What should she know after your sentence, apart from the fact that you have come round?",
      "options": [
       "“That changes my advice: first we go through the checks together.”",
