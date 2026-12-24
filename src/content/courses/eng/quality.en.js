@@ -140,18 +140,18 @@ export default {
             "Whatever the machine happens to do that day",
           ],
           answer: "The general tolerance in the corner of the drawing",
-          why: "Dimensions without their own tolerance fall under the general tolerance, for example ISO 2768-m.",
+          why: "A dimension without its own tolerance is not free. The corner of the drawing states a general tolerance, often as a standard such as ISO 2768-m. It applies to every dimension with nothing next to it, so also to this hole.",
         },
         {
           q: "A designer wants every tolerance twice as tight, to be safe. Why is that usually not a good plan?",
           options: [
             "The drawing software does not allow such limits",
             "Customers do not look at tolerances on drawings",
-            "The quality of the part does not change",
+            "A tighter tolerance makes the parts differ more",
             "Tighter sizes cost more machining and measuring",
           ],
           answer: "Tighter sizes cost more machining and measuring",
-          why: "Tolerance should follow function; every extra decimal costs money.",
+          why: "A tolerance should follow from what the part has to do. If it already fits and works, tighter does not make the product better, but it does cost more: slower machining, more measuring and more scrap. So keep only the sizes tight that really matter.",
         },
         {
           q: "A part measures just outside the limits on the drawing. What can you do with that part? Select all that apply.",
@@ -911,7 +911,7 @@ export default {
             "The faster one",
           ],
           answer: "The one with the larger spread",
-          why: "With the same average, a wider spread pushes more parts past the limits.",
+          why: "Every part differs a little from the average. The larger that spread, the more often a part falls outside 9.95 to 10.05 mm. So a good average does not say enough: you also need to know how far the parts lie apart.",
         },
       ],
       parts: [
@@ -1017,7 +1017,7 @@ export default {
           why: "68% falls within 1σ, 95% within 2σ and 99.7% within 3σ. The wider the band, the more parts fall inside.",
         },
         {
-          q: "A stable process is running. An operator adjusts the tool offset after every part, based on the last measurement. What happens?",
+          q: "A process runs steadily, with small differences between the parts. An operator adjusts the machine after every part, based on the last measurement. What happens?",
           options: [
             "The spread gets bigger",
             "The spread gets smaller",
@@ -1025,7 +1025,7 @@ export default {
             "The mean shifts, the spread does not",
           ],
           answer: "The spread gets bigger",
-          why: "Reacting to common noise adds spread: tampering.",
+          why: "Those small differences are chance. Adjust the machine to them and you shift a process that was set right, and the next bit of chance comes on top. That is called tampering. Adjust when the readings show that something has really changed.",
         },
         {
           q: "Every size coming out of a process varies a little. You separate common causes from special causes. Which of these is a special cause?",
@@ -1036,7 +1036,7 @@ export default {
             "The usual difference between parts in one batch",
           ],
           answer: "A new coil from another steel supplier",
-          why: "It is a concrete, identifiable event that shifts the process.",
+          why: "A new coil is one event that you can point to and that can shift the process. The other three are there every day and together give the normal spread. A special cause you track down; for less normal spread you have to improve the process itself.",
         },
         {
           q: "No two shafts come out exactly equally thick. Common causes of that are there every day and belong to the process. Which of these are common causes? Select all that apply.",
@@ -1485,7 +1485,7 @@ export default {
           why: "Nothing changed during those fifty parts: same shift, same material. So the spread is already in the machine or the fixture. If only the week had been bad, you would look at the changes. Comparing a machine study with a process study points to the place this way.",
         },
         {
-          q: "A supplier proves a new press is capable with a machine study: a Cmk of 1.9 from 50 consecutive parts. What does that evidence not show yet?",
+          q: "A supplier measures 50 parts that come off a new press straight after one another. The Cmk, which says how comfortably the press itself fits within the tolerance, is 1.9. That is good. What does this machine study not show yet?",
           options: [
             "What the press itself can do when conditions stay the same",
             "How the process behaves over weeks, with shifts and lots",
@@ -2088,7 +2088,7 @@ export default {
       said: "What engineers say: “It’s still in spec, but that’s seven up in a row. That’s the insert going, change it now and we never make a bad part.”",
       recall: [
         {
-          q: "A process becomes less steady and its spread grows. What happens to the control limits calculated from its own data?",
+          q: "A control chart has two control limits, calculated from the process’s own data. The process becomes less steady: the readings fluctuate more. You calculate the limits again. What happens to them?",
           options: [
             "They stay equal to the spec limits",
             "They stay where the customer put them",
@@ -2096,18 +2096,18 @@ export default {
             "They move closer together",
           ],
           answer: "They move further apart",
-          why: "Control limits are ±3σ of what the process itself does. A wider spread gives wider limits; they do not follow the customer’s wishes.",
+          why: "Control limits lie three standard deviations (3σ) above and below the average of the process itself. If the process fluctuates more, they get wider. The spec limits, which come from the customer, do not change because of that.",
         },
         {
-          q: "A point falls outside the control limit, but the part is still within spec. What do you do?",
+          q: "A control chart has limits within which a process normally fluctuates. A point falls outside them, but the part is still good according to the drawing. What do you do?",
           options: [
             "Nothing, the part is good enough",
-            "Look for the special cause now",
-            "Widen the control limits",
+            "Find out now what has changed",
+            "Widen the limits on the chart",
             "Reject the parts from that subgroup",
           ],
-          answer: "Look for the special cause now",
-          why: "Something has changed in the process; finding it before parts go out of spec is exactly the point.",
+          answer: "Find out now what has changed",
+          why: "Such a point is rarely chance: something has changed, and that is called a special cause. Find it now and you prevent bad parts. Do nothing because the part is still good, and you only start looking once there is scrap.",
         },
         {
           q: "On a control chart, a graph that follows a process, nine points in a row lie above the centre line. None of those points goes outside the alarm limits. What does that probably mean?",
@@ -2132,15 +2132,15 @@ export default {
           why: "The customer’s limits apply to single parts. An average can look fine while one of the five parts is outside those limits, and this chart does not show you that.",
         },
         {
-          q: "Every hour parts are measured straight after one another. Which two figures do you plot per subgroup on an X-bar/R chart?",
+          q: "An X-bar/R chart shows whether a process shifts and whether it becomes less steady. Every hour you measure a few parts straight after one another. Which two figures do you plot per subgroup?",
           options: [
             "The number of parts and the percentage defective",
             "The highest and the lowest subgroup",
             "The average and the tolerance",
-            "The average and the range",
+            "The average and the spread (range)",
           ],
-          answer: "The average and the range",
-          why: "X-bar is the average of the subgroup, R the range: largest minus smallest.",
+          answer: "The average and the spread (range)",
+          why: "X-bar is the average of the subgroup: it shows whether the process shifts. R is the range, largest minus smallest: it shows whether the parts start to differ more from each other. The tolerance comes from the customer and does not belong on this chart.",
         },
         {
           q: "What belongs in a reaction plan for a control chart? Select all that apply.",
@@ -2160,7 +2160,7 @@ export default {
           why: "When the alarm goes, there is no time to discuss what to do. So it is settled beforehand what the operator does, whom they call and which parts are suspect. Those are the parts since the last good reading. Without a plan it is just a pretty graph on the wall.",
         },
         {
-          q: "Seven averages rise in a row, all inside the control limits and far inside spec. What is a good reaction?",
+          q: "On a control chart you plot the average of a few parts every hour. Seven averages rise in a row, all inside the control limits and far inside the tolerance. What is a good reaction?",
           options: [
             "Wait until a point falls outside the control limit, then act",
             "Widen the control limits",
@@ -2168,10 +2168,10 @@ export default {
             "Make the subgroup smaller",
           ],
           answer: "Look for the cause of the trend before there is scrap",
-          why: "A trend points to a cause that continues, such as wear. Stepping in before there is scrap is the point of the chart.",
+          why: "By chance, averages go up and down; seven rises in a row point to something that continues, such as a wearing tool. Look now and no bad part has been made yet. Wait for a point outside the limit and you are later than you need to be.",
         },
         {
-          q: "Why do you monitor a process with a control chart instead of inspecting the parts afterwards?",
+          q: "A control chart shows readings in time order, with limits for what is normal. Why do you monitor a process with it instead of inspecting the parts afterwards?",
           options: [
             "Inspecting afterwards is forbidden by law",
             "You see a change before it makes bad parts",
@@ -2394,7 +2394,7 @@ export default {
             "The chart may not be filled in that day",
           ],
           answer: "They lie further apart, due to the smaller sample",
-          why: "The limits move with the number of pieces: with fewer pieces the percentage fluctuates more, so they lie further apart.",
+          why: "With 100 panels one defective panel moves the percentage by a whole point, with 400 by just a quarter. So a small sample fluctuates more by chance. That is why the limits get wider, or you would get an alarm with nothing wrong.",
         },
       ],
       practice: [
@@ -2558,7 +2558,7 @@ export default {
           why: "The limits move along with the wear every week, so no point falls outside. Work out the limits once in a quiet period and leave them. Then you see the readings slowly drift away.",
         },
         {
-          q: "A plant switches on all rules for every chart instead of only the 3σ rule. Why do false alarms then appear more often?",
+          q: "A control chart gives an alarm when a point falls outside the limits. A plant also switches on all the extra rules, such as “seven points rising in a row”. The process itself does not change. Why do false alarms still appear more often?",
           options: [
             "Each rule adds its own chance of a false alarm",
             "The rules re-measure the spread of the process",
@@ -2566,7 +2566,7 @@ export default {
             "Operators pay better attention because of the rules",
           ],
           answer: "Each rule adds its own chance of a false alarm",
-          why: "Each extra rule adds its own chance of a false alarm, so the total rises.",
+          why: "Each rule sometimes goes off by pure chance. Switch on more of them and those chances add up. People then keep searching for nothing and stop believing the chart. So choose the rules that fit what can go wrong in this process.",
         },
         {
           q: "Operators often get false alarms on their control charts: a signal while nothing has changed. What reduces that without missing real signals? Select all that apply.",
@@ -2597,7 +2597,7 @@ export default {
           why: "A part close to the limit is still good, but the next one may be bad. That is why the outer parts are yellow. In the middle half you have room on both sides. This method is called pre-control and looks at the tolerance, not at the spread.",
         },
         {
-          q: "A sensor logs a temperature every second. A chart with ordinary limits gives alarm all day, while the product is fine. What is the likely reason?",
+          q: "A sensor measures a temperature every second. The limits on the control chart were calculated as for one sample an hour. The chart gives alarm all day, while the product is fine. What is the likely reason?",
           options: [
             "The sensor has to be calibrated",
             "The limits were calculated with the wrong constant",
@@ -2605,7 +2605,7 @@ export default {
             "Consecutive readings are related",
           ],
           answer: "Consecutive readings are related",
-          why: "With a reading per second each point lies close to the previous one (autocorrelation), so ordinary limits come out too narrow. Such data call for other methods.",
+          why: "After one second the temperature is almost equal to the one before; that is called autocorrelation. The limits come from those small differences and end up too narrow, while the temperature simply rises and falls over the day. Measure less often, or choose a method made for this.",
         },
         {
           q: "Control charts hang on a line: graphs that raise an alarm when a process changes. They often do so when nothing is wrong. The operators no longer look at them. What is the danger of that?",
@@ -3016,7 +3016,7 @@ export default {
             "The failure is harmless",
           ],
           answer: "The failure is almost certainly caught",
-          why: "The detection scale is inverted: low is good.",
+          why: "With a 1 the check almost certainly finds the failure before it reaches the customer. With a 10 nobody sees it. That way a high figure always means more risk. How often it happens and how bad it is sits in the two other scores.",
         },
         {
           q: "In a risk analysis every fault gets three scores: for severity, occurrence and detection. Which action can lower the severity score?",
@@ -3028,7 +3028,7 @@ export default {
             "Change the design so the effect is less bad",
           ],
           answer: "Change the design so the effect is less bad",
-          why: "Severity is about the effect; only changing the design changes the effect.",
+          why: "Severity is how bad it is when the failure does occur. A camera improves detection; training and maintenance reduce the chance. It takes a different design to make the consequence itself less bad, such as a valve that closes by itself when the power fails.",
         },
         {
           q: "An FMEA is a team session in which you list what can go wrong, how bad it is and how you would notice. When does such a session pay off most?",
@@ -3039,7 +3039,7 @@ export default {
             "At the start of production",
           ],
           answer: "Before design and process are fixed",
-          why: "Then the findings can still change the product and the process cheaply.",
+          why: "On paper you change a design or process quickly and cheaply. Once the machines have been bought, the same change costs far more. And after a complaint the damage is done. An FMEA filled in just for the approval file no longer prevents much.",
         },
         {
           q: "A team works out per process step how it goes wrong, what the effect is and what already happens to prevent it. Which session is this?",
@@ -3146,7 +3146,7 @@ export default {
             "The process is 45% capable according to the study",
           ],
           answer: "Almost half the tolerance is eaten by measurement noise",
-          why: "Near the limits you can’t trust good/bad decisions; above 30% the gauge is not acceptable.",
+          why: "Measure the same part twice and the results can differ a lot. Close to a limit you then do not know whether a part is good or bad. Above 30% a gauge counts as not acceptable. So improve the measurement first, and look at the process after that.",
         },
       ],
       parts: [
@@ -3484,19 +3484,19 @@ export default {
           why: "If the parts from machine 1 have scratches and those from machine 2 do not, you already know where to look. That is why you also write down where the problem is not. Someone to blame or an action is too early now: you do not know the cause yet.",
         },
         {
-          q: "A bore comes out too big and the customer only finds the defect, although a final inspection exists. Which place is the escape point?",
+          q: "A hole is drilled too big. There is a final inspection, but it is the customer who finds the defect. Which place is the escape point?",
           hint: 'Two questions: where did the defect arise, and why did it still reach the customer? The escape point belongs to one of them.',
           options: [
-            "The process step where the bore arose",
+            "The process step where the hole was drilled",
             "The final inspection, which should have found the defect",
             "The place at the customer where the defect was found",
-            "The warehouse where the bore was stored",
+            "The warehouse, where the defect went unnoticed",
           ],
           answer: "The final inspection, which should have found the defect",
-          why: "The escape point is the first place where the defect should have been found and was not.",
+          why: "The defect arose at the drilling, but the escape point is the first check that should have found the defect and let it through. Here that is the final inspection. A good 8D improves both places: where the defect arose and where it slipped away.",
         },
         {
-          q: "The team thinks a worn tap causes the missing thread. When is that cause proven?",
+          q: "A tap is the tool that cuts screw thread. The team thinks a worn tap causes the missing thread. When is that cause proven?",
           options: [
             "When everyone in the team agrees",
             "When the supplier of the tap admits the cause",
@@ -3504,7 +3504,7 @@ export default {
             "When the tap switches the defect on and off",
           ],
           answer: "When the tap switches the defect on and off",
-          why: "Cause back, defect back; cause gone, defect gone. Without that test it is a hunch.",
+          why: "With the worn tap the defect comes back, with a new tap it stays away. That shows that the tap really does it. If everyone agrees, or the supplier admits it, what you have is still a hunch.",
         },
         {
           q: "The team looks for a corrective action for a defect that keeps arising in manual assembly. Which action is usually the strongest?",
@@ -3515,7 +3515,7 @@ export default {
             "A warning sign at the machine",
           ],
           answer: "A poka-yoke that makes the error impossible",
-          why: "A poka-yoke does not depend on attention. Training, signs and visual checks do.",
+          why: "A poka-yoke makes it impossible to do it wrong, like a plug that fits only one way. That also works when someone is tired or new. Training, a sign and looking depend on attention, and that fades.",
         },
         {
           q: "A customer gets parts that do not fit. You solve that in fixed steps. What is the right order?",

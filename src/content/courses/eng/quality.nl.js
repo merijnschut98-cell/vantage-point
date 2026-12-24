@@ -140,18 +140,18 @@ export default {
             "Wat de machine van de dag toevallig haalt",
           ],
           answer: "De algemene tolerantie uit de hoek van de tekening",
-          why: "Maten zonder eigen tolerantie vallen onder de algemene tolerantie, bijvoorbeeld ISO 2768-m.",
+          why: "Een maat zonder eigen tolerantie is niet vrij. In de hoek van de tekening staat een algemene tolerantie, vaak als norm, zoals ISO 2768-m. Die geldt voor elke maat waar niets bij staat, dus ook voor dit gat.",
         },
         {
           q: "Een ontwerper wil voor de zekerheid alle toleranties twee keer zo nauw maken. Waarom is dat meestal geen goed plan?",
           options: [
             "De tekeningsoftware laat zulke grenzen niet toe",
             "Klanten kijken niet naar toleranties op tekeningen",
-            "De kwaliteit van het onderdeel verandert er niet van",
+            "Een nauwere tolerantie laat de delen meer verschillen",
             "Nauwere maten vragen meer bewerking, tijd en meetwerk",
           ],
           answer: "Nauwere maten vragen meer bewerking, tijd en meetwerk",
-          why: "De tolerantie hoort de functie te volgen; elke extra decimaal kost geld.",
+          why: "Een tolerantie hoort te volgen uit wat het deel moet doen. Past en werkt het al, dan maakt nauwer het product niet beter, wel duurder: langzamer bewerken, vaker meten en meer afkeur. Zet dus alleen de maten nauw waar het echt op aankomt.",
         },
         {
           q: "Een deel meet net buiten de grenzen op de tekening. Wat kun je met dat deel doen? Kies alle juiste antwoorden.",
@@ -906,7 +906,7 @@ export default {
             "De snelste",
           ],
           answer: "Die met de grootste spreiding",
-          why: "Bij hetzelfde gemiddelde duwt een bredere spreiding meer delen over de grenzen.",
+          why: "Elk deel wijkt iets af van het gemiddelde. Hoe groter die spreiding, hoe vaker een deel buiten 9,95 tot 10,05 mm valt. Een goed gemiddelde zegt dus niet genoeg: je moet ook weten hoe ver de delen uit elkaar liggen.",
         },
       ],
       parts: [
@@ -1012,7 +1012,7 @@ export default {
           why: "68% valt binnen 1σ, 95% binnen 2σ en 99,7% binnen 3σ. Hoe breder de band, hoe meer delen erin vallen.",
         },
         {
-          q: "Een stabiel proces draait. Een operator stelt na elk onderdeel de gereedschapsoffset bij op basis van de laatste meting. Wat gebeurt er?",
+          q: "Een proces draait stabiel, met kleine verschillen tussen de delen. Een operator stelt na elk onderdeel de machine bij op basis van de laatste meting. Wat gebeurt er?",
           options: [
             "De spreiding wordt groter",
             "De spreiding wordt kleiner",
@@ -1020,7 +1020,7 @@ export default {
             "Het gemiddelde verschuift, de spreiding niet",
           ],
           answer: "De spreiding wordt groter",
-          why: "Reageren op gewone ruis voegt spreiding toe: tampering.",
+          why: "Die kleine verschillen zijn toeval. Stel je de machine daarop bij, dan verschuif je een proces dat goed stond, en het volgende toeval komt daar nog bovenop. Dat heet tampering. Stel pas bij als de metingen laten zien dat er echt iets veranderd is.",
         },
         {
           q: "Elke maat uit een proces varieert een beetje. Daarbij maak je onderscheid tussen gewone en speciale oorzaken. Welke hiervan is een speciale oorzaak?",
@@ -1031,7 +1031,7 @@ export default {
             "Het gebruikelijke verschil tussen delen in één serie",
           ],
           answer: "Een nieuwe staalrol van een andere leverancier",
-          why: "Het is een concrete, aanwijsbare gebeurtenis die het proces verschuift.",
+          why: "Een nieuwe rol is één gebeurtenis die je kunt aanwijzen en die het proces kan verschuiven. De andere drie zijn er elke dag en geven samen de gewone spreiding. Een speciale oorzaak zoek je op; voor minder gewone spreiding moet je het proces zelf verbeteren.",
         },
         {
           q: "Een as wordt nooit twee keer precies even dik. Gewone oorzaken daarvan zijn er iedere dag en horen bij het proces. Welke van deze zijn gewone oorzaken? Kies alle juiste antwoorden.",
@@ -1480,7 +1480,7 @@ export default {
           why: "In die vijftig delen wisselde er niets: zelfde ploeg, zelfde materiaal. De spreiding zit dus al in de machine of de opspanning. Was alleen de week slecht geweest, dan zocht je bij de wisselingen. Een machinestudie en een processtudie vergelijken wijst zo de plek aan.",
         },
         {
-          q: "Een leverancier bewijst met een machinestudie dat een nieuwe pers capabel is: een Cmk van 1,9 uit 50 opeenvolgende delen. Wat laat dat bewijs nog niet zien?",
+          q: "Een leverancier meet 50 delen die direct na elkaar van een nieuwe pers komen. De Cmk, die zegt hoe ruim de pers zelf binnen de tolerantie past, is 1,9. Dat is goed. Wat laat deze machinestudie nog niet zien?",
           options: [
             "Wat de pers zelf kan als de omstandigheden gelijk blijven",
             "Hoe het proces over weken verloopt, met ploegen en batches",
@@ -2083,7 +2083,7 @@ export default {
       said: "Wat engineers zeggen: “Hij zit nog binnen spec, maar dat is zeven keer op rij omhoog. Dat is de wisselplaat, nu wisselen en we maken geen enkel slecht deel.”",
       recall: [
         {
-          q: "Een proces wordt onrustiger en de spreiding groeit. Wat gebeurt er met de regelgrenzen die uit de eigen data van dat proces worden berekend?",
+          q: "Op een regelkaart staan twee regelgrenzen, berekend uit de eigen data van het proces. Het proces wordt onrustiger: de metingen schommelen meer. Je berekent de grenzen opnieuw. Wat gebeurt ermee?",
           options: [
             "Ze blijven gelijk aan de specgrenzen",
             "Ze blijven waar de klant ze neerzet",
@@ -2091,18 +2091,18 @@ export default {
             "Ze komen dichter bij elkaar",
           ],
           answer: "Ze komen verder uit elkaar",
-          why: "Regelgrenzen zijn ±3σ van wat het proces zelf doet. Meer spreiding geeft wijdere grenzen; ze volgen niet de wensen van de klant.",
+          why: "Regelgrenzen liggen drie standaardafwijkingen (3σ) boven en onder het gemiddelde van het proces zelf. Schommelt het proces meer, dan worden ze dus ruimer. De specgrenzen, die van de klant komen, veranderen daar niet door.",
         },
         {
-          q: "Een punt valt buiten de regelgrens, maar het deel zit nog binnen spec. Wat doe je?",
+          q: "Op een regelkaart staan grenzen waarbinnen een proces normaal schommelt. Een punt valt erbuiten, maar het deel is nog goed volgens de tekening. Wat doe je?",
           options: [
             "Niets, het deel is goed genoeg",
-            "Nu de speciale oorzaak opzoeken",
-            "De regelgrenzen ruimer maken",
-            "De serie afkeuren",
+            "Nu uitzoeken wat er veranderd is",
+            "De grenzen op de kaart ruimer maken",
+            "De delen uit die steekproef afkeuren",
           ],
-          answer: "Nu de speciale oorzaak opzoeken",
-          why: "Er is iets veranderd in het proces; het vinden voordat delen buiten spec gaan is precies de bedoeling.",
+          answer: "Nu uitzoeken wat er veranderd is",
+          why: "Zo’n punt is zelden toeval: er is iets veranderd, en dat heet een speciale oorzaak. Vind je die nu, dan voorkom je slechte delen. Doe je niets omdat het deel nog goed is, dan begin je pas te zoeken als er al afkeur ligt.",
         },
         {
           q: "Op een regelkaart, een grafiek die een proces volgt, liggen negen punten op rij boven de middellijn. Geen van die punten komt buiten de alarmgrenzen. Wat betekent dat waarschijnlijk?",
@@ -2127,15 +2127,15 @@ export default {
           why: "De grenzen van de klant gelden voor losse delen. Een gemiddelde kan er prima uitzien terwijl één van de vijf delen buiten die grenzen zit, en dat zie je op deze kaart niet.",
         },
         {
-          q: "Elk uur worden delen direct na elkaar gemeten. Welke twee getallen zet je per steekproef uit op een X-bar/R-kaart?",
+          q: "Met een X-bar/R-kaart zie je of een proces verschuift en of het onrustiger wordt. Elk uur meet je een paar delen direct na elkaar. Welke twee getallen zet je per steekproef op de kaart?",
           options: [
             "Het aantal delen en het percentage fout",
             "De hoogste en de laagste steekproef",
             "Het gemiddelde en de tolerantie",
-            "Het gemiddelde en de range",
+            "Het gemiddelde en de spreiding (range)",
           ],
-          answer: "Het gemiddelde en de range",
-          why: "X-bar is het gemiddelde van de steekproef, R de range: grootste min kleinste.",
+          answer: "Het gemiddelde en de spreiding (range)",
+          why: "X-bar is het gemiddelde van de steekproef: daaraan zie je of het proces verschuift. R is de range, grootste min kleinste: daaraan zie je of de delen onderling meer gaan verschillen. De tolerantie komt van de klant en hoort niet op deze kaart.",
         },
         {
           q: "Wat hoort in een reactieplan bij een regelkaart? Kies alle juiste antwoorden.",
@@ -2155,7 +2155,7 @@ export default {
           why: "Als het alarm afgaat, is er geen tijd om te overleggen wat nu. Daarom staat vooraf vast wat de operator doet, wie hij belt en welke delen verdacht zijn. Dat zijn de delen sinds de laatste goede meting. Zonder plan hangt er alleen een mooie grafiek.",
         },
         {
-          q: "Zeven gemiddelden stijgen op rij, alle binnen de regelgrenzen en ver binnen spec. Wat is een goede reactie?",
+          q: "Op een regelkaart zet je elk uur het gemiddelde van een paar delen. Zeven gemiddelden stijgen op rij, alle binnen de regelgrenzen en ver binnen de tolerantie. Wat is een goede reactie?",
           options: [
             "Wachten tot een punt buiten de regelgrens valt en dan ingrijpen",
             "De regelgrenzen verbreden",
@@ -2163,10 +2163,10 @@ export default {
             "De steekproef kleiner maken",
           ],
           answer: "De oorzaak van de trend opzoeken voordat er afkeur is",
-          why: "Een trend wijst op een oorzaak die doorgaat, zoals slijtage. Ingrijpen voor er afkeur is, is het doel van de kaart.",
+          why: "Door toeval gaan gemiddelden op en neer; zeven keer op rij omhoog wijst op iets dat doorgaat, zoals een slijtend gereedschap. Zoek je nu, dan is er nog geen slecht deel gemaakt. Wacht je op een punt buiten de grens, dan ben je later dan nodig.",
         },
         {
-          q: "Waarom bewaak je een proces met een regelkaart in plaats van de delen na afloop te keuren?",
+          q: "Op een regelkaart staan metingen op volgorde van tijd, met grenzen voor wat normaal is. Waarom bewaak je een proces daarmee, in plaats van de delen na afloop te keuren?",
           options: [
             "Keuren achteraf is wettelijk verboden",
             "Je ziet een verandering voor er slechte delen komen",
@@ -2389,7 +2389,7 @@ export default {
             "De kaart mag die dag niet worden ingevuld",
           ],
           answer: "Ze liggen verder uit elkaar door de kleinere steekproef",
-          why: "De grenzen bewegen mee met het aantal stuks: bij minder stuks schommelt het percentage meer, dus liggen ze verder uit elkaar.",
+          why: "Bij 100 panelen schuift één fout paneel het percentage een heel procent op, bij 400 maar een kwart. Een kleine steekproef schommelt dus meer door toeval. Daarom worden de grenzen ruimer, anders krijg je alarm zonder dat er iets aan de hand is.",
         },
       ],
       practice: [
@@ -2553,7 +2553,7 @@ export default {
           why: "De grenzen schuiven iedere week met de slijtage mee, dus er komt geen punt buiten. Reken de grenzen één keer uit in een rustige periode en laat ze staan. Dan zie je dat de metingen langzaam wegdrijven.",
         },
         {
-          q: "Een fabriek zet bij elke kaart alle regels aan in plaats van alleen de 3σ-regel. Waarom komen er dan vaker loze alarmen?",
+          q: "Een regelkaart geeft alarm als een punt buiten de grenzen valt. Een fabriek zet daar alle extra regels bij aan, zoals “zeven punten op rij omhoog”. Het proces zelf verandert niet. Waarom komen er toch vaker loze alarmen?",
           options: [
             "Elke regel heeft een eigen kans op loos alarm",
             "De regels meten de spreiding van het proces opnieuw",
@@ -2561,7 +2561,7 @@ export default {
             "Operators letten door de regels beter op",
           ],
           answer: "Elke regel heeft een eigen kans op loos alarm",
-          why: "Elke extra regel voegt een eigen kans op loos alarm toe, zodat het totaal stijgt.",
+          why: "Elke regel gaat soms af door puur toeval. Zet je er meer aan, dan tellen die kansen op. Mensen zoeken dan steeds naar niets en geloven de kaart niet meer. Kies daarom de regels die passen bij wat er in dit proces mis kan gaan.",
         },
         {
           q: "Operators krijgen op hun regelkaarten vaak loos alarm: een signaal terwijl er niets veranderd is. Wat vermindert dat zonder echte signalen te missen? Kies alle juiste antwoorden.",
@@ -2592,7 +2592,7 @@ export default {
           why: "Een deel vlak bij de grens is nog goed, maar het volgende kan fout zijn. Daarom zijn de buitenste stukken geel. In de middelste helft heb je aan beide kanten ruimte. Deze methode heet pre-control en kijkt naar de tolerantie, niet naar de spreiding.",
         },
         {
-          q: "Een sensor logt elke seconde een temperatuur. Een kaart met gewone grenzen geeft de hele dag alarm, terwijl het product in orde is. Wat is de waarschijnlijke reden?",
+          q: "Een sensor meet elke seconde een temperatuur. De grenzen op de regelkaart zijn berekend zoals bij één steekproef per uur. De kaart geeft de hele dag alarm, terwijl het product in orde is. Wat is de waarschijnlijke reden?",
           options: [
             "De sensor moet gekalibreerd worden",
             "De grenzen zijn met de verkeerde constante berekend",
@@ -2600,7 +2600,7 @@ export default {
             "Opeenvolgende metingen hangen samen",
           ],
           answer: "Opeenvolgende metingen hangen samen",
-          why: "Bij een meting per seconde ligt elk punt dicht bij het vorige (autocorrelatie), dus komen de gewone grenzen te smal uit. Zulke data vragen andere methodes.",
+          why: "Na één seconde is de temperatuur bijna gelijk aan de vorige; dat heet autocorrelatie. De grenzen komen uit die kleine verschillen en worden te smal, terwijl de temperatuur over de dag gewoon op en neer gaat. Meet minder vaak, of kies een methode die hiervoor gemaakt is.",
         },
         {
           q: "Op een lijn hangen regelkaarten: grafieken die alarm geven als een proces verandert. Ze geven vaak alarm terwijl er niets aan de hand is. De operators kijken er niet meer naar. Wat is daarvan het gevaar?",
@@ -3011,7 +3011,7 @@ export default {
             "De fout is onschadelijk",
           ],
           answer: "De fout wordt vrijwel zeker ontdekt",
-          why: "De detectieschaal is omgekeerd: laag is goed.",
+          why: "Bij een 1 vindt de controle de fout vrijwel zeker voordat hij bij de klant komt. Bij een 10 ziet niemand hem. Zo betekent een hoog cijfer steeds meer risico. Hoe vaak en hoe erg de fout is, staat in de twee andere scores.",
         },
         {
           q: "In een risicoanalyse krijgt elke fout drie scores: voor ernst, kans en detectie. Welke actie kan de score voor ernst verlagen?",
@@ -3023,7 +3023,7 @@ export default {
             "Het ontwerp veranderen zodat het effect minder erg is",
           ],
           answer: "Het ontwerp veranderen zodat het effect minder erg is",
-          why: "Ernst gaat over het effect; alleen het ontwerp veranderen verandert het effect.",
+          why: "Ernst is hoe erg het is als de fout er toch komt. Een camera verbetert de detectie; training en onderhoud verkleinen de kans. Pas met een ander ontwerp wordt het gevolg zelf minder erg, zoals een klep die vanzelf dichtgaat als de stroom uitvalt.",
         },
         {
           q: "Een FMEA is een teamsessie waarin je op een rij zet wat er mis kan gaan, hoe erg dat is en hoe je het merkt. Wanneer levert zo’n sessie het meeste op?",
@@ -3034,7 +3034,7 @@ export default {
             "Bij de start van de productie",
           ],
           answer: "Voordat ontwerp en proces vastliggen",
-          why: "Dan kunnen de bevindingen het product en het proces nog goedkoop veranderen.",
+          why: "Op papier verander je een ontwerp of proces snel en goedkoop. Zijn de machines al gekocht, dan kost dezelfde verandering veel meer. En na een klacht is de schade er al. Een FMEA die je pas voor het goedkeuringsdossier invult, voorkomt weinig meer.",
         },
         {
           q: "Een team bedenkt per processtap hoe het misgaat, wat het effect is en wat al gebeurt om het te voorkomen. Welke sessie is dit?",
@@ -3141,7 +3141,7 @@ export default {
             "Het proces is voor 45% capabel volgens de studie",
           ],
           answer: "Bijna de helft van de tolerantie is meetruis",
-          why: "Dicht bij de grenzen kun je goed/fout-beslissingen niet vertrouwen; boven de 30% is het meetmiddel niet acceptabel.",
+          why: "Meet je hetzelfde deel twee keer, dan kunnen de uitkomsten flink verschillen. Vlak bij een grens weet je dan niet of een deel goed of fout is. Boven de 30% geldt een meetmiddel als niet geschikt. Verbeter dus eerst de meting, en kijk dan pas naar het proces.",
         },
       ],
       parts: [
@@ -3479,19 +3479,19 @@ export default {
           why: "Hebben de delen van machine 1 krassen en die van machine 2 niet, dan weet je al waar je moet zoeken. Daarom schrijf je ook op waar het probleem niet is. Een schuldige of een maatregel is nu te vroeg: je kent de oorzaak nog niet.",
         },
         {
-          q: "Een boring ontstaat te groot en de klant vindt de fout pas, hoewel er een eindcontrole bestaat. Welke plek is het weglekpunt?",
+          q: "Een gat wordt te groot geboord. Er is een eindcontrole, maar pas de klant vindt de fout. Welke plek is het weglekpunt?",
           hint: 'Er zijn twee vragen: waar ontstond de fout, en waarom kwam hij toch bij de klant? Het weglekpunt hoort bij een van die twee.',
           options: [
-            "De processtap waar de boring ontstond",
+            "De processtap waar het gat werd geboord",
             "De eindcontrole, die de fout had moeten vinden",
             "De plek bij de klant waar de fout werd gevonden",
-            "Het magazijn waar de boringen lagen",
+            "Het magazijn, waar de fout niet opviel",
           ],
           answer: "De eindcontrole, die de fout had moeten vinden",
-          why: "Het weglekpunt is de eerste plek waar de fout gevonden had moeten worden en niet werd gevonden.",
+          why: "De fout ontstond bij het boren, maar het weglekpunt is de eerste controle die de fout had moeten vinden en hem doorliet. Hier is dat de eindcontrole. Een goede 8D verbetert beide plekken: waar de fout ontstond en waar hij wegglipte.",
         },
         {
-          q: "Het team denkt dat een versleten tap de ontbrekende schroefdraad veroorzaakt. Wanneer is die oorzaak bewezen?",
+          q: "Een tap is het gereedschap dat schroefdraad snijdt. Het team denkt dat een versleten tap de ontbrekende schroefdraad veroorzaakt. Wanneer is die oorzaak bewezen?",
           options: [
             "Als iedereen in het team het ermee eens is",
             "Als de leverancier van de tap de oorzaak erkent",
@@ -3499,7 +3499,7 @@ export default {
             "Als je de fout aan en uit kunt zetten met de tap",
           ],
           answer: "Als je de fout aan en uit kunt zetten met de tap",
-          why: "Oorzaak terug, fout terug; oorzaak weg, fout weg. Zonder die test is het een vermoeden.",
+          why: "Met de versleten tap komt de fout terug, met een nieuwe tap blijft hij weg. Zo zie je dat de tap het echt doet. Is iedereen het eens, of geeft de leverancier het toe, dan heb je nog steeds een vermoeden.",
         },
         {
           q: "Het team zoekt een corrigerende maatregel voor een fout die bij handmatige montage steeds opnieuw ontstaat. Welke maatregel is meestal het sterkst?",
@@ -3510,7 +3510,7 @@ export default {
             "Een waarschuwingsbord bij de machine",
           ],
           answer: "Een poka-yoke die de fout onmogelijk maakt",
-          why: "Een poka-yoke hangt niet af van aandacht. Training, borden en visuele controles wel.",
+          why: "Een poka-yoke maakt het onmogelijk om het verkeerd te doen, zoals een stekker die maar op één manier past. Dat werkt ook als iemand moe of nieuw is. Training, een bord en kijken hangen af van aandacht, en die verslapt.",
         },
         {
           q: "Een klant krijgt delen die niet passen. Je lost dat op in vaste stappen. Wat is de goede volgorde?",
