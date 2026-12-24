@@ -378,6 +378,7 @@ export default {
           "why": "An open question about what stays unspoken brings up information that never comes out in the group."
         },
         {
+          "lintOk": "Doubting the sum is a real first reaction to a high PPC with slipping milestones; the lesson points to what PPC measures.",
           "q": "A team hits a PPC of 90% week after week, but the milestones keep slipping. What is a likely explanation?",
           "options": [
             "The sponsor set the milestones too ambitiously",
@@ -1073,6 +1074,7 @@ export default {
       "said": "What you hear in projects: “I need a number, not a range. Just give me your best guess.”",
       "recall": [
         {
+          "lintOk": "Putting it in writing seems reliable; the lesson says trust comes from a specific moment you keep, not from the channel.",
           "q": "You promise a client you will come back with the answer. What makes that promise worth trusting?",
           "options": [
             "You keep the timing vague, so you keep room to move",
@@ -1084,6 +1086,7 @@ export default {
           "why": "A kept promise builds trust; a vague one sounds like avoidance. “We should grab a coffee some time” is a promise nobody has to keep. “Thursday at ten” is one you do."
         },
         {
+          "lintOk": "Apologising with a promise, or reassuring, are the usual first messages; the lesson asks for facts and a next moment.",
           "q": "A supplier reports that tomorrow’s delivery will not arrive and you do not yet know why. What do you put in your first message to the client?",
           "options": [
             "A full analysis of the cause, with the evidence attached",
@@ -1106,6 +1109,7 @@ export default {
           "why": "Honest about the uncertainty, and still useful for the client’s decision."
         },
         {
+          "lintOk": "A cynical but common reading of saying what you don't know; the lesson says it shows judgement.",
           "q": "Why do senior people trust a consultant who separates what they know, think and don’t know?",
           "options": [
             "It shows judgement about how solid each claim is",
@@ -1348,6 +1352,7 @@ export default {
           "why": "For how their organisation works, the client is the best source."
         },
         {
+          "lintOk": "Escalation and sounding out the plan are believable hidden motives for the question; the lesson gives routes and ownership.",
           "q": "Why ask the client “Who would you talk to about this?”",
           "options": [
             "It tells you whom to escalate to later on",
@@ -1473,6 +1478,7 @@ export default {
       "title": "Acting under uncertainty",
       "pre": [
         {
+          "lintOk": "Rolling out and watching is what many teams really do; the lesson asks for a small test with a measure first.",
           "q": "You’re not sure whether a new planning rule will help. Which approach is usually best?",
           "options": [
             "Analyse more data until you are sure",
@@ -2339,6 +2345,7 @@ export default {
           "why": "Calm and a clear moment to return beats defending or promising in the heat of it."
         },
         {
+          "lintOk": "All four are questions one really asks under pressure; only asking what must be shown reaches the need.",
           "q": "Which question often reveals that the real need is smaller than the demand?",
           "options": [
             "“What do you need to show on Monday?”",
@@ -2592,6 +2599,7 @@ export default {
           "why": "With a name, a date and a visible result, a vague yes can no longer hide."
         },
         {
+          "lintOk": "Asking whether someone agrees produces the yes that later becomes a pocket veto; the question tests that difference.",
           "q": "Which question in a conversation before the steering group helps prevent a pocket veto?",
           "options": [
             "“Do you agree with the plan?”",
@@ -3492,6 +3500,7 @@ export default {
       "title": "Resetting a failing project",
       "pre": [
         {
+          "lintOk": "Putting the decision off is what really happens in reset talks; knowing it is no success is what is tested.",
           "q": "Which outcome of a reset conversation, an honest talk with the sponsor about a failing project, can count as a success?",
           "options": [
             "Stopping the project",
@@ -3597,6 +3606,7 @@ export default {
       "said": "What you hear in projects: “We’re a bit behind, but if everyone pushes in the last few weeks we’ll still make it.”",
       "recall": [
         {
+          "lintOk": "A believable other motive for owning your part, shielding the client; the lesson's reason is credibility.",
           "q": "In a reset conversation you also name your own part in the honest assessment. Why?",
           "options": [
             "The sponsor can then not hold it against you later",
@@ -3608,6 +3618,7 @@ export default {
           "why": "When you name your own mistakes, the sponsor trusts your view of the rest."
         },
         {
+          "lintOk": "Telling the team or the client first is an understandable, risky choice; the lesson says your own manager first.",
           "q": "You have to tell the sponsor the project can’t be saved as it runs. Whom do you talk to before that?",
           "options": [
             "A few key people from the project team",
@@ -3887,6 +3898,7 @@ export default {
           "why": "MoSCoW only works if a large part is not a must; that is the room for setbacks."
         },
         {
+          "lintOk": "Slipping in a small wish is the usual temptation during recovery; the lesson puts it on a list for later.",
           "q": "During the recovery a new wish comes in. What do you usually do?",
           "options": [
             "Pick it up straight away if it is small enough",

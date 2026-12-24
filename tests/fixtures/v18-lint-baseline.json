@@ -48,9 +48,7 @@
   "eng.gridplanning": {
     "offtopic": 17
   },
-  "pm.stuck": {
-    "offtopic": 31
-  },
+  "pm.stuck": {},
   "pm.lead": {},
   "pm.perform": {},
   "pm.negotiate": {},
