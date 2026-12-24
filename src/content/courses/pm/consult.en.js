@@ -2744,7 +2744,7 @@ export default {
           id: 'maister',
           title: 'Maister’s three kinds of work',
           teach: [
-            'David Maister (Managing the Professional Service Firm, 1993) divides work into three kinds. Brains work: new, complex problems, high rates, few people. Grey-hair work: problems the client has seen elsewhere, so they pay for experience. Procedure work: known, repeatable problems where the client buys efficiency.\n\nAs a kind of work becomes better known, it shifts from brains to procedure work, and prices fall.',
+            'David Maister (Managing the Professional Service Firm, 1993) divides work into three kinds. Brains work: new, complex problems, high rates, few people. Grey-hair work: problems you have seen before at other clients, so this client pays for your experience. Procedure work: known, repeatable problems where the client buys efficiency.\n\nAs a kind of work becomes better known, it shifts from brains to procedure work, and prices fall.',
           ],
           why: [
             'What is new almost nobody can do, so it costs a lot. As more firms know it, the client can compare and the cheapest wins, so the price falls.',
@@ -2899,7 +2899,7 @@ export default {
         },
         {
           term: 'Grey-hair work',
-          def: 'Problems seen before elsewhere, where the client pays for experience (Maister).',
+          def: 'Problems the firm has solved before at other clients, where the client pays for experience (Maister).',
         },
         {
           term: 'Procedure work',

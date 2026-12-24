@@ -2836,7 +2836,7 @@ export default {
           id: 'maister',
           title: 'Drie soorten werk volgens Maister',
           teach: [
-            'David Maister (Managing the Professional Service Firm, 1993) deelt werk in drie soorten in. Denkwerk (brains): nieuwe, complexe problemen, hoge tarieven, weinig mensen. Ervaringswerk (grey hair): problemen die de klant elders al zag, dus hij betaalt voor ervaring. Procedurewerk (procedure): bekende, herhaalbare problemen waarbij de klant efficiëntie koopt.\n\nNaarmate een soort werk bekender wordt, schuift het van denkwerk naar procedurewerk, en dalen de prijzen.',
+            'David Maister (Managing the Professional Service Firm, 1993) deelt werk in drie soorten in. Denkwerk (brains): nieuwe, complexe problemen, hoge tarieven, weinig mensen. Ervaringswerk (grey hair): problemen die jij al eerder bij anderen zag, dus de klant betaalt voor je ervaring. Procedurewerk (procedure): bekende, herhaalbare problemen waarbij de klant efficiëntie koopt.\n\nNaarmate een soort werk bekender wordt, schuift het van denkwerk naar procedurewerk, en dalen de prijzen.',
           ],
           why: [
             'Wat nieuw is, kan bijna niemand en kost daarom veel. Naarmate meer bureaus het kennen, kan de klant vergelijken en wint de goedkoopste, waardoor de prijs daalt.',
@@ -3006,7 +3006,7 @@ export default {
         },
         {
           term: 'Ervaringswerk',
-          def: 'Problemen die elders al eerder speelden, waarbij de klant betaalt voor ervaring (Maister).',
+          def: 'Problemen die het bureau al eerder bij andere klanten oploste, waarbij de klant betaalt voor ervaring (Maister).',
         },
         {
           term: 'Procedurewerk',
