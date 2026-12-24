@@ -863,7 +863,7 @@ export default {
           kind: 'order',
           items: [
             'Write down your hunch',
-            'Divide the loss into groups that do not overlap',
+            'Divide the loss you suspect into groups that do not overlap',
             'Choose the groups with the most loss',
             'Request data per group, with a name and a date',
           ],
@@ -1077,7 +1077,7 @@ export default {
             ['Sponsor', 'Owns the budget and the result, can decide'],
             ['Process owner', 'Runs the process and has to live with the change'],
             ['Users', 'People whose work changes'],
-            ['Blockers', 'People whose interest, power or time is affected'],
+            ['Blockers', 'People who lose something by it and can hold it back'],
           ],
           why: 'Each role has its own stake in the project. The sponsor decides, the process owner lives with it, users feel it in their work and blockers can stall it.',
         },
@@ -1373,14 +1373,14 @@ export default {
       title: 'Agreements with the sponsor',
       pre: [
         {
-          q: 'The production manager says: “My people are fully booked, you do the work.” But once you have left, his people have to carry on with it themselves. How is the responsibility for the change best divided?',
+          q: '“My people are fully booked, you do the work,” says the production manager. You know how to handle a change like this. He is the boss of the people who will have to work differently. How is the responsibility for the change best divided?',
           options: [
-            'Client and consultant, half each, both with a part of their own',
+            'Client and consultant, half each, with their own part',
             'Mainly the client, because it is his organisation',
             'Mainly the consultant, because he is paid to solve it',
             'The steering group, because it decides on the project',
           ],
-          answer: 'Client and consultant, half each, both with a part of their own',
+          answer: 'Client and consultant, half each, with their own part',
           why: 'You are responsible for good advice and your own work, he for what changes among his people. Consultant Peter Block calls that fifty-fifty. If one side does it all, it collapses once you have left, or never gets going.',
         },
       ],

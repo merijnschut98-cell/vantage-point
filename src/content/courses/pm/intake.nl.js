@@ -858,7 +858,7 @@ export default {
           kind: 'order',
           items: [
             'Schrijf je vermoeden op',
-            'Verdeel het verlies in groepen die niet overlappen',
+            'Verdeel het verlies dat je vermoedt in groepen die niet overlappen',
             'Kies de groepen met het meeste verlies',
             'Vraag per groep data op, met een naam en een datum',
           ],
@@ -1072,7 +1072,7 @@ export default {
             ['Sponsor', 'Eigenaar van budget en resultaat, kan beslissen'],
             ['Proceseigenaar', 'Runt het proces en moet met de verandering leven'],
             ['Gebruikers', 'Mensen van wie het werk verandert'],
-            ['Blokkeerders', 'Mensen wier belang, macht of tijd geraakt wordt'],
+            ['Blokkeerders', 'Mensen die er iets door verliezen en het kunnen tegenhouden'],
           ],
           why: 'Elke rol heeft een eigen belang bij het project. De sponsor beslist, de proceseigenaar leeft ermee, gebruikers voelen het in hun werk en blokkeerders kunnen het stilleggen.',
         },
@@ -1368,7 +1368,7 @@ export default {
       title: 'Afspraken met de sponsor',
       pre: [
         {
-          q: 'De productiemanager zegt: “Mijn mensen zitten vol, doe jij het werk maar.” Maar als jij straks weg bent, moeten zijn mensen er zelf mee verder. Hoe is de verantwoordelijkheid voor de verandering dan het best verdeeld?',
+          q: '“Mijn mensen zitten vol, doe jij het werk maar,” zegt de productiemanager. Jij weet hoe je zo’n verandering aanpakt. Hij is de baas van de mensen die straks anders moeten werken. Hoe is de verantwoordelijkheid voor de verandering het best verdeeld?',
           options: [
             'Klant en consultant elk voor de helft, ieder met een eigen deel',
             'Vooral de klant, want het is zijn organisatie',
