@@ -25,3 +25,7 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | fieldlean, quote | "half acht" (7:30) | "half seven" (6:30) | 5 | Done in English: half past seven |
 | cmbasics, text and recall 2 | "Most companies do not take part themselves but through a CSP" | gridplanning, flex: a CSP is mandatory for redispatch | 1 | Done, nl and en: bidding only goes through a recognised CSP (source: RVO) |
 | bank b37 | The question names no percentage of delivery | The explanation counted with 80% | 3 | Done, nl and en: "keeps delivering only a part" |
+| **eng.gridplanning** | | | | |
+| demand, situation | "Three extra distribution substations" | 6.8 MVA extra with stations of 630 kVA | 2 | Done, nl and en: eleven |
+| riskdesign, example | Not building is weighed as a normal option | n1 and bank: the law requires N-1 here | 1, 4 | Done, nl and en: not building needs an exemption from the ACM |
+| bank b17, b33, b39 (nl) | firm, clipping, versterking, disconteringsvoet, break-evenjaar | Lesson: vast, aftoppen, verzwaring, discontovoet, omslagjaar | 1 | Done |

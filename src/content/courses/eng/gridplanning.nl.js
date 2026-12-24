@@ -151,7 +151,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Je zit bij een regionale netbeheerder in een overleg over een nieuwbouwwijk van 400 woningen zonder gas. De projectontwikkelaar heeft “400 × 17 kVA = 6,8 MVA” in zijn plan gezet en schrikt van de kosten van drie extra netstations.',
+        scene: 'Je zit bij een regionale netbeheerder in een overleg over een nieuwbouwwijk van 400 woningen zonder gas. De projectontwikkelaar heeft “400 × 17 kVA = 6,8 MVA” in zijn plan gezet en schrikt van de kosten van elf netstations.',
         ask: 'Hoe help je het gesprek op het juiste getal te krijgen?',
         model: 'Ik zou uitleggen dat het net niet op de som van alle aansluitingen wordt gebouwd, maar op de piek na gelijktijdigheid. Dan zou ik de netplanner vragen met welke factor per categorie hij rekent: basisverbruik, warmtepompen, laadpalen. En ik zou de ontwikkelaar vragen of slim laden in de koopcontracten kan, want dat verlaagt de piek van de laadpalen het meest.',
         rubric: [
@@ -1254,7 +1254,7 @@ export default {
             kind: 'faded',
             text: 'Een HS/MS-station heeft twee trafo’s van 40 MVA en een piek boven de vaste capaciteit. Een derde trafo kost met velden en bouw €3 miljoen en gaat 40 jaar mee. De equivalente jaarkosten zijn bij 4% zo’n €151.500 per jaar.\n\nZonder derde trafo: de kans dat een trafo in de winter uitvalt is zo’n 1% per jaar. Herstel duurt vier weken; zelfs na omschakelen via het MS-net kan dan zo’n 250 MWh niet geleverd worden, dus verwacht je 2,5 MWh per jaar. Met de eigen waarde van de netbeheerder, €20 per kWh, is dat €50.000 risico per jaar. Met de VOLL van de ACM, €68.887 per MWh, zo’n €172.000 per jaar.',
             ask: 'Wat zou jij nu doen?',
-            reveal: 'Met de VOLL ligt het risico boven de jaarkosten: bouwen loont. Met €20 per kWh ligt het eronder: dan niet. De waarde per MWh beslist dus.\n\nLeg beide uitkomsten voor, vraag wat er aan het station hangt (een ziekenhuis verandert het beeld), en kijk naar tussenwegen: een mobiele trafo op afroep of non-firm contracten voor nieuwe klanten. Toets ook of de kans van 1% gemeten is of gegokt.',
+            reveal: 'Met de VOLL ligt het risico boven de jaarkosten: bouwen loont. Met €20 per kWh ligt het eronder: dan niet. De waarde per MWh beslist dus.\n\nLeg beide uitkomsten voor, vraag wat er aan het station hangt (een ziekenhuis verandert het beeld), en kijk naar tussenwegen: een mobiele trafo op afroep of non-firm contracten voor nieuwe klanten. Toets ook of de kans van 1% gemeten is of gegokt. En de wet eist hier N-1: niet bouwen kan alleen met een ontheffing van de ACM.',
           },
           ask: ['r5'],
         },
