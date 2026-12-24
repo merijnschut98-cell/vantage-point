@@ -114,7 +114,7 @@ export default {
       q: "Welke van deze voorstellen aan een leverancier zijn value engineering: kosten schrappen zonder functie te verliezen? Kies alle juiste antwoorden.",
       options: ["Twee gelaste onderdelen samenvoegen tot één gezet onderdeel dat hetzelfde doet","De order verplaatsen naar een leverancier met een lager uurtarief, met dezelfde tekening","De verborgen achterkant van een afdekplaat een standaard gietafwerking geven in plaats van een bewerkte","Een groter jaarvolume beloven in ruil voor korting, met een ongewijzigde tekening","De warmtebehandeling van een belaste as weglaten om kosten te schrappen"],
       answers: ["Twee gelaste onderdelen samenvoegen tot één gezet onderdeel dat hetzelfde doet","De verborgen achterkant van een afdekplaat een standaard gietafwerking geven in plaats van een bewerkte"],
-      why: "Value engineering verandert de tekening zodat dezelfde functie minder kost: een andere constructie, of een afwerking alleen waar die iets doet. De order verplaatsen of meer volume beloven is een commerciële hefboom op dezelfde tekening, en de warmtebehandeling van een belaste as weglaten verliest functie.",
+      why: "Value engineering verandert de tekening zodat dezelfde functie minder kost: een andere constructie, of een afwerking alleen waar die iets doet. De order verplaatsen of meer volume beloven kan de prijs verlagen, maar de tekening blijft gelijk. En de warmtebehandeling van een belaste as weglaten verliest functie.",
     },
     // ---- decisions: relevant costs and pricing ----
     {
@@ -125,7 +125,7 @@ export default {
       q: "De sealmachine is de bottleneck van een verpakkingsfabriek en zit vol. Verkoop wil meer van product X verkopen, omdat er per doos het meeste van overblijft na aftrek van de variabele kosten. Wat is de beste vraag voordat je akkoord gaat?",
       options: ["Wat kost een doos X als je ook een deel van de vaste kosten meetelt?","Hoeveel dozen product X hebben we vorig jaar verkocht, en groeit dat snel?","Welke klanten kopen X, en hoe lang kopen ze het al bij ons?","Hoeveel sealminuten kost een doos X, vergeleken met de andere producten?"],
       answer: "Hoeveel sealminuten kost een doos X, vergeleken met de andere producten?",
-      why: "Zit de bottleneck vol, dan is het product dat per doos het meest oplevert niet automatisch het beste: wat telt is de dekkingsbijdrage per bottleneckminuut. Een doos die veel oplevert maar lang op de sealer zit, kan minder waard zijn dan een goedkope doos die er snel doorheen gaat.",
+      why: "De sealmachine zit vol, dus een minuut daar kun je maar één keer gebruiken. Daarom telt wat er per minuut op die machine overblijft, niet per doos: de dekkingsbijdrage per bottleneckminuut. Een doos die veel oplevert maar er lang op zit, kan minder waard zijn dan een goedkope doos die er snel doorheen gaat.",
     },
     {
       id: "b13",
@@ -232,7 +232,7 @@ export default {
       q: "Een fabriek heeft een nieuwe verpakkingslijn nodig van €480.000. Het capexbudget van dit jaar is uitgeput. Een leverancier biedt de lijn aan op een leasecontract van vijf jaar voor €8.500 per maand. Wat is de beste manier om hiermee om te gaan?",
       options: ["Het leasecontract nemen, want opex raakt het capexbudget niet, en de totale kosten uitrekenen als het eenmaal loopt","Vergelijk het kasgeld van beide routes over de hele levensduur: een lease schuift kosten naar opex, maar er gaat toch geld de bank uit","Wachten op het capexbudget van volgend jaar, want de afschrijving zou dan toch beginnen en er gaat niets verloren door een jaar te wachten","Het leasecontract afwijzen: lease is een vorm van schuld, en schuld hoort je niet aan te gaan om productiemiddelen te betalen"],
       answer: "Vergelijk het kasgeld van beide routes over de hele levensduur: een lease schuift kosten naar opex, maar er gaat toch geld de bank uit",
-      why: "Een leasecontract verandert op welk budget het geld wordt geboekt, niet dat er geld de bank uitgaat. Beide routes moeten worden vergeleken op hun kasgeld over de levensduur van de lijn. Wachten stelt de besparingen uit, en leasen is op zich niet verkeerd.",
+      why: "Een leasecontract verschuift het geld van het budget voor investeringen (capex) naar dat voor lopende kosten (opex), maar het gaat nog steeds de bank uit. Beide routes moeten worden vergeleken op hun kasgeld over de levensduur van de lijn. Wachten stelt de besparingen uit, en leasen is op zich niet verkeerd.",
     },
     {
       id: "b23",
@@ -347,10 +347,10 @@ export default {
       topic: "lean",
       level: 1,
       source: { lesson: "eng.cost.inventory", quote: "Minder onderhanden werk betekent dus een kortere doorlooptijd bij dezelfde output." },
-      q: "Orders bij een bewerkingscel wachten drie weken, vooral omdat stuks voor elke machine in de rij staan. De leiding wil sneller leveren zonder extra machines of overwerk. Welke hefboom past het beste?",
-      options: ["Het onderhanden werk verlagen, met kleinere series en een lager vrijgavetempo, zodat stuks minder wachten","De oudste orders voor in de rij zetten, zodat de achterstallige orders als eerste worden bediend","Gereed-productvoorraad opbouwen, zodat klanten uit de schappen worden bediend in plaats van rechtstreeks door de cel","De veiligheidsvoorraad grondstof verhogen, zodat de machines niet zonder materiaal komen te staan"],
-      answer: "Het onderhanden werk verlagen, met kleinere series en een lager vrijgavetempo, zodat stuks minder wachten",
-      why: "Bij dezelfde output volgt de tijd in het systeem het onderhanden werk. Minder stuks in de rijen betekent minder wachten. Opjagen verschuift alleen de rij, en meer voorraad van welke soort ook legt meer geld vast zonder de cel sneller te maken.",
+      q: "Orders bij een bewerkingscel wachten drie weken, vooral omdat stuks voor elke machine in de rij staan. De leiding wil sneller leveren zonder extra machines of overwerk. Wat helpt het meest?",
+      options: ["Kleinere series maken en minder orders tegelijk starten, zodat stuks minder lang in de rij staan","De oudste orders voor in de rij zetten, zodat de achterstallige orders als eerste worden bediend","Gereed-productvoorraad opbouwen, zodat klanten uit de schappen worden bediend in plaats van rechtstreeks door de cel","De veiligheidsvoorraad grondstof verhogen, zodat de machines niet zonder materiaal komen te staan"],
+      answer: "Kleinere series maken en minder orders tegelijk starten, zodat stuks minder lang in de rij staan",
+      why: "Alles waaraan je begonnen bent en wat nog niet af is, heet onderhanden werk. Is dat minder bij dezelfde output, dan is een order sneller klaar. De oudste orders voorrang geven verschuift alleen de rij, en meer voorraad van welke soort ook legt meer geld vast zonder de cel sneller te maken.",
     },
     {
       id: "b34",
@@ -369,7 +369,7 @@ export default {
       source: { lesson: "eng.cost.waste", quote: "interne faalkosten (internal failure: uitval, herbewerking, sorteren voor verzending) en externe faalkosten (external failure: retouren, claims, garantie, extra vracht), samen de faalkosten (cost of poor quality)" },
       kind: "match",
       q: "Een pompenmaker sorteert wat hij uitgeeft aan kwaliteit: fouten voorkomen, fouten zoeken en fouten herstellen. Koppel elk voorbeeld aan zijn soort.",
-      pairs: [["Een leveranciersaudit voordat een nieuwe gietbron wordt goedgekeurd","Preventie"],["Wekelijkse kalibratie van de meetmachine en een eindaudit van afgewerkte pompen","Keuring"],["Pompen die opnieuw worden getest en gesorteerd nadat aan het eind van de lijn een lek is gevonden","Interne faalkosten"],["Een servicebezoek om een kapotte afdichting onder garantie te vervangen","Externe faalkosten"]],
+      pairs: [["Een audit bij een nieuwe leverancier van gietwerk, voordat die wordt goedgekeurd","Preventie"],["Wekelijkse kalibratie van de meetmachine en een eindaudit van afgewerkte pompen","Keuring"],["Pompen die opnieuw worden getest en gesorteerd nadat aan het eind van de lijn een lek is gevonden","Interne faalkosten"],["Een servicebezoek om een kapotte afdichting onder garantie te vervangen","Externe faalkosten"]],
       why: "Preventie voorkomt dat fouten ontstaan, keuring zoekt ze, interne faalkosten zijn wat voor levering wordt gevonden en externe faalkosten wat bij de klant wordt gevonden. De eerste twee zijn de kosten van goede kwaliteit; de laatste twee de kosten van slechte kwaliteit.",
     },
     {

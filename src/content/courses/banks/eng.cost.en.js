@@ -114,7 +114,7 @@ export default {
       q: "Which of these proposals to a supplier count as value engineering, removing cost without losing function? Select all that apply.",
       options: ["Join two welded parts into one bent part that does the same job","Move the order to a supplier with a lower hour rate, using the same drawing","Give the hidden back face of a cover a standard cast finish instead of a machined one","Promise a larger yearly volume in return for a discount, with the drawing unchanged","Leave out the heat treatment of a shaft that carries the load, to cut cost"],
       answers: ["Join two welded parts into one bent part that does the same job","Give the hidden back face of a cover a standard cast finish instead of a machined one"],
-      why: "Value engineering changes the drawing so that the same function costs less: another construction, or a finish only where it does something. Moving the order or buying more volume is a commercial lever on the same drawing, and dropping the heat treatment of a loaded shaft loses function.",
+      why: "Value engineering changes the drawing so that the same function costs less: another construction, or a finish only where it does something. Moving the order or buying more volume may lower the price, but the drawing stays the same. And dropping the heat treatment of a loaded shaft loses function.",
     },
     // ---- decisions: relevant costs and pricing ----
     {
@@ -125,7 +125,7 @@ export default {
       q: "The sealing machine is the bottleneck of a packaging plant and is full. Sales wants to sell more of product X, because it leaves the most money per box after variable costs. What is the best question before you agree?",
       options: ["What does a box of X cost if you also count a share of the fixed costs?","How many boxes of product X did we sell last year, and how fast is that growing?","Which customers buy X, and for how long have they been buying it?","How many minutes of sealing does a box of X take, compared with the others?"],
       answer: "How many minutes of sealing does a box of X take, compared with the others?",
-      why: "When the bottleneck is full, the product that earns the most per box is not automatically the best: what counts is the contribution per bottleneck minute. A box that earns a lot but takes long on the sealer can be worth less than a cheap box that passes quickly.",
+      why: "The sealing machine is full, so you can use a minute there only once. So what counts is the money left per minute on that machine, not per box: the contribution per bottleneck minute. A box that earns a lot but takes long there can be worth less than a cheap box that passes quickly.",
     },
     {
       id: "b13",
@@ -232,7 +232,7 @@ export default {
       q: "A plant needs a new packing line that costs €480,000. The capex budget for the year has run out. A supplier offers the line on a five-year lease at €8,500 a month. What is the best way to treat this?",
       options: ["Take the lease because opex does not touch the capex budget, and work out the total cost once it has started","Compare the cash of both routes over their life: a lease moves the cost to opex, but the money still leaves the bank","Wait for next year’s capex budget, since the depreciation would start then anyway and nothing is lost by waiting a year","Reject the lease: a lease is a form of debt, and debt should not be taken on to pay for production equipment"],
       answer: "Compare the cash of both routes over their life: a lease moves the cost to opex, but the money still leaves the bank",
-      why: "A lease changes the budget the money is booked in, not the fact that money leaves the bank. Both routes have to be compared on their cash over the life of the line. Waiting delays the savings, and a lease is not wrong in itself.",
+      why: "A lease moves the money from the budget for investments (capex) to the one for running costs (opex), but it still leaves the bank. Both routes have to be compared on their cash over the life of the line. Waiting delays the savings, and a lease is not wrong in itself.",
     },
     {
       id: "b23",
@@ -347,10 +347,10 @@ export default {
       topic: "lean",
       level: 1,
       source: { lesson: "eng.cost.inventory", quote: "So less work in progress means a shorter lead time at the same output." },
-      q: "Orders at a machining cell wait three weeks, mostly because parts queue in front of every machine. Management wants faster delivery without extra machines or overtime. Which lever fits best?",
-      options: ["Cut the work in progress, with smaller batches and a lower release rate, so that parts wait less","Expedite the oldest orders to the front of the queue, so the late ones are served first","Build up finished-goods stock, so that customers are served from the shelf instead of the cell","Raise the safety stock of raw material, so that no machine runs short of material and stands idle between orders"],
-      answer: "Cut the work in progress, with smaller batches and a lower release rate, so that parts wait less",
-      why: "With the same output, the time in the system follows the amount of work in progress. Fewer parts in the queues means a shorter wait. Expediting only moves the queue around, and more stock of any kind ties up more money without making the cell faster.",
+      q: "Orders at a machining cell wait three weeks, mostly because parts queue in front of every machine. Management wants faster delivery without extra machines or overtime. What helps most?",
+      options: ["Make smaller batches and start fewer orders at once, so that parts spend less time in the queue","Expedite the oldest orders to the front of the queue, so the late ones are served first","Build up finished-goods stock, so that customers are served from the shelf instead of the cell","Raise the safety stock of raw material, so that no machine runs short of material and stands idle between orders"],
+      answer: "Make smaller batches and start fewer orders at once, so that parts spend less time in the queue",
+      why: "Everything you have started and not yet finished is called work in progress. With less of it at the same output, an order is ready sooner. Giving the oldest orders priority only moves the queue around, and more stock of any kind ties up more money without making the cell faster.",
     },
     {
       id: "b34",
@@ -369,7 +369,7 @@ export default {
       source: { lesson: "eng.cost.waste", quote: "internal failure (scrap, rework, sorting before shipping) and external failure (returns, claims, warranty, extra freight), the cost of poor quality" },
       kind: "match",
       q: "A pump maker sorts what it spends on quality: preventing defects, looking for defects and repairing defects. Match each example with its kind.",
-      pairs: [["A supplier audit before a new casting source is approved","Prevention"],["Weekly calibration of the measuring machine and a final audit of finished pumps","Appraisal"],["Pumps re-tested and re-sorted after a leak is found at the end of the line","Internal failure"],["A service visit to replace a failed seal under warranty","External failure"]],
+      pairs: [["An audit of a new supplier of castings, before it is approved","Prevention"],["Weekly calibration of the measuring machine and a final audit of finished pumps","Appraisal"],["Pumps re-tested and re-sorted after a leak is found at the end of the line","Internal failure"],["A service visit to replace a failed seal under warranty","External failure"]],
       why: "Prevention keeps defects from arising, appraisal checks for them, internal failure is what is found before delivery and external failure what is found at the customer. The first two are the cost of good quality; the last two are the cost of poor quality.",
     },
     {
