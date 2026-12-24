@@ -563,7 +563,7 @@ export default {
             "Hoeveel merken PLC’s het pakket kan uitlezen op de fabrieksvloer"
           ],
           "answer": "Welke werkgebieden, zoals kwaliteit en onderhoud, standaard zijn en welke maatwerk",
-          "why": "MOM heeft vier werkgebieden: productie, kwaliteit, onderhoud en voorraad. Pakketten zijn vaak sterk in productie en zwak in de rest, dus vraag je per gebied."
+          "why": "ISA-95 kent vier werkgebieden: productie, kwaliteit, onderhoud en voorraad. Pakketten zijn vaak sterk in productie en zwak in de rest, dus vraag je per gebied."
         }
       ],
       "practice": [
@@ -931,7 +931,7 @@ export default {
       "said": "Wat de planner zegt: “In SAP staat de order op 2.000. Wat de machine er echt van maakt, hoor ik pas morgen van het MES.”",
       "recall": [
         {
-          "q": "Welke van deze bewaart het MES meestal, en niet het ERP?",
+          "q": "Het productiesysteem (MES) en het bedrijfssysteem (ERP) bewaren elk hun eigen gegevens. Welke van deze staan meestal in het MES, en niet in het ERP? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De stuklijst van een product",
@@ -1189,7 +1189,7 @@ export default {
           "why": "Het scheelt scannen, maar rekent met de norm. Klopt de norm niet, of telt de afkeur niet mee, dan wijkt de voorraad af."
         },
         {
-          "q": "Een terugmelding komt bij het ERP aan. Wat doet het ERP met de goede stuks?",
+          "q": "Het productiesysteem (MES) meldt aan het bedrijfssysteem (ERP) hoeveel er gemaakt is. Wat doet het ERP met de goede stuks?",
           "options": [
             "Een goederenontvangst boeken die ze op voorraad zet",
             "Een nieuw recept naar de PLC sturen",
@@ -1197,7 +1197,7 @@ export default {
             "De stuklijst van het product wijzigen"
           ],
           "answer": "Een goederenontvangst boeken die ze op voorraad zet",
-          "why": "De terugmelding geeft het ERP de getallen om te boeken. Goede stuks gaan als goederenontvangst op voorraad, en het verbruikte materiaal wordt afgeboekt."
+          "why": "Deze melding, de terugmelding, geeft het ERP de getallen om te boeken. Goede stuks gaan als goederenontvangst op voorraad, en het verbruikte materiaal wordt afgeboekt."
         }
       ],
       "practice": [
@@ -1483,7 +1483,7 @@ export default {
       "pre": [
         {
           "lintOk": "Het systeem het dichtst bij de machine vertrouwen is de gewone reflex; de les laat zien dat elk systeem iets anders telt.",
-          "q": "De PLC telt 10.240 stuks, het MES 10.160 en het ERP 9.700. Welk systeem heeft gelijk?",
+          "q": "Voor dezelfde order telt de besturing van de machine (PLC) 10.240 stuks, het productiesysteem (MES) 10.160 en het bedrijfssysteem (ERP) 9.700. Welk systeem heeft gelijk?",
           "options": [
             "De PLC, want die zit het dichtst bij de machine",
             "Het ERP, want dat is de officiële administratie",
@@ -1829,7 +1829,7 @@ export default {
             "De wandtemperatuur van een oven die langzaam opwarmt",
             "De druk in een filter, waar pieken milliseconden duren",
             "Het niveau van een grote opslagtank die in uren vol raakt",
-            "De buitentemperatuur bij de fabriekspoort, als tagwaarde uitgelezen"
+            "De buitentemperatuur bij de fabriekspoort, bewaard in de historian"
           ],
           "answer": "De druk in een filter, waar pieken milliseconden duren",
           "why": "Het interval volgt de snelheid van het proces. Een piek van milliseconden vraagt snel uitlezen, terwijl trage temperaturen en niveaus veel minder vaak hoeven."

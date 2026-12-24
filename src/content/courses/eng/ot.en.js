@@ -562,7 +562,7 @@ export default {
             "How many PLC brands the package can read on the plant floor"
           ],
           "answer": "Which areas, like quality, are standard and which are custom",
-          "why": "MOM has four areas: production, quality, maintenance and inventory. Packages are often strong in production and weak in the others, so you ask per area."
+          "why": "ISA-95 has four areas: production, quality, maintenance and inventory. Packages are often strong in production and weak in the others, so you ask per area."
         }
       ],
       "practice": [
@@ -930,7 +930,7 @@ export default {
       "said": "What the planner says: “In SAP the order is at 2,000. What the machine actually makes of it, I only hear tomorrow from the MES.”",
       "recall": [
         {
-          "q": "Which of these does the MES usually hold, rather than the ERP?",
+          "q": "The production system (MES) and the business system (ERP) each keep their own data. Which of these usually sit in the MES, rather than the ERP? Select all that apply.",
           "kind": "all",
           "options": [
             "The bill of materials of a product",
@@ -1181,13 +1181,13 @@ export default {
             "Sending an order back to the ERP when it does not fit",
             "Flushing a machine after a product change",
             "Returning surplus material to the warehouse",
-            "Booking material out automatically via the BOM"
+            "Booking material out automatically via the bill of materials"
           ],
-          "answer": "Booking material out automatically via the BOM",
+          "answer": "Booking material out automatically via the bill of materials",
           "why": "It saves scanning, but calculates with the standard. If the standard is wrong, or scrap does not count, stock drifts."
         },
         {
-          "q": "A confirmation reaches the ERP. What does the ERP do with the good parts?",
+          "q": "The production system (MES) reports to the business system (ERP) how much has been made. What does the ERP do with the good parts?",
           "options": [
             "Books a goods receipt that puts them into stock",
             "Sends a new recipe to the PLC",
@@ -1195,7 +1195,7 @@ export default {
             "Changes the bill of materials of the product"
           ],
           "answer": "Books a goods receipt that puts them into stock",
-          "why": "The confirmation gives the ERP the numbers to book. Good parts go into stock as a goods receipt, and the consumed material is booked out."
+          "why": "This report, the confirmation, gives the ERP the numbers to book. Good parts go into stock as a goods receipt, and the consumed material is booked out."
         }
       ],
       "practice": [
@@ -1481,7 +1481,7 @@ export default {
       "pre": [
         {
           "lintOk": "Trusting the system closest to the machine is the usual reflex; the lesson shows that each system counts something else.",
-          "q": "The PLC counts 10,240 parts, the MES 10,160 and the ERP 9,700. Which system is right?",
+          "q": "For the same order the machine controller (PLC) counts 10,240 parts, the production system (MES) 10,160 and the business system (ERP) 9,700. Which system is right?",
           "options": [
             "The PLC, because it is closest to the machine",
             "The ERP, because it is the official record",
@@ -1827,7 +1827,7 @@ export default {
             "The wall temperature of an oven that heats up slowly",
             "The pressure in a filter, where spikes last milliseconds",
             "The level of a large storage tank that fills in hours",
-            "The outside temperature measured at the gate of the plant"
+            "The outside temperature at the plant gate, stored in the historian"
           ],
           "answer": "The pressure in a filter, where spikes last milliseconds",
           "why": "The interval follows the speed of the process. A spike of milliseconds needs fast reading, while slow temperatures and levels can be read far less often."
@@ -2297,7 +2297,7 @@ export default {
           "q": "Machines send messages through MQTT to a central point, the broker. You want them all to follow the same rules. What does Sparkplug fix for that on top of MQTT? Select all that apply.",
           "kind": "all",
           "options": [
-            "The speed of a satellite link",
+            "The speed of the MQTT connection",
             "The structure of topics",
             "The price of the broker",
             "The structure of messages",
@@ -2308,7 +2308,7 @@ export default {
             "The structure of messages",
             "A device reporting which values it has at start-up"
           ],
-          "why": "Sparkplug fixes how topics and messages are built and lets a device announce what it offers. It has nothing to do with link speed or price."
+          "why": "Sparkplug fixes how topics and messages are built and lets a device announce what it offers. It has nothing to do with connection speed or price."
         }
       ],
       "situation": {
@@ -2443,12 +2443,12 @@ export default {
         {
           "q": "All plant data now flows through one central relay for messages, the MQTT broker. What does that mean for the broker?",
           "options": [
-            "A spare part that can be added later on in the project",
-            "A critical system that needs backup and access rules",
+            "An extra broker that can be added later in the project",
+            "A critical system that needs backup and strict access rules",
             "A database that replaces the historian in the plant",
             "An interface that can be left unmanaged for years"
           ],
-          "answer": "A critical system that needs backup and access rules",
+          "answer": "A critical system that needs backup and strict access rules",
           "why": "When everything goes through one place, a failure or a break-in hits everything, so the broker needs redundancy and tight access rules."
         },
         {
@@ -3036,9 +3036,9 @@ export default {
             "The PLC overheats from the change while running",
             "The licence of the PLC software expires at once",
             "The machine starts using structurally more power",
-            "Nobody knows, and it may affect quality"
+            "Nobody knows about it, and it may affect quality"
           ],
-          "answer": "Nobody knows, and it may affect quality",
+          "answer": "Nobody knows about it, and it may affect quality",
           "why": "An undocumented change can hit a product or a safeguard, and the next technician searches endlessly for the difference."
         }
       ],
