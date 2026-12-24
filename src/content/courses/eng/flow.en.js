@@ -111,13 +111,13 @@ export default {
           q: 'A plant makes metal parts. For one part, which of these four times is usually by far the longest?',
           options: ['Cycle time', 'Lead time', 'Takt time', 'Machine time'],
           answer: 'Lead time',
-          why: 'Lead time includes all the waiting between steps, which dwarfs the processing.',
+          why: 'Lead time includes all the waiting between the steps. Processing often takes minutes, waiting takes days. Cycle time and machine time are about one step. Takt time is the pace at which the customer needs a product.',
         },
         {
           q: 'The customer needs a product every 60 seconds. One workstation takes 70 seconds. What does that mean?',
-          options: ['The workstation falls behind: it needs less work or more help', 'It is good enough: a 10-second difference goes unnoticed', 'The customer gets a product after 70 seconds from now on', 'The machine at this workstation has to be repaired'],
+          options: ['The workstation falls behind: it needs less work or more help', 'It is good enough: a 10-second difference goes unnoticed', 'From now on the customer gets one product per 70 seconds', 'The machine at this workstation has to be repaired'],
           answer: 'The workstation falls behind: it needs less work or more help',
-          why: 'With each product the backlog grows by 10 seconds. After an hour that is almost ten minutes. So you divide the work differently or add someone. The 60 seconds is called the takt, the 70 the cycle time.',
+          why: 'With each product the backlog grows by 10 seconds. After an hour that is more than eight minutes. So you divide the work differently or add someone. The 60 seconds is called the takt, the 70 the cycle time.',
         },
         {
           q: 'A machine is busy with one product for 30 seconds. Yet the counter only counts a good product every 36 seconds on average. What can explain that difference? Select all that apply.',
@@ -1009,10 +1009,10 @@ export default {
       title: 'The five focusing steps and drum-buffer-rope',
       pre: [
         {
-          q: 'A plant’s bottleneck stands still for an hour every day during breaks. According to the Theory of Constraints, what is the first step, even before buying another machine?',
+          q: 'One machine decides how much the whole plant can make: the bottleneck. It stands still for an hour every day during breaks. According to the Theory of Constraints, what is the first step?',
           options: ['Cover the breaks so it keeps running', 'Order a second machine', 'Run the machine before the bottleneck faster', 'Put more stock at the start of the line'],
           answer: 'Cover the breaks so it keeps running',
-          why: 'First you get everything out of the bottleneck that needs no investment. That is called exploiting it.',
+          why: 'An hour of standstill at the bottleneck is an hour lost for the whole plant. Covering the breaks costs little and can start tomorrow. That is called exploiting: first get everything out of what you have. A second machine comes later. And speeding up the machine before it gives a bigger pile.',
         },
       ],
       parts: [
@@ -1271,11 +1271,11 @@ export default {
           why: 'How much comes out depends on the slowest machine, and that one does not notice. The other makes up the hour later. If the standstill lasts so long that the work in front of the slowest runs out, it does cost money.',
         },
         {
-          q: 'A product sells for €200 and costs €140 in material and freight. What is the throughput per part?',
+          q: 'In the Theory of Constraints you look at what one extra part sold brings in: the throughput. A product sells for €200 and costs €140 in material and freight. What is the throughput per part?',
           hint: 'Which costs do you have only because you sell this one part? You pay wages and rent anyway.',
           options: ['€200 throughput, the full selling price', '€60, what remains after the variable costs', '€140, the material and freight', 'Less than €60, after deducting part of the wages'],
           answer: '€60, what remains after the variable costs',
-          why: 'Throughput is sales minus totally variable costs: €200 minus €140 is €60. Wages belong to operating expense.',
+          why: 'Of the €200, €140 goes straight to material and freight. That leaves €60 to cover wages, rent and profit. You do not deduct the wages here, because you pay them even if you do not sell this part.',
         },
       ],
       practice: [
@@ -1586,7 +1586,7 @@ export default {
           why: 'In a lost minute you make nothing, however often it happens. Twenty short breakdowns cost less here than six changeovers. In a Pareto chart, with bars from large to small, changeovers therefore stand on the left.',
         },
         {
-          q: 'What do you sort a Pareto chart of downtime by?',
+          q: 'A Pareto chart puts causes in order from large to small. You want to see which cause of downtime costs the most production. What do you sort by?',
           hint: 'A stop of an hour and a stop of two minutes do not weigh the same. So what do you want to see?',
           options: ['The number of stops per cause', 'The date of the first report', 'The machine with the most operators', 'The minutes lost per cause'],
           answer: 'The minutes lost per cause',
@@ -1913,9 +1913,9 @@ export default {
         },
         {
           q: 'A machine has time to spare: it can easily handle what the customer asks. Thanks to fewer breakdowns it now makes more good parts per hour. The customer orders no more than before. What does the improvement bring?',
-          options: ['Fewer hours needed: overtime can go', 'More sales: more parts are sold', 'Nothing: this machine already had enough time', 'A higher price: the parts are better'],
-          answer: 'Fewer hours needed: overtime can go',
-          why: 'Making more is pointless if nobody buys it. But the same number is finished sooner, and that saves overtime or even a shift. If this machine had been the slowest and customers were waiting, it would have brought more sales.',
+          options: ['Fewer hours: the same orders are done sooner', 'More sales: more parts are sold', 'Nothing: this machine already had enough time', 'A higher price: the parts are better'],
+          answer: 'Fewer hours: the same orders are done sooner',
+          why: 'Making more is pointless if nobody buys it. But the work is finished sooner, and you can use those hours for maintenance, another product or fewer shifts. If this machine had been the slowest and customers were waiting, it would have brought more sales.',
         },
         {
           q: 'A plant gives each machine a score for how much good output it makes in its planned time: the OEE. The machines and products differ a lot. Which target for next year is the best?',
@@ -1927,7 +1927,7 @@ export default {
           q: 'Suppose the OEE of a machine, its score in per cent, goes up by one point. What decides how many extra good parts per week that yields?',
           options: ['The cost price of the machine', 'Planned time × ideal speed × 1%', 'The number of operators making the parts per week', 'The OEE of the best machine in the plant'],
           answer: 'Planned time × ideal speed × 1%',
-          why: 'One percentage point of what the machine can make in planned time at ideal speed is the value of one OEE point in parts.',
+          why: 'Planned time times ideal speed is the most the machine can make. One OEE point is 1% of that. If it can make 10,000 in a week, a point brings 100 extra good parts.',
         },
       ],
       practice: [
@@ -2086,10 +2086,10 @@ export default {
           why: 'Of the product whose turn it is not, there must be enough in stock until next time. If you switch more often, that is sooner and less has to be kept. It does not cost more time, because each switch has become shorter.',
         },
         {
-          q: 'What is usually the biggest time drain in a changeover?',
-          options: ['Fetching the tools from the cabinet', 'Connecting hoses and cables', 'Adjustment: trial and tweak until it is right', 'Cleaning the machine'],
-          answer: 'Adjustment: trial and tweak until it is right',
-          why: 'Trial and tweak is often half of a changeover, because the setting is not fixed.',
+          q: 'A crew changes a machine over to another product. The right settings are not written down anywhere. What then usually takes the most time?',
+          options: ['Fetching the tools from the cabinet', 'Connecting hoses and cables', 'Trial and tweak until it is right', 'Cleaning the machine'],
+          answer: 'Trial and tweak until it is right',
+          why: 'Without a fixed setting the crew makes a test piece, measures it, adjusts something and starts again. That is often half of the changeover. Record the right setting and much of that falls away. Fetching tools takes time too, but usually less.',
         },
       ],
       practice: [
@@ -2412,7 +2412,7 @@ export default {
           q: 'Which two costs pull against each other when you choose a batch size?',
           options: ['Material cost and wage cost', 'Setup cost and holding cost', 'Transport cost and energy cost', 'Depreciation and sales cost'],
           answer: 'Setup cost and holding cost',
-          why: 'Big batches mean lower setup cost but higher holding cost; small batches the other way round.',
+          why: 'With big batches you change over little, but there is a lot of stock that costs money and space. With small batches it is the other way round. So you look for the size where the two together are lowest. Material costs about the same per part, whatever the batch size.',
         },
         {
           q: 'A plant can change machines over much faster than before. Yet stock stays high. Which mistake do you then often find in the batch sizes in the planning system?',
@@ -2579,7 +2579,7 @@ export default {
           q: 'EPEI is the time in which a machine makes each of its products once. You make that time shorter. What happens to batches and stock?',
           options: ['Batches get bigger and stock rises, with fewer changeovers', 'Batches get smaller and stock falls, with more changeovers', 'Batches and stock stay the same, just the order changes', 'The changeovers disappear, so the stock disappears too'],
           answer: 'Batches get smaller and stock falls, with more changeovers',
-          why: 'Coming round more often means each batch has to cover less time. That costs more changeovers.',
+          why: 'When each product comes round more often, a batch only has to last a short while until the next time. So you make fewer and store fewer. It does cost more changeovers. That is why you shorten those first.',
         },
         {
           q: 'A planner wants to drop the fixed order of products on a machine and plan purely on customers’ due dates, to be more flexible. What does the plant usually get?',

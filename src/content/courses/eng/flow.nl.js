@@ -111,13 +111,13 @@ export default {
           q: 'Een fabriek maakt metalen onderdelen. Welke van deze vier tijden is voor één onderdeel meestal veruit de langste?',
           options: ['Cyclustijd', 'Doorlooptijd', 'Takttijd', 'Bewerkingstijd'],
           answer: 'Doorlooptijd',
-          why: 'Doorlooptijd telt al het wachten tussen de stappen mee, en dat is veel meer dan de bewerking.',
+          why: 'De doorlooptijd telt al het wachten tussen de stappen mee. Bewerken duurt vaak minuten, wachten dagen. Cyclustijd en bewerkingstijd gaan over één stap. Takttijd is het tempo waarin de klant een product nodig heeft.',
         },
         {
           q: 'De klant heeft iedere 60 seconden een product nodig. Eén werkplek doet er 70 seconden over. Wat betekent dat?',
           options: ['De werkplek raakt achter: er is minder werk of meer hulp nodig', 'Het is goed genoeg: 10 seconden verschil valt niet op', 'De klant krijgt voortaan iedere 70 seconden een product', 'De machine op deze werkplek moet worden gerepareerd'],
           answer: 'De werkplek raakt achter: er is minder werk of meer hulp nodig',
-          why: 'Bij elk product komt er 10 seconden achterstand bij. Na een uur zijn dat al tien minuten. Je verdeelt het werk dus anders of zet er iemand bij. De 60 seconden heet de takt, de 70 de cyclustijd.',
+          why: 'Bij elk product komt er 10 seconden achterstand bij. Na een uur is dat al ruim acht minuten. Je verdeelt het werk dus anders of zet er iemand bij. De 60 seconden heet de takt, de 70 de cyclustijd.',
         },
         {
           q: 'Een machine is 30 seconden bezig met één product. Toch telt de teller gemiddeld maar elke 36 seconden een goed product. Wat kan dat verschil verklaren? Kies alle juiste antwoorden.',
@@ -1009,10 +1009,10 @@ export default {
       title: 'De vijf focusstappen en drum-buffer-rope',
       pre: [
         {
-          q: 'De bottleneck van een fabriek staat elke dag een uur stil tijdens pauzes. Wat is volgens de Theory of Constraints de eerste stap, nog vóór je een extra machine koopt?',
-          options: ['Pauzes aflossen zodat hij doordraait', 'Een tweede machine bestellen', 'De machine voor de bottleneck sneller laten draaien', 'Meer voorraad aan het begin van de lijn'],
-          answer: 'Pauzes aflossen zodat hij doordraait',
-          why: 'Eerst haal je alles uit de bottleneck wat zonder investering kan. Dat heet benutten.',
+          q: 'Eén machine bepaalt hoeveel de hele fabriek kan maken: de bottleneck. Ze staat elke dag een uur stil tijdens pauzes. Wat is volgens de Theory of Constraints de eerste stap?',
+          options: ['Pauzes aflossen zodat ze doordraait', 'Een tweede machine bestellen', 'De machine voor de bottleneck sneller laten draaien', 'Meer voorraad aan het begin van de lijn'],
+          answer: 'Pauzes aflossen zodat ze doordraait',
+          why: 'Een uur stilstand op de bottleneck is een uur verloren voor de hele fabriek. Pauzes aflossen kost weinig en kan morgen. Dat heet benutten: eerst alles halen uit wat je hebt. Een tweede machine komt pas later. En de machine ervoor sneller zetten geeft een grotere stapel.',
         },
       ],
       parts: [
@@ -1271,11 +1271,11 @@ export default {
           why: 'Hoeveel er uitkomt, hangt af van de langzaamste machine, en die merkt er niets van. De andere haalt het uur later in. Duurt de stilstand zo lang dat het werk vóór de langzaamste opraakt, dan kost het wel geld.',
         },
         {
-          q: 'Een product wordt voor €200 verkocht en kost €140 aan materiaal en vracht. Wat is de throughput per stuk?',
+          q: 'In de Theory of Constraints kijk je wat één extra verkocht stuk oplevert: de throughput. Een product wordt voor €200 verkocht en kost €140 aan materiaal en vracht. Wat is de throughput per stuk?',
           hint: 'Welke kosten maak je alleen als je dit ene stuk verkoopt? Lonen en huur betaal je toch wel.',
           options: ['€200 throughput, de volledige verkoopprijs', '€60, wat overblijft na de variabele kosten', '€140, het materiaal en de vracht', 'Minder dan €60, na aftrek van een deel van de lonen'],
           answer: '€60, wat overblijft na de variabele kosten',
-          why: 'Throughput is omzet min totaal variabele kosten: €200 min €140 is €60. Lonen horen bij de operationele kosten.',
+          why: 'Van de €200 gaat €140 meteen naar materiaal en vracht. Er blijft €60 over om lonen, huur en winst van te betalen. De lonen trek je hier niet af, want die betaal je ook als je dit stuk niet verkoopt.',
         },
       ],
       practice: [
@@ -1586,7 +1586,7 @@ export default {
           why: 'In een verloren minuut maak je niets, hoe vaak het ook gebeurt. Twintig korte storingen kosten hier minder dan zes keer ombouwen. In een pareto-diagram, met staven van groot naar klein, staat ombouwen dus links.',
         },
         {
-          q: 'Waarop sorteer je een pareto-diagram van stilstand?',
+          q: 'Een pareto-diagram zet oorzaken op volgorde van groot naar klein. Je wilt zien welke oorzaak van stilstand de meeste productie kost. Waarop sorteer je?',
           hint: 'Een stop van een uur en een stop van twee minuten tellen niet even zwaar. Wat wil je dus zien?',
           options: ['Op het aantal stops per oorzaak', 'Op de datum van de eerste melding', 'Op de machine met de meeste operators', 'Op de verloren minuten per oorzaak'],
           answer: 'Op de verloren minuten per oorzaak',
@@ -1913,9 +1913,9 @@ export default {
         },
         {
           q: 'Een machine heeft tijd over: ze kan ruim aan wat de klant vraagt. Door minder storingen maakt ze nu meer goede stuks per uur. De klant bestelt niet meer dan eerst. Wat levert de verbetering op?',
-          options: ['Minder uren nodig: overwerk kan vervallen', 'Meer omzet: er worden meer stuks verkocht', 'Niets: deze machine had al tijd genoeg', 'Een hogere prijs: de stuks zijn beter'],
-          answer: 'Minder uren nodig: overwerk kan vervallen',
-          why: 'Meer maken heeft geen zin als niemand het koopt. Maar hetzelfde aantal is eerder klaar, en dat scheelt overwerk of zelfs een ploeg. Was deze machine de langzaamste en wachtten er klanten, dan had het meer omzet opgeleverd.',
+          options: ['Minder uren: dezelfde orders zijn eerder klaar', 'Meer omzet: er worden meer stuks verkocht', 'Niets: deze machine had al tijd genoeg', 'Een hogere prijs: de stuks zijn beter'],
+          answer: 'Minder uren: dezelfde orders zijn eerder klaar',
+          why: 'Meer maken heeft geen zin als niemand het koopt. Maar het werk is eerder klaar, en die uren kun je gebruiken voor onderhoud, een ander product of minder ploegen. Was deze machine de langzaamste en wachtten er klanten, dan had het meer omzet opgeleverd.',
         },
         {
           q: 'Een fabriek geeft elke machine een score voor hoeveel goeds ze maakt in de geplande tijd: de OEE. De machines en producten verschillen sterk. Welk doel voor volgend jaar is het beste?',
@@ -1927,7 +1927,7 @@ export default {
           q: 'Stel dat de OEE van een machine, haar score in procenten, één punt omhoog gaat. Wat bepaalt hoeveel extra goede stuks per week dat oplevert?',
           options: ['De kostprijs van de machine', 'Geplande tijd × ideale snelheid × 1%', 'Het aantal operators dat de stuks per week maakt', 'De OEE van de beste machine in de fabriek'],
           answer: 'Geplande tijd × ideale snelheid × 1%',
-          why: 'Eén procentpunt van wat de machine in de geplande tijd op ideale snelheid kan maken, is de waarde van één OEE-punt in stuks.',
+          why: 'Geplande tijd keer ideale snelheid is wat de machine hooguit kan maken. Eén OEE-punt is daar 1% van. Kan ze er in een week 10.000 maken, dan levert een punt dus 100 goede stuks extra op.',
         },
       ],
       practice: [
@@ -2086,10 +2086,10 @@ export default {
           why: 'Van het product dat niet aan de beurt is, moet er genoeg liggen tot de volgende keer. Wissel je vaker, dan is dat eerder en hoeft er minder te liggen. Dat kost niet meer tijd, want elke wissel is korter geworden.',
         },
         {
-          q: 'Wat is meestal de grootste tijdvreter in een omstelling?',
-          options: ['Het halen van het gereedschap uit de kast', 'Het aansluiten van slangen en kabels', 'Afstellen: proberen en bijstellen tot het goed is', 'Het schoonmaken van de machine'],
-          answer: 'Afstellen: proberen en bijstellen tot het goed is',
-          why: 'Proberen en bijstellen is vaak de helft van een omstelling, omdat de instelling niet vastligt.',
+          q: 'Een ploeg stelt een machine om naar een ander product. De juiste instellingen staan nergens opgeschreven. Waar gaat dan meestal de meeste tijd in zitten?',
+          options: ['Het halen van het gereedschap uit de kast', 'Het aansluiten van slangen en kabels', 'Proberen en bijstellen tot het goed is', 'Het schoonmaken van de machine'],
+          answer: 'Proberen en bijstellen tot het goed is',
+          why: 'Zonder vaste instelling maakt de ploeg een proefstuk, meet het, draait iets bij en begint opnieuw. Dat is vaak de helft van de omstelling. Leg je de goede instelling vast, dan valt veel daarvan weg. Gereedschap halen kost ook tijd, maar meestal minder.',
         },
       ],
       practice: [
@@ -2410,9 +2410,9 @@ export default {
         },
         {
           q: 'Welke twee kosten trekken bij het kiezen van de seriegrootte tegen elkaar in?',
-          options: ['Materiaalkosten en loonkosten van de serie', 'Omstelkosten en voorraadkosten', 'Transportkosten en energiekosten van de serie', 'Afschrijving en verkoopkosten van de serie'],
-          answer: 'Omstelkosten en voorraadkosten',
-          why: 'Grote series betekenen minder omstelkosten maar meer voorraadkosten; kleine series het omgekeerde.',
+          options: ['Materiaalkosten en loonkosten van de serie', 'Kosten van het omstellen en van de voorraad', 'Transportkosten en energiekosten van de serie', 'Afschrijving en verkoopkosten van de serie'],
+          answer: 'Kosten van het omstellen en van de voorraad',
+          why: 'Met grote series stel je weinig om, maar ligt er veel voorraad die geld en ruimte kost. Met kleine series is het omgekeerd. Je zoekt dus de grootte waarbij die twee samen het laagst zijn. Materiaal kost per stuk ongeveer even veel, hoe groot de serie ook is.',
         },
         {
           q: 'Een fabriek kan machines veel sneller ombouwen dan vroeger. Toch blijft de voorraad hoog. Welke fout zit er dan vaak in de seriegroottes in het planningssysteem?',
@@ -2579,7 +2579,7 @@ export default {
           q: 'EPEI is de tijd waarin een machine al haar producten één keer heeft gemaakt. Je maakt die tijd korter. Wat gebeurt er met de series en de voorraad?',
           options: ['De series worden groter en de voorraad stijgt, met minder omstellingen', 'De series worden kleiner en de voorraad daalt, met meer omstellingen', 'De series en de voorraad blijven gelijk, de volgorde verandert', 'De omstellingen verdwijnen, dus de voorraad verdwijnt ook'],
           answer: 'De series worden kleiner en de voorraad daalt, met meer omstellingen',
-          why: 'Vaker langskomen betekent dat elke serie minder tijd hoeft te dekken. Dat kost wel meer omstellingen.',
+          why: 'Komt elk product vaker aan de beurt, dan hoeft een serie maar kort mee te gaan tot de volgende keer. Je maakt er dus minder en legt minder neer. Het kost wel meer omstellingen. Maak die daarom eerst korter.',
         },
         {
           q: 'Een planner wil de vaste volgorde van producten op een machine loslaten en puur op de leverdata van klanten plannen, om flexibeler te zijn. Wat krijgt de fabriek meestal?',
