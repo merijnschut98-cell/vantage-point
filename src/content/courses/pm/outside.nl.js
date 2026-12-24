@@ -414,7 +414,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Welke van deze dingen laten nepbescheidenheid zien? Kies alles wat past.",
+          "q": "Welke van deze dingen laten valse bescheidenheid zien? Kies alles wat past.",
           "kind": "all",
           "options": [
             "Week na week dezelfde basisvraag stellen",
@@ -427,7 +427,7 @@ export default {
             "Week na week dezelfde basisvraag stellen",
             "Vragen stellen zonder ooit kennis op te bouwen"
           ],
-          "why": "Nepbescheidenheid is vragen zonder te leren, zodat dezelfde vraag terugkomt en er niets groeit. Waarom vragen, antwoorden opschrijven en naar gevolgen vragen is echte bescheidenheid."
+          "why": "Valse bescheidenheid is vragen zonder te leren, zodat dezelfde vraag terugkomt en er niets groeit. Waarom vragen, antwoorden opschrijven en naar gevolgen vragen is echte bescheidenheid."
         },
         {
           "q": "Koppel elk begrip aan wat het betekent.",
@@ -535,7 +535,7 @@ export default {
         },
         {
           "id": "reliable",
-          "title": "Betrouwbaarheid en intimiteit",
+          "title": "Betrouwbaarheid en nabijheid",
           "teach": [
             "Betrouwbaarheid: doen wat je zei, wanneer je het zei. Het verslag gaat dezelfde dag rond, de actielijst klopt, het overleg begint op tijd. Klein, saai, en het is wat experts het eerst opvalt.\n\nNabijheid in de formule betekent dat mensen zich veilig voelen om je dingen te vertellen, ook slecht nieuws. Die bouw je door de boodschapper niet te straffen."
           ],
@@ -655,7 +655,7 @@ export default {
           "why": "Vertrouwen komt terug via nagekomen beloftes, niet via uitleg."
         },
         {
-          "q": "Een teamlid brengt je slecht nieuws over een vertraging. Welke reactie bouwt de veiligheid op die de vertrouwensformule intimiteit noemt?",
+          "q": "Een teamlid brengt je slecht nieuws over een vertraging. Welke reactie bouwt de veiligheid op die de vertrouwensformule nabijheid noemt?",
           "options": [
             "Eerst vragen wie er schuld heeft aan de vertraging",
             "Bedanken voor het melden en vragen hoe je kunt helpen",
@@ -3231,7 +3231,7 @@ export default {
       "situation": {
         "scene": "Project met de netbeheerder. De fabrieksdirecteur vraagt je: “Waar staan we? Geef me een percentage.” De installateur zegt 80%. Jij weet dat de kabel ligt, maar de schakelinstallatie is niet geleverd en er is niets getest.",
         "ask": "Wat vertel je de directeur?",
-        "model": "“Ik geef liever geen percentage, want dat verbergt waar we staan. Van de vijf mijlpalen zijn er twee af met bewijs: de tracévergunning en de kabel gelegd en getest. De levering van de schakelinstallatie is de volgende, over drie weken, en die bepaalt de datum. Daarna komen installatie, testen en inschakelen.”",
+        "model": "“Ik geef liever geen percentage, want dat verbergt waar we staan. Van de vijf mijlpalen zijn er twee af met bewijs: de tracévergunning en de kabel, die ligt. De levering van de schakelinstallatie is de volgende, over drie weken, en die bepaalt de datum. Daarna komen installatie, testen en inschakelen.”",
         "rubric": [
           "Legt kort uit waarom een percentage misleidt",
           "Meldt mijlpalen met bewijs",
@@ -3242,7 +3242,7 @@ export default {
             "“Ik heb geen tijd voor mijlpalen. Ik wil gewoon weten of we oktober halen.”",
             "“De installateur zegt 80%. Waarom zou ik jouw 40 geloven?”"
           ],
-          "model": "“Kort antwoord: oktober kan, en het hangt van één ding af, dat de schakelinstallatie over drie weken binnen is. Ik bevestig de leverdatum deze week bij de fabrikant en vrijdag hoor je het. De 80% van de installateur is zijn inspanning; mijn twee van de vijf is wat getest is. Allebei waar, maar alleen het tweede zegt iets over oktober.”",
+          "model": "“Kort antwoord: oktober kan, en het hangt van één ding af, dat de schakelinstallatie over drie weken binnen is. Ik bevestig de leverdatum deze week bij de fabrikant en vrijdag hoor je het. De 80% van de installateur is zijn inspanning; mijn twee van de vijf is wat ik kan laten zien. Allebei waar, maar alleen het tweede zegt iets over oktober.”",
           "rubric": [
             "Geeft een direct antwoord op de echte vraag",
             "Noemt het ene ding dat het bepaalt en een datum om het te bevestigen",

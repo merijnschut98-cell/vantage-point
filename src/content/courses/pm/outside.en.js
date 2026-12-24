@@ -3226,7 +3226,7 @@ export default {
       "situation": {
         "scene": "Grid operator project. The factory director asks you: “Where are we? Give me a percentage.” The installer says 80%. You know the cable is laid, but the switchgear hasn’t been delivered and nothing has been tested.",
         "ask": "What do you tell the director?",
-        "model": "“I’d rather not give a percentage, because it hides where we are. Of the five milestones, two are done with evidence: the route permit and the cable laid and tested. The switchgear delivery is the next one, due in three weeks, and it’s the one that decides the date. After that come installation, testing and energising.”",
+        "model": "“I’d rather not give a percentage, because it hides where we are. Of the five milestones, two are done with evidence: the route permit and the cable, which is laid. The switchgear delivery is the next one, due in three weeks, and it’s the one that decides the date. After that come installation, testing and energising.”",
         "rubric": [
           "Explains briefly why a percentage misleads",
           "Reports milestones with evidence",
@@ -3237,7 +3237,7 @@ export default {
             "“I don’t have time for milestones. I just need to know if we’ll make October.”",
             "“The installer says 80%. Why should I believe your 40?”"
           ],
-          "model": "“Short answer: October is possible, and it depends on one thing, the switchgear arriving in three weeks. I’ll confirm the delivery date with the manufacturer this week and tell you Friday. The installer’s 80% is his effort; my two of five is what has been tested. Both are true, but only the second tells you about October.”",
+          "model": "“Short answer: October is possible, and it depends on one thing, the switchgear arriving in three weeks. I’ll confirm the delivery date with the manufacturer this week and tell you Friday. The installer’s 80% is his effort; my two of five is what I can show. Both are true, but only the second tells you about October.”",
           "rubric": [
             "Gives a direct answer to the real question",
             "Names the one thing that decides it and a date to confirm",
