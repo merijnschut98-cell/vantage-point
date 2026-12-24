@@ -413,7 +413,8 @@ export const app = {
     }
     cleanup = null;
     this.land = null; // { el, top }: where the new screen puts its element, when it returns to a place (the module page)
-    if (screen === 'home') { stayHome(this); this.modulePlace = null; }
+    if (screen === 'home') stayHome(this);
+    if (screen === 'home') this.modulePlace = null;
     if (!inRound(screen)) this.lessonRound = null; // after the cleanup: the feedback screen saves on its way out
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     root.replaceChildren();
