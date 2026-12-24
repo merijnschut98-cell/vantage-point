@@ -107,6 +107,25 @@ test('the first line is there with a button to hear it; reading it before the st
   assert.equal(env.speaking, false, 'leaving stops the voice');
 });
 
+test('a reply with a text: the facts are there from the start, while he records and after his first answer', async () => {
+  reset();
+  const p = part();
+  p.voice.text = 'De lijnen: 247 en 253 gram.';
+  const vp = voicePart(mkApp(), { lessonId: 'speak.structure.check', part: p });
+  const facts = () => vp.el.querySelectorAll('.voice-notes').length === 1 && vp.el.querySelector('.voice-notes').textContent.endsWith(p.voice.text);
+  assert.ok(facts());
+  btn(vp, t('replyStart')).click();
+  await wait(20);
+  assert.ok(facts(), 'recording');
+  assert.equal(vp.el.querySelectorAll('.reply-live-controls').length, 1, 'the buttons of a running exchange stay in view (styles.css)');
+  btn(vp, t('replyNext')).click();
+  assert.equal(shown(vp).length, 2);
+  assert.ok(facts(), 'after the first answer');
+  const plain = mk();
+  assert.equal(plain.el.querySelector('.voice-notes'), null);
+  plain.cleanup(); vp.cleanup();
+});
+
 test('start while the line is being read: the voice is stopped and the microphone stays muted for the echo tail', async () => {
   reset();
   const vp = mk();

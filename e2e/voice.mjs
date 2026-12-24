@@ -160,7 +160,7 @@ for (const width of [320, 360, 390]) {
   await page.locator('.speak-modules').waitFor();
   await noOverflow(page, `${width} Speaking home`);
   check(await page.locator('.speak-modules .module-row').count() === 5, `${width}: five module rows`);
-  check(await page.locator('.speak-modules button.module-row').count() === 2, `${width}: only the words and voice modules are buttons`);
+  check(await page.locator('.speak-modules button.module-row').count() === 3, `${width}: only the words, voice and structure modules are buttons`);
   check(await page.locator('.speak-modules .module-coming button').count() === 0, `${width}: a coming module has no button`);
   // "Alle oefeningen" fold opens
   const fold = page.locator('details.practice-fold > summary');
@@ -175,14 +175,14 @@ for (const width of [320, 360, 390]) {
   await noOverflow(page, `${width} voice module screen`);
   await page.screenshot({ path: `${out}/voice-${width}-module.png`, fullPage: true });
   // a coming module opened by id goes back to the Speaking home
-  await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.structure' }));
+  await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.talk' }));
   await page.locator('.speak-modules').waitFor();
   // the real-week topic picker offers only the open modules under Spreken
   await page.evaluate(() => window.__app.go('realweek'));
   await page.locator('details.rw-topic > summary').click();
   await page.locator('.rw-topic-select').waitFor();
   const speakOpts = await page.evaluate(() => [...document.querySelectorAll('.rw-topic-select option')].map((o) => o.value).filter((v) => v.startsWith('speak.')));
-  check(JSON.stringify(speakOpts) === '["speak.words","speak.voice"]', `${width}: real-week speak topics ${JSON.stringify(speakOpts)}`);
+  check(JSON.stringify(speakOpts) === '["speak.words","speak.voice","speak.structure"]', `${width}: real-week speak topics ${JSON.stringify(speakOpts)}`);
   await ctx.close();
 }
 

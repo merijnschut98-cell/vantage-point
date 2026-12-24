@@ -4,7 +4,7 @@
 import { h, DRILL_ICON } from './dom.js';
 import { ico } from './icons.js';
 import { MODULES } from '../content/courses/index.js';
-import { drillPrompt, lessonDrill, cleanVisit, setVisit, lessonTarget, resumeTarget } from '../core/lessondrill.js';
+import { drillPrompt, howKey, lessonDrill, cleanVisit, setVisit, lessonTarget, resumeTarget } from '../core/lessondrill.js';
 
 const IN_ROUND = ['round', 'feedback'];
 export const inRound = (screen) => IN_ROUND.includes(screen);
@@ -74,7 +74,7 @@ export function drillCard(app, { drill, ready, onStart, onSaid }) {
   return h('section', { class: 'card drill-part' },
     prompt ? [
       h('h3', { class: 'drill-title' }, ico(DRILL_ICON[drill.id]), ' ', t(`drill_${drill.id}`)),
-      h('p', {}, t(`how_${drill.id}`)),
+      h('p', {}, t(howKey(prompt))),
       h('p', { class: 'muted small' }, t('drillSpeechNote')),
     ] : h('p', { class: 'note' }, t('drillGone')),
     ready ? h('p', { class: 'drill-done', role: 'status' }, ico('circle-check'), ' ', t('drillDone')) : null,

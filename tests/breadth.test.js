@@ -125,3 +125,19 @@ test('lesson end "next": opened from a home it follows the subject\'s next step 
   assert.equal(lessonEndNext(stateWith('pm', breadthOrder('pm')), intake, last, false), null, 'nothing left');
   assert.equal(lessonEndNext(stateWith('pm', []), intake, basis[0], false), null, 'never the lesson itself');
 });
+
+// Speaking: no level by level across the modules. A module he has begun is finished before another one is proposed.
+test('Speaking: halfway "What you say" the next lesson stays there, whatever else is open or begun', () => {
+  const [words, voice] = [meta('speak.words'), meta('speak.voice')];
+  const upTo = (m, n) => Array.from({ length: n }, (_, L) => levelOf(m, L)).flat();
+  const next = (ids) => nextCourseLesson(stateWith('speak', ids), 'speak');
+  assert.deepEqual(next([]), { moduleId: 'speak.words', lessonId: 'speak.words.core' }, 'a new learner starts with what you say');
+  assert.equal(next(upTo(words, 1)).lessonId, levelOf(words, 1)[0]);
+  assert.equal(next(upTo(words, 2)).lessonId, levelOf(words, 2)[0]);
+  assert.equal(next([...upTo(words, 2), ...upTo(voice, 1)]).lessonId, levelOf(words, 2)[0], 'both begun: the first on the road');
+  assert.equal(next(upTo(voice, 2)).lessonId, levelOf(voice, 2)[0], 'begun with the voice: that one first');
+  assert.equal(next(words.lessons).lessonId, levelOf(voice, 0)[0]);
+  assert.equal(next([...voice.lessons]).lessonId, levelOf(words, 0)[0]);
+  const at = roadOrder('speak').map((m) => m.id);
+  assert.deepEqual(at.slice(0, 3), ['speak.words', 'speak.voice', 'speak.structure']);
+});

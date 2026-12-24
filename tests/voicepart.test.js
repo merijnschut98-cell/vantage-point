@@ -58,6 +58,8 @@ test('the self-check items of the speaking modules have the contract texts in bo
     noShrink: ['Lukte het zonder woorden die je boodschap kleiner maken?', 'Did you manage without words that shrink your message?'],
     heldLine: ['Bleef je bij je punt toen de ander aandrong?', 'Did you keep to your point when the other person pushed?'],
     oneRequest: ['Eindigde je met één verzoek: wie, wat en wanneer?', 'Did you end with one request: who, what and when?'],
+    endPoint: ['Kwam je punt aan het eind terug?', 'Did your point come back at the end?'],
+    decisionSaid: ['Zei je welk besluit je nodig hebt?', 'Did you say which decision you need?'],
   };
   for (const [id, [nl, en]] of Object.entries(want)) {
     assert.ok(VOICE_CHECKS.includes(id), id);
@@ -67,7 +69,7 @@ test('the self-check items of the speaking modules have the contract texts in bo
   for (const id of VOICE_CHECKS) for (const lang of ['nl', 'en']) assert.ok(STRINGS[lang][`voice_check_${id}`], `${lang} ${id}`);
 });
 
-test('validator: reply takes 1 to 3 plain lines of at most 160 characters and no text; other kinds take no lines', async () => {
+test('validator: reply takes 1 to 3 plain lines of at most 160 characters; other kinds take no lines', async () => {
   const { checkVoice, checkVoiceModule } = await import('../src/content/courses/validate.js');
   const reply = (over = {}) => ({ kind: 'reply', lines: ['Kun je dit vandaag nog doen?', 'Het moet echt vandaag.'], seconds: 60, measure: ['pauses', 'pace'], check: ['heldLine', 'thenQuiet'], compare: 'none', ...over });
   const errs = (v) => { const e = []; checkVoice(v, 'w', e); return e; };
@@ -77,7 +79,6 @@ test('validator: reply takes 1 to 3 plain lines of at most 160 characters and no
   for (const lines of [undefined, 'one', [], ['a', 'b', 'c', 'd'], ['a'.repeat(161)], [''], [3], ['<b>nee</b>'], ['twee\nregels'], ['**dik**'], ['pauze | hier']]) {
     assert.ok(errs(reply({ lines })).some((m) => m.includes('lines')), JSON.stringify(lines));
   }
-  assert.ok(errs(reply({ text: 'x' })).some((m) => m.includes('text')));
   assert.ok(errs({ kind: 'free', lines: ['a'], seconds: 30, measure: ['pauses'], check: ['calmPace'] }).some((m) => m.includes('only reply takes lines')));
   const file = (n) => ({ lessons: [{ id: 'speak.words.ask', parts: [{ id: 'r', voice: reply({ lines: Array(n).fill('a') }) }] }] });
   const meta = { id: 'speak.words', lessons: ['speak.words.ask'] };
@@ -85,4 +86,42 @@ test('validator: reply takes 1 to 3 plain lines of at most 160 characters and no
   assert.ok(checkVoiceModule(file(2), file(1), meta).some((m) => m.includes('differ in number')));
   const free = { lessons: [{ id: 'speak.words.ask', parts: [{ id: 'r', voice: { kind: 'free', seconds: 60, measure: ['pauses'], check: ['heldLine'] } }] }] };
   assert.ok(checkVoiceModule(file(2), free, meta).some((m) => m.includes('kind differs')));
+});
+
+test('validator: reply and free may keep a short plain text on screen, the same in nl and en; the set piece may not', async () => {
+  const { checkVoice, checkVoiceModule, checkSetPiece, VOICE_TEXT_WORDS } = await import('../src/content/courses/validate.js');
+  assert.equal(VOICE_TEXT_WORDS, 40);
+  const make = (kind, over = {}) => ({ kind, ...(kind === 'reply' ? { lines: ['Leg eens uit?'] } : {}), seconds: 60, measure: ['pauses'], check: ['calmPace'], compare: 'none', ...over });
+  const errs = (v) => { const e = []; checkVoice(v, 'w', e); return e; };
+  const many = (n) => Array(n).fill('woord').join(' ');
+  for (const kind of ['reply', 'free']) {
+    assert.deepEqual(errs(make(kind)), [], kind);
+    assert.deepEqual(errs(make(kind, { text: many(40) })), [], kind);
+    for (const text of [many(41), '', '  ', 7, null, ['a'], '<b>nee</b>', 'pauze | hier', '**dik**', 'twee\nregels']) assert.ok(errs(make(kind, { text })).some((m) => m.includes('text')), `${kind} ${JSON.stringify(text)}`);
+  }
+  for (const kind of ['hold', 'glide']) assert.ok(errs(make(kind, { text: 'feit' })).some((m) => m.includes('text')), kind);
+  assert.deepEqual(errs(make('read', { text: many(60) })), [], 'a text to read aloud keeps its own rule');
+  const file = (over) => ({ lessons: [{ id: 'speak.words.ask', parts: [{ id: 'r', voice: make('reply', over) }] }] });
+  const meta = { id: 'speak.words', subject: 'speak', lessons: ['speak.words.ask'] };
+  assert.deepEqual(checkVoiceModule(file({ text: 'two lines' }), file({ text: 'twee lijnen' }), meta), []);
+  assert.ok(checkVoiceModule(file({ text: 'two lines' }), file(), meta).some((m) => m.includes('voice parts differ')));
+  const piece = { setPiece: { task: 'Praat het MT bij.', voice: make('free', { check: ['calmPace', 'clearEnd'], text: 'feit' }) } };
+  assert.ok(checkSetPiece(piece, piece, { ...meta, spokenCheck: true }).some((m) => m.includes('no text')));
+});
+
+test('the text of a free part has its own heading, so it is not read as the lines to say; it is drawn as text', () => {
+  const app = { t, lang: 'nl', state: defaultState(), setState(s) { this.state = s; } };
+  const free = (text) => voicePart(app, { lessonId: 'speak.structure.mt', part: { id: 'say', voice: { kind: 'free', ...(text ? { text } : {}), seconds: 60, measure: ['pauses'], check: ['calmPace'], compare: 'none' } } });
+  const with_ = free('Twee <b>lijnen</b>: 247 en 253 gram.');
+  const box = with_.el.querySelector('.voice-notes');
+  assert.ok(box.textContent.includes(t('voiceNotes')));
+  assert.ok(box.textContent.includes('Twee <b>lijnen</b>: 247 en 253 gram.'), 'as text, never as markup');
+  assert.equal(box.querySelector('b'), null);
+  assert.equal(with_.el.querySelector('.voice-text'), null);
+  const without = free();
+  assert.equal(without.el.querySelector('.voice-notes'), null);
+  const read = voicePart(app, { lessonId: 'speak.voice.pause', part });
+  assert.ok(read.el.querySelector('.voice-text'));
+  assert.equal(read.el.querySelector('.voice-notes'), null);
+  for (const v of [with_, without, read]) v.cleanup();
 });
