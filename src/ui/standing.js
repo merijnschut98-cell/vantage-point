@@ -3,7 +3,7 @@
 // Step 1 answer. Where a lesson's level is stored: a topic module lists, per topic, its four lessons
 // in `topic.levels` (Basis, Werkkennis, Gevorderd, Expert); the lesson's level is its index there,
 // which is what `placeOf` returns (1 to 4) and `placeLabel` in coursehome.js shows. A lesson in a
-// module without topics has no level. Passed lessons live in `state.courses[subject].lessons[id].passed`.
+// module without topics has no level. Finished is isDone (core/known.js).
 // The start card of the course home is `todayCard` in coursehome.js, built from `courseTodayPick`.
 import { h } from './dom.js';
 import { MODULES, topicsOf, isComing, lessonTotal } from '../content/courses/index.js';

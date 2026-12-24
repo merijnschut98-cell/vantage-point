@@ -885,13 +885,17 @@ details.finder summary::-webkit-details-marker { display: none; }
 .module-intro-text, .module-blurb-text { margin: 0; line-height: 1.55; }
 .module-screen .topics { margin: 0; }
 .module-screen .path-end { margin: 0; }
-/* "Dit ken ik al": quiet buttons under Continue, and the small label on a level finished that way. */
+/* "Dit ken ik al": quiet buttons under Continue, and the result card of the check. */
 .known-row, .known-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.known-row .known-tomorrow { margin: 0; }
-.known-row .btn, .known-missed .btn { min-height: 44px; }
+.known-row p { margin: 0; text-align: center; }
+.known-row .btn, .known-missed .btn, .known-on .btn { min-height: 44px; }
+.level-check .reel-card p:not(.fc-yours), .level-check .reel-card h1, .level-check .reel-card h2 { margin: 0; }
+.known-missed .btn { width: 100%; justify-content: flex-start; text-align: left; }
+.reel-card p.fc-yours { margin: 0 0 8px; }
+.level-check .known-done .card-title { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.25; color: var(--ink); outline: none; }
+.known-on { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: auto; }
 .known-row:has(.known-item:not(:empty)) { margin-top: -8px; }
 .known-row .known-item:empty { display: none; }
-.path-known { font-size: var(--text-xs); line-height: 1.15; letter-spacing: -0.05em; color: var(--muted); font-style: italic; text-align: center; }
 .known-missed { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .module-screen .module-continue { width: 100%; margin-top: 4px; }
 .lesson-list { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 8px; }
@@ -1488,9 +1492,6 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .path-stop .ico { position: relative; width: 16px; height: 16px; }
 .path-stop:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 @media (hover: hover) { .path-stop.s-todo:hover::before { border-color: var(--accent); } }
-/* Finished by the level check, not by doing it: an open ring with a tick. */
-.path-stop.s-known::before { background: var(--card); border: 2px dashed var(--accent); }
-.path-stop.s-known .ico { color: var(--accent); }
 .path-label { font-size: var(--text-xs); line-height: 1.15; letter-spacing: -0.05em; color: var(--muted); text-align: center; }
 .path-stop.s-next + .path-label { color: var(--ink); }
 .path-next { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent-dark); }

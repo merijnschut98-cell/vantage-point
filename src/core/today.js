@@ -70,9 +70,10 @@ export const MORE_GROUPS = [
   { id: 'plan', items: ['quests', 'programme'] },
 ];
 
+// A round, or anything finished in its lessons: a lesson, a test, a level check (sessions, so the other device's too).
 const practisedToday = (state, subject, today) => (subject === 'speak'
-  ? (state.history || []).some((e) => dayKey(new Date(e.ts)) === today)
-  : ((((state.courses || {})[subject]) || {}).sessions || []).some((x) => x.day === today));
+  && (state.history || []).some((e) => dayKey(new Date(e.ts)) === today))
+  || ((((state.courses || {})[subject]) || {}).sessions || []).some((x) => x.day === today);
 
 // The one next step of the start screen (design B, 23 Dec): { kind: 'lesson', subject, moduleId, lessonId,
 // part?, started }, { kind: 'drill', subject: 'speak', drill, reason, prompt, event? } or { kind: 'done' }.
@@ -115,7 +116,8 @@ export const neverWorked = (state) => !(state.history || []).length && !checkedA
 export function homeNotices(state, today, { broke = false, onStart = false } = {}) {
   const ui = state.ui || {};
   const showBreak = !!broke && ui.seenBreak !== today && (state.streak || {}).count > 0;
-  const note = onStart && ui.flairNote && ui.flairNote.medals > 0 ? ui.flairNote : null;
+  const owed = ui.flairNote;
+  const note = onStart && owed && (owed.medals > 0 || (owed.known === true && owed.rank > 0)) ? owed : null;
   // A line that would say "0 medals" is dropped for good, not kept for a later open.
   const empty = onStart && !!ui.flairNote && !note;
   // Ken's medal stored by the backfill for earlier work: told once, on the next open of the start screen.
