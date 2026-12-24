@@ -27,11 +27,11 @@ export default {
             'It is a quarter to five. The workshop in the invoicing department is over, someone is looking at his phone, and you get three minutes.\n\nStart with what they will get: “I’ll tell you what we found, and then I’ll ask you one thing.” That is your opening. Now they know why they should stay with you a little longer.\n\nYou know conclusion first from Projects, from “Closing report and presentation”. Here you are the one saying it.',
           ],
           why: [
-            'If you don’t know where a story is going, you have to hold on to every sentence until it becomes clear. This comes from practice, not from research.',
+            'If you don’t know where a story is going, you have to hold on to every sentence until it becomes clear.',
           ],
           example: {
             kind: 'worked',
-            text: 'This example is made up. Yvonne closes the workshop.\n\n“Three things we found, then one question. One: invoices without an order number sit the longest. Two: nobody knows who chases them. Three: they pile up on Fridays. My question: this week, write down which invoice got you stuck. On Tuesday we lay the notes side by side.”\n\nTom, who heads the department, nods. He knows what is being asked of his people.',
+            text: 'This example is made up. Yvonne closes the workshop.\n\n“Three things we found, then one request. One: invoices without an order number sit the longest. Two: nobody knows who chases them. Three: they pile up on Fridays. My request: this week, write down which invoice got you stuck. On Tuesday we lay the notes side by side.”\n\nTom, who heads the department, nods. He knows what is being asked of his people.',
           },
           ask: ['r0'],
         },
@@ -68,7 +68,7 @@ export default {
           ],
           voice: {
             kind: 'read',
-            text: 'Three minutes on reversing on our site. | Then I’ll ask you one thing. | One: last week a van nearly hit a cyclist. | Two: it happened at the gate, where cyclists are hard to see. | Three: from Monday we park with the nose facing out. | My question: start doing it today, | and tell me on Friday where it doesn’t work.',
+            text: 'Three minutes on reversing on our site. | Then I’ll ask you one thing. | One: last week a van nearly hit a cyclist. | Two: it happened at the gate, where cyclists are hard to see. | Three: from Monday we park with the nose facing out. | My request: start doing it today, | and tell me on Friday where it doesn’t work.',
             seconds: 45,
             measure: ['pauses', 'phrases', 'pace'],
             check: ['pauseAtMarks', 'calmPace', 'clearEnd'],
@@ -107,7 +107,7 @@ export default {
           why: 'Route, earplugs and meeting point are needed inside. Numbers, age and system are nice to tell along the way, at the machine itself.',
         },
         {
-          q: 'You have told fitters your three points about the digital work order. Which close can they act on this week?',
+          q: 'You have told fitters your three points about the digital job sheet. Which close can they act on this week?',
           hint: 'Pick one and ask yourself: who does something differently tomorrow?',
           options: [
             '“Those were my three points. Who has something to add?”',
@@ -126,7 +126,7 @@ export default {
             '“I’ll tell you what I saw at the desk, and then I’ll ask something.”',
             '“Between twelve and one the queue reaches the door.”',
             '“Is anything about that unclear? Tell me now.”',
-            '“My question: next week, try spreading out your breaks.”',
+            '“My request: next week, try spreading out your breaks.”',
           ],
           why: 'First what they will get, then the point, then room for questions and last your request. That way the sentence that sticks is yours.',
         },
@@ -222,7 +222,7 @@ export default {
           id: 'round',
           title: 'A round of Word bridge',
           teach: [
-            'Now a round of Word bridge. You get a topic and three words that have little to do with each other. Treat them as your three points and put a bridge sentence between them.\n\nIf you stall, be quiet for a moment. Then say what you just told, then what comes now, and carry on.',
+            'Now a round of Word bridge. You get a topic and three words that have little to do with each other. Treat them as your three points. In between, say what you just had and how you get to the next: “That was the coffee. And if you fetch coffee, you pass the stairs.”\n\nThis isn’t a real presentation yet, that comes next. If you stall, be quiet for a moment. Then say what you just told, then what comes now, and carry on.',
           ],
           why: [
             'With words that odd you can’t lean on the content. What holds your talk together is the sentence in between, and that is what you practise here.',
@@ -261,7 +261,7 @@ export default {
             '“Does anyone have a question so far about what I said?”',
           ],
           answer: '“That’s how you fill it in. Now: when your crew starts using it.”',
-          why: 'This sentence closes the filling in and opens the start date. With “a second little thing” you know something is coming, but not what.',
+          why: 'This sentence closes the filling in and opens the start date. With “my second point” you know something is coming, but not what.',
         },
         {
           q: 'Which bridge sentences let you hear what one point has to do with the other? Choose all that apply.',
@@ -275,7 +275,7 @@ export default {
             '“Then I’ve still got a few things here on my note.”',
           ],
           answers: ['“So that’s how big the scrap is. Only: who takes it on?”', '“That waiting costs us a trip. So I’m looking at planning now.”'],
-          why: 'In these two the second follows from the first. “Point three” and “something completely different” are clear, but don’t say why this comes now.',
+          why: 'In these two the second follows from the first. “Point three” and “quite separate” are clear, but don’t say why this comes now.',
         },
         {
           q: 'Your talk opens with the queue at the canteen till. Point two is the waiting time, point three the new chairs. You can’t find a bridge. What is best?',
@@ -324,7 +324,7 @@ export default {
           pairs: [
             ['From the problem to the cause', '“That’s what it looks like. Where does it come from?”'],
             ['From the cause to your proposal', '“Now we know that. What do we do about it?”'],
-            ['From your last point to your close', '“Those were the three. Now my question.”'],
+            ['From your last point to your close', '“Those were the three. Now my request.”'],
           ],
           why: 'Each bridge names what is done and opens what comes: from seeing to explaining, from explaining to acting, from acting to asking.',
         },
@@ -338,7 +338,7 @@ export default {
             '“Coffee in the kitchen first, or shall I show you the rest?”',
           ],
           answer: '“Cooking I don’t do, sleeping I do. Come on, I’ll show you.”',
-          why: 'From not cooking to sleeping: the room behind and the room ahead share one sentence. Stairs and flooring are true, but the thread is gone.',
+          why: 'From not cooking to sleeping: the room behind and the room ahead share one sentence. The step and the flooring are useful to know, but the thread is gone.',
         },
       ],
       situation: {
@@ -442,17 +442,17 @@ export default {
       said: 'What you hear after a good pitch: “Okay, and what do you need from me?” If you already said it, you hear: “Go ahead.”',
       recall: [
         {
-          q: 'You want to try a digital work order at a grid company. You are talking to the head of admin, who gets the hours in late every month. Which first sentence is best?',
+          q: 'You want to try a digital job sheet at a grid company. You are talking to the head of admin, who gets the hours in late every month. Which first sentence is best?',
           kind: 'best',
           hint: 'Who is in front of you, and what bothers her?',
           options: [
             '“You wait every month for the hours from the fitters.”',
-            '“The fitters find that paper work order very awkward.”',
-            '“I’d like to run a trial with a digital work order.”',
-            '“Paper is not of this age any more, many people say.”',
+            '“The fitters find that paper job sheet very awkward.”',
+            '“I’d like to run a trial with a digital job sheet.”',
+            '“Paper is a thing of the past, a lot of people say.”',
           ],
           answer: '“You wait every month for the hours from the fitters.”',
-          close: '“The fitters find that paper work order very awkward.”',
+          close: '“The fitters find that paper job sheet very awkward.”',
           why: 'She is stuck with the late hours, so that is what she listens to. The fitters’ trouble is a good first sentence for their team leader.',
         },
         {
@@ -477,7 +477,7 @@ export default {
             '“Can you approve bays along the whole loading dock today?”',
           ],
           answer: '“May I tape off one bay at door four for a week, from Tuesday?”',
-          why: 'One bay, one week, a start date: that is manageable. Approving the whole hall is a request too, but too big for a short talk.',
+          why: 'One bay, one week, a start date: that is manageable. Approving bays along the whole dock is a request too, but too big for a short talk.',
         },
         {
           q: 'The woman in charge of the dock says: “A bay like that costs me space.” You want the trial at door four. What is the best answer?',
@@ -588,7 +588,7 @@ export default {
           id: 'say',
           title: 'Don’t speed up',
           teach: [
-            'Don’t talk faster. Squeezing ten minutes into three gives a story nobody follows and that still doesn’t finish.\n\nNor should you say three times that you’ll be brief. Say it once: “Then I’ll give you the question and the reason.” And begin.\n\nNo need to apologise for the agenda. You didn’t make it.',
+            'Don’t talk faster. Squeezing ten minutes into three gives a story nobody follows and that still doesn’t finish.\n\nNor should you say three times that you’ll be brief. Say it once: “Then I’ll give you the request and the reason.” And begin.\n\nNo need to apologise for the agenda. You didn’t make it.',
           ],
           why: [
             'Every sentence about the time comes out of your time. And someone who hears you hurrying listens to the hurry and less to your point.',
@@ -599,7 +599,7 @@ export default {
           id: 'slot',
           title: 'Hand over the rest',
           teach: [
-            'If the decision won’t fit in three minutes, don’t cram it in. Give what you can and ask for a new moment: “This needs ten minutes with questions. May we do it Tuesday?”\n\nSend the rest today: one page, with a name they can phone.\n\nFor senior management itself, see “In front of the board”.',
+            'If the decision won’t fit in three minutes, don’t cram it in. Give what you can and ask for a new moment: “This needs ten minutes with questions. May we do it Tuesday?”\n\nSend the rest today: one page, with a name they can phone.\n\nThere is more on this in Projects, in “In front of the board”.',
           ],
           why: [
             'A yes given in a hurry can be taken back later. A new moment costs a week; a decision that has to be redone usually costs more.',
@@ -628,7 +628,7 @@ export default {
           id: 'short',
           title: 'Cut while you talk',
           teach: [
-            'Same proposal, now thirty seconds. Simply start your long version.\n\nWhen the counter shows 10, the chair in your head says: “Wrap up.” Don’t start again. Finish your sentence, breathe, give your strongest reason, say what you’ll send, and ask your request. Then be quiet.\n\nDidn’t work? Record again.',
+            'Same proposal, now thirty seconds. Simply start your long version.\n\nAs soon as you begin your third sentence, the chair in your head says: “Wrap up.” Don’t start again. Finish your sentence and breathe. Give your strongest reason, say what you’ll send and make your request once more. Then be quiet.\n\nDidn’t work? Record again.',
           ],
           why: [
             'At home you shorten with a pen. In a meeting it has to happen halfway through your story, and that goes better once you’ve done it aloud.',
@@ -661,16 +661,16 @@ export default {
           why: 'Request, reason and the one number. How you got the data and who helped belongs on the page you send, or waits until someone asks.',
         },
         {
-          q: 'You are on the second of three causes when the chair says: “Half a minute left.” What is the best way to go on?',
+          q: 'You are on the second of three causes and haven’t made your request yet. The chair says: “Half a minute left.” What is the best way to go on?',
           kind: 'best',
           hint: 'What must be said in those thirty seconds, whatever happens?',
           options: [
-            '“Then my question: a four-week trial. I’ll send the rest.”',
+            '“Then my request: a four-week trial. I’ll send the rest.”',
             '“Right, I’ll just finish this cause and then get to my question.”',
             '“Sorry, I prepared too many causes, I’ll try to be quick.”',
             '“Could I have five more minutes? This really matters.”',
           ],
-          answer: '“Then my question: a four-week trial. I’ll send the rest.”',
+          answer: '“Then my request: a four-week trial. I’ll send the rest.”',
           close: '“Right, I’ll just finish this cause and then get to my question.”',
           why: 'Your request is on the table even if you are cut off now. Finishing the cause is fine for half a sentence, but with half a minute you risk missing your request.',
         },
@@ -692,8 +692,8 @@ export default {
           options: [
             'Push for a quick yes, since that is why you’re here today',
             'Give your advice and strongest reason and ask for a new moment',
-            'Ask the question without a reason and send the reasoning later',
-            'Drop the item and say nothing about it today',
+            'Make the request without a reason and send the reasoning later',
+            'Show both layouts briefly and let them choose for themselves',
           ],
           answer: 'Give your advice and strongest reason and ask for a new moment',
           why: 'They hear where you stand and get time to choose. A quick yes on a choice with many open questions often comes back.',
@@ -711,16 +711,16 @@ export default {
           why: 'With the request at the back, it is the first thing to be lost. Reasons without a request leave the steering group guessing.',
         },
         {
-          q: 'In the middle of your story you hear: “Wrap up.” Put in order what you do then.',
+          q: 'Your request was already in your first sentence. In the middle of your story you hear: “Wrap up.” Put in order what you do then.',
           kind: 'order',
           hint: 'First the sentence you are on, last the silence.',
           items: [
             'You finish your sentence and take a breath',
             'You give your strongest reason',
             'You say what you will send today',
-            'You ask your request and stop talking',
+            'You make your request again and stop talking',
           ],
-          why: 'That way it sounds like a wrap-up and not like panic. The request comes last, and after it you say nothing more.',
+          why: 'Your reason goes before the rest, in case they cut you off again. They know your request already; now it is your close, and after it you say nothing more.',
         },
       ],
       practice: [

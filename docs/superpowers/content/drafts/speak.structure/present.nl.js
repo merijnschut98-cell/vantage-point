@@ -27,7 +27,7 @@ export default {
             'Het is kwart voor vijf. De workshop op de facturatieafdeling zit erop, iemand kijkt op zijn telefoon, en jij krijgt drie minuten.\n\nBegin met wat ze krijgen: “Ik vertel wat we vonden, en daarna vraag ik jullie één ding.” Dat is je opening. Nu weten ze waarvoor ze nog even opletten.\n\nConclusie eerst ken je uit Projecten, uit “Eindrapport en eindpresentatie”. Hier sta je het zelf te zeggen.',
           ],
           why: [
-            'Wie niet weet waar een verhaal heen gaat, moet elke zin vasthouden tot het duidelijk wordt. Dit komt uit de praktijk, niet uit onderzoek.',
+            'Wie niet weet waar een verhaal heen gaat, moet elke zin vasthouden tot het duidelijk wordt.',
           ],
           example: {
             kind: 'worked',
@@ -222,7 +222,7 @@ export default {
           id: 'round',
           title: 'Een ronde Woordbrug',
           teach: [
-            'Nu een ronde Woordbrug. Je krijgt een onderwerp en drie woorden die weinig met elkaar te maken hebben. Zie ze als je drie punten en zet ertussen een brugzin.\n\nStokt het, wees dan even stil. Zeg daarna wat je net vertelde, dan wat er nu komt, en ga door.',
+            'Nu een ronde Woordbrug. Je krijgt een onderwerp en drie woorden die weinig met elkaar te maken hebben. Doe alsof het je drie punten zijn. Zeg ertussen wat je net had en hoe je bij het volgende komt: “Dat was de koffie. En wie koffie haalt, komt langs de trap.”\n\nEen echte presentatie is dit niet, die komt hierna. Stokt het, wees dan even stil. Zeg daarna wat je net vertelde, dan wat er nu komt, en ga door.',
           ],
           why: [
             'Met zulke vreemde woorden kun je niet op de inhoud leunen. Wat je verhaal bij elkaar houdt is de zin ertussen, en die oefen je hier.',
@@ -261,7 +261,7 @@ export default {
             '“Wie heeft er tot nu toe nog een vraag over wat ik zei?”',
           ],
           answer: '“Zo vul je het in. Nu: wanneer het voor jouw ploeg begint.”',
-          why: 'Deze zin sluit het invullen af en opent de startdatum. Met “nog een tweede dingetje” weet je dat er iets komt, maar niet wat.',
+          why: 'Deze zin sluit het invullen af en opent de startdatum. Bij “nu mijn tweede punt” weet je dat er iets komt, maar niet wat.',
         },
         {
           q: 'Welke brugzinnen laten horen wat het ene punt met het andere te maken heeft? Kies alle juiste antwoorden.',
@@ -338,7 +338,7 @@ export default {
             '“Willen jullie koffie, of zal ik eerst de rest laten zien?”',
           ],
           answer: '“Koken doe ik niet, slapen wel. Kom, dan zie je waar.”',
-          why: 'Van niet koken naar wel slapen: het vorige en het volgende zitten in één zin. De trap en het laminaat zijn waar, maar de draad is weg.',
+          why: 'Van niet koken naar wel slapen: het vorige en het volgende zitten in één zin. Het opstapje en het laminaat zijn nuttig om te weten, maar de draad is weg.',
         },
       ],
       situation: {
@@ -477,7 +477,7 @@ export default {
             '“Kun jij vandaag voor het hele laadperron vakken goedkeuren?”',
           ],
           answer: '“Mag ik bij deur vier een week lang een vak afplakken, vanaf dinsdag?”',
-          why: 'Eén vak, een week, een startdag: dat is te overzien. De hele hal goedkeuren is ook een vraag, maar een te grote voor een kort gesprek.',
+          why: 'Eén vak, een week, een startdag: dat is te overzien. Vakken voor het hele perron goedkeuren is ook een vraag, maar een te grote voor een kort gesprek.',
         },
         {
           q: 'De chef van het perron zegt: “Zo’n vak kost me ruimte.” Je wilt de proef bij deur vier. Wat is het beste antwoord?',
@@ -571,7 +571,7 @@ export default {
           id: 'stays',
           title: 'Wat blijft er staan',
           teach: [
-            '“We hebben uitloop: jij krijgt drie minuten in plaats van tien.” Je had acht slides.\n\nWat blijft: je vraag, de sterkste reden en het ene getal of voorbeeld dat die reden draagt. Dat is je kernversie. Maak haar vooraf, op een half kaartje, ook als niemand erom vraagt.\n\nDe achtergrond, de meting en het tweede idee gaan niet mee.',
+            '“We hebben uitloop: jij krijgt drie minuten in plaats van tien.” Je had acht slides.\n\nWat blijft: je vraag, de sterkste reden en het ene getal of voorbeeld dat die reden draagt. Dat is je kernversie. Maak die vooraf, op een half kaartje, ook als niemand erom vraagt.\n\nDe achtergrond, de meting en het tweede idee gaan niet mee.',
           ],
           why: [
             'Onder druk houd je makkelijk wat vooraan staat of waar je het meest aan werkte. Een keuze die je thuis maakte, hoef je dan alleen uit te voeren.',
@@ -599,7 +599,7 @@ export default {
           id: 'slot',
           title: 'De rest meegeven',
           teach: [
-            'Past het besluit niet in drie minuten, prop het er dan niet in. Geef wat je kunt en vraag een nieuw moment: “Dit vraagt tien minuten met vragen. Mag dat dinsdag?”\n\nStuur de rest vandaag mee: één pagina, met wie ze kunnen bellen.\n\nVoor de directie zelf: zie “Voor de directie”.',
+            'Past het besluit niet in drie minuten, prop het er dan niet in. Geef wat je kunt en vraag een nieuw moment: “Dit vraagt tien minuten met vragen. Mag dat dinsdag?”\n\nStuur de rest vandaag mee: één pagina, met wie ze kunnen bellen.\n\nMeer daarover staat in Projecten, in “Voor de directie”.',
           ],
           why: [
             'Een ja uit haast kan later worden teruggedraaid. Een nieuw moment kost een week; een besluit dat over moet, kost meestal meer.',
@@ -628,7 +628,7 @@ export default {
           id: 'short',
           title: 'Kappen terwijl je praat',
           teach: [
-            'Zelfde voorstel, nu dertig seconden. Begin gewoon aan je lange versie.\n\nStaat de teller op 10, dan zegt de voorzitter in je hoofd: “Rond af.” Niet opnieuw beginnen. Maak je zin af, adem, noem je sterkste reden, zeg wat je nastuurt en stel je vraag. Daarna stil.\n\nLukt het niet? Nog een opname.',
+            'Zelfde voorstel, nu dertig seconden. Begin gewoon aan je lange versie.\n\nZodra je aan je derde zin begint, zegt de voorzitter in je hoofd: “Rond af.” Niet opnieuw beginnen. Maak je zin af en adem. Noem je sterkste reden, zeg wat je nastuurt en stel je vraag nog een keer. Daarna stil.\n\nLukt het niet? Nog een opname.',
           ],
           why: [
             'Thuis kort je in met een pen. In het overleg moet het midden in je verhaal, en dat gaat beter als je het een keer hardop hebt gedaan.',
@@ -661,7 +661,7 @@ export default {
           why: 'Vraag, reden en het ene getal. Hoe je aan de gegevens kwam en wie meehielp, is voor de pagina die je nastuurt, of voor als iemand ernaar vraagt.',
         },
         {
-          q: 'Je bent bij de tweede van drie oorzaken als de voorzitter zegt: “Nog een halve minuut.” Wat is het beste vervolg?',
+          q: 'Je bent bij de tweede van drie oorzaken, en je vraag heb je nog niet gesteld. Dan zegt de voorzitter: “Nog een halve minuut.” Wat is het beste vervolg?',
           kind: 'best',
           hint: 'Wat moet er in die dertig seconden in elk geval gezegd zijn?',
           options: [
@@ -693,7 +693,7 @@ export default {
             'Om een snel ja vragen, want daarvoor zit je vandaag aan tafel',
             'Je advies en de sterkste reden geven en een nieuw moment vragen',
             'De vraag stellen zonder reden en de uitleg later nasturen',
-            'Het agendapunt laten vallen en er vandaag niets over zeggen',
+            'Beide indelingen kort laten zien en hen zelf laten kiezen',
           ],
           answer: 'Je advies en de sterkste reden geven en een nieuw moment vragen',
           why: 'Ze horen waar je staat en krijgen de tijd om te kiezen. Een snel ja op een keuze met veel open vragen komt vaak terug.',
@@ -708,10 +708,10 @@ export default {
             'Een rustig opgebouwd beeld, omdat je bij het begin begon',
           ],
           answer: 'Een aanloop, maar nog niet wat je van ze nodig hebt',
-          why: 'Staat de vraag achteraan, dan sneuvelt zij als eerste. Redenen zonder vraag laten de stuurgroep raden wat je wilt.',
+          why: 'Staat de vraag achteraan, dan sneuvelt die als eerste. Redenen zonder vraag laten de stuurgroep raden wat je wilt.',
         },
         {
-          q: 'Midden in je verhaal hoor je: “Rond af.” Zet in volgorde wat je dan doet.',
+          q: 'Je vraag zat al in je eerste zin. Midden in je verhaal hoor je: “Rond af.” Zet in volgorde wat je dan doet.',
           kind: 'order',
           hint: 'Eerst je lopende zin, als laatste de stilte.',
           items: [
@@ -720,7 +720,7 @@ export default {
             'Je zegt wat je vandaag nastuurt',
             'Je stelt je vraag en bent stil',
           ],
-          why: 'Zo klinkt het als een afronding en niet als paniek. De vraag komt achteraan, en daarna zeg je niets meer.',
+          why: 'Je reden komt vóór de rest, voor als ze je weer afbreken. Je vraag kennen ze al; nu is het je slot, en daarna zeg je niets meer.',
         },
       ],
       practice: [
