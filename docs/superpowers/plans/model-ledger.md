@@ -1174,3 +1174,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Hard cases: screens, storage, sync | sonnet | 81 | 88 min | 143k | 3065 pass; opus review running |
 | 2026-12-24 | Phone back gesture | sonnet | 52 | 58 min | 288k | 3026 pass; opus review running |
 | 2026-12-24 | Playful touches, second 20 | sonnet | - | - | - | 3110 pass; review running |
+| 2026-12-24 | Back gesture review | opus | 57 | 66 min | 281k | live after fixes (session ended silently; back and cross now agree); merged for the next release |
