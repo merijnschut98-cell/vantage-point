@@ -120,10 +120,10 @@ export default {
           pairs: [
             ['How often does the press stop?', 'One stop'],
             ['How often does a customer have to call again?', 'One call'],
-            ['Which deliveries were late?', 'One order line'],
+            ['Which deliveries were late?', 'One order line: one item on an order'],
             ['How fast is a fault fixed?', 'One fault'],
           ],
-          why: 'The record is the thing you want to count or measure. Another question about the same work may need another record.',
+          why: 'Each line is the thing you count. If you want to know how often the press stops, every stop gets its own line. On one order, one item can be on time and another late, which is why you count deliveries per order line.',
         },
         {
           kind: 'all',
@@ -280,10 +280,10 @@ export default {
           why: 'A reason that everything fits under will end up on top and say nothing. Split it into reasons someone can get to work on.',
         },
         {
-          q: 'During the trial shift the operator only fills in the sheet at handover, from memory. What do you take from that?',
-          options: ['The moment or place of filling in does not work; change that, then try again', 'The operator is not cooperating; ask the shift leader to speak to him about it', 'That is fine, as long as the sheet is full by the end of the shift', 'The sheet is too hard; replace it with an automatic system'],
-          answer: 'The moment or place of filling in does not work; change that, then try again',
-          why: 'That is what the trial shift is for. From memory, short stops are forgotten and minutes are rounded.',
+          q: 'A crew tries out a new downtime sheet for one shift. The operator only fills it in at handover, from memory. What do you change before the other crews start using it?',
+          options: ['The moment or place of filling in; then you try it out again', 'The attitude of the operator; the shift leader talks to him', 'Nothing, as long as the sheet is full by the end of the shift', 'The way of measuring; an automatic system replaces the sheet'],
+          answer: 'The moment or place of filling in; then you try it out again',
+          why: 'Filling it in from memory at the end means short stops are forgotten and minutes get rounded. Often that is not unwillingness: the sheet was too far away or there was no time. So first change where or when he fills it in. That is what a trial shift is for.',
         },
         {
           kind: 'best',
@@ -318,7 +318,7 @@ export default {
             ['The sheet gets emptier', 'Show what happens with it'],
             ['Nobody uses one of the fields', 'Drop the field'],
           ],
-          why: 'Each signal points to a different cause: the list, the moment, the use or a field that is not needed.',
+          why: 'Look for the cause of each problem. People hesitate when two reasons look alike. They fill it in late when the sheet is not at hand at the moment itself. A sheet gets emptier when nobody notices that anything is done with it. And a field nobody uses only costs time.',
         },
       ],
       situation: {
@@ -436,11 +436,11 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'A planner wants to know each week how many orders leave later than confirmed. Both dates are in the ERP and the shipping team is busy. What is the best proposal?',
-          options: ['Have the shipping clerks add the late orders to a tally sheet', 'Take both dates from the ERP and make a weekly overview from them', 'Put scanners at the loading door, so departure is measured automatically', 'Ask the team leader on Friday how many orders he thinks were late'],
-          answer: 'Take both dates from the ERP and make a weekly overview from them',
+          q: 'A planner wants to know each week how many orders leave later than promised. The promised date and the actual departure date are both in the order system. The shipping team is busy. What is the best proposal?',
+          options: ['Have the shipping team keep a tally of the late orders', 'Take both dates from the system and make a weekly overview', 'Put scanners at the loading door, so departure is measured automatically', 'Ask the team leader on Friday how many orders he thinks were late'],
+          answer: 'Take both dates from the system and make a weekly overview',
           close: 'Put scanners at the loading door, so departure is measured automatically',
-          why: 'The data are already there and cost shipping nothing. Scanners can come later, if the booked date turns out to be wrong.',
+          why: 'The data are already there, so nobody has to write down anything extra. Scanners are only worth it if the departure date in the system often turns out to be wrong.',
         },
         {
           q: 'A grid operator wants to know how often technicians are missing a part during a visit. Noting every visit is too much. Which sample gives the best picture?',
@@ -464,13 +464,13 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each way of collecting to its weak spot.',
+          q: 'There are three ways to keep track of when and why a machine stops. Match each way to its weak spot.',
           pairs: [
             ['From a system', 'Only knows what was booked'],
             ['Automatic measuring', 'Sees that something stops, not why'],
             ['By hand', 'Gets forgotten when busy'],
           ],
-          why: 'Each way has its own blind spot. That is why you sometimes combine two.',
+          why: 'A system only knows what someone has entered. A counter on the machine sees that it stops, but not why. A person often does know, but does not always write it down when it is busy. That is why you sometimes combine two.',
         },
         {
           kind: 'all',
@@ -488,7 +488,7 @@ export default {
             ['Departure dates that are already booked', 'Pull from the system'],
             ['A one-off search for a cause', 'Agree an end date'],
           ],
-          why: 'The choice follows from the purpose: act per case, get a picture, reuse or search for a while.',
+          why: 'If you have to act on every leak, none may be missing. For a rough picture a part is enough. What is already booked does not need writing down again. And a search is over once you know the cause, so you agree an end.',
         },
       ],
       situation: {
@@ -652,13 +652,13 @@ export default {
             ['He asks whether it goes into his review', 'Commit only to what you can keep'],
             ['Your list tracks what each person does', 'Check works council and privacy first'],
           ],
-          why: 'Each worry asks for a concrete answer. General reassurance takes nothing away.',
+          why: '“Don’t worry” does not help someone who asks a real question. Answer what he asks, and promise nothing about his review that someone else can undo later. If your list follows one person, it holds personal data. Then first check what is allowed.',
         },
         {
           kind: 'order',
-          q: 'Put the steps for clearing out forms in the right order.',
-          items: ['Map what gets filled in and how often', 'Find out per form who uses or requires it', 'Let the process owner decide what stops', 'Remove it and look back on the agreed date'],
-          why: 'Without an overview you do not know what you are talking about, without use and requirement nobody can decide responsibly, and only after the decision do you remove anything.',
+          q: 'In a workshop technicians fill in more and more forms, and nobody knows what for any more. You want to drop some of them. Put the steps in the right order.',
+          items: ['List all the forms and how often they are filled in', 'Find out for each form on that list who uses or requires it', 'Let the manager in charge decide from that what stops', 'Remove what stops and look back on the agreed date'],
+          why: 'Without a list you overlook forms. If you do not know who uses or requires a form, you may drop something the customer demands. That is why the decision comes after that. Looking back shows whether anyone misses the form.',
         },
       ],
       situation: {

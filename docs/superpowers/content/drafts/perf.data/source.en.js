@@ -9,9 +9,9 @@ export default {
       pre: [
         {
           q: 'An engineer says: “Those 42 minutes of downtime on the board are wrong.” What do you want to know first?',
-          options: ['Who updated the board this morning, and how often that person does it', 'Which path the number took, from the stop all the way to the board', 'What the average of that line was over the whole of last month', 'Whether the engineer was on the floor during that shift yesterday'],
-          answer: 'Which path the number took, from the stop all the way to the board',
-          why: 'Until you know how the number came about, you cannot say where it may have gone wrong.',
+          options: ['Who updated the board this morning, and how often that person does it', 'How the number came about, from the stop itself up to the board', 'What the average of that line was over the whole of last month', 'Whether the engineer was on the floor during that shift yesterday'],
+          answer: 'How the number came about, from the stop itself up to the board',
+          why: 'Between the stop and the board, someone writes something down, a system stores it and something adds up the minutes. A mistake can arise at every step. Once you know the steps, you can check them. An average or a name does not tell you where it went wrong.',
         },
       ],
       parts: [
@@ -95,7 +95,7 @@ export default {
           q: 'The board says a line stood still for 42 minutes in one shift. You want to know whether that is right and where the number comes from. Put the steps in the right order.',
           kind: 'order',
           items: ['Find out which sum gives the board its 42', 'Open the records that are in that sum', 'Ask the operator how and when he filled in those records', 'Test what he tells you against what happened on the line at those times'],
-          why: 'Walking back starts at the result and ends at what happened on the floor.',
+          why: 'Once you know how the board counts, you know which records are in it. With those records in front of you, you can ask the operator precisely how he filled them in. And only when you know his story can you compare it with what really happened, for example with the machine’s counter.',
         },
       ],
       practice: [
@@ -108,13 +108,13 @@ export default {
             ['Select and calculate', 'One region falls outside the filter'],
             ['Board', '96.5% is shown there as 97%'],
           ],
-          why: 'Each step has its own kind of loss, and so its own person to ask.',
+          why: 'Filling in from memory goes wrong with the technician, before the system. A wiped status goes wrong in storage. A missing region goes wrong when the records are chosen. And rounding only happens on the board. So for each mistake you know whom to talk to.',
         },
         {
           q: 'A dashboard shows what share of new power connections was finished on time this quarter. It looks too good. You have one hour to find out if something is wrong. What do you do?',
-          options: ['Work out the whole quarter once more from the same extract', 'Trace one day of that quarter back to the work itself', 'Talk with the manager about which figure was expected', 'Go through the dashboard formula line by line with IT'],
-          answer: 'Trace one day of that quarter back to the work itself',
-          why: 'A small, complete route shows where it goes wrong. Calculating again from the same records gives the same result.',
+          options: ['Work out the whole quarter once more from the same extract', 'For one day, check every connection with whoever did the work', 'Talk with the manager about which figure was expected', 'Go through the dashboard formula line by line with IT'],
+          answer: 'For one day, check every connection with whoever did the work',
+          why: 'For a single day, an hour is enough to ask whether the work was really finished on the date in the system. If not, you know where to look further. If you calculate again from the same records, any mistakes in those records simply stay.',
         },
       ],
       situation: {
@@ -249,10 +249,10 @@ export default {
           why: 'The value cannot be right, but you do not yet know what did happen. Deleting or swapping is guessing.',
         },
         {
-          q: 'A week later an engineer asks why your count is 12 faults lower than his. What helps you most?',
-          options: ['Your working file, with the double lines already neatly removed', 'A fresh extract from today, so that the figures are up to date', 'The chart from that extract, as you discussed it together', 'The untouched file and your note of what you took out of it'],
+          q: 'You took faults from the system and counted them. A week later an engineer asks why you have 12 fewer than he does. What helps you most?',
+          options: ['Your working file, with the double lines already neatly removed', 'A fresh extract from today, so that the figures are up to date', 'The chart you made of it, as you have already discussed that', 'The untouched file and your note of what you took out of it'],
           answer: 'The untouched file and your note of what you took out of it',
-          why: 'With these you show line by line where the gap is. A new extract may itself have changed since.',
+          why: 'With these you show line by line which faults you took out and why. In your working file they are already gone. And the system may have changed within a week, so a fresh extract is no longer what you counted.',
         },
       ],
       practice: [
@@ -260,7 +260,7 @@ export default {
           q: 'You receive a file of records from the system and want to work out a figure with it. Put the steps in the right order.',
           kind: 'order',
           items: ['Keep the file the way you got it', 'Check the total and the empty and odd values in a copy', 'Work out your figure from that checked copy', 'Note next to the figure what you left out of that copy'],
-          why: 'First secure the original, then look for big and small mistakes in a copy, then calculate. Anyone who later asks what you left out can see it.',
+          why: 'Keep the original first, or there is no way back. Check before you calculate, or a double or empty line is already in your figure. Only then do you know what you left out. With that noted next to it, someone else can check your figure.',
         },
         {
           q: 'You have sorted an extract of the faults in June. What do you query before you calculate? Choose all that apply.',
@@ -446,13 +446,13 @@ export default {
           kind: 'all',
           options: ['Who enters it, and at what moment?', 'Which system counts as the official one?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?', 'Which source gives the kindest number?'],
           answers: ['Who enters it, and at what moment?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?'],
-          why: 'You choose a source by how it comes about and what you use it for, not by status or outcome.',
+          why: 'Someone who only enters it a week later, or is judged on the number, is more likely to be off. And a source that measures something other than what you have to decide does not help. That a system is official or gives a nice number does not mean the number is right.',
         },
         {
           q: 'The planning system and the team leader’s list do not count the same number of jobs. You want to know where the gap comes from. Put the steps in the right order.',
           kind: 'order',
           items: ['Check that both lists use the same period and the same filter', 'Bring together the lines in both lists that have the same job number', 'Then split the lines into four piles: equal, different, only in one list, only in the other', 'Find the causes in each pile and count them'],
-          why: 'First rule out the rough difference, then link, then sort, and only then explain.',
+          why: 'If the lists cover different periods, they differ anyway and searching on makes no sense. Only when the lines sit side by side per job number do you see which pile they belong in. And per pile you look for one kind of cause, not for everything at once.',
         },
       ],
       situation: {
@@ -492,7 +492,7 @@ export default {
           q: 'A week after the meeting a team leader finds that three faults were counted twice. What should happen?',
           options: ['Leave the old number, as it was discussed and used', 'Correct the count and make clear what was changed and why', 'Quietly remove the double records, so the system is right again', 'Settle the difference in the number for the week now running'],
           answer: 'Correct the count and make clear what was changed and why',
-          why: 'Fixing a mistake is good. It just has to be traceable.',
+          why: 'If you correct it quietly, someone sees a different number from the one in his report and stops trusting it. If it says what changed and why, everyone can follow. If you settle it in this week’s number, two weeks are wrong.',
         },
       ],
       parts: [
@@ -598,13 +598,13 @@ export default {
           q: 'About a job that is in the system as finished this week, your manager says: “Just move it to last week.” Put what you do in the right order.',
           kind: 'order',
           items: ['Ask when the people involved say the job was really done', 'Check at the source whether that answer holds', 'Change the date only if that shows it is wrong', 'Write down for the meeting what you did and why'],
-          why: 'First the facts, then the decision about the number, and after that the story that goes with it.',
+          why: 'Your manager may be right, so first ask what happened. The source shows whether that answer holds, and only then do you know if the date is wrong. You can write it down once you know what you did. If you move it at once, a number changes because someone asks for it.',
         },
         {
-          q: 'The week closed on Tuesday. On Thursday a fault turns out to be in the wrong week. What do you do?',
-          options: ['Leave it, since after the closing moment the number is simply fixed', 'Move it straight away, as a single fault does not call for a message', 'Still correct it, with the reason and a message to those who use it', 'Still correct it, and note the reason in your own private files'],
-          answer: 'Still correct it, with the reason and a message to those who use it',
-          why: 'After the closing moment it is still allowed, but whoever uses the number has to know.',
+          q: 'Every Tuesday last week’s figures are made final. On Thursday a fault turns out to be in the wrong week. What do you do?',
+          options: ['Leave it, since after Tuesday the number is simply fixed', 'Move it straight away, as a single fault does not call for a message', 'Still correct it, with the reason and a message to its readers', 'Still correct it, and note the reason in your own private files'],
+          answer: 'Still correct it, with the reason and a message to its readers',
+          why: 'Even a final figure gets corrected when there is a mistake in it. But others may already have put the old number in a report. If they hear nothing, two numbers go round. A note to yourself does not solve that.',
         },
       ],
       situation: {

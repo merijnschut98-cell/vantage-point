@@ -120,10 +120,10 @@ export default {
           pairs: [
             ['Hoe vaak staat de pers stil?', 'Eén stilstand'],
             ['Hoe vaak moet een klant opnieuw bellen?', 'Eén telefoontje'],
-            ['Welke leveringen waren te laat?', 'Eén orderregel'],
+            ['Welke leveringen waren te laat?', 'Eén orderregel: één artikel op een bestelling'],
             ['Hoe snel is een storing verholpen?', 'Eén storing'],
           ],
-          why: 'De regel is het ding dat je wilt tellen of meten. Een andere vraag over hetzelfde werk kan een andere regel vragen.',
+          why: 'Elke regel is het ding dat je telt. Wil je weten hoe vaak de pers stilstaat, dan krijgt elke stilstand een eigen regel. Van één bestelling kan het ene artikel op tijd zijn en het andere te laat; daarom tel je leveringen per orderregel.',
         },
         {
           kind: 'all',
@@ -280,10 +280,10 @@ export default {
           why: 'Een reden waar alles onder past, staat straks bovenaan en zegt niets. Splits hem in redenen waar iemand mee aan de slag kan.',
         },
         {
-          q: 'Tijdens de proefdienst vult de operator het blad pas bij de overdracht in, uit zijn hoofd. Wat haal je daaruit?',
-          options: ['Het moment of de plek van invullen werkt niet; pas dat aan en probeer opnieuw', 'De operator werkt niet mee; vraag de ploegleider hem daar eens op aan te spreken', 'Het is goed zo, zolang het blad aan het einde van de dienst maar vol is', 'Het blad is te moeilijk; vervang het door een automatisch systeem'],
-          answer: 'Het moment of de plek van invullen werkt niet; pas dat aan en probeer opnieuw',
-          why: 'Daar is de proefdienst voor. Wie uit zijn hoofd invult, vergeet korte stilstanden en rondt minuten af.',
+          q: 'Een ploeg probeert één dienst lang een nieuw invulblad voor stilstand uit. De operator vult het pas bij de overdracht in, uit zijn hoofd. Wat verander je voordat de andere ploegen ermee beginnen?',
+          options: ['Het moment of de plek van invullen; daarna probeer je het opnieuw', 'De houding van de operator; de ploegleider spreekt hem daarop aan', 'Niets, zolang het blad aan het einde van de dienst maar vol is', 'De manier van meten; een automatisch systeem vervangt het blad'],
+          answer: 'Het moment of de plek van invullen; daarna probeer je het opnieuw',
+          why: 'Wie aan het eind uit zijn hoofd invult, vergeet korte stops en rondt minuten af. Vaak is dat geen onwil: het blad lag te ver weg of er was even geen tijd. Verander dus eerst waar of wanneer hij invult. Daar is zo’n proefdienst voor.',
         },
         {
           kind: 'best',
@@ -318,7 +318,7 @@ export default {
             ['Het blad wordt steeds leger', 'Laten zien wat ermee gebeurt'],
             ['Niemand gebruikt een van de velden', 'Het veld schrappen'],
           ],
-          why: 'Elk signaal wijst naar een andere oorzaak: de lijst, het moment, het nut of een overbodig veld.',
+          why: 'Zoek bij elk probleem de oorzaak. Twijfel ontstaat als twee redenen op elkaar lijken. Laat invullen ontstaat als het blad op het moment zelf niet bij de hand is. Een blad wordt leger als niemand merkt dat er iets mee gebeurt. En een veld dat niemand gebruikt, kost alleen tijd.',
         },
       ],
       situation: {
@@ -436,11 +436,11 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Een planner wil per week weten hoeveel orders later vertrekken dan bevestigd. Beide datums staan in het ERP en de expeditie heeft het druk. Wat is het beste voorstel?',
-          options: ['Laat de expediteurs de te late orders op een turflijst bijschrijven', 'Haal beide datums uit het ERP en maak daarvan een overzicht per week', 'Plaats scanners bij de laaddeur, zodat het vertrek automatisch wordt gemeten', 'Vraag de teamleider op vrijdag hoeveel orders er volgens hem te laat waren'],
-          answer: 'Haal beide datums uit het ERP en maak daarvan een overzicht per week',
+          q: 'Een planner wil per week weten hoeveel orders later vertrekken dan beloofd. De beloofde datum en de echte vertrekdatum staan allebei in het ordersysteem. De mensen van de verzending hebben het druk. Wat is het beste voorstel?',
+          options: ['Laat de mensen van de verzending de te late orders turven', 'Haal beide datums uit het systeem en maak een overzicht per week', 'Plaats scanners bij de laaddeur, zodat het vertrek automatisch wordt gemeten', 'Vraag de teamleider op vrijdag hoeveel orders er volgens hem te laat waren'],
+          answer: 'Haal beide datums uit het systeem en maak een overzicht per week',
           close: 'Plaats scanners bij de laaddeur, zodat het vertrek automatisch wordt gemeten',
-          why: 'De gegevens zijn er al en kosten de expeditie niets. Scanners kunnen later, als de geboekte datum niet blijkt te kloppen.',
+          why: 'De gegevens zijn er al, dus niemand hoeft iets extra’s op te schrijven. Scanners zijn pas de moeite waard als blijkt dat de vertrekdatum in het systeem vaak niet klopt.',
         },
         {
           q: 'Een netbeheerder wil weten hoe vaak monteurs bij een bezoek een onderdeel missen. Elk bezoek noteren is te veel. Welke steekproef geeft het beste beeld?',
@@ -464,13 +464,13 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elke manier van verzamelen aan zijn zwakke plek.',
+          q: 'Je kunt op drie manieren bijhouden wanneer en waarom een machine stilstaat. Koppel elke manier aan haar zwakke plek.',
           pairs: [
             ['Uit een systeem', 'Weet alleen wat er geboekt is'],
             ['Automatisch meten', 'Ziet dat iets stopt, niet waarom'],
             ['Met de hand', 'Wordt bij drukte vergeten'],
           ],
-          why: 'Elke manier heeft een eigen blinde vlek. Daarom combineer je er soms twee.',
+          why: 'Een systeem kent alleen wat iemand heeft ingevoerd. Een teller op de machine ziet dat die stopt, maar niet waarom. Een mens weet dat vaak wel, maar schrijft het bij drukte niet altijd op. Daarom combineer je er soms twee.',
         },
         {
           kind: 'all',
@@ -488,7 +488,7 @@ export default {
             ['Vertrekdatums die al geboekt worden', 'Uit het systeem halen'],
             ['Een eenmalige zoektocht naar een oorzaak', 'Een einddatum afspreken'],
           ],
-          why: 'De keuze volgt uit het doel: per geval handelen, een beeld krijgen, hergebruiken of tijdelijk zoeken.',
+          why: 'Moet je bij elke lekkage iets doen, dan mag er geen ontbreken. Voor een globaal beeld is een deel genoeg. Wat al geboekt wordt, hoeft niemand nog eens op te schrijven. En een zoektocht is klaar als je de oorzaak kent, dus spreek je een einde af.',
         },
       ],
       situation: {
@@ -652,13 +652,13 @@ export default {
             ['Hij vraagt of het in zijn beoordeling komt', 'Zeg alleen toe wat je kunt waarmaken'],
             ['Je lijst houdt per persoon bij wat iemand doet', 'Eerst ondernemingsraad en privacyregels nagaan'],
           ],
-          why: 'Elke zorg vraagt een concreet antwoord. Algemene geruststelling neemt niets weg.',
+          why: '“Maak je geen zorgen” helpt niemand die een echte vraag stelt. Geef antwoord op wat hij vraagt, en beloof over zijn beoordeling niets wat een ander later kan terugdraaien. Volgt je lijst één persoon, dan gaat het om persoonsgegevens. Ga dan eerst na wat mag.',
         },
         {
           kind: 'order',
-          q: 'Zet de stappen om formulieren op te ruimen in de juiste volgorde.',
-          items: ['Breng in kaart wat er wordt ingevuld en hoe vaak', 'Zoek per formulier uit wie het gebruikt of eist', 'Laat de proceseigenaar besluiten wat stopt', 'Haal het weg en kijk op de afgesproken datum terug'],
-          why: 'Zonder overzicht weet je niet waarover het gaat, zonder gebruik en eis kan niemand verantwoord besluiten, en pas na het besluit haal je iets weg.',
+          q: 'In een werkplaats vullen monteurs steeds meer formulieren in, en niemand weet nog waarvoor. Je wilt een deel laten vervallen. Zet de stappen in de goede volgorde.',
+          items: ['Maak een lijst van alle formulieren en hoe vaak ze worden ingevuld', 'Zoek van elk formulier op die lijst uit wie het gebruikt of eist', 'Laat de verantwoordelijke manager op grond daarvan besluiten wat stopt', 'Haal weg wat stopt en kijk op de afgesproken datum terug'],
+          why: 'Zonder lijst zie je formulieren over het hoofd. Weet je niet wie een formulier gebruikt of eist, dan schrap je misschien iets wat van de klant moet. Daarom komt het besluit pas daarna. Terugkijken laat zien of iemand het formulier mist.',
         },
       ],
       situation: {
