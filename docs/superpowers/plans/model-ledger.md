@@ -1184,3 +1184,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Structuren" topic story | sonnet | - | - | - | draft; review with the other three |
 | 2026-12-24 | "Structuren" topic explain | sonnet | 54 | 19 min | 252k | draft |
 | 2026-12-24 | "Structuren" topic present | sonnet | - | - | - | draft |
+| 2026-12-24 | Long cards review | sonnet | - | - | - | 18 of 20 repaired; all twenty need a second card |
