@@ -418,7 +418,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het beschrijft.',
+          q: 'Een engineer beoordeelt of een beugel het houdt en niet te ver meegeeft. Wat bedoelt hij met elk van deze vier woorden?',
           kind: 'match',
           pairs: [
             ['Sterkte', 'Hoeveel belasting een onderdeel aankan voordat het blijvend vervormt of breekt'],
@@ -625,7 +625,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het beschrijft.',
+          q: 'Een engineer legt uit wat er gebeurt met een balk onder een zware last. Wat bedoelt hij met elk begrip?',
           kind: 'match',
           pairs: [
             ['Buigend moment', 'Het draaiende effect dat een balk buigt'],
@@ -816,15 +816,15 @@ export default {
           why: 'De meeste foute resultaten komen van randvoorwaarden en van vergelijken met de verkeerde grens; het aantal elementen of de software zegt op zichzelf weinig.',
         },
         {
-          q: 'Zet de stappen op volgorde om een FEM-plot kritisch te lezen.',
+          q: 'Een engineer toont een gekleurde sterkteberekening van een onderdeel (een FEM-plot) die jij kritisch wilt nalopen. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Vraag welke belastingen en opleggingen zijn gebruikt',
-            'Vraag waarmee de spanning wordt vergeleken',
-            'Kijk of een piek stabiliseert bij een fijner mesh',
-            'Laat een handberekening de orde van grootte controleren',
+            'Vragen welke belastingen en opleggingen erin zitten',
+            'Vragen met welke grens de spanning uit dat model vergeleken wordt',
+            'Waar de plot boven die grens komt, het mesh verfijnen',
+            'De spanning die dan overblijft met een handberekening controleren',
           ],
-          why: 'Je begint bij de invoer, dan bij de maatstaf, dan bij de pieken, en je sluit af met een onafhankelijke handcontrole.',
+          why: 'Je begint bij de invoer en dan bij de maatstaf. Pas daarmee zie je welke pieken ertoe doen en of ze bij een fijner mesh gelijk blijven. Je sluit af met een onafhankelijke handcontrole.',
         },
       ],
       practice: [
@@ -1061,7 +1061,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan zijn omschrijving.',
+          q: 'Je leest een rapport over een staal waarvan een staafje tot breuk is uitgerekt. Wat betekent elk woord dat erin staat?',
           kind: 'match',
           pairs: [
             ['Vloeigrens', 'De spanning waarbij blijvende vervorming begint'],
@@ -1952,7 +1952,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk kenmerk van een as aan wat het betekent.',
+          q: 'Een as is door vermoeiing gebroken en je bekijkt met een engineer het breukvlak en de proefgegevens. Wat betekent elk kenmerk?',
           kind: 'match',
           pairs: [
             ['Een ruwe, korrelige restbreuk', 'Het overgebleven metaal brak in één klap'],
@@ -2317,7 +2317,7 @@ export default {
       said: 'Wat engineers zeggen: “De normale last is onschuldig. Het zijn de starts en stops: vijftig per dag op vol koppel vreten het grootste deel van de levensduur op.”',
       recall: [
         {
-          q: 'Een herontwerp verlaagt de spanningswijdte van een gelast detail met 20%. De S-N-helling is 3. Wat gebeurt er ongeveer met de levensduur?',
+          q: 'Door een herontwerp schommelt de spanning bij een las 20% minder (een lagere spanningswijdte). Voor lassen telt die wijdte tot de derde macht. Wat gebeurt er ongeveer met de levensduur?',
           options: [
             'De levensduur wordt 20% langer',
             'De levensduur wordt ongeveer twee keer zo lang',
@@ -2392,15 +2392,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van een levensduurberekening in de goede volgorde.',
+          q: 'Een onderdeel krijgt herhaalde lasten van verschillende grootte. Je wilt weten hoeveel van zijn levensduur dat opmaakt. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'De spanningswijdte per lastniveau bepalen',
-            'Per niveau de wisselingen tot breuk van de S-N-curve lezen',
-            'De wisselingen delen door die levensduur',
-            'De schade van de niveaus optellen tot D',
+            'Per lastniveau bepalen hoe ver de spanning schommelt',
+            'Bij elke schommeling aflezen na hoeveel wisselingen het breekt',
+            'De wisselingen die het krijgt delen door dat aantal tot breuk',
+            'Die delen van alle lastniveaus bij elkaar optellen',
           ],
-          why: 'Eerst de spanningswijdte per niveau, dan de wisselingen tot breuk uit de curve, dan de verhouding met het werkelijke aantal wisselingen, en tot slot optellen tot D.',
+          why: 'Eerst de spanningswijdte per niveau, dan de wisselingen tot breuk uit de S-N-curve, dan de verhouding met het werkelijke aantal, en tot slot optellen. De som heet D.',
         },
       ],
       situation: {
@@ -2535,7 +2535,7 @@ export default {
       said: 'Wat engineers zeggen: “S690 helpt een hoeklas niet bij vermoeiing. Verander het detail of breng de spanningswijdte omlaag.”',
       recall: [
         {
-          q: 'Een lasdetail heeft FAT 80 en krijgt een spanningswijdte van 100 MPa. Wat zegt dat over de levensduur?',
+          q: 'Een lasdetail heeft FAT 80: het houdt 2 miljoen wisselingen vol bij een spanningswijdte van 80 MPa. Jouw detail krijgt 100 MPa. Wat zegt dat over de levensduur?',
           options: [
             'De levensduur ligt boven 2 miljoen wisselingen, want 100 is groter dan 80',
             'De levensduur ligt onder 2 miljoen wisselingen, want 100 is hoger dan de FAT-waarde',
@@ -2568,7 +2568,7 @@ export default {
           why: 'Slijpen haalt de kerf en fouten weg; hameren brengt drukspanning aan. Beide erkent het IIW, onder voorwaarden.',
         },
         {
-          q: 'Een nieuwe beugel moet 5 miljoen wisselingen overleven bij een spanningswijdte van 50 MPa. Detailcategorie FAT 71 geeft volgens de formule ongeveer 5,7 miljoen. Wat is het oordeel?',
+          q: 'Een nieuwe beugel moet 5 miljoen wisselingen overleven bij een spanningswijdte van 50 MPa. Volgens de norm voor dit lasdetail houdt hij ongeveer 5,7 miljoen vol. Wat is het oordeel?',
           options: [
             'Ruim voldoende, dus verder controleren is niet nodig',
             'Net voldoende: de marge is klein, dus controleer de spanning',
@@ -2596,7 +2596,7 @@ export default {
           why: 'De lasteen is een kerf, het lassen laat restspanning tot rond de vloeigrens achter, en kleine fouten werken als scheuren. Daarom ontwerp je lassen op spanningswijdte.',
         },
         {
-          q: 'Voor een ingewikkelde vorm past geen detailcategorie. Hoe krijg je toch een levensduur?',
+          q: 'Normen geven per soort las hoeveel wisselingen die volhoudt (detailcategorie). Jouw vorm is zo ingewikkeld dat geen soort past. Hoe krijg je toch een levensduur?',
           options: [
             'De hoogste spanning uit een FEM-plot nemen, ook in een singulariteit',
             'Een detailcategorie schatten uit het gewicht van het frame',
@@ -2609,7 +2609,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke maatregel aan wat hij doet.',
+          q: 'Een gelast frame moet langer meegaan voordat er bij de lassen vermoeiingsscheuren komen. Wat doet elke maatregel?',
           kind: 'match',
           pairs: [
             ['Gladslijpen van de lasteen', 'Haalt de scherpe kerf en kleine fouten weg'],
@@ -3470,7 +3470,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk materiaal of elke eigenschap aan wat erbij hoort.',
+          q: 'Je helpt kiezen waar een onderdeel van gemaakt wordt, dat verspaand en misschien gelast moet worden. Wat hoort bij elk?',
           kind: 'match',
           pairs: [
             ['Automatenstaal 11SMnPb30', 'Snijdt snel, last slecht'],
