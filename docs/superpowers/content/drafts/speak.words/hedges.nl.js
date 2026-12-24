@@ -67,7 +67,7 @@ export default {
           hint: 'Stel dat jij moet kiezen wat je vandaag oppakt. Wat heb je aan deze zin?',
           options: ['Je weet niet hoe serieus het is en laat het liggen', 'Je denkt dat hij al bezig is met de wachttijd', 'Je hoort er kritiek op jouw werk in en verdedigt je', 'Je denkt dat het haast heeft en laat je werk vallen'],
           answer: 'Je weet niet hoe serieus het is en laat het liggen',
-          why: 'Vier afzwakkers in één zin: je hoort niet of dit haast heeft of een losse gedachte is. Dan blijft het liggen, en dat wilde hij niet. Nog één “misschien” erbij en het is een weerbericht. Nog één “misschien” erbij en het is een weerbericht.',
+          why: 'Vier afzwakkers in één zin: je hoort niet of dit haast heeft of een losse gedachte is. Dan blijft het liggen, en dat wilde hij niet. Nog één “misschien” erbij en het is een weerbericht.',
         },
         {
           q: 'Koppel elke zin aan de soort die erin zit.',

@@ -100,7 +100,7 @@ export default {
             'De stop past niet in één weekend, dus een order schuift',
             'De klachten komen vooral van één afdeling',
           ],
-          why: '“Past niet in één weekend” en “vooral van één afdeling” kunnen waar of niet waar zijn en vragen om een vervolg. De andere drie noemen alleen waar het over gaat. Zeg je alleen “de omsteltijd”, dan zet je teamleider zich alvast schrap. Zeg je alleen “de omsteltijd”, dan zet je teamleider zich alvast schrap.',
+          why: '“Past niet in één weekend” en “vooral van één afdeling” kunnen waar of niet waar zijn en vragen om een vervolg. De andere drie noemen alleen waar het over gaat. Zeg je alleen “de omsteltijd”, dan zet je teamleider zich alvast schrap.',
           hint: 'Probeer na elke zin “o, dus...” te zeggen. Lukt dat?',
         },
         {
