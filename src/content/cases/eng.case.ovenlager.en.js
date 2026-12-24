@@ -1,4 +1,5 @@
-// Hard case (en), DRAFT: not in src/content/cases and not in the app. Check with ../check.mjs.
+// Hard case (en), loaded only on demand (index.js). Checked by ../courses/validatecases.js.
+// Truth table, sources and review: docs/superpowers/content/drafts/cases/eng.case.ovenlager/.
 export default {
   id: 'eng.case.ovenlager',
   v: 1,

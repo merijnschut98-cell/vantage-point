@@ -1,5 +1,5 @@
-// Hard case (nl), DRAFT: not in src/content/cases and not in the app. Check with ../check.mjs.
-// Truth table, sources and played paths: this folder.
+// Hard case (nl), loaded only on demand (index.js). Checked by ../courses/validatecases.js.
+// Truth table, sources and review: docs/superpowers/content/drafts/cases/eng.case.proefje/.
 export default {
   id: 'eng.case.proefje',
   v: 1,
