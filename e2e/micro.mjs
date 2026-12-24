@@ -1542,12 +1542,14 @@ export const knownCheckSection = (width, { pass, scheme = 'light', reduced = fal
   return errors;
 };
 
-// The hard cases: both pilots played to the end once at 360 or 412 px. The block on the subject home (locked, then
+// The hard cases: both pilots, and three of the later ones, played to the end once at 360 or 412 px. The block on the subject home (locked, then
 // open), a choice confirmed by a drag, a key and the small arrow, nothing about quality before the end, a reload
 // half way, the review, and no sideways scroll. `big`: all text at 130 percent. `offline`: the last part without a network.
-const CASE_PLAYS = { 'eng.case.pomphuis': { subject: 'eng', anchor: 'eng.quality', steps: 6 }, 'pm.case.omstellen': { subject: 'pm', anchor: 'pm.stuck', steps: 5 } };
+const CASE_PLAYS = { 'eng.case.pomphuis': { subject: 'eng', anchor: 'eng.quality', steps: 6 }, 'pm.case.omstellen': { subject: 'pm', anchor: 'pm.stuck', steps: 5 },
+  'eng.case.ovenlager': { subject: 'eng', anchor: 'eng.maintenance', steps: 5 }, 'eng.case.modem': { subject: 'eng', anchor: 'eng.ot', steps: 5 }, 'pm.case.aanvoerder': { subject: 'pm', anchor: 'pm.lead', steps: 5 } };
+const PILOTS = ['eng.case.pomphuis', 'pm.case.omstellen'];
 const QUALITY = /(Sterk|Verdedigbaar|Riskant|Schadelijk|Leerzame run|ervaren adviseur|Strong|Defensible|Risky|Harmful)/;
-const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false, offline = false, ids = Object.keys(CASE_PLAYS) }) => async ({ browser, server, out }) => {
+export const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false, offline = false, ids = PILOTS }) => async ({ browser, server, out }) => {
   const errors = [];
   const tag = `cases-${width}-${scheme}${lang === 'en' ? '-en' : ''}${big ? '-130' : ''}`;
   const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
@@ -1599,10 +1601,10 @@ const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false, offlin
     const courses = { ...a.state.courses };
     for (const p of plays) {
       const lessons = Object.fromEntries(MODULES.find((m) => m.id === p.anchor).lessons.map((id) => [id, { passed: 1 }]));
-      courses[p.subject] = { ...courses[p.subject], lessons };
+      courses[p.subject] = { ...courses[p.subject], lessons: { ...courses[p.subject]?.lessons, ...lessons } };
     }
     a.setState({ ...a.state, courses });
-  }, Object.values(CASE_PLAYS));
+  }, ids.map((id) => CASE_PLAYS[id]));
 
   for (const id of ids) {
     const { subject, steps } = CASE_PLAYS[id];
@@ -1703,6 +1705,53 @@ const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false, offlin
   return errors;
 };
 
+// The list of cases on a subject's home: none open, one open, all open, and all open with the rest unfolded.
+export const caseListSection = ({ width, scheme = 'light', lang = 'nl', big = false }) => async ({ browser, server, out }) => {
+  const errors = [];
+  const tag = `caselist-${width}-${scheme}-${lang}${big ? '-130' : ''}`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, colorScheme: scheme, serviceWorkers: 'block' });
+  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng', swipeSeen: true }, settings: { lang: '${lang}' } })); } catch {}`);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${tag}: ${e.message}`));
+  const files = [];
+  page.on('request', (r) => { if (/content\/cases\/(?!index\.js)|ui\/casescreen/.test(r.url())) files.push(r.url()); });
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  if (big) await page.evaluate(() => {
+    const root = document.documentElement;
+    for (const k of ['2xs', 'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl']) {
+      const v = parseFloat(getComputedStyle(root).getPropertyValue(`--text-${k}`));
+      if (v) root.style.setProperty(`--text-${k}`, `${v * 1.3}px`);
+    }
+  });
+  for (const subject of ['eng', 'pm']) for (const [name, count, rows] of [['none', 0, 1], ['one', 1, 1], ['all', 99, 3]]) {
+    await page.evaluate(async ([s, n]) => {
+      const { MODULES } = await import('/src/content/courses/index.js');
+      const { CASES } = await import('/src/content/cases/index.js');
+      const a = window.__app;
+      const ids = CASES.filter((c) => c.subject === s).slice(0, n).flatMap((c) => MODULES.find((m) => m.id === c.anchor).lessons);
+      a.setState({ ...a.state, courses: { ...a.state.courses, [s]: { ...a.state.courses[s], lessons: Object.fromEntries(ids.map((id) => [id, { passed: 1 }])) } } });
+      a.setSubject(s);
+    }, [subject, count]);
+    const block = page.locator('.case-block');
+    await block.waitFor();
+    check(await block.locator('> .case-row').count() === rows, `${subject} ${name}: not ${rows} rows in sight`);
+    const shot = async (n) => { await block.scrollIntoViewIfNeeded(); await block.screenshot({ path: `${out}/${tag}-${subject}-${n}.png` }); };
+    const height = (await block.boundingBox()).height;
+    check(height <= (big ? 480 : 360), `${subject} ${name}: the block is ${Math.round(height)}px high`);
+    await shot(name);
+    await noOverflow(page, `${tag} ${subject} ${name}`, check);
+    await block.locator('.case-more > summary').click();
+    check(await block.locator('.case-more .case-row').last().isVisible(), `${subject} ${name}: the rest does not unfold`);
+    await noOverflow(page, `${tag} ${subject} ${name} unfolded`, check);
+    await shot(`${name}-unfolded`);
+  }
+  check(files.length === 0, `a case or its screen was fetched before one was opened: ${files}`);
+  await ctx.close();
+  return errors;
+};
+
 export const microSections = [
   { name: 'a drill in a lesson: every way out of the round, a reload, a link', run: drillSection },
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
@@ -1737,6 +1786,10 @@ export const microSections = [
   ...[360, 412].map((w) => ({ name: `hard cases at ${w} px: both pilots played to the end, reload half way, the review`, run: caseSection({ width: w }) })),
   { name: 'hard cases at 360 px, dark, English, reduced motion, offline after a reload', run: caseSection({ width: 360, scheme: 'dark', lang: 'en', offline: true, ids: ['pm.case.omstellen'] }) },
   { name: 'hard cases at 360 px with all text at 130 percent', run: caseSection({ width: 360, big: true, ids: ['eng.case.pomphuis'] }) },
+  { name: 'hard cases at 360 px, text at 130 percent: the oven bearing and the captain', run: caseSection({ width: 360, big: true, ids: ['eng.case.ovenlager', 'pm.case.aanvoerder'] }) },
+  { name: 'hard cases at 412 px, dark, English, offline: the quick little box', run: caseSection({ width: 412, scheme: 'dark', lang: 'en', offline: true, ids: ['eng.case.modem'] }) },
+  { name: 'the list of cases at 360 px, text at 130 percent: none, one and all open', run: caseListSection({ width: 360, big: true }) },
+  { name: 'the list of cases at 412 px, dark, English: none, one and all open', run: caseListSection({ width: 412, scheme: 'dark', lang: 'en' }) },
 ];
 
 // Run on its own: node e2e/micro.mjs [outDir]
