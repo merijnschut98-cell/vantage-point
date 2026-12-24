@@ -2047,7 +2047,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Work on an MV cable between secondary substations 8 and 9. The control room and the IV prepare a switching plan. A technician opens the switches in both stations (rule 1), locks them and hangs tags (rule 2).\n\nIn both stations, they test that all three cores are dead, after first proving the tester on a live source (rule 3). They close the earthing switches at both ends (rule 4) and cover nearby live parts in the station (rule 5). Only then does the WV release the cable for the jointing crew. In the trench, before cutting, the crew identifies the right cable and proves it dead again, for example with a remote cable-spiking tool.',
+            text: 'Work on an MV cable between secondary substations 8 and 9. The control room and the IV prepare a switching plan. A technician opens the switches in both stations (rule 1), locks them and hangs tags (rule 2).\n\nIn both stations, they test that all three cores are dead, proving the tester on a live source before and after (rule 3). They close the earthing switches at both ends (rule 4) and cover nearby live parts in the station (rule 5). Only then does the WV release the cable for the jointing crew. In the trench, before cutting, the crew identifies the right cable and proves it dead again, for example with a remote cable-spiking tool.',
           },
           ask: ['r4'],
         },

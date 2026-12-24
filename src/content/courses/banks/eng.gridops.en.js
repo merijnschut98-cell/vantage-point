@@ -343,7 +343,7 @@ export default {
         ['The same station peaks every winter weekday evening and the operator wants certainty without hoping for bids', 'A capacity contract with a call-off'],
         ['A greenhouse grower wants to offer its flexibility but cannot trade on a platform itself', 'A CSP that pools it with other customers'],
       ],
-      why: 'Redispatch moves load or feed-in from inside the area to outside it and fits a one-off shortfall tomorrow. A capacity contract gives certainty for a recurring peak. A CSP lets businesses that cannot trade themselves take part.',
+      why: 'Redispatch moves load or feed-in from inside the area to outside it and fits a one-off shortfall tomorrow. A capacity contract gives certainty for a recurring peak. Bids are only allowed through a recognised CSP, which also pools smaller customers.',
     },
     {
       id: 'b32',

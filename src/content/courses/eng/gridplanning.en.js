@@ -1252,7 +1252,7 @@ export default {
             kind: 'faded',
             text: 'An HV/MV station has two 40 MVA transformers and a peak above firm capacity. A third transformer with bays and building costs €3 million and lasts 40 years. The equivalent annual cost at 4% is about €151,500 a year.\n\nWithout a third transformer: the chance that a transformer fails in winter is about 1% a year. Repair takes four weeks; even after switching through the MV grid, about 250 MWh can then not be delivered, so you expect 2.5 MWh a year. With the grid operator’s own value, €20 per kWh, that is €50,000 of risk a year. With the ACM’s VOLL, €68,887 per MWh, about €172,000 a year.',
             ask: 'What would you do now?',
-            reveal: 'With the VOLL the risk is above the annual cost: building pays. At €20 per kWh it is below: then it doesn’t. So the value per MWh decides.\n\nPresent both outcomes, ask what hangs off the station (a hospital changes the picture), and look at middle routes: a mobile transformer on call or non-firm contracts for new customers. Also check whether the 1% chance is measured or guessed. And the law requires N-1 here: not building needs an exemption from the ACM.',
+            reveal: 'With the VOLL the risk is above the annual cost: building pays. At €20 per kWh it is below: then it doesn’t. So the value per MWh decides.\n\nPresent both outcomes, ask what hangs off the station (a hospital changes the picture), and look at middle routes: a mobile transformer on call or non-firm contracts for new customers. Also check whether the 1% chance is measured or guessed. And the law requires N-1 here: leaving the shortfall in place needs an exemption from the ACM.',
           },
           ask: ['r5'],
         },

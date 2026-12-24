@@ -343,7 +343,7 @@ export default {
         ['Hetzelfde station piekt op elke winterse werkdagavond en de netbeheerder wil zekerheid zonder te hopen op biedingen', 'Een capaciteitscontract met een afroep'],
         ['Een glastuinbouwbedrijf wil zijn flexibiliteit aanbieden maar kan zelf niet handelen op een platform', 'Een CSP die het met andere klanten bundelt'],
       ],
-      why: 'Redispatch verschuift belasting of invoeding van binnen naar buiten het gebied en past bij een eenmalig tekort morgen. Een capaciteitscontract geeft zekerheid bij een terugkerende piek. Een CSP laat bedrijven die niet zelf kunnen handelen toch meedoen.',
+      why: 'Redispatch verschuift belasting of invoeding van binnen naar buiten het gebied en past bij een eenmalig tekort morgen. Een capaciteitscontract geeft zekerheid bij een terugkerende piek. Bieden mag alleen via een erkende CSP, die ook kleinere klanten bundelt.',
     },
     {
       id: 'b32',
