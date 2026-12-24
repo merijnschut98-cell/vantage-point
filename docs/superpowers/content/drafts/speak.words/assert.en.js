@@ -110,7 +110,7 @@ export default {
           why: 'The first sounds kind, but nobody has to do anything with it. The second invites a defence. The third names something you can check and asks for one thing.',
         },
         {
-          q: 'You speak to a warehouse worker: “The pallet was still in the warehouse at quarter past six. (…) Will you put it by the line at six tomorrow?” On the dots you say what you make of it. Which sentence works best there?',
+          q: 'A warehouse worker brought a pallet too late. You want him on board and say: “The pallet was still in the warehouse at quarter past six. … Will you put it by the line at six tomorrow?” Which sentence fits best on the dots?',
           hint: 'Imagine you are that worker. Which sentence makes you want to help, and which makes you want to defend yourself?',
           options: [
             '“You don’t care much about delivering on time.”',
@@ -119,7 +119,7 @@ export default {
             '“Then the line can’t start for fifteen minutes.”',
           ],
           answer: '“Then the line can’t start for fifteen minutes.”',
-          why: 'This tells him what it means for the work. You may also think that he doesn’t care much about delivering on time, but that is about him. He will defend himself, and nobody talks about the pallet any more.',
+          why: 'This tells him why it matters: without that pallet the line stands still. Say he doesn’t care much about delivering on time, and it is about him. He starts defending himself, and you no longer talk about the pallet.',
         },
         {
           q: 'You need an operator’s log of stops for your analysis. Which sentence is best: clear and warm?',
@@ -333,7 +333,7 @@ export default {
           why: 'He did ask early, so you can say so. “I would really have loved to” sounds warm, but it isn’t true, and he will ask you again. That tours aren’t your thing is honest, but it is a second reason, and there is nothing kind in it.',
         },
         {
-          q: 'A player wants to skip training for a month but still play every match. What is the best answer in one sentence?',
+          q: 'As captain, you pick the team. A player wants to skip training for a month but still play every match. You won’t allow that, but you do want to keep him in the team. What is the best answer in one sentence?',
           kind: 'best',
           hint: 'Imagine he repeats your sentence to a teammate tonight. What does he say?',
           options: [
@@ -344,7 +344,7 @@ export default {
           ],
           answer: '“I’d love to have you there, but I don’t pick anyone who misses a month of training.”',
           close: '“No, that won’t work, because with us, if you don’t train, you don’t play either.”',
-          why: 'Both are a clear no. In the best one he also hears that you want him there. The short no fits when he has already asked three times. “The others” hands your decision to the team.',
+          why: 'Two answers are a clear no. In the best one he also hears that you want him there, and that was your aim. The short no fits when he keeps pushing. With “the others” you pass your decision off on the team.',
         },
       ],
       practice: [
@@ -505,19 +505,19 @@ export default {
           why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {
-          q: 'You have said no to an extra client, because your week is full. Your manager replies: “I’ve already told them someone will come by on Monday.” What does that mean for your no?',
+          q: 'Your manager wants you to take on an extra client. You said no, because your week is full. He says: “But I promised that client someone would come by on Monday.” What does that change about your no?',
           hint: 'Your reason was a full week. What does his sentence do to that reason?',
           options: [
-            'A lot: a client has been promised something, and that comes first',
+            'A lot: the client has been given a promise, and that comes first',
             'A lot: he is the boss, so the decision has already been made',
-            'Not much: your week is just as full, but you can help him think',
-            'Not much: he made the promise himself, so he will sort it out',
+            'Not much: my week is still full, but I’ll help work out who can',
+            'Not much: he made the promise himself, so he can sort it out',
           ],
-          answer: 'Not much: your week is just as full, but you can help him think',
-          why: 'His promise doesn’t empty your week. He does have a problem, though, so help him look: “Shall we see who could go on Monday?” You hold, and you don’t leave him on his own with it.',
+          answer: 'Not much: my week is still full, but I’ll help work out who can',
+          why: 'He promised that someone would come, not that you would. Your week is just as full, so your reason still holds. He does have a problem, though. So ask: “Shall we see who could go on Monday?” You help him, and your no stands.',
         },
         {
-          q: 'Your manager wants you to take on one more client, a bakery. You have said no twice. He brings it up again: “I’ve got nobody else for this.” What is the best answer?',
+          q: 'You have three clients and your week is full. Your manager, who divides the work, wants you to add a bakery. You have said a friendly no twice. Now he says: “I’ve got nobody else for this.” What is the best answer?',
           kind: 'best',
           hint: 'For each answer, think what the two of you would say to each other next.',
           options: [
@@ -528,12 +528,12 @@ export default {
           ],
           answer: '“Then something has to come off my list. What can I drop, so there’s room for the bakery?”',
           close: '“I can hear it matters to you. My week is full this month, so I’m not adding the bakery.”',
-          why: 'He decides about your hours, so give him the real choice. Acknowledging and repeating was right the second time; the third time you are going in circles. The weekend hides that it doesn’t fit.',
+          why: 'He divides your work, so let him choose what gets dropped. That shows him what the bakery costs. A friendly no was right the second time he asked, but now you both keep saying the same thing. If you work through the weekend, he won’t see that it doesn’t fit.',
         },
       ],
       practice: [
         {
-          q: 'Someone keeps pushing, and nothing new is added. Put your responses in the right order.',
+          q: 'A colleague asks you to take over a job of his. You won’t. He asks two more times, and nothing new is added. In what order do you give these answers?',
           kind: 'order',
           hint: 'Listen in each sentence for how often he has already asked.',
           items: [
@@ -541,7 +541,7 @@ export default {
             '“I see it’s a nuisance. I’m not taking it on.”',
             '“You keep coming back to it. What happens if it doesn’t work out?”',
           ],
-          why: 'First an ordinary no. Then acknowledge and repeat. If he keeps asking, find out what is behind it. Start with that question, and your no still seems open.',
+          why: 'The first time you just say no. The second time you show that you understand him, and your answer stays the same. If he asks again, you find out what is behind it. Start with that question, and he thinks you may still say yes.',
         },
       ],
       situation: {
@@ -696,9 +696,9 @@ export default {
           why: 'Maybe this is his no, maybe he really will check his diary. You make it easy to say no, and then you will hear it. “Just be direct” asks him to talk the way you do.',
         },
         {
-          q: 'You are captain of your team and have decided that your friend Bas starts on the bench on Sunday. He says: “We’ve been friends for ten years. Surely you can let me start?” What is the best answer?',
+          q: 'You are captain and have decided that your friend Bas starts on the bench on Sunday. He says: “We’ve been friends for ten years. Surely you can let me start?” What is the best answer to both: the match and your friendship?',
           kind: 'best',
-          hint: 'He says two things: one about Sunday and one about the two of you. Which answer leaves neither lying there?',
+          hint: 'Read each answer as if you were Bas. What do you hear about Sunday, and what about the two of you?',
           options: [
             '“This has nothing to do with friendship. I’m the captain now, and this is the decision.”',
             '“You’re right, it doesn’t feel good to me either. Let me see what I can move around.”',
@@ -707,7 +707,7 @@ export default {
           ],
           answer: '“That’s why you’re hearing it from me, and before Sunday. You’re on the bench, and that stays.”',
           close: '“I get that you’re gutted, I would be too. My decision stands: you’re starting on the bench.”',
-          why: 'He is really asking whether your friendship still counts. The best answer says yes to that, and no to Sunday. Understanding that he is gutted is good too, and fits better with a player you know less well.',
+          why: 'Bas is also asking whether your friendship still counts. The best answer says it does: because he is your friend, you tell him yourself and in good time. Your decision stands. Saying you get that he is gutted is good too, but you could say that to any player.',
         },
         {
           q: 'You may have been too hard on a teammate on the pitch, but you’re not sure. Put the steps in the right order.',

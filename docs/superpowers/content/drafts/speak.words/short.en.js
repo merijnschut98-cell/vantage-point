@@ -73,7 +73,7 @@ export default {
       said: 'Something you often hear from a manager: “Give me the point first. If I want more, I’ll ask.”',
       recall: [
         {
-          q: 'A team leader asks you about the trial with the new board. What is the best opening sentence?',
+          q: 'Operators now write on a new board which machine is playing up. The team leader, who has to get that fixed, asks you how the trial with the board is going. What is the best opening sentence?',
           kind: 'best',
           options: [
             'About the board: it has been up for a week or two now',
@@ -83,7 +83,7 @@ export default {
           ],
           answer: 'The board works: faults now reach you the same day',
           close: 'The board works well and most people seem happy with it',
-          why: '“The board works: faults reach you the same day” says what is true and what he will notice. “Works well, people are happy” is a verdict with no consequence for him; it would fit if he had asked about the mood.',
+          why: 'He hears at once that it works and what he will notice: he knows about faults sooner. “Works well” and “people are happy” don’t say what changes for him. That answer would be better if he had only asked about the mood.',
           hint: 'For each sentence, check what the team leader can do with it tomorrow.',
         },
         {
@@ -100,7 +100,7 @@ export default {
             'The stop will not fit into one weekend, so an order moves',
             'The complaints come mostly from one department',
           ],
-          why: '“Will not fit into one weekend” and “mostly from one department” can be true or false and invite a next step. The other three only say what it is about. Say only “the changeover time” and your team lead starts bracing for impact.',
+          why: '“Will not fit into one weekend” and “mostly from one department” can be true or false, and you can act on them. The other three only say what it is about. The listener still doesn’t know what you want to say about it.',
           hint: 'Try saying “oh, so...” after each one. Does it work?',
         },
         {
@@ -366,15 +366,15 @@ export default {
       title: 'What do you leave out?',
       pre: [
         {
-          q: 'Something went wrong with a package. You tell the buyer, who deals with the supplier, and the operator, who does the packing. What differs between your two accounts?',
+          q: 'A batch of boxes tears during packing. You tell the buyer, who can take it up with the supplier, and the operator, who fills the boxes. What differs between your two accounts?',
           options: [
             'Nothing: give both the full story, so neither person misses out',
-            'Which parts you pick, because they act on it differently',
+            'Which facts you pick, because each has to act on it differently',
             'What happened, so that it sounds right to both of them',
             'Just the length, since the operator has less time',
           ],
-          answer: 'Which parts you pick, because they act on it differently',
-          why: 'The facts stay the same but the choice changes: the buyer has to act towards the supplier, the operator at the line.',
+          answer: 'Which facts you pick, because each has to act on it differently',
+          why: 'There is one truth, but not each fact is useful to both. The buyer wants to know which delivery the boxes came from, the operator which boxes to put aside.',
           hint: 'Think about what each of them does after you have finished.',
         },
       ],
@@ -470,7 +470,7 @@ export default {
             'Your proposal once more without reasons, so you are not pushing',
           ],
           answer: 'The two strong ones, because he will look at their quality',
-          why: 'He has to work with the machine, so he weighs each reason. Weak ones then add little and give him something to shoot at. In the experiment a longer list mainly helped with people the subject did not affect.',
+          why: 'He will have to work with the machine, so he looks at your reasons critically. A weak one is easy for him to knock down, and then the conversation is about that. A long list helps more with someone the subject hardly affects.',
           hint: 'How much is at stake for this man?',
         },
         {
@@ -499,7 +499,7 @@ export default {
             ['The quality manager', 'How many mislabelled packs may have left the building'],
             ['The planner', 'How many hours the line will be down today'],
           ],
-          why: 'Each hears first what belongs to their own next move.',
+          why: 'Each first hears what they need for their next step. The operator has to pick the right roll, the quality manager has to stop the wrong packs, and the planner has to make up for the lost hours.',
           hint: 'For each person, ask what they will do first.',
         },
         {
@@ -515,15 +515,15 @@ export default {
           hint: 'Suppose he is called away after your first sentence.',
         },
         {
-          q: 'You have told a team lead about a problem. Now you have to tell a buyer about the same thing. Put the steps for that second version in the right order.',
+          q: 'You have told a team lead about a problem. Soon you will tell a buyer. You practise that first with a recording on your phone. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Ask what this person has to do',
-            'Pick the facts that help with that',
-            'Record those facts, in words the other knows',
-            'Listen back for danger, decision and doubt',
+            'Ask yourself what the buyer has to do',
+            'Pick the facts he needs for that',
+            'Record those facts, in words he knows',
+            'Listen back: did you leave out a danger or a doubt?',
           ],
-          why: 'Listener first, then the choice, then saying it. The check comes last, because only then can you hear what is missing.',
+          why: 'What the buyer has to do decides which facts you pick. Only when you have recorded them can you listen back for anything important that is missing.',
           hint: 'Which step needs the outcome of another step?',
         },
       ],
