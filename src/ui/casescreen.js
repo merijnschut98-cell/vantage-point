@@ -221,7 +221,7 @@ export function renderCase(app, params, root) {
     // One step looked back at: what he chose and what was strong, and the rest behind one line.
     function reviewCard(k) {
       const s = reviewOf(c, run).steps[k];
-      const main_ = s.options.filter((o) => o.picked || o.tier === 'best');
+      const main_ = [...s.options.filter((o) => o.picked), ...s.options.filter((o) => !o.picked && o.tier === 'best')];
       const rest = s.options.filter((o) => !main_.includes(o));
       return [h('p', { class: 'muted small' }, t('caseStepOf', k + 1, n)),
         h('h2', { class: 'quiz-q' }, s.q),
@@ -307,6 +307,7 @@ export function renderCase(app, params, root) {
     main.replaceChildren(place, pager.el);
     pager.go(at, { instant: true });
     build(at);
+    if (kinds[at] !== 'step') pager.lock(at, false); // the first card asks for the one-time swipe hint
     place.textContent = placeText(at);
     measure();
     if (typeof els[at].focus === 'function') els[at].focus({ preventScroll: true });

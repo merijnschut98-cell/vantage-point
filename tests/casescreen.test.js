@@ -112,6 +112,7 @@ test('a harmful choice is marked beside the outcome and in the review', async ()
   assert.ok(top(root).querySelector('.case-harm'));
   next(root);
   assert.ok(top(root).querySelector('.case-choice-harm'));
+  assert.ok(top(root).querySelectorAll('.case-choice')[0].classList.contains('case-picked'), 'his own choice comes first');
 });
 
 test('a run of a newer app is left alone; a changed case starts again with a line', async () => {
