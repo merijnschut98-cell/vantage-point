@@ -107,26 +107,26 @@ export default {
           "why": "Variances add, so the readings are a little wider than the process: about 0.013 mm. Spreads do not add directly, and random noise does not cancel."
         },
         {
-          "q": "On a setting ring of known size, a bore gauge reads on average 0.004 mm too large. Which error is that?",
+          "q": "A ring is 50.000 mm wide. You measure it ten times with a bore gauge: sometimes 50.003, sometimes 50.005 mm, overall 50.004 mm. Which kind of measurement error stands out most here?",
           "options": [
-            "Bias",
-            "Repeatability",
-            "Reproducibility",
-            "Linearity"
+            "Bias: the average lies away from the real value",
+            "Repeatability: the same person gets widely varying readings",
+            "Reproducibility: two people get different readings",
+            "Linearity: the error grows with the size you measure"
           ],
-          "answer": "Bias",
-          "why": "A steady average offset from the reference value is bias. Repeatability and reproducibility are about scatter; linearity is bias that changes over the range."
+          "answer": "Bias: the average lies away from the real value",
+          "why": "The average lies 0.004 mm away from the real size, and that is called bias. Measuring more often does not help: each reading is off by the same amount. You solve it by adjusting the gauge."
         },
         {
-          "q": "A height gauge reads correctly at 10 mm but 0.01 mm too high at 90 mm. What is that called?",
+          "q": "A height gauge reads a 10 mm block correctly, but a 90 mm block 0.01 mm too high. Which kind of measurement error is that?",
           "options": [
-            "Repeatability, because it repeats",
-            "Reproducibility between people",
-            "Stability over the week",
-            "Linearity over the range"
+            "Repeatability: the same person keeps reading something else",
+            "Reproducibility: two people read something different",
+            "Stability: the error builds up over the weeks",
+            "Linearity: the error depends on the size measured"
           ],
-          "answer": "Linearity over the range",
-          "why": "Bias that changes with the size being measured is a linearity error."
+          "answer": "Linearity: the error depends on the size measured",
+          "why": "The error is small at small sizes and larger at big ones. That is called a linearity error. So check a gauge over the whole range you use: a check at 10 mm would have missed this error."
         },
         {
           "q": "An operator measures a borderline part again and again until the reading falls inside the spec. What does that do?",
@@ -140,20 +140,20 @@ export default {
           "why": "Keeping the reading you like turns measurement noise into accepted bad parts. Measure long enough and every borderline part passes."
         },
         {
-          "q": "Readings of the same master scatter more than expected. Which errors are about scatter, not about an offset? Select all that apply.",
+          "q": "You measure the same reference piece many times, and the readings differ more than expected. Which kinds of measurement error cause such scatter? Select all that apply.",
           "kind": "all",
           "options": [
-            "Repeatability",
-            "Bias",
-            "Reproducibility",
-            "Stability",
-            "Linearity"
+            "Repeatability: one person gets something else each time",
+            "Bias: the average lies a fixed amount off the real size",
+            "Reproducibility: different people get different readings",
+            "Stability: the average creeps slowly over the weeks",
+            "Linearity: large sizes are further off than small ones"
           ],
           "answers": [
-            "Repeatability",
-            "Reproducibility"
+            "Repeatability: one person gets something else each time",
+            "Reproducibility: different people get different readings"
           ],
-          "why": "Repeatability and reproducibility describe how much readings scatter. Bias, stability and linearity are offsets of the average."
+          "why": "Repeatability and reproducibility say how far readings lie apart. The other three say how far the average is off. That matters: a fixed offset can be adjusted away, scatter cannot."
         }
       ],
       "practice": [
@@ -225,7 +225,7 @@ export default {
       "title": "Gauge studies beyond the headline number",
       "pre": [
         {
-          "q": "A gauge R&R study (a test of how much a measuring instrument and its users vary) uses 10 parts, all taken from one hour of production. The result: the measurement spread is 35% of the study variation (the spread of the 10 parts), but only 8% of the tolerance. What is the most likely explanation?",
+          "q": "You test a gauge with 10 parts from one hour of production. The measurement noise is small compared with the tolerance (8%), but large compared with the differences between those 10 parts (35%). What is the most likely explanation?",
           "options": [
             "The gauge is worn and needs repair before more use",
             "The operators measured at different spots",
@@ -233,7 +233,7 @@ export default {
             "The ten parts barely differ, so gauge noise looks big"
           ],
           "answer": "The ten parts barely differ, so gauge noise looks big",
-          "why": "Percent of study variation compares the gauge with the spread of the parts in the study; parts from one hour have little spread."
+          "why": "Parts from one hour are almost identical. Then little is left except the difference that measuring itself makes. Take parts from different days and lots for a fair comparison. The gauge is not worn, because 8% of the tolerance is good."
         }
       ],
       "parts": [
@@ -336,7 +336,7 @@ export default {
           "why": "Study variation is the spread of the chosen parts; if they are nearly identical, any gauge noise looks large."
         },
         {
-          "q": "In an R&R study, repeat readings of a part come out nearly identical and the gauge scores 3% of tolerance. The readout moves in steps of about a quarter of the tolerance band. What do you do with the result?",
+          "q": "A gauge can only show steps of a quarter of the tolerance. In a test, repeated readings give almost the same number each time, so it scores very well. What do you do with this result?",
           "options": [
             "Distrust the score and repeat the study with a gauge that reads in finer steps",
             "Accept it: identical repeat readings are what you expect from a repeatable gauge",
@@ -344,7 +344,7 @@ export default {
             "Ask the customer to widen the tolerance so the steps look small next to it"
           ],
           "answer": "Distrust the score and repeat the study with a gauge that reads in finer steps",
-          "why": "Identical repeat readings can come from steps too coarse to show any scatter, so the 3% is flattered. Steps of a quarter of the band are far above the rule of ten, a tenth. Averaging adds no resolution the readout lacks, and a wider tolerance changes the spec, not the gauge."
+          "why": "Small differences vanish in the rounding, so the gauge looks better than it is. As a rule of thumb a step is at most a tenth of the tolerance. Averaging does not help if the display keeps showing the same, and a wider tolerance does not change the gauge."
         },
         {
           "q": "A gauge R&R study tests how much a gauge and the people using it vary. The result is good: 6% of the tolerance. What can still be wrong with the gauge?",
@@ -436,15 +436,15 @@ export default {
       "title": "Visual inspection and attribute agreement",
       "pre": [
         {
-          "q": "Trained inspectors check every part (100% visual inspection) for a known defect. What share of the bad parts do studies typically find they catch?",
+          "q": "Trained inspectors check every part for a known defect all day long. According to studies, about what share of the bad parts do they find on average?",
           "options": [
-            "About 95%",
-            "About 99%",
-            "About 80%",
-            "About 50%"
+            "About 95%: inspectors with training make few misses",
+            "About 99%: the parts do go past an inspector one by one",
+            "About 80%: attention slackens during the day",
+            "About 50%: looking is as good as tossing a coin"
           ],
-          "answer": "About 80%",
-          "why": "Studies of 100% visual inspection often report around 80% effectiveness, with a wide range, and lower with fatigue, rare defects and fast lines."
+          "answer": "About 80%: attention slackens during the day",
+          "why": "Nobody can keep looking at the same thing for hours: in many studies about one in five bad parts slips through. With fatigue, a fast line or rare defects it is more. So do not count on looking to protect the customer fully."
         }
       ],
       "parts": [
@@ -567,15 +567,15 @@ export default {
           "why": "Even good inspectors miss part of what passes, around 20% in many studies and more with fatigue and rare defects. A second inspector helps but does not make it perfect. So a 100% inspection is containment: it protects the customer while you find and remove the cause."
         },
         {
-          "q": "Inspectors agree poorly on a cosmetic defect. What is the best first step?",
+          "q": "Inspectors judge the same painted panels. One rejects scratches that the other finds acceptable. What is the best first step?",
           "options": [
             "Add a second inspector per shift who rechecks the first judgement",
-            "Boundary samples and fixed viewing conditions, then re-study",
+            "Agree examples of just good and just bad, under fixed light",
             "Tighten the defect limit so that fewer doubtful parts pass inspection",
             "Replace the inspectors with the most experienced people available"
           ],
-          "answer": "Boundary samples and fixed viewing conditions, then re-study",
-          "why": "Poor agreement usually means the standard is unclear; make it judgeable, then measure again."
+          "answer": "Agree examples of just good and just bad, under fixed light",
+          "why": "Each of them now draws a limit of their own. With examples (boundary samples) and the same light they all look at the same limit. Then let them judge again to see whether it helped. Without those examples an extra or more experienced inspector has yet another limit."
         },
         {
           "q": "You want to know whether inspectors who pass or fail parts agree with each other and with an expert. In what order do you run that agreement study?",
@@ -586,7 +586,7 @@ export default {
             "Each inspector judges them once more, in a new order",
             "The judgements are compared: between rounds, with each other and with the expert"
           ],
-          "why": "The expert status comes first, then the blind judgements and their repeat, and only then can agreement be compared three ways."
+          "why": "Without the expert’s judgement you do not know who is right. The inspectors must not see it, or they will simply repeat it. The second round shows whether someone agrees with themselves, so only then can you compare everything."
         }
       ],
       "practice": [
@@ -761,40 +761,40 @@ export default {
       "said": "What engineers say: “Cg is fine, Cgk isn’t. It repeats beautifully, it’s just reading high. Re-zero it before anyone runs an R&R.”",
       "recall": [
         {
-          "q": "You test a gauge on a reference piece of known size (a type-1 study). Cg comes well above the norm of 1.33, but Cgk stays clearly below it. What does that say about the gauge?",
+          "q": "You measure a reference piece of known size fifty times. The score for how close the readings lie together is good. The score that also counts the distance to the real size is too low. What does that say about the gauge?",
           "options": [
-            "It scatters too much to be used",
-            "The operators measure differently",
-            "It repeats well but reads off the master",
-            "The tolerance is too tight to measure"
+            "It gives very different numbers from one time to the next",
+            "The people measuring with it do so differently",
+            "It gives nearly the same reading, but it is off",
+            "The tolerance is too tight for this gauge"
           ],
-          "answer": "It repeats well but reads off the master",
-          "why": "Cg looks at scatter and passes; Cgk also counts the offset from the master and fails. So the gauge is steady but off."
+          "answer": "It gives nearly the same reading, but it is off",
+          "why": "Scatter is not the problem, because the first score is good. So what remains is that all the readings are off by about the same amount. You can usually adjust that. The scores are called Cg (scatter only) and Cgk (scatter and offset)."
         },
         {
-          "q": "A gauge study reports 30% GRR: that is the share of measuring in the total spread, counted in standard deviations. What does that say about the variance?",
+          "q": "Of the spread in your readings, 30% comes from the gauge, counted in standard deviations. The variance is the square of the standard deviation. What share of the variance comes from the gauge?",
           "options": [
-            "The gauge holds 30% of the variance and the parts hold 70%",
-            "The parts hold 30% of the variance and the gauge holds 70%",
-            "The gauge holds only 9% of the variance, the parts hold 91%",
-            "The gauge makes 30% of the parts fail the spec"
+            "30%, and the parts account for the remaining 70%",
+            "70%, and the parts account for the remaining 30%",
+            "9%, and the parts account for the remaining 91%",
+            "Zero: 30% is the share of parts that you reject"
           ],
-          "answer": "The gauge holds only 9% of the variance, the parts hold 91%",
-          "why": "Standard deviations don’t add, variances do: 0.3² = 0.09, so the gauge holds 9% of the variance and the parts 91%."
+          "answer": "9%, and the parts account for the remaining 91%",
+          "why": "0.3 × 0.3 = 0.09, so 9%. Only variances may be added up to 100%, standard deviations may not. So when you see 30% in a gauge report, the parts do not account for 70%."
         },
         {
-          "q": "Why does a nested gauge study on a destructive test usually look worse than the gauge really is?",
+          "q": "In a tensile test each sample breaks, so you can measure it only once. So each operator tests samples of their own that are nearly the same. Why does the gauge then often look worse than it is?",
           "options": [
-            "Operators are less careful with parts that are going to break anyway",
-            "Nested studies count the bias twice",
-            "The test machine wears faster when samples break",
-            "Differences between the samples count as measurement spread"
+            "Operators take less care with samples that break anyway",
+            "The offset from the real value is counted twice this way",
+            "The test machine wears faster because samples break on it",
+            "Differences between samples count as measurement error"
           ],
-          "answer": "Differences between the samples count as measurement spread",
-          "why": "Each sample is measured once, so real sample-to-sample differences cannot be separated from gauge spread."
+          "answer": "Differences between samples count as measurement error",
+          "why": "If you measure 510 and then 520, you cannot tell whether the sample was stronger or the reading came out differently. In this set-up, a nested study, it is all put down to the gauge. So use samples that are as alike as possible."
         },
         {
-          "q": "A spec is 10.00 ±0.04 mm and the expanded measurement uncertainty is U = 0.005 mm. Under ISO 14253-1, which reading range proves conformity for the supplier?",
+          "q": "A dimension must lie between 9.960 and 10.040 mm. Each reading can be 0.005 mm off, up or down. With which readings do you know that the part is really good?",
           "options": [
             "9.965 to 10.035 mm",
             "9.960 to 10.040 mm",
@@ -802,7 +802,7 @@ export default {
             "9.995 to 10.005 mm"
           ],
           "answer": "9.965 to 10.035 mm",
-          "why": "Proof of conformity is the spec narrowed by U at both ends: 9.960 + 0.005 and 10.040 − 0.005."
+          "why": "If you read 9.962, the real size may be 9.957, and that is too small. So you take 0.005 mm off the tolerance on both sides. That free strip is called the guard band; the standard ISO 14253-1 gives rules for it."
         },
         {
           "q": "Because every reading is uncertain, you keep a strip free just inside the tolerance limit: the guard band. A part reads right in that strip. Which options are legitimate? Select all that apply.",
@@ -844,7 +844,7 @@ export default {
               "The method German car makers ask for"
             ]
           ],
-          "why": "A type-1 study checks the gauge alone, a nested study serves destructive tests, a guard band narrows the spec by the uncertainty, and VDA 5 is the German customer standard."
+          "why": "Start with the type-1 study: if the gauge alone is no good, a study with people makes no sense. You use a nested study when the sample is destroyed. The guard band keeps a measurement error from passing a bad part."
         }
       ],
       "situation": {
@@ -991,15 +991,15 @@ export default {
           "why": "Control limits show what the process does by itself, whatever the spec says; a point outside them is a signal worth a search for the cause."
         },
         {
-          "q": "A chart of single readings comes with a second chart: the moving range, the jump between two readings in a row. That chart has its own upper limit. Where is it?",
+          "q": "You plot single readings on a control chart. On a second chart you plot the jump between each two readings in a row. Where is the upper limit of that second chart?",
           "options": [
-            "About 2.66 times the average moving range",
-            "About 3.27 times the average moving range",
-            "At the average moving range itself",
-            "At three sigma of the readings themselves"
+            "At 2.66 times the average jump, as on the first chart",
+            "At 3.27 times the average jump, well above ordinary jumps",
+            "At the average jump itself, so that a bigger one stands out",
+            "At three standard deviations of the single readings"
           ],
-          "answer": "About 3.27 times the average moving range",
-          "why": "The moving range chart gets an upper limit of 3.27 times the average moving range. The 2.66 belongs to the individuals chart."
+          "answer": "At 3.27 times the average jump, well above ordinary jumps",
+          "why": "The limit must let ordinary, random jumps through and make only an exceptional one stand out. For jumps between two readings that works out at 3.27 times the average. The 2.66 belongs to the first chart: that is how far its limits lie from the centre."
         },
         {
           "q": "Why are control limits computed from short-term variation and not from the standard deviation of all the data?",
@@ -1021,7 +1021,7 @@ export default {
             "Adjusting the limits to follow the latest points"
           ],
           "answer": "Reacting to routine noise as if something changed",
-          "why": "Mistake 1 is treating common-cause noise as a special cause; Mistake 2 is missing a real special cause."
+          "why": "Readings always swing a little. If you step in when nothing has changed, you make the process less steady: mistake 1. Mistake 2 is the opposite: something has really changed and you do not notice. Control limits balance those two mistakes."
         },
         {
           "q": "Which of these count as a signal on a control chart? Select all that apply.",
@@ -1062,7 +1062,7 @@ export default {
               "What the customer needs"
             ]
           ],
-          "why": "An I-MR chart plots single values, the moving range is the jump between neighbours, natural process limits describe the process and spec limits the customer."
+          "why": "Control limits come from the process and spec limits from the customer. So a process can run very steadily and still make rejects. Do not put both on one chart, or someone will react to the wrong limit."
         }
       ],
       "situation": {
@@ -1206,48 +1206,48 @@ export default {
       "said": "What engineers say: “You’ve got four cavities in one subgroup. Your range chart is just measuring the mould.”",
       "recall": [
         {
-          "q": "Each day you take a fixed sample of 200 parts and count how many are defective. Which chart fits?",
+          "q": "Each day you take 200 parts and count how many are bad. Which control chart fits?",
           "options": [
-            "np chart",
-            "c chart",
-            "I-MR chart",
-            "X-bar and S chart"
+            "np chart: the number of bad parts in a fixed sample",
+            "c chart: the number of defects on one part",
+            "I-MR chart: one measured value at a time",
+            "X-bar and S chart: the average of a small group of readings"
           ],
-          "answer": "np chart",
-          "why": "Number defective with a fixed sample size: np chart."
+          "answer": "np chart: the number of bad parts in a fixed sample",
+          "why": "You count bad parts and the sample is always 200, so the counts compare directly. If the sample size varied, you would need the percentage: the p chart. Charts of averages need a measured size, and you do not have one here."
         },
         {
-          "q": "You count scratches on each painted panel; all panels are the same size. Which chart fits?",
+          "q": "You count how many scratches there are on each painted panel. All panels are the same size. Which control chart fits?",
           "options": [
-            "p chart",
-            "c chart",
-            "X-bar and R chart",
-            "np chart"
+            "p chart: the percentage of bad parts in a sample",
+            "c chart: the number of defects on items of equal size",
+            "X-bar and R chart: the average of a small group of readings",
+            "np chart: the number of bad parts in a fixed sample"
           ],
-          "answer": "c chart",
-          "why": "A count of defects per unit, with units of the same size: c chart."
+          "answer": "c chart: the number of defects on items of equal size",
+          "why": "You count scratches, not bad panels: one panel can have five of them. Because the panels are the same size, you may compare those counts. With varying sizes you convert to scratches per square metre: the u chart."
         },
         {
-          "q": "A line runs at 1% defective and takes samples of 50 parts. One sample has 2 bad parts, 4%. What does the p chart say?",
+          "q": "A line makes 1% bad parts on average. You take samples of 50 and plot the percentage of bad parts on a control chart. One sample has 2 bad parts, so 4%. What does the chart say?",
           "options": [
-            "Nothing is signalled: 4% is still inside the limits",
+            "No signal: with 50 parts this can be chance",
             "A signal, because 4% is four times the average",
-            "A signal, because the lower limit is zero",
+            "A signal, because the lower limit is zero bad parts",
             "A signal, because the sample was too small"
           ],
-          "answer": "Nothing is signalled: 4% is still inside the limits",
-          "why": "With small samples and few defects the upper limit sits near 5.2%, so two bad parts stay inside. That is why rare defects need large samples."
+          "answer": "No signal: with 50 parts this can be chance",
+          "why": "In such a small sample one bad part is already 2%, so the percentage jumps by itself. That is why the upper limit is high, at about 5.2%. To see a change when faults are rare, you need bigger samples."
         },
         {
-          "q": "A subgroup is made of one part from each of two spindles that run slightly different. What happens to the control chart?",
+          "q": "A machine has two spindles that make slightly different sizes. Each time you measure two parts, one from each spindle. The limits of your control chart come from the difference within each pair. What happens to the chart?",
           "options": [
             "It becomes more sensitive to small shifts",
-            "The limits get wider and hide real shifts",
-            "Nothing changes as long as the subgroup size stays the same",
-            "The centre line moves toward the better spindle of the subgroup"
+            "The limits get too wide and hide real shifts",
+            "Nothing changes, because a group is still two parts",
+            "The centre line moves toward the better spindle"
           ],
-          "answer": "The limits get wider and hide real shifts",
-          "why": "The range now includes the spindle difference, which inflates the limits."
+          "answer": "The limits get too wide and hide real shifts",
+          "why": "Each pair contains the fixed difference between the spindles. The chart takes that for ordinary variation and puts the limits too far apart. When the process really shifts, the point stays inside. So give each spindle a chart of its own."
         },
         {
           "q": "When is it right to recalculate frozen control limits? Select all that apply.",
@@ -1331,15 +1331,15 @@ export default {
       "title": "Small shifts: CUSUM and EWMA",
       "pre": [
         {
-          "q": "An individuals chart has its limits at ±3σ. The process mean shifts by 1σ and stays there. On average, how many points does it take before a point falls outside a limit?",
+          "q": "On a control chart of single readings the average shifts a little and stays there. The limits are far away: only 2.3% of the new points fall outside. How many points does it take on average until you get a signal?",
           "options": [
-            "About 44",
-            "About 3",
-            "About 370",
-            "At once"
+            "About 44 points",
+            "About 3 points",
+            "About 370 points",
+            "About 1 point"
           ],
-          "answer": "About 44",
-          "why": "After a 1σ shift the chance per point of crossing a 3σ limit is about 2.3%, so on average 1 / 0.023 ≈ 44 points."
+          "answer": "About 44 points",
+          "why": "2.3% is about 1 in 44. With one reading an hour you run on for nearly two days before the chart shows anything. That is why there are charts that remember earlier points: they find a small shift sooner."
         }
       ],
       "parts": [
@@ -1445,7 +1445,7 @@ export default {
           "why": "A reading below target plus slack pulls the upper sum down, but the sum is never allowed below zero."
         },
         {
-          "q": "An EWMA chart changes its smoothing constant λ from 0.2 to 0.05. What happens?",
+          "q": "An EWMA chart plots a running average in which a factor sets how heavily the newest reading counts. You lower that factor from 0.2 to 0.05. What happens?",
           "options": [
             "Each new reading counts more, and old readings fade sooner",
             "Each reading counts the same, as in a plain average of all readings",
@@ -1453,45 +1453,45 @@ export default {
             "Each new reading counts less, and old readings stay in longer"
           ],
           "answer": "Each new reading counts less, and old readings stay in longer",
-          "why": "λ sets how much each new value counts: at 0.05 a new reading adds little and older ones fade slowly, so the chart is smoother."
+          "why": "At 0.05 the newest reading counts for 5% and everything before it for 95%. The line gets calmer and shows a small, lasting shift better. The price: it reacts more slowly to a big jump."
         },
         {
-          "q": "When is a CUSUM or EWMA chart clearly better than a Shewhart chart?",
+          "q": "An ordinary control chart looks at each point on its own. A CUSUM or EWMA chart also remembers the points before it. When is such a chart with a memory clearly better?",
           "options": [
-            "When single readings are often far outside the limits",
-            "When the operators want to see the raw values",
-            "When there is no target and no good estimate of σ",
-            "For small, lasting shifts of about 1σ or less"
+            "When one point suddenly falls far outside the limits",
+            "When the operators want to see the raw readings",
+            "When there is no target and you do not know the spread",
+            "When the process shifts a little and then stays there"
           ],
-          "answer": "For small, lasting shifts of about 1σ or less",
-          "why": "Their memory adds up small deviations; for big jumps a Shewhart chart is as fast or faster."
+          "answer": "When the process shifts a little and then stays there",
+          "why": "One point that is slightly high does not stand out, but twenty in a row do when you add them up. That is what a chart with a memory does. An ordinary chart sees a big jump at once, so you gain nothing there."
         },
         {
-          "q": "A plant switches from a Shewhart chart to CUSUM or EWMA for small shifts. Which weakness must it keep in mind?",
+          "q": "A plant replaces an ordinary control chart with one that also counts earlier points (CUSUM or EWMA). That way it sees small shifts sooner. Which weakness of the new chart must it watch for?",
           "options": [
-            "They give far more false alarms on a stable process",
-            "They do not work with attribute data such as counts",
-            "They react more slowly to a big sudden jump",
-            "They need subgroups of at least ten parts per sample"
+            "It gives far more false alarms on a stable process",
+            "It does not work when you count bad parts instead of measuring",
+            "It reacts more slowly to a big sudden jump",
+            "It needs a group of at least ten parts per point"
           ],
-          "answer": "They react more slowly to a big sudden jump",
-          "why": "Smoothing and slack dampen a single large point, so plants often run a Shewhart chart alongside."
+          "answer": "It reacts more slowly to a big sudden jump",
+          "why": "One extreme point is damped by all the ordinary points before it. If a tool breaks, an ordinary chart sounds the alarm at once and this one only later. That is why plants often keep the ordinary chart running next to it."
         },
         {
-          "q": "Which statements about CUSUM and EWMA charts are right? Select all that apply.",
+          "q": "A CUSUM or EWMA chart adds up deviations from the target over many readings and so finds small shifts. Which statements about these charts are right? Select all that apply.",
           "kind": "all",
           "options": [
             "They show the raw readings, so operators read them easily",
-            "They need a target and a good estimate of sigma",
-            "They react faster than a Shewhart chart to a big sudden jump",
+            "They need a target and a good estimate of the spread",
+            "They react faster than an ordinary control chart to a big jump",
             "They are common in process industries where drift is slow",
             "They stop working when the data is not bell-shaped"
           ],
           "answers": [
-            "They need a target and a good estimate of sigma",
+            "They need a target and a good estimate of the spread",
             "They are common in process industries where drift is slow"
           ],
-          "why": "They need a target, a good sigma estimate and software, and suit slow drift. They hide the raw readings and react more slowly to a big jump."
+          "why": "Without a target you do not know what the deviation is from, and without the ordinary spread you do not know what is a lot. With slow drift, as in a chemical plant, they work well. You see a sum or average and no raw reading, so they need explaining."
         }
       ],
       "practice": [
@@ -1516,7 +1516,7 @@ export default {
               "How much each new value counts"
             ]
           ],
-          "why": "The ARL measures speed; CUSUM sums deviations and EWMA fades old values, with the smoothing constant setting how much a new value counts."
+          "why": "CUSUM and EWMA remember earlier points, so they find small shifts sooner. With the ARL you compare charts: a low ARL after a change means a quick signal. A small weighting factor gives a long memory."
         }
       ],
       "situation": {
@@ -1555,16 +1555,16 @@ export default {
       "title": "Short runs, many part numbers and automatic data",
       "pre": [
         {
-          "q": "A job shop (a plant making many different parts in small batches) runs 30 part numbers on one lathe, in batches of 20 to 50 pieces. Why does a classic X-bar/R chart per part number struggle?",
+          "q": "A plant makes 30 different parts on one lathe, in batches of 20 to 50. For the limits of a control chart you need about 20 groups of 5 parts. Why does a separate chart for each part number work badly?",
           "hint": "Count how many parts one part number gives in one batch. What does a chart need before you can work out limits?",
           "options": [
-            "The lathe changes too much between batches to chart",
-            "Batches that small are always out of control",
-            "Operators cannot plot that many different charts by hand each shift",
-            "There are never enough subgroups per part to set limits"
+            "The lathe changes too much between two batches",
+            "Batches that small are unstable by nature",
+            "Operators cannot keep that many charts by hand",
+            "The batch is done before you can work out limits"
           ],
-          "answer": "There are never enough subgroups per part to set limits",
-          "why": "Limits need 20 to 25 subgroups; a batch of 40 pieces is finished long before that."
+          "answer": "The batch is done before you can work out limits",
+          "why": "20 groups of 5 is 100 parts, and a batch has at most 50. So you still have no limits when the batch is finished. The solution: plot how far each part is from its own target, together on one chart."
         }
       ],
       "parts": [
@@ -1658,15 +1658,15 @@ export default {
           "why": "The parts are made around the middle of the band, 35.015; against 35.000 almost every deviation would read high."
         },
         {
-          "q": "On a standardised chart a reading lies three times that part number’s own sigma above its target. How does it show up?",
+          "q": "One control chart shows different parts. From each reading you subtract the target and you divide by sigma, the ordinary spread of that part. A reading lies three sigma above its target. Where does it land on the chart?",
           "options": [
-            "At z = +3, right on the upper limit",
-            "At z = +1, well inside the limits",
-            "At z = +9, far outside the limits",
-            "At z = 0, because the target is subtracted"
+            "At +3, right on the upper limit",
+            "At +1, well inside the limits",
+            "At +9, far outside the limits",
+            "At 0, as the target is taken off"
           ],
-          "answer": "At z = +3, right on the upper limit",
-          "why": "A standardised chart plots the deviation divided by that part number’s sigma, so three sigma above target is z = +3, which is where the limit sits."
+          "answer": "At +3, right on the upper limit",
+          "why": "You divide the deviation of three sigma by one sigma, and that is 3. So +3 means the same for every part, even if one varies much more than another. That is why one chart with limits at +3 and −3 can serve all the parts."
         },
         {
           "q": "A plant puts several part numbers on one DNOM chart, which plots only the deviation from each target. When is that one chart not fair to all the part numbers?",
@@ -1681,15 +1681,15 @@ export default {
           "why": "DNOM assumes a common spread; with different spreads, use a standardised chart."
         },
         {
-          "q": "A sensor logs a temperature every second and consecutive readings hang together. Which approach fits?",
+          "q": "A sensor measures a temperature every second. Each reading looks a lot like the one before, because the product does not change that fast. So an ordinary control chart gives many false alarms. Which approach fits?",
           "options": [
-            "Keep the normal limits and simply accept the frequent alarms",
-            "Widen the limits until the alarms stop",
-            "Sample less often, or chart the residuals of a model",
-            "Switch to a p chart of out-of-spec seconds"
+            "Keep the ordinary limits and accept the many alarms",
+            "Keep widening the limits until the alarms stop",
+            "Measure less often, or plot only the unexpected part",
+            "Chart the number of seconds outside the requirement"
           ],
-          "answer": "Sample less often, or chart the residuals of a model",
-          "why": "Both remove the dependence between points that makes normal limits too narrow."
+          "answer": "Measure less often, or plot only the unexpected part",
+          "why": "Readings right after each other differ little, so the chart gets limits that are too narrow. If you measure less often, you see the real variation. You can also let a model predict the next value and plot what is left over: the residual."
         },
         {
           "q": "On a DNOM chart part numbers share one chart: for each you plot the deviation from its own target. Which part numbers may share such a chart? Select all that apply.",
@@ -1730,7 +1730,7 @@ export default {
               "What is left after a model is taken out"
             ]
           ],
-          "why": "A short run is too small for limits, DNOM subtracts the target, a standardised chart also divides by sigma, and a residual is what a model leaves."
+          "why": "One small batch is too short for limits of its own, so you put parts together on a DNOM chart. If one part varies much more than another, you also divide by sigma. You use a residual when readings look a lot like the one before."
         }
       ],
       "situation": {
@@ -1769,15 +1769,15 @@ export default {
       "title": "Reading a capability report",
       "pre": [
         {
-          "q": "A capability report on 125 parts shows 0 parts out of spec, but an “expected overall” of 900 ppm (parts per million). Which number tells you more about next month?",
+          "q": "Of 125 measured parts, none falls outside the requirements. The report also looks at how widely the readings spread, and so expects 900 bad parts per million. Which number tells you more about next month?",
           "options": [
-            "The expected ppm from the fitted spread",
-            "The 0 parts out of spec, as it is real data",
-            "Neither, a report on 125 parts means nothing",
-            "Both equally, as they come from the same 125 parts"
+            "The 900 per million, because it uses the whole spread",
+            "The 0, because at least those parts were really measured",
+            "Neither of them, because 125 parts tell you nothing",
+            "Both equally, because they come from the same parts"
           ],
-          "answer": "The expected ppm from the fitted spread",
-          "why": "Zero out of 125 is consistent with thousands of ppm; the fitted spread predicts the tails, if the data is stable and the curve fits."
+          "answer": "The 900 per million, because it uses the whole spread",
+          "why": "At 900 per million you would not expect a single bad part in 125, so that 0 proves little. The spread shows how close the readings come to the limit. The prediction only holds if the process stays stable and the curve fits."
         }
       ],
       "parts": [
@@ -1974,15 +1974,15 @@ export default {
       "title": "Cpk versus Ppk, and stable before capable",
       "pre": [
         {
-          "q": "A supplier reports Cpk 1.8 but Ppk 0.9 on the same data. Both are capability indices: how well the spread fits inside the tolerance. What does that tell you?",
+          "q": "A supplier reports Cpk 1.8 and Ppk 0.9 for the same process. Both say how comfortably it fits within the requirements. Cpk looks at parts made right after each other, Ppk at all parts over the whole period. What does the difference say?",
           "options": [
             "The process mean is too close to the nearest limit",
-            "The gauge adds so much noise that both are unreliable",
-            "The spec limits are so wide that both indices lose their meaning",
-            "The process shifts over time: capable short term, not overall"
+            "The gauge measures so badly that both figures are useless",
+            "The requirements are so wide that both figures say nothing",
+            "The process shifts: fine for a while, not in the long run"
           ],
-          "answer": "The process shifts over time: capable short term, not overall",
-          "why": "Cpk uses the spread within subgroups; Ppk the total spread. A big gap means variation between subgroups."
+          "answer": "The process shifts: fine for a while, not in the long run",
+          "why": "Parts made right after each other are very alike, but over the whole period they differ a lot. So something changes over time, such as a lot, a setting or a shift. An average too close to the limit would lower both figures."
         }
       ],
       "parts": [
@@ -2076,16 +2076,16 @@ export default {
       "said": "What engineers say: “Cpk two from one morning means nothing. Show me Ppk over five weeks and three lots.”",
       "recall": [
         {
-          "q": "Which sigma (standard deviation) does Ppk use?",
-          "hint": "The P indices are about what the customer receives over a longer time. Which spread goes with that?",
+          "q": "Ppk is a figure for what the customer gets over a longer time: how comfortably does the process fit within its requirements? Which standard deviation do you use for it?",
+          "hint": "The customer does not only get the parts of one quiet hour. So which parts all belong to it?",
           "options": [
-            "The within-subgroup sigma estimated from R-bar / d2",
-            "The overall standard deviation of all the data",
-            "The tolerance width divided by six",
-            "The sigma of the gauge, taken from its gauge R&R study"
+            "The one within groups of parts made right after each other",
+            "The one of all the readings together, over the whole period",
+            "The width of the tolerance, divided by six",
+            "The one of the gauge, from a separate gauge study"
           ],
-          "answer": "The overall standard deviation of all the data",
-          "why": "Ppk reflects total performance, including variation between subgroups."
+          "answer": "The one of all the readings together, over the whole period",
+          "why": "The customer gets all the parts, also those made after a changeover or from another lot. That difference shows only in the spread over the whole period. If you take groups made right after each other you miss it: that is what Cpk does."
         },
         {
           "q": "A diameter has an upper limit of 10.30 mm and a lower limit of 9.70 mm. The process averages 10.10 mm. Cpk divides a certain distance by three times the short-term sigma. Which distance?",
@@ -2097,65 +2097,65 @@ export default {
             "0.10 mm, half the distance to the mean"
           ],
           "answer": "0.20 mm, the distance to the nearest limit",
-          "why": "Cpk uses the distance from the mean to the nearest spec limit, here the upper limit at 0.20 mm."
+          "why": "The upper limit is the closest: 10.30 − 10.10 = 0.20 mm. That is where it goes wrong first if the process shifts, so that side sets the figure. If you move the mean to the middle, 10.00, Cpk rises without any change in the spread."
         },
         {
-          "q": "The control chart of a characteristic shows several special-cause signals. The customer asks for a capability study. What do you do first?",
+          "q": "The control chart of a dimension gives several signals: something keeps changing in the process. The customer asks for a Cpk, a figure for how well the process fits within the requirements. What do you do first?",
           "options": [
-            "Report Cpk now, since that is what the customer asked for",
-            "Get it stable first; the index would predict nothing",
-            "Remove the signal points from the data, then calculate Cpk",
-            "Report Ppk instead, because it already includes the full spread"
+            "Give the Cpk now, since the customer asks for it",
+            "Find the causes of the signals and remove them",
+            "Leave out the signal points, then work out the Cpk",
+            "Give a figure over the whole month, as that counts more data"
           ],
-          "answer": "Get it stable first; the index would predict nothing",
-          "why": "Without stability there is no single process to describe; next month can differ."
+          "answer": "Find the causes of the signals and remove them",
+          "why": "A Cpk predicts something only if the process does the same tomorrow as today. That is not so here. Leaving out signal points makes the figure prettier, but the cause comes back. Tell the customer that you will stabilise first."
         },
         {
-          "q": "A centred process with normally distributed data has Cpk 1.33. Roughly how many parts per million fall outside the spec?",
+          "q": "A process sits midway between its limits and the readings are bell-shaped. At Cpk 1 each limit lies three sigma (standard deviations) from the middle. This process has Cpk 1.33. Roughly how many parts fall outside?",
           "options": [
-            "About 2,700 ppm",
-            "About 63 ppm",
-            "About 0.6 ppm",
-            "About 630 ppm"
+            "2,700 per million, because the limit is at three sigma",
+            "63 per million, because the limit is at four sigma",
+            "0.6 per million, because the limit is at five sigma",
+            "630 per million, because the limit is at 3.4 sigma"
           ],
-          "answer": "About 63 ppm",
-          "why": "Cpk 1.33 means 4 sigma to each limit; about 32 ppm per side, 63 in total."
+          "answer": "63 per million, because the limit is at four sigma",
+          "why": "1.33 × 3 = 4, so each limit lies at four sigma. There about 32 parts per million fall outside on each side, 63 together. At Cpk 1 it is 2,700: one sigma of extra room saves a great many rejects."
         },
         {
-          "q": "A Cpk of 1.33 is quoted from 30 parts. Roughly how uncertain is that number at 95% confidence?",
+          "q": "A Cpk of 1.33 from 120 parts can be off by about 0.18. Only with four times as many parts does that margin halve. Your Cpk of 1.33 comes from just 30 parts. How big is the margin then?",
           "options": [
-            "Within about ±1.00",
-            "Within about ±0.01",
-            "Within about ±0.05",
-            "Within about ±0.35"
+            "About 1.00",
+            "About 0.01",
+            "About 0.05",
+            "About 0.35"
           ],
-          "answer": "Within about ±0.35",
-          "why": "Statisticians put the 95% confidence range of a Cpk of 1.33 from 30 parts at roughly ±0.35, a wide margin."
+          "answer": "About 0.35",
+          "why": "A quarter of the parts gives double the margin: roughly 0.35. The real Cpk then lies somewhere between 1.0 and 1.7, so from mediocre to excellent. So whenever you see a Cpk, ask how many parts were measured."
         }
       ],
       "practice": [
         {
-          "q": "Customers in the car industry set demands on process studies. What is the usual demand in each situation?",
+          "q": "Customers in the car industry want proof that a process fits comfortably within the requirements. Ppk and Cpk express that: higher is better. What do they usually ask for in each situation?",
           "kind": "match",
           "pairs": [
             [
-              "Initial process study before launch",
+              "The first trial, before production starts",
               "Ppk of 1.67 or more"
             ],
             [
-              "Ongoing production",
+              "A production that has been running for a while",
               "Cpk of 1.33 or more"
             ],
             [
-              "Machine study",
-              "At least 50 parts"
+              "A short test of the machine alone",
+              "At least 50 parts in a row"
             ],
             [
-              "Process study",
-              "About 100 readings in 25 subgroups"
+              "A trial of the whole process, over a longer time",
+              "About 100 readings, spread over 25 moments"
             ]
           ],
-          "why": "Typical automotive demands: Ppk 1.67 before launch and Cpk 1.33 in production. A machine study wants at least 50 parts, a process study about 100 readings in 25 subgroups."
+          "why": "Before launch there is little experience, so the bar is higher. A machine test is short: only the machine counts. A process trial must also see shifts, lots and changeovers, so you spread it over many moments."
         },
         {
           "q": "A process makes parts and you are going to work on it. In what order do you tackle it?",
@@ -2327,30 +2327,30 @@ export default {
           "why": "With a single upper limit only the distance from the mean to that limit counts, which is Cpu."
         },
         {
-          "q": "A plant monitors four characteristics on stable machines. Which characteristic is typically not normally distributed?",
+          "q": "You get a bell shape when a size can turn out slightly too big as easily as slightly too small. A plant monitors four characteristics. Which one usually does not give a bell shape?",
           "options": [
-            "The diameter of a turned shaft",
-            "Flatness of a milled surface",
-            "The length of a sawn bar, symmetric around the target",
-            "The fill weight of a bag, bell-shaped around the target"
+            "The diameter of a steel shaft that is turned on a lathe",
+            "How far a milled surface deviates from perfectly flat",
+            "The length of a bar that is sawn to size",
+            "How much a filled bag weighs, slightly more or less"
           ],
-          "answer": "Flatness of a milled surface",
-          "why": "Flatness is bounded at zero and usually skewed with a tail upward."
+          "answer": "How far a milled surface deviates from perfectly flat",
+          "why": "Better than perfectly flat does not exist, so that deviation never drops below zero. Most parts sit close to zero and a few far above it: a skewed shape. A diameter, length or weight can turn out either way."
         },
         {
-          "q": "A histogram of a dimension shows two humps. What is the most likely explanation?",
+          "q": "You put hundreds of readings of one dimension in a bar chart (histogram). You see not one hump but two. What is the most likely explanation?",
           "hint": "One way of working usually gives one hump. With two, what would you ask about where the parts came from?",
           "options": [
-            "The data simply follows a lognormal curve shape",
-            "Two streams are mixed, such as two cavities",
+            "The dimension naturally follows a skewed curve",
+            "Parts from two sources, such as machines, are mixed",
             "The tolerance is too tight for this process",
             "The sample is too small to show the real shape"
           ],
-          "answer": "Two streams are mixed, such as two cavities",
-          "why": "Two humps usually means two populations with different centres."
+          "answer": "Parts from two sources, such as machines, are mixed",
+          "why": "One way of working usually gives one hump, around the average. Two humps mean two averages, for example from two machines or moulds. Split the readings by where they came from and see whether each group leaves one hump."
         },
         {
-          "q": "The percentile method measures the spread as the distance between the 0.135% and 99.865% points of the distribution. For normally distributed data, how wide is that?",
+          "q": "With bell-shaped data, 99.73% of the parts lie within three sigma on either side of the middle. The percentile method measures the width from the 0.135% point to the 99.865% point. How wide is that with such data?",
           "options": [
             "2σ",
             "4σ",
@@ -2358,18 +2358,18 @@ export default {
             "8σ"
           ],
           "answer": "6σ",
-          "why": "Those points lie at minus and plus 3σ for a normal distribution."
+          "why": "Between those two points lie 99.865 − 0.135 = 99.73% of the parts. That is three sigma to the left and three to the right, six together. The method also works with skewed data, because there you look up the same points instead of using sigma."
         },
         {
-          "q": "On a probability plot the points follow the line in the middle but bend away at the top. What does that say?",
+          "q": "You choose a curve to predict how many parts will be too big. In a check plot (probability plot), readings that fit the curve lie on a straight line. The largest readings bend away from the line. What does that say?",
           "options": [
-            "The upper tail is not what the model expects",
-            "The data fit the model perfectly",
-            "The gauge is too coarse",
-            "The sample is too small to plot the data"
+            "The curve does not fit the largest parts",
+            "The readings fit the curve well",
+            "The gauge rounds off too coarsely",
+            "There are too few readings for a plot"
           ],
-          "answer": "The upper tail is not what the model expects",
-          "why": "A bend at the top means the tail does not behave as the chosen distribution predicts, and that is where the limit sits."
+          "answer": "The curve does not fit the largest parts",
+          "why": "It is the largest parts that decide how many fall outside the upper limit. If the curve is wrong there, your prediction of the rejects is wrong too, even if the middle fits well. Then choose another curve."
         }
       ],
       "practice": [
@@ -2394,7 +2394,7 @@ export default {
               "One limit, for example an upper limit only"
             ]
           ],
-          "why": "Lognormal and Weibull have long tails, the percentile method measures the spread between two percentiles, a probability plot shows the fit and a one-sided spec has one limit."
+          "why": "If your data has a long tail, a bell curve predicts the rejects wrongly. You choose a shape that does fit and check it with a probability plot. Or you take the percentiles, because they work with any shape."
         },
         {
           "q": "The variation of a process itself has the ordinary bell shape (normally distributed). What can still make the measured data look different? Select all that apply.",
@@ -2454,7 +2454,7 @@ export default {
       "title": "Capability requirements: what to ask and what to believe",
       "pre": [
         {
-          "q": "A supplier advertises its process as “six sigma, 3.4 ppm”. Six Sigma assumes the process mean drifts somewhat in the long run. How far is the nearest spec limit then from that mean?",
+          "q": "A supplier calls its process “six sigma”: from the mean to the limit is six standard deviations (σ). The convention is that in the long run the mean shifts 1.5σ towards that limit. How far away is the limit then?",
           "options": [
             "4.5σ",
             "3σ",
@@ -2462,7 +2462,7 @@ export default {
             "7.5σ"
           ],
           "answer": "4.5σ",
-          "why": "The convention assumes the mean drifts 1.5σ in the long run: 6 − 1.5 = 4.5σ, which gives 3.4 ppm on one side."
+          "why": "6 − 1.5 = 4.5σ. At that distance 3.4 per million fall outside the limit, the well-known figure from the adverts. Without the shift it would be far fewer. So ask a supplier whether the shift was measured or assumed."
         }
       ],
       "parts": [
@@ -2557,19 +2557,19 @@ export default {
       "said": "What engineers say: “Cpk on 48 dimensions from 30 parts? Let’s agree which ones matter and judge them on Ppk over real production.”",
       "recall": [
         {
-          "q": "A process has Cp 1.50 but Cpm 1.0. Its mean sits well off target, and every part is inside the spec. What does the gap say?",
+          "q": "All parts fall within the requirements, but the mean lies far from the target. The figure that looks only at the spread is good (Cp 1.50). The figure that also counts the distance to the target is low (Cpm 1.0). What do you learn from that?",
           "hint": "Everything is inside spec, yet one index scores lower. What does that index see that the other does not?",
           "options": [
-            "The process was sampled too briefly for Cp to be trusted",
-            "Cpm counts the parts outside the spec twice",
-            "Being off target costs capability even inside the spec",
-            "Cp has been worked out with the wrong tolerance width"
+            "The process was measured too briefly to trust the 1.50",
+            "The second figure counts rejected parts twice",
+            "Running off target costs quality, even without rejects",
+            "The 1.50 was worked out with the wrong tolerance"
           ],
-          "answer": "Being off target costs capability even inside the spec",
-          "why": "Cpm adds the distance to the target to the spread, so an off-centre mean lowers it even when every part is inside the spec."
+          "answer": "Running off target costs quality, even without rejects",
+          "why": "A part close to the limit is accepted, but it often fits or works less well than one on target. Cpm shows that, Cp does not. The spread is already small here, so moving the mean is enough."
         },
         {
-          "q": "A supplier calls its process “five sigma”, with the usual assumption that the mean drifts 1.5σ in the long run. Roughly what long-term Ppk is that?",
+          "q": "A supplier calls its process “five sigma”: five standard deviations (σ) to the limit. In the long run 1.5σ is assumed to be lost from that. Ppk is what remains, divided by 3σ. Which Ppk goes with it?",
           "options": [
             "About 0.8",
             "About 1.2",
@@ -2577,18 +2577,18 @@ export default {
             "About 2.5"
           ],
           "answer": "About 1.2",
-          "why": "Five sigma minus the conventional 1.5 shift leaves 3.5σ to the nearest limit; divided by 3 that is a Ppk of roughly 1.17."
+          "why": "What remains is 5 − 1.5 = 3.5σ, and 3.5 divided by 3 is about 1.2. “Five sigma” sounds impressive, but it lies below the Ppk of 1.33 that many customers ask for. Always convert a slogan like that."
         },
         {
-          "q": "A bore is machined with planned tool wear. Why does a Cpk from 30 consecutive parts mislead?",
+          "q": "A tool makes holes and wears as planned. So the size drifts slowly until the tool is changed after 500 parts. Someone measures 30 parts in a row and works out how well the process fits within the requirements. Why does that mislead?",
           "options": [
-            "Thirty consecutive parts overestimate the spread",
-            "Tool wear makes the gauge read too high",
-            "Cpk cannot be used on bores at all",
-            "The sample covers only a sliver of one tool life"
+            "Thirty parts in a row exaggerate the spread",
+            "The tool wear makes the gauge read too high",
+            "Such a calculation cannot be used for holes",
+            "You see only a small piece of the drift"
           ],
-          "answer": "The sample covers only a sliver of one tool life",
-          "why": "The drift through the tolerance happens over the whole tool life; 30 parts see almost none of it."
+          "answer": "You see only a small piece of the drift",
+          "why": "In 30 parts the tool hardly wears, so they are very alike and the figure looks good. Over 500 parts the size shifts much further. So measure parts from just after one change to just before the next."
         },
         {
           "q": "A customer puts a capability requirement in the contract, such as “Cpk at least 1.33”. What must it state besides that number?",
@@ -2602,21 +2602,21 @@ export default {
           "why": "Without sample, period and consequence, any index can be met with a flattering short study."
         },
         {
-          "q": "A customer wants proof that your process can stay within spec (capability) for parts you make only a few hundred times a year. Which responses make sense? Select all that apply.",
+          "q": "You make a part only a few hundred times a year. The customer wants to see a Cpk, a figure for how comfortably the process fits within the requirements. Which responses make sense? Select all that apply.",
           "kind": "all",
           "options": [
-            "Agree a plan when the customer accepts a Cpk of 1.33 to 1.67",
-            "Accept capability measured on sorted data",
-            "Rely on a machine study and a strong control plan",
-            "Demand Cpk from 30 parts on the dimension",
-            "Weigh the cost of reaching a Cpk of 1.67 against 100% inspection"
+            "Agree a plan if the customer accepts a Cpk of 1.33 to 1.67",
+            "Accept a Cpk for which bad parts were removed beforehand",
+            "Rely on a test of the machine and a strict control plan",
+            "Let a Cpk from 30 parts count as hard proof",
+            "Weigh which costs more: reaching a Cpk of 1.67 or checking everything"
           ],
           "answers": [
-            "Agree a plan when the customer accepts a Cpk of 1.33 to 1.67",
-            "Rely on a machine study and a strong control plan",
-            "Weigh the cost of reaching a Cpk of 1.67 against 100% inspection"
+            "Agree a plan if the customer accepts a Cpk of 1.33 to 1.67",
+            "Rely on a test of the machine and a strict control plan",
+            "Weigh which costs more: reaching a Cpk of 1.67 or checking everything"
           ],
-          "why": "For rare parts a machine study and control plan must do, and cost against inspection and a plan with the customer are the manager’s levers. Sorted data never proves capability."
+          "why": "With so few parts a Cpk is uncertain. A machine test and a control plan then give more to hold on to, and the bar and the cost can be discussed. If you remove bad parts first, the Cpk shows a process that does not exist."
         }
       ],
       "practice": [
@@ -2641,7 +2641,7 @@ export default {
               "An index that also punishes distance from the target"
             ]
           ],
-          "why": "Special characteristics carry the risk, the 1.5-sigma shift is a convention, time-dependent models cover planned drift and Cpm adds distance from the target."
+          "why": "If a special characteristic goes wrong, it touches safety or the law, so that is where the customer asks for the most proof. The 1.5 sigma is a convention, not a measurement. Cpm drops when you run off target, even without rejects."
         }
       ],
       "situation": {
@@ -2813,21 +2813,21 @@ export default {
           "why": "A used chart shows reactions; a perfectly neat chart without notes is often filled in afterwards."
         },
         {
-          "q": "Which statements about subgroups are right? Select all that apply.",
+          "q": "For a control chart you measure a small group of parts each time (a subgroup) and plot the average. Which statements about such a group are right? Select all that apply.",
           "kind": "all",
           "options": [
-            "Bigger subgroups see smaller shifts",
-            "A subgroup mixes parts from several machines",
-            "Bigger subgroups cost more measuring time",
-            "A subgroup is the output of a full shift",
-            "A subgroup is a few consecutive parts from one stream"
+            "Bigger groups show smaller shifts",
+            "You mix parts from several machines in it",
+            "Bigger groups cost more measuring time",
+            "You spread the parts over a whole shift",
+            "You take parts from one machine, made in a row"
           ],
           "answers": [
-            "Bigger subgroups see smaller shifts",
-            "Bigger subgroups cost more measuring time",
-            "A subgroup is a few consecutive parts from one stream"
+            "Bigger groups show smaller shifts",
+            "Bigger groups cost more measuring time",
+            "You take parts from one machine, made in a row"
           ],
-          "why": "Subgroups are usually 3 to 5 consecutive parts from one stream. Bigger ones see smaller shifts but cost more time."
+          "why": "Take 3 to 5 parts in a row from one machine. Then they differ only by chance, and a real change between two groups stands out. If you mix machines or a whole shift, that change is already inside the group."
         }
       ],
       "practice": [
@@ -2852,7 +2852,7 @@ export default {
               "The first part after a setup, measured before the run continues"
             ]
           ],
-          "why": "A product characteristic sits on the part, a process parameter drives it, the sampling frequency sets the parts at risk and a first-off check catches setup errors."
+          "why": "A parameter such as press force can be corrected before there is a bad part; a characteristic only shows on the product. If you measure once an hour, a whole hour of production is suspect after a signal. The first-piece check finds a setting error after one part."
         }
       ],
       "situation": {
@@ -2994,7 +2994,7 @@ export default {
       "said": "What engineers say: “Stop touching it every part. You’re adding your own variation on top of the machine’s.”",
       "recall": [
         {
-          "q": "In the funnel experiment you drop marbles through a funnel and aim at a point. After every drop you move the funnel to make up for the last miss. How much larger does the spread of the marbles become?",
+          "q": "You drop marbles through a funnel onto a point. After each drop you move the funnel to make up for the last miss. That doubles the variance, the square of the standard deviation. How much larger does the standard deviation become?",
           "options": [
             "It stays the same",
             "About 20% larger",
@@ -3002,7 +3002,7 @@ export default {
             "A spread about twice as large"
           ],
           "answer": "About 41% larger",
-          "why": "Correcting after every drop doubles the variance, which makes the standard deviation about 41% larger."
+          "why": "The square root of 2 is about 1.41, so 41% more. A miss is chance. If you move the funnel for it, you add the chance of the last drop to that of the next. The same happens when you adjust a machine after each part."
         },
         {
           "q": "When should an operator adjust a stable process?",
@@ -3027,15 +3027,15 @@ export default {
           "why": "The problem may have started any time after the last good check; those parts are suspect."
         },
         {
-          "q": "An in-process gauge corrects the CNC offset after every single part, based on that one reading. What is the risk?",
+          "q": "A lathe is running steadily. From now on a gauge in the machine adjusts it automatically after each part, based on that one reading. What is the risk?",
           "options": [
-            "No risk, since a gauge in the machine measures better than a person",
-            "It chases noise and adds variation",
-            "It costs cycle time, but quality stays the same",
-            "It wears the gauge out faster through the constant measuring"
+            "Little, because the machine measures better than a person",
+            "The correction follows chance and makes the spread bigger",
+            "It costs time per part, but the size stays just as good",
+            "The gauge wears faster, because it touches the parts"
           ],
-          "answer": "It chases noise and adds variation",
-          "why": "Single readings are mostly noise; correcting on them is automated tampering."
+          "answer": "The correction follows chance and makes the spread bigger",
+          "why": "One part is usually off by chance. If you adjust for that, you shift a process that was fine, a thousand times a day. Let the automation step in only when several readings point the same way."
         },
         {
           "q": "Which of these are tampering? Select all that apply.",
@@ -3076,7 +3076,7 @@ export default {
               "Who does what, and how fast, after a signal"
             ]
           ],
-          "why": "Tampering chases noise, the funnel experiment shows its cost, wear compensation handles known drift and a reaction plan turns a signal into action."
+          "why": "A stable process gets worse when you adjust after every miss; the funnel experiment shows that. Wear is not chance but a known drift, so for that you may correct. After a signal the reaction plan says what you do."
         }
       ],
       "situation": {
@@ -3119,15 +3119,15 @@ export default {
       "title": "Reading patterns and finding the cause",
       "pre": [
         {
-          "q": "On an X-bar chart, almost every point hugs the centre line for weeks; no point comes near the limits. What is the most likely explanation?",
+          "q": "On a control chart of averages, almost every point lies close to the centre line for weeks. The limits were worked out from the differences within each group of parts. What is the most likely explanation?",
           "options": [
-            "The process has become far better than before",
+            "The process has become much better, so the points lie closer together",
             "The operators adjust the machine very skilfully and very often",
-            "Each subgroup mixes streams, so the limits are too wide",
+            "Each group mixes parts from two machines, so the limits are too wide",
             "The gauge is far more precise than needed"
           ],
-          "answer": "Each subgroup mixes streams, so the limits are too wide",
-          "why": "When each subgroup holds several streams, the range is inflated and the limits sit far from the plotted averages."
+          "answer": "Each group mixes parts from two machines, so the limits are too wide",
+          "why": "Ordinary points fill the space between the limits. If they do not, the limits are too far away. That happens because each group contains the fixed difference between the machines. Such a chart looks good but misses a real shift."
         }
       ],
       "parts": [
@@ -3230,29 +3230,29 @@ export default {
             "Two streams take turns between subgroups"
           ],
           "answer": "Two streams take turns between subgroups",
-          "why": "That is the mixture pattern: alternating subgroups from two machines or settings sit high and low."
+          "why": "One machine keeps making parts slightly too big, the other slightly too small. Their points alternate: high, low, high. There is almost nothing in the middle, because neither runs there. Give each machine a chart of its own."
         },
         {
           "q": "On a chart of averages the line climbs steadily for hours, then drops at each tool change. What is the most likely cause?",
           "options": [
-            "Wear of the tool",
-            "A gauge that drifts",
-            "Two cavities mixed",
-            "Operator fatigue"
+            "The tool wears while it is working",
+            "The gauge drifts in the course of the day",
+            "Parts from two machines are mixed up",
+            "The operator gets tired during the shift"
           ],
-          "answer": "Wear of the tool",
-          "why": "A rising sawtooth that resets at each tool change is the classic wear pattern."
+          "answer": "The tool wears while it is working",
+          "why": "The size climbs slowly and jumps back as soon as a new tool goes in. So it is the tool: the cutting edge wears and removes a little less each time. Fatigue or a drifting gauge would not stop at a tool change."
         },
         {
           "q": "A team writes down briefly what it found and did for every signal on the control chart. What do those notes give after a few months?",
           "options": [
-            "New control limits for the chart",
-            "A Pareto of the real causes",
-            "A list of operators to retrain",
-            "A new set of signal rules"
+            "New control limits to update the chart with",
+            "A list of the causes that come back most often",
+            "A list of operators who need extra training",
+            "New rules for what counts as a signal"
           ],
-          "answer": "A Pareto of the real causes",
-          "why": "Each signal ends in a note of what was found and done; after a few months the notes rank the real causes by frequency."
+          "answer": "A list of the causes that come back most often",
+          "why": "One note solves one signal. Count them after a few months and you see, for example, that half arose at material changes. Such a list in order of number is called a Pareto, and it tells you where improving pays off most."
         },
         {
           "q": "A chart shows a signal and nobody knows why. Why keep a process log beside the control chart?",
@@ -3306,7 +3306,7 @@ export default {
               "Two streams taking turns between subgroups"
             ]
           ],
-          "why": "Each pattern hints at a kind of cause: a change, wear, a repeating rhythm or alternating streams."
+          "why": "The shape tells you where to look. With a jump you ask what changed at that moment, with a trend what wears or warms up. If the pattern keeps returning, look for something with the same rhythm, such as the shift change."
         }
       ],
       "situation": {
@@ -3353,7 +3353,7 @@ export default {
             "Keep the charts that matter and make each signal end in a note"
           ],
           "answer": "Keep the charts that matter and make each signal end in a note",
-          "why": "Too many charts and no habit of reacting is the usual failure; fewer charts with real reactions beats more charts."
+          "why": "With 120 charts there are more signals than anyone can look into, so people learn to ignore them. With fewer charts each signal can get attention. Software or an extra auditor makes more signals visible but does not solve any."
         }
       ],
       "parts": [
@@ -3448,19 +3448,19 @@ export default {
       "said": "What engineers say: “A hundred and forty charts and nine percent reaction. Let’s run eighty charts that people actually react to.”",
       "recall": [
         {
-          "q": "A plant checks for how many control chart signals a reaction and cause were recorded: 95%. What does that suggest?",
+          "q": "A plant counts for how many signals on its control charts someone wrote down what the cause was and what they did. It is 95%. What does that say?",
           "hint": "Look at what is counted: for how many of the signals something is recorded. What does a high share then say about the charts?",
           "options": [
-            "The software has too many alarms",
-            "The signals are rare because the limits are too wide",
-            "The charts steer the process",
-            "The charts are decoration"
+            "The software gives the operators too many alarms",
+            "There are few signals, because the limits are too wide",
+            "The charts are really used to steer the process",
+            "The charts are mainly filled in for show"
           ],
-          "answer": "The charts steer the process",
-          "why": "Above 90% of signals with a recorded reaction and cause, the charts steer; a rate near 9% would mean decoration."
+          "answer": "The charts are really used to steer the process",
+          "why": "At nearly every signal someone went to look and did something about it. Then a chart helps to prevent faults. If only 1 in 10 signals has a note, points are being plotted for show. This percentage says nothing about the number of signals."
         },
         {
-          "q": "A plant wants to replace a control chart with a check done only now and then (a periodic audit). For which characteristic is that best?",
+          "q": "A plant wants to replace the control chart of one characteristic with a check now and then. Ppk says how comfortably a process fits within the requirements; 1.33 is common. For which characteristic is that best?",
           "hint": "A periodic audit looks far less often. For which characteristic is the risk of that smallest?",
           "options": [
             "A characteristic stable for a year with Ppk above 2",
@@ -3469,7 +3469,7 @@ export default {
             "A characteristic with a Ppk of 1.1 and frequent signals"
           ],
           "answer": "A characteristic stable for a year with Ppk above 2",
-          "why": "Long stability with a very high Ppk means the chart rarely tells you anything new; the others still need watching."
+          "why": "A year without change and plenty of room to the limit: there the chart tells you almost nothing new. With the others things can go wrong quickly. A safety characteristic with a signal or a new process needs looking at often."
         },
         {
           "q": "Under IATF 16949, what does an auditor want to see beside the control chart?",
@@ -3534,7 +3534,7 @@ export default {
               "Asks for reaction plans, not just charts"
             ]
           ],
-          "why": "The reaction rate measures use, a periodic audit replaces idle charts, a person in the loop acts on alarms and IATF 16949 asks for evidence of reactions."
+          "why": "The reaction rate shows whether charts are used: a low figure means plotting points for show. If a process has long been stable, an audit is enough. An alarm only helps if someone is allowed to step in, and the standard asks for proof of that."
         }
       ],
       "situation": {

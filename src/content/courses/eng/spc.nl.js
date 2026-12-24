@@ -107,26 +107,26 @@ export default {
           "why": "Varianties tellen op, dus de metingen zijn iets breder dan het proces: zo’n 0,013 mm. Spreidingen tellen niet direct op en toevallige ruis valt niet weg."
         },
         {
-          "q": "Op een stelring met bekende maat leest een binnenmeter gemiddeld 0,004 mm te groot. Welke fout is dat?",
+          "q": "Een ring is 50,000 mm wijd. Je meet hem tien keer met een binnenmeter: soms 50,003, soms 50,005 mm, door elkaar genomen 50,004 mm. Welke soort meetfout valt hier het meest op?",
           "options": [
-            "Bias",
-            "Herhaalbaarheid",
-            "Reproduceerbaarheid",
-            "Lineariteit"
+            "Bias: het gemiddelde ligt naast de echte waarde",
+            "Herhaalbaarheid: dezelfde persoon krijgt sterk wisselende waarden",
+            "Reproduceerbaarheid: twee mensen krijgen iets anders",
+            "Lineariteit: de fout groeit mee met de maat die je meet"
           ],
-          "answer": "Bias",
-          "why": "Een vaste gemiddelde afwijking van de referentiewaarde is bias. Herhaalbaarheid en reproduceerbaarheid gaan over spreiding; lineariteit is bias die over het bereik verandert."
+          "answer": "Bias: het gemiddelde ligt naast de echte waarde",
+          "why": "Het gemiddelde ligt 0,004 mm naast de echte maat, en dat heet bias. Vaker meten helpt niet: elke meting zit er even ver naast. Je lost het op door het meetmiddel bij te stellen."
         },
         {
-          "q": "Een hoogtemeter leest goed bij 10 mm maar 0,01 mm te hoog bij 90 mm. Hoe heet dat?",
+          "q": "Een hoogtemeter leest een blok van 10 mm goed, maar een blok van 90 mm 0,01 mm te hoog. Welke soort meetfout is dat?",
           "options": [
-            "Herhaalbaarheid, want het herhaalt zich",
-            "Reproduceerbaarheid tussen mensen",
-            "Stabiliteit over de week",
-            "Lineariteit over het bereik"
+            "Herhaalbaarheid: dezelfde persoon meet telkens iets anders",
+            "Reproduceerbaarheid: twee mensen meten iets anders",
+            "Stabiliteit: de fout loopt in de loop van weken op",
+            "Lineariteit: de fout hangt af van de gemeten maat"
           ],
-          "answer": "Lineariteit over het bereik",
-          "why": "Bias die verandert met de maat die je meet, is een lineariteitsfout."
+          "answer": "Lineariteit: de fout hangt af van de gemeten maat",
+          "why": "De fout is klein bij kleine maten en groter bij grote. Dat heet een lineariteitsfout. Controleer een meetmiddel daarom over het hele bereik dat je gebruikt: een controle bij 10 mm had deze fout gemist."
         },
         {
           "q": "Een operator meet een twijfelachtig onderdeel steeds opnieuw tot de uitlezing binnen spec valt. Wat doet dat?",
@@ -140,20 +140,20 @@ export default {
           "why": "De uitlezing houden die je wilt zien, maakt van meetruis goedgekeurde foute stuks. Lang genoeg meten en elke twijfelaar slaagt."
         },
         {
-          "q": "Metingen van dezelfde master spreiden meer dan verwacht. Welke fouten gaan over spreiding en niet over een afwijking? Selecteer alles wat past.",
+          "q": "Je meet hetzelfde ijkstuk heel vaak en de uitkomsten lopen meer uiteen dan verwacht. Welke soorten meetfout zorgen voor zulk uiteenlopen? Selecteer alles wat past.",
           "kind": "all",
           "options": [
-            "Herhaalbaarheid",
-            "Bias",
-            "Reproduceerbaarheid",
-            "Stabiliteit",
-            "Lineariteit"
+            "Herhaalbaarheid: één persoon krijgt telkens iets anders",
+            "Bias: het gemiddelde ligt een vast stuk naast de echte maat",
+            "Reproduceerbaarheid: verschillende mensen krijgen iets anders",
+            "Stabiliteit: het gemiddelde schuift in weken langzaam op",
+            "Lineariteit: grote maten zitten er verder naast dan kleine"
           ],
           "answers": [
-            "Herhaalbaarheid",
-            "Reproduceerbaarheid"
+            "Herhaalbaarheid: één persoon krijgt telkens iets anders",
+            "Reproduceerbaarheid: verschillende mensen krijgen iets anders"
           ],
-          "why": "Herhaalbaarheid en reproduceerbaarheid beschrijven hoeveel metingen spreiden. Bias, stabiliteit en lineariteit zijn afwijkingen van het gemiddelde."
+          "why": "Herhaalbaarheid en reproduceerbaarheid zeggen hoe ver uitkomsten uit elkaar liggen. De andere drie zeggen hoe ver het gemiddelde ernaast zit. Dat verschil telt: een vaste afwijking kun je bijstellen, uiteenlopen niet."
         }
       ],
       "practice": [
@@ -225,7 +225,7 @@ export default {
       "title": "Meetsysteemanalyse voorbij het kopgetal",
       "pre": [
         {
-          "q": "Een gauge R&R-studie (een test van hoeveel een meetmiddel en de mensen die ermee meten variëren) gebruikt 10 onderdelen, allemaal uit één uur productie. Uitkomst: de meetspreiding is 35% van de studievariatie (de spreiding van die 10 onderdelen), maar slechts 8% van de tolerantie. Wat is de meest waarschijnlijke verklaring?",
+          "q": "Je test een meetmiddel met 10 onderdelen uit één uur productie. De meetruis is klein vergeleken met de tolerantie (8%), maar groot vergeleken met de verschillen tussen die 10 onderdelen (35%). Wat is de meest waarschijnlijke verklaring?",
           "options": [
             "Het meetmiddel is versleten en moet eerst worden gerepareerd en gekalibreerd",
             "De operators hebben op verschillende plekken gemeten",
@@ -233,7 +233,7 @@ export default {
             "De tien onderdelen verschillen nauwelijks, dus de meetruis lijkt groot"
           ],
           "answer": "De tien onderdelen verschillen nauwelijks, dus de meetruis lijkt groot",
-          "why": "Procent van de studievariatie vergelijkt het meetmiddel met de spreiding van de onderdelen in de studie; onderdelen uit één uur hebben weinig spreiding."
+          "why": "Onderdelen uit één uur zijn bijna gelijk. Dan blijft er weinig anders over dan het verschil dat het meten zelf maakt. Neem onderdelen van verschillende dagen en partijen, dan vergelijk je eerlijk. Versleten is het meetmiddel niet, want 8% van de tolerantie is goed."
         }
       ],
       "parts": [
@@ -336,7 +336,7 @@ export default {
           "why": "Studievariatie is de spreiding van de gekozen onderdelen; zijn die bijna gelijk, dan lijkt elke meetruis groot."
         },
         {
-          "q": "In een R&R-studie komen herhaalmetingen van een onderdeel bijna identiek uit en het meetmiddel scoort 3% van de tolerantie. Het display springt in stappen van ongeveer een kwart van de tolerantieband. Wat doe je met dit resultaat?",
+          "q": "Een meetmiddel kan alleen stappen tonen van een kwart van de tolerantie. In een test geven herhaalde metingen bijna steeds hetzelfde getal, dus het scoort heel goed. Wat doe je met dit resultaat?",
           "options": [
             "Je wantrouwt de score en herhaalt de studie met een meetmiddel met fijnere stappen",
             "Je accepteert het: identieke herhaalmetingen verwacht je van een herhaalbaar meetmiddel",
@@ -344,7 +344,7 @@ export default {
             "Je vraagt de klant de tolerantie te verruimen, zodat de stappen er klein bij lijken"
           ],
           "answer": "Je wantrouwt de score en herhaalt de studie met een meetmiddel met fijnere stappen",
-          "why": "Identieke herhaalmetingen kunnen komen doordat de stappen te grof zijn om spreiding te tonen, dus die 3% is te mooi. Stappen van een kwart van de band zitten ver boven de regel van tien, een tiende. Middelen voegt geen resolutie toe die het display mist, en een ruimere tolerantie verandert de spec, niet het meetmiddel."
+          "why": "Kleine verschillen verdwijnen in de afronding, dus het meetmiddel lijkt beter dan het is. Als vuistregel is een stap hooguit een tiende van de tolerantie. Middelen helpt niet als het display steeds hetzelfde toont, en een ruimere tolerantie verandert het meetmiddel niet."
         },
         {
           "q": "In een gauge R&R-studie test je hoeveel een meetmiddel en de mensen die ermee meten variëren. De uitkomst is goed: 6% van de tolerantie. Wat kan er dan nog mis zijn met het meetmiddel?",
@@ -436,15 +436,15 @@ export default {
       "title": "Visuele inspectie en attributieve overeenstemming",
       "pre": [
         {
-          "q": "Getrainde inspecteurs bekijken elk onderdeel (100% visuele inspectie) op een bekend defect. Welk deel van de foute onderdelen vangen ze volgens onderzoek doorgaans af?",
+          "q": "Getrainde inspecteurs bekijken de hele dag elk onderdeel op een bekend defect. Welk deel van de foute onderdelen vinden ze volgens onderzoek gemiddeld ongeveer?",
           "options": [
-            "Ongeveer 95%",
-            "Ongeveer 99%",
-            "Ongeveer 80%",
-            "Ongeveer 50%"
+            "Ongeveer 95%: een training voor inspecteurs haalt de meeste missers eruit",
+            "Ongeveer 99%: de onderdelen komen allemaal langs een inspecteur",
+            "Ongeveer 80%: door de dag heen verslapt de aandacht",
+            "Ongeveer 50%: kijken is net zo goed als een munt opgooien"
           ],
-          "answer": "Ongeveer 80%",
-          "why": "Onderzoek naar 100% visuele inspectie vindt vaak zo’n 80% effectiviteit, met een brede spreiding, en minder bij vermoeidheid, zeldzame defecten en snelle lijnen."
+          "answer": "Ongeveer 80%: door de dag heen verslapt de aandacht",
+          "why": "Urenlang hetzelfde bekijken houdt niemand vol: in veel studies glipt ongeveer één op de vijf foute stuks erdoor. Bij vermoeidheid, een snelle lijn of zeldzame defecten zijn het er meer. Reken er dus niet op dat kijken de klant volledig beschermt."
         }
       ],
       "parts": [
@@ -567,15 +567,15 @@ export default {
           "why": "Ook goede inspecteurs missen een deel van wat erlangs komt, in veel studies zo’n 20%, en meer bij vermoeidheid en zeldzame defecten. Een tweede inspecteur helpt, maar maakt het niet perfect. Een 100% inspectie is dus een tijdelijke maatregel: de klant is beschermd terwijl je de oorzaak zoekt en wegneemt."
         },
         {
-          "q": "Inspecteurs zijn het slecht met elkaar eens over een cosmetisch defect. Wat is de beste eerste stap?",
+          "q": "Inspecteurs keuren dezelfde gelakte panelen. De een keurt krassen af die de ander goedvindt. Wat is de beste eerste stap?",
           "options": [
             "Een tweede inspecteur per ploeg die het eerste oordeel controleert",
-            "Grensmonsters en vaste kijkcondities, dan de studie opnieuw",
+            "Voorbeelden van net goed en net fout afspreken, met vast licht",
             "De defectgrens zo aanscherpen dat minder twijfelgevallen erdoor komen",
             "De inspecteurs vervangen door de meest ervaren mensen die er zijn"
           ],
-          "answer": "Grensmonsters en vaste kijkcondities, dan de studie opnieuw",
-          "why": "Slechte overeenstemming betekent meestal dat de standaard onduidelijk is; maak hem beoordeelbaar en meet dan opnieuw."
+          "answer": "Voorbeelden van net goed en net fout afspreken, met vast licht",
+          "why": "Ieder trekt nu zijn eigen grens. Met voorbeelden (grensmonsters) en hetzelfde licht kijkt iedereen naar dezelfde grens. Daarna laat je ze opnieuw keuren om te zien of het hielp. Een extra of ervarener inspecteur heeft zonder die voorbeelden ook weer een eigen grens."
         },
         {
           "q": "Je wilt weten of inspecteurs die onderdelen goed- of afkeuren het met elkaar en met een expert eens zijn. In welke volgorde doe je die overeenstemmingsstudie?",
@@ -586,7 +586,7 @@ export default {
             "Elke inspecteur beoordeelt ze nog een keer, in een nieuwe volgorde",
             "De oordelen worden vergeleken: tussen de rondes, onderling en met de expert"
           ],
-          "why": "Eerst de expertstatus, dan de blinde oordelen en de herhaling, en pas daarna kun je de overeenstemming op drie manieren vergelijken."
+          "why": "Zonder het oordeel van de expert weet je niet wie er gelijk heeft. De inspecteurs mogen het niet zien, anders praten ze het na. De tweede ronde laat zien of iemand het met zichzelf eens is, dus pas daarna kun je alles vergelijken."
         }
       ],
       "practice": [
@@ -761,40 +761,40 @@ export default {
       "said": "Wat engineers zeggen: “Cg is prima, Cgk niet. Hij herhaalt prachtig, hij leest alleen te hoog. Eerst opnieuw nullen, dan pas een R&R.”",
       "recall": [
         {
-          "q": "Je test een meetmiddel op een referentiestuk met bekende maat (een type-1-studie). Cg komt ruim boven de norm van 1,33, maar Cgk blijft er duidelijk onder. Wat zegt dat over het meetmiddel?",
+          "q": "Je meet vijftig keer een ijkstuk waarvan je de maat kent. De score voor hoe dicht de metingen bij elkaar liggen is goed. De score die ook de afstand tot de echte maat meetelt is te laag. Wat zegt dat over het meetmiddel?",
           "options": [
-            "Het spreidt te veel om te gebruiken",
-            "De operators meten verschillend",
-            "Het herhaalt, maar leest naast de master",
-            "De tolerantie is te krap om te meten"
+            "Het geeft telkens een heel ander getal",
+            "De mensen die ermee meten doen het verschillend",
+            "Het geeft bijna steeds hetzelfde, maar zit ernaast",
+            "De tolerantie is te krap voor dit meetmiddel"
           ],
-          "answer": "Het herhaalt, maar leest naast de master",
-          "why": "Cg kijkt naar spreiding en komt erdoor; Cgk telt ook de afwijking van de master mee en zakt. Het meetmiddel is dus stabiel maar zit ernaast."
+          "answer": "Het geeft bijna steeds hetzelfde, maar zit ernaast",
+          "why": "Aan uiteenlopen ligt het niet, want de eerste score is goed. Dan blijft over dat alle metingen er even ver naast zitten. Dat kun je meestal bijstellen. De scores heten Cg (alleen spreiding) en Cgk (spreiding en afwijking)."
         },
         {
-          "q": "Een meetstudie geeft 30% GRR: zo groot is het aandeel van het meten in de totale spreiding, gerekend in standaardafwijkingen. Wat zegt dat over de variantie?",
+          "q": "Van de spreiding in je metingen komt 30% van het meetmiddel, gerekend in standaardafwijkingen. De variantie is het kwadraat van de standaardafwijking. Welk deel van de variantie komt van het meetmiddel?",
           "options": [
-            "Het meetmiddel heeft 30% van de variantie en de onderdelen hebben 70%",
-            "De onderdelen hebben 30% van de variantie en het meetmiddel heeft 70%",
-            "Het meetmiddel heeft maar 9% van de variantie, de onderdelen 91%",
-            "Het meetmiddel laat 30% van de onderdelen afkeuren op de spec"
+            "30%, en de onderdelen zijn goed voor de andere 70%",
+            "70%, en de onderdelen zijn goed voor de andere 30%",
+            "9%, en de onderdelen zijn goed voor de andere 91%",
+            "Geen: 30% is het deel van de stuks dat je afkeurt"
           ],
-          "answer": "Het meetmiddel heeft maar 9% van de variantie, de onderdelen 91%",
-          "why": "Standaardafwijkingen tel je niet op, varianties wel: 0,3² = 0,09, dus het meetmiddel heeft 9% van de variantie en de onderdelen 91%."
+          "answer": "9%, en de onderdelen zijn goed voor de andere 91%",
+          "why": "0,3 × 0,3 = 0,09, dus 9%. Alleen varianties mag je bij elkaar optellen tot 100%, standaardafwijkingen niet. Zie je 30% in een meetrapport, dan zijn de onderdelen dus niet goed voor 70%."
         },
         {
-          "q": "Waarom ziet een geneste meetstudie op een destructieve proef er meestal slechter uit dan het meetmiddel echt is?",
+          "q": "Bij een trekproef breekt elk proefstuk, dus je kunt het maar één keer meten. Elke operator test daarom eigen, bijna gelijke proefstukken. Waarom lijkt het meetmiddel dan vaak slechter dan het is?",
           "options": [
-            "Operators zijn minder zorgvuldig met stuks die toch gaan breken",
-            "Geneste studies tellen de bias dubbel mee",
-            "De testbank slijt sneller als de proefstukken breken",
-            "Verschillen tussen proefstukken tellen als meetspreiding"
+            "Operators zijn minder zorgvuldig met stuks die toch breken",
+            "De afwijking van de echte waarde telt zo dubbel mee",
+            "De testbank slijt sneller doordat er proefstukken op breken",
+            "Verschillen tussen proefstukken tellen mee als meetfout"
           ],
-          "answer": "Verschillen tussen proefstukken tellen als meetspreiding",
-          "why": "Elk proefstuk wordt één keer gemeten, dus echte verschillen tussen proefstukken zijn niet te scheiden van de meetspreiding."
+          "answer": "Verschillen tussen proefstukken tellen mee als meetfout",
+          "why": "Meet je 510 en daarna 520, dan weet je niet of het proefstuk sterker was of de meting anders uitviel. In deze opzet, een geneste studie, komt alles bij het meetmiddel terecht. Neem daarom proefstukken die zo gelijk mogelijk zijn."
         },
         {
-          "q": "Een spec is 10,00 ±0,04 mm en de uitgebreide meetonzekerheid is U = 0,005 mm. Welk meetbereik bewijst volgens ISO 14253-1 conformiteit voor de leverancier?",
+          "q": "Een maat moet tussen 9,960 en 10,040 mm liggen. Elke meting kan er 0,005 mm naast zitten, naar boven of naar beneden. Bij welke meetwaarden weet je dat het onderdeel echt goed is?",
           "options": [
             "9,965 tot 10,035 mm",
             "9,960 tot 10,040 mm",
@@ -802,7 +802,7 @@ export default {
             "9,995 tot 10,005 mm"
           ],
           "answer": "9,965 tot 10,035 mm",
-          "why": "Bewijs van conformiteit is de spec aan beide kanten versmald met U: 9,960 + 0,005 en 10,040 − 0,005."
+          "why": "Meet je 9,962, dan kan de echte maat 9,957 zijn, en dat is te klein. Daarom haal je aan beide kanten 0,005 mm van de tolerantie af. Die vrije strook heet de veiligheidsband; de norm ISO 14253-1 geeft er regels voor."
         },
         {
           "q": "Omdat elke meting onzeker is, houd je net binnen de tolerantiegrens een strook vrij: de veiligheidsband. Een onderdeel meet precies in die strook. Welke opties zijn legitiem? Selecteer alles wat past.",
@@ -844,7 +844,7 @@ export default {
               "De methode die Duitse autobouwers vragen"
             ]
           ],
-          "why": "Een type-1-studie checkt alleen het meetmiddel, een geneste studie dient destructieve proeven, een veiligheidsband versmalt de spec met de onzekerheid en VDA 5 is de Duitse klantnorm."
+          "why": "Begin met de type-1-studie: deugt het meetmiddel alleen niet, dan heeft een studie met mensen geen zin. Genest test je als een proefstuk kapotgaat. De veiligheidsband voorkomt dat een meetfout een fout onderdeel goedkeurt."
         }
       ],
       "situation": {
@@ -991,15 +991,15 @@ export default {
           "why": "Regelgrenzen laten zien wat het proces uit zichzelf doet, wat de spec ook zegt; een punt erbuiten is een signaal dat om een zoektocht naar de oorzaak vraagt."
         },
         {
-          "q": "Bij een kaart van losse metingen hoort een tweede kaart: het bewegend bereik, de sprong tussen twee metingen na elkaar. Die kaart heeft een eigen bovengrens. Waar ligt die?",
+          "q": "Je zet losse metingen op een regelkaart. Op een tweede kaart zet je de sprong tussen elke twee metingen na elkaar. Waar ligt de bovengrens van die tweede kaart?",
           "options": [
-            "Op ongeveer 2,66 keer het gemiddelde bewegend bereik",
-            "Op ongeveer 3,27 keer het gemiddelde bewegend bereik",
-            "Op het gemiddelde bewegend bereik zelf",
-            "Op drie sigma van de metingen zelf"
+            "Op 2,66 keer de gemiddelde sprong, net als op de eerste kaart",
+            "Op 3,27 keer de gemiddelde sprong, ruim boven gewone sprongen",
+            "Op de gemiddelde sprong zelf, zodat een grotere meteen opvalt",
+            "Op drie standaardafwijkingen van de losse metingen zelf"
           ],
-          "answer": "Op ongeveer 3,27 keer het gemiddelde bewegend bereik",
-          "why": "De kaart van het bewegend bereik krijgt een bovengrens van 3,27 keer het gemiddelde bewegend bereik. De 2,66 hoort bij de kaart met individuele waarden."
+          "answer": "Op 3,27 keer de gemiddelde sprong, ruim boven gewone sprongen",
+          "why": "De grens moet gewone, toevallige sprongen doorlaten en alleen een uitzonderlijke laten opvallen. Voor sprongen tussen twee metingen is dat berekend op 3,27 keer het gemiddelde. De 2,66 hoort bij de eerste kaart: zo ver liggen daar de grenzen van het midden."
         },
         {
           "q": "Waarom bereken je regelgrenzen uit de kortetermijnvariatie en niet uit de standaardafwijking van alle data?",
@@ -1021,7 +1021,7 @@ export default {
             "De grenzen telkens aanpassen aan de laatste punten"
           ],
           "answer": "Reageren op gewone ruis alsof er iets veranderd is",
-          "why": "Fout 1 is gewone ruis behandelen als een speciale oorzaak; fout 2 is een echte speciale oorzaak missen."
+          "why": "Metingen schommelen altijd een beetje. Grijp je in terwijl er niets veranderd is, dan maak je het proces onrustiger: fout 1. Fout 2 is het omgekeerde: er is echt iets veranderd en je merkt het niet. Regelgrenzen houden die twee fouten in evenwicht."
         },
         {
           "q": "Welke hiervan tellen als signaal op een regelkaart? Selecteer alles wat past.",
@@ -1062,7 +1062,7 @@ export default {
               "Wat de klant nodig heeft"
             ]
           ],
-          "why": "Een I-MR-kaart zet losse waarden uit, het bewegend bereik is de sprong tussen buren, natuurlijke procesgrenzen beschrijven het proces en specgrenzen de klant."
+          "why": "Regelgrenzen komen uit het proces en specgrenzen van de klant. Een proces kan dus heel rustig draaien en toch afkeur maken. Zet ze niet samen op één kaart, want dan gaat iemand op de verkeerde grens reageren."
         }
       ],
       "situation": {
@@ -1206,48 +1206,48 @@ export default {
       "said": "Wat engineers zeggen: “Je hebt vier holtes in één subgroep. Je R-kaart meet gewoon de matrijs.”",
       "recall": [
         {
-          "q": "Je neemt elke dag een vaste steekproef van 200 onderdelen en telt hoeveel er fout zijn. Welke kaart past?",
+          "q": "Je neemt elke dag 200 onderdelen en telt hoeveel er fout zijn. Welke regelkaart past?",
           "options": [
-            "np-kaart",
-            "c-kaart",
-            "I-MR-kaart",
-            "X-gemiddelde en S-kaart"
+            "np-kaart: het aantal foute stuks in een vaste steekproef",
+            "c-kaart: het aantal defecten op één onderdeel",
+            "I-MR-kaart: één gemeten waarde per keer",
+            "X-gemiddelde en S-kaart: het gemiddelde van een groepje metingen"
           ],
-          "answer": "np-kaart",
-          "why": "Aantal afgekeurde stuks bij een vaste steekproef: np-kaart."
+          "answer": "np-kaart: het aantal foute stuks in een vaste steekproef",
+          "why": "Je telt foute stuks en de steekproef is altijd 200, dus de aantallen zijn direct te vergelijken. Zou de steekproef wisselen, dan heb je het percentage nodig: de p-kaart. Kaarten voor gemiddelden vragen een gemeten maat, en die heb je hier niet."
         },
         {
-          "q": "Je telt de krassen op elk gelakt paneel; alle panelen zijn even groot. Welke kaart past?",
+          "q": "Je telt hoeveel krassen er op elk gelakt paneel zitten. Alle panelen zijn even groot. Welke regelkaart past?",
           "options": [
-            "p-kaart",
-            "c-kaart",
-            "X-gemiddelde en R-kaart",
-            "np-kaart"
+            "p-kaart: het percentage foute stuks in een steekproef",
+            "c-kaart: het aantal defecten op stuks van gelijke grootte",
+            "X-gemiddelde en R-kaart: het gemiddelde van een groepje metingen",
+            "np-kaart: het aantal foute stuks in een vaste steekproef"
           ],
-          "answer": "c-kaart",
-          "why": "Een telling van defecten per eenheid, bij even grote eenheden: c-kaart."
+          "answer": "c-kaart: het aantal defecten op stuks van gelijke grootte",
+          "why": "Je telt krassen en geen foute panelen: op één paneel kunnen er vijf zitten. Doordat de panelen even groot zijn, mag je die aantallen vergelijken. Bij wisselende grootte reken je om naar krassen per vierkante meter: de u-kaart."
         },
         {
-          "q": "Een lijn draait op 1% afkeur en neemt steekproeven van 50 stuks. In één steekproef zitten 2 foute stuks, 4%. Wat zegt de p-kaart?",
+          "q": "Een lijn maakt gemiddeld 1% foute stuks. Je neemt steekproeven van 50 en zet het percentage fout op een regelkaart. In één steekproef zitten 2 foute stuks, dus 4%. Wat zegt de kaart?",
           "options": [
-            "Geen signaal: 4% blijft binnen de grenzen",
+            "Geen signaal: bij 50 stuks kan dit toeval zijn",
             "Een signaal, want 4% is viermaal het gemiddelde",
-            "Een signaal, want de ondergrens is nul",
+            "Een signaal, want de ondergrens is nul foute stuks",
             "Een signaal, want de steekproef was te klein"
           ],
-          "answer": "Geen signaal: 4% blijft binnen de grenzen",
-          "why": "Bij kleine steekproeven en weinig afkeur ligt de bovengrens rond 5,2%, dus twee foute stuks blijven binnen. Daarom vragen zeldzame fouten grote steekproeven."
+          "answer": "Geen signaal: bij 50 stuks kan dit toeval zijn",
+          "why": "In zo’n kleine steekproef is één fout stuk al 2%, dus het percentage springt vanzelf. De bovengrens ligt daarom hoog, op ongeveer 5,2%. Wil je bij zeldzame fouten een verandering zien, dan heb je grotere steekproeven nodig."
         },
         {
-          "q": "Een subgroep bestaat uit één onderdeel van elk van twee spindels die net iets anders draaien. Wat gebeurt er met de regelkaart?",
+          "q": "Een machine heeft twee spindels die net iets andere maten maken. Je meet steeds twee stuks, één van elke spindel. De grenzen van je regelkaart komen uit het verschil binnen elk tweetal. Wat gebeurt er met de kaart?",
           "options": [
-            "De subgroepen worden gevoeliger voor kleine verschuivingen",
-            "De grenzen worden breder en verbergen echte verschuivingen",
-            "Niks, de subgroep blijft immers even groot",
-            "De middellijn schuift naar de betere spindel toe"
+            "De kaart wordt gevoeliger voor kleine verschuivingen",
+            "De grenzen worden te ruim en verbergen verschuivingen",
+            "Er verandert niets, want een groepje blijft twee stuks",
+            "De middellijn schuift op naar de betere spindel toe"
           ],
-          "answer": "De grenzen worden breder en verbergen echte verschuivingen",
-          "why": "De range bevat nu ook het verschil tussen de spindels, en dat blaast de grenzen op."
+          "answer": "De grenzen worden te ruim en verbergen verschuivingen",
+          "why": "Elk tweetal bevat het vaste verschil tussen de spindels. De kaart houdt dat voor gewone schommeling en legt de grenzen te ver uit elkaar. Schuift het proces echt op, dan blijft het punt erbinnen. Geef elke spindel daarom een eigen kaart."
         },
         {
           "q": "Wanneer is het goed om vastgezette regelgrenzen opnieuw te berekenen? Selecteer alles wat past.",
@@ -1331,15 +1331,15 @@ export default {
       "title": "Kleine verschuivingen: CUSUM en EWMA",
       "pre": [
         {
-          "q": "Een kaart met individuele waarden heeft haar grenzen op ±3σ. Het procesgemiddelde verschuift 1σ en blijft daar. Hoeveel punten duurt het gemiddeld voordat er een punt buiten een grens valt?",
+          "q": "Op een regelkaart van losse metingen schuift het gemiddelde een klein stukje op en blijft daar. De grenzen liggen ver weg: van de nieuwe punten valt maar 2,3% erbuiten. Hoeveel punten duurt het gemiddeld tot je een signaal krijgt?",
           "options": [
-            "Zo’n 44",
-            "Zo’n 3",
-            "Zo’n 370",
-            "Meteen"
+            "Ongeveer 44 punten",
+            "Ongeveer 3 punten",
+            "Ongeveer 370 punten",
+            "Ongeveer 1 punt"
           ],
-          "answer": "Zo’n 44",
-          "why": "Na een verschuiving van 1σ is de kans per punt om over een 3σ-grens te gaan zo’n 2,3%, dus gemiddeld 1 / 0,023 ≈ 44 punten."
+          "answer": "Ongeveer 44 punten",
+          "why": "2,3% is ongeveer 1 op de 44. Bij één meting per uur draai je dus bijna twee dagen door voordat de kaart iets laat zien. Daarom bestaan er kaarten die eerdere punten onthouden: die vinden een kleine verschuiving eerder."
         }
       ],
       "parts": [
@@ -1445,7 +1445,7 @@ export default {
           "why": "Een meting onder doel plus speling trekt de bovenste som omlaag, maar de som mag nooit onder nul komen."
         },
         {
-          "q": "Bij een EWMA-kaart gaat de wegingsfactor λ van 0,2 naar 0,05. Wat gebeurt er?",
+          "q": "Een EWMA-kaart zet een lopend gemiddelde uit waarin een factor bepaalt hoe zwaar de nieuwste meting telt. Je verlaagt die factor van 0,2 naar 0,05. Wat gebeurt er?",
           "options": [
             "Elke nieuwe meting telt zwaarder en oude metingen vervagen sneller",
             "Elke meting telt even zwaar, zoals in een gewoon gemiddelde van alle metingen",
@@ -1453,45 +1453,45 @@ export default {
             "Elke nieuwe meting telt minder en oude metingen blijven langer meetellen"
           ],
           "answer": "Elke nieuwe meting telt minder en oude metingen blijven langer meetellen",
-          "why": "λ bepaalt hoeveel elke nieuwe waarde telt: bij 0,05 voegt een nieuwe meting weinig toe en vervagen oudere langzaam, dus de kaart loopt vloeiender."
+          "why": "Bij 0,05 telt de nieuwste meting voor 5% en al het eerdere voor 95%. De lijn wordt rustiger en laat een kleine, blijvende verschuiving beter zien. De prijs: op een grote sprong reageert ze trager."
         },
         {
-          "q": "Wanneer is een CUSUM- of EWMA-kaart duidelijk beter dan een Shewhart-kaart?",
+          "q": "Een gewone regelkaart bekijkt elk punt apart. Een CUSUM- of EWMA-kaart onthoudt ook de punten ervoor. Wanneer is zo’n kaart met geheugen duidelijk beter?",
           "options": [
-            "Als losse metingen vaak heel ver buiten de regelgrenzen vallen",
-            "Als de operators de ruwe waarden willen zien",
-            "Als er geen doel en geen goede σ is",
-            "Bij kleine, blijvende verschuivingen van zo’n 1σ of minder"
+            "Als één punt opeens ver buiten de grenzen valt",
+            "Als de operators de ruwe metingen willen zien",
+            "Als er geen doel is en je de spreiding niet kent",
+            "Als het proces iets opschuift en daar blijft"
           ],
-          "answer": "Bij kleine, blijvende verschuivingen van zo’n 1σ of minder",
-          "why": "Hun geheugen telt kleine afwijkingen op; bij grote sprongen is een Shewhart-kaart even snel of sneller."
+          "answer": "Als het proces iets opschuift en daar blijft",
+          "why": "Eén punt dat iets te hoog ligt valt niet op, maar twintig achter elkaar wel, als je ze optelt. Dat doet een kaart met geheugen. Een grote sprong ziet een gewone kaart meteen, dus daar win je niets."
         },
         {
-          "q": "Een fabriek stapt voor kleine verschuivingen over van een Shewhart-kaart op CUSUM of EWMA. Welke zwakte moet de fabriek in de gaten houden?",
+          "q": "Een fabriek vervangt een gewone regelkaart door een kaart die eerdere punten meetelt (CUSUM of EWMA). Zo ziet ze kleine verschuivingen eerder. Op welke zwakte van de nieuwe kaart moet ze letten?",
           "options": [
-            "Ze geven bij een stabiel proces veel meer loos alarm",
-            "Ze werken niet met attributieve data zoals tellingen",
-            "Ze reageren trager op een grote plotselinge sprong",
-            "Ze hebben subgroepen van minstens tien stuks per keer nodig"
+            "Ze geeft bij een stabiel proces veel vaker loos alarm",
+            "Ze werkt niet als je foute stuks telt in plaats van meet",
+            "Ze reageert trager op een grote plotselinge sprong",
+            "Ze heeft per keer een groepje van minstens tien stuks nodig"
           ],
-          "answer": "Ze reageren trager op een grote plotselinge sprong",
-          "why": "Middelen en speling dempen één groot punt, dus draaien fabrieken er vaak een Shewhart-kaart naast."
+          "answer": "Ze reageert trager op een grote plotselinge sprong",
+          "why": "Eén extreem punt wordt gedempt door alle gewone punten ervoor. Breekt er een gereedschap, dan slaat een gewone kaart meteen alarm en deze pas later. Daarom laten fabrieken de gewone kaart er vaak naast lopen."
         },
         {
-          "q": "Welke uitspraken over CUSUM- en EWMA-kaarten kloppen? Selecteer alles wat past.",
+          "q": "Een CUSUM- of EWMA-kaart telt afwijkingen van het doel over veel metingen samen en vindt zo kleine verschuivingen. Welke uitspraken over deze kaarten kloppen? Selecteer alles wat past.",
           "kind": "all",
           "options": [
             "Ze tonen de ruwe metingen, dus operators lezen ze makkelijk",
-            "Ze vragen een doelwaarde en een goede schatting van sigma",
-            "Ze reageren sneller dan een Shewhart-kaart op een grote plotselinge sprong",
+            "Ze vragen een doelwaarde en een goede schatting van de spreiding",
+            "Ze reageren sneller dan een gewone regelkaart op een grote sprong",
             "Ze zijn gangbaar in de procesindustrie waar verloop langzaam is",
             "Ze werken niet meer als de data niet klokvormig is"
           ],
           "answers": [
-            "Ze vragen een doelwaarde en een goede schatting van sigma",
+            "Ze vragen een doelwaarde en een goede schatting van de spreiding",
             "Ze zijn gangbaar in de procesindustrie waar verloop langzaam is"
           ],
-          "why": "Ze vragen een doelwaarde, een goede sigmaschatting en software, en passen bij langzaam verloop. Ze verbergen de ruwe metingen en reageren trager op een grote sprong."
+          "why": "Zonder doel weet je niet waarvan je de afwijking optelt, en zonder de gewone spreiding niet wat veel is. Bij langzaam verloop, zoals in een chemische fabriek, werken ze goed. Je ziet een som of gemiddelde en geen ruwe meting, dus ze vragen uitleg."
         }
       ],
       "practice": [
@@ -1516,7 +1516,7 @@ export default {
               "Hoeveel elke nieuwe waarde telt"
             ]
           ],
-          "why": "De ARL meet de snelheid; CUSUM telt afwijkingen op en EWMA laat oude waarden vervagen, waarbij de wegingsfactor bepaalt hoeveel een nieuwe waarde telt."
+          "why": "CUSUM en EWMA onthouden eerdere punten en vinden daarom kleine verschuivingen eerder. Met de ARL vergelijk je kaarten: een lage ARL na een verandering betekent snel een signaal. Een kleine wegingsfactor geeft een lang geheugen."
         }
       ],
       "situation": {
@@ -1555,16 +1555,16 @@ export default {
       "title": "Kleine series, veel artikelen en automatische data",
       "pre": [
         {
-          "q": "Een loonbedrijf (een fabriek die veel verschillende onderdelen in kleine series maakt) draait 30 artikelnummers op één draaibank, in series van 20 tot 50 stuks. Waarom werkt een klassieke X-gemiddelde/R-kaart per artikel slecht?",
+          "q": "Een fabriek maakt 30 verschillende onderdelen op één draaibank, in series van 20 tot 50 stuks. Voor de grenzen van een regelkaart heb je zo’n 20 groepjes van 5 stuks nodig. Waarom werkt een eigen kaart per onderdeel slecht?",
           "hint": "Tel na hoeveel stuks één artikel in één serie levert. Wat heeft een kaart nodig voordat je grenzen kunt berekenen?",
           "options": [
-            "De draaibank verandert te veel tussen de series om te volgen",
-            "Zulke kleine series zijn altijd onbeheerst",
-            "Operators kunnen niet zoveel verschillende kaarten per ploeg met de hand bijhouden",
-            "Er zijn nooit genoeg subgroepen per artikel voor grenzen"
+            "De draaibank verandert te veel tussen twee series",
+            "Zulke kleine series zijn van zichzelf onstabiel",
+            "Operators kunnen zoveel kaarten niet met de hand bijhouden",
+            "De serie is al klaar voordat je grenzen kunt berekenen"
           ],
-          "answer": "Er zijn nooit genoeg subgroepen per artikel voor grenzen",
-          "why": "Grenzen vragen 20 tot 25 subgroepen; een serie van 40 stuks is al lang klaar voordat je die hebt."
+          "answer": "De serie is al klaar voordat je grenzen kunt berekenen",
+          "why": "20 groepjes van 5 is 100 stuks, en een serie is er hooguit 50. Je hebt dus nog geen grenzen als de serie al klaar is. De oplossing: zet van elk onderdeel de afwijking van zijn doel op één gezamenlijke kaart."
         }
       ],
       "parts": [
@@ -1658,15 +1658,15 @@ export default {
           "why": "De onderdelen worden rond het midden van de band gemaakt, 35,015; tegen 35,000 zou bijna elke afwijking hoog uitkomen."
         },
         {
-          "q": "Op een gestandaardiseerde kaart ligt een meting drie keer de eigen sigma van dat artikel boven het doel. Hoe komt dat op de kaart?",
+          "q": "Op één regelkaart staan verschillende onderdelen. Van elke meting trek je het doel af en je deelt door sigma, de gewone spreiding van dat onderdeel. Een meting ligt drie sigma boven haar doel. Waar komt ze op de kaart?",
           "options": [
-            "Op z = +3, precies op de bovengrens",
-            "Op z = +1, ruim binnen de grenzen",
-            "Op z = +9, ver buiten de grenzen",
-            "Op z = 0, want het doel wordt eraf getrokken"
+            "Op +3, precies op de bovengrens",
+            "Op +1, ruim binnen de grenzen",
+            "Op +9, ver buiten de grenzen",
+            "Op 0, want het doel gaat eraf"
           ],
-          "answer": "Op z = +3, precies op de bovengrens",
-          "why": "Een gestandaardiseerde kaart zet de afwijking gedeeld door de sigma van dat artikel uit, dus drie sigma boven het doel is z = +3, en daar liggen de grenzen."
+          "answer": "Op +3, precies op de bovengrens",
+          "why": "Je deelt de afwijking van drie sigma door één sigma, en dat is 3. Zo betekent +3 voor elk onderdeel hetzelfde, ook als het ene veel meer schommelt dan het andere. Daarom kan één kaart met grenzen op +3 en −3 voor alle onderdelen dienen."
         },
         {
           "q": "Een fabriek zet verschillende artikelen op één DNOM-kaart, die alleen de afwijking van elk doel uitzet. Wanneer is die ene kaart niet eerlijk voor alle artikelen?",
@@ -1681,15 +1681,15 @@ export default {
           "why": "DNOM gaat uit van een gemeenschappelijke spreiding; bij verschillende spreidingen gebruik je een gestandaardiseerde kaart."
         },
         {
-          "q": "Een sensor logt elke seconde een temperatuur en opeenvolgende metingen hangen samen. Welke aanpak past?",
+          "q": "Een sensor meet elke seconde een temperatuur. Elke meting lijkt sterk op de vorige, want zo snel verandert het product niet. Een gewone regelkaart geeft daardoor veel loos alarm. Welke aanpak past?",
           "options": [
-            "De gewone grenzen houden en het vele alarm dan maar gewoon accepteren",
-            "De grenzen verbreden tot het alarm stopt",
-            "Minder vaak bemonsteren, of het residu van een model uitzetten",
-            "Overstappen op een p-kaart van het aantal seconden buiten spec"
+            "De gewone grenzen houden en het vele alarm accepteren",
+            "De grenzen net zo lang verbreden tot het alarm stopt",
+            "Minder vaak meten, of het onverwachte deel uitzetten",
+            "Een kaart maken van het aantal seconden buiten de eis"
           ],
-          "answer": "Minder vaak bemonsteren, of het residu van een model uitzetten",
-          "why": "Beide halen de samenhang tussen de punten weg die gewone grenzen te smal maakt."
+          "answer": "Minder vaak meten, of het onverwachte deel uitzetten",
+          "why": "Metingen vlak na elkaar verschillen weinig, dus de kaart krijgt te smalle grenzen. Meet je minder vaak, dan zie je de echte schommeling. Je kunt ook een model de volgende waarde laten voorspellen en uitzetten wat overblijft: het residu."
         },
         {
           "q": "Op een DNOM-kaart delen artikelen een kaart: je zet van elk de afwijking van zijn eigen doel uit. Welke artikelen mogen zo’n kaart delen? Selecteer alles wat past.",
@@ -1730,7 +1730,7 @@ export default {
               "Wat overblijft als een model eruit is gehaald"
             ]
           ],
-          "why": "Een kleine serie is te klein voor grenzen, DNOM trekt het doel af, een gestandaardiseerde kaart deelt ook door sigma, en een residu is wat een model overlaat."
+          "why": "Eén kleine serie is te kort voor eigen grenzen, dus zet je onderdelen samen op een DNOM-kaart. Schommelt het ene onderdeel veel meer dan het andere, dan deel je ook door sigma. Een residu gebruik je als metingen sterk op de vorige lijken."
         }
       ],
       "situation": {
@@ -1769,15 +1769,15 @@ export default {
       "title": "Een capability-rapport lezen",
       "pre": [
         {
-          "q": "Een capability-rapport over 125 onderdelen toont 0 onderdelen buiten spec, maar een “verwacht totaal” van 900 ppm (delen per miljoen). Welk getal zegt meer over volgende maand?",
+          "q": "Van 125 gemeten onderdelen valt er geen buiten de eisen. Het rapport kijkt ook hoe breed de metingen spreiden, en verwacht daardoor 900 foute stuks per miljoen. Welk getal zegt meer over volgende maand?",
           "options": [
-            "De verwachte ppm uit de gefitte spreiding",
-            "De 0 buiten spec, want dat is tenminste echte data",
-            "Geen van beide, want 125 onderdelen zegt niks",
-            "Allebei evenveel, want ze komen uit dezelfde 125 onderdelen"
+            "De 900 per miljoen, want die gebruikt de hele spreiding",
+            "De 0, want dat zijn tenminste echt gemeten onderdelen",
+            "Geen van beide, want 125 onderdelen zeggen niets",
+            "Allebei evenveel, want ze komen uit dezelfde onderdelen"
           ],
-          "answer": "De verwachte ppm uit de gefitte spreiding",
-          "why": "Nul op 125 past bij duizenden ppm; de gefitte spreiding voorspelt de staarten, als de data stabiel is en de kromme past."
+          "answer": "De 900 per miljoen, want die gebruikt de hele spreiding",
+          "why": "Met 900 per miljoen verwacht je in 125 stuks nog geen enkele fout, dus die 0 bewijst weinig. De spreiding laat zien hoe dicht de metingen bij de grens komen. De voorspelling klopt alleen als het proces stabiel blijft en de kromme past."
         }
       ],
       "parts": [
@@ -1974,15 +1974,15 @@ export default {
       "title": "Cpk tegen Ppk, en eerst stabiel dan capabel",
       "pre": [
         {
-          "q": "Een leverancier rapporteert Cpk 1,8 maar Ppk 0,9 op dezelfde data. Beide zijn geschiktheidsindexen: hoe goed de spreiding binnen de tolerantie past. Wat zegt dat?",
+          "q": "Een leverancier meldt Cpk 1,8 en Ppk 0,9 voor hetzelfde proces. Beide zeggen hoe ruim het binnen de eisen past. Cpk kijkt naar stuks vlak na elkaar, Ppk naar alle stuks over de hele periode. Wat zegt het verschil?",
           "options": [
             "Het procesgemiddelde zit te dicht bij de dichtstbijzijnde grens",
-            "Het meetmiddel ruist zo erg dat beide getallen onbetrouwbaar zijn",
-            "De specgrenzen staan zo ruim dat beide indexen hun betekenis verliezen",
-            "Het proces verschuift: op korte termijn capabel, over het geheel niet"
+            "Het meetmiddel meet zo slecht dat beide cijfers onzin zijn",
+            "De eisen zijn zo ruim dat beide cijfers niets meer zeggen",
+            "Het proces verschuift: even gaat het goed, op den duur niet"
           ],
-          "answer": "Het proces verschuift: op korte termijn capabel, over het geheel niet",
-          "why": "Cpk gebruikt de spreiding binnen subgroepen, Ppk de totale spreiding. Een groot gat betekent variatie tussen subgroepen."
+          "answer": "Het proces verschuift: even gaat het goed, op den duur niet",
+          "why": "Stuks vlak na elkaar lijken sterk op elkaar, maar over de hele periode lopen ze ver uiteen. Er verandert dus iets in de tijd, zoals een partij, instelling of ploeg. Een gemiddelde te dicht bij de grens zou beide cijfers verlagen."
         }
       ],
       "parts": [
@@ -2076,16 +2076,16 @@ export default {
       "said": "Wat engineers zeggen: “Cpk twee van één ochtend zegt niks. Laat me Ppk zien over vijf weken en drie partijen.”",
       "recall": [
         {
-          "q": "Welke sigma (standaardafwijking) gebruikt Ppk?",
-          "hint": "De P-indexen gaan over wat de klant over langere tijd krijgt. Welke spreiding hoort daar dan bij?",
+          "q": "Ppk is een cijfer voor wat de klant over langere tijd krijgt: hoe ruim past het proces binnen zijn eisen? Welke standaardafwijking gebruik je daarvoor?",
+          "hint": "De klant krijgt niet alleen de stuks van één rustig uur. Welke stuks horen er dus allemaal bij?",
           "options": [
-            "De sigma binnen de subgroepen, geschat uit R-gemiddeld / d2",
-            "De totale standaardafwijking van alle data",
-            "De tolerantiebreedte gedeeld door zes",
-            "De sigma van het meetmiddel, uit zijn gauge R&R-studie"
+            "Die binnen groepjes stuks die vlak na elkaar zijn gemaakt",
+            "Die van alle metingen samen, over de hele periode",
+            "De breedte van de tolerantie, gedeeld door zes",
+            "Die van het meetmiddel, uit een aparte meetstudie"
           ],
-          "answer": "De totale standaardafwijking van alle data",
-          "why": "Ppk geeft de totale prestatie weer, inclusief variatie tussen subgroepen."
+          "answer": "Die van alle metingen samen, over de hele periode",
+          "why": "De klant krijgt alle stuks, ook die van na een omstelling of uit een andere partij. Dat verschil zit alleen in de spreiding over de hele periode. Neem je groepjes van vlak na elkaar, dan mis je het: dat doet Cpk."
         },
         {
           "q": "Een diameter heeft een bovengrens van 10,30 mm en een ondergrens van 9,70 mm. Het proces zit gemiddeld op 10,10 mm. Cpk deelt een bepaalde afstand door drie keer de kortetermijnsigma. Welke afstand?",
@@ -2097,65 +2097,65 @@ export default {
             "0,10 mm, de helft van de afstand tot het gemiddelde"
           ],
           "answer": "0,20 mm, de afstand tot de dichtstbijzijnde grens",
-          "why": "Cpk gebruikt de afstand van het gemiddelde tot de dichtstbijzijnde specgrens, hier de bovengrens op 0,20 mm."
+          "why": "De bovengrens is het dichtstbij: 10,30 − 10,10 = 0,20 mm. Daar gaat het als eerste mis als het proces schuift, dus die kant bepaalt het cijfer. Zet je het gemiddelde in het midden, op 10,00, dan stijgt de Cpk zonder dat de spreiding verandert."
         },
         {
-          "q": "De regelkaart van een kenmerk laat meerdere signalen van speciale oorzaken zien. De klant vraagt om een capability-studie. Wat doe je eerst?",
+          "q": "De regelkaart van een maat geeft meerdere signalen: er verandert steeds iets in het proces. De klant vraagt om een Cpk, een cijfer voor hoe goed het proces binnen de eisen past. Wat doe je eerst?",
           "options": [
-            "Nu de Cpk rapporteren, want daar vraagt de klant om",
-            "Eerst stabiel maken; de index zou niks voorspellen",
-            "De signaalpunten uit de data halen en dan de Cpk berekenen",
-            "In plaats daarvan Ppk rapporteren, want daar zit de hele spreiding al in"
+            "Nu de Cpk geven, want daar vraagt de klant om",
+            "De oorzaken van de signalen zoeken en wegnemen",
+            "De signaalpunten weglaten en dan de Cpk berekenen",
+            "Een cijfer over de hele maand geven, want dat telt meer data"
           ],
-          "answer": "Eerst stabiel maken; de index zou niks voorspellen",
-          "why": "Zonder stabiliteit is er geen eenduidig proces om te beschrijven; volgende maand kan anders zijn."
+          "answer": "De oorzaken van de signalen zoeken en wegnemen",
+          "why": "Een Cpk voorspelt alleen iets als het proces morgen hetzelfde doet als vandaag. Dat is hier niet zo. Signaalpunten weglaten maakt het cijfer mooier, maar de oorzaak komt terug. Vertel de klant dat je eerst stabiliseert."
         },
         {
-          "q": "Een gecentreerd proces met normaal verdeelde data heeft Cpk 1,33. Hoeveel onderdelen per miljoen vallen er ongeveer buiten spec?",
+          "q": "Een proces zit midden tussen zijn grenzen en de metingen zijn klokvormig verdeeld. Bij Cpk 1 ligt elke grens op drie sigma (standaardafwijkingen) van het midden. Dit proces heeft Cpk 1,33. Hoeveel stuks vallen er ongeveer buiten?",
           "options": [
-            "Zo’n 2.700 ppm",
-            "Zo’n 63 ppm",
-            "Zo’n 0,6 ppm",
-            "Zo’n 630 ppm"
+            "2.700 per miljoen, want de grens ligt op drie sigma",
+            "63 per miljoen, want de grens ligt op vier sigma",
+            "0,6 per miljoen, want de grens ligt op vijf sigma",
+            "630 per miljoen, want de grens ligt op 3,4 sigma"
           ],
-          "answer": "Zo’n 63 ppm",
-          "why": "Cpk 1,33 betekent 4 sigma tot elke grens; zo’n 32 ppm per kant, 63 in totaal."
+          "answer": "63 per miljoen, want de grens ligt op vier sigma",
+          "why": "1,33 × 3 = 4, dus elke grens ligt op vier sigma. Daar vallen aan elke kant zo’n 32 stuks per miljoen buiten, samen 63. Bij Cpk 1 zijn het er 2.700: één sigma extra ruimte scheelt dus heel veel afkeur."
         },
         {
-          "q": "Er wordt een Cpk van 1,33 gemeld uit 30 onderdelen. Hoe onzeker is dat getal grofweg bij 95% betrouwbaarheid?",
+          "q": "Een Cpk van 1,33 uit 120 onderdelen kan er ongeveer 0,18 naast zitten. Pas met vier keer zoveel onderdelen wordt die marge half zo groot. Jouw Cpk van 1,33 komt uit maar 30 onderdelen. Hoe groot is de marge dan?",
           "options": [
-            "Binnen ongeveer ±1,00",
-            "Binnen ongeveer ±0,01",
-            "Binnen ongeveer ±0,05",
-            "Binnen ongeveer ±0,35"
+            "Ongeveer 1,00",
+            "Ongeveer 0,01",
+            "Ongeveer 0,05",
+            "Ongeveer 0,35"
           ],
-          "answer": "Binnen ongeveer ±0,35",
-          "why": "Statistici schatten de 95%-marge van een Cpk van 1,33 uit 30 onderdelen op grofweg ±0,35, een brede marge."
+          "answer": "Ongeveer 0,35",
+          "why": "Een kwart van de onderdelen geeft een dubbele marge: grofweg 0,35. De echte Cpk ligt dan ergens tussen 1,0 en 1,7, dus van matig tot uitstekend. Vraag bij een Cpk daarom hoeveel onderdelen er gemeten zijn."
         }
       ],
       "practice": [
         {
-          "q": "Klanten in de autobranche stellen eisen aan processtudies. Wat is in elke situatie de gebruikelijke eis?",
+          "q": "Klanten in de autobranche willen bewijs dat een proces ruim binnen de eisen past. Ppk en Cpk drukken dat uit: hoger is beter. Wat vragen ze meestal in elke situatie?",
           "kind": "match",
           "pairs": [
             [
-              "Eerste processtudie vóór de start",
+              "De eerste proef, vóór de start van de productie",
               "Ppk van 1,67 of meer"
             ],
             [
-              "Lopende productie",
+              "Een productie die al een tijd loopt",
               "Cpk van 1,33 of meer"
             ],
             [
-              "Machinestudie",
-              "Minstens 50 onderdelen"
+              "Een korte test van alleen de machine",
+              "Minstens 50 onderdelen achter elkaar"
             ],
             [
-              "Processtudie",
-              "Zo’n 100 metingen in 25 subgroepen"
+              "Een proef van het hele proces, over langere tijd",
+              "Zo’n 100 metingen, verspreid over 25 momenten"
             ]
           ],
-          "why": "Gangbare eisen in automotive: Ppk 1,67 vóór de start en Cpk 1,33 in productie. Een machinestudie vraagt minstens 50 onderdelen, een processtudie zo’n 100 metingen in 25 subgroepen."
+          "why": "Vóór de start is er weinig ervaring, dus ligt de lat hoger. Een machinetest duurt kort: alleen de machine telt. Een procesproef moet ook ploegen, partijen en omstellingen zien, dus die spreid je over veel momenten."
         },
         {
           "q": "Een proces maakt onderdelen en jij gaat ermee aan de slag. In welke volgorde pak je het aan?",
@@ -2327,30 +2327,30 @@ export default {
           "why": "Bij één bovengrens telt alleen de afstand van het gemiddelde tot die grens, en dat is Cpu."
         },
         {
-          "q": "Een fabriek bewaakt vier kenmerken op stabiele machines. Welk kenmerk is meestal niet normaal verdeeld?",
+          "q": "Een klokvorm krijg je als een maat net zo goed iets te groot als iets te klein kan uitvallen. Een fabriek volgt vier kenmerken. Welk kenmerk geeft meestal geen klokvorm?",
           "options": [
-            "De diameter van een draaiende as",
-            "Vlakheid van een gefreesd oppervlak",
-            "De lengte van een gezaagde staaf, symmetrisch rond het doel",
-            "Het vulgewicht van een zak"
+            "De maat van een as die op een draaibank is gemaakt",
+            "Hoeveel een gefreesd oppervlak afwijkt van helemaal vlak",
+            "De lengte van een staaf die op maat wordt gezaagd",
+            "Hoeveel een gevulde zak weegt, iets meer of minder"
           ],
-          "answer": "Vlakheid van een gefreesd oppervlak",
-          "why": "Vlakheid is begrensd op nul en meestal scheef met een staart naar boven."
+          "answer": "Hoeveel een gefreesd oppervlak afwijkt van helemaal vlak",
+          "why": "Beter dan helemaal vlak bestaat niet, dus die afwijking komt nooit onder nul. De meeste stuks zitten vlak bij nul en een paar ver erboven: een scheve vorm. Een diameter, lengte of gewicht kan naar twee kanten uitvallen."
         },
         {
-          "q": "Een histogram van een maat laat twee bulten zien. Wat is de meest waarschijnlijke verklaring?",
+          "q": "Je zet honderden metingen van één maat in een staafgrafiek (histogram). Je ziet niet één bult, maar twee. Wat is de meest waarschijnlijke verklaring?",
           "hint": "Eén manier van werken geeft meestal één bult. Wat wil je over de herkomst van de delen weten bij twee?",
           "options": [
-            "De data volgt gewoon een lognormale kromme",
-            "Twee stromen zijn gemengd, zoals twee holtes",
+            "De maat volgt van nature een scheve kromme",
+            "Er zijn stuks uit twee bronnen gemengd, zoals twee machines",
             "De tolerantie is te krap voor dit proces",
             "De steekproef is te klein om de echte vorm van de verdeling te tonen"
           ],
-          "answer": "Twee stromen zijn gemengd, zoals twee holtes",
-          "why": "Twee bulten betekent meestal twee populaties met een ander centrum."
+          "answer": "Er zijn stuks uit twee bronnen gemengd, zoals twee machines",
+          "why": "Eén manier van werken geeft meestal één bult, rond het gemiddelde. Twee bulten betekenen twee gemiddelden, bijvoorbeeld van twee machines of matrijzen. Splits de metingen naar herkomst en kijk of er per groep één bult overblijft."
         },
         {
-          "q": "De percentielmethode meet de spreiding als de afstand tussen het 0,135%- en het 99,865%-punt van de verdeling. Hoe breed is dat bij normaal verdeelde data?",
+          "q": "Bij klokvormige data ligt 99,73% van de stuks binnen drie sigma aan weerszijden van het midden. De percentielmethode meet de breedte van het 0,135%-punt tot het 99,865%-punt. Hoe breed is dat bij zulke data?",
           "options": [
             "2σ",
             "4σ",
@@ -2358,18 +2358,18 @@ export default {
             "8σ"
           ],
           "answer": "6σ",
-          "why": "Die punten liggen bij een normale verdeling op min en plus 3σ."
+          "why": "Tussen die twee punten zit 99,865 − 0,135 = 99,73% van de stuks. Dat is drie sigma naar links en drie naar rechts, samen zes. Bij scheve data werkt de methode ook, omdat je daar dezelfde punten opzoekt in plaats van met sigma te rekenen."
         },
         {
-          "q": "Op een kansplot volgen de punten de lijn in het midden maar buigen ze bovenaan af. Wat zegt dat?",
+          "q": "Je kiest een kromme om te voorspellen hoeveel stuks te groot worden. In een controlegrafiek (kansplot) liggen metingen die bij de kromme passen op een rechte lijn. De grootste metingen buigen van de lijn af. Wat zegt dat?",
           "options": [
-            "De bovenste staart is niet wat het model verwacht",
-            "De data passen perfect bij het model",
-            "Het meetmiddel is te grof",
-            "De steekproef is te klein om de data te plotten"
+            "De kromme past niet bij de grootste stuks",
+            "De metingen passen goed bij de kromme",
+            "Het meetmiddel rondt te grof af",
+            "Er zijn te weinig metingen voor een grafiek"
           ],
-          "answer": "De bovenste staart is niet wat het model verwacht",
-          "why": "Een knik bovenaan betekent dat de staart niet doet wat de gekozen verdeling voorspelt, en daar ligt de grens."
+          "answer": "De kromme past niet bij de grootste stuks",
+          "why": "Juist de grootste stuks bepalen hoeveel er buiten de bovengrens vallen. Als de kromme daar niet klopt, is je voorspelling van de afkeur verkeerd, ook al past het midden goed. Kies dan een andere kromme."
         }
       ],
       "practice": [
@@ -2394,7 +2394,7 @@ export default {
               "Eén grens, bijvoorbeeld alleen een bovengrens"
             ]
           ],
-          "why": "Lognormaal en Weibull hebben lange staarten, de percentielmethode meet de spreiding tussen twee percentielen, een kansplot toont de fit en een eenzijdige spec heeft één grens."
+          "why": "Heeft je data een lange staart, dan voorspelt een klokkromme de afkeur verkeerd. Je kiest een vorm die wel past en controleert dat met een kansplot. Of je neemt de percentielen, want die werken bij elke vorm."
         },
         {
           "q": "De variatie van een proces heeft zelf gewoon de vorm van een klok (normaal verdeeld). Wat kan de meetdata er toch anders uit laten zien? Selecteer alles wat past.",
@@ -2454,7 +2454,7 @@ export default {
       "title": "Capability-eisen: wat vraag je en wat geloof je",
       "pre": [
         {
-          "q": "Een leverancier prijst zijn proces aan als “six sigma, 3,4 ppm”. Six Sigma neemt aan dat het procesgemiddelde op lange termijn iets verschuift. Hoe ver ligt de dichtstbijzijnde specgrens dan van dat gemiddelde?",
+          "q": "Een leverancier noemt zijn proces “six sigma”: van het gemiddelde tot de grens is het zes standaardafwijkingen (σ). De afspraak is dat het gemiddelde op lange termijn 1,5σ naar die grens schuift. Hoe ver ligt de grens dan nog?",
           "options": [
             "4,5σ",
             "3σ",
@@ -2462,7 +2462,7 @@ export default {
             "7,5σ"
           ],
           "answer": "4,5σ",
-          "why": "De afspraak gaat ervan uit dat het gemiddelde op lange termijn 1,5σ verloopt: 6 − 1,5 = 4,5σ, wat 3,4 ppm aan één kant geeft."
+          "why": "6 − 1,5 = 4,5σ. Bij die afstand valt 3,4 per miljoen buiten de grens, het bekende getal uit de reclame. Zonder die verschuiving zou het veel minder zijn. Vraag een leverancier dus of hij de verschuiving gemeten heeft of aanneemt."
         }
       ],
       "parts": [
@@ -2557,19 +2557,19 @@ export default {
       "said": "Wat engineers zeggen: “Cpk op 48 maten uit 30 stuks? Laten we afspreken welke ertoe doen, en die beoordelen op Ppk over echte productie.”",
       "recall": [
         {
-          "q": "Een proces heeft Cp 1,50 maar Cpm 1,0. Het gemiddelde zit ver naast het doel, en elk onderdeel is binnen spec. Wat zegt het verschil?",
+          "q": "Alle onderdelen vallen binnen de eisen, maar het gemiddelde ligt ver van het doel. Het cijfer dat alleen naar de spreiding kijkt is goed (Cp 1,50). Het cijfer dat ook de afstand tot het doel telt is laag (Cpm 1,0). Wat leer je daarvan?",
           "hint": "Alles is binnen spec, en toch scoort de ene index lager. Wat ziet die index wel en de andere niet?",
           "options": [
-            "Het proces is te kort bemonsterd om Cp te vertrouwen",
-            "Cpm telt de onderdelen buiten spec dubbel",
-            "Naast het doel zitten kost capability, ook binnen de spec",
-            "Cp is met de verkeerde tolerantie uitgerekend"
+            "Er is te kort gemeten om de 1,50 te kunnen vertrouwen",
+            "Het tweede cijfer telt afgekeurde onderdelen dubbel",
+            "Ver van het doel draaien kost kwaliteit, ook zonder afkeur",
+            "De 1,50 is met de verkeerde tolerantie uitgerekend"
           ],
-          "answer": "Naast het doel zitten kost capability, ook binnen de spec",
-          "why": "Cpm telt de afstand tot het doel bij de spreiding op, dus een gemiddelde naast het midden verlaagt hem ook als elk onderdeel binnen spec is."
+          "answer": "Ver van het doel draaien kost kwaliteit, ook zonder afkeur",
+          "why": "Een onderdeel vlak bij de grens is goedgekeurd, maar past of werkt vaak minder goed dan een onderdeel op het doel. Cpm laat dat zien, Cp niet. De spreiding is hier al klein, dus het gemiddelde verschuiven is genoeg."
         },
         {
-          "q": "Een leverancier noemt zijn proces “five sigma”, met de gebruikelijke aanname dat het gemiddelde op lange termijn 1,5σ verschuift. Wat is dat grofweg als Ppk op lange termijn?",
+          "q": "Een leverancier noemt zijn proces “five sigma”: vijf standaardafwijkingen (σ) tot de grens. Op lange termijn gaat daar naar aanname 1,5σ van af. Ppk is wat overblijft, gedeeld door 3σ. Welke Ppk hoort daarbij?",
           "options": [
             "Zo’n 0,8",
             "Zo’n 1,2",
@@ -2577,18 +2577,18 @@ export default {
             "Zo’n 2,5"
           ],
           "answer": "Zo’n 1,2",
-          "why": "Five sigma min de afgesproken 1,5 verschuiving laat 3,5σ tot de dichtstbijzijnde grens; gedeeld door 3 is dat een Ppk van ruwweg 1,17."
+          "why": "Er blijft 5 − 1,5 = 3,5σ over, en 3,5 gedeeld door 3 is ongeveer 1,2. “Five sigma” klinkt indrukwekkend, maar ligt dus onder de Ppk van 1,33 die veel klanten vragen. Reken zo’n slogan altijd om."
         },
         {
-          "q": "Een boring wordt gemaakt met geplande gereedschapsslijtage. Waarom misleidt een Cpk uit 30 opeenvolgende onderdelen?",
+          "q": "Een gereedschap maakt gaten en slijt volgens plan. De maat verloopt daardoor langzaam, tot het na 500 stuks wordt gewisseld. Iemand meet 30 stuks achter elkaar en berekent daaruit hoe goed het proces binnen de eisen past. Waarom misleidt dat?",
           "options": [
-            "Dertig opeenvolgende onderdelen schatten de spreiding te hoog in",
-            "Slijtage laat het meetmiddel te hoog lezen",
-            "Cpk kun je op boringen en gaten helemaal niet gebruiken",
-            "De steekproef dekt maar een snippertje van één standtijd"
+            "Dertig stuks achter elkaar overdrijven de spreiding",
+            "Door de slijtage gaat het meetmiddel te hoog lezen",
+            "Zo’n berekening kun je voor gaten niet gebruiken",
+            "Je ziet maar een klein stukje van het verloop"
           ],
-          "answer": "De steekproef dekt maar een snippertje van één standtijd",
-          "why": "Het verloop door de tolerantie gebeurt over de hele standtijd; 30 onderdelen zien daar bijna niks van."
+          "answer": "Je ziet maar een klein stukje van het verloop",
+          "why": "In 30 stuks slijt het gereedschap nauwelijks, dus lijken ze sterk op elkaar en komt er een mooi cijfer uit. Over 500 stuks schuift de maat veel verder. Meet daarom stuks van vlak na een wissel tot vlak voor de volgende."
         },
         {
           "q": "Een klant zet in het contract een capability-eis, bijvoorbeeld “Cpk minstens 1,33”. Wat moet er naast dat getal nog in staan?",
@@ -2602,21 +2602,21 @@ export default {
           "why": "Zonder steekproef, periode en gevolg haal je elke index met een korte, flatteuze studie."
         },
         {
-          "q": "Een klant wil bewijs dat je proces binnen de spec kan blijven (capability) voor onderdelen die je maar een paar honderd keer per jaar maakt. Welke reacties zijn zinvol? Selecteer alles wat past.",
+          "q": "Je maakt een onderdeel maar een paar honderd keer per jaar. De klant wil een Cpk zien, een cijfer voor hoe ruim het proces binnen de eisen past. Welke reacties zijn zinvol? Selecteer alles wat past.",
           "kind": "all",
           "options": [
             "Een plan afspreken als de klant een Cpk van 1,33 tot 1,67 accepteert",
-            "Capability uit gesorteerde data accepteren",
-            "Leunen op een machinestudie en een sterk control plan",
-            "Cpk uit 30 onderdelen eisen op de maat",
-            "De kosten van een Cpk van 1,67 afwegen tegen 100%-inspectie"
+            "Een Cpk goedvinden waarbij foute stuks vooraf zijn weggehaald",
+            "Leunen op een test van de machine en een streng controleplan",
+            "Een Cpk uit 30 onderdelen als hard bewijs laten gelden",
+            "Afwegen wat duurder is: een Cpk van 1,67 halen of alles controleren"
           ],
           "answers": [
             "Een plan afspreken als de klant een Cpk van 1,33 tot 1,67 accepteert",
-            "Leunen op een machinestudie en een sterk control plan",
-            "De kosten van een Cpk van 1,67 afwegen tegen 100%-inspectie"
+            "Leunen op een test van de machine en een streng controleplan",
+            "Afwegen wat duurder is: een Cpk van 1,67 halen of alles controleren"
           ],
-          "why": "Bij zeldzame onderdelen moeten een machinestudie en control plan het doen, en kosten tegen inspectie en een plan met de klant zijn de hefbomen van de manager. Gesorteerde data bewijst nooit capability."
+          "why": "Met zo weinig stuks is een Cpk onzeker. Een machinetest en een controleplan geven dan meer houvast, en over de lat en de kosten kun je praten. Haal je foute stuks eerst weg, dan toont de Cpk een proces dat niet bestaat."
         }
       ],
       "practice": [
@@ -2641,7 +2641,7 @@ export default {
               "Een index die ook de afstand tot het doel bestraft"
             ]
           ],
-          "why": "Bijzondere kenmerken dragen het risico, de 1,5-sigmaverschuiving is een afspraak, tijdsafhankelijke modellen dekken geplande verschuiving en Cpm telt de afstand tot het doel mee."
+          "why": "Gaat het mis bij een bijzonder kenmerk, dan raakt dat de veiligheid of de wet, dus daar vraagt de klant het meeste bewijs. De 1,5 sigma is een afspraak en geen meting. Cpm daalt als je naast het doel draait, ook zonder afkeur."
         }
       ],
       "situation": {
@@ -2813,21 +2813,21 @@ export default {
           "why": "Een gebruikte kaart toont reacties; een perfect nette kaart zonder notities is vaak achteraf ingevuld."
         },
         {
-          "q": "Welke uitspraken over subgroepen kloppen? Selecteer alles wat past.",
+          "q": "Voor een regelkaart meet je steeds een groepje stuks (een subgroep) en zet je het gemiddelde uit. Welke uitspraken over zo’n groepje kloppen? Selecteer alles wat past.",
           "kind": "all",
           "options": [
-            "Grotere subgroepen zien kleinere verschuivingen",
-            "Een subgroep mengt stuks van meerdere machines",
-            "Grotere subgroepen kosten meer meettijd",
-            "Een subgroep is de productie van een hele dienst",
-            "Een subgroep is enkele opeenvolgende stuks uit één stroom"
+            "Grotere groepjes laten kleinere verschuivingen zien",
+            "Je mengt er stuks van meerdere machines in",
+            "Grotere groepjes kosten meer meettijd",
+            "Je verspreidt de stuks over een hele dienst",
+            "Je neemt stuks van één machine, vlak na elkaar"
           ],
           "answers": [
-            "Grotere subgroepen zien kleinere verschuivingen",
-            "Grotere subgroepen kosten meer meettijd",
-            "Een subgroep is enkele opeenvolgende stuks uit één stroom"
+            "Grotere groepjes laten kleinere verschuivingen zien",
+            "Grotere groepjes kosten meer meettijd",
+            "Je neemt stuks van één machine, vlak na elkaar"
           ],
-          "why": "Subgroepen zijn meestal 3 tot 5 opeenvolgende stuks uit één stroom. Grotere zien kleinere verschuivingen maar kosten meer tijd."
+          "why": "Neem 3 tot 5 stuks vlak na elkaar van één machine. Dan verschillen ze alleen door toeval, en valt een echte verandering tussen twee groepjes op. Meng je machines of een hele dienst, dan zit die verandering al ín het groepje."
         }
       ],
       "practice": [
@@ -2852,7 +2852,7 @@ export default {
               "Het eerste stuk na een omstelling, gemeten voordat de serie doorloopt"
             ]
           ],
-          "why": "Een productkenmerk zit op het onderdeel, een procesparameter bepaalt het, de meetfrequentie bepaalt de stuks die risico lopen en een eerstestukcontrole vangt instelfouten."
+          "why": "Een parameter zoals perskracht kun je bijsturen vóór er een fout stuk is; een kenmerk zie je pas aan het product. Meet je één keer per uur, dan is na een signaal een heel uur productie verdacht. De eerstestukcontrole vindt een instelfout na één stuk."
         }
       ],
       "situation": {
@@ -2994,15 +2994,15 @@ export default {
       "said": "Wat engineers zeggen: “Blijf er nou eens van af na elk stuk. Je zet je eigen variatie boven op die van de machine.”",
       "recall": [
         {
-          "q": "In het trechterexperiment laat je knikkers door een trechter vallen en mik je op een punt. Na elke worp verzet je de trechter om de laatste misser goed te maken. Hoeveel groter wordt de spreiding van de knikkers?",
+          "q": "Je laat knikkers door een trechter op een punt vallen. Na elke worp verzet je de trechter om de laatste misser goed te maken. Daardoor verdubbelt de variantie, het kwadraat van de standaardafwijking. Hoeveel groter wordt de standaardafwijking?",
           "options": [
-            "De spreiding blijft even groot",
+            "Niet groter: de missers heffen elkaar op",
             "Ongeveer 20% groter",
             "Ongeveer 41% groter",
             "Ongeveer twee keer zo groot"
           ],
           "answer": "Ongeveer 41% groter",
-          "why": "Corrigeren na elke worp verdubbelt de variantie, waardoor de standaardafwijking ongeveer 41% groter wordt."
+          "why": "De wortel van 2 is ongeveer 1,41, dus 41% erbij. Een misser is toeval. Verzet je de trechter daarvoor, dan tel je het toeval van de vorige worp op bij dat van de volgende. Hetzelfde gebeurt als je een machine na elk stuk bijstelt."
         },
         {
           "q": "Wanneer moet een operator een stabiel proces bijstellen?",
@@ -3027,15 +3027,15 @@ export default {
           "why": "Het probleem kan op elk moment na de laatste goede controle zijn begonnen; die onderdelen zijn verdacht."
         },
         {
-          "q": "Een meting in de machine past na elk afzonderlijk onderdeel de CNC-correctie aan, op basis van die ene meting. Wat is het risico?",
+          "q": "Een draaibank draait stabiel. Een meter in de machine stelt haar voortaan na elk onderdeel automatisch bij, op basis van die ene meting. Wat is het risico?",
           "options": [
-            "Geen risico, want een meting in de machine meet nauwkeuriger dan een mens",
-            "Hij jaagt achter ruis aan en voegt variatie toe",
-            "Hij kost cyclustijd, maar de correctie blijft even goed",
-            "Hij slijt het meetmiddel sneller door de vele metingen per onderdeel"
+            "Weinig, want de machine meet nauwkeuriger dan een mens",
+            "De bijsturing volgt toeval en maakt de spreiding groter",
+            "Het kost tijd per stuk, maar de maat blijft even goed",
+            "De meter slijt sneller, omdat hij de stuks aanraakt"
           ],
-          "answer": "Hij jaagt achter ruis aan en voegt variatie toe",
-          "why": "Losse metingen zijn vooral ruis; daarop corrigeren is geautomatiseerd overbijsturen."
+          "answer": "De bijsturing volgt toeval en maakt de spreiding groter",
+          "why": "Eén onderdeel wijkt meestal door toeval af. Stel je daarop bij, dan verschuif je een proces dat goed stond, en dat duizend keer per dag. Laat de automaat pas ingrijpen als meerdere metingen dezelfde kant op wijzen."
         },
         {
           "q": "Welke hiervan is overbijsturen? Selecteer alles wat past.",
@@ -3076,7 +3076,7 @@ export default {
               "Wie wat doet, en hoe snel, na een signaal"
             ]
           ],
-          "why": "Overbijsturen jaagt achter ruis aan, het trechterexperiment toont de prijs, slijtagecompensatie vangt bekend verloop op en een reactieplan maakt van een signaal actie."
+          "why": "Een stabiel proces wordt slechter van bijstellen na elke misser; het trechterexperiment laat dat zien. Slijtage is geen toeval maar een bekend verloop, dus daarvoor mag je wel corrigeren. Bij een signaal zegt het reactieplan wat je doet."
         }
       ],
       "situation": {
@@ -3119,15 +3119,15 @@ export default {
       "title": "Patronen lezen en de oorzaak vinden",
       "pre": [
         {
-          "q": "Op een X-gemiddelde-kaart kleeft bijna elk punt wekenlang aan de middellijn; geen punt komt in de buurt van de grenzen. Wat is de meest waarschijnlijke verklaring?",
+          "q": "Op een regelkaart van gemiddelden ligt wekenlang bijna elk punt vlak bij de middellijn. De grenzen zijn berekend uit de verschillen binnen elk groepje stuks. Wat is de meest waarschijnlijke verklaring?",
           "options": [
-            "Het proces is veel beter geworden, zodat de punten dicht bij de middellijn blijven",
-            "De operators stellen de machine heel handig en heel vaak bij",
-            "Elke subgroep mengt stromen, dus de grenzen zijn te breed",
+            "Het proces is veel beter geworden, dus de punten liggen dichter bijeen",
+            "De operators stellen de machine na elk groepje heel handig bij",
+            "Elk groepje mengt stuks van twee machines, dus de grenzen zijn te ruim",
             "Het meetmiddel is veel preciezer dan nodig"
           ],
-          "answer": "Elke subgroep mengt stromen, dus de grenzen zijn te breed",
-          "why": "Als elke subgroep meerdere stromen bevat, is de range opgeblazen en liggen de grenzen ver van de uitgezette gemiddelden."
+          "answer": "Elk groepje mengt stuks van twee machines, dus de grenzen zijn te ruim",
+          "why": "Gewone punten vullen de ruimte tussen de grenzen. Doen ze dat niet, dan liggen de grenzen te ver weg. Dat komt doordat elk groepje het vaste verschil tussen de machines bevat. Zo’n kaart ziet er mooi uit, maar mist een echte verschuiving."
         }
       ],
       "parts": [
@@ -3230,29 +3230,29 @@ export default {
             "Twee stromen leveren om de beurt een subgroep"
           ],
           "answer": "Twee stromen leveren om de beurt een subgroep",
-          "why": "Dat is het mengpatroon: afwisselende subgroepen van twee machines of instellingen zitten hoog en laag."
+          "why": "De ene machine maakt steeds iets te groot, de andere iets te klein. Hun punten wisselen elkaar af: hoog, laag, hoog. In het midden zit bijna niets, want geen van beide draait daar. Geef elke machine een eigen kaart."
         },
         {
           "q": "Op een kaart van gemiddelden stijgt de lijn urenlang gestaag en valt ze terug bij elke gereedschapswissel. Wat is de meest waarschijnlijke oorzaak?",
           "options": [
-            "Gereedschapsslijtage",
-            "Een verlopend meetmiddel",
-            "Twee holtes gemengd",
-            "Vermoeidheid van de operator"
+            "Het gereedschap slijt tijdens het werk",
+            "Het meetmiddel verloopt in de loop van de dag",
+            "Stuks van twee machines lopen door elkaar",
+            "De operator wordt moe tijdens de dienst"
           ],
-          "answer": "Gereedschapsslijtage",
-          "why": "Een stijgende zaagtand die bij elke wissel terugvalt, is het klassieke slijtagepatroon."
+          "answer": "Het gereedschap slijt tijdens het werk",
+          "why": "De maat loopt langzaam op en springt terug zodra er een nieuw gereedschap in zit. Dus ligt het aan het gereedschap: de snijkant slijt en neemt steeds iets minder weg. Vermoeidheid of een verlopend meetmiddel zou niet stoppen bij een wissel."
         },
         {
           "q": "Een team schrijft bij elk signaal op de regelkaart kort op wat het vond en deed. Wat leveren die notities na een paar maanden op?",
           "options": [
-            "Nieuwe regelgrenzen voor de kaart",
-            "Een pareto van de echte oorzaken",
-            "Een lijst van operators om bij te scholen",
-            "Een nieuwe set signaalregels"
+            "Nieuwe regelgrenzen om de kaart mee bij te werken",
+            "Een lijst van de oorzaken die het vaakst terugkomen",
+            "Een lijst van operators die extra training nodig hebben",
+            "Nieuwe regels voor wat er als signaal telt"
           ],
-          "answer": "Een pareto van de echte oorzaken",
-          "why": "Elk signaal eindigt in een notitie van wat gevonden en gedaan is; na een paar maanden rangschikken de notities de echte oorzaken naar frequentie."
+          "answer": "Een lijst van de oorzaken die het vaakst terugkomen",
+          "why": "Eén notitie lost één signaal op. Tel je ze na een paar maanden, dan zie je dat bijvoorbeeld de helft bij materiaalwissels ontstond. Zo’n lijst op volgorde van aantal heet een pareto, en die zegt waar verbeteren het meeste oplevert."
         },
         {
           "q": "Een kaart toont een signaal en niemand weet waarom. Waarom houd je een proceslogboek naast de regelkaart bij?",
@@ -3306,7 +3306,7 @@ export default {
               "Twee stromen die om de beurt een subgroep leveren"
             ]
           ],
-          "why": "Elk patroon hint naar een soort oorzaak: een wijziging, slijtage, een terugkerend ritme of afwisselende stromen."
+          "why": "De vorm vertelt je waar je moet zoeken. Bij een sprong vraag je wat er op dat moment veranderde, bij een trend wat er slijt of opwarmt. Keert het patroon terug, zoek dan iets met hetzelfde ritme, zoals de ploegwissel."
         }
       ],
       "situation": {
@@ -3353,7 +3353,7 @@ export default {
             "De kaarten houden die ertoe doen en elk signaal laten eindigen in een notitie"
           ],
           "answer": "De kaarten houden die ertoe doen en elk signaal laten eindigen in een notitie",
-          "why": "Te veel kaarten en geen gewoonte om te reageren is de gebruikelijke fout; minder kaarten met echte reacties werkt beter dan meer kaarten."
+          "why": "Bij 120 kaarten komen er meer signalen dan iemand kan uitzoeken, dus leert men ze te negeren. Met minder kaarten kan elk signaal wel aandacht krijgen. Software of een extra auditor maakt meer signalen zichtbaar, maar lost er geen op."
         }
       ],
       "parts": [
@@ -3448,19 +3448,19 @@ export default {
       "said": "Wat engineers zeggen: “Honderdveertig kaarten en negen procent reactie. Laten we tachtig kaarten draaien waar mensen echt op reageren.”",
       "recall": [
         {
-          "q": "Een fabriek kijkt bij hoeveel signalen op de regelkaarten een reactie en oorzaak zijn vastgelegd: bij 95%. Wat wijst dat aan?",
+          "q": "Een fabriek telt bij hoeveel signalen op haar regelkaarten iemand heeft opgeschreven wat de oorzaak was en wat hij deed. Dat is 95%. Wat zegt dat?",
           "hint": "Kijk wat er geteld wordt: bij hoeveel van de signalen er iets vastgelegd wordt. Wat zegt een hoog aandeel dan over de kaarten?",
           "options": [
-            "De software geeft te veel alarmen",
-            "De signalen zijn zeldzaam omdat de grenzen te ruim staan",
-            "De kaarten sturen het proces",
-            "De kaarten zijn decoratie"
+            "De software geeft te veel alarmen voor de operators",
+            "Er zijn weinig signalen, omdat de grenzen te ruim staan",
+            "De kaarten worden echt gebruikt om het proces te sturen",
+            "De kaarten worden vooral voor de vorm ingevuld"
           ],
-          "answer": "De kaarten sturen het proces",
-          "why": "Boven 90% signalen met een vastgelegde reactie en oorzaak sturen de kaarten; een graad rond 9% zou decoratie betekenen."
+          "answer": "De kaarten worden echt gebruikt om het proces te sturen",
+          "why": "Bij bijna elk signaal ging iemand kijken en deed er iets mee. Dan helpt een kaart om fouten te voorkomen. Staat er bij maar 1 op de 10 signalen iets, dan worden er punten gezet voor de vorm. Over het aantal signalen zegt dit percentage niets."
         },
         {
-          "q": "Een fabriek wil een regelkaart vervangen door een controle die maar af en toe gebeurt (een periodieke audit). Bij welk kenmerk kan dat het beste?",
+          "q": "Een fabriek wil bij één kenmerk de regelkaart vervangen door een controle af en toe. Ppk zegt hoe ruim een proces binnen de eisen past; 1,33 is gangbaar. Bij welk kenmerk kan het het best?",
           "hint": "Een periodieke audit kijkt veel minder vaak. Bij welk kenmerk is het risico daarvan het kleinst?",
           "options": [
             "Een kenmerk dat een jaar stabiel is met Ppk boven 2",
@@ -3469,7 +3469,7 @@ export default {
             "Een kenmerk met een Ppk van 1,1 en vaak een signaal"
           ],
           "answer": "Een kenmerk dat een jaar stabiel is met Ppk boven 2",
-          "why": "Lange stabiliteit met een heel hoge Ppk betekent dat de kaart zelden iets nieuws vertelt; de andere moet je nog volgen."
+          "why": "Een jaar zonder verandering en veel ruimte tot de grens: de kaart vertelt daar bijna niets nieuws. Bij de andere kan het snel misgaan. Een veiligheidskenmerk met een signaal of een nieuw proces moet je juist vaak bekijken."
         },
         {
           "q": "Wat wil een auditor onder IATF 16949 naast de regelkaart zien?",
@@ -3534,7 +3534,7 @@ export default {
               "Vraagt reactieplannen, niet alleen kaarten"
             ]
           ],
-          "why": "De reactiegraad meet gebruik, een periodieke audit vervangt ongebruikte kaarten, een mens in de lus handelt op alarmen en IATF 16949 vraagt bewijs van reacties."
+          "why": "De reactiegraad laat zien of kaarten gebruikt worden: een laag cijfer betekent punten zetten voor de vorm. Is een proces lang stabiel, dan is een audit genoeg. Een alarm helpt alleen als iemand erbij mag ingrijpen, en de norm vraagt daar bewijs van."
         }
       ],
       "situation": {
