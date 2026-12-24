@@ -108,7 +108,7 @@ export default {
           why: 'RI&E is the Dutch risk inventory and evaluation. An employer has to know what could injure people or make them ill, and what is being done about it: who, what and when. That is in article 5 of the Arbowet. The inspectorate can ask for it, but does not write it.',
         },
         {
-          q: 'A conveyor is as dangerous as before, but after a layout change people pass it once a shift instead of working beside it for hours. The chance of a mishap during one visit and the injury it would cause stay the same. Which part of the Fine and Kinney score has the change lowered?',
+          q: 'Fine and Kinney give a risk a score: probability × exposure × effect. People used to work beside a conveyor for hours. Now they walk past it once a shift. The chance of an accident each time and the injury stay the same. Which part of the score goes down?',
           options: [
             'The probability, since that factor counts how often people are near the conveyor',
             'The exposure, since people now spend far less time at the conveyor',
@@ -117,7 +117,7 @@ export default {
           ],
           answer: 'The exposure, since people now spend far less time at the conveyor',
           hint: 'Look at what stays the same in the story and at what changed.',
-          why: 'Exposure is how often people are near the hazard. The story fixes the chance per visit and the injury, so only the number of visits changed. The hazard is still there: the score drops, the risk does not vanish, and the score still only ranks.',
+          why: 'Exposure is how often or how long people are near the hazard, and only that has changed. Probability is the chance that things go wrong while you are there. The conveyor itself is as dangerous as before: the score is lower, but the risk is not gone.',
         },
         {
           q: 'In a woodworking shop a lot of sawdust hangs in the sawing area. The director wants to act quickly and considers dust masks for everyone. Which improvement is stronger than those masks?',
@@ -258,7 +258,7 @@ export default {
           hint: 'Ask yourself who sees what it really looks like at that moment, and who could get hurt.',
           options: ['The safety manager, at the weekly planning of the jobs', 'The crew doing the job, at the spot, just before', 'The planner, while writing the work order', 'The client, at the handover after the job is finished'],
           answer: 'The crew doing the job, at the spot, just before',
-          why: 'Only the crew sees the actual situation at that moment.',
+          why: 'Only the crew sees what it really looks like at that moment: a wet floor, an open hatch, other work next door. And the crew is the one that can get hurt. A check at a desk, days earlier, does not see that.',
         },
         {
           q: 'Just before a job the crew goes through the questions of the LMRA, a short safety check. The answer to one question is unclear. What do you do?',
@@ -412,11 +412,11 @@ export default {
       said: 'What safety engineers say: “Show me the barrier, who owns it and when it was last tested. Otherwise it’s a wish.”',
       recall: [
         {
-          q: 'In a bow-tie, what sits in the middle, between the causes on the left and the consequences on the right?',
+          q: 'A bow-tie is a drawing of one risk. The causes are on the left, the consequences on the right. What sits in the middle?',
           hint: 'Left is how it can start, right is what can happen next. Which turning point lies between them?',
           options: ['The full list of people exposed to the risk', 'The worst consequence the risk could have', 'The barrier that the auditor rated strongest', 'The top event: the moment control is lost'],
           answer: 'The top event: the moment control is lost',
-          why: 'Threats and preventive barriers sit on the left of it, consequences and recovery barriers on the right.',
+          why: 'The middle holds the turning point, for example: gas is leaking from the pipe. On the left you see how it can come to that and what prevents it. On the right you see what can happen next, such as fire, and what limits the damage. So the worst consequence sits on the right, not in the middle.',
         },
         {
           q: 'A cause of an accident occurs regularly, and each barrier, something that stops the accident, fails now and then. You add one more barrier that is truly independent of the rest. What happens to the number of times per year that things go wrong?',
@@ -460,8 +460,8 @@ export default {
         {
           q: 'A drawing of a risk shows measures against an accident. Some really stop something: those are barriers. Others only help. How do you recognise a real barrier? Select all that apply.',
           kind: 'all',
-          options: ['It is in the procedure', 'It stops one cause or limits one consequence', 'The crew has had a training about it', 'It still works when another measure fails', 'You can test whether it works', 'One person makes sure it keeps working'],
-          answers: ['It stops one cause or limits one consequence', 'It still works when another measure fails', 'You can test whether it works', 'One person makes sure it keeps working'],
+          options: ['It is in the procedure', 'It stops one cause or limits one consequence', 'The crew has had a training about it', 'It still works when another measure fails', 'You can test whether it works', 'Someone maintains it, so that it keeps working'],
+          answers: ['It stops one cause or limits one consequence', 'It still works when another measure fails', 'You can test whether it works', 'Someone maintains it, so that it keeps working'],
           why: 'A barrier has to work at the moment things go wrong. You only know that if you can test it, if someone maintains it and if it does not fail together with another one. Paper and training help people but stop nothing by themselves.',
         },
       ],
@@ -717,14 +717,14 @@ export default {
       said: 'What engineers say: “E-stop is not a lockout. Lock it, bleed it, try it, then go in.”',
       recall: [
         {
-          q: 'Why is pressing the emergency stop not enough before reaching into a machine?',
+          q: 'You have to put your hands into a machine. Why is it not enough to press the emergency stop first?',
           hint: 'A button tells the machine to stop. What happens to the energy, and who else can reach the button?',
-          options: ['It is too slow to stop a machine running at full speed', 'It can be reset or fail, and stored energy stays', 'It does not apply to machines with a second control panel', 'It is enough, as long as the machine is a small one'],
-          answer: 'It can be reset or fail, and stored energy stays',
-          why: 'Isolation, a personal lock and releasing stored energy are what make the machine safe to work on.',
+          options: ['It is too slow to stop a machine running at full speed', 'Someone can release it again, and pressure or voltage can remain', 'It does not apply to machines with a second control panel', 'It is enough, as long as the machine is a small one'],
+          answer: 'Someone can release it again, and pressure or voltage can remain',
+          why: 'An emergency stop is meant for stopping quickly, not for working safely. A colleague who knows nothing about it can start the machine again. And a heavy ram can still come down. So the energy goes off, your own lock goes on and you check that nothing moves any more.',
         },
         {
-          q: 'Which of these is stored energy that must be released or blocked during LOTO?',
+          q: 'Which of these is stored energy that you must release or block when locking out a machine?',
           hint: 'The power is off and locked. What could still move by itself?',
           options: ['The speed the operator has set on the panel', 'A press ram held up by hydraulic pressure', 'The production schedule loaded in the machine', 'The lighting above the machine in the hall'],
           answer: 'A press ram held up by hydraulic pressure',
@@ -883,8 +883,8 @@ export default {
       recall: [
         {
           q: 'A crew works to NEN 3140, the Dutch standard for working safely on electrical installations up to 1,000 volts AC. Now it gets a job on a 10,000-volt installation. Which standard goes with that?',
-          options: ['NEN 3140', 'NEN 3840', 'NEN 1010', 'VCA'],
-          answer: 'NEN 3840',
+          options: ['NEN 3140, with extra supervision of the installation', 'NEN 3840, for working on high voltage', 'NEN 1010, for building installations', 'VCA, for general safety at work'],
+          answer: 'NEN 3840, for working on high voltage',
           why: '10,000 volts is high voltage and calls for stricter agreements: the current can jump across if you merely come too close. NEN 3840 is there for that. NEN 1010 is about building installations, not working on them. VCA is a certificate for general safety.',
         },
         {
@@ -1100,8 +1100,8 @@ export default {
         {
           q: 'A job with a work permit is coming to an end. In what order does the closing go?',
           kind: 'order',
-          items: ['The work is finished', 'The holder brings the permit back in person', 'The issuer walks the area of that permit', 'The issuer closes the permit, now that the area is in order', 'The isolations (valves shut, power off) are removed, now that the permit is closed'],
-          why: 'Only when the area is checked and the permit is closed do the isolations come off. That way nothing is live or under pressure while somebody is still busy.',
+          items: ['The work is finished', 'The holder brings the permit back in person', 'The issuer walks the area of that permit', 'The issuer signs that power and pressure may safely return to that area', 'After that signature the valves open again and the power goes back on'],
+          why: 'The issuer first checks that everyone has left and everything is fastened again. Only after that signature do power and pressure return. Otherwise a pipe can fill while somebody is still working on it. In some plants the permit then stays open until the installation has been tested.',
         },
       ],
       situation: {
@@ -1407,10 +1407,10 @@ export default {
           why: 'Defeating tells you the guard gets in the way of the work. Finding that design problem lets you solve it, which works better than warning again. Until then: guard off means machine off.',
         },
         {
-          q: 'After a layout change a light curtain at a press was moved closer to win floor space. What is the risk?',
-          options: ['The curtain wears out sooner', 'The press may stop too late after an interruption', 'The machine needs more maintenance', 'The operators have to take a longer route'],
-          answer: 'The press may stop too late after an interruption',
-          why: 'A light curtain only works if it stands far enough away for the machine to stop in time. Moving it closer can make the protection lapse.',
+          q: 'A light curtain stops a press as soon as a hand goes through the light beams. To win floor space the curtain was moved closer to the press. What is the risk?',
+          options: ['The curtain wears out sooner', 'A hand reaches the press before it stops', 'The machine needs more maintenance', 'The operators have to take a longer route'],
+          answer: 'A hand reaches the press before it stops',
+          why: 'A press does not stand still at once: braking takes time. That is why the curtain stands so far away that your hand cannot get there in that time. If you move it closer, the curtain still sees your hand, but the stop comes too late.',
         },
       ],
       practice: [
@@ -1549,7 +1549,7 @@ export default {
           why: 'No machine is completely free of risk. A blade has to stay sharp, even behind a cover. The user needs to know what can still happen, so that they can allow for it. That is why it is in the manual.',
         },
         {
-          q: 'A press gets a heavier die and a higher stroke speed. Its brake and the position of its light curtain are left as they were. What does this mean for the distance of the curtain?',
+          q: 'A light curtain stands so far from a press that the press stops before your hand gets there. Now the press gets a heavier die and runs faster. The brake stays the same. What does that mean for the distance of the curtain?',
           options: [
             'The distance needs a new check, since the same brake now takes longer to stop the press fully',
             'The distance stays valid, since a brake that was not touched stops the press in the same time',
@@ -1558,7 +1558,7 @@ export default {
           ],
           answer: 'The distance needs a new check, since the same brake now takes longer to stop the press fully',
           hint: 'What did the change do to the machine, and what did it leave alone?',
-          why: 'The safety distance follows from the total stopping time, which depends on mass and speed as well as the brake. A heavier, faster press takes longer to stop with the same brake, so the old distance can be too short. The standard’s hand speed is fixed; the curtain’s response time depends on the curtain, not the die.',
+          why: 'Think of a full lorry: with the same brakes it takes longer to stop than an empty one. So does the press, and the old distance may be too short. The curtain still reacts just as quickly, and your hand does not move faster because the press does.',
         },
         {
           q: 'A light curtain on a press has to sit far enough away for the press to stop before a hand arrives. Why measure the stopping time of this press, rather than take it from the catalogue?',
@@ -1573,10 +1573,10 @@ export default {
           why: 'The risk is in the tasks, above all when guards are open. You only learn that by talking to the people who do the work.',
         },
         {
-          q: 'A department wants to move a light curtain at a press closer, because the floor is tight. What is the first question?',
-          options: ['Whether the operators are happy with the new spot for the curtain', 'Whether the curtain is not too old to still fit the press', 'What the measured stopping time is and whether the distance still fits', 'Whether the new spot is easy to keep clean and to reach for service'],
-          answer: 'What the measured stopping time is and whether the distance still fits',
-          why: 'The distance follows from the real stopping time of today. Without measuring, you do not know whether the curtain can still stop the press in time.',
+          q: 'A light curtain stops a press when a hand goes through it. A department wants to move the curtain closer to the press, because floor space is tight. What do you ask first?',
+          options: ['Whether the operators are happy with the new spot for the curtain', 'Whether the curtain is not too old to still fit the press', 'How fast the press stops, and whether the distance is right', 'Whether the new spot is easy to keep clean and to reach for service'],
+          answer: 'How fast the press stops, and whether the distance is right',
+          why: 'A press that takes longer to stop needs more distance. Brakes wear, so you measure how long it takes today. Without that measurement you do not know whether a hand gets there before the stop. Space and convenience come after that.',
         },
       ],
       practice: [
@@ -1713,7 +1713,7 @@ export default {
           hint: 'The word diagnostic is about finding things out. What does the system need to find, and where?',
           options: ['The share of dangerous faults it detects itself', 'The number of safety functions running on one machine', 'The time until a dangerous failure occurs, in years', 'The share of the machine that is covered by guards'],
           answer: 'The share of dangerous faults it detects itself',
-          why: 'The time until a dangerous failure is MTTFd; diagnostic coverage is about detecting faults.',
+          why: 'Say a switch on the gate gets stuck. A system that checks itself notices this and stops the machine. Without that check you only find out when someone opens the gate and the machine keeps running. The more of these faults it finds by itself, the higher the coverage.',
         },
         {
           q: 'A robot stops as soon as someone opens the door in its fence. A contractor has changed the software for that. What has to happen before the robot runs again?',
@@ -1870,34 +1870,34 @@ export default {
         },
         {
           q: 'A company makes drastic changes to a machine for its own use. Who then has to vouch for the safety of that machine as its manufacturer?',
-          options: ['Whoever carried out the rebuild in the workshop', 'The original maker, because it applied the CE marking', 'The notified body that assesses the modification', 'The supplier of the parts that were replaced'],
-          answer: 'Whoever carried out the rebuild in the workshop',
+          options: ['Whoever carried out the rebuild themselves', 'The original maker, because it applied the CE marking', 'The notified body that assesses the modification', 'The supplier of the parts that were replaced'],
+          answer: 'Whoever carried out the rebuild themselves',
           why: 'The maker of the old machine knows nothing about the rebuild, so they cannot vouch for it. Whoever changed the machine drastically can. They now have to check that it is safe and put that on record, even if it is for their own use.',
         },
         {
-          q: 'An old press from 1990 has no CE marking. What applies to it in a Dutch plant today?',
-          options: ['Nothing: an old machine is protected by its age', 'It must get CE marking within one year of the audit', 'It has to be replaced before January 2027', 'The Arbobesluit rules for work equipment'],
-          answer: 'The Arbobesluit rules for work equipment',
-          why: 'Every machine in use must meet the minimum requirements for work equipment, whatever its age.',
+          q: 'An old press from 1990 has no CE marking, because that was not required yet. A Dutch plant still uses it. What applies to this press today?',
+          options: ['Nothing: at its age it falls outside the rules', 'It must still get a CE marking within a year', 'It has to be replaced by a press with a CE marking', 'It must meet the work equipment rules in the Arbobesluit'],
+          answer: 'It must meet the work equipment rules in the Arbobesluit',
+          why: 'CE marking is about machines that are new on the market. For a machine already running, the Arbobesluit (Dutch working conditions decree) applies: people must be able to work with it safely, for example with proper guarding and an emergency stop. That goes for every machine, however old.',
         },
         {
-          q: 'A plant adapts a machine. Which change most likely counts as a substantial modification?',
+          q: 'Sometimes a plant changes a machine so drastically that its safety must be assessed all over again. That is called a substantial modification. With which of these changes is that most likely?',
           hint: 'Compare each option: does something dangerous arise that the maker did not foresee?',
-          options: ['Raising a robot’s speed so new guards are needed', 'Swapping a worn motor for an identical one from the maker', 'Swapping a wear part for an equivalent part from another brand', 'Adding an extra sensor that logs measurements for reporting'],
-          answer: 'Raising a robot’s speed so new guards are needed',
-          why: 'It creates a higher risk that needs new protective measures. Like-for-like replacement does not.',
+          options: ['Raising a robot’s speed so that new guards are needed around it', 'Swapping a worn motor for an identical one from the maker', 'Swapping a wear part for an equivalent part from another brand', 'Adding an extra sensor that logs measurements for reporting'],
+          answer: 'Raising a robot’s speed so that new guards are needed around it',
+          why: 'A faster robot hits harder and reaches someone sooner. The maker had not allowed for that, and the old guarding is no longer enough. An identical or equivalent part does not make the machine more dangerous, and neither does a sensor that only measures.',
         },
         {
-          q: 'A supplier delivers a CE-marked robot with its own controller to an existing line. The plant relies on the supplier’s CE declaration for the whole line. What is the risk?',
+          q: 'A plant puts a new robot into an existing line. The supplier delivers a CE declaration with it, and so vouches for the safety of its product. The plant thinks that is enough for the whole line. What is wrong with that?',
           options: ['The CE declaration is valid too briefly for the line', 'The supplier may not carry a CE marking', 'The declaration covers the robot, not the whole line', 'The plant must have the robot inspected again'],
           answer: 'The declaration covers the robot, not the whole line',
-          why: 'A declaration covers what the supplier itself made. Coupling to existing machines can form an assembly that needs its own assessment.',
+          why: 'The supplier knows only its own robot. A new danger can arise exactly where the robot and the line meet, for example when the line stops and the robot keeps going. Nobody has signed for that. So the plant has to have that combination assessed itself.',
         },
         {
-          q: 'A contractor changes the safety software of an existing machine; nothing changes in the hardware. Can this still be a substantial modification?',
-          options: ['No: a change counts as soon as something physical, such as metal, changes', 'No, software falls outside the scope of the regulation altogether', 'Yes, but then the contractor must first be CE-marked as a company', 'Yes: a digital change that creates a new hazard or raises a risk counts too'],
-          answer: 'Yes: a digital change that creates a new hazard or raises a risk counts too',
-          why: 'The regulation speaks of changes, physical or digital. If it counts as substantial, the one doing it becomes the manufacturer of the changed machine.',
+          q: 'After a drastic change the safety of a machine must be assessed again: a substantial modification. A contractor changes only the safety software, no parts. Can that be one too?',
+          options: ['No: a change counts when something on the machine itself changes', 'No: the European rules for machines are not about software', 'Yes, but not until the contractor also replaces parts of the machine', 'Yes, if the software creates a new danger or a bigger risk'],
+          answer: 'Yes, if the software creates a new danger or a bigger risk',
+          why: 'The software decides, for example, whether the machine stops when the gate opens. One wrong line and it keeps running. That is why the European Machinery Regulation names physical and digital changes. If the change is substantial, whoever made it vouches for the machine from then on, as a manufacturer does.',
         },
       ],
       practice: [
@@ -2209,7 +2209,7 @@ export default {
           why: 'It changes the equipment, so it works whatever people do. Training and posters are weaker; blame is no fix.',
         },
         {
-          lintOk: '"The inspectorate wants a template" is a believable administrative reason for a timeline.', q: 'Why build a timeline before looking for causes?',
+          lintOk: '"The inspectorate wants a template" is a believable administrative reason for a timeline.', q: 'You are investigating an accident in the plant. Why do you build a timeline before looking for causes?',
           hint: 'A cause has to fit what happened when. What do you need in order to see that?',
           options: ['The inspectorate requires a fixed report template', 'It points to the last event as the cause', 'It shows who left the procedure, and when', 'It shows what people saw and knew, in order'],
           answer: 'It shows what people saw and knew, in order',
@@ -2531,7 +2531,7 @@ export default {
           hint: 'Translate the word done. Which of the two things the auditor looks at do you then think of?',
           options: ['How the work is really done on the floor', 'How the procedure says the work should go', 'How the planner estimated the work in hours', 'How the auditor scored the work last year'],
           answer: 'How the work is really done on the floor',
-          why: 'Work-as-imagined is the procedure and the plan; the gap between the two is where learning starts.',
+          why: 'Work-as-done is the work as people actually do it. How it stands on paper is called work-as-imagined. If the two differ, first ask why. Often the procedure does not fit what the floor needs.',
         },
         {
           q: 'A company does many audits and writes a thick safety report every month. Whether the work gets any safer from it, nobody knows. On which rung of Hudson’s ladder, five levels of safety culture, is this company?',

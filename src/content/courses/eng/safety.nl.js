@@ -108,7 +108,7 @@ export default {
           why: 'RI&E staat voor risico-inventarisatie en -evaluatie. Een werkgever moet weten waardoor zijn mensen gewond of ziek kunnen raken, en wat hij daaraan doet: wie, wat en wanneer. Dat staat in artikel 5 van de Arbowet. De inspectie kan ernaar vragen, maar schrijft hem niet.',
         },
         {
-          q: 'Een transportband is even gevaarlijk als eerst, maar na een nieuwe indeling komen mensen er één keer per dienst langs in plaats van uren ernaast te werken. De kans op een ongeval tijdens één bezoek en het letsel dat daarbij hoort, blijven gelijk. Welk onderdeel van de score van Fine en Kinney heeft de wijziging verlaagd?',
+          q: 'Fine en Kinney geven een risico een score: waarschijnlijkheid × blootstelling × effect. Mensen werkten uren naast een transportband. Nu lopen ze er één keer per dienst langs. De kans op een ongeval per keer en het mogelijke letsel blijven gelijk. Welk deel van de score daalt?',
           options: [
             'De waarschijnlijkheid, want die factor telt hoe vaak mensen bij de band zijn',
             'De blootstelling, want mensen brengen nu veel minder tijd bij de band door',
@@ -117,7 +117,7 @@ export default {
           ],
           answer: 'De blootstelling, want mensen brengen nu veel minder tijd bij de band door',
           hint: 'Kijk naar wat in het verhaal gelijk blijft en naar wat er verandert.',
-          why: 'Blootstelling is hoe vaak mensen bij het gevaar zijn. Het verhaal houdt de kans per bezoek en het letsel gelijk, dus alleen het aantal bezoeken is veranderd. Het gevaar is er nog: de score daalt, het risico verdwijnt niet, en de score rangschikt nog steeds alleen.',
+          why: 'Blootstelling is hoe vaak of hoe lang mensen bij het gevaar zijn, en alleen dat is veranderd. Waarschijnlijkheid is de kans dat het misgaat als je er bent. De band zelf is even gevaarlijk gebleven: de score is lager, maar het risico is niet weg.',
         },
         {
           q: 'In een houtbewerkingsbedrijf hangt veel zaagstof in de zaagruimte. De directeur wil snel iets doen en overweegt stofmaskers voor iedereen. Welke verbetering is sterker dan die maskers?',
@@ -258,7 +258,7 @@ export default {
           hint: 'Vraag je af wie ziet hoe het er op dat moment echt uitziet, en wie gevaar loopt.',
           options: ['De veiligheidskundige, bij de weekplanning van de klussen', 'De ploeg die de klus doet, ter plaatse, vlak ervoor', 'De planner, bij het opstellen van de werkorder', 'De klant, bij de overdracht als de hele klus klaar is'],
           answer: 'De ploeg die de klus doet, ter plaatse, vlak ervoor',
-          why: 'Alleen de ploeg ziet de echte situatie op dat moment.',
+          why: 'Alleen de ploeg ziet hoe het er op dat moment echt uitziet: een natte vloer, een open luik, ander werk ernaast. En de ploeg loopt zelf het gevaar. Een check achter een bureau, dagen eerder, ziet dat niet.',
         },
         {
           q: 'Vlak voor een klus loopt de ploeg de vragen van de LMRA langs, een korte veiligheidscheck. Op één vraag is het antwoord onduidelijk. Wat doe je?',
@@ -412,11 +412,11 @@ export default {
       said: 'Wat veiligheidskundigen zeggen: “Laat me de barrière zien, wie de eigenaar is en wanneer hij voor het laatst is getest. Anders is het een wens.”',
       recall: [
         {
-          q: 'Wat staat er in een bowtie in het midden, tussen de oorzaken links en de gevolgen rechts?',
+          q: 'Een bowtie is een tekening van één risico. Links staan de oorzaken, rechts de gevolgen. Wat staat er in het midden?',
           hint: 'Links staat hoe het kan beginnen, rechts wat er daarna kan gebeuren. Welk omslagpunt ligt daartussen?',
           options: ['De volledige lijst van mensen die aan het risico staan bloot', 'Het ergste gevolg dat het risico kan hebben', 'De barrière die de auditor het sterkst vond', 'Het top event: het moment dat de controle weg is'],
           answer: 'Het top event: het moment dat de controle weg is',
-          why: 'Links ervan staan de oorzaken en preventieve barrières, rechts de gevolgen en herstelbarrières.',
+          why: 'In het midden zit het omslagpunt, bijvoorbeeld: er lekt gas uit de leiding. Links zie je hoe het zover kan komen en wat dat voorkomt. Rechts zie je wat er daarna kan gebeuren, zoals brand, en wat de schade beperkt. Het ergste gevolg staat dus rechts, niet in het midden.',
         },
         {
           q: 'Een oorzaak van een ongeluk komt regelmatig voor, en elke barrière, iets wat het ongeluk tegenhoudt, faalt soms. Je voegt nog een barrière toe die echt los staat van de rest. Wat gebeurt er per jaar met het aantal keren dat het misgaat?',
@@ -460,8 +460,8 @@ export default {
         {
           q: 'Op een tekening van een risico staan maatregelen tegen een ongeval. Sommige houden echt iets tegen: dat zijn barrières. Andere helpen er hooguit bij. Waaraan herken je een echte barrière? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Hij staat beschreven in de procedure', 'Hij houdt één oorzaak tegen of beperkt één gevolg', 'De ploeg heeft er een training over gehad', 'Hij werkt ook als een andere maatregel uitvalt', 'Je kunt testen of hij het doet', 'Er is één persoon die zorgt dat hij blijft werken'],
-          answers: ['Hij houdt één oorzaak tegen of beperkt één gevolg', 'Hij werkt ook als een andere maatregel uitvalt', 'Je kunt testen of hij het doet', 'Er is één persoon die zorgt dat hij blijft werken'],
+          options: ['Hij staat beschreven in de procedure', 'Hij houdt één oorzaak tegen of beperkt één gevolg', 'De ploeg heeft er een training over gehad', 'Hij werkt ook als een andere maatregel uitvalt', 'Je kunt testen of hij het doet', 'Er is iemand die hem onderhoudt, zodat hij blijft werken'],
+          answers: ['Hij houdt één oorzaak tegen of beperkt één gevolg', 'Hij werkt ook als een andere maatregel uitvalt', 'Je kunt testen of hij het doet', 'Er is iemand die hem onderhoudt, zodat hij blijft werken'],
           why: 'Een barrière moet het doen op het moment dat het misgaat. Dat weet je pas als je hem kunt testen, als iemand hem onderhoudt en als hij niet samen met een andere uitvalt. Papier en training helpen mensen, maar stoppen zelf niets.',
         },
       ],
@@ -612,7 +612,7 @@ export default {
         {
           q: 'Een fabriek kijkt vooraf of een verandering nieuwe risico’s geeft. Bij welke van deze veranderingen is dat nodig? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een lamp vervangen door dezelfde lamp', 'Minder operators per lijn', 'Een nieuwe layout met kortere looppaden', 'Een nieuw afdelingsbord naast de werkplek', 'Een nieuw ploegenrooster'],
+          options: ['Een lamp vervangen door dezelfde lamp', 'Minder operators per lijn', 'Een nieuwe layout met kortere looppaden', 'Een nieuw naambord op de productielijn', 'Een nieuw ploegenrooster'],
           answers: ['Minder operators per lijn', 'Een nieuwe layout met kortere looppaden', 'Een nieuw ploegenrooster'],
           why: 'Met minder mensen, een ander rooster of een andere route verandert wie er helpt, wie er moe is en waar mensen lopen. Zo ontstaan nieuwe risico’s, ook als de machine gelijk blijft. Dezelfde lamp of een naambord verandert niets aan het werk.',
         },
@@ -717,11 +717,11 @@ export default {
       said: 'Wat engineers zeggen: “Noodstop is geen vergrendeling. Slot erop, druk eraf, proberen te starten, dan pas erin.”',
       recall: [
         {
-          q: 'Waarom is de noodstop indrukken niet genoeg voordat je in een machine grijpt?',
+          q: 'Je moet met je handen in een machine. Waarom is het niet genoeg om eerst de noodstop in te drukken?',
           hint: 'Een knop zegt tegen de machine dat hij moet stoppen. Wat gebeurt er met de energie, en wie kan bij de knop?',
-          options: ['Hij is te traag voor een machine die op volle snelheid draait', 'Hij kan worden teruggezet of falen; opgeslagen energie blijft', 'Hij geldt niet voor machines met een tweede bedieningspaneel', 'Bij een kleine machine is de noodstop wel genoeg'],
-          answer: 'Hij kan worden teruggezet of falen; opgeslagen energie blijft',
-          why: 'Scheiden, een persoonlijk slot en opgeslagen energie ontladen maken de machine veilig om aan te werken.',
+          options: ['Hij is te traag voor een machine die op volle snelheid draait', 'Iemand kan hem weer vrijgeven, en er kan nog druk of spanning op staan', 'Hij geldt niet voor machines met een tweede bedieningspaneel', 'Bij een kleine machine is de noodstop wel genoeg'],
+          answer: 'Iemand kan hem weer vrijgeven, en er kan nog druk of spanning op staan',
+          why: 'Een noodstop is bedoeld om snel te stoppen, niet om veilig te werken. Een collega die van niets weet, zet de machine zo weer aan. En een zware stempel kan nog zakken. Daarom gaat de energie eraf, hangt je eigen slot erop en controleer je of er niets meer beweegt.',
         },
         {
           q: 'Welke van deze is opgeslagen energie die je bij vergrendelen moet ontladen of blokkeren?',
@@ -891,8 +891,8 @@ export default {
       recall: [
         {
           q: 'Een ploeg werkt volgens NEN 3140, de norm voor veilig werken aan elektrische installaties tot 1.000 volt wisselspanning. Nu krijgt ze een klus aan een installatie van 10.000 volt. Welke norm hoort daarbij?',
-          options: ['NEN 3140', 'NEN 3840', 'NEN 1010', 'VCA'],
-          answer: 'NEN 3840',
+          options: ['NEN 3140, met extra toezicht op de installatie', 'NEN 3840, voor werken aan hoogspanning', 'NEN 1010, voor het aanleggen van installaties', 'VCA, voor algemene veiligheid op het werk'],
+          answer: 'NEN 3840, voor werken aan hoogspanning',
           why: '10.000 volt is hoogspanning en vraagt strengere afspraken: de stroom kan al overspringen als je te dichtbij komt. Daarvoor is er NEN 3840. NEN 1010 gaat over het aanleggen van installaties, niet over eraan werken. VCA is een certificaat over algemene veiligheid.',
         },
         {
@@ -1081,7 +1081,7 @@ export default {
           why: 'In een gesloten tank kan te weinig zuurstof zitten, of gas dat giftig is of kan ontploffen. Dat zie of ruik je niet betrouwbaar, en iemand kan binnen seconden bewusteloos raken. De andere metingen zeggen iets over de tank, niet over de lucht erin.',
         },
         {
-          q: 'Een afgever tekent om 7.55 uur de vergunning voor het lassen zonder het gebied te lopen: “het is dezelfde klus als gisteren”. Wat is het probleem?',
+          q: 'Een afgever tekent om 7.55 uur de vergunning voor het lassen zonder ter plaatse te gaan kijken: “het is dezelfde klus als gisteren”. Wat is het probleem?',
           options: [
             'De vergunning van gisteren hoeft vandaag niet te kloppen en het gebied is niet gezien',
             'De afgever moet de vergunning eerst laten medetekenen door de veiligheidskundige',
@@ -1113,8 +1113,8 @@ export default {
         {
           q: 'Een klus met een werkvergunning loopt ten einde. In welke volgorde gaat het afsluiten?',
           kind: 'order',
-          items: ['Het werk is klaar', 'De houder brengt de vergunning persoonlijk terug', 'De afgever loopt het gebied van die vergunning na', 'De afgever sluit de vergunning, nu het gebied in orde is', 'De scheidingen (kleppen dicht, stroom eraf) gaan eraf, nu de vergunning gesloten is'],
-          why: 'Pas als het gebied is gecontroleerd en de vergunning is gesloten, gaan de scheidingen eraf. Zo staat nergens iets onder spanning of druk terwijl iemand nog bezig is.',
+          items: ['Het werk is klaar', 'De houder brengt de vergunning persoonlijk terug', 'De afgever loopt het gebied van die vergunning na', 'De afgever tekent dat er in dat gebied veilig weer stroom en druk op mag', 'De kleppen gaan na die handtekening weer open en de stroom gaat erop'],
+          why: 'De afgever kijkt eerst of iedereen weg is en alles weer vastzit. Pas na zijn handtekening komt er weer stroom of druk op. Anders kan een leiding vollopen terwijl iemand er nog aan werkt. In sommige fabrieken blijft de vergunning daarna nog open tot de installatie is getest.',
         },
       ],
       situation: {
@@ -1420,10 +1420,10 @@ export default {
           why: 'Omzeilen vertelt dat de afscherming het werk in de weg zit. Wie dat ontwerpprobleem vindt, kan het oplossen, en dat werkt beter dan opnieuw waarschuwen. Tot die tijd geldt: afscherming eraf is machine uit.',
         },
         {
-          q: 'Na een layoutwijziging is een lichtscherm bij een pers dichterbij gezet om vloerruimte te winnen. Wat is het risico?',
-          options: ['De afscherming gaat sneller stuk', 'De pers stopt mogelijk te laat bij een onderbreking', 'De machine heeft meer onderhoud nodig', 'De operators moeten een langere route lopen'],
-          answer: 'De pers stopt mogelijk te laat bij een onderbreking',
-          why: 'Een lichtscherm werkt alleen als het ver genoeg weg staat dat de machine op tijd stilstaat. Dichterbij zetten kan de bescherming laten vervallen.',
+          q: 'Een lichtscherm stopt een pers zodra een hand door de lichtstralen gaat. Om vloerruimte te winnen is het scherm dichter bij de pers gezet. Wat is het risico?',
+          options: ['De afscherming gaat sneller stuk', 'Een hand is bij de pers voordat die stilstaat', 'De machine heeft meer onderhoud nodig', 'De operators moeten een langere route lopen'],
+          answer: 'Een hand is bij de pers voordat die stilstaat',
+          why: 'Een pers staat niet meteen stil: het remmen kost tijd. Daarom staat het scherm zo ver weg dat je hand er in die tijd niet bij kan. Zet je het dichterbij, dan ziet het scherm je hand nog wel, maar komt de stop te laat.',
         },
       ],
       practice: [
@@ -1562,7 +1562,7 @@ export default {
           why: 'Geen machine is helemaal zonder risico. Een mes moet scherp blijven, ook achter een kap. De gebruiker moet weten wat er nog kan gebeuren, zodat hij er zelf rekening mee houdt. Daarom staat het in de gebruiksaanwijzing.',
         },
         {
-          q: 'Een pers krijgt een zwaardere matrijs en een hogere slagsnelheid. De rem en de plaats van het lichtscherm blijven zoals ze waren. Wat betekent dit voor de afstand van het lichtscherm?',
+          q: 'Een lichtscherm staat zo ver van een pers dat die stilstaat voordat je hand er is. Nu krijgt de pers een zwaardere matrijs en gaat ze sneller. De rem blijft hetzelfde. Wat betekent dat voor de afstand van het scherm?',
           options: [
             'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
             'De afstand blijft geldig, want een rem waar niets aan is gedaan stopt de pers in dezelfde tijd',
@@ -1571,7 +1571,7 @@ export default {
           ],
           answer: 'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
           hint: 'Wat heeft de wijziging met de machine gedaan, en waar is niets aan veranderd?',
-          why: 'De veiligheidsafstand volgt uit de totale stoptijd, en die hangt van massa en snelheid af, niet alleen van de rem. Een zwaardere, snellere pers doet er met dezelfde rem langer over, dus de oude afstand kan te kort zijn. De handsnelheid uit de norm verandert niet met de pers; de reactietijd hangt af van het lichtscherm, niet van de matrijs.',
+          why: 'Denk aan een volle vrachtwagen: met dezelfde remmen staat die later stil dan een lege. Zo ook de pers, dus de oude afstand kan te kort zijn. Het scherm reageert nog even snel, en je hand beweegt niet sneller omdat de pers dat doet.',
         },
         {
           q: 'Een lichtscherm bij een pers moet zo ver staan dat de pers stilstaat voordat een hand erbij is. Waarom meet je de stoptijd van de pers zelf, en neem je die niet uit de catalogus?',
@@ -1586,10 +1586,10 @@ export default {
           why: 'Het risico zit in de taken, vooral als afschermingen open staan. Dat weet je pas als je met de mensen praat die het werk doen.',
         },
         {
-          q: 'Een afdeling wil een lichtscherm bij een pers dichterbij zetten, want de vloer is krap. Wat is de eerste vraag?',
-          options: ['Of de operators het met de nieuwe plek eens zijn', 'Of het scherm nog niet te oud is voor de pers', 'Wat de gemeten stoptijd is en of de afstand nog past', 'Of de nieuwe plek makkelijk schoon te houden is'],
-          answer: 'Wat de gemeten stoptijd is en of de afstand nog past',
-          why: 'De afstand volgt uit de echte stoptijd van nu. Zonder meting weet je niet of het scherm de pers nog op tijd kan stoppen.',
+          q: 'Een lichtscherm stopt een pers als er een hand doorheen gaat. Een afdeling wil het scherm dichter bij de pers zetten, want de vloer is krap. Wat vraag je als eerste?',
+          options: ['Of de operators het met de nieuwe plek eens zijn', 'Of het scherm nog niet te oud is voor de pers', 'Hoe snel de pers stopt, en of de afstand dan klopt', 'Of de nieuwe plek makkelijk schoon te houden is'],
+          answer: 'Hoe snel de pers stopt, en of de afstand dan klopt',
+          why: 'Een pers die er langer over doet om te stoppen, heeft meer afstand nodig. Remmen slijten, dus je meet hoelang het vandaag duurt. Zonder die meting weet je niet of een hand er eerder is dan de stop. Ruimte en gemak komen pas daarna.',
         },
       ],
       practice: [
@@ -1726,7 +1726,7 @@ export default {
           hint: 'Het woord diagnose gaat over ontdekken. Wat moet het systeem ontdekken, en bij wie?',
           options: ['Het deel van de gevaarlijke fouten dat ze zelf ontdekt', 'Het aantal veiligheidsfuncties dat op één machine draait', 'De tijd tot er een gevaarlijk falen optreedt, in jaren', 'Het deel van de machine dat achter afschermingen zit'],
           answer: 'Het deel van de gevaarlijke fouten dat ze zelf ontdekt',
-          why: 'De tijd tot een gevaarlijk falen is MTTFd; diagnostische dekking gaat over fouten ontdekken.',
+          why: 'Stel dat een schakelaar op het hek blijft hangen. Een systeem dat zichzelf controleert, merkt dat en stopt de machine. Zonder die controle merk je het pas als iemand het hek opent en de machine doordraait. Hoe meer van zulke fouten het zelf vindt, hoe hoger de dekking.',
         },
         {
           q: 'Een robot stopt zodra iemand de deur van zijn hek opent. Een aannemer heeft de software daarvan aangepast. Wat moet er gebeuren voordat de robot weer gaat draaien?',
@@ -1888,13 +1888,13 @@ export default {
           why: 'De maker van de oude machine weet niets van de ombouw en kan er dus niet voor instaan. Wie de machine ingrijpend verandert, wel. Die moet nu nagaan of ze veilig is en dat vastleggen, ook als het voor eigen gebruik is.',
         },
         {
-          q: 'Een oude pers uit 1990 heeft geen CE-markering. Wat geldt er vandaag voor in een Nederlandse fabriek?',
-          options: ['Niks: een oude machine is beschermd door zijn leeftijd', 'Hij moet binnen een jaar na de audit een CE-markering krijgen', 'Hij moet vóór januari 2027 worden vervangen', 'De regels voor arbeidsmiddelen uit het Arbobesluit'],
-          answer: 'De regels voor arbeidsmiddelen uit het Arbobesluit',
-          why: 'Elke machine in gebruik moet aan de minimumeisen voor arbeidsmiddelen voldoen, hoe oud ook.',
+          q: 'Een oude pers uit 1990 heeft geen CE-markering, want die was toen nog niet verplicht. De fabriek gebruikt hem nog steeds. Wat geldt er vandaag voor deze pers?',
+          options: ['Niks: door zijn leeftijd valt hij buiten de regels', 'Hij moet binnen een jaar alsnog een CE-markering krijgen', 'Hij moet worden vervangen door een pers met CE-markering', 'Hij moet voldoen aan de regels uit het Arbobesluit'],
+          answer: 'Hij moet voldoen aan de regels uit het Arbobesluit',
+          why: 'De CE-markering gaat over machines die nieuw op de markt komen. Voor een machine die al draait, geldt het Arbobesluit: wie ermee werkt, moet dat veilig kunnen doen, bijvoorbeeld met een goede afscherming en een noodstop. Dat geldt voor iedere machine, hoe oud ook.',
         },
         {
-          q: 'Een fabriek past een machine aan. Welke wijziging telt het meest waarschijnlijk als substantiële wijziging?',
+          q: 'Soms verandert een fabriek een machine zo ingrijpend dat de veiligheid helemaal opnieuw beoordeeld moet worden. Dat heet een substantiële wijziging. Bij welke van deze wijzigingen is dat het meest waarschijnlijk?',
           hint: 'Vergelijk per optie: ontstaat er iets gevaarlijks dat de maker niet had voorzien?',
           options: [
             'Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn',
@@ -1903,19 +1903,19 @@ export default {
             'Een extra sensor plaatsen die meetwaarden van de machine logt',
           ],
           answer: 'Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn',
-          why: 'Dat geeft een hoger risico dat nieuwe beschermende maatregelen vraagt. Eén-op-één vervangen doet dat niet.',
+          why: 'Een snellere robot slaat harder en reikt eerder bij iemand. Daar had de maker niet op gerekend, en de oude afscherming is niet meer genoeg. Een gelijk of gelijkwaardig onderdeel maakt de machine niet gevaarlijker, en een sensor die alleen meet ook niet.',
         },
         {
-          q: 'Een leverancier levert een robot met CE-markering en een eigen besturing aan een bestaande lijn. De fabriek vertrouwt op de CE-verklaring van de leverancier voor de hele lijn. Wat is het risico?',
+          q: 'Een fabriek zet een nieuwe robot in een bestaande lijn. De leverancier levert er een CE-verklaring bij: daarmee staat hij in voor de veiligheid van zijn product. De fabriek vindt dat genoeg voor de hele lijn. Wat klopt daar niet aan?',
           options: ['De CE-verklaring is te kort geldig voor de lijn', 'De leverancier mag geen CE-markering voeren', 'De verklaring dekt de robot, niet de hele lijn', 'De fabriek moet de robot opnieuw laten keuren'],
           answer: 'De verklaring dekt de robot, niet de hele lijn',
-          why: 'Een verklaring dekt wat de leverancier zelf maakte. De koppeling met bestaande machines kan een samenstel vormen dat een eigen beoordeling nodig heeft.',
+          why: 'De leverancier kent alleen zijn eigen robot. Een nieuw gevaar kan juist ontstaan waar de robot en de lijn samenkomen, bijvoorbeeld als de lijn stopt en de robot doordraait. Daar heeft niemand voor getekend. De fabriek moet die combinatie dus zelf laten beoordelen.',
         },
         {
-          q: 'Een aannemer past de veiligheidssoftware van een bestaande machine aan; aan de hardware verandert niets. Kan dit toch een substantiële wijziging zijn?',
-          options: ['Nee: een wijziging telt mee zodra er iets fysieks, zoals metaal, verandert', 'Nee, software valt volledig buiten het bereik van de verordening', 'Ja, maar dan moet de aannemer zelf eerst als bedrijf CE-gemarkeerd zijn', 'Ja: ook een digitale wijziging die een nieuw gevaar geeft of een risico vergroot telt'],
-          answer: 'Ja: ook een digitale wijziging die een nieuw gevaar geeft of een risico vergroot telt',
-          why: 'De verordening noemt wijzigingen, fysiek of digitaal. Telt het als substantieel, dan wordt de uitvoerder fabrikant van de gewijzigde machine.',
+          q: 'Na een ingrijpende wijziging moet de veiligheid van een machine opnieuw worden beoordeeld: een substantiële wijziging. Een aannemer past alleen de veiligheidssoftware aan, geen onderdelen. Kan dat er ook een zijn?',
+          options: ['Nee: een wijziging telt pas mee als er iets aan de machine zelf verandert', 'Nee: de Europese regels voor machines gaan niet over software', 'Ja, maar pas als de aannemer ook onderdelen van de machine vervangt', 'Ja, als er door de software een nieuw gevaar of een groter risico ontstaat'],
+          answer: 'Ja, als er door de software een nieuw gevaar of een groter risico ontstaat',
+          why: 'De software bepaalt bijvoorbeeld of de machine stopt als het hek opengaat. Eén verkeerde regel en ze draait door. De Europese machineverordening noemt daarom fysieke én digitale wijzigingen. Is de wijziging substantieel, dan staat de uitvoerder voortaan in voor de machine, net als een fabrikant.',
         },
       ],
       practice: [
@@ -2225,7 +2225,7 @@ export default {
           why: 'Die verandert de machine, dus hij werkt wat mensen ook doen. Training en posters zijn zwakker; schuld is geen oplossing.',
         },
         {
-          lintOk: 'Looking for who left the procedure is the blame reflex the lesson warns about.', q: 'Waarom maak je een tijdlijn voordat je naar oorzaken zoekt?',
+          lintOk: 'Looking for who left the procedure is the blame reflex the lesson warns about.', q: 'Je onderzoekt een ongeval in de fabriek. Waarom maak je een tijdlijn voordat je naar oorzaken zoekt?',
           hint: 'Een oorzaak moet passen bij wat er wanneer gebeurde. Wat heb je nodig om dat te zien?',
           options: ['De inspectie eist een vast sjabloon voor het rapport', 'Het wijst de laatste gebeurtenis aan als de oorzaak', 'Het laat zien wie van de procedure afweek, en wanneer', 'Het toont wat mensen zagen en wisten, op volgorde'],
           answer: 'Het toont wat mensen zagen en wisten, op volgorde',
@@ -2552,7 +2552,7 @@ export default {
           hint: 'Vertaal het woord done. Aan welk van de twee dingen die de auditor bekijkt denk je dan?',
           options: ['Hoe het werk echt gaat op de vloer', 'Hoe de procedure zegt dat het werk moet gaan', 'Hoe de planner het werk in uren schatte', 'Hoe de auditor het werk vorig jaar scoorde'],
           answer: 'Hoe het werk echt gaat op de vloer',
-          why: 'Work-as-imagined is de procedure en de planning; in het verschil tussen de twee begint het leren.',
+          why: 'Work-as-done betekent: het werk zoals het gedaan wordt. Hoe het op papier staat, heet work-as-imagined: het werk zoals men het zich voorstelt. Zit daar verschil tussen, vraag dan eerst waarom. Vaak past de procedure niet bij wat er op de vloer nodig is.',
         },
         {
           q: 'Een bedrijf doet veel audits en maakt iedere maand een dik veiligheidsrapport. Of het werk daar veiliger van wordt, weet niemand. Op welke trede van Hudsons ladder, vijf niveaus van veiligheidscultuur, staat het bedrijf?',
