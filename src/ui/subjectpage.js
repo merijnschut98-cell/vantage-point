@@ -183,8 +183,10 @@ function themeStage(app, subject, themes, view, { nextModule, reviews }, main) {
       back.replaceChildren(heading,
         h('ul', { class: 'theme-rows' }, theme.modules.map((m) => themeRow(app, m, { next: m.id === nextModule, review: reviews.get(m.id) }))),
         h('button', { type: 'button', class: 'btn btn-quiet small theme-turn', 'data-back': '', onclick: () => turn(null, true) }, t('themeBack')));
-      // The back takes the grid's place, at least as high, so what is under it does not jump up.
-      if (moved && grid.offsetHeight) back.style.minHeight = `${grid.offsetHeight}px`;
+      // The back takes the grid's place, at least as high, so what is under it does not jump up. The height is kept:
+      // coming back to a turned card the page is as long as he left it, so his scroll place still exists.
+      if (moved && grid.offsetHeight) view.height = grid.offsetHeight;
+      if (view.height) back.style.minHeight = `${view.height}px`;
       hide(grid, true);
       hide(back, false);
       main.setAttribute('data-step', '1');

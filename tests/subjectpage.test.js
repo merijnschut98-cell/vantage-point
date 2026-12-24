@@ -279,3 +279,9 @@ test('the class names of the page have no older style rule of their own (24 Dec:
   const shared = new Set(['subject-page', 'subject-map', 'subject-tab', 'subject-bar']);
   for (const name of own) if (!shared.has(name)) assert.doesNotMatch(before, new RegExp(`\\.${name}(?![\\w-])`), name);
 });
+
+test('coming back to a turned card, its back is as high as it was (the scroll place still exists)', () => {
+  const app = mkApp(defaultState(), 'eng');
+  app.subjectView = { subject: 'eng', theme: themesOf('eng')[0].id, y: 0, height: 640 };
+  assert.equal(courseHome(app, 'eng').querySelector('.theme-back').style.minHeight, '640px');
+});
