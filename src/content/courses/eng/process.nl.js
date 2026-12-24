@@ -95,9 +95,9 @@ export default {
         },
         {
           q: 'Engineers zien een fabriek als een rij vaste bouwstenen, de unit operations. Welke hiervan is er een?',
-          options: ['Productieplanning', 'Indampen', 'Een kwaliteitsaudit', 'Een batchregistratie controleren'],
+          options: ['Plannen', 'Indampen', 'Auditen', 'Registreren'],
           answer: 'Indampen',
-          why: 'Unit operations zijn fysische processtappen; indampen kookt water weg om een vloeistof in te dikken. Planning, audits en het controleren van registraties zijn organisatie.',
+          why: 'Unit operations zijn fysische processtappen; indampen kookt water weg om een vloeistof in te dikken. Plannen, auditen en registreren gaan over de organisatie eromheen.',
         },
         {
           q: 'Waarom doen continue installaties er alles aan om niet te stoppen?',
@@ -307,14 +307,14 @@ export default {
           why: 'In een zijtak zonder stroming komt reinigingsvloeistof nauwelijks, dus blijven productresten achter en kunnen kiemen groeien. Zo’n dood stuk is de rommella van de fabriek: je kijkt er zelden in en er blijft van alles liggen.',
         },
         {
-          q: 'Operators vertellen je dat een bypass op de P&ID jaren geleden is verwijderd. Wat betekent dat voor je analyse?',
+          q: 'Op de leidingtekening (P&ID) staat een omleiding om een pomp. Operators vertellen je dat die jaren geleden is weggehaald. Wat betekent dat voor je analyse?',
           options: [
-            'Het schema is niet as-built, dus loop de leiding na voordat je erop vertrouwt',
-            'De bypass zit er waarschijnlijk nog gewoon, dus de operators vergissen zich hier',
+            'De tekening loopt achter, dus loop de leiding na voordat je erop vertrouwt',
+            'De omleiding zit er waarschijnlijk nog gewoon, dus de operators vergissen zich hier',
             'Niets: operators onthouden wijzigingen vaak verkeerd, dus de tekening wint',
-            'De P&ID moet worden weggegooid en opnieuw getekend',
+            'De tekening moet worden weggegooid en opnieuw getekend',
           ],
-          answer: 'Het schema is niet as-built, dus loop de leiding na voordat je erop vertrouwt',
+          answer: 'De tekening loopt achter, dus loop de leiding na voordat je erop vertrouwt',
           why: 'Ontbreekt er één wijziging, dan ontbreken er misschien meer. Check de echte installatie voordat je conclusies op de tekening baseert.',
         },
         {
@@ -531,15 +531,15 @@ export default {
           why: 'De schommeling is de beweging van het niveau, het bruikbare volume de ruimte tussen twee grenzen: onderaan voor de pomp, bovenaan voor schuim.',
         },
         {
-          q: 'Je bepaalt hoe groot een buffertank moet zijn. Zet de stappen op volgorde.',
+          q: 'Een buffertank vangt batches op en voedt een vuller die doordraait. Jij bepaalt hoe groot die tank moet zijn. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
-            'Check of de aanvoer gemiddeld de afname haalt',
-            'Bepaal de schommeling binnen één cyclus',
-            'Tel marge op voor een batch die te laat is',
-            'Controleer dat het product niet langer wacht dan de maximale wachttijd',
+            'Kijk of een tank kan helpen: is de aanvoer gemiddeld genoeg?',
+            'Bepaal hoeveel het niveau dan binnen één cyclus schommelt',
+            'Tel bij die schommeling marge op voor een late batch',
+            'Controleer of product in een tank van die maat niet te lang wacht',
           ],
-          why: 'Eerst moet de aanvoer gemiddeld genoeg zijn, daarna de schommeling en de marge erbij, en tot slot controleer je of een grotere tank het product niet te lang laat wachten.',
+          why: 'Haalt de aanvoer gemiddeld de afname niet, dan loopt elke tank leeg. Daarna bepaalt de schommeling de maat, plus marge voor een late batch. Pas als je de maat weet, kun je nagaan of het product er niet te lang in staat.',
         },
       ],
       situation: {
@@ -1061,13 +1061,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Een regelkring meet iets en stuurt bij. Hoe snel reageert elk van deze kringen meestal?',
+          q: 'Een regelkring meet iets en stuurt bij. Hoe snel reageert elk van deze kringen meestal, en waarom?',
           kind: 'match',
           pairs: [
-            ['Debietkring', 'In seconden'],
-            ['Drukkring', 'Meestal ook snel'],
-            ['Temperatuurkring van een groot vat met mantel', 'In vele minuten'],
-            ['Niveaukring op een buffertank', 'Juist traag, om schommelingen te dempen'],
+            ['Debietkring', 'In seconden: de klep verandert de stroom direct'],
+            ['Drukkring op een persluchtleiding', 'Snel: er hoeft maar wat gas bij of af'],
+            ['Temperatuurkring van een groot vat met mantel', 'In vele minuten: er moet veel massa opwarmen'],
+            ['Niveaukring op een buffertank', 'Met opzet traag, om schommelingen te dempen'],
           ],
           why: 'Hoe meer massa er moet opwarmen of vullen, hoe trager de kring. Een buffertank wil juist traag zijn, zodat hij schokken opvangt.',
         },
@@ -1262,21 +1262,21 @@ export default {
           why: 'Cascade stapelt kringen, verhouding koppelt stromen, voorwaartskoppeling kijkt vooruit en terugkoppeling reageert achteraf.',
         },
         {
-          q: 'Een vat wordt verwarmd en gekoeld door één regelaar. Welke uitspraken over split-range kloppen? Kies alle juiste antwoorden.',
+          q: 'Een vat moet soms warmer en soms kouder worden. De regeling daarvoor heet split-range. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Eén regelaar stuurt twee kleppen',
             'Er zijn twee regelaars nodig, één per klep',
-            'De uitgang wordt over de twee kleppen verdeeld',
+            'Het signaal van de regelaar wordt over de kleppen verdeeld',
             'Beide kleppen mogen tegelijk helemaal open staan',
             'Het splitspunt zorgt dat de kleppen niet tegelijk open zijn',
           ],
           answers: [
             'Eén regelaar stuurt twee kleppen',
-            'De uitgang wordt over de twee kleppen verdeeld',
+            'Het signaal van de regelaar wordt over de kleppen verdeeld',
             'Het splitspunt zorgt dat de kleppen niet tegelijk open zijn',
           ],
-          why: 'Bij split-range verdeelt één regelaar zijn uitgang over twee kleppen, en het splitspunt houdt ze uit elkaars weg. Tegelijk verwarmen en koelen is verspilling.',
+          why: 'Bij split-range verdeelt één regelaar zijn signaal over twee kleppen, een om te verwarmen en een om te koelen. Het splitspunt is de waarde waar de ene klep het van de andere overneemt. Tegelijk verwarmen en koelen is verspilling.',
         },
       ],
       situation: {
@@ -1843,15 +1843,15 @@ export default {
           why: 'Verandert de temperatuur, dan is het voelbare warmte. Verandert alleen de fase, dan is het latente warmte, en dan blijft de temperatuur gelijk.',
         },
         {
-          q: 'Je wilt weten of een verwarmer groot genoeg is voor de productstroom. Begin bij hoeveel er doorheen gaat, niet bij de temperatuur. Zet de stappen in een verstandige volgorde.',
+          q: 'Je wilt weten of een verwarmer groot genoeg is voor de productstroom. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Bepaal hoeveel product er per seconde doorheen gaat',
-            'Bepaal hoeveel graden het product moet opwarmen',
-            'Vermenigvuldig met de soortelijke warmte: dat is het vermogen in kW',
-            'Zoek een warme uitgaande stroom die een deel kan overnemen',
+            'Zoek op hoeveel product erdoor gaat en hoeveel graden het moet opwarmen',
+            'Bereken daarmee hoeveel vermogen in kW dat vraagt',
+            'Leg dat vermogen naast wat de verwarmer kan leveren',
+            'Zoek bij een tekort een warme stroom die een deel overneemt',
           ],
-          why: 'Vermogen is energie per seconde, dus je begint bij de stroom per seconde en de temperatuurstijging. Daarna weet je wat de verwarmer moet leveren en of terugwinning een deel kan overnemen.',
+          why: 'Vermogen is energie per seconde, dus je hebt de stroom per seconde én de opwarming nodig. Met het gevraagde vermogen zie je of de verwarmer het haalt. Haalt hij het niet, dan neemt een warme uitgaande stroom vaak een deel over.',
         },
       ],
       situation: {
@@ -2017,32 +2017,32 @@ export default {
       ],
       practice: [
         {
-          q: 'Je wilt weten hoeveel room en ondermelk er in een mengsel moeten. Van de twee balansen schrijf je eerst die van het totaal op, dan die van het vet. Zet de stappen in een verstandige volgorde.',
+          q: 'Je mengt room en ondermelk en wilt weten hoeveel je van elk nodig hebt. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Kies het vetgehalte waar je op mikt',
-            'Schrijf de totale massabalans op',
-            'Schrijf de vetbalans op',
-            'Los op hoeveel van elke stroom je nodig hebt',
+            'Schrijf met dat gehalte de balans van het totaal en van het vet op',
+            'Los uit die twee balansen de hoeveelheden op',
+            'Meng die hoeveelheden en meet of het vetgehalte klopt',
           ],
-          why: 'Eerst het doel, dan de twee vergelijkingen die samen de twee onbekenden vastleggen. Pas daarna kun je de hoeveelheden uitrekenen.',
+          why: 'Je zoekt twee onbekenden, room en ondermelk, dus je hebt twee balansen nodig: een voor het totaal en een voor het vet. Het gekozen vetgehalte staat in die balansen, dus dat komt eerst. Meten aan het eind laat zien of je moet bijsturen.',
         },
         {
-          q: 'Een lus hergebruikt water en tapt er een spuistroom van af. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een fabriek gebruikt spoelwater steeds opnieuw en tapt er continu een klein beetje van af, de spuistroom. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Een grotere spuistroom spaart meer materiaal',
+            'Een grotere spuistroom spaart meer water',
             'Zonder spuistroom stijgt het vuil in de lus bij iedere ronde',
-            'In stationaire toestand voert de spuistroom net zoveel af als er binnenkomt',
+            'Blijft de lus gelijk, dan gaat er net zoveel vuil uit als erin komt',
             'Een kleinere spuistroom laat het vuilniveau in de lus stijgen',
             'De spuistroom maakt het water schoner door het af te koelen',
           ],
           answers: [
             'Zonder spuistroom stijgt het vuil in de lus bij iedere ronde',
-            'In stationaire toestand voert de spuistroom net zoveel af als er binnenkomt',
+            'Blijft de lus gelijk, dan gaat er net zoveel vuil uit als erin komt',
             'Een kleinere spuistroom laat het vuilniveau in de lus stijgen',
           ],
-          why: 'De spuistroom is de enige uitgang voor wat de lus niet kan verwijderen. Een grotere spuistroom kost materiaal, een kleinere laat het vuil hoger oplopen.',
+          why: 'De spuistroom is de uitgang voor vuil dat de lus niet kan verwijderen. Een grotere spuistroom kost meer water, een kleinere laat het vuil hoger oplopen.',
         },
       ],
       situation: {
@@ -2781,7 +2781,7 @@ export default {
           why: 'De grondstoffen staan klaar voordat het vat vrij is, dus het vullen duurt minuten en het vat besteedt minder tijd per batch.',
         },
         {
-          q: 'Een planning ziet er op papier vol uit maar loopt elke dag uit. Wat is de meest waarschijnlijke oorzaak?',
+          q: 'De planning van een mengvat is op papier net vol, maar loopt elke dag uit. De batches zelf duren zo lang als gepland. Wat is de meest waarschijnlijke oorzaak?',
           options: [
             'De operators werken te langzaam aan de batches zelf',
             'De planningssoftware kan geen reinigingen in het schema zetten',

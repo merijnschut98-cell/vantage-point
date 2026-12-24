@@ -95,9 +95,9 @@ export default {
         },
         {
           q: 'Engineers see a plant as a row of standard building blocks, the unit operations. Which of these is one?',
-          options: ['Production planning', 'Evaporation', 'A quality audit', 'Checking a batch record'],
-          answer: 'Evaporation',
-          why: 'Unit operations are physical process steps; evaporation boils off water to concentrate a liquid. Planning, audits and checking records are organisational.',
+          options: ['Planning', 'Evaporating', 'Auditing', 'Record keeping'],
+          answer: 'Evaporating',
+          why: 'Unit operations are physical process steps; evaporation boils off water to concentrate a liquid. Planning, auditing and record keeping are about the organisation around it.',
         },
         {
           q: 'Why do continuous plants try hard to avoid stopping?',
@@ -307,14 +307,14 @@ export default {
           why: 'In a side branch without flow, cleaning liquid barely gets in, so product residue stays and germs can grow. A dead leg is the junk drawer of the plant: you rarely look in it and all sorts of things stay behind.',
         },
         {
-          q: 'Operators tell you a bypass shown on the P&ID was removed years ago. What does that mean for your analysis?',
+          q: 'The piping drawing (P&ID) shows a bypass around a pump. Operators tell you it was removed years ago. What does that mean for your analysis?',
           options: [
-            'The diagram is not as-built, so walk the line before you trust it',
+            'The drawing is out of date, so walk the line before you trust it',
             'The bypass is probably still there, so the operators must be wrong',
             'Nothing: operators often misremember changes, so the drawing wins',
-            'The P&ID should be thrown away and drawn again from scratch',
+            'The drawing should be thrown away and drawn again from scratch',
           ],
-          answer: 'The diagram is not as-built, so walk the line before you trust it',
+          answer: 'The drawing is out of date, so walk the line before you trust it',
           why: 'If one change is missing, others may be too. Check the real plant before you base conclusions on the drawing.',
         },
         {
@@ -531,15 +531,15 @@ export default {
           why: 'The swing is the movement of the level, the usable volume the room between two limits: at the bottom for the pump, at the top for foam.',
         },
         {
-          q: 'You are sizing a buffer tank. Put the steps in order.',
+          q: 'A buffer tank catches batches and feeds a filler that runs on. You decide how big that tank has to be. Put the steps in order.',
           kind: 'order',
           items: [
-            'Check that the supply meets the draw on average',
-            'Work out the swing within one cycle',
-            'Add margin for a batch that arrives late',
-            'Check that the product does not wait longer than the hold time limit',
+            'See whether a tank can help: is the supply enough on average?',
+            'Find how much the level then swings within one cycle',
+            'Add margin to that swing for a late batch',
+            'Check that product does not wait too long in a tank of that size',
           ],
-          why: 'First the supply must be enough on average, then the swing and margin are added, and finally you check that a bigger tank does not keep the product waiting too long.',
+          why: 'If the supply does not meet the draw on average, any tank runs dry. After that the swing sets the size, plus margin for a late batch. Only once you know the size can you check that the product does not stand in it too long.',
         },
       ],
       situation: {
@@ -1061,12 +1061,12 @@ export default {
       ],
       practice: [
         {
-          q: 'A control loop measures something and corrects it. How fast does each of these loops usually respond?',
+          q: 'A control loop measures something and corrects it. How fast does each of these loops usually respond, and why?',
           kind: 'match',
           pairs: [
-            ['Flow loop', 'In seconds'],
-            ['Pressure loop', 'Usually fast too'],
-            ['Temperature loop of a large jacketed vessel', 'In many minutes'],
+            ['Flow loop', 'In seconds: the valve changes the flow directly'],
+            ['Pressure loop on a compressed air line', 'Fast: only some gas has to go in or out'],
+            ['Temperature loop of a large jacketed vessel', 'In many minutes: a large mass has to warm up'],
             ['Level loop on a buffer tank', 'Deliberately slow, to smooth swings'],
           ],
           why: 'The more mass has to heat up or fill, the slower the loop. A buffer tank wants to be slow, so that it absorbs shocks.',
@@ -1208,11 +1208,11 @@ export default {
           why: 'The outer loop only gives a setpoint to the inner loop. If that is in manual, it ignores it, and nothing changes at the valve.',
           options: [
             'It keeps working: the outer loop controls the product directly',
-            'It does nothing: the order of the outer loop arrives nowhere',
+            'It does nothing: what the outer loop asks for reaches no valve',
             'It works more slowly, but the product stays on temperature',
             'It switches itself back to ordinary feedback',
           ],
-          answer: 'It does nothing: the order of the outer loop arrives nowhere',
+          answer: 'It does nothing: what the outer loop asks for reaches no valve',
         },
         {
           q: 'A reactor has a jacket with steam or water running through it. Product temperature is controlled with a cascade: one loop inside another. Which is the inner one?',
@@ -1262,21 +1262,21 @@ export default {
           why: 'Cascade stacks loops, ratio links streams, feedforward looks ahead and feedback reacts afterwards.',
         },
         {
-          q: 'A vessel is heated and cooled by one controller. Which statements about split range are true? Select all that apply.',
+          q: 'A vessel sometimes has to get warmer and sometimes colder. The control for that is called split range. Which statements about it are true? Select all that apply.',
           kind: 'all',
           options: [
             'One controller drives two valves',
             'Two controllers are needed, one per valve',
-            'The output is divided over the two valves',
+            'The controller’s signal is divided over the valves',
             'Both valves may be fully open at the same time',
             'The split point keeps the valves from being open together',
           ],
           answers: [
             'One controller drives two valves',
-            'The output is divided over the two valves',
+            'The controller’s signal is divided over the valves',
             'The split point keeps the valves from being open together',
           ],
-          why: 'In split range one controller divides its output over two valves, and the split point keeps them out of each other’s way. Heating and cooling at once is waste.',
+          why: 'In split range one controller divides its signal over two valves, one for heating and one for cooling. The split point is the value where one valve takes over from the other. Heating and cooling at once is waste.',
         },
       ],
       situation: {
@@ -1840,15 +1840,15 @@ export default {
           why: 'If the temperature changes, it is sensible heat. If only the phase changes, it is latent heat, and the temperature stays the same.',
         },
         {
-          q: 'You want to know whether a heater is big enough for the product stream. Start from how much flows through, not from the temperature. Put the steps in a sensible order.',
+          q: 'You want to know whether a heater is big enough for the product stream. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Find how much product flows through per second',
-            'Find how many degrees the product must warm up',
-            'Multiply by the specific heat: that is the power in kW',
-            'Look for a hot outgoing stream that can take over part of the job',
+            'Look up how much product flows through and how many degrees it must warm up',
+            'Use that to work out how much power in kW it needs',
+            'Hold that power against what the heater can deliver',
+            'If it falls short, look for a hot stream to take over part',
           ],
-          why: 'Power is energy per second, so you start with the flow per second and the temperature rise. Then you know what the heater must deliver and whether recovery can take over part of it.',
+          why: 'Power is energy per second, so you need both the flow per second and the temperature rise. With the power needed you see whether the heater copes. If it does not, a hot outgoing stream can often take over part.',
         },
       ],
       situation: {
@@ -2014,32 +2014,32 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to know how much cream and skim milk a blend needs. Of the two balances you write the one for the total first, then the one for fat. Put the steps in a sensible order.',
+          q: 'You are blending cream and skim milk and want to know how much of each you need. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Choose the fat content you aim at',
-            'Write down the total mass balance',
-            'Write down the fat balance',
-            'Solve for how much of each stream you need',
+            'Use that content to write the balances for the total and the fat',
+            'Solve those two balances for the amounts',
+            'Blend those amounts and measure whether the fat content is right',
           ],
-          why: 'First the target, then the two equations that together fix the two unknowns. Only then can you work out the amounts.',
+          why: 'You are after two unknowns, cream and skim milk, so you need two balances: one for the total and one for the fat. The chosen fat content is in those balances, so it comes first. Measuring at the end shows whether you have to adjust.',
         },
         {
-          q: 'A loop reuses water and bleeds a purge from it. Which statements are true? Select all that apply.',
+          q: 'A plant uses its rinse water again and again and continuously bleeds off a little, the purge. Which statements are true? Select all that apply.',
           kind: 'all',
           options: [
-            'A bigger purge saves more material',
+            'A bigger purge saves more water',
             'Without a purge the dirt in the loop rises round after round',
-            'At steady state the purge removes as much as comes in',
+            'When the loop is steady, as much dirt goes out as comes in',
             'A smaller purge lets the dirt level in the loop rise',
             'The purge makes the water cleaner by cooling it down',
           ],
           answers: [
             'Without a purge the dirt in the loop rises round after round',
-            'At steady state the purge removes as much as comes in',
+            'When the loop is steady, as much dirt goes out as comes in',
             'A smaller purge lets the dirt level in the loop rise',
           ],
-          why: 'The purge is the way out for what the loop cannot remove. A bigger purge costs material, a smaller one lets the dirt climb higher.',
+          why: 'The purge is the way out for dirt the loop cannot remove. A bigger purge costs more water, a smaller one lets the dirt climb higher.',
         },
       ],
       situation: {
@@ -2733,7 +2733,7 @@ export default {
       said: 'What engineers say: “Nuts go last on Friday. One deep clean a week instead of four.”',
       recall: [
         {
-          q: 'A vessel takes at most 8 m³ per batch and an order of 20 m³ comes in. What does that order mean for how much of the vessel gets booked?',
+          q: 'A vessel takes at most 8 m³ per batch and an order of 20 m³ comes in. How much of the vessel’s capacity does that order take up?',
           options: [
             'It needs two batches; the last 4 m³ is made with the next order',
             'It needs 2.5 batches, so capacity is used in proportion',
@@ -2778,7 +2778,7 @@ export default {
           why: 'The raw materials are ready before the vessel is free, so charging takes minutes and the vessel spends less time per batch.',
         },
         {
-          q: 'A schedule looks full on paper but slips every day. What is the most likely cause?',
+          q: 'The schedule of a mixing vessel is just full on paper, but it slips every day. The batches themselves take as long as planned. What is the most likely cause?',
           options: [
             'The operators are too slow with the batches themselves',
             'The scheduling software cannot plan cleans in the week',
