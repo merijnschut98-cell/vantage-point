@@ -133,9 +133,9 @@ export default {
       topic: 'unknown',
       level: 2,
       source: { lesson: 'pm.stuck.askhelp', quote: 'A senior colleague: method, experience, and political advice (“how do I handle this director?”).' },
-      q: 'You have been stuck on a calculation for two days. You have tried two approaches and send a senior colleague a message. Which message makes helping easiest?',
-      options: ['“Got a minute? I am stuck with the figures and I really do not know where to look any more.”', '“The OEE does not add up. I matched by shift and by order. Do you know why? 15 minutes before Thursday helps.”', '“Could you take over the OEE calculation from me? You have done this before and are quicker at it.”', '“I am sending you my files. Have a look whenever it suits you and see if anything looks odd.”'],
-      answer: '“The OEE does not add up. I matched by shift and by order. Do you know why? 15 minutes before Thursday helps.”',
+      q: 'Your figure for OEE (how well a machine performs) differs from the board on the floor, and it has to be right by Thursday. You send a senior colleague a message. Which message makes helping easiest?',
+      options: ['“Got a minute? I am stuck with the figures for Thursday and do not know where to look.”', '“The OEE does not add up. I matched by shift and order. Do you know why? 15 minutes of your time before Thursday helps.”', '“Could you take over the OEE calculation from me? You have done this before and are quicker at it.”', '“I am sending you my files. Have a look whenever it suits you and see if anything looks odd.”'],
+      answer: '“The OEE does not add up. I matched by shift and order. Do you know why? 15 minutes of your time before Thursday helps.”',
       why: 'A good request for help gives the situation briefly, what you tried, your concrete question and when you need the answer. The other person can then judge at once whether there is time. Loose files or “I am stuck” leave the digging to them.',
     },
     {

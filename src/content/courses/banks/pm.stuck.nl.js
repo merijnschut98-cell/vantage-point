@@ -133,9 +133,9 @@ export default {
       topic: 'unknown',
       level: 2,
       source: { lesson: 'pm.stuck.askhelp', quote: 'Een senior collega: methode, ervaring en politiek advies (“hoe pak ik deze directeur aan?”).' },
-      q: 'Je zit al twee dagen vast op een berekening. Je hebt twee aanpakken geprobeerd en stuurt een senior collega een bericht. Welk bericht maakt helpen het makkelijkst?',
-      options: ['“Heb je even? Ik loop vast met de cijfers en ik weet echt niet meer waar ik moet zoeken.”', '“De OEE klopt niet. Ik matchte op ploeg en op order. Ken jij de oorzaak? Een kwartier vóór donderdag helpt.”', '“Kun jij de OEE-berekening van mij overnemen? Jij hebt dit vaker gedaan en bent er sneller mee.”', '“Ik stuur je al mijn bestanden. Kijk maar wanneer het je uitkomt of je iets vreemds ziet.”'],
-      answer: '“De OEE klopt niet. Ik matchte op ploeg en op order. Ken jij de oorzaak? Een kwartier vóór donderdag helpt.”',
+      q: 'Je cijfer voor de OEE (hoe goed een machine presteert) wijkt af van het bord op de vloer, en donderdag moet het kloppen. Je stuurt een senior collega een bericht. Welk bericht maakt helpen het makkelijkst?',
+      options: ['“Heb je even? Ik loop vast op de cijfers voor donderdag en weet niet waar ik moet zoeken.”', '“De OEE klopt niet. Ik matchte op ploeg en order. Ken jij de oorzaak? Een kwartier van je vóór donderdag helpt.”', '“Kun jij de OEE-berekening van mij overnemen? Jij hebt dit vaker gedaan en bent er sneller mee.”', '“Ik stuur je al mijn bestanden. Kijk maar wanneer het je uitkomt of je iets vreemds ziet.”'],
+      answer: '“De OEE klopt niet. Ik matchte op ploeg en order. Ken jij de oorzaak? Een kwartier van je vóór donderdag helpt.”',
       why: 'Een goed hulpverzoek geeft kort de situatie, wat je al probeerde, je concrete vraag en wanneer je antwoord nodig hebt. Zo kan de ander meteen beoordelen of er tijd is. Losse bestanden of “ik loop vast” leggen het uitzoekwerk bij hem.',
     },
     {
