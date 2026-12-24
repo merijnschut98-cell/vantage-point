@@ -1589,7 +1589,7 @@ export default {
             "Denk aan het stemmen van de gitaar. Je bedenkt hoeveel je de stemschroef draait, draait ze beetje bij beetje, luistert naar het resultaat, vergelijkt met de toon die je wilde en houdt het of stelt bij.",
             "Denk aan het opschrijven van je voorspelde uitslag voordat de wedstrijd begint. Na afloop laat het verschil tussen je voorspelling en de uitslag zien wat je verkeerd inschatte. Zonder opgeschreven voorspelling zeg je dat je het wel wist.",
           ],
-          model: { id: "eng.improve.pdca.cycle", after: 0 },
+          model: { id: "eng.improve.pdca.cycle", after: 1 },
           ask: ["r1", "r3"],
         },
         {

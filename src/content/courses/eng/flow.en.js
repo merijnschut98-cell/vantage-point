@@ -1355,7 +1355,6 @@ export default {
           simpler: [
             'Think of the car trip to the campsite. You lose time to traffic jams and breakdowns, to driving slower than allowed, and to the wrong turn. Those are very different kinds of loss.',
           ],
-          model: { id: 'eng.flow.oee.three', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -1370,6 +1369,7 @@ export default {
           simpler: [
             'Think of the dripping tap. Each drop seems like nothing, but by the end of the day the bucket is full. That is how small stops add up in the end.',
           ],
+          model: { id: 'eng.flow.oee.six', after: 0 },
           ask: ['r4'],
         },
         {

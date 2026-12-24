@@ -1592,7 +1592,7 @@ export default {
             "Think of tuning a guitar. You decide how far to turn the peg, turn it a little, listen to the result, compare it with the note you wanted, and then keep it or adjust.",
             "Think of writing down your score guess before the match kicks off. Afterwards the gap between your guess and the result shows what you misjudged. Without the written guess you would say you knew it all along.",
           ],
-          model: { id: "eng.improve.pdca.cycle", after: 0 },
+          model: { id: "eng.improve.pdca.cycle", after: 1 },
           ask: ["r1", "r3"],
         },
         {

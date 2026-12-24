@@ -4,7 +4,7 @@ const L = (nl, en) => ({ nl, en });
 
 export default {
   // The six losses in the lesson's words: https://www.oee.com/oee-six-big-losses/. The numbers are those of the micro lesson "use".
-  'eng.flow.oee.three': {
+  'eng.flow.oee.six': {
     shape: 'shrink',
     name: L('OEE en de zes grote verliezen', 'OEE and the six big losses'),
     by: L('Naar Seiichi Nakajima, TPM Tenkai, 1982', 'After Seiichi Nakajima, TPM Tenkai, 1982'),

@@ -1355,7 +1355,6 @@ export default {
           simpler: [
             'Denk aan de autoreis naar de camping. Je verliest tijd door file en pech, door langzamer te rijden dan mag, en door de verkeerde afslag. Dat zijn heel verschillende soorten verlies.',
           ],
-          model: { id: 'eng.flow.oee.three', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -1370,6 +1369,7 @@ export default {
           simpler: [
             'Denk aan de druppelende kraan. Elke druppel lijkt niets, maar aan het eind van de dag is de emmer vol. Zo tellen kleine stops uiteindelijk mee.',
           ],
+          model: { id: 'eng.flow.oee.six', after: 0 },
           ask: ['r4'],
         },
         {
