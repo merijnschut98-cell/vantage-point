@@ -1,0 +1,794 @@
+// speak.pressure (NL), onderwerp defend: Je standpunt verdedigen. Concept; de integrator sluit het aan op de app.
+export default {
+  lessons: [
+    {
+      id: 'speak.pressure.claim',
+      gist: 'Een standpunt heeft een bewering, een reden en bewijs dat juist deze luisteraar zelf kan nagaan.',
+      title: 'Bewering, reden, bewijs',
+      pre: [
+        {
+          q: 'In de dagstart zeg je: “We moeten de storingsritten anders verdelen.” Arjan, de voorman, vraagt: “Waarom?” Jij zegt: “Omdat dat beter is.” Wat heeft hij nu van je gehoord?',
+          hint: 'Streep in gedachten het woordje “omdat” door. Wat weet hij na je tweede zin dat hij nog niet wist?',
+          options: [
+            'Een mening met een reden, dus nu is hij aan zet',
+            'Twee keer ongeveer hetzelfde: dat jij het wilt',
+            'Een reden, maar nog geen voorstel om te volgen',
+            'Bewijs, want jij ziet die ritten zelf',
+          ],
+          answer: 'Twee keer ongeveer hetzelfde: dat jij het wilt',
+          why: '“Beter” zegt alleen nog eens dat je het goed vindt. Er staat wel “omdat” voor, maar Arjan kan er niets mee. In deze les haal je uit elkaar wat je vindt, waarom, en waaraan hij dat kan zien.',
+        },
+      ],
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie verschillende dingen',
+          teach: [
+            'Dagstart bij een bedrijf dat liften onderhoudt. Je zegt: “De bussen moeten ’s avonds al worden klaargezet.” Arjan haalt zijn schouders op: “Vind jij.”\n\nHij heeft gelijk. Je gaf alleen een bewering: wat jij vindt. Daar horen er twee bij.\n\nDe reden: waarom. “Dan hoeven de monteurs niet terug naar het magazijn.”\n\nHet bewijs: waaraan hij het kan zien. “Dinsdag reed er een twee keer terug voor een deurrol.”',
+            'Een nee over je eigen tijd, zoals “Ik kan er geen klant bij hebben”, hoef je niet te bewijzen. Een mening over hoe anderen moeten werken wel.\n\nDe vorm om dit in dertig seconden te zeggen staat in “Dertig seconden met PREP”. Hier gaat het om wat erin zit: welke reden en welk bewijs kunnen je punt dragen.',
+          ],
+          why: [
+            'De filosoof Stephen Toulmin beschreef in 1958 hoe een argument is opgebouwd: bewering, gronden, de stap daartussen en nog drie onderdelen. Wat je hier leert is een eenvoudige versie.',
+            'Uit de praktijk: een mening over andermans werk zonder bewijs blijft hangen op wie het het hardst zegt.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'proof',
+          title: 'Wat telt als bewijs?',
+          teach: [
+            'Bewijs is iets wat de ander zelf zou kunnen nagaan: een telling, een dag en wat er gebeurde, een ding dat je kunt aanwijzen.\n\n“Iedereen weet dat” kan niemand nagaan. “Ik heb het gevoel” ook niet. En hoe een ander bedrijf het doet, zegt nog niet wat hier gebeurt.\n\nHeb je weinig gezien? Zeg dan hoe weinig: “Ik keek twee ochtenden mee.” Dat is klein bewijs, maar het is echt.',
+          ],
+          why: [
+            'Blaas je twee ochtenden op tot “het gaat hier altijd mis”, dan is één goede ochtend genoeg om je hele verhaal onderuit te halen.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'listener',
+          title: 'Bewijs voor wie?',
+          teach: [
+            'Dezelfde bewering, een andere luisteraar. Arjan wil dat zijn monteurs op tijd thuis zijn. Mirjam van de planning wil dat de afspraken met klanten kloppen. De directeur kijkt naar de kosten.\n\nKies het bewijs dat raakt aan waar deze persoon van wakker ligt. Verzin er niets bij: heb je voor hem niets geteld, dan weet je wat je nog te doen hebt.',
+          ],
+          why: [
+            'Uit de praktijk: bewijs over iets waar de ander niet over gaat, levert een beleefd knikje op. Daarna gebeurt er niets.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Dit voorbeeld is verzonnen. Esther vindt dat storingsmeldingen vollediger moeten binnenkomen.\n\nTegen Mirjam van de planning zegt ze: “Vraag bij elke melding het liftnummer. Dan sturen we de goede monteur. (reden) Maandag stonden er twee bij het verkeerde gebouw. (bewijs)”\n\nTegen Arjan zegt ze hetzelfde voorstel, met: “Maandag was een van je mensen daardoor pas om zeven uur thuis.”',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'say',
+          title: 'Zeg het tegen Arjan',
+          teach: [
+            'Nu hardop, een halve minuut. De feiten blijven in beeld. Je praat tegen Arjan, de voorman.\n\nZeg eerst wat je vindt. Dan waarom. Dan één ding dat hij zelf kan nagaan. Stop daarna.\n\nLuister terug en vraag je bij elke zin af: is dit mijn bewering, mijn reden of mijn bewijs? Een zin die geen van de drie is, kan weg.',
+          ],
+          why: [
+            'Op een opname hoor je snel of je een derde keer zegt dat je het echt een goed idee vindt.',
+          ],
+          voice: {
+            kind: 'free',
+            text: 'Twee weken geteld: bij 9 van de 60 ritten reed een monteur terug voor een onderdeel. Jij wilt de bussen de avond ervoor klaarzetten. Arjan wil zijn mensen op tijd thuis.',
+            seconds: 30,
+            measure: ['pauses', 'pace'],
+            check: ['coreFirst', 'clearEnd', 'calmPace'],
+            compare: 'previous',
+          },
+          ask: ['r4'],
+        },
+      ],
+      said: 'Wat je na een dagstart kunt horen: “Kijk, als je het zo telt, wil ik er wel over praten.”',
+      recall: [
+        {
+          q: 'Jij vindt dat monteurs een storing pas mogen afmelden na een proefrit. Koppel elke zin aan wat het is.',
+          kind: 'match',
+          hint: 'Vraag bij elke zin: is dit wat je wilt, waarom je het wilt, of iets wat gebeurd is?',
+          pairs: [
+            ['“Na elke reparatie hoort een proefrit, vóór het afmelden.”', 'Bewering'],
+            ['“Dan merkt de monteur zelf dat het nog hapert, niet de klant.”', 'Reden'],
+            ['“Vorige week belden drie klanten binnen een uur terug.”', 'Bewijs'],
+          ],
+          why: 'De eerste zin is wat jij wilt. De tweede zegt waarom dat helpt. De derde is gebeurd en staat in de meldingen, dus die kan iedereen nakijken.',
+        },
+        {
+          q: 'Mirjam van de planning zegt: “Vrijdag is onze slechtste dag voor storingen.” Welke zin is daar bewijs voor?',
+          hint: 'Met welke zin zou je in de meldingen kunnen gaan kijken of het klopt?',
+          options: [
+            '“Want op vrijdag zit iedereen met zijn hoofd al in het weekend.”',
+            '“Dus eigenlijk moeten we op vrijdag een monteur extra inplannen.”',
+            '“In oktober: vrijdag 31 meldingen, de andere dagen hooguit 19.”',
+            '“Vraag het maar aan de monteurs, die weten dat allemaal al lang.”',
+          ],
+          answer: '“In oktober: vrijdag 31 meldingen, de andere dagen hooguit 19.”',
+          why: 'Die cijfers kun je nakijken, en ze gaan precies over de vraag of vrijdag de slechtste dag is. “Met zijn hoofd in het weekend” is een mogelijke reden. “Een monteur extra” is alweer een nieuwe bewering.',
+        },
+        {
+          q: 'Je vindt dat zekeringen in elke bus een vaste plek moeten krijgen. Welke zinnen zijn bewijs dat Arjan zelf kan nagaan? Kies alle juiste antwoorden.',
+          kind: 'all',
+          hint: 'Stel dat hij zegt: “Laat zien.” Bij welke zinnen kun je dan iets tonen of aanwijzen?',
+          options: [
+            '“Maandag zocht een monteur ruim tien minuten naar een zekering.”',
+            '“Iedereen weet toch dat het in die bussen een grote rommel is.”',
+            '“In drie van de vijf bussen lagen ze los tussen het gereedschap.”',
+            '“Ik heb echt het gevoel dat er veel tijd in dat zoeken gaat zitten.”',
+            '“Bij een goed bedrijf heeft gereedschap in de bus gewoon een eigen plek.”',
+          ],
+          answers: [
+            '“Maandag zocht een monteur ruim tien minuten naar een zekering.”',
+            '“In drie van de vijf bussen lagen ze los tussen het gereedschap.”',
+          ],
+          why: 'De maandag en de vijf bussen kan Arjan navragen of bekijken. “Iedereen weet” en “ik heb het gevoel” zeggen hoe zeker je bent, niet wat er gebeurt. “Bij een goed bedrijf” gaat niet over deze bussen.',
+        },
+        {
+          q: 'Je wilt dat storingsmeldingen voortaan met een foto komen. Je legt het voor aan Arjan, die wil dat zijn monteurs op tijd thuis zijn. Wat is het beste bewijs voor hem?',
+          kind: 'best',
+          hint: 'Waar merkt hij zelf iets van?',
+          options: [
+            '“Volgens de boekhouding scheelt een foto ons zo’n 9.000 euro aan monteursuren.”',
+            '“Klanten vinden het prettig dat ze de monteur hun probleem mogen laten zien.”',
+            '“Bij veel andere bedrijven gaat een melding al jaren met een foto erbij.”',
+            '“Woensdag kwam een monteur pas om zeven uur thuis, door het verkeerde deel.”',
+          ],
+          answer: '“Woensdag kwam een monteur pas om zeven uur thuis, door het verkeerde deel.”',
+          close: '“Volgens de boekhouding scheelt een foto ons zo’n 9.000 euro aan monteursuren.”',
+          why: 'Het gaat over zijn man en zijn avond, en het is echt gebeurd. Het bedrag kan kloppen en is goed bewijs voor wie over de kosten gaat. Arjan gaat over zijn ploeg.',
+        },
+        {
+          q: 'Je wilt de dagstart om zeven uur, omdat de monteurs dan vóór de file weg zijn. Je hebt niet gemeten hoe lang ze nu in de file staan. Arjan vraagt om bewijs. Wat zeg je?',
+          hint: 'Wat heb je wel, en wat heb je niet? Zeg niet meer dan dat.',
+          options: [
+            '“Gemeten heb ik het niet. Ik tel volgende week en kom terug.”',
+            '“Dat weet iedereen die hier om acht uur weleens wegrijdt.”',
+            '“Het scheelt al gauw een half uur per monteur per dag.”',
+            '“Het gaat me om de file: wie later vertrekt, staat er langer in.”',
+          ],
+          answer: '“Gemeten heb ik het niet. Ik tel volgende week en kom terug.”',
+          why: 'Je hebt een reden en nog geen bewijs, en dat zeg je. Het halve uur heb je verzonnen: telt iemand het na, dan ben je ook je reden kwijt. “Wie later vertrekt, staat er langer in” is je reden nog een keer.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je huisgenoot zegt: “Ik doe hier echt het vaakst de afwas.” Met welke zin komt hij met bewijs?',
+          hint: 'Waarmee kun je zelf naar de keuken lopen om het na te kijken?',
+          options: [
+            '“Omdat ik nu eenmaal niet tegen een vol aanrecht kan.”',
+            '“Vraag maar aan mijn moeder, thuis was ik ook al zo.”',
+            '“En jij vindt afwassen ook het vervelendste klusje dat er is.”',
+            '“Op het rooster op de koelkast sta ik vijf van de zeven keer.”',
+          ],
+          answer: '“Op het rooster op de koelkast sta ik vijf van de zeven keer.”',
+          why: 'Het rooster hangt er, je kunt tellen. Dat hij niet tegen een vol aanrecht kan, verklaart misschien waarom. Wat jij van afwassen vindt, is een nieuw onderwerp. Dat bewaar je voor morgen.',
+        },
+      ],
+      situation: {
+        scene: 'Dagstart, zes monteurs en Arjan, de voorman. Jij vindt dat het logboek in de liftkamer bij elk bezoek moet worden ingevuld. Gisteren zocht een monteur twintig minuten uit wat zijn collega vorige week had vervangen: het stond nergens.',
+        ask: 'Wat zeg je, in drie zinnen?',
+        model: '“Vul het logboek in de liftkamer bij elk bezoek in. Dan ziet de volgende monteur wat er al is vervangen. Gisteren was iemand twintig minuten aan het zoeken, omdat het van vorige week nergens stond.”',
+        rubric: [
+          'Je eerste zin zegt wat jij vindt',
+          'Je reden zegt wat het de monteurs oplevert',
+          'Je bewijs is iets wat echt gebeurd is en na te vragen valt',
+        ],
+      },
+      sayIt: 'Kies iets wat jij deze week vond op je werk. Zeg hardop in drie zinnen: wat je vindt, waarom, en waaraan de ander het kan zien.',
+      terms: [
+        { term: 'bewering', def: 'Wat jij vindt of wilt: de zin waar iemand het oneens mee kan zijn.' },
+        { term: 'bewijs', def: 'Iets wat de ander zelf kan nagaan: een telling, een gebeurtenis, een ding.' },
+      ],
+    },
+    {
+      id: 'speak.pressure.both',
+      gist: 'Zeg de andere kant zo goed dat de tegenstander knikt, en zoek dan de zwakke plek in je eigen verhaal.',
+      title: 'De andere kant het woord geven',
+      pre: [
+        {
+          q: 'Arjan, ploegleider bij het inpakken van een webwinkel, is tegen jouw voorstel om elke inpaktafel hetzelfde in te delen. Voordat je reageert, vat je zijn bezwaar samen. Wanneer is dat goed gelukt?',
+          hint: 'Wie kan als enige beoordelen of het zijn kant is?',
+          options: [
+            'Als je zijn punten één voor één nog eens langsgaat',
+            'Als hij zegt: “Fijn dat je er zo over meedenkt.”',
+            'Als hij zelf zegt: “Ja, zo bedoel ik het ook.”',
+            'Als je het korter en scherper zegt dan hij zelf deed',
+          ],
+          answer: 'Als hij zelf zegt: “Ja, zo bedoel ik het ook.”',
+          why: 'Het is zijn bezwaar, dus hij keurt het goed of niet. Alle punten herhalen kan, en dan toch de kern missen. In deze les oefen je dat, ook voor de kant waar je zelf niet staat.',
+        },
+      ],
+      parts: [
+        {
+          id: 'nod',
+          title: 'Tot hij knikt',
+          teach: [
+            'Inpakhal van een webwinkel. Jij wilt elke tafel hetzelfde indelen. Arjan schudt zijn hoofd: “Mijn mensen pakken ’s avonds andere dingen in dan ’s ochtends.”\n\nReageer nog niet. Zeg eerst zijn kant: “Eén indeling past bij de ochtend en zit ’s avonds in de weg. Heb ik dat goed?”\n\nZegt hij nee, dan weet je nog niet waar het om gaat. Pas aan tot hij knikt. Laat motieven weg: “Jij houdt niet van verandering” is zijn kant niet.',
+          ],
+          why: [
+            'De filosoof Daniel Dennett geeft in Intuition Pumps (2013) regels door van de psycholoog Anatol Rapoport: zeg eerst de positie van de ander zo helder en eerlijk dat hij je ervoor bedankt. Kritiek komt daarna pas.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'strong',
+          title: 'Neem zijn beste argument',
+          teach: [
+            'Elk voorstel heeft zwakke en sterke bezwaren. Een zwak bezwaar weerleggen voelt fijn en bewijst weinig.\n\nZoek het sterkste tegenargument: het bezwaar dat je plan het hardst raakt als het waar is. Vraag jezelf: stel dat ik Arjan was, en slim, en ik wilde dit tegenhouden. Wat zou ik dan zeggen?\n\nJe mag het ook gewoon vragen: “Wat is volgens jou het grootste probleem hiermee?”',
+          ],
+          why: [
+            'Kies je de zwakke versie, dan komt de sterke later alsnog, meestal in het overleg zelf. Dan hoor je hem voor het eerst met tien mensen erbij.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Dit voorbeeld is verzonnen. Esther wil dat inpakkers een foto maken van elke volle doos, tegen klachten over ontbrekende spullen.\n\nZwak bezwaar: “Daar heeft niemand zin in.”\n\nSterkste bezwaar: “Tien tellen per doos, bij 600 dozen, en de vrachtwagen wacht niet.”\n\nZe zegt tegen Arjan: “Jouw zorg is dat we met foto’s de laatste vrachtwagen niet halen. Zo?” Arjan: “Precies dat.”',
+          },
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'weak',
+          title: 'En waar wankel jij zelf?',
+          teach: [
+            'Kijk nu met zijn ogen naar je eigen verhaal. Welk stuk staat het minst stevig: je bewering, je reden of je bewijs? Dat is je zwakke plek.\n\nVaak is het je bewijs: één ploeg gezien, één rustige dag geteld.\n\nZoek het vóór het overleg op. Meet bij, vraag na, of bedenk wat je eerlijk zegt als het ter sprake komt. Verstoppen helpt niet: de ander vindt de plek ook.',
+          ],
+          why: [
+            'Uit de praktijk: wie zijn eigen zwakke plek al kent, schrikt er niet van als een ander erop wijst.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'round',
+          title: 'Eerst voor, dan tegen',
+          teach: [
+            'Nu een ronde Debat. Je praat eerst vóór een stelling. Halverwege klinkt een signaal en praat je tegen, zonder te stoppen.\n\nDe tweede helft is waar het om gaat. Maak de tegenkant zo goed dat iemand die er echt zo over denkt zou knikken. Geen grapje ervan, en niet: “sommige mensen zeggen dat, maar…”',
+          ],
+          why: [
+            'Een kant verdedigen die niet de jouwe is, voelt raar. Daar zit de oefening: je ontdekt wat er voor de ander klopt.',
+          ],
+          drill: { id: 'debate', promptId: 'opinion:o28' },
+          ask: ['r5'],
+        },
+      ],
+      said: 'Wat een collega kan zeggen die het niet met je eens is: “Zo had ik het zelf niet beter kunnen zeggen.”',
+      recall: [
+        {
+          q: 'Arjan zegt: “Niet al mijn inpakkers zijn even lang, en er zit een linkshandige bij. Met één indeling gaat dat mis.” Met welke zin knikt hij het snelst?',
+          hint: 'Welke zin bevat zijn zorg, niet meer en niet minder?',
+          options: [
+            '“Jij ziet ertegenop dat je mensen weer aan iets moeten wennen.”',
+            '“Jij wilt dat inpakkers zelf mogen weten hoe ze werken, toch?”',
+            '“Met één indeling moet een deel van je mensen reiken of draaien?”',
+            '“Daar heb je een punt, al went een mens aan de meeste tafels.”',
+          ],
+          answer: '“Met één indeling moet een deel van je mensen reiken of draaien?”',
+          why: 'Lengte en linkshandig zijn gaat over reiken en draaien. “Wennen” legt hem een motief in de mond. “Zelf mogen weten” maakt zijn punt groter dan hij het zei. En “al went een mens” is jouw antwoord, nog vóór hij ja kon zeggen.',
+        },
+        {
+          q: 'Arjan is het niet met je eens. Zet in de goede volgorde wat je doet.',
+          kind: 'order',
+          hint: 'Wat moet hij goedgekeurd hebben voordat jouw mening komt?',
+          items: [
+            'Je laat hem uitpraten',
+            'Je zegt zijn bezwaar in je eigen woorden',
+            'Je vraagt of het klopt en past aan tot hij ja zegt',
+            'Dan pas zeg je wat jij ervan vindt',
+          ],
+          why: 'Samenvatten kan pas als hij klaar is. Zijn ja komt vóór jouw mening, anders luistert hij naar je antwoord terwijl hij nog denkt: dat zei ik niet.',
+        },
+        {
+          q: 'Je wilt dat de retouren voortaan ’s ochtends worden verwerkt. Om elf uur vertrekt de grootste vrachtwagen. Wat is het beste bezwaar om zelf vooraf te bedenken?',
+          kind: 'best',
+          hint: 'Welk bezwaar zet je plan stil als het waar is?',
+          options: [
+            '“Mensen houden er niet van als hun dag anders in elkaar zit.”',
+            '“Tot elf uur heb ik iedereen nodig aan de inpaktafels.”',
+            '“De retourtafel staat ’s ochtends in de tocht van de deur.”',
+            '“We doen retouren al jaren ’s middags, en dat ging prima.”',
+          ],
+          answer: '“Tot elf uur heb ik iedereen nodig aan de inpaktafels.”',
+          close: '“De retourtafel staat ’s ochtends in de tocht van de deur.”',
+          why: 'Klopt het, dan is er ’s ochtends niemand voor je retouren en kan het plan zo niet. De tocht is echt vervelend, maar die los je op met een andere plek voor de tafel.',
+        },
+        {
+          q: 'Je wilt een vaste plek voor tape en dozen; de inpakkers kiezen die zelf. Je bewijs: dinsdag, in een rustig uur, zag je één inpakker veertien keer zoeken. Waar zit je zwakke plek?',
+          hint: 'Stel dat Arjan zegt: “Kom eens kijken om vier uur.”',
+          options: [
+            'In je bewering: je zegt niet wie de plekken gaat kiezen',
+            'In je reden: dat zoeken tijd kost, moet nog worden aangetoond',
+            'In je getal: zonder stopwatch kun je zoeken niet tellen',
+            'In je bewijs: je weet niet hoe het bij anderen of bij drukte gaat',
+          ],
+          answer: 'In je bewijs: je weet niet hoe het bij anderen of bij drukte gaat',
+          why: 'Eén inpakker in een rustig uur is weinig om een hele hal op te veranderen. Wie de plekken kiest, staat in je voorstel. En veertien keer zoeken kun je prima met streepjes tellen.',
+        },
+        {
+          q: 'Je zwakke plek: je telde alleen in een rustig uur. Morgen is het overleg. Wat kun je vandaag doen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          hint: 'Wat maakt de plek kleiner of eerlijker, en wat dekt hem alleen toe?',
+          options: [
+            'Vanmiddag in de drukte ook een uur meetellen',
+            'Het getal weglaten en zeggen dat er veel gezocht wordt',
+            'Arjan vragen wat er anders gaat als het druk is',
+            'Niet meer vertellen dat het een rustig uur was',
+            'Bedenken wat je zegt als iemand naar de drukte vraagt',
+          ],
+          answers: [
+            'Vanmiddag in de drukte ook een uur meetellen',
+            'Arjan vragen wat er anders gaat als het druk is',
+            'Bedenken wat je zegt als iemand naar de drukte vraagt',
+          ],
+          why: 'Meten, navragen en een eerlijk antwoord klaar hebben maken je verhaal sterker. Het getal of het woord “rustig” weglaten verstopt de plek. Wie dan doorvraagt, vindt hem toch, en gelooft de rest minder.',
+        },
+        {
+          q: 'In je oefendebat klonk de tegenkant veel zwakker dan de voorkant: je kwam niet verder dan “dat willen sommige mensen niet”. Wat doe je de volgende keer?',
+          hint: 'Wat had je in de tweede helft nodig en niet bij de hand?',
+          options: [
+            'Vooraf bedenken wat een slimme tegenstander het eerst zou zeggen',
+            'De tegenkant wat harder en met meer overtuiging in je stem brengen',
+            'Voor de tegenkant drie korte bezwaren noemen in plaats van één vaag',
+            'De voorkant wat rustiger aan doen, dan valt het verschil minder op',
+          ],
+          answer: 'Vooraf bedenken wat een slimme tegenstander het eerst zou zeggen',
+          why: 'De inhoud was dun, niet je stem. Harder praten verandert het argument niet, en drie losse bezwaren zijn vaak drie zwakke. Eén goed bezwaar dat iemand echt zou noemen, is genoeg.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je vriendin vindt ananas op pizza heerlijk. Jij niet, en toch geef je haar kant het woord. Bij welke zin knikt ze?',
+          hint: 'Welke zin zou iemand die het lekker vindt zelf zeggen?',
+          options: [
+            '“Jij vindt veel lekker, zolang er maar kaas op ligt.”',
+            '“Jij bestelt graag iets waar de rest van tafel van schrikt.”',
+            '“Jij denkt: er zit fruit op, dus dit is eigenlijk gezond.”',
+            '“Dat zoet tegen het zout van de ham maakt het juist fris.”',
+          ],
+          answer: '“Dat zoet tegen het zout van de ham maakt het juist fris.”',
+          why: 'Dit is haar reden, in woorden die ze zelf zou kiezen. De andere drie zeggen iets over haar, niet over de pizza. Je hoeft er na deze zin nog steeds niets van te bestellen.',
+        },
+      ],
+      situation: {
+        scene: 'Webwinkel, de inpakhal. Je wilt dat de ploeg elke dag tien minuten eerder begint om de tafels aan te vullen. Een inpakster zegt: “Dan sta ik ’s ochtends niet meer op tijd op de opvang om mijn kind weg te brengen.”',
+        ask: 'Zeg haar kant zo dat ze knikt. Wat is daarna je eigen zwakke plek?',
+        model: '“Die tien minuten eerder passen niet met het wegbrengen van je kind, en dat kun jij niet schuiven. Klopt dat?” Mijn zwakke plek: ik heb niet nagevraagd wie ’s ochtends om die tijd echt kan.',
+        rubric: [
+          'Je zegt haar bezwaar zonder motief of grapje erbij',
+          'Je vraagt of het klopt',
+          'Je noemt een stuk van je eigen verhaal dat je nog niet hebt nagegaan',
+        ],
+      },
+      sayIt: 'Denk aan iemand die het deze week niet met je eens was. Zeg zijn kant hardop, zo goed dat hij zelf zou knikken.',
+      terms: [
+        { term: 'sterkste tegenargument', def: 'Het bezwaar dat je plan het hardst raakt als het waar is.' },
+        { term: 'zwakke plek', def: 'Het stuk van je eigen verhaal dat het minst stevig staat.' },
+      ],
+    },
+    {
+      id: 'speak.pressure.concede',
+      gist: 'Geef toe wat waar is, weerleg wat niet klopt, noem geen bezwaar zonder antwoord en eindig bij je eigen punt.',
+      title: 'Geef een punt toe',
+      pre: [
+        {
+          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Mirjam, hoofd van de ziekenhuiskeuken: “Dan weet ik de aantallen later.” Dat klopt, en je hebt er een oplossing voor. Wat doe je?',
+          hint: 'Ze zegt iets waars. Wat gebeurt er met haar vertrouwen als je daaromheen praat?',
+          options: [
+            'Je zegt “klopt” en vertelt wat je daarvoor wilt regelen',
+            'Je zegt dat het in de praktijk vast wel zal meevallen',
+            'Je trekt je voorstel in tot je een beter plan hebt',
+            'Je noemt nog eens hoeveel patiënten hun lunch nu laten staan',
+          ],
+          answer: 'Je zegt “klopt” en vertelt wat je daarvoor wilt regelen',
+          why: 'Wat waar is, geef je toe, en daarna laat je zien dat je plan ertegen kan. Het afval nog eens noemen verandert niets aan haar ochtend. In deze les leer je kiezen wat je toegeeft en wat je beantwoordt.',
+        },
+      ],
+      parts: [
+        {
+          id: 'which',
+          title: 'Toegeven of weerleggen?',
+          teach: [
+            'Ziekenhuiskeuken. Jij wilt dat patiënten hun lunch op de dag zelf kiezen. De bezwaren komen snel.\n\nKijk per bezwaar of het waar is.\n\nWaar, en je plan kan ertegen: toegeven.\nNiet waar, en jij kunt dat laten zien: weerleggen.\nWaar, en je plan gaat eraan stuk: dan past je voorstel niet meer, en pas je het aan.\nWeet je het niet: zeg wat je gaat nakijken.\n\nToegeven om aardig te zijn telt niet.',
+          ],
+          why: [
+            'Wie alles bestrijdt, lijkt niet te luisteren. Wie alles toegeeft, lijkt geen voorstel te hebben. Het verschil zit in de vraag of het klopt.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'grant',
+          title: 'Toegeven, helemaal',
+          teach: [
+            'Geef je een punt toe, doe het dan zonder korting. “Klopt, tussen acht en tien komt er werk bij.”\n\nNiet: “Een klein beetje misschien.” Niet: “Dat voelt voor jullie zo.” En plak er geen “maar” aan, want dan neem je het weer terug. Zet een punt, wacht even, en begin dan aan jouw zin.\n\nMeer over die volgorde staat in “Eerst erkennen, dan jouw kijk”.',
+          ],
+          why: [
+            'Een half toegegeven punt komt terug. De ander heeft niet gemerkt dat je het hoorde en zegt het nog een keer, harder.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'answer',
+          title: 'Noem niets zonder antwoord',
+          teach: [
+            'Weerleggen is met een feit of reden laten zien waarom een bezwaar je conclusie niet verandert. “Dat duurt te lang.” “Vorige week deed de afdeling het in vier minuten.”\n\nJe mag een bezwaar ook zelf noemen, vóór de ander het doet. Doe dat alleen als je er iets tegenover zet. “Er zijn natuurlijk ook nadelen”, en dan doorpraten, legt het nadeel op tafel en laat het daar liggen.',
+          ],
+          why: [
+            'Daniel O’Keefe vergeleek veel studies (1999). Buiten reclame overtuigde het tegenargument noemen én beantwoorden beter dan erover zwijgen. Noemen zonder antwoord deed het slechter, gemiddeld over allerlei boodschappen.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'keep',
+          title: 'Eindig bij jezelf',
+          teach: [
+            'Na toegeven en weerleggen is de ander geneigd over zijn punt door te praten, en jij ook. Sluit daarom af met wat jij wilt: “Daarom: twee weken op één afdeling.”\n\nWat je toegaf, mag je voorstel veranderen. Kleiner, een andere dag, iets erbij geregeld. Dat is geen verlies: je plan is er beter van geworden, en het is nog steeds jouw plan.',
+          ],
+          why: [
+            'De laatste zin is wat blijft hangen als het overleg doorgaat. Is dat het bezwaar, dan gaan mensen naar huis met het bezwaar.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Dit voorbeeld is verzonnen. Esther stelt de keukenploeg voor om de soep op de afdeling uit te scheppen, niet in de keuken.\n\nEen kok zegt: “Op de afdeling morsen ze meer. En de soep is dan koud.”\n\nEsther weet: morsen klopt, dat zag ze zelf. Koud klopt niet: in de warme kar mat ze na een half uur nog 68 graden.',
+            ask: 'Wat zegt Esther? Geef toe, weerleg, en eindig bij haar voorstel.',
+            reveal: '“Klopt, er wordt meer gemorst. Daar wil ik een lekbak onder zetten. Koud is de soep niet: na een half uur in de kar mat ik 68 graden. Dus ik wil het een week proberen op één afdeling.”\n\nHet ware punt krijgt een oplossing, het andere een meting. De laatste zin is haar voorstel.',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'reply',
+          title: 'Mirjam heeft twee bezwaren',
+          teach: [
+            'Nu hardop. Mirjam, het hoofd van de keuken, heeft weinig geduld vandaag. De feiten blijven in beeld.\n\nBeslis bij elk bezwaar: klopt het? Geef dan toe of weerleg. En eindig elk antwoord bij wat jij voorstelt, al is het in een iets andere vorm.',
+          ],
+          why: [
+            'Op papier kies je rustig. Met iemand tegenover je wil je eerst ontkennen. Dat moment oefen je hier.',
+          ],
+          voice: {
+            kind: 'reply',
+            text: 'Nu kiezen patiënten een dag eerder; 1 op de 5 lunches komt vol terug, geteld in één week. Brood smeren begint om elf uur. Jouw proef: ’s ochtends kiezen, twee weken, één afdeling.',
+            lines: [
+              'Dus ze kiezen pas ’s ochtends? Dan hoor ik veel te laat wat ik moet klaarmaken. Hoe zie jij dat voor je?',
+              'En die telling van jou was één week. Daar gooi ik mijn hele ochtend niet voor om.',
+            ],
+            seconds: 60,
+            measure: ['pauses', 'pace'],
+            check: ['heldLine', 'noShrink', 'calmPace'],
+            compare: 'none',
+          },
+          ask: ['r5'],
+        },
+      ],
+      said: 'Wat een ervaren collega je kan zeggen: “Geef dat punt gerust weg. Het was toch al van haar.”',
+      recall: [
+        {
+          q: 'Vier bezwaren tegen kiezen op de dag zelf. Koppel elk bezwaar aan wat je doet.',
+          kind: 'match',
+          hint: 'Vraag per bezwaar twee dingen: is het waar, en kan je plan ertegen?',
+          pairs: [
+            ['“De kar komt later.” Waar, en tien minuten later kan prima', 'Toegeven'],
+            ['“Ze eten nu al alles op.” Jij zag gisteren volle bakjes terugkomen', 'Weerleggen'],
+            ['“Het botst met de medicijnronde.” Waar, en die ronde ligt vast', 'Je voorstel aanpassen'],
+            ['“Oudere patiënten snappen die keuze niet.” Jij hebt geen idee', 'Zeggen wat je gaat nakijken'],
+          ],
+          why: 'De late kar kost niets, dus die geef je. De volle bakjes heb je gezien. De medicijnronde ligt vast, dus schuift jouw plan. Over de oudere patiënten weet je nog niets, en dan beweer je ook niets.',
+        },
+        {
+          q: 'Arjan, teamleider op de afdeling, zegt: “Je telde op één afdeling.” Dat is zo. Je vraagt ook alleen om een proef op die ene afdeling. Wat zeg je?',
+          hint: 'Heeft zijn punt gevolgen voor wat je nu vraagt?',
+          options: [
+            '“Op de andere afdelingen zie je vast precies hetzelfde.”',
+            '“Klopt, dus mijn voorstel is eigenlijk een beetje voorbarig.”',
+            '“Ik heb wel goed geteld: zeven dagen lang, bij elke lunch.”',
+            '“Klopt. Daarom vraag ik ook alleen een proef op die afdeling.”',
+          ],
+          answer: '“Klopt. Daarom vraag ik ook alleen een proef op die afdeling.”',
+          why: 'Hij heeft gelijk, en je voorstel past daar al bij. “Vast precies hetzelfde” heb je niet gezien. “Een beetje voorbarig” geeft meer weg dan hij vroeg. En dat je zeven dagen telde, gaat niet over de andere afdelingen.',
+        },
+        {
+          q: 'Mirjam zegt: “Mijn mensen krijgen er ’s ochtends werk bij.” Dat klopt. Met welke zinnen geef je het punt echt toe? Kies alle juiste antwoorden.',
+          kind: 'all',
+          hint: 'Bij welke zin kan zij denken: hij heeft het gehoord, zoals ik het zei?',
+          options: [
+            '“Klopt, tussen acht en tien komt er werk bij.”',
+            '“Een beetje misschien, maar dat valt te overzien.”',
+            '“Ja, maar ’s middags wordt het daarna weer rustiger.”',
+            '“Dat is zo. Het is extra werk, en dat moet ik met je regelen.”',
+            '“Ik snap goed dat het voor je mensen zo voelt.”',
+          ],
+          answers: [
+            '“Klopt, tussen acht en tien komt er werk bij.”',
+            '“Dat is zo. Het is extra werk, en dat moet ik met je regelen.”',
+          ],
+          why: 'Die twee zeggen dat het werk er is. “Een beetje misschien” geeft korting. “Ja, maar” neemt het meteen terug. En bij “dat het zo voelt” hoort zij dat jij denkt dat het niet zo is.',
+        },
+        {
+          q: 'Volgende week beslist de directie. Je weet dat daar leeft: “Kiezen op de dag zelf is duurder.” Je hebt dat nog niet uitgezocht. Wat is het beste?',
+          kind: 'best',
+          hint: 'Je hebt een week. Wat heb je nodig voordat je het zelf noemt?',
+          options: [
+            'Zelf zeggen dat het wat duurder kan zijn, en doorgaan',
+            'Afwachten of de directie erover begint, en het dan uitzoeken',
+            'De kosten uitzoeken en het bezwaar met je antwoord noemen',
+            'Zeggen dat in een ziekenhuis het geld niet voorop hoort te staan',
+          ],
+          answer: 'De kosten uitzoeken en het bezwaar met je antwoord noemen',
+          close: 'Afwachten of de directie erover begint, en het dan uitzoeken',
+          why: 'Je hebt de tijd, dus je kunt het antwoord meenemen. Afwachten kan goed aflopen, maar begint iemand erover, dan is het besluit misschien genomen voordat je iets weet. Noemen en doorgaan legt de twijfel er zelf in.',
+        },
+        {
+          q: 'Je zei net tegen Mirjam: “Klopt, de keuken hoort de aantallen later.” Met welke zin eindig je het best?',
+          hint: 'Wat moet ze straks nog weten: haar punt, of iets anders?',
+          options: [
+            '“Die aantallen zijn dus iets waar we goed naar moeten kijken.”',
+            '“Hoe zou jij het zelf willen aanpakken, als jij mocht kiezen?”',
+            '“Daarom moet dit echt, er komen nu veel te veel lunches vol terug.”',
+            '“Daarom wil ik twee weken proberen, met de aantallen om tien uur.”',
+          ],
+          answer: '“Daarom wil ik twee weken proberen, met de aantallen om tien uur.”',
+          why: 'Je voorstel staat er weer, en haar punt zit erin verwerkt: ze hoort wanneer ze de aantallen krijgt. “Goed naar moeten kijken” eindigt bij het bezwaar. “Veel te veel lunches” herhaalt je reden en laat haar ochtend liggen.',
+        },
+        {
+          q: 'Arjan zegt: “Bij dieetpatiënten kan dat niet.” Zet je antwoord in de goede volgorde.',
+          kind: 'order',
+          hint: 'Wat hoort hij eerst, en waar eindig je?',
+          items: [
+            '“Klopt, bij een streng dieet moet iemand eerst meekijken.”',
+            '“Op deze afdeling zijn dat 4 van de 28 bedden.”',
+            '“Die 4 houden dus de lijst van een dag eerder.”',
+            '“Daarom wil ik de proef doen met de andere 24.”',
+          ],
+          why: 'Eerst toegeven, dan hoe groot het is, dan wat je daarvoor regelt, en je eindigt bij je voorstel. Het getal moet er zijn vóórdat “die 4” iets betekent.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Mirjam: “Vorig jaar probeerden we zoiets en het mislukte.” Jij weet: het ging mis doordat de papieren lijstjes zoekraakten, en nu tikt de patiënt zijn keuze op een tablet. Welke zin weerlegt haar punt?',
+          hint: 'Welke zin zegt waarom het nu anders kan lopen dan toen?',
+          options: [
+            '“Toen raakten de lijstjes zoek. Nu staat de keuze op een tablet.”',
+            '“Vorig jaar is vorig jaar, we zijn nu toch een stuk verder.”',
+            '“Ik snap dat je na zoiets huiverig bent voor een tweede keer.”',
+            '“Veel andere ziekenhuizen doen het zo en daar gaat het goed.”',
+          ],
+          answer: '“Toen raakten de lijstjes zoek. Nu staat de keuze op een tablet.”',
+          why: 'Je noemt de oorzaak van toen en wat er nu anders is. “We zijn verder” zegt niet hoe. Begrip tonen is vriendelijk, maar het bezwaar blijft staan. Andere ziekenhuizen hadden misschien nooit jullie lijstjes.',
+        },
+      ],
+      situation: {
+        scene: 'Overleg in de keuken. Je wilt de broodkar per afdeling klaarzetten, niet per soort brood. Een medewerker zegt: “Dan loop ik drie keer zo vaak naar de koeling.” Je liep gisteren mee: dat klopt voor de kaas, niet voor de rest, want die staat op de tafel.',
+        ask: 'Wat zeg je? Geef toe wat klopt, weerleg de rest en eindig bij je voorstel.',
+        model: '“Klopt, voor de kaas loop je vaker. Die kunnen we in een bak naast de tafel zetten. De rest ligt al op tafel, dat zag ik gisteren. Dus ik wil het een week per afdeling proberen.”',
+        rubric: [
+          'Je geeft het ware deel toe zonder “maar”',
+          'Je weerlegt de rest met iets wat je zag',
+          'Je laatste zin is jouw voorstel',
+        ],
+      },
+      sayIt: 'Kies een mening van jezelf en het beste bezwaar ertegen. Zeg hardop: wat klopt eraan, en waar je toch bij blijft.',
+      terms: [
+        { term: 'toegeven', def: 'Hardop zeggen dat een bezwaar klopt, zonder korting en zonder het terug te nemen.' },
+        { term: 'weerleggen', def: 'Met een feit of reden laten zien waarom een bezwaar je conclusie niet verandert.' },
+      ],
+    },
+    {
+      id: 'speak.pressure.yield',
+      gist: 'Bepaal vooraf wat je van gedachten doet veranderen, laat de ander zijn gezicht houden en haal niets weg wat waar is.',
+      title: 'Buigen of blijven',
+      pre: [
+        {
+          q: 'Je gaat Mirjam, regiomanager van vier milieustraten, adviseren om op zaterdag iemand bij de kartonbak te zetten. Ze zal het niet leuk vinden. Wat bepaal je vooraf, naast je argumenten?',
+          hint: 'In het overleg komt er druk. Waaraan zie je dan of je moet bewegen?',
+          options: [
+            'Bij welk nieuw feit jij je advies zou veranderen',
+            'Hoe vaak je je advies herhaalt voordat je het loslaat',
+            'Wie er in het overleg aan jouw kant zal staan',
+            'Welk klein punt je alvast kunt weggeven aan haar',
+          ],
+          answer: 'Bij welk nieuw feit jij je advies zou veranderen',
+          why: 'Weet je dat vooraf, dan hoef je onder druk niet te twijfelen of iets een reden is om te buigen. Herhalen tellen zegt alleen hoe lang je het volhoudt.',
+        },
+      ],
+      parts: [
+        {
+          id: 'before',
+          title: 'Kies je omslagpunt vooraf',
+          teach: [
+            'Morgen zeg je tegen Mirjam dat er zaterdags iemand bij de kartonbak moet. Bedenk vanavond: wat zou mij van gedachten doen veranderen? Dat is je omslagpunt.\n\nMaak het controleerbaar: “Komt de afkeur in een nieuwe telling onder 1 op de 10, dan trek ik mijn advies in.”\n\nHaar rang, haar ergernis en de derde herhaling staan er niet op. Zegt ze wat praktisch niet kan, vraag dan wat wel kan.',
+          ],
+          why: [
+            'In het overleg zelf is bijna alles een reden om toe te geven: een zucht, een stilte, de klok. Op papier van gisteren staat wat echt een reden is.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'public',
+          title: 'Niet winnen voor haar mensen',
+          teach: [
+            'Mirjam zegt iets wat niet klopt, met haar locatieleiders aan tafel. “Dat is niet waar” maakt haar de verliezer, en een verliezer geeft niet toe.\n\nJe kunt haar ook gezicht laten houden: geef haar een weg om van mening te veranderen zonder dat ze fout zat. “Doordeweeks klopt dat. Zaterdag laat iets anders zien.” Of: “Met wat er toen bekend was, was dat logisch.”\n\nKan het wachten, zeg het dan na afloop onder vier ogen.',
+          ],
+          why: [
+            'Zie ook “Het oneens zijn met iemand die hoger staat”, in Projecten. Hier gaat het om de zin die haar ruimte laat terwijl het feit toch op tafel komt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'bend',
+          title: 'Buigen zonder krimpen',
+          teach: [
+            'Komt je omslagpunt in zicht, zeg het dan hardop en rechtop: “Dat verandert mijn advies.” Dan wat het veranderde, en wat je nu voorstelt.\n\nGeen lange sorry, geen “dan zat ik er helemaal naast”. Je had vooraf gezegd wat je zou overtuigen, en dat is gebeurd.\n\nEn is het niet gebeurd? Dan verander je je advies ook niet een beetje om van het gezeur af te zijn.',
+          ],
+          why: [
+            'Wie krimpt als hij van mening verandert, maakt het de volgende keer moeilijk voor zichzelf. Een nieuw advies met een reden klinkt als iemand die goed kijkt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Dit voorbeeld is verzonnen. Esther adviseerde bij de milieustraat een tweede container voor tuinafval. Haar omslagpunt: als de ene bak op zaterdag niet vol raakt.\n\nDe beheerder laat de ophaalbonnen zien: sinds september wordt op vrijdagavond geleegd, en de bak is op zaterdag nooit meer vol geweest. Dat wist ze niet.',
+            ask: 'Wat zegt Esther, in drie zinnen?',
+            reveal: '“Dat verandert mijn advies. Met legen op vrijdagavond is één bak genoeg. Ik stel voor dat zo te houden en in het voorjaar nog eens te kijken, want dan komt er meer tuinafval.”\n\nZe noemt het feit, het nieuwe advies en wat ze nog niet weet. Geen excuus: met wat ze toen wist, was het eerste advies redelijk.',
+          },
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'truth',
+          title: 'Wat niet weg kan',
+          teach: [
+            'Een klant vraagt: “Haal die bevinding eruit.” Over veel kun je praten: de woorden, de plek in het rapport, de toon, wat zij er al aan doet, wat wél goed gaat.\n\nNiet over de vraag of het gebeurd is. Is het waar, dan blijft het staan, met het getal erbij.\n\nHoudt de klant vol, beslis dat dan niet alleen. Zeg dat je het met je eigen projectleider bespreekt, en doe dat.',
+          ],
+          why: [
+            'Een rapport waaruit ware dingen verdwijnen als iemand aandringt, is voor de volgende lezer niets meer waard. Ook niet voor de klant zelf.',
+          ],
+          ask: ['r4', 'r5'],
+        },
+        {
+          id: 'reply',
+          title: 'Die alinea moet eruit',
+          teach: [
+            'Nu hardop. Mirjam heeft je rapport gelezen. De feiten blijven in beeld.\n\nZeg wat blijft en waarom, en bied aan wat wel kan. Na je antwoord mag het stil zijn: vul die stilte niet op met korting. En laat haar haar gezicht houden, ook als ze scherp wordt.',
+          ],
+          why: [
+            'Een korte zin terug, na jouw antwoord, lokt uit dat je toch maar iets inslikt. Hier oefen je dat je dat niet doet.',
+          ],
+          voice: {
+            kind: 'reply',
+            text: 'Vier zaterdagen geteld: 7 van de 20 kartoncontainers afgekeurd door ander afval. Doordeweeks bijna geen. Jij verandert alleen als de telling fout blijkt. Wel kan: haar eigen plannen ernaast zetten.',
+            lines: [
+              'Die alinea over de afgekeurde containers moet eruit. Dit rapport gaat ook naar de wethouder.',
+              'Dat staat er dus in.',
+              'Ik heb je gevraagd om ons te helpen, niet om ons voor schut te zetten.',
+            ],
+            seconds: 90,
+            measure: ['pauses', 'pace'],
+            check: ['heldLine', 'thenQuiet', 'calmPace'],
+            compare: 'none',
+          },
+          ask: ['r6'],
+        },
+      ],
+      said: 'Wat een klant maanden later kan zeggen: “Jij was het niet met me eens, en ik kon gewoon blijven zitten.”',
+      recall: [
+        {
+          q: 'Je advies: op zaterdag iemand bij de kartonbak, want bezoekers gooien er ander afval in. Welke zijn een bruikbaar omslagpunt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          hint: 'Welke kun je nakijken, en welke raken echt aan de reden van je advies?',
+          options: [
+            'Een nieuwe telling komt onder de 1 op 10 uit',
+            'Mirjam laat duidelijk merken dat ze het niet ziet zitten',
+            'De afkeur blijkt van de vervoerder te komen, niet van bezoekers',
+            'Iemand in het overleg komt met een goed verhaal ertegen',
+            'Alleen een groot bord brengt de afkeur al onder 1 op de 10',
+          ],
+          answers: [
+            'Een nieuwe telling komt onder de 1 op 10 uit',
+            'De afkeur blijkt van de vervoerder te komen, niet van bezoekers',
+            'Alleen een groot bord brengt de afkeur al onder 1 op de 10',
+          ],
+          why: 'Die drie kun je meten of nagaan, en ze halen de grond onder je advies weg. Dat Mirjam het niet ziet zitten, is geen feit over de bak. Een “goed verhaal” kan van alles zijn.',
+        },
+        {
+          q: 'Mirjam zegt voor de derde keer, nu scherper: “Daar heb ik op zaterdag geen mensen voor.” Nieuwe cijfers heeft ze niet. Wat doe je?',
+          hint: 'Is er iets veranderd aan het probleem, of aan wat kan?',
+          options: [
+            'Toegeven: drie keer nee van de regiomanager is duidelijk genoeg',
+            'Je advies houden en vragen welke uren of wie wel zouden kunnen',
+            'Je advies houden en de telling herhalen, nu met meer nadruk',
+            'Zeggen dat je er nog eens over nadenkt en het laten rusten',
+          ],
+          answer: 'Je advies houden en vragen welke uren of wie wel zouden kunnen',
+          why: 'De afkeur is er nog, dus je advies ook. Haar bezwaar is wel echt, en daar zoek je ruimte in. De derde keer is geen nieuw feit. Harder herhalen ook niet, en “ik denk er nog over na” belooft een twijfel die je niet hebt.',
+        },
+        {
+          q: 'Met haar locatieleiders aan tafel zegt Mirjam: “Afkeur speelt bij ons nauwelijks.” Jij telde doordeweeks bijna niets, zaterdags 7 van de 20. Ze beslissen zo over de zaterdagploeg. Wat is het beste?',
+          kind: 'best',
+          hint: 'Het feit moet nu op tafel. Hoe, zonder dat zij de verliezer is?',
+          options: [
+            '“Dat klopt niet. Ik heb het geteld: 7 van de 20 op zaterdag.”',
+            '“Over de zaterdag begin ik straks, als we met z’n tweeën zijn.”',
+            '“Doordeweeks klopt dat. Mag ik de zaterdag ernaast leggen?”',
+            '“Dat dacht ik eerst ook, dus ik begrijp goed dat je dat zegt.”',
+          ],
+          answer: '“Doordeweeks klopt dat. Mag ik de zaterdag ernaast leggen?”',
+          close: '“Over de zaterdag begin ik straks, als we met z’n tweeën zijn.”',
+          why: 'Ze heeft deels gelijk, en het ontbrekende stuk komt erbij voordat er besloten wordt. Onder vier ogen is netjes als het kan wachten; hier valt het besluit eerder. “Dat klopt niet” zet haar tegenover haar eigen mensen.',
+        },
+        {
+          q: 'Uit de weegbonnen en foto’s blijkt: de vervoerder keurde drie zaterdagen schone containers af. Dat was je omslagpunt. Mirjam kijkt je aan. Wat zeg je?',
+          hint: 'Wat moet ze na je zin weten, behalve dat je bent bijgedraaid?',
+          options: [
+            '“Dit verandert mijn advies: eerst de keuring samen nalopen.”',
+            '“Dan zat ik er helemaal naast. Sorry, ik had beter moeten kijken.”',
+            '“Toch denk ik dat iemand bij de bak op zaterdag geen kwaad kan.”',
+            '“Als jij het zo ziet, passen we het plan wel een beetje aan.”',
+          ],
+          answer: '“Dit verandert mijn advies: eerst de keuring samen nalopen.”',
+          why: 'Je zegt dat je advies anders is en wat er nu moet gebeuren. “Helemaal naast, sorry” maakt je kleiner dan nodig. “Kan geen kwaad” houdt een advies vast zonder reden. En het feit beweegt je, niet hoe zij het ziet.',
+        },
+        {
+          q: 'Mirjam wil je conceptrapport anders. Welke wensen kun je inwilligen zonder iets waars weg te halen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          hint: 'Weet een lezer na de wijziging nog wat er gebeurde en hoe vaak?',
+          options: [
+            '“Wanorde bij de bak” vervangen door wat je precies zag',
+            'Erbij zetten dat zij al nieuwe borden heeft besteld',
+            'De telling van de containers naar een bijlage die niet meegaat',
+            '“7 van de 20” vervangen door “het komt soms voor”',
+            'Ook noemen dat het doordeweeks bijna niet gebeurt',
+          ],
+          answers: [
+            '“Wanorde bij de bak” vervangen door wat je precies zag',
+            'Erbij zetten dat zij al nieuwe borden heeft besteld',
+            'Ook noemen dat het doordeweeks bijna niet gebeurt',
+          ],
+          why: 'Zuiverder woorden, haar maatregel en het goede nieuws maken het beeld vollediger. Een bijlage die niet meegaat en “soms” halen de bevinding in feite weg.',
+        },
+        {
+          q: 'Mirjam houdt vol: “Die alinea gaat eruit, ik betaal dit rapport.” De telling klopt. Wat doe je?',
+          hint: 'Wie van jullie kant hoort dit te weten voordat er iets verandert?',
+          options: [
+            'Eruit halen, want de klant beslist over haar eigen rapport',
+            'Zeggen dat je dit met je projectleider bespreekt, en het laten staan',
+            'Eruit halen, en het haar leidinggevende later mondeling vertellen',
+            'Afzwakken tot “het komt soms voor” en dat je projectleider melden',
+          ],
+          answer: 'Zeggen dat je dit met je projectleider bespreekt, en het laten staan',
+          why: 'Je beslist dit niet alleen en je verandert ondertussen niets. De klant betaalt het werk, niet een andere uitkomst. Buiten haar om naar haar baas gaan breekt het vertrouwen. En afzwakken en daarna melden is zelf al beslissen.',
+        },
+        {
+          q: 'Je gaat een advies verdedigen bij iemand boven je. Zet in de goede volgorde.',
+          kind: 'order',
+          hint: 'Wat doe je nog vóór het gesprek, en wat pas na haar bezwaar?',
+          items: [
+            'Vooraf opschrijven bij welk feit je van gedachten verandert',
+            'Haar bezwaar helemaal aanhoren',
+            'Nagaan of ze iets zegt dat dat feit raakt',
+            'Hardop zeggen of je advies verandert of blijft',
+          ],
+          why: 'Je kiest het omslagpunt voordat de druk er is. Pas als je haar hele bezwaar hebt gehoord, kun je het ernaast leggen, en daarna zeg je duidelijk wat het wordt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je opa zegt dat de dijk sneller is dan de snelweg. Jij zei: “Haal je het binnen twintig minuten, dan geef ik het toe.” Hij haalt het in achttien. Wat zeg je?',
+          hint: 'Wat had je zelf afgesproken?',
+          options: [
+            '“Ja, maar vandaag was het op de dijk ook wel erg rustig, hè.”',
+            '“Nou ja, achttien of twintig, veel scheelt het allemaal niet.”',
+            '“Zullen we het volgende week nog eens doen, voor de zekerheid?”',
+            '“Achttien minuten. Je had gelijk, voortaan gaan we via de dijk.”',
+          ],
+          answer: '“Achttien minuten. Je had gelijk, voortaan gaan we via de dijk.”',
+          why: 'Het omslagpunt is gehaald, dus je buigt, zonder kleine lettertjes. Wie achteraf over het verkeer begint, verzet de streep. Opa onthoudt dat jaren.',
+        },
+      ],
+      situation: {
+        scene: 'Kantoor van de regiomanager, alleen jullie twee. Je rapport zegt dat de instructie voor nieuwe medewerkers op drie van de vier milieustraten niet wordt gegeven. Mirjam: “Zo staat het wel heel zwart. Haal dat eruit.” Je hebt het nagevraagd bij elf nieuwe mensen.',
+        ask: 'Wat zeg je? Wat blijft, wat bied je aan?',
+        model: '“Ik snap dat je dit niet graag leest. Het blijft erin, want elf nieuwe mensen vertelden me hetzelfde. Ik kan er wel bij zetten wat de vierde locatie goed doet, en wat jij vanaf nu gaat regelen.”',
+        rubric: [
+          'De bevinding blijft staan, met waarop die rust',
+          'Je biedt iets aan dat niets waars weghaalt',
+          'Je laat haar een weg vooruit zonder haar te verslaan',
+        ],
+      },
+      sayIt: 'Kies een mening die je deze week gaat verdedigen. Zeg hardop: “Ik verander van gedachten als …”',
+      terms: [
+        { term: 'omslagpunt', def: 'Het feit waarvan je vooraf zegt: als dat blijkt, verander ik mijn advies.' },
+        { term: 'gezicht laten houden', def: 'De ander een weg geven om te veranderen zonder dat hij fout zat waar anderen bij zijn.' },
+      ],
+    },
+  ],
+};
