@@ -133,16 +133,16 @@ export default {
           why: 'Op deze drie heb je een antwoord, en dat is meteen iets om te zeggen. “Kijkt er iemand alsof hij dit saai vindt?” lijkt ook over hen te gaan. Maar je zoekt dan nog steeds naar wat ze van jou vinden.',
         },
         {
-          q: 'Een minuut voor je update fluistert je buurvrouw: “Zenuwachtig?” Dat ben je. Je wilt niet liegen, en je wilt straks bij je nieuws beginnen. Wat zeg je?',
+          q: 'Over een minuut geef je een update over de drukte van afgelopen zaterdag. Je buurvrouw fluistert: “Zenuwachtig?” Dat ben je. Je wilt niet liegen, en je wilt straks met je nieuws beginnen, niet met je zenuwen. Wat zeg je?',
           hint: 'Eén van de antwoorden doet allebei.',
           options: [
-            '“Een beetje, ja. Ik begin zo met de zaterdag.”',
-            '“Valt wel mee. Ik begin zo met de zaterdag.”',
+            '“Een beetje, ja. Ik begin zo met zaterdag.”',
+            '“Valt wel mee. Ik begin zo met zaterdag.”',
             '“Best wel. Kun je het aan mijn gezicht zien?”',
             '“Ja. Ik zeg het straks maar even, dan is het eruit.”',
           ],
-          answer: '“Een beetje, ja. Ik begin zo met de zaterdag.”',
-          why: 'Je geeft eerlijk antwoord, en daarna ben je weer bij je onderwerp. “Kun je het zien?” is een begrijpelijke vraag, maar dan ga je de zaal in terwijl je aan je gezicht denkt. Zeg je het straks tegen iedereen, dan begin je bij je zenuwen.',
+          answer: '“Een beetje, ja. Ik begin zo met zaterdag.”',
+          why: 'Het is eerlijk, en je denkt meteen weer aan wat je gaat vertellen. Vraag je of ze het aan je gezicht ziet, dan sta je daar straks nog aan te denken. En vertel je het aan iedereen, dan begin je juist met je zenuwen.',
         },
         {
           q: 'Je nam een korte update op. Vooraf dacht je dat je zenuwen als een 8 van 10 zouden klinken; bij het terugluisteren hoor je een 5. Alleen je eerste zin gaat veel te snel. Wat doe je bij de tweede opname?',
@@ -305,8 +305,8 @@ export default {
           hint: 'Wat moet klaar zijn voordat je iemand aankijkt? En wat komt pas als je iemand hebt?',
           items: [
             'Je legt de kabel weg en gaat stilstaan',
-            'Je ademt rustig uit',
-            'Je kijkt de vrouw bij het raam aan',
+            'Je ademt rustig uit, je kijkt nog naar niemand',
+            'Je kijkt de vrouw bij het raam aan, zij kijkt terug',
             '“Om elf uur weten we waar het vastloopt.”',
           ],
           why: 'Eerst je handen leeg en je voeten stil. Je ademt uit vóór je iemand aankijkt, want daarna volgt meteen je zin. Kijk je haar eerst aan en adem je dan nog rustig uit, dan vraagt ze zich af of er iets is.',
@@ -348,7 +348,7 @@ export default {
           why: 'Het gat tussen twee zinnen mag er gewoon zijn; het hoeft alleen geen geluid te maken. Alles uit je hoofd leren lijkt de veilige weg, maar dan heb je geen zin meer over als je er één vergeet.',
         },
         {
-          q: 'Vlak na je eerste zin vraagt een planner: “Hoe lang gaat dit duren?” Het duurt tot elf uur, en dat stond ook in de uitnodiging. Wat is het beste antwoord?',
+          q: 'Je opent een overleg. Vlak na je eerste zin vraagt een planner: “Hoe lang gaat dit duren?” Het duurt tot elf uur, dat stond ook in de uitnodiging. Je wilt hem antwoord geven en meteen aan het werk. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Hij wil iets weten, en jij wilt verder. Waar eindigt jouw antwoord?',
           options: [
@@ -359,7 +359,7 @@ export default {
           ],
           answer: '“Tot elf uur. Pak een stift, we beginnen met jouw ritten.”',
           close: '“Tot elf uur. Komt dat uit, of moet je eerder weg?”',
-          why: 'Hij krijgt zijn tijd en een stift, en jij bent weer op gang. Vragen of het uitkomt is beleefd, en goed als de tijd nog niet bekend was. Hier stond die in de uitnodiging, en je opent er een gesprek over de duur mee. “Ik houd het kort” is geen tijd.',
+          why: 'Hij weet hoe laat het klaar is, en jullie zijn begonnen. Vragen of het uitkomt is goed als hij de tijd nog niet kon weten. Hier stond die in de uitnodiging, en praat je eerst nog over de duur. Met “ik houd het kort” weet hij nog geen tijd.',
         },
       ],
       practice: [
@@ -738,21 +738,21 @@ export default {
           why: 'Valt de update tegen, dan sta je er volgende week weer. De klant heeft dan al gekozen. Dat het MT over je project gaat, klopt, en juist daarom kennen ze je al. Drie gelijke stukken klinkt eerlijk, maar dan krijgt het zwaarste te weinig.',
         },
         {
-          q: 'Je hebt twintig minuten om een lang gesprek voor te bereiden. Welke stukken schrijf je woord voor woord uit? Kies alle juiste antwoorden.',
+          q: 'Over twintig minuten spreek je een nieuwe klant. Je wilt vragen of je een ochtend mag komen meekijken. Alleen zinnen waarvan je zeker weet dat je ze zo gaat zeggen, schrijf je woord voor woord op. Welke zijn dat? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Bij welke zinnen mag je niet hoeven zoeken?',
           options: [
-            'Je uitleg over wat jullie doen bij het meekijken',
+            'Je uitleg over wat je tijdens zo’n ochtend doet',
             'De zin waarmee je begint',
             'De grap over de vrachtwagens op de weg hierheen',
-            'Je antwoord op de vraag wat jullie kosten, als die komt',
+            'Je antwoord als hij misschien naar de prijs vraagt',
             'De zin waarin je vraagt of je mag komen meekijken',
           ],
           answers: [
             'De zin waarmee je begint',
             'De zin waarin je vraagt of je mag komen meekijken',
           ],
-          why: 'Je begin en je vraag schrijf je uit. Wat jullie bij het meekijken doen, kun je vertellen zonder blad. Van de kosten leer je het getal en niet de zin, want je weet nog niet hoe hij het vraagt. En een uitgeschreven grap klinkt uitgeschreven.',
+          why: 'Je eerste zin en je vraag komen er zeker, en juist daar wil je niet zoeken. Of en hoe hij naar de prijs vraagt weet je niet, dus onthoud alleen het bedrag. Je uitleg hangt af van wat hij wil weten. En een grap die je opleest, is niet leuk meer.',
         },
         {
           q: 'Het MT liep uit. Over acht minuten heb je de klant. Je moet de directeur nog een getal sturen vóór vijf uur, en uitzoeken kost een half uur. Je hoofd zit er vol mee. Wat doe je?',
@@ -817,7 +817,7 @@ export default {
           why: 'Tafel vijf heeft honger. Voor hen begint de avond nu. Het grapje over soep is leuk als zij erover beginnen; opent hij ermee, dan neemt hij tafel vier mee naar tafel vijf.',
         },
         {
-          q: 'Het is elf uur, en je had een rommelige ochtend. Om kwart over elf begint je volgende afspraak. Wat doe je waarmee? Koppel.',
+          q: 'Het is elf uur, en je had een rommelige ochtend. Om kwart over elf begint je volgende afspraak. Drie dingen zitten nog in je hoofd. Wat doe je met elk ervan?',
           kind: 'match',
           hint: 'Vraag bij elk ding: wie heeft hier last van, en wanneer?',
           pairs: [
@@ -825,7 +825,7 @@ export default {
             ['Je beloofde de directeur een lijst vóór vijf uur', 'Opschrijven, met een tijd erbij'],
             ['Iemand zuchtte toen jij begon te praten', 'Tot vanavond laten liggen, als je het dan nog weet'],
           ],
-          why: 'De monteur staat straks voor de verkeerde deur, dus die belt niemand te vroeg. De lijst heeft tijd, maar wel een grens. En die zucht? Misschien had zijn trein vertraging.',
+          why: 'De monteur staat straks voor de verkeerde deur, dus die bel je nu. De lijst kan nog even wachten, als je maar opschrijft wanneer je hem maakt. En die zucht? Misschien had zijn trein vertraging. Daar hoef je nu niets mee.',
         },
       ],
       situation: {

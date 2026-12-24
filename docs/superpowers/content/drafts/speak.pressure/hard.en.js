@@ -115,7 +115,7 @@ export default {
           why: 'He can say what is still there. “Clear, then? Good” answers itself, and “Do you see what I mean” puts the problem with him. More explaining may miss: you don’t know what bothers him.',
         },
         {
-          q: 'Carla cuts in: “Four days? Last month you said three.” The three was about one quiet week; four is over the whole month. You want to move on afterwards. What is the best answer?',
+          q: 'Carla cuts in: “Four days? Last month you said three.” The three was about one quiet week, the four about the whole month. You only want to go on once you know she gets it. What is the best answer?',
           kind: 'best',
           hint: 'After your answer, what do you still not know about her?',
           options: [
@@ -126,7 +126,7 @@ export default {
           ],
           answer: '“Right, three was a quiet week. The month is four. Does that help?”',
           close: '“Right. That was a quiet week then, the month is at four.”',
-          why: 'She was right that you said three, so “Right” fits. Without “Does that help?” the answer is good, and enough if she is already nodding. But she has just questioned your figure. If you ask nothing, she may still be on three while you move on.',
+          why: 'You say where the difference comes from, and hear at once whether she gets it now. Without that question the answer is good too, if you can see her nodding. If you can’t, she may still have doubts while you are already moving on.',
         },
         {
           q: 'You propose a second checking table for returns. Carla cuts in: “Isn’t a second table like that rather expensive?” It costs two hours a day and saves two days of waiting. Put your response in the right order.',
@@ -320,7 +320,7 @@ export default {
           why: 'His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away.',
         },
         {
-          q: 'You are explaining something to the team. Petra, the director, has just stepped into the corridor to take a call. Niels interrupts you for the third time, about the machine again. What is best?',
+          q: 'You are explaining something to the team and are in no hurry. Niels interrupts you for the third time, about the machine again. Twice you asked him to wait a moment. What is best now?',
           kind: 'best',
           hint: 'What have you already tried the last two times?',
           options: [
@@ -331,7 +331,7 @@ export default {
           ],
           answer: '“Niels, this is bugging you. Say it all, then I’ll wrap up.”',
           close: '“Let me just finish this, Niels. Then it’s your turn.”',
-          why: 'The first time, “Let me just finish this” is right. Now he is back for the third time: something wants to get out. Give it room, with the deal that you wrap up afterwards. Counting his interruptions turns it into a row.',
+          why: 'Waiting didn’t help twice: the machine bothers him, and until he can get it out, he will come back. So let him tell it, and agree that you go on afterwards. The first time, “let me just finish this” was right. Counting how often he did it starts a row.',
         },
         {
           q: 'Niels cuts in with something you didn’t know, about the new glue. You say “Go ahead”. Put what follows in the right order.',
@@ -369,19 +369,19 @@ export default {
             '“You win,” and just leave your own story where it is',
           ],
           answer: '“Tell me all about that T. rex, then it’s my go.”',
-          why: 'He no longer believes a third “in a minute”. Give the T. rex its moment, with the deal that you come next. With a planner the T. rex is usually called the plate machine.',
+          why: 'He no longer believes a third “in a minute”. So let him tell it first, and agree that it is your turn afterwards. It works just the same with a colleague who keeps bringing up one thing.',
         },
         {
-          q: 'Match each moment in the meeting to what you do.',
+          q: 'You are telling something in a meeting and a colleague talks over you. What do you do at each of these four moments?',
           kind: 'match',
           hint: 'For each moment: who has something the room needs right now?',
           pairs: [
             ['He adds something small and your sentence is nearly done', 'Finish your sentence'],
-            ['He knows something that changes your story', 'Give the floor away'],
-            ['He has finished and everyone is looking around', 'Repeat his point and go on'],
-            ['He comes back a third time with the same thing', 'Name what is bothering him'],
+            ['He knows something that changes your story', 'Stop and let him tell it'],
+            ['He has finished and everyone is looking around', 'Repeat his point briefly and go on yourself'],
+            ['He comes back a third time with the same thing', 'Say that you notice it is bothering him'],
           ],
-          why: 'Small and nearly done: finish. New and important: give way. When he is done, take it back before someone else grabs it. The third time needs something different from the first.',
+          why: 'If it is small, it can wait until after your sentence. If it is new and important, everyone has to hear it. If he has finished, go on yourself, or someone else will start. And if he keeps coming back, only talking about what bothers him helps.',
         },
       ],
       situation: {
@@ -551,7 +551,7 @@ export default {
             '“Because we hired extra trolleys. I had not counted those.”',
           ],
           answer: '“Because we hired extra trolleys. I had not counted those.”',
-          why: 'Sharp is not yet a sting: the trial did cost more, and you know why. So you answer. Calling it an assumption disputes something true, and nobody asked what it will bring.',
+          why: 'The tone is sharp, but the question is right: the trial did cost more and you know why. So you just say it. Call it an assumption, and you deny something that is true. And nobody asked what the trial will bring.',
         },
         {
           q: 'A team lead asks: “That board of yours has flopped already, hasn’t it?” Two of the three shifts use it, the night shift doesn’t. What do you say?',
@@ -588,7 +588,7 @@ export default {
             ['“Why won’t anyone work nights any more?”', 'The night shift is unwanted'],
             ['“How will you clear up your own mess?”', 'The mess is of your making'],
           ],
-          why: 'Each question acts as if something is already settled. Go into the “when”, “why” or “how” and you sign up to it.',
+          why: 'Each question acts as if something is already settled. If you go straight into when, why or how, you are saying without noticing that it is true. So first check whether it is.',
         },
         {
           q: 'Ronald says: “Because of you my team is left waiting.” They really did wait on Tuesday, at the cold store. Put your answer in the right order.',
@@ -732,7 +732,7 @@ export default {
           why: 'Only the readings were seen. A leak and the old pipes are explanations, and next week is an expectation. You can mention them, with “I think” in front.',
         },
         {
-          q: 'Jaap asks in turn: where the leak is, how much water it is and how old the pipe is. You didn’t know the first two, and you don’t know the third. What do you say?',
+          q: 'You are finding out why the West district uses so much water. Jaap asks in turn: where the leak is, how much water it is and how old the pipe is. You didn’t know the first two, and you don’t know the third. What do you say?',
           hint: 'What should the room be able to hold on to after this turn?',
           options: [
             '“That pipe is about forty years old, I should think.”',
@@ -741,7 +741,7 @@ export default {
             '“Not that either. Shall we keep the questions until afterwards?”',
           ],
           answer: '“Not that either. What is certain: West draws more water at night.”',
-          why: 'Admit briefly and then put the fixed point back. With “about forty years” you hand the room a figure you don’t have. Apologising turns three ordinary gaps into a failed visit.',
+          why: 'You are honest, and people also hear what you do know. “About forty years” is a guess that they will remember as a fact. There is no need for sorry: not knowing three things yet doesn’t make your visit a failure.',
         },
         {
           q: 'Jaap comes back to the meter for the third time: “How do you know it’s right?” It is their meter; you read it and did not test it. What is the best answer?',
@@ -768,7 +768,7 @@ export default {
           why: 'A day, something you can deliver, and the name of the person you need. The number of litres you don’t control. “As soon as there is news” has no day, so nobody knows when they may ask.',
         },
         {
-          q: 'After three questions Heleen says: “So really you know nothing.” You have the readings, a suspicion and Thursday’s test. What do you say?',
+          q: 'You are looking into the water use in the West district. You have the meter readings, a suspicion of a leak and a test on Thursday. After three questions Heleen says: “So really you know nothing.” What do you say?',
           hint: 'What does her sentence assume, and which part of it is true?',
           options: [
             '“West is using more, that much is certain. Where, I don’t know yet.”',
@@ -777,7 +777,7 @@ export default {
             '“We know West is leaking. We just have to find the spot.”',
           ],
           answer: '“West is using more, that much is certain. Where, I don’t know yet.”',
-          why: 'Her “nothing” is wrong, and you show it with the one thing that is settled. “Quite a lot” doesn’t say what. Agreeing that little is certain throws away your reading, and “West is leaking” you don’t know.',
+          why: 'With one fact you show that “nothing” isn’t right, and you are honest about the rest. “Quite a lot” doesn’t say what you know. With “little is certain” you act as if your readings don’t count. And that West is leaking is still just a suspicion.',
         },
       ],
       practice: [
@@ -793,15 +793,15 @@ export default {
           why: 'Nobody switches off because the forecaster knows nothing about three weeks ahead. Because he says so, you take his shower for tomorrow seriously.',
         },
         {
-          q: 'You have said “I don’t know” twice and here comes the third question, again something you don’t know. Put your answer in order.',
+          q: 'You are looking into a possible water leak in the West district. You have said “I don’t know” twice and here comes the third question, again something you don’t know. Put your answer in order.',
           kind: 'order',
-          hint: 'What comes first: the gap, the fixed point or what you will do?',
+          hint: 'What were you asked, and what do you want to end on?',
           items: [
             '“I don’t know that one either.”',
             '“What is certain: West uses more at night.”',
             '“Tuesday you’ll hear from me what the reading says.”',
           ],
-          why: 'First be honest about the question, then what stands, then what you will do. End on the gap and that is what the room takes home.',
+          why: 'First an honest answer to the question, then what you do know, then when they will hear more. End on “I don’t know”, and that is what people remember.',
         },
       ],
       situation: {

@@ -85,7 +85,7 @@ export default {
           why: 'You choose first and give one reason. “That depends on who reads the results” is sensible, but he hears nothing he can act on. Putting it off makes no sense: you can change it tomorrow.',
         },
         {
-          q: 'A colleague asks: “Sandwiches or soup at the training?” You choose soup. What is the best answer to give?',
+          q: 'A colleague is arranging food for a training and asks: “Sandwiches or soup?” You choose soup. She wants to order now, without talking about it any further. What is the best answer to give?',
           hint: 'How much does someone need before they start doubting your choice?',
           options: [
             '“Soup. I gave it some thought and weighed it up.”',
@@ -94,7 +94,7 @@ export default {
             '“Soup. Everyone comes off the floor cold.”',
           ],
           answer: '“Soup. Everyone comes off the floor cold.”',
-          why: 'One reason the other person notices, then you’re done. “Warm, cheap and quicker” is three reasons, and the weakest one gets the reply. “Though sandwiches are fine” takes your choice back.',
+          why: 'One reason she recognises at once, and she can order. With three reasons you give her three things to talk about: is soup really cheaper? That fits if she still has doubts. And with “sandwiches are fine” she has to choose herself after all.',
         },
         {
           q: 'Some things at work you can choose straight away, for others you take some time first. Which ones do you not give your choice on at once? Choose all that apply.',
@@ -125,7 +125,7 @@ export default {
           why: 'The room is small and easy to undo. A role touches someone’s job. A loose cable across a walkway is a danger: there is nothing to choose, you report it straight away.',
         },
         {
-          q: 'In the round you’re asked: “What would you change about your workplace?” After four seconds you still have nothing. What do you do?',
+          q: 'You practise quick answers with colleagues: you get a question and have ten seconds. The question is: “What would you change about your workplace?” After four seconds you still have nothing. What do you do?',
           hint: 'What can you still say with six seconds left?',
           options: [
             'You wait until you know the best answer',
@@ -134,7 +134,7 @@ export default {
             'You ask whether you may skip that question',
           ],
           answer: 'You name the first thing you see, with one reason',
-          why: 'A first choice that arrives on time counts. Talking about how tricky it is uses up the seconds meant for your answer. Waiting for the best one often gets you nothing here.',
+          why: 'You are practising to choose something in time, and a small answer is an answer too. Saying that it’s tricky uses up the seconds you had left. So does waiting for the best answer, and then your time is up.',
         },
       ],
       practice: [
@@ -286,7 +286,7 @@ export default {
           why: 'You hand back the core in your own words and check it at once. Bouncing her question back makes her do the work. The other two talk about something she didn’t ask.',
         },
         {
-          q: 'Which sentences buy time honestly? Pick all that apply.',
+          q: 'You get a tricky question and need a few seconds to think. You want to say something that is really about the question, not empty politeness. Which sentences work? Pick all that apply.',
           kind: 'all',
           hint: 'Does the other person learn something about you or about their question?',
           options: [
@@ -301,7 +301,7 @@ export default {
             '“Let me find the example that fits your question.”',
             '“So you’re asking if it can be done by summer?”',
           ],
-          why: 'These three say what you are doing or what you understood. Praising the question or the person asking fills the gap without saying anything.',
+          why: 'These three say what you are doing or what you have understood. So the other person knows an answer is coming. A compliment about the question sounds kind, but it is no use to them, and often they notice that you are stalling.',
         },
         {
           q: 'You’ve just explained your proposal. The manager says “Hm” and looks at her notes. Put your steps in order.',
@@ -365,15 +365,15 @@ export default {
       pre: [
         {
           q: 'Someone asks out of the blue: “How did that trial with the new planning go?” You have five seconds. What do you do?',
-          hint: 'What can you hang your words on?',
+          hint: 'Which answer tells you what to say after your first sentence?',
           options: [
-            'You list what you know, in the order it comes up',
-            'You take then, now and next, and fill in those three',
+            'You say what you still know, just as it comes to mind',
+            'You tell how it was, how it is now and what comes next',
             'You ask if you can tell them about the trial tomorrow',
-            'You first say it is a complicated story',
+            'You first say that it is quite a complicated story',
           ],
-          answer: 'You take then, now and next, and fill in those three',
-          why: 'With three hooks you know what follows your first sentence. Listing what comes up gives a muddled story. Putting it off or saying it’s complicated buys nothing when someone wants to hear it now.',
+          answer: 'You tell how it was, how it is now and what comes next',
+          why: 'With three fixed steps you know after each sentence what comes next, and the other person can follow you. Saying what comes to mind gives a muddled story. And if you say it’s complicated or has to wait until tomorrow, they still know nothing.',
         },
       ],
       parts: [
@@ -480,11 +480,11 @@ export default {
           kind: 'match',
           hint: 'In each question, look for the word that says what kind of answer is wanted.',
           pairs: [
-            ['“How has the team changed since May?”', 'Then, now, next'],
-            ['“That notice just now, what do we do with it?”', 'What, so what, now what'],
-            ['“One big training or three small ones?”', 'Two sides, then your advice'],
+            ['“How has the team changed since May?”', 'How it was, how it is now, what comes next'],
+            ['“That notice just now, what do we do with it?”', 'What there is, what it means, what you do now'],
+            ['“One big training or three small ones?”', 'What speaks for one and for the other, then your advice'],
           ],
-          why: '“Since May” is about time. “What do we do with it” asks what it means for them and what happens now. “One or three” is a choice between two.',
+          why: '“Since May” asks how something changed over time. “What do we do with it” asks what the notice means for them and what they have to do. And with “one or three” someone wants to choose, so you put both side by side and say what you would do.',
         },
         {
           q: 'Someone asks about the start time of the line. You answer in three steps: how it was, how it is now and what comes next. At the third step you find you have nothing to say. Which sentence helps you most?',
@@ -496,7 +496,7 @@ export default {
             '“And next there will be a plan, you’ll have it next week.”',
           ],
           answer: '“Really it comes down to one thing: the line now starts earlier.”',
-          why: 'You switch to what you do know, and nobody notices an empty box. A promised plan you don’t have must be delivered later, and an apology draws attention to your story.',
+          why: 'You finish with what you know for sure, and nobody notices that a third step should have come. Promise a plan that doesn’t exist, and you have to deliver it next week. And saying sorry draws attention to something nobody saw.',
         },
         {
           q: 'You are doing a speaking exercise: you are interviewed as an expert in the made-up field of ‘queueing’. The question is: “Which rule does everyone in your field follow?” What do you do first?',
@@ -508,7 +508,7 @@ export default {
             'You ask the interviewer what they mean',
           ],
           answer: 'You name a rule at once and add a reason',
-          why: 'The field doesn’t exist, so looking for a real rule only costs time. With a rule and a reason you have two hooks and have started. Asking what they mean works in real life, here the question is clear.',
+          why: 'The field doesn’t exist, so there is no real rule either. Name one at once, with a reason, and you have started and the rest will follow. Asking what someone means is often smart in a real conversation, but here the question is clear.',
         },
         {
           q: 'A colleague asks: “What do we do about the broken scanner at dock two?” Put your answer in order.',
@@ -536,8 +536,8 @@ export default {
           why: 'That sentence is “then”, and what came after and what you’ll do next year follow by themselves. The others give you no next step.',
         },
         {
-          q: 'You are using point, reason, example, and halfway you find you have no example. What do you do?',
-          hint: 'Who knows which shape you picked?',
+          q: 'Someone asks out of the blue what you think of a plan. You give your point and your reason, and you want to finish with an example. Then you find you have none. What do you do?',
+          hint: 'Who knows that an example was going to come?',
           options: [
             'You say your point once more and stop there',
             'You quickly make up an example that wasn’t there',
@@ -545,7 +545,7 @@ export default {
             'You keep searching until the example turns up',
           ],
           answer: 'You say your point once more and stop there',
-          why: 'Nobody misses the example if your point ends firmly. A made-up example is a risk: someone may ask more about it.',
+          why: 'The other person doesn’t know you wanted to give an example, so nothing is missing. This way you end on what you wanted to say. Make something up, and someone may ask more about it. Saying you’ve lost it, or searching on, turns something small into a problem.',
         },
       ],
       situation: {
@@ -669,7 +669,7 @@ export default {
           why: 'The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell.',
         },
         {
-          q: 'Which sentences are a moment you saw yourself? Pick all that apply.',
+          q: 'Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Pick all that apply.',
           lintOk: 'absolute and offtopic: a quality is what people say at a farewell, and the lesson is that it is no moment',
           kind: 'all',
           hint: 'Can you picture it: who, where, what did he do?',
@@ -684,7 +684,7 @@ export default {
             '“Last Tuesday Wim stayed at the machine until I got it.”',
             '“On Friday Wim let me start the oven up myself.”',
           ],
-          why: 'Those two have a day, a place and something he did. The other three are qualities: anyone can say them about anyone.',
+          why: 'These two are about one day and something Wim did then. The others can picture that. The other three say what he is like: that sounds kind, but you can say it about almost anyone.',
         },
         {
           q: 'You give a short toast to someone, three sentences long, and then raise your glass. Put these in the right order.',
@@ -711,16 +711,16 @@ export default {
           why: 'They are drifting, so the wish now, not later. Talking louder holds nobody. “Nearly done” promises an end you don’t give.',
         },
         {
-          q: 'After your speech you add: “Well, that’s all I wanted to say.” What is wrong with that?',
+          q: 'At a leaving do you say something about a colleague. You end with: “I wish you a boss who listens as well as you do.” Then you add: “Well, that’s all I wanted to say.” Why is that a pity?',
           hint: 'What was the last sentence they were meant to keep?',
           options: [
             'It sounds too formal for drinks',
-            'It pushes your wish out of last place',
+            'Now you no longer end on your wish',
             'It makes your speech longer than a minute',
             'It really ought to be a question',
           ],
-          answer: 'It pushes your wish out of last place',
-          why: 'The last sentence is what stays. After a wish, “that’s all I wanted to say” is the last one, and it is about you. So stop on your wish.',
+          answer: 'Now you no longer end on your wish',
+          why: 'What you say last is what stays. That was a fine wish for him, and now it is a little sentence about yourself. So stop after the wish and raise your glass.',
         },
       ],
       practice: [

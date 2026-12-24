@@ -150,7 +150,7 @@ export default {
      "why": "You have an answer to these three, and that gives you something to say. “Is anyone looking bored by my story?” seems to be about them as well. But you’re still trying to find out what they think of you."
     },
     {
-     "q": "A minute before your update the woman next to you whispers: “Nervous?” You are. You don’t want to lie, and you want to open with your news in a moment. What do you say?",
+     "q": "In a minute you give an update on how busy last Saturday was. The woman next to you whispers: “Nervous?” You are. You don’t want to lie, and you want to open with your news, not with your nerves. What do you say?",
      "hint": "One of the answers does both.",
      "options": [
       "“A bit, yes. I’m going to start with Saturday.”",
@@ -159,7 +159,7 @@ export default {
       "“Yes. I’ll tell them in a minute, to get it over with.”"
      ],
      "answer": "“A bit, yes. I’m going to start with Saturday.”",
-     "why": "You give an honest answer, and then you’re back at your subject. “Can you tell?” is an understandable question, but you’ll walk in thinking about your face. Tell everyone in a minute, and you open with your nerves."
+     "why": "It is honest, and you are thinking about what you are going to tell again. Ask if she can see it in your face, and you will still be thinking about that later. And if you tell everyone, you do open with your nerves."
     },
     {
      "q": "You recorded a short update. Beforehand you thought your nerves would sound like an 8 out of 10; on playback you hear a 5. Your first sentence alone goes much too fast. What do you do in the second recording?",
@@ -358,8 +358,8 @@ export default {
      "hint": "What has to be done before you look at someone? And what comes only once you have someone?",
      "items": [
       "You put the cable down and stand still",
-      "You breathe out calmly",
-      "You look at the woman by the window",
+      "You breathe out calmly, not looking at anyone yet",
+      "You look at the woman by the window, she looks back",
       "“By eleven we’ll know where it gets stuck.”"
      ],
      "why": "First your hands empty and your feet still. You breathe out before you look at someone, because your sentence comes right after that. If you look at her first and then calmly breathe out, she’ll wonder if something is wrong."
@@ -401,7 +401,7 @@ export default {
      "why": "The gap between two sentences is allowed to be there; it just doesn’t need a sound. Learning everything by heart looks like the safe way, but if you forget one sentence then, you have nothing left to go on with."
     },
     {
-     "q": "Right after your first sentence a planner asks: “How long is this going to take?” It takes until eleven, and the invitation said so too. What is the best answer?",
+     "q": "You open a meeting. Right after your first sentence a planner asks: “How long is this going to take?” It takes until eleven, as the invitation said. You want to answer him and get to work at once. What is the best answer?",
      "kind": "best",
      "hint": "He wants to know something, and you want to get on. Where does your answer end?",
      "options": [
@@ -412,7 +412,7 @@ export default {
      ],
      "answer": "“Until eleven. Grab a pen, we’ll start with your trips.”",
      "close": "“Until eleven. Does that suit you, or must you leave?”",
-     "why": "He gets his time and a pen, and you’re moving again. Asking if it suits him is polite, and right if the time was not known yet. Here it was in the invitation, and you open a conversation about the length. “I’m going to keep it short” is not a time."
+     "why": "He knows when it ends, and you have started. Asking if it suits him is right if he could not have known the time. Here it was in the invitation, and you would first talk about the length. With “I’m going to keep it short” he still has no time."
     }
    ],
    "practice": [
@@ -861,21 +861,21 @@ export default {
      "why": "If the update disappoints, you’ll be back next week. By then the client has chosen. It’s true that the management team decides about your project, and for that very reason they already know you. Equal shares sound fair, but then the heaviest moment gets too little."
     },
     {
-     "q": "You have twenty minutes to prepare a long meeting. Which bits do you write out word for word? Pick every correct answer.",
+     "q": "In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Pick every correct answer.",
      "kind": "all",
      "hint": "For which sentences do you not want to have to search?",
      "options": [
-      "Your explanation of what you do when you watch",
+      "Your explanation of what you do on such a morning",
       "The sentence you start with",
       "The joke about the lorries on the way over",
-      "Your answer on what your firm costs, in case they ask",
+      "Your answer in case he happens to ask about the price",
       "The sentence in which you ask to come and watch"
      ],
      "answers": [
       "The sentence you start with",
       "The sentence in which you ask to come and watch"
      ],
-     "why": "You write out your start and your request. What you do when you watch you can explain without a sheet. For the costs, learn the figure and not the sentence, because you don’t know yet how he will ask. And a joke that was written out sounds written out."
+     "why": "Your first sentence and your request will certainly come, and there you don’t want to search. You don’t know if or how he will ask about the price, so just remember the figure. Your explanation depends on what he wants to know. And a joke read out isn’t funny."
     },
     {
      "q": "The management meeting ran over. In eight minutes you have the client. You still owe the director a figure before five, and it takes half an hour to work out. You can’t think of anything else. What do you do?",
@@ -940,7 +940,7 @@ export default {
      "why": "Table five is hungry. For them the evening starts now. The joke about the soup is fun if they bring it up; if he opens with it, he takes table four along to table five."
     },
     {
-     "q": "It’s eleven o’clock, and your morning was a mess. Your next appointment starts at a quarter past. What do you do with what? Match them.",
+     "q": "It’s eleven o’clock, and your morning was a mess. Your next appointment starts at a quarter past. Three things are still on your mind. What do you do with each of them?",
      "kind": "match",
      "hint": "Ask of each thing: who will be in trouble over this, and when?",
      "pairs": [
@@ -957,7 +957,7 @@ export default {
        "Leave it until tonight, if you still remember it then"
       ]
      ],
-     "why": "The mechanic will soon be at the wrong door, so you can’t ring too early. The list has time, but it also has a limit. And that sigh? Maybe his train was late."
+     "why": "The mechanic will soon be at the wrong door, so you ring him now. The list can wait a little, as long as you write down when you will make it. And that sigh? Maybe his train was late. You don’t need to do anything with that now."
     }
    ],
    "situation": {
@@ -1079,7 +1079,7 @@ export default {
      "why": "You choose first and give one reason. “That depends on who reads the results” is sensible, but he hears nothing he can act on. Putting it off makes no sense: you can change it tomorrow."
     },
     {
-     "q": "A colleague asks: “Sandwiches or soup at the training?” You choose soup. What is the best answer to give?",
+     "q": "A colleague is arranging food for a training and asks: “Sandwiches or soup?” You choose soup. She wants to order now, without talking about it any further. What is the best answer to give?",
      "hint": "How much does someone need before they start doubting your choice?",
      "options": [
       "“Soup. I gave it some thought and weighed it up.”",
@@ -1088,7 +1088,7 @@ export default {
       "“Soup. Everyone comes off the floor cold.”"
      ],
      "answer": "“Soup. Everyone comes off the floor cold.”",
-     "why": "One reason the other person notices, then you’re done. “Warm, cheap and quicker” is three reasons, and the weakest one gets the reply. “Though sandwiches are fine” takes your choice back."
+     "why": "One reason she recognises at once, and she can order. With three reasons you give her three things to talk about: is soup really cheaper? That fits if she still has doubts. And with “sandwiches are fine” she has to choose herself after all."
     },
     {
      "q": "Some things at work you can choose straight away, for others you take some time first. Which ones do you not give your choice on at once? Choose all that apply.",
@@ -1128,7 +1128,7 @@ export default {
      "why": "The room is small and easy to undo. A role touches someone’s job. A loose cable across a walkway is a danger: there is nothing to choose, you report it straight away."
     },
     {
-     "q": "In the round you’re asked: “What would you change about your workplace?” After four seconds you still have nothing. What do you do?",
+     "q": "You practise quick answers with colleagues: you get a question and have ten seconds. The question is: “What would you change about your workplace?” After four seconds you still have nothing. What do you do?",
      "hint": "What can you still say with six seconds left?",
      "options": [
       "You wait until you know the best answer",
@@ -1137,7 +1137,7 @@ export default {
       "You ask whether you may skip that question"
      ],
      "answer": "You name the first thing you see, with one reason",
-     "why": "A first choice that arrives on time counts. Talking about how tricky it is uses up the seconds meant for your answer. Waiting for the best one often gets you nothing here."
+     "why": "You are practising to choose something in time, and a small answer is an answer too. Saying that it’s tricky uses up the seconds you had left. So does waiting for the best answer, and then your time is up."
     }
    ],
    "practice": [
@@ -1313,7 +1313,7 @@ export default {
      "why": "You hand back the core in your own words and check it at once. Bouncing her question back makes her do the work. The other two talk about something she didn’t ask."
     },
     {
-     "q": "Which sentences buy time honestly? Pick all that apply.",
+     "q": "You get a tricky question and need a few seconds to think. You want to say something that is really about the question, not empty politeness. Which sentences work? Pick all that apply.",
      "kind": "all",
      "hint": "Does the other person learn something about you or about their question?",
      "options": [
@@ -1328,7 +1328,7 @@ export default {
       "“Let me find the example that fits your question.”",
       "“So you’re asking if it can be done by summer?”"
      ],
-     "why": "These three say what you are doing or what you understood. Praising the question or the person asking fills the gap without saying anything."
+     "why": "These three say what you are doing or what you have understood. So the other person knows an answer is coming. A compliment about the question sounds kind, but it is no use to them, and often they notice that you are stalling."
     },
     {
      "q": "You’ve just explained your proposal. The manager says “Hm” and looks at her notes. Put your steps in order.",
@@ -1398,15 +1398,15 @@ export default {
    "pre": [
     {
      "q": "Someone asks out of the blue: “How did that trial with the new planning go?” You have five seconds. What do you do?",
-     "hint": "What can you hang your words on?",
+     "hint": "Which answer tells you what to say after your first sentence?",
      "options": [
-      "You list what you know, in the order it comes up",
-      "You take then, now and next, and fill in those three",
+      "You say what you still know, just as it comes to mind",
+      "You tell how it was, how it is now and what comes next",
       "You ask if you can tell them about the trial tomorrow",
-      "You first say it is a complicated story"
+      "You first say that it is quite a complicated story"
      ],
-     "answer": "You take then, now and next, and fill in those three",
-     "why": "With three hooks you know what follows your first sentence. Listing what comes up gives a muddled story. Putting it off or saying it’s complicated buys nothing when someone wants to hear it now."
+     "answer": "You tell how it was, how it is now and what comes next",
+     "why": "With three fixed steps you know after each sentence what comes next, and the other person can follow you. Saying what comes to mind gives a muddled story. And if you say it’s complicated or has to wait until tomorrow, they still know nothing."
     }
    ],
    "parts": [
@@ -1538,18 +1538,18 @@ export default {
      "pairs": [
       [
        "“How has the team changed since May?”",
-       "Then, now, next"
+       "How it was, how it is now, what comes next"
       ],
       [
        "“That notice just now, what do we do with it?”",
-       "What, so what, now what"
+       "What there is, what it means, what you do now"
       ],
       [
        "“One big training or three small ones?”",
-       "Two sides, then your advice"
+       "What speaks for one and for the other, then your advice"
       ]
      ],
-     "why": "“Since May” is about time. “What do we do with it” asks what it means for them and what happens now. “One or three” is a choice between two."
+     "why": "“Since May” asks how something changed over time. “What do we do with it” asks what the notice means for them and what they have to do. And with “one or three” someone wants to choose, so you put both side by side and say what you would do."
     },
     {
      "q": "Someone asks about the start time of the line. You answer in three steps: how it was, how it is now and what comes next. At the third step you find you have nothing to say. Which sentence helps you most?",
@@ -1561,7 +1561,7 @@ export default {
       "“And next there will be a plan, you’ll have it next week.”"
      ],
      "answer": "“Really it comes down to one thing: the line now starts earlier.”",
-     "why": "You switch to what you do know, and nobody notices an empty box. A promised plan you don’t have must be delivered later, and an apology draws attention to your story."
+     "why": "You finish with what you know for sure, and nobody notices that a third step should have come. Promise a plan that doesn’t exist, and you have to deliver it next week. And saying sorry draws attention to something nobody saw."
     },
     {
      "q": "You are doing a speaking exercise: you are interviewed as an expert in the made-up field of ‘queueing’. The question is: “Which rule does everyone in your field follow?” What do you do first?",
@@ -1573,7 +1573,7 @@ export default {
       "You ask the interviewer what they mean"
      ],
      "answer": "You name a rule at once and add a reason",
-     "why": "The field doesn’t exist, so looking for a real rule only costs time. With a rule and a reason you have two hooks and have started. Asking what they mean works in real life, here the question is clear."
+     "why": "The field doesn’t exist, so there is no real rule either. Name one at once, with a reason, and you have started and the rest will follow. Asking what someone means is often smart in a real conversation, but here the question is clear."
     },
     {
      "q": "A colleague asks: “What do we do about the broken scanner at dock two?” Put your answer in order.",
@@ -1601,8 +1601,8 @@ export default {
      "why": "That sentence is “then”, and what came after and what you’ll do next year follow by themselves. The others give you no next step."
     },
     {
-     "q": "You are using point, reason, example, and halfway you find you have no example. What do you do?",
-     "hint": "Who knows which shape you picked?",
+     "q": "Someone asks out of the blue what you think of a plan. You give your point and your reason, and you want to finish with an example. Then you find you have none. What do you do?",
+     "hint": "Who knows that an example was going to come?",
      "options": [
       "You say your point once more and stop there",
       "You quickly make up an example that wasn’t there",
@@ -1610,7 +1610,7 @@ export default {
       "You keep searching until the example turns up"
      ],
      "answer": "You say your point once more and stop there",
-     "why": "Nobody misses the example if your point ends firmly. A made-up example is a risk: someone may ask more about it."
+     "why": "The other person doesn’t know you wanted to give an example, so nothing is missing. This way you end on what you wanted to say. Make something up, and someone may ask more about it. Saying you’ve lost it, or searching on, turns something small into a problem."
     }
    ],
    "situation": {
@@ -1758,7 +1758,7 @@ export default {
      "why": "The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell."
     },
     {
-     "q": "Which sentences are a moment you saw yourself? Pick all that apply.",
+     "q": "Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Pick all that apply.",
      "lintOk": "absolute and offtopic: a quality is what people say at a farewell, and the lesson is that it is no moment",
      "kind": "all",
      "hint": "Can you picture it: who, where, what did he do?",
@@ -1773,7 +1773,7 @@ export default {
       "“Last Tuesday Wim stayed at the machine until I got it.”",
       "“On Friday Wim let me start the oven up myself.”"
      ],
-     "why": "Those two have a day, a place and something he did. The other three are qualities: anyone can say them about anyone."
+     "why": "These two are about one day and something Wim did then. The others can picture that. The other three say what he is like: that sounds kind, but you can say it about almost anyone."
     },
     {
      "q": "You give a short toast to someone, three sentences long, and then raise your glass. Put these in the right order.",
@@ -1800,16 +1800,16 @@ export default {
      "why": "They are drifting, so the wish now, not later. Talking louder holds nobody. “Nearly done” promises an end you don’t give."
     },
     {
-     "q": "After your speech you add: “Well, that’s all I wanted to say.” What is wrong with that?",
+     "q": "At a leaving do you say something about a colleague. You end with: “I wish you a boss who listens as well as you do.” Then you add: “Well, that’s all I wanted to say.” Why is that a pity?",
      "hint": "What was the last sentence they were meant to keep?",
      "options": [
       "It sounds too formal for drinks",
-      "It pushes your wish out of last place",
+      "Now you no longer end on your wish",
       "It makes your speech longer than a minute",
       "It really ought to be a question"
      ],
-     "answer": "It pushes your wish out of last place",
-     "why": "The last sentence is what stays. After a wish, “that’s all I wanted to say” is the last one, and it is about you. So stop on your wish."
+     "answer": "Now you no longer end on your wish",
+     "why": "What you say last is what stays. That was a fine wish for him, and now it is a little sentence about yourself. So stop after the wish and raise your glass."
     }
    ],
    "practice": [
@@ -1975,7 +1975,7 @@ export default {
      "why": "He can say what is still there. “Clear, then? Good” answers itself, and “Do you see what I mean” puts the problem with him. More explaining may miss: you don’t know what bothers him."
     },
     {
-     "q": "Carla cuts in: “Four days? Last month you said three.” The three was about one quiet week; four is over the whole month. You want to move on afterwards. What is the best answer?",
+     "q": "Carla cuts in: “Four days? Last month you said three.” The three was about one quiet week, the four about the whole month. You only want to go on once you know she gets it. What is the best answer?",
      "kind": "best",
      "hint": "After your answer, what do you still not know about her?",
      "options": [
@@ -1986,7 +1986,7 @@ export default {
      ],
      "answer": "“Right, three was a quiet week. The month is four. Does that help?”",
      "close": "“Right. That was a quiet week then, the month is at four.”",
-     "why": "She was right that you said three, so “Right” fits. Without “Does that help?” the answer is good, and enough if she is already nodding. But she has just questioned your figure. If you ask nothing, she may still be on three while you move on."
+     "why": "You say where the difference comes from, and hear at once whether she gets it now. Without that question the answer is good too, if you can see her nodding. If you can’t, she may still have doubts while you are already moving on."
     },
     {
      "q": "You propose a second checking table for returns. Carla cuts in: “Isn’t a second table like that rather expensive?” It costs two hours a day and saves two days of waiting. Put your response in the right order.",
@@ -2222,7 +2222,7 @@ export default {
      "why": "His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away."
     },
     {
-     "q": "You are explaining something to the team. Petra, the director, has just stepped into the corridor to take a call. Niels interrupts you for the third time, about the machine again. What is best?",
+     "q": "You are explaining something to the team and are in no hurry. Niels interrupts you for the third time, about the machine again. Twice you asked him to wait a moment. What is best now?",
      "kind": "best",
      "hint": "What have you already tried the last two times?",
      "options": [
@@ -2233,7 +2233,7 @@ export default {
      ],
      "answer": "“Niels, this is bugging you. Say it all, then I’ll wrap up.”",
      "close": "“Let me just finish this, Niels. Then it’s your turn.”",
-     "why": "The first time, “Let me just finish this” is right. Now he is back for the third time: something wants to get out. Give it room, with the deal that you wrap up afterwards. Counting his interruptions turns it into a row."
+     "why": "Waiting didn’t help twice: the machine bothers him, and until he can get it out, he will come back. So let him tell it, and agree that you go on afterwards. The first time, “let me just finish this” was right. Counting how often he did it starts a row."
     },
     {
      "q": "Niels cuts in with something you didn’t know, about the new glue. You say “Go ahead”. Put what follows in the right order.",
@@ -2271,10 +2271,10 @@ export default {
       "“You win,” and just leave your own story where it is"
      ],
      "answer": "“Tell me all about that T. rex, then it’s my go.”",
-     "why": "He no longer believes a third “in a minute”. Give the T. rex its moment, with the deal that you come next. With a planner the T. rex is usually called the plate machine."
+     "why": "He no longer believes a third “in a minute”. So let him tell it first, and agree that it is your turn afterwards. It works just the same with a colleague who keeps bringing up one thing."
     },
     {
-     "q": "Match each moment in the meeting to what you do.",
+     "q": "You are telling something in a meeting and a colleague talks over you. What do you do at each of these four moments?",
      "kind": "match",
      "hint": "For each moment: who has something the room needs right now?",
      "pairs": [
@@ -2284,18 +2284,18 @@ export default {
       ],
       [
        "He knows something that changes your story",
-       "Give the floor away"
+       "Stop and let him tell it"
       ],
       [
        "He has finished and everyone is looking around",
-       "Repeat his point and go on"
+       "Repeat his point briefly and go on yourself"
       ],
       [
        "He comes back a third time with the same thing",
-       "Name what is bothering him"
+       "Say that you notice it is bothering him"
       ]
      ],
-     "why": "Small and nearly done: finish. New and important: give way. When he is done, take it back before someone else grabs it. The third time needs something different from the first."
+     "why": "If it is small, it can wait until after your sentence. If it is new and important, everyone has to hear it. If he has finished, go on yourself, or someone else will start. And if he keeps coming back, only talking about what bothers him helps."
     }
    ],
    "situation": {
@@ -2494,7 +2494,7 @@ export default {
       "“Because we hired extra trolleys. I had not counted those.”"
      ],
      "answer": "“Because we hired extra trolleys. I had not counted those.”",
-     "why": "Sharp is not yet a sting: the trial did cost more, and you know why. So you answer. Calling it an assumption disputes something true, and nobody asked what it will bring."
+     "why": "The tone is sharp, but the question is right: the trial did cost more and you know why. So you just say it. Call it an assumption, and you deny something that is true. And nobody asked what the trial will bring."
     },
     {
      "q": "A team lead asks: “That board of yours has flopped already, hasn’t it?” Two of the three shifts use it, the night shift doesn’t. What do you say?",
@@ -2540,7 +2540,7 @@ export default {
        "The mess is of your making"
       ]
      ],
-     "why": "Each question acts as if something is already settled. Go into the “when”, “why” or “how” and you sign up to it."
+     "why": "Each question acts as if something is already settled. If you go straight into when, why or how, you are saying without noticing that it is true. So first check whether it is."
     },
     {
      "q": "Ronald says: “Because of you my team is left waiting.” They really did wait on Tuesday, at the cold store. Put your answer in the right order.",
@@ -2708,7 +2708,7 @@ export default {
      "why": "Only the readings were seen. A leak and the old pipes are explanations, and next week is an expectation. You can mention them, with “I think” in front."
     },
     {
-     "q": "Jaap asks in turn: where the leak is, how much water it is and how old the pipe is. You didn’t know the first two, and you don’t know the third. What do you say?",
+     "q": "You are finding out why the West district uses so much water. Jaap asks in turn: where the leak is, how much water it is and how old the pipe is. You didn’t know the first two, and you don’t know the third. What do you say?",
      "hint": "What should the room be able to hold on to after this turn?",
      "options": [
       "“That pipe is about forty years old, I should think.”",
@@ -2717,7 +2717,7 @@ export default {
       "“Not that either. Shall we keep the questions until afterwards?”"
      ],
      "answer": "“Not that either. What is certain: West draws more water at night.”",
-     "why": "Admit briefly and then put the fixed point back. With “about forty years” you hand the room a figure you don’t have. Apologising turns three ordinary gaps into a failed visit."
+     "why": "You are honest, and people also hear what you do know. “About forty years” is a guess that they will remember as a fact. There is no need for sorry: not knowing three things yet doesn’t make your visit a failure."
     },
     {
      "q": "Jaap comes back to the meter for the third time: “How do you know it’s right?” It is their meter; you read it and did not test it. What is the best answer?",
@@ -2744,7 +2744,7 @@ export default {
      "why": "A day, something you can deliver, and the name of the person you need. The number of litres you don’t control. “As soon as there is news” has no day, so nobody knows when they may ask."
     },
     {
-     "q": "After three questions Heleen says: “So really you know nothing.” You have the readings, a suspicion and Thursday’s test. What do you say?",
+     "q": "You are looking into the water use in the West district. You have the meter readings, a suspicion of a leak and a test on Thursday. After three questions Heleen says: “So really you know nothing.” What do you say?",
      "hint": "What does her sentence assume, and which part of it is true?",
      "options": [
       "“West is using more, that much is certain. Where, I don’t know yet.”",
@@ -2753,7 +2753,7 @@ export default {
       "“We know West is leaking. We just have to find the spot.”"
      ],
      "answer": "“West is using more, that much is certain. Where, I don’t know yet.”",
-     "why": "Her “nothing” is wrong, and you show it with the one thing that is settled. “Quite a lot” doesn’t say what. Agreeing that little is certain throws away your reading, and “West is leaking” you don’t know."
+     "why": "With one fact you show that “nothing” isn’t right, and you are honest about the rest. “Quite a lot” doesn’t say what you know. With “little is certain” you act as if your readings don’t count. And that West is leaking is still just a suspicion."
     }
    ],
    "practice": [
@@ -2778,15 +2778,15 @@ export default {
      "why": "Nobody switches off because the forecaster knows nothing about three weeks ahead. Because he says so, you take his shower for tomorrow seriously."
     },
     {
-     "q": "You have said “I don’t know” twice and here comes the third question, again something you don’t know. Put your answer in order.",
+     "q": "You are looking into a possible water leak in the West district. You have said “I don’t know” twice and here comes the third question, again something you don’t know. Put your answer in order.",
      "kind": "order",
-     "hint": "What comes first: the gap, the fixed point or what you will do?",
+     "hint": "What were you asked, and what do you want to end on?",
      "items": [
       "“I don’t know that one either.”",
       "“What is certain: West uses more at night.”",
       "“Tuesday you’ll hear from me what the reading says.”"
      ],
-     "why": "First be honest about the question, then what stands, then what you will do. End on the gap and that is what the room takes home."
+     "why": "First an honest answer to the question, then what you do know, then when they will hear more. End on “I don’t know”, and that is what people remember."
     }
    ],
    "situation": {
@@ -2909,21 +2909,21 @@ export default {
    "said": "What you might hear after a stand-up: “Look, if you count it like that, I’m willing to talk about it.”",
    "recall": [
     {
-     "q": "You think engineers should only close a breakdown after a test run. Match each sentence to what it is.",
+     "q": "You think engineers should only close a breakdown after a test run. You say three things about it. What is each sentence?",
      "kind": "match",
      "hint": "Ask of each sentence: is this what you want, why you want it, or something that happened?",
      "pairs": [
       [
        "“Every repair should get a test run before it is closed.”",
-       "Claim"
+       "Claim: what you think"
       ],
       [
        "“That way the engineer notices it still sticks, not the customer.”",
-       "Reason"
+       "Reason: why you think so"
       ],
       [
        "“Last week three customers rang back within the hour.”",
-       "Evidence"
+       "Evidence: something that really happened"
       ]
      ],
      "why": "The first sentence is what you want. The second says why that helps. The third happened and is in the call log, so anyone can look it up."
@@ -3106,7 +3106,7 @@ export default {
    "said": "What a colleague who disagrees with you might say: “I couldn’t have put that better myself.”",
    "recall": [
     {
-     "q": "Ruben says: “Not all my packers are the same height, and one of them is left-handed. One layout will go wrong there.” Which sentence gets a nod from him soonest?",
+     "q": "You want every packing table laid out the same way. Team leader Ruben says: “Not all my packers are the same height, and one is left-handed. One layout will go wrong there.” First you sum up his objection. Which sentence gets a yes from him soonest?",
      "hint": "Which sentence holds his worry, no more and no less?",
      "options": [
       "“You’re not looking forward to your people adjusting again.”",
@@ -3115,7 +3115,7 @@ export default {
       "“You have a point, though people get used to nearly any table.”"
      ],
      "answer": "“With one layout, some of your people have to stretch or twist?”",
-     "why": "Height and left-handedness are about stretching and twisting. “Adjusting again” puts a motive in his mouth. “Decide for themselves” makes his point bigger than he made it. And “people get used to” is your answer before he could say yes."
+     "why": "This is his objection: whoever is short or left-handed won’t be able to reach everything well. He said nothing about adjusting or deciding for themselves, you add that. And “people get used to” is already your answer, while you were only going to sum up."
     },
     {
      "q": "Ruben disagrees with you. Put what you do in the right order.",
@@ -3174,16 +3174,16 @@ export default {
      "why": "Measuring, asking and having an honest answer ready make your case stronger. Dropping the number or the word “quiet” hides the spot. Whoever digs will still find it, and believe the rest less."
     },
     {
-     "q": "You practise out loud: first the case for your proposal, then the case against. Against, you got no further than “some people don’t want that”, much weaker than the case for. What do you do next time?",
+     "q": "You practise out loud for a meeting. First you say what speaks for your proposal, then what speaks against it. For the second you got no further than: “Some people don’t want that.” What do you do next time?",
      "hint": "What did you need in the second half and not have to hand?",
      "options": [
       "Work out beforehand what a sharp opponent would say first",
-      "Put the against side with more force and conviction in your voice",
-      "Give three short objections against instead of one vague one",
-      "Tone the for side down a bit, so the difference shows less"
+      "Say the objections louder and with more conviction in your voice",
+      "Quickly give three short objections instead of this one vague one",
+      "Make your proposal sound less good, so the difference shows less"
      ],
      "answer": "Work out beforehand what a sharp opponent would say first",
-     "why": "The content was thin, not your voice. Speaking louder does not change the argument, and three loose objections are often three weak ones. One good objection that someone would really raise is enough."
+     "why": "It wasn’t your voice: you just didn’t know a good objection. One that someone in the meeting may really raise is enough, because you can think of an answer to it. Three you make up quickly are often all weak."
     }
    ],
    "practice": [
@@ -3337,31 +3337,31 @@ export default {
    "said": "What an experienced colleague might tell you: “Go on, give her that point. It was hers already.”",
    "recall": [
     {
-     "q": "Four objections to choosing on the day itself. Match each one to what you do.",
+     "q": "You suggest that patients choose their lunch on the day itself, not a day earlier. You get four objections. What do you do with each objection?",
      "kind": "match",
      "hint": "Ask two things of each: is it true, and can your plan cope with it?",
      "pairs": [
       [
        "“The trolley comes later.” True, and ten minutes later is fine",
-       "Concede"
+       "Admit it, and leave your plan as it is"
       ],
       [
        "“They eat it all as it is.” You saw full trays come back yesterday",
-       "Rebut"
+       "Say what you saw and that it isn’t so"
       ],
       [
        "“It clashes with the medicine round.” True, and that round is fixed",
-       "Change your proposal"
+       "Admit it, and change your plan"
       ],
       [
        "“Older patients won’t understand the choice.” You have no idea",
-       "Say what you will check"
+       "Say that you are going to check it"
       ]
      ],
-     "why": "The late trolley costs nothing, so you give it. You saw the full trays. The medicine round is fixed, so your plan moves. About the older patients you know nothing yet, so you claim nothing."
+     "why": "Ten minutes later is true but no problem, so you simply admit it. That everything gets eaten isn’t so: you saw the full trays. The medicine round can’t move, but your plan can. And about older patients you know nothing yet, so you find out."
     },
     {
-     "q": "Sander, team lead on the ward, says: “You counted on one of the four wards.” That is so. You are asking for a two-week trial, on that same ward. What do you say?",
+     "q": "You counted on one hospital ward how many lunches come back. Now you want to try something new there for two weeks. Sander, the team lead, says: “You counted on one of the four wards.” That is so. What do you say?",
      "hint": "Does his point change anything about what you are asking for now?",
      "options": [
       "“I’m sure a trial would show the same on the other wards.”",
@@ -3370,10 +3370,10 @@ export default {
       "“True. That’s why I’m starting small, two weeks on that one.”"
      ],
      "answer": "“True. That’s why I’m starting small, two weeks on that one.”",
-     "why": "He is right, and your proposal already fits that. You have not seen what the other wards would show. Counting for another month gives away more than you need to: your trial doesn’t touch the other three. And counting seven days says nothing about those."
+     "why": "He is right, and you are also asking for just that one ward. You don’t know how things are on the other three, so don’t claim it. Counting there for a month first is needed once you want to bring it in everywhere."
     },
     {
-     "q": "Yvonne says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really concede the point? Choose all the correct answers.",
+     "q": "Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Choose all the correct answers.",
      "kind": "all",
      "hint": "With which sentence can she think: he heard it, the way I said it?",
      "options": [
@@ -3387,10 +3387,10 @@ export default {
       "“True, the way it’s laid out now won’t work then.”",
       "“That’s right. It will cost you an afternoon, and I’ll help.”"
      ],
-     "why": "Those two say the cold store has to change. “Won’t be as bad” takes a discount. “True, but” takes it straight back. And “worries you” is about her, not about the shelves."
+     "why": "Only these two say that the cold store really has to change. “Won’t be as bad as that” makes it smaller than it is, and with “true, but” you talk straight past it. “Worries you” is about her feeling and not about whether she is right."
     },
     {
-     "q": "The board decides next week. You know people there think: “Choosing on the day is more expensive.” You have not looked into it yet. What is best?",
+     "q": "You suggest that patients choose their lunch on the day itself. Next week the hospital board decides. You heard they are afraid it will cost more. You don’t know that yet. What is best?",
      "hint": "You have a week. What do you need before you bring it up yourself?",
      "options": [
       "Say yourself that it may cost a bit more, and carry on",
@@ -3399,7 +3399,7 @@ export default {
       "Say that in a hospital, money should not come first"
      ],
      "answer": "Look into the cost and raise the objection with your answer",
-     "why": "You have the time, so you can bring the answer with you. Waiting may turn out fine, but if someone raises it, the decision may be made before you know anything. Naming it and moving on plants the doubt yourself."
+     "why": "You have a week, so you can bring the answer with you. If you wait and someone raises it, they may decide before you know anything. If you only say that it may cost more, you make their doubt bigger without an answer."
     },
     {
      "q": "You propose that patients choose their lunch in the morning. Yvonne from the kitchen says she will then know the numbers later. You have just said: “That’s right, the kitchen hears the numbers later.” Which sentence do you best end with?",
@@ -3414,7 +3414,7 @@ export default {
      "why": "Your proposal is back, with her point built into it: she hears when she gets her numbers. “Look at carefully” ends on the objection. “Far too many lunches” repeats your reason and leaves her morning unsolved."
     },
     {
-     "q": "Sander says: “That can’t be done for patients on a diet.” Put your answer in the right order.",
+     "q": "You want a trial in which patients choose their lunch on the day itself, not from a list a day earlier. Sander, the team lead, says: “That can’t be done for patients on a diet.” Put your answer in the right order.",
      "kind": "order",
      "hint": "What does he hear first, and where do you end?",
      "items": [
@@ -3423,17 +3423,17 @@ export default {
       "“So those 4 stay on the list from the day before.”",
       "“That’s why I want to run the trial with the other 24.”"
      ],
-     "why": "First concede, then how big it is, then what you arrange for it, and you end on your proposal. The number has to be there before “those 4” means anything."
+     "why": "First he hears that he is right, then how many people it is about. Only after that can you say what you arrange for “those 4”. And you end with what you want from him: a trial with the other 24."
     }
    ],
    "practice": [
     {
-     "q": "Yvonne: “We tried something like this last year and it failed.” You know it failed because the paper slips got lost, and now the patient taps the choice into a tablet. Which sentence rebuts her point?",
+     "q": "Patients will soon choose their lunch on a tablet. Yvonne from the kitchen says: “Last year we let them choose too, and it failed.” You know why: they chose on paper, and the slips got lost. Which sentence shows that her objection no longer holds?",
      "hint": "Which sentence says why it can go differently now?",
      "options": [
       "“Back then the slips got lost. Now the choice is on a tablet.”",
       "“Last year is last year, surely we’ve moved on since then.”",
-      "“I understand you’re wary of a second go after something like that.”",
+      "“I understand you’re wary of letting patients choose again.”",
       "“Plenty of other hospitals do it this way and it works there.”"
      ],
      "answer": "“Back then the slips got lost. Now the choice is on a tablet.”",
@@ -3597,7 +3597,7 @@ export default {
      "why": "You can measure or check those three, and they take the ground from under your advice. That Ingrid dislikes it is not a fact about the container. A “good story” could be anything."
     },
     {
-     "q": "For the third time, more sharply now, Ingrid says: “I don’t have the staff for that on Saturdays.” She has no new figures. What do you do?",
+     "q": "On Saturdays a lot of waste cardboard is rejected. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” She brings up nothing new. What do you do?",
      "hint": "Has anything changed about the problem, or about what is possible?",
      "options": [
       "Give in: three times no from the regional manager is clear enough",
@@ -3606,7 +3606,7 @@ export default {
       "Say you will give it some more thought and leave it there"
      ],
      "answer": "Keep your advice and ask which hours would be possible for her",
-     "why": "The rejections are still there, so your advice is too. Her objection is real, though, and that is where you look for room. A third time is not a new fact. Nor is repeating louder, and “more thought” promises a doubt you don’t have."
+     "why": "The cardboard is still being rejected, so your advice stands. But that she is short of staff is real, so together you look for what is possible. Saying no more often is no new reason to give in, and repeating your count doesn’t get her any staff."
     },
     {
      "q": "With her site leads at the table Ingrid says: “Those new signs have solved it.” At two of the four yards that is right. At the other two you still counted 7 out of 20 rejected on Saturday. They are about to decide on Saturday staffing. What is best?",
@@ -3623,7 +3623,7 @@ export default {
      "why": "She is partly right, and the missing piece gets added before anything is decided. A private word is considerate if it can wait; here the decision comes first. “That isn’t right” sets her against her own people."
     },
     {
-     "q": "You advised putting someone at the cardboard bin, and said beforehand: if the rejections are not caused by visitors, my advice changes. Now it turns out the haulier rejected clean containers on three Saturdays. Ingrid looks at you. What do you say?",
+     "q": "At a recycling centre cardboard is rejected on Saturdays. You advised Ingrid to have someone watch, because you thought visitors throw in other waste. Now it turns out the haulier rejected clean cardboard on three Saturdays. What do you say to her?",
      "hint": "What should she know after your sentence, apart from the fact that you have come round?",
      "options": [
       "“That changes my advice: first we go through the checks together.”",
@@ -3632,7 +3632,7 @@ export default {
       "“If that’s how you see it, we can adjust the plan a little.”"
      ],
      "answer": "“That changes my advice: first we go through the checks together.”",
-     "why": "You say your advice is different and what should happen now. “Completely wrong, sorry” makes you smaller than you need to be. “Can’t hurt” hangs on to advice without a reason. And the fact moves you, not how she sees it."
+     "why": "It wasn’t the visitors, so someone watching won’t solve it. You say that your advice changes, and what you want to do now. A long apology doesn’t help her. And you change because of what has come out, not because she sees it that way."
     },
     {
      "q": "Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Choose all the correct answers.",
@@ -3674,7 +3674,7 @@ export default {
       "Check whether she says something that touches that fact",
       "Say out loud whether your advice changes or stays"
      ],
-     "why": "You pick the tipping point before the pressure is there. Only when you have heard her whole objection can you hold it against that, and then you say clearly what it will be."
+     "why": "Write the fact down beforehand, and you don’t have to think of it while someone is pressing you. Whether she mentions such a fact you only know once she has finished. Then you say clearly whether your advice changes."
     }
    ],
    "practice": [
@@ -3688,7 +3688,7 @@ export default {
       "“Eighteen minutes. You were right, we take the dyke from now on.”"
      ],
      "answer": "“Eighteen minutes. You were right, we take the dyke from now on.”",
-     "why": "The tipping point is met, so you bend, with no small print. Bringing up the traffic afterwards moves the line. Grandad will remember this for years."
+     "why": "You had said when you would admit it, and that has now happened. So you admit it, without a “yes, but”. If you bring up the quiet traffic now, you change the deal afterwards. Grandad will remember that for years."
     }
    ],
    "situation": {

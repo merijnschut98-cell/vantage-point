@@ -85,7 +85,7 @@ export default {
           why: 'Je kiest eerst en geeft één reden. “Dat hangt ervan af wie de resultaten leest” is verstandig, maar hij hoort niets waar hij mee verder kan. Uitstellen past niet: je kunt het morgen nog omdraaien.',
         },
         {
-          q: 'Een collega vraagt: “Broodjes of soep bij de training?” Jij kiest soep. Welk antwoord geef je het best?',
+          q: 'Een collega regelt het eten voor een training en vraagt: “Broodjes of soep?” Jij kiest soep. Ze wil het nu bestellen, zonder er nog over door te praten. Welk antwoord geef je het best?',
           hint: 'Hoeveel heeft iemand nodig om hierover te gaan twijfelen?',
           options: [
             '“Soep. Ik heb er even over nagedacht en afgewogen.”',
@@ -94,7 +94,7 @@ export default {
             '“Soep. Iedereen komt koud van de vloer.”',
           ],
           answer: '“Soep. Iedereen komt koud van de vloer.”',
-          why: 'Eén reden die de ander merkt, en dan klaar. “Warm, goedkoop en sneller” zijn drie redenen, en op de zwakste krijg je reactie. “Al kan broodjes ook” trekt je keuze weer in.',
+          why: 'Eén reden die ze meteen herkent, en ze kan bestellen. Met drie redenen geef je haar drie dingen om over te praten: is soep wel goedkoper? Dat past als ze nog twijfelt. En met “broodjes kan ook” moet ze toch weer zelf kiezen.',
         },
         {
           q: 'Sommige dingen kun je op het werk meteen kiezen, voor andere neem je eerst tijd. Waarover zeg je niet meteen je keuze? Kies alle juiste antwoorden.',
@@ -125,7 +125,7 @@ export default {
           why: 'De zaal is klein en omkeerbaar. Een functie raakt iemands baan. Een losse kabel over een looppad is gevaar: daar valt niets te kiezen, dat meld je meteen.',
         },
         {
-          q: 'In de ronde vraagt iemand: “Wat zou je veranderen aan je werkplek?” Na vier seconden heb je nog niets. Wat doe je?',
+          q: 'Je oefent met collega’s om snel te antwoorden: je krijgt een vraag en hebt tien seconden. De vraag is: “Wat zou je veranderen aan je werkplek?” Na vier seconden heb je nog niets. Wat doe je?',
           hint: 'Wat kun je wél zeggen met zes seconden over?',
           options: [
             'Je wacht tot je het beste antwoord weet',
@@ -134,7 +134,7 @@ export default {
             'Je vraagt of je die vraag mag overslaan',
           ],
           answer: 'Je noemt het eerste wat je ziet, met één reden',
-          why: 'Een eerste keuze die er op tijd is, telt. Over praten dat het lastig is kost je de seconden die je voor je antwoord had. Wachten op het beste antwoord levert hier vaak niets op.',
+          why: 'Je oefent hier om op tijd iets te kiezen, en een klein antwoord is ook een antwoord. Zeggen dat het lastig is kost je de seconden die je nog had. Wachten op het beste antwoord ook, en dan is je tijd om.',
         },
       ],
       practice: [
@@ -286,7 +286,7 @@ export default {
           why: 'Je geeft de kern terug in je eigen woorden en checkt het meteen. Zijn vraag terugkaatsen laat hem het werk doen. De andere twee zinnen gaan over iets anders dan hij vroeg.',
         },
         {
-          q: 'Welke zinnen kopen eerlijk tijd? Kies alle juiste antwoorden.',
+          q: 'Je krijgt een lastige vraag en hebt een paar tellen nodig om na te denken. Je wilt iets zeggen wat echt over de vraag gaat, geen lege beleefdheid. Welke zinnen kunnen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Weet de ander na de zin iets over jou of over zijn vraag?',
           options: [
@@ -301,7 +301,7 @@ export default {
             '“Ik zoek even het voorbeeld dat bij je vraag past.”',
             '“Je vraagt dus of het voor de zomer kan?”',
           ],
-          why: 'Deze drie zeggen wat je doet of wat je begrepen hebt. Lof voor de vraag of voor de vrager vult de stilte zonder iets te zeggen.',
+          why: 'Deze drie zeggen wat je aan het doen bent of wat je hebt begrepen. Zo weet de ander dat er een antwoord komt. Een compliment over de vraag klinkt aardig, maar daar heeft hij niets aan, en vaak merkt hij dat je tijd rekt.',
         },
         {
           q: 'Je legde net je voorstel uit. De manager zegt “Hm” en kijkt naar haar papier. Zet je stappen in volgorde.',
@@ -365,15 +365,15 @@ export default {
       pre: [
         {
           q: 'Iemand vraagt je onverwacht: “Hoe ging die proef met de nieuwe planning?” Je hebt vijf seconden. Wat doe je?',
-          hint: 'Waar kun je je woorden aan ophangen?',
+          hint: 'Welk antwoord zegt je wat je na je eerste zin gaat vertellen?',
           options: [
-            'Je noemt wat je weet, in de volgorde die opkomt',
-            'Je pakt toen, nu en straks en vult die drie in',
-            'Je vraagt of je het morgen mag vertellen',
-            'Je zegt eerst dat het een ingewikkeld verhaal is',
+            'Je noemt wat je nog weet, zoals het in je opkomt',
+            'Je vertelt hoe het was, hoe het nu is en wat er nog komt',
+            'Je vraagt of je het morgen rustig mag komen vertellen',
+            'Je zegt eerst dat het best een ingewikkeld verhaal is',
           ],
-          answer: 'Je pakt toen, nu en straks en vult die drie in',
-          why: 'Met drie haken weet je wat er na je eerste zin komt. Noemen wat opkomt geeft een rommelig verhaal. Uitstellen of zeggen dat het ingewikkeld is, koopt niets als iemand het nu wil horen.',
+          answer: 'Je vertelt hoe het was, hoe het nu is en wat er nog komt',
+          why: 'Met drie vaste stappen weet je na elke zin wat er komt, en de ander kan je volgen. Noemen wat in je opkomt geeft een rommelig verhaal. En zeg je dat het ingewikkeld is of tot morgen moet wachten, dan weet hij nog niets.',
         },
       ],
       parts: [
@@ -480,11 +480,11 @@ export default {
           kind: 'match',
           hint: 'Zoek in elke vraag het woord dat iets zegt over de soort antwoord.',
           pairs: [
-            ['“Hoe is de ploeg veranderd sinds mei?”', 'Toen, nu, straks'],
-            ['“Die melding van net, wat moeten wij daarmee?”', 'Wat, dus wat, wat nu'],
-            ['“Eén grote training of drie kleine?”', 'Twee kanten, dan jouw advies'],
+            ['“Hoe is de ploeg veranderd sinds mei?”', 'Hoe het was, hoe het nu is, wat er komt'],
+            ['“Die melding van net, wat moeten wij daarmee?”', 'Wat er is, wat dat betekent, wat je nu doet'],
+            ['“Eén grote training of drie kleine?”', 'Wat voor het een en het ander pleit, dan je advies'],
           ],
-          why: '“Sinds mei” gaat over tijd. “Wat moeten wij daarmee” vraagt wat het voor hen betekent en wat er nu gebeurt. “Eén of drie” is een keuze tussen twee.',
+          why: '“Sinds mei” vraagt hoe iets in de tijd veranderde. “Wat moeten wij daarmee” vraagt wat de melding voor hen betekent en wat ze moeten doen. En bij “één of drie” wil iemand kiezen, dus zet je beide naast elkaar en zeg je wat jij zou doen.',
         },
         {
           q: 'Iemand vraagt naar de starttijd van de lijn. Je antwoordt in drie stappen: hoe het was, hoe het nu is en wat er straks komt. Bij de derde stap merk je dat je niets te vertellen hebt. Welke zin helpt je het best?',
@@ -496,7 +496,7 @@ export default {
             '“En straks komt er een plan, dat krijgen jullie volgende week.”',
           ],
           answer: '“Eigenlijk draait het om één ding: dat de lijn nu eerder start.”',
-          why: 'Je schakelt om naar wat je wel weet, en niemand merkt dat er een vak leeg bleef. Een beloofd plan dat je niet hebt, moet je later waarmaken, en een excuus richt de aandacht op je verhaal.',
+          why: 'Je sluit af met wat je zeker weet, en niemand merkt dat er nog een derde stap had moeten komen. Beloof je een plan dat er niet is, dan moet je dat volgende week waarmaken. En met sorry zeggen vestig je de aandacht op iets wat niemand zag.',
         },
         {
           q: 'Je doet een spreekoefening: je wordt geïnterviewd als expert in het verzonnen vak ‘wachten in de rij’. De vraag is: “Welke regel volgt iedereen in jouw vak?” Wat doe je het eerst?',
@@ -508,7 +508,7 @@ export default {
             'Je vraagt de interviewer wat hij bedoelt',
           ],
           answer: 'Je noemt meteen een regel en hangt er een reden aan',
-          why: 'Het vak bestaat niet, dus een echte regel zoeken kost alleen tijd. Met regel en reden heb je twee haken en ben je begonnen. Vragen wat hij bedoelt kan in het echt, hier is de vraag duidelijk.',
+          why: 'Het vak bestaat niet, dus een echte regel is er ook niet. Noem je er meteen een, met een reden, dan ben je begonnen en komt de rest vanzelf. Vragen wat iemand bedoelt is in een echt gesprek vaak slim, maar hier is de vraag duidelijk.',
         },
         {
           q: 'Een collega vraagt: “Wat moeten we met die kapotte scanner bij dock twee?” Zet je antwoord in volgorde.',
@@ -536,8 +536,8 @@ export default {
           why: 'Die zin is “toen”, en dan komt vanzelf wat daarna kwam en wat je volgend jaar doet. De andere zinnen geven je geen volgende stap.',
         },
         {
-          q: 'Je praat met punt, reden, voorbeeld, en halverwege zie je dat je geen voorbeeld hebt. Wat doe je?',
-          hint: 'Wie weet welke vorm je koos?',
+          q: 'Iemand vraagt onverwacht wat je van een plan vindt. Je noemt je punt en je reden, en je wilt afsluiten met een voorbeeld. Dan merk je dat je er geen hebt. Wat doe je?',
+          hint: 'Wie weet dat er nog een voorbeeld zou komen?',
           options: [
             'Je zegt je punt nog een keer en stopt daar',
             'Je verzint snel een voorbeeld dat er niet was',
@@ -545,7 +545,7 @@ export default {
             'Je blijft zoeken tot het voorbeeld toch komt',
           ],
           answer: 'Je zegt je punt nog een keer en stopt daar',
-          why: 'Niemand mist het voorbeeld als je punt stevig eindigt. Een verzonnen voorbeeld is een risico: iemand vraagt erop door.',
+          why: 'De ander weet niet dat je een voorbeeld wilde geven, dus hij mist niets. Zo eindig je met wat je wilde zeggen. Verzin je iets, dan kan iemand erop doorvragen. Zeggen dat je het kwijt bent, of blijven zoeken, maakt van iets kleins een probleem.',
         },
       ],
       situation: {
@@ -669,7 +669,7 @@ export default {
           why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. Vertel je door wat de ploegchef weet, dan sla je hem over. En je best doen is aardig, maar je hebt niets om te vertellen.',
         },
         {
-          q: 'Welke zinnen zijn een moment dat je zelf zag? Kies alle juiste antwoorden.',
+          q: 'Je collega Wim neemt afscheid en jij zegt iets over hem. Je wilt vertellen over een moment dat je zelf met hem meemaakte. Welke zinnen doen dat? Kies alle juiste antwoorden.',
           lintOk: 'absolute and offtopic: a quality is what people say at a farewell, and the lesson is that it is no moment',
           kind: 'all',
           hint: 'Kun je er een plaatje van maken: wie, waar, wat deed hij?',
@@ -684,7 +684,7 @@ export default {
             '“Vorige dinsdag bleef Wim bij de machine staan tot ik het snapte.”',
             '“Op vrijdag liet Wim mij de oven zelf opstarten.”',
           ],
-          why: 'Die twee hebben een dag, een plek en iets dat hij deed. De andere drie zijn eigenschappen: die kan iedereen over iedereen zeggen.',
+          why: 'Deze twee gaan over één dag en over iets wat Wim toen deed. Dat zien de anderen voor zich. De andere drie zeggen hoe hij is: dat klinkt aardig, maar je kunt het over bijna iedereen zeggen.',
         },
         {
           q: 'Je houdt een korte toost op iemand, drie zinnen lang, en heft dan je glas. Zet in de goede volgorde.',
@@ -711,16 +711,16 @@ export default {
           why: 'Ze zijn aan het afhaken, dus de wens nu, niet later. Harder praten houdt niemand vast. “Bijna klaar” belooft een einde dat je niet geeft.',
         },
         {
-          q: 'Na je praatje zeg je nog: “Nou ja, dat wilde ik even zeggen.” Wat is daar mis mee?',
+          q: 'Op een afscheidsborrel zeg je iets over een collega. Je eindigt met: “Ik wens je een baas die net zo goed luistert als jij.” Daarna zeg je nog: “Nou ja, dat wilde ik even zeggen.” Wat is daar jammer aan?',
           hint: 'Wat was de laatste zin die ze onthouden?',
           options: [
             'Het klinkt te formeel voor een borrel',
-            'Het duwt je wens opzij als laatste zin',
+            'Nu eindig je niet meer met je wens',
             'Het maakt je praatje langer dan een minuut',
             'Het moet eigenlijk een vraag zijn',
           ],
-          answer: 'Het duwt je wens opzij als laatste zin',
-          why: 'De laatste zin blijft hangen. Na een wens is “dat wilde ik zeggen” de laatste zin, en die gaat over jou. Stop dus op je wens.',
+          answer: 'Nu eindig je niet meer met je wens',
+          why: 'Wat je als laatste zegt, blijft hangen. Dat was een mooie wens voor hem, en nu is het een zinnetje over jezelf. Stop dus na de wens en hef je glas.',
         },
       ],
       practice: [

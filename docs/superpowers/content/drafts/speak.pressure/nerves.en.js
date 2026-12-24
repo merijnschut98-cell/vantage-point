@@ -133,7 +133,7 @@ export default {
           why: 'You have an answer to these three, and that gives you something to say. “Is anyone looking bored by my story?” seems to be about them as well. But you’re still trying to find out what they think of you.',
         },
         {
-          q: 'A minute before your update the woman next to you whispers: “Nervous?” You are. You don’t want to lie, and you want to open with your news in a moment. What do you say?',
+          q: 'In a minute you give an update on how busy last Saturday was. The woman next to you whispers: “Nervous?” You are. You don’t want to lie, and you want to open with your news, not with your nerves. What do you say?',
           hint: 'One of the answers does both.',
           options: [
             '“A bit, yes. I’m going to start with Saturday.”',
@@ -142,7 +142,7 @@ export default {
             '“Yes. I’ll tell them in a minute, to get it over with.”',
           ],
           answer: '“A bit, yes. I’m going to start with Saturday.”',
-          why: 'You give an honest answer, and then you’re back at your subject. “Can you tell?” is an understandable question, but you’ll walk in thinking about your face. Tell everyone in a minute, and you open with your nerves.',
+          why: 'It is honest, and you are thinking about what you are going to tell again. Ask if she can see it in your face, and you will still be thinking about that later. And if you tell everyone, you do open with your nerves.',
         },
         {
           q: 'You recorded a short update. Beforehand you thought your nerves would sound like an 8 out of 10; on playback you hear a 5. Your first sentence alone goes much too fast. What do you do in the second recording?',
@@ -305,8 +305,8 @@ export default {
           hint: 'What has to be done before you look at someone? And what comes only once you have someone?',
           items: [
             'You put the cable down and stand still',
-            'You breathe out calmly',
-            'You look at the woman by the window',
+            'You breathe out calmly, not looking at anyone yet',
+            'You look at the woman by the window, she looks back',
             '“By eleven we’ll know where it gets stuck.”',
           ],
           why: 'First your hands empty and your feet still. You breathe out before you look at someone, because your sentence comes right after that. If you look at her first and then calmly breathe out, she’ll wonder if something is wrong.',
@@ -348,7 +348,7 @@ export default {
           why: 'The gap between two sentences is allowed to be there; it just doesn’t need a sound. Learning everything by heart looks like the safe way, but if you forget one sentence then, you have nothing left to go on with.',
         },
         {
-          q: 'Right after your first sentence a planner asks: “How long is this going to take?” It takes until eleven, and the invitation said so too. What is the best answer?',
+          q: 'You open a meeting. Right after your first sentence a planner asks: “How long is this going to take?” It takes until eleven, as the invitation said. You want to answer him and get to work at once. What is the best answer?',
           kind: 'best',
           hint: 'He wants to know something, and you want to get on. Where does your answer end?',
           options: [
@@ -359,7 +359,7 @@ export default {
           ],
           answer: '“Until eleven. Grab a pen, we’ll start with your trips.”',
           close: '“Until eleven. Does that suit you, or must you leave?”',
-          why: 'He gets his time and a pen, and you’re moving again. Asking if it suits him is polite, and right if the time was not known yet. Here it was in the invitation, and you open a conversation about the length. “I’m going to keep it short” is not a time.',
+          why: 'He knows when it ends, and you have started. Asking if it suits him is right if he could not have known the time. Here it was in the invitation, and you would first talk about the length. With “I’m going to keep it short” he still has no time.',
         },
       ],
       practice: [
@@ -738,21 +738,21 @@ export default {
           why: 'If the update disappoints, you’ll be back next week. By then the client has chosen. It’s true that the management team decides about your project, and for that very reason they already know you. Equal shares sound fair, but then the heaviest moment gets too little.',
         },
         {
-          q: 'You have twenty minutes to prepare a long meeting. Which bits do you write out word for word? Pick every correct answer.',
+          q: 'In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Pick every correct answer.',
           kind: 'all',
           hint: 'For which sentences do you not want to have to search?',
           options: [
-            'Your explanation of what you do when you watch',
+            'Your explanation of what you do on such a morning',
             'The sentence you start with',
             'The joke about the lorries on the way over',
-            'Your answer on what your firm costs, in case they ask',
+            'Your answer in case he happens to ask about the price',
             'The sentence in which you ask to come and watch',
           ],
           answers: [
             'The sentence you start with',
             'The sentence in which you ask to come and watch',
           ],
-          why: 'You write out your start and your request. What you do when you watch you can explain without a sheet. For the costs, learn the figure and not the sentence, because you don’t know yet how he will ask. And a joke that was written out sounds written out.',
+          why: 'Your first sentence and your request will certainly come, and there you don’t want to search. You don’t know if or how he will ask about the price, so just remember the figure. Your explanation depends on what he wants to know. And a joke read out isn’t funny.',
         },
         {
           q: 'The management meeting ran over. In eight minutes you have the client. You still owe the director a figure before five, and it takes half an hour to work out. You can’t think of anything else. What do you do?',
@@ -817,7 +817,7 @@ export default {
           why: 'Table five is hungry. For them the evening starts now. The joke about the soup is fun if they bring it up; if he opens with it, he takes table four along to table five.',
         },
         {
-          q: 'It’s eleven o’clock, and your morning was a mess. Your next appointment starts at a quarter past. What do you do with what? Match them.',
+          q: 'It’s eleven o’clock, and your morning was a mess. Your next appointment starts at a quarter past. Three things are still on your mind. What do you do with each of them?',
           kind: 'match',
           hint: 'Ask of each thing: who will be in trouble over this, and when?',
           pairs: [
@@ -825,7 +825,7 @@ export default {
             ['You promised the director a list before five', 'Write it down, with a time'],
             ['Someone sighed when you started talking', 'Leave it until tonight, if you still remember it then'],
           ],
-          why: 'The mechanic will soon be at the wrong door, so you can’t ring too early. The list has time, but it also has a limit. And that sigh? Maybe his train was late.',
+          why: 'The mechanic will soon be at the wrong door, so you ring him now. The list can wait a little, as long as you write down when you will make it. And that sigh? Maybe his train was late. You don’t need to do anything with that now.',
         },
       ],
       situation: {
