@@ -1182,3 +1182,19 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Structuren": contract and first topic | opus | - | - | - | pattern for three writers |
 | 2026-12-24 | Long cards: measured, twenty examples shortened | sonnet | - | - | - | 3241 pass; layout around the text is the larger gain |
 | 2026-12-24 | "Structuren" topic story | sonnet | - | - | - | draft; review with the other three |
+| 2026-12-24 | "Structuren" topic explain | sonnet | 54 | 19 min | 252k | draft |
+| 2026-12-24 | "Structuren" topic present | sonnet | - | - | - | draft |
+| 2026-12-24 | Long cards review | sonnet | - | - | - | 18 of 20 repaired; all twenty need a second card |
+| 2026-12-24 | World opening review | opus | 55 | 63 min | 314k | ready for Merijn's yes; three important findings fixed |
+| 2026-12-24 | "Structuren" review of sixteen lessons | opus | 39 | 10 min | 354k | good after repairs; questions easy: sharpened after |
+| 2026-12-24 | "Structuren" practice test, 40 items | sonnet | - | - | - | draft; fresh blind review follows |
+| 2026-12-24 | "Structuren" lesson questions sharpened (97 of 102) | opus | - | - | - | fresh blind check follows |
+| 2026-12-24 | "Structuren" blind check of sharpened questions | sonnet | - | - | - | 97 of 102; five with a second right answer repaired |
+| 2026-12-24 | "Structuren" practice test, blind review | opus | - | - | - | 22 of 40 needed no lesson; 15 replaced, 19 sharpened |
+| 2026-12-24 | Compact card layout, two variants | opus | 61 | 48 min | 298k | read cards that fit at 412 px: 69 to 97 percent; waits for the choice |
+| 2026-12-24 | "Structuren" practice test, second blind check | sonnet | - | - | - | common sense 21, about 11 after repair; accepted |
+| 2026-12-24 | Blind test of six live practice tests (120 items) | sonnet | - | - | - | 101 of 120 right on common sense or a tell |
+| 2026-12-24 | "Onder druk": contract and first topic | opus | - | - | - | pattern for three writers |
+| 2026-12-24 | Forty long examples split over two cards | sonnet | - | - | - | 3252 pass; opus review follows |
+| 2026-12-24 | Pilot: sharper practice test pm.negotiate, blind tool | opus | 27 | 20 min | 308k | 35 to 31 of 40 for a blind reader; small effect, on hold |
+| 2026-12-24 | Two blind readers | haiku | 2+2 | 2 min | 207k | - |

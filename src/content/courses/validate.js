@@ -1119,6 +1119,11 @@ export async function runAll() {
   const news = await (await import('./validatenow.js')).nowProblems(root, new Date().toLocaleDateString('sv-SE'));
   report('world now', news.problems);
   news.warnings.forEach((w) => console.log(`world now, warning: ${w}`));
+  // Long cards (a phone screen holds about 110 words): a warning only; the exceptions are listed and counted.
+  const cards = await import('../../../scripts/cardwords.mjs');
+  const long = cards.longCards(await cards.measure(), JSON.parse(fs.readFileSync(cards.PENDING, 'utf8')).texts);
+  long.fresh.forEach((r) => console.log(`long card, warning: ${cards.idOf(r)} has ${r.words} words (limit ${cards.LIMITS[r.kind]})`));
+  console.log(`long cards: ${long.over.length} texts over the limit, ${long.fresh.length} of them new`);
   console.log(problems.length ? `\n${problems.length} problems in total:\n${problems.join('\n')}` : '\nvalidate: all content checks passed');
   return problems.length;
 }

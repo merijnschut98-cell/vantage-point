@@ -19,6 +19,10 @@ Lessons from the last passes. Every rewritten slot must avoid each of these; che
 - Lengthening a distractor to rebalance a key must not produce filler Dutch ("samen met elkaar", "een langere verlenging"). Rewrite the option instead.
 - CORRECTION (22 Dec): lesson mc options are NOT shuffled on a learner's first run; flashquiz.js:172 shows them in authored order (only the 'again' series reorders). So the key's POSITION matters: spread keys over positions 1-4 across a module, never mostly first. Check with scratchpad/keypos.mjs.
 
+## Card length (24 December)
+
+At most 90 words on a read card, 120 in an example and in its answer, 60 in an explanation, in nl and en. `node scripts/cardwords.mjs --over` lists the long ones; `npm test` fails on a new one. Over the limit: cut what teaches nothing or make a second card; never turn sentences into notes. When a listed text comes within the limit, remove its line from `tests/fixtures/long-cards-pending.json`; never add one.
+
 ## Added 22 Dec: lessons from the reviews of the first performance topics
 1. Say each spoken line aloud as that person. Rewrite lines that describe the conversation instead of taking part in it.
 2. Check every scene against the rule for red before anyone asks for a cause.
