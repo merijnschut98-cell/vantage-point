@@ -1220,3 +1220,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Long cards batch 2 (Projecten, 107 texts) | sonnet | 32 | 12 min | 210k | review running |
 | 2026-12-24 | v799 release (Structuren, long and split cards) | opus (main) | - | - | - | 3274 pass, all browser suites 0 |
 | 2026-12-24 | Playful touches review, third 22 | sonnet | 42 | 10 min | 193k | 9 kept, 12 changed, 1 cut |
+| 2026-12-24 | Long cards batch 3 (Engineering, 93 texts) | sonnet | - | - | - | list empty; review running |
