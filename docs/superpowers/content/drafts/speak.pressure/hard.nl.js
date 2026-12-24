@@ -89,18 +89,18 @@ export default {
           kind: 'all',
           hint: 'Weet ze na de tweede zin waar ze aan toe is?',
           options: [
-            '“Snap ik. Nee, deze proef ging om de gewone dozen.”',
+            '“Snap ik. Dat bewijst deze proef niet, die ging om de gewone dozen.”',
             '“De koeling, ja. Daar zitten weer heel eigen regels aan.”',
             '“De koeling, ja. Nog niet, die testen we in maart apart.”',
             '“Snap ik. Eerst even hoe we die proef hebben opgezet.”',
             '“De koeling, ja. Dat weet ik niet, die zat niet in de proef.”',
           ],
           answers: [
-            '“Snap ik. Nee, deze proef ging om de gewone dozen.”',
+            '“Snap ik. Dat bewijst deze proef niet, die ging om de gewone dozen.”',
             '“De koeling, ja. Nog niet, die testen we in maart apart.”',
             '“De koeling, ja. Dat weet ik niet, die zat niet in de proef.”',
           ],
-          why: 'Nee, nog niet en weet ik niet zijn alle drie een antwoord. “Daar zitten eigen regels aan” klinkt deskundig, maar ze weet nog niet of het nu geldt. Hoe de proef was opgezet, komt pas als ze ernaar vraagt.',
+          why: 'Niet bewezen, nog niet en weet ik niet zijn alle drie een antwoord. “Daar zitten eigen regels aan” klinkt deskundig, maar ze weet nog niet of het nu geldt. Hoe de proef was opgezet, komt pas als ze ernaar vraagt.',
         },
         {
           q: 'Gijs vroeg wat de tweede tafel kost. Je zei: “Twee uur werk per middag.” Hij kijkt nog even bedenkelijk. Wat zeg je?',
@@ -126,10 +126,10 @@ export default {
           ],
           answer: '“Klopt, drie was een rustige week. De maand is vier. Helpt dat?”',
           close: '“Klopt. Toen keek ik naar een stille week, de maand geeft vier.”',
-          why: 'Ze had gelijk dat je drie zei, dus “klopt” past. Zonder “Helpt dat?” is het antwoord goed, maar weet je niet of ze je cijfers nu vertrouwt. Dan zit ze misschien nog bij drie terwijl jij al verder bent.',
+          why: 'Ze had gelijk dat je drie zei, dus “klopt” past. Zonder “Helpt dat?” is het antwoord goed, en genoeg als ze al knikt. Maar ze trok je cijfer net in twijfel. Vraag je niets, dan zit ze misschien nog bij drie terwijl jij al verder bent.',
         },
         {
-          q: 'Carla onderbreekt: “Is zo’n tweede tafel niet een dure grap?” Hij kost twee uur per dag en scheelt twee dagen wachten. Zet je reactie in de goede volgorde.',
+          q: 'Je stelt een tweede controletafel voor de retouren voor. Carla onderbreekt: “Is zo’n tweede tafel niet een dure grap?” De tafel kost twee uur per dag en scheelt twee dagen wachten. Zet je reactie in de goede volgorde.',
           kind: 'order',
           hint: 'Wat moet ze eerst merken, voordat cijfers zin hebben?',
           items: [
@@ -290,7 +290,7 @@ export default {
           why: 'Hij weet dat jij nog even praat en dat de inkt daarna komt. Zeggen dat hij door je heen praat klopt, maar dan gaat het over hem. “Eerst mijn verhaal” vraagt veel meer dan een zin, en hij wacht dat niet af.',
         },
         {
-          q: 'Je legt Petra uit waarom vrijdagorders te laat weggaan, en er komt steeds iemand tussen. In welke gevallen geef je het woord bewust weg? Kies alle juiste antwoorden.',
+          q: 'Je legt Petra, de directeur, uit waarom vrijdagorders te laat weggaan, en er komt steeds iemand tussen. In welke gevallen geef je het woord bewust weg? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Stel bij elk geval: kan dit wachten tot je zin af is?',
           options: [
@@ -305,7 +305,7 @@ export default {
             'Petra vraagt of dit de klant van aanstaande vrijdag raakt',
             'Een drukker zegt fel dat zijn ploeg de schuld krijgt',
           ],
-          why: 'Een nieuw feit, een vraag van de directeur en iemand die boos is, gaan voor. De drukke dinsdag kan na je zin, en een grapje over de koffie vraagt hooguit een glimlach.',
+          why: 'Een nieuw feit en een vraag van de directeur gaan voor. Wie fel zegt dat zijn ploeg de schuld krijgt, hoort je uitleg pas als hij zelf is gehoord. De drukke dinsdag kan na je zin, en een grapje over de koffie vraagt hooguit een glimlach.',
         },
         {
           q: 'Niels is klaar over de pers die vlekken geeft. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin neem je het woord terug?',
@@ -320,7 +320,7 @@ export default {
           why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de pers te praten, geeft het hele verhaal weg.',
         },
         {
-          q: 'Niels onderbreekt je voor de derde keer, weer over de machine. Petra is net de gang op gelopen voor een telefoontje. Wat is het beste?',
+          q: 'Je legt de ploeg iets uit. Petra, de directeur, is net de gang op voor een telefoontje. Niels onderbreekt je voor de derde keer, weer over de machine. Wat is het beste?',
           kind: 'best',
           hint: 'Wat heb je de vorige twee keer al geprobeerd?',
           options: [
@@ -498,7 +498,7 @@ export default {
       said: 'Wat een ploegleider later kan zeggen: “Ik zat je te pesten met die vraag, en je gaf gewoon antwoord.”',
       recall: [
         {
-          q: 'Je staat bij de ochtendploeg van de veiling. Welke vragen houden iets voor waar dat je eerst moet bekijken? Kies alle juiste antwoorden.',
+          q: 'Je staat bij de ochtendploeg van de veiling. In sommige vragen zit al een bewering verstopt die je niet zomaar moet slikken. In welke vragen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Zet achter elke vraag “is dat zo?” en kijk bij welke dat iets betekent.',
           options: [
@@ -527,7 +527,7 @@ export default {
           ],
           answer: '“Dinsdag liep het traag. Of het de route was, weet ik niet: de lift stond stil.”',
           close: '“Dinsdag liep het traag. Woensdag meet ik opnieuw, dan weten we meer.”',
-          why: 'Hij krijgt gelijk over dinsdag, en hoort dat de oorzaak nog open is. Alleen opnieuw meten is netjes, maar dan blijft “het was de route” staan. Dat de lift de oorzaak was, weet je ook niet.',
+          why: 'Hij krijgt gelijk over dinsdag, en hoort dat de oorzaak nog open is. Alleen opnieuw meten is netjes, en genoeg als je niets van een andere oorzaak weet. Maar jij weet van de lift, en zonder die zin blijft “het was de route” staan. Dat het de lift was, weet je ook niet.',
         },
         {
           q: 'Marit, hoofd logistiek, vraagt voor de hele groep: “Hoeveel banen kost dit grapje?” Er gaan geen banen weg; het gaat om karren die wachten. Wat antwoord je?',
@@ -580,7 +580,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke vraag aan wat ze stilletjes voor waar houdt.',
+          q: 'In sommige vragen zit al iets verstopt dat de vrager voor waar houdt. Wat is dat bij elk van deze vragen?',
           kind: 'match',
           hint: 'Welke zin moet al kloppen voordat de vraag zin heeft?',
           pairs: [
@@ -745,7 +745,6 @@ export default {
         },
         {
           q: 'Jaap komt voor de derde keer op de meter terug: “Hoe weet je dat die klopt?” De meter is van hen, jij hebt hem uitgelezen en niet getest. Wat is het beste antwoord?',
-          kind: 'best',
           hint: 'Wie in de zaal kan de twijfel echt wegnemen?',
           options: [
             '“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”',
@@ -754,7 +753,6 @@ export default {
             '“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”',
           ],
           answer: '“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”',
-          close: '“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”',
           why: 'Zijn derde keer gaat om vertrouwen: je zegt hoe je het weet en laat hem meekijken. Drie gelijke nachten zegt iets, maar een meter die fout staat, staat ook drie nachten fout.',
         },
         {

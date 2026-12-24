@@ -125,7 +125,7 @@ export default {
       ],
       answer: "Wait longer: for a monthly figure two quiet weeks say little",
       close: "Ask the six managers when they last used it, and what for",
-      why: "The trial has to last long enough to include a moment of use; two weeks may fall entirely between two meetings. Asking about the last use helps too, but does not finish the trial.",
+      why: "The trial has to last long enough to include a moment of use; two weeks may fall entirely between two meetings. Asking about the last use is right if you cannot wait that long. But then you hear what people remember, not whether they miss it.",
     }),
     q('b11', 'collect', 4, 'burden', "Stopping is a decision for the process owner, not for whoever is fed up with it.", {
       q: "A technician thinks a second sign-off sheet is nonsense and takes it out of all the vans. It turns out nobody requires it. What still went wrong?",
@@ -318,7 +318,7 @@ export default {
       ],
       answer: "Ask those who did the work, and state how many you could not use",
       close: "Leave the six out of the average and put next to it that there are six",
-      why: "Filling it in yourself turns a gap into an invented value. Asking may produce the real minutes. Leaving them out and saying so is honest, but passes up that chance.",
+      why: "Filling it in yourself turns a gap into an invented value. With six records you can still ask, and that may produce the real minutes. Leaving them out and saying so is honest, and best when nobody remembers any more.",
     }),
     q('b27', 'source', 3, 'reconcile', "Before you match, check four things: do both lists use the same definition, period, filter and refresh time (when the data were last fetched)?", {
       q: "Sales counts 120 orders in May, dispatch 135. Sales counts by order date, dispatch by date of shipping. What do you do first?",

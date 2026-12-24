@@ -134,7 +134,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it says.',
+          q: 'You are handed a technical drawing with these words and notes on it. What does each mean?',
           kind: 'match',
           pairs: [
             ['Section view', 'You look into the part along an imaginary cut'],
@@ -291,7 +291,7 @@ export default {
           why: 'The parts list gives item number, quantity, part number and description per part.',
         },
         {
-          q: 'A ball bearing appears in the parts list as “6205-2RS”. What do you usually expect to find for it?',
+          q: 'The parts list of a machine names a ball bearing as “6205-2RS”. What else do you usually expect to find for it among the drawings?',
           options: [
             'Nothing more: it is a standard part named by its code',
             'A part drawing of its own, with its full dimensions and tolerances on it',
@@ -329,7 +329,7 @@ export default {
           why: 'A parts list has item number, quantity, part number, description and material or standard. Costs and assembly sequence are not in it.',
         },
         {
-          q: 'Match each term to what it does.',
+          q: 'You build a machine from separate parts and work with the drawings and the parts list. What does each of these four do?',
           kind: 'match',
           pairs: [
             ['Item number', 'Links a part to its line in the list'],
@@ -480,7 +480,7 @@ export default {
           why: 'An a6 asks for a throat of 6 mm. A z6 weld has a throat of about 4 mm: too thin. The other way round, reading z as a, gives too much metal.',
         },
         {
-          q: 'A surface texture symbol has a bar across the tick. What does the bar add?',
+          q: 'A surface texture symbol is a tick with a value. On this one a short bar closes the top of the tick, so that it forms a triangle. What does that bar ask?',
           hint: 'A bar turns a free choice into a demand. Which choice in the workshop could it be about?',
           options: [
             'The surface must be polished to a mirror finish',
@@ -646,7 +646,7 @@ export default {
       said: 'What engineers say: “Effectivity is ‘use up’. Fine, but who told the supplier? Because their next batch is still being cut to rev C.”',
       recall: [
         {
-          q: 'A change solves a safety problem. There are still old parts in the warehouse. Which effectivity fits?',
+          q: 'A drawing is changed to solve a safety problem. Parts of the old version are still in the warehouse. From when does the change apply?',
           options: [
             'Use up stock: scrapping costs too much',
             'From the next production batch on, so the lines do not stall',
@@ -657,11 +657,11 @@ export default {
           why: 'With a safety problem no old part may go on the floor any more. Using up stock only makes sense when the old version still works safely.',
         },
         {
-          q: 'An ECN says effectivity “immediate”, but 3,000 old parts are still around. What is the best question to ask?',
+          q: 'A change notice (ECN) says the new version of a part takes effect immediately. There are still 3,000 old parts around. Which question is best to ask?',
           options: [
             'Which revision letter will the next change to this part get?',
             'Who checked stock, work in progress and the supplier’s drawing copy?',
-            'Which engineer signed the ECR for this change?',
+            'Which engineer signed the change request for this change?',
             'Is the new part number free in the supplier’s ERP system?',
           ],
           answer: 'Who checked stock, work in progress and the supplier’s drawing copy?',
@@ -863,7 +863,6 @@ export default {
         },
         {
           q: 'A dimension appears twice on the drawing, with two different values. What is the best first step?',
-          kind: 'best',
           options: [
             'Ask the drawing office which value is right',
             'Use the wider of the two values',
@@ -871,13 +870,12 @@ export default {
             'Take the average of the two values',
           ],
           answer: 'Ask the drawing office which value is right',
-          close: 'Use the wider of the two values',
           why: 'Two values for one dimension is a drawing error. Only the drawing office knows which dimension is functional and which value is right; picking one is guessing, even the wider one. And always check the unit: mm, unless the drawing says otherwise. In 1999 NASA’s uncrewed Mars Climate Orbiter was lost because English units had not been converted to metric.',
         },
       ],
       practice: [
         {
-          q: 'Which of these dimensions carry a tolerance of their own on the drawing? Select all that apply.',
+          q: 'A drawing shows these four dimensions. Which ones state, at the dimension itself, how much they may deviate? Select all that apply.',
           kind: 'all',
           options: ['(25)', 'Ø20 H7', '160', '50 ±0.1'],
           answers: ['Ø20 H7', '50 ±0.1'],
@@ -1184,10 +1182,10 @@ export default {
       said: 'What inspectors say: “Every section’s fine, but sweep it end to end and you get thirty-three microns. Total runout, not circular. It’s out.”',
       recall: [
         {
-          q: 'A runout check gives a lowest and a highest reading. Which number do you compare with the tolerance?',
+          q: 'You turn a shaft with a dial gauge against it. The needle swings between a lowest and a highest reading. Which number do you compare with the tolerance?',
           options: [
             'The highest reading, because it is the worst',
-            'The average of the lowest and the highest reading',
+            'The average of the lowest reading and the highest reading',
             'The difference between the highest and the lowest reading',
             'The lowest reading, because it is closest to zero',
           ],
@@ -1217,7 +1215,7 @@ export default {
           why: 'The Ø in front of the value makes the zone a cylinder around the true axis.',
         },
         {
-          q: 'A tapped hole carries a Ⓟ after its position tolerance. What is that Ⓟ there to do?',
+          q: 'A bolt goes into a tapped hole to fix a second part to it. A Ⓟ follows the position tolerance of that hole. What is it there for?',
           options: [
             'Let a CMM probe the thread of the tapped hole',
             'Check position where the bolt meets the mating part',
@@ -1241,7 +1239,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'On a drawing you read geometric tolerances, sometimes with a Ø before the value. What does each of these four mean?',
           kind: 'match',
           pairs: [
             ['Value with Ø in front', 'The zone is a cylinder'],
@@ -1252,7 +1250,7 @@ export default {
           why: 'Ø makes the zone a cylinder, without Ø it is a band. Circular runout checks per section, total runout the whole surface.',
         },
         {
-          q: 'Which modifiers added to a tolerance frame match their meaning? Select all that apply.',
+          q: 'A tolerance frame on a drawing sometimes holds letters in a circle. Which ones are explained correctly? Select all that apply.',
           kind: 'all',
           options: [
             'Ⓕ: measured with a gauge',
@@ -1451,15 +1449,15 @@ export default {
           why: 'First the same rules and datums, then the measuring means and decision rule, and only then measure and compare.',
         },
         {
-          q: 'Match each measuring means to what it checks.',
+          q: 'A supplier and you check pins and holes with four measuring means. What goes with each?',
           kind: 'match',
           pairs: [
             ['Go ring gauge', 'The envelope of the pin'],
             ['Micrometer', 'The local size'],
-            ['Functional gauge', 'Position at MMC in one go'],
-            ['CMM', 'Aligning in the order of the datums'],
+            ['Functional gauge', 'Position at most material (MMC), in one go'],
+            ['CMM', 'First aligning in the order of the datums'],
           ],
-          why: 'The go ring checks the envelope, the micrometer the local size, the functional gauge position at MMC and a CMM must align in datum order.',
+          why: 'The go ring checks the envelope, the micrometer the local size and the functional gauge position at most material. A CMM, a machine that probes points, must align in datum order.',
         },
       ],
       situation: {
@@ -1767,7 +1765,6 @@ export default {
       recall: [
         {
           q: 'Skipping a wait step on a line would save 2 seconds on a 20-second cycle, and the line runs all day. What is the best way to judge whether it is worth it?',
-          kind: 'best',
           options: [
             'Ask the operators whether the line feels faster than before',
             'Look at the gain per cycle in percent, as a share of the cycle',
@@ -1775,7 +1772,6 @@ export default {
             'Wait for the next overhaul and decide then, when the line stops anyway',
           ],
           answer: 'Count the extra cycles per day and weigh them against what the step protects',
-          close: 'Look at the gain per cycle in percent, as a share of the cycle',
           why: 'A small gain per cycle adds up over a whole day, so count the cycles. But you weigh that gain against what the skipped step protects.',
         },
         {
@@ -1802,7 +1798,7 @@ export default {
           why: 'SCADA is the supervisory layer over many controllers and sites.',
         },
         {
-          q: 'Someone proposes changing a machine sequence. What is the first question?',
+          q: 'Someone proposes changing a step in the automatic sequence of a machine to save time. What do you ask first?',
           options: [
             'How fast can it be done?',
             'Is the PLC code written in ladder or structured text?',
@@ -1826,7 +1822,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it is.',
+          q: 'A programmer of machine controls talks with you about a machine. What does each term mean?',
           kind: 'match',
           pairs: [
             ['Process interlock', 'Protects machine and product'],
@@ -1837,10 +1833,10 @@ export default {
           why: 'A process interlock protects the machine, a safety function people. A bypass switches one of them off and an HMI is the screen at one machine.',
         },
         {
-          q: 'Put the steps of a careful change in order.',
+          q: 'You are going to change the program of a running machine carefully. Put the steps in the right order.',
           kind: 'order',
-          items: ['Back up the program', 'Make the change in test mode', 'Run a shift', 'Measure and compare with the old situation'],
-          why: 'First a backup so you can go back, then test safely, then run for real, and only then measure and compare.',
+          items: ['Make a copy of the current program to fall back on', 'With that copy at hand, make the change in test mode', 'After a good test, run a shift with the change', 'Compare the figures of that shift with the old situation'],
+          why: 'First a backup so you can go back, then test safely, then run for real, and then compare what that shift measured with how it was.',
         },
       ],
       situation: {
@@ -2168,7 +2164,7 @@ export default {
       said: 'What engineers say: “That high-high has tripped us six times for nothing. Fine, go two-out-of-three, but it goes through MOC and the C&E gets updated the same day.”',
       recall: [
         {
-          q: 'A safety function must go from SIL 1 to SIL 2. What does that mean for the risk the function must remove?',
+          q: 'A safety function has a SIL level from 1 to 4: the higher, the stricter. One function has to go from SIL 1 to SIL 2. What does that ask of the function?',
           options: [
             'The function must act faster, so its response time has to get shorter and shorter',
             'The operator gets more time to limit the risk before the function has to act',
@@ -2179,21 +2175,21 @@ export default {
           why: 'The SIL follows from the risk reduction needed: 1 divided by the probability of failure on demand. A higher SIL therefore needs a smaller failure probability, for example with better sensors, extra redundancy or more testing.',
         },
         {
-          q: 'The team wants to replace the single level switch of a trip with three transmitters on 2oo3 voting. What must happen before the change goes live?',
+          q: 'A trip on a tank now works with one level switch. The team wants three transmitters, of which two must agree (2oo3). What has to happen before this goes live?',
           options: [
-            'An MOC review, with the SIL, P&ID, C&E matrix and proof test updated',
+            'A change review (MOC), with calculation, drawings and test updated',
             'A note to the operators, since a safer trip needs no review',
-            'The P&ID is redrawn, and the C&E matrix is left for the next HAZOP',
-            'The old switch is bypassed in the DCS until the new ones are proven',
+            'The piping diagram is redrawn, the rest waits for the next hazard study',
+            'The old switch is bypassed until the new transmitters are proven',
           ],
-          answer: 'An MOC review, with the SIL, P&ID, C&E matrix and proof test updated',
+          answer: 'A change review (MOC), with calculation, drawings and test updated',
           why: 'A change to a trip goes through management of change: the SIL verification is recalculated, the P&ID, C&E matrix and proof test procedure are updated, and the trip is tested before start-up. A forgotten bypass is a failure mode, not a step.',
         },
         {
-          q: 'In a cause and effect matrix, there is an X where row PSHH 205 meets column “stop P-101”. What does it mean?',
+          q: 'A cause and effect matrix has an X where row PSHH 205, a switch for too high pressure, meets column “stop pump P-101”. What does that X mean?',
           hint: 'Think of the name of the matrix. What stands in the rows and what in the columns?',
           options: [
-            'P-101 trips PSHH 205 when it stops',
+            'P-101 makes PSHH 205 trip when it stops',
             'When PSHH 205 trips, P-101 stops',
             'PSHH 205 is bypassed during start-up',
             'P-101 has no trip of its own',
@@ -2213,7 +2209,7 @@ export default {
           why: 'FC means fail closed: on loss of air or signal the spring drives it shut.',
         },
         {
-          q: 'An operator does not respond to a high-level alarm. Which layer steps in next?',
+          q: 'A tank has several protections one behind the other. The level rises and the high-level alarm sounds, but the operator does not respond. What steps in next?',
           options: [
             'The basic control in the DCS, working on its own again',
             'The safety instrumented system, with its own sensors and valve',
@@ -2237,7 +2233,7 @@ export default {
           why: 'First the DCS controls, then the alarm comes, then the SIS steps in and last the mechanics relieve.',
         },
         {
-          q: 'Match each term to what it is.',
+          q: 'A team works on the protection of a new process plant. What does each term that comes up mean?',
           kind: 'match',
           pairs: [
             ['SIF', 'A protection function of sensor, logic and final element'],
@@ -2372,7 +2368,7 @@ export default {
           why: 'The error is SP minus PV. With PV above SP it is negative, and a tank that is too warm needs less steam, so the output goes down.',
         },
         {
-          q: 'PV sits well below SP and the output is stuck at 100%. What does that tell you?',
+          q: 'In a control loop the measured value (PV) has long been well below the target (SP), and the controller output is stuck at 100%. What does that tell you?',
           options: [
             'The controller needs retuning with a higher gain and faster integral',
             'The sensor is broken for sure',
@@ -2430,7 +2426,7 @@ export default {
           why: 'First measure, then compare, then act through the output, and then the process reacts, after which the sensor measures again.',
         },
         {
-          q: 'Match each term to what it is.',
+          q: 'You watch with a control engineer how a temperature responds when a valve changes. What does each term the engineer uses mean?',
           kind: 'match',
           pairs: [
             ['Dead time', 'The time before the PV starts to move'],
@@ -2557,7 +2553,7 @@ export default {
       said: 'What engineers say: “Before you touch the tuning, put it in manual and step the valve. Very often it’s a sticky valve, not the PID.”',
       recall: [
         {
-          q: 'A level loop runs on P only. The operator doubles the gain because the loop reacts too slowly. The error is the same as before. What happens?',
+          q: 'A level controller uses P only: it changes the valve in proportion to the error. The operator doubles the gain. What happens for the same error as before?',
           options: [
             'The output change is the same size for the same error, so the valve reacts after a shorter wait',
             'The output change is twice as large for the same error, so the lasting error is gone',
@@ -2617,7 +2613,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it does.',
+          q: 'A controller in the plant has the parts P, I and D and a safeguard called anti-windup. What does each do?',
           kind: 'match',
           pairs: [
             ['P', 'Reacts to the current error'],
@@ -2628,7 +2624,7 @@ export default {
           why: 'P looks at now, I at the past, D at the change and anti-windup keeps I in check when the actuator is stuck.',
         },
         {
-          q: 'Which pictures on a trend point to a loop that is too aggressive or unstable? Select all that apply.',
+          q: 'You look at the trend of a control loop on the screen. Which pictures point to a controller that corrects too hard or is unstable? Select all that apply.',
           kind: 'all',
           options: [
             'The value crawls to the setpoint over minutes',
@@ -2769,7 +2765,7 @@ export default {
           why: 'A bump test measures how the process itself reacts to an output step. If the controller corrects along, you measure a mix of process and controller, and gain and times are wrong.',
         },
         {
-          q: 'An engineer retunes a PI loop by lambda tuning and raises λ, with the process numbers unchanged. What happens?',
+          q: 'In lambda tuning you choose a number λ and work out the controller gain Kc from it. An engineer picks a larger λ for the same process. What happens?',
           options: [
             'Kc rises and the loop settles faster',
             'Kc falls and the loop settles slower',
@@ -2802,7 +2798,7 @@ export default {
           why: 'Finding Ku means making the loop oscillate on purpose, and the rules aim for quarter-amplitude decay, which overshoots.',
         },
         {
-          q: 'A DCS autotuner does the bump test for you. What does it still need to give good settings?',
+          q: 'An autotuner, software that moves the valve itself and measures the response, sets up a controller for you. What does it still need to give good settings?',
           options: [
             'A working valve and a steady process during the test',
             'The settings of a comparable loop in another plant',
@@ -2863,7 +2859,7 @@ export default {
       title: 'Loop performance: finding the loops that cost money',
       pre: [
         {
-          q: 'A loop keeps oscillating even after you put it in manual with a fixed output. What does that tell you?',
+          q: 'A temperature is swinging. You put the controller in manual with a fixed valve position, but the swinging simply goes on. What does that tell you?',
           options: [
             'The tuning is too aggressive for this loop',
             'The valve is sticking and jumps in steps',
@@ -2955,7 +2951,7 @@ export default {
       said: 'What control engineers say: “Don’t bring me a list of 240 loops. Bring me the ten that cost money, with their trends.”',
       recall: [
         {
-          q: 'Why does a loop audit look at the share of time a loop is in normal mode?',
+          q: 'In a check of all control loops you look at the share of time each loop is in its normal mode, usually automatic. Why does that matter?',
           options: [
             'In normal mode a loop is easier to tune than a loop in manual',
             'A loop in manual usually means that its valve is oversized',
@@ -2966,7 +2962,7 @@ export default {
           why: 'In manual the controller no longer corrects and the operator holds the valve position. A loop often in manual therefore leaves disturbances unguarded, and that shows in this number.',
         },
         {
-          q: 'An audit finds many loops with poor numbers. Which do you tackle first?',
+          q: 'You have measured all control loops of a plant and many of them perform poorly. Which do you tackle first?',
           options: [
             'The loops on the bottleneck, on a quality variable and on energy',
             'The loops that give the most alarms on the operator screen',
@@ -2988,7 +2984,7 @@ export default {
           why: 'A shared period points to one root, often a loop or a sticking valve, whose swing spreads to the others.',
         },
         {
-          q: 'In a loop audit, which situation calls for feedforward rather than retuning the loop?',
+          q: 'A poorly running control loop can be tuned again, but sometimes it is better to add feedforward. In which situation do you do that?',
           options: [
             'A valve that sticks and then jumps',
             'A big disturbance you can measure early',
@@ -2999,7 +2995,7 @@ export default {
           why: 'Feedforward corrects for a measured disturbance before the PV moves; feedback alone can only react after.',
         },
         {
-          q: 'A tuning blitz looks good for months, and then loops go back to manual. What keeps the improvement?',
+          q: 'After a big drive to retune controllers things go well for months, and then many loops are back in manual. What does keep the improvement?',
           options: [
             'A new, even heavier tuning blitz next year',
             'A loop health KPI, an owner and planned valve work',
@@ -3012,7 +3008,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each pattern in the data to the likely diagnosis.',
+          q: 'You look through the data of a number of control loops. Which diagnosis goes with each pattern?',
           kind: 'match',
           pairs: [
             ['Still swings in manual', 'A disturbance or another loop'],

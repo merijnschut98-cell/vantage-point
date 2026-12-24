@@ -116,7 +116,7 @@ export default {
           why: 'Hier komt iets bij waar hij op verder kan. De uren zijn een eerlijk punt, maar na “en” is het nog steeds een rem. Alleen juichen voegt niets toe.',
         },
         {
-          q: 'Corrie: “We kunnen de proefbekers met naam van de ploeg bedrukken.” Welke zinnen beginnen als “ja, en” en zijn het ook? Kies alle juiste antwoorden.',
+          q: 'Corrie zegt: “We kunnen de proefbekers met naam van de ploeg bedrukken.” De vijf reacties beginnen met “ja, en”. Welke bouwen ook echt verder op haar idee? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Kijk bij elke zin wat er na “en” gebeurt met haar idee.',
           options: [
@@ -146,7 +146,7 @@ export default {
           why: 'Je houdt je interesse vast en zegt eerlijk wat je niet kunt geven. Met “ik zei ja om je enthousiasme” neem je haar idee alsnog terug. Laten lopen lijkt aardig, tot de ploeg erop rekent.',
         },
         {
-          q: 'Een collega wil het weekoverleg voortaan staand op de trap houden, want dan duurt het minder lang. Welke zin is hier een goede “ja, en”?',
+          q: 'Een collega wil het weekoverleg voortaan staand op de trap houden, want dan duurt het minder lang. Je doet mee met “ja, en” en bouwt verder op zijn idee. Welke zin doet dat goed?',
           hint: 'Van wie is het idee na elke zin?',
           options: [
             '“Ja, en dat lijkt me echt een heel leuk idee.”',
@@ -308,7 +308,7 @@ export default {
       said: 'Wat een beheerder kan zeggen na een goed gesprek: “Als jij die telefoons regelt, heb ik er nog een.”',
       recall: [
         {
-          q: 'Een receptionist zegt: “Geef elke gast een plattegrond op papier, dan bellen ze niet meer waar de winkel is.” Wat is het bruikbare deel?',
+          q: 'Een receptionist zegt: “Geef elke gast een plattegrond op papier, dan bellen ze niet meer waar de winkel is.” Haar plan hoef je niet over te nemen, maar haar doel is bruikbaar. Wat is dat doel?',
           hint: 'Haal het papier uit haar zin. Wat wil ze nog steeds?',
           options: [
             'Dat gasten de weg vinden zonder haar te bellen',
@@ -320,7 +320,7 @@ export default {
           why: 'Het papier is haar oplossing, niet haar doel. Een bord bij de ingang doet misschien hetzelfde. Dat zij van gasten af wil, heeft ze niet gezegd.',
         },
         {
-          q: 'Een schoonmaker wil de douches op een ander uur poetsen, om de drukte te mijden. Welke toevoeging hangt aan haar doel?',
+          q: 'Een schoonmaker wil de douches op een ander uur poetsen, om niet tussen de gasten te staan. Je doet mee met “ja, en”. Welke aanvulling helpt haar dat doel te halen?',
           hint: 'Wat verandert er na elke zin voor haar?',
           options: [
             '“Ja, en dan nemen we meteen de wc’s mee in dezelfde ronde.”',
@@ -333,7 +333,7 @@ export default {
           why: 'Na die week kan ze haar uur kiezen. De wc’s, het middel en het bordje zijn nuttig genoeg, maar ze staat nog steeds tussen de gasten te poetsen. Dan praat je beleefd langs haar heen.',
         },
         {
-          q: 'Je hebt het bruikbare deel genoemd en aangevuld. Nu zie je een probleem: de slagboomcode werkt niet als de stroom uitvalt. Welke zin maakt er iets van dat jullie samen oplossen?',
+          q: 'Een collega wil een slagboom met een code. Je zei wat je er goed aan vindt en vulde aan. Nu zie je een probleem: als de stroom uitvalt, werkt de code niet. Met welke zin lossen jullie dat samen op?',
           hint: 'Na welke zin kan hij zelf iets bedenken?',
           options: [
             '“Weet je wel zeker dat dit werkt als de stroom een keer uitvalt?”',
@@ -395,7 +395,7 @@ export default {
           why: 'Eerst wat goed is, dan iets erbij, dan de veertien borden als vraag voor jullie allebei. Anders is het een lasagne van de supermarkt en een beledigde vader.',
         },
         {
-          q: 'Koppel elke zin van een idee-gesprek aan wat hij doet.',
+          q: 'Een collega heeft een idee om mensen minder te laten wachten bij de balie, en jij praat erover mee. Wat doe je met elk van deze zinnen?',
           kind: 'match',
           hint: 'Zoek eerst de zin die iets bij het idee zet.',
           pairs: [
@@ -573,7 +573,7 @@ export default {
           why: 'Een concrete wens, als vraag, en ze kunnen nee zeggen. Dat het goed gaat wil iedereen, dus daar verandert niets door. Zeker weten dat ze hetzelfde willen, is gokken.',
         },
         {
-          q: 'Erik en Saskia herhalen voor de derde keer hetzelfde en het wordt persoonlijk. Welke zin schorst het overleg goed?',
+          q: 'Erik en Saskia ruziën over wie welke dagen vrij krijgt. Ze zeggen voor de derde keer hetzelfde en het wordt persoonlijk. Met welke zin schors je het overleg het best?',
           hint: 'Wat moet iemand weten om na de pauze verder te kunnen?',
           options: [
             '“Zo gaat het niet, we houden ermee op en zien elkaar wel.”',
@@ -792,7 +792,7 @@ export default {
           why: 'Zijn eigen verhaal komt terug en de ernst klopt. Na “ik hoor je, maar” onthoudt hij de maar. De andere twee maken het klein.',
         },
         {
-          q: 'Een collega blijft terugkomen op de trage handscanner. Jij repareert die niet, maar je spreekt de systeembeheerder dinsdag. Welke zin parkeert goed?',
+          q: 'Je leidt een overleg en een collega begint steeds weer over de trage handscanner. Die repareer jij niet, maar dinsdag spreek je de systeembeheerder. Met welke zin zet je het punt netjes opzij?',
           hint: 'Wie, wanneer, en wat kun jij echt doen?',
           options: [
             '“Die scanner parkeren we even, daar kom ik ooit op terug.”',
@@ -804,7 +804,7 @@ export default {
           why: 'Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien.',
         },
         {
-          q: 'Je hebt erkend en geparkeerd, en het wordt stil. De vraag van het overleg was welke kisten het eerst het depot uit gaan. Wat zeg je?',
+          q: 'Je overleg gaat over welke kisten het eerst het depot uit gaan. Iemand begon over iets anders, en je zei dat het telt en wanneer het aan de beurt komt. Nu is het stil. Wat zeg je?',
           hint: 'Wie praat er als jij nu niets zegt?',
           options: [
             '“Goed, laten we dan maar weer verder gaan met zijn allen.”',
@@ -817,7 +817,7 @@ export default {
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
         },
         {
-          q: 'Het overleg gaat over de voorraadtelling en een collega is bij het kerstpakket beland. Welke ene zin brengt jullie terug zonder dat er iets ontbreekt?',
+          q: 'Je leidt een overleg over de voorraadtelling. Een collega is afgedwaald naar het kerstpakket. Welke ene zin brengt jullie het best terug?',
           hint: 'Leg elke zin naast de drie stappen. Wat mist er?',
           options: [
             '“Dat pakket leeft, ik vraag het vrijdag na. Nu: wie telt hal twee?”',

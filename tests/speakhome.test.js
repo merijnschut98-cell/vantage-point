@@ -128,3 +128,9 @@ test('a running programme lists the week\'s drills as buttons on its card (Merij
   btns[0].click();
   assert.deepEqual(started, ['frame']);
 });
+
+test('the streak in a subject header reads as a number, a space, then the words', () => {
+  const st = { ...returning(), streak: { count: 128, lastDay: TODAY } };
+  assert.equal(render(mkApp(st)).querySelector('.subject-top .streak').textContent, '128 dagen op rij');
+  assert.equal(render(mkApp(st, 'speak', tEn, 'en')).querySelector('.subject-top .streak').textContent, '128 day streak');
+});

@@ -80,7 +80,6 @@ export default {
         "lesson": "eng.industry40.machinedata",
         "quote": "Then comes contextualisation: adding which order, product and shift was running, because a stream of tag values, the named data points in a PLC, means nothing without it."
       },
-      "kind": "best",
       "q": "The historian of a packing line holds 40 time-stamped tags: speeds, temperatures and counters, but nothing says which film was loaded. A quality engineer asks whether Tuesday’s high scrap came from the new film supplier. What is the best next step?",
       "options": [
         "Ask the supplier for its own quality data on the delivered film lot",
@@ -89,7 +88,6 @@ export default {
         "Clean all tags first: clock offsets and units must be right before anything is compared"
       ],
       "answer": "Record which film lot was on the line in each time window and link that to the tag data",
-      "close": "Ask the supplier for its own quality data on the delivered film lot",
       "why": "A stream of tag values means little without context. Linking every time window to the film lot that was running turns it into data that can compare the new supplier with the old one. The supplier’s data, a model or more cleaning do not tell you which film was running when."
     },
     {
@@ -134,7 +132,7 @@ export default {
         "Check whether the product data count the new product in bottles while the old products were counted in cases",
         "Compare the MES count for the week with the pallets that left the line"
       ],
-      "why": "Output that rises in the system while the pallets stay the same points at settings, not at the line. The bottles per cycle and the unit of measure in the product data decide how a machine signal becomes a count, and the pallets show what really came out. Taking the new level as the baseline accepts the error, a faster counter does not repair a wrong conversion, and counting by hand replaces the fault with work."
+      "why": "Output that rises in the system while the pallets stay the same points at settings, not at the line. The bottles per cycle and the unit of measure in the product data decide how a machine signal becomes a count, and the pallets show what really came out. Taking the new level as the baseline accepts the error, more reason codes do not repair a wrong conversion, and counting by hand replaces the fault with work."
     },
     {
       "id": "b7",
@@ -145,16 +143,16 @@ export default {
         "quote": "Many MES projects stall because it is cleaned up too late, or because operators get extra typing and nothing back."
       },
       "kind": "best",
-      "q": "A plant introduces about four new products a month. In its MES, a planner enters the routing and cycle time of a new product after the first run, once the figures look strange. Which change is best?",
+      "q": "A plant introduces about four new products a month, variants of existing ones. A planner enters routing and cycle time in the MES only after the first run, when the figures look odd. What is the best change?",
       "options": [
-        "Let operators change the cycle time on the terminal whenever they think it is wrong or too slow",
-        "Hire another analyst who corrects the cycle times of the new products at the end of the month",
-        "Require a complete routing and an agreed ideal cycle time, with an owner, before the first order is released",
-        "Hide the OEE of new products from the management reports during their first month, until the figures have settled"
+        "Do the first run with a provisional value and then confirm it with the measured speed",
+        "Let operators change the cycle time on the terminal whenever they think it is wrong",
+        "Require routing and ideal cycle time, with an owner, before the first order is released",
+        "Hide the OEE of new products from the reports for the first month until figures settle"
       ],
-      "answer": "Require a complete routing and an agreed ideal cycle time, with an owner, before the first order is released",
-      "close": "Hire another analyst who corrects the cycle times of the new products at the end of the month",
-      "why": "A wrong master-data value spreads into every report that uses it, so the check belongs before the first order, where the error is cheap, and with an owner who answers for it. Correcting at month-end is too late, free changes at the terminal create new unowned values, and hiding the figures hides the problem."
+      "answer": "Require routing and ideal cycle time, with an owner, before the first order is released",
+      "close": "Do the first run with a provisional value and then confirm it with the measured speed",
+      "why": "A variant is much like what you already make, so routing and cycle time can be set in advance. Every report is then right from the first order. Confirming after the first run wins with a truly new process of unknown speed, if someone does it every time."
     },
     {
       "id": "b8",
@@ -230,7 +228,6 @@ export default {
         "lesson": "eng.industry40.kpi",
         "quote": "In practice: a simple bar or line with the target as a thin line beats a gauge, which uses a lot of space for one number."
       },
-      "kind": "best",
       "q": "The quality team wants to show daily first-pass yield for the past eight weeks against a target of 96%. Which display is best?",
       "options": [
         "A table of the 56 daily values, with the days below target marked in red",
@@ -239,7 +236,6 @@ export default {
         "A line chart of the daily values with the 96% target as a reference line"
       ],
       "answer": "A line chart of the daily values with the 96% target as a reference line",
-      "close": "A gauge with today’s value and a green, yellow and red band around the target",
       "why": "A simple line with a thin target line shows the level, the trend and the gap to target at a glance. A gauge shows one value in a lot of space and no trend, 3D and shading add ink without data, and a table makes the reader do the work of seeing the pattern."
     },
     {
@@ -336,7 +332,6 @@ export default {
         "lesson": "eng.industry40.floor",
         "quote": "Many Lean plants run tiered meetings: tier 1 at the line at the start of each shift, tier 2 for the department, tier 3 for the plant, each passing up the problems it cannot solve."
       },
-      "kind": "best",
       "q": "At the tier 1 board of line 5 the team has been behind plan three days in a row, because a purchased component keeps arriving late, which the team cannot influence. What is the best next step in a tiered meeting system?",
       "options": [
         "Pass the problem up to the tier 2 meeting, which can act on supply",
@@ -345,7 +340,6 @@ export default {
         "Keep it on the tier 1 board until the team has solved it by itself"
       ],
       "answer": "Pass the problem up to the tier 2 meeting, which can act on supply",
-      "close": "Wait for the tier 3 plant meeting, which looks at trends over weeks",
       "why": "Each tier passes up the problems it cannot solve. The team cannot influence supply, so it goes to the department level, where someone can talk to purchasing. Keeping it at the line leaves it stuck, waiting for tier 3 is too slow, and changing the line screen does nothing about the late component."
     },
     {
@@ -357,16 +351,16 @@ export default {
         "quote": "A screen can show andon calls, but should not replace the call itself."
       },
       "kind": "best",
-      "q": "On line 6 a new screen shows andon calls in red. Since then operators press the button and carry on, trusting that the supervisor sees the screen, and the time before help arrives has doubled. What is the best way forward?",
+      "q": "On line 6 a new screen shows andon calls in red. Operators press the button and carry on, assuming the supervisor sees it; he is usually on the floor without a screen. Since then, the time until help arrives has doubled. What is the best fix?",
       "options": [
-        "Switch off the andon calls on the screen and go back to the whiteboard for the line, as before",
-        "Mount the screen on a larger display above the line, so that the supervisors on the shop floor cannot miss a call",
-        "Ask operators to press the button twice, so that the call stands out on the screen in red",
-        "Keep the light or sound at the line as the call itself, and let the screen show and log the calls"
+        "Keep the screen and, after a few minutes without a response, alert the department manager",
+        "Make the screen bigger and hang it higher, so the supervisor can see it from anywhere",
+        "Switch off the andon calls and go back to the whiteboard on the line",
+        "Use a light or sound at the line as the call and let the screen show and record the calls"
       ],
-      "answer": "Keep the light or sound at the line as the call itself, and let the screen show and log the calls",
-      "close": "Mount the screen on a larger display above the line, so that the supervisors on the shop floor cannot miss a call",
-      "why": "A screen is a good display and record, but it does not replace the call itself: a light or sound at the line gets help moving. A larger screen still depends on someone looking at it, pressing twice is a workaround, and going back to the whiteboard throws away the record."
+      "answer": "Use a light or sound at the line as the call and let the screen show and record the calls",
+      "close": "Keep the screen and, after a few minutes without a response, alert the department manager",
+      "why": "The supervisor is on the floor and does not see the screen; a light or sound reaches him at once. An alert to the manager comes only after minutes of waiting. It is the best step when the call does arrive, but sometimes nobody responds."
     },
     {
       "id": "b18",
@@ -386,7 +380,7 @@ export default {
       ],
       "answer": "Keep creation open, but require an owner and an action for each alert, and drop unused ones monthly",
       "close": "Move creation to the central team, so that the rules stay consistent and the number of alerts stays low",
-      "why": "Open creation multiplies alerts and a central gate stops useful ones. A light rule, an owner and a named action for each alert, plus a monthly review that drops what nobody acted on, keeps the benefits of both. Moving creation to a central team recreates the bottleneck, muting by volume can silence a real fault, and a shared mailbox is the road to alert fatigue."
+      "why": "Open creation multiplies alerts and a central gate stops useful ones. A light rule, an owner and a named action for each alert, plus a monthly review that drops what nobody acted on, keeps the benefits of both. A central team fits the few alerts on safety, but for all alerts it becomes the bottleneck."
     },
     {
       "id": "b19",
@@ -396,7 +390,6 @@ export default {
         "lesson": "eng.industry40.alerts",
         "quote": "For fast sensor readings, add persistence: alert only when a value stays out for, say, three readings in a row, so one noisy reading wakes nobody."
       },
-      "kind": "best",
       "q": "A cold-room sensor reads the temperature once a minute. When the door is open, the reading is above the limit for 2 to 4 minutes, which is harmless; food is at risk only after about 30 minutes above the limit. The alert now goes out at the first reading above the limit. What is the best change?",
       "options": [
         "Let the alert go out after two readings in a row above the limit",
@@ -405,7 +398,6 @@ export default {
         "Raise the limit by 2 °C so that door openings no longer reach it"
       ],
       "answer": "Let the alert go out when the reading has stayed above the limit for about 10 minutes",
-      "close": "Let the alert go out after 30 minutes above the limit, which is when the food is at risk",
       "why": "Persistence means alerting only when a value stays out of bounds. The wait must be longer than the harmless excursions of up to 4 minutes and short enough to leave time to act before the food is at risk at 30 minutes: about 10 minutes does both. Two readings still trip on a door opening, waiting 30 minutes leaves no time to act, and a higher limit hides real, smaller deviations."
     },
     {
@@ -447,7 +439,6 @@ export default {
         "lesson": "eng.industry40.stack",
         "quote": "The same output is often three different numbers."
       },
-      "kind": "best",
       "q": "The MES tile for line 3 shows an OEE of 78% for last week, while the SCADA screen shows 84%. The plant manager asks which one is right. What is the best first question?",
       "options": [
         "What does each system count, and how does each define planned time and good parts?",
@@ -456,7 +447,6 @@ export default {
         "Which of the two refreshes more often, since the newest number is the best one?"
       ],
       "answer": "What does each system count, and how does each define planned time and good parts?",
-      "close": "Which of the two numbers is closest to the machine, since that one must be the truth?",
       "why": "The same output is often counted in different ways, and each system is right for its own purpose. An OEE depends on what is counted and how time and good parts are defined, so that comes first; only then can you agree which system is the source of truth for the KPI. Picking the number closest to the machine, averaging, or taking the newest skips that step."
     },
     {
@@ -467,7 +457,6 @@ export default {
         "lesson": "eng.industry40.stack",
         "quote": "The PLC is closest to reality; existing systems are quicker and safer to tap."
       },
-      "kind": "best",
       "q": "A team needs the oven temperature of line 4 once a minute for a report. The historian already stores it every 5 seconds. A developer proposes to read the PLC directly with a script. What is the best advice?",
       "options": [
         "Ask the MES to supply the oven temperature, since the MES already knows the orders and the line",
@@ -476,7 +465,6 @@ export default {
         "Read it from the historian first; the signal is already collected there and the PLC stays unloaded"
       ],
       "answer": "Read it from the historian first; the signal is already collected there and the PLC stays unloaded",
-      "close": "Read the PLC directly, as the PLC is closest to reality and the historian data may lag behind it by minutes",
       "why": "Existing systems such as the historian are quicker and safer to tap, and a value every 5 seconds is more than enough for a report by the minute. Reading the PLC directly adds load and risk and needs the controls engineer and OT security first, IT alone cannot approve it, and the MES does not hold process values at this resolution."
     },
     {
@@ -506,7 +494,6 @@ export default {
         "lesson": "eng.industry40.pipeline",
         "quote": "Many platforms name their layers bronze (raw), silver (cleaned) and gold (ready for reports), the so-called medallion architecture; the names vary."
       },
-      "kind": "best",
       "q": "A platform stores data in bronze, silver and gold layers. A new Power BI report needs scrap per product per day. Which layer is the best source for the semantic model?",
       "options": [
         "Bronze, because the raw data hold the most detail for the report",
@@ -515,7 +502,6 @@ export default {
         "No layer: Power BI should read from the source systems directly, without any platform"
       ],
       "answer": "Gold: cleaned data, combined and shaped for reports such as scrap per product per day",
-      "close": "Bronze, because the raw data hold the most detail for the report",
       "why": "The gold layer holds data that are cleaned, combined and ready for reports, so the report gets one agreed definition of scrap. Reading raw or half-cleaned layers makes every report repeat the cleaning, and going to the source systems bypasses the platform and its lineage."
     },
     {
@@ -526,7 +512,6 @@ export default {
         "lesson": "eng.industry40.pipeline",
         "quote": "Copying every second of every tag is expensive and rarely used."
       },
-      "kind": "best",
       "q": "A historian holds second-by-second values of 3,000 tags. A team wants to copy all of them to the cloud ‘for future AI’, while the first use case is a weekly energy report per line. What is the best advice?",
       "options": [
         "Copy the energy totals per line and shift for the report, and keep the raw seconds in the historian",
@@ -535,7 +520,6 @@ export default {
         "Copy it now, since storage in the cloud is cheap and a later AI project may want the full detail"
       ],
       "answer": "Copy the energy totals per line and shift for the report, and keep the raw seconds in the historian",
-      "close": "Copy it now, since storage in the cloud is cheap and a later AI project may want the full detail",
       "why": "Copying every second of every tag is expensive and rarely used. Totals per shift answer today’s question at a fraction of the volume, while the historian keeps the detail for the day a question needs it. Linking the report straight to the historian ignores the platform, and a one-second copy of the biggest users still pays for detail nobody asked for."
     },
     {
@@ -547,16 +531,16 @@ export default {
         "quote": "Typical failure: a data owner named on paper who never decides anything."
       },
       "kind": "best",
-      "q": "The plant manager is the data owner for downtime on paper. Over the past year, IT has changed the reason list three times at the request of whoever asked, and each time a report broke. What is the best fix?",
+      "q": "The plant manager is data owner for downtime on paper. IT changes the reason list at the request of whoever asks, and nobody decides; three times a report broke. What is the best first step?",
       "options": [
-        "Freeze the reason list for a year, so that nothing in the reports can break again",
-        "Move the ownership to IT, since IT already makes the changes and runs the reason list anyway",
-        "Let the owner decide on every change, with a steward preparing it and the report owners told in advance",
-        "Let each report owner keep a private copy of the list, so that changes made elsewhere do not reach the report"
+        "Draw up a data contract with the report owners, with a notice before anything changes",
+        "Move ownership to IT, because IT carries out the changes anyway",
+        "Have the owner decide every change, with a steward who prepares it and informs users",
+        "Freeze the reason list for a year, so that nothing can break in the reports"
       ],
-      "answer": "Let the owner decide on every change, with a steward preparing it and the report owners told in advance",
-      "close": "Move the ownership to IT, since IT already makes the changes and runs the reason list anyway",
-      "why": "An owner who exists only on paper is a typical failure: someone has to decide on changes, and the people who use the data must hear about them before they go live. The steward does the daily work, the owner decides. IT keeps the systems running but cannot decide what a category means, a frozen list stops the plant from learning, and private copies split one meaning into several."
+      "answer": "Have the owner decide every change, with a steward who prepares it and informs users",
+      "close": "Draw up a data contract with the report owners, with a notice before anything changes",
+      "why": "What is missing is someone who decides. Once the owner really does, everyone knows who a change must go through. A data contract is the best first step when someone already decides, but the users hear of it too late."
     },
     {
       "id": "b27",
@@ -709,7 +693,7 @@ export default {
       ],
       "answer": "Check on the floor, for a sample, how well the booked scrap matches what really happened",
       "close": "Let an unsupervised method group the batches by itself, and name the groups with the operators afterwards",
-      "why": "A supervised model copies its labels, mistakes included, and a test set built from the same bookings will not expose them. Better labels come first. Unsupervised grouping may help later but does not tell which batches really scrapped, and leaving out the zero-scrap batches throws away the good examples."
+      "why": "A model copies its labels, errors included, and a test set from the same bookings does not show that. So first look on the floor how bad it is. Letting the model group the batches itself is fine when there are no labels at all; here it does not say which batches were really scrapped."
     },
     {
       "id": "b34",
@@ -738,7 +722,6 @@ export default {
         "lesson": "eng.industry40.predictive",
         "quote": "The flip side: an anomaly means “different”, not “broken”."
       },
-      "kind": "best",
       "q": "On a mixer motor, an anomaly model raises an alert the morning after the plant raised the motor speed from 1,200 to 1,500 rpm in a planned change. What is the best first step?",
       "options": [
         "Replace the motor’s bearing at the next planned stop, since the model has detected abnormal vibration",
@@ -747,7 +730,6 @@ export default {
         "Wait a week and see whether the alert repeats before telling anyone in maintenance"
       ],
       "answer": "Check whether the planned speed change explains the deviation before calling it a fault",
-      "close": "Replace the motor’s bearing at the next planned stop, since the model has detected abnormal vibration",
       "why": "An anomaly means ‘different’, not ‘broken’. A higher speed changes the vibration of a healthy motor, so it looks anomalous without any fault. Check the explanation first, then decide whether the model needs the new speed as part of normal. Replacing parts, discarding history or waiting in silence all skip that check."
     },
     {
@@ -794,7 +776,7 @@ export default {
       ],
       "answer": "Let the inspectors first agree what counts as a defect near the edge, then relabel the disputed ones",
       "close": "Let a third inspector settle the disagreements on the 500 images and train the model on their verdicts",
-      "why": "The model learns the inspectors’ disagreement, so the first problem is the unwritten line between good and defect. Agreeing on that line with example images, and relabelling the disputed images, gives consistent labels. A third inspector settles single cases without fixing the criterion, leaving out disputed images removes exactly the borderline cases the system will meet, and more images labelled the same way add more disagreement."
+      "why": "The model learns the inspectors’ disagreement, so the first problem is the unwritten line between good and defect. Agreeing on that line with example images, and relabelling the disputed images, gives consistent labels. A third inspector is fine for a few odd cases, but with one in six the criterion itself is missing."
     },
     {
       "id": "b38",
@@ -804,7 +786,6 @@ export default {
         "lesson": "eng.industry40.twin",
         "quote": "Validation means checking that the model reproduces today’s reality before you trust its answers about tomorrow."
       },
-      "kind": "best",
       "q": "A simulation of an existing filling line gives 1,240 parts per hour, while the line really makes 1,020. The team wants to use the model anyway to size the buffers of a planned second line. What is the best response?",
       "options": [
         "Use the model to rank the buffer sizes against one another, since the error then affects the sizes equally",
@@ -813,7 +794,6 @@ export default {
         "Trust the model over the measured figure, since the model itself contains no measurement errors, unlike the figure"
       ],
       "answer": "First find what the model leaves out, such as short stops, add it with data, and compare with 1,020 again",
-      "close": "Use the model to rank the buffer sizes against one another, since the error then affects the sizes equally",
       "why": "A model has to reproduce today’s output before its answers about tomorrow can be trusted. A gap of 18% means it leaves out losses, and the missing short stops and starving are exactly what decides how large a buffer must be, so scaling the result or comparing sizes does not repair it. The measured figure is the reality that the model is checked against."
     },
     {

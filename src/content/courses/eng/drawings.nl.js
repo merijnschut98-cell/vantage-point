@@ -129,7 +129,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke term aan wat hij zegt.',
+          q: 'Je krijgt een technische tekening in handen met deze woorden en aanduidingen erop. Wat betekent elk?',
           kind: 'match',
           pairs: [
             ['Doorsnede', 'Je kijkt in het onderdeel langs een denkbeeldige snede'],
@@ -292,7 +292,7 @@ export default {
           why: 'De onderdelenlijst geeft per onderdeel positienummer, aantal, artikelnummer en omschrijving.',
         },
         {
-          q: 'Een kogellager staat in de onderdelenlijst als “6205-2RS”. Wat verwacht je er meestal nog bij te vinden?',
+          q: 'In de onderdelenlijst van een machine staat een kogellager als “6205-2RS”. Wat verwacht je er in de tekeningen meestal nog bij te vinden?',
           options: [
             'Niets meer: het is een normdeel, benoemd met zijn code',
             'Een eigen onderdeeltekening, met al zijn maten en toleranties erop',
@@ -330,7 +330,7 @@ export default {
           why: 'Een onderdelenlijst heeft positienummer, aantal, artikelnummer, omschrijving en materiaal of norm. Kosten en montagevolgorde staan er niet in.',
         },
         {
-          q: 'Koppel elk begrip aan wat het doet.',
+          q: 'Je bouwt een machine uit losse onderdelen en werkt met de tekeningen en de onderdelenlijst. Wat doet elk van deze vier?',
           kind: 'match',
           pairs: [
             ['Positienummer', 'Koppelt een onderdeel aan zijn regel in de lijst'],
@@ -481,7 +481,7 @@ export default {
           why: 'Een a6 vraagt een a-maat van 6 mm. Een z6-las heeft een a-maat van zo’n 4 mm: te dun. Andersom, z als a lezen, geeft juist te veel metaal.',
         },
         {
-          q: 'Een ruwheidssymbool heeft een streep over het vinkje. Wat voegt die streep toe?',
+          q: 'Een ruwheidssymbool is een vinkje met een waarde. Bij dit symbool sluit een streepje de bovenkant van het vinkje af, zodat er een driehoekje staat. Wat vraagt dat streepje?',
           hint: 'Een streep maakt van een vrije keuze een eis. Over welke keuze in de werkplaats kan het gaan?',
           options: [
             'Het oppervlak moet spiegelglad gepolijst worden',
@@ -647,7 +647,7 @@ export default {
       said: 'Wat engineers zeggen: “Ingangsmoment is ‘opmaken’. Prima, maar wie heeft het de leverancier verteld? Want hun volgende batch wordt nog op rev C gesneden.”',
       recall: [
         {
-          q: 'Een wijziging lost een veiligheidsprobleem op. Er liggen nog oude delen in het magazijn. Welk ingangsmoment past?',
+          q: 'Een tekening wordt gewijzigd om een veiligheidsprobleem op te lossen. In het magazijn liggen nog delen van de oude versie. Vanaf wanneer geldt de wijziging?',
           options: [
             'Voorraad opmaken: weggooien kost te veel',
             'Pas bij de volgende productiebatch, dan lopen de lijnen niet vast',
@@ -658,12 +658,12 @@ export default {
           why: 'Bij een veiligheidsprobleem mag geen oud deel meer de vloer op. Opmaken is alleen verstandig als de oude versie nog veilig werkt.',
         },
         {
-          q: 'Een ECN zegt ingangsmoment “direct”, maar er zijn nog 3.000 oude delen. Wat is de beste vraag?',
+          q: 'Een wijzigingsbericht (ECN) zegt dat de nieuwe versie van een deel direct ingaat. Er zijn nog 3.000 oude delen. Welke vraag stel je het best?',
           options: [
             'Welke revisieletter krijgt de volgende wijziging van dit deel?',
             'Wie heeft voorraad, onderhanden werk en de tekeningkopie van de leverancier gecheckt?',
-            'Welke engineer tekende de ECR voor deze wijziging?',
-            'Is het nieuwe artikelnummer vrij in het ERP-systeem van de leverancier?',
+            'Welke engineer heeft het wijzigingsverzoek voor deze wijziging getekend?',
+            'Is het nieuwe artikelnummer nog vrij in het ERP-systeem van de leverancier?',
           ],
           answer: 'Wie heeft voorraad, onderhanden werk en de tekeningkopie van de leverancier gecheckt?',
           why: 'Het ingangsmoment is een besluit, geen standaard: de oude delen in voorraad, onderhanden werk en bij de leverancier bepalen wat “direct” kost en wat nagewerkt moet worden.',
@@ -864,7 +864,6 @@ export default {
         },
         {
           q: 'Een maat staat twee keer op de tekening, met twee verschillende waarden. Wat is de beste eerste stap?',
-          kind: 'best',
           options: [
             'De tekenkamer vragen welke waarde klopt',
             'De ruimste van de twee waarden aanhouden',
@@ -872,13 +871,12 @@ export default {
             'Het gemiddelde van de twee waarden nemen',
           ],
           answer: 'De tekenkamer vragen welke waarde klopt',
-          close: 'De ruimste van de twee waarden aanhouden',
           why: 'Een dubbele maat met twee waarden is een tekenfout. Alleen de tekenkamer weet welke maat functioneel is en welke waarde klopt; zelf de ruimste kiezen is ook gokken. Check ook altijd de eenheid: mm, tenzij de tekening iets anders zegt. In 1999 ging NASA’s onbemande Mars Climate Orbiter verloren doordat Engelse eenheden niet naar metrisch waren omgerekend.',
         },
       ],
       practice: [
         {
-          q: 'Welke van deze maten staan met een eigen tolerantie op de tekening? Kies alle juiste antwoorden.',
+          q: 'Op een tekening staan deze vier maten. Bij welke is bij de maat zelf aangegeven hoeveel ze mag afwijken? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['(25)', 'Ø20 H7', '160', '50 ±0,1'],
           answers: ['Ø20 H7', '50 ±0,1'],
@@ -1185,7 +1183,7 @@ export default {
       said: 'Wat controleurs zeggen: “Elke doorsnede is goed, maar strijk er van begin tot eind langs en je krijgt drieëndertig micron. Totale slag, geen rondloop. Hij is af.”',
       recall: [
         {
-          q: 'Een slagmeting geeft een laagste en een hoogste aflezing. Welk getal vergelijk je met de tolerantie?',
+          q: 'Je draait een as rond met een meetklok ertegen. De wijzer gaat heen en weer tussen een laagste en een hoogste waarde. Welk getal vergelijk je met de tolerantie?',
           options: [
             'De hoogste aflezing, want die is het slechtst',
             'Het gemiddelde van de laagste en de hoogste aflezing',
@@ -1218,7 +1216,7 @@ export default {
           why: 'De Ø voor de waarde maakt de zone een cilinder rond de ideale as.',
         },
         {
-          q: 'Een tapgat krijgt op de tekening een Ⓟ achter de positietolerantie. Wat moet die Ⓟ daar doen?',
+          q: 'In een gat met draad komt een bout die een tweede deel vastzet. Achter de positietolerantie van dat gat staat een Ⓟ. Waar dient die voor?',
           options: [
             'Een CMM de draad van het tapgat laten aftasten',
             'De positie checken waar de bout het tegenstuk raakt',
@@ -1242,7 +1240,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Op een tekening lees je geometrische toleranties (over vorm, plaats en slag), soms met een Ø voor de waarde. Wat betekent elk van deze vier?',
           kind: 'match',
           pairs: [
             ['Waarde met Ø ervoor', 'De zone is een cilinder'],
@@ -1253,7 +1251,7 @@ export default {
           why: 'Ø maakt de zone een cilinder, zonder Ø is het een band. Rondloop checkt per doorsnede, totale slag het hele vlak.',
         },
         {
-          q: 'Welke toevoegingen aan een tolerantiekader kloppen met hun betekenis? Kies alle juiste antwoorden.',
+          q: 'In een tolerantiekader op een tekening staan soms letters in een rondje. Bij welke klopt de uitleg? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Ⓕ: gemeten met een kaliber',
@@ -1452,15 +1450,15 @@ export default {
           why: 'Eerst dezelfde regels en referenties, dan het meetmiddel en de beslisregel, en pas daarna meten en vergelijken.',
         },
         {
-          q: 'Koppel elk meetmiddel aan wat het checkt.',
+          q: 'Een leverancier en jij controleren pennen en gaten met vier meetmiddelen. Wat hoort bij elk?',
           kind: 'match',
           pairs: [
             ['Gaat-ring', 'De enveloppe van de pen'],
             ['Micrometer', 'De lokale maat'],
-            ['Functioneel kaliber', 'De positie op MMC in een keer'],
-            ['CMM', 'Uitlijnen in de volgorde van de referenties'],
+            ['Functioneel kaliber', 'De positie bij het meeste materiaal (MMC), in een keer'],
+            ['CMM', 'Eerst uitlijnen in de volgorde van de referenties'],
           ],
-          why: 'De gaat-ring checkt de enveloppe, de micrometer de lokale maat, het functionele kaliber de positie op MMC en een CMM moet uitlijnen in referentievolgorde.',
+          why: 'De gaat-ring checkt de enveloppe, de micrometer de lokale maat en het functionele kaliber de positie bij het meeste materiaal. Een CMM, een meetmachine die punten aftast, moet uitlijnen in referentievolgorde.',
         },
       ],
       situation: {
@@ -1768,7 +1766,6 @@ export default {
       recall: [
         {
           q: 'Een wachtstap overslaan op een lijn scheelt 2 seconden op een cyclus van 20 seconden, en de lijn draait de hele dag. Wat is de beste manier om te beoordelen of dat de moeite waard is?',
-          kind: 'best',
           options: [
             'Vraag de operators of de lijn sneller aanvoelt dan eerst',
             'Kijk naar de winst per cyclus in procenten, als aandeel van de cyclus',
@@ -1776,7 +1773,6 @@ export default {
             'Wacht tot de volgende revisie en beslis dan, als de lijn toch stilstaat',
           ],
           answer: 'Tel de extra cycli per dag en weeg ze tegen wat de stap beschermt',
-          close: 'Kijk naar de winst per cyclus in procenten, als aandeel van de cyclus',
           why: 'Een kleine winst per cyclus loopt op over een hele dag, dus tel de cycli. Maar die winst weeg je tegen wat de overgeslagen stap beschermt.',
         },
         {
@@ -1803,7 +1799,7 @@ export default {
           why: 'SCADA is de toezichtlaag over veel besturingen en locaties.',
         },
         {
-          q: 'Iemand stelt voor een machinesequentie te veranderen. Wat is de eerste vraag?',
+          q: 'Iemand stelt voor een stap in de automatische volgorde van een machine te veranderen, om tijd te winnen. Wat vraag je als eerste?',
           options: [
             'Hoe snel kan het?',
             'Staat de PLC-code in ladder of in gestructureerde tekst?',
@@ -1827,7 +1823,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een programmeur van machinebesturingen praat met je over een machine. Wat betekent elk begrip?',
           kind: 'match',
           pairs: [
             ['Procesinterlock', 'Beschermt machine en product'],
@@ -1838,10 +1834,10 @@ export default {
           why: 'Een procesinterlock beschermt de machine, een veiligheidsfunctie mensen. Een overbrugging zet een van beide uit en een HMI is het scherm bij één machine.',
         },
         {
-          q: 'Zet de stappen van een voorzichtige wijziging op volgorde.',
+          q: 'Je gaat het programma van een draaiende machine voorzichtig veranderen. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Een back-up van het programma maken', 'De wijziging in testmodus doen', 'Een ploeg draaien', 'Meten en met de oude situatie vergelijken'],
-          why: 'Eerst een back-up zodat je terug kunt, dan veilig testen, dan echt draaien, en pas dan meten en vergelijken.',
+          items: ['Een kopie van het huidige programma maken om op terug te vallen', 'Met die kopie achter de hand de wijziging in testmodus doen', 'Na een goede test een ploeg met de wijziging laten draaien', 'De cijfers van die ploeg met de oude situatie vergelijken'],
+          why: 'Eerst een back-up zodat je terug kunt, dan veilig testen, dan echt draaien, en dan de gemeten uitkomst van die ploeg vergelijken met hoe het was.',
         },
       ],
       situation: {
@@ -2169,7 +2165,7 @@ export default {
       said: 'Wat engineers zeggen: “Die hoog-hoog heeft ons zes keer voor niks stilgelegd. Prima, ga naar twee-uit-drie, maar het gaat via MOC en de C&E wordt dezelfde dag bijgewerkt.”',
       recall: [
         {
-          q: 'Een veiligheidsfunctie moet van SIL 1 naar SIL 2. Wat betekent dat voor het risico dat de functie moet wegnemen?',
+          q: 'Een veiligheidsfunctie heeft een SIL-niveau van 1 tot 4: hoe hoger, hoe zwaarder de eis. Eén functie moet van SIL 1 naar SIL 2. Wat vraagt dat van de functie?',
           options: [
             'De functie moet sneller ingrijpen, dus de reactietijd moet een stuk korter worden',
             'De operator krijgt meer tijd om het risico te beperken voor de functie moet ingrijpen',
@@ -2180,21 +2176,21 @@ export default {
           why: 'Het SIL volgt uit de risicoreductie die nodig is: 1 gedeeld door de faalkans bij aanspraak. Een hoger SIL vraagt dus een kleinere faalkans, bijvoorbeeld met betere sensoren, extra redundantie of vaker testen.',
         },
         {
-          q: 'Het team wil de enkele niveauschakelaar van een beveiliging vervangen door drie transmitters met 2oo3-stemming. Wat moet er gebeuren voordat de wijziging live gaat?',
+          q: 'Een beveiliging op een tank werkt nu met één niveauschakelaar. Het team wil drie meters, waarvan er twee het eens moeten zijn (2oo3). Wat moet er gebeuren voordat dit live gaat?',
           options: [
-            'Een MOC-beoordeling, met SIL, P&ID, C&E-matrix en proeftest bijgewerkt',
+            'Een wijzigingsbeoordeling (MOC), met berekening, schema’s en test bijgewerkt',
             'Een bericht aan de operators, want een veiligere beveiliging heeft geen toetsing nodig',
-            'De P&ID wordt getekend en de C&E-matrix blijft liggen tot de volgende HAZOP',
-            'De oude schakelaar wordt in het DCS overbrugd tot de nieuwe bewezen zijn',
+            'Het leidingschema wordt bijgewerkt, de rest wacht op de volgende risicostudie',
+            'De oude schakelaar wordt overbrugd tot de nieuwe meters bewezen zijn',
           ],
-          answer: 'Een MOC-beoordeling, met SIL, P&ID, C&E-matrix en proeftest bijgewerkt',
+          answer: 'Een wijzigingsbeoordeling (MOC), met berekening, schema’s en test bijgewerkt',
           why: 'Een wijziging aan een beveiliging gaat door management of change: de SIL-verificatie wordt opnieuw berekend, de P&ID, C&E-matrix en proeftestprocedure worden bijgewerkt en de beveiliging wordt vóór het opstarten getest. Een vergeten overbrugging is een faalwijze, geen stap.',
         },
         {
-          q: 'In een cause-and-effectmatrix staat een X waar rij PSHH 205 en kolom “P-101 stoppen” elkaar kruisen. Wat betekent dat?',
+          q: 'Een tabel van oorzaken en gevolgen (cause-and-effectmatrix) heeft een X bij rij PSHH 205, een schakelaar voor te hoge druk, en kolom “pomp P-101 stoppen”. Wat betekent die X?',
           hint: 'Denk aan de naam van de matrix. Wat staat er in de rijen en wat in de kolommen?',
           options: [
-            'P-101 trapt PSHH 205 uit als hij stopt',
+            'P-101 laat PSHH 205 trippen als hij stopt',
             'Als PSHH 205 tript, stopt P-101',
             'PSHH 205 is overbrugd tijdens het opstarten',
             'P-101 heeft geen eigen beveiliging',
@@ -2214,7 +2210,7 @@ export default {
           why: 'FC betekent fail closed: bij verlies van lucht of signaal drukt de veer hem dicht.',
         },
         {
-          q: 'Een operator reageert niet op een hoog-niveaualarm. Welke laag grijpt daarna als eerste in?',
+          q: 'Een tank heeft meerdere beveiligingen achter elkaar. Het niveau stijgt, het hoog-niveaualarm gaat af, maar de operator reageert niet. Wat grijpt daarna als eerste in?',
           options: [
             'De basisregeling in het DCS, die dan opnieuw ingrijpt',
             'Het instrumentele beveiligingssysteem, met eigen sensoren en klep',
@@ -2238,7 +2234,7 @@ export default {
           why: 'Eerst regelt het DCS, dan komt het alarm, dan grijpt het SIS in en als laatste ontlast de mechanica.',
         },
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een team werkt aan de beveiliging van een nieuwe procesinstallatie. Wat betekent elk begrip dat daarbij valt?',
           kind: 'match',
           pairs: [
             ['SIF', 'Een beveiligingsfunctie van sensor, logica en eindelement'],
@@ -2373,7 +2369,7 @@ export default {
           why: 'De regelafwijking is SP min PV. Staat PV boven SP, dan is die negatief, en een te warme tank heeft minder stoom nodig, dus de uitgang gaat omlaag.',
         },
         {
-          q: 'De PV zit ruim onder het SP en de uitgang staat vast op 100%. Wat zegt dat?',
+          q: 'In een regelkring zit de gemeten waarde (PV) al lang ruim onder de gewenste waarde (SP), en de uitgang van de regelaar staat vast op 100%. Wat zegt dat?',
           options: [
             'De regelaar moet opnieuw ingeregeld worden, met meer versterking en snellere I-actie',
             'De sensor is zeker kapot',
@@ -2431,7 +2427,7 @@ export default {
           why: 'Eerst meten, dan vergelijken, dan ingrijpen via de uitgang, en dan reageert het proces, waarna de sensor opnieuw meet.',
         },
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Je kijkt met een regeltechnicus hoe een temperatuur reageert als een klep verandert. Wat betekent elk begrip dat die daarbij gebruikt?',
           kind: 'match',
           pairs: [
             ['Dode tijd', 'De tijd voordat de PV begint te bewegen'],
@@ -2558,7 +2554,7 @@ export default {
       said: 'Wat engineers zeggen: “Voordat je aan de inregeling zit: zet hem in hand en geef de klep een stapje. Heel vaak is het een plakkende klep, niet de PID.”',
       recall: [
         {
-          q: 'Een niveauregeling werkt alleen met P. De operator verdubbelt de versterking omdat de regeling te traag reageert. De afwijking is hetzelfde als eerst. Wat gebeurt er?',
+          q: 'Een niveauregelaar gebruikt alleen P: hij verandert de klep evenredig met de afwijking. De operator verdubbelt de versterking. Wat gebeurt er bij dezelfde afwijking als eerst?',
           options: [
             'De verandering van de uitgang is even groot bij dezelfde afwijking, dus de klep reageert na een kortere wachttijd',
             'De verandering van de uitgang is twee keer zo groot bij dezelfde afwijking, dus de blijvende afwijking is weg',
@@ -2618,7 +2614,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke term aan wat hij doet.',
+          q: 'Een regelaar in de fabriek heeft de delen P, I en D en een beveiliging die anti-windup heet. Wat doet elk?',
           kind: 'match',
           pairs: [
             ['P', 'Reageert op de huidige afwijking'],
@@ -2629,7 +2625,7 @@ export default {
           why: 'P kijkt naar nu, I naar het verleden, D naar de verandering en anti-windup houdt I in toom als de actuator vastzit.',
         },
         {
-          q: 'Welke beelden op een trend wijzen op een kring die te agressief of instabiel is? Kies alle juiste antwoorden.',
+          q: 'Je kijkt op het scherm naar de grafiek van een regelkring. Welke beelden wijzen op een regelaar die te hard corrigeert of instabiel is? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De waarde kruipt in minuten naar het setpoint',
@@ -2770,7 +2766,7 @@ export default {
           why: 'Een staptest meet hoe het proces zelf op een uitgangsstap reageert. Corrigeert de regelaar mee, dan meet je een mengsel van proces en regelaar, en kloppen versterking en tijden niet.',
         },
         {
-          q: 'Een engineer regelt een PI-kring opnieuw in met lambda-tuning en verhoogt λ, terwijl de procesgetallen gelijk blijven. Wat gebeurt er?',
+          q: 'Bij lambda-tuning kies je een getal λ en bereken je daaruit de versterking Kc van de regelaar. Een engineer kiest λ groter, aan hetzelfde proces. Wat gebeurt er?',
           options: [
             'Kc stijgt en de kring regelt sneller uit',
             'Kc daalt en de kring regelt trager uit',
@@ -2803,14 +2799,14 @@ export default {
           why: 'Ku vinden betekent de kring met opzet laten slingeren, en de regels mikken op kwart-amplitude-uitdemping, wat doorschiet.',
         },
         {
-          q: 'Een DCS-autotuner doet de staptest voor je. Wat heeft hij nog steeds nodig om goede instellingen te geven?',
+          q: 'Een autotuner, software die de klep zelf verzet en de reactie meet, stelt een regelaar voor je in. Wat heeft hij nog steeds nodig om goede instellingen te geven?',
           options: [
-            'Een werkende klep en een rustig proces tijdens de test',
+            'Een klep die goed werkt en een rustig proces tijdens de hele test',
             'De instellingen van een vergelijkbare kring in een andere fabriek',
             'Een operator die de uitgang tijdens de test met de hand bijstuurt',
             'Een versterking die hoog genoeg is om de kring te laten slingeren',
           ],
-          answer: 'Een werkende klep en een rustig proces tijdens de test',
+          answer: 'Een klep die goed werkt en een rustig proces tijdens de hele test',
           why: 'De autotuner automatiseert de test, niet het oordeel. Plakt de klep of beweegt het proces tijdens de test, dan meet hij dat mee en rekent hij daar nette maar verkeerde instellingen uit.',
         },
       ],
@@ -2864,7 +2860,7 @@ export default {
       title: 'Kringprestaties: de kringen vinden die geld kosten',
       pre: [
         {
-          q: 'Een kring blijft slingeren, ook nadat je hem in hand op een vaste uitgang hebt gezet. Wat zegt dat?',
+          q: 'Een temperatuur slingert. Je zet de regelaar op hand met een vaste klepstand, maar het slingeren gaat gewoon door. Wat zegt dat?',
           options: [
             'De inregeling is te agressief voor deze kring',
             'De klep plakt en springt in stapjes',
@@ -2956,7 +2952,7 @@ export default {
       said: 'Wat regeltechnici zeggen: “Kom niet met een lijst van 240 kringen. Kom met de tien die geld kosten, met hun trends.”',
       recall: [
         {
-          q: 'Waarom kijkt een kringaudit naar het aandeel tijd dat een kring in normale stand staat?',
+          q: 'Bij een controle van alle regelkringen kijk je hoeveel van de tijd elke kring in zijn normale stand staat, meestal automaat. Waarom is dat belangrijk?',
           options: [
             'In normale stand is een kring makkelijker in te regelen dan in hand',
             'Een kring in hand betekent meestal dat de klep te groot is',
@@ -2967,7 +2963,7 @@ export default {
           why: 'In hand corrigeert de regelaar niet meer en houdt de operator de klepstand vast. Een kring die vaak in hand staat, laat verstoringen dus onbewaakt, en dat zie je terug in dit cijfer.',
         },
         {
-          q: 'Een audit vindt veel kringen met slechte cijfers. Welke pak je het eerst aan?',
+          q: 'Je hebt alle regelkringen van een fabriek nagemeten en veel ervan presteren slecht. Welke pak je het eerst aan?',
           options: [
             'De kringen op de bottleneck, op een kwaliteitsgrootheid en op energie',
             'De kringen die de meeste alarmen geven op het scherm van de operator',
@@ -2989,7 +2985,7 @@ export default {
           why: 'Een gedeelde periode wijst op één oorzaak, vaak een kring of plakkende klep, waarvan het slingeren overslaat op de rest.',
         },
         {
-          q: 'Voor welke situatie in een kringaudit kies je voorwaartskoppeling in plaats van het opnieuw inregelen van de kring?',
+          q: 'Een slecht lopende regelkring kun je opnieuw inregelen, maar soms voeg je beter voorwaartskoppeling toe. In welke situatie doe je dat?',
           options: [
             'Een klep die plakt en dan springt',
             'Een grote verstoring die je vroeg kunt meten',
@@ -3000,7 +2996,7 @@ export default {
           why: 'Voorwaartskoppeling corrigeert voor een gemeten verstoring voordat de PV beweegt; terugkoppeling alleen kan pas achteraf reageren.',
         },
         {
-          q: 'Een inregelactie ziet er maanden goed uit, en daarna gaan kringen weer in hand. Wat houdt de verbetering vast?',
+          q: 'Na een grote actie om regelaars opnieuw in te stellen gaat het maanden goed, en dan staan veel kringen weer op hand. Wat houdt de verbetering wel vast?',
           options: [
             'Een nieuwe, nog zwaardere inregelactie in het volgende jaar',
             'Een KPI voor kringgezondheid, een eigenaar en ingepland klepwerk',
@@ -3013,7 +3009,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk beeld in de data aan de waarschijnlijke diagnose.',
+          q: 'Je bekijkt de meetgegevens van een aantal regelkringen. Welke diagnose hoort bij elk beeld?',
           kind: 'match',
           pairs: [
             ['Slingert nog in hand', 'Een verstoring of een andere kring'],

@@ -243,7 +243,7 @@ export default {
           why: 'Het gewicht volgt uit wat huishoudens samen uitgeven. Bij dezelfde stijging trekt de grotere post het gemiddelde harder.',
         },
         {
-          q: 'Stel: de hypotheekrente stijgt fors, terwijl huren en huizenprijzen gelijk blijven. Wat gebeurt er rechtstreeks met de CPI door die renteverhoging?',
+          q: 'Stel: de hypotheekrente stijgt fors, terwijl huren en huizenprijzen gelijk blijven. De CPI is het cijfer dat de inflatie meet. Wat gebeurt er door die hogere rente rechtstreeks met de CPI?',
           hint: 'Ga na wat het CBS voor een koophuis meetelt, en wat niet.',
           options: ['Niets rechtstreeks, want rente zit niet in de CPI', 'Die stijgt, want maandlasten tellen mee als woonkosten', 'Die stijgt, omdat de toegerekende huur de hypotheek volgt', 'Die daalt, omdat mensen dan minder huizen kopen'],
           answer: 'Niets rechtstreeks, want rente zit niet in de CPI',
@@ -284,7 +284,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Wat zit in de CPI? Kies alle juiste.',
+          q: 'De CPI is het cijfer van het CBS dat de inflatie meet. Welke van deze posten tellen daarin mee? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per post of een huishouden iets verbruikt, of vermogen opbouwt of leent.',
           options: ['De huur van een appartement', 'De aankoopprijs van een koophuis', 'De rente op een autolening', 'Een bezoek aan de kapper', 'De toegerekende huur van een eigen woning'],
@@ -391,7 +391,7 @@ export default {
           why: 'De ECB beslist voor alle eurolanden samen. DNB denkt mee in de ECB, maar kiest geen eigen rente. Het kabinet heeft er geen knop voor.',
         },
         {
-          q: 'De ECB verhoogt de depositorente. Wat is de eerste schakel op weg naar jouw hypotheekrente?',
+          q: 'De Europese Centrale Bank (ECB) verhoogt de rente die ze zelf voor banken vaststelt. Wat is de eerste schakel op weg naar een hogere rente voor jouw hypotheek?',
           hint: 'Begin bij wie die depositorente als eerste krijgt.',
           options: ['De ECB stuurt banken een nieuw tarief voor hypotheken', 'Winkels passen hun prijzen aan de nieuwe rente aan', 'Geld stallen levert banken meer op, dus lenen wordt duurder', 'Werkgevers verhogen de lonen, dus lenen wordt duurder'],
           answer: 'Geld stallen levert banken meer op, dus lenen wordt duurder',
@@ -426,7 +426,7 @@ export default {
           options: ['Olie en gas worden er op de wereldmarkt snel goedkoper van', 'Het verkleint de kans dat dure energie in lonen en prijzen blijft hangen', 'Mensen krijgen meer spaarrente en betalen daar hun energierekening van', 'De economie groeit nog, dus die kan een verhoging wel dragen'],
           answer: 'Het verkleint de kans dat dure energie in lonen en prijzen blijft hangen',
           close: 'De economie groeit nog, dus die kan een verhoging wel dragen',
-          why: 'Dat de economie het kan dragen, maakt verhogen mogelijk, maar zegt niet waar het goed voor is. Het argument is dat een eenmalige schok geen blijvende inflatie mag worden. Of dat de kosten waard is, blijft een afweging.',
+          why: 'Het argument is dat een eenmalige schok geen blijvende inflatie mag worden. Dat de economie het kan dragen, zegt niet waar verhogen goed voor is; het is een goed antwoord aan wie vreest dat de verhoging te veel schade doet. Of het de kosten waard is, blijft een afweging.',
         },
       ],
       practice: [
@@ -574,13 +574,13 @@ export default {
           why: 'Een kleine inflatie houdt ruimte tussen het doel en dalende prijzen. Rente, loonsverhoging en geldgroei kunnen bij nul procent inflatie gewoon bestaan.',
         },
         {
-          q: 'Een manager zegt: “Maak het doel 3 procent, dan is het probleem opgelost.” Wat is volgens tegenstanders het beste argument daartegen?',
+          q: 'De inflatie is hoog. Een manager zegt: “Laat de ECB haar inflatiedoel van 2 naar 3 procent verhogen, dan is het probleem opgelost.” Wat is volgens tegenstanders het beste argument daartegen?',
           kind: 'best',
           hint: 'Waarom werkt een doel eigenlijk?',
           options: ['Wie het doel verschuift tijdens de strijd, verliest vertrouwen', 'Met 3 procent verliest spaargeld sneller zijn waarde', 'Met 3 procent mag de centrale bank de rente niet verlagen', 'Het Europese verdrag legt het doel letterlijk vast op 2 procent'],
           answer: 'Wie het doel verschuift tijdens de strijd, verliest vertrouwen',
           close: 'Met 3 procent verliest spaargeld sneller zijn waarde',
-          why: 'Het spaarargument klopt, maar voor tegenstanders is de kern het vertrouwen. Voorstanders vinden de extra ruimte belangrijker. Het verdrag noemt geen getal: dat koos de ECB zelf.',
+          why: 'De manager wil het doel tijdens de strijd verschuiven, en voor tegenstanders raakt dat het vertrouwen. Het spaarargument klopt ook, en past in een gesprek over wat inflatie met spaargeld doet. Voorstanders vinden de extra ruimte belangrijker. Het verdrag noemt geen getal: dat koos de ECB zelf.',
         },
         {
           q: 'IMF-onderzoekers vonden dat hogere winsten bijna de helft van de prijsstijging in de eurozone sinds begin 2022 verklaarden. Wat mag je daaruit afleiden?',
@@ -614,7 +614,7 @@ export default {
           why: 'Een tweederonde-effect maakt van een eenmalige schok blijvende inflatie. Daarom let de ECB op lonen en op verwachtingen.',
         },
         {
-          q: 'Koppel elk standpunt aan zijn argument.',
+          q: 'De ECB mikt op 2 procent inflatie. Niet iedereen vindt dat het beste doel. Koppel elk standpunt aan zijn argument.',
           kind: 'match',
           hint: 'Vraag per standpunt welk probleem het wil oplossen of voorkomen.',
           pairs: [

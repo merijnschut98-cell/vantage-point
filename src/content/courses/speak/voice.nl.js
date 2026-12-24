@@ -119,19 +119,18 @@ export default {
           why: 'Een pauze geeft de luisteraar tijd en laat het belangrijke opvallen. Een korte stilte leest meestal als rust, niet als verlies van de draad.',
         },
         {
-          q: 'Zet de stappen van je tempometing in de goede volgorde.',
+          q: 'Je doet je eerste tempometing: je neemt jezelf op, en de app laat zien hoe snel je praat en waar je pauzeert. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Lees de vaste tekst hardop in je eigen tempo',
             'Bekijk je pauzes en lettergrepen per seconde',
-            'Luister je opname terug',
-            'Bewaar het als je basislijn voor later',
+            'Luister terug of je hoort wat je in de app zag',
+            'Bewaar het als basislijn, met erbij wat je bij het luisteren hoorde',
           ],
           why: 'Eerst opnemen, dan kijken, dan luisteren, en pas daarna bewaren als punt om latere opnames mee te vergelijken.',
         },
         {
-          q: 'Je ziet je beeld en je getal ligt hoger dan dat van een collega. Wat is de beste volgende stap?',
-          kind: 'best',
+          q: 'Je hebt jezelf opgenomen en ziet in de app hoe snel je praat. Je getal is hoger dan dat van een collega. Wat is de beste volgende stap?',
           options: [
             'Terugluisteren en kijken wat er voor jou verandert',
             'Zo traag gaan praten als de collega met het lagere getal',
@@ -139,7 +138,6 @@ export default {
             'Stoppen met opnemen tot je tempo flink lager ligt',
           ],
           answer: 'Terugluisteren en kijken wat er voor jou verandert',
-          close: 'Zo traag gaan praten als de collega met het lagere getal',
           why: 'Telefoons, kamers en stemmen verschillen: een getal van een ander is geen doel. Jij vergelijkt met je eigen vorige opname.',
         },
       ],
@@ -272,10 +270,10 @@ export default {
           ],
           answer: 'Even stil zijn, “de levering is vrijdag” zeggen, weer stil zijn',
           close: 'De zin duidelijk harder zeggen dan de rest en meteen doorpraten',
-          why: 'Een stilte voor en na zet het kernpunt apart. Harder praten helpt een beetje, maar zonder ruimte erna blijft het niet hangen.',
+          why: 'Een stilte voor en na zet het kernpunt apart, en dan blijft het hangen. Harder praten helpt een beetje, en is goed als ze je achterin niet verstaan. Maar wie meteen doorpraat, geeft niemand tijd om de vrijdag te onthouden.',
         },
         {
-          q: 'Koppel wat je ziet of hoort aan wat het in de oefentekst betekent.',
+          q: 'Je oefent met een tekst om stiltes te plaatsen waar je ze wilt. Wat betekent elk van deze dingen daarbij?',
           kind: 'match',
           pairs: [
             ['Een streep in de tekst', 'Houd hier een tel stil'],
@@ -300,8 +298,7 @@ export default {
           why: 'Een stilte houdt je beurt vast zonder geluid. Een ander opvulwoord blijft een opvuller.',
         },
         {
-          q: 'Daans tweede opname heeft niet meer pauzes dan de eerste, maar klinkt beter. Wat is de beste verklaring?',
-          kind: 'best',
+          q: 'Daan neemt zijn weekupdate twee keer op. De tweede keer pauzeert hij niet vaker dan de eerste, maar het klinkt beter. Wat is de beste verklaring?',
           options: [
             'De pauzes staan nu op de plek van zijn kernpunt',
             'Daan praat nu veel trager dan bij de eerste opname',
@@ -309,7 +306,6 @@ export default {
             'De tweede opname is korter dan de eerste geworden',
           ],
           answer: 'De pauzes staan nu op de plek van zijn kernpunt',
-          close: 'Daan praat nu veel trager dan bij de eerste opname',
           why: 'Het gaat om waar de pauzes staan, niet om hoeveel het er zijn. Ze staan nu voor en na wat hij wil dat ze onthouden.',
         },
       ],
@@ -429,7 +425,7 @@ export default {
           ],
           answer: 'Vlot door de context, trager met stilte op het besluit',
           close: 'Overal rustig en gelijk, zodat niets te snel voorbijgaat',
-          why: 'Verschil in tempo laat horen wat telt. Overal even rustig is beter dan gejaagd, maar dan valt het besluit niet op.',
+          why: 'Je hebt een besluit nodig, en verschil in tempo laat horen dat het daarom gaat. Overal even rustig is beter dan gejaagd, en past bij een uitleg waarin elk deel even zwaar telt. Hier valt je besluit dan niet op.',
         },
         {
           q: 'Een collega vraagt in het overleg hoe lang de ombouw duurt. Wat doe je als eerste, nog voor je antwoordt?',
@@ -457,7 +453,7 @@ export default {
           why: 'Context zonder risico mag vlot. Wat ze moeten onthouden of beantwoorden krijgt tijd.',
         },
         {
-          q: 'In het voorbeeld ging het verzoek net zo snel als de context. Wat is de beste aanpassing?',
+          q: 'Je hebt twee minuten bij het management. Eerst vertel je wat er speelt, dan vraag je om een extra dienst. In je opname zeg je dat verzoek net zo snel als de rest. Wat is de beste aanpassing?',
           kind: 'best',
           options: [
             'Het verzoek trager zeggen, met stilte ervoor en erna',
@@ -467,7 +463,7 @@ export default {
           ],
           answer: 'Het verzoek trager zeggen, met stilte ervoor en erna',
           close: 'Ook de context trager zeggen, zodat ze goed kunnen volgen',
-          why: 'Het verschil in tempo laat het verzoek opvallen. Alles trager dempt dat verschil, en herhalen kost tijd zonder dat de stilte werkt.',
+          why: 'Het verschil in tempo laat het verzoek opvallen. De context trager zeggen is goed als die nieuw of lastig is voor je publiek, maar dan klinkt alles weer even snel. Herhalen kost tijd zonder dat de stilte werkt.',
         },
       ],
       practice: [
@@ -587,7 +583,7 @@ export default {
           ],
           answer: 'Twee tellen stil zijn en dan rustig antwoorden',
           close: 'Meteen antwoorden, zodat je zeker en krachtig klinkt',
-          why: 'Een korte stilte geeft je ruimte om te kiezen en klinkt overwogen. Meteen antwoorden lijkt zeker, maar vergroot de kans op een gejaagd antwoord. Bij ja-neevragen in tien talen kwam zelfs in het traagste, Deens, het antwoord gemiddeld na een halve seconde. Twee tellen is veel langer. Geen wonder dat het voor jou eeuwig duurt.',
+          why: 'De vraag is scherp, en een korte stilte geeft je ruimte om te kiezen. Meteen antwoorden is prima bij een simpel feit, maar vergroot hier de kans op een gejaagd antwoord. Bij ja-neevragen in tien talen kwam zelfs in het traagste, Deens, het antwoord gemiddeld na een halve seconde. Geen wonder dat twee tellen eeuwig voelt.',
         },
         {
           q: 'Je spreekt voor een internationaal team in een videogesprek. Wat helpt? Kies alle juiste antwoorden.',
@@ -597,7 +593,7 @@ export default {
           why: 'Anderstalige luisteraars en vertraging vragen meer tijd per groep. Sneller praten en taalgrappen maken het moeilijker.',
         },
         {
-          q: 'Zet in de goede volgorde hoe je je tempoprofiel gebruikt.',
+          q: 'Je wilt over de weken zien hoe je tempo en je pauzes veranderen, met je eigen opnames. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Neem een basislijn op met de vaste tekst',
@@ -608,7 +604,7 @@ export default {
           why: 'Je vergelijkt alleen met je eigen basislijn, met dezelfde tekst, en eindigt met één gewoonte in plaats van een stapel getallen.',
         },
         {
-          q: 'Koppel de keuze aan wat ze meestal doet.',
+          q: 'Een stilte kan in een gesprek verschillende dingen doen. Wat doet ze meestal in elk van deze gevallen?',
           kind: 'match',
           pairs: [
             [
@@ -628,8 +624,7 @@ export default {
           why: 'Stilte werkt als je haar kiest en afstemt. Bij tijdsdruk wordt ze zelf een bron van druk.',
         },
         {
-          q: 'In het voorbeeld vraagt iemand scherp wie het besluit neemt. Wat is de beste reactie van de captain?',
-          kind: 'best',
+          q: 'Jij bent captain en vertelt je team dat de pauzetijden verschuiven. Iemand vraagt scherp: “En wie bepaalt dat?” Wat is je beste reactie?',
           options: [
             'Twee tellen stil zijn en dan rustig zeggen wie beslist',
             'Meteen uitleggen waarom de planning geen andere keuze liet',
@@ -637,7 +632,6 @@ export default {
             'De vraag zachtjes negeren en verdergaan met het rooster',
           ],
           answer: 'Twee tellen stil zijn en dan rustig zeggen wie beslist',
-          close: 'Meteen uitleggen waarom de planning geen andere keuze liet',
           why: 'De stilte laat zien dat je de vraag serieus neemt en niet in de verdediging schiet. Een snel verweer klinkt als schuld, negeren kost vertrouwen.',
         },
       ],
@@ -789,7 +783,6 @@ export default {
         },
         {
           q: 'Je update klinkt vlak. Wat is de beste eerste stap?',
-          kind: 'best',
           options: [
             'Je stem laten bewegen op het woord dat telt',
             'Overal harder praten',
@@ -797,11 +790,10 @@ export default {
             'Je toon de hele update hoger zetten',
           ],
           answer: 'Je stem laten bewegen op het woord dat telt',
-          close: 'Overal harder praten',
           why: 'Beweging op het kernwoord geeft de luisteraar iets om te volgen. Harder praten maakt alles luider, maar niet levendiger.',
         },
         {
-          q: 'Wat klopt over de sirene? Kies alle juiste antwoorden.',
+          q: 'Je doet de stemoefening die de sirene heet, om te zien hoe ver je toonhoogte kan bewegen. Wat klopt daarover? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Je glijdt vloeiend omhoog en omlaag',
@@ -817,13 +809,13 @@ export default {
           why: 'Een vloeiende lijn zonder knijpen is de oefening. Knijpen of doorzetten bij pijn schaadt je stem en leert je niets.',
         },
         {
-          q: 'Zet de stappen van je toonmeting in de goede volgorde.',
+          q: 'Je laat de app meten hoe ver je stem van laag naar hoog kan. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Zeg een zachte sirene op “oe”',
             'Kijk hoeveel halve tonen je stem bewoog',
-            'Luister je opname terug',
-            'Noteer je getal om later mee te vergelijken',
+            'Luister terug of je hoort wat de app liet zien',
+            'Noteer je getal, met erbij wat je bij het terugluisteren hoorde',
           ],
           why: 'Eerst opnemen, dan kijken, dan luisteren, en pas daarna bewaren als punt om latere opnames mee te vergelijken.',
         },
@@ -951,7 +943,7 @@ export default {
           why: 'De klemtoon hoort op het woord dat antwoord geeft op wat de luisteraar wil weten. Hier is dat het moment.',
         },
         {
-          q: 'Wat is de beste manier om een kernwoord te laten opvallen?',
+          q: 'Je praat met vijf mensen in een stille kamer. Wat is de beste manier om een kernwoord te laten opvallen?',
           kind: 'best',
           options: [
             'Een lichte stijging in toon en het woord iets langer houden',
@@ -961,7 +953,7 @@ export default {
           ],
           answer: 'Een lichte stijging in toon en het woord iets langer houden',
           close: 'Het woord veel harder zeggen dan de rest',
-          why: 'Hoogte en lengte laten een woord opvallen zonder dat je stem moe of boos klinkt. Alleen harder gaan is het minst bruikbaar.',
+          why: 'Hoogte en lengte laten een woord opvallen zonder dat je boos klinkt, en in een stille kamer is dat genoeg. Harder praten is goed als er lawaai is; hier schrikken de vijf eerder van je volume dan dat ze het woord onthouden.',
         },
         {
           q: 'Wat doe je bij de oefening “eerst vlak, dan met melodie”? Kies alle juiste antwoorden.',
@@ -992,8 +984,7 @@ export default {
           why: 'Klemtoon is een contrast. Zonder rustige woorden eromheen is er niets om uit te springen.',
         },
         {
-          q: 'Lotte leest opnieuw, nu met klemtoon, en haar getal wordt groter. Wat is de beste conclusie?',
-          kind: 'best',
+          q: 'Lotte leest een bericht twee keer. De tweede keer legt ze nadruk op de kernwoorden, en de app laat zien dat haar toon meer bewoog. Wat kan ze daaruit concluderen?',
           options: [
             'Haar stem bewoog meer; of het beter klinkt, hoort ze straks terug',
             'Een groter getal betekent dat de opname duidelijk beter is geworden',
@@ -1001,14 +992,13 @@ export default {
             'Het getal zegt niets, dus ze hoeft niet terug te luisteren',
           ],
           answer: 'Haar stem bewoog meer; of het beter klinkt, hoort ze straks terug',
-          close: 'Een groter getal betekent dat de opname duidelijk beter is geworden',
           why: 'Het getal laat beweging zien, niet kwaliteit. Dat oordeel geef je zelf, met je oren.',
         },
       ],
       practice: [
         {
           hint: 'Kijk eerst wat je team al weet voordat jij begint te praten.',
-          q: 'Je team weet dat er een proef liep en dat er een levering gepland stond. Jij leest voor: “De proef is gelukt, maar de levering komt later.” Je mag hoogstens twee woorden vet maken. Welke? Kies alle juiste antwoorden.',
+          q: 'Je team weet dat er een proef liep en dat er een levering gepland stond. Jij leest voor: “De proef is gelukt, maar de levering komt later.” Welke twee woorden zijn voor hen nieuw en maak je vet? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['“proef”', '“gelukt”', '“levering”', '“later”', '“maar”'],
           answers: ['“gelukt”', '“later”'],
@@ -1153,7 +1143,6 @@ export default {
         },
         {
           q: 'Het verzoek “kunnen we morgen even de planning doornemen?” stijgt aan het eind. Wat is de beste manier om het sterker te maken?',
-          kind: 'best',
           options: [
             'Een mededeling met een dalend einde, dan een korte vraag',
             'Dezelfde vraag harder en met meer nadruk zeggen',
@@ -1161,14 +1150,13 @@ export default {
             'Er “misschien” aan toevoegen, om het vriendelijk te houden',
           ],
           answer: 'Een mededeling met een dalend einde, dan een korte vraag',
-          close: 'Dezelfde vraag harder en met meer nadruk zeggen',
           why: 'De mededeling zegt wat je wilt, de vraag laat ruimte. Harder zeggen verandert het einde niet.',
         },
         {
-          q: 'Zet de stappen van je oefening in de goede volgorde.',
+          q: 'Je oefent om een zin zo te zeggen dat hij klinkt alsof hij af is. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Zeg de zin',
+            'Begin je zin op je gewone toon',
             'Laat je stem op het laatste woord zakken, alsof je een punt zet',
             'Houd een tel stil',
             'Luister terug of het einde afgerond klonk',
@@ -1290,8 +1278,7 @@ export default {
       said: 'Wat ervaren sprekers zeggen: “Ik begin nu altijd op mijn eigen toon, en de rest volgt.”',
       recall: [
         {
-          q: 'Wat gebeurt er vaak met je stem onder spanning? Wat is de beste reactie?',
-          kind: 'best',
+          q: 'Je bent gespannen, vlak voordat je iets gaat zeggen. Wat gebeurt er dan vaak met je stem, en wat helpt?',
           options: [
             'Je stem stijgt; adem uit en begin op je eigen toon',
             'Je stem zakt; ga hoger praten om de toon goed te maken',
@@ -1299,11 +1286,10 @@ export default {
             'Je stem wordt luider; praat zachter op je toon',
           ],
           answer: 'Je stem stijgt; adem uit en begin op je eigen toon',
-          close: 'Je stem blijft gelijk; je toon verandert niet',
           why: 'Spanning tilt je toon op. Uitademen en op je eigen toon beginnen is de reset.',
         },
         {
-          q: 'Koppel de boodschap aan de melodie die erbij past.',
+          q: 'Je melodie kan bij je boodschap passen of ertegenin gaan. Wat hoort bij elk van deze?',
           kind: 'match',
           pairs: [
             ['Een besluit of slecht nieuws', 'Lager, trager, weinig beweging'],
@@ -1330,8 +1316,7 @@ export default {
           why: 'Elke taal heeft eigen melodie. Wie de eigen melodie meeneemt, klinkt voor anderen soms anders dan bedoeld.',
         },
         {
-          q: 'Je leest de boodschap twee keer. Wat is de beste manier om de tweede versie te doen?',
-          kind: 'best',
+          q: 'Je oefent één boodschap twee keer: eerst met gewicht, alsof het slecht nieuws is, dan met energie, alsof je iets leuks aftrapt. Wat doe je de tweede keer anders?',
           options: [
             'Meer beweging in je stem en een tikje sneller',
             'Veel harder praten dan de eerste keer',
@@ -1339,17 +1324,16 @@ export default {
             'Op dezelfde toon blijven, maar met een glimlach',
           ],
           answer: 'Meer beweging in je stem en een tikje sneller',
-          close: 'Veel harder praten dan de eerste keer',
           why: 'Energie zit in beweging en tempo, niet in luidheid. Trager en lager is de versie voor gewicht.',
         },
         {
-          q: 'Zet in de goede volgorde hoe je je melodieprofiel opbouwt.',
+          q: 'Je wilt ontdekken hoe je stem meestal op en neer gaat als je praat. Zet de stappen over een paar weken in de goede volgorde.',
           kind: 'order',
           items: [
             'Neem steeds dezelfde tekst op',
             'Bekijk na een paar weken wat steeds terugkomt',
             'Kies één gewoonte om te houden',
-            'Neem daarna dezelfde tekst weer op en vergelijk',
+            'Neem daarna weer op, met die gewoonte, en vergelijk',
           ],
           why: 'Een profiel zit in wat steeds terugkomt over weken, niet in één dag. Eindig met één gewoonte in plaats van een stapel getallen.',
         },
@@ -1502,7 +1486,6 @@ export default {
         },
         {
           q: 'Tijdens de lange “aaa” voel je dat het knijpt in je keel. Wat is de beste reactie?',
-          kind: 'best',
           options: [
             'Doorduwen tot de lucht op is',
             'Nog dieper inademen en het daarna net iets langer volhouden',
@@ -1510,7 +1493,6 @@ export default {
             'Harder gaan, dan knijpt het minder',
           ],
           answer: 'Stoppen, rustig doorademen en zachter opnieuw proberen',
-          close: 'Nog dieper inademen en het daarna net iets langer volhouden',
           why: 'Knijpen, pijn of een licht gevoel in je hoofd zijn signalen om te stoppen. De oefening gaat om een gemakkelijke luchtstroom, niet om de laatste seconde.',
         },
         {
@@ -1526,8 +1508,7 @@ export default {
           why: 'Eerst het lichaam losmaken en rustig ademen, dan zacht geluid maken, en pas daarna een zin met een ruime mond.',
         },
         {
-          q: 'Jorn ziet dat zijn aaa korter duurt dan zijn sss. Wat is voor hem de beste conclusie?',
-          kind: 'best',
+          q: 'Jorn meet hoe lang hij na één inademing een ontspannen ‘sss’ aanhoudt, en daarna een ‘aaa’. Zijn ‘aaa’ duurt korter. Wat kan hij het best doen?',
           options: [
             'Hij moet zijn longen dagelijks trainen tot de twee getallen gelijk zijn',
             'Hij let op spanning in schouders en keel en vergelijkt met gisteren',
@@ -1535,7 +1516,6 @@ export default {
             'Hij neemt een veel diepere adem, zodat hij langer kan',
           ],
           answer: 'Hij let op spanning in schouders en keel en vergelijkt met gisteren',
-          close: 'Hij neemt een veel diepere adem, zodat hij langer kan',
           why: 'Het getal is geen norm. Jorn vergelijkt met zichzelf en kijkt waar hij spant, want dat is wat hij kan veranderen.',
         },
       ],
@@ -1673,7 +1653,7 @@ export default {
           why: 'Een ademgroep valt meestal samen met een denkgroep, zodat adem en betekenis bij elkaar blijven.',
         },
         {
-          q: 'Waar adem je het best? Kies alle juiste antwoorden.',
+          q: 'Je leest een tekst hardop voor. Op welke plekken adem je het best? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Midden tussen een lidwoord en zijn zelfstandig naamwoord',
@@ -1698,7 +1678,6 @@ export default {
         },
         {
           q: 'Midden in je update raak je buiten adem. Wat is de beste aanpak voor de volgende keer?',
-          kind: 'best',
           options: [
             'Harder en sneller praten tot het einde',
             'Een extra ademplek op een zinsgrens in het lange stuk zetten',
@@ -1706,7 +1685,6 @@ export default {
             'De hele tekst zachter lezen',
           ],
           answer: 'Een extra ademplek op een zinsgrens in het lange stuk zetten',
-          close: 'Voor je begint extra diep inademen, zodat je lucht tot het eind reikt',
           why: 'Een extra ademplek lost het echte probleem op: het stuk is te lang voor één adem. Dieper inademen verlengt het stuk nauwelijks.',
         },
         {
@@ -1722,7 +1700,7 @@ export default {
           why: 'Wat kort is en aan een vast moment hangt, doe je vaker dan een lange oefening die je moet inplannen.',
         },
         {
-          q: 'Koppel elk signaal aan wat het betekent in Fatma’s tekst.',
+          q: 'Fatma leest haar weekupdate voor, met streepjes op de plekken waar ze wil ademen. Wat betekent elk van deze dingen?',
           kind: 'match',
           pairs: [
             ['Je tempo versnelt in een stuk', 'Het stuk is waarschijnlijk te lang voor één adem'],
@@ -1883,7 +1861,6 @@ export default {
         {
           hint: 'Vraag bij elke keuze wat de luisteraar ervan zou merken.',
           q: 'Midden in je update merk je dat je gejaagd klinkt. Wat is de beste herstart?',
-          kind: 'best',
           options: [
             'Sneller praten om de tijd in te halen',
             'Jezelf kort excuseren en de zin helemaal opnieuw beginnen',
@@ -1891,7 +1868,6 @@ export default {
             'Je adem inhouden tot je rustig bent',
           ],
           answer: 'Zin afmaken, twee tellen stil, rustig uit- en inademen',
-          close: 'Jezelf kort excuseren en de zin helemaal opnieuw beginnen',
           why: 'Een stilte met een rustige adem klinkt als een pauze en kost je geen geloofwaardigheid. Een excuus trekt juist de aandacht naar je zenuwen.',
         },
         {
@@ -1919,7 +1895,7 @@ export default {
       practice: [
         {
           hint: 'Kijk per collega welke getallen over welk deel van de adem gaan.',
-          q: 'Collega’s tellen hun adem voor een overleg. Wie doet de lange uitademing? Kies alle juiste antwoorden.',
+          q: 'Collega’s willen voor een overleg rustiger worden en tellen hun adem. Wie ademt op de manier die daarbij helpt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Sam: drie tellen in en vijf tellen uit',
@@ -2068,7 +2044,6 @@ export default {
         },
         {
           q: 'Je bent al meer dan drie weken schor. Wat is de beste volgende stap?',
-          kind: 'best',
           options: [
             'Meer water drinken en doorgaan zoals je deed',
             'Naar de huisarts gaan, die zo nodig doorverwijst',
@@ -2076,7 +2051,6 @@ export default {
             'Een paar dagen helemaal niet praten en dan weer zien',
           ],
           answer: 'Naar de huisarts gaan, die zo nodig doorverwijst',
-          close: 'Een paar dagen helemaal niet praten en dan weer zien',
           why: 'Schor blijven langer dan ongeveer drie weken is een reden voor een arts, ook als je je verder goed voelt. Wachten of doorzetten lost het niet op.',
         },
         {
@@ -2091,13 +2065,13 @@ export default {
           why: 'Dichtbij is de afstand kleiner, dus je stem hoeft minder te overbruggen. Het lawaai zelf blijft hetzelfde.',
         },
         {
-          q: 'Zet de stappen van je ochtend-en-avondvergelijking in de goede volgorde.',
+          q: 'Je wilt weten of je stem na een werkdag anders klinkt dan ’s ochtends. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Neem ’s ochtends de sirene op',
             'Doe aan het eind van de dag dezelfde sirene op dezelfde plek',
             'Bekijk de twee beelden naast elkaar',
-            'Luister of het eind van de dag zwakker of ruwer klinkt',
+            'Luister of je dat verschil ook zelf hoort: zwakker of ruwer',
           ],
           why: 'Eerst twee opnames op dezelfde manier, dan naast elkaar kijken en tot slot zelf luisteren, want de app meet niet medisch.',
         },
@@ -2248,7 +2222,7 @@ export default {
           why: 'Volume is alleen hoe hard je klinkt. Projectie en klank gaan over hoe goed je stem de luisteraar bereikt.',
         },
         {
-          q: 'Hoe herken je een stem naar voren?',
+          q: 'Sprekers zeggen dat je stem “naar voren” moet zitten, dan draagt hij beter. Waaraan merk je dat dat zo is?',
           options: [
             'Je keel voelt strak en je stem klinkt hard',
             'Je neuriet zo hard mogelijk en voelt het in je borst',
@@ -2260,7 +2234,6 @@ export default {
         },
         {
           q: 'Een collega praat hard maar is slecht te verstaan. Wat is de beste tip?',
-          kind: 'best',
           options: [
             'Voorstellen de kaak los te laten en medeklinkers scherp te zetten',
             'Voorstellen nog wat harder te praten, zodat het boven het lawaai uitkomt',
@@ -2268,7 +2241,6 @@ export default {
             'Voorstellen de woorden sneller uit te spreken',
           ],
           answer: 'Voorstellen de kaak los te laten en medeklinkers scherp te zetten',
-          close: 'Voorstellen nog wat harder te praten, zodat het boven het lawaai uitkomt',
           why: 'Wie hard maar onduidelijk praat, mist meestal losse kaak en scherpe medeklinkers. Nog harder praten verandert dat niet.',
         },
         {
@@ -2285,7 +2257,7 @@ export default {
           why: 'Een losse kaak en actieve lippen en tong maken de medeklinkers scherp. Een bijna gesloten mond of haast maakt ze juist slap.',
         },
         {
-          q: 'Zet de stappen van de afstandsoefening in de goede volgorde.',
+          q: 'Je oefent met één zin hoe je stem verder komt zonder te schreeuwen. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Lees de zin alsof je tegen iemand naast je praat',
@@ -2296,7 +2268,7 @@ export default {
           why: 'Je gaat van dichtbij naar ver weg, zodat je voelt wat er verandert, en luistert pas aan het eind terug.',
         },
         {
-          q: 'Wat leert Emre van zijn opname?',
+          q: 'Emre zegt dezelfde zin op drie afstanden. Bij de verste gaat hij eerst schreeuwen. Dan ademt hij rustig en doet zijn kaak meer open, en dat klinkt beter. Wat leert hij hiervan?',
           options: [
             'Verder weg vraagt duidelijker, niet harder',
             'Hij moet voortaan zachter praten',
@@ -2311,7 +2283,6 @@ export default {
         {
           hint: 'Scheid wat je stem klank geeft van wat een letter herkenbaar maakt.',
           q: 'Bij een collega vallen de t en de k vaak weg. Hij wil daarom gaan oefenen “vanuit zijn keel”. Wat is het beste advies?',
-          kind: 'best',
           options: [
             'Oefen met je keel, want daar krijgen die letters hun vorm',
             'Oefen met je adem, want meer lucht maakt een t en k vanzelf scherp',
@@ -2319,7 +2290,6 @@ export default {
             'Oefen met je tong en een losse kaak, want je tong maakt deze klanken',
           ],
           answer: 'Oefen met je tong en een losse kaak, want je tong maakt deze klanken',
-          close: 'Oefen met je adem, want meer lucht maakt een t en k vanzelf scherp',
           why: 'De t maak je met je tongpunt net achter je boventanden, de k met je achtertong tegen je gehemelte, en een losse kaak geeft de tong ruimte. Keel en neus geven klank, en meer lucht maakt een slappe t niet scherp.',
         },
       ],
@@ -2452,7 +2422,6 @@ export default {
         },
         {
           q: 'Je wilt scherper spreken, maar het voelt overdreven. Wat is de beste oefening?',
-          kind: 'best',
           options: [
             'Vooral zachter en langzamer praten',
             'Sneller praten, zodat het vanzelf strakker en scherper gaat klinken',
@@ -2460,7 +2429,6 @@ export default {
             'Een paar zinnen overarticuleren en ze dan normaal herhalen',
           ],
           answer: 'Een paar zinnen overarticuleren en ze dan normaal herhalen',
-          close: 'Sneller praten, zodat het vanzelf strakker en scherper gaat klinken',
           why: 'Overdrijven in de oefening vergroot wat je spieren durven. Daarna zeg je dezelfde zinnen normaal en klinken ze scherper.',
         },
         {
@@ -2470,12 +2438,12 @@ export default {
             'Lees de zin langzaam met scherpe medeklinkers',
             'Herhaal tot elk woord helder is',
             'Maak het tempo pas dan wat sneller',
-            'Luister terug of elke medeklinker er was',
+            'Luister terug of je ook sneller nog elke medeklinker hoort',
           ],
           why: 'Eerst langzaam en goed, dan het tempo opvoeren en pas daarna terugluisteren of de medeklinkers er nog waren.',
         },
         {
-          q: 'Wat helpt je einden sterk te houden? Kies alle juiste antwoorden.',
+          q: 'Je wilt dat de laatste woorden van je zinnen goed te horen zijn en blijven hangen. Wat helpt daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Doorademen tot het laatste woord',
@@ -2488,7 +2456,7 @@ export default {
           why: 'Doorademen en de laatste medeklinker afmaken houden het woord helder, en de stilte erna laat het landen. Inslikken of langer worden werkt tegen je.',
         },
         {
-          q: 'Wat laat de app zien bij het lezen met sterke einden?',
+          q: 'Je leest in de app een tekst om te oefenen dat je zinnen tot het eind goed klinken. Wat laat de app daarna zien?',
           options: [
             'Of je woorden aan het eind verstaanbaar waren voor de luisteraar',
             'Hoeveel decibel je volume in totaal haalde',
@@ -2499,7 +2467,7 @@ export default {
           why: 'De app vergelijkt je eigen einden met je eigen midden. Of woorden verstaanbaar zijn en hoeveel decibel je haalt, kan hij niet horen.',
         },
         {
-          q: 'Koppel elk probleem aan wat Lotte ermee doet.',
+          q: 'Lotte oefent om duidelijk te spreken. Wat hoort bij elk van deze drie dingen?',
           kind: 'match',
           pairs: [
             ['Einden te zacht', 'Doorademen en de laatste medeklinker afmaken'],
@@ -2512,7 +2480,7 @@ export default {
       practice: [
         {
           hint: 'Denk bij elk onderdeel aan wat de achterste rij nodig heeft om het slotwoord te verstaan.',
-          q: 'Je leest een tekst met sterke einden. Koppel elk onderdeel aan wat je ermee doet.',
+          q: 'Je oefent een tekst waarbij elke zin tot het eind goed moet klinken. Wat doe je met elk van deze dingen?',
           kind: 'match',
           pairs: [
             ['Je toon', 'Mag dalen, zodat het afgerond klinkt'],
@@ -2665,7 +2633,6 @@ export default {
         },
         {
           q: 'Je geeft een presentatie in een zaal met veel galm. Wat is de beste aanpak voor je stem?',
-          kind: 'best',
           options: [
             'Zo snel mogelijk door je tekst gaan',
             'Zachter praten, zodat de galm in de zaal minder hard terugkaatst',
@@ -2673,11 +2640,10 @@ export default {
             'Naar je scherm kijken en harder praten',
           ],
           answer: 'Iets langzamer praten met pauzes, gericht op de achterste rij',
-          close: 'Zachter praten, zodat de galm in de zaal minder hard terugkaatst',
           why: 'Pauzes laten de galm uitsterven en een gerichte stem bereikt de achterste rij. Zachter praten maakt je stem vooral zwakker.',
         },
         {
-          q: 'Koppel elke situatie aan de aanpassing.',
+          q: 'Niet elke plek vraagt dezelfde manier van spreken. Wat doe je waar?',
           kind: 'match',
           pairs: [
             ['Luide machine', 'Dichtbij, korte zinnen en laten herhalen'],
@@ -2687,18 +2653,18 @@ export default {
           why: 'Elke plek haalt iets anders weg: lawaai de zachte klanken, galm de scherpte, een lijn de hoge klanken. Daar past een andere aanpassing bij.',
         },
         {
-          q: 'Zet de stappen van de dubbele oefening in de goede volgorde.',
+          q: 'Je leest dezelfde boodschap twee keer: zoals voor een zaal en zoals op een lawaaierige werkvloer. Zet de stappen van die oefening in de goede volgorde.',
           kind: 'order',
           items: [
             'Lees de boodschap voor de zaal: gericht, langzamer, met pauzes',
-            'Lees dezelfde boodschap voor de vloer: dichtbij, kort, scherp',
+            'Lees daarna dezelfde boodschap voor de vloer: dichtbij, kort, scherp',
             'Bekijk volume en tempo van beide naast elkaar',
-            'Luister of de vloerversie duidelijker klonk of alleen harder',
+            'Luister of het verschil echt duidelijkheid was of alleen volume',
           ],
           why: 'Eerst twee opnames voor twee plekken, dan naast elkaar kijken en luisteren of het verschil duidelijkheid was en niet alleen volume.',
         },
         {
-          q: 'Waarom schrijf je in het voorbeeld het belangrijkste punt ook op een bord?',
+          q: 'Je houdt een korte bespreking naast een lopende machine, voor mensen met gehoorbescherming. Waarom schrijf je het belangrijkste punt ook op een bord?',
           options: [
             'Omdat een stem in lawaai de boodschap niet altijd haalt',
             'Omdat de regels voor gehoorbescherming dat verplicht stellen',
@@ -2856,8 +2822,7 @@ export default {
           why: 'Energie bouw je op en verdeel je: rust, een reset en werk voor de groep. Zonder pauze doorgaan of luider worden put je stem juist uit.',
         },
         {
-          q: 'Je ziet bij één opname een opvallend getal en schrikt ervan. Wat is de beste reactie?',
-          kind: 'best',
+          q: 'Je neemt jezelf om de paar weken op. Bij één opname schrik je: een getal is heel anders dan je verwacht. Wat doe je het best?',
           options: [
             'Stoppen met je opnames, het is toch niet nuttig',
             'Het getal vergelijken met dat van een collega',
@@ -2865,16 +2830,15 @@ export default {
             'Je telefoon vervangen voor betere opnames',
           ],
           answer: 'Kijken naar het verloop over meerdere opnames',
-          close: 'Het getal vergelijken met dat van een collega',
           why: 'Eén opname hangt van je dag en je kamer af. Het verloop over weken laat zien of er echt iets verandert, en je vergelijkt met jezelf.',
         },
         {
-          q: 'Koppel elk doel aan wat je met tempo, toon en volume doet.',
+          q: 'Je begeleidt een workshop. Wat doe je voor elk van deze drie?',
           kind: 'match',
           pairs: [
             ['Een belangrijk punt', 'Iets langzamer, iets lager, met een pauze'],
             ['Energie opbouwen', 'Wat sneller, meer beweging, lichte variatie in volume'],
-            ['Het derde uur', 'Rust, water, een korte reset en de groep laten werken'],
+            ['Het derde uur, als iedereen moe is', 'Rust, water, een korte reset en de groep laten werken'],
           ],
           why: 'Elk doel vraagt een eigen mix. Er is geen vast patroon, je kiest per moment.',
         },
@@ -2884,10 +2848,10 @@ export default {
           items: [
             'Adem rustig uit en in voor je begint',
             'Zeg waarom, dan het doel, dan wie wat doet',
-            'Laat een pauze vallen voor je kernpunt',
+            'Sluit af: eerst een pauze, dan je kernpunt',
             'Luister terug als iemand anders',
           ],
-          why: 'Eerst rust, dan de inhoud met een pauze op het kernpunt, en pas daarna luisteren met de oren van een ander.',
+          why: 'Eerst rust, dan de inhoud, en je kernpunt als slot na een pauze. Pas daarna luister je met de oren van een ander.',
         },
         {
           q: 'Marcel kiest na zes weken maar twee aandachtspunten om aan te werken. Waarom is dat verstandig?',
@@ -2905,7 +2869,6 @@ export default {
         {
           hint: 'Wat kan er bij een opname op een andere dag anders zijn?',
           q: 'Na een week oefenen neemt Marcel één keer op: zijn einden zijn sterker. “Klaar, opgelost”, zegt hij. Wat is het beste antwoord?',
-          kind: 'best',
           options: [
             'Wacht even: kijk of je dit de komende weken terug blijft horen',
             'Mooi: je einden zijn nu sterker, dus die gewoonte heb je te pakken',
@@ -2913,7 +2876,6 @@ export default {
             'Wacht even: leg je opname naast die van een collega en vergelijk ze',
           ],
           answer: 'Wacht even: kijk of je dit de komende weken terug blijft horen',
-          close: 'Wacht even: leg je opname naast die van een collega en vergelijk ze',
           why: 'Eén opname hangt af van de dag, de kamer en de telefoon. Pas als sterke einden over weken terugkomen, weet je dat er iets veranderd is. Vergelijken met een collega zegt daar niets over.',
         },
       ],

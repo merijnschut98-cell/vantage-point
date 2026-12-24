@@ -120,7 +120,7 @@ export default {
           "why": "DNS is het telefoonboek: naam erin, adres eruit. Adressen uitdelen doet DHCP."
         },
         {
-          "q": "Twee apparaten: 10.20.5.17/24 en 10.20.6.10/24. Wat is nodig om ze met elkaar te laten praten?",
+          "q": "Een apparaat heeft adres 10.20.5.17/24, een ander 10.20.6.10/24. De /24 zegt welk deel van zo’n adres het netwerk aangeeft. Wat is nodig om de twee met elkaar te laten praten?",
           "options": [
             "Een router of firewall die het verkeer doorlaat",
             "Niets, want ze zitten allebei in het 10-netwerk en dus in hetzelfde LAN",
@@ -131,14 +131,14 @@ export default {
           "why": "Bij /24 verschilt het derde getal (5 tegen 6), dus het zijn twee subnetten. Verkeer daartussen loopt via een router."
         },
         {
-          "q": "Waarom zijn hard ingevulde IP-adressen in machine-instellingen een risico?",
+          "q": "In de instellingen van een machine staat het IP-adres van een server ingetypt, niet de naam van die server. Waarom is dat een risico?",
           "options": [
-            "Ze maken het netwerk merkbaar trager bij veel verkeer",
-            "Ze werken niet meer na een firmware-update van de machine",
-            "Ze zijn vanaf internet zichtbaar voor iedereen die zoekt",
-            "Ze breken stil als een server een nieuw adres krijgt"
+            "Het netwerk wordt er merkbaar trager van bij veel verkeer",
+            "De koppeling werkt niet meer na een firmware-update van de machine",
+            "Het adres is vanaf internet zichtbaar voor iedereen die zoekt",
+            "De verbinding stopt ongemerkt als de server een nieuw adres krijgt"
           ],
-          "answer": "Ze breken stil als een server een nieuw adres krijgt",
+          "answer": "De verbinding stopt ongemerkt als de server een nieuw adres krijgt",
           "why": "Met een naam pas je bij een verhuizing alleen het DNS-record aan. Met een hard adres moet je elke machine langs, en je vergeet er altijd één."
         },
         {
@@ -149,28 +149,28 @@ export default {
             "Een PLC heeft meestal een vast adres (static IP)",
             "Twee apparaten in dezelfde netwerkkast zitten daardoor in hetzelfde subnet",
             "Een laptop krijgt meestal automatisch een adres van een DHCP-server",
-            "Een overzicht van de subnetten laat zien hoe volwassen het netwerkbeheer is"
+            "Of IT een overzicht van de subnetten heeft, zegt veel over hoe goed het netwerk wordt beheerd"
           ],
           "answers": [
             "Een PLC heeft meestal een vast adres (static IP)",
             "Een laptop krijgt meestal automatisch een adres van een DHCP-server",
-            "Een overzicht van de subnetten laat zien hoe volwassen het netwerkbeheer is"
+            "Of IT een overzicht van de subnetten heeft, zegt veel over hoe goed het netwerk wordt beheerd"
           ],
           "why": "Een PLC heeft meestal een vast adres en een laptop krijgt er automatisch een van een DHCP-server. Een overzicht van de subnetten zegt veel over het beheer. Een privéadres werkt niet op internet, en dezelfde netwerkkast zegt niets over het subnet."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elk apparaat of begrip aan wat het doet.",
+          "q": "Laptops, machines en servers praten met elkaar over een netwerk. Wat doet elk van deze?",
           "kind": "match",
           "pairs": [
             [
               "Switch",
-              "Verbindt apparaten in hetzelfde LAN"
+              "Verbindt apparaten binnen hetzelfde lokale netwerk"
             ],
             [
               "Router",
-              "Verbindt subnetten met elkaar en met internet"
+              "Verbindt deelnetwerken (subnetten) met elkaar en met internet"
             ],
             [
               "DNS",
@@ -279,7 +279,7 @@ export default {
           "id": "request",
           "title": "Een goede regelaanvraag",
           "teach": [
-            "Een goede regelaanvraag is concreet: “Van de MES-server 10.20.8.20 naar de historian 10.20.8.12, poort 1433, alleen lezen, voor de OEE-rapportage, eigenaar: productie-IT.” Zo kan het netwerkteam het risico beoordelen en de regel later weer opruimen.\n\nVage aanvragen (“MES moet bij de historian kunnen”) blijven liggen of worden te ruim ingesteld. Te ruime regels blijven vaak jaren staan, omdat niemand meer weet waarvoor ze dienen."
+            "Een goede regelaanvraag is concreet: “Van de MES-terminal 10.20.5.40 naar de historian 10.20.8.12, poort 1433, alleen lezen, voor de OEE-rapportage, eigenaar: productie-IT.” Zo kan het netwerkteam het risico beoordelen en de regel later weer opruimen.\n\nVage aanvragen (“MES moet bij de historian kunnen”) blijven liggen of worden te ruim ingesteld. Te ruime regels blijven vaak jaren staan, omdat niemand meer weet waarvoor ze dienen."
           ],
           "why": [
             "Wie een regel moet beoordelen, moet het risico kunnen inschatten en de regel later kunnen opruimen. Dat lukt alleen als vastligt wie, wat, waarheen en waarvoor."
@@ -340,7 +340,7 @@ export default {
           "why": "Default deny met concrete regels is de norm. “Tijdelijk alles open” blijft in de praktijk vaak jaren staan."
         },
         {
-          "q": "Een regelaanvraag luidt: “Van MES-server 10.20.8.20 naar de kwaliteitsdatabase 10.20.30.15 (Microsoft SQL Server), poort 4840, toestaan, eigenaar: kwaliteit.” Wat doe je?",
+          "q": "Je krijgt een aanvraag om de firewall te openen: van de server van het productiesysteem (MES) naar de kwaliteitsdatabase, een Microsoft SQL Server, op poort 4840. Als eigenaar staat ‘kwaliteit’ erbij. Wat doe je?",
           "options": [
             "Goedkeuren: bron, bestemming, poort en eigenaar zijn netjes ingevuld",
             "Vragen wat bedoeld is: SQL Server luistert meestal op 1433; 4840 is OPC UA",
@@ -351,14 +351,14 @@ export default {
           "why": "De poort moet bij de dienst passen. SQL Server luistert standaard op 1433; 4840 is de poort van OPC UA (allebei geregistreerd bij IANA). Met een verkeerde poort werkt de koppeling niet, of staat er een gat open dat niemand nodig heeft."
         },
         {
-          "q": "Er is een productie-VLAN, maar de firewall tussen kantoor en productie heeft een regel “alles naar alles”. Wat betekent dat?",
+          "q": "Kantoor en productie zijn in aparte virtuele netwerken (VLAN’s) gezet. De firewall ertussen heeft als regel dat alles van alles naar alles mag. Wat betekent dat?",
           "options": [
             "Het verkeer wordt daardoor streng gecontroleerd door de firewall",
             "Het productie-VLAN krijgt daardoor voorrang op het kantoorverkeer",
-            "De scheiding bestaat daardoor alleen op papier",
+            "De scheiding tussen de twee bestaat daardoor alleen op papier",
             "Het verkeer tussen kantoor en productie wordt daardoor versleuteld"
           ],
-          "answer": "De scheiding bestaat daardoor alleen op papier",
+          "answer": "De scheiding tussen de twee bestaat daardoor alleen op papier",
           "why": "Een VLAN zonder strenge regels ertussen houdt niets tegen: al het verkeer mag de grens over."
         },
         {
@@ -549,30 +549,30 @@ export default {
       "said": "Wat de OT-engineer zegt: “Kantoor mag in de DMZ lezen, niet in mijn PLC’s. En die 4G-modem van de machinebouwer gaat eruit.”",
       "recall": [
         {
-          "q": "Waarom kun je OT-apparatuur vaak niet zo snel patchen als kantoor-pc’s?",
+          "q": "Waarom krijgen de apparaten die machines besturen (OT) vaak niet zo snel beveiligingsupdates als kantoor-pc’s?",
           "options": [
-            "De bouwer levert na de oplevering geen updates meer voor OT-apparatuur",
+            "De bouwer levert na de oplevering geen updates meer voor deze apparaten",
             "Een update vraagt vaak stilstand en raakt soms de garantie",
             "IT-afdelingen mogen volgens de wet niet in fabrieken werken",
-            "OT-apparatuur heeft geen beveiligingsupdates nodig, want de apparatuur hangt niet aan internet"
+            "Deze apparaten hebben geen beveiligingsupdates nodig, want ze hangen niet aan internet"
           ],
           "answer": "Een update vraagt vaak stilstand en raakt soms de garantie",
           "why": "Patchen op de vloer vraagt planning met productie en de machinebouwer. Daarom leunt OT-beveiliging zwaar op segmentatie."
         },
         {
           hint: 'Denk aan een doorgeefluik tussen keuken en restaurant. Waar dient het voor, en wie blijft aan welke kant?',
-          "q": "Het kantoor wil productiecijfers in de rapportage. Waarom zet IT daarvoor een kopie van de historian in een DMZ?",
+          "q": "Het kantoor wil productiecijfers in een rapport. IT zet daarvoor een kopie van de historian, de database met machinewaarden, in een DMZ: een netwerkdeel tussen kantoor en productie. Waarom?",
           "options": [
             "Zo heeft kantoor een back-up van de historian op een andere locatie",
-            "Zo leest kantoor in het tussennetwerk mee, zonder bij de machines te komen",
+            "Zo kan kantoor de cijfers lezen, zonder bij de machines te komen",
             "Zo komt de data sneller bij kantoor dan via het productienetwerk",
             "Zo wordt de data onderweg versleuteld tegen meelezen door hackers"
           ],
-          "answer": "Zo leest kantoor in het tussennetwerk mee, zonder bij de machines te komen",
+          "answer": "Zo kan kantoor de cijfers lezen, zonder bij de machines te komen",
           "why": "In de DMZ staan systemen die beide kanten bedienen, zoals een kopie van de historian."
         },
         {
-          "q": "In een IEC 62443-ontwerp loopt het verkeer van de zone met PLC’s naar de zone met de historian via een firewall met regels. Wat is dat stuk van het ontwerp?",
+          "q": "IEC 62443, een norm voor de beveiliging van fabriekssystemen, deelt een netwerk op. Verkeer van het deel met de besturingen (PLC’s) naar het deel met de machinedatabase gaat via een firewall met regels. Wat is die doorgang in de norm?",
           "options": [
             "Een zone: een groep apparaten met dezelfde beveiligingseisen",
             "Een security level: hoeveel bescherming een zone nodig heeft",
@@ -594,7 +594,7 @@ export default {
           "why": "Zo’n modem is een achterdeur in het OT-netwerk. Onderhoud op afstand hoort via een jumphost te lopen."
         },
         {
-          "q": "Welke van deze systemen horen bij OT? Selecteer alles wat klopt.",
+          "q": "Welke van deze systemen horen bij OT (operationele technologie)? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Het ERP-systeem van kantoor",
@@ -612,7 +612,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het is.",
+          "q": "Om een fabrieksnetwerk te beveiligen deel je het op. Wat is elk van deze?",
           "kind": "match",
           "pairs": [
             [
@@ -794,14 +794,14 @@ export default {
           "why": "Zonder interne scheiding houdt niets de verspreiding van malware tegen."
         },
         {
-          "q": "Een historian krijgt van 3.000 tags elke seconde een waarde, samen zo’n 0,5 Mbit/s. De netwerkkabel kan 1.000 Mbit/s aan. Wat is de juiste conclusie?",
+          "q": "De database voor machinewaarden (historian) krijgt elke seconde een waarde van 3.000 meetpunten, samen zo’n 0,5 Mbit/s. De netwerkkabel kan 1.000 Mbit/s aan. Wat is de juiste conclusie?",
           "options": [
             "De netwerkkabel zit bijna vol, dus er is een snellere nodig",
-            "De netwerkkabel is net groot genoeg: meer tags passen er niet bij",
+            "De netwerkkabel is net groot genoeg: meer meetpunten passen er niet bij",
             "Het verkeer is te klein om iets te betekenen, dus bandbreedte hoeft niet bekeken te worden",
-            "De tagdata vult een klein deel van de kabel; camerabeelden zijn zwaarder"
+            "De meetwaarden vullen maar een klein deel van de kabel; camerabeelden zijn zwaarder"
           ],
-          "answer": "De tagdata vult een klein deel van de kabel; camerabeelden zijn zwaarder",
+          "answer": "De meetwaarden vullen maar een klein deel van de kabel; camerabeelden zijn zwaarder",
           "why": "Zo’n 0,5 Mbit/s is een fractie van 1.000 Mbit/s. Machinedata is klein; camerabeelden voor kwaliteitscontrole kunnen een verbinding wel vullen."
         },
         {
@@ -816,9 +816,9 @@ export default {
           "why": "Valt dat ene onderdeel uit, dan ligt alles stil. De andere opties zijn juist vormen van redundantie."
         },
         {
-          "q": "Je wilt een bestaand plat fabrieksnetwerk segmenteren. Wat doe je eerst?",
+          "q": "Een fabriek heeft één groot netwerk zonder scheidingen. Je wilt het in afgeschermde delen opsplitsen. Wat doe je eerst?",
           "options": [
-            "Het netwerk in één weekend segmenteren met een standaardregelset",
+            "Het netwerk in één weekend opsplitsen met een standaardregelset",
             "Het bestaande verkeer een paar weken meten en in kaart brengen",
             "Een nieuwe firewall kopen en de leverancier de regels laten bepalen",
             "De oude machines eerst vervangen door nieuwe met betere beveiliging"
@@ -847,7 +847,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het is.",
+          "q": "Je beoordeelt het netwerk van een fabriek. Wat is elk van deze?",
           "kind": "match",
           "pairs": [
             [
@@ -1029,13 +1029,13 @@ export default {
             "Bewaakt de temperatuur en de koeling in de serverruimte",
             "Maakt ’s nachts een reservekopie van de servers",
             "Beveiligt de verbinding tussen de fabriek en internet",
-            "Laat meerdere VM’s de hardware van één server delen"
+            "Laat meerdere virtuele machines één server delen"
           ],
-          "answer": "Laat meerdere VM’s de hardware van één server delen",
+          "answer": "Laat meerdere virtuele machines één server delen",
           "why": "De hypervisor (zoals VMware ESXi of Hyper-V) verdeelt processor, geheugen en schijf over de VM’s."
         },
         {
-          "q": "Een fabriek heeft één fysieke server. IT stelt voor daarop een tweede, identiek MES als reserve-VM te draaien. Beschermt dat de lijn als het moederbord van de server kapotgaat?",
+          "q": "Een fabriek heeft één fysieke server, met daarop het productiesysteem (MES) als virtuele machine (VM). IT wil op dezelfde server een identieke tweede VM als reserve zetten. Beschermt dat de lijn als het moederbord kapotgaat?",
           "options": [
             "Ja: de reserve heeft een eigen besturingssysteem, dus die draait door als de eerste uitvalt",
             "Nee: een VM zit vast aan de server waarop hij is gemaakt, dus een kopie start niet op",
@@ -1047,7 +1047,7 @@ export default {
           "why": "Virtueel is niet dubbel: beide VM’s hangen aan dezelfde fysieke server en vallen samen stil als die uitvalt. Echte reserve vraagt een tweede fysieke server die kan overnemen."
         },
         {
-          "q": "Waarom staat het systeem dat de lijn direct stuurt meestal nog on-prem?",
+          "q": "Waarom staat het systeem dat de lijn direct aanstuurt meestal nog op een eigen server in het bedrijf, en niet in de cloud?",
           "options": [
             "De cloud is voor dit soort systemen duurder dan een eigen server",
             "De lijn moet door kunnen als internet wegvalt",
@@ -1058,18 +1058,18 @@ export default {
           "why": "Een internetstoring mag de productie niet stilleggen. Rapportage kan wel wachten."
         },
         {
-          "q": "Welke uitspraken over de levensduur van een server kloppen? Selecteer alles wat klopt.",
+          "q": "Welke uitspraken over hoe lang een server en zijn software meegaan kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Hardware wordt vaak na zo’n vijf jaar vervangen, omdat de garantie afloopt",
             "Het besturingssysteem gaat even lang mee als de hardware",
-            "Een SCADA-server blijft vaak langer staan, omdat de leverancier de nieuwe versie nog niet ondersteunt",
+            "Een server voor de bediening van machines (SCADA) blijft vaak langer staan, omdat de leverancier de nieuwe versie nog niet ondersteunt",
             "Software heeft een eigen einddatum voor ondersteuning, los van de hardware",
             "Onderdelen van oude servers blijven makkelijk te krijgen, dus vervangen na vijf jaar is overbodig"
           ],
           "answers": [
             "Hardware wordt vaak na zo’n vijf jaar vervangen, omdat de garantie afloopt",
-            "Een SCADA-server blijft vaak langer staan, omdat de leverancier de nieuwe versie nog niet ondersteunt",
+            "Een server voor de bediening van machines (SCADA) blijft vaak langer staan, omdat de leverancier de nieuwe versie nog niet ondersteunt",
             "Software heeft een eigen einddatum voor ondersteuning, los van de hardware"
           ],
           "why": "Hardware gaat vaak na zo’n vijf jaar weg door garantie en schaarse onderdelen. Software heeft een eigen einddatum, en een SCADA-server wacht op de leverancier. Het besturingssysteem loopt dus niet gelijk met de hardware."
@@ -1077,24 +1077,24 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke situatie aan wat er gebeurt of kan.",
+          "q": "Een virtuele machine (VM) is een computer in software, die op een echte server draait, in huis of bij een cloudaanbieder. Wat hoort bij elke situatie?",
           "kind": "match",
           "pairs": [
             [
-              "Tien VM’s draaien op een server en die server valt uit",
+              "Tien VM’s draaien op één server en die valt uit",
               "Alle tien liggen stil"
             ],
             [
-              "Een VM naar een andere server verplaatsen",
+              "Een VM moet naar een andere server",
               "Kan in minuten"
             ],
             [
-              "Je gebruikt de cloud",
-              "Je betaalt per gebruik of per maand"
+              "Hoe je voor de cloud betaalt",
+              "Per gebruik of per maand"
             ],
             [
-              "Het bedrijf huurt rekenkracht bij een aanbieder",
-              "De aanbieder zorgt voor gebouw, stroom en koeling"
+              "Wat de aanbieder van de cloud voor je regelt",
+              "Gebouw, stroom en koeling"
             ]
           ],
           "why": "Virtueel is niet dubbel: een uitgevallen server legt al zijn VM’s stil, al is verplaatsen snel. In de cloud betaal je per gebruik en regelt de aanbieder het gebouw."
@@ -1253,7 +1253,7 @@ export default {
           "why": "Bij IaaS huur je de infrastructuur; alles vanaf het besturingssysteem beheer je zelf."
         },
         {
-          "q": "Wat blijft bij IaaS, PaaS én SaaS altijd jouw verantwoordelijkheid?",
+          "q": "In de cloud huur je kale virtuele computers (IaaS), een platform voor je eigen programma (PaaS) of kant-en-klare software (SaaS). Wat blijft in alle drie jouw verantwoordelijkheid?",
           "options": [
             "De fysieke beveiliging van het datacenter van de aanbieder",
             "Het patchen van de hypervisor op de servers",
@@ -1264,18 +1264,18 @@ export default {
           "why": "Toegang en gegevens blijven bij de klant, in elk model van gedeelde verantwoordelijkheid."
         },
         {
-          "q": "Een kantoorscherm laadt in een clouddienst elke vijf seconden nieuwe rapportcijfers. De latentie naar de cloud is 40 ms. Wat concludeer je?",
+          "q": "Een kantoorscherm haalt elke vijf seconden nieuwe rapportcijfers uit de cloud. De vertraging naar de cloud (latentie) is 40 milliseconden. Wat concludeer je?",
           "options": [
-            "Het rapport moet naar een edge-computer, want 40 ms is te traag voor een scherm",
+            "Het rapport moet naar een computer in de fabriek, want 40 ms is te traag voor een scherm",
             "De lijn naar de cloud is defect, want latentie hoort onder 1 ms te liggen",
             "Dat is geen probleem: voor een rapport maakt 40 ms niets uit",
             "Rapporten kunnen niet in de cloud, want de latentie is dan te hoog"
           ],
           "answer": "Dat is geen probleem: voor een rapport maakt 40 ms niets uit",
-          "why": "Latentie van 10 tot 50 ms is gewoon voor de cloud. Voor een rapport dat om de paar seconden ververst, maakt dat niets uit. Alleen werk dat binnen enkele milliseconden moet reageren, hoort op een edge-computer."
+          "why": "Latentie van 10 tot 50 ms is gewoon voor de cloud. Voor een rapport dat om de paar seconden ververst, maakt dat niets uit. Alleen werk dat binnen enkele milliseconden moet reageren, hoort op een computer vlak bij de machine (edge)."
         },
         {
-          "q": "Wat is een nadeel van SaaS dat vaak vergeten wordt?",
+          "q": "Bij software als dienst (SaaS) draait het programma bij de aanbieder. Welk nadeel daarvan wordt vaak vergeten?",
           "options": [
             "Je volgt het updateritme van de aanbieder, ook als het slecht uitkomt",
             "Je moet zelf de servers kopen, plaatsen en na vijf jaar vervangen",
@@ -1286,7 +1286,7 @@ export default {
           "why": "De aanbieder bepaalt wanneer er een nieuwe versie komt. Vraag naar het ritme en naar een testomgeving."
         },
         {
-          "q": "Welke uitspraken over SaaS kloppen? Selecteer alles wat klopt.",
+          "q": "Welke uitspraken over software als dienst (SaaS) kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Je gebruikt de software via de browser",
@@ -1304,24 +1304,24 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke situatie aan wie het regelt.",
+          "q": "In de cloud huur je kale virtuele computers (IaaS), een platform voor je eigen programma (PaaS) of kant-en-klare software (SaaS). Wie regelt wat?",
           "kind": "match",
           "pairs": [
             [
               "Het besturingssysteem bij IaaS",
-              "Jij installeert en beheert het"
+              "Jij installeert het en werkt het bij"
             ],
             [
               "Het besturingssysteem bij PaaS",
-              "De aanbieder regelt het"
+              "De aanbieder, jij levert je eigen programma aan"
             ],
             [
               "Servers, updates en back-ups van het platform bij SaaS",
-              "De aanbieder doet alles"
+              "De aanbieder, jij gebruikt het programma"
             ],
             [
               "De eigen applicatie en data bij PaaS",
-              "Jij beheert ze"
+              "Jij, ook al draait die op een platform van een ander"
             ]
           ],
           "why": "Hoe verder naar SaaS, hoe meer de aanbieder beheert. Bij IaaS begint jouw werk bij het besturingssysteem, bij PaaS bij de eigen applicatie en data."
@@ -1452,7 +1452,7 @@ export default {
           "id": "limits",
           "title": "Niet alles even kritisch",
           "teach": [
-            "Wat experts bespreken: hoe streng je de RPO en RTO zet per systeem. Niet alles is even kritisch: het MES dat orders naar de lijn stuurt wel, het archief met oude rapporten niet.\n\nTypische fout: één RPO en RTO voor alles, die niemand met productie heeft afgestemd. Scherpe vraag aan IT: “Wanneer hebben jullie voor het laatst het MES uit een back-up teruggezet, en hoe lang duurde dat?” Het antwoord is je echte RTO."
+            "Wat experts bespreken: hoe streng je de RPO en RTO zet per systeem. Niet alles is even kritisch: het MES dat orders naar de lijn stuurt wel, het archief met oude rapporten niet.\n\nTypische fout: één RPO en RTO voor alles, die niemand met productie heeft afgestemd. Scherpe vraag aan IT: “Wanneer hebben jullie voor het laatst het MES uit een back-up teruggezet, en hoe lang duurde dat?” Het antwoord is je echte hersteltijd."
           ],
           "why": [
             "Systemen verschillen in wat verlies kost: een MES dat orders naar de lijn stuurt kost direct productie, een archief niet. Een norm voor alles is dus voor het ene te streng en voor het andere te los."
@@ -1518,17 +1518,17 @@ export default {
           "why": "Alleen een restoretest bewijst dat de back-up werkt, en geeft je de echte hersteltijd. Tot de eerste restoretest is het de back-up van Schrödinger: hij werkt en werkt niet."
         },
         {
-          "q": "Welke uitspraken over RPO en RTO per systeem kloppen? Selecteer alles wat klopt.",
+          "q": "Per systeem spreek je af hoeveel data je mag verliezen (RPO) en hoe lang herstellen mag duren (RTO). Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een RPO van een kwartier haal je met een nachtelijke back-up",
-            "Het MES vraagt strengere doelen dan een archief met oude rapporten",
+            "Het productiesysteem (MES) vraagt strengere doelen dan een archief met oude rapporten",
             "De norm komt uit de business: wat kosten een uur dataverlies en een uur stilstand?",
             "Een gedeelde RPO en RTO voor het hele bedrijf houdt het simpel en werkt goed",
             "De echte hersteltijd weet je pas na een restoretest"
           ],
           "answers": [
-            "Het MES vraagt strengere doelen dan een archief met oude rapporten",
+            "Het productiesysteem (MES) vraagt strengere doelen dan een archief met oude rapporten",
             "De norm komt uit de business: wat kosten een uur dataverlies en een uur stilstand?",
             "De echte hersteltijd weet je pas na een restoretest"
           ],
@@ -1537,7 +1537,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke maatregel of situatie aan wat die oplost of betekent.",
+          "q": "Je bekijkt hoe een fabriek haar back-ups regelt. Wat lost elk van deze op, of wat betekent het?",
           "kind": "match",
           "pairs": [
             [
@@ -1707,7 +1707,7 @@ export default {
           "why": "Je vermenigvuldigt de beschikbaarheden: 0,9995 × 0,99 is ruim 0,989. Dat ligt iets onder de slechtste schakel, want elke schakel kan de keten stilleggen."
         },
         {
-          "q": "Een sensor stuurt tijdens een korte netwerkstoring metingen naar de server. Wat doet store-and-forward dan met die metingen?",
+          "q": "Door een korte netwerkstoring kan een sensor zijn metingen niet naar de server sturen. De sensor werkt met store-and-forward. Wat gebeurt er met die metingen?",
           "options": [
             "De machine stopt tot de verbinding met de server terug is",
             "De data wordt bij de bron samengevoegd tot één gemiddelde per uur",
@@ -1718,7 +1718,7 @@ export default {
           "why": "Zo raak je bij een korte storing geen data kwijt. Overschakelen naar een reservesysteem heet failover."
         },
         {
-          "q": "Een leverancier haalt de SLA niet en de lijnen stonden 8 uur stil. Wat krijg je meestal vergoed?",
+          "q": "Een leverancier beloofde in het contract (de SLA) een minimale beschikbaarheid. Die haalt hij niet: jullie lijnen stonden 8 uur stil. Wat krijg je meestal vergoed?",
           "options": [
             "Een korting op de maandprijs van de dienst",
             "De productieschade van de acht uur stilstand",
@@ -1726,10 +1726,10 @@ export default {
             "Het recht om per direct van leverancier te wisselen"
           ],
           "answer": "Een korting op de maandprijs van de dienst",
-          "why": "SLA-vergoedingen zijn meestal servicecredits: een deel van de maandprijs terug, ver onder de echte schade."
+          "why": "SLA-vergoedingen zijn meestal servicecredits: een deel van de maandprijs terug, ver onder de echte schade. Reken ook even mee: 99,9% per maand laat 43 minuten uitval toe, en die vallen niet vanzelf in de pauze."
         },
         {
-          "q": "De server van het MES draait 100% van de tijd, maar operators klagen dat orders vaak niet doorkomen. Wat is de beste conclusie?",
+          "q": "De server van het productiesysteem (MES) heeft 100% van de tijd gedraaid. Toch klagen operators dat orders vaak niet doorkomen. Wat is de beste conclusie?",
           "options": [
             "De operators doen iets verkeerd bij het melden van orders",
             "Het MES is 100% beschikbaar, dus er is technisch niets aan de hand",
@@ -1740,17 +1740,17 @@ export default {
           "why": "Voor de lijn telt of de operator kan werken. Netwerk, koppelingen en ERP horen in die meting."
         },
         {
-          "q": "Welke dingen horen bij een goede terugvalprocedure? Selecteer alles wat klopt.",
+          "q": "Wat hoort bij een goede terugvalprocedure voor als het productiesysteem uitvalt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Orders op papier als het MES uitvalt",
+            "Orders op papier gebruiken",
             "Wachten tot IT de storing heeft verholpen",
             "Etiketten printen op een lokale printer",
             "Tellingen op een formulier dat later wordt ingevoerd",
             "De procedure oefenen met de mensen die ermee werken"
           ],
           "answers": [
-            "Orders op papier als het MES uitvalt",
+            "Orders op papier gebruiken",
             "Etiketten printen op een lokale printer",
             "Tellingen op een formulier dat later wordt ingevoerd",
             "De procedure oefenen met de mensen die ermee werken"
@@ -1815,9 +1815,9 @@ export default {
             "Een snellere database op een nieuwe server",
             "Meer kolommen in de tabel met stilstanden",
             "Een dagelijkse back-up van de hele database",
-            "Een uniek nummer per machine"
+            "Een eigen, uniek nummer voor elke machine"
           ],
-          "answer": "Een uniek nummer per machine",
+          "answer": "Een eigen, uniek nummer voor elke machine",
           "why": "Namen kunnen dubbel voorkomen en veranderen. Een uniek nummer, de primaire sleutel, wijst altijd precies één machine aan."
         }
       ],
@@ -1910,7 +1910,7 @@ export default {
           "why": "Twee rijen met dezelfde primaire sleutel kunnen niet bestaan."
         },
         {
-          "q": "In de tabel met stilstanden staat machinenummer M-0317. Wat is die kolom?",
+          "q": "In een database heeft elke machine een rij in de tabel met machines. In de tabel met stilstanden staat bij elke stop een machinenummer, zoals M-0317. Wat is die kolom met machinenummers?",
           "options": [
             "Een primaire sleutel van de tabel met stilstanden",
             "Een vrij tekstveld zonder koppeling met een andere tabel",
@@ -1944,7 +1944,7 @@ export default {
           "why": "Een kolom voor minuten accepteert alleen getallen. Zo blijft de data rekenbaar."
         },
         {
-          "q": "Welke uitspraken over tabellen in de praktijk kloppen? Selecteer alles wat klopt.",
+          "q": "Een database bewaart gegevens in tabellen. Welke uitspraken over hoe dat in de praktijk gaat kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een datamodel is hetzelfde als een back-up van de database",
@@ -1963,7 +1963,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke situatie aan wat erbij hoort.",
+          "q": "Je legt een collega uit waarom stilstanden beter in een database met tabellen staan dan in een Excel-blad. Wat hoort bij elkaar?",
           "kind": "match",
           "pairs": [
             [
@@ -1975,7 +1975,7 @@ export default {
               "Normaliseren"
             ],
             [
-              "Een stilstand in Excel op duizenden plekken aanpassen",
+              "Een machinenaam in Excel op duizenden plekken aanpassen",
               "Er gaat er altijd een mis"
             ],
             [
@@ -2132,7 +2132,7 @@ export default {
       "said": "Wat de data-analist zegt: “Het staat in de WHERE: alleen ongeplande stops. Daarom mis je de omstellingen in dat rapport.”",
       "recall": [
         {
-          "q": "Welk deel van een SQL-query filtert de rijen?",
+          "q": "Een analist haalt cijfers uit een database met een SQL-query. Welk deel van zo’n query bepaalt welke rijen meedoen?",
           "options": [
             "SELECT",
             "FROM",
@@ -2143,7 +2143,7 @@ export default {
           "why": "SELECT kiest kolommen, FROM de tabel, WHERE de rijen, GROUP BY maakt groepen."
         },
         {
-          "q": "Welke functie geeft het totaal aantal minuten stilstand van een dienst?",
+          "q": "In een databasetabel is elke stilstand een rij met een aantal minuten. Een analist gebruikt SQL. Welke functie geeft het totaal aantal minuten stilstand van een dienst?",
           "options": [
             "COUNT(minuten): telt het aantal stops, niet de minuten",
             "SUM(minuten): telt alle minuten bij elkaar op",
@@ -2155,7 +2155,7 @@ export default {
         },
         {
           hint: 'Juist alle stilstanden van die ene machine zijn weg, niet zomaar een paar. Wat hebben die gemeen waar een JOIN naar kijkt?',
-          "q": "Na een JOIN met de tabel met machines ontbreken stilstanden van één machine. Wat is de waarschijnlijkste oorzaak?",
+          "q": "Een analist zet stilstanden en machinegegevens uit twee tabellen bij elkaar met een JOIN. In het resultaat ontbreken alle stilstanden van één machine. Wat is de waarschijnlijkste oorzaak?",
           "options": [
             "De database is vol en gooit de oudste rijen weg",
             "De machine staat niet in de tabel met machines: geen match",
@@ -2177,7 +2177,7 @@ export default {
           "why": "Rapporten draaien op een kopie, zodat de lijn er geen last van heeft."
         },
         {
-          "q": "Welke uitspraken over SQL kloppen? Selecteer alles wat klopt.",
+          "q": "Rapporten halen hun cijfers vaak met SQL uit een database. Welke uitspraken over SQL kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "SQL is sinds 1986 een standaard",
@@ -2197,7 +2197,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke functie of opdracht aan wat die doet.",
+          "q": "Rapporten halen hun cijfers vaak uit een database met de taal SQL. Wat doet elk van deze woorden uit die taal?",
           "kind": "match",
           "pairs": [
             [
@@ -2362,10 +2362,10 @@ export default {
           "why": "Extract, transform, load: ophalen, omzetten, inladen, vaak één keer per nacht."
         },
         {
-          "q": "Het MES telt de dag van 06:00 tot 06:00 lokale tijd, het rapport uit het datawarehouse van 00:00 tot 00:00 UTC. Wat betekent dat voor de nachtdienst?",
+          "q": "Het productiesysteem (MES) telt een dag van 06:00 tot 06:00 lokale tijd. Een ander rapport telt van 00:00 tot 00:00 in UTC, de wereldtijd. Wat betekent dat voor de nachtdienst?",
           "options": [
             "De cijfers zijn gelijk, want een dag blijft een dag, waar je hem ook begint",
-            "Het datawarehouse rekent met een andere eenheid dan het MES voor de minuten",
+            "Het ene rapport rekent met een andere eenheid dan het andere voor de minuten",
             "Het MES laat de nachtdienst buiten de telling omdat die over middernacht loopt",
             "Een deel van de nachtdienst valt in beide rapporten op een andere dag"
           ],
@@ -2373,7 +2373,7 @@ export default {
           "why": "De dag begint in beide rapporten op een ander moment. Daardoor valt een deel van de nachtdienst in het ene rapport bij de ene dag en in het andere rapport bij een andere dag."
         },
         {
-          "q": "Het MES-scherm en een datawarehouse-rapport verschillen ’s middags. Het datawarehouse wordt om 03:00 ververst. Wat is een logische verklaring?",
+          "q": "’s Middags toont het productiesysteem (MES) andere aantallen dan een rapport uit het datawarehouse, een aparte database voor rapporten. Die database wordt om 03:00 ververst. Wat is een logische verklaring?",
           "options": [
             "Het MES telt aantallen minder nauwkeurig dan het datawarehouse",
             "Het datawarehouse toont de stand van vannacht, het MES van nu",
@@ -2395,17 +2395,17 @@ export default {
           "why": "Eén bron van waarheid begint met een afspraak over definities, niet met techniek."
         },
         {
-          "q": "Welke uitspraken over de oorzaken van verschillende rapporten kloppen? Selecteer alles wat klopt.",
+          "q": "Twee rapporten over dezelfde machine tonen andere cijfers. Welke uitspraken over de oorzaak daarvan kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Rapporten verschillen meestal doordat een computer verkeerd rekent",
-            "Een andere definitie van stilstand geeft een andere OEE",
+            "Een andere definitie van stilstand geeft een andere machinescore (OEE)",
             "Een andere periode verandert de uitkomst niet",
             "Een ander filter kan stops buiten beeld laten",
             "Een ander verversmoment geeft cijfers van een ander tijdstip"
           ],
           "answers": [
-            "Een andere definitie van stilstand geeft een andere OEE",
+            "Een andere definitie van stilstand geeft een andere machinescore (OEE)",
             "Een ander filter kan stops buiten beeld laten",
             "Een ander verversmoment geeft cijfers van een ander tijdstip"
           ],
@@ -2414,7 +2414,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het is.",
+          "q": "Een analist legt uit hoe een productierapport aan zijn cijfers komt. Wat is elk van deze?",
           "kind": "match",
           "pairs": [
             [
@@ -2580,7 +2580,7 @@ export default {
       "said": "Wat de data-analist zegt: “Je cijfer is precies drie keer te hoog. Dat is fan-out: je hebt stilstanden en operators via de order aan elkaar geknoopt.”",
       "recall": [
         {
-          "q": "Na het koppelen van stilstanden en operators aan een order is het totaal aantal stilstandminuten veel hoger dan in het MES. De koppeling gaf geen foutmelding. Wat controleer je eerst?",
+          "q": "Een analist koppelt stilstanden en operators aan een order. De minuten stilstand zijn nu veel hoger dan in het productiesysteem (MES), zonder foutmelding. Wat controleer je eerst?",
           "options": [
             "Het aantal rijen vóór en na de koppeling vergelijken",
             "Of de database nog genoeg opslagruimte op de server heeft",
@@ -2602,7 +2602,7 @@ export default {
           "why": "NULL is onbekend, niet nul. Gemiddelden negeren NULL-rijen, wat je resultaat kan vertekenen."
         },
         {
-          "q": "Een analist bouwt een sterschema voor machinedata. Wat komt er in de feitentabel te staan?",
+          "q": "Voor rapporten ordent een analist machinedata in een sterschema: één feitentabel in het midden en andere tabellen eromheen. Wat komt er in die feitentabel?",
           "options": [
             "De gebeurtenissen met hun getallen, zoals stilstanden met minuten",
             "De beschrijvingen, zoals de machinenaam, het type en de hal waar de machine staat",
@@ -2642,24 +2642,24 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke functie of waarde aan hoe die met NULL omgaat.",
+          "q": "In een database betekent NULL dat een veld niet is ingevuld. Wat doet elk van deze, of wat geldt ervoor?",
           "kind": "match",
           "pairs": [
             [
               "COUNT(reden)",
-              "Slaat NULL over"
+              "Telt de rijen waar een reden staat"
             ],
             [
               "COUNT(*)",
-              "Telt elke rij"
+              "Telt elke rij, ook de lege"
             ],
             [
               "AVG(minuten)",
-              "Rekent zonder de NULL-rijen"
+              "Deelt de som door het aantal ingevulde minuten"
             ],
             [
               "Een stilstand van 0 minuten",
-              "Heeft het getal 0, geen NULL"
+              "Is ingevuld met het getal 0, dus niet NULL"
             ]
           ],
           "why": "COUNT(reden) en AVG negeren NULL, COUNT(*) telt elke rij en een stilstand van 0 minuten is geen NULL."
@@ -2823,7 +2823,7 @@ export default {
           "why": "De client is het venster; de server doet het werk en bewaart de gegevens."
         },
         {
-          "q": "De regel “een order mag pas starten als het materiaal is gescand” zit in welke laag?",
+          "q": "Software is vaak in lagen gebouwd. In welke laag zit de regel “een order mag pas starten als het materiaal is gescand”?",
           "options": [
             "De presentatielaag",
             "De databaselaag",
@@ -2834,7 +2834,7 @@ export default {
           "why": "De applicatielaag bevat de bedrijfsregels. Het scherm toont, de database bewaart."
         },
         {
-          "q": "De enige MES-server is uitgevallen. De terminals aan de lijn branden nog, maar er komt niets door. Een manager zegt: deel de reservetablets uit, die zijn opgeladen en openen hetzelfde MES in de browser. Komt het melden zo weer op gang?",
+          "q": "De enige server van het productiesysteem (MES) is uitgevallen. De terminals aan de lijn branden nog, maar er komt niets door. Een manager zegt: deel de reservetablets uit, die zijn opgeladen en openen hetzelfde MES in de browser. Komt het melden zo weer op gang?",
           "options": [
             "Ja: een opgeladen tablet bevat een kopie van het MES en kan zo zelf meldingen aannemen",
             "Ja: de oude terminals zijn vastgelopen, en een nieuw apparaat begint weer schoon",
@@ -2887,7 +2887,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk onderdeel aan wat het bevat of doet.",
+          "q": "Je logt in op een bedrijfsprogramma dat in lagen is gebouwd. Wat bevat of doet elk onderdeel?",
           "kind": "match",
           "pairs": [
             [
@@ -3077,7 +3077,7 @@ export default {
           "why": "401 betekent niet geauthenticeerd. 500 is een serverfout, 404 niet gevonden, 200 gelukt."
         },
         {
-          "q": "Welke gegevens gaan in een fabriek meestal van MES naar ERP?",
+          "q": "Welke gegevens gaan in een fabriek meestal van het productiesysteem (MES) naar het bedrijfssysteem (ERP)?",
           "options": [
             "Productieorders, stuklijsten en routings voor de lijn",
             "Machinegegevens zoals status en sensorwaarden, per seconde",
@@ -3088,7 +3088,7 @@ export default {
           "why": "Orders en stuklijsten gaan van ERP naar MES; wat er echt gemaakt en verbruikt is gaat terug."
         },
         {
-          "q": "Zes systemen moeten gegevens uitwisselen. Waarom heb je met middleware minder koppelingen nodig dan met een directe koppeling per paar?",
+          "q": "Zes systemen moeten gegevens uitwisselen. Je kunt elk paar rechtstreeks koppelen, of een tussenprogramma (middleware) gebruiken. Waarom zijn er met middleware minder koppelingen nodig?",
           "options": [
             "De middleware maakt de berichten korter, dus er zijn minder verbindingen nodig",
             "De systemen delen een database, dus ze hoeven niets naar elkaar te sturen",
@@ -3099,7 +3099,7 @@ export default {
           "why": "Met middleware heeft elk systeem een koppeling, naar de middleware. Een nieuw systeem kost dan een koppeling in plaats van een per bestaand systeem."
         },
         {
-          "q": "Welke uitspraken over REST, HTTP en JSON kloppen? Selecteer alles wat klopt.",
+          "q": "Systemen wisselen vaak gegevens uit via het web (REST over HTTP), met berichten in JSON. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Met GET vraag je iets op",
@@ -3118,7 +3118,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke code aan wat die betekent.",
+          "q": "Een systeem dat via het web een verzoek stuurt, krijgt een statuscode terug. Wat betekent elke code?",
           "kind": "match",
           "pairs": [
             [
@@ -3130,12 +3130,12 @@ export default {
               "Het verzoek klopte niet, bijvoorbeeld door een ontbrekend veld"
             ],
             [
-              "Een 4xx-code",
-              "Ligt meestal bij de verzender"
+              "Een code die met een 4 begint",
+              "De fout ligt meestal bij de verzender"
             ],
             [
-              "Een 5xx-code",
-              "Ligt meestal bij de ontvanger"
+              "Een code die met een 5 begint",
+              "De fout ligt meestal bij de ontvanger"
             ]
           ],
           "why": "200 is gelukt. Een 400 betekent dat het verzoek niet klopte. Een 4xx-code ligt meestal bij de verzender, een 5xx-code bij de ontvanger."
@@ -3288,7 +3288,7 @@ export default {
       "said": "Wat de integratiespecialist zegt: “De retry is goed, maar de verwerking is niet idempotent. Elke haper is een dubbele boeking.”",
       "recall": [
         {
-          "q": "Een fabriek koppelt MES en ERP asynchroon, met een wachtrij ertussen. Welk voordeel merkt de lijn daar in de praktijk van?",
+          "q": "Het productiesysteem (MES) stuurt berichten niet rechtstreeks naar het bedrijfssysteem (ERP), maar zet ze in een wachtrij. Welk voordeel merkt de lijn daar in de praktijk van?",
           "options": [
             "De berichten komen daardoor sneller aan bij het ERP",
             "Met een wachtrij hoef je de berichten niet meer te controleren",
@@ -3299,18 +3299,18 @@ export default {
           "why": "De wachtrij vangt berichten op; de ontvanger haalt ze op zodra die weer kan."
         },
         {
-          "q": "Een leverancier zegt dat de MES-ERP-koppeling idempotent is. Wat mag je daarvan verwachten bij een herhaald bericht?",
+          "q": "Een leverancier zegt dat de koppeling tussen het productiesysteem (MES) en het bedrijfssysteem (ERP) idempotent is. Wat mag je verwachten als hetzelfde bericht nog een keer komt?",
           "options": [
             "Het ERP stuurt het bericht voor de zekerheid nogmaals door",
             "Het herhaalde bericht wordt versleuteld verstuurd tegen meelezen",
-            "Het ERP wacht en verwerkt herhaalde berichten in een batch van 100",
-            "Het resultaat is gelijk aan dat van één bericht"
+            "Het ERP wacht en verwerkt herhaalde berichten in groepjes van 100",
+            "Het resultaat is hetzelfde als wanneer het één keer kwam"
           ],
-          "answer": "Het resultaat is gelijk aan dat van één bericht",
+          "answer": "Het resultaat is hetzelfde als wanneer het één keer kwam",
           "why": "Zo is een retry veilig: een dubbel bericht leidt niet tot een dubbele boeking."
         },
         {
-          "q": "Het MES meldt in stuks, het ERP verwacht dozen van 12 stuks. Door een mappingfout wordt 600 stuks geboekt als 600 dozen. Wat is het gevolg?",
+          "q": "Het productiesysteem (MES) meldt aantallen in stuks, het bedrijfssysteem (ERP) rekent in dozen van 12. Door een fout in de koppeling worden 600 stuks geboekt als 600 dozen. Wat is het gevolg?",
           "options": [
             "Het ERP weigert de melding met een foutmelding",
             "Er staan te weinig stuks op voorraad in het ERP",
@@ -3318,25 +3318,25 @@ export default {
             "Het ERP corrigeert de eenheid vanzelf en niets gaat mis"
           ],
           "answer": "Er staan veel te veel stuks in het ERP, zonder foutmelding",
-          "why": "Een mappingfout geeft geen foutmelding, alleen verkeerde getallen. Dozen als stuks boeken geeft veel te veel stuks op voorraad."
+          "why": "Een verkeerde vertaling tussen de velden (mappingfout) geeft geen foutmelding, alleen verkeerde getallen. Stuks als dozen boeken geeft veel te veel stuks op voorraad."
         },
         {
           hint: 'Denk aan een bak met post die niet bezorgd kon worden. Wat zegt een volle bak over dat kantoor?',
           "q": "In de foutwachtrij van de koppeling MES-ERP staan 300 berichten van de afgelopen maand. Wat zegt dat?",
           "options": [
             "Niets bijzonders: een foutwachtrij is een archief van oude meldingen",
-            "Er gaat iets mis en niemand lost het op",
+            "Er komen meldingen niet aan en niemand lost dat op",
             "De koppeling werkt goed, want die vangt fouten netjes op",
             "De server van de koppeling heeft meer geheugen nodig"
           ],
-          "answer": "Er gaat iets mis en niemand lost het op",
+          "answer": "Er komen meldingen niet aan en niemand lost dat op",
           "why": "Elk bericht in de foutwachtrij is een melding die het ERP niet bereikte. Zonder eigenaar groeit het verschil."
         },
         {
-          "q": "Welke dingen test je voordat een koppeling tussen MES en ERP live gaat? Selecteer alles wat klopt.",
+          "q": "De koppeling tussen het productiesysteem (MES) en het bedrijfssysteem (ERP) gaat binnenkort live. Wat hoort bij het testen vooraf? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Tien nette berichten zonder fouten",
+            "Na tien nette berichten het testen afronden",
             "Wat er gebeurt als het ERP een uur plat ligt",
             "Wat er gebeurt als hetzelfde bericht twee keer komt",
             "Wat er gebeurt als een order al gesloten is",
@@ -3353,7 +3353,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het is.",
+          "q": "Twee systemen sturen elkaar berichten via een koppeling. Wat is elk van deze?",
           "kind": "match",
           "pairs": [
             [
@@ -3420,7 +3420,7 @@ export default {
       "title": "Versies, releases en updates",
       "pre": [
         {
-          "q": "De MES-leverancier brengt versie 5.0.0 uit; jullie draaien 4.7.2. Wat zegt dat grote sprongetje in het eerste getal meestal?",
+          "q": "De leverancier van jullie productiesysteem (MES) brengt versie 5.0.0 uit; jullie draaien 4.7.2. Wat zegt die sprong in het eerste getal meestal?",
           "options": [
             "Er zijn een paar kleine fouten in de schermen opgelost",
             "Er zijn nieuwe functies bij gekomen die bestaande koppelingen ongemoeid laten",
@@ -3535,25 +3535,25 @@ export default {
           "why": "Het laatste getal is de PATCH: foutherstel zonder nieuwe functies of brekende wijzigingen."
         },
         {
-          "q": "In de release notes van MES 4.8.0 staat: “Het veld qty_good heet voortaan quantity_good.” De koppeling met het ERP leest dat veld. Wat doe je voordat 4.8.0 naar productie gaat?",
+          "q": "Bij versie 4.8.0 van jullie productiesysteem (MES) staat in de lijst met wijzigingen: “Het veld qty_good heet voortaan quantity_good.” De koppeling met het bedrijfssysteem (ERP) leest dat veld. Wat doe je vóór de update?",
           "options": [
-            "Niets: een minor-versie breekt niets, dus die kan zo door naar productie",
+            "Niets: bij een nieuw middelste getal gaat er niets stuk",
             "De leverancier vragen het veld voor jouw fabriek terug te hernoemen",
-            "Eerst de mapping van de koppeling laten aanpassen en in acceptatie testen",
+            "De koppeling laten aanpassen aan de nieuwe naam en in acceptatie testen",
             "De update installeren en kijken of het ERP de gereedmeldingen nog binnenkrijgt"
           ],
-          "answer": "Eerst de mapping van de koppeling laten aanpassen en in acceptatie testen",
-          "why": "Volgens semver breekt een minor-versie niets, maar de release notes zeggen hier iets anders, en die winnen. Afwachten in productie betekent gereedmeldingen die het ERP nooit bereiken."
+          "answer": "De koppeling laten aanpassen aan de nieuwe naam en in acceptatie testen",
+          "why": "Een nieuw middelste getal hoort niets bestaands kapot te maken, maar de release notes zeggen hier iets anders, en die winnen. Afwachten in productie betekent gereedmeldingen die het ERP nooit bereiken."
         },
         {
-          "q": "Een besturings-pc draait gewone Windows 10 Enterprise, geen IoT LTSC-versie. De machinesoftware draait niet op Windows 11, en de machine wordt in de zomer van 2028 vervangen. Wat is het verstandigste plan?",
+          "q": "De pc die een machine bestuurt draait Windows 10, een gewone versie zonder gratis updates meer. De machinesoftware draait niet op Windows 11 en de machine wordt in de zomer van 2028 vervangen. Wat is het verstandigste plan?",
           "options": [
-            "ESU-beveiligingsupdates kopen tot oktober 2028 en de pc afgeschermd houden in het OT-netwerk",
+            "Betaalde updates (ESU) kopen tot oktober 2028 en de pc goed afschermen",
             "Laten zoals het is: een pc die al jaren goed draait, blijft dat ook gewoon doen",
             "Toch naar Windows 11 upgraden en de machinebouwer laten repareren wat er dan breekt",
             "De pc aan internet hangen, zodat die zelf nog de laatste gratis updates van Microsoft ophaalt"
           ],
-          "answer": "ESU-beveiligingsupdates kopen tot oktober 2028 en de pc afgeschermd houden in het OT-netwerk",
+          "answer": "Betaalde updates (ESU) kopen tot oktober 2028 en de pc goed afschermen",
           "why": "Betaalde Extended Security Updates lopen tot oktober 2028 en dekken de pc dus tot de machine weggaat. Afschermen beperkt de schade als er toch iets binnenkomt. Een upgrade die de machinesoftware niet ondersteunt, kan de lijn stilleggen."
         },
         {
@@ -3569,7 +3569,7 @@ export default {
           "why": "Een rollback moet klaar zijn voordat de lijnen starten. Je rekent dus terug vanaf maandag 06:00, min de tijd die terugzetten en controleren kosten."
         },
         {
-          "q": "Welke uitspraken over de omgevingen van OTAP kloppen? Selecteer alles wat klopt.",
+          "q": "Software staat vaak in vier aparte omgevingen: ontwikkeling, test, acceptatie en productie (samen OTAP). Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "In ontwikkeling wordt de software gebouwd",
@@ -3588,7 +3588,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk onderdeel van het versienummer of de documentatie aan wat het betekent.",
+          "q": "Een versienummer zoals 4.7.2 heeft drie delen: MAJOR, MINOR en PATCH. Bij een nieuwe versie horen ook release notes. Wat betekent elk?",
           "kind": "match",
           "pairs": [
             [

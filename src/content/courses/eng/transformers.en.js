@@ -141,16 +141,14 @@ export default {
           kind: 'all',
           options: ['The 400 V side carries much more current than the 10 kV side', 'It delivers almost the same power as it takes in', 'Its core stops losing energy as soon as nobody uses power', 'Its core is made of solid copper rather than iron', 'It hums at 100 Hz, twice the grid frequency'],
           answers: ['The 400 V side carries much more current than the 10 kV side', 'It delivers almost the same power as it takes in', 'It hums at 100 Hz, twice the grid frequency'],
-          why: 'Power stays almost the same, so the lower voltage carries the larger current, and the hum sits at twice the grid frequency. The core keeps losing energy as long as the transformer is energised, and its rating is in kVA, voltage times current.',
+          why: 'Power stays almost the same, so the lower voltage carries the larger current, and the hum sits at twice the grid frequency. The core is made of iron and keeps losing energy as long as the transformer is energised, so the core losses do not stop at night either.',
         },
       ],
       practice: [
         {
           q: 'Customers at the end of a long LV cable report low voltage on winter evenings. The station’s off-load tap is in the middle position. What is the best first step?',
-          kind: 'best',
           options: ['Measure the far-end winter voltage, then plan one tap step up with notice', 'Move the tap one step now: it is a two-minute job and customers will not notice', 'Replace the transformer by the next larger size, so the voltage rises', 'Ask the customers to use less power on winter evenings'],
           answer: 'Measure the far-end winter voltage, then plan one tap step up with notice',
-          close: 'Move the tap one step now: it is a two-minute job and customers will not notice',
           why: 'An off-load tap can only be moved with the transformer switched off, so every customer on the station gets a short planned outage. Measure first, so the step up does not cause a summer problem, and plan the work with notice.',
         },
       ],
@@ -330,7 +328,7 @@ export default {
       situation: {
         scene: 'You’re at a regional grid operator. A municipality asks why a new neighbourhood of 220 homes gets a 630 kVA station “when your own rule of thumb says 400 kVA is enough for 200 homes”.',
         ask: 'How do you explain it, and what do you check?',
-        model: 'The old rule was for homes with gas heating. With heat pumps and charging points the peak per home roughly doubles, so 220 homes come to about 550 kVA. A 400 kVA unit would run well above its rating on cold evenings and age fast. I’d check which peak per home the planner used, whether it comes from measured stations with heat pumps, and whether the standard 630 kVA station fits the plot.',
+        model: 'The old rule was for homes with gas heating. With heat pumps and charging points the peak per home rises to about 2.5 kVA, so 220 homes come to about 550 kVA. A 400 kVA unit would run well above its rating on cold evenings and age fast. I’d check which peak per home the planner used, whether it comes from measured stations with heat pumps, and whether the standard 630 kVA station fits the plot.',
         rubric: [
           'Links the size to the peak per home after simultaneity',
           'Explains that heat pumps and cars raise that peak',
@@ -488,10 +486,8 @@ export default {
       practice: [
         {
           q: 'A buyer wants to lower the A value because the energy price has dropped for a while this year. What is the best answer?',
-          kind: 'best',
           options: ['Drop A and award on purchase price, because the energy price moves anyway', 'Lower A, because the losses cost less now and a lower A cuts the total cost', 'Base A on the expected lifetime price and test the choice at a high and a low price', 'Set B equal to A, so the swing in the energy price averages out'],
           answer: 'Base A on the expected lifetime price and test the choice at a high and a low price',
-          close: 'Lower A, because the losses cost less now and a lower A cuts the total cost',
           why: 'A is today’s value of a kilowatt lost for forty years, so one cheap year says little about it. Whoever moves A with this year’s price buys transformers that lose too much for decades. Test the ranking at a high and a low price.',
         },
       ],
@@ -662,7 +658,7 @@ export default {
           options: ['It damps part of the rise, but on LV cables reactive power helps little; check first', 'Do it now and see after one summer whether the voltage stayed in the band', 'Don’t: inverters are not allowed to absorb reactive power at low voltage', 'Set the station’s tap changer two steps lower instead'],
           answer: 'It damps part of the rise, but on LV cables reactive power helps little; check first',
           close: 'Do it now and see after one summer whether the voltage stayed in the band',
-          why: 'Q(U) helps a little, but LV cables are mostly resistance, so reactive power lowers the voltage there only a little and adds current and losses. Waiting a summer is possible, but without the numbers you do not know whether it is enough. Two tap steps lower pushes the winter evening below the band.',
+          why: 'LV cables are mostly resistance, so reactive power lowers the voltage there only a little and adds current and losses. On this long, full cable that may not be enough, so check the numbers first. Trying it at once fits when the voltage is only just above the band. Two tap steps lower pushes the winter evening below the band.',
         },
       ],
       situation: {
@@ -825,12 +821,12 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator wants to rank 30,000 sealed secondary substation transformers for replacement. Taking oil samples is not practical. What is the best basis for the ranking?',
+          q: 'A grid operator wants to rank 30,000 sealed secondary substation transformers for replacement. Taking oil samples is not practical, but the load of each station has been measured. What is the best basis for the ranking?',
           kind: 'best',
           options: ['Age, hours above rating from measured load, and failures of the type', 'The age of the unit, since the oldest units fail first', 'A visual check of rust and leaks alone, once in a few years', 'The number of smart meters connected to the station'],
           answer: 'Age, hours above rating from measured load, and failures of the type',
           close: 'The age of the unit, since the oldest units fail first',
-          why: 'Sealed units are rarely sampled, so operators decide from age, measured load and failure data. Age alone is the typical failure: it ignores how hot the unit has actually run.',
+          why: 'The load has been measured here, so you can see how hard each transformer has really worked. A young one that often ran too hot can be worse off than an old one with an easy life. Ranking on age alone is a stopgap for when you have no measurements and no failure data.',
         },
       ],
       situation: {
@@ -1000,7 +996,7 @@ export default {
           options: ['How old is the transformer, and when was it last inspected?', 'Which 630 kVA transformer can be delivered fastest, and at what price?', 'Can the tap changer go one step up, so the current in the windings drops?', 'How long does the peak last, and what does the hot spot do over a year?'],
           answer: 'How long does the peak last, and what does the hot spot do over a year?',
           close: 'How old is the transformer, and when was it last inspected?',
-          why: 'A short peak on a cold evening can sit well within the loading guide; what matters is how long it lasts and what the hot spot and ageing do. Age counts, but does not say whether this peak does harm. A tap step changes the voltage, not the load.',
+          why: 'The transformer can easily stand a short peak on a cold evening. Whether this peak does harm depends on how long it lasts and how hot the hot spot gets. Age is the right second question: if the peak does harm, an old unit goes first. A tap step changes the voltage, not the load.',
         },
       ],
       situation: {
@@ -1166,10 +1162,8 @@ export default {
       practice: [
         {
           q: 'A 40-year-old transformer has clean gas values, but the furan analysis points to a DP of about 250. What is the best conclusion for the asset manager?',
-          kind: 'best',
           options: ['Keep sampling once a year: without rising gases nothing is wrong yet', 'The paper is nearly worn out: plan replacement and limit heavy loading', 'Dry the oil, and the paper will recover by itself over the years', 'Rely on the Duval triangle, because furans say little about remaining life'],
           answer: 'The paper is nearly worn out: plan replacement and limit heavy loading',
-          close: 'Keep sampling once a year: without rising gases nothing is wrong yet',
           why: 'A DP around 250 is close to the end, around 200, where paper turns brittle. Gases speak about active faults, not about how far the paper has broken down. Drying the oil slows ageing, but does not make the chains in the paper long again.',
         },
       ],
@@ -1342,7 +1336,7 @@ export default {
           options: ['Adopt the British CNAIM method, along with its British weights', 'Give age more weight, so no failures are needed', 'Ask the manufacturer for a failure probability per type', 'The shared failure figures from Nestor, across the whole Dutch fleet'],
           answer: 'The shared failure figures from Nestor, across the whole Dutch fleet',
           close: 'Adopt the British CNAIM method, along with its British weights',
-          why: 'Nestor pools the failures of all Dutch grid operators, so there are enough cases to calibrate against. CNAIM is a sound method, but weights from another country and grid do not replace your own calibration. Giving age more weight turns the index into an age list.',
+          why: 'There are too few failures of your own, and Nestor adds up those of all Dutch grid operators: the same kind of grid, enough cases. CNAIM is a sound method for setting up an index when you have none yet, but British weights do not replace your own calibration. Giving age more weight turns it into an age list.',
         },
       ],
       situation: {
@@ -1510,10 +1504,8 @@ export default {
       practice: [
         {
           q: 'A contractor wants to finish an MV joint in the rain because the crew is booked elsewhere tomorrow. What is the best response from the work planner?',
-          kind: 'best',
           options: ['Carry on, but test the joint extra long afterwards', 'Stop, and cover the trench and make it dry first, even if that costs a day', 'Carry on: a joint is watertight once the heat-shrink sleeves are on', 'Let another fitter finish it, so the crew can leave on time'],
           answer: 'Stop, and cover the trench and make it dry first, even if that costs a day',
-          close: 'Carry on, but test the joint extra long afterwards',
           why: 'Moisture in a joint often causes a fault only years later, and a test afterwards usually does not catch it. A day’s delay is cheaper than a fault with a hole, two joints and hours of outage. The heat-shrink sleeves seal the moisture in.',
         },
       ],
@@ -1568,17 +1560,17 @@ export default {
           id: 'switch',
           title: 'Find the section, restore supply',
           teach: [
-            'Technicians drive to the stations and read fault indicators, small devices that show whether fault current passed them. The fault lies between the last indicator that saw it and the first that did not.\n\nThey open the switches on both sides of that section and close the normally open point, so the healthy part is fed from the other side. Most customers are back within one to two hours, faster where switching is remote.',
+            'Technicians drive to the stations and read fault indicators, small devices that show whether fault current passed them. The fault lies between the last indicator that saw it and the first that did not.\n\nThey open the switches on both sides of that section. Then the substation breaker goes back in for the stations before the fault, and the normally open point closes for the stations beyond it. Most customers are back within one to two hours.',
           ],
           why: [
-            'A fault indicator flips when fault current passes. The fault lies between the last indicator that flipped and the next that did not. Isolate that section and close the open point, and the other side feeds the rest.',
+            'A fault indicator flips when fault current passes. The fault lies between the last indicator that flipped and the next that did not. Isolate it, and the substation feeds the part before it and the other side the part beyond.',
           ],
           simpler: [
             'Picture a row of dominoes that falls until something stops the row. The last stone that fell and the next that stayed up mark the stretch where it went wrong. Remove that stretch and connect the row from the other side, and the rest is free.',
           ],
           example: {
             kind: 'worked',
-            text: 'At 14:10, a 10 kV feeder trips: 1,800 customers off. At 14:40, technicians reach stations 4 and 5; fault indicators show fault current passed station 4 but not station 5. They open the switches between 4 and 5 and close the open point: everyone is back by 15:30.\n\nThe reflectometer shows the fault 320 m from station 4. The surge generator pinpoints it under a newly paved driveway: digging damage from last week. A crew repairs it the next day with two joints; the ring is complete again by 17:00.',
+            text: 'At 14:10, a 10 kV feeder trips: 1,800 customers off. At 14:40, technicians reach stations 4 and 5; fault indicators show fault current passed station 4 but not station 5. They open the switches between 4 and 5, close the open point, and the control room switches the feeder back on at the substation: everyone is back by 15:30.\n\nThe reflectometer shows the fault 320 m from station 4. The surge generator pinpoints it under a newly paved driveway: digging damage from last week. A crew repairs it the next day with two joints; the ring is complete again by 17:00.',
           },
           ask: ['r4'],
         },
@@ -1659,11 +1651,11 @@ export default {
           items: [
             'The breaker trips the feeder and the control room sees it',
             'Technicians read fault indicators and find the faulty section',
-            'They open the switches around the section and close the normally open point',
+            'They open the switches around the section, then the healthy parts get power again',
             'A reflectometer and a surge generator find the exact spot',
             'The damaged piece is cut out, jointed and tested',
           ],
-          why: 'First the feeder trips, then you find the section and restore most customers from the other side, and only then you find the exact spot and repair it.',
+          why: 'First the feeder trips, then you find the section and restore the healthy parts from both sides, and only then you find the exact spot and repair it.',
         },
         {
           q: 'Match each device to its job in a cable fault.',
@@ -1687,10 +1679,8 @@ export default {
       practice: [
         {
           q: 'After a fault, an MV ring has run without a backup for three days because the repair is waiting for a permit. What is the best step for operations?',
-          kind: 'best',
           options: ['Wait: the customers have power again, so there is no hurry', 'Close the ring again through the damaged section, so there is a backup again', 'Give the repair priority and postpone planned work on that ring', 'Send the customers on that ring a letter about possible outages'],
           answer: 'Give the repair priority and postpone planned work on that ring',
-          close: 'Wait: the customers have power again, so there is no hurry',
           why: 'Without a backup a second fault means a long outage, so the repair deserves priority and extra switching on that ring is better postponed. Customers have power again, but the risk is higher than normal. Switching in a damaged section can cause a new short circuit at once.',
         },
       ],
@@ -1780,7 +1770,7 @@ export default {
           id: 'rates',
           title: 'Fault rates and joint types',
           teach: [
-            'Measurements and the outage registration together give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nOn site you see a test van at the station, cables disconnected from the ring main unit, and a phone call to the control room before the test voltage goes on.',
+            'Measurements and outage records give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nFor an offline test, the person in control of the installation (IV) first gives permission. Once the cable is dead and earthed, the crew disconnects it from the ring main unit. Just before testing, they call the control room.',
           ],
           why: [
             'Counting per 100 km per year makes cable types and networks of different length comparable. Splitting by joint type shows which type keeps failing. A recurring joint type points to a design or assembly flaw, fixable in all units together.',
@@ -1848,12 +1838,13 @@ export default {
           q: 'Put the steps of an offline cable test in order.',
           kind: 'order',
           items: [
-            'Disconnect the cable from the ring main unit',
-            'Phone the control room',
+            'Ask the person in control of the installation (IV) for permission',
+            'Disconnect the dead, earthed cable from the ring main unit',
+            'Tell the control room that the test voltage is about to go on',
             'Put the test voltage on from the test van',
             'Read the PD and tan delta results from the test',
           ],
-          why: 'The cable is disconnected first, the control room is called before the test voltage goes on, and the PD and tan delta results come out of the test itself.',
+          why: 'Nothing starts without permission from the IV. Then the cable is disconnected, the control room hears it just before the test voltage goes on, and the PD and tan delta results come out of the test itself.',
         },
         {
           q: 'An operator measures partial discharge on its old cables once a year. Which of these is a typical mistake in such a programme?',
@@ -1869,7 +1860,7 @@ export default {
           options: ['Replace joints of that type whenever one fails', 'Find where that joint type lies and tackle it as one campaign', 'Replace the cables from those years, starting with the oldest', 'Wait until the failure rate of the whole network rises'],
           answer: 'Find where that joint type lies and tackle it as one campaign',
           close: 'Replace joints of that type whenever one fails',
-          why: 'A joint type that keeps coming back is a type problem, so you find every one and tackle them in one campaign, in order of risk. Waiting for one to fail costs an outage and an emergency job each time. Replacing whole cables is costly when the joint is the problem.',
+          why: 'This type fails three times as often, so the next fault is a matter of time. In one campaign you choose the order yourself and plan the work. Waiting costs an outage and an emergency job each time. Replacing after a fault is fine for a type that fails no more often than the rest.',
         },
       ],
       situation: {
@@ -2036,7 +2027,7 @@ export default {
           options: ['Yes, as long as the conductor stays below 90 °C', 'Yes, the rating belongs to the cable and is the same everywhere', 'No, in practice a cable carries at most half its table value', 'That depends on how it lies: depth, soil and nearby cables set the rating'],
           answer: 'That depends on how it lies: depth, soil and nearby cables set the rating',
           close: 'Yes, as long as the conductor stays below 90 °C',
-          why: 'The 300 A holds for the table’s assumptions. On the real route, depth, soil and nearby cables decide how well the heat gets away, and so at which current the conductor reaches 90 °C. The 90 °C limit is right, but does not yet say which current goes with it.',
+          why: 'That 300 A holds for the table’s assumptions, and this is a new route. There, depth, soil and nearby cables decide how well the heat gets away. The 90 °C limit is right, and is the answer to the question how hot the conductor may get, but it does not say whether 300 A stays below it.',
         },
       ],
       situation: {
@@ -2202,10 +2193,8 @@ export default {
       practice: [
         {
           q: 'A customer with a small business connection says the grid operator must legally deliver within 18 weeks. What is the best answer?',
-          kind: 'best',
           options: ['That still holds for small connections; large connections now have ACM terms', 'That fixed term was dropped in 2025; now a reasonable term applies', 'That is right: 18 weeks applies to small and large connections', 'The grid operator no longer has any term to meet'],
           answer: 'That fixed term was dropped in 2025; now a reasonable term applies',
-          close: 'That still holds for small connections; large connections now have ACM terms',
           why: 'The fixed legal term of 18 weeks was dropped in February 2025. For small connections the law now asks for a reasonable term; large connections have the ACM terms of 26 and 52 weeks. So there is still a term, just not a fixed one.',
         },
       ],
@@ -2372,10 +2361,8 @@ export default {
       practice: [
         {
           q: 'A project lead asks for a smaller station than the standard for a cramped city-centre site. What is the best response?',
-          kind: 'best',
           options: ['Approve it: city centres are special, so the standard does not apply there', 'Refuse: a standard allows no deviations, whatever the reason', 'Have it requested through the exception process, with the reason', 'Let the fitters work out a fitting solution on site themselves'],
           answer: 'Have it requested through the exception process, with the reason',
-          close: 'Approve it: city centres are special, so the standard does not apply there',
           why: 'A cramped site can be a real exception, but it goes through the process: request, approve and record it with the reason. That keeps visible how often the standard does not fit. Without a process every city centre becomes a custom design.',
         },
       ],
@@ -2542,12 +2529,12 @@ export default {
       ],
       practice: [
         {
-          q: 'In a tender, one supplier is 8% cheaper than the rest and can deliver the whole volume. What is the best choice?',
+          q: 'In a tender, one supplier is 8% cheaper than the rest and can deliver the whole volume. Delivery takes over a year. What is the best choice?',
           kind: 'best',
           options: ['Award to several suppliers, even at a slightly higher price, to spread the risk', 'Award to the cheapest, with a firm penalty clause for late delivery', 'Award to the cheapest supplier, since 8% on thousands of transformers saves millions', 'Re-tender until the suppliers’ prices are closer together, then pick again'],
           answer: 'Award to several suppliers, even at a slightly higher price, to spread the risk',
           close: 'Award to the cheapest, with a firm penalty clause for late delivery',
-          why: 'With delivery times of a year or more, one fire or strike at a single supplier can hold up hundreds of connections. A penalty clause gives money back, not transformers. Multi-sourcing costs a little more and spreads that risk.',
+          why: 'With a delivery time of over a year, one fire or strike at a single supplier holds up hundreds of connections. A penalty gives money back, not transformers. Awarding to the cheapest with a penalty clause is fine for goods that someone else can deliver within weeks.',
         },
       ],
       situation: {
@@ -2709,12 +2696,12 @@ export default {
       ],
       practice: [
         {
-          q: 'When a street is reinforced, a 400 kVA transformer from 2015 comes out for a 630 kVA one. What is the best use for the old one?',
+          q: 'When a street is reinforced, a 400 kVA transformer from 2015 comes out for a 630 kVA one. The warehouse already has enough spares of this size. What is the best use for the old one?',
           kind: 'best',
           options: ['Keep it in the warehouse as a spare for transformer faults', 'Send it for recycling: it is already ten years old', 'Sell the transformer back to the manufacturer at the new price', 'Have it checked and placed again elsewhere, where 400 kVA is enough'],
           answer: 'Have it checked and placed again elsewhere, where 400 kVA is enough',
           close: 'Keep it in the warehouse as a spare for transformer faults',
-          why: 'A healthy ten-year-old transformer has decades to go, and placing it again can save up to a year of delivery time. Keeping a few as fault spares is fine too, but a whole wave of outgoing units belongs back at work. Recycling throws lifetime away.',
+          why: 'A healthy ten-year-old transformer can last decades more, and placing it again saves up to a year of delivery time. The warehouse already has enough spares, so there it would only stand idle. Keeping it as a spare is the best choice when too few of this size are in stock. Recycling throws lifetime away.',
         },
       ],
       situation: {

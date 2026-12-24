@@ -361,15 +361,15 @@ export default {
           why: 'De takt komt van de klant, de cyclustijd meet je op de vloer, de werkvolgorde legt de stappen vast en het onderhanden werk telt de stuks onderweg.',
         },
         {
-          q: 'Je maakt standaardwerk voor één station op een inpaklijn. Zet de stappen in de juiste volgorde.',
+          q: 'Voor één station op een inpaklijn leg je de beste manier van werken vast die je nu kent (standaardwerk). Zet de stappen in de juiste volgorde.',
           kind: 'order',
           items: [
             'Meet tien rondjes op de vloer en noteer de laagste tijd die steeds terugkomt',
-            'Leg de werkvolgorde vast, het lopen inbegrepen',
-            'Bepaal het standaard onderhanden werk',
+            'Leg op basis van die metingen de werkvolgorde vast, met het lopen erbij',
+            'Tel hoeveel stuks er bij die volgorde minimaal onderweg moeten zijn',
             'Zet volgorde, tijd en onderhanden werk op één blad bij het station',
           ],
-          why: 'Eerst meet je wat het werk echt kost, dan leg je de volgorde vast en tel je de stuks onderweg, en pas dan zet je alles op het blad bij het station.',
+          why: 'Eerst meet je wat het werk echt kost, dan leg je de volgorde vast en tel je de stuks die daarbij onderweg moeten zijn (standaard onderhanden werk), en pas dan zet je alles op het blad bij het station.',
         },
       ],
       situation: {
@@ -505,7 +505,7 @@ export default {
       said: 'Wat je hoort in projecten: “Alleen Kees kan station 4 draaien. Als Kees op vakantie is, plannen we die order gewoon niet.”',
       recall: [
         {
-          q: 'Station 4 heeft één operator op O en twee op L. Je wilt een vierde operator opleiden met Job Instruction. Wie laat je de training geven?',
+          q: 'Op een bord staat met de letters I, L, U en O hoe goed elke operator station 4 kan. Eén staat op O en twee op L. Je wilt een vierde opleiden met Job Instruction, een vaste manier van aanleren. Wie laat je de training geven?',
           options: [
             'Een operator op U, die haalt de standaardtijd en lost de gewone problemen op',
             'Een operator op L, die zit dicht bij de leerling en weet hoe het voelt',
@@ -516,7 +516,7 @@ export default {
           why: 'Alleen iemand op O traint met Job Instruction. U haalt de standaardtijd maar is nog geen trainer; de teamleider hoeft de taak zelf niet te beheersen.',
         },
         {
-          q: 'Een lijn heeft 9 stations. Volgens de regel van drie wil je per station drie mensen op L of hoger. Nu zijn er 17 van zulke kwalificaties, en geen station heeft er meer dan drie. Hoeveel kwalificaties moet je er nog bij trainen?',
+          q: 'Een lijn heeft 9 stations. De regel van drie zegt dat drie mensen elk station zelfstandig moeten kunnen. Nu zijn er 17 van zulke kwalificaties, en geen station heeft er meer dan drie. Hoeveel kwalificaties moet je er nog bij trainen?',
           options: [
             '1 kwalificatie',
             '10 kwalificaties',
@@ -539,7 +539,7 @@ export default {
           why: 'Een matrix is een stuurmiddel voor vandaag en volgende week. Een ranglijst voor operators is precies hoe hij een beoordelingsinstrument wordt en dat wil je niet.',
         },
         {
-          q: 'Bij elke omstelling zet de teamleider Kees, de enige op O, op het lastigste station 4. De kwaliteit daar is goed. Wat is op termijn het risico?',
+          q: 'Station 4 is het lastigste van de cel. Bij elke omstelling zet de teamleider daar Kees neer, de enige die dit station goed beheerst. De kwaliteit is in orde. Wat is op termijn het risico?',
           options: [
             'Dat de andere operators zich achtergesteld voelen en de ploeg verlaten',
             'Dat Kees door het lastige werk te weinig tijd houdt om te trainen',
@@ -547,12 +547,12 @@ export default {
             'Dat de kwaliteit op station 4 daalt doordat Kees te veel overwerkt',
           ],
           answer: 'Dat niemand anders het station leert en de cel van Kees afhangt',
-          why: 'Kortetermijnzekerheid bouwt een afhankelijkheid op die bij ziekte of vertrek de cel stillegt. Gekrenkte collega’s en overwerk zijn mogelijke bijeffecten, maar niet het structurele risico van de lijst.',
+          why: 'Zekerheid op korte termijn bouwt een afhankelijkheid op die bij ziekte of vertrek de cel stillegt. Gekrenkte collega’s en overwerk kunnen ook voorkomen, maar zijn niet het grote risico.',
         },
       ],
       practice: [
         {
-          q: 'Je legt een operator uit hoe de ILUO-schaal werkt. Koppel elke omschrijving aan de letter.',
+          q: 'De ILUO-schaal geeft met vier letters aan hoe goed iemand een taak beheerst. Koppel elke omschrijving aan de letter.',
           kind: 'match',
           pairs: [
             ['Werkt alleen onder begeleiding', 'I'],
@@ -563,21 +563,21 @@ export default {
           why: 'I is nog in opleiding, L kan het alleen, U haalt ook tijd en problemen en alleen O kan het door anderen laten leren.',
         },
         {
-          q: 'Op station 4 kan nog maar één operator het werk alleen, Kees, de enige op O. Hij zit op vakantie en je wilt dat dit niet meer kan gebeuren. Kies alle juiste maatregelen.',
+          q: 'Een cel houdt op een bord bij wie welk station kan (de vaardigheidsmatrix). Station 4 kan alleen Kees zelfstandig, en hij is met vakantie. Je wilt dat dit niet meer kan gebeuren. Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Kees laat twee andere operators trainen met Job Instruction',
+            'Kees leert twee andere operators het werk stap voor stap',
             'De teamleider zet Kees voortaan dagelijks op station 4',
-            'Het trainingsrooster noemt wie, welk station en welke week',
-            'De matrix wordt weer in het HR-systeem bewaard, weg van de vloer',
-            'De teamleider checkt de matrix wekelijks bij het teambord',
+            'Er komt een rooster met wie welk station leert en in welke week',
+            'De matrix verhuist naar het HR-systeem, weg van de werkvloer',
+            'De teamleider kijkt de matrix wekelijks na bij het teambord',
           ],
           answers: [
-            'Kees laat twee andere operators trainen met Job Instruction',
-            'Het trainingsrooster noemt wie, welk station en welke week',
-            'De teamleider checkt de matrix wekelijks bij het teambord',
+            'Kees leert twee andere operators het werk stap voor stap',
+            'Er komt een rooster met wie welk station leert en in welke week',
+            'De teamleider kijkt de matrix wekelijks na bij het teambord',
           ],
-          why: 'Kees traint anderen volgens een rooster en de teamleider houdt de matrix vers. Kees dagelijks op het station zetten houdt de afhankelijkheid in stand, en de matrix in HR laat niemand op de vloer iets zien.',
+          why: 'Kees traint anderen volgens een rooster en de teamleider houdt de matrix bij. Kees dagelijks op het station zetten houdt de afhankelijkheid in stand, en een matrix in HR laat niemand op de vloer iets zien.',
         },
       ],
       situation: {
@@ -950,15 +950,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Operators gebruiken een nieuw proces niet. Koppel elke diagnose in ADKAR aan wat je dan doet.',
+          q: 'Operators gebruiken een nieuw proces niet, en dat kan verschillende redenen hebben. Koppel elke reden aan wat je dan doet.',
           kind: 'match',
           pairs: [
-            ['Ze zijn niet bewust van de verandering', 'Laat hun directe baas het vertellen'],
+            ['Ze weten nog niet dat het gaat veranderen', 'Laat hun directe baas het nieuws brengen'],
             ['Ze hebben er geen zin in', 'Zoek uit wat ze kwijtraken'],
             ['Ze weten niet hoe het werkt', 'Leg het uit'],
             ['Ze kunnen het nog niet in de praktijk', 'Oefen op de werkplek'],
           ],
-          why: 'Elke stap in ADKAR heeft een eigen oplossing: horen van de baas, het verlies begrijpen, uitleg en oefenen op de werkplek.',
+          why: 'Elke reden vraagt een eigen oplossing: het nieuws horen van de baas, het verlies begrijpen, uitleg en oefenen op de werkplek. Deze stappen heten in het model ADKAR bewustzijn, wil, kennis en kunnen.',
         },
         {
           q: 'Een nieuwe terminal wordt maar half gebruikt. Welke acties helpen adoptie? Kies alle juiste antwoorden.',
@@ -1308,7 +1308,7 @@ export default {
           why: 'Ze kunnen alleen uitleggen wat ze zelf begrijpen en steunen. Een dik plan of een stuurgroepbezoek geeft achtergrond, maar geen woorden voor maandag.',
         },
         {
-          q: 'Drie weken na de cascade wil je weten of de boodschap bij de planners is aangekomen. Hoe check je dat?',
+          q: 'Drie weken geleden hoorden planners via hun teamleiders over een nieuwe regel. Je wilt weten of de boodschap bij de planners is aangekomen. Hoe check je dat?',
           options: [
             'Tellen hoeveel planners de mail met de boodschap hebben geopend of doorgestuurd',
             'De teamleiders vragen of ze de boodschap hebben doorgegeven',
@@ -1316,20 +1316,20 @@ export default {
             'Een paar planners vragen wat ze ervan hebben onthouden en begrepen',
           ],
           answer: 'Een paar planners vragen wat ze ervan hebben onthouden en begrepen',
-          why: 'Wat mensen begrepen hebben telt, niet wat jij verstuurd hebt. Vragen aan de teamleiders toont of de cascade doorloopt, maar niet of de boodschap begrepen is.',
+          why: 'Wat mensen begrepen hebben telt, niet wat jij verstuurd hebt. Vragen aan de teamleiders toont of het nieuws is doorgegeven, maar niet of het begrepen is.',
         },
       ],
       practice: [
         {
-          q: 'Je zet de cascade voor de nieuwe vrijgaveregel op. Zet de stappen in de juiste volgorde.',
+          q: 'Vanaf volgende maand komt een klus pas in de weekplanning als mensen, materiaal en vergunningen bevestigd zijn. Je regelt hoe de planners die regel te horen krijgen. Zet de stappen in de juiste volgorde.',
           kind: 'order',
           items: [
-            'Het hoofd planning vertelt het de teamleiders, met een FAQ',
+            'Het hoofd planning legt de regel uit aan de teamleiders, met vragen en antwoorden erbij',
             'Elke teamleider vertelt het zijn planners in het eigen teamoverleg',
-            'De check staat bij elk planningsoverleg op het bord',
-            'Je vraagt een paar planners wat ze begrepen hebben',
+            'De nieuwe regel komt bij elk planningsoverleg op het bord te staan',
+            'Na een paar van die overleggen vraag je planners wat ze begrepen hebben',
           ],
-          why: 'Eerst de leidinggevenden, zodat ze vragen kunnen beantwoorden, dan hun teams, dan de check in het werk, en als laatste vraag je na wat er is aangekomen.',
+          why: 'Eerst de leidinggevenden, zodat ze vragen kunnen beantwoorden, dan hun teams, dan de regel in het dagelijkse werk, en als laatste vraag je na wat er is aangekomen.',
         },
         {
           q: 'Je maakt het communicatieplan van één A4 voor een groep. Welke vragen beantwoord je per groep? Kies alle juiste antwoorden.',
@@ -1511,16 +1511,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Je schrijft de overdrachtschecklist voor de proceseigenaar. Welke punten horen erop? Kies alle juiste antwoorden.',
+          q: 'Je project loopt af en iemand uit de lijn wordt eigenaar van het nieuwe proces. Je maakt een lijstje van wat hij moet kunnen voordat jij vertrekt. Wat hoort erop? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'De KPI lezen en weten wat normaal is',
+            'Het kerncijfer (KPI) lezen en weten wat normaal is',
             'De eindpresentatie aan de stuurgroep geven',
             'Het reviewoverleg leiden',
             'Een map met documenten klaarzetten',
             'Weten wie je belt voor de zeldzame problemen',
           ],
-          answers: ['De KPI lezen en weten wat normaal is', 'Het reviewoverleg leiden', 'Weten wie je belt voor de zeldzame problemen'],
+          answers: ['Het kerncijfer (KPI) lezen en weten wat normaal is', 'Het reviewoverleg leiden', 'Weten wie je belt voor de zeldzame problemen'],
           why: 'De checklist is wat de eigenaar zonder jou moet kunnen: de KPI lezen, het overleg leiden en weten wie hij moet bellen. Een presentatie en een archief zijn jouw werk, niet het zijne.',
         },
         {
@@ -1572,7 +1572,7 @@ export default {
       title: 'Resultaten vasthouden',
       pre: [
         {
-          q: 'Een project bracht de leverbetrouwbaarheid van 72% naar 90%. Wanneer zakt het resultaat volgens de praktijkregel het vaakst weg?',
+          q: 'Een project bracht het aandeel op tijd geleverde orders van 72% naar 90%. Zo’n winst zakt later vaak weer weg. Wanneer gebeurt dat volgens een vuistregel uit de praktijk het vaakst?',
           options: [
             'In de eerste week na de livegang van het project, als het nog nieuw is',
             'Na ongeveer een jaar, bij de jaarlijkse audit van het systeem',
@@ -1655,15 +1655,15 @@ export default {
           why: 'De verbetering was 20 punten; 12 punten verloren; 12 / 20 = 60%.',
         },
         {
-          q: 'De klant wil bij de overdracht afspreken: “bel ons maar als het misgaat”. Waarom spreek je liever vooraf een trigger af om terug te komen?',
+          q: 'Je draagt je project over en de klant zegt: “Bel maar als het misgaat.” Jij spreekt liever nu al af bij welk cijfer je terugkomt, bijvoorbeeld drie weken onder 85%. Waarom?',
           options: [
-            'Zodat de eigenaar de KPI niet zelf in de gaten hoeft te houden',
-            'Omdat een trigger garandeert dat het resultaat boven het afgesproken niveau blijft',
-            'Zodat terugkomen een plan is en geen teken van falen',
-            'Zodat jij kunt terugkomen voordat de eigenaar de dip heeft gemerkt',
+            'Zodat de eigenaar het cijfer niet zelf in de gaten hoeft te houden',
+            'Omdat zo’n afspraak garandeert dat het resultaat boven het gewenste niveau blijft',
+            'Zodat terugkomen gewoon gepland is en niet voelt als een mislukking',
+            'Zodat jij kunt terugkomen voordat de eigenaar de daling heeft gemerkt',
           ],
-          answer: 'Zodat terugkomen een plan is en geen teken van falen',
-          why: 'Een afgesproken trigger, zoals drie weken onder 85%, maakt terugkomen normaal en op tijd. “Bel maar” laat de eigenaar twijfelen wanneer hij mag bellen. Een trigger vervangt de eigen KPI-review van de eigenaar niet en garandeert geen resultaat.',
+          answer: 'Zodat terugkomen gewoon gepland is en niet voelt als een mislukking',
+          why: 'Een vooraf afgesproken grens (een trigger) maakt terugkomen normaal en op tijd. “Bel maar” laat de eigenaar twijfelen wanneer hij mag bellen. De afspraak vervangt zijn eigen controle van het cijfer niet en garandeert geen resultaat.',
         },
         {
           q: 'Bij de follow-up na drie maanden is de leverbetrouwbaarheid gezakt van 90% naar 81%. Wat doe je?',
@@ -1690,7 +1690,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een afdeling gebruikt de gelaagde procesaudit. Koppel elke laag aan hoe vaak die checkt.',
+          q: 'Bij een gelaagde procesaudit controleren drie niveaus van leidinggevenden of het werk volgens afspraak gaat. Koppel elk niveau aan hoe vaak het controleert.',
           kind: 'match',
           pairs: [['Teamleiders', 'Dagelijks'], ['Managers', 'Wekelijks'], ['De plantmanager', 'Maandelijks']],
           why: 'Lagere lagen checken vaak, hogere lagen minder vaak: teamleiders dagelijks, managers wekelijks en de plantmanager maandelijks.',
@@ -1822,7 +1822,7 @@ export default {
       said: 'Wat je hoort in projecten: “Ik heb geen tijd om rondjes te lopen. Ik zit de hele dag in overleggen.”',
       recall: [
         {
-          q: 'Een afdelingsleider werkt een dienst van 480 minuten. Neem de grove verdeling die van Mann geciteerd wordt voor deze laag. Daarvan gaan 30 minuten naar de dagstart en 60 minuten naar de gembawalk. Hoeveel minuten standaardwerk blijven over voor zijn andere vaste checks?',
+          q: 'Volgens richtgetallen rond David Mann gaat een vast deel van een dienst naar standaardwerk, de vaste checks. Een afdelingsleider werkt 480 minuten. De dagstart kost 30 minuten en zijn ronde over de vloer 60. Hoeveel minuten standaardwerk blijven over?',
           options: [
             '150 min',
             '195 min',
@@ -1831,10 +1831,10 @@ export default {
           ],
           answer: '150 min',
           hint: 'Begin met wat het richtgetal voor deze laag over een hele dienst zegt.',
-          why: '50% van 480 = 240 minuten; 240 − 30 − 60 = 150 minuten.',
+          why: 'Voor een afdelingsleider is het richtgetal ongeveer 50%: 0,5 × 480 = 240 minuten; 240 − 30 − 60 = 150 minuten.',
         },
         {
-          q: 'Een fabriek heeft borden, korte dagelijkse overleggen en een kaart met leiderstandaardwerk, maar na twee drukke maanden valt het uit elkaar. Welk element van Mann ontbreekt het meest?',
+          q: 'Een fabriek heeft borden, korte dagelijkse overleggen en een vaste checklijst voor leidinggevenden. Na twee drukke maanden valt het toch uit elkaar. Wat ontbreekt het meest, volgens David Mann die deze aanpak beschreef?',
           options: [
             'Visuele sturing: meer borden en markeringen op de lijnen',
             'Leiderschapsdiscipline: het volhouden, ook in drukke weken',
@@ -1856,7 +1856,7 @@ export default {
           why: 'Kijken en vragen helpt het team zelf problemen te zien; een actie met een eigenaar zorgt dat er iets gebeurt. Een operator noteren of het zelf oplossen werkt tegen het eigenaarschap.',
         },
         {
-          q: 'Teamleider Kees vult zijn leiderstandaardwerk van vijftien punten elke vrijdag in één keer in. Wat doe je?',
+          q: 'Teamleider Kees heeft een kaart met vijftien vaste dingen die hij elke dag of week moet nalopen. Hij vinkt ze elke vrijdag allemaal in één keer af. Wat doe je?',
           hint: 'Denk aan wat er met de vaste ronde gebeurt als die alleen nog vakjes oplevert.',
           options: [
             'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
@@ -1870,7 +1870,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je legt de vier elementen van Mann uit aan een afdelingsleider. Koppel elke omschrijving aan het element.',
+          q: 'David Mann beschrijft vier onderdelen die een Lean-werkwijze van leidinggevenden overeind houden. Koppel elke omschrijving aan de naam van het onderdeel.',
           kind: 'match',
           pairs: [
             ['Een vaste lijst van wat een leidinggevende dagelijks en wekelijks checkt', 'Leiderstandaardwerk'],
@@ -1881,7 +1881,7 @@ export default {
           why: 'De lijst is het leiderstandaardwerk, de borden zijn de visuele sturing, de korte overleggen zijn de dagelijkse verantwoording en het volhouden is de discipline.',
         },
         {
-          q: 'Een afdelingsleider loopt de gembawalk langs de lijn. Wat hoort daarbij? Kies alle juiste antwoorden.',
+          q: 'Een afdelingsleider gaat zelf langs de lijn kijken hoe het werk loopt (in Lean een gembawalk genoemd). Wat hoort daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Een vaste route lopen en naar het proces kijken',
@@ -1941,15 +1941,15 @@ export default {
       title: 'Getrapt overleg en escaleren',
       pre: [
         {
-          q: 'Op het bord van de dagstart staat al drie weken hetzelfde materiaalprobleem. Wat zegt dat over het overlegsysteem?',
+          q: 'Op het bord van het korte teamoverleg aan het begin van de dienst staat al drie weken hetzelfde materiaalprobleem. Wat zegt dat over hoe de overleggen in de fabriek werken?',
           options: [
             'Dat het team het probleem niet serieus genoeg neemt om het op te lossen',
-            'Dat de dagstart te kort is om zo’n probleem goed te bespreken',
+            'Dat het teamoverleg te kort is om zo’n probleem goed te bespreken',
             'Dat het bord opnieuw ingericht moet worden voor materiaalproblemen',
-            'Dat wat het team niet zelf kan oplossen niet omhoog gaat in de trap',
+            'Dat wat het team niet zelf kan oplossen niet naar een hoger niveau gaat',
           ],
-          answer: 'Dat wat het team niet zelf kan oplossen niet omhoog gaat in de trap',
-          why: 'Een dagstart is er voor wat het team zelf kan doen; de rest moet snel een laag hoger komen, met een antwoord terug. Drie weken hetzelfde probleem betekent dat die stap ontbreekt.',
+          answer: 'Dat wat het team niet zelf kan oplossen niet naar een hoger niveau gaat',
+          why: 'Het teamoverleg is er voor wat het team zelf kan doen; de rest moet snel een niveau hoger komen, met een antwoord terug. Drie weken hetzelfde probleem betekent dat die stap ontbreekt.',
         },
       ],
       parts: [
@@ -2012,7 +2012,7 @@ export default {
       said: 'Wat je hoort in projecten: “Ik heb het al drie keer gemeld op de dagstart. Er gebeurt toch niks mee.”',
       recall: [
         {
-          q: 'Een kabelfabriek richt de ochtend in met drie tiers. In welke volgorde lopen de overleggen en waarom?',
+          q: 'Een kabelfabriek houdt elke ochtend drie korte overleggen, van het team op de vloer, van de teamleiders en van het management. In welke volgorde plan je ze, en waarom?',
           options: [
             'Van onder naar boven: team, teamleiders, management, zodat problemen dezelfde ochtend omhoog gaan',
             'Van boven naar beneden: management, teamleiders, team, zodat de dagdoelen die ochtend doorlopen naar de vloer',
@@ -2061,7 +2061,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je legt de drie tiers van het getrapt overleg uit. Koppel elke tier aan wie erbij zit.',
+          q: 'In veel fabrieken begint de dag met korte overleggen op drie niveaus, tier 1, 2 en 3 genoemd. Problemen gaan zo nodig van het ene niveau naar het volgende. Koppel elk niveau aan wie erbij zit.',
           kind: 'match',
           pairs: [
             ['Tier 1', 'Het team bij zijn bord aan het begin van de dienst'],
@@ -2071,12 +2071,12 @@ export default {
           why: 'De trap loopt van onder naar boven: eerst het team, dan de teamleiders met hun afdelingsleider en dan de afdelingsleiders met de plantmanager.',
         },
         {
-          q: 'De koperdraad van een nieuwe leverancier breekt vaker en het team kan de leverancier niet zelf aanspreken. Zet de stappen in de juiste volgorde.',
+          q: 'Koperdraad van een nieuwe leverancier breekt vaker, en het team kan de leverancier niet zelf aanspreken. De fabriek werkt met korte ochtendoverleggen op drie niveaus. Zet de stappen in de juiste volgorde.',
           kind: 'order',
           items: [
-            'De teamleider zet het rood op het bord en meldt het in tier 1',
-            'De teamleider brengt het in tier 2 in bij de afdelingsleider',
-            'De afdelingsleider brengt het in tier 3 bij de plantmanager, die inkoop een actie geeft',
+            'De teamleider zet het rood op het teambord en bespreekt het met het team',
+            'De teamleider brengt het in bij de afdelingsleider',
+            'De afdelingsleider brengt het bij de plantmanager, die inkoop een actie geeft',
             'Het antwoord staat de volgende ochtend op het teambord',
           ],
           why: 'Het probleem gaat stap voor stap omhoog tot iemand er middelen voor heeft, en het antwoord gaat terug naar het team, anders leert het team dat melden geen zin heeft.',
@@ -2118,7 +2118,7 @@ export default {
       title: 'Audits die echt iets vangen',
       pre: [
         {
-          q: 'De gelaagde procesaudits op een lijn scoren al vier maanden 100% groen, terwijl de afkeur, op dezelfde manier gemeten als voorheen, stijgt. Wat is de meest waarschijnlijke verklaring?',
+          q: 'Op een lijn controleren teamleiders en managers om de beurt met een korte vragenlijst of het werk volgens afspraak gaat (een procesaudit). Die audits zijn al vier maanden 100% groen, maar de afkeur, op dezelfde manier gemeten als eerst, stijgt. Wat is de meest waarschijnlijke verklaring?',
           options: [
             'De lijn heeft pech gehad met een slechte batch grondstof',
             'De audits zijn in orde, maar het probleem zit bij een lijn stroomopwaarts',
@@ -2298,15 +2298,15 @@ export default {
       title: 'Baten: van opleveren naar opbrengen',
       pre: [
         {
-          q: 'Je project heeft een nieuw omstelproces opgeleverd: standaardwerk, een omstelkar en getrainde operators. Is daarmee de baat gerealiseerd?',
+          q: 'Je project moest het omstellen van een machine sneller maken. Het heeft een nieuwe werkwijze, een kar met gereedschap en getrainde operators opgeleverd. Is daarmee gehaald waar het project voor was?',
           options: [
-            'Nee, de baat is de meetbare winst, zoals kortere omsteltijden',
+            'Nee, pas als het omstellen ook meetbaar minder tijd kost',
             'Ja, want de hele scope is opgeleverd en door de sponsor getekend',
             'Ja, zodra de operators het nieuwe proces één keer goed doen',
             'Nee, pas als de controller de besparing in de boeken heeft gezien',
           ],
-          answer: 'Nee, de baat is de meetbare winst, zoals kortere omsteltijden',
-          why: 'Wat je oplevert is een middel. De baat is de meetbare verbetering die de organisatie er daarna mee haalt; de controller komt pas bij het geld, en dat is een volgende vraag.',
+          answer: 'Nee, pas als het omstellen ook meetbaar minder tijd kost',
+          why: 'Wat je oplevert is een middel. De winst waar het om ging (de baat) is de meetbare verbetering die de organisatie er daarna mee haalt, hier kortere omsteltijden. De controller komt pas bij het geld, en dat is een volgende vraag.',
         },
       ],
       parts: [
@@ -2393,7 +2393,7 @@ export default {
           why: 'Een uitkomst is ander gedrag. De kar en de training zijn output; de besparing is de baat.',
         },
         {
-          q: 'Het project levert in maart op, maar de baat komt pas in de maanden daarna binnen. Wie hoort baateigenaar te zijn?',
+          q: 'Je project is in maart klaar, maar de winst die het moet opleveren (de baat) komt pas in de maanden erna. Wie hoort eigenaar van die winst te zijn?',
           options: [
             'De consultant die het project heeft geleid en de cijfers het best kent',
             'De sponsor of manager in de lijn die het proces stuurt',
@@ -2417,7 +2417,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een project voor een nieuwe planning is klaar. Koppel elk voorbeeld aan de stap in de keten.',
+          q: 'Een project voor een nieuwe planning is klaar. Koppel elk voorbeeld aan de juiste naam: output, uitkomst of baat.',
           kind: 'match',
           pairs: [
             ['Een planbord en een training voor de planners', 'Output'],
@@ -2427,15 +2427,15 @@ export default {
           why: 'Wat het project oplevert is output, het andere werken is de uitkomst, en de meetbare verbetering die daaruit volgt is de baat.',
         },
         {
-          q: 'Je wilt een baat laten blijven. Zet de stappen in de juiste volgorde.',
+          q: 'Je wilt na je project kunnen laten zien dat de winst er maanden later nog steeds is. Zet de stappen in de juiste volgorde.',
           kind: 'order',
           items: [
-            'Leg de nulmeting vast met een vaste definitie',
-            'Spreek meetmoment en baateigenaar af',
+            'Leg vast hoe het er nu voor staat (de nulmeting), met een vaste definitie',
+            'Spreek af wie op die nulmeting gaat sturen en wanneer weer gemeten wordt',
             'Meet na drie en na zes maanden tegen de nulmeting',
-            'Laat de baateigenaar het verschil aan de sponsor melden',
+            'Laat degene die erop stuurt het verschil aan de sponsor melden',
           ],
-          why: 'Eerst het vertrekpunt en de afspraken, daarna de meting, en pas dan het verschil. Zonder nulmeting of eigenaar valt er niets te vergelijken of te sturen.',
+          why: 'Eerst het vertrekpunt, dan de afspraken over wie stuurt en wanneer je meet, daarna de meting en pas dan het verschil. Zonder nulmeting of eigenaar valt er niets te vergelijken of te sturen.',
         },
       ],
       situation: {
@@ -2596,7 +2596,7 @@ export default {
           why: 'Een getal dat de financiële kant heeft goedgekeurd overleeft kritische vragen; een getal uit je eigen spreadsheet wordt een discussie over aannames.',
         },
         {
-          q: 'Een kaizen maakt twee operators vrij en de controller wil de besparing hard maken. Wat past bij Lean?',
+          q: 'Door een verbetering (een kaizen) zijn op een lijn twee operators niet meer nodig. De controller wil dat de besparing echt geld wordt. Wat doe je met de twee als je volgens Lean werkt?',
           options: [
             'Ze ontslaan, want dan is de besparing meteen hard',
             'Ze inzetten op groei, open vacatures of een verbeterteam',
@@ -2673,7 +2673,7 @@ export default {
       title: 'Reflecteren: hansei en de after-action review',
       pre: [
         {
-          q: 'Het project haalde bijna zijn doel en de klant is tevreden. De sponsor wil de afsluiting zonder terugblik doen. Wat hoort er volgens hansei toch bij?',
+          q: 'Je project haalde bijna zijn doel en de klant is tevreden. De sponsor wil afsluiten zonder terug te kijken. Wat moet er bij een goede afsluiting toch gebeuren?',
           hint: 'Vraag bij elke optie wat het team eraan overhoudt voor een volgend project.',
           options: [
             'Niets meer, want reflecteren is voor projecten die mislukt zijn',
@@ -2682,7 +2682,7 @@ export default {
             'Een tevredenheidsonderzoek bij de klant om het succes te bewijzen',
           ],
           answer: 'Eerlijk kijken wat beter had gekund, ook al ging het goed',
-          why: 'Hansei is reflectie op je eigen tekortkomingen, juist ook na een succes. Een feest of tevredenheidsonderzoek viert of bewijst, maar leert niets.',
+          why: 'In Japan heet dit hansei: eerlijk kijken naar je eigen tekortkomingen, juist ook na een succes. Een feest of tevredenheidsonderzoek viert of bewijst iets, maar je leert er niet van.',
         },
       ],
       parts: [
@@ -2776,7 +2776,7 @@ export default {
           why: 'Concreet, uitvoerbaar en met een eigenaar. De andere drie zijn waar, maar te vaag om iets aan de standaard, de checklist of het rooster te veranderen.',
         },
         {
-          q: 'Je schrijft het A3-rapport van het project en bent bij de reflectie op wat werkte en wat niet. In welke vakken zet je die?',
+          q: 'Je vat je project samen op één A3-vel met vakken, van het probleem via de oorzaak tot wat er daarna gebeurt. Waar op dat vel schrijf je wat er wel en niet werkte?',
           options: [
             'Bovenaan, bij de beschrijving van het probleem en het doel',
             'In het midden, bij de analyse van de oorzaak en de waaroms',
@@ -2927,19 +2927,19 @@ export default {
       said: 'Wat je hoort in projecten: “Het werkt in Noord. Stuur die checklist gewoon naar de andere regio’s, dan zijn we klaar.”',
       recall: [
         {
-          q: 'Regio Zuid wil de gereedheidscheck van Noord overnemen. De planner zegt: “Dan sturen we gewoon hun sheet.” Wat bedoelen Lean-mensen met “kopiëren en verbeteren”?',
+          q: 'In regio Noord kijken ze vóór elke klus met een checklist of alles klaar is. Regio Zuid wil dat ook. De planner zegt: “Dan sturen we gewoon hun sheet.” Wat bedoelen Lean-mensen met “kopiëren en verbeteren”?',
           hint: 'Vraag je af hoe Noord ooit aan dat blad is gekomen.',
           options: [
             'De checklist van Noord exact overnemen, zodat de regio’s dezelfde werkwijze hebben',
             'Het denken erachter overnemen en de checklist aanpassen aan de eigen klussen',
-            'De checklist eerst op de modellijn verbeteren en pas daarna naar Zuid sturen',
+            'De checklist eerst in Noord verbeteren en pas daarna naar Zuid sturen',
             'Noord als norm nemen en Zuid erop afrekenen als de cijfers achterblijven',
           ],
           answer: 'Het denken erachter overnemen en de checklist aanpassen aan de eigen klussen',
-          why: 'Elke lijn is anders; wie het waarom begrijpt, kan de oplossing goed aanpassen. De modellijn eerst verbeteren is verstandig, maar is niet wat “kopiëren en verbeteren” bedoelt.',
+          why: 'Elke regio is anders; wie het waarom begrijpt, kan de oplossing goed aanpassen. Eerst in Noord verbeteren is verstandig, maar dat is niet wat “kopiëren en verbeteren” bedoelt.',
         },
         {
-          q: 'De directeur wil volgend kwartaal vanaf lijn 1 uitrollen, die sinds twee weken groene cijfers heeft. Wanneer is lijn 1 klaar als modellijn?',
+          q: 'De directeur wil de nieuwe werkwijze van lijn 1 volgend kwartaal ook op andere lijnen invoeren. Lijn 1 heeft nu twee weken goede cijfers. Wanneer kan lijn 1 als voorbeeld voor de rest dienen?',
           hint: 'Anderen gaan kopiëren wat lijn 1 doet. Wat zou je liever niet gekopieerd zien?',
           options: [
             'Zodra de eerste goede weken voorbij zijn en de cijfers groen blijven',
@@ -2952,19 +2952,19 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Regio Oost wil meedoen met de gereedheidscheck, maar heeft geen lokale eigenaar. Wat is de beste aanpak?',
+          q: 'Regio Oost wil ook vóór elke klus gaan controleren of alles klaar is, zoals een voorbeeldregio al doet. In Oost is nog niemand die daar eigenaar van wordt. Wat is de beste aanpak?',
           options: [
             'Eerst een eigenaar regelen; tot die er is, wacht de uitrol daar',
             'Toch alvast starten; de eigenaar komt vanzelf bovendrijven als het werkt',
-            'De teamleider van de modellijn tijdelijk eigenaar maken',
+            'De teamleider van de voorbeeldregio tijdelijk eigenaar maken',
             'Het projectteam het daar laten draaien tot er iemand is',
           ],
           answer: 'Eerst een eigenaar regelen; tot die er is, wacht de uitrol daar',
-          close: 'De teamleider van de modellijn tijdelijk eigenaar maken',
-          why: 'Zonder lokale eigenaar valt het om zodra het projectteam weggaat. De teamleider van de modellijn (tweede keus) wint als dat expliciet tijdelijk is, met een einddatum en een benoemde lokale opvolger; anders blijft hij een leenman.',
+          close: 'De teamleider van de voorbeeldregio tijdelijk eigenaar maken',
+          why: 'Zonder eigenaar ter plekke valt het om zodra het projectteam weggaat. De teamleider van de voorbeeldregio is de tweede keus: dat werkt alleen als het uitdrukkelijk tijdelijk is, met een einddatum en een genoemde opvolger in Oost.',
         },
         {
-          q: 'De directeur stelt voor een centrale afdeling te vragen de verbeteringen te verzamelen. Wat is volgens het Lean Enterprise Institute de kern van yokoten?',
+          q: 'Je wilt dat andere lijnen leren van een goede verbetering. De directeur stelt voor een centrale afdeling ze allemaal te laten verzamelen. Lean noemt het overnemen van verbeteringen yokoten. Wat is daarvan de kern volgens het Lean Enterprise Institute?',
           hint: 'Vraag bij elke optie wie er daarna anders gaat werken.',
           options: [
             'Een centrale afdeling die verbeteringen goedkeurt en voorschrijft',
@@ -2978,7 +2978,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je legt yokoten uit aan een directeur. Koppel elke omschrijving aan het begrip.',
+          q: 'Je legt een directeur uit hoe je een verbetering van de ene lijn naar de andere brengt. Koppel elke omschrijving aan het begrip.',
           kind: 'match',
           pairs: [
             ['Het denken achter een oplossing overnemen en hem aanpassen aan je eigen lijn', 'Kopiëren en verbeteren'],
@@ -2988,15 +2988,15 @@ export default {
           why: 'Kopiëren en verbeteren draait om het denken, de modellijn is het stabiele voorbeeld en de uitrolgereedheid zegt of een lijn klaar is om mee te doen.',
         },
         {
-          q: 'De check werkt stabiel op lijn 1. Zet de stappen om hem naar een volgende lijn te brengen in de juiste volgorde.',
+          q: 'Op lijn 1 controleren ze vóór elke klus met een korte checklist of alles klaarligt, en dat gaat al maanden goed. Je wilt dit nu op een tweede lijn invoeren. Zet de stappen in de juiste volgorde.',
           kind: 'order',
           items: [
             'Check of de nieuwe lijn klaar is: eigenaar, nulmeting, bekende verschillen en tijd',
-            'Laat de teamleider een paar dagen op de modellijn meelopen',
+            'Laat de teamleider van de nieuwe lijn een paar dagen op lijn 1 meelopen',
             'Laat de lijn de oplossing aanpassen aan eigen machines en producten',
-            'Leer van deze golf en plan de volgende',
+            'Leer van deze invoering en plan daarna de volgende lijn',
           ],
-          why: 'Eerst de gereedheid, dan het zelf zien op de modellijn, dan het aanpassen aan de eigen lijn, en pas daarna de volgende golf.',
+          why: 'Eerst kijk je of de nieuwe lijn er klaar voor is, dan ziet de teamleider het werken, dan past de lijn het aan de eigen situatie aan, en daarna leer je ervan voor de volgende lijn.',
         },
       ],
       situation: {

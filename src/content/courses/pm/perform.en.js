@@ -126,15 +126,15 @@ export default {
           why: 'Waiting drops from 10 to 5 weeks, so 26 − 5 = 21 weeks.',
         },
         {
-          q: 'When do you stop breaking a KPI tree further down?',
+          q: 'You break a big goal down into ever smaller figures, which together form a KPI tree. When have you gone deep enough?',
           options: ['After exactly three levels, whatever the goal is', 'When you reach a number a team can act on every week', 'When the whole tree still fits on one slide', 'When every department has a branch of its own'],
           answer: 'When you reach a number a team can act on every week',
           why: 'The point of the tree is to connect the goal to something a team can move. Going deeper adds detail nobody steers on.',
         },
         {
-          q: 'Why is “cut lead time by 20%” a weak target for a single field crew?',
-          options: ['20% is too low to make a field crew change the way it works', 'A slice of the board number, not a driver the crew controls', 'Lead time can’t be measured reliably for a single field crew', 'Field crews should not get targets of their own; the region does'],
-          answer: 'A slice of the board number, not a driver the crew controls',
+          q: 'Management wants the lead time, from request to delivery, 20% shorter. Why is “cut lead time by 20%” then a weak target for a single field crew?',
+          options: ['20% is too low to make a field crew change the way it works', 'It is a slice of management’s number that the crew cannot steer', 'Lead time can’t be measured reliably for a single field crew', 'Field crews should not get targets of their own; the region does'],
+          answer: 'It is a slice of management’s number that the crew cannot steer',
           why: 'A crew influences part of the lead time. Its target should be its own driver, such as jobs started on the planned day.',
         },
       ],
@@ -205,10 +205,10 @@ export default {
           why: '340 / 400 = 0.85. The 44 re-promised lines stay late against the first confirmed date.',
         },
         {
-          q: 'A KPI figure is disputed in the review every time. What does an operational definition make possible?',
+          q: 'A KPI figure is disputed in every review. So you write down exactly what counts and how you measure it. How can you tell that this description works?',
           options: ['The target can be set before the baseline is measured', 'The KPI can be calculated automatically in the ERP system', 'Two people measuring the same week get the same number', 'Departments can use the version that suits their work'],
           answer: 'Two people measuring the same week get the same number',
-          why: 'It fixes what counts, how and from where, so the number no longer depends on who calculates it.',
+          why: 'Such an operational definition fixes what counts, how and from where, so the number no longer depends on who calculates it.',
         },
         {
           q: 'Average order lead time is 10 days, but some customers wait more than 30. What do you add to the board?',
@@ -217,7 +217,7 @@ export default {
           why: 'The average hides the long waits; the 90th percentile shows how long the slow orders take.',
         },
         {
-          q: 'From March, planned changeovers count as lost time in OEE. What do you do on the trend chart?',
+          q: 'A chart shows OEE each month, the share of planned time in which a machine makes good parts. From March, planned changeover time counts as a loss. What do you do on the chart?',
           options: ['Mark a break in the series and show both versions for a while', 'Nothing; the trend will settle by itself within a few months', 'Start a new chart and remove the old history from the board', 'Leave the old series as it is and explain the new rule at the end of the year'],
           answer: 'Mark a break in the series and show both versions for a while',
           why: 'The drop comes from the definition, not the work. The note keeps people from reading it as worse performance.',
@@ -282,27 +282,27 @@ export default {
       said: 'What you hear in projects: “That arrow looks logical. Has anyone ever checked whether it’s true here?”',
       recall: [
         {
-          q: 'A management scorecard has 31 measures. On the strategy map, 9 turn out to be orphans; you move them to the monthly report. You add 2 new measures for an objective that had none. How many measures stay on the scorecard?',
+          q: 'A management scorecard has 31 measures. 9 of them belong to no strategic objective, and you move them to the monthly report. You add 2 new ones for an objective without a measure. How many are then on the scorecard?',
           number: 24,
           tolerance: 0.1,
           unit: 'measures',
-          hint: 'Take the orphans off the scorecard first, then add the new measures for the gap.',
+          hint: 'Take the measures without an objective off the scorecard first, then add the new ones.',
           why: '31 − 9 = 22; 22 + 2 = 24 measures.',
         },
         {
-          q: 'Nørreklit wrote a well-known critique of the balanced scorecard. Which point did it make?',
+          q: 'A balanced scorecard links objectives from four areas with arrows. What was the researcher Nørreklit’s well-known critique of this?',
           options: ['It has too few financial measures for listed companies', 'It does not allow measures outside the four perspectives', 'It was designed for service firms and fails in plants', 'Its arrows are assumed to be causes, and time lags are ignored'],
           answer: 'Its arrows are assumed to be causes, and time lags are ignored',
           why: 'Many arrows are logical links, not proven causes, and the effect can take a year to show.',
         },
         {
-          q: 'Changeover time on the bottleneck fell by a third over six months, but lead time didn’t move. What is the best first conclusion?',
-          options: ['Lead time is a weak measure and should leave the map', 'Check the arrow: batch size may block the effect', 'The bottleneck data is wrong, so measure changeover time again', 'Six months is too short, so just wait another year'],
-          answer: 'Check the arrow: batch size may block the effect',
-          why: 'Shorter changeovers only shorten lead time if batches get smaller too. The arrow is a hypothesis to test.',
+          q: 'You expected faster changeovers on the busiest machine to shorten lead time. In six months changeover time fell by a third, but lead time did not. What do you conclude first?',
+          options: ['Lead time is a weak measure and should leave the map', 'Test that expectation: large batches may be blocking the effect', 'The bottleneck data is wrong, so measure changeover time again', 'Six months is too short, so just wait another year'],
+          answer: 'Test that expectation: large batches may be blocking the effect',
+          why: 'Faster changeovers only shorten lead time if batches get smaller too. The expected cause is an assumption to test.',
         },
         {
-          q: 'For a measure on the scorecard you can’t draw an arrow to any strategic objective. What do you say about it?',
+          q: 'Your client’s scorecard holds a figure that you cannot link to any strategic objective. What do you say about that figure?',
           options: ['It is a lagging figure and belongs in the financial perspective', 'It is an orphan measure: keep it in reporting, but off the scorecard', 'It is a figure without an owner: assign an owner first', 'The arrow appears by itself after a year; leave the figure on the scorecard'],
           answer: 'It is an orphan measure: keep it in reporting, but off the scorecard',
           why: 'It may still be reported, but it doesn’t tell the strategy’s story, so it doesn’t belong on the scorecard.',
@@ -531,7 +531,7 @@ export default {
       said: 'What you hear in projects: “That’s the target. Now tell me by what means you’ll get there.”',
       recall: [
         {
-          q: 'A plant’s cost of poor quality (scrap, rework and complaints) is €2.5 million a year. The group asks for 20% less. After catchball, three departments commit to savings of €220,000, €150,000 and €80,000. How much of the requested saving is still uncovered, in thousands of euros?',
+          q: 'A plant loses €2.5 million a year on scrap, rework and complaints, and the group wants that 20% lower. Three departments commit to savings of €220,000, €150,000 and €80,000. How many thousands of euros are still uncovered?',
           number: 50,
           tolerance: 0.5,
           unit: 'thousand euros',
@@ -545,10 +545,10 @@ export default {
           why: 'Daily management keeps the normal work at its standard; a breakthrough needs the method itself to change.',
         },
         {
-          q: 'A department says in catchball that a target can’t be reached with its current people. What is the best response?',
-          options: ['Keep the target; catchball is there to inform the level below', 'Lower the target quietly so the department stays motivated', 'Report the department head to the plant manager for resisting the plan', 'Treat it as information: find the means or adjust the target openly'],
+          q: 'The plant manager discusses the annual targets back and forth with the departments. One department says a target cannot be reached with its current people. What is the best response?',
+          options: ['Keep the target: this round is there to inform the department', 'Lower the target quietly so the department stays motivated', 'Report the department head to the plant manager for resisting the plan', 'Treat it as information: find the means or adjust the target openly'],
           answer: 'Treat it as information: find the means or adjust the target openly',
-          why: 'Catchball exists to surface exactly this. Either the means change or the target does, visibly.',
+          why: 'This back and forth (catchball) exists to surface exactly this. Either the means change or the target does, visibly.',
         },
         {
           q: 'A plant has fifteen breakthrough objectives for next year. What is the most likely result?',
@@ -786,7 +786,7 @@ export default {
           why: 'Pressure on a number changes behaviour towards the number, and it stops reflecting the thing it was meant to show.',
         },
         {
-          q: 'Which pattern is a warning sign of gaming?',
+          q: 'A team is judged on a figure for which a minimum has been set. Which pattern warns you that people are playing the figure?',
           options: ['Results vary randomly around the average', 'Results cluster just above the threshold', 'The number improves slowly over several months', 'Two paired numbers improve together'],
           answer: 'Results cluster just above the threshold',
           why: 'Natural results spread out. A pile-up just above the line suggests people are steering on the line itself.',
@@ -970,7 +970,7 @@ export default {
           why: 'Private keeps his face; soon keeps the memory fresh; specific makes it usable.',
         },
         {
-          q: 'You agree one behaviour with a plant manager for the next review. Which first question at a red number keeps people bringing problems?',
+          q: 'You help a plant manager to start differently at a red number, so that people keep reporting problems. Which first question helps?',
           options: ['“Who was on that shift?”', '“Why didn’t anyone catch this?”', '“Who will fix this red number by Friday?”', '“What do we know so far?”'],
           answer: '“What do we know so far?”',
           why: 'A question about facts invites information. “Who?” and “why didn’t anyone?” teach people to hide the next red.',
@@ -1214,7 +1214,7 @@ export default {
           why: 'Time goes where action is needed; suspicious greens are checked too.',
         },
         {
-          q: 'A problem appears in the monthly review that no tier meeting raised during the month. What does that suggest?',
+          q: 'A problem appears in the monthly review that no daily or weekly meeting raised all month. What does that suggest?',
           options: ['The monthly review is doing its job of finding problems', 'The problem was too small for the daily meetings', 'Escalation between the daily meetings isn’t working', 'The plant manager should review this KPI weekly'],
           answer: 'Escalation between the daily meetings isn’t working',
           why: 'Problems should travel up within days. Reaching the monthly review first means they got stuck.',
@@ -1299,7 +1299,7 @@ export default {
           why: 'There is no special cause to find. Only a change in the system moves a stable process.',
         },
         {
-          q: 'By the usual rules, which pattern is a signal on an XmR chart?',
+          q: 'A chart shows a weekly figure, with a centre line and limits for ordinary variation. Which pattern counts as a signal under the usual rules?',
           options: ['One week below the target line', 'Two weeks in a row lower than the week before', 'Nine weeks in a row above the average', 'The lowest week of the last month'],
           answer: 'Nine weeks in a row above the average',
           why: 'A long run on one side is unlikely by chance. The others happen routinely in a stable process.',

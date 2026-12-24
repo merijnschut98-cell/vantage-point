@@ -91,7 +91,7 @@ export default {
           options: ['Ask the warehouse chief on Friday which customers phoned him most often that week', 'From now on count per customer per week how many orders are late', 'Keep the daily total and add which customer missed the most that day', 'Record a line for each late order, with customer, date and order number'],
           answer: 'Record a line for each late order, with customer, date and order number',
           close: 'From now on count per customer per week how many orders are late',
-          why: 'From orders you can add up per customer, per week and per whatever you want to know later. A weekly count per customer only answers today’s question.',
+          why: 'From orders you can add up per customer, per week and per whatever you want to know later. A weekly count per customer answers today’s question, and is enough if you are sure no other question will follow. The next question, for example on which day it goes wrong, it cannot answer.',
         },
         {
           q: 'A workshop notes for each repair what was broken and whether it was ready on time (yes or no). What can you no longer see later?',
@@ -109,14 +109,14 @@ export default {
       practice: [
         {
           kind: 'all',
-          q: 'A grid operator reports that 80% of faults were fixed within four hours. Which questions can you not answer with that percentage alone? Select all that apply.',
+          q: 'All a grid operator reports is: “80% of faults were fixed within four hours.” You do not have the list of faults. Which questions are still open? Select all that apply.',
           options: ['Which faults took longer than four hours?', 'What percentage was fixed within four hours?', 'What percentage took longer than four hours?', 'Where were the faults that took too long?', 'Does it hold up if a colleague recounts it?'],
           answers: ['Which faults took longer than four hours?', 'Where were the faults that took too long?', 'Does it hold up if a colleague recounts it?'],
           why: 'Which, where and recounting need the single records. Within or over four hours already follows from the percentage itself.',
         },
         {
           kind: 'match',
-          q: 'Match each question to what one record must then be.',
+          q: 'You are going to measure something with a list that has one line per event or item. What that line stands for depends on your question. Match each question to the right line.',
           pairs: [
             ['How often does the press stop?', 'One stop'],
             ['How often does a customer have to call again?', 'One call'],
@@ -291,7 +291,7 @@ export default {
           options: ['Remind the crew at the start of the day for a few weeks that filling in is compulsory', 'Make filling in part of the yearly performance review of the operators', 'Show what happened with the earlier lines and tackle one reason together', 'Put the crews in a ranking by the number of lines filled in'],
           answer: 'Show what happened with the earlier lines and tackle one reason together',
           close: 'Remind the crew at the start of the day for a few weeks that filling in is compulsory',
-          why: 'A reminder works briefly. People keep filling in when they notice their lines change something; pressure or a ranking mostly gets boxes filled, not reliable lines.',
+          why: 'The sheet has been getting emptier for a month. People keep filling in when they notice their lines change something. A reminder works briefly, and is enough if the crew forgot once. Pressure or a ranking mostly gets boxes filled, not reliable lines.',
         },
       ],
       practice: [
@@ -304,14 +304,14 @@ export default {
         },
         {
           kind: 'all',
-          q: 'After the first week many lines say “other”. What do you do? Select all that apply.',
+          q: 'For a week now, operators have picked a reason from a list each time the machine stops, adding a note if needed. Very often they pick “other”. What do you do? Select all that apply.',
           options: ['Take “other” off the list', 'Read the explanations on those lines', 'Add a separate reason per explanation', 'Turn what keeps coming back into a reason of its own', 'Ask the crew which reason they missed'],
           answers: ['Read the explanations on those lines', 'Turn what keeps coming back into a reason of its own', 'Ask the crew which reason they missed'],
           why: 'The explanations and the crew tell you what the list is missing. Without “other”, or with a reason per explanation, you can no longer count.',
         },
         {
           kind: 'match',
-          q: 'Match each signal from the first weeks to what you then do.',
+          q: 'For a few weeks, operators have been writing down on paper why the machine stops. It is not going well. Match each problem to what you do about it.',
           pairs: [
             ['Operators hesitate between two reasons', 'Make the reasons sharper'],
             ['Lines only appear at handover', 'Change the moment or place'],
@@ -455,7 +455,7 @@ export default {
           why: 'The expected gain is smaller than a minute. Noting only long swaps gives a skewed picture, and hundredths add nothing.',
         },
         {
-          q: 'A grid operator starts a search into leaking couplings and will also keep counting repeat visits per week. Which agreement fits?',
+          q: 'A grid operator wants to find out, once, why couplings leak. He will also keep counting, week after week, how often a technician has to go back. Which agreement fits these two?',
           options: ['Both get a review date, so that you keep them both as long as possible', 'Both get an end date after four weeks, so nothing lingers', 'The search gets an end date, the weekly number gets a date for a review', 'The search runs until the leaking stops, the weekly number gets an end date'],
           answer: 'The search gets an end date, the weekly number gets a date for a review',
           why: 'A one-off question ends once it is answered. A lasting number you look at again at an agreed moment.',
@@ -474,14 +474,14 @@ export default {
         },
         {
           kind: 'all',
-          q: 'For which questions are minutes rounded to five good enough? Select all that apply.',
+          q: 'In a warehouse and on a production line, staff round every duration to five minutes. Which questions can you answer well enough with times that rough? Select all that apply.',
           options: ['Did changing a roll go from seven to five minutes?', 'Which of our three loading doors has by far the most waiting time?', 'Is our downtime mostly breakdowns or waiting for material?', 'How often does the belt stop for less than a minute?'],
           answers: ['Which of our three loading doors has by far the most waiting time?', 'Is our downtime mostly breakdowns or waiting for material?'],
           why: 'Large differences survive rounding. A difference of two minutes and stops under a minute disappear in it.',
         },
         {
           kind: 'match',
-          q: 'Match each situation to the fitting choice.',
+          q: 'You are choosing how to collect data: record everything, take a sample, pull it from the system, or collect for a while until an end date. Which way fits which situation?',
           pairs: [
             ['Every leak must be followed up the same day', 'Record everything'],
             ['Knowing roughly where the waiting time is', 'Take a sample'],
@@ -623,11 +623,9 @@ export default {
           why: 'That is a concrete use with a moment. Importance, an old compliment and faithful filling in do not say anyone does something with it.',
         },
         {
-          kind: 'best',
           q: 'Technicians note their travel time per job. The figures are suspiciously alike. One says: “Before you know it we get blamed for it.” What is the best thing to do?',
           options: ['Find out who sees the times and why, and then discuss that with them', 'Promise that nobody will ever be taken to task over these figures', 'Explain that the times are for the company and that they need not worry', 'Take the travel time from the vans’ gps from now on, so nobody can steer it'],
           answer: 'Find out who sees the times and why, and then discuss that with them',
-          close: 'Promise that nobody will ever be taken to task over these figures',
           why: 'An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first.',
         },
         {
@@ -647,12 +645,12 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each situation to a fitting, honest response.',
+          q: 'You ask technicians to write something down for every job from now on. They are worried. Match each situation to a fitting, honest response.',
           pairs: [
             ['A technician asks who sees his lines', 'Name who has access'],
             ['He asks why you want to know this', 'Name the question it answers'],
             ['He asks whether it goes into his review', 'Commit only to what you can keep'],
-            ['The record tracks individuals', 'Check works council and privacy first'],
+            ['Your list tracks what each person does', 'Check works council and privacy first'],
           ],
           why: 'Each worry asks for a concrete answer. General reassurance takes nothing away.',
         },

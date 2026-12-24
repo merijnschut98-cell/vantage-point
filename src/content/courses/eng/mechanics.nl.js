@@ -413,12 +413,12 @@ export default {
           ],
           answer: 'Hoeveel rekt de stang uit, nu aluminium ongeveer drie keer zo slap is?',
           close: 'Kan de stang dikker, zodat de spanning nog lager wordt?',
-          why: 'De sterkte is al gecheckt. Wat overblijft is de stijfheid: met een derde van de E rekt de stang drie keer zo ver uit. Een dikkere stang kan helpen, maar dan weet je pas of dat nodig is nadat je de rek kent.',
+          why: 'De sterkte is al gecheckt, dus de spanning hoeft niet lager. De stang moet de machine uitgelijnd houden, en aluminium rekt bij dezelfde last drie keer zo ver uit. Een dikkere stang is de goede volgende stap als die rek te groot blijkt.',
         },
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het beschrijft.',
+          q: 'Een engineer beoordeelt of een beugel het houdt en niet te ver meegeeft. Wat bedoelt hij met elk van deze vier woorden?',
           kind: 'match',
           pairs: [
             ['Sterkte', 'Hoeveel belasting een onderdeel aankan voordat het blijvend vervormt of breekt'],
@@ -625,7 +625,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het beschrijft.',
+          q: 'Een engineer legt uit wat er gebeurt met een balk onder een zware last. Wat bedoelt hij met elk begrip?',
           kind: 'match',
           pairs: [
             ['Buigend moment', 'Het draaiende effect dat een balk buigt'],
@@ -816,15 +816,15 @@ export default {
           why: 'De meeste foute resultaten komen van randvoorwaarden en van vergelijken met de verkeerde grens; het aantal elementen of de software zegt op zichzelf weinig.',
         },
         {
-          q: 'Zet de stappen op volgorde om een FEM-plot kritisch te lezen.',
+          q: 'Een engineer toont een gekleurde sterkteberekening van een onderdeel (een FEM-plot) die jij kritisch wilt nalopen. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Vraag welke belastingen en opleggingen zijn gebruikt',
-            'Vraag waarmee de spanning wordt vergeleken',
-            'Kijk of een piek stabiliseert bij een fijner mesh',
-            'Laat een handberekening de orde van grootte controleren',
+            'Vragen welke belastingen en opleggingen erin zitten',
+            'Vragen met welke grens de spanning uit dat model vergeleken wordt',
+            'Waar de plot boven die grens komt, het mesh verfijnen',
+            'De spanning die dan overblijft met een handberekening controleren',
           ],
-          why: 'Je begint bij de invoer, dan bij de maatstaf, dan bij de pieken, en je sluit af met een onafhankelijke handcontrole.',
+          why: 'Je begint bij de invoer en dan bij de maatstaf. Pas daarmee zie je welke pieken ertoe doen en of ze bij een fijner mesh gelijk blijven. Je sluit af met een onafhankelijke handcontrole.',
         },
       ],
       practice: [
@@ -1056,12 +1056,12 @@ export default {
           ],
           answer: 'Eerst de nieuwe spanning bepalen en kijken welke marge deze belasting nodig heeft',
           close: 'Direct overstappen op S355, want die heeft een hogere vloeigrens',
-          why: 'De vraag is altijd wat de spanning nu is en welke marge dit soort belasting vraagt. Overstappen op S355 kan een deel van de oplossing zijn, maar zonder die vraag weet je niet of de marge genoeg is.',
+          why: 'Je weet dat de spanning te hoog is, maar niet hoeveel, en ook niet welke marge deze belasting vraagt. Zonder dat kun je geen staalsoort kiezen. Overstappen op S355 is goed zodra je beide kent en de spanning met genoeg marge onder die hogere vloeigrens blijft.',
         },
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan zijn omschrijving.',
+          q: 'Je leest een rapport over een staal waarvan een staafje tot breuk is uitgerekt. Wat betekent elk woord dat erin staat?',
           kind: 'match',
           pairs: [
             ['Vloeigrens', 'De spanning waarbij blijvende vervorming begint'],
@@ -1280,7 +1280,6 @@ export default {
       practice: [
         {
           q: 'Een leverancier geeft een treksterkte die uit een hardheidsmeting is omgerekend. Wat is de beste reactie als de sterkte ertoe doet?',
-          kind: 'best',
           options: [
             'Het getal accepteren, want hardheid en sterkte zijn hetzelfde',
             'Vragen of de omrekening is bevestigd met een trekproef op deze partij',
@@ -1288,7 +1287,6 @@ export default {
             'Vragen welke hardheidsmeter gebruikt is',
           ],
           answer: 'Vragen of de omrekening is bevestigd met een trekproef op deze partij',
-          close: 'Vragen welke hardheidsmeter gebruikt is',
           why: 'Een omrekening is een schatting. Als de sterkte ertoe doet, vraag je een gemeten trekproef. Het merk van de meter zegt daar weinig over.',
         },
       ],
@@ -1725,7 +1723,6 @@ export default {
       practice: [
         {
           q: 'Bij een haakblok dat faalde is niet meer te vinden uit welke charge het staal kwam. Wat is de beste verbetering van het proces?',
-          kind: 'best',
           options: [
             'Een extra keurder bij de proefbelasting inzetten',
             'De haken vaker laten proefbelasten',
@@ -1733,7 +1730,6 @@ export default {
             'Het certificaat bij de leverancier laten bewaren',
           ],
           answer: 'Het chargenummer bij het zagen op de stukken zetten',
-          close: 'Een extra keurder bij de proefbelasting inzetten',
           why: 'Het nummer ging verloren bij het zagen. Je lost het op waar het misging: een vaste stap die het nummer meeneemt naar elk stuk.',
         },
       ],
@@ -1951,12 +1947,12 @@ export default {
           ],
           answer: 'Vragen naar het aantal wisselingen, de spanningswijdte en de kerven',
           close: 'De beugel dikker maken, zodat de spanning daalt',
-          why: 'Een statische berekening zegt niets over herhaalde lasten. Vraag naar de wisselingen, de spanningswijdte en de kerven. Dikker maken helpt wel, maar pakt de kerf niet aan.',
+          why: 'De beugel trilt, en een statische berekening zegt niets over een last die steeds terugkomt. Vraag daarom naar de wisselingen, de spanningswijdte en de kerven. Dikker maken is goed als daaruit blijkt dat de spanningswijdte te groot is, maar het haalt een scherpe kerf niet weg.',
         },
       ],
       practice: [
         {
-          q: 'Koppel elk kenmerk van een as aan wat het betekent.',
+          q: 'Een as is door vermoeiing gebroken en je bekijkt met een engineer het breukvlak en de proefgegevens. Wat zegt elk van deze drie?',
           kind: 'match',
           pairs: [
             ['Een ruwe, korrelige restbreuk', 'Het overgebleven metaal brak in één klap'],
@@ -2163,7 +2159,6 @@ export default {
         },
         {
           q: 'Een leverancier zegt: “Dat labonderzoek kost duizenden euro’s, we vervangen de as gewoon.” Wat is de beste reactie?',
-          kind: 'best',
           options: [
             'Akkoord, een nieuwe as is goedkoper dan het onderzoek van het breukvlak',
             'Eerst vragen waar de scheur begon en waarom daar, anders breekt de volgende as ook',
@@ -2171,7 +2166,6 @@ export default {
             'De gebroken as vooral netjes schoonmaken en bewaren',
           ],
           answer: 'Eerst vragen waar de scheur begon en waarom daar, anders breekt de volgende as ook',
-          close: 'Een sterkere as bestellen en het ontwerp laten zoals het is',
           why: 'Zonder te weten waar de scheur begon en waarom daar, kan dezelfde fout de volgende as breken. Een sterkere as zonder oorzaak is een gok.',
         },
       ],
@@ -2323,7 +2317,7 @@ export default {
       said: 'Wat engineers zeggen: “De normale last is onschuldig. Het zijn de starts en stops: vijftig per dag op vol koppel vreten het grootste deel van de levensduur op.”',
       recall: [
         {
-          q: 'Een herontwerp verlaagt de spanningswijdte van een gelast detail met 20%. De S-N-helling is 3. Wat gebeurt er ongeveer met de levensduur?',
+          q: 'Door een herontwerp schommelt de spanning bij een las 20% minder (een lagere spanningswijdte). Voor lassen heeft de S-N-lijn helling 3: de levensduur verandert met die wijdte tot de derde macht. Wat gebeurt er ongeveer met de levensduur?',
           options: [
             'De levensduur wordt 20% langer',
             'De levensduur wordt ongeveer twee keer zo lang',
@@ -2386,7 +2380,6 @@ export default {
         },
         {
           q: 'Een collega geeft een vermoeiingslevensduur voor een as, zonder te zeggen waar de belastingen vandaan komen. Wat is de beste vervolgvraag?',
-          kind: 'best',
           options: [
             'Hoeveel decimalen geeft de S-N-curve in de berekening?',
             'Welke staalsoort heb je gekozen voor de lastwisselingen?',
@@ -2394,21 +2387,20 @@ export default {
             'Welke rekenmachine heb je gebruikt voor de wisselingen?',
           ],
           answer: 'Zijn de lastgegevens gemeten of geschat?',
-          close: 'Welke staalsoort heb je gekozen voor de lastwisselingen?',
           why: 'De grootste onzekerheid zit in het lastspectrum, niet in de formule. Vraag dus waar de lastgegevens vandaan komen: gemeten of geschat.',
         },
       ],
       practice: [
         {
-          q: 'Zet de stappen van een levensduurberekening in de goede volgorde.',
+          q: 'Een onderdeel krijgt herhaalde lasten van verschillende grootte. Je wilt weten hoeveel van zijn levensduur dat opmaakt. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'De spanningswijdte per lastniveau bepalen',
-            'Per niveau de wisselingen tot breuk van de S-N-curve lezen',
-            'De wisselingen delen door die levensduur',
-            'De schade van de niveaus optellen tot D',
+            'Per lastniveau bepalen hoe ver de spanning schommelt',
+            'Bij elke schommeling aflezen na hoeveel wisselingen het breekt',
+            'De wisselingen die het krijgt delen door dat aantal tot breuk',
+            'Die delen van alle lastniveaus bij elkaar optellen',
           ],
-          why: 'Eerst de spanningswijdte per niveau, dan de wisselingen tot breuk uit de curve, dan de verhouding met het werkelijke aantal wisselingen, en tot slot optellen tot D.',
+          why: 'Eerst de spanningswijdte per niveau, dan de wisselingen tot breuk uit de S-N-curve, dan de verhouding met het werkelijke aantal, en tot slot optellen. De som heet D.',
         },
       ],
       situation: {
@@ -2543,11 +2535,11 @@ export default {
       said: 'Wat engineers zeggen: “S690 helpt een hoeklas niet bij vermoeiing. Verander het detail of breng de spanningswijdte omlaag.”',
       recall: [
         {
-          q: 'Een lasdetail heeft FAT 80 en krijgt een spanningswijdte van 100 MPa. Wat zegt dat over de levensduur?',
+          q: 'Een lasdetail heeft FAT 80: het houdt 2 miljoen wisselingen vol bij een spanningswijdte van 80 MPa. Jouw detail krijgt 100 MPa. Wat zegt dat over de levensduur?',
           options: [
             'De levensduur ligt boven 2 miljoen wisselingen, want 100 is groter dan 80',
             'De levensduur ligt onder 2 miljoen wisselingen, want 100 is hoger dan de FAT-waarde',
-            'De levensduur is gelijk aan 2 miljoen wisselingen, want dat betekent FAT',
+            'De levensduur blijft 2 miljoen wisselingen, want die horen bij FAT 80',
             'De levensduur hangt vooral af van de staalsoort, niet van de spanningswijdte',
           ],
           answer: 'De levensduur ligt onder 2 miljoen wisselingen, want 100 is hoger dan de FAT-waarde',
@@ -2576,9 +2568,9 @@ export default {
           why: 'Slijpen haalt de kerf en fouten weg; hameren brengt drukspanning aan. Beide erkent het IIW, onder voorwaarden.',
         },
         {
-          q: 'Een nieuwe beugel moet 5 miljoen wisselingen overleven bij een spanningswijdte van 50 MPa. Detailcategorie FAT 71 geeft volgens de formule ongeveer 5,7 miljoen. Wat is het oordeel?',
+          q: 'Een nieuwe beugel moet 5 miljoen wisselingen overleven bij een spanningswijdte van 50 MPa. Volgens de norm voor dit lasdetail houdt hij ongeveer 5,7 miljoen vol. Wat is het oordeel?',
           options: [
-            'Ruim voldoende, dus verder controleren is niet nodig',
+            'Ruim voldoende, dus de spanning verder controleren is niet nodig',
             'Net voldoende: de marge is klein, dus controleer de spanning',
             'Onvoldoende, want de levensduur is korter dan nodig',
             'Niet te beoordelen zonder de staalsoort',
@@ -2604,7 +2596,7 @@ export default {
           why: 'De lasteen is een kerf, het lassen laat restspanning tot rond de vloeigrens achter, en kleine fouten werken als scheuren. Daarom ontwerp je lassen op spanningswijdte.',
         },
         {
-          q: 'Voor een ingewikkelde vorm past geen detailcategorie. Hoe krijg je toch een levensduur?',
+          q: 'Normen delen lassen in soorten in, elk met een eigen sterkte tegen vermoeiing (detailcategorie). Jouw vorm is zo ingewikkeld dat geen soort past. Hoe krijg je toch een levensduur?',
           options: [
             'De hoogste spanning uit een FEM-plot nemen, ook in een singulariteit',
             'Een detailcategorie schatten uit het gewicht van het frame',
@@ -2617,7 +2609,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke maatregel aan wat hij doet.',
+          q: 'Een gelast frame moet langer meegaan voordat er bij de lassen vermoeiingsscheuren komen. Wat doet elke maatregel?',
           kind: 'match',
           pairs: [
             ['Gladslijpen van de lasteen', 'Haalt de scherpe kerf en kleine fouten weg'],
@@ -2813,7 +2805,6 @@ export default {
         },
         {
           q: 'Een pomp op een nieuw machinebed schudt de hele werkplaats. Het bed moet dat opvangen en niet te duur zijn. Wat is het beste materiaal?',
-          kind: 'best',
           options: [
             'PE-UHMW, want het is licht en stil',
             'Aluminium, want het is licht',
@@ -2821,7 +2812,6 @@ export default {
             'Grijs gietijzer, want het dempt trillingen',
           ],
           answer: 'Grijs gietijzer, want het dempt trillingen',
-          close: 'Aluminium, want het is licht',
           why: 'Grijs gietijzer is goedkoop, laat zich in complexe vormen gieten en dempt trillingen goed, vandaar de machinebedden. Aluminium is licht maar dempt minder.',
         },
       ],
@@ -3036,7 +3026,6 @@ export default {
         },
         {
           q: 'Bij de ingangscontrole geeft een as die “gehard, 60 HRC” moet zijn een waarde van 120 HB. Wat is de beste conclusie?',
-          kind: 'best',
           options: [
             'De as is waarschijnlijk niet gehard: blokkeren en navragen',
             'De Brinell-meter is niet geschikt voor gehard staal',
@@ -3044,7 +3033,6 @@ export default {
             'De as is te hard en moet opnieuw ontlaten worden',
           ],
           answer: 'De as is waarschijnlijk niet gehard: blokkeren en navragen',
-          close: 'De Brinell-meter is niet geschikt voor gehard staal',
           why: '120 HB hoort bij gewoon constructiestaal, niet bij gehard staal van 60 HRC. De as is dus waarschijnlijk niet gehard. Blokkeren en navragen is de logische stap.',
         },
       ],
@@ -3233,7 +3221,7 @@ export default {
             'Een roestvast staal: 17% chroom, 12% nikkel, 2% molybdeen',
           ],
           answer: 'Een roestvast staal: 17% chroom, 12% nikkel, 2% molybdeen',
-          why: 'X staat voor hooggelegeerd staal met gewone procenten; de 2 vooraan is 0,02% koolstof. Het is 1.4404, bekend als 316L.',
+          why: 'X staat voor hooggelegeerd staal met gewone procenten; de 2 vooraan is 0,02% koolstof. Het is 1.4404, bekend als 316L. Op roestvaste bouten zie je de familie terug: A4 is de 316-kant, met molybdeen, A2 de 304-kant.',
         },
         {
           q: 'Een ontwerper kiest EN AW-6082-T6 voor een gelast aluminium frame. Wat klopt er over de naam en het lassen? Kies alle juiste antwoorden.',
@@ -3470,7 +3458,6 @@ export default {
         },
         {
           q: 'Een ontwerper wil een stalen trekstaaf in aluminium maken om gewicht te winnen, bij gelijke stijfheid. Wat is de beste reactie?',
-          kind: 'best',
           options: [
             'Dezelfde doorsnede in aluminium nemen, dan is het drie keer lichter',
             'Een dunnere doorsnede in aluminium nemen, want het is sterker',
@@ -3478,13 +3465,12 @@ export default {
             'Weinig winst verwachten: de specifieke stijfheid is bijna gelijk',
           ],
           answer: 'Weinig winst verwachten: de specifieke stijfheid is bijna gelijk',
-          close: 'De doorsnede gelijk houden en de stijfheid achteraf nakijken',
           why: 'Bij trek is E gedeeld door dichtheid bijna gelijk voor staal en aluminium. Dezelfde doorsnede in aluminium is veel minder stijf, en voor gelijke stijfheid heb je meer doorsnede nodig.',
         },
       ],
       practice: [
         {
-          q: 'Koppel elk materiaal of elke eigenschap aan wat erbij hoort.',
+          q: 'Je helpt kiezen waar een onderdeel van gemaakt wordt, dat verspaand en misschien gelast moet worden. Wat hoort bij elk?',
           kind: 'match',
           pairs: [
             ['Automatenstaal 11SMnPb30', 'Snijdt snel, last slecht'],

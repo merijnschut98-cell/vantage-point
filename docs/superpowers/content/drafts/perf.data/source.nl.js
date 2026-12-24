@@ -92,15 +92,15 @@ export default {
           why: 'De regel bestaat en staat opgeslagen. Dan is de kans groot dat een filter of periode hem overslaat.',
         },
         {
-          q: 'Je loopt de 42 minuten stilstand op het bord terug. Zet wat je nakijkt in de goede volgorde.',
+          q: 'Op het bord staat dat een lijn in één dienst 42 minuten stillag. Je wilt weten of dat klopt en waar het getal vandaan komt. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Welke berekening tot de 42 minuten leidde', 'Welke regels in het systeem meetelden', 'Hoe en wanneer de operator ze invoerde', 'Wat er die dienst op de lijn gebeurde'],
+          items: ['Zoek uit met welke optelling het bord aan 42 komt', 'Open de regels die in die optelling zitten', 'Vraag de operator hoe en wanneer hij die regels invulde', 'Toets wat hij vertelt aan wat er op die tijden op de lijn gebeurde'],
           why: 'Teruglopen begint bij de uitkomst en eindigt bij wat er op de vloer is gebeurd.',
         },
       ],
       practice: [
         {
-          q: 'Een netbeheerder meet hoeveel storingen op tijd zijn verholpen. Koppel elke stap aan wat daar misging.',
+          q: 'Bij een netbeheerder gaat een cijfer (welk deel van de storingen op tijd is verholpen) van monteur naar systeem, dan door een berekening naar het bord. Koppel elke stap aan wat daar misging.',
           kind: 'match',
           pairs: [
             ['Vastleggen', 'De monteur vult de eindtijd een dag later uit zijn hoofd in'],
@@ -111,7 +111,7 @@ export default {
           why: 'Elke stap heeft zijn eigen soort verlies, en daarmee zijn eigen persoon aan wie je iets vraagt.',
         },
         {
-          q: 'Het percentage aansluitingen dat op tijd was, lijkt over het hele kwartaal te mooi. Je hebt één uur. Wat doe je?',
+          q: 'Een dashboard zegt welk deel van de nieuwe stroomaansluitingen dit kwartaal op tijd klaar was. Het lijkt te mooi. Je hebt één uur om na te gaan of er iets mis is. Wat doe je?',
           options: ['Het kwartaal nog eens uitrekenen met dezelfde uitdraai', 'Eén dag uit dat kwartaal terugvolgen tot het werk zelf', 'Met de manager bespreken welk cijfer hij had verwacht', 'De formule van het dashboard met IT regel voor regel nalopen'],
           answer: 'Eén dag uit dat kwartaal terugvolgen tot het werk zelf',
           why: 'Een kleine, volledige route laat zien waar het misgaat. Opnieuw rekenen met dezelfde regels geeft dezelfde uitkomst.',
@@ -234,7 +234,7 @@ export default {
           options: ['Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb', 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status', 'Een uitdraai van mei met per week het percentage niet gehaalde afspraken', 'De lijst met niet gehaalde afspraken van mei, zoals je die elke maand voor het overleg klaarzet'],
           answer: 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status',
           close: 'Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb',
-          why: 'Regels, periode, velden en filter staan vast. Alle kolommen vragen lijkt veilig, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten.',
+          why: 'Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten.',
         },
         {
           q: 'Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?',
@@ -257,10 +257,10 @@ export default {
       ],
       practice: [
         {
-          q: 'De uitdraai is binnen. Zet de stappen in een logische volgorde.',
+          q: 'Je krijgt een bestand met regels uit het systeem en wilt er een cijfer mee berekenen. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Bewaar het bestand zoals je het kreeg', 'Vergelijk het totaal met wat mensen kennen', 'Zoek in een kopie naar lege en vreemde waarden', 'Reken je cijfer uit'],
-          why: 'Eerst het origineel veiligstellen, dan de grove fout zoeken, dan de losse regels en pas daarna rekenen.',
+          items: ['Bewaar het bestand zoals je het kreeg', 'Controleer in een kopie het totaal en de lege en vreemde waarden', 'Reken met die gecontroleerde kopie je cijfer uit', 'Schrijf bij het cijfer wat je uit die kopie hebt weggelaten'],
+          why: 'Eerst het origineel veiligstellen, dan in een kopie grove en kleine fouten zoeken, dan rekenen. Wie later vraagt wat je wegliet, kan het dan terugzien.',
         },
         {
           q: 'Je hebt een uitdraai van storingen in juni gesorteerd. Wat vraag je na voordat je rekent? Kies alle juiste antwoorden.',
@@ -408,7 +408,7 @@ export default {
           options: ['De 30 in het systeem zetten, dan zijn de totalen gelijk', 'Een paar van de 30 navragen om te zien wat ze gemeen hebben', 'De 30 stuk voor stuk tot op de bodem uitzoeken voor je iets meldt', 'Ze buiten de telling houden, want jullie systeem is de officiële bron'],
           answer: 'Een paar van de 30 navragen om te zien wat ze gemeen hebben',
           close: 'De 30 stuk voor stuk tot op de bodem uitzoeken voor je iets meldt',
-          why: 'Een kleine greep uit de stapel wijst vaak al de oorzaak aan. Alles uitzoeken kan later nog, als het nodig blijkt.',
+          why: 'Een kleine greep uit de stapel wijst vaak al de oorzaak aan, en die kun je dan voor alle 30 oplossen. Alles uitzoeken past als het er maar een paar zijn, of als de greep geen gedeelde oorzaak laat zien.',
         },
         {
           q: 'De directie vraagt wanneer klanten weer stroom hadden. De meting in het net en het veld “klaar” op de werkorder verschillen vaak een uur. Welke bron stel je voor?',
@@ -442,16 +442,16 @@ export default {
           why: 'Eerst op nummer koppelen, dan de velden vergelijken. Zo komt elke order in precies één stapel.',
         },
         {
-          q: 'Welke vragen helpen je kiezen welke bron leidt bij een besluit? Kies alle juiste antwoorden.',
+          q: 'Twee systemen geven een ander cijfer over hetzelfde. Je moet kiezen op welke van de twee het team een besluit neemt. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Wie voert het in, en op welk moment?', 'Welk systeem geldt als het officiële?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?', 'Welke bron geeft het gunstigste cijfer?'],
           answers: ['Wie voert het in, en op welk moment?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?'],
           why: 'Een bron kies je op hoe hij ontstaat en waarvoor je hem gebruikt, niet op status of uitkomst.',
         },
         {
-          q: 'Twee lijsten verschillen en je gaat ze vergelijken. Zet de stappen in de goede volgorde.',
+          q: 'Het planningssysteem en de lijst van de teamleider tellen niet evenveel klussen. Je wilt weten waar het verschil vandaan komt. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Kijk of periode en filter gelijk staan', 'Koppel de regels op een gedeeld nummer', 'Verdeel de regels over de vier stapels', 'Zoek en tel de oorzaken per stapel'],
+          items: ['Kijk of beide lijsten dezelfde periode en hetzelfde filter hebben', 'Zoek in beide lijsten de regels met hetzelfde klusnummer bij elkaar', 'Verdeel de regels daarna in vier stapels: gelijk, verschillend, alleen in de ene lijst, alleen in de andere', 'Zoek per stapel de oorzaken en tel ze'],
           why: 'Eerst het grove verschil uitsluiten, dan koppelen, dan sorteren en pas dan verklaren.',
         },
       ],
@@ -574,15 +574,13 @@ export default {
           why: 'Wie niet kan zien waarom een getal verschoof, weet ook niet welke andere getallen kunnen verschuiven.',
         },
         {
-          kind: 'best',
           q: 'Een regiomanager wordt afgerekend op de hersteltijd en wil als enige de tijden kunnen corrigeren. Wat is het beste voorstel?',
           options: ['Hij doet voorstellen, en een ander controleert ze en voert ze door', 'Akkoord, hij kent de storingen en wordt op het cijfer aangesproken', 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan', 'IT voert de wijziging in die hij aanlevert, dan komt hij niet in het systeem'],
           answer: 'Hij doet voorstellen, en een ander controleert ze en voert ze door',
-          close: 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan',
           why: 'Zijn kennis blijft nodig, maar niet als enige. Alles bevriezen laat bekende fouten staan. Wie alleen invoert wat hij aanlevert, controleert niets.',
         },
         {
-          q: 'Een planner corrigeert de eindtijd van een storing. Wat hoort er in het spoor? Kies alle juiste antwoorden.',
+          q: 'Een planner verandert in het systeem het tijdstip waarop een stroomstoring voorbij was. Later moet iedereen kunnen nagaan wat er is gebeurd. Wat leg je daarvoor vast? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De eindtijd van vóór de wijziging', 'De kleur die het cijfer daarna krijgt', 'Wie het wijzigde en op welke dag', 'De reden van de wijziging', 'Het oordeel over de monteur van de storing', 'De eindtijd van na de wijziging'],
           answers: ['De eindtijd van vóór de wijziging', 'Wie het wijzigde en op welke dag', 'De reden van de wijziging', 'De eindtijd van na de wijziging'],
@@ -597,9 +595,9 @@ export default {
       ],
       practice: [
         {
-          q: '“Zet die klus even op vorige week.” Zet in de goede volgorde wat je doet.',
+          q: 'Je manager vraagt over een klus die als deze week klaar in het systeem staat: “Zet die even op vorige week.” Zet in de goede volgorde wat je doet.',
           kind: 'order',
-          items: ['Vraag wat er echt gebeurd is', 'Kijk het na bij de bron', 'Corrigeer als het fout stond, anders niet', 'Schrijf de toelichting voor het overleg'],
+          items: ['Vraag wanneer de klus volgens de betrokkenen echt klaar was', 'Kijk bij de bron of dat antwoord klopt', 'Verander de datum alleen als die daaruit fout blijkt', 'Schrijf voor het overleg op wat je deed en waarom'],
           why: 'Eerst de feiten, dan pas de beslissing over het cijfer, en daarna het verhaal erbij.',
         },
         {

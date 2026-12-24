@@ -1652,22 +1652,22 @@
     "eng.joining.weldcell": {
       "poster": "src/content/courses/films/eng.joining.weldcell.jpg",
       "nl": {
-        "dur": 143.8,
-        "bytes": 3270956,
+        "dur": 144.0,
+        "bytes": 18483003,
         "scenes": [
           0,
-          28.19,
-          92.34
+          28.37,
+          92.62
         ],
         "vtt": "src/content/courses/films/eng.joining.weldcell.nl.vtt"
       },
       "en": {
-        "dur": 158.3,
-        "bytes": 3512344,
+        "dur": 158.1,
+        "bytes": 21671477,
         "scenes": [
           0,
-          30.95,
-          101.61
+          30.84,
+          101.23
         ],
         "vtt": "src/content/courses/films/eng.joining.weldcell.en.vtt"
       }
@@ -2226,35 +2226,6 @@
         "vtt": "src/content/courses/films/eng.spc.tampering.en.vtt"
       }
     },
-    "eng.switchgear.devices": {
-      "poster": "src/content/courses/films/eng.switchgear.devices.jpg",
-      "nl": {
-        "dur": 190.8,
-        "bytes": 3194873,
-        "scenes": [
-          0,
-          13.77,
-          43.58,
-          75.69,
-          113.51,
-          162.65
-        ],
-        "vtt": "src/content/courses/films/eng.switchgear.devices.nl.vtt"
-      },
-      "en": {
-        "dur": 193.6,
-        "bytes": 3175747,
-        "scenes": [
-          0,
-          13.47,
-          44.72,
-          77.56,
-          117.51,
-          169.12
-        ],
-        "vtt": "src/content/courses/films/eng.switchgear.devices.en.vtt"
-      }
-    },
     "eng.switchgear.protection": {
       "poster": "src/content/courses/films/eng.switchgear.protection.jpg",
       "nl": {
@@ -2688,6 +2659,35 @@
           272.72
         ],
         "vtt": "src/content/courses/films/eng.transformers.principle.en.vtt"
+      }
+    },
+    "eng.switchgear.devices": {
+      "poster": "src/content/courses/films/eng.switchgear.devices.jpg",
+      "nl": {
+        "dur": 196.4,
+        "bytes": 3275765,
+        "scenes": [
+          0,
+          13.58,
+          43.41,
+          75.15,
+          112.87,
+          168.51
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.devices.nl.vtt"
+      },
+      "en": {
+        "dur": 200.2,
+        "bytes": 3291050,
+        "scenes": [
+          0,
+          13.42,
+          44.85,
+          77.61,
+          116.82,
+          175.9
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.devices.en.vtt"
       }
     }
   }

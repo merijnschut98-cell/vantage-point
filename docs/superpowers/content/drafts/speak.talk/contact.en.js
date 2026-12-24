@@ -148,7 +148,7 @@ export default {
           why: 'The door stays open and it costs her nothing. Explaining, pressing and asking around turn one busy moment into something she has to deal with.',
         },
         {
-          q: 'At the lunch table a man from the client asks: “Good weekend?” What is the best answer for the chat?',
+          q: 'At the lunch table a man from the client, whom you hardly know, asks: “Good weekend?” You want to turn it into a chat. What is the best answer?',
           kind: 'best',
           hint: 'For each answer, check what he can do with it.',
           options: [
@@ -160,7 +160,7 @@ export default {
           answer: '“I built a cupboard and had four screws left over. Been doing any DIY?”',
           close: '“I put a cupboard together on Saturday and ended up with four screws left.”',
           lintOk: 'the word list misses the link; every option is something a colleague would really say',
-          why: 'The screws are something to laugh about, and the question hands him the turn. Without a question it can still go well, but then he has to work out whether he may join in.',
+          why: 'The screws are something to laugh about, and the question hands him the turn. Without a question it works too if you know each other already. Someone from the client then has to work out whether he may join in.',
         },
       ],
       practice: [
@@ -284,7 +284,7 @@ export default {
       said: 'What you may hear after a good closing line: “Off you go. The rest next week.”',
       recall: [
         {
-          q: 'A buyer at the cable factory asks: “So, how was your holiday?” Which answer throws out a hook?',
+          q: 'A buyer at the cable plant asks: “So, how was your holiday?” Which answer gives them something to ask more about?',
           hint: 'After which answer does he know at once what to ask?',
           options: [
             '“Very good, I properly recovered. Nice and quiet, thanks.”',
@@ -332,7 +332,7 @@ export default {
           ],
           answer: 'You say: “My meeting starts at two. Good luck with the building.”',
           close: 'You say “I have to run, sorry” and head down the corridor',
-          why: 'She hears why you are going and that you listened. “Sorry, got to run” is honest and better than being late, but nothing shows you heard her. Nodding backwards says the same, only more vaguely.',
+          why: 'She hears why you are going and that you listened, and you do have three minutes. “Sorry, got to run” is honest, and enough if you are already late. But nothing shows you heard her. Nodding backwards says the same, only more vaguely.',
         },
         {
           q: 'Someone asks: “Done anything fun?” Which answers give him something to carry on with? Choose all the correct answers.',
@@ -366,7 +366,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You are at the gate with the plant manager and he asks how you are getting on. Put the chat in the right order.',
+          q: 'The plant manager comes to stand next to you at the gate and asks how you are getting on. A short chat follows, and you end it. Put it in the right order.',
           kind: 'order',
           hint: 'Which line cannot exist without someone else’s line before it?',
           items: [
@@ -555,7 +555,7 @@ export default {
           answer: 'Nice people, and to be honest a rather gloomy canteen',
           close: 'Something about the people; the canteen is not your brief',
           lintOk: 'the word list misses the link; every option is something a colleague would really say',
-          why: 'It is your own impression, so you can give it in both places. Leaving out the canteen is polite and allowed, but then you have two different answers. And with “the operators find” you put your words in their mouths.',
+          why: 'It is your own impression, so you can give it in both places. Leaving out the canteen is polite, and fine if you had not mentioned it to anyone yet. Here it gives two different answers. And with “the operators find” you put your words in their mouths.',
         },
         {
           q: 'A colleague swears along on the floor and acts like a fan of the team’s football club. He does not like football. “That gets them talking,” he says. What is the strongest objection?',
@@ -582,7 +582,7 @@ export default {
           why: 'She knows who you are and may say no. The machine is a nice subject, but she does not yet know who is asking. “Looking for waste” sounds like an audit, and so does “don’t panic”, in its own way.',
         },
         {
-          q: 'The director asks by the lift: “So, what are they saying downstairs?” One operator told you he is fed up with the new roster. You spoke to nobody else. What do you say?',
+          q: 'The director asks by the lift: “So, what are they saying downstairs?” One operator told you he is fed up with the new roster. You spoke to nobody else. What is the best thing to say?',
           hint: 'Whose story is that, and does he know you are standing here?',
           options: [
             '“One of them is fed up with the new roster, I won’t say who.”',
@@ -818,7 +818,7 @@ export default {
           why: 'Had she said “May I ask you about your insurance?”, you could have said yes or no, and the rest would still be interest. Now you even doubt the question about your hockey.',
         },
         {
-          q: 'Jolanda wants to hear more. Put your lines for stepping over openly in the right order.',
+          q: 'At a drinks do Jolanda tells you about a problem your firm knows well, and she wants to hear more. You want to be open that you are now talking about work. Put your sentences in the right order.',
           kind: 'order',
           hint: 'What must she know before she can answer about a time to talk?',
           items: [

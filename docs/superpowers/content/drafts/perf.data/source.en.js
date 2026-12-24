@@ -92,15 +92,15 @@ export default {
           why: 'The record exists and is stored. Then a filter or a period is likely to skip it.',
         },
         {
-          q: 'You walk back the 42 minutes of downtime on the board. Put what you check in the right order.',
+          q: 'The board says a line stood still for 42 minutes in one shift. You want to know whether that is right and where the number comes from. Put the steps in the right order.',
           kind: 'order',
-          items: ['Which calculation led to the 42 minutes', 'Which records in the system were counted', 'How and when the operator entered them', 'What happened on the line that shift'],
+          items: ['Find out which sum gives the board its 42', 'Open the records that are in that sum', 'Ask the operator how and when he filled in those records', 'Test what he tells you against what happened on the line at those times'],
           why: 'Walking back starts at the result and ends at what happened on the floor.',
         },
       ],
       practice: [
         {
-          q: 'A grid operator measures how many faults are fixed on time. Match each step with what went wrong there.',
+          q: 'At a grid operator a figure (the share of faults fixed on time) goes from technician to system, then through a calculation to the board. Match each step with what went wrong there.',
           kind: 'match',
           pairs: [
             ['Record', 'The technician fills in the end time from memory a day later'],
@@ -111,7 +111,7 @@ export default {
           why: 'Each step has its own kind of loss, and so its own person to ask.',
         },
         {
-          q: 'The share of connections completed on time looks too good for the whole quarter. You have one hour. What do you do?',
+          q: 'A dashboard shows what share of new power connections was finished on time this quarter. It looks too good. You have one hour to find out if something is wrong. What do you do?',
           options: ['Work out the whole quarter once more from the same extract', 'Trace one day of that quarter back to the work itself', 'Talk with the manager about which figure was expected', 'Go through the dashboard formula line by line with IT'],
           answer: 'Trace one day of that quarter back to the work itself',
           why: 'A small, complete route shows where it goes wrong. Calculating again from the same records gives the same result.',
@@ -234,7 +234,7 @@ export default {
           options: ['All May appointments with every column the system has, and then I will work out myself what I need', 'All appointments planned in May, cancelled ones too: number, planned and actual date and status', 'An overview of May with the share of missed appointments per week', 'The list of missed appointments for May, the way you prepare it for the meeting every month'],
           answer: 'All appointments planned in May, cancelled ones too: number, planned and actual date and status',
           close: 'All May appointments with every column the system has, and then I will work out myself what I need',
-          why: 'Records, period, fields and filter are fixed. Asking for every column seems safe but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out.',
+          why: 'You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out.',
         },
         {
           q: 'An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?',
@@ -257,10 +257,10 @@ export default {
       ],
       practice: [
         {
-          q: 'The extract has arrived. Put the steps in a sensible order.',
+          q: 'You receive a file of records from the system and want to work out a figure with it. Put the steps in the right order.',
           kind: 'order',
-          items: ['Keep the file the way you got it', 'Compare the total with what people know', 'Search a copy for empty and odd values', 'Calculate your number'],
-          why: 'First secure the original, then look for the big mistake, then at single lines, and only then calculate.',
+          items: ['Keep the file the way you got it', 'Check the total and the empty and odd values in a copy', 'Work out your figure from that checked copy', 'Note next to the figure what you left out of that copy'],
+          why: 'First secure the original, then look for big and small mistakes in a copy, then calculate. Anyone who later asks what you left out can see it.',
         },
         {
           q: 'You have sorted an extract of the faults in June. What do you query before you calculate? Choose all that apply.',
@@ -408,7 +408,7 @@ export default {
           options: ['Add the 30 jobs to the system, so totals match', 'Query a few of the 30 to see what they have in common', 'Get to the bottom of the 30 one by one before you report', 'Leave them out of the count, as your system is the official source'],
           answer: 'Query a few of the 30 to see what they have in common',
           close: 'Get to the bottom of the 30 one by one before you report',
-          why: 'A small handful from the pile often shows the cause. You can still work through the rest if needed.',
+          why: 'A small handful from the pile often shows the cause, and you can then fix it for all 30. Working through every one fits when there are only a few, or when the handful shows no shared cause.',
         },
         {
           q: 'The board asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?',
@@ -442,16 +442,16 @@ export default {
           why: 'First link by number, then compare the fields. Then each order lands in exactly one pile.',
         },
         {
-          q: 'Which questions help you choose which source leads for a decision? Choose all that apply.',
+          q: 'Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Choose all that apply.',
           kind: 'all',
           options: ['Who enters it, and at what moment?', 'Which system counts as the official one?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?', 'Which source gives the kindest number?'],
           answers: ['Who enters it, and at what moment?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?'],
           why: 'You choose a source by how it comes about and what you use it for, not by status or outcome.',
         },
         {
-          q: 'Two lists differ and you are going to match them. Put the steps in the right order.',
+          q: 'The planning system and the team leader’s list do not count the same number of jobs. You want to know where the gap comes from. Put the steps in the right order.',
           kind: 'order',
-          items: ['Check that period and filter are set alike', 'Link the records on a shared number', 'Spread the records over the four piles', 'Find and count the causes per pile'],
+          items: ['Check that both lists use the same period and the same filter', 'Bring together the lines in both lists that have the same job number', 'Then split the lines into four piles: equal, different, only in one list, only in the other', 'Find the causes in each pile and count them'],
           why: 'First rule out the rough difference, then link, then sort, and only then explain.',
         },
       ],
@@ -574,15 +574,13 @@ export default {
           why: 'If you cannot see why one number moved, you do not know which other numbers may move.',
         },
         {
-          kind: 'best',
           q: 'A regional manager is judged on repair time and wants to be the only one who can correct the times. What is the best proposal?',
           options: ['He proposes changes, and someone else checks and makes them', 'Agreed, he knows the faults and is held to account', 'No number is changed afterwards, so no argument can arise', 'IT makes the change he sends in, so he stays out of the system'],
           answer: 'He proposes changes, and someone else checks and makes them',
-          close: 'No number is changed afterwards, so no argument can arise',
           why: 'His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing.',
         },
         {
-          q: 'A planner corrects the end time of a fault. What belongs in the trace? Choose all that apply.',
+          q: 'A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Choose all that apply.',
           kind: 'all',
           options: ['The end time from before the change', 'The colour the number gets afterwards', 'Who changed it and on which day', 'The reason for the change', 'The appraisal of the technician on the fault', 'The end time after the change'],
           answers: ['The end time from before the change', 'Who changed it and on which day', 'The reason for the change', 'The end time after the change'],
@@ -597,9 +595,9 @@ export default {
       ],
       practice: [
         {
-          q: '“Just put that job in last week.” Put what you do in the right order.',
+          q: 'About a job that is in the system as finished this week, your manager says: “Just move it to last week.” Put what you do in the right order.',
           kind: 'order',
-          items: ['Ask what really happened', 'Check it at the source', 'Correct if it was wrong, otherwise not', 'Write the explanation for the meeting'],
+          items: ['Ask when the people involved say the job was really done', 'Check at the source whether that answer holds', 'Change the date only if that shows it is wrong', 'Write down for the meeting what you did and why'],
           why: 'First the facts, then the decision about the number, and after that the story that goes with it.',
         },
         {

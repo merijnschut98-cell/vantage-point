@@ -2,7 +2,7 @@
 // (front, and the back of a faded one) and each explanation after an answer. Every open module, nl and en.
 // Usage: node scripts/cardwords.mjs [--over] [--top 40] [--json]
 import { MODULES, loadModule, isComing } from '../src/content/courses/index.js';
-import { reelCards, EXAMPLE_WORDS } from '../src/core/reel.js';
+import { reelCards, isLastRead, EXAMPLE_WORDS } from '../src/core/reel.js';
 import { filmIsMain } from '../src/core/course.js';
 import { pathToFileURL } from 'node:url';
 
@@ -22,7 +22,7 @@ export function textsOf(lesson) {
   const parts = lesson.parts || [];
   // A lesson whose film is the main way shows the film instead of its text and example, so those are not read.
   const cards = reelCards(lesson, { filmMain: filmIsMain(lesson) });
-  const extras = (i) => (cards[i + 1] && cards[i + 1].kind === 'quiz' && cards[i].part === parts.length - 1 ? words(lesson.said) : 0);
+  const extras = (i) => (isLastRead(cards, i) && cards[i].part === parts.length - 1 ? words(lesson.said) : 0);
   cards.forEach((c, i) => {
     if (c.kind === 'teach') {
       const gist = c.part === 0 && c.k === 0 && c.piece === 0 ? words(lesson.gist) : 0;

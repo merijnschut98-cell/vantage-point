@@ -1251,3 +1251,62 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Hard cases overdracht and proefje written | sonnet | 49 | 26 min | 265k | blind review next |
 | 2026-12-24 | "Also defensible": 554 bank items read, 366 lose the mark | opus | 69 | 33 min | 155k | conflicts with dev, back to the same agent |
 | 2026-12-24 | Design: everything in cards | fable | 74 | 82 min | 292k | one or two choices for Merijn |
+| 2026-12-24 | Playful touches, fourth batch (20 lessons) | sonnet | 54 | 114 min | 259k | reviewed by the integrator, three wordings changed, merged |
+| 2026-12-24 | Switchgear interlock sentence, review of 27 grid and IT repairs | opus | 57 | 56 min | 313k | merged; film re-render by the integrator, upload by Merijn |
+| 2026-12-24 | "Dit ken ik al" as cards, 30 XP, all levels | opus | 98 | 115 min | 353k | built; opus review running |
+| 2026-12-24 | Review of the storage and sync hardening | opus | 49 | 75 min | 284k | merge; four small gaps repaired; healthy states proved identical |
+| 2026-12-24 | Best-answer questions: 499 read, 391 stay, 176 explanations say why the best wins | opus | 56 | 24 min | 205k | review next |
+| 2026-12-24 | Review of four hard cases (two partly blind) | opus | 25 | 9 min | 224k | good after repairs; one more truly blind look running |
+| 2026-12-24 | Truly blind look at two cases (shuffled, no hints) | opus | - | 3 min | - | useful; repairs sent back |
+| 2026-12-24 | Review of 176 best-answer explanations and 108 removed labels | opus | 41 | 21 min | 343k | merge; 9 repairs, 2 labels back |
+| 2026-12-24 | 38 best-answer questions in eight Projects banks | sonnet | 30 | 24 min | 349k | blind review next |
+| 2026-12-24 | Hard cases lasstroom and aansluiting written | sonnet | 51 | 14 min | 241k | blind review next |
+| 2026-12-24 | Blind review of 38 Projects best-answer questions | opus | 25 | 10 min | 255k | 37 of 38 best equal; 21 repaired; second blind look by the integrator |
+| 2026-12-24 | Blind review of cases lasstroom and aansluiting | opus | 31 | 11 min | 195k | 12 of 12 best found; five options rewritten, looked at blind by the integrator |
+| 2026-12-24 | Second reader of 15 model cards, watermelon card added | opus | 48 | 58 min | 285k | 11 repaired; merged as drafts; building into lessons next |
+| 2026-12-24 | 30 best-answer questions in seven Engineering banks | sonnet | 40 | 24 min | 290k | blind review next |
+| 2026-12-24 | Review of "Dit ken ik al" as cards | opus | 62 | 62 min | 313k | ready; one screen reader gap repaired; 600 random histories sound |
+| 2026-12-24 | Hard cases modem, wiezei and aanvoerder written | sonnet | 38 | 15 min | 269k | blind review next |
+| 2026-12-24 | Blind review of 30 Engineering questions | opus | 40 | 21 min | 302k | 27/30 blind, 8 repaired, second look 8/8 |
+| 2026-12-24 | 25 best-answer questions in six more Engineering banks | sonnet | 35 | 40 min | 268k | reviewed |
+| 2026-12-24 | Blind review of those 25 | opus | 21 | 8 min | 264k | 24/25 blind, 9 repaired, second look 9/9 |
+| 2026-12-24 | Blind review of cases modem, wiezei, aanvoerder | opus | 30 | 19 min | 261k | 16/18 best found, texts repaired, second look all best answers |
+| 2026-12-24 | 23 best-answer questions in the last six Engineering banks | sonnet | 31 | 21 min | 287k | blind review next |
+| 2026-12-24 | Blind review of the last 23 Engineering questions | opus | 26 | 13 min | 297k | 23/23 blind, 16 repaired, second look 16/16 |
+| 2026-12-24 | Module page as contents page | opus | 93 | 145 min | 183k | built; review running |
+| 2026-12-24 | Nine hard cases into the app | opus | 61 | 125 min | 301k | built, 3678 texts equal to the drafts; review running |
+| 2026-12-24 | Thirteen model cards into lessons | opus | 86 | 187 min | 159k | built; review running |
+| 2026-12-24 | Everything in cards, steps 1 and 2 (card run, Ophalen) | opus | - | - | - | built; review running |
+| 2026-12-24 | Review of the module page | opus | - | - | - | approved after 8 repairs |
+| 2026-12-24 | History design: four turning points | fable | - | - | - | done, 3 choices for him |
+| 2026-12-24 | Review of Ophalen in cards | opus | - | - | - | approved, one double XP repaired, swipe back added |
+| 2026-12-24 | Vague questions: standard, sample, three Projects modules | opus | - | - | - | 32% unclear in the sample; 152 rewritten; review running |
+| 2026-12-24 | Review of 13 model cards in lessons | opus | - | - | - | approved after eight repairs; 9,888 halfway situations equal |
+| 2026-12-24 | Clear questions: measure, plan, formats, run | sonnet | - | - | - | 173 rewritten; review running |
+| 2026-12-24 | Clear questions: itproject, devops, scaled, agile | sonnet | - | - | - | 106 rewritten; review running |
+| 2026-12-24 | Review clear questions measure, plan, formats, run | sonnet | - | - | - | approved after 55 repairs |
+| 2026-12-24 | Review clear questions IT modules | sonnet | - | - | - | approved after repairs |
+| 2026-12-24 | Clear questions: flow, quality, process | sonnet | - | - | - | 118 rewritten; review running |
+| 2026-12-24 | Clear questions: land, close, stuck, lead | sonnet | - | - | - | 130 rewritten; review running |
+| 2026-12-24 | Review of nine hard cases in the app | sonnet | - | - | - | approved, three small repairs |
+| 2026-12-24 | Clear questions: last five Projects modules | sonnet | - | - | - | ~150 rewritten; review running |
+| 2026-12-24 | Review clear questions land, close, stuck, lead | sonnet | - | - | - | approved after repairs |
+| 2026-12-24 | Review clear questions flow, quality, process | opus | - | - | - | approved after 46 repairs; rules for Engineering |
+| 2026-12-24 | Review clear questions, last five Projects modules | sonnet | - | - | - | approved after repairs |
+| 2026-12-24 | Clear questions: maintenance, improve, drawings, mechanics | sonnet | - | - | - | 133 rewritten; review running |
+| 2026-12-24 | Clear questions: safety, spc, reliability, power | sonnet | - | - | - | 158 rewritten; strict review running |
+| 2026-12-24 | Clear questions: five Speaking modules | sonnet | - | - | - | 176 rewritten; review running |
+| 2026-12-24 | Review clear questions maintenance, improve, drawings, mechanics | sonnet | - | - | - | approved after 26 repairs |
+| 2026-12-24 | Strict review safety, spc, reliability, power | opus | - | - | - | approved after 41 repairs; order after an accident corrected in the lesson |
+| 2026-12-24 | Review clear questions Speaking | sonnet | - | - | - | approved after 40 repairs |
+| 2026-12-24 | Clear questions: joining, machining, fluids | sonnet | - | - | - | 156 rewritten; review running |
+| 2026-12-24 | Clear questions: itbasics, ot, cyber, industry40 | sonnet | - | - | - | 180 rewritten; review running |
+| 2026-12-24 | Review clear questions joining, machining, fluids | sonnet | - | - | - | approved after 19 repairs |
+| 2026-12-24 | Review clear questions itbasics, ot, cyber, industry40 | sonnet | - | - | - | approved after 52 repairs |
+| 2026-12-24 | Clear questions: nine Projects banks, near copies replaced | sonnet | 93 | 99 min | 308k | review running |
+| 2026-12-24 | Clear questions: perf.data, world.money | sonnet | 38 | 16 min | 275k | 71 rewritten; review running |
+| 2026-12-24 | Review clear questions perf.data, world.money | sonnet | - | - | - | approved after 13 repairs; facts checked |
+| 2026-12-24 | Clear questions: moulding, lines, cost | sonnet | - | - | - | 190 rewritten; review running |
+| 2026-12-24 | Review nine Projects banks | sonnet | - | - | - | approved; 13 near copies replaced |
+| 2026-12-24 | Clear questions: five power grid modules | sonnet | - | - | - | 159 rewritten; strict review running |
+| 2026-12-24 | Review moulding, lines, cost and the cyber law correction | sonnet | - | - | - | approved after repairs; law checked in Stb. 2026, 187 |

@@ -556,7 +556,7 @@ export default {
             kind: 'faded',
             text: 'A Stedin region has 1,320 connection orders in its work stock and finishes 60 a week. 70 a week come in. The sales team promises new customers 18 weeks.\n\nDelivery reliability has dropped to 40%, and a quarter of the calls are about “where is my connection?”.',
             ask: 'What would you do next?',
-            reveal: 'The lead time is now 22 weeks, so promising 18 weeks is a promise you almost never keep. And the stock grows by 10 orders a week: over a quarter it reaches 1,450, and then the lead time is about 24 weeks.\n\nStep one: promise on measured lead time, and let the customer see the status. That removes failure demand and gives time back. Step two: raise throughput where the bottleneck is, whether that is work preparation or crews. Step three: do not start more orders than you finish.',
+            reveal: 'The lead time is now 22 weeks, so promising 18 weeks is a promise you usually do not keep. And the stock grows by 10 orders a week: over a quarter it reaches 1,450, and then the lead time is about 24 weeks.\n\nStep one: promise on measured lead time, and let the customer see the status. That removes failure demand and gives time back. Step two: raise throughput where the bottleneck is, whether that is work preparation or crews. Step three: do not start more orders than you finish.',
           },
           ask: ['r5'],
         },
@@ -1034,7 +1034,7 @@ export default {
           options: ['That the plan was realistic, not that the crews worked harder', 'That the crews worked harder than the crews in other regions', 'That there was little break-in work and faults stayed away', 'That the customers are happy with the plan of the region'],
           answer: 'That the plan was realistic, not that the crews worked harder',
           close: 'That there was little break-in work and faults stayed away',
-          why: 'Schedule compliance says how many of the scheduled jobs were done as planned. A high figure shows that the plan matched what was possible, not that everyone worked hard.',
+          why: 'Schedule compliance says what share of the planned jobs was done as planned. So a high number shows that the plan matched what was possible. Little emergency work may have helped, but you can only conclude that once you also see the fault figures of the region.',
         },
         {
           q: 'A crew leader sees a better order for next week’s jobs, but it is a frozen week. May the crew leader change the plan?',
@@ -1185,14 +1185,12 @@ export default {
           ask: ['r4'],
         },
       ],
-      said: 'What engineers say: “We were there at half seven, but the switching technician came at ten. Two hours of coffee for four men.”',
+      said: 'What engineers say: “We were there at half past seven, but the switching technician came at ten. Two hours of coffee for four men.”',
       recall: [
         {
           q: 'A crew raises its wrench time without any technicians being added. What is the best description of what that delivers for the grid operator?',
-          kind: 'best',
           options: ['Less work, because technicians then have to work faster', 'The same work, but with more control over the technicians', 'More work with the same people, so fewer recruits are needed', 'More work, but after recruiting extra technicians first'],
           answer: 'More work with the same people, so fewer recruits are needed',
-          close: 'More work, but after recruiting extra technicians first',
           why: 'Wrench time is the share of the shift in which a technician does real hands-on work. Raising that share gets more work out of the same people: a gain that comes faster than recruiting.',
         },
         {
@@ -1391,7 +1389,7 @@ export default {
           q: 'How does a grid operator usually hear about an outage on the low-voltage network in a street?',
           options: ['Through SCADA, which continuously measures the LV cables in the street', 'Through customers calling and, more and more, smart meters and sensors', 'Through the protection in the substation, which watches the street', 'Through a crew that checks the district on foot daily'],
           answer: 'Through customers calling and, more and more, smart meters and sensors',
-          why: 'The LV network is barely measured. The report often comes from customers calling, and increasingly from smart meters and sensors in secondary substations.',
+          why: 'The LV network is barely measured. The report often comes from customers calling, and increasingly from smart meters and sensors in secondary substations. The fastest sensor in a street is sometimes someone who has just lost their wifi.',
         },
       ],
       practice: [
@@ -1555,7 +1553,7 @@ export default {
           options: ['Take the outage off the map until the cause is known', 'Adjust the restoration time whenever the technician reports in', 'Give an honest, generous estimate instead of an optimistic time', 'Call the customers as soon as the technician sets off'],
           answer: 'Give an honest, generous estimate instead of an optimistic time',
           close: 'Adjust the restoration time whenever the technician reports in',
-          why: 'An overly optimistic time that keeps moving does more harm than an honest generous estimate. Measuring how often the expected restoration time was right within half an hour shows how the control room is doing.',
+          why: 'The time has already moved three times, and each time customers waited for nothing. One ample, honest estimate would have prevented that. Adjusting after a message from the technician is right when he has found the cause, so that the new time really holds.',
         },
       ],
       practice: [
@@ -1689,7 +1687,7 @@ export default {
           options: ['The chance of failure per year of both cables, from fault statistics', 'The age of both cables, according to the register', 'The chance of failure times the effect, on several business values', 'The purchase price of a replacement cable per metre'],
           answer: 'The chance of failure times the effect, on several business values',
           close: 'The chance of failure per year of both cables, from fault statistics',
-          why: 'Risk is chance times effect. A cable that rarely fails but feeds a hospital can carry a higher risk than a cable that often fails with few customers.',
+          why: 'Risk is probability of failure times effect, and it is the effect that differs here: a hospital against a few customers. So the cable that rarely fails can still be the bigger risk. The probability of failure alone is enough when a fault would be equally bad on both cables.',
         },
         {
           q: 'Two identical transformers are equally old and have the same test results, but one gets a much higher replacement priority. What explains that best?',
@@ -1962,7 +1960,7 @@ export default {
           id: 'contract',
           title: 'CSP and capacity contract',
           teach: [
-            'The operator pays the price difference between those two orders, the spread. Most businesses do not take part themselves but through a CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; the capacity steering contract (CSC) builds on it. That is surer than hoping for bids.',
+            'The operator pays the price difference between those two orders, the spread. Bids are only allowed through a recognised CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; the capacity steering contract (CSC) builds on it. That is surer than hoping for bids.',
           ],
           why: [
             'In a contract the volume, limit and call time are fixed in advance, and the compensation is agreed. The operator does not have to hope that someone makes a bid at the right moment.',
@@ -2024,7 +2022,7 @@ export default {
           hint: 'CSP stands for congestion service provider. Think about who such a provider works for, and what it does in the market.',
           options: ['It pools customers’ flexible capacity and offers it', 'It matches an order inside the area with one outside', 'It approves the bids on behalf of the regulator ACM', 'It forecasts the load per substation for the operator'],
           answer: 'It pools customers’ flexible capacity and offers it',
-          why: 'Most businesses do not trade themselves; a CSP does it for them, including on GOPACS.',
+          why: 'For redispatch a CSP is required: it places customers’ bids on GOPACS.',
         },
         {
           q: 'What is the advantage of a capacity-limiting contract over redispatch alone?',

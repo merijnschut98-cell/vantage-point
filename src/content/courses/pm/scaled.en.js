@@ -141,7 +141,7 @@ export default {
           why: 'IP stands for Innovation and Planning: looking back in Inspect and Adapt, improving and planning the next PI together. The round also gives a little slack, but whoever plans it in as overrun loses the room to improve and to plan.',
         },
         {
-          q: 'How big is a train usually, according to SAFe?',
+          q: 'In SAFe several teams work together in a train (Agile Release Train). How big is such a train usually?',
           options: [
             'Up to 10 people',
             '50 to 125 people',
@@ -388,7 +388,7 @@ export default {
           why: 'The Business Owners show with their value what weighs more. What fits and has the most value, the team promises; what no longer fits afterwards becomes uncommitted. Size or place in the PI says nothing about what the Business Owners find most important.',
         },
         {
-          q: 'The Interfaces team can only deliver a link in iteration 3 and the train decides to live with that. Which letter of ROAM fits?',
+          q: 'At PI Planning it turns out that a team can only deliver an interface in iteration 3. The train decides to live with that risk. Which letter of ROAM, the way to sort risks, fits?',
           options: [
             'R: Resolved',
             'O: Owned',
@@ -418,8 +418,8 @@ export default {
           kind: 'order',
           q: 'Put the parts of PI Planning in the right order.',
           items: [
-            'Marloes explains what the grid needs in the coming period',
-            'Joost and Fatima present the most important features',
+            'The business explains what the grid needs in the coming period',
+            'Product Management presents the most important features',
             'The teams make a first plan per iteration',
             'The managers look at the draft plans',
             'The teams adjust their plan and present it',
@@ -483,11 +483,11 @@ export default {
       title: 'During the PI: who decides, and how do you know it works',
       pre: [
         {
-          q: 'Product Management of Digitaal Net wants the portal team to do “Follow application status” first. That team’s Product Owner sees that the capacity check must come first because of a dependency. Who normally decides the order of those two features?',
+          q: 'In a SAFe train Product Management wants a team to do feature A first. The team’s Product Owner sees that a dependency means feature B must come first. Who normally decides the order of those two features?',
           options: [
             'The Product Owner, because it is the team’s own backlog',
             'The Release Train Engineer, because that role guards the planning',
-            'The portal team itself, with a vote in the Daily Scrum',
+            'The team itself, with a vote in the Daily Scrum',
             'Product Management, once the consequence is visible',
           ],
           answer: 'Product Management, once the consequence is visible',
@@ -599,19 +599,19 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Fatima (Product Management) and Ahmed (Product Owner) want different things with the order of features. What is Sanne’s best first step?',
+          q: 'In a SAFe train Product Management and a Product Owner want the features in a different order. The Product Owner points to a dependency, and Product Management does not dispute it. You are the Release Train Engineer and guard the planning. What is your best first step?',
           options: [
-            'Decide the order herself, because she guards the planning',
+            'Decide the order yourself, because you guard the planning',
             'Make the consequence of both orders visible for Product Management',
-            'Have Fatima and Ahmed check with Pieter whether the dependency is real',
+            'Have those two check with the System Architect whether the dependency is real',
             'Have the Business Owners hold a vote on the order',
           ],
           answer: 'Make the consequence of both orders visible for Product Management',
-          close: 'Have Fatima and Ahmed check with Pieter whether the dependency is real',
-          why: 'The RTE does not decide on content, but makes sure Product Management can choose with the consequence in view. Bringing in Pieter is good when nobody knows whether the dependency really exists technically; if that is already clear, it only delays the decision.',
+          close: 'Have those two check with the System Architect whether the dependency is real',
+          why: 'The RTE does not decide on content, but makes sure Product Management can choose with the consequence in view. Bringing in the System Architect is good when nobody knows whether the dependency really exists technically; if that is already clear, it only delays the decision.',
         },
         {
-          q: 'A train scores exactly 100% on the ART predictability measure for three PIs in a row and never achieves an uncommitted objective. What do you suspect first as RTE?',
+          q: 'For three PIs in a row a SAFe train scores exactly 100% on its predictability measure and never achieves an extra goal it did not commit to (uncommitted objective). You are the Release Train Engineer. What do you suspect first?',
           options: [
             'The train works well enough and has little to improve',
             'The Business Owners give too low values to the objectives',
@@ -846,7 +846,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A client shows all four layers on the chart, but nobody can say which problem the portfolio layer solves. What is the best next step?',
+          q: 'A client shows a picture with all four layers of SAFe, but nobody can say which problem the portfolio layer solves. What is the best next step?',
           options: [
             'Name each layer’s problem together; drop a layer without one',
             'Stop the layer until the problem is clear',
@@ -1067,7 +1067,7 @@ export default {
       said: 'What you hear from a department head: “I have a good idea, but I can only ask for budget in the autumn. So I just wait.”',
       recall: [
         {
-          q: 'Who orders the ART Backlog, the list of features for the whole train, at Digitaal Net?',
+          q: 'In a SAFe train, who orders the ART Backlog, the list of features for the whole train?',
           options: [
             'The Epic Owner',
             'The Product Owners together',
@@ -1078,15 +1078,15 @@ export default {
           why: 'Product Management manages and orders the ART Backlog. The Product Owners order the stories in the backlog of their own team.',
         },
         {
-          q: 'Which of these four is a feature at Digitaal Net?',
+          q: 'A grid operator splits the work on its application portal into epics, features, stories and tasks. Which of these four is a feature?',
           options: [
-            'Connecting in weeks, not months',
-            'Testing the link with the grid model',
-            'Applicant sees capacity at their address',
-            'Capacity check for an address',
+            'Connecting in weeks, not months (a year of work)',
+            'Testing the link with the grid model (two hours of work)',
+            'Applicant sees capacity at their address (three days of work)',
+            'Capacity check on the applicant’s address (six weeks of work)',
           ],
-          answer: 'Capacity check for an address',
-          why: 'A feature is a piece of functionality that a user notices and that can be finished within one PI. “Connecting in weeks” is an epic, “Applicant sees capacity” a story and testing a link a task.',
+          answer: 'Capacity check on the applicant’s address (six weeks of work)',
+          why: 'A story is work for one team within a two-week iteration. A feature is bigger, but can be finished within one PI (8 to 12 weeks). An epic runs over several PIs and a task takes hours.',
         },
         {
           q: 'What changes in the waiting time of an idea when it goes to a train with a fixed budget instead of to a project of its own?',
@@ -1112,20 +1112,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'What belongs to project funding, according to the lesson? Select all that apply.',
+          q: 'A company pays for every new idea as a separate project (project funding). What goes with that? Select all that apply.',
           options: [
             'The work comes to fixed teams via the ART Backlog',
-            'Ideas write their own business cases',
+            'Each idea gets a business case of its own',
             'The budget is granted in the annual round',
             'The train has a fixed budget and fixed teams',
             'The project team is disbanded afterwards',
           ],
           answers: [
-            'Ideas write their own business cases',
+            'Each idea gets a business case of its own',
             'The budget is granted in the annual round',
             'The project team is disbanded afterwards',
           ],
-          why: 'With a project each idea writes a business case, the budget comes from the annual round and the team is disbanded afterwards. Fixed teams and a fixed budget belong to the train.',
+          why: 'With a project each idea gets its own business case, the budget comes from the annual round and the team is disbanded afterwards. Fixed teams and a fixed budget belong to the train.',
         },
         {
           kind: 'order',
@@ -1336,7 +1336,7 @@ export default {
           why: 'WSJF divides the cost of delay by the size: 18 / 3 = 6 against 20 / 5 = 4. Looking only at the cost of delay gives A, but B earns more per week of work.',
         },
         {
-          q: 'Substation Data has already spent 400,000 euros on a platform extension. That feature has WSJF 1.2, another feature has 3.0. What do you do with the amount spent?',
+          q: '400,000 euros has already been spent on an extension of the platform. That feature has WSJF 1.2, another feature has 3.0. When choosing, what do you do with the amount spent?',
           options: [
             'It counts, so the investment is not lost',
             'It weighs in as extra value, because it is already paid',
@@ -1344,7 +1344,7 @@ export default {
             'It does not count; you choose the feature with the higher WSJF',
           ],
           answer: 'It does not count; you choose the feature with the higher WSJF',
-          why: 'Sunk costs do not come back, whatever you choose. Only what the work earns per week from now counts. The urge to save money already spent is a well-known thinking error.',
+          why: 'Sunk costs do not come back, whatever you choose. Only what the work earns per week from now counts. Trying to rescue money already spent is also called the Concorde fallacy: that plane kept being paid for because so much had gone into it.',
         },
         {
           q: 'Which feature gets the highest score for time criticality?',
@@ -1375,7 +1375,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the steps of scoring one column relatively in the right order.',
+          q: 'With WSJF a team gives features relative scores, one column at a time, for example the value column. Put the steps for one such column in the right order.',
           items: [
             'Decide which item in the column is the smallest',
             'Give that smallest item a 1',
@@ -1542,8 +1542,7 @@ export default {
       said: 'What you hear in a portfolio meeting: “It is called an epic now, but it is still our old project with a new label.”',
       recall: [
         {
-          kind: 'best',
-          q: 'The Epic Owner reports that the MVP of the epic “Follow application status” reached 62% against 60% in the hypothesis. What is the best advice to the portfolio leadership?',
+          q: 'For an epic the hypothesis was that 60% of applicants would check the status of their application online themselves. The first, smallest version (MVP) reaches 62%. What is the Epic Owner’s best advice to portfolio leadership?',
           options: [
             'Run another MVP until the figure is far above the hypothesis',
             'Stop, because the figure is close to the hypothesis',
@@ -1551,7 +1550,6 @@ export default {
             'Raise the hypothesis to 62%, so the MVP succeeds',
           ],
           answer: 'Go on (persevere): the measurement supports the hypothesis',
-          close: 'Run another MVP until the figure is far above the hypothesis',
           why: 'The figure meets the hypothesis, so persevere. Another MVP costs time without changing the decision. Raising the hypothesis afterwards puts the figure ahead of the work.',
         },
         {
@@ -1566,7 +1564,7 @@ export default {
           why: 'The limit prevents the portfolio from analysing more than it can carry out. More analysts moves the problem, and waiting for an annual round brings back the old waiting time.',
         },
         {
-          q: 'The capacity check uses data from the substations, but that data comes in unreliably. Which epic must then go through the Portfolio Kanban first?',
+          q: 'A grid operator wants a capacity check on its application portal. It uses data from the substations, but that data arrives unreliably. Which epic must then go through the Portfolio Kanban first?',
           options: [
             'The business epic “Connecting in weeks”, to show the customer something quickly',
             'The enabler epic “One data layer for the grid”, which lays the base',
@@ -1606,7 +1604,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put these columns of the Portfolio Kanban in the right order.',
+          q: 'In SAFe, large initiatives (epics) move across a board of their own, the Portfolio Kanban. Put these columns of that board in the right order.',
           items: [
             'Funnel',
             'Reviewing',
@@ -1668,7 +1666,7 @@ export default {
       title: 'Money per value stream: Lean budgets and rules',
       pre: [
         {
-          q: 'Digitaal Net gets a fixed budget for half a year. A board member asks what prevents this money being spent on all sorts of things. What is the best answer from a portfolio adviser?',
+          q: 'A SAFe train gets a fixed budget for half a year. A director asks what stops this money being spent on all sorts of things. What is the best answer from a portfolio consultant?',
           options: [
             'Nothing: you knowingly take that risk with a fixed budget',
             'Fix the tasks for the whole half year in advance',
@@ -1779,7 +1777,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'The controller wants to go back to an annual project round, because then it is fixed in advance what Maasveld gets. Digitaal Net has run two PIs on a Lean budget. What is the best response from a portfolio adviser?',
+          q: 'The controller wants to go back to an annual project round, because then it is fixed in advance what Maasveld gets. The train Digitaal Net has now run two PIs on a Lean budget. What is the best response from a portfolio adviser?',
           options: [
             'Propose an annual round for epics above a million, free below it',
             'Go back to the project round, because certainty in advance weighs more',
@@ -1791,7 +1789,7 @@ export default {
           why: 'First the question behind the wish: what certainty does the controller miss? The compromise can be good if the threshold is high enough, but it starts with the conversation, not with a rule.',
         },
         {
-          q: 'Ruud sets the threshold for an epic going to the portfolio leadership at 200,000 euros. Digitaal Net’s epics usually cost between 300,000 and 700,000 euros. What is the consequence?',
+          q: 'In an organisation with SAFe every large initiative (epic) above 200,000 euros goes to portfolio leadership. A train’s epics usually cost 300,000 to 700,000 euros. What is the effect of that threshold?',
           options: [
             'The train itself decides on nearly all epics, so the guardrail does nothing',
             'Nearly every epic goes back to the portfolio leadership, as before',
@@ -1813,7 +1811,7 @@ export default {
           why: 'The horizons make sure money also goes to new opportunities, not only to what already runs. Whoever only makes the most of what exists gets overtaken. Capacity allocation is about types of work in the train, not about the choice between earning now and earning later.',
         },
         {
-          q: 'For three PIs 85% of the capacity goes to new features and 5% to enablers. The substation data comes in less and less reliably. Which adjustment solves the cause best?',
+          q: 'For three PIs, 85% of a SAFe train’s capacity goes to new features and 5% to enablers, the work on the technical base. The data from the substations gets less and less reliable. Which change fixes the cause best?',
           options: [
             'More capacity to enablers, agreed with the Business Owners',
             'Add an extra team that focuses on the substation data',
@@ -1855,7 +1853,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which of these measures are guardrails of a Lean budget, according to the lesson? Select all that apply.',
+          q: 'A Lean budget gives a train freedom within ground rules (guardrails). Which of these measures are such rules? Select all that apply.',
           options: [
             'An annual project round per idea',
             'Investment horizons',
@@ -2053,7 +2051,7 @@ export default {
           why: 'A gate is a decision moment based on what exists. The order follows only after that decision, and a PI runs separately from the gates of the hardware.',
         },
         {
-          q: 'The delivered station with its controller is tested at the supplier before it leaves. What is that test called?',
+          q: 'A new substation with its controller is tested on the supplier’s own premises before it goes to the site. What is that test called?',
           options: [
             'SAT, the site acceptance test',
             'The type test on one specimen of the design',
@@ -2087,7 +2085,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each term with what it means.',
+          q: 'A grid operator has a new substation designed and then rolls it out. Match each term from that work to what it means.',
           pairs: [
             [
               'Type test',
@@ -2106,7 +2104,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Where do the software train and the gates of the station meet? Select all that apply.',
+          q: 'The software for a new substation is built in PIs, while the substation itself goes through fixed gates. At which moments is the software tested together with the substation itself? Select all that apply.',
           options: [
             'The type test',
             'The design file for the next gate',
@@ -2119,7 +2117,7 @@ export default {
             'The FAT in the factory',
             'The SAT on site',
           ],
-          why: 'The train and the gates meet at the type test, the FAT and the SAT. A file for the gate or the wave-released decision is hardware decision-making without a software test.',
+          why: 'The train and the gates meet at the type test, the FAT and the SAT: the software then runs on the real station. A design file is paper and releasing a wave is a decision, nothing is tested there.',
         },
       ],
       situation: {
@@ -2178,7 +2176,7 @@ export default {
       title: 'Planning backwards from the roll-out',
       pre: [
         {
-          q: 'The supplier says the switchgear for the MV station has a lead time of 16 weeks. The team wants to keep its design open for three more iterations. What do you need to know first?',
+          q: 'The switchgear for a new medium-voltage substation has a 16-week lead time. The team wants to keep its design open for three more iterations. What do you need to know first?',
           options: [
             'How many story points the team averages per iteration',
             'Which finish the supplier gives the switchgear',
@@ -2286,7 +2284,7 @@ export default {
       said: 'What you hear from a buyer: “They want to order the switchgear next month. But the supplier has no free slot in his schedule until well after the summer.”',
       recall: [
         {
-          q: 'The first wave starts in week 46. Transport and installation take 4 weeks, the FAT 3 weeks, building the series 10 weeks, the lead time of the transformer 22 weeks and ordering 2 weeks. In which week must the design freeze be at the latest?',
+          q: 'The first wave of a rollout starts in week 46. Transport and installation take 4 weeks, the FAT 3 weeks, building the series 10 weeks, the transformer lead time 22 weeks and ordering 2 weeks. By which week must the design freeze be?',
           options: [
             'Week 27',
             'Week 7',
@@ -2297,7 +2295,7 @@ export default {
           why: '46 − 4 − 3 − 10 − 22 − 2 = 5. After week 5 the design of the transformer is fixed.',
         },
         {
-          q: 'Which part of the MV station do you put as a fixed milestone on the ART Planning Board?',
+          q: 'A train is working on a new medium-voltage substation. Which part do you put on the ART Planning Board, the whole train’s planning board, as a fixed milestone?',
           options: [
             'The controller’s software, which you update per PI',
             'The fitters’ schedule per neighbourhood, which follows per wave',
@@ -2319,7 +2317,7 @@ export default {
           why: 'Set-based design keeps options open until there is enough knowledge. An early guess has to be repaired afterwards, and an extra gate gives no knowledge.',
         },
         {
-          q: 'The design freeze of the switchgear has passed. What happens to the controller’s software?',
+          q: 'The design of the switchgear in a new substation is fixed (design freeze). What happens to the software of the controller in that substation?',
           options: [
             'It is fixed too, so that nothing changes any more',
             'It keeps changing, as long as the interfaces hold',
@@ -2361,7 +2359,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which things do you fix early for the MV station? Select all that apply.',
+          q: 'When designing a new medium-voltage substation you fix some things early, even though much stays open. Which things? Select all that apply.',
           options: [
             'The dimensions of the cabinet',
             'The software inside the controller',
@@ -2535,7 +2533,7 @@ export default {
       said: 'What you hear from a control engineer: “Everything works on my laptop. But I will see the real station only in week 22.”',
       recall: [
         {
-          q: 'You are the RTE. Interfaces and Substation Data want to merge their parts only in iteration 4, because every interim merge on the simulator costs a day. What do you advise?',
+          q: 'You are the Release Train Engineer. Two teams want to merge their parts only in iteration 4, because each interim connection on the simulator costs a day. What do you advise?',
           options: [
             'Merge every iteration on the simulator, with the System Demo',
             'Merge in iteration 4, so you test the whole only once',
@@ -2559,7 +2557,7 @@ export default {
           why: 'The link is software against software: the simulator finds faults in it every iteration. If the biggest worry were heat or behaviour on the grid, the pilot station would win, because only a physical station shows that.',
         },
         {
-          q: 'You are the RTE. The pilot station is planned for week 22, two weeks after PI 2 ends in week 20. So the train plans PI 3 without the outcome of the pilot. What is a sensible adjustment?',
+          q: 'You are the Release Train Engineer. PI 2 lasts ten weeks, but the pilot substation is only there in week 22, two weeks after it ends. So the train plans PI 3 without the pilot’s result. What is a sensible change?',
           options: [
             'Move the pilot forward, even if the station is not ready then',
             'Skip Inspect and Adapt of PI 2 until the pilot is there',
@@ -2786,12 +2784,12 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'At the SAT of the pilot station in week 22 one mistake in the firmware stays open; the other tests pass. The repair takes two weeks, but the order for the series must go out now to make wave 1 in week 40. What is the best decision at gate 3?',
+          q: 'At the on-site test of the first pilot station (SAT) everything passes except for one firmware defect. Fixing it takes two weeks, but the series must be ordered now to make the first rollout wave in week 40. What is the best decision at this gate?',
           options: [
             'A conditional go: order the series, with the fix shown before wave 1',
             'Hold the gate until the firmware mistake is repaired and the SAT is redone',
             'Scrap wave 1 and redesign the roll-out',
-            'Go on and solve the mistake later in a PI',
+            'Go ahead and fix the defect later in a PI',
           ],
           answer: 'A conditional go: order the series, with the fix shown before wave 1',
           close: 'Hold the gate until the firmware mistake is repaired and the SAT is redone',
@@ -2821,7 +2819,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'The Business Owners want to plan wave 3, thirty weeks away, in detail now to have certainty. The train plans ten weeks at a time. What is the best reaction?',
+          q: 'New substations are rolled out in waves. The Business Owners want to plan wave 3, thirty weeks ahead, in detail now to be sure. The train plans ten weeks at a time. What is the best response?',
           options: [
             'Plan wave 3 in detail to the day now and update per PI',
             'Fix wave 3 as a milestone with criteria, detail follows per PI',
@@ -2834,7 +2832,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each kind of gate with how it works.',
+          q: 'At a gate, management decides whether a project may go on. Match each term about such a gate to what goes with it.',
           pairs: [
             [
               'Gate on documents',
@@ -2853,7 +2851,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'At the gate of a good hybrid you measure evidence. Which measures belong there? Select all that apply.',
+          q: 'In a hybrid project the teams work agile and the gates stay. A good gate measures evidence. Which measures belong to that? Select all that apply.',
           options: [
             'The percentage of completed documents',
             'Removed risks',
@@ -3012,7 +3010,7 @@ export default {
       said: 'What you hear in the coffee corner at Maasveld: “Do we now have to choose yet another method, or is SAFe simply the only one?”',
       recall: [
         {
-          q: 'Which approach adds a small integration team that guards one working whole every sprint?',
+          q: 'Several Scrum teams build one product together. Which approach adds a small integration team that guards one working whole every sprint?',
           options: [
             'LeSS',
             'Nexus',
@@ -3144,7 +3142,7 @@ export default {
       title: 'One backlog, one sprint: LeSS and Nexus in practice',
       pre: [
         {
-          q: 'The three teams of the application portal want to build one wish, “Applicant gets a message about congestion”, that runs through all three. How many handovers between teams are there if each builds a piece of its own?',
+          q: 'Three teams work on one request together. Each team builds its own piece and then passes it on to the next. How many handovers between teams are there?',
           options: [
             '4',
             '2',
@@ -3251,10 +3249,10 @@ export default {
       said: 'What you hear from a developer of Interfaces: “I am a specialist in the link with the grid model. Do I now have to build screens too?”',
       recall: [
         {
-          q: 'After a sprint it turns out that the message about congestion got stuck between Interfaces and Connection Process. Each team has already held its own retrospective. Where do you discuss this in LeSS?',
+          q: 'Three teams build one product together with LeSS. After the sprint a function turns out to be stuck in the handover between two teams. Each team has already held its own retrospective. Where do you discuss this?',
           options: [
             'In the Overall Retrospective, after the team retrospectives',
-            'In the retrospective of the Interfaces team, where it started',
+            'In the retrospective of the team where it went wrong',
             'In Sprint Planning Two of the two teams together',
             'In the Sprint Review, with the stakeholders present',
           ],
@@ -3387,9 +3385,9 @@ export default {
       title: 'Fewer dependencies first, then coordinate',
       pre: [
         {
-          q: 'Digitaal Net needs a lot of consultation because almost every wish runs past the Interfaces team. What tackles the cause instead of the consequence?',
+          q: 'In a SAFe train almost every request goes through the one team that builds the interfaces, so a lot of consultation is needed. What tackles the cause rather than the effect?',
           options: [
-            'An extra weekly meeting between the teams and Interfaces',
+            'An extra weekly meeting between the teams and that one team',
             'A second RTE who guards the dependencies',
             'Let the teams that need the links build them',
             'A bigger board to stick the dependencies on',
@@ -3498,15 +3496,15 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Interfaces is a bottleneck for the teams of Digitaal Net. The Product Owners want to keep the specialists together for quality. What is the best first step to tackle the bottleneck?',
+          q: 'The team that builds all the interfaces is a bottleneck for the other teams. The Product Owners want to keep those specialists together for quality. What is the best first step against the bottleneck?',
           options: [
-            'A trial: one team builds its own link itself',
-            'An extra planning board with the links on it',
-            'Spread the specialists over the teams and dissolve Interfaces',
-            'Add a SAFe layer that coordinates the links',
+            'A trial: one team builds its own interface itself',
+            'An extra planning board with the interfaces on it',
+            'Spread the specialists over the teams and disband their team',
+            'Add a SAFe layer that coordinates the interfaces',
           ],
-          answer: 'A trial: one team builds its own link itself',
-          close: 'Spread the specialists over the teams and dissolve Interfaces',
+          answer: 'A trial: one team builds its own interface itself',
+          close: 'Spread the specialists over the teams and disband their team',
           why: 'A trial lowers the dependency and shows what the specialism costs. Dissolving at once can work if the proof is already there, but it scatters the specialists before you know whether it works.',
         },
         {
@@ -3532,7 +3530,7 @@ export default {
           why: 'The article called itself a snapshot, and according to Lee the model was more ideal than practice at Spotify itself too. They say nothing about the size of squads or compulsory guilds.',
         },
         {
-          q: 'A colleague says the train makes every dependency visible and that descaling is therefore superfluous. What is the strongest counter-argument?',
+          q: 'In SAFe the planning shows which team is waiting for which team. A colleague says that is why you no longer need to reduce those dependencies (descaling). What is the strongest counter-argument?',
           options: [
             'Making visible does not remove the waiting, reducing does',
             'SAFe does not allow descaling, so it fits nowhere in it',
@@ -3544,7 +3542,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the steps of descaling in the right order.',
+          q: 'A train wants its teams to have to wait for each other less (descaling). Put the steps in the right order.',
           items: [
             'Find the dependencies',
             'Reduce them',
@@ -3772,7 +3770,7 @@ export default {
           why: 'The forms were copied without the mechanism: a cargo cult. Asking whether the plan changes on what was learned tests the mechanism. The other terms are about gates, dependencies and authority.',
         },
         {
-          q: 'When do a fixed rhythm and joint planning help most according to the fair other side?',
+          q: 'Even someone critical of SAFe can see when a fixed rhythm and joint planning help. When do they help most?',
           options: [
             'With a small team that builds software without suppliers',
             'With an organisation that wants to keep managers out of the work',
@@ -3784,7 +3782,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each source with what it showed.',
+          q: 'SAFe has been criticised and it has been studied. Match each source to what it showed.',
           pairs: [
             [
               'Ken Schwaber',
@@ -3803,7 +3801,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which questions test whether there is a cargo cult? Select all that apply.',
+          q: 'You want to know whether an organisation has copied only the forms of agile, without making them work (cargo cult). Which questions help with that? Select all that apply.',
           options: [
             'How many boards hang in the team room?',
             'Do the teams come to their plan themselves?',

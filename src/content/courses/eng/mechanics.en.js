@@ -408,12 +408,12 @@ export default {
           ],
           answer: 'How far does the rod stretch, now that aluminium is about three times as floppy?',
           close: 'Can the rod be thicker, so the stress gets even lower?',
-          why: 'The strength is already checked. What remains is the stiffness: with a third of the E, the rod stretches three times as far. A thicker rod can help, but you only know whether you need one once you know the stretch.',
+          why: 'The strength has been checked, so the stress need not go lower. The rod has to keep the machine aligned, and aluminium stretches three times as far under the same load. A thicker rod is the right next step if that stretch turns out too large.',
         },
       ],
       practice: [
         {
-          q: 'Match each term to what it describes.',
+          q: 'An engineer judges whether a bracket will hold and not give too much. What does he mean by each of these four words?',
           kind: 'match',
           pairs: [
             ['Strength', 'How much load a part takes before it deforms permanently or breaks'],
@@ -620,7 +620,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it describes.',
+          q: 'An engineer explains what happens to a beam under a heavy load. What does he mean by each term?',
           kind: 'match',
           pairs: [
             ['Bending moment', 'The turning effect that bends a beam'],
@@ -811,15 +811,15 @@ export default {
           why: 'Most wrong results come from boundary conditions and from comparing with the wrong limit; the element count or software says little on its own.',
         },
         {
-          q: 'Put the steps in order to read an FEA plot critically.',
+          q: 'An engineer shows a coloured strength calculation of a part (an FEA plot) that you want to check critically. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Ask which loads and supports were used',
-            'Ask what the stress is compared with',
-            'Check whether a peak stabilises with a finer mesh',
-            'Let a hand calculation check the order of magnitude',
+            'Ask which loads and supports went into it',
+            'Ask which limit the stress from that model is compared with',
+            'Refine the mesh where the plot exceeds that limit',
+            'Check the stress that remains with a hand calculation',
           ],
-          why: 'You start with the input, then the yardstick, then the peaks, and you finish with an independent hand check.',
+          why: 'You start with the input and then the yardstick. Only then do you see which peaks matter and whether they hold with a finer mesh. You finish with an independent hand check.',
         },
       ],
       practice: [
@@ -1051,12 +1051,12 @@ export default {
           ],
           answer: 'First work out the new stress and see what margin this load needs',
           close: 'Switch straight to S355, because it has a higher yield strength',
-          why: 'The question is always what the stress is now and what margin this kind of load needs. Switching to S355 may be part of the answer, but without that question you do not know whether the margin is enough.',
+          why: 'You know the stress is too high, but not by how much, nor which margin this load needs. Without that you cannot choose a steel grade. Switching to S355 is right once you know both and the stress stays below that higher yield strength with enough margin.',
         },
       ],
       practice: [
         {
-          q: 'Match each term to its description.',
+          q: 'You read a report on a steel of which a test bar was pulled until it broke. What does each word in it mean?',
           kind: 'match',
           pairs: [
             ['Yield strength', 'The stress at which permanent deformation begins'],
@@ -1275,7 +1275,6 @@ export default {
       practice: [
         {
           q: 'A supplier gives a tensile strength that was converted from a hardness test. What is the best reaction when the strength matters?',
-          kind: 'best',
           options: [
             'Accept the figure, because hardness and strength are the same thing',
             'Ask whether the conversion is confirmed by a tensile test on this batch',
@@ -1283,7 +1282,6 @@ export default {
             'Ask which hardness tester was used',
           ],
           answer: 'Ask whether the conversion is confirmed by a tensile test on this batch',
-          close: 'Ask which hardness tester was used',
           why: 'A conversion is an estimate. When the strength matters, you ask for a measured tensile test. The make of the tester says little about that.',
         },
       ],
@@ -1720,7 +1718,6 @@ export default {
       practice: [
         {
           q: 'For a hook block that failed, nobody can find out which heat the steel came from. What is the best improvement of the process?',
-          kind: 'best',
           options: [
             'Add an extra inspector at the proof load',
             'Proof load the hooks more often',
@@ -1728,7 +1725,6 @@ export default {
             'Let the supplier keep the certificate',
           ],
           answer: 'Put the heat number on the pieces when sawing',
-          close: 'Add an extra inspector at the proof load',
           why: 'The number was lost at sawing. You fix it where it went wrong: a standard step that carries the number to each piece.',
         },
       ],
@@ -1946,12 +1942,12 @@ export default {
           ],
           answer: 'Ask for the number of cycles, the stress range and the notches',
           close: 'Make the bracket thicker, so the stress drops',
-          why: 'A static calculation says nothing about repeated loads. Ask about the cycles, the stress range and the notches. Making it thicker does help, but does not tackle the notch.',
+          why: 'The bracket vibrates, and a static calculation says nothing about a load that keeps coming back. So ask about the cycles, the stress range and the notches. Making it thicker is right if that shows the stress range is too large, but it does not remove a sharp notch.',
         },
       ],
       practice: [
         {
-          q: 'Match each feature of a shaft to what it means.',
+          q: 'A shaft has broken by fatigue and you look at the fracture surface and the test data with an engineer. What does each of these three tell you?',
           kind: 'match',
           pairs: [
             ['A rough, grainy final fracture', 'The remaining metal broke in one blow'],
@@ -2158,7 +2154,6 @@ export default {
         },
         {
           q: 'A supplier says: “That lab investigation costs thousands of euros, we will just replace the shaft.” What is the best reaction?',
-          kind: 'best',
           options: [
             'Agree, a new shaft is cheaper than investigating the fracture surface',
             'First ask where the crack began and why there, or the next shaft breaks too',
@@ -2166,7 +2161,6 @@ export default {
             'Mainly clean the broken shaft nicely and keep it',
           ],
           answer: 'First ask where the crack began and why there, or the next shaft breaks too',
-          close: 'Order a stronger shaft and leave the design as it is',
           why: 'Without knowing where the crack began and why there, the same fault can break the next shaft. A stronger shaft without a cause is a gamble.',
         },
       ],
@@ -2318,7 +2312,7 @@ export default {
       said: 'What engineers say: “The running load is harmless. It’s the start-stops: fifty a day at full torque eat up most of the life.”',
       recall: [
         {
-          q: 'A redesign lowers the stress range of a welded detail by 20%. The S-N slope is 3. What happens to the life, roughly?',
+          q: 'A redesign makes the stress at a weld swing 20% less (a lower stress range). For welds the S-N curve has slope 3: the life changes with that range to the third power. What happens to the life, roughly?',
           options: [
             'The life becomes 20% longer',
             'The life becomes about twice as long',
@@ -2381,7 +2375,6 @@ export default {
         },
         {
           q: 'A colleague gives a fatigue life for a shaft, without saying where the loads come from. What is the best follow-up question?',
-          kind: 'best',
           options: [
             'How many decimals does the S-N curve give in the calculation?',
             'Which steel did you choose for the load cycles?',
@@ -2389,21 +2382,20 @@ export default {
             'Which calculator did you use for the cycles?',
           ],
           answer: 'Are the load data measured or estimated?',
-          close: 'Which steel did you choose for the load cycles?',
           why: 'The biggest uncertainty is in the load spectrum, not in the formula. So ask where the load data came from: measured or estimated.',
         },
       ],
       practice: [
         {
-          q: 'Put the steps of a life calculation in the right order.',
+          q: 'A part gets repeated loads of different sizes. You want to know how much of its life that uses up. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Determine the stress range per load level',
-            'Read the cycles to failure from the S-N curve for each level',
-            'Divide the cycles by that life',
-            'Add the damage of the levels up to D',
+            'Determine per load level how far the stress swings',
+            'Read for each swing after how many cycles it breaks',
+            'Divide the cycles it gets by that number to failure',
+            'Add up those shares of all the load levels',
           ],
-          why: 'First the stress range per level, then the cycles to failure from the curve, then the ratio with the actual number of cycles, and finally add up to D.',
+          why: 'First the stress range per level, then the cycles to failure from the S-N curve, then the ratio with the actual number, and finally add up. The sum is called D.',
         },
       ],
       situation: {
@@ -2538,11 +2530,11 @@ export default {
       said: 'What engineers say: “S690 won’t help a fillet weld in fatigue. Change the detail or bring the stress range down.”',
       recall: [
         {
-          q: 'A weld detail has FAT 80 and gets a stress range of 100 MPa. What does that say about the life?',
+          q: 'A weld detail has FAT 80: it lasts 2 million cycles at a stress range of 80 MPa. Your detail gets 100 MPa. What does that say about the life?',
           options: [
             'The life is above 2 million cycles, because 100 is larger than 80',
             'The life is below 2 million cycles, because 100 is higher than 80',
-            'The life equals 2 million cycles, because that is what FAT means',
+            'The life stays at 2 million cycles, because those go with FAT 80',
             'The life depends mostly on the steel grade, not on the stress range',
           ],
           answer: 'The life is below 2 million cycles, because 100 is higher than 80',
@@ -2571,7 +2563,7 @@ export default {
           why: 'Grinding removes the notch and flaws; peening adds compressive stress. Both are recognised by the IIW, with conditions.',
         },
         {
-          q: 'A new bracket must survive 5 million cycles at a stress range of 50 MPa. Detail category FAT 71 gives about 5.7 million by the formula. What is the verdict?',
+          q: 'A new bracket must survive 5 million cycles at a stress range of 50 MPa. By the standard for this weld detail it lasts about 5.7 million. What is the verdict?',
           options: [
             'Plenty: the life is enough, so no check is needed',
             'Just enough: the margin is small, so check the stress',
@@ -2599,7 +2591,7 @@ export default {
           why: 'The weld toe is a notch, welding leaves residual stress up to about the yield strength, and small flaws act as cracks. That is why you design welds on stress range.',
         },
         {
-          q: 'For a complex shape no detail category fits. How do you still get a life?',
+          q: 'Standards sort welds into types, each with its own fatigue strength (detail category). Your shape is so complex that no type fits. How do you still get a life?',
           options: [
             'Take the highest stress from a FEM plot, even in a singularity',
             'Estimate a detail category from the weight of the frame',
@@ -2612,7 +2604,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each measure to what it does.',
+          q: 'A welded frame has to last longer before fatigue cracks appear at the welds. What does each measure do?',
           kind: 'match',
           pairs: [
             ['Grinding the weld toe smooth', 'Removes the sharp notch and small flaws'],
@@ -2808,7 +2800,6 @@ export default {
         },
         {
           q: 'A pump on a new machine bed shakes the whole workshop. The bed must absorb that and not be too expensive. What is the best material?',
-          kind: 'best',
           options: [
             'PE-UHMW, because it is light and quiet',
             'Aluminium, because it is light',
@@ -2816,7 +2807,6 @@ export default {
             'Grey cast iron, because it damps vibration',
           ],
           answer: 'Grey cast iron, because it damps vibration',
-          close: 'Aluminium, because it is light',
           why: 'Grey cast iron is cheap, can be cast in complex shapes and damps vibration well, hence the machine beds. Aluminium is light but damps less.',
         },
       ],
@@ -3031,7 +3021,6 @@ export default {
         },
         {
           q: 'At incoming inspection a shaft that should be “hardened, 60 HRC” reads 120 HB. What is the best conclusion?',
-          kind: 'best',
           options: [
             'The shaft is probably not hardened: hold it and ask questions',
             'A Brinell tester is not suited for hardened steel',
@@ -3039,7 +3028,6 @@ export default {
             'The shaft is too hard and must be tempered again',
           ],
           answer: 'The shaft is probably not hardened: hold it and ask questions',
-          close: 'A Brinell tester is not suited for hardened steel',
           why: '120 HB belongs to plain structural steel, not to hardened steel of 60 HRC. So the shaft is probably not hardened. Holding it and asking questions is the logical step.',
         },
       ],
@@ -3228,7 +3216,7 @@ export default {
             'A stainless steel: 17% chromium, 12% nickel, 2% molybdenum',
           ],
           answer: 'A stainless steel: 17% chromium, 12% nickel, 2% molybdenum',
-          why: 'X marks a high-alloyed steel with plain percentages; the 2 at the start is 0.02% carbon. It is 1.4404, known as 316L.',
+          why: 'X marks a high-alloyed steel with plain percentages; the 2 at the start is 0.02% carbon. It is 1.4404, known as 316L. Stainless bolts show the family too: A4 is the 316 side, with molybdenum, A2 the 304 side.',
         },
         {
           q: 'A designer chooses EN AW-6082-T6 for a welded aluminium frame. What is true about the name and the welding? Select all that apply.',
@@ -3465,7 +3453,6 @@ export default {
         },
         {
           q: 'A designer wants to make a steel tension bar in aluminium to save weight, at equal stiffness. What is the best reaction?',
-          kind: 'best',
           options: [
             'Take the same cross-section in aluminium, then it is three times lighter',
             'Take a thinner cross-section in aluminium, because it is stronger',
@@ -3473,13 +3460,12 @@ export default {
             'Expect little gain: the specific stiffness is almost equal',
           ],
           answer: 'Expect little gain: the specific stiffness is almost equal',
-          close: 'Keep the cross-section and check the stiffness afterwards',
           why: 'In tension E divided by density is almost equal for steel and aluminium. The same cross-section in aluminium is far less stiff, and for equal stiffness you need more cross-section.',
         },
       ],
       practice: [
         {
-          q: 'Match each material or property to what goes with it.',
+          q: 'You help choose what a part is made of, one that has to be machined and maybe welded. What goes with each?',
           kind: 'match',
           pairs: [
             ['Free-cutting steel 11SMnPb30', 'Cuts fast, welds badly'],

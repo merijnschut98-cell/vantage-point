@@ -19,7 +19,7 @@ export default {
       ],
       answer: 'Vragen welke taak de scanner dient, die als requirement opschrijven en het apparaat aan de leverancier laten',
       close: 'Het als requirement vastleggen, met het hoofd uitleen als bron en een ID, zodat het later te herleiden is',
-      why: 'Een scanner is een oplossing. De behoefte erachter kan zijn dat een uitleen binnen seconden wordt geregistreerd, of dat retouren aan de balie worden ingeleverd. Staat de taak als requirement, dan kan de leverancier de beste manier voorstellen. Een ID en een bron zijn goede praktijk, maar laten op zichzelf een oplossing in de vermomming van een requirement staan.',
+      why: 'Een scanner met een rode laser is een oplossing. De taak erachter, zoals een uitleen snel registreren, is wat je echt nodig hebt, en daar kan de leverancier misschien iets beters voor. Vastleggen zoals het er staat, met bron en ID, is goed als het apparaat al vastligt, bijvoorbeeld omdat de scanners er al zijn.',
     },
     {
       id: 'b2',
@@ -131,7 +131,7 @@ export default {
       ],
       answer: 'De instelling gebruiken, de inkopers de rest via het proces laten oplossen en het besluit met de reden in het besluitenlogboek zetten',
       close: 'De instelling voorlopig gebruiken en de leverancier vragen de resterende 20% voor de go-live op zijn productroadmap te zetten',
-      why: 'Een instelling overleeft updates, en 80% is een goede pasvorm. Tenzij de ontbrekende 20% een onderscheidend punt is, een wettelijke eis of de eis van een grote klant, is het proces aanpassen over de levensduur goedkoper. De leverancier kun je er ook om vragen, maar dat bepaalt niet hoe je bij de go-live werkt. Eigen code maakt elke latere update duurder.',
+      why: 'De instelling dekt 80% en overleeft updates. Het proces voor de rest aanpassen is goedkoper dan eigen code, en je weet hoe je bij de go-live werkt. Vragen om de roadmap is goed als die 20% echt nodig is, zoals een wettelijke eis, en de leverancier een datum toezegt; nu blijft het afwachten.',
     },
     {
       id: 'b7',
@@ -186,7 +186,6 @@ export default {
         lesson: 'pm.itproject.scopegov',
         quote: 'Welke requirements dienen helemaal geen uitkomst? Dat zijn kandidaten voor Won’t have.',
       },
-      kind: 'best',
       q: 'Acht weken voor de vaste go-live van een bemanningsplanningssysteem laat de traceability-matrix zien dat 14 requirements aan geen enkele uitkomst en geen enkele test gekoppeld zijn. De bouw loopt twee weken achter. Welke stap is de beste?',
       options: [
         'De 14 meteen uit het plan halen, want regels zonder uitkomst of test kunnen geen doel hebben',
@@ -195,7 +194,6 @@ export default {
         'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen als Won’t have of Could',
       ],
       answer: 'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen als Won’t have of Could',
-      close: 'De partner vragen de 14 als laatste te bouwen, zodat ze vanzelf afvallen als de tijd opraakt',
       why: 'Regels die geen uitkomst dienen en geen test hebben zijn de eerste kandidaten om te schrappen. Maar een controle op wettelijke of veiligheidsplichten gaat vooraf aan het besluit, en dat besluit neemt de stuurgroep, met een vervolgrelease als iemand ze toch wil. Ze als laatste bouwen laat het besluit bij toeval vallen, en laat mensen toevoegen brengt de tijd zelden terug.',
     },
     {
@@ -291,7 +289,6 @@ export default {
         lesson: 'pm.itproject.selection',
         quote: 'Door de gewichten eerst vast te leggen, kan niemand de uitkomst achteraf sturen.',
       },
-      kind: 'best',
       q: 'Na de scripted demo’s scoort de leverancier die de IT-directeur graag wil het laagst op het scenario dat het ziekenhuis het meest kritiek vindt: een tekort aan een geneesmiddel tijdens een nachtdienst. De IT-directeur vraagt het gewicht van dat scenario te verlagen, want “demo’s zijn toneel”. Welke reactie van de projectleider is de beste?',
       options: [
         'De wijziging toestaan, want de IT-directeur gaat het systeem beheren en weet het best wat voor de gebruikers het belangrijkst is',
@@ -300,7 +297,6 @@ export default {
         'De wijziging toestaan als de key users akkoord zijn en de wijziging in het selectierapport staat',
       ],
       answer: 'De vooraf afgesproken gewichten houden en dat scenario verder toetsen bij de referenties van de twee koplopers',
-      close: 'De wijziging toestaan als de key users akkoord zijn en de wijziging in het selectierapport staat',
       why: 'Gewichten die vóór de voorstellen zijn vastgezet voorkomen dat de uitkomst achteraf wordt bijgestuurd. Een zwak resultaat op een kritiek scenario is precies waarvoor de matrix er is, en de referenties laten zien hoe elke leverancier echt presteert. Een vastgelegde wijziging met instemming is eerlijker dan een verborgen wijziging, maar blijft een wijziging nadat de scores bekend zijn.',
     },
     {
@@ -359,7 +355,7 @@ export default {
       ],
       answer: 'Wat kost vertrek na jaar 3 en na jaar 5, en hoeveel mag de prijs elk jaar stijgen?',
       close: 'Kan het aantal gebruikers in die zeven jaar zowel omhoog als omlaag?',
-      why: 'Een langere looptijd ruilt flexibiliteit voor een lagere prijs. De kosten van eerder vertrekken en de jaarlijkse indexatie bepalen of die 20% echt is. Gebruikers kunnen verminderen is ook een goed contractpunt, maar exitkosten en indexatie wegen zwaarder in geld.',
+      why: 'Je ruilt vrijheid voor 20% korting. Of dat loont, hangt af van wat eerder vertrekken kost en hoeveel de prijs elk jaar stijgt: samen kunnen die de korting opeten. Het aantal gebruikers kunnen verlagen is de beste vraag als je verwacht dat het bedrijf kleiner wordt; daar zegt deze situatie niets over.',
     },
     {
       id: 'b18',
@@ -398,7 +394,7 @@ export default {
       ],
       answer: 'Pas wissen nadat het waterschap heeft bevestigd dat de teruggeleverde export compleet en leesbaar is, en het formaat en de bewaartermijn noemen',
       close: 'Een maandelijkse export van de data naar de eigen opslag van het waterschap eisen, vanaf de eerste maand van het contract',
-      why: 'De clausule wist op een vaste dag, of het waterschap zijn data nu terug heeft of niet. Een exitclausule moet het wissen koppelen aan de teruggave: een genoemd formaat, een bevestigde complete export en een bewaartermijn tot die tijd. Een maandelijkse export verkleint het risico maar laat de clausule zoals ze is, een auditrecht controleert het datacenter en niet de uitstap, en een kortere wistermijn maakt het probleem groter.',
+      why: 'De clausule wist na 30 dagen, ook als de export mislukt is. Koppel het wissen aan een export die is goedgekeurd, dan kan er niets verdwijnen. Een maandelijkse export is goed als extra zekerheid tijdens het contract, bijvoorbeeld als de leverancier failliet gaat, maar deze clausule blijft er even gevaarlijk door. Een kortere termijn maakt het erger.',
     },
     {
       id: 'b20',
@@ -557,7 +553,7 @@ export default {
       ],
       answer: 'Vóór het weekend een plaatsvervanger aan klantzijde aanwijzen met de criteria; de partner adviseert, maar beslist niet',
       close: 'De go/no-go uitstellen tot de sponsor geland is en het team zolang stand-by houden',
-      why: 'Het besluit blijft aan de klantkant, bij een met naam genoemde persoon en vooraf afgesproken criteria. Een plaatsvervanger die vóór het weekend is voorbereid lost een afwezige sponsor op. Wachten op de sponsor kan de tijd van het draaiboek opeten, en de partner heeft er belang bij door te gaan.',
+      why: 'Het besluit blijft aan de klantkant, bij een met naam genoemde persoon en vooraf afgesproken criteria. Een plaatsvervanger die vóór het weekend is voorbereid lost een afwezige sponsor op. Wachten op de sponsor werkt alleen als het draaiboek uren over heeft, en de partner heeft er belang bij door te gaan.',
     },
     {
       id: 'b28',
@@ -592,7 +588,7 @@ export default {
       ],
       answer: 'Het contract aanhalen, met de met naam genoemde hypercarepersonen en de slotbetaling, en vragen dat de consultant blijft tot de afsluiting klaar is',
       close: 'De verplaatsing accepteren, maar de partner vragen om een schriftelijke overdracht van de kennis die de consultant over de klant en de open punten heeft',
-      why: 'Hypercare eindigt op exitcriteria, en de eerste maandafsluiting moet nog komen. Het contract is de hefboom: met naam genoemde mensen en een betaling die de exitcriteria volgt houden de beste consultants van de partner op locatie. Een overdracht helpt, maar vervangt de persoon niet. Een korting houdt het geld vast en laat de kennis gaan.',
+      why: 'De eerste maandafsluiting komt nog, en daar is de meest ervaren persoon het hardst nodig. Het contract noemt namen en een slotbetaling, dus je kunt erom vragen. Vertrek met een goede overdracht is prima ná de afsluiting, of als het contract geen namen noemt. Een korting bespaart geld en laat de kennis gaan.',
     },
     {
       id: 'b30',
@@ -736,7 +732,7 @@ export default {
       ],
       answer: 'De rol splitsen zodat bankrekeningen wijzigen en betaalruns goedkeuren bij verschillende mensen liggen, en testen met echte accounts',
       close: 'De rol laten bestaan, maar de controller gewijzigde bankrekeningnummers vóór de run met de hand laten nakijken en vastleggen voor de volgende audit',
-      why: 'Functiescheiding bouw je in de rollen, zodat niemand beide stappen kan doen, en je controleert hem met de echte accounts. Een handmatige controle achteraf laat de zwakte bestaan, en een verklaring van goede wil is geen beheersmaatregel.',
+      why: 'Functiescheiding bouw je in de rollen, zodat niemand beide stappen kan doen, en je controleert hem met de echte accounts. Een vastgelegde handmatige controle is een noodoplossing als er te weinig mensen zijn om de stappen te splitsen, maar laat de zwakte bestaan. Een verklaring van goede wil is geen beheersmaatregel.',
     },
     {
       id: 'b37',
@@ -746,7 +742,6 @@ export default {
         lesson: 'pm.itproject.roles',
         quote: 'Train-the-trainer betekent dat de partner de key users traint, en de key users hun collega’s.',
       },
-      kind: 'best',
       q: 'Een key user in een magazijn zegt dat ze haar collega’s niet gaat trainen: “Ik ben geen docent.” Het plan voor de 180 gebruikers rekent op train-the-trainer. Welke reactie is de beste?',
       options: [
         'Haar het materiaal van de partner en een co-trainer voor de eerste sessies geven, en haar de taken laten leren die ze zelf doet',
@@ -755,7 +750,6 @@ export default {
         'De live sessies vervangen door een opgenomen videoles voor het hele magazijn, om tijd te besparen',
       ],
       answer: 'Haar het materiaal van de partner en een co-trainer voor de eerste sessies geven, en haar de taken laten leren die ze zelf doet',
-      close: 'De partner vragen haar collega’s in plaats daarvan te trainen en haar de eerste helper bij de lijn laten zijn',
       why: 'Een key user spreekt de taal van de vloer, en dat is de kracht van train-the-trainer. Ondersteuning met materiaal en een co-trainer neemt de angst voor lesgeven weg en behoudt die kracht. De training overnemen verliest hem, en een trainer die het werk niet kent kan de taken niet laten zien.',
     },
     {

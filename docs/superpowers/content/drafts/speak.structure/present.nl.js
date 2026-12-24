@@ -123,7 +123,7 @@ export default {
           why: 'Wie iets doet, wat en wanneer: dat kan morgen beginnen. “Ga ermee aan de slag” klinkt ook als een vraag, maar waarmee precies, en wanneer is het gelukt? De voordelen vatten je verhaal samen en vragen niets.',
         },
         {
-          q: 'Zet de zinnen van een korte presentatie over de ontvangstbalie in volgorde.',
+          q: 'Je geeft collega’s een korte presentatie over de ontvangstbalie. Je verzoek moet het laatste zijn wat ze horen. Zet de vier zinnen in een goede volgorde.',
           kind: 'order',
           hint: 'Welke zin kondigt aan, en na welke zin staat iedereen op?',
           items: [
@@ -149,13 +149,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Welk stuk van de afsluiting is elke zin? Koppel.',
+          q: 'Je presentatie over de ontvangstbalie bestaat onder meer uit deze zinnen. Wat doet elke zin in je verhaal?',
           kind: 'match',
           hint: 'Lees elke zin en bedenk of hij vooruitkijkt, iets vertelt, iets bewaart of iets vraagt.',
           pairs: [
             ['“Ik laat zien waar bezoekers vastlopen, en vraag dan iets.”', 'Opening'],
             ['“Aan de balie staat maar één stoel voor wie wacht.”', 'Een van de punten'],
-            ['“Wat ik op de parkeerplaats zag, mail ik vrijdag.”', 'Wat je bewaart'],
+            ['“Wat ik op de parkeerplaats zag, mail ik vrijdag.”', 'Wat je niet nu vertelt'],
             ['“Stuur bezoekers maandag via de zij-ingang en meld hoe het ging.”', 'Slot'],
           ],
           why: 'De opening kondigt aan, een punt vertelt wat je vond, de rest gaat in de mail en het slot vraagt iets met een moment erbij.',
@@ -256,7 +256,7 @@ export default {
       said: 'Wat bezoekers na een goede rondleiding zeggen: “Ik wist steeds waar we waren.”',
       recall: [
         {
-          q: 'Je vertelt monteurs eerst hoe een nieuw formulier werkt en dan wanneer het ingaat. Welke zin is de brug?',
+          q: 'Je legt monteurs eerst uit hoe ze een nieuw formulier invullen en daarna wanneer het ingaat. Met welke zin ga je het beste van het eerste stuk naar het tweede?',
           hint: 'Zoek de zin die twee kanten op kijkt.',
           options: [
             '“Zo vul je het formulier in. Is dat tot hier duidelijk?”',
@@ -285,7 +285,7 @@ export default {
           why: 'In deze twee volgt het tweede uit het eerste: “alleen” en “daarom” leggen het verband. “Dat was de uitval, dan nu de roosters” is een nette brugzin, maar je hoort niet wat die twee met elkaar te maken hebben.',
         },
         {
-          q: 'Je praatje opent met de wachtrij bij de kassa van de kantine. Punt twee is de wachttijd, punt drie de nieuwe stoelen. Je vindt geen brug. Wat is het beste wat je doet?',
+          q: 'Je praatje begint met de rij bij de kassa van de kantine. Punt twee is de wachttijd, punt drie de nieuwe stoelen. Je krijgt geen goede overgangszin naar de stoelen. Wat is het beste wat je doet?',
           kind: 'best',
           hint: 'Leg je derde punt naast je eerste zin.',
           options: [
@@ -296,7 +296,7 @@ export default {
           ],
           answer: 'Kijken of de stoelen bij je opening horen, en ze anders weglaten',
           close: 'Zeggen: “Iets anders nog”, en kort over de stoelen vertellen',
-          why: 'Geen brug is vaak een teken dat het punt er niet bij hoort. “Iets anders nog” is eerlijk en werkt als ze het echt vandaag moeten weten, maar kijk dat eerst na.',
+          why: 'Vind je geen overgang, dan hoort het punt er vaak niet bij. “Iets anders nog” is eerlijk en werkt als ze het echt vandaag moeten weten, maar kijk dat eerst na.',
         },
         {
           q: 'Halverwege je praatje weet je even niet meer hoe het verder gaat. Zet in volgorde wat je doet.',
@@ -308,7 +308,7 @@ export default {
             'Je zegt wat er nu komt',
             'Je begint aan dat punt',
           ],
-          why: 'De stilte geeft je lucht, de terugblik brengt jou en hen op dezelfde plek, en de vooruitblik haalt het volgende punt terug.',
+          why: 'De stilte geeft je lucht, de terugblik brengt jou en hen op dezelfde plek, en de vooruitblik haalt het volgende punt terug. Ook een navigatie is even stil als hij herberekent, en niemand stapt daarom uit.',
         },
         {
           q: 'In je opname hoor je na het eerste punt vier tellen stilte, en dan: “Dat was de aanmelding. Nu de wachtruimte.” Wat vind je ervan?',
@@ -336,7 +336,7 @@ export default {
           why: 'Elke brug noemt wat af is en opent wat komt: van zien naar verklaren, van verklaren naar doen, van doen naar vragen.',
         },
         {
-          q: 'Een vriend laat zijn nieuwe huis zien. In de keuken zegt hij: “Hier wordt dus niet gekookt.” Welke zin brengt je met een brug naar boven?',
+          q: 'Een vriend leidt jullie door zijn nieuwe huis. In de keuken zegt hij: “Hier wordt dus niet gekookt.” Daarna wil hij naar boven. Welke zin verbindt de keuken met boven?',
           hint: 'Een goede brug neemt iets mee van de ene kamer naar de andere.',
           options: [
             '“Nou, dan gaan we de kamers boven zien, pas op het opstapje.”',
@@ -463,7 +463,7 @@ export default {
           why: 'Zij zit met de late uren, dus daar luistert ze naar. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider, en de late klussen tegen de planner. De proef vraag je als ze haar probleem heeft herkend.',
         },
         {
-          q: 'Je stelt Tom voor de dozen in het rek op maat te zetten. Welke zin noemt het voordeel voor hem?',
+          q: 'Tom leidt de inpakafdeling. Je stelt hem voor om de dozen in het rek op maat te zetten. Welke zin noemt een voordeel voor hem?',
           hint: 'Tom loopt morgen over zijn eigen afdeling. Wat ziet hij?',
           options: [
             '“Je mensen hoeven er niets voor te doen, ik plak de stickers.”',
@@ -487,7 +487,7 @@ export default {
           why: 'Eén vak, een week, een startdag: dat is te overzien. “Binnenkort bij een paar deuren” klinkt net zo klein, maar na haar ja moeten jullie nog afspreken waar en wanneer. Vakken voor het hele perron zijn te groot voor een kort gesprek.',
         },
         {
-          q: 'De chef van het perron zegt: “Zo’n vak kost me ruimte.” Je wilt de proef bij deur vier. Wat is het beste antwoord?',
+          q: 'Je wilt bij laaddeur vier een week lang een vak voor lege pallets afplakken. De chef van het laadperron is niet meteen voor. Ze zegt: “Zo’n vak kost me ruimte.” Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Ze krijgt eerst iets terug op haar zorg. Waar eindig je daarna?',
           options: [
@@ -531,7 +531,7 @@ export default {
           why: 'Minder platmaken en een minder volle container ziet hij zelf. Minder dozen bestellen is ook winst, en de CO2-cijfers tellen ook, maar die merkt iemand anders.',
         },
         {
-          q: 'Wie krijgt welke eerste zin? Koppel.',
+          q: 'Je wilt voor kleine orders een kleinere doos invoeren en legt dat aan drie mensen voor. Wie krijgt welke eerste zin?',
           kind: 'match',
           hint: 'Denk bij elke persoon aan wat er deze week op zijn bureau ligt.',
           pairs: [
@@ -656,7 +656,7 @@ export default {
       said: 'Wat een voorzitter kan zeggen na een goede korte versie: “Helder. Stuur die pagina, dan beslissen we.”',
       recall: [
         {
-          q: 'Je had tien minuten over halflege retourritten en krijgt er drie. Je vraagt een proef van vier weken. Wat hoort in je kernversie? Kies alle juiste antwoorden.',
+          q: 'Je had tien minuten om een proef met de retourritten van de vrachtwagens te vragen, en krijgt er nu drie. Wat houd je in je verhaal? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat moet iemand weten om ja te zeggen? De rest kan op papier.',
           options: [
@@ -709,7 +709,7 @@ export default {
           why: 'Ze horen waar je staat en krijgen de tijd om te kiezen. “Bijsturen kan later” haalt de druk eraf, maar een snel ja met veel open vragen komt vaak terug. Haal je alles van de agenda, dan gebruik je je drie minuten niet.',
         },
         {
-          q: 'Je lange versie bouwt op en stelt de vraag pas in de laatste zin. Halverwege zegt de voorzitter: “Rond af, je tijd is om.” Wat heeft de stuurgroep dan gehoord?',
+          q: 'Je praatje van tien minuten geeft eerst alle redenen en vraagt pas in de laatste zin iets. Halverwege zegt de voorzitter: “Rond af, je tijd is om.” Wat heeft de stuurgroep dan gehoord?',
           hint: 'Denk je verhaal in tweeën. Wat zit in de tweede helft?',
           options: [
             'De redenen, en daaruit volgt vanzelf wat je van ze vraagt',
@@ -727,8 +727,8 @@ export default {
           items: [
             'Je maakt je zin af en haalt adem',
             'Je noemt je sterkste reden',
-            'Je zegt wat je vandaag nastuurt',
-            'Je stelt je vraag en bent stil',
+            'Je zegt nog kort wat je vandaag nastuurt',
+            'Je sluit af met je vraag en bent dan stil',
           ],
           why: 'Je reden komt vóór de rest, voor als ze je weer afbreken. Je vraag kennen ze al; nu is het je slot, en daarna zeg je niets meer.',
         },

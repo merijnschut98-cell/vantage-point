@@ -10,20 +10,10 @@ const PICTURES = {
     kind: 'table',
     head: [L('Strategy', 'Strategie'), L('Use', 'Gebruik')],
     rows: [
-      [L('Reactive maintenance', 'Correctief onderhoud'), L('failure is cheap, safe', 'uitval goedkoop en veilig is')],
+      [L('Corrective maintenance', 'Correctief onderhoud'), L('failure is cheap, safe', 'uitval goedkoop en veilig is')],
       [L('Preventive maintenance', 'Preventief onderhoud'), L('parts that clearly wear out with use', 'onderdelen die duidelijk slijten door gebruik')],
       [L('Condition-based maintenance', 'Toestandsafhankelijk onderhoud'), L('act when it crosses a threshold', 'over een grenswaarde')],
       [L('Predictive maintenance', 'Predictief onderhoud'), L('critical, expensive assets', 'kritische, dure assets')],
-    ],
-  },
-
-  // failure: the bathtub curve in age order
-  'eng.maintenance.failure.bathtub': {
-    kind: 'flow',
-    steps: [
-      { label: L('Infant mortality', 'Vroege uitval'), note: L('soon after installation', 'kort na montage') },
-      { label: L('Random failure', 'Willekeurig falen'), note: L('a long flat period', 'een lange vlakke periode') },
-      { label: L('Wear-out', 'Slijtage'), note: L('rising wear-out', 'oplopende slijtage') },
     ],
   },
 

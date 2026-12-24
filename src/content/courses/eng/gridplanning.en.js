@@ -129,10 +129,8 @@ export default {
         },
         {
           q: 'A planner copies the factors of an old gas-heated estate for a new estate with heat pumps. What is a colleague’s best response?',
-          kind: 'best',
           options: ['Keep the old factors and add a safety margin', 'Assume fewer homes in the new estate until the sum fits', 'Treat the estate as one big connection in the calculation', 'Ask which factor per category is used, and at which grid level'],
           answer: 'Ask which factor per category is used, and at which grid level',
-          close: 'Keep the old factors and add a safety margin',
           why: 'The mix changes, so one number per home no longer fits. A margin on the old factor hides that; asking for the factor per category and grid level solves it.',
         },
       ],
@@ -149,7 +147,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'You are at a regional grid operator in a meeting about a new estate of 400 homes without gas. The developer has written “400 × 17 kVA = 6.8 MVA” in his plan and is shocked by the cost of three extra distribution substations.',
+        scene: 'You are at a regional grid operator in a meeting about a new estate of 400 homes without gas. The developer has written “400 × 17 kVA = 6.8 MVA” in his plan and is shocked by the cost of eleven distribution substations.',
         ask: 'How do you help get the conversation onto the right number?',
         model: 'I would explain that the grid is not built for the sum of all connections but for the peak after diversity. Then I would ask the grid planner which factor he uses per category: base use, heat pumps, chargers. And I would ask the developer whether smart charging can go into the sales contracts, because that lowers the chargers’ peak the most.',
         rubric: [
@@ -304,10 +302,8 @@ export default {
       practice: [
         {
           q: 'In the example the feeder comes to 118% of its rating while the station is half full. What is the planner’s best next step?',
-          kind: 'best',
           options: ['Have a heavier transformer installed in the station', 'Check the voltage at the end and look for options for the feeder', 'Reject the request, because a feeder above 100% cannot take more', 'Wait for the next winter peak and measure again'],
           answer: 'Check the voltage at the end and look for options for the feeder',
-          close: 'Reject the request, because a feeder above 100% cannot take more',
           why: 'The feeder is the limit, not the station. The planner also checks the voltage at the end and looks for options: moving the open point, a dedicated cable or offering the request non-firm. A heavier transformer does not help the feeder.',
         },
         {
@@ -473,7 +469,7 @@ export default {
           options: ['Count the promises in full, so the bottleneck does not come too late', 'Leave the promises out until the customers are really connected, then adjust', 'Choose a realisation factor and show what another factor does to the year', 'Take the average of what the neighbouring stations use of their promises'],
           answer: 'Choose a realisation factor and show what another factor does to the year',
           close: 'Count the promises in full, so the bottleneck does not come too late',
-          why: 'A factor with support and a sensitivity shows how strongly the year of exceedance depends on the assumption. Counting everything can be too cautious, counting nothing too optimistic.',
+          why: 'Nobody knows how much will come, so every number is an assumption. A factor with a sensitivity shows how strongly the year of overload depends on it. Counting everything is too cautious here, but right when the contracts are signed and building has started.',
         },
         {
           q: 'Match each pitfall to what goes wrong.',
@@ -639,7 +635,7 @@ export default {
           options: ['How much the reinforcement costs per metre of cable, on an average route', 'Which percentile and reference year were used, and what the worst hour is', 'How many homes in the street already have a heat pump, and since when', 'How good the grid data and measurement data of the street are, and how old'],
           answer: 'Which percentile and reference year were used, and what the worst hour is',
           close: 'How good the grid data and measurement data of the street are, and how old',
-          why: 'The result depends on the percentile and reference year, and on what happens in the worst hour. Data quality is a good question too, but first it must be clear which risk is being taken.',
+          why: 'The colleague says reinforcement is not needed. Whether that holds depends on the risk he takes: which percentile, which year and how bad the worst hour is. Data quality is the right second question, and goes first when you already know that the measurements are old or have gaps.',
         },
       ],
       practice: [
@@ -811,10 +807,8 @@ export default {
       practice: [
         {
           q: 'In the example the cable is at 81% of its rating, but the voltage at the end comes just over budget. What is the best solution?',
-          kind: 'best',
           options: ['Leave the cable: it stays below its rating', 'Split the homes over two cables or lay a thicker cable', 'Raise the voltage budget of the LV cable to 10%', 'Fit a heavier transformer in the distribution substation'],
           answer: 'Split the homes over two cables or lay a thicker cable',
-          close: 'Fit a heavier transformer in the distribution substation',
           why: 'Voltage is decisive. Fewer homes per cable or a thicker cable lowers the drop; a heavier transformer does not help the voltage at the end of the cable.',
         },
       ],
@@ -936,10 +930,8 @@ export default {
         },
         {
           q: 'In a ring feeder A peaks at 90 A and feeder B at 130 A. Both feeders can carry 250 A. A fault puts all of A out of supply. What is the best conclusion?',
-          kind: 'best',
           options: ['B can take over only part of A, because B already carries 130 A itself', 'B can take over all of A, because the sum stays below what one feeder carries', 'B cannot take over anything, because a feeder never carries another one’s load', 'B can take over all of it, but only if B itself is below 100 A'],
           answer: 'B can take over all of A, because the sum stays below what one feeder carries',
-          close: 'B can take over only part of A, because B already carries 130 A itself',
           why: 'Together 220 A is less than one 250 A feeder carries, so the reserve is full. That B already carries 130 A itself does not change that.',
         },
         {
@@ -1132,10 +1124,8 @@ export default {
         },
         {
           q: 'A commercial department has sold non-firm contracts for a station’s reserve. What is the planner’s best next step?',
-          kind: 'best',
           options: ['Sell more non-firm, so the reserve is fully used', 'Drop the N-1 requirement for the station now the reserve is sold', 'Give management an overview of the non-firm customers', 'Test whether the customers can really be curtailed within minutes'],
           answer: 'Test whether the customers can really be curtailed within minutes',
-          close: 'Give management an overview of the non-firm customers',
           why: 'A non-firm contract only works if the control room can carry it out in minutes. An overview for management does not help there: without a test nobody knows whether it works.',
         },
       ],
@@ -1252,7 +1242,7 @@ export default {
             kind: 'faded',
             text: 'An HV/MV station has two 40 MVA transformers and a peak above firm capacity. A third transformer with bays and building costs €3 million and lasts 40 years. The equivalent annual cost at 4% is about €151,500 a year.\n\nWithout a third transformer: the chance that a transformer fails in winter is about 1% a year. Repair takes four weeks; even after switching through the MV grid, about 250 MWh can then not be delivered, so you expect 2.5 MWh a year. With the grid operator’s own value, €20 per kWh, that is €50,000 of risk a year. With the ACM’s VOLL, €68,887 per MWh, about €172,000 a year.',
             ask: 'What would you do now?',
-            reveal: 'With the VOLL the risk is above the annual cost: building pays. At €20 per kWh it is below: then it doesn’t. So the value per MWh decides.\n\nPresent both outcomes, ask what hangs off the station (a hospital changes the picture), and look at middle routes: a mobile transformer on call or non-firm contracts for new customers. Also check whether the 1% chance is measured or guessed.',
+            reveal: 'With the VOLL the risk is above the annual cost: building pays. At €20 per kWh it is below: then it doesn’t. So the value per MWh decides.\n\nPresent both outcomes, ask what hangs off the station (a hospital changes the picture), and look at middle routes: a mobile transformer on call or non-firm contracts for new customers. Also check whether the 1% chance is measured or guessed. And the law requires N-1 here: leaving the shortfall in place needs an exemption from the ACM.',
           },
           ask: ['r5'],
         },
@@ -1305,10 +1295,8 @@ export default {
       practice: [
         {
           q: 'The grid operator values energy not served at €20 per kWh; the ACM’s VOLL is €68,887 per MWh. What is the best way to present that in a decision?',
-          kind: 'best',
           options: ['Use the highest value, because it is the safest', 'Show both outcomes and say which value you use', 'Use your own value, because it comes out cheaper', 'Take the average of both values'],
           answer: 'Show both outcomes and say which value you use',
-          close: 'Use the highest value, because it is the safest',
           why: 'The difference between the values can reverse the outcome, so always say which value you use and show both outcomes.',
         },
       ],
@@ -1643,7 +1631,7 @@ export default {
           options: ['Build the whole station now, because the high scenario may come', 'Start permits on the owned site and decide on building later', 'Take B out of the plan, because it is not needed in the low scenario', 'Wait until demand is certain and then look for a site'],
           answer: 'Start permits on the owned site and decide on building later',
           close: 'Build the whole station now, because the high scenario may come',
-          why: 'Starting permits early on an owned site is a no-regret step: it helps in every scenario. Building the whole station does not.',
+          why: 'B is needed only in the high scenario. Permits take long, so if you start them now, you are in time when that scenario comes. If it does not, you have not built anything yet. Building the whole station now is right if B also goes over its limit in the low scenario.',
         },
       ],
       situation: {
@@ -1764,12 +1752,12 @@ export default {
           why: 'The NPV counts all future cash flows discounted to today, minus the investment. That makes options with a different duration comparable.',
         },
         {
-          q: 'Two projects unlock about the same MW from the queue, but one needs three times as many substation engineers. Which measure best helps the planner choose?',
+          q: 'Two projects unlock about the same MW from the queue, but one needs three times as many substation engineers, who are scarcer than money. Which measure best helps the planner choose?',
           kind: 'best',
           options: ['The total cost of the project in euros', 'MW unlocked per team-year of substation engineering', 'The age of the station the project is attached to', 'The number of customers in the queue that the project helps'],
           answer: 'MW unlocked per team-year of substation engineering',
           close: 'The total cost of the project in euros',
-          why: 'When people are scarcer than money, MW per team-year shows what a project yields per unit of scarcity. The cost in euros then says less.',
+          why: 'Both projects deliver the same MW, but one takes three times as much of what is scarcest: the engineers. MW per team-year shows that difference. The total cost in euros is the best measure when it is the money that runs out and there are people enough.',
         },
         {
           q: 'The ACM has drawn up a prioritisation framework for the grid operators. What does that framework actually decide?',
@@ -1789,7 +1777,7 @@ export default {
           options: ['Follow the ranking strictly, because the order is already justified', 'Do the reinforcement and let the replacement wait until later', 'Combine both and reinforce a bit later, if that saves digging', 'Combine both, even if the reinforcement then comes years later'],
           answer: 'Combine both and reinforce a bit later, if that saves digging',
           close: 'Combine both, even if the reinforcement then comes years later',
-          why: 'Bundling often saves more than clever ranking. A project may go a bit earlier or later than the ranking says if bundling is decisive, but not by years.',
+          why: 'Digging once often saves more than the exact order, so a little later is fine. But the reinforcement ranks higher for a reason: waiting for years leaves the bottleneck in place. Combining with years of delay is right only when the bottleneck itself is also years away.',
         },
         {
           q: 'A planner prioritises bottlenecks in a region. Which pitfalls belong to that? Select all that apply.',
@@ -1806,7 +1794,7 @@ export default {
           options: ['Which of the three projects is the cheapest', 'Whether a contractor can prepare Q without substation engineers', 'Whether R’s risk is a safety risk', 'How many customers in the queue are behind Q'],
           answer: 'Whether R’s risk is a safety risk',
           close: 'Whether a contractor can prepare Q without substation engineers',
-          why: 'If R’s risk is a safety risk, R goes first whatever the ranking says. That Q might be done without substation engineers comes afterwards.',
+          why: 'If the risk of R is a safety risk, R goes first, however many MW P unlocks. That answer can turn the whole choice around, so you ask it first. If R is not about safety, then whether a contractor can prepare Q is the best next question.',
         },
         {
           q: 'Match each criterion to the question it asks.',
@@ -1977,7 +1965,7 @@ export default {
           options: ['Hire extra contractors to reach the 1,300 jobs', 'Find and tackle the biggest causes of rework', 'Have the work planners work faster with less checking', 'Release the 1,200 jobs and see what happens'],
           answer: 'Find and tackle the biggest causes of rework',
           close: 'Hire extra contractors to reach the 1,300 jobs',
-          why: 'Extra crews don’t help if preparation is the bottleneck. Reducing rework yields capacity without new people.',
+          why: 'Preparation is the narrowest step, so extra crews outside would only wait longer. Less rework gives those same planners time back, without new people. Hiring contractors is right when the work outside is the narrowest step and jobs are lying ready.',
         },
         {
           q: 'Match each concept to what it is.',
@@ -2137,7 +2125,7 @@ export default {
           options: ['How long the reinforcement takes and what it costs per kilometre', 'Which options make room without building, and how many MW they yield', 'Whether the customers on the feeder are willing to pay more for transport', 'Whether the ACM is willing to approve the reinforcement before work starts'],
           answer: 'Which options make room without building, and how many MW they yield',
           close: 'How long the reinforcement takes and what it costs per kilometre',
-          why: 'Every bottleneck calls for the question whether it can be done without building, or later. Knowing what reinforcing costs and takes is needed, but comes after that question.',
+          why: 'Perhaps building is not needed, or only later. So first ask what can be done without building and how many MW that gives. How long reinforcement takes and what it costs is the best question once those options turn out to make too little room.',
         },
         {
           q: 'Which limits belong to these options for using the grid smarter? Select all that apply.',
@@ -2607,10 +2595,8 @@ export default {
       recall: [
         {
           q: 'A €10 million reinforcement is deferred by a year at a discount rate of 5%. What is the best way to estimate the gain of that year quickly?',
-          kind: 'best',
           options: ['As the full amount, because the money was not spent for a year', 'As a few percent of the investment: investment times discount rate', 'As the annual flex costs divided by the discount rate', 'As nothing, because the reinforcement has to come anyway'],
           answer: 'As a few percent of the investment: investment times discount rate',
-          close: 'As the full amount, because the money was not spent for a year',
           why: 'Spending a year later saves the interest on the amount: investment times discount rate, here about €500,000. It does not save the full amount, because the reinforcement still comes.',
         },
         {
@@ -2652,10 +2638,8 @@ export default {
       practice: [
         {
           q: 'Flex costs more in year 3 than the deferral yields, and a reinforcement needs preparation. What is the best plan?',
-          kind: 'best',
           options: ['Start the reinforcement in year 3, when flex gets too expensive, and then build fast', 'Extend the flex until the reinforcement is no longer needed, without building', 'Scrap the reinforcement, because flex started cheaper, and have no safety net', 'Start preparing now, so the reinforcement stands in year 3, with a safety net'],
           answer: 'Start preparing now, so the reinforcement stands in year 3, with a safety net',
-          close: 'Start the reinforcement in year 3, when flex gets too expensive, and then build fast',
           why: 'Building takes long, so preparation must start before the break-even year. A safety net covers the risk that the flex does not come.',
         },
       ],

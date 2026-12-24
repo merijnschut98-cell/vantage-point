@@ -125,19 +125,18 @@ export default {
           why: 'Paper ageing roughly doubles for every 6 °C above 98 °C. Twelve degrees are two steps of 6 °C, so the rate doubles twice: about four times faster.',
         },
         {
-          q: 'Why does the failure mechanism matter when you choose a maintenance task?',
+          q: 'A part can fail in different ways, such as wear or overload. Why does that way of failing matter when you choose a maintenance task?',
           options: [
-            'It tells you if failure warns and depends on age',
+            'It decides whether failure warns and depends on age',
             'It shows which person caused the failure in the first place',
             'It decides whether the failure falls under warranty',
             'It decides how fast the failure must be repaired',
           ],
-          answer: 'It tells you if failure warns and depends on age',
+          answer: 'It decides whether failure warns and depends on age',
           why: 'Degradation can be measured and often depends on age; an overload cannot be seen coming. That decides between inspection, planned replacement and redesign.',
         },
         {
           q: 'A technician reports: “The bearing is broken, new bearing in.” What is the best follow-up question?',
-          kind: 'best',
           options: [
             'What damage do you see on the bearing, and what started it?',
             'How many bearings of this type do we still have in stock?',
@@ -145,13 +144,12 @@ export default {
             'How fast can the pump be running again?',
           ],
           answer: 'What damage do you see on the bearing, and what started it?',
-          close: 'How many bearings of this type do we still have in stock?',
           why: 'The damage pattern shows the mechanism and with it the cause. Fast replacement or a dearer bearing fights only the symptom, and the failure comes back.',
         },
       ],
       practice: [
         {
-          q: 'Match each example to the right word.',
+          q: 'A bearing in a pump fails, and you want to keep the three layers apart. Which word goes with each example?',
           kind: 'match',
           pairs: [
             ['The bearing seizes', 'Failure mode'],
@@ -309,7 +307,7 @@ export default {
           why: 'At eta about 63% of the units have already failed, whatever beta is. Half would be the median, a different age. Eta is a scale in time, not a guarantee.',
         },
         {
-          q: 'A failure mode has beta = 3.5. What does that tell you?',
+          q: 'A Weibull analysis gives you the shape parameter beta. For one failure mode it comes out at 3.5. What does that tell you?',
           options: [
             'The failures are random, so fixed replacement intervals do not help here',
             'Most failures come in the first weeks after the part is fitted',
@@ -355,7 +353,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put these patterns in order from the lowest beta to the highest.',
+          q: 'In a Weibull analysis each failure pattern has its own value of the shape parameter beta. Put them from the lowest beta to the highest.',
           kind: 'order',
           items: ['Early failures', 'Random failures', 'Wear-out'],
           why: 'Below 1 the failure rate falls with age (early failures), around 1 it stays level (random failures), and above 1 it rises (wear-out).',
@@ -501,7 +499,7 @@ export default {
       said: 'What engineers say: “Keep that bearing, don’t bin it. I want to see the track before anyone says what caused it.”',
       recall: [
         {
-          q: 'A pump failure stops a non-bottleneck unit for 3 hours and costs €6,000 in all; the site’s cost trigger is €10,000. It is the third time this year that the pump has failed in the same way, and nobody was hurt. What do the trigger rules say?',
+          q: 'A pump fails for the third time this year: €6,000 in costs, 3 hours down, no bottleneck, nobody hurt. The plant investigates the root cause (RCFA) for a safety event, over €10,000, a bottleneck stop over four hours or a repeat failure. What applies?',
           options: [
             'An RCFA is needed: a repeat failure is a trigger in itself',
             'No RCFA: it costs less than €10,000',
@@ -512,7 +510,7 @@ export default {
           why: 'The triggers are a safety event, cost above the agreed amount, a bottleneck stop of more than four hours, or any repeat failure. Cost and downtime stay under the line here, but a repeat failure is a trigger for an RCFA in itself.',
         },
         {
-          q: 'A fitter fits a new seal but skips flushing the line first, and debris scores the seal. What kind of root is the skipped flush in PROACT terms?',
+          q: 'PROACT, a method for finding causes, has three kinds of causes. A fitter fits a new seal but does not flush the line, and debris then scores the seal. What kind of cause is the skipped flush?',
           options: [
             'A physical root: the failure mechanism itself',
             'A human root: a decision or action by someone',
@@ -556,9 +554,9 @@ export default {
           why: 'The part is your best witness. Cleaning or discarding wipes the story out, so you keep it, record it and add the data.',
         },
         {
-          q: 'Put the steps of a root cause analysis in the order you do them.',
+          q: 'A bearing has failed and you are going to find out why. In what order do you work?',
           kind: 'order',
-          items: ['Preserve the evidence', 'Read the part', 'Name the physical, human and latent roots', 'Agree actions with an owner and a date'],
+          items: ['Keep the broken part and the data of the failure', 'Read from that kept part what damage it shows', 'Name the physical, human and latent causes from that damage', 'Agree an action per cause, with an owner and a date'],
           why: 'First you keep the evidence, then you read what the part tells you, then you name the three levels of cause, and finally every action gets an owner and a date.',
         },
       ],
@@ -700,7 +698,7 @@ export default {
       said: 'What engineers say: “Beta 2.3 on five failures? Show me the interval before you show me a replacement interval.”',
       recall: [
         {
-          q: 'The failure ages are sorted, given median ranks and plotted as a straight line on Weibull paper. What do you read from that line?',
+          q: 'You sort the ages at which parts failed and estimate for each age what share has failed by then (the median rank). On Weibull paper those points form a straight line. What do you read from it?',
           options: [
             'Eta from the slope, beta from the age at 63.2%',
             'Beta from the slope, eta from the age at 63.2%',
@@ -711,7 +709,7 @@ export default {
           why: 'On Weibull paper the slope of the line is beta, and the age where the line crosses 63.2% is eta. You read B10 at 10%.',
         },
         {
-          q: 'A manufacturer sets the warranty on a pump. Why does a B10 life suit that better than eta?',
+          q: 'A manufacturer chooses the warranty period of a pump. Eta is the age at which about 63% of the pumps have failed, B10 the age at which 10% have. Why does B10 suit better here?',
           options: [
             'Eta is too uncertain to use when data are few',
             'At eta most units are gone already; B10 shows the first failures',
@@ -722,7 +720,7 @@ export default {
           why: 'A warranty has to cover the first failures. At eta most of the units have already failed, while B10 gives the age at which the first ones go.',
         },
         {
-          q: 'A Crow-AMSAA plot of the failures of a compressor fleet has a slope of 1.4. What does that tell you?',
+          q: 'A Crow-AMSAA plot sets the total number of failures of a compressor fleet against time. The line has a slope of 1.4. What does that tell you?',
           hint: 'One axis adds up the failures, the other the time. What slope do you expect if the time between two failures always stays the same?',
           options: [
             'Failures come faster and faster: the fleet is less reliable',
@@ -745,20 +743,20 @@ export default {
           why: 'A kink means two populations or two failure modes, each with its own beta; one fit through both describes neither.',
         },
         {
-          q: 'Put the steps of a Weibull analysis on seals in the right order.',
+          q: 'A plant wants to learn from seal failures when to replace them. In what order do you do the Weibull analysis?',
           kind: 'order',
           items: [
-            'Collect failure ages and suspensions per failure mode',
-            'Fit beta and eta',
-            'Look at the confidence interval',
-            'Pick a B life for the decision',
+            'Collect per failure mode the failure ages and the parts that have not failed yet',
+            'Fit beta and eta through those ages',
+            'Use the confidence interval to see how uncertain that result is',
+            'With that uncertainty in mind, pick a B life for the decision',
           ],
           why: 'You start with good data per failure mode, fit the two numbers, see how uncertain they are, and only then use a B life for the decision.',
         },
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'You meet these terms when analysing failure data. What does each one mean?',
           kind: 'match',
           pairs: [
             ['Median rank', 'The estimated share of units that had failed at that age'],
@@ -907,7 +905,7 @@ export default {
           why: 'Production consequence is what a stop does to the output, and the log shows that directly: how long the line stood still when the extruder stopped. A memory, however experienced, and the average of opinions in a room are both still guesses. How often the extruder stopped is the likelihood, not the consequence.',
         },
         {
-          q: 'Why do many sites take the highest consequence score and not the sum over the categories?',
+          q: 'In a criticality analysis an asset gets a consequence score per category, such as safety, environment and production. Why do many sites take the highest of those scores and not the sum?',
           options: [
             'So the scores are finished sooner and cause less discussion',
             'So light effects do not outrank one serious safety risk',
@@ -929,18 +927,18 @@ export default {
           why: 'Redundancy lowers the consequence of one failure, although a common cause can hit them both.',
         },
         {
-          q: 'A workshop puts 75% of all assets in class A. What is the biggest problem?',
+          q: 'A workshop sorts the machines into classes A, B and C, with A the most important. 75% of everything lands in A. What is the biggest problem?',
           options: [
-            'It no longer shows where to focus',
+            'The classes no longer show where to focus',
             'There are too few C assets for run-to-failure',
             'The likelihood and consequence scores are too low',
             'The site needs more technicians',
           ],
-          answer: 'It no longer shows where to focus',
+          answer: 'The classes no longer show where to focus',
           why: 'A ranking works only if it separates things; with 75% at the top it steers nothing.',
         },
         {
-          q: 'What changes for class A assets when the ranking is really used? Select all that apply.',
+          q: 'Class A assets are the most critical machines. What changes for them when a plant really uses that ranking? Select all that apply.',
           kind: 'all',
           options: [
             'They run to failure',
@@ -965,7 +963,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'You judge how bad it is for production when a machine fails. What does each term mean?',
           kind: 'match',
           pairs: [
             ['Redundancy', 'A backup or parallel unit that takes over'],
@@ -1105,7 +1103,7 @@ export default {
       said: 'What engineers say: “If the cause column just says ‘wear’, we haven’t finished. Wear of what, from what?”',
       recall: [
         {
-          q: 'An FMEA scores severity, occurrence and detection, and a low detection score means the failure mode is easy to catch. The team fits a sensor that catches one failure mode early. What happens to that line?',
+          q: 'In an FMEA each failure mode gets a score for severity, occurrence and detection (low means easy to catch). The three multiply into the RPN. A sensor will now catch one failure mode early. What happens to that line?',
           options: [
             'The RPN falls, because the severity score of the failure mode falls too',
             'The RPN falls through the detection score; severity stays the same',
@@ -1150,7 +1148,7 @@ export default {
           why: 'Not every failure mode deserves a task, since some are cheap and safe enough to run. But the difference should be a deliberate, recorded choice.',
         },
         {
-          q: 'Match each FMECA column to what it holds.',
+          q: 'An FMECA is a table of how parts of a machine can fail. What goes in each column?',
           kind: 'match',
           pairs: [
             ['Failure mode', 'How the part fails'],
@@ -1160,7 +1158,7 @@ export default {
           why: 'The failure mode describes what fails, the effect sets the consequence, and the cause sets the likelihood and points to the task.',
         },
         {
-          q: 'Why do many sites score an equipment FMECA on their own criticality matrix?',
+          q: 'In an FMECA you list how an installation can fail, with a score for how bad that is. Why do many plants use their own criticality matrix for it?',
           options: [
             'So the FMECA and the asset ranking share a language',
             'Because IEC 60812 prescribes that matrix',
@@ -1390,7 +1388,7 @@ export default {
           why: 'In series the downtime adds up, so three machines together manage about 86%. One machine manages 95%, and in parallel with a standby it reaches 99.75%.',
         },
         {
-          q: 'Match each measure to the problem it reduces.',
+          q: 'A plant has a standby pump next to the duty pump. Still, both can fail together. Which measure reduces which problem?',
           kind: 'match',
           pairs: [
             ['Separate supplies and cable routes', 'One event that takes out both units'],
@@ -1542,7 +1540,7 @@ export default {
           why: 'Risk in euros per year is the probability of failure per year times the consequence in euros. That makes a rare big failure comparable with a frequent small one.',
         },
         {
-          q: 'An intervention on a cable section is being considered. Which two numbers do you compare under the decision rule of risk in euros?',
+          q: 'A grid operator weighs whether to tackle a cable section, working out the risk in euros. Which two numbers does it compare?',
           options: [
             'The risk before the intervention with the price of the intervention',
             'The risk removed per year with the annual cost of the intervention',
@@ -1565,7 +1563,7 @@ export default {
           why: 'ALARP, as low as reasonably practicable, sets the bar at gross disproportion between cost and gain, not at zero risk and not at an ordinary business case.',
         },
         {
-          q: 'A transformer gets a health index based on oil tests and age. What does that score mainly feed in the risk model?',
+          q: 'A transformer gets a health index based on oil tests and age. Risk is chance of failure times consequence. What is that score mainly used for?',
           hint: 'Risk is made of probability and consequence. Which of those two do oil and age say something about?',
           options: [
             'The consequence in euros of a failure',
@@ -1577,15 +1575,15 @@ export default {
           why: 'The health index scores the condition, and that drives the probability of failure; the consequence comes from what the asset feeds and where.',
         },
         {
-          q: 'Put the steps of a decision on risk in euros in the right order.',
+          q: 'You use risk in euros to decide whether an intervention on an asset pays off. In what order do you work it out?',
           kind: 'order',
           items: [
-            'Estimate the risk per year before the intervention',
-            'Estimate the risk per year after the intervention',
-            'Convert the price to an annual cost',
-            'Compare the risk removed with the annual cost',
+            'Estimate the risk per year without the intervention',
+            'Estimate what part of that risk remains after the intervention',
+            'Subtract the two: that is the risk the intervention removes per year',
+            'Compare what you remove with the cost of the intervention per year',
           ],
-          why: 'First you know how much risk there is now and how much stays, then you convert the price to an amount per year, and only then you compare what you remove with what it costs.',
+          why: 'First the risk now, then what remains of it. The difference is what the intervention brings in per year. If that is more than its price, turned into an amount per year, it pays off.',
         },
         {
           q: 'An analyst reports a risk of €18,437 a year, derived from a health index full of estimates. What is the most honest way to put that?',
@@ -1601,7 +1599,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'A grid operator works out the risk of an asset in euros. What does each term mean?',
           kind: 'match',
           pairs: [
             ['Health index', 'A condition score used to estimate the probability of failure'],
@@ -1794,7 +1792,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'Before you choose maintenance, you write down what a machine must do. What does each term mean?',
           kind: 'match',
           pairs: [
             ['Primary function', 'The main reason the asset exists'],
@@ -1985,10 +1983,10 @@ export default {
           why: 'Its failure is hidden; only a test shows whether it will work on demand.',
         },
         {
-          q: 'A standby pump has an MTBF of 10 years and the plant tolerates 2% unavailability. What happens to the test interval if the plant tolerates 4% unavailability?',
+          q: 'You test a standby pump at an interval of 2 × the MTBF × the unavailability you accept. The MTBF is 10 years. What happens to the interval if the plant accepts 4% instead of 2% unavailability?',
           options: [
             'The interval stays the same: the MTBF is unchanged',
-            'The interval becomes twice as short',
+            'The interval becomes half as long',
             'The interval becomes twice as long',
             'The interval becomes ten times as long',
           ],
@@ -1996,7 +1994,7 @@ export default {
           why: 'The interval follows from 2 × MTBF × unavailability, so it grows in proportion: twice the unavailability gives twice the interval.',
         },
         {
-          q: 'A failure has only a repair-cost consequence, and no condition-based or time-based task is worth it. What does RCM say?',
+          q: 'When a part fails it only costs the repair, and no inspection or fixed replacement is worth its cost. What does RCM, the method for choosing maintenance, say?',
           options: [
             'Replace the asset at once with a dearer type',
             'Run it to failure and fix it when it breaks',
@@ -2223,13 +2221,13 @@ export default {
           why: 'A repeat on the same asset and failure mode shows that the last fix did not remove the cause.',
         },
         {
-          q: 'Put the steps of a reliability programme’s loop in order.',
+          q: 'A programme to make machines fail less runs as a loop. In what order do you start?',
           kind: 'order',
-          items: ['Capture failure data', 'Analyse the worst assets', 'Change the strategy or the design', 'Measure the effect'],
+          items: ['Capture the failure data', 'Find the worst machines in that data and analyse them', 'Change the maintenance approach or the design of what you found', 'Measure whether that change does anything'],
           why: 'The data come first, then the analysis, then the change, and the measurement closes the loop.',
         },
         {
-          q: 'Which of these are quick wins for a programme that is just starting? Select all that apply.',
+          q: 'A plant starts a programme to make machines fail less and wants results fast. Which actions are such quick wins? Select all that apply.',
           kind: 'all',
           options: ['A bad-actor list of the ten worst assets', 'Adding extra preventive tasks to be safe', 'Root-cause analysis on repeat failures', 'Fixing the lubrication: the right grease in the right amount'],
           answers: ['A bad-actor list of the ten worst assets', 'Root-cause analysis on repeat failures', 'Fixing the lubrication: the right grease in the right amount'],
@@ -2379,7 +2377,7 @@ export default {
       said: 'What engineers say: “We passed the audit. The binders are beautiful. Nobody has opened them since.”',
       recall: [
         {
-          q: 'You see a SAMP sitting above the asset management plans for pumps and medium-voltage cables. What is that document for in the line of sight?',
+          q: 'You see a SAMP, a strategic asset management plan, sitting above the plans for pumps and medium-voltage cables. What is that document for?',
           hint: 'Look at what sits above it and what sits below. Which step has to be taken in between?',
           options: [
             'It lists the spares for the asset classes',
@@ -2402,8 +2400,7 @@ export default {
           why: 'Dependability is how often it fails, how easy it is to repair, and whether spares, tools and people are there to repair it.',
         },
         {
-          q: 'An audit finds that a third of the work orders in its sample cannot be traced to any objective. What is the best response?',
-          kind: 'best',
+          q: 'An audit takes a sample of work orders and cannot trace a third of them to any company objective. What is the best response?',
           options: [
             'Write a new procedure that explains why the work exists',
             'Review that work: drop it or link it to an objective',
@@ -2411,7 +2408,6 @@ export default {
             'Make the sample smaller so the result looks better',
           ],
           answer: 'Review that work: drop it or link it to an objective',
-          close: 'Write a new procedure that explains why the work exists',
           why: 'Work that cannot be traced to an objective breaks the line of sight. A review removes work that serves nothing or gives it a goal; a procedure about it leaves the work itself unchanged.',
         },
         {
@@ -2443,7 +2439,7 @@ export default {
           why: 'Many assets, long lives and oversight call for a fixed decision system. Manufacturers can certify too.',
         },
         {
-          q: 'Put the chain of the line of sight in order, from top to bottom.',
+          q: 'Every job on an asset should trace back to an objective (line of sight). Put that chain from top to bottom.',
           kind: 'order',
           items: ['Company objectives', 'Asset management objectives', 'Plans per asset class', 'Work orders'],
           why: 'The line runs from the company’s objectives through the asset management objectives and the plans per class to the work orders.',
@@ -2451,7 +2447,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it is.',
+          q: 'In asset management, running assets for their value, you meet these terms. What is each of them?',
           kind: 'match',
           pairs: [
             ['SAMP', 'Translates company objectives into asset management objectives and plans'],
@@ -2639,7 +2635,7 @@ export default {
           why: 'In series any failure stops the pair, so the failures of both parts count and the constant failure rates add up. Averaging or taking the lower rate hides the weak part.',
         },
         {
-          q: 'R(1 year) = 0.95 for a type of unit. What does that mean for a big fleet of them?',
+          q: 'The reliability of a type of unit after 1 year, written R(1 year), is 0.95. What does that mean for a big fleet of those units?',
           options: [
             'After a year about 5% of the fleet is expected to have failed',
             'A unit lasts about 0.95 years on average, then wears out',
@@ -2860,7 +2856,7 @@ export default {
           why: 'The same percentage means the same hours lost. One long stop and many short ones are different problems: short stops upset quality and start-ups.',
         },
         {
-          q: 'Why are spares and response time reliability levers just like MTBF?',
+          q: 'You want a machine to be available more. Why do spare parts and a quick response help just as much as a higher MTBF, the time between failures?',
           options: [
             'They raise the asset’s own MTBF',
             'They shorten the downtime per failure',
@@ -3079,7 +3075,7 @@ export default {
           why: 'Dead stock is stock with no purpose or no one watching. A critical spare that was never used can be money well kept, and a reorder point is normal stock control.',
         },
         {
-          q: 'A consumable such as a filter runs down. When do you order again?',
+          q: 'A filter is a consumable: the stock slowly runs out. When do you order again?',
           options: ['When the last filter in the cabinet is used up', 'On the first of the month', 'When stock reaches the reorder point', 'When a technician asks for it'],
           answer: 'When stock reaches the reorder point',
           why: 'The reorder point is chosen so that the new part arrives before the shelf is empty.',
@@ -3087,7 +3083,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it is.',
+          q: 'You are deciding which spare parts to keep in stock. What is each of these terms?',
           kind: 'match',
           pairs: [
             ['Insurance spare', 'Rarely used, expensive, protects a critical asset'],
@@ -3307,7 +3303,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it is.',
+          q: 'You compare two machines on cost over their whole life. What is each of these terms?',
           kind: 'match',
           pairs: [
             ['Life-cycle cost', 'All the costs of an asset over its life'],

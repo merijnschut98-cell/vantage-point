@@ -3,11 +3,12 @@
 // localStorage state, and asserts: no horizontal scroll; .bubble and img.guide inside the viewport; at most one .bubble
 // visible per screen; the summit dot inside the hero on the lesson end; the guide images loaded. One screenshot per screen
 // in e2e/out-look/. Prints "ok ..." / "FAIL ..." per check; exits non-zero on any FAIL.
-// Then one deck card of every kind (film, figure, chart, voice, order question, long example) at 360 and 412 px.
+// Then one deck card of every kind (film, figure, chart, model card, voice, order question, long example) at 360 and 412 px.
 // Then two checks in nl and en: the smallest text in a lesson picture at 320 px is at least 11 CSS px as shown (one lesson
 // of every kind of picture: the kit kinds, the chart and the figure page), and the end screen opens at the top.
 // Run: node e2e/look.mjs [outDir]
 import { startServer } from './serve.mjs';
+import { cardStill } from './still.mjs';
 import { loadModule, metaOf, partsOf } from '../src/content/courses/index.js';
 import { KINDS } from '../src/ui/picture.js';
 import { splitExample } from '../src/core/reel.js';
@@ -371,6 +372,7 @@ async function run(browser, server, out, size, scheme, screen) {
     await page.goto(server.base);
     await page.waitForFunction(() => window.__app);
     await screen.setup(page);
+    await cardStill(page);
     await page.waitForTimeout(600);
     await page.evaluate(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
     const m = await page.evaluate((w) => {
@@ -478,6 +480,7 @@ async function pictureCheck(page, { subject, moduleId, lessonId, kinds }, lang, 
   for (const i of [...ids.keys()].slice(1).concat(0)) {
     await page.locator('.part-bar li').nth(i).locator('button').click();
     for (let step = 0; step < 30; step++) {
+      await cardStill(page); // a card comes up from scale .9: measured in that moment, 11.8 px is 10.6
       for (const p of await pictureTexts(page)) seen.set(p.label, p);
       if (kinds.includes('figure') && !figure) {
         const wrap = page.locator('.lesson .figure-wrap:not(.film-box)');
@@ -551,6 +554,7 @@ async function reelEndCheck(page, lang, check) {
     await page.waitForTimeout(80);
   }
   await page.waitForTimeout(600);
+  await cardStill(page);
   check(scrolled > 0, 'no card of the last part was long enough to scroll');
   const at = await page.evaluate(() => {
     const c = document.querySelector('.reel-card.reel-done:not([aria-hidden])');
@@ -565,6 +569,7 @@ const DECK_CARDS = [
   { name: 'film', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.variation', part: 4, card: '.film-card', has: '.film-stage' },
   { name: 'figure', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.capability', part: 5, card: '.example-card', has: '.figure-wrap' },
   { name: 'chart', subject: 'perf', moduleId: 'perf.data', lessonId: 'perf.data.summary', part: 1, card: '.teach-card', has: '.chart-svg' },
+  { name: 'model', subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.stakeholders', part: 1, card: '.model-card', has: '.mc-svg', turns: true },
   { name: 'voice', subject: 'speak', moduleId: 'speak.voice', lessonId: 'speak.voice.pace', part: 3, card: '.voice-card', has: '.voice-part' },
   { name: 'order', subject: 'pm', moduleId: 'pm.run', lessonId: 'pm.run.scope', part: 2, card: '.quiz-pane', has: '.kind-order' },
   { name: 'long-example', subject: 'pm', moduleId: 'pm.consult', lessonId: 'pm.consult.proposal', part: 3, card: '.example-card', has: '.example-card', split: true }, // on two cards: both are looked at
@@ -576,6 +581,7 @@ async function deckCheck(page, c, check, shot) {
   const found = () => page.evaluate(([card, has]) => { const el = document.querySelector('.reel-card:not([aria-hidden])'); return !!el && el.matches(card) && (el.matches(has) || !!el.querySelector(has)) && !el.querySelector('.fc-back'); }, [c.card, c.has]);
   for (let i = 0; i < 40 && !await found(); i++) { await playOne(page, 'nl', c); await page.waitForTimeout(80); }
   if (!await found()) return check(false, `no ${c.name} card found`);
+  if (c.turns) return modelCheck(page, check, shot);
   if (!c.split) return cardCheck(page, check, shot);
   const { example } = (await loadModule(c.subject, c.moduleId, 'nl')).lessons.find((l) => l.id === c.lessonId);
   const halves = splitExample(example);
@@ -589,9 +595,56 @@ async function deckCheck(page, c, check, shot) {
   }
 }
 
+// A model card: a drag never turns it, a tap does, the back needs no scrolling and stays when he comes back to it.
+// Then every drawing of every model card in both languages, on this card: no small, clipped or overlapping label.
+async function modelCheck(page, check, shot) {
+  const side = () => page.evaluate(() => { const f = document.querySelector('.reel-card:not([aria-hidden]) .mc-face'); return f ? (f.classList.contains('mc-back') ? 'back' : 'front') : 'other'; });
+  const swipe = async (dx) => { const b = await page.locator('.reel').boundingBox(); const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]; await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(700); };
+  await cardCheck(page, check, shot);
+  check(await page.locator('.reel-card:not([aria-hidden]) .mc-tip').isVisible(), 'no "Tik om te draaien"');
+  await swipe(-30);
+  check(await side() === 'front', 'a short drag turned the card or the page');
+  await page.locator('.reel-card:not([aria-hidden]) .mc-pic').click();
+  await page.waitForTimeout(600);
+  check(await side() === 'back', 'a tap does not turn the card');
+  check(await page.evaluate(() => document.activeElement.classList.contains('mc-title')), 'after the turn the title has no focus');
+  check(await page.locator('.mc-tip:visible').count() === 0, 'the hint stays after the first turn');
+  await cardCheck(page, check, shot.replace('.png', '-back.png'));
+  const over = await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); return c.scrollHeight - c.clientHeight; });
+  check(page.viewportSize().width < 400 || over <= 1, `the back scrolls ${over}px`);
+  await swipe(-160);
+  check(await side() === 'other', 'a swipe on the back does not go to the next card');
+  await swipe(160);
+  check(await side() === 'back', 'swiped back, the card does not stand as he left it');
+  await page.locator('.reel-card:not([aria-hidden]) .mc-turn').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(600);
+  check(await side() === 'front', 'Enter on the turn sign does not turn it back');
+  const files = fs.readdirSync(new URL('../src/content/courses/models/', import.meta.url)).map((f) => f.replace('.js', ''));
+  const bad = await page.evaluate(async (mods) => {
+    const { modelSvg } = await import('/src/ui/modelshapes.js');
+    const pic = document.querySelector('.reel-card:not([aria-hidden]) .mc-pic');
+    const out = [];
+    for (const mod of mods) for (const [id, m] of Object.entries((await import(`/src/content/courses/models/${mod}.js`)).default)) for (const lang of ['nl', 'en']) {
+      const svg = modelSvg(m, lang);
+      pic.replaceChildren(svg);
+      const s = svg.getBoundingClientRect();
+      const ts = [...svg.querySelectorAll('text')].map((n) => ({ t: n.textContent, r: n.getBoundingClientRect(), px: parseFloat(getComputedStyle(n).fontSize) * n.getScreenCTM().a }));
+      ts.forEach((a, i) => {
+        if (a.px < 11.95) out.push(`${id} ${lang}: "${a.t}" is ${a.px.toFixed(1)}px`);
+        if (a.r.left < s.left - 1 || a.r.right > s.right + 1 || a.r.top < s.top - 1 || a.r.bottom > s.bottom + 1) out.push(`${id} ${lang}: "${a.t}" is cut off`);
+        for (const b of ts.slice(i + 1)) if (Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 4) out.push(`${id} ${lang}: "${a.t}" over "${b.t}"`);
+      });
+    }
+    return out;
+  }, files);
+  check(!bad.length, bad.join('; '));
+}
+
 // The card on screen: nothing on it sticks out sideways.
 async function cardCheck(page, check, shot) {
-  await page.waitForTimeout(900); // the card settles, a figure page draws
+  await page.waitForTimeout(900); // a figure page draws
+  await cardStill(page);
   const bad = await page.evaluate(() => {
     const card = document.querySelector('.reel-card:not([aria-hidden])');
     const box = card.getBoundingClientRect();

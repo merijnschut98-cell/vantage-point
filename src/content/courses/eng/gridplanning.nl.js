@@ -131,10 +131,8 @@ export default {
         },
         {
           q: 'Een planner neemt de factoren van een oude gasgestookte wijk over voor een nieuwe wijk met warmtepompen. Wat is de beste reactie van een collega?',
-          kind: 'best',
           options: ['De oude factoren laten staan en er een veiligheidsmarge op zetten', 'Het aantal woningen in de nieuwe wijk lager aannemen tot de som klopt', 'De wijk in de berekening als één grote aansluiting behandelen', 'Vragen met welke factor per categorie en op welk netniveau er wordt gerekend'],
           answer: 'Vragen met welke factor per categorie en op welk netniveau er wordt gerekend',
-          close: 'De oude factoren laten staan en er een veiligheidsmarge op zetten',
           why: 'De mix verandert, dus één getal per woning klopt niet meer. Een marge op de oude factor verbergt dat; de vraag naar factor per categorie en netniveau lost het op.',
         },
       ],
@@ -151,7 +149,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Je zit bij een regionale netbeheerder in een overleg over een nieuwbouwwijk van 400 woningen zonder gas. De projectontwikkelaar heeft “400 × 17 kVA = 6,8 MVA” in zijn plan gezet en schrikt van de kosten van drie extra netstations.',
+        scene: 'Je zit bij een regionale netbeheerder in een overleg over een nieuwbouwwijk van 400 woningen zonder gas. De projectontwikkelaar heeft “400 × 17 kVA = 6,8 MVA” in zijn plan gezet en schrikt van de kosten van elf netstations.',
         ask: 'Hoe help je het gesprek op het juiste getal te krijgen?',
         model: 'Ik zou uitleggen dat het net niet op de som van alle aansluitingen wordt gebouwd, maar op de piek na gelijktijdigheid. Dan zou ik de netplanner vragen met welke factor per categorie hij rekent: basisverbruik, warmtepompen, laadpalen. En ik zou de ontwikkelaar vragen of slim laden in de koopcontracten kan, want dat verlaagt de piek van de laadpalen het meest.',
         rubric: [
@@ -306,10 +304,8 @@ export default {
       practice: [
         {
           q: 'In het voorbeeld komt de streng op 118% van de belastbaarheid, terwijl het station half vol is. Wat is de beste volgende stap van de planner?',
-          kind: 'best',
           options: ['Een zwaardere trafo in het station laten plaatsen', 'De spanning aan het eind checken en opties voor de streng zoeken', 'De aanvraag afwijzen, want een streng boven 100% kan niets meer aan', 'Wachten tot de volgende winterpiek en dan opnieuw meten'],
           answer: 'De spanning aan het eind checken en opties voor de streng zoeken',
-          close: 'De aanvraag afwijzen, want een streng boven 100% kan niets meer aan',
           why: 'De streng is de beperking, niet het station. De planner checkt ook de spanning aan het eind en zoekt opties: het openpunt verleggen, een eigen kabel of de aanvraag non-firm aanbieden. Een zwaardere trafo helpt de streng niet.',
         },
         {
@@ -475,7 +471,7 @@ export default {
           options: ['De toezeggingen volledig meetellen, zodat het knelpunt niet te laat komt', 'De toezeggingen weglaten tot de klanten echt zijn aangesloten, en dan bijstellen', 'Een realisatiefactor kiezen en laten zien wat een andere factor met het jaar doet', 'Het gemiddelde nemen van wat de buurstations aan toezeggingen gebruiken'],
           answer: 'Een realisatiefactor kiezen en laten zien wat een andere factor met het jaar doet',
           close: 'De toezeggingen volledig meetellen, zodat het knelpunt niet te laat komt',
-          why: 'Een factor met onderbouwing en een gevoeligheid laat zien hoe sterk het jaar van overschrijding van de aanname afhangt. Alles meetellen kan te voorzichtig zijn, niets meetellen te optimistisch.',
+          why: 'Niemand weet hoeveel er komt, dus elk getal is een aanname. Een factor met een gevoeligheid laat zien hoe sterk het jaar van overschrijding daarvan afhangt. Alles meetellen is hier te voorzichtig, maar wel goed als de contracten getekend zijn en de bouw al loopt.',
         },
         {
           q: 'Koppel elke valkuil aan wat er misgaat.',
@@ -641,7 +637,7 @@ export default {
           options: ['Hoeveel de verzwaring per meter kabel kost, bij een gemiddeld tracé', 'Welk percentiel en referentiejaar zijn gebruikt, en wat het slechtste uur is', 'Hoeveel woningen in de straat al een warmtepomp hebben, en sinds wanneer', 'Hoe goed de netdata en de meetdata van de straat zijn, en hoe oud'],
           answer: 'Welk percentiel en referentiejaar zijn gebruikt, en wat het slechtste uur is',
           close: 'Hoe goed de netdata en de meetdata van de straat zijn, en hoe oud',
-          why: 'De uitkomst hangt af van percentiel en referentiejaar, en van wat er in het slechtste uur gebeurt. Datakwaliteit is ook een goede vraag, maar eerst moet duidelijk zijn welk risico er genomen wordt.',
+          why: 'De collega zegt dat verzwaren niet hoeft. Of dat klopt, hangt af van het risico dat hij neemt: welk percentiel, welk jaar en hoe erg het slechtste uur is. Datakwaliteit is de goede tweede vraag, en gaat voor als je al weet dat de meetdata oud is of gaten heeft.',
         },
       ],
       practice: [
@@ -813,10 +809,8 @@ export default {
       practice: [
         {
           q: 'In het voorbeeld zit de kabel op 81% van zijn belastbaarheid, maar de spanning aan het eind komt net boven het budget. Wat is de beste oplossing?',
-          kind: 'best',
           options: ['De kabel laten liggen: hij blijft onder zijn belastbaarheid', 'De woningen over twee kabels verdelen of een dikkere kabel leggen', 'Het spanningsbudget van de LS-kabel verhogen tot 10%', 'Een zwaardere trafo in het netstation plaatsen'],
           answer: 'De woningen over twee kabels verdelen of een dikkere kabel leggen',
-          close: 'Een zwaardere trafo in het netstation plaatsen',
           why: 'De spanning is maatgevend. Minder woningen per kabel of een dikkere kabel verlaagt de daling; een zwaardere trafo helpt de spanning aan het eind van de kabel niet.',
         },
       ],
@@ -938,10 +932,8 @@ export default {
         },
         {
           q: 'In een ring piekt streng A op 90 A en streng B op 130 A. Beide strengen kunnen 250 A dragen. Een storing zet heel A zonder voeding. Wat is de beste conclusie?',
-          kind: 'best',
           options: ['B kan alleen een deel van A overnemen, want B draagt zelf al 130 A', 'B kan alles van A overnemen, want de som blijft onder wat één streng draagt', 'B kan niets overnemen, want een streng draagt nooit de belasting van een andere', 'B kan alles overnemen, maar alleen als B zelf onder de 100 A zit'],
           answer: 'B kan alles van A overnemen, want de som blijft onder wat één streng draagt',
-          close: 'B kan alleen een deel van A overnemen, want B draagt zelf al 130 A',
           why: 'Samen 220 A is minder dan één streng van 250 A draagt, dus de reserve is volledig. Dat B zelf al 130 A draagt, doet daar niets aan af.',
         },
         {
@@ -1134,10 +1126,8 @@ export default {
         },
         {
           q: 'Een commerciële afdeling heeft non-firm contracten verkocht voor de reserve van een station. Wat is de beste volgende stap van de planner?',
-          kind: 'best',
           options: ['Meer non-firm verkopen, zodat de reserve volledig wordt benut', 'De N-1-eis voor het station schrappen, nu de reserve verkocht is', 'Een overzicht van de non-firm klanten aan de directie geven', 'Testen of de klanten echt binnen minuten kunnen worden teruggeregeld'],
           answer: 'Testen of de klanten echt binnen minuten kunnen worden teruggeregeld',
-          close: 'Een overzicht van de non-firm klanten aan de directie geven',
           why: 'Een non-firm contract werkt alleen als de control room het in minuten kan uitvoeren. Een overzicht voor de directie helpt daar niet bij: zonder test weet niemand of het werkt.',
         },
       ],
@@ -1254,7 +1244,7 @@ export default {
             kind: 'faded',
             text: 'Een HS/MS-station heeft twee trafo’s van 40 MVA en een piek boven de vaste capaciteit. Een derde trafo kost met velden en bouw €3 miljoen en gaat 40 jaar mee. De equivalente jaarkosten zijn bij 4% zo’n €151.500 per jaar.\n\nZonder derde trafo: de kans dat een trafo in de winter uitvalt is zo’n 1% per jaar. Herstel duurt vier weken; zelfs na omschakelen via het MS-net kan dan zo’n 250 MWh niet geleverd worden, dus verwacht je 2,5 MWh per jaar. Met de eigen waarde van de netbeheerder, €20 per kWh, is dat €50.000 risico per jaar. Met de VOLL van de ACM, €68.887 per MWh, zo’n €172.000 per jaar.',
             ask: 'Wat zou jij nu doen?',
-            reveal: 'Met de VOLL ligt het risico boven de jaarkosten: bouwen loont. Met €20 per kWh ligt het eronder: dan niet. De waarde per MWh beslist dus.\n\nLeg beide uitkomsten voor, vraag wat er aan het station hangt (een ziekenhuis verandert het beeld), en kijk naar tussenwegen: een mobiele trafo op afroep of non-firm contracten voor nieuwe klanten. Toets ook of de kans van 1% gemeten is of gegokt.',
+            reveal: 'Met de VOLL ligt het risico boven de jaarkosten: bouwen loont. Met €20 per kWh ligt het eronder: dan niet. De waarde per MWh beslist dus.\n\nLeg beide uitkomsten voor, vraag wat er aan het station hangt (een ziekenhuis verandert het beeld), en kijk naar tussenwegen: een mobiele trafo op afroep of non-firm contracten voor nieuwe klanten. Toets ook of de kans van 1% gemeten is of gegokt. En de wet eist hier N-1: het tekort laten bestaan kan alleen met een ontheffing van de ACM.',
           },
           ask: ['r5'],
         },
@@ -1307,10 +1297,8 @@ export default {
       practice: [
         {
           q: 'De netbeheerder waardeert niet-geleverde energie op €20 per kWh; de VOLL van de ACM is €68.887 per MWh. Wat is de beste manier om dat in een besluit te presenteren?',
-          kind: 'best',
           options: ['De hoogste waarde gebruiken, omdat die het veiligst is', 'Beide uitkomsten tonen en zeggen welke waarde je gebruikt', 'De eigen waarde gebruiken, omdat die goedkoper uitpakt', 'Het gemiddelde van beide waarden nemen'],
           answer: 'Beide uitkomsten tonen en zeggen welke waarde je gebruikt',
-          close: 'De hoogste waarde gebruiken, omdat die het veiligst is',
           why: 'Het verschil tussen de waarden kan de uitkomst omdraaien, dus noem altijd welke waarde je gebruikt en laat beide uitkomsten zien.',
         },
       ],
@@ -1645,7 +1633,7 @@ export default {
           options: ['Het hele station nu bouwen, omdat het hoge scenario kan komen', 'Vergunningen starten op de eigen locatie en later beslissen over bouwen', 'B uit het plan halen, omdat hij niet in het lage scenario nodig is', 'Wachten tot de vraag zeker is en dan de locatie zoeken'],
           answer: 'Vergunningen starten op de eigen locatie en later beslissen over bouwen',
           close: 'Het hele station nu bouwen, omdat het hoge scenario kan komen',
-          why: 'Vroeg vergunningen starten op een eigen locatie is een no-regretstap: hij helpt in elk scenario. Het hele station bouwen doet dat niet.',
+          why: 'B is alleen in het hoge scenario nodig. Vergunningen duren lang, dus start je ze nu, dan ben je op tijd als dat scenario komt. Blijft het uit, dan heb je nog niets gebouwd. Het hele station nu bouwen is goed als B ook in het lage scenario over zijn grens gaat.',
         },
       ],
       situation: {
@@ -1766,12 +1754,12 @@ export default {
           why: 'De NCW telt alle toekomstige kasstromen teruggerekend naar vandaag, min de investering. Daarmee zijn opties met een andere looptijd vergelijkbaar.',
         },
         {
-          q: 'Twee projecten ontsluiten ongeveer evenveel MW uit de wachtrij, maar het ene vraagt drie keer zoveel stationsengineers. Welke maat helpt de planner het beste kiezen?',
+          q: 'Twee projecten ontsluiten ongeveer evenveel MW uit de wachtrij, maar het ene vraagt drie keer zoveel stationsengineers, en die zijn schaarser dan geld. Welke maat helpt de planner het beste kiezen?',
           kind: 'best',
           options: ['De totale kosten van het project in euro’s', 'MW ontsloten per teamjaar stationsengineering', 'De leeftijd van het station waar het project aan hangt', 'Het aantal klanten in de wachtrij dat het project helpt'],
           answer: 'MW ontsloten per teamjaar stationsengineering',
           close: 'De totale kosten van het project in euro’s',
-          why: 'Als mensen schaarser zijn dan geld, laat MW per teamjaar zien wat een project per eenheid schaarste oplevert. De kosten in euro’s zeggen dan minder.',
+          why: 'Beide projecten leveren evenveel MW, maar het ene kost drie keer zoveel van wat het schaarst is: de engineers. MW per teamjaar laat dat verschil zien. De totale kosten in euro’s zijn de beste maat als juist het geld op is en er mensen genoeg zijn.',
         },
         {
           lintOk: 'De ACM stelt echt de nettarieven vast, dus het lijkt haar onderwerp; dit kader gaat over de wachtrij.',
@@ -1792,7 +1780,7 @@ export default {
           options: ['De ranglijst strikt volgen, want de volgorde is al onderbouwd', 'De verzwaring doen en de vervanging laten wachten tot later', 'Beide combineren en iets later verzwaren, als dat graven scheelt', 'Beide combineren, ook als de verzwaring daardoor jaren later komt'],
           answer: 'Beide combineren en iets later verzwaren, als dat graven scheelt',
           close: 'Beide combineren, ook als de verzwaring daardoor jaren later komt',
-          why: 'Bundelen bespaart vaak meer dan slim rangschikken. Een project mag iets eerder of later gaan dan de ranglijst zegt als het bundelen de doorslag geeft, maar niet jaren.',
+          why: 'Eén keer graven bespaart vaak meer dan de precieze volgorde, dus iets later mag. Maar de verzwaring staat niet voor niets hoger: jaren wachten laat het knelpunt bestaan. Combineren met jaren uitstel is alleen goed als het knelpunt zelf ook pas over jaren komt.',
         },
         {
           q: 'Een planner prioriteert knelpunten in een regio. Welke valkuilen horen daarbij? Kies alle juiste.',
@@ -1809,7 +1797,7 @@ export default {
           options: ['Welke van de drie projecten het goedkoopste is', 'Of een aannemer Q kan voorbereiden zonder stationsengineers', 'Of het risico van R een veiligheidsrisico is', 'Hoeveel klanten in de wachtrij achter Q zitten'],
           answer: 'Of het risico van R een veiligheidsrisico is',
           close: 'Of een aannemer Q kan voorbereiden zonder stationsengineers',
-          why: 'Is het risico van R een veiligheidsrisico, dan gaat R voor, wat de ranglijst ook zegt. Dat Q misschien zonder stationsengineers kan, komt daarna.',
+          why: 'Is het risico van R een veiligheidsrisico, dan gaat R voor, hoeveel MW P ook ontsluit. Dat antwoord kan de hele keuze omdraaien, dus dat vraag je eerst. Gaat het bij R niet om veiligheid, dan is de vraag of een aannemer Q kan voorbereiden de beste volgende.',
         },
         {
           q: 'Koppel elk criterium aan de vraag die het stelt.',
@@ -1981,7 +1969,7 @@ export default {
           options: ['Extra aannemers inhuren om de 1.300 klussen te halen', 'De grootste oorzaken van herstelwerk zoeken en aanpakken', 'De werkvoorbereiders sneller laten werken met minder controle', 'De 1.200 klussen vrijgeven en zien wat er gebeurt'],
           answer: 'De grootste oorzaken van herstelwerk zoeken en aanpakken',
           close: 'Extra aannemers inhuren om de 1.300 klussen te halen',
-          why: 'Extra ploegen helpen niet als de voorbereiding de bottleneck is. Herstelwerk verminderen levert capaciteit zonder nieuwe mensen.',
+          why: 'De voorbereiding is de smalste stap, dus extra ploegen buiten wachten alleen maar langer. Minder herstelwerk geeft diezelfde voorbereiders tijd terug, zonder nieuwe mensen. Aannemers inhuren is goed als het werk buiten de smalste stap is en er klussen klaarliggen.',
         },
         {
           q: 'Koppel elk begrip aan wat het is.',
@@ -2141,7 +2129,7 @@ export default {
           options: ['Hoe lang de verzwaring duurt en wat die kost per kilometer', 'Welke opties ruimte maken zonder bouwen, en hoeveel MW ze opleveren', 'Of de klanten op de streng bereid zijn meer te betalen voor transport', 'Of de ACM de verzwaring wil goedkeuren voordat de netbeheerder begint'],
           answer: 'Welke opties ruimte maken zonder bouwen, en hoeveel MW ze opleveren',
           close: 'Hoe lang de verzwaring duurt en wat die kost per kilometer',
-          why: 'Bij elk knelpunt hoort de vraag of het zonder bouwen kan, of later. Weten wat verzwaren kost en duurt is nodig, maar komt na die vraag.',
+          why: 'Misschien is bouwen niet nodig, of pas later. Dus vraag je eerst wat er zonder bouwen kan en hoeveel MW dat geeft. Hoe lang verzwaren duurt en wat het kost, is de beste vraag zodra blijkt dat die opties te weinig ruimte maken.',
         },
         {
           q: 'Welke grenzen horen bij deze opties voor slimmer benutten? Kies alle juiste.',
@@ -2612,10 +2600,8 @@ export default {
       recall: [
         {
           q: 'Een verzwaring van €10 miljoen wordt een jaar uitgesteld bij een discontovoet van 5%. Wat is de beste manier om de winst van dat jaar snel in te schatten?',
-          kind: 'best',
           options: ['Als het volledige bedrag, want het geld is een jaar niet uitgegeven', 'Als een paar procent van de investering: investering maal discontovoet', 'Als de jaarkosten van de flex gedeeld door de discontovoet', 'Als niets, want de verzwaring moet er toch komen'],
           answer: 'Als een paar procent van de investering: investering maal discontovoet',
-          close: 'Als het volledige bedrag, want het geld is een jaar niet uitgegeven',
           why: 'Een jaar later uitgeven scheelt de rente op het bedrag: investering maal discontovoet, hier zo’n €500.000. Het volledige bedrag scheelt het niet, want de verzwaring komt er alsnog.',
         },
         {
@@ -2657,10 +2643,8 @@ export default {
       practice: [
         {
           q: 'Flex kost in jaar 3 meer dan het uitstel oplevert, en een verzwaring heeft voorbereiding nodig. Wat is de beste planning?',
-          kind: 'best',
           options: ['De verzwaring pas starten in jaar 3, als de flex te duur wordt, en dan snel bouwen', 'De flex verlengen tot de verzwaring niet meer nodig is, zonder te bouwen', 'De verzwaring schrappen, omdat flex goedkoper begon, en geen vangnet', 'Nu de voorbereiding starten, zodat de verzwaring in jaar 3 staat, met een vangnet'],
           answer: 'Nu de voorbereiding starten, zodat de verzwaring in jaar 3 staat, met een vangnet',
-          close: 'De verzwaring pas starten in jaar 3, als de flex te duur wordt, en dan snel bouwen',
           why: 'Bouwen duurt lang, dus de voorbereiding moet voor het omslagjaar beginnen. Een vangnet dekt het risico dat de flex niet komt.',
         },
       ],

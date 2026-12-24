@@ -19,7 +19,7 @@ export default {
       ],
       answer: 'Ask which task the scanner supports, write that task down as the requirement and leave the choice of device to the vendor',
       close: 'Record it as a requirement with the head of circulation as the source and an ID, so it can be traced later',
-      why: 'A scanner is a solution. The need behind it may be that a loan is registered within seconds, or that returns are checked in at the desk. With the task as the requirement, the vendor can propose the best way to meet it. An ID and a source are good practice, but on their own they leave a solution disguised as a requirement.',
+      why: 'A scanner with a red laser is a solution. The task behind it, such as registering a loan quickly, is what you really need, and the vendor may have something better for that. Recording it as it stands, with source and ID, is right when the device is already fixed, for instance because the scanners are already there.',
     },
     {
       id: 'b2',
@@ -127,7 +127,7 @@ export default {
       ],
       answer: 'Use the setting, let the buyers cope with the rest through the process and log the decision with its reason',
       close: 'Use the setting for now and ask the vendor to put the remaining 20% on its product roadmap before go-live',
-      why: 'A setting survives updates, and 80% is a good fit. Unless the missing 20% is a differentiator, a legal demand or a major customer’s requirement, adapting the process is cheaper over the life of the system. A request to the vendor can be made as well, but it does not decide how you work at go-live. Own code makes every later update cost more.',
+      why: 'The setting covers 80% and survives updates. Adapting the process for the rest is cheaper than own code, and you know how you will work at go-live. Asking for the roadmap is right when that 20% is really needed, such as a legal requirement, and the vendor commits to a date; now it means waiting and hoping.',
     },
     {
       id: 'b7',
@@ -182,7 +182,6 @@ export default {
         lesson: 'pm.itproject.scopegov',
         quote: 'Which requirements serve no outcome at all? Those are candidates for Won’t have.',
       },
-      kind: 'best',
       q: 'Eight weeks before the fixed go-live of a crew-planning system, the traceability matrix shows 14 requirements that are linked to no outcome and no test. The build is two weeks behind. Which step is best?',
       options: [
         'Remove the 14 from the plan at once, since lines without an outcome or a test cannot have a purpose',
@@ -191,7 +190,6 @@ export default {
         'Check that none of the 14 is a legal duty, then put them to the steering group as Won’t have or Could',
       ],
       answer: 'Check that none of the 14 is a legal duty, then put them to the steering group as Won’t have or Could',
-      close: 'Ask the partner to build the 14 last, so they drop out by themselves if the time runs out',
       why: 'Lines that serve no outcome and have no test are the first candidates to give up. But a check for legal or safety duties comes before the decision, and the steering group takes it, with a follow-up release if someone still wants them. Building them last lets the decision happen by accident, and adding people late rarely brings the time back.',
     },
     {
@@ -288,7 +286,6 @@ export default {
         lesson: 'pm.itproject.selection',
         quote: 'Fixing the weights first keeps people from steering the outcome afterwards.',
       },
-      kind: 'best',
       q: 'After the scripted demos, the vendor favoured by the IT director scores lowest on the scenario the hospital finds most critical: a medicine shortage during a night shift. The IT director asks to lower that scenario’s weight, because “demos are theatre”. Which response from the project lead is best?',
       options: [
         'Allow the change, because the IT director will maintain the system and knows best what matters most to the users',
@@ -297,7 +294,6 @@ export default {
         'Allow the change if the key users agree and the change is recorded in the selection report',
       ],
       answer: 'Keep the weights agreed in advance and check that scenario with the references of the two leaders',
-      close: 'Allow the change if the key users agree and the change is recorded in the selection report',
       why: 'Weights set before the proposals keep the outcome from being steered afterwards. A weak result on a critical scenario is exactly what the matrix is for, and the references can show how each vendor really performs. A recorded change with agreement is more honest than a hidden one, but it is still a change made after the scores are known.',
     },
     {
@@ -356,7 +352,7 @@ export default {
       ],
       answer: 'What would leaving cost after year 3 and 5, and how far may the price rise per year?',
       close: 'Can the number of users go both up and down during the seven years?',
-      why: 'A longer term trades flexibility for a lower price. The cost of leaving early and the yearly indexation decide whether the 20% is real. Being able to reduce users is a good contract point too, but exit costs and indexation carry more money.',
+      why: 'You trade freedom for a 20% discount. Whether that pays depends on what leaving early costs and how much the price rises each year: together they can eat up the discount. Being able to lower the number of users is the best question when you expect the company to shrink; nothing here says so.',
     },
     {
       id: 'b18',
@@ -395,7 +391,7 @@ export default {
       ],
       answer: 'Delete only once the board has confirmed that the returned export is complete and readable, and name the format and the retention period',
       close: 'Require a monthly export of the data to the board’s own storage, starting in the first month of the contract',
-      why: 'The clause deletes on a fixed day, whether or not the board has its data back. An exit clause has to tie deletion to the return: a named format, a confirmed complete export and a retention period until then. A monthly export lowers the risk but leaves the clause as it is, an audit right checks the data centre and not the exit, and a shorter deletion period makes the problem bigger.',
+      why: 'The clause deletes after 30 days, even if the export failed. Tie the deletion to an export that has been approved, and nothing can disappear. A monthly export is good as extra certainty during the contract, for instance if the vendor goes bankrupt, but it leaves this clause just as dangerous. A shorter period makes it worse.',
     },
     {
       id: 'b20',
@@ -554,7 +550,7 @@ export default {
       ],
       answer: 'Name a client-side deputy before the weekend and hand them the criteria; the partner advises, not decides',
       close: 'Postpone the go/no-go until the sponsor lands, and keep the team on standby until then',
-      why: 'The decision stays on the client side, with a named person and criteria agreed in advance. A deputy prepared before the weekend solves an absent sponsor. Waiting for the sponsor can eat the time of the cutover plan, and the partner has an interest in going ahead.',
+      why: 'The decision stays on the client side, with a named person and criteria agreed in advance. A deputy prepared before the weekend solves an absent sponsor. Waiting for the sponsor works only if the cutover plan has hours to spare, and the partner has an interest in going ahead.',
     },
     {
       id: 'b28',
@@ -589,7 +585,7 @@ export default {
       ],
       answer: 'Use the contract, with its named hypercare people and final payment, to keep the consultant until the close is done',
       close: 'Accept the move, but ask the partner for a written handover of the knowledge the consultant has about the client and the open issues',
-      why: 'Hypercare ends on exit criteria, and the first month-end close is still ahead. The contract is the lever: named people and a payment that follows the exit criteria keep the partner’s best consultants on site. A handover helps, but it does not replace the person. A discount keeps the money and loses the expertise.',
+      why: 'The first month-end close is still to come, and that is when the most experienced person is needed most. The contract names people and a final payment, so you can ask for it. Leaving with a good handover is fine after the close, or when the contract names nobody. A discount saves money and lets the knowledge go.',
     },
     {
       id: 'b30',
@@ -733,7 +729,7 @@ export default {
       ],
       answer: 'Split the role so that changing bank accounts and approving payment runs sit with different people, then test with real accounts',
       close: 'Keep the role, but have the finance controller check changed bank accounts by hand before the run and log the checks for the next audit',
-      why: 'Segregation of duties is built into the roles, so that no single person can do both steps, and it is verified with the real accounts. A manual check afterwards leaves the weakness in place, and a statement of good intent is not a control.',
+      why: 'Segregation of duties is built into the roles, so that no single person can do both steps, and it is verified with the real accounts. A logged manual check is a stopgap when there are too few people to split the steps, but it leaves the weakness in place. A statement of good intent is not a control.',
     },
     {
       id: 'b37',
@@ -743,7 +739,6 @@ export default {
         lesson: 'pm.itproject.roles',
         quote: 'Train-the-trainer means the partner trains the key users, and the key users train their colleagues.',
       },
-      kind: 'best',
       q: 'A key user at a warehouse says she will not train her colleagues: “I am not a teacher.” The plan for the 180 users relies on train-the-trainer. Which response is best?',
       options: [
         'Give her the partner’s material and a co-trainer for the first sessions, and let her teach the tasks she does herself',
@@ -752,7 +747,6 @@ export default {
         'Replace the live sessions by a recorded video lesson for the whole warehouse, to save time',
       ],
       answer: 'Give her the partner’s material and a co-trainer for the first sessions, and let her teach the tasks she does herself',
-      close: 'Ask the partner to train her colleagues instead, and keep her as the first helper at the line',
       why: 'A key user speaks the language of the floor, which is the strength of train-the-trainer. Support with material and a co-trainer takes away the fear of teaching and keeps that strength. Taking over the training loses it, and a trainer who does not know the work cannot show the tasks.',
     },
     {

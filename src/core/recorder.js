@@ -10,6 +10,7 @@ export function createRecorder() {
   let chunks = [];
   let stopping = null;
   let own = true; // we opened the stream, so we close it
+  const close = () => { if (own && stream) stream.getTracks().forEach((t) => t.stop()); };
   return {
     supported: recorderSupported,
     // shared: a stream the round already holds (one mic for recogniser, recorder
@@ -21,7 +22,7 @@ export function createRecorder() {
         stream = shared || await navigator.mediaDevices.getUserMedia({ audio: true });
         // stop() was called while the permission prompt was open: release the mic.
         if (stopping) {
-          if (own) stream.getTracks().forEach((t) => t.stop());
+          close();
           return false;
         }
         media = new MediaRecorder(stream);
@@ -30,6 +31,7 @@ export function createRecorder() {
         media.start();
         return true;
       } catch {
+        close(); // the microphone was given, but nothing records
         return false;
       }
     },
@@ -37,9 +39,9 @@ export function createRecorder() {
     stop() {
       if (stopping) return stopping;
       stopping = new Promise((resolve) => {
-        if (!media || media.state === 'inactive') return resolve(null);
+        if (!media || media.state === 'inactive') { close(); return resolve(null); }
         media.onstop = () => {
-          if (own) stream.getTracks().forEach((t) => t.stop());
+          close();
           resolve(chunks.length ? new Blob(chunks, { type: media.mimeType }) : null);
         };
         media.stop();

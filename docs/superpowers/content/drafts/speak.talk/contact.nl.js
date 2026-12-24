@@ -150,7 +150,7 @@ export default {
           why: 'Zo blijft de deur open en kost het haar niets. Uitleggen, doorvragen en navragen maken van één druk moment iets waar ze op moet reageren.',
         },
         {
-          q: 'Aan de lunchtafel vraagt een man van de klant: “Lekker weekend gehad?” Wat is het beste antwoord voor het praatje?',
+          q: 'Aan de lunchtafel vraagt een man van de klant, die je nauwelijks kent: “Lekker weekend gehad?” Je wilt er een praatje van maken. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Kijk bij elk antwoord wat hij ermee kan.',
           options: [
@@ -162,7 +162,7 @@ export default {
           answer: '“Ik zette een kast in elkaar en hield vier schroeven over. Jij nog geklust?”',
           close: '“Ik heb zaterdag een kast in elkaar gezet en ik hield vier schroeven over.”',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'De schroeven zijn iets om over te lachen, en de vraag geeft hem de beurt. Zonder vraag kan het ook goed gaan, maar dan moet hij zelf bedenken of hij mee mag doen.',
+          why: 'De schroeven zijn iets om over te lachen, en de vraag geeft hem de beurt. Zonder vraag gaat het ook goed als jullie elkaar al kennen. Bij iemand van de klant moet hij dan zelf bedenken of hij mee mag doen.',
         },
       ],
       practice: [
@@ -287,7 +287,7 @@ export default {
       said: 'Wat je na een goede slotzin kunt horen: “Ga maar gauw. Volgende week de rest.”',
       recall: [
         {
-          q: 'Een inkoper van de kabelfabriek vraagt: “En, hoe was je vakantie?” Welk antwoord gooit een haakje uit?',
+          q: 'Een inkoper van de kabelfabriek vraagt: “En, hoe was je vakantie?” Met welk antwoord geef je hem iets waar hij op door kan vragen?',
           hint: 'Bij welk antwoord weet hij meteen wat hij kan vragen?',
           options: [
             '“Heel goed, echt even bijgekomen. Lekker rustig gehad, dank je.”',
@@ -336,7 +336,7 @@ export default {
           answer: 'Je zegt: “Om twee uur begint mijn overleg. Succes met klussen.”',
           close: 'Je zegt “Ik moet ervandoor, sorry” en loopt de gang in',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'Ze hoort waarom je gaat en dat je luisterde. “Sorry, ervandoor” is eerlijk en beter dan te laat komen, maar dat je luisterde hoort ze er niet in. Achteruit knikken zegt hetzelfde, alleen vager.',
+          why: 'Ze hoort waarom je gaat en dat je luisterde, en die drie minuten heb je. “Sorry, ervandoor” is eerlijk, en genoeg als je al te laat bent. Maar dat je luisterde hoort ze er niet in. Achteruit knikken zegt hetzelfde, alleen vager.',
         },
         {
           q: 'Iemand vraagt: “Nog iets leuks gedaan?” Bij welke antwoorden krijgt de ander iets in handen om op door te gaan? Kies alle juiste antwoorden.',
@@ -370,7 +370,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je staat met de plantmanager bij de poort en hij vraagt of het lukt. Zet het praatje in de goede volgorde.',
+          q: 'De plantmanager komt bij de poort naast je staan en vraagt of het een beetje lukt. Er volgt een kort praatje dat jij afsluit. Zet het in de goede volgorde.',
           kind: 'order',
           hint: 'Welke zin kan er niet zijn zonder de zin van een ander ervoor?',
           items: [
@@ -557,7 +557,7 @@ export default {
           ],
           answer: 'Leuke mensen, en eerlijk gezegd een wat sombere kantine',
           close: 'Iets over de mensen; de kantine valt buiten je opdracht',
-          why: 'Het is jouw eigen indruk, dus die kun je op beide plekken geven. De kantine weglaten is netjes en mag, maar dan heb je twee verschillende antwoorden. En met “de operators vinden” leg je jouw woorden in hun mond.',
+          why: 'Het is jouw eigen indruk, dus die kun je op beide plekken geven. De kantine weglaten is netjes, en prima als je er nog tegen niemand over begon. Hier zijn er dan twee verschillende antwoorden. En met “de operators vinden” leg je jouw woorden in hun mond.',
         },
         {
           q: 'Een collega vloekt op de vloer mee en doet alsof hij fan is van de club van de ploeg. Hij houdt niet van voetbal. “Zo gaan ze praten,” zegt hij. Wat is het sterkste bezwaar?',
@@ -585,7 +585,7 @@ export default {
           why: 'Ze weet wie je bent en mag nee zeggen. De machine is een aardig onderwerp, maar ze weet nog niet wie het vraagt. “Verspilling zoeken” klinkt als een controle, en “niet schrikken” ook, op zijn eigen manier.',
         },
         {
-          q: 'De directeur vraagt bij de lift: “En, wat zeggen ze beneden?” Eén operator vertelde je dat hij baalt van het nieuwe rooster. Verder sprak je niemand. Wat zeg je?',
+          q: 'De directeur vraagt bij de lift: “En, wat zeggen ze beneden?” Eén operator vertelde je dat hij baalt van het nieuwe rooster. Verder sprak je niemand. Wat kun je het best zeggen?',
           hint: 'Van wie is dat verhaal, en weet hij dat jij hier staat?',
           options: [
             '“Eén van hen baalt van het nieuwe rooster, ik zeg niet wie.”',
@@ -822,7 +822,7 @@ export default {
           why: 'Had ze gezegd “Mag ik het over je verzekering hebben?”, dan kon je ja of nee zeggen en bleef de rest gewoon belangstelling. Nu twijfel je zelfs aan de vraag over je hockey.',
         },
         {
-          q: 'Jolanda wil er meer over horen. Zet jouw zinnen voor een openlijke overstap in de goede volgorde.',
+          q: 'Op een borrel vertelt Jolanda over een probleem dat jullie bureau kent, en ze wil er meer over horen. Je wilt eerlijk laten merken dat je nu over werk begint. Zet je zinnen in de goede volgorde.',
           kind: 'order',
           hint: 'Wat moet zij weten voor ze op een afspraak kan antwoorden?',
           items: [

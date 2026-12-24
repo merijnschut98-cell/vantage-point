@@ -114,7 +114,7 @@ export default {
      ],
      "answer": "Leg per te late order een regel vast, met klant, datum en ordernummer",
      "close": "Tel voortaan per klant per week hoeveel orders er te laat zijn",
-     "why": "Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt alleen de vraag van vandaag."
+     "why": "Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt de vraag van vandaag, en is genoeg als je zeker weet dat er geen andere vraag bij komt. De volgende vraag, bijvoorbeeld welke dag het misgaat, kun je er niet mee beantwoorden."
     },
     {
      "q": "Een werkplaats noteert per reparatie wat er stuk was en of het op tijd klaar was (ja of nee). Wat kun je daarmee later niet meer zien?",
@@ -142,7 +142,7 @@ export default {
    "practice": [
     {
      "kind": "all",
-     "q": "Een netbeheerder meldt dat 80% van de storingen binnen vier uur is verholpen. Welke vragen kun je niet beantwoorden met alleen dat percentage? Kies alle juiste antwoorden.",
+     "q": "Een netbeheerder meldt alleen: “80% van de storingen is binnen vier uur verholpen.” De lijst met storingen heb je niet. Welke vragen blijven dan open? Kies alle juiste antwoorden.",
      "options": [
       "Welke storingen duurden langer dan vier uur?",
       "Hoeveel procent is binnen vier uur verholpen?",
@@ -159,7 +159,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elke vraag aan wat één regel dan moet zijn.",
+     "q": "Je gaat iets meten en maakt een lijst met per gebeurtenis of ding één regel. Wat die regel is, hangt af van de vraag die je wilt beantwoorden. Koppel elke vraag aan de juiste regel.",
      "pairs": [
       [
        "Hoe vaak staat de pers stil?",
@@ -409,7 +409,7 @@ export default {
      ],
      "answer": "Laat zien wat er met de vorige regels is gebeurd en pak samen één reden aan",
      "close": "Herinner de ploeg een paar weken lang bij de dagstart dat invullen verplicht is",
-     "why": "Een herinnering werkt even. Mensen blijven invullen als ze merken dat hun regels iets veranderen; druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels."
+     "why": "Het blad wordt al een maand leger. Mensen blijven invullen als ze merken dat hun regels iets veranderen. Een herinnering werkt even, en is genoeg als de ploeg het een keer vergat. Druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels."
     }
    ],
    "practice": [
@@ -432,7 +432,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Na de eerste week staat bij veel regels “anders”. Wat doe je? Kies alle juiste antwoorden.",
+     "q": "Operators noteren sinds een week bij elke stilstand van de machine een reden uit een lijst, met zo nodig een toelichting. Heel vaak kiezen ze “anders”. Wat doe je? Kies alle juiste antwoorden.",
      "options": [
       "“Anders” van de lijst halen",
       "De toelichtingen bij die regels lezen",
@@ -449,7 +449,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elk signaal uit de eerste weken aan wat je dan doet.",
+     "q": "Operators houden sinds een paar weken op papier bij waarom de machine stilstaat. Je ziet dat het niet goed loopt. Koppel elk probleem aan wat je dan doet.",
      "pairs": [
       [
        "Operators twijfelen tussen twee redenen",
@@ -645,7 +645,7 @@ export default {
      "why": "De verwachte winst is kleiner dan een minuut. Alleen lange wissels noteren geeft een scheef beeld, en honderdsten voegen niets toe."
     },
     {
-     "q": "Een netbeheerder start een uitzoekactie naar lekkende koppelingen en gaat daarnaast blijvend herhaalbezoeken per week tellen. Welke afspraak past?",
+     "q": "Een netbeheerder zoekt een keer uit waarom koppelingen lekken. Daarnaast gaat hij blijvend per week tellen hoe vaak een monteur moet terugkomen. Welke afspraak over die twee past?",
      "options": [
       "Beide een herzieningsdatum, zodat je ze allebei zo lang mogelijk houdt",
       "Beide een einddatum na vier weken, dan blijft er niets onnodig liggen",
@@ -678,7 +678,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Bij welke vragen zijn minuten afgerond op vijf goed genoeg? Kies alle juiste antwoorden.",
+     "q": "In een magazijn en op een lijn noteert het personeel elke duur afgerond op vijf minuten. Welke vragen kun je met zulke ruwe tijden goed genoeg beantwoorden? Kies alle juiste antwoorden.",
      "options": [
       "Is het wisselen van een rol van zeven naar vijf minuten gegaan?",
       "Welke van onze drie laaddeuren heeft verreweg de meeste wachttijd?",
@@ -693,7 +693,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elke situatie aan de passende keuze.",
+     "q": "Je kiest hoe je gegevens verzamelt: alles vastleggen, een steekproef, uit het systeem halen, of tijdelijk verzamelen tot een einddatum. Welke manier past bij welke situatie?",
      "pairs": [
       [
        "Elke lekkage moet dezelfde dag worden opgevolgd",
@@ -882,7 +882,6 @@ export default {
      "why": "Dat is een concreet gebruik met een moment. Belang, een oud compliment en trouw invullen zeggen niet dat iemand er iets mee doet."
     },
     {
-     "kind": "best",
      "q": "Monteurs noteren per klus hun reistijd. De cijfers zijn verdacht gelijk. Een monteur zegt: “Straks worden we hierop afgerekend.” Wat is het beste dat je kunt doen?",
      "options": [
       "Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken",
@@ -891,7 +890,6 @@ export default {
       "De reistijd voortaan uit de gps van de busjes halen, dan kan niemand sturen"
      ],
      "answer": "Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken",
-     "close": "Beloven dat niemand ooit op deze cijfers zal worden aangesproken",
      "why": "Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad."
     },
     {
@@ -926,7 +924,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elke situatie aan een passende, eerlijke reactie.",
+     "q": "Je vraagt monteurs om voortaan per klus iets te noteren. Ze maken zich zorgen. Koppel elke situatie aan een passende, eerlijke reactie.",
      "pairs": [
       [
        "Een monteur vraagt wie zijn regels ziet",
@@ -941,7 +939,7 @@ export default {
        "Zeg alleen toe wat je kunt waarmaken"
       ],
       [
-       "De registratie volgt personen",
+       "Je lijst houdt per persoon bij wat iemand doet",
        "Eerst ondernemingsraad en privacyregels nagaan"
       ]
      ],
@@ -1095,7 +1093,6 @@ export default {
      "why": "Het gaat naar twee kanten. Een klok ontbreekt wel, maar daarmee wordt de fout nog niet scheef."
     },
     {
-     "kind": "best",
      "q": "Een planner zet de einddatum van een klus vaak een dag te laat in het systeem. Een collega wil een jaar meten in plaats van een maand, om de doorlooptijd scherp te krijgen. Wat is het beste advies?",
      "options": [
       "Neem het jaar, want bij zoveel klussen valt die dag weg",
@@ -1104,7 +1101,6 @@ export default {
       "Zoek uit hoe vaak en hoeveel later de datum wordt gezet"
      ],
      "answer": "Zoek uit hoe vaak en hoeveel later de datum wordt gezet",
-     "close": "Neem de maand, want in een jaar verandert er te veel in het werk",
      "why": "De fout gaat één kant op, dus meer klussen halen hem niet weg. Weet je hoe groot hij is, dan kun je ermee rekenen of anders laten noteren."
     },
     {
@@ -1132,7 +1128,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Wat past bij een vaste afwijking? Kies alle juiste antwoorden.",
+     "q": "Een weegschaal of een manier van noteren kan steeds dezelfde kant op fout zitten, bijvoorbeeld altijd wat te laag. Dat heet een vaste afwijking. Wat klopt daarover? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Over een maand middelt de afwijking vanzelf uit",
@@ -1149,7 +1145,7 @@ export default {
      "why": "Een vaste afwijking blijft staan hoeveel je ook verzamelt, en opzet is er meestal niet bij. Je verandert iets aan het noteren."
     },
     {
-     "q": "Koppel elk voorbeeld aan de zwakke plek.",
+     "q": "Operators schrijven zelf op wanneer en waarom de machine stilstond. Dat kan op drie manieren misgaan: iets vergeten, schatten of verkeerd kiezen. Koppel elk voorbeeld aan wat er misgaat.",
      "kind": "match",
      "pairs": [
       [
@@ -1168,7 +1164,6 @@ export default {
      "why": "De plek bepaalt wat je verandert: makkelijker invoeren, eerder invoeren of een betere redenenlijst."
     },
     {
-     "kind": "best",
      "q": "Een collega zegt: “De operators vullen de tijden verkeerd in.” Wat is het beste antwoord?",
      "options": [
       "Dan vragen we ze om de tijden voortaan nauwkeuriger in te vullen",
@@ -1177,7 +1172,6 @@ export default {
       "Dan tellen we bij de tijden een vaste toeslag van tien procent op"
      ],
      "answer": "Laten we kijken wanneer ze invullen en wat dat met de tijden doet",
-     "close": "Dan vragen we ze om de tijden voortaan nauwkeuriger in te vullen",
      "why": "Vaak ligt het aan het moment en het formulier. Een oproep tot nauwkeurigheid verandert daar niets aan, een toeslag is gegokt en een schuldige zoeken maakt mensen voorzichtig."
     }
    ],
@@ -1221,7 +1215,7 @@ export default {
    "title": "Een cijfer in twee richtingen controleren",
    "pre": [
     {
-     "q": "Je gaat steeds meer regels uit het systeem na bij het werk zelf. Wat vind je zo nooit, hoeveel regels je ook pakt?",
+     "q": "Je controleert of het systeem klopt. Je pakt regels uit het systeem en gaat bij elke regel na wat er echt is gebeurd. Welke fout vind je zo nooit, hoeveel regels je ook nakijkt?",
      "options": [
       "Dat een klus per ongeluk twee keer in het systeem is gezet",
       "Dat de eindtijd van een klus verkeerd is ingevoerd",
@@ -1341,10 +1335,9 @@ export default {
      ],
      "answer": "De belregistratie van de storingsdienst naast het systeem leggen",
      "close": "De monteurs vragen of hun spoedklussen goed in het systeem staan",
-     "why": "De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was."
+     "why": "De belregistratie ontstaat buiten het systeem, dus je ziet ook de klus die er nooit in kwam. Vragen helpt als er geen tweede bron is, maar op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was."
     },
     {
-     "kind": "best",
      "q": "Na een ochtend meekijken blijken vier korte stops niet ingevoerd en staat er één dubbel. Hoe meld je dat het beste aan de teamleider?",
      "options": [
       "De stilstand op het bord is vooral te laag, door gemiste korte stops",
@@ -1353,11 +1346,10 @@ export default {
       "Het invoeren gaat slordig, dus we moeten de operators daarop aanspreken"
      ],
      "answer": "De stilstand op het bord is vooral te laag, door gemiste korte stops",
-     "close": "Vier stops te weinig en één dubbel, dus per saldo valt het wel mee",
      "why": "Richting en aard van de fout zijn wat hij nodig heeft. Fouten tegen elkaar wegstrepen verbergt dat korte stops ontbreken."
     },
     {
-     "q": "Na je controle van maart komt er een nieuwe ploeg met een ander formulier. Wat doe je met de uitkomst van toen?",
+     "q": "In maart heb je nagekeken of de tijden die een ploeg noteert kloppen. Daarna komt er een nieuwe ploeg, met een ander formulier. Wat doe je met de uitkomst van maart?",
      "options": [
       "Die uitkomst blijft gelden, want de controle is al gedaan",
       "Die vervalt, en het cijfer gaat tot volgend jaar van het bord",
@@ -1370,18 +1362,18 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je controleert van vloer naar systeem. Zet de stappen in volgorde.",
+     "q": "Je wilt weten of alles wat op de werkplek gebeurt ook in het systeem komt. Zet de stappen van die controle in de goede volgorde.",
      "kind": "order",
      "items": [
-      "Zeggen wat je gaat doen en waarom",
-      "Een halve dienst meekijken en noteren wat er gebeurt",
-      "De genoteerde gevallen opzoeken in het systeem",
-      "Opschrijven wat ontbreekt en welke kant het cijfer op wijkt"
+      "Vertel de ploeg wat je gaat doen en waarom",
+      "Kijk een halve dienst mee en noteer wat er gebeurt",
+      "Zoek wat je noteerde op in het systeem",
+      "Schrijf op wat daar ontbreekt en welke kant het cijfer op wijkt"
      ],
      "why": "Eerst uitleg, dan kijken, dan opzoeken. De richting weet je pas als je hebt opgezocht."
     },
     {
-     "q": "Koppel elke vondst aan wat die met het cijfer doet.",
+     "q": "Je maakt cijfers over klussen en stilstand en vindt drie soorten fouten in de gegevens. Koppel elke fout aan wat die met het cijfer doet.",
      "kind": "match",
      "pairs": [
       [
@@ -1400,7 +1392,7 @@ export default {
      "why": "Dubbel telt op, gemist haalt weg, en schatten gaat beide kanten op."
     },
     {
-     "q": "Waarmee kun je vinden wat niet in het systeem staat? Kies alle juiste antwoorden.",
+     "q": "Je vermoedt dat niet alle storingen en klussen in het onderhoudssysteem staan. Waarmee kun je vinden wat erin ontbreekt? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Meekijken op de werkplek",
@@ -1572,7 +1564,6 @@ export default {
    "said": "Wat je hoort in projecten: “De cijfers kloppen niet helemaal, maar het is wat we hebben.”",
    "recall": [
     {
-     "kind": "best",
      "q": "De actiegrens voor leveren op tijd is 95. Het bord zegt 96 en het cijfer kan een paar punten afwijken. Wat kun je het beste zeggen?",
      "options": [
       "Het cijfer is boven de grens, dus er hoeft niets te gebeuren",
@@ -1581,11 +1572,9 @@ export default {
       "De fout kan het besluit omdraaien, dus zoek uit naar welke kant"
      ],
      "answer": "De fout kan het besluit omdraaien, dus zoek uit naar welke kant",
-     "close": "Het cijfer is boven de grens, dus er hoeft niets te gebeuren",
      "why": "Vlak bij de grens kan een kleine fout het antwoord veranderen. Ver ervandaan had dat niet uitgemaakt."
     },
     {
-     "kind": "best",
      "q": "In een cijfer over wachttijd ontbreekt een hele ploeg, en dat is niet te herstellen. Het team bepaalt er de volgorde van het werk mee. Welke keuze past het beste?",
      "options": [
       "Niet meer tonen, en het team zeggen waarom het is weggehaald",
@@ -1594,7 +1583,6 @@ export default {
       "Zelf aanvullen met een schatting voor de ploeg die ontbreekt"
      ],
      "answer": "Niet meer tonen, en het team zeggen waarom het is weggehaald",
-     "close": "Tonen met een voetnoot en de volgorde erop blijven bepalen",
      "why": "Het cijfer stuurt de volgorde verkeerd en is niet te herstellen. Een voetnoot verandert niet wat mensen ermee doen."
     },
     {
@@ -1609,7 +1597,7 @@ export default {
      "why": "Die zin zegt wat mist en welke kant het op wijkt. De andere drie zeggen niet hoe je het cijfer moet lezen."
     },
     {
-     "q": "Een engineer levert maten van een onderdeel, en jullie beslissen op een krappe marge. Welke vraag stel je hem?",
+     "q": "Een engineer neemt de maten van een onderdeel op. Jullie beslissen op een krappe marge: één maat ligt vlak bij de grens van afkeuren. Welke vraag stel je hem?",
      "options": [
       "Kun je de maten nog eens nemen tot ze binnen de marge vallen?",
       "Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?",
@@ -1633,7 +1621,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "De grens is 90. Hieronder staat steeds waar de echte waarde van een cijfer kan liggen. Bij welke doet de fout ertoe? Kies alle juiste antwoorden.",
+     "q": "Een cijfer mag niet onder de 90 komen, anders moet er iets gebeuren. Door meetfouten weet je alleen tussen welke waarden het echte cijfer ligt. Bij welke uitkomsten maakt die fout uit voor het besluit? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "67 tot 73",
@@ -1650,7 +1638,7 @@ export default {
      "why": "In die drie ligt de grens van 90 binnen wat mogelijk is. De andere liggen er in hun geheel onder of boven."
     },
     {
-     "q": "Koppel elke toestand aan de keuze die erbij past.",
+     "q": "Een cijfer waar een team op stuurt blijkt niet helemaal te kloppen. Wat je met het cijfer doet, hangt af van hoe erg dat is. Koppel elke toestand aan de juiste keuze.",
      "kind": "match",
      "pairs": [
       [
@@ -1673,7 +1661,6 @@ export default {
      "why": "De keuze hangt af van twee dingen: verandert de fout het besluit, en kun je hem herstellen."
     },
     {
-     "kind": "best",
      "q": "Je hebt 20 willekeurig gekozen werkbonnen nagekeken en geen fout gevonden. Wat zeg je het beste tegen de manager?",
      "options": [
       "We vonden niets, maar een deel van de bonnen kan nog fout zijn",
@@ -1682,7 +1669,6 @@ export default {
       "Het percentage fouten is nul, dat kunnen we zo op het bord zetten"
      ],
      "answer": "We vonden niets, maar een deel van de bonnen kan nog fout zijn",
-     "close": "Twintig bonnen zeggen niets, we moeten de hele stapel nakijken",
      "why": "Twintig schone bonnen is goed nieuws, geen bewijs. Of dat genoeg is, hangt af van het besluit."
     },
     {
@@ -1857,7 +1843,6 @@ export default {
      "why": "Een risicoscore is een oordeel. Is er aan het werk niets veranderd, dan is alleen het oordeel verschoven."
     },
     {
-     "kind": "best",
      "q": "Auditor Sam geeft een lijn een 4, auditor Noor geeft dezelfde lijn diezelfde ochtend een 2. Wat is het beste voorstel?",
      "options": [
       "Het gemiddelde van de twee nemen en dat als score melden",
@@ -1866,11 +1851,10 @@ export default {
       "Samen een plek scoren en de omschrijving aanscherpen"
      ],
      "answer": "Samen een plek scoren en de omschrijving aanscherpen",
-     "close": "Het gemiddelde van de twee nemen en dat als score melden",
      "why": "Het verschil vertelt dat de omschrijving ruimte laat. Een gemiddelde verstopt dat, en het volgende verschil komt terug."
     },
     {
-     "q": "Na een wissel van auditor springen de scores van de afdelingen tegelijk een punt omhoog. Welke lezing is het voorzichtigst?",
+     "q": "Sinds kort geeft een andere auditor de netheidsscores van de werkplekken. Meteen liggen de scores van alle afdelingen een punt hoger. Welke uitleg is het voorzichtigst?",
      "options": [
       "De nieuwe auditor scoort mogelijk ruimer, dus vergelijk niet zomaar",
       "De afdelingen hebben tegelijk opgeruimd, dus dat mag gevierd worden",
@@ -1891,10 +1875,9 @@ export default {
      ],
      "answer": "Kijk eerst wie de andere 20 procent zijn en of die anders denken",
      "close": "Met 80 procent is de 8,2 betrouwbaar genoeg om op te sturen",
-     "why": "Een hoge respons helpt, maar sluit niets uit. Zijn juist de ontevreden klanten stil, dan is 8,2 te mooi."
+     "why": "Je weet nog niet wie er zwijgt. Zijn dat juist de ontevreden klanten, dan is 8,2 te mooi. Een respons van 80 procent is hoog, en erop sturen is goed zodra je hebt gezien dat de anderen er niet anders over denken."
     },
     {
-     "kind": "best",
      "q": "Een manager wil teamleiders een doel geven op de netheidsscore van hun eigen afdeling. Wat is het beste voorstel?",
      "options": [
       "Het doel invoeren en de teamleiders elkaars afdeling laten scoren",
@@ -1903,7 +1886,6 @@ export default {
       "Het doel invoeren met een hogere norm, zodat opruimen meer loont"
      ],
      "answer": "Eerst bespreken, en een doel pas als de beoordelaars het eens zijn",
-     "close": "Het doel invoeren en de teamleiders elkaars afdeling laten scoren",
      "why": "Zonder overeenstemming meet het doel ook wie scoorde. Elkaar scoren lost dat niet op en voegt een belang toe."
     }
    ],
@@ -1946,7 +1928,6 @@ export default {
      "why": "Elke situatie vraagt eerst naar de mens achter het cijfer: wie oordeelde, en wie zweeg."
     },
     {
-     "kind": "best",
      "q": "Een team vindt de auditscore oneerlijk en wil ermee stoppen. Wat is het beste voorstel?",
      "options": [
       "Stoppen met de score, want een oordeel overtuigt het team niet",
@@ -1955,7 +1936,6 @@ export default {
       "Samen bepalen wat een 2 en een 4 zijn en erover in gesprek gaan"
      ],
      "answer": "Samen bepalen wat een 2 en een 4 zijn en erover in gesprek gaan",
-     "close": "De score houden en uitleggen dat de auditor er verstand van heeft",
      "why": "Zo wordt het oordeel navolgbaar en blijft het gesprek bestaan. Stoppen of verstoppen haalt dat weg."
     }
    ],
@@ -2115,20 +2095,20 @@ export default {
      "why": "De regel bestaat en staat opgeslagen. Dan is de kans groot dat een filter of periode hem overslaat."
     },
     {
-     "q": "Je loopt de 42 minuten stilstand op het bord terug. Zet wat je nakijkt in de goede volgorde.",
+     "q": "Op het bord staat dat een lijn in één dienst 42 minuten stillag. Je wilt weten of dat klopt en waar het getal vandaan komt. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
-      "Welke berekening tot de 42 minuten leidde",
-      "Welke regels in het systeem meetelden",
-      "Hoe en wanneer de operator ze invoerde",
-      "Wat er die dienst op de lijn gebeurde"
+      "Zoek uit met welke optelling het bord aan 42 komt",
+      "Open de regels die in die optelling zitten",
+      "Vraag de operator hoe en wanneer hij die regels invulde",
+      "Toets wat hij vertelt aan wat er op die tijden op de lijn gebeurde"
      ],
      "why": "Teruglopen begint bij de uitkomst en eindigt bij wat er op de vloer is gebeurd."
     }
    ],
    "practice": [
     {
-     "q": "Een netbeheerder meet hoeveel storingen op tijd zijn verholpen. Koppel elke stap aan wat daar misging.",
+     "q": "Bij een netbeheerder gaat een cijfer (welk deel van de storingen op tijd is verholpen) van monteur naar systeem, dan door een berekening naar het bord. Koppel elke stap aan wat daar misging.",
      "kind": "match",
      "pairs": [
       [
@@ -2151,7 +2131,7 @@ export default {
      "why": "Elke stap heeft zijn eigen soort verlies, en daarmee zijn eigen persoon aan wie je iets vraagt."
     },
     {
-     "q": "Het percentage aansluitingen dat op tijd was, lijkt over het hele kwartaal te mooi. Je hebt één uur. Wat doe je?",
+     "q": "Een dashboard zegt welk deel van de nieuwe stroomaansluitingen dit kwartaal op tijd klaar was. Het lijkt te mooi. Je hebt één uur om na te gaan of er iets mis is. Wat doe je?",
      "options": [
       "Het kwartaal nog eens uitrekenen met dezelfde uitdraai",
       "Eén dag uit dat kwartaal terugvolgen tot het werk zelf",
@@ -2308,7 +2288,7 @@ export default {
      ],
      "answer": "Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status",
      "close": "Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb",
-     "why": "Regels, periode, velden en filter staan vast. Alle kolommen vragen lijkt veilig, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten."
+     "why": "Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten."
     },
     {
      "q": "Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?",
@@ -2346,15 +2326,15 @@ export default {
    ],
    "practice": [
     {
-     "q": "De uitdraai is binnen. Zet de stappen in een logische volgorde.",
+     "q": "Je krijgt een bestand met regels uit het systeem en wilt er een cijfer mee berekenen. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
       "Bewaar het bestand zoals je het kreeg",
-      "Vergelijk het totaal met wat mensen kennen",
-      "Zoek in een kopie naar lege en vreemde waarden",
-      "Reken je cijfer uit"
+      "Controleer in een kopie het totaal en de lege en vreemde waarden",
+      "Reken met die gecontroleerde kopie je cijfer uit",
+      "Schrijf bij het cijfer wat je uit die kopie hebt weggelaten"
      ],
-     "why": "Eerst het origineel veiligstellen, dan de grove fout zoeken, dan de losse regels en pas daarna rekenen."
+     "why": "Eerst het origineel veiligstellen, dan in een kopie grove en kleine fouten zoeken, dan rekenen. Wie later vraagt wat je wegliet, kan het dan terugzien."
     },
     {
      "q": "Je hebt een uitdraai van storingen in juni gesorteerd. Wat vraag je na voordat je rekent? Kies alle juiste antwoorden.",
@@ -2549,7 +2529,7 @@ export default {
      ],
      "answer": "Een paar van de 30 navragen om te zien wat ze gemeen hebben",
      "close": "De 30 stuk voor stuk tot op de bodem uitzoeken voor je iets meldt",
-     "why": "Een kleine greep uit de stapel wijst vaak al de oorzaak aan. Alles uitzoeken kan later nog, als het nodig blijkt."
+     "why": "Een kleine greep uit de stapel wijst vaak al de oorzaak aan, en die kun je dan voor alle 30 oplossen. Alles uitzoeken past als het er maar een paar zijn, of als de greep geen gedeelde oorzaak laat zien."
     },
     {
      "q": "De directie vraagt wanneer klanten weer stroom hadden. De meting in het net en het veld “klaar” op de werkorder verschillen vaak een uur. Welke bron stel je voor?",
@@ -2610,7 +2590,7 @@ export default {
      "why": "Eerst op nummer koppelen, dan de velden vergelijken. Zo komt elke order in precies één stapel."
     },
     {
-     "q": "Welke vragen helpen je kiezen welke bron leidt bij een besluit? Kies alle juiste antwoorden.",
+     "q": "Twee systemen geven een ander cijfer over hetzelfde. Je moet kiezen op welke van de twee het team een besluit neemt. Welke vragen helpen daarbij? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Wie voert het in, en op welk moment?",
@@ -2627,13 +2607,13 @@ export default {
      "why": "Een bron kies je op hoe hij ontstaat en waarvoor je hem gebruikt, niet op status of uitkomst."
     },
     {
-     "q": "Twee lijsten verschillen en je gaat ze vergelijken. Zet de stappen in de goede volgorde.",
+     "q": "Het planningssysteem en de lijst van de teamleider tellen niet evenveel klussen. Je wilt weten waar het verschil vandaan komt. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
-      "Kijk of periode en filter gelijk staan",
-      "Koppel de regels op een gedeeld nummer",
-      "Verdeel de regels over de vier stapels",
-      "Zoek en tel de oorzaken per stapel"
+      "Kijk of beide lijsten dezelfde periode en hetzelfde filter hebben",
+      "Zoek in beide lijsten de regels met hetzelfde klusnummer bij elkaar",
+      "Verdeel de regels daarna in vier stapels: gelijk, verschillend, alleen in de ene lijst, alleen in de andere",
+      "Zoek per stapel de oorzaken en tel ze"
      ],
      "why": "Eerst het grove verschil uitsluiten, dan koppelen, dan sorteren en pas dan verklaren."
     }
@@ -2786,7 +2766,6 @@ export default {
      "why": "Wie niet kan zien waarom een getal verschoof, weet ook niet welke andere getallen kunnen verschuiven."
     },
     {
-     "kind": "best",
      "q": "Een regiomanager wordt afgerekend op de hersteltijd en wil als enige de tijden kunnen corrigeren. Wat is het beste voorstel?",
      "options": [
       "Hij doet voorstellen, en een ander controleert ze en voert ze door",
@@ -2795,11 +2774,10 @@ export default {
       "IT voert de wijziging in die hij aanlevert, dan komt hij niet in het systeem"
      ],
      "answer": "Hij doet voorstellen, en een ander controleert ze en voert ze door",
-     "close": "Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan",
      "why": "Zijn kennis blijft nodig, maar niet als enige. Alles bevriezen laat bekende fouten staan. Wie alleen invoert wat hij aanlevert, controleert niets."
     },
     {
-     "q": "Een planner corrigeert de eindtijd van een storing. Wat hoort er in het spoor? Kies alle juiste antwoorden.",
+     "q": "Een planner verandert in het systeem het tijdstip waarop een stroomstoring voorbij was. Later moet iedereen kunnen nagaan wat er is gebeurd. Wat leg je daarvoor vast? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "De eindtijd van vóór de wijziging",
@@ -2831,13 +2809,13 @@ export default {
    ],
    "practice": [
     {
-     "q": "“Zet die klus even op vorige week.” Zet in de goede volgorde wat je doet.",
+     "q": "Je manager vraagt over een klus die als deze week klaar in het systeem staat: “Zet die even op vorige week.” Zet in de goede volgorde wat je doet.",
      "kind": "order",
      "items": [
-      "Vraag wat er echt gebeurd is",
-      "Kijk het na bij de bron",
-      "Corrigeer als het fout stond, anders niet",
-      "Schrijf de toelichting voor het overleg"
+      "Vraag wanneer de klus volgens de betrokkenen echt klaar was",
+      "Kijk bij de bron of dat antwoord klopt",
+      "Verander de datum alleen als die daaruit fout blijkt",
+      "Schrijf voor het overleg op wat je deed en waarom"
      ],
      "why": "Eerst de feiten, dan pas de beslissing over het cijfer, en daarna het verhaal erbij."
     },
@@ -2976,7 +2954,7 @@ export default {
    "said": "Wat je hoort bij de klant: “Gemiddeld doen we er 20 dagen over.”",
    "recall": [
     {
-     "q": "Op een bord staat alleen “gemiddelde doorlooptijd 12 dagen”. Wat kun je met zekerheid niet uit dat ene getal halen?",
+     "q": "Op een bord staat alleen “gemiddelde doorlooptijd 12 dagen”, gemeten van bestelling tot levering. Welk van deze dingen kun je niet uit dat ene getal halen?",
      "options": [
       "Dat de doorlooptijd in dagen is geteld en niet in uren",
       "Hoe lang de orders samen gemiddeld hebben geduurd",
@@ -3028,7 +3006,7 @@ export default {
    "practice": [
     {
      "kind": "match",
-     "q": "Koppel elke beschrijving aan de vorm die erbij past.",
+     "q": "Je zet voor een soort werk op een rij hoe lang elke klus duurde. Koppel elke beschrijving van die tijden aan de naam van de vorm.",
      "pairs": [
       [
        "Vrijwel alle gevallen liggen vlak bij elkaar",
@@ -3046,7 +3024,6 @@ export default {
      "why": "Dicht bijeen is voorspelbaar. Een lange staart vraagt om de uitschieters. Twee groepen vragen om de vraag wat hen onderscheidt."
     },
     {
-     "kind": "best",
      "q": "Een manager vraagt je om “gemiddeld 20 dagen” in het verslag voor de directie te zetten. Wat is het beste eerste antwoord?",
      "options": [
       "“Zeker, ik zet er 20 dagen in, want dat is het gemiddelde.”",
@@ -3055,7 +3032,6 @@ export default {
       "“Liever niet, een gemiddelde geeft een vals beeld.”"
      ],
      "answer": "“Mag ik de losse gevallen zien, dan weet ik wat ik vertel.”",
-     "close": "“Zeker, ik zet er 20 dagen in, want dat is het gemiddelde.”",
      "why": "De losse gevallen laten zien of het getal een eerlijk beeld geeft. Ongezien overnemen kan misleiden, en geen van beide samenvattingen is op zichzelf eerlijk of vals."
     }
    ],
@@ -3235,7 +3211,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Je schrijft een weekregel over levertijden. Wat zet je erbij? Kies alle juiste antwoorden.",
+     "q": "Je stuurt elke week één regel aan je manager: welk percentage van de orders op tijd is geleverd. Wat zet je erbij, zodat hij niet te snel tevreden is? Kies alle juiste antwoorden.",
      "options": [
       "Hoeveel orders achter het percentage zitten",
       "Of open orders al over de beloofde tijd zijn",
@@ -3263,7 +3239,7 @@ export default {
      ],
      "answer": "“De mediaan; en ik zet de traagste gevallen ernaast.”",
      "close": "“Het gemiddelde, want daarin telt de hele reeks mee.”",
-     "why": "Bij uitschieters zegt de mediaan beter wat normaal is, en de traagste gevallen laten zien wat er ook gebeurt. Het gemiddelde wordt meegetrokken."
+     "why": "Een paar klanten wachtten extreem lang, en die trekken het gemiddelde mee. De mediaan zegt dan beter wat normaal is, en de traagste gevallen laten zien wat er ook gebeurt. Het gemiddelde is een goed antwoord als er geen uitschieters zijn."
     },
     {
      "q": "Een teamleider zegt: “Laat de open orders weg, die zijn nog niet klaar.” Wat antwoord je?",
@@ -3434,7 +3410,7 @@ export default {
    "said": "Wat je hoort bij de klant: “Het percentage is gezakt, dus de ploeg doet het slechter.”",
    "recall": [
     {
-     "q": "Beide soorten werk verbeterden, maar het totaal daalde. Wat is de meest waarschijnlijke verklaring om na te kijken?",
+     "q": "Een ploeg doet makkelijke en moeilijke klussen. Bij allebei ging het percentage op tijd omhoog, maar het percentage over alle klussen samen ging omlaag. Wat is de meest waarschijnlijke verklaring om na te kijken?",
      "options": [
       "Het aandeel van het moeilijke werk is flink toegenomen",
       "De beide soorten zijn stiekem allebei slechter geworden",
@@ -3446,7 +3422,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Een manager wijst op een gedaald totaalpercentage. Wat vraag je op? Kies alle juiste antwoorden.",
+     "q": "Een manager zegt: “Van al onze klussen samen was een kleiner deel op tijd dan vorige maand.” Er zijn verschillende soorten werk. Wat vraag je op om dat te begrijpen? Kies alle juiste antwoorden.",
      "options": [
       "Het percentage per soort werk in beide periodes",
       "Het aantal gevallen per soort werk in beide periodes",
@@ -3473,7 +3449,7 @@ export default {
      "why": "Ploeg A heeft vijf keer zoveel klussen en weegt dus zwaarder. Het gemiddelde van 90 en 50 doet alsof ze even groot zijn."
     },
     {
-     "q": "Twee ploegen hebben elk een 90e percentiel van hun doorlooptijd. Hoe krijg je er één voor beide ploegen samen?",
+     "q": "Elke ploeg weet binnen hoeveel dagen 90 procent van haar klussen klaar is. Die grens heet het 90e percentiel. Hoe bereken je die grens voor twee ploegen samen?",
      "options": [
       "Je neemt het gemiddelde van de twee percentielen",
       "Je telt de ploeg met de meeste klussen zwaarder mee",
@@ -3485,18 +3461,18 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Koppel elke situatie aan wat je doet om het eerlijk te tonen.",
+     "q": "Je wilt cijfers over twee soorten werk of twee ploegen eerlijk op het bord zetten. Koppel elk geval aan wat je dan doet.",
      "pairs": [
       [
        "Het totaal daalt terwijl beide soorten stijgen",
        "De mix per soort laten zien"
       ],
       [
-       "Twee percentages van ongelijk grote groepen",
+       "Eén percentage voor twee ongelijk grote groepen",
        "De aantallen optellen en dan delen"
       ],
       [
-       "Twee percentielen van twee ploegen",
+       "Eén percentiel voor twee ploegen samen",
        "Opnieuw rekenen op de losse gevallen"
       ]
      ],
@@ -3506,7 +3482,7 @@ export default {
    "practice": [
     {
      "kind": "best",
-     "q": "De directie vraagt één cijfer voor op tijd, maar de mix verschuift elke maand. Wat is het beste voorstel?",
+     "q": "De directie vraagt één cijfer: welk deel van alle klussen was op tijd. Het aandeel makkelijke en moeilijke klussen verschuift elke maand. Wat is het beste voorstel?",
      "options": [
       "Het totaal los, omdat de directie daar om vraagt",
       "Het totaal met de groepen en de aantallen ernaast",
@@ -3515,7 +3491,7 @@ export default {
      ],
      "answer": "Het totaal met de groepen en de aantallen ernaast",
      "close": "Het totaal los, omdat de directie daar om vraagt",
-     "why": "Het totaal beantwoordt de vraag, de groepen en aantallen laten zien waarom het beweegt. Een gemiddelde van percentages is een verkeerd totaal."
+     "why": "Het totaal beantwoordt de vraag, de groepen en aantallen laten zien waarom het beweegt. Het totaal alleen is genoeg als de mix gelijk blijft, maar die verschuift hier elke maand. Een gemiddelde van percentages is een verkeerd totaal."
     },
     {
      "q": "De teamleider zegt: “Mijn twee soorten klussen gaan allebei beter.” Toch zakte het totaal. Wat zeg je?",
@@ -3716,7 +3692,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Na een wissel van samenvatting wil je een eerlijk bord. Wat hoort erop? Kies alle juiste antwoorden.",
+     "q": "Op het bord stond steeds de gemiddelde levertijd. Vanaf deze maand staat er de mediaan, de middelste waarde. Wat zet je erbij, zodat het eerlijk blijft? Kies alle juiste antwoorden.",
      "options": [
       "Het gemiddelde en de mediaan naast elkaar voor een tijd",
       "Een markering bij de maand waarin is gewisseld",
@@ -3732,7 +3708,7 @@ export default {
      "why": "Beide samenvattingen, de markering en de reden laten zien waar de sprong vandaan komt. Zonder de oude maanden, of met één samenvatting, ziet niemand dat."
     },
     {
-     "q": "Je denkt dat een manager de wissel bewust koos om beter te lijken. Met wie bespreek je dat?",
+     "q": "Een manager van de klant liet op het bord het gemiddelde vervangen door de mediaan, waardoor zijn levertijd korter lijkt. Je vermoedt dat hij dat bewust deed. Met wie bespreek je dat?",
      "options": [
       "Met niemand; je laat het bord zoals het nu is",
       "Met de ploeg van de manager, om steun te verzamelen",
@@ -3757,7 +3733,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "De directeur wil alleen het nieuwe, mooiere getal tonen. Wat is het beste voorstel?",
+     "q": "Sinds juli wordt de levertijd anders berekend en daardoor lijkt die korter. De directeur wil voortaan alleen het nieuwe getal tonen. Wat is het beste voorstel?",
      "options": [
       "“Zet drie maanden het oude ernaast, met de reden erbij.”",
       "“Goed, het nieuwe getal is duidelijk genoeg, meer is niet nodig.”",
@@ -3766,7 +3742,7 @@ export default {
      ],
      "answer": "“Zet drie maanden het oude ernaast, met de reden erbij.”",
      "close": "“Goed, het nieuwe getal is duidelijk genoeg, meer is niet nodig.”",
-     "why": "Een tijdlang beide laat zien wat de wissel deed en waarom. Alleen het ene of het andere laat de vraag liggen."
+     "why": "Een tijdlang beide laat zien wat de wissel deed en waarom. Alleen het nieuwe getal is genoeg als iedereen de wissel kent. Tot die tijd lijkt het mooiere getal een verbetering, terwijl er alleen anders geteld is."
     }
    ],
    "situation": {

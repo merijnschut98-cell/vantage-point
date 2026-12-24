@@ -145,7 +145,7 @@ export default {
           why: 'Je geeft eerlijk antwoord, en daarna ben je weer bij je onderwerp. “Kun je het zien?” is een begrijpelijke vraag, maar dan ga je de zaal in terwijl je aan je gezicht denkt. Zeg je het straks tegen iedereen, dan begin je bij je zenuwen.',
         },
         {
-          q: 'Vooraf gaf je jezelf een 8 voor zenuwen. Bij het terugluisteren hoor je een 5. Alleen je eerste zin gaat veel te snel. Wat doe je bij de tweede opname?',
+          q: 'Je nam een korte update op. Vooraf dacht je dat je zenuwen als een 8 van 10 zouden klinken; bij het terugluisteren hoor je een 5. Alleen je eerste zin gaat veel te snel. Wat doe je bij de tweede opname?',
           hint: 'Eén ding viel op. Hoeveel moet je dan veranderen?',
           options: [
             'Je begint pas met opnemen als je je rustiger voelt',
@@ -300,7 +300,7 @@ export default {
           why: 'De paraplu en de want zie je voor je, en je zegt ze zonder struikelen. “Het doel is het centraliseren” zegt hetzelfde in schrijftaal. En “we gaan het hebben over” noemt het onderwerp, niet wat er verandert.',
         },
         {
-          q: 'Je tas staat nog op tafel en je hebt een kabel in je hand. Acht mensen worden stil. Zet je vaste start in de goede volgorde.',
+          q: 'Je gaat een overleg openen. Je tas staat nog op tafel en je hebt een kabel in je hand. Acht mensen worden stil. Zet je stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Wat moet klaar zijn voordat je iemand aankijkt? En wat komt pas als je iemand hebt?',
           items: [
@@ -336,7 +336,7 @@ export default {
           why: 'Het lawaai is dan weg, en iedereen hoort je begin in één keer goed. Samenvatten voor de laatkomer is vriendelijk, maar na twee zinnen valt er weinig samen te vatten, en de rest wacht op jou. Een grapje kan, als je daarna toch weer bij je eerste zin begint.',
         },
         {
-          q: 'In je ronde hoor je vijf keer ‘eh’, telkens vlak vóór een nieuwe zin. Morgen open je een overleg. Wat neem je mee?',
+          q: 'Je oefende hardop een praatje van een minuut. In de opname hoor je vijf keer ‘eh’, telkens vlak vóór een nieuwe zin. Morgen open je een overleg. Wat doe je dan anders?',
           hint: 'Op welke plek zit het? Wat zou daar kunnen staan?',
           options: [
             'Je leert je hele opening uit je hoofd, dan valt er geen gat',
@@ -359,7 +359,7 @@ export default {
           ],
           answer: '“Tot elf uur. Pak een stift, we beginnen met jouw ritten.”',
           close: '“Tot elf uur. Komt dat uit, of moet je eerder weg?”',
-          why: 'Hij krijgt zijn tijd en een stift, en jij bent weer op gang. Vragen of het uitkomt is beleefd, maar de tijd stond al in de uitnodiging. Je opent er een gesprek over de duur mee, terwijl er zeven anderen wachten. “Ik houd het kort” is geen tijd.',
+          why: 'Hij krijgt zijn tijd en een stift, en jij bent weer op gang. Vragen of het uitkomt is beleefd, en goed als de tijd nog niet bekend was. Hier stond die in de uitnodiging, en je opent er een gesprek over de duur mee. “Ik houd het kort” is geen tijd.',
         },
       ],
       practice: [
@@ -537,7 +537,7 @@ export default {
           why: 'Heb je je laatste zin nog, dan is die de kortste weg. Is de tijd bijna op, dan gaat de kern voor. En als iedereen het al ziet, is een gewone zin rustiger dan doen alsof.',
         },
         {
-          q: 'Je sprong naar je kernzin, en de stuurgroep wil ja zeggen tegen de deur. Dan weet je weer wat je vergat: de spuiterij ligt twee dagen stil. Wat zeg je?',
+          q: 'Je was de draad kwijt en ging meteen naar je belangrijkste punt. De stuurgroep wil al ja zeggen. Dan weet je weer wat je oversloeg: door je plan ligt de spuiterij twee dagen stil. Wat zeg je?',
           hint: 'Waar zeggen ze nu eigenlijk ja tegen?',
           options: [
             '“Fijn. Wat het voor de spuiterij betekent, mail ik jullie vandaag.”',
@@ -563,7 +563,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een vriend vertelt een mop. “Loopt een pinguïn een café binnen, gaat aan de bar zitten, en…” Hij is de rest kwijt. Hoe pakt hij terug?',
+          q: 'Een vriend vertelt een mop: “Loopt een pinguïn een café binnen, gaat aan de bar zitten, en…” Dan is hij even de rest van de mop kwijt. Hoe vertelt hij het best verder?',
           hint: 'Wat was het laatste wat de pinguïn deed?',
           options: [
             '“Dus die pinguïn zit daar, aan de bar, met zijn korte pootjes…”',
@@ -575,7 +575,7 @@ export default {
           why: 'Hij houdt de pinguïn aan de bar, en ondertussen zoekt hij de clou. Helemaal opnieuw beginnen helpt soms ook, maar dan staat hij straks op precies dezelfde plek stil. De clou is nooit gevonden.',
         },
         {
-          q: 'Een paar collega’s bedenken een noodzin voor hun volgende presentatie. Welke kunnen ermee vooruit? Kies alle juiste antwoorden.',
+          q: 'Een paar collega’s bedenken vooraf een zin voor als ze tijdens een presentatie de draad kwijt zijn. Met welke zinnen kunnen ze goed verder? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Zeg de zin hardop. Weet de zaal daarna dat het zo verdergaat?',
           options: [
@@ -805,7 +805,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een ober laat bij tafel vier een kom soep vallen. Het is opgeruimd. Dan loopt hij naar tafel vijf, waar ze alles hebben gezien. Waarmee begint hij?',
+          q: 'Een ober laat bij tafel vier een kom soep vallen. Het is opgeruimd. Dan loopt hij naar tafel vijf, waar ze alles zagen. Hij wil dat hun avond niet over de soep gaat. Waarmee begint hij?',
           hint: 'Waarvoor zijn de mensen aan tafel vijf gekomen?',
           options: [
             '“Sorry van daarnet. Ik schrok er zelf ook behoorlijk van.”',
@@ -822,7 +822,7 @@ export default {
           hint: 'Vraag bij elk ding: wie heeft hier last van, en wanneer?',
           pairs: [
             ['Een monteur rijdt om twaalf uur naar het adres dat jij fout doorgaf', 'Nu bellen'],
-            ['Je beloofde de directeur een lijst vóór vijf uur', 'Op je sluitbriefje, met een tijd erbij'],
+            ['Je beloofde de directeur een lijst vóór vijf uur', 'Opschrijven, met een tijd erbij'],
             ['Iemand zuchtte toen jij begon te praten', 'Tot vanavond laten liggen, als je het dan nog weet'],
           ],
           why: 'De monteur staat straks voor de verkeerde deur, dus die belt niemand te vroeg. De lijst heeft tijd, maar wel een grens. En die zucht? Misschien had zijn trein vertraging.',

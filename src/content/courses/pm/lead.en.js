@@ -191,7 +191,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A shift lead who does not report to you thinks your measurement is pointless. What is the best way to win their commitment?',
           options: [
             'Show them their own breakdowns in your measurement and ask them to look with you',
@@ -200,7 +199,6 @@ export default {
             'Praise them warmly for their work and let the subject rest for a good while afterwards',
           ],
           answer: 'Show them their own breakdowns in your measurement and ask them to look with you',
-          close: 'Ask the sponsor to make the measurement compulsory for the crew, so nobody can skip it',
           why: 'Their own figures and their own question build commitment. Via the sponsor you get compliance at best and spend authority that runs out.',
         },
       ],
@@ -409,7 +407,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each principle to what it says.',
+          q: 'Cialdini described principles that make people open to persuasion. Match each principle to what it says.',
           pairs: [
             [
               'Social proof',
@@ -432,7 +430,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'You want a planning team to try a new weekly form. Which sentences are honest persuasion? Select all that apply.',
+          q: 'You want a planning team to try a new weekly form. What a sentence says in brackets is not true; the rest is. Which sentences are honest persuasion? Select all that apply.',
           options: [
             'The other teams have already said yes and you are behind (when that is not so)',
             'The Region North team has used it for a while; their planner is happy to tell you how it went',
@@ -450,7 +448,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A maintenance technician is unsure about using the new breakdown card. What is the best way to persuade them honestly?',
           options: [
             'Let them talk to a technician on another line who already uses the card',
@@ -459,7 +456,6 @@ export default {
             'Give them one compliment after another until they finally say yes to the card',
           ],
           answer: 'Let them talk to a technician on another line who already uses the card',
-          close: 'Let them hear that the director expects the technician to use the card',
           why: 'A colleague who really uses it is true and can be checked. The director’s authority buys compliance, scarcity without grounds and compliments to get a yes are manipulation.',
         },
       ],
@@ -692,7 +688,7 @@ export default {
           pairs: [
             [
               'Help',
-              'You take over a planner’s weekly report',
+              'You help a planner who is stuck in their planning file',
             ],
             [
               'Information',
@@ -704,7 +700,7 @@ export default {
             ],
             [
               'Time saved',
-              'You prepare the data a planner would otherwise collect by hand',
+              'You remove a double entry, so a planner has two hours left over every week',
             ],
           ],
           why: 'Currency is anything the other person values and you can give: taking work off their hands, early news, recognition with the directors and saved time.',
@@ -712,7 +708,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'You want a planner to back a proposal in the group meeting, but they are still unsure. What is the best preparation?',
           options: [
             'Ask them in private beforehand what saying yes gives them and fit your proposal to that',
@@ -721,7 +716,6 @@ export default {
             'Mail the proposal round beforehand with a request for any objections',
           ],
           answer: 'Ask them in private beforehand what saying yes gives them and fit your proposal to that',
-          close: 'Ask the sponsor to back the proposal in the meeting, so the planner sees the support',
           why: 'Alone, the planner can voice doubts and think along; in the group the planner will defend their position. The sponsor’s authority buys compliance at best and borrows credit.',
         },
       ],
@@ -958,7 +952,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Your sponsor cancels a meeting for the third time and lets a deputy run the steering committee. What is the best next step?',
           options: [
             'Ask whether this project is still in their top three and agree anew',
@@ -967,7 +960,6 @@ export default {
             'Ask the deputy to take over the sponsor’s role on the project',
           ],
           answer: 'Ask whether this project is still in their top three and agree anew',
-          close: 'Replace the sponsor with a second senior backer straight away',
           why: 'First find out whether the attention is really gone, then make agreements. A second backer is good as an addition, but replacing the sponsor at once skips that question and damages the relationship you still need.',
         },
       ],
@@ -1141,7 +1133,7 @@ export default {
           why: 'Behaviour is observable; the others are interpretations people will defend against.',
         },
         {
-          q: 'What do you do right after giving the SBI?',
+          q: 'You give a colleague feedback with SBI. You name the situation, their behaviour and what it caused. What do you do right after?',
           options: [
             'Ask a question about how they saw it, and listen',
             'Give your solution, so they know what to change',
@@ -1175,7 +1167,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each situation to the conclusion.',
+          q: 'You want your feedback and praise to a colleague to achieve something. Match each moment or compliment to what fits it.',
           pairs: [
             [
               'Just before the other person must present',
@@ -1219,7 +1211,7 @@ export default {
           ],
           answer: 'What should I do differently next session?',
           close: 'What went well in your view, and what less well?',
-          why: 'A tip for next time is concrete and safe to give. Asking for a verdict or for good and bad invites a polite answer.',
+          why: 'Being honest about someone else is hard. A tip for next time does not have to be a judgement, so you get one more easily, and you can use it at once. Asking what went well and less well suits someone who knows you well and speaks freely; otherwise you often get a polite answer.',
         },
       ],
       situation: {
@@ -1438,7 +1430,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each box of the model to what it lacks.',
+          q: 'Kim Scott sorts feedback into four boxes, by whether you care about someone and whether you dare to challenge them. Match each box to what it lacks.',
           pairs: [
             [
               'Obnoxious aggression',
@@ -1473,8 +1465,8 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A colleague hands in a report with a clear calculation error on the summary page. What is the best way to say so?',
+          kind: 'best',
           options: [
             'Say you care, point to the error specifically and ask what would help',
             'Quietly fix the error, so the colleague need not worry',
@@ -1483,7 +1475,7 @@ export default {
           ],
           answer: 'Say you care, point to the error specifically and ask what would help',
           close: 'Point to the error specifically, but without saying you mean well by the colleague',
-          why: 'Care and a specific pointer together are Radical Candor. Only naming the error lacks the care, staying silent lacks the challenge, and “sloppy” is a label.',
+          why: 'An error on the summary page is painful. If you add that you mean well, the colleague can hear it and act on it: that is Radical Candor. Only pointing to the error is enough when the colleague already knows you are on their side. Staying silent does not help, and “sloppy” is a label.',
         },
       ],
       situation: {
@@ -1642,7 +1634,7 @@ export default {
       said: 'What you hear in projects: “I’d like to talk about Monday. I don’t think we see it the same way, and I want to hear how you look at it.”',
       recall: [
         {
-          q: 'A conversation stalls because you keep getting defensive. Which of the three conversations is usually at play?',
+          q: 'Stone and Heen see three conversations running through every difficult one. You keep getting defensive. Which conversation is mainly at play?',
           options: [
             'The what-happened conversation: who is right about the facts',
             'The agenda conversation: what gets discussed first',
@@ -1664,7 +1656,7 @@ export default {
           why: 'It names the difference without blaming, so both sides can start from it.',
         },
         {
-          q: 'Someone’s remark hurt your project. What do you speak about, and what do you ask about?',
+          q: 'A remark by a colleague hurt your project and you are going to talk to them. What do you tell them about, and what do you ask about?',
           options: [
             'You state their intent, you ask about the facts',
             'You speak about your impact, you ask about their intent',
@@ -1703,7 +1695,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the close of the conversation in the right order.',
+          q: 'You had a difficult conversation with a colleague and want to close it well. Put the steps in the right order.',
           items: [
             'Agree who does what by when',
             'Agree how you will check it',
@@ -1724,7 +1716,7 @@ export default {
           ],
           answer: '“You sound frustrated. What’s going on?”',
           close: '“I understand it is busy, but I really need the data.”',
-          why: 'You name a visible emotion, so the other feels heard. Making your own point at once leaves the frustration standing, and so does pretending you heard nothing.',
+          why: 'The sigh says something is going on, and you do not know yet what. If you name it, the planner feels heard and you hear the reason. Showing understanding and repeating your request is fine when you already know it is only a busy day; now you fill it in yourself and the rest stays unsaid.',
         },
       ],
       situation: {
@@ -1883,7 +1875,7 @@ export default {
       said: 'What you hear in projects: “Thanks. Can you give me an example, so I know what to change?”',
       recall: [
         {
-          q: 'You get feedback and think: “Who are they to tell me that? They’re never on the floor.” Which trigger is this?',
+          q: 'You get feedback and think: “Who are they to tell me that? They’re never on the floor.” Stone and Heen name reasons (triggers) why you reject feedback. Which one is at play?',
           options: [
             'The truth trigger',
             'The identity trigger',
@@ -1928,20 +1920,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A colleague calls your analysis “too theoretical”. What helps against the truth trigger? Select all that apply.',
+          q: 'A colleague calls your analysis “too theoretical” and you think at once: that is not true (the truth trigger). What helps then? Select all that apply.',
           options: [
             'Ask what the colleague saw that made it come across so',
             'Refute the label at once with your preparation',
             'Ask how the colleague would have seen it done differently',
             'Agree with the label and promise to make the analysis less theoretical',
-            'Ask what you do that gets in your own way',
+            'Ask what the colleague sees about you that you do not',
           ],
           answers: [
             'Ask what the colleague saw that made it come across so',
             'Ask how the colleague would have seen it done differently',
-            'Ask what you do that gets in your own way',
+            'Ask what the colleague sees about you that you do not',
           ],
-          why: 'You want to know where the label comes from, where it should go and what your blind spot is. Refuting it at once or simply accepting it leaves the observation beneath it untouched.',
+          why: 'Ask where the label comes from and where it should go. Your colleague may see something you cannot see yourself (your blind spot). Refuting it at once or simply accepting it leaves the observation beneath it untouched.',
         },
         {
           kind: 'match',
@@ -1965,7 +1957,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'After an evaluation talk you want to know what you can concretely improve. What is the best next step?',
           options: [
             'Ask on another day for the coaching part: what would you do differently next time?',
@@ -1974,7 +1965,6 @@ export default {
             'Wait for the next evaluation and see whether it turns out better by itself',
           ],
           answer: 'Ask on another day for the coaching part: what would you do differently next time?',
-          close: 'Ask straight away whether the grade can go up if you take on the points',
           why: 'An evaluation drowns out the coaching, so ask for the tips on another day. Discussing the grade or waiting leaves your question unanswered.',
         },
       ],
@@ -2176,11 +2166,11 @@ export default {
             'Save it for the end of the meeting',
           ],
           answer: 'One sentence, then a question that hands it back',
-          why: 'Experience works as a bridge to their story, not as a replacement for it.',
+          why: 'Experience works as a bridge to their story, not as a replacement for it. The story about your previous client is rarely as short as you think.',
         },
         {
           kind: 'match',
-          q: 'Match each letter of MORE to what you do.',
+          q: 'MORE is a memory aid for listening well in a conversation. Match each part to what you do.',
           pairs: [
             [
               'Mood',
@@ -2206,7 +2196,7 @@ export default {
           q: 'Put in order what you do when someone attacks you under pressure.',
           items: [
             'Reflect or paraphrase what you heard',
-            'Ask an open question',
+            'Then ask an open question about what you played back',
             'Only then give your own answer',
           ],
           why: 'Defending or fixing shuts the other person out. Giving back, then asking, and only then answering keeps the conversation open.',
@@ -2224,7 +2214,7 @@ export default {
           ],
           answer: '“That sounds frustrating: your people are busy already.”',
           close: '“What would make it workable for your people?”',
-          why: 'Giving the feeling back first lets the anger settle, so a question afterwards is heard. A question without reflection can sound like a retort, and explaining or defending shuts the other person out.',
+          why: 'He is angry, and someone who is angry soon hears a question as a rebuttal. So first reflect the feeling back. Asking what would make it workable is a very good question, and the best one once the anger has settled. Explaining or defending shuts him off.',
         },
       ],
       situation: {
@@ -2383,7 +2373,7 @@ export default {
       said: 'What you hear in projects: “What did you expect, and what actually happened?”',
       recall: [
         {
-          q: 'What is a target condition?',
+          q: 'In Toyota Kata you work towards a target condition with small experiments. What is a target condition?',
           hint: 'Compare it with a goal: what could you see with your own eyes once you are there?',
           options: [
             'The long-term challenge the board sets for the plant for the next three years',
@@ -2395,7 +2385,7 @@ export default {
           why: 'It is the next step towards the challenge, close enough to experiment towards.',
         },
         {
-          q: 'Which is the fourth coaching question?',
+          q: 'In Toyota Kata the coach asks the learner five fixed questions, always in the same order. Which question is the fourth?',
           options: [
             'What is the actual condition now?',
             'What obstacles do you think are preventing you from reaching the target condition?',
@@ -2407,7 +2397,7 @@ export default {
         },
         {
           lintOk: 'The coach handing out his own answer is the pitfall the card names; only the words differ.',
-          q: 'The learner says the trolley saved 6 minutes, not the 10 she expected. What do you ask next?',
+          q: 'You coach an employee who is learning to improve. Her trial with a trolley saved 6 minutes on a changeover, not the 10 she expected. What do you ask?',
           options: [
             'What did you learn from the difference?',
             'How do we still get those other 4 minutes?',
@@ -2418,7 +2408,7 @@ export default {
           why: 'The gap between expected and actual is where the learning is. The missing minutes get their turn in the next step.',
         },
         {
-          q: 'What does the coach own in Toyota Kata?',
+          q: 'In Toyota Kata a coach guides someone who is learning to improve their own process. What is the coach responsible for?',
           options: [
             'The process and its results, because that is what they are judged on',
             'The choice of the next experiment, so no time is wasted',
@@ -2430,7 +2420,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'What fits a kata? Select all that apply.',
+          q: 'For improvement Toyota uses a “kata”, a word from martial arts. What fits such a kata? Select all that apply.',
           options: [
             'A small routine you practise until it comes naturally',
             'A project with a start and an end',
@@ -2445,7 +2435,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each concept to an example.',
+          q: 'A team leader wants to get faster at changeovers in small steps. Match each concept to an example.',
           pairs: [
             [
               'Current condition',
@@ -2464,7 +2454,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which questions belong to the five coaching questions? Select all that apply.',
+          q: 'In Toyota Kata a coach teaches an employee to improve with five fixed questions. Which ones belong to them? Select all that apply.',
           options: [
             'Who caused the current breakdown?',
             'What is the current condition?',
@@ -2492,7 +2482,7 @@ export default {
           ],
           answer: 'Ask back what the team leader expected, what happened and what it taught',
           close: 'Move straight on and ask which obstacle the team leader will work on now',
-          why: 'The gap between expectation and outcome is the lesson. Picking a new obstacle straight away skips it, and a proposal or verdict from the coach takes the thinking over.',
+          why: 'The team leader says the step achieved nothing. But the difference between what was expected and what happened is the lesson, and it has not been discussed yet. Asking for the next obstacle is the right question once that lesson is on the table. Proposing a step yourself takes over the thinking.',
         },
       ],
       situation: {
@@ -2667,14 +2657,14 @@ export default {
           why: 'Without a prediction you can’t compare expected with actual, so there is nothing to learn from.',
         },
         {
-          q: 'A learner has run one experiment in two weeks. What is the most likely problem?',
+          q: 'A team leader is learning from a coach to improve through small experiments. In two weeks they ran only one. What is the most likely problem?',
           options: [
-            'The learner is too slow and needs replacing',
+            'The team leader is too slow and needs replacing',
             'The target condition is too easy',
-            'The steps are too big',
+            'The steps they take are too big',
             'The coach asks too many questions',
           ],
-          answer: 'The steps are too big',
+          answer: 'The steps they take are too big',
           why: 'Small steps just past the threshold of knowledge allow several experiments a week.',
         },
         {
@@ -2702,7 +2692,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each part of the storyboard to what it holds.',
+          q: 'Someone learning to improve with Toyota Kata keeps track of a few fixed things. Match each part to what it holds.',
           pairs: [
             [
               'Storyboard',
@@ -2721,21 +2711,21 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put in order how a consultant steps out gradually.',
+          q: 'As a consultant you coached a team leader in daily improvement and want it to continue after you leave. Put in order how you step out gradually.',
           items: [
             'Coach the team leader yourself',
-            'Become second coach to the team leader’s manager',
+            'Teach the team leader’s manager to coach and watch along',
             'Step out and let the factory run it',
           ],
           why: 'You start by teaching the team leader the habit, then you teach the manager to coach. After that the habit stays without you.',
         },
         {
           kind: 'mc',
-          q: 'A beginner is given a starter kata with a fixed format for the experiment record. Why do they follow it strictly at first?',
+          q: 'Someone who records improvement experiments for the first time gets a fixed form for it (a starter kata). Why do they stick to it exactly at first?',
           hint: 'Think about what a beginner cannot yet judge.',
           options: [
             'The core gets practised before anything is adapted',
-            'Following strictly stops the learner from deviating',
+            'Following strictly stops the beginner from deviating',
             'The record gets filled in faster that way',
             'The coach no longer has to ask questions then',
           ],
@@ -2755,7 +2745,7 @@ export default {
           ],
           answer: '“What would we see if that were better?”',
           close: '“Which obstacle do you think is the biggest?”',
-          why: 'An obstacle has to be something observable to be testable. A proposal is an answer disguised as a question, and picking the biggest need not give the right obstacle.',
+          why: 'You cannot see or measure “more motivation”, so you cannot test it either. Asking what you would see then turns it into something observable. Asking which obstacle is the biggest is right when the obstacles on the board are already concrete. Suggesting a reward is an answer dressed up as a question.',
         },
       ],
       situation: {
@@ -2940,7 +2930,7 @@ export default {
           why: 'Thompson and Vecchio (2009) found little support, apart from more structure helping newer employees.',
         },
         {
-          q: 'In GROW, which step comes just before deciding what you will do?',
+          q: 'GROW is a fixed structure for a coaching conversation. Which step comes just before you decide what you will do?',
           options: [
             'Options',
             'Goal',
@@ -2963,7 +2953,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each style to what you do.',
+          q: 'Situational leadership has four ways of guiding someone with a task. Match each style to what you do.',
           pairs: [
             [
               'Directing',
@@ -3012,7 +3002,7 @@ export default {
           ],
           answer: 'Supporting: think along and leave the decision with the planner',
           close: 'Coaching: explain why first, then ask questions',
-          why: 'The skill is there, only the confidence wobbles, so helping to decide fits. Directing tells the planner what they already know, and delegating leaves the doubt without support.',
+          why: 'The planner can do the work; only the confidence wavers. Thinking along and leaving the decision with them gives that back. Coaching with explanation is the best style when someone still lacks the skill too; here you would tell them what they already know. Delegating leaves them alone with the doubt.',
         },
       ],
       situation: {
@@ -3236,18 +3226,18 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each concept to what it means.',
+          q: 'A young colleague asks you what impostor syndrome is. Match each part to the sentence that goes with it.',
           pairs: [
             [
               'Impostor syndrome',
               'You feel like a fraud, even though you perform well',
             ],
             [
-              'The remedy',
+              'What helps against it',
               'Acting on evidence instead of waiting for confidence',
             ],
             [
-              'Where it is common',
+              'Who often has it',
               'In high performers and in people just starting out',
             ],
           ],
@@ -3266,7 +3256,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A senior says in the meeting that your proposal comes too early, and you disagree. What is the best reaction?',
           options: [
             'Acknowledge the point, say what the data shows and ask how the senior sees it',
@@ -3275,7 +3264,6 @@ export default {
             'Ask whether a more experienced colleague can present the rest',
           ],
           answer: 'Acknowledge the point, say what the data shows and ask how the senior sees it',
-          close: 'Go over the data again at length until the senior is convinced',
           why: 'Acknowledging and asking keeps the conversation calm and leaves your facts standing. Only repeating feels like contradicting, and withdrawing or handing over gives away your position.',
         },
       ],
@@ -3434,7 +3422,7 @@ export default {
       said: 'What you hear in projects: “Week three, and suddenly everyone has an opinion. Good, now we’re getting somewhere.”',
       recall: [
         {
-          q: 'In which stage do disagreements about goals and methods come out?',
+          q: 'According to Tuckman a team goes through a few stages. In which one do disagreements about goals and methods come out?',
           options: [
             'Forming',
             'Norming',
@@ -3458,7 +3446,7 @@ export default {
         },
         {
           lintOk: 'A believable criticism of a well-known management model; the card says Tuckman built it on a review of research.',
-          q: 'What is a fair criticism of Tuckman’s model?',
+          q: 'Bruce Tuckman described the stages a team goes through. What is a fair criticism of his model?',
           options: [
             'It rests mainly on therapy, training and lab groups, not work teams',
             'It was invented by a consultant and not tested in research',
@@ -3469,7 +3457,7 @@ export default {
           why: 'Tuckman said so himself; Gersick’s project teams showed a different pattern.',
         },
         {
-          q: 'A new member joins a team that works well. What often happens?',
+          q: 'A team that works well together gets a new member. What often happens according to Tuckman’s model?',
           options: [
             'Nothing: a performing team simply absorbs the new person without any change',
             'The team moves straight on to adjourning',
@@ -3481,7 +3469,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each stage to what happens then.',
+          q: 'According to Tuckman a team goes through a few stages. Match each stage to what happens then.',
           pairs: [
             [
               'Forming',
@@ -3526,7 +3514,7 @@ export default {
           ],
           answer: 'Discuss the clash openly and keep it about the work',
           close: 'Let them settle the clash in private, outside the meeting',
-          why: 'A clash over goals and roles belongs to the team’s work, so it has to become visible. Outside the meeting, dropping it or leaving it to the sponsor lets it carry on underground.',
+          why: 'The clash is about who decides what, and that affects the whole team. If you discuss it openly, everyone knows where they stand afterwards. In private is the best way when it is something personal between the two. Dropping the subject lets the clash go on underground.',
         },
       ],
       situation: {
@@ -3691,7 +3679,7 @@ export default {
       said: 'What you hear in projects: “Everyone nodded on Tuesday. By Thursday, nobody remembered agreeing.”',
       recall: [
         {
-          q: 'In Lencioni’s model, what comes first: the base the rest builds on?',
+          q: 'Patrick Lencioni draws what a team needs to work well together as a pyramid. What lies at the bottom, for the rest to build on?',
           options: [
             'Accountability',
             'Trust',
@@ -3737,7 +3725,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each part of the model to what it means.',
+          q: 'Patrick Lencioni described what a team needs to work well together. Match each part to what it means.',
           pairs: [
             [
               'Trust',
@@ -3756,9 +3744,9 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which statements about Lencioni and Edmondson are correct? Select all that apply.',
+          q: 'For a training someone wants to use Lencioni or Edmondson, two well-known names on teamwork. Which statements are correct? Select all that apply.',
           options: [
-            'Project Aristotle was peer-reviewed research',
+            'Google’s Project Aristotle was peer-reviewed research',
             'Lencioni’s pyramid is a business fable with little hard research',
             'Lencioni is the source of psychological safety',
             'There is more research behind Edmondson’s work',
@@ -3808,7 +3796,7 @@ export default {
           ],
           answer: 'Summarise it with an owner and a date, then ask the operators by name if they can live with it',
           close: 'Summarise the decision with an owner and a date, and ask whether anyone has objections',
-          why: 'Silence is not a yes, so you ask the quiet people by name. A general question about objections leaves the silence standing, and taking silence as yes or only e-mailing leaves doubt invisible.',
+          why: 'The operators have said nothing, and silence is not a yes. If you ask them by name, you get an answer. A general question about objections is enough in a group where everyone has already joined in; here it will probably stay silent again.',
         },
       ],
       situation: {
@@ -3968,7 +3956,7 @@ export default {
       said: 'What you hear in projects: “Nobody reports anything here. Either we’re perfect, or people are scared.”',
       recall: [
         {
-          q: 'On Edmondson’s 1–7 scale, an operator scores three negatively worded statements 3, 5 and 2. What is the operator’s average on these three, scored as the survey intends?',
+          q: 'Edmondson measures whether people dare to speak up with statements scored 1 to 7. On three negative ones, such as “mistakes are held against you here”, an operator scores 3, 5 and 2. What is their average on these, scored the way the questionnaire intends?',
           options: [
             '3.33',
             '3.67',
@@ -4015,7 +4003,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each zone to what belongs to it.',
+          q: 'Edmondson sorts teams by how safe people feel to speak up and how high the bar is. Match each combination to the name of the zone.',
           pairs: [
             [
               'Low safety, low standards',
@@ -4034,7 +4022,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the three parts of Edmondson’s toolkit in the right order.',
+          q: 'Edmondson names three things a leader does so that people dare to speak up. Put them in the right order.',
           items: [
             'Set the stage',
             'Invite participation',
@@ -4044,7 +4032,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'What can you do as an outsider or team captain? Select all that apply.',
+          q: 'You want people in a team to dare to say what goes wrong, but you are not their boss. You are for example a consultant or captain. What can you do? Select all that apply.',
           options: [
             'Be the first to say you got something wrong',
             'Announce that this is a safe space',
@@ -4060,7 +4048,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A new employee reports one of their own mistakes in the meeting. What is the best reaction from the team leader?',
           options: [
             '“Thanks for reporting this. What did you see?” and then look together at what can improve',
@@ -4069,7 +4056,6 @@ export default {
             'Pass the incident on to the HR department for follow-up',
           ],
           answer: '“Thanks for reporting this. What did you see?” and then look together at what can improve',
-          close: 'Say first that it is no big deal, then discuss the mistake with the person',
           why: 'Thanking and asking makes reporting worth the effort and yields information. Playing it down yields no information, and punishing or passing it on teaches the team to stay silent.',
         },
       ],

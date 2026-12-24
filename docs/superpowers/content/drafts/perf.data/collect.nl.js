@@ -91,7 +91,7 @@ export default {
           options: ['Vraag de magazijnchef op vrijdag welke klanten hij die week het vaakst aan de lijn had', 'Tel voortaan per klant per week hoeveel orders er te laat zijn', 'Houd het dagtotaal en zet erbij welke klant die dag het meest miste', 'Leg per te late order een regel vast, met klant, datum en ordernummer'],
           answer: 'Leg per te late order een regel vast, met klant, datum en ordernummer',
           close: 'Tel voortaan per klant per week hoeveel orders er te laat zijn',
-          why: 'Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt alleen de vraag van vandaag.',
+          why: 'Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt de vraag van vandaag, en is genoeg als je zeker weet dat er geen andere vraag bij komt. De volgende vraag, bijvoorbeeld welke dag het misgaat, kun je er niet mee beantwoorden.',
         },
         {
           q: 'Een werkplaats noteert per reparatie wat er stuk was en of het op tijd klaar was (ja of nee). Wat kun je daarmee later niet meer zien?',
@@ -109,14 +109,14 @@ export default {
       practice: [
         {
           kind: 'all',
-          q: 'Een netbeheerder meldt dat 80% van de storingen binnen vier uur is verholpen. Welke vragen kun je niet beantwoorden met alleen dat percentage? Kies alle juiste antwoorden.',
+          q: 'Een netbeheerder meldt alleen: “80% van de storingen is binnen vier uur verholpen.” De lijst met storingen heb je niet. Welke vragen blijven dan open? Kies alle juiste antwoorden.',
           options: ['Welke storingen duurden langer dan vier uur?', 'Hoeveel procent is binnen vier uur verholpen?', 'Hoeveel procent duurde langer dan vier uur?', 'Waar zaten de storingen die te lang duurden?', 'Klopt het als een collega het natelt?'],
           answers: ['Welke storingen duurden langer dan vier uur?', 'Waar zaten de storingen die te lang duurden?', 'Klopt het als een collega het natelt?'],
           why: 'Voor welke, waar en natellen heb je de losse regels nodig. Binnen of buiten vier uur volgt al uit het percentage zelf.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke vraag aan wat één regel dan moet zijn.',
+          q: 'Je gaat iets meten en maakt een lijst met per gebeurtenis of ding één regel. Wat die regel is, hangt af van de vraag die je wilt beantwoorden. Koppel elke vraag aan de juiste regel.',
           pairs: [
             ['Hoe vaak staat de pers stil?', 'Eén stilstand'],
             ['Hoe vaak moet een klant opnieuw bellen?', 'Eén telefoontje'],
@@ -291,7 +291,7 @@ export default {
           options: ['Herinner de ploeg een paar weken lang bij de dagstart dat invullen verplicht is', 'Maak het invullen onderdeel van de jaarlijkse beoordeling van de operators', 'Laat zien wat er met de vorige regels is gebeurd en pak samen één reden aan', 'Zet de ploegen op een ranglijst naar het aantal ingevulde regels'],
           answer: 'Laat zien wat er met de vorige regels is gebeurd en pak samen één reden aan',
           close: 'Herinner de ploeg een paar weken lang bij de dagstart dat invullen verplicht is',
-          why: 'Een herinnering werkt even. Mensen blijven invullen als ze merken dat hun regels iets veranderen; druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels.',
+          why: 'Het blad wordt al een maand leger. Mensen blijven invullen als ze merken dat hun regels iets veranderen. Een herinnering werkt even, en is genoeg als de ploeg het een keer vergat. Druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels.',
         },
       ],
       practice: [
@@ -304,14 +304,14 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Na de eerste week staat bij veel regels “anders”. Wat doe je? Kies alle juiste antwoorden.',
+          q: 'Operators noteren sinds een week bij elke stilstand van de machine een reden uit een lijst, met zo nodig een toelichting. Heel vaak kiezen ze “anders”. Wat doe je? Kies alle juiste antwoorden.',
           options: ['“Anders” van de lijst halen', 'De toelichtingen bij die regels lezen', 'Per toelichting een aparte reden toevoegen', 'Van wat vaak terugkomt een eigen reden maken', 'De ploeg vragen welke reden ze misten'],
           answers: ['De toelichtingen bij die regels lezen', 'Van wat vaak terugkomt een eigen reden maken', 'De ploeg vragen welke reden ze misten'],
           why: 'De toelichtingen en de ploeg zeggen wat de lijst mist. Zonder “anders” of met een reden per toelichting kun je niet meer tellen.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk signaal uit de eerste weken aan wat je dan doet.',
+          q: 'Operators houden sinds een paar weken op papier bij waarom de machine stilstaat. Je ziet dat het niet goed loopt. Koppel elk probleem aan wat je dan doet.',
           pairs: [
             ['Operators twijfelen tussen twee redenen', 'De redenen scherper maken'],
             ['Regels komen pas bij de overdracht', 'Moment of plek veranderen'],
@@ -455,7 +455,7 @@ export default {
           why: 'De verwachte winst is kleiner dan een minuut. Alleen lange wissels noteren geeft een scheef beeld, en honderdsten voegen niets toe.',
         },
         {
-          q: 'Een netbeheerder start een uitzoekactie naar lekkende koppelingen en gaat daarnaast blijvend herhaalbezoeken per week tellen. Welke afspraak past?',
+          q: 'Een netbeheerder zoekt een keer uit waarom koppelingen lekken. Daarnaast gaat hij blijvend per week tellen hoe vaak een monteur moet terugkomen. Welke afspraak over die twee past?',
           options: ['Beide een herzieningsdatum, zodat je ze allebei zo lang mogelijk houdt', 'Beide een einddatum na vier weken, dan blijft er niets onnodig liggen', 'De uitzoekactie krijgt een einddatum, het weekcijfer een datum om te herzien', 'De uitzoekactie loopt tot het lekken stopt, het weekcijfer krijgt een einddatum'],
           answer: 'De uitzoekactie krijgt een einddatum, het weekcijfer een datum om te herzien',
           why: 'Een eenmalige vraag houdt op als ze beantwoord is. Een blijvend cijfer bekijk je op een afgesproken moment opnieuw.',
@@ -474,14 +474,14 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Bij welke vragen zijn minuten afgerond op vijf goed genoeg? Kies alle juiste antwoorden.',
+          q: 'In een magazijn en op een lijn noteert het personeel elke duur afgerond op vijf minuten. Welke vragen kun je met zulke ruwe tijden goed genoeg beantwoorden? Kies alle juiste antwoorden.',
           options: ['Is het wisselen van een rol van zeven naar vijf minuten gegaan?', 'Welke van onze drie laaddeuren heeft verreweg de meeste wachttijd?', 'Is onze stilstand vooral storing of wachten op materiaal?', 'Hoe vaak stopt de band korter dan een minuut?'],
           answers: ['Welke van onze drie laaddeuren heeft verreweg de meeste wachttijd?', 'Is onze stilstand vooral storing of wachten op materiaal?'],
           why: 'Grote verschillen overleven het afronden. Een verschil van twee minuten en stops van onder een minuut verdwijnen erin.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke situatie aan de passende keuze.',
+          q: 'Je kiest hoe je gegevens verzamelt: alles vastleggen, een steekproef, uit het systeem halen, of tijdelijk verzamelen tot een einddatum. Welke manier past bij welke situatie?',
           pairs: [
             ['Elke lekkage moet dezelfde dag worden opgevolgd', 'Alles vastleggen'],
             ['Ongeveer weten waar de wachttijd zit', 'Een steekproef nemen'],
@@ -623,11 +623,9 @@ export default {
           why: 'Dat is een concreet gebruik met een moment. Belang, een oud compliment en trouw invullen zeggen niet dat iemand er iets mee doet.',
         },
         {
-          kind: 'best',
           q: 'Monteurs noteren per klus hun reistijd. De cijfers zijn verdacht gelijk. Een monteur zegt: “Straks worden we hierop afgerekend.” Wat is het beste dat je kunt doen?',
           options: ['Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken', 'Beloven dat niemand ooit op deze cijfers zal worden aangesproken', 'Uitleggen dat de tijden voor het bedrijf zijn en dat ze zich geen zorgen hoeven te maken', 'De reistijd voortaan uit de gps van de busjes halen, dan kan niemand sturen'],
           answer: 'Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken',
-          close: 'Beloven dat niemand ooit op deze cijfers zal worden aangesproken',
           why: 'Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad.',
         },
         {
@@ -647,12 +645,12 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke situatie aan een passende, eerlijke reactie.',
+          q: 'Je vraagt monteurs om voortaan per klus iets te noteren. Ze maken zich zorgen. Koppel elke situatie aan een passende, eerlijke reactie.',
           pairs: [
             ['Een monteur vraagt wie zijn regels ziet', 'Noem wie er toegang heeft'],
             ['Hij vraagt waarom je dit wilt weten', 'Noem de vraag die je ermee beantwoordt'],
             ['Hij vraagt of het in zijn beoordeling komt', 'Zeg alleen toe wat je kunt waarmaken'],
-            ['De registratie volgt personen', 'Eerst ondernemingsraad en privacyregels nagaan'],
+            ['Je lijst houdt per persoon bij wat iemand doet', 'Eerst ondernemingsraad en privacyregels nagaan'],
           ],
           why: 'Elke zorg vraagt een concreet antwoord. Algemene geruststelling neemt niets weg.',
         },

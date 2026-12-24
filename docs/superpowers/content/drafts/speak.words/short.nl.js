@@ -104,7 +104,7 @@ export default {
           hint: 'Probeer na elke zin “o, dus...” te zeggen. Lukt dat?',
         },
         {
-          q: 'Je vertelt dat de levering een week later komt. Welk vervolg maakt het een kernzin voor de man van de inpakafdeling?',
+          q: 'Je loopt naar de teamleider van de inpakafdeling. Je hebt één zin: “De levering komt een week later, …” Hoe maak je die af, zodat hij er iets mee kan?',
           options: [
             'omdat de levering bij de leverancier is blijven liggen',
             'en ik heb daarover al drie keer met inkoop gebeld',
@@ -116,15 +116,15 @@ export default {
           hint: 'Denk aan zijn maandagochtend, niet aan jouw vrijdagmiddag.',
         },
         {
-          q: 'Iemand stelt je onverwacht een vraag over je project. Zet de stappen naar je kernzin in volgorde.',
+          q: 'Iemand vraagt je onverwacht hoe het met je project staat. Je wilt met één goede zin antwoorden. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Kies wat er nu waar is',
+            'Kies wat er nu in je project aan de hand is',
             'Bedenk wat de ander daarvan merkt',
-            'Zeg die twee in één zin',
-            'Zwijg en laat de ander vragen',
+            'Zeg het punt en het gevolg in één zin',
+            'Stop met praten en wacht op een vraag',
           ],
-          why: 'Youssef deed het zo: eerst zijn punt, dan het gevolg voor haar, dan de ene zin, en toen wachtte hij op haar vraag.',
+          why: 'Eerst kies je je punt, dan bedenk je wat de ander ervan merkt. Samen is dat één zin. Daarna stop je, zodat de ander kan vragen wat hij nog wil weten.',
           hint: 'Wat moet er in je hoofd staan voordat je mond opengaat?',
         },
         {
@@ -144,7 +144,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk onderwerp aan de kernzin die erbij hoort.',
+          q: 'Je vertelt in het weekoverleg over drie onderwerpen. Welke zin hoort bij welk onderwerp?',
           kind: 'match',
           pairs: [
             ['Uitval bij de pers', 'De eerste stuks na een wissel zijn vaak fout, dus controleer die apart'],
@@ -258,7 +258,7 @@ export default {
       said: 'Wat collega’s na een strakke update zeggen: “Ik weet nu wat je van me wilt.”',
       recall: [
         {
-          q: 'Je kernzin in de stand-up is: “De nieuwe etiketten blijven zitten op lijn 1.” Je hebt nog tijd voor één punt. Wat is de beste keuze?',
+          q: 'In de stand-up van de inpakafdeling heb je gezegd: “De nieuwe etiketten blijven zitten op lijn 1.” Je hebt tijd voor nog één zin. Welke zin is de beste?',
           kind: 'best',
           options: [
             '“De leverancier moest er drie keer voor langskomen.”',
@@ -272,7 +272,7 @@ export default {
           hint: 'Wat doet iemand in de kring na elk punt anders dan ervoor?',
         },
         {
-          q: 'Koppel elke zin aan wat het is.',
+          q: 'Je wilt je update in de stand-up korter maken en hoort in je opname deze zinnen. Wat voor zin is elk ervan?',
           kind: 'match',
           pairs: [
             ['“Ja, eh, ik wou het nog even hebben over...”', 'Aanloop'],
@@ -296,19 +296,19 @@ export default {
           hint: 'Wat moet hij straks zelf kunnen verantwoorden?',
         },
         {
-          q: 'Je hebt een update van een minuut en morgen maar een halve. Zet je voorbereiding in volgorde.',
+          q: 'Je update duurt nu een minuut, maar morgen krijg je er maar een halve. Je bereidt je voor. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Schrap de woorden die de ander niets nieuws vertellen',
-            'Nog te lang? Laat dan je zwakste punt vallen',
-            'Neem op wat er overblijft',
+            'Is het dan nog te veel? Schrap je zwakste punt',
+            'Neem op wat na al het schrappen overblijft',
             'Luister terug of de ander nu iets mist',
           ],
           why: 'Eerst gaat weg wat de luisteraar niets kost, dan pas inhoud. Of je te veel schrapte, hoor je pas in de opname.',
           hint: 'Welke stap kun je pas doen als een andere klaar is?',
         },
         {
-          q: 'Na veertig van je zestig seconden heb je je kernzin en drie punten gezegd. Wat doe je?',
+          q: 'In de stand-up heb je een minuut voor je update. Na veertig seconden heb je je belangrijkste boodschap en drie punten gezegd. Wat doe je?',
           options: [
             'Stoppen, en de anderen de ruimte geven om te vragen',
             'Een vierde punt toevoegen dat je net te binnen schiet',
@@ -320,19 +320,19 @@ export default {
           hint: 'Wie heeft er iets aan de twintig seconden die over zijn?',
         },
         {
-          q: 'Je maakt van een update van een minuut er een van een halve minuut. Wat past daarbij? Kies alle juiste antwoorden.',
+          q: 'In de stand-up had je een minuut voor je update, en vanaf morgen nog maar een halve. Wat doe je om hem goed in te korten? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Je begint meteen met je punt',
             'Je praat in een hoger tempo dan eerst',
             'Je laat je zwakste punt weg',
-            'Je bewaart je zoektocht voor wie ernaar vraagt',
+            'Je vertelt pas hoe je eraan kwam als iemand het vraagt',
             'Je laat ook de vraag om hulp vallen',
           ],
           answers: [
             'Je begint meteen met je punt',
             'Je laat je zwakste punt weg',
-            'Je bewaart je zoektocht voor wie ernaar vraagt',
+            'Je vertelt pas hoe je eraan kwam als iemand het vraagt',
           ],
           why: 'Korter maak je door te kiezen: aanloop, zoektocht en zwakste punt gaan eruit. Sneller praten verandert niets aan de hoeveelheid, en zonder je vraag krijg je niet wat je nodig hebt.',
           hint: 'Kijk per keuze of er minder stof is, of alleen minder tijd.',
@@ -363,7 +363,7 @@ export default {
       title: 'Wat laat je weg?',
       pre: [
         {
-          q: 'Je vertelt de inkoper en de operator over dezelfde verpakkingsfout. Wat denk je dat er tussen die twee verhalen verschilt?',
+          q: 'Er is iets misgegaan met een verpakking. Je vertelt het aan de inkoper, die over de leverancier gaat, en aan de operator, die inpakt. Wat verschilt er tussen je twee verhalen?',
           options: [
             'Niets: wie het hele verhaal geeft, kan niets vergeten',
             'Welke onderdelen je kiest, omdat ze er iets anders mee doen',
@@ -455,7 +455,7 @@ export default {
           ],
           answer: 'Hoeveel dozen fout waren, uit welke levering, en wat je van hem vraagt',
           close: 'De stappen achter je cijfers, zodat hij ze zelf kan narekenen',
-          why: 'Hij beslist over de leverancier: aantal, levering en je vraag geven hem dat. Je onderzoek kan hij opvragen; alleen “slecht” geeft hem niets om mee te bellen.',
+          why: 'Hij beslist over de leverancier: aantal, levering en je vraag geven hem dat. De stappen achter je cijfers zijn goed als hij aan de aantallen twijfelt; nu kosten ze je twee minuten. Alleen “slecht” geeft hem niets om mee te bellen.',
           hint: 'Wat heeft hij in zijn hand als hij de telefoon pakt?',
         },
         {
@@ -489,10 +489,10 @@ export default {
           hint: 'Wat zou de teamleider je achteraf kwalijk nemen als het ontbrak?',
         },
         {
-          q: 'Een nieuwe etikettering geeft fouten. Koppel elke luisteraar aan wat je als eerste zegt.',
+          q: 'Sinds vandaag krijgen pakken op een lijn verkeerde etiketten. Je vertelt het aan drie mensen. Waar begin je bij ieder mee?',
           kind: 'match',
           pairs: [
-            ['De operator aan de lijn', 'Welke rol je nu moet controleren voor je start'],
+            ['De operator aan de lijn', 'Welke rol etiketten je nakijkt voordat je start'],
             ['De kwaliteitsmanager', 'Hoeveel pakken met een fout etiket de deur uit kunnen zijn'],
             ['De planner', 'Hoeveel uur de lijn vandaag stilstaat'],
           ],
@@ -501,7 +501,6 @@ export default {
         },
         {
           q: 'Tijdens de rondgang zag je drie dingen: een rommelige werkplek, veel voorraad tussen twee machines en een losse kabel over het looppad. Je praat de plantmanager bij. Wat is je beste opbouw?',
-          kind: 'best',
           options: [
             'De drie in de volgorde van je route, zodat hij ze kan nalopen',
             'De voorraad eerst, omdat die het meeste geld kost',
@@ -509,17 +508,16 @@ export default {
             'De kabel eerst en los, daarna de andere twee met wat je ervan weet',
           ],
           answer: 'De kabel eerst en los, daarna de andere twee met wat je ervan weet',
-          close: 'De drie in de volgorde van je route, zodat hij ze kan nalopen',
           why: 'Aan een kabel over een looppad kan iemand zich verwonden, dus die staat alleen en vooraan, en de leidinggevende op de vloer hoort het meteen. De route helpt hem lopen, niet beslissen.',
           hint: 'Stel dat hij na je eerste zin wordt weggeroepen.',
         },
         {
-          q: 'Je maakt voor een tweede luisteraar een nieuwe versie van hetzelfde verslag. Zet je stappen in volgorde.',
+          q: 'Je hebt een teamleider over een probleem verteld. Nu moet je hetzelfde aan een inkoper vertellen. Zet de stappen voor die tweede versie in de goede volgorde.',
           kind: 'order',
           items: [
             'Vraag je af wat deze persoon moet doen',
             'Kies de feiten die daarbij helpen',
-            'Neem die feiten op, in woorden die hij kent',
+            'Spreek die feiten in, in woorden die de ander kent',
             'Luister terug of gevaar, besluit en twijfel erin zitten',
           ],
           why: 'Eerst de luisteraar, dan de keuze, dan het zeggen. De controle komt als laatste, want pas dan hoor je wat er ontbreekt.',
@@ -554,7 +552,7 @@ export default {
       title: 'Kort over iets lastigs',
       pre: [
         {
-          q: 'Een manager vraagt of de verandering geslaagd is. Deels wel, deels niet. Wat denk je dat je later het meest kan opbreken?',
+          q: 'Een manager vraagt of de verandering die jij invoerde geslaagd is. Je weet dat die deels gelukt is en deels niet. Welk antwoord kan je later het meest kwaad doen?',
           options: [
             'Een antwoord dat met een voorbehoud begint en daardoor vaag klinkt',
             'Zeggen dat je er op dit moment nog geen goed beeld van hebt',
@@ -684,7 +682,7 @@ export default {
           hint: 'Wat vertelt die derde keer over hoe je antwoord aankwam?',
         },
         {
-          q: 'In het overleg meld je kort een half geslaagd resultaat. Een teamlid vertelde je in vertrouwen dat hij wil overstappen. Wat past? Kies alle juiste antwoorden.',
+          q: 'Je proef is half gelukt en je meldt het resultaat kort in het teamoverleg. Een teamlid dat meedeed, vertelde je in vertrouwen dat hij naar een andere afdeling wil. Wat past bij je melding? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Zeggen dat een deel nog niet werkt',
@@ -702,7 +700,7 @@ export default {
           hint: 'Wat hoort bij het werk, en wat hoort bij hem?',
         },
         {
-          q: 'De avonddienst heeft er elke dag een uur werk bij. Je hoort jezelf terug: “Deels. Het gaat sneller, en de avond moet nog een beetje wennen, maar dat komt wel goed.” Wat verander je?',
+          q: 'Door jouw nieuwe werkwijze heeft de avonddienst elke dag een uur extra werk. Je oefent op de vraag of het geslaagd is en hoort in je opname: “Deels. Het gaat sneller, en de avond moet nog een beetje wennen, maar dat komt wel goed.” Wat verander je?',
           options: [
             'Dat uur noemen, en “dat komt wel goed” eruit halen',
             'De avonddienst weglaten, want het antwoord was “deels”',

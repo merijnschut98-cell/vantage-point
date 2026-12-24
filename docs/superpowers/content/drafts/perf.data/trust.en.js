@@ -75,11 +75,9 @@ export default {
           why: 'It goes both ways. There is no clock, but that alone does not make the error lean.',
         },
         {
-          kind: 'best',
           q: 'A planner often enters the end date of a job a day late. A colleague wants to measure a year instead of a month to get the lead time sharp. What is the best advice?',
           options: ['Take the year, as the extra day drops out over many jobs', 'Take the month, as too much changes in the work over a year', 'Find out which planner is late most often and take it up with them', 'Find out how often and how much later the date is entered'],
           answer: 'Find out how often and how much later the date is entered',
-          close: 'Take the month, as too much changes in the work over a year',
           why: 'The error goes one way, so more jobs do not remove it. Once you know its size you can allow for it, or change how the date is entered.',
         },
         {
@@ -97,14 +95,14 @@ export default {
       ],
       practice: [
         {
-          q: 'What goes with bias? Pick all the right answers.',
+          q: 'A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Pick all the right answers.',
           kind: 'all',
           options: ['Over a month the gap averages out', 'More data does not make it disappear', 'The gap keeps going the same way', 'It arises when someone crosses things out on purpose', 'You tackle it where things are written down'],
           answers: ['More data does not make it disappear', 'The gap keeps going the same way', 'You tackle it where things are written down'],
           why: 'Bias stays however much you collect, and usually nobody means it. You change something about the writing down.',
         },
         {
-          q: 'Match each example to the weak spot.',
+          q: 'Operators write down themselves when and why the machine stopped. That can go wrong in three ways: forgetting, guessing or choosing badly. Match each example to what goes wrong.',
           kind: 'match',
           pairs: [
             ['A stop of two minutes is written nowhere', 'Forgetting'],
@@ -114,11 +112,9 @@ export default {
           why: 'The spot decides what you change: easier entry, earlier entry or a better list of reasons.',
         },
         {
-          kind: 'best',
           q: 'A colleague says: “The operators fill in the times wrong.” What is the best answer?',
           options: ['Then we ask them to fill in the times more carefully from now on', 'Let’s find out which operator gets the times wrong most often', 'Let’s look at when they fill them in and what that does to the times', 'Then we add a fixed extra of ten percent on top of the times they give'],
           answer: 'Let’s look at when they fill them in and what that does to the times',
-          close: 'Then we ask them to fill in the times more carefully from now on',
           why: 'Often it comes down to the moment and the form. Asking for care changes neither, a fixed extra is a guess and hunting for a culprit makes people guarded.',
         },
       ],
@@ -156,7 +152,7 @@ export default {
       title: 'Checking a number both ways',
       pre: [
         {
-          q: 'You check more and more lines from the system against the work itself. What will you never find that way, however many lines you take?',
+          q: 'You are checking whether the system is right. You take lines from the system and find out for each what really happened. Which error will you never find that way, however many lines you check?',
           options: ['That a job has been put into the system twice by mistake', 'That the end time of a job has been entered wrongly', 'That a job is marked done while people are still on it', 'That work was done which never made it into the system'],
           answer: 'That work was done which never made it into the system',
           why: 'You always start from a line. Work that never got in has no line to start from.',
@@ -242,18 +238,16 @@ export default {
           options: ['Phoning the technician about a few urgent jobs from the system', 'Comparing the count with last year', 'Asking the technicians whether their urgent jobs are in the system', 'Laying the fault line’s call records next to the system'],
           answer: 'Laying the fault line’s call records next to the system',
           close: 'Asking the technicians whether their urgent jobs are in the system',
-          why: 'The call records arise outside the system. They also show the job that never got in. You cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry.',
+          why: 'The call records arise outside the system, so they also show the job that never got in. Asking helps when there is no second source, but you cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry.',
         },
         {
-          kind: 'best',
           q: 'After a morning of watching, four short stops turn out not to be entered and one is in twice. What is the best way to report that to the team leader?',
           options: ['The downtime on the board is mainly too low, from missed short stops', 'The number on the board is wrong, so we do not steer by it', 'Four stops short and one double, so on balance it is not so bad', 'The entering is sloppy, so we will have to take it up with the operators'],
           answer: 'The downtime on the board is mainly too low, from missed short stops',
-          close: 'Four stops short and one double, so on balance it is not so bad',
           why: 'He needs the direction and the kind of error. Netting them off hides that short stops are missing.',
         },
         {
-          q: 'After your check in March a new crew starts with a different form. What do you do with that result?',
+          q: 'In March you checked whether the times one crew writes down are right. After that a new crew takes over, with a different form. What do you do with the March result?',
           options: ['That result still holds, because the check has been done', 'It lapses, and the number comes off the board until next year', 'You check again, because the way of recording has changed', 'You add the error of March to the new figures from now on'],
           answer: 'You check again, because the way of recording has changed',
           why: 'Another crew and another form can bring other errors. The old result says nothing about them.',
@@ -261,13 +255,13 @@ export default {
       ],
       practice: [
         {
-          q: 'You check from floor to system. Put the steps in order.',
+          q: 'You want to know whether everything that happens on the floor also gets into the system. Put the steps of this check in the right order.',
           kind: 'order',
-          items: ['Say what you are going to do and why', 'Watch half a shift and note what happens', 'Look up the noted cases in the system', 'Write down what is missing and which way the number leans'],
+          items: ['Tell the crew what you are going to do and why', 'Watch for half a shift and note what happens', 'Look up in the system what you noted', 'Write down what is missing there and which way the number leans'],
           why: 'First explain, then watch, then look up. You know the direction only after looking up.',
         },
         {
-          q: 'Match each finding to what it does to the number.',
+          q: 'You are producing figures on jobs and downtime and find three kinds of error in the data. Match each error to what it does to the figure.',
           kind: 'match',
           pairs: [
             ['A job is in the system twice', 'The number of jobs is too high'],
@@ -277,7 +271,7 @@ export default {
           why: 'Double adds, missed takes away, and guessing goes both ways.',
         },
         {
-          q: 'What can you use to find what is not in the system? Pick all the right answers.',
+          q: 'You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Pick all the right answers.',
           kind: 'all',
           options: ['Watching at the workplace', 'The logbook of the fault line', 'A chart from the system covering a year', 'The paper job sheets of a day', 'An extract from the same system'],
           answers: ['Watching at the workplace', 'The logbook of the fault line', 'The paper job sheets of a day'],
@@ -409,19 +403,15 @@ export default {
       said: 'What you hear on projects: “The figures aren’t quite right, but they’re what we have.”',
       recall: [
         {
-          kind: 'best',
           q: 'The action line for delivering on time is 95. The board says 96 and the number may be a few points off. What is best to say?',
           options: ['The number is above the line, so nothing needs to happen now', 'The number has an error in it, so it is no use for any kind of decision', 'A few points is not much, so treat 96 as a firm result', 'The error can turn the decision, so first find out which way it goes'],
           answer: 'The error can turn the decision, so first find out which way it goes',
-          close: 'The number is above the line, so nothing needs to happen now',
           why: 'Close to the line a small error can change the answer. Far from it, it would not have mattered.',
         },
         {
-          kind: 'best',
           q: 'A figure on waiting time lacks a whole crew, and that cannot be repaired. The team uses it to set the order of the work. Which choice fits best?',
           options: ['Stop showing it, and tell the team why it has been removed', 'Use it as it is, since figures for some crews beat nothing', 'Show it with a footnote and keep setting the order by it', 'Fill it in yourself with an estimate for the missing crew'],
           answer: 'Stop showing it, and tell the team why it has been removed',
-          close: 'Show it with a footnote and keep setting the order by it',
           why: 'The number sets the order wrong and cannot be repaired. A footnote does not change what people do with it.',
         },
         {
@@ -431,7 +421,7 @@ export default {
           why: 'That sentence says what is missing and which way it leans. The other three do not say how to read the number.',
         },
         {
-          q: 'An engineer supplies dimensions of a part, and you are deciding on a tight margin. Which question do you ask him?',
+          q: 'An engineer takes the dimensions of a part. You are deciding on a tight margin: one dimension is very close to the reject line. Which question do you ask him?',
           options: ['Can you take the dimensions again until they fall within the margin?', 'Is the measurement error small enough to tell good from bad here?', 'Could we widen the margin a little, so that the dimensions fit inside?', 'Are you sure the operator has taken these dimensions correctly?'],
           answer: 'Is the measurement error small enough to tell good from bad here?',
           why: 'It puts the error next to the decision. Measuring again until it fits, widening the margin or suspecting someone does not help.',
@@ -445,14 +435,14 @@ export default {
       ],
       practice: [
         {
-          q: 'The limit is 90. Each option shows where the true value of a number may lie. For which does the error matter? Pick all the right answers.',
+          q: 'A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Pick all the right answers.',
           kind: 'all',
           options: ['67 to 73', '85 to 91', '89 to 95', '94 to 100', '88 to 94'],
           answers: ['85 to 91', '89 to 95', '88 to 94'],
           why: 'In those three the limit of 90 lies within what is possible. The others lie wholly below or above it.',
         },
         {
-          q: 'Match each state of affairs to the choice that fits.',
+          q: 'A figure a team steers by turns out to be not quite right. What you do with it depends on how much that matters. Match each case to the right choice.',
           kind: 'match',
           pairs: [
             ['The gap does not change the decision', 'Use it'],
@@ -463,11 +453,9 @@ export default {
           why: 'The choice depends on two things: does the error change the decision, and can you repair it.',
         },
         {
-          kind: 'best',
           q: 'You have checked 20 job sheets picked at random and found no error. What is best to tell the manager?',
           options: ['We found nothing, but a share of the sheets may still be wrong', 'This proves that the recording is good, so the checking can now stop', 'Twenty sheets say nothing, we must go through the whole pile', 'The share of errors is zero, so we can put that on the board'],
           answer: 'We found nothing, but a share of the sheets may still be wrong',
-          close: 'Twenty sheets say nothing, we must go through the whole pile',
           why: 'Twenty clean sheets is good news, not proof. Whether that is enough depends on the decision.',
         },
         {
@@ -596,15 +584,13 @@ export default {
           why: 'A risk score is a judgement. If nothing changed in the work, only the judgement has moved.',
         },
         {
-          kind: 'best',
           q: 'Auditor Sam gives a line a 4, auditor Noor gives the same line a 2 that same morning. What is the best proposal?',
           options: ['Take the average of the two and report that as the score', 'Let Sam give the score from now on, as he is on the floor most', 'Scrap the scores, since people see this differently anyway', 'Score the same spot together and sharpen the description'],
           answer: 'Score the same spot together and sharpen the description',
-          close: 'Take the average of the two and report that as the score',
           why: 'The gap tells you the description leaves room. An average hides that, and the next gap will come back.',
         },
         {
-          q: 'After a change of auditor the scores of the departments all jump a point at once. Which reading is the most careful?',
+          q: 'A different auditor has just started scoring how tidy the workplaces are. At once the scores of all departments are a point higher. Which explanation is the most careful?',
           options: ['The new auditor may score more generously, so do not just compare', 'The departments have tidied up together, so that may be celebrated', 'The old auditor was too strict, so add a point to his scores', 'The jump is chance and will disappear by itself next month'],
           answer: 'The new auditor may score more generously, so do not just compare',
           why: 'A jump across the whole group at once fits a different scorer. You know for sure only when both score the same places.',
@@ -615,14 +601,12 @@ export default {
           options: ['With 80 percent the 8.2 is reliable enough to steer by', 'Without a full response the result may not be put on the board', 'First see who the other 20 percent are and whether they differ', 'If the response is up on last year, you can build on the 8.2'],
           answer: 'First see who the other 20 percent are and whether they differ',
           close: 'With 80 percent the 8.2 is reliable enough to steer by',
-          why: 'A high response helps, but rules nothing out. If it is the unhappy customers who are silent, 8.2 is too good.',
+          why: 'You do not know yet who is silent. If it is the unhappy customers, 8.2 is too good. A response of 80 percent is high, and steering by it is right once you have seen that the others do not think differently.',
         },
         {
-          kind: 'best',
           q: 'A manager wants to give team leaders a target on the tidiness score of their own department. What is the best proposal?',
           options: ['Bring in the target and let team leaders score each other', 'Talk about it first, and set a target only once scorers agree', 'Drop the scores, since a judgement is not a number you can steer by', 'Bring in the target with a higher norm, so that tidying up pays more'],
           answer: 'Talk about it first, and set a target only once scorers agree',
-          close: 'Bring in the target and let team leaders score each other',
           why: 'Without agreement the target also measures who scored. Scoring each other does not solve that and adds an interest.',
         },
       ],
@@ -645,11 +629,9 @@ export default {
           why: 'Each situation first asks about the people behind the number: who judged, and who stayed silent.',
         },
         {
-          kind: 'best',
           q: 'A team finds the audit score unfair and wants to stop using it. What is the best proposal?',
           options: ['Stop the score, since a judgement does not convince the team', 'Keep the score and explain that the auditor knows the trade', 'Show the score to management from now on and not to the team', 'Agree together what a 2 and a 4 look like, and talk it over'],
           answer: 'Agree together what a 2 and a 4 look like, and talk it over',
-          close: 'Keep the score and explain that the auditor knows the trade',
           why: 'That makes the judgement possible to follow and keeps the talk alive. Stopping or hiding it takes that away.',
         },
       ],

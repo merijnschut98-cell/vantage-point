@@ -85,7 +85,7 @@ export default {
           why: 'Je kiest eerst en geeft één reden. “Dat hangt ervan af wie de resultaten leest” is verstandig, maar hij hoort niets waar hij mee verder kan. Uitstellen past niet: je kunt het morgen nog omdraaien.',
         },
         {
-          q: 'Een collega vraagt: “Broodjes of soep bij de training?” Je kiest soep. Wat komt er daarna?',
+          q: 'Een collega vraagt: “Broodjes of soep bij de training?” Jij kiest soep. Welk antwoord geef je het best?',
           hint: 'Hoeveel heeft iemand nodig om hierover te gaan twijfelen?',
           options: [
             '“Soep. Ik heb er even over nagedacht en afgewogen.”',
@@ -97,7 +97,7 @@ export default {
           why: 'Eén reden die de ander merkt, en dan klaar. “Warm, goedkoop en sneller” zijn drie redenen, en op de zwakste krijg je reactie. “Al kan broodjes ook” trekt je keuze weer in.',
         },
         {
-          q: 'Er komt van alles langs. Waarover zeg je niet meteen je keuze? Kies alle juiste antwoorden.',
+          q: 'Sommige dingen kun je op het werk meteen kiezen, voor andere neem je eerst tijd. Waarover zeg je niet meteen je keuze? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat is morgen nog makkelijk terug te draaien, en wie betaalt als het fout gaat?',
           options: [
@@ -114,7 +114,7 @@ export default {
           why: 'Daar gaat het om iemands baan en om veel geld. Bij de stickers, de rondleiding en het ontbijt kun je morgen anders kiezen. Kiezen uit je hoofd scheelt daar tijd.',
         },
         {
-          q: 'Koppel de vraag aan wat je op dat moment zegt.',
+          q: 'Drie vragen op het werk. Wat zeg je bij elk ervan op dat moment?',
           kind: 'match',
           hint: 'Vraag je steeds af: kan ik dit morgen nog omdraaien?',
           pairs: [
@@ -317,7 +317,6 @@ export default {
         },
         {
           q: 'Na jouw advies blijft de klant vijf tellen stil. Je voelt je afgewezen en wilt je advies afzwakken. Wat is nu het beste?',
-          kind: 'best',
           hint: 'Wat weet je nu over zijn mening?',
           options: [
             'Je zegt: “Of we kunnen het natuurlijk ook kleiner doen”',
@@ -326,7 +325,6 @@ export default {
             'Je zegt niets en sluit het overleg snel af',
           ],
           answer: 'Je zegt: “Wat zie jij als grootste bezwaar?”',
-          close: 'Je legt je advies nog eens rustig en uitgebreid uit',
           why: 'Je weet nog niet of hij nee denkt. Eén open vraag levert dat op. Nog eens uitleggen klinkt zorgvuldig, maar je antwoordt op een bezwaar dat niemand noemde. Kleiner maken geeft iets weg zonder reden.',
         },
       ],
@@ -453,7 +451,7 @@ export default {
       said: 'Wat een presentator na afloop kan zeggen: “Dat had je voorbereid, of niet?” En jij weet dat je het niet had.',
       recall: [
         {
-          q: 'De planner vraagt: “Waarom wil je die tafels verplaatsen?” Welke kapstok past het best?',
+          q: 'De planner vraagt ineens: “Waarom wil je die tafels verplaatsen?” Welke opbouw voor je antwoord past het best?',
           lintOk: 'offtopic: the options are names of frames, the tables stand in the question',
           hint: 'Wat wil zij van je horen?',
           options: [
@@ -466,7 +464,7 @@ export default {
           why: '“Waarom” vraagt om een reden, en een voorbeeld laat die reden zien. Toen, nu, straks past bij hoe iets verandert. “Situatie, taak, actie, resultaat” is voor iets wat jij al gedaan hebt, en dat vroeg ze niet.',
         },
         {
-          q: 'Een collega zegt: “Ik twijfel: bestellen we nu of wachten we tot januari?” Welk antwoord gebruikt de juiste kapstok?',
+          q: 'Een collega vraagt wat je ervan vindt: “Ik twijfel: bestellen we nu of wachten we tot januari?” Welk antwoord is het handigst opgebouwd voor zo’n keuze?',
           hint: 'Wat staat er naast elkaar in zijn vraag?',
           options: [
             '“Er valt veel over te zeggen, dus laten we er een keer over zitten.”',
@@ -478,7 +476,7 @@ export default {
           why: 'Twee kanten, en dan wat jij zou doen. De reden over de voorraad is goed, maar kiest al voor hij de andere kant hoorde. Toen, nu, straks past niet bij een keuze.',
         },
         {
-          q: 'Koppel elke vraag aan de kapstok die erbij past.',
+          q: 'Voor een onverwachte vraag kun je je antwoord op een vaste manier opbouwen. Welke opbouw past bij welke vraag?',
           kind: 'match',
           hint: 'Zoek in elke vraag het woord dat iets zegt over de soort antwoord.',
           pairs: [
@@ -489,7 +487,7 @@ export default {
           why: '“Sinds mei” gaat over tijd. “Wat moeten wij daarmee” vraagt wat het voor hen betekent en wat er nu gebeurt. “Eén of drie” is een keuze tussen twee.',
         },
         {
-          q: 'Halverwege je antwoord heb je niets voor “straks”. Welke zin helpt je het best?',
+          q: 'Iemand vraagt naar de starttijd van de lijn. Je antwoordt in drie stappen: hoe het was, hoe het nu is en wat er straks komt. Bij de derde stap merk je dat je niets te vertellen hebt. Welke zin helpt je het best?',
           hint: 'Wat wil de ander eigenlijk weten, en wat heb je nog wel?',
           options: [
             '“Eigenlijk draait het om één ding: dat de lijn nu eerder start.”',
@@ -501,7 +499,7 @@ export default {
           why: 'Je schakelt om naar wat je wel weet, en niemand merkt dat er een vak leeg bleef. Een beloofd plan dat je niet hebt, moet je later waarmaken, en een excuus richt de aandacht op je verhaal.',
         },
         {
-          q: 'In het interview krijg je: “Welke regel volgt iedereen in jouw vak?” over wachten in de rij. Wat doe je het eerst?',
+          q: 'Je doet een spreekoefening: je wordt geïnterviewd als expert in het verzonnen vak ‘wachten in de rij’. De vraag is: “Welke regel volgt iedereen in jouw vak?” Wat doe je het eerst?',
           hint: 'Wat heb je binnen twee tellen nodig om verder te kunnen?',
           options: [
             'Je zoekt eerst naar een regel die ook echt bestaat',
@@ -526,7 +524,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Op een verjaardag vraagt een oom: “Hoe was jullie vakantie?” Je hebt een paar tellen. Met welke zin begin je met toen, nu en straks?',
+          q: 'Op een verjaardag vraagt een oom: “Hoe was jullie vakantie?” Je wilt antwoorden in drie stappen: wat er toen was, hoe het nu is en wat straks komt. Met welke zin begin je?',
           hint: 'Welke zin kan er nog twee achter zich aan krijgen?',
           options: [
             '“Waar begin ik met die vakantie, er was zoveel.”',
@@ -689,7 +687,7 @@ export default {
           why: 'Die twee hebben een dag, een plek en iets dat hij deed. De andere drie zijn eigenschappen: die kan iedereen over iedereen zeggen.',
         },
         {
-          q: 'Zet een toost van drie zinnen in volgorde.',
+          q: 'Je houdt een korte toost op iemand, drie zinnen lang, en heft dan je glas. Zet in de goede volgorde.',
           kind: 'order',
           hint: 'Wat moet iemand weten voordat hij het moment snapt, en wat sluit af?',
           items: [
@@ -727,7 +725,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Op een trouwfeest vraagt iemand je iets te zeggen over de bruidegom. Welke opening is een moment?',
+          q: 'Op een trouwfeest vraagt iemand je iets te zeggen over de bruidegom. Je wilt beginnen met één ding dat je zelf zag gebeuren. Welke eerste zin doet dat?',
           hint: 'Waar is hij, en wat doet hij?',
           options: [
             '“De bruidegom is de trouwste vriend die ik ken.”',

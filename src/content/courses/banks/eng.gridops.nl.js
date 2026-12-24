@@ -64,22 +64,20 @@ export default {
       level: 2,
       source: { lesson: 'eng.gridops.chain', quote: 'Een eenvoudige gereedheidscheck voorkomt dat ploegen bij klussen aankomen die niet kunnen.' },
       kind: 'best',
-      q: 'Vrijdagmiddag vult de planner de planning voor volgende week. Klus X, een moffenvervanging voor 80 klanten, heeft een schakelplan, een ploeg en materiaal, maar de vergunning wordt pas woensdag verwacht. Klus Y, een kabelklus met lagere prioriteit, is compleet qua ontwerp, vergunning, materiaal, schakelplan en ploeg. Wat is de beste manier om de ploeg voor maandag en dinsdag in te plannen?',
+      q: 'Vrijdagmiddag vult de planner de planning voor volgende week. Klus X, een moffenvervanging voor 80 klanten, heeft een schakelplan, een ploeg en materiaal, maar de vergunning is er nog niet: die komt maandag, of pas woensdag. Klus Y, een kabelklus met lagere prioriteit, is compleet qua ontwerp, vergunning, materiaal, schakelplan en ploeg. Wat is de beste manier om de ploeg voor maandag en dinsdag in te plannen?',
       options: ['Plan klus X in en informeer de klanten, en ruil naar klus Y als de vergunning te laat blijkt', 'Laat de ploeg zonder klus tot de vergunning van klus X er is, om de prioriteitsvolgorde te houden', 'Plan klus X in en laat de ploeg het kabeltracé al voorbereiden, zodat de vergunning kan volgen', 'Plan klus Y op die dagen, en laat klus X de planning in gaan zodra de vergunning binnen is'],
       answer: 'Plan klus Y op die dagen, en laat klus X de planning in gaan zodra de vergunning binnen is',
       close: 'Plan klus X in en informeer de klanten, en ruil naar klus Y als de vergunning te laat blijkt',
-      why: 'Een klus komt pas in de planning als ontwerp, vergunning, materiaal, schakelplan en ploeg klaar zijn. Klus Y is klaar en benut de ploeg. Klus X eerst aankondigen en later ruilen is de goede tweede, maar als de datum dan verschuift krijgen 80 klanten een tweede brief, de duurste soort mislukking. De ploeg laten wachten verspilt capaciteit, en beginnen aan een tracé zonder vergunning breekt de gereedheidsregel zelf.',
+      why: 'Een klus komt pas in de planning als alles klaar is, ook de vergunning. Klus Y is klaar en houdt de ploeg aan het werk. Klus X aankondigen en later ruilen kan alleen als de vergunning zo goed als zeker op tijd komt; hier kan het woensdag worden, en dan krijgen 80 klanten een tweede brief.',
     },
     {
       id: 'b7',
       topic: 'connect',
       level: 3,
       source: { lesson: 'eng.gridops.data', quote: 'Een twin is zo goed als zijn topologie.' },
-      kind: 'best',
       q: 'Een netbeheerder moet binnen zes weken een congestieberekening afronden voor een wijk waarvan de digital twin rust op LS-aansluitingen die voor ongeveer 70% kloppen. De uitkomst bepaalt hoeveel nieuwe aansluitingen er passen. Wat is de beste manier om met de data om te gaan?',
       options: ['Draai de berekening zoals hij is en voeg een veiligheidsmarge toe voor de fout in het register, en herhaal hem als de opschoning van het GIS is afgerond', 'Controleer eerst de topologie waar het model overbelasting toont, met stations- en slimmemeterdata per straat, en accepteer elders minder nauwkeurigheid', 'Stel de berekening uit tot het hele GIS-register van de regio is opgeschoond en draai hem dan op de schone data', 'Vervang de twin door de belasting gemeten in het onderstation, zonder enig model van het LS-net eronder'],
       answer: 'Controleer eerst de topologie waar het model overbelasting toont, met stations- en slimmemeterdata per straat, en accepteer elders minder nauwkeurigheid',
-      close: 'Draai de berekening zoals hij is en voeg een veiligheidsmarge toe voor de fout in het register, en herhaal hem als de opschoning van het GIS is afgerond',
       why: 'Een verkeerde topologie geeft voor hele straten verkeerde congestieantwoorden, dus een marge op een slecht model herstelt dat niet; een marge past bij een kleine willekeurige fout, niet bij een huis aan de verkeerde kabel. Een opschoonactie voor de hele regio kost jaren en vervalt weer. Controleren waar het besluit valt, met metingen per station en straat (privacyregels beperken slimmemeterdata tot dat niveau), geeft op tijd een bruikbaar antwoord.',
     },
     {
@@ -220,7 +218,7 @@ export default {
       options: ['Begin met bundelen, want de grootste verspilling heeft het meest te winnen en reizen is waar ploegen het meeste verliezen', 'Laat de ploegleider beslissen, want de ploeg kent het werk het best', 'Doe beide tegelijk, zodat er geen verspilling overblijft, en meet na een jaar opnieuw', 'Vraag per ingreep hoeveel punten van de dienst hij teruggeeft, niet hoe groot de verspilling is waarop hij mikt'],
       answer: 'Vraag per ingreep hoeveel punten van de dienst hij teruggeeft, niet hoe groot de verspilling is waarop hij mikt',
       close: 'Begin met bundelen, want de grootste verspilling heeft het meest te winnen en reizen is waar ploegen het meeste verliezen',
-      why: 'De grootste verspilling is niet automatisch de grootste winst: het gaat om het deel dat een ingreep wegneemt. Bundelen haalt misschien maar een kwart van het reizen weg, kitting de helft van de materiaal- en zoektijd. Vragen hoeveel punten elk teruggeeft, beslist de volgorde op feiten. Beginnen bij de grootste verspilling is de verleidelijke tweede keuze.',
+      why: 'De grootste verspilling is niet automatisch de grootste winst: het gaat om het deel dat een ingreep wegneemt. Bundelen haalt misschien maar een kwart van het reizen weg, kitting de helft van de materiaal- en zoektijd. Vragen hoeveel punten elk teruggeeft, beslist de volgorde op feiten. Beginnen bij de grootste verspilling is alleen verdedigbaar als niemand de winst kan schatten.',
     },
 
     // ---- outage: Storingen en assetrisico ----
@@ -264,7 +262,7 @@ export default {
       options: ['Stuur de monteur naar storing B en laat het bedrijfsvoeringscentrum storing A herstellen met schakelen op afstand', 'Stuur de monteur eerst naar storing A, want daar zitten de meeste klanten zonder stroom', 'Houd de monteur op het depot tot het bedrijfsvoeringscentrum storing A heeft afgehandeld en stuur hem dan naar de grootste storing', 'Stuur de monteur naar storing A, want schakelen op afstand is op een koude avond minder betrouwbaar'],
       answer: 'Stuur de monteur naar storing B en laat het bedrijfsvoeringscentrum storing A herstellen met schakelen op afstand',
       close: 'Stuur de monteur eerst naar storing A, want daar zitten de meeste klanten zonder stroom',
-      why: 'Na gevaar bepalen de grootte en kwetsbare klanten de volgorde, maar alleen voor werk waarvoor de monteur nodig is. Storing A is binnen minuten vanuit het bedrijfsvoeringscentrum hersteld, dus de tijd van de monteur is het meest waard bij storing B, waar een zorginstelling op een koude avond zonder stroom zit. Had storing A een monteur ter plaatse nodig, dan wegen de 1.100 klanten zwaar en kan de volgorde omdraaien.',
+      why: 'Storing A is binnen minuten vanuit het bedrijfsvoeringscentrum hersteld, dus de monteur is het meest waard bij storing B, waar een zorginstelling op een koude avond zonder stroom zit. Was bij storing A een monteur ter plaatse nodig, dan zouden de 1.100 klanten zwaar wegen en kon de volgorde omdraaien.',
     },
     {
       id: 'b25',
@@ -291,11 +289,9 @@ export default {
       topic: 'outage',
       level: 3,
       source: { lesson: 'eng.gridops.assets', quote: 'zoals alleen op afstand schakelen zodat niemand ervoor staat' },
-      kind: 'best',
       q: 'Een netbeheerder ontdekt dat een type MS-schakelinstallatie een faalwijze heeft die een intern vlamboogincident kan geven. Er staan 40 exemplaren van dat type in het net en het budget laat 6 vervangingen per jaar toe. 9 ervan staan in stations die een ziekenhuis of een tunnel voeden en de 12 oudste staan in bedrijventerreinen. Wat is de beste aanpak?',
       options: ['Vervang eerst de 12 oudste, want leeftijd is het sterkste teken van de faalwijze en zij staan het langst onder belasting', 'Vervang per jaar 6 door loting gekozen exemplaren, zodat geen regio wordt voorgetrokken en het budget gelijk verdeeld is', 'Wacht op de eerste uitval van een exemplaar voordat je ingrijpt, want de faalkans per exemplaar is per jaar laag', 'Laat de 40 exemplaren nu op afstand bedienen en vervang op effect, te beginnen met de 9 bij het ziekenhuis en de tunnel'],
       answer: 'Laat de 40 exemplaren nu op afstand bedienen en vervang op effect, te beginnen met de 9 bij het ziekenhuis en de tunnel',
-      close: 'Vervang eerst de 12 oudste, want leeftijd is het sterkste teken van de faalwijze en zij staan het langst onder belasting',
       why: 'Een bekende zwakte in een type is een typeprobleem: dat krijgt een programma voor de hele populatie, met intussen een tussenmaatregel, zoals alleen op afstand schakelen zodat niemand voor de kast staat. De faalkans is voor alle 40 gelijk, dus de volgorde van vervangen volgt het effect. Leeftijd is hier een zwakkere leidraad dan effect; de oudste in bedrijventerreinen komen na de exemplaren die een ziekenhuis en een tunnel voeden.',
     },
     {
@@ -343,7 +339,7 @@ export default {
         ['Hetzelfde station piekt op elke winterse werkdagavond en de netbeheerder wil zekerheid zonder te hopen op biedingen', 'Een capaciteitscontract met een afroep'],
         ['Een glastuinbouwbedrijf wil zijn flexibiliteit aanbieden maar kan zelf niet handelen op een platform', 'Een CSP die het met andere klanten bundelt'],
       ],
-      why: 'Redispatch verschuift belasting of invoeding van binnen naar buiten het gebied en past bij een eenmalig tekort morgen. Een capaciteitscontract geeft zekerheid bij een terugkerende piek. Een CSP laat bedrijven die niet zelf kunnen handelen toch meedoen.',
+      why: 'Redispatch verschuift belasting of invoeding van binnen naar buiten het gebied en past bij een eenmalig tekort morgen. Een capaciteitscontract geeft zekerheid bij een terugkerende piek. Bieden mag alleen via een erkende CSP, die ook kleinere klanten bundelt.',
     },
     {
       id: 'b32',
@@ -404,7 +400,7 @@ export default {
       q: 'De prognose voor morgen 17:00 tot 19:00 ligt 3 MW boven de grens van een station. Al drie weken ligt de echte belasting op dat uur boven de prognose, en klant A, die hier kan worden afgeroepen, leverde elke keer maar een deel van wat was besteld. Hoe plant de desk?',
       options: ['Niet meer dan 3 MW afroepen, want prognose en bestelling zijn de beste informatie die de desk heeft', 'Niets afroepen, want de prognose kan net zo vaak te hoog als te laag zijn', 'De prognose corrigeren voor de bekende afwijking en meer dan 3 MW bestellen, rekenend op maar een deel van wat klant A levert', 'Wachten tot de avond en kijken wat het bedrijfsvoeringscentrum meet, want handelen op een prognose kost geld als die onjuist blijkt'],
       answer: 'De prognose corrigeren voor de bekende afwijking en meer dan 3 MW bestellen, rekenend op maar een deel van wat klant A levert',
-      why: 'Een prognose die weken te laag zit heeft een afwijking, en een klant die 80% levert moet voor 80% meetellen. Plannen op de kale prognose en de volle bestelling laat het station boven zijn grens. Te laag overbelast het station, te hoog kost flexibiliteit die niet nodig was, dus de desk meet beide en corrigeert.',
+      why: 'Een prognose die weken te laag zit heeft een afwijking, en een klant die steeds maar een deel levert, moet ook maar voor dat deel meetellen. Plannen op de kale prognose en de volle bestelling laat het station boven zijn grens. Te laag overbelast het station, te hoog kost flexibiliteit die niet nodig was, dus de desk meet beide en corrigeert.',
     },
     {
       id: 'b38',
@@ -416,7 +412,7 @@ export default {
       options: ['Breng het in het weekoverleg met de planning in en schuif de klus naar het weekend als dat goedkoper is dan 5 MW flexibiliteit inkopen', 'Houd de klus op dinsdag en woensdag en koop voor die avonden 5 MW flexibiliteit in via GOPACS, om de planning stabiel te houden', 'Houd de klus en vraag het bedrijfsvoeringscentrum op die twee avonden een belasting van 118% te accepteren, zoals de prognose aangeeft', 'Laat de klus vervallen tot de verzwaring van het station klaar is, zodat de grens niet daalt'],
       answer: 'Breng het in het weekoverleg met de planning in en schuif de klus naar het weekend als dat goedkoper is dan 5 MW flexibiliteit inkopen',
       close: 'Houd de klus op dinsdag en woensdag en koop voor die avonden 5 MW flexibiliteit in via GOPACS, om de planning stabiel te houden',
-      why: 'Gepland werk en de congestiedesk raken elkaar, daarom zit de desk in het weekoverleg. Het goedkoopste antwoord kan zijn het tekort te vermijden door de klus naar een weekend met lage prognose te verplaatsen, en de vergelijking is eenvoudig: extra ploegkosten tegen de kosten van 5 MW flexibiliteit. De 5 MW (33 − 28) inkopen is een goede tweede keuze als de klus niet kan schuiven. 118% accepteren vraagt om een overbelasting, en de klus laten vervallen vertraagt de verzwaring.',
+      why: 'In een weekend met lage prognose is er misschien geen tekort. De vergelijking is eenvoudig: extra ploegkosten tegen de kosten van 5 MW flexibiliteit. De 5 MW (33 − 28) inkopen is een goede tweede keuze als de klus niet kan schuiven. 118% accepteren vraagt om een overbelasting, en de klus laten vervallen vertraagt de verzwaring.',
     },
     {
       id: 'b39',

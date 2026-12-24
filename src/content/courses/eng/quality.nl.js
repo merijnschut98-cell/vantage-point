@@ -560,14 +560,14 @@ export default {
           why: "Een ±-maat zegt niets over de plek. Een positietolerantie begrenst waar het hart van het gat zit, gemeten vanaf de referenties.",
         },
         {
-          q: "Waarom staan de referenties A, B en C in een vaste volgorde in het tolerantiekader van een positietolerantie?",
+          q: "Op een tekening staat hoe ver een gat van zijn ideale plek mag zitten, gemeten vanaf drie vlakken: eerst A, dan B, dan C. Waarom staat die volgorde vast?",
           options: [
-            "Het deel rust op A, dan B, dan C, dus de volgorde telt",
+            "Het deel rust bij het meten eerst op A, dan op B en dan op C",
             "A is het duurste vlak om te maken en C het goedkoopste",
             "Het is alfabetisch, dus de volgorde maakt voor het meten niets uit",
             "De verspaner moet de vlakken in die volgorde frezen",
           ],
-          answer: "Het deel rust op A, dan B, dan C, dus de volgorde telt",
+          answer: "Het deel rust bij het meten eerst op A, dan op B en dan op C",
           why: "De volgorde bepaalt hoe het deel bij het meten wordt uitgelijnd. Een andere volgorde kan een andere uitkomst geven.",
         },
         {
@@ -583,7 +583,7 @@ export default {
           why: "Vlakheid is een vormtolerantie zonder referentie: hoeveel het vlak mag golven, niet hoe het staat.",
         },
         {
-          q: "Een gat van Ø12,0 tot 12,3 mm heeft positie Ø0,1 op MMC en meet 12,2 mm. Hoeveel positietolerantie is nu toegestaan?",
+          q: "Een gat van Ø12,0 tot 12,3 mm heeft een positietolerantie van Ø0,1 op MMC, de maat met het meeste materiaal. Het gat meet 12,2 mm. Hoeveel mag de positie nu afwijken?",
           options: [
             "Ø0,1, want de bonus is hier niet van toepassing",
             "Ø0,2, want de bonus is de helft van het gatverschil",
@@ -594,7 +594,7 @@ export default {
           why: "MMC is het kleinste gat, 12,0 mm. Het gat is 0,2 mm groter, dus 0,2 mm bonus bovenop de 0,1: Ø0,3.",
         },
         {
-          q: "Een Amerikaanse klant levert de tekening, maar de Europese meetkamer meet maat en vorm los van elkaar. Waar kan dat om draaien?",
+          q: "Een Amerikaanse klant levert de tekening. Jullie Europese meetkamer controleert maat en vorm los van elkaar, en nu is er ruzie over afgekeurde delen. Waar kan dat door komen?",
           options: [
             "ASME kent geen referenties en ISO wel, dus een positie is niet te meten",
             "ASME gaat uit van de envelopregel, ISO 8015 van onafhankelijkheid van maat en vorm",
@@ -605,7 +605,7 @@ export default {
           why: "ASME vraagt standaard een perfecte vorm op MMC, ISO controleert maat en vorm los. Dezelfde tekening kan zo tot verschillende afkeur leiden.",
         },
         {
-          q: "Een gat van Ø8,0 tot 8,2 mm heeft positie Ø0,2 op MMC. Het meet 8,05 mm met een positieafwijking van Ø0,22. Wat is het oordeel?",
+          q: "Een gat van Ø8,0 tot 8,2 mm heeft een positietolerantie van Ø0,2 op MMC, de maat met het meeste materiaal. Het meet 8,05 mm en het hart wijkt Ø0,22 af. Is het deel goed?",
           options: [
             "Goed: met bonus 0,05 is Ø0,25 toegestaan",
             "Afkeur: 0,22 is meer dan de getekende 0,2",
@@ -628,7 +628,7 @@ export default {
           why: "Eerst A met drie punten, dan B met twee, dan C met één: elke stap zet een richting vast.",
         },
         {
-          q: "Koppel elk begrip aan wat het begrenst.",
+          q: "Op een technische tekening staan eisen aan vorm en plaats. Wat betekent elk van deze begrippen daarbij?",
           kind: "match",
           pairs: [
             ["Vlakheid", "Hoeveel een vlak mag golven"],
@@ -775,13 +775,13 @@ export default {
       said: "Wat engineers zeggen: “Worst case kom je op vijftien honderdste speling, dat is te krap. Met RSS gaat het, maar alleen als die huizen echt in het midden zitten. Laat de Cpk zien.”",
       recall: [
         {
-          q: "Tussen een lager en een borgring zit speling die op geen enkele tekening staat, maar die de klant wel merkt. Hoe heet die maat in een stapeling?",
+          q: "Onderdelen zitten achter elkaar in een behuizing. Tussen een lager en een borgring blijft speling over die op geen tekening staat, maar die de klant wel merkt. Hoe heet die maat?",
           options: ["De nominale maat", "De algemene tolerantie", "De sluitmaat", "De referentiemaat"],
           answer: "De sluitmaat",
           why: "De sluitmaat is de spleet of overlap aan het eind van de maatketen. De losse maten staan op de tekeningen, de sluitmaat zelf meestal niet.",
         },
         {
-          q: "Een ontwerper kiest worst case voor een stapeling met veel delen. Wat is het gevolg voor de toleranties van de losse delen?",
+          q: "Veel onderdelen zitten achter elkaar en samen bepalen hun maten de speling. De ontwerper rekent worst case: alsof elke maat tegelijk op de slechtste grens zit. Wat betekent dat voor de toleranties van de onderdelen?",
           options: [
             "Ze mogen ruimer, want worst case is statistisch gunstig",
             "Ze worden nauw en duur, om een zeldzaam geval af te dekken",
@@ -792,7 +792,7 @@ export default {
           why: "Worst case telt alle toleranties op, dus bij veel delen moet elk deel nauw zijn. Dat dekt een kans af die bij gecentreerde processen bijna nul is.",
         },
         {
-          q: "Een ontwerper twijfelt tussen worst case en RSS voor een stapeling. Onder welke omstandigheden is RSS een verantwoorde keuze?",
+          q: "Een ontwerper telt toleranties van onderdelen op. Hij kan worst case rekenen (alles op de slechtste grens) of RSS (statistisch optellen, met een gunstiger uitkomst). Wanneer is RSS verantwoord?",
           options: [
             "Bij een veiligheidskenmerk met weinig delen",
             "Als de leverancier RSS in de offerte voorstelt",
@@ -803,7 +803,7 @@ export default {
           why: "RSS neemt aan dat de delen gecentreerd en normaal verdeeld zijn. Klopt dat niet, dan is de uitkomst te optimistisch.",
         },
         {
-          q: "Een ontwerper past de correctiefactor 1,5 toe op een RSS-uitkomst. Waar komt de gecorrigeerde tolerantie te liggen?",
+          q: "Je telt de toleranties van vier gelijke delen statistisch op (RSS). Omdat processen zelden precies in het midden zitten, neem je de uitkomst keer 1,5. Waar ligt die dan, vergeleken met RSS en met alles op de slechtste grens?",
           options: [
             "Tussen de RSS-uitkomst en de worst-case-uitkomst",
             "Onder de RSS-uitkomst, omdat de factor voor het midden corrigeert",
@@ -814,7 +814,7 @@ export default {
           why: "De factor maakt RSS wijder maar blijft onder worst case: vier delen van ±0,1 mm geven ±0,2 mm met RSS, ±0,3 mm gecorrigeerd en ±0,4 mm met worst case.",
         },
         {
-          q: "Welke dingen gaan vaak mis bij een tolerantiestapeling? Kies alle juiste antwoorden.",
+          q: "Je telt de maten van onderdelen achter elkaar op om te zien hoeveel speling er overblijft, een tolerantiestapeling. Wat gaat daarbij vaak mis? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Een maat in de keten vergeten, zoals de dikte van een pakking",
@@ -833,7 +833,7 @@ export default {
           why: "Een vergeten maat, een verkeerd teken en RSS met niet-gecentreerde delen zijn de bekende fouten. Worst case bij veiligheid en de Cpk opvragen zijn juist goede gewoonten.",
         },
         {
-          q: "Een tweede huis krijgt ±0,30 mm. Worst case geeft minimaal 0,05 mm speling, RSS zo’n 0,19 mm. De eis is 0,2 mm. Wat is de conclusie?",
+          q: "Twee lagers en een bus zitten in de behuizing van een motor. Er moet minstens 0,2 mm speling overblijven. Met een ruimere behuizing van ±0,30 mm geeft worst case minimaal 0,05 mm en statistisch optellen (RSS) zo’n 0,19 mm. Wat concludeer je?",
           options: [
             "Goed: RSS komt vlak bij de 0,2 mm speling en dat is genoeg",
             "Goed: worst case telt hier niet mee",
@@ -846,7 +846,7 @@ export default {
       ],
       practice: [
         {
-          q: "Koppel elk begrip uit een stapeling aan wat het is.",
+          q: "Je rekent uit hoeveel speling overblijft als onderdelen achter elkaar zitten. Wat betekent elk van deze begrippen?",
           kind: "match",
           pairs: [
             ["Maatketen", "De rij maten van vlak naar vlak rond de spleet"],
@@ -1023,7 +1023,7 @@ export default {
           why: "Reageren op gewone ruis voegt spreiding toe: tampering.",
         },
         {
-          q: "Welke hiervan is een speciale oorzaak?",
+          q: "Elke maat uit een proces varieert een beetje. Daarbij maak je onderscheid tussen gewone en speciale oorzaken. Welke hiervan is een speciale oorzaak?",
           options: [
             "Kleine temperatuurschommelingen over de dag",
             "Normale speling in de spillagers",
@@ -1057,12 +1057,12 @@ export default {
           ],
           answer: "Zoeken wat er veranderd is, en dat oplossen of voorkomen",
           close: "De offset bijstellen naar het nieuwe gemiddelde",
-          why: "Een sprong na een concrete gebeurtenis is een speciale oorzaak: opsporen en wegnemen. Blind bijstellen leert niets en kan de spreiding vergroten.",
+          why: "De sprong kwam vlak na de nieuwe rol staal, dus er is een aanwijsbare oorzaak. Die zoek je op, anders komt hij terug. Bijstellen zonder te weten waarom kan de spreiding vergroten. Het is wel goed als je de oorzaak kent en die blijft, bijvoorbeeld omdat dit staal voortaan altijd komt.",
         },
       ],
       practice: [
         {
-          q: "Koppel elk begrip aan wat het betekent.",
+          q: "Een engineer legt je uit hoe de maten uit een machine verdeeld zijn. Wat bedoelt hij met elk van deze woorden?",
           kind: "match",
           pairs: [
             ["Gemiddelde", "Waar het proces zit"],
@@ -1251,7 +1251,7 @@ export default {
           why: "1,33 is een gangbaar minimum; 1,67 vragen klanten vaak voor nieuwe processen en veiligheidskenmerken.",
         },
         {
-          q: "Een leverancier meldt een Cpk van 1,6 maar een Ppk van 1,0. Wat wijst dat aan?",
+          q: "Cpk en Ppk zijn twee scores voor hoe goed een proces binnen de tolerantie blijft; ze meten de spreiding elk anders. Een leverancier meldt een Cpk van 1,6 en een Ppk van 1,0. Wat zegt dat verschil?",
           options: [
             "Het gemiddelde ligt naast de nominale maat",
             "Het proces zwerft over uren en dagen",
@@ -1262,7 +1262,7 @@ export default {
           why: "Cpk gebruikt de korte-termijnspreiding, Ppk de totale. Ligt Ppk veel lager, dan komt de extra spreiding van verloop over de tijd.",
         },
         {
-          q: "Wat klopt er over Cp en Cpk? Kies alle juiste antwoorden.",
+          q: "Een leverancier geeft twee scores voor hoe goed zijn maten binnen de tolerantie passen: Cp en Cpk. Wat klopt er over die scores? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Cpk is lager dan Cp of gelijk daaraan",
@@ -1446,7 +1446,7 @@ export default {
           why: "Eerst het meetmiddel, dan meten en vastleggen, dan de stabiliteit en pas daarna de Cpk.",
         },
         {
-          q: "Een leverancier meet voor dezelfde machine nog veel meer delen en komt opnieuw op een Cpk van 1,33 uit. Wat verandert er aan het betrouwbaarheidsinterval?",
+          q: "Een leverancier meldt een Cpk van 1,33 met een betrouwbaarheidsinterval: de band waarin de echte waarde waarschijnlijk ligt. Daarna meet hij veel meer delen van dezelfde machine en komt weer op 1,33. Wat verandert er aan die band?",
           options: [
             "De band blijft gelijk omdat de Cpk gelijk blijft",
             "De band wordt breder omdat er meer ruis in de data komt",
@@ -1469,7 +1469,7 @@ export default {
           why: "Een processtudie laat de normale wisselingen toe en duurt dagen; de opzet met 50 delen in een rij is de machinestudie.",
         },
         {
-          q: "Machinestudie en processtudie geven allebei een lage uitkomst voor dezelfde machine. Waar zoek je de oorzaak?",
+          q: "Je onderzoekt een machine twee keer: met delen direct na elkaar (machinestudie) en met delen over meerdere dagen (processtudie). Beide uitkomsten zijn laag. Waar zoek je de oorzaak?",
           options: [
             "Bij de machine of de opspanning zelf",
             "Bij wisselende ploegen en batches",
@@ -1493,7 +1493,7 @@ export default {
       ],
       practice: [
         {
-          q: "Koppel elk begrip aan de uitleg.",
+          q: "Een leverancier wil met cijfers laten zien dat zijn proces goed genoeg is. Wat betekent elk van deze begrippen?",
           kind: "match",
           pairs: [
             ["Cmk", "Cpk uit opeenvolgende delen onder constante omstandigheden"],
@@ -1540,7 +1540,7 @@ export default {
       title: "Sigma-niveau, DPMO en ketenrendement",
       pre: [
         {
-          q: "Zes sigma wordt vaak vertaald als 3,4 fouten per miljoen kansen. Klopt dat voor een perfect gecentreerd proces met de specgrenzen op ±6σ?",
+          q: "Een proces zit precies in het midden, met elke specgrens zes standaardafwijkingen (sigma) verderop. Vaak hoor je: zes sigma is 3,4 fouten per miljoen. Klopt dat hier?",
           options: [
             "Ja, dan is het gewoon 3,4 per miljoen",
             "Nee, dan is het zo’n 2.700 per miljoen kansen",
@@ -1649,7 +1649,7 @@ export default {
           why: "Het sigma-niveau telt hoeveel standaardafwijkingen er tussen het gemiddelde en de dichtstbijzijnde grens passen.",
         },
         {
-          q: "Een afdeling vergelijkt een eenvoudig product met weinig kansen op fouten en een ingewikkeld product met veel kansen. Waarom is DPMO daarvoor handig?",
+          q: "Een afdeling vergelijkt een eenvoudig product met weinig kansen op fouten en een ingewikkeld product met veel kansen. Waarom is DPMO, een maat voor fouten, daarvoor handig?",
           hint: 'Het ingewikkelde product heeft per stuk veel meer plekken waar iets mis kan gaan. Wat maakt de vergelijking eerlijk?',
           options: [
             "DPMO laat zien welke machine de fouten maakt",
@@ -1658,10 +1658,10 @@ export default {
             "Fouten worden per kans geteld, dus vergelijkbaar",
           ],
           answer: "Fouten worden per kans geteld, dus vergelijkbaar",
-          why: "Per kans tellen maakt ongelijke producten vergelijkbaar. Het zegt niets over wie of wat de fouten veroorzaakt.",
+          why: "DPMO telt fouten per miljoen kansen op een fout. Zo wordt een product met honderd kritieke punten eerlijk vergeleken met een product met drie. Het zegt niets over wie of wat de fouten veroorzaakt.",
         },
         {
-          q: "Motorola rekende de sigma-tabel met een verschuiving van het gemiddelde. Over welke periode en hoe ver gaat die aanname uit?",
+          q: "Zes sigma wordt vaak vertaald als 3,4 fouten per miljoen. Motorola nam daarbij aan dat het gemiddelde van een proces verschuift. Over welke termijn en hoe ver?",
           options: [
             "Op lange termijn tot 1,5σ",
             "Op korte termijn tot 0,5σ",
@@ -1672,7 +1672,7 @@ export default {
           why: "De aanname is verloop op lange termijn tot 1,5σ.",
         },
         {
-          q: "Een trainer zegt dat de 1,5σ-verschuiving een natuurwet is. Wat is daar het beste tegenin te brengen?",
+          q: "Bij zes sigma hoort de aanname dat het gemiddelde van een proces op den duur 1,5 sigma verschuift. Een trainer noemt dat een natuurwet. Wat breng je daartegen in?",
           options: [
             "Het klopt, want Motorola mat het bij de processen in de fabrieken",
             "Het is een ervaringsgetal: stabiele processen verschuiven minder",
@@ -1683,7 +1683,7 @@ export default {
           why: "Het getal is een aanname uit ervaring. Hoe goed een proces wordt bewaakt, bepaalt hoeveel het verloopt.",
         },
         {
-          q: "Een lijn heeft stappen met een goed-in-één-keer tussen 92% en 99%. Welke uitspraken over het ketenrendement kloppen? Kies alle juiste antwoorden.",
+          q: "Bij elke stap van een lijn gaat 92% tot 99% van de producten in één keer goed, zonder herstel. Het ketenrendement kijkt naar alle stappen samen. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Het is lager dan de goed-in-één-keer van de afzonderlijke stappen",
@@ -1697,11 +1697,10 @@ export default {
             "Een product dat onderweg is hersteld, drukt het toch omlaag",
             "Het maakt het verborgen fabriekje zichtbaar",
           ],
-          why: "Het ketenrendement vermenigvuldigt alle stappen en is dus lager dan elke stap. Het telt herstel mee en laat het verborgen fabriekje zien. Het is niet de laatste stap en geen gemiddelde.",
+          why: "Het ketenrendement vermenigvuldigt alle stappen en is dus lager dan elke stap. Het telt herstel mee en laat zo het verborgen fabriekje zien: herstelwerk dat in geen eindcijfer staat. Het is niet de laatste stap en geen gemiddelde.",
         },
         {
           q: "Een fabriek meldt 98% goed bij de eindinspectie, terwijl bij die inspectie dagelijks herstelwerk plaatsvindt. Wat is de beste eerste vraag?",
-          kind: "best",
           options: [
             "Hoe vaak de eindinspectie per dag wordt uitgevoerd",
             "Of de klant 98% goed accepteert",
@@ -1709,13 +1708,12 @@ export default {
             "Hoeveel inspecteurs er bij de eindinspectie werken",
           ],
           answer: "Wat de goed-in-één-keer per stap is, met herstel",
-          close: "Of de klant 98% goed accepteert",
           why: "Het herstel zit in geen eindcijfer. Per stap kijken laat zien waar de producten uitvallen.",
         },
       ],
       practice: [
         {
-          q: "Koppel elk begrip aan de uitleg.",
+          q: "Een kwaliteitsrapport over een productielijn gebruikt deze woorden. Wat betekent elk?",
           kind: "match",
           pairs: [
             ["Sigma-niveau", "Aantal standaardafwijkingen tussen gemiddelde en dichtstbijzijnde grens"],
@@ -1913,7 +1911,6 @@ export default {
         },
         {
           q: "Een maandrapport toont 3% afkeur voor de hele fabriek. Wat is de beste reactie?",
-          kind: "best",
           options: [
             "Vragen om de cijfers per dag of per ploeg",
             "Iedereen vragen beter op te letten",
@@ -1921,7 +1918,6 @@ export default {
             "Het doel voor de hele fabriek aanscherpen",
           ],
           answer: "Vragen om de cijfers per dag of per ploeg",
-          close: "De afkeur in het volgende rapport vergelijken met de maand ervoor",
           why: "Een maandgemiddelde verbergt of het in het systeem zit of in een gebeurtenis. Per dag of ploeg zie je dat.",
         },
         {
@@ -2120,15 +2116,15 @@ export default {
           why: "Een lange reeks aan één kant is bij toeval onwaarschijnlijk; het wijst op een verschuiving.",
         },
         {
-          q: "Waarom horen specgrenzen niet op een X-bar-kaart?",
+          q: "Een operator zet elk uur het gemiddelde van vijf gemeten delen op een kaart. Iemand wil er de grenzen bij tekenen die de klant aan een los deel stelt. Waarom is dat geen goed idee?",
           options: [
             "Gemiddelden spreiden minder dan losse delen",
-            "Klanten staan het niet toe",
-            "Ze liggen op dezelfde plek als de regelgrenzen",
-            "Specgrenzen zijn vertrouwelijk",
+            "Klanten staan niet toe dat hun grenzen op een kaart staan",
+            "Die grenzen liggen op dezelfde plek als de regelgrenzen",
+            "De grenzen van de klant zijn vertrouwelijk",
           ],
           answer: "Gemiddelden spreiden minder dan losse delen",
-          why: "Een gemiddelde kan er prima uitzien terwijl losse delen uit de steekproef buiten spec zitten.",
+          why: "De grenzen van de klant gelden voor losse delen. Een gemiddelde kan er prima uitzien terwijl één van de vijf delen buiten die grenzen zit, en dat zie je op deze kaart niet.",
         },
         {
           q: "Elk uur worden delen direct na elkaar gemeten. Welke twee getallen zet je per steekproef uit op een X-bar/R-kaart?",
@@ -2183,7 +2179,7 @@ export default {
       ],
       practice: [
         {
-          q: "Koppel elk begrip aan de uitleg.",
+          q: "Bij het bord waarop een operator zijn metingen in een grafiek zet, hoor je deze woorden. Wat betekent elk?",
           kind: "match",
           pairs: [
             ["Regelgrenzen", "Wat het proces normaal doet"],
@@ -2363,12 +2359,12 @@ export default {
           why: "Een percentage foute stuks hoort op een p-kaart, fouten per eenheid van vaste grootte op een c-kaart.",
         },
         {
-          q: "Welke werkwijzen zijn valkuilen bij het kiezen en gebruiken van kaarten? Kies alle juiste antwoorden.",
+          q: "Regelkaarten zijn grafieken met grenzen die een proces volgen. Welke van deze werkwijzen zijn valkuilen? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Een p-kaart bij bijna geen fouten, met veel nullen",
             "Grenzen die meebewegen met het aantal stuks per dag",
-            "Een c-kaart voor krassen per autodak",
+            "Een c-kaart voor krassen op autodaken van één maat",
             "Een I-MR-kaart op scheve data zonder naar het histogram te kijken",
             "Een X-bar/R-kaart voor metingen in steekproeven",
           ],
@@ -2385,7 +2381,7 @@ export default {
           why: "Fouten per eenheid horen op een c-kaart, en als de eenheden verschillen in grootte op een u-kaart.",
         },
         {
-          q: "Op een dag worden maar 100 panelen gecontroleerd in plaats van de gebruikelijke 400. Wat gebeurt er met de grenzen van de p-kaart?",
+          q: "Op een p-kaart zet je elke dag welk percentage van de gecontroleerde panelen fout is. Vandaag zijn er maar 100 gecontroleerd in plaats van 400. Wat gebeurt er met de grenzen op de kaart?",
           options: [
             "Ze blijven gelijk, want het gemiddelde is gelijk",
             "Ze liggen verder uit elkaar door de kleinere steekproef",
@@ -2398,7 +2394,7 @@ export default {
       ],
       practice: [
         {
-          q: "Koppel elke kaart aan wat erop staat.",
+          q: "Op de werkvloer hangen verschillende regelkaarten, grafieken die een proces volgen. Welke gegevens zet je op welke kaart?",
           kind: "match",
           pairs: [
             ["X-bar/R-kaart", "Gemiddelden en ranges van steekproeven"],
@@ -2568,18 +2564,18 @@ export default {
           why: "Elke extra regel voegt een eigen kans op loos alarm toe, zodat het totaal stijgt.",
         },
         {
-          q: "Welke maatregelen verminderen loos alarm op de werkvloer zonder echte signalen te missen? Kies alle juiste antwoorden.",
+          q: "Operators krijgen op hun regelkaarten vaak loos alarm: een signaal terwijl er niets veranderd is. Wat vermindert dat zonder echte signalen te missen? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Op de kaarten de strengste regels aanzetten",
-            "Extra regels aanzetten waar een kleine verschuiving telt",
+            "Extra regels alleen gebruiken waar een kleine verschuiving telt",
             "De grenzen verruimen tot de specgrenzen",
-            "Kaarten houden voor kenmerken die de klant raken",
+            "Minder kaarten, voor kenmerken die de klant raken",
             "De grenzen wekelijks opnieuw berekenen",
           ],
           answers: [
-            "Extra regels aanzetten waar een kleine verschuiving telt",
-            "Kaarten houden voor kenmerken die de klant raken",
+            "Extra regels alleen gebruiken waar een kleine verschuiving telt",
+            "Minder kaarten, voor kenmerken die de klant raken",
           ],
           why: "Extra regels alleen waar een kleine verschuiving telt en minder kaarten, gekozen op het belang, verminderen loos alarm. Strengere regels overal, verruimde grenzen en wekelijks herberekenen verhogen de kans op loos alarm of missen echte signalen.",
         },
@@ -2620,7 +2616,7 @@ export default {
       ],
       practice: [
         {
-          q: "Koppel elk begrip aan de uitleg.",
+          q: "Je helpt een kwaliteitsmedewerker een regelkaart in te richten. Wat betekent elk van deze begrippen?",
           kind: "match",
           pairs: [
             ["Rationele steekproef", "Delen gemaakt onder zo gelijk mogelijke omstandigheden"],
@@ -2812,7 +2808,7 @@ export default {
           why: "Een afwijkingsrapport legt vast wat, hoeveel, welk ordernummer, wie het ontdekte en welke beslissing. Prijs en privégegevens horen er niet in.",
         },
         {
-          q: "Een afwijking raakt een veiligheidskenmerk en de MRB wil de delen gebruiken zoals ze zijn. Wie moet daarvoor akkoord geven?",
+          q: "Delen hebben een afwijking op een punt dat de veiligheid raakt. Het team dat over zulke delen beslist (de MRB) wil ze toch gebruiken. Wie moet daarvoor akkoord geven?",
           hint: 'De delen voldoen niet aan de eis. Van wie is die eis, en hoe leg je zijn antwoord vast?',
           options: [
             "De ploegleider die de afwijking beoordeelt",
@@ -2824,8 +2820,7 @@ export default {
           why: "Een veiligheidskenmerk geef je nooit zonder de klant vrij; gebruiken zoals het is vraagt een deviatie van de klant.",
         },
         {
-          q: "De rode kooi staat weken vol met delen die wachten op een beslissing. Wat is de beste vraag om te stellen?",
-          kind: "best",
+          q: "De rode kooi, de afgesloten plek voor verdachte delen, staat al weken vol met delen die op een beslissing wachten. Wat is de beste vraag om te stellen?",
           options: [
             "Wie de delen in de kooi heeft gezet op de werkvloer",
             "Hoe oud het oudste deel is en wie wanneer beslist",
@@ -2833,7 +2828,6 @@ export default {
             "Welke kleur label het beste gebruikt kan worden",
           ],
           answer: "Hoe oud het oudste deel is en wie wanneer beslist",
-          close: "Wie de delen in de kooi heeft gezet op de werkvloer",
           why: "Wachtende delen kosten geld en ruimte, en hun informatie veroudert. Een termijn en een eigenaar maken een beslissing af te dwingen.",
         },
         {
@@ -2850,7 +2844,7 @@ export default {
       ],
       practice: [
         {
-          q: "Koppel elk begrip aan de uitleg.",
+          q: "Een operator vindt een fout deel en daarna vallen deze woorden. Wat betekent elk?",
           kind: "match",
           pairs: [
             ["Quarantaine", "Verdachte delen apart zetten en markeren"],
@@ -2901,15 +2895,15 @@ export default {
       title: "FMEA: risico’s vóór de start",
       pre: [
         {
-          q: "In een risicoanalyse krijgt elke fout drie scores van 1 tot 10. Faalwijze 1 scoort ernst (severity) 10, kans op optreden (occurrence) 4, detectie (detection) 3 (een hoge detectiescore betekent dat de fout makkelijk doorglipt); vermenigvuldigd is de RPN (risk priority number, risicoprioriteitsgetal) 120. Faalwijze 2 scoort 4, 6, 6: RPN 144. Welke pak je eerst aan?",
+          q: "In een risicoanalyse krijgt elke fout van 1 tot 10 een score voor ernst, kans en detectie. Fout 1 scoort 10, 4 en 3: vermenigvuldigd 120. Fout 2 scoort 4, 6 en 6: vermenigvuldigd 144. Welke pak je eerst aan?",
           options: [
-            "Faalwijze 1, want ernst 10 gaat voor",
-            "Faalwijze 2, want die heeft de hoogste RPN",
+            "Fout 1, want ernst 10 gaat voor",
+            "Fout 2, want die heeft het hoogste getal",
             "Allebei even hard",
             "Geen van beide, ze zitten allebei onder de 200",
           ],
-          answer: "Faalwijze 1, want ernst 10 gaat voor",
-          why: "Een ernst van 9 of 10 betekent een veiligheids- of wettelijk risico; daar komt actie op, wat de RPN ook is.",
+          answer: "Fout 1, want ernst 10 gaat voor",
+          why: "Een ernst van 9 of 10 betekent een veiligheids- of wettelijk risico. Daar komt actie op, hoe laag het vermenigvuldigde getal (de RPN) ook is.",
         },
       ],
       parts: [
@@ -2996,7 +2990,7 @@ export default {
       said: "Wat engineers zeggen: “Ernst negen en we vertrouwen op een visuele check? Dat is op z’n best een detectie van zeven. Daar moet vóór de start van productie een poka-yoke op.”",
       recall: [
         {
-          q: "In een PFMEA-sessie wordt een ontbrekende sluitring pas gevonden als een operator het toevallig op het station ziet. Er is geen controle ingebouwd. Welke detectiescore past?",
+          q: "In een risicoanalyse van een montage krijgt elke fout een detectiescore van 1 tot 10. Een ontbrekende sluitring valt alleen op als een operator hem toevallig ziet; een controle is er niet. Welke score past?",
           options: [
             "Laag, rond 2: er staat een operator op het station, dus iemand merkt het wel",
             "Laag, rond 1: een ontbrekende sluitring heeft een klein effect, dus scoort het laag",
@@ -3008,7 +3002,7 @@ export default {
           why: "Detectie gaat over de kans dat de fout wordt gevangen voordat hij ons verlaat, met de huidige controles. Een blik van wie er langsloopt is een zwakke controle, dus de kans is klein en de score hoog: hoe kleiner de kans op vinden, hoe hoger het getal. De grootte van het effect hoort bij de ernst, niet bij detectie.",
         },
         {
-          q: "Wat betekent een detectiescore van 1?",
+          q: "In een FMEA, een risicoanalyse, krijgt elke fout een detectiescore van 1 tot 10. Wat betekent een score van 1?",
           hint: 'Denk aan wat deze score bijdraagt aan het risico van de regel. Wanneer wil je dat die bijdrage klein is?',
           options: [
             "De fout wordt vrijwel zeker niet ontdekt",
@@ -3020,7 +3014,7 @@ export default {
           why: "De detectieschaal is omgekeerd: laag is goed.",
         },
         {
-          q: "Welke actie kan de ernstscore verlagen?",
+          q: "In een risicoanalyse krijgt elke fout drie scores: voor ernst, kans en detectie. Welke actie kan de score voor ernst verlagen?",
           hint: 'Ernst gaat over het effect als de fout er eenmaal is. Welke maatregel raakt dat effect, en niet de kans of de controle?',
           options: [
             "Een cameracontrole toevoegen om het effect te zien",
@@ -3032,7 +3026,7 @@ export default {
           why: "Ernst gaat over het effect; alleen het ontwerp veranderen verandert het effect.",
         },
         {
-          q: "Wanneer levert een FMEA het meeste op?",
+          q: "Een FMEA is een teamsessie waarin je op een rij zet wat er mis kan gaan, hoe erg dat is en hoe je het merkt. Wanneer levert zo’n sessie het meeste op?",
           options: [
             "Voordat ontwerp en proces vastliggen",
             "Direct na de eerste klantklacht",
@@ -3054,7 +3048,7 @@ export default {
           why: "Per processtap risico’s vinden vóór de start is een proces-FMEA.",
         },
         {
-          q: "Welke uitspraken over RPN en Action Priority (AP) kloppen? Kies alle juiste antwoorden.",
+          q: "In een risicoanalyse krijgt elke fout scores voor ernst, kans en detectie. Om te kiezen wat eerst moet, gebruik je een risicogetal (RPN) of Action Priority (AP). Welke uitspraken kloppen? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Heel verschillende risico’s kunnen dezelfde RPN krijgen",
@@ -3071,22 +3065,20 @@ export default {
           why: "De RPN geeft verschillende risico’s hetzelfde getal. AP geeft hoog, midden of laag uit een tabel die eerst naar de ernst kijkt. AP is niet dezelfde berekening en een lage RPN maakt een ernstig risico niet veilig.",
         },
         {
-          q: "Een faalwijze scoort ernst 9, kans 3 en detectie 8 en wordt nu afgedekt met een visuele controle. Wat is de beste volgende stap?",
-          kind: "best",
+          q: "In een risicoanalyse scoort een fout, van 1 tot 10: ernst 9, kans 3, detectie 8. Nu kijkt alleen iemand met het oog of het goed is. Wat is de beste volgende stap?",
           options: [
             "De faalwijze laten staan, de kans is laag",
-            "De operators extra trainen",
+            "De operators trainen in de detectie",
             "De ernstscore verlagen op papier",
             "Detectie automatiseren of een poka-yoke",
           ],
           answer: "Detectie automatiseren of een poka-yoke",
-          close: "De operators extra trainen",
           why: "Bij hoge ernst telt de beheersmaatregel. Een poka-yoke of automatische detectie werkt niet op aandacht; training is een van de zwakste maatregelen.",
         },
       ],
       practice: [
         {
-          q: "Koppel elke maatregel aan de score die hij verlaagt.",
+          q: "In een risicoanalyse krijgt een fout scores voor ernst, kans en detectie. Welke maatregel verlaagt welke score?",
           kind: "match",
           pairs: [
             ["Het ontwerp aanpassen", "De ernst"],
@@ -3251,7 +3243,6 @@ export default {
         },
         {
           q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",
-          kind: "best",
           options: [
             "Onbruikbaar voor goed/fout-beslissingen",
             "Goed, want het is onder de 30%",
@@ -3259,7 +3250,6 @@ export default {
             "Acceptabel, afhankelijk van kosten",
           ],
           answer: "Acceptabel, afhankelijk van kosten",
-          close: "Goed, want het is onder de 30%",
           why: "Tussen 10 en 30% is een meetmiddel acceptabel, afhankelijk van toepassing en kosten. Onder de 10% is het goed, boven de 30% niet acceptabel.",
         },
         {
@@ -3275,7 +3265,7 @@ export default {
           why: "Een control plan zegt wat je controleert, met welk meetmiddel, hoe vaak, door wie, en wat je doet als het misgaat.",
         },
         {
-          q: "Een leverancier dient een PPAP in met tekening, FMEA, control plan en capability-studies. Wat moet dat pakket vooral aantonen?",
+          q: "Voordat een leverancier in serie mag leveren, dient hij een PPAP in: tekening, risicoanalyse (FMEA), controleplan en capability-studies. Wat moet dat pakket vooral aantonen?",
           options: [
             "Dat de leverancier een geldig ISO-certificaat heeft",
             "Dat de tekening klopt",
@@ -3302,7 +3292,6 @@ export default {
         },
         {
           q: "Een kenmerk heeft een tolerantie van 0,10 mm. Het voorgestelde meetmiddel leest af op 0,05 mm. Wat is de beste reactie?",
-          kind: "best",
           options: [
             "Een fijner meetmiddel kiezen: resolutie te grof",
             "De metingen herhalen en middelen",
@@ -3310,13 +3299,12 @@ export default {
             "Het meetmiddel accepteren, het leest immers fijn af",
           ],
           answer: "Een fijner meetmiddel kiezen: resolutie te grof",
-          close: "De metingen herhalen en middelen",
           why: "Een tiende van 0,10 mm is 0,01 mm. Een meetmiddel van 0,05 mm is veel te grof; middelen maakt de afleesstap niet fijner.",
         },
       ],
       practice: [
         {
-          q: "Koppel elk begrip aan de uitleg.",
+          q: "Je bekijkt de kwaliteitspapieren van een leverancier voor een nieuw onderdeel. Wat betekent elk van deze begrippen?",
           kind: "match",
           pairs: [
             ["Herhaalbaarheid", "Spreiding als één persoon hetzelfde deel meet met hetzelfde meetmiddel"],
@@ -3468,7 +3456,7 @@ export default {
       said: "Wat engineers zeggen: “Training is geen maatregel. Waarom kon die breukdetectie uit zonder dat iemand het merkte? Dat is je weglekpunt, en dat moet dicht.”",
       recall: [
         {
-          q: "In welke stap van een 8D bescherm je de klant met een tijdelijke maatregel, nog voordat de oorzaak bekend is?",
+          q: "Een klant meldt een fout en jullie werken die uit met 8D, een aanpak in vaste stappen. In welke stap bescherm je de klant met een tijdelijke maatregel, nog voordat je de oorzaak kent?",
           options: ["D3, inperking", "D4, oorzaak zoeken", "D5, maatregel kiezen", "D7, herhaling voorkomen"],
           answer: "D3, inperking",
           why: "D3 is de inperking: de klant beschermen terwijl je de oorzaak nog zoekt.",
@@ -3525,7 +3513,7 @@ export default {
           why: "Een poka-yoke hangt niet af van aandacht. Training, borden en visuele controles wel.",
         },
         {
-          q: "Zet deze 8D-stappen in de goede volgorde, van het begin tot het eind.",
+          q: "Na een klacht van een klant werk je met 8D, een vaste aanpak. Zet deze stappen in de goede volgorde, van het begin tot het eind.",
           kind: "order",
           items: [
             "D2 het probleem beschrijven",
@@ -3539,7 +3527,7 @@ export default {
       ],
       practice: [
         {
-          q: "Koppel elk begrip aan de uitleg.",
+          q: "Na een klacht zoek je uit hoe een fout kon ontstaan en toch de deur uit ging. Wat betekent elk begrip?",
           kind: "match",
           pairs: [
             ["Weglekpunt", "De eerste plek waar de fout gevonden had moeten worden"],

@@ -146,7 +146,7 @@ export default {
       ],
       answer: 'Your customers often do borrow, so they may order less',
       close: 'A stronger euro hits your price outside the euro area',
-      why: 'The rate works mainly because customers buy and invest less, also from a seller without debt. A stronger euro is a real route too, but weighs less for a firm that sells mainly in the Netherlands.',
+      why: 'The rate works mainly because customers buy and invest less, also from a seller without debt. A stronger euro is a real route too, and the best reply to a firm that sells a lot outside the euro area. This director sells mainly in the Netherlands.',
     },
     {
       id: 'b10',
@@ -317,7 +317,6 @@ export default {
       topic: 'debt',
       level: 3,
       source: { lesson: 'world.money.bonds', quote: 'Others, such as De Grauwe and Ji, found that a considerable part of the jump came from panic, and also that investors suddenly started to care about high debts.' },
-      kind: 'best',
       q: 'In a discussion someone says the ECB should never buy the bonds of a country in trouble. What is the best argument of a supporter of such action?',
       options: [
         'A steady buyer makes the government put its house in order faster',
@@ -326,7 +325,6 @@ export default {
         'Fear can push up a rate, apart from the country’s own figures',
       ],
       answer: 'Fear can push up a rate, apart from the country’s own figures',
-      close: 'A steady buyer makes the government put its house in order faster',
       why: 'Supporters point to panic that feeds itself: a buyer can break it. That such a buyer adds pressure on the budget is the reverse of the German central bank’s worry. Buying is not writing off.',
     },
     {
@@ -344,7 +342,7 @@ export default {
       ],
       answer: 'How the interest rate compares with growth in each',
       close: 'How large this year’s deficit is in both countries',
-      why: 'Rate next to growth decides whether the debt ratio sinks or climbs by itself. The deficit matters too, but says little without those two. Euros per person say nothing about what income can carry.',
+      why: 'Rate next to growth decides whether the debt ratio sinks or climbs by itself. The deficit matters too, and is the better pick if you already know that rate and growth are the same in both countries. Without those two it says little. Euros per person say nothing about what income can carry.',
     },
     {
       id: 'b22',
@@ -475,7 +473,7 @@ export default {
       ],
       answer: 'Buy extra stock now and approve a second board meanwhile',
       close: 'Have a second supplier approved and leave the stock as it is',
-      why: 'The second source arrives only in half a year; stock covers that gap. Approval alone leaves the line exposed until then. Making it yourself takes longer, and a sharper price does not lower the risk.',
+      why: 'The second source arrives only in half a year; stock covers that gap. Approval alone is enough only if you already hold half a year of stock. Making it yourself takes longer, and a sharper price does not lower the risk.',
     },
     {
       id: 'b30',
@@ -543,7 +541,7 @@ export default {
       ],
       answer: 'That balance depends on the period, and some areas did lose',
       close: 'That balance holds up to 2011, though up to 2007 there was a small loss',
-      why: 'Counting the jobs from all US exports too, the national balance was about even up to 2011, not up to 2007. Naming only the period forgets the areas that lost heavily. Both studies found that loss.',
+      why: 'Counting the jobs from all US exports too, the national balance was about even up to 2011, not up to 2007. Naming only the period is enough if it is purely about the whole country. But it forgets the areas that lost heavily. Both studies found that loss.',
     },
     {
       id: 'b34',
@@ -732,7 +730,7 @@ export default {
       ],
       answer: 'Pick fewer figures and keep showing them side by side',
       close: 'Put a total score at the top, with the parts below it',
-      why: 'A shorter dashboard stays readable without a hidden weighting. A score with its parts below can be defended too, but brings back the very weighting she objects to. One figure leaves out too much.',
+      why: 'She objects to a hidden weighting, and a shorter dashboard stays readable without one. A score with its parts below is right when management wants a verdict at a glance and agrees on the weighting. Here it brings back the very thing she objects to. One figure leaves out too much.',
     },
   ],
 };

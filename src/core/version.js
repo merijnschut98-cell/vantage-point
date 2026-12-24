@@ -1,6 +1,6 @@
 // The version line on the Settings screen: the number of the running code, then whether the app works offline.
 // VERSION is the number of CACHE in sw.js; a bump changes both (tests/versionline.test.js).
-export const VERSION = 800;
+export const VERSION = 809;
 
 // Files without which the app cannot start offline. All are in the SHELL list of sw.js.
 export const CORE = ['./', 'index.html', 'styles.css', 'src/ui/home.js', 'src/core/version.js'];

@@ -556,7 +556,7 @@ export default {
             kind: 'faded',
             text: 'Een regio van Stedin heeft 1.320 aansluitorders in de werkvoorraad en maakt er 60 per week af. Er komen 70 per week binnen. Het verkoopteam belooft nieuwe klanten 18 weken.\n\nDe leverbetrouwbaarheid is gezakt naar 40%, en een kwart van de telefoontjes gaat over “waar blijft mijn aansluiting?”.',
             ask: 'Wat zou jij nu doen?',
-            reveal: 'De doorlooptijd is nu 22 weken, dus 18 weken beloven is een belofte die je bijna nooit haalt. En de voorraad groeit met 10 orders per week: over een kwartaal is hij 1.450, en dan is de doorlooptijd zo’n 24 weken.\n\nStap één: beloof op gemeten doorlooptijd, en laat de klant de status zien. Dat haalt faalvraag weg en geeft tijd terug. Stap twee: vergroot de doorstroom waar de bottleneck zit, of het nu werkvoorbereiding of ploegen zijn. Stap drie: start niet meer orders dan je afmaakt.',
+            reveal: 'De doorlooptijd is nu 22 weken, dus 18 weken beloven is een belofte die je meestal niet haalt. En de voorraad groeit met 10 orders per week: over een kwartaal is hij 1.450, en dan is de doorlooptijd zo’n 24 weken.\n\nStap één: beloof op gemeten doorlooptijd, en laat de klant de status zien. Dat haalt faalvraag weg en geeft tijd terug. Stap twee: vergroot de doorstroom waar de bottleneck zit, of het nu werkvoorbereiding of ploegen zijn. Stap drie: start niet meer orders dan je afmaakt.',
           },
           ask: ['r5'],
         },
@@ -1034,7 +1034,7 @@ export default {
           options: ['Dat de planning realistisch was, niet dat ploegen harder werkten', 'Dat de ploegen harder werkten dan de ploegen in andere regio’s', 'Dat er weinig spoedwerk was en dat storingen uitbleven', 'Dat de klanten tevreden zijn over de planning van de regio'],
           answer: 'Dat de planning realistisch was, niet dat ploegen harder werkten',
           close: 'Dat er weinig spoedwerk was en dat storingen uitbleven',
-          why: 'Schedule compliance zegt hoeveel van de ingeplande klussen volgens plan zijn gedaan. Een hoog getal laat zien dat de planning klopte met wat kon, niet dat iedereen hard werkte.',
+          why: 'Schedule compliance zegt welk deel van de ingeplande klussen volgens plan is gedaan. Een hoog getal laat dus zien dat de planning klopte met wat kon. Weinig spoedwerk kan daarbij geholpen hebben, maar dat mag je pas concluderen als je ook de storingscijfers van de regio ziet.',
         },
         {
           q: 'Een ploegleider ziet een betere volgorde voor de klussen van volgende week, maar dat is een bevroren week. Mag de ploegleider het plan wijzigen?',
@@ -1189,10 +1189,8 @@ export default {
       recall: [
         {
           q: 'Een ploeg verhoogt zijn wrench time zonder dat er monteurs bij komen. Wat is de beste omschrijving van wat dat de netbeheerder oplevert?',
-          kind: 'best',
           options: ['Minder werk, omdat monteurs dan sneller moeten doorwerken', 'Hetzelfde werk, maar met meer controle op de monteurs', 'Meer werk met dezelfde mensen, dus minder extra monteurs nodig', 'Meer werk, maar pas na het werven van extra monteurs'],
           answer: 'Meer werk met dezelfde mensen, dus minder extra monteurs nodig',
-          close: 'Meer werk, maar pas na het werven van extra monteurs',
           why: 'Wrench time is het deel van de dienst dat een monteur echt handwerk doet. Wie dat deel laat stijgen, krijgt meer werk uit dezelfde mensen: winst die sneller komt dan werven.',
         },
         {
@@ -1391,7 +1389,7 @@ export default {
           q: 'Hoe hoort een netbeheerder meestal van een storing op het laagspanningsnet in een straat?',
           options: ['Via SCADA, dat de LS-kabels in elke straat continu meet', 'Via klanten die bellen en steeds vaker slimme meters en sensoren', 'Via de beveiliging in het onderstation, die de straat bewaakt', 'Via een ploeg die de wijk dagelijks controleert'],
           answer: 'Via klanten die bellen en steeds vaker slimme meters en sensoren',
-          why: 'Het LS-net wordt nauwelijks gemeten. Vaak komt de melding van klanten die bellen, en steeds vaker van slimme meters en sensoren in netstations.',
+          why: 'Het LS-net wordt nauwelijks gemeten. Vaak komt de melding van klanten die bellen, en steeds vaker van slimme meters en sensoren in netstations. De snelste sensor in een straat is soms iemand die net zijn wifi kwijt is.',
         },
       ],
       practice: [
@@ -1555,7 +1553,7 @@ export default {
           options: ['De storing van de kaart halen tot de oorzaak bekend is', 'De hersteltijd aanpassen telkens als de monteur iets meldt', 'Een eerlijke, ruime schatting in plaats van een optimistische tijd', 'De klanten bellen zodra de monteur van het depot vertrekt'],
           answer: 'Een eerlijke, ruime schatting in plaats van een optimistische tijd',
           close: 'De hersteltijd aanpassen telkens als de monteur iets meldt',
-          why: 'Een te optimistische tijd die verschuift doet meer kwaad dan een eerlijke ruime schatting. Meten hoe vaak de verwachte hersteltijd binnen een halfuur klopte, laat zien hoe de meldkamer ervoor staat.',
+          why: 'De tijd is al drie keer verschoven, en elke keer hebben klanten voor niets gewacht. Eén ruime, eerlijke schatting had dat voorkomen. Aanpassen na een bericht van de monteur is goed als hij de oorzaak heeft gevonden en de nieuwe tijd dus echt klopt.',
         },
       ],
       practice: [
@@ -1689,7 +1687,7 @@ export default {
           options: ['De faalkans per jaar van beide kabels, uit de storingsstatistiek', 'De leeftijd van beide kabels, volgens de administratie', 'De faalkans maal het effect, op meerdere bedrijfswaarden', 'De aanschafprijs van een vervangende kabel per meter'],
           answer: 'De faalkans maal het effect, op meerdere bedrijfswaarden',
           close: 'De faalkans per jaar van beide kabels, uit de storingsstatistiek',
-          why: 'Risico is faalkans maal effect. Een kabel die zelden faalt maar een ziekenhuis voedt, kan een hoger risico hebben dan een kabel die vaak faalt bij weinig klanten.',
+          why: 'Risico is faalkans maal effect, en juist het effect verschilt hier: een ziekenhuis tegenover weinig klanten. De kabel die zelden faalt, kan dus toch het grootste risico zijn. De faalkans alleen is genoeg als een storing bij beide kabels even erg zou zijn.',
         },
         {
           q: 'Twee identieke transformatoren zijn even oud en hebben dezelfde meetresultaten, maar de één krijgt een veel hogere vervangingsprioriteit. Wat verklaart dat het best?',
@@ -1962,7 +1960,7 @@ export default {
           id: 'contract',
           title: 'CSP en capaciteitscontract',
           teach: [
-            'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. De meeste bedrijven doen niet zelf mee, maar via een CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; het capaciteitssturingscontract (CSC) bouwt daarop voort. Dat is zekerder dan hopen op biedingen.',
+            'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. Bieden mag alleen via een erkende CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; het capaciteitssturingscontract (CSC) bouwt daarop voort. Dat is zekerder dan hopen op biedingen.',
           ],
           why: [
             'Bij een contract staan hoeveelheid, grens en afroeptijd vooraf vast, en is de vergoeding afgesproken. De netbeheerder hoeft dus niet te hopen dat er op het juiste moment iemand een bod doet.',
@@ -2024,7 +2022,7 @@ export default {
           hint: 'CSP staat voor congestion service provider. Bedenk voor wie zo’n dienstverlener werkt, en wat hij op de markt doet.',
           options: ['Het bundelt het flexibele vermogen van klanten en biedt het aan', 'Het koppelt een order in het gebied aan een order erbuiten', 'Het keurt de biedingen goed namens de toezichthouder ACM', 'Het voorspelt voor de netbeheerder de belasting per station'],
           answer: 'Het bundelt het flexibele vermogen van klanten en biedt het aan',
-          why: 'De meeste bedrijven handelen niet zelf; een CSP doet dat voor ze, ook op GOPACS.',
+          why: 'Voor redispatch is een CSP verplicht: die zet de biedingen van klanten op GOPACS.',
         },
         {
           q: 'Wat is het voordeel van een capaciteitsbeperkingscontract boven alleen redispatch?',

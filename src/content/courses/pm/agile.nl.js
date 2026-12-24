@@ -582,7 +582,7 @@ export default {
           why: 'Letterlijk zo in de Scrum Guide: beslissen op waarneming, en verspilling weghalen.',
         },
         {
-          q: 'Welke softwareverspilling hoort volgens de Poppendiecks bij voorraad in de fabriek?',
+          q: 'Mary en Tom Poppendieck vertaalden de verspillingen uit Lean naar software. Welke softwareverspilling lijkt op voorraad in de fabriek?',
           options: [
             'Fouten: werk dat over moet',
             'Overdrachten: werk dat van persoon naar persoon gaat',
@@ -1062,10 +1062,10 @@ export default {
           options: [
             'Het kost te veel, want je betaalt twee salarissen voor één baan',
             'De Scrum Guide verbiedt het en certificeerders controleren het',
-            'Niemand houdt wie beslist wat er gebouwd wordt een spiegel voor',
+            'Niemand spreekt degene tegen die bepaalt wat er gebouwd wordt',
             'Je hebt dan twee keer zoveel vergaderingen',
           ],
-          answer: 'Niemand houdt wie beslist wat er gebouwd wordt een spiegel voor',
+          answer: 'Niemand spreekt degene tegen die bepaalt wat er gebouwd wordt',
           why: 'De rollen trekken verschillende kanten op: waarde en tempo tegenover een gezond proces. Gecombineerd verliest het proces meestal.',
         },
         {
@@ -1089,7 +1089,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elke verantwoordelijkheid aan wat haar bijzonder maakt.',
+          q: 'Je legt een nieuw team uit hoe Scrum het werk verdeelt. Koppel elk begrip aan wat erbij hoort.',
           pairs: [
             [
               'Product Owner',
@@ -1965,7 +1965,7 @@ export default {
       said: 'Wat je hoort in teams: “Die story is te vaag. Wat bedoelt de planner nou precies met ‘overzicht’?”',
       recall: [
         {
-          q: 'Wat is het belangrijkste deel van “Als [rol] wil ik [iets], zodat [waarde]”?',
+          q: 'Een user story heeft vaak de vorm “Als [rol] wil ik [iets], zodat [waarde]”. Wat is daarvan het belangrijkste deel?',
           options: [
             'De rol: wie het wil',
             'Het “wil ik”: wat er gebouwd wordt',
@@ -1976,7 +1976,7 @@ export default {
           why: 'Het waarom helpt het team kiezen tussen oplossingen en schrappen wat niet bijdraagt.',
         },
         {
-          q: 'Waar staan de drie C’s van Ron Jeffries voor?',
+          q: 'Ron Jeffries vatte een goede user story samen in drie C’s. Waar staan die voor?',
           options: [
             'Card, Conversation, Confirmation',
             'Card, Conversation, Contract',
@@ -2190,7 +2190,7 @@ export default {
       recall: [
         {
           lintOk: 'Specific komt uit SMART, een ezelsbrug die bijna iedereen kent; daarom is de verwisseling geloofwaardig.',
-          q: 'Waar staat de S in INVEST voor?',
+          q: 'INVEST is een geheugensteun om te toetsen of een user story goed is. Waar staat de S in voor?',
           options: [
             'Small: past ruim in een sprint',
             'Specific: duidelijk beschreven',
@@ -2468,7 +2468,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke situatie aan wat er aan de hand is.',
+          q: 'Teams meten hun velocity, het aantal story points dat per sprint af komt. Koppel elke situatie aan de uitleg die erbij past.',
           pairs: [
             [
               'De velocity stijgt, maar er is niet meer af',
@@ -3175,7 +3175,7 @@ export default {
             'Helpen met controle, zodat er een item afkomt',
           ],
           answer: 'Helpen met controle, zodat er een item afkomt',
-          why: 'Swarming: samen afmaken in plaats van nieuw beginnen. Zo komt er sneller iets af.',
+          why: 'Swarming: samen afmaken in plaats van nieuw beginnen. Zo komt er sneller iets af. In kanbanteams heet dat: stoppen met beginnen, beginnen met afmaken.',
         },
         {
           q: 'Waarom maakt een WIP-limiet de bottleneck zichtbaar?',
@@ -3664,7 +3664,7 @@ export default {
           why: 'Een dikkere band betekent meer items tegelijk in die stap: er gaat meer in dan uit.',
         },
         {
-          q: 'Je begeleidt een Kanban-team dat dagelijks naar het bord kijkt. Waarom stuur je dagelijks op work item age?',
+          q: 'Je begeleidt een Kanban-team dat dagelijks naar het bord kijkt. Waarom let je elke dag op de work item age, de tijd dat een open item al onderweg is?',
           options: [
             'Het stelt de manager gerust dat iedereen bezig is',
             'Cycle time ken je pas aan het eind; leeftijd waarschuwt eerder',
@@ -3676,7 +3676,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke vragen maken je geloofwaardig als je stuurt op flow? Vink alle juiste aan.',
+          q: 'Je helpt een team sturen op de doorstroming van werk (flow), niet op drukte. Het team heeft een SLE, de tijd waarbinnen een item meestal af is. Welke vragen stel je dan? Kies alle juiste antwoorden.',
           options: [
             'Hoe plannen we iedereen volledig in?',
             'Wat is onze SLE en hoeveel items staan boven de helft ervan?',
@@ -3693,7 +3693,7 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Zet de stappen om een SLE uit je eigen data te halen in de goede volgorde.',
+          q: 'Een service level expectation (SLE) zegt binnen welke tijd een werkitem waarschijnlijk af is. Zet de stappen om die uit je eigen data te halen in de goede volgorde.',
           items: [
             'Meet de cycle times van afgeronde items',
             'Zoek het 85e percentiel van die tijden',

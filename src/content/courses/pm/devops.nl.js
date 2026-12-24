@@ -116,14 +116,14 @@ export default {
           why: 'Een nieuwe build van nieuwere code is een nieuw pakket. Testresultaten horen bij het pakket dat getest is, dus de aanpassingen gaan eerst over de band.',
         },
         {
-          q: 'Wat gebeurt er in een pipeline als een automatische test faalt?',
+          q: 'Een pipeline brengt nieuwe code automatisch van de ontwikkelaar naar de gebruiker. Onderweg faalt een automatische test. Wat gebeurt er dan?',
           options: [
             'De wijziging gaat door en de test wordt later herhaald',
-            'De band stopt en het team krijgt direct een melding',
+            'De wijziging stopt hier en het team krijgt direct een melding',
             'De test wordt overgeslagen als de build wel lukte',
             'Het artefact gaat alvast naar de testomgeving',
           ],
-          answer: 'De band stopt en het team krijgt direct een melding',
+          answer: 'De wijziging stopt hier en het team krijgt direct een melding',
           why: 'Net als jidoka in Lean: stoppen bij een fout, zodat je geen fout doorgeeft naar de volgende stap.',
         },
         {
@@ -174,7 +174,7 @@ export default {
           items: [
             'De code bouwen (build)',
             'De automatische tests draaien',
-            'Het resultaat bewaren als artefact',
+            'Het geteste resultaat bewaren als artefact',
             'Het artefact installeren op de testomgeving',
           ],
           why: 'Er moet eerst iets draaiends zijn, dan test je dat, dan bewaar je precies wat getest is, en dat pakket gaat daarna naar de testomgeving.',
@@ -387,15 +387,15 @@ export default {
           q: 'Een testteam bespreekt hoe het zijn tests moet inrichten. Wat is waar? Kies alle juiste antwoorden.',
           options: [
             'Sommigen pleiten voor meer integratietests, omdat de meeste fouten tussen systemen zitten',
-            'Een team dat de tests in de acceptatieweek met de hand doet, heeft daar zijn vertraging',
+            'Test een team met de hand in een acceptatieweek, dan wachten wijzigingen op die week',
             'Een wankele test los je op door hem gewoon opnieuw te draaien',
-            'Over de richting is geen discussie: veel snelle tests, weinig trage',
+            'Over de hoofdlijn is men het eens: veel snelle tests, weinig trage',
             'Wie meer end-to-end-tests toevoegt, maakt de pipeline sneller',
           ],
           answers: [
             'Sommigen pleiten voor meer integratietests, omdat de meeste fouten tussen systemen zitten',
-            'Een team dat de tests in de acceptatieweek met de hand doet, heeft daar zijn vertraging',
-            'Over de richting is geen discussie: veel snelle tests, weinig trage',
+            'Test een team met de hand in een acceptatieweek, dan wachten wijzigingen op die week',
+            'Over de hoofdlijn is men het eens: veel snelle tests, weinig trage',
           ],
           why: 'De richting blijft veel snelle en weinig trage tests, en handmatig testen in een acceptatieweek is waar de wachttijd zit. Een wankele test opnieuw draaien verbergt het probleem, en meer trage tests maken de pipeline trager.',
         },
@@ -583,7 +583,7 @@ export default {
           why: 'CI is een gewoonte. Wie een CI-server heeft maar weken apart werkt, integreert niet continu.',
         },
         {
-          q: 'Een team wil naar de kenmerken van DORA toewerken voor trunk-based development. Welk kenmerk hoort daarbij?',
+          q: 'Een team werkt met trunk-based development en kijkt naar het DORA-onderzoek. Welke werkwijze hoort er volgens dat onderzoek bij?',
           options: [
             'Drie of minder actieve branches, minstens dagelijks samenvoegen',
             'Een korte code freeze voor de release, voor de zekerheid',
@@ -850,7 +850,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een team maakt software voor een fabriek. Koppel elk begrip uit dat werk aan wat het is.',
           pairs: [
             [
               'Continuous delivery',
@@ -877,7 +877,7 @@ export default {
           options: [
             'Updaten midden in een productierun, want een PLC kan wijzigingen aan terwijl hij draait',
             'Updaten in een afgesproken onderhoudsvenster, bijvoorbeeld bij een ploegwissel of geplande stop',
-            'De versie zonder knop live zetten zodra de tests slagen',
+            'De versie automatisch live zetten zodra de tests slagen',
             'De nieuwe versie getest klaar hebben staan op het moment dat het venster begint',
             'Pas testen nadat de update op de machine staat',
           ],
@@ -1053,7 +1053,7 @@ export default {
       said: 'Wat een IT-manager zegt: “We halen alle deadlines, dus waarom zou ik DORA-cijfers bijhouden?”',
       recall: [
         {
-          q: 'In één week brak een deployment het orderscherm en draaide het team hem terug. Twee dagen later had de internetprovider een storing en kwamen er geen orders binnen. Wat telt mee voor de failed deployment recovery time?',
+          q: 'Een deployment brak het orderscherm en het team draaide hem terug. Later die week viel de internetprovider uit en kwamen er geen orders binnen. Wat telt mee in de hersteltijd na een mislukte deploy (failed deployment recovery time)?',
           options: [
             'De storing van het orderscherm, want die kwam door iets wat het team live zette',
             'De storing van de provider, want in die tijd konden gebruikers niets bestellen',
@@ -1292,14 +1292,14 @@ export default {
       said: 'Wat je hoort in een overleg: “Onze gemiddelde doorlooptijd is ruim drie dagen, dus we zijn traag.” En dan blijkt het om één wijziging te gaan die twee weken op een handtekening wachtte.',
       recall: [
         {
-          q: 'Een team herstelt een kapotte deployment vaak na een kort bericht in de groepsapp, en niemand maakt een incident aan. Wat gebeurt er met de change fail rate die je uit de systemen haalt?',
+          q: 'Een team herstelt een kapotte deployment vaak na een kort bericht in de groepsapp, en niemand maakt een incident aan. Wat gebeurt er met het percentage mislukte deployments (change fail rate) dat je uit de systemen haalt?',
           options: [
-            'Hij lijkt beter dan hij is, want het systeem slaat een herstel over als dat snel klaar was',
-            'Hij lijkt beter dan hij is, want herstel dat niet in het systeem staat, telt niet mee',
-            'Hij blijft kloppen, want de pipeline zelf legt al vast welke deployments stuk gingen',
-            'Hij blijft kloppen, want een snel herstelde deployment is niet echt mislukt',
+            'Het lijkt beter dan het is, want het systeem slaat een herstel over als dat snel klaar was',
+            'Het lijkt beter dan het is, want herstel dat niet in het systeem staat, telt niet mee',
+            'Het blijft kloppen, want de pipeline zelf legt al vast welke deployments stuk gingen',
+            'Het blijft kloppen, want een snel herstelde deployment is niet echt mislukt',
           ],
-          answer: 'Hij lijkt beter dan hij is, want herstel dat niet in het systeem staat, telt niet mee',
+          answer: 'Het lijkt beter dan het is, want herstel dat niet in het systeem staat, telt niet mee',
           hint: 'Waar komen de cijfers over mislukkingen vandaan?',
           why: 'Mislukkingen lees je uit het incidentsysteem. Wat daar niet gemeld wordt, ontbreekt in de telling, hoe goed de pipeline de deployments ook vastlegt.',
         },
@@ -1339,7 +1339,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Uit welk systeem haal je welk gegeven? Koppel ze.',
+          q: 'Een team wil zijn DORA-cijfers uit zijn eigen systemen halen. Welk systeem levert welk gegeven?',
           pairs: [
             [
               'Het moment van de commit',
@@ -1561,7 +1561,7 @@ export default {
           why: 'Daarom zijn ze een richting, geen meetlat. Een OT-team in een fabriek zit in een andere context.',
         },
         {
-          q: 'Een team rekent betrouwbaarheid mee als leveringsmeting. Wat zegt DORA nu zelf over betrouwbaarheid (reliability)?',
+          q: 'Een team telt betrouwbaarheid mee als een van zijn cijfers voor software-levering. Wat zegt DORA nu zelf over betrouwbaarheid (reliability)?',
           hint: 'Vergelijk reliability met de andere metrics: wat moet er gebeuren voordat je elk kunt meten?',
           options: [
             'Dat het de belangrijkste van de leveringsmetingen is',
@@ -1574,7 +1574,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een leverancier zegt: “Wij zijn een DORA-elite-team.” Welke vragen zijn terecht? Kies alle juiste antwoorden.',
+          q: 'Een leverancier zegt dat zijn team bij de elite hoort, de beste groep in het DORA-onderzoek naar software-levering. Welke vragen zijn terecht? Kies alle juiste antwoorden.',
           options: [
             'Volgens de grenzen van welk jaar?',
             'Hoeveel teams werken er bij jullie aan dit product?',
@@ -1791,7 +1791,7 @@ export default {
           why: 'De metingen zijn de uitkomst; de capabilities zijn waar je aan werkt.',
         },
         {
-          q: 'Een team automatiseert zijn tests en schrikt van de cijfers na drie maanden. Wat zegt de J-curve over wat je dan kunt verwachten?',
+          q: 'Een team begint zijn tests te automatiseren en schrikt na drie maanden van zijn leveringscijfers. Wat kun je volgens de J-curve verwachten?',
           hint: 'Drie maanden is maar één punt op een lijn. Vraag wat elke optie zegt over de maanden daarna.',
           options: [
             'De cijfers verbeteren direct en vlakken daarna af',
@@ -1815,7 +1815,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een team wil zijn software-levering verbeteren en volgt de cijfers van DORA. Koppel elk begrip aan wat het is.',
           pairs: [
             [
               'Capability',
@@ -1838,7 +1838,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een team wil zijn DORA-cijfers opkrikken. Welke aanpakken zijn gamen? Kies alle juiste antwoorden.',
+          q: 'Een manager wil dat de DORA-cijfers van een team omhoog gaan. Welke aanpakken leiden tot een mooier cijfer zonder beter werk (gamen)? Kies alle juiste antwoorden.',
           options: [
             'Meer tests schrijven om het faalpercentage echt te verlagen',
             'Tekstwijzigingen los deployen om de frequentie op te krikken',
@@ -1851,7 +1851,7 @@ export default {
             'Een mislukte deploy een geplande wijziging noemen',
             'Ontwikkelaars vergelijken op aantal deploys',
           ],
-          why: 'Gamen is het getal halen zonder dat er iets verbetert, zoals nep-deploys of een andere naam voor een mislukking. Meer tests en een snellere goedkeuring verbeteren het echte werk.',
+          why: 'Gamen is het getal halen zonder dat er iets verbetert, zoals nep-deploys of een andere naam voor een mislukking. Wie ontwikkelaars op deploys vergelijkt, lokt dat uit. Meer tests en een snellere goedkeuring verbeteren het echte werk.',
         },
       ],
       situation: {
@@ -2026,7 +2026,7 @@ export default {
           why: 'Hoe getrouwer de kopie, hoe meer een goedkeuring op acceptatie zegt over wat er in productie gebeurt.',
         },
         {
-          q: 'Wat is configuratie?',
+          q: 'Een softwareteam zegt dat een storing door de configuratie kwam. Wat is configuratie?',
           hint: 'Vraag bij elke optie wie dat aanpast, en of de software zich daarna anders gedraagt.',
           options: [
             'De code van de software zelf',
@@ -2265,7 +2265,7 @@ export default {
           why: 'Zo vergelijk je bijvoorbeeld een nieuwe berekening met de oude, zonder dat gebruikers erop vertrouwen.',
         },
         {
-          q: 'Welke soort flag blijft bewust lang in de code staan?',
+          q: 'Met een feature flag zet een team een functie aan of uit. Welke soort flag blijft bewust lang in de code staan?',
           options: [
             'Een release-flag, tot de volgende grote versie van de software',
             'Een ops-flag, als noodknop bij problemen',
@@ -2273,11 +2273,11 @@ export default {
             'Geen van allen, ze horen binnen een week weg',
           ],
           answer: 'Een ops-flag, als noodknop bij problemen',
-          why: 'Release-flags zijn tijdelijk en horen weg te gaan zodra de functie voor iedereen aan staat.',
+          why: 'Release-flags zijn tijdelijk en horen weg te gaan zodra de functie voor iedereen aan staat. Een release-flag die een jaar later nog in de code zit, is kerstverlichting in juni.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een team brengt nieuwe software bij zijn gebruikers. Koppel elk begrip uit dat werk aan wat het is.',
           pairs: [
             [
               'Deploy',
@@ -2482,7 +2482,7 @@ export default {
           why: 'Een canary werkt door oud en nieuw onder dezelfde omstandigheden te vergelijken. Geeft de oude versie in dat uur dezelfde fouten, dan ligt de oorzaak ergens anders.',
         },
         {
-          q: 'Een team kiest voor blue-green deployment boven een rolling update. Wat is het grootste voordeel daarvan?',
+          q: 'Bij blue-green staan er twee productieomgevingen naast elkaar, bij een rolling update vervang je de servers na elkaar. Een team kiest blue-green. Wat is daarvan het grootste voordeel?',
           hint: 'Stel je de twee opstellingen voor, blauw en groen, en vergelijk dat met servers één voor één vervangen.',
           options: [
             'Je hebt maar één productieomgeving nodig',
@@ -2505,7 +2505,7 @@ export default {
           why: 'Elke strategie probeert die straal klein te houden: een kleine groep, één lijn, of een snelle weg terug.',
         },
         {
-          q: 'Waarom werkt een canary release slecht bij een MES met 40 gebruikers?',
+          q: 'Bij een canary release krijgt eerst een klein deel van de gebruikers de nieuwe versie. Waarom werkt dat slecht bij een MES met 40 gebruikers?',
           options: [
             'MES-software kan maar één versie tegelijk draaien',
             'Bij zo weinig gebruikers is canary te duur',
@@ -2517,7 +2517,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke strategie aan hoe die werkt.',
+          q: 'Er zijn verschillende manieren om een nieuwe versie live te zetten. Koppel elke manier aan hoe die werkt.',
           pairs: [
             [
               'Blue-green',
@@ -2713,18 +2713,18 @@ export default {
           why: 'Rollback leunt op een bewezen versie; roll forward op een snelle pipeline en een kleine, duidelijke fout.',
         },
         {
-          q: 'Een team past een databasemigratie toe en wil kunnen terugdraaien. Waarom werkt het met expand-contract?',
+          q: 'Een team verandert de database met expand-contract. Het breidt eerst uit en haalt het oude pas later weg. Waarom in die twee stappen?',
           options: [
             'Omdat het in één stap sneller klaar is',
             'Omdat de database er kleiner van wordt',
-            'Zodat oude en nieuwe code werken en terug kan',
+            'Zodat oude en nieuwe code allebei werken en je terug kunt',
             'Omdat de AVG kleine stappen voorschrijft bij persoonsgegevens',
           ],
-          answer: 'Zodat oude en nieuwe code werken en terug kan',
+          answer: 'Zodat oude en nieuwe code allebei werken en je terug kunt',
           why: 'Pas als alles stabiel is, haal je het oude deel weg. Tot dan kun je terug.',
         },
         {
-          q: 'Een handelsfirma verloor in augustus 2012 in minuten honderden miljoenen. Wat ging er mis bij Knight Capital?',
+          q: 'De handelsfirma Knight Capital verloor in augustus 2012 in minder dan een uur honderden miljoenen dollars. Wat ging er mis?',
           options: [
             'Een storing in het netwerk legde de servers van de handelsfirma stil',
             'Een hacker zette via een lek een verborgen functie aan in de handelssoftware',
@@ -2748,7 +2748,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een team bereidt zich voor op een update die mis kan gaan. Koppel elk begrip aan wat het is.',
           pairs: [
             [
               'Rollback',
@@ -3006,7 +3006,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke term aan wat het in ITIL is.',
+          q: 'Een fabriek beheert haar IT volgens ITIL. Koppel elke ITIL-term aan het voorbeeld dat erbij past.',
           pairs: [
             [
               'Incident',
@@ -3213,7 +3213,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Een fabriek maakt afspraken over haar IT-diensten. Koppel elk begrip uit die afspraken aan wat het betekent.',
           pairs: [
             [
               'SLA',
@@ -3457,7 +3457,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een team schrijft het document na een grote storing. Wat hoort daarin volgens deze aanpak? Kies alle juiste antwoorden.',
+          q: 'Na een grote storing schrijft een team een post-mortem zonder schuldigen aan te wijzen (blameless). Wat hoort in dat verslag? Kies alle juiste antwoorden.',
           options: [
             'De naam van degene die de fout maakte',
             'Een tijdlijn van wat er gebeurde',
@@ -3474,7 +3474,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet de stappen van een post-mortem in de goede volgorde.',
+          q: 'Na een grote storing doet een team een post-mortem, een terugblik om ervan te leren. Zet de stappen in de goede volgorde.',
           items: [
             'De tijdlijn van wat er gebeurde opschrijven',
             'Oorzaken zoeken, bijvoorbeeld met 5 keer waarom',
@@ -3662,7 +3662,7 @@ export default {
           why: 'Meer wijzigingen standaard maken, met tests en een weg terug, is waar de winst van change enablement zit.',
         },
         {
-          q: 'Een team voert een andon-systeem in, zoals bij Toyota. Wat is de voorwaarde voor een goed werkend systeem, in de fabriek én in IT?',
+          q: 'Bij Toyota kan een operator alarm geven als iets misgaat (andon). Een IT-team wil zoiets ook. Wat is nodig om het goed te laten werken, in de fabriek en in IT?',
           options: [
             'Weinig vals alarm, en iemand die echt komt',
             'Zo veel mogelijk alarmen, zodat niets gemist wordt',
@@ -3686,7 +3686,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een bedrijf laat elke wijziging langs een zware wekelijkse CAB gaan. Wat is volgens het onderzoek te verwachten? Kies alle juiste antwoorden.',
+          q: 'Elke wijziging moet bij een bedrijf langs een zwaar wekelijks overleg van managers (CAB). Wat is volgens het DORA-onderzoek te verwachten? Kies alle juiste antwoorden.',
           options: [
             'Het faalpercentage zakt aantoonbaar',
             'Wijzigingen worden gebundeld tot grotere pakketten',

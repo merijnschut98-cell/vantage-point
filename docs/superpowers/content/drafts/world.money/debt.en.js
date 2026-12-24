@@ -111,10 +111,10 @@ export default {
           why: 'A costs €300 interest plus an €80 fee, €380 together. B costs €400 in interest. No fee does not automatically mean cheaper.',
         },
         {
-          q: 'Which statements about a mortgage are right? Pick all that apply.',
+          q: 'A friend is buying a first home and asks how a mortgage works. Which statements can you give as correct? Pick all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the bank and the borrower promise each other.',
-          options: ['The house serves as collateral for the bank', 'A fixed rate falls along with the market', 'The fixed period keeps your rate the same for a while', 'You deduct the interest however you repay'],
+          options: ['The house serves as collateral for the bank', 'A fixed rate falls along with the market', 'The fixed period keeps your rate the same for a while', 'You deduct the interest from tax however you repay'],
           answers: ['The house serves as collateral for the bank', 'The fixed period keeps your rate the same for a while'],
           why: 'The house is the security and the fixed period keeps the rate the same. Tax relief comes with conditions on how you repay.',
         },
@@ -236,7 +236,7 @@ export default {
           why: 'Most of the €510 billion came from taxes and contributions. Almost half of spending was social benefits; interest was a far smaller share.',
         },
         {
-          q: 'For a year the government runs a small surplus. What happens to the debt in the bathtub, if nothing else changes?',
+          q: 'Picture government debt as the water in a bath. For a year the government runs a small surplus: more money comes in than it spends. What happens to the water, if nothing else changes?',
           hint: 'Picture what comes from the tap and what drains away.',
           options: ['The water rises, because money comes in', 'The water stays level, because debt is old', 'The bath empties within that one year', 'The water drops, because more is paid off'],
           answer: 'The water drops, because more is paid off',
@@ -258,11 +258,9 @@ export default {
         },
         {
           q: 'Say the government has a deficit of €20 billion in a year, yet the debt rises by only €14 billion. What is the best first question?',
-          kind: 'best',
           hint: 'Look for money that came in without counting as income for the deficit.',
           options: ['Were taxes raised this year?', 'Did the state lend out money again this year?', 'Did the interest on old loans fall this year?', 'Did the state get back money it had lent out?'],
           answer: 'Did the state get back money it had lent out?',
-          close: 'Were taxes raised this year?',
           why: 'Higher taxes make the deficit smaller and are already counted in it, so they do not explain the gap. A repaid loan lowers the debt and does not count as income.',
         },
         {
@@ -417,21 +415,21 @@ export default {
           why: 'The spread is the price of doubt: the bigger the chance of trouble, the more an investor wants in return.',
         },
         {
-          q: 'A country’s interest rate jumps, while the debt figures explain only a small part of that jump. What would De Grauwe and Ji mainly look at?',
+          q: 'The interest rate a country pays jumps, while its debt figures explain only a small part of that jump. What would the economists De Grauwe and Ji mainly look at?',
           hint: 'What can change among investors while the figures stay the same?',
           options: ['The coupon on the old loans', 'A separate rate the ECB charges there', 'Fear among investors that feeds itself', 'The profits of the banks in that country'],
           answer: 'Fear among investors that feeds itself',
           why: 'For 2010 and 2011 they found that the debt figures explained only part of the jump. Other researchers put more weight on the figures themselves.',
         },
         {
-          q: 'Under the design of the TPI, which country is most likely to see the ECB buy its bonds?',
+          q: 'The European Central Bank has a safety net, the TPI, under which it can buy a country’s government bonds. Under its design, which country is most likely to get this help?',
           hint: 'Weigh two things: the state of the finances and why the rate is rising.',
           options: ['Sound finances, but the rate shoots up without a clear reason', 'A rising debt, so investors have good reasons to ask a higher rate', 'The highest rate in the euro area, whatever the cause of it', 'An empty treasury, so the government asks the ECB for a direct loan'],
           answer: 'Sound finances, but the rate shoots up without a clear reason',
           why: 'The TPI is meant against unrest without good reason, for countries with sustainable finances. The ECB buys on the market and does not lend straight to governments.',
         },
         {
-          q: 'A country has debt of 110 per cent of GDP and wants to raise spending fast. What applies under the 2024 European rules?',
+          q: 'The EU has had new budget rules since 2024. A country with debt of 110 percent of GDP wants to spend much more, fast. What applies under those rules?',
           hint: 'Look at the line at 90 per cent and at what the plan limits.',
           options: ['Nothing, as it is about this year’s deficit', 'It follows a spending plan and debt must fall', 'It must pay off the debt above 60 at once', 'The ECB decides what the country may spend'],
           answer: 'It follows a spending plan and debt must fall',
@@ -448,7 +446,7 @@ export default {
           why: 'The spread is the extra rate investors ask.',
         },
         {
-          q: 'Put the chain in order: how doubt can feed itself.',
+          q: 'A country has a lot of debt. Then doubt among the people who lend it money can feed itself. Put the steps in the right order.',
           kind: 'order',
           hint: 'Start with what investors think and end with the effect on the debt.',
           items: ['Investors start to doubt the country', 'They ask a higher rate or sell', 'New borrowing gets dearer for the state', 'The debt weighs more and the doubt grows'],
@@ -476,7 +474,7 @@ export default {
       title: 'What a country can carry',
       pre: [
         {
-          q: 'Have a guess: between 2020 and 2025 Greek debt fell by 64 points as a share of the economy. What did the debt in euros do?',
+          q: 'Take a guess: Greek government debt, measured as a share of the economy, fell by 64 percentage points between 2020 and 2025. What did the amount of debt in euros do?',
           hint: 'The fraction has two parts. Which one can change faster than the other?',
           options: ['The euro debt shrank by a third', 'The euro debt shrank by half', 'It even rose a little bit', 'The euro debt almost vanished'],
           answer: 'It even rose a little bit',
@@ -578,16 +576,14 @@ export default {
         },
         {
           q: 'A manager says: “With rates as low as in 2020, debt is free forever.” What is the best reply?',
-          kind: 'best',
           hint: 'What assumption about the future is in that sentence?',
           options: ['Debt is never free, not even at zero', 'A state should never borrow long term', 'Rates can rise later, as after 2020', 'Interest plays no part for a state'],
           answer: 'Rates can rise later, as after 2020',
-          close: 'Debt is never free, not even at zero',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
           why: 'Blanchard himself named a condition: rate below growth. That can flip, and investors can ask a premium. So “forever” claims too much.',
         },
         {
-          q: 'A country’s debt goes from 89 to 91 per cent of GDP. A colleague says: “Now growth will collapse.” What holds after the debate of 2013?',
+          q: 'In 2013 economists argued over a study that saw 90 percent debt as a limit for growth. A country goes from 89 to 91 percent of GDP and a colleague says: “Now growth will collapse.” What holds after that debate?',
           hint: 'Look at what changed on rechecking and what remained.',
           options: ['Two points more brings no proven kink in growth', 'Above 90 per cent the economy shrinks on average', 'Debt and growth have nothing to do with each other', 'The line is not at 90 but exactly at 60 per cent'],
           answer: 'Two points more brings no proven kink in growth',
@@ -609,12 +605,12 @@ export default {
           why: 'There is an own pot, and the payout depends more strongly on the investments. Old accrual is usually converted, not wiped.',
         },
         {
-          q: 'Which statements about the debate on converting pensions are right? Pick all that apply.',
+          q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Pick all that apply.',
           kind: 'all',
           hint: 'For each line, ask which side would say it and whether it fits the proposal.',
-          options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity', 'Converting means old entitlements are wiped'],
+          options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity', 'Anyone who did not want to switch would lose their built-up pension'],
           answers: ['Supporters of own choice pointed to more investment risk', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity'],
-          why: 'The proposal gave each person a choice; it did not keep everyone in the old system. Converting turns old entitlements into a personal pot.',
+          why: 'Under the proposal you could move across or stay in the old system, without losing what you had built up. Moving across is called converting: old entitlements then become a personal pot.',
         },
         {
           q: 'An acquaintance suggests: “Just let the ECB pay for the state’s new spending directly.” What holds in the euro area?',
@@ -624,18 +620,16 @@ export default {
           why: 'Buying on the market, from investors, is not the same as paying the state itself. The European treaty rules out the second.',
         },
         {
-          q: 'A colleague of 50 says: “That switch hits me the same as someone of 25.” What is the best answer?',
-          kind: 'best',
+          q: 'Dutch pensions are moving to a new system. A colleague of 50 says: “That switch hits me the same as someone of 25.” What is the best answer?',
           hint: 'Think of how long a premium still has to earn returns.',
           options: ['You can refuse to have your old pension moved over', 'It is mainly people under 30 who are likely to lose out', 'Your old accrual is wiped, so you start again from zero', 'Around your age you may lose out, so ask about compensation'],
           answer: 'Around your age you may lose out, so ask about compensation',
-          close: 'You can refuse to have your old pension moved over',
           why: 'Between roughly 40 and 55 the switch can work out badly, and sometimes there is compensation. With a pension fund you cannot refuse on your own: employers and unions decide on the move.',
         },
       ],
       practice: [
         {
-          q: 'Match each view about debt to who or what goes with it.',
+          q: 'You read three well-known, disputed claims from economics. Match each claim to who goes with it.',
           kind: 'match',
           hint: 'For each sentence, ask whether it is about interest, a limit or money.',
           pairs: [

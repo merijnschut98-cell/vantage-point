@@ -352,7 +352,7 @@ export default {
           why: "Afschrijving verdeelt de aanschafprijs min de restwaarde over de levensduur, dus een hogere restwaarde laat per jaar minder af te schrijven over.",
         },
         {
-          q: "Waarom wordt calculatorische rente meestal berekend over de helft van de aanschafprijs?",
+          q: "In een machine-uurtarief zit calculatorische rente: wat het geld in de machine elders had opgebracht. Waarom reken je die meestal over de helft van de aanschafprijs?",
           options: [
             "Banken financieren ongeveer de helft van de prijs van een machine",
             "De helft van de aanschafprijs geldt als restwaarde",
@@ -363,7 +363,7 @@ export default {
           why: "Bij lineaire afschrijving daalt het vastgezette vermogen van de volle prijs naar niets, dus het gemiddelde over de levensduur is ongeveer de helft.",
         },
         {
-          q: "Een tarief is bepaald op 4.000 productieve uren per jaar. De machine draait er echt 2.500. Wat is het gevolg?",
+          q: "Het uurtarief van een machine is berekend op 4.000 productieve uren per jaar. In werkelijkheid draait ze er 2.500. Wat is het gevolg?",
           options: [
             "Geen effect: het tarief is een standaard, dus het blijft geldig voor offertes",
             "De echte kosten per uur zijn hoger, dus offertes op dit tarief zijn te laag",
@@ -391,7 +391,7 @@ export default {
           why: "Storingen, langere omsteltijden en langere onderhoudsstops verkorten allemaal de productieve uren waarover de jaarkosten worden verdeeld. Een extra ploeg voegt uren toe en goedkopere energie verlaagt maar één klein variabel deel.",
         },
         {
-          q: "Koppel elke term aan wat het betekent.",
+          q: "Je rekent uit wat een uur op een nieuwe machine kost. Wat betekent elke term daarbij?",
           kind: "match",
           pairs: [
             [
@@ -561,7 +561,7 @@ export default {
       said: "Wat engineers zeggen: “De specials zien er goed uit omdat de hardlopers hun omstellingen betalen. Leg de omstellingen waar ze gebeuren en het beeld draait om.”",
       recall: [
         {
-          q: "Een omstelpool kost volgend jaar evenveel, maar de fabriek heeft twee keer zoveel omstellingen nodig. Wat gebeurt er met het ABC-tarief per omstelling?",
+          q: "Bij activity-based costing (ABC) staan alle omstelkosten in één kostenpool. Volgend jaar kost die evenveel, maar zijn er twee keer zoveel omstellingen. Wat gebeurt er met het tarief per omstelling?",
           options: [
             "Het halveert, want de pool wordt over meer omstellingen gedeeld",
             "Het verdubbelt, want twee keer zoveel werk kost twee keer zoveel",
@@ -573,7 +573,7 @@ export default {
         },
         {
           hint: 'Een tarief is een deling, en de naam zegt waarvan. Wat staat er boven de streep, en wat eronder?',
-          q: "Je wilt een capaciteitskostentarief voor time-driven ABC. Welke twee getallen vraag je aan de afdeling?",
+          q: "Je wilt voor een afdeling het capaciteitskostentarief weten: wat een minuut werk daar kost (time-driven ABC). Welke twee getallen vraag je op?",
           options: [
             "De jaarkosten en het aantal orders dat ze heeft behandeld",
             "Het aantal medewerkers en de gemiddelde kosten per persoon",
@@ -584,7 +584,7 @@ export default {
           why: "Time-driven ABC deelt de kosten van de afdeling door de praktische capaciteit in minuten. Een order kost dan de minuten die de order duurt maal dat tarief.",
         },
         {
-          q: "Waarom deelt time-driven ABC de kosten van een afdeling door de praktische capaciteit, en niet door de uren die mensen zeggen bezig te zijn?",
+          q: "Bij time-driven ABC deel je de kosten van een afdeling door haar praktische capaciteit: de tijd die ze echt kan werken. Waarom niet door de uren die mensen zeggen bezig te zijn?",
           options: [
             "Omdat praktische capaciteit de wettelijke norm is voor de kostprijs",
             "Omdat dan de kostprijs van de producten lager uitvalt",
@@ -606,7 +606,7 @@ export default {
           why: "Specials veroorzaken veel omstel-, inkoop- en engineeringwerk, maar krijgen overhead alleen naar hun arbeidsuren, dus de hardlopers betalen een deel.",
         },
         {
-          q: "Welke van deze dingen zijn waarschuwingssignalen van een ABC-model dat is misgegaan? Selecteer alles wat past.",
+          q: "Activity-based costing (ABC) verdeelt overhead over producten naar de activiteiten die ze vragen. Aan welke signalen zie je dat zo’n model is ontspoord? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "De pools sluiten aan op activiteiten als omstellen en inspecteren",
@@ -844,7 +844,7 @@ export default {
           why: "Een should-cost geeft je een feitelijke opbouw om vragen mee te stellen en een offerte aan te toetsen. Een getal eisen zonder opbouw, of een oude prijs hergebruiken, is weer afdingen.",
         },
         {
-          q: "Koppel elke term aan wat het betekent.",
+          q: "Je gaat met een leverancier praten over de prijs van een onderdeel. Wat betekent elke term?",
           kind: "match",
           pairs: [
             [
@@ -1072,10 +1072,10 @@ export default {
             "De order vult capaciteit die de fabriek later nodig heeft",
             "Andere klanten vragen dezelfde prijs",
           ],
-          why: "De twee risico’s uit de les zijn dat de order capaciteit gebruikt die je later nodig hebt en dat andere klanten dezelfde prijs willen. De vaste kosten worden niet dubbel betaald en variabele kosten worden geen vaste kosten.",
+          why: "De risico’s zijn dat de order capaciteit gebruikt die je later nodig hebt en dat andere klanten dezelfde prijs willen. De vaste kosten worden niet dubbel betaald en variabele kosten worden geen vaste kosten.",
         },
         {
-          q: "Koppel elke term aan wat het betekent.",
+          q: "Je gaat na of een productlijn geld verdient. Wat betekent elke term daarbij?",
           kind: "match",
           pairs: [
             [
@@ -1308,7 +1308,7 @@ export default {
           why: "Transport en rechten, controle, veiligheidsvoorraad en leveranciersrisico’s horen bij kopen. De afschrijving van de machine blijft, wat je ook kiest, en het materiaal dat je niet meer koopt hoort bij de maakkant.",
         },
         {
-          q: "Koppel elke term aan wat het betekent.",
+          q: "Een fabriek twijfelt of ze een onderdeel zelf maakt of koopt. Wat betekent elke term daarbij?",
           kind: "match",
           pairs: [
             [
@@ -1489,7 +1489,7 @@ export default {
           why: "Een opslag op de kosten en een marge op de prijs zijn verschillende getallen: dezelfde winst is een kleiner percentage van de prijs dan van de kosten.",
         },
         {
-          q: "De kostenschatting van een product ligt boven de toegestane kostprijs. Wat wordt dat gat?",
+          q: "Een nieuw product mag niet meer kosten dan de marktprijs min de gewenste marge. De schatting van de kosten ligt daarboven. Wat is dat verschil voor het team?",
           options: [
             "Een reden om de prijs met de grootte van het gat te verhogen",
             "De winstmarge die het product oplevert",
@@ -1542,21 +1542,21 @@ export default {
           why: "De ondergrens volgt de capaciteit: bij vrije capaciteit volstaan de variabele kosten, een volle bottleneck voegt toe wat de order wegduwt, en langlopend werk moet de volle kosten dekken.",
         },
         {
-          q: "Welke van deze dingen zijn klassieke fouten bij het offreren? Selecteer alles wat past.",
+          q: "Je kijkt mee hoe een fabriek haar offertes maakt. Welke van deze dingen zijn klassieke fouten? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Kostprijs-plus gebruiken op kosten waar verspilling in zit",
             "Beginnen bij de marktprijs en de marge eraf halen",
             "Opslag en marge door elkaar halen in één spreadsheet",
             "Vragen voor welke order en welke capaciteit de ondergrens geldt",
-            "Orders op dekkingsbijdrage prijzen tot de vaste kosten niet gedekt zijn",
+            "Zo vaak goedkope orders aannemen dat de vaste kosten niet gedekt zijn",
           ],
           answers: [
             "Kostprijs-plus gebruiken op kosten waar verspilling in zit",
             "Opslag en marge door elkaar halen in één spreadsheet",
-            "Orders op dekkingsbijdrage prijzen tot de vaste kosten niet gedekt zijn",
+            "Zo vaak goedkope orders aannemen dat de vaste kosten niet gedekt zijn",
           ],
-          why: "Kostprijs-plus op verspilling, door elkaar gehaalde percentages en te vaak op dekkingsbijdrage prijzen zijn de drie fouten uit de les. Beginnen bij de marktprijs en vragen welke ondergrens geldt, zijn juist goede gewoontes.",
+          why: "Kostprijs-plus op verspilling, door elkaar gehaalde percentages en te vaak op dekkingsbijdrage prijzen zijn de drie fouten. Beginnen bij de marktprijs en vragen welke ondergrens geldt, zijn juist goede gewoontes.",
         },
       ],
       situation: {
@@ -1725,7 +1725,7 @@ export default {
         },
         {
           hint: 'De curve telt de winst op, klant voor klant. Moet die lijn per se tot het eind blijven stijgen?',
-          q: "Een verkoopmanager beweert dat elke klant winstgevend is. Er wordt een walviscurve van het klantenbestand getekend. Wat laat zo’n curve doorgaans zien?",
+          q: "Een verkoopmanager zegt dat elke klant winst oplevert. Je zet de klanten van meest naar minst winstgevend en telt hun winst op in een grafiek (walviscurve). Wat zie je dan meestal?",
           options: [
             "Dat de winst per klant gelijk oploopt met de omzet van de klant",
             "Dat de klanten ongeveer hetzelfde deel van de winst van de fabriek opleveren",
@@ -1746,10 +1746,10 @@ export default {
           ],
           answer: "Grotere afroepen of een toeslag op spoedorders afspreken",
           close: "De klant niet meer leveren aan het eind van het huidige contract",
-          why: "Het bestelpatroon veranderen verlaagt de cost-to-serve en houdt de dekkingsbijdrage; de klant laten gaan of een botte prijsverhoging riskeert die kwijt te raken.",
+          why: "De kosten komen van de kleine partijen en de spoed, dus dat patroon pak je aan: dan daalt de cost-to-serve en blijft de dekkingsbijdrage. Niet meer leveren is goed als de klant niets wil veranderen en er ook dan geld op hem verloren gaat. Een botte prijsverhoging kan hem zomaar kosten.",
         },
         {
-          q: "Koppel elke cost-to-serve-oorzaak aan de verandering die erbij past.",
+          q: "Sommige klanten kosten veel werk om te bedienen (cost-to-serve). Welke afspraak pakt welke oorzaak aan?",
           kind: "match",
           pairs: [
             [
@@ -2011,7 +2011,7 @@ export default {
           why: "Kasgeld beweegt als je betaalt, afschrijving verdeelt een betaling over jaren, en uitgegeven geld komt niet terug.",
         },
         {
-          q: "Het capexbudget is op, en een leverancier biedt aan de machine te leasen voor een jaarlijkse vergoeding. Wat verandert de lease?",
+          q: "Het investeringsbudget (capex) is op. Een leverancier biedt de machine aan als lease, voor een vast bedrag per jaar. Wat verandert de lease?",
           options: [
             "Niets: de machine wordt nog uit het capexbudget betaald",
             "De machine verdwijnt van de balans en de kasgeldkosten verdwijnen",
@@ -2233,7 +2233,7 @@ export default {
           why: "Vrijgespeelde uren als kasgeld, het volume van het beste jaar, geen aanloop en ontbrekende lopende kosten maken de case mooier. Lopende kosten opnemen en een gevoeligheidstabel tonen maken de case eerlijk.",
         },
         {
-          q: "Koppel elke maat aan wat die maat doet.",
+          q: "Een investeringsvoorstel voor een machine noemt deze drie maten. Wat doet of meet elk?",
           kind: "match",
           pairs: [
             [
@@ -2420,18 +2420,18 @@ export default {
           why: "Allebei halen ze 8%, maar B voegt €250.000 waarde toe tegen €80.000. De IRR rangschikt percentages, geen euro’s.",
         },
         {
-          q: "Het machine-uurtarief van een nieuwe machine bevat calculatorische rente. Hoe behandel je rente in de NCW voor die machine?",
+          q: "In het uurtarief van een nieuwe machine zit calculatorische rente. Nu reken je voor die machine de netto contante waarde (NCW) uit. Wat doe je met die rente?",
           options: [
             "Tel de rente als jaarlijkse kosten mee, net als in het uurtarief",
             "Tel de rente één keer mee in jaar nul, bovenop de investering",
             "Gebruik de rente als discontovoet in plaats van het drempelrendement",
-            "Laat de rente weg: de discontovoet dekt die al",
+            "Laat de rente weg, want de discontovoet dekt die al volledig",
           ],
-          answer: "Laat de rente weg: de discontovoet dekt die al",
+          answer: "Laat de rente weg, want de discontovoet dekt die al volledig",
           why: "De discontovoet is de prijs van geld; rente in de kasstromen zou die dubbel tellen.",
         },
         {
-          q: "Welke van deze zijn valkuilen in een financieel sjabloon? Selecteer alles wat past.",
+          q: "Je rekent een investering door in een rekenblad van de financiële afdeling. Welke van deze dingen maken de uitkomst fout of te mooi? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Vragen welk percentage financiën gebruikt en wat erin zit",
@@ -2450,7 +2450,7 @@ export default {
           why: "Dubbel getelde rente, besparingen zonder aanloop, een niet gecheckte restwaarde en een niet passend percentage maken de case mooier of vertekenen die. Naar het percentage vragen en aannames toetsen zijn goede gewoontes.",
         },
         {
-          q: "Koppel elke term aan de betekenis.",
+          q: "Een bedrijf beoordeelt of een investering genoeg rendement oplevert. Wat betekent elke term?",
           kind: "match",
           pairs: [
             [
@@ -2505,7 +2505,7 @@ export default {
       title: "Een case verdedigen bij de investeringscommissie",
       pre: [
         {
-          q: "De laatste vijf capexcases van engineering leverden gemiddeld 65% van de beloofde besparing. Er komt een nieuwe case binnen. Wat doet een verstandige controller?",
+          q: "Engineering vraagt geld voor een nieuwe investering. Hun laatste vijf aanvragen leverden gemiddeld 65% van de beloofde besparing op. Wat doet een verstandige controller?",
           options: [
             "Goedkeuren zoals de case is; de vorige cases zeggen niets over deze",
             "Afwijzen tot engineering het trackrecord bewijst",
@@ -2620,7 +2620,7 @@ export default {
           why: "Bij break-even zijn de gedisconteerde besparingen gelijk aan de investering, dus de besparing is de investering gedeeld door de annuïteitsfactor. Delen door het aantal jaren vergeet het disconteren.",
         },
         {
-          q: "Een cel wordt gebouwd voor een product dat op vaste datum uit productie gaat. De start loopt een half jaar uit. Wat doet de vertraging met de case?",
+          q: "Een nieuwe productiecel wordt gebouwd voor een product dat op een vaste datum stopt. De cel start een half jaar te laat. Wat doet de vertraging met de investeringscase?",
           options: [
             "Niets, want de NCW wordt toch over de hele levensduur berekend",
             "Het telt het verloren halve jaar als extra kosten bij de investering op",
@@ -2631,7 +2631,7 @@ export default {
           why: "Het product stopt op dezelfde datum, dus een latere start haalt een half jaar besparing weg. Dat is de prijs van wachten.",
         },
         {
-          q: "Een commissie keurt jaarlijks tientallen capexcases goed en wil weten hoe betrouwbaar de aanvragers zijn. Waar dient een investeringsevaluatie dan voor?",
+          q: "Een directie keurt elk jaar tientallen investeringen goed en wil weten hoe betrouwbaar de aanvragers zijn. Waar dient een evaluatie een jaar na de start dan voor?",
           options: [
             "Uitzoeken wie de schuld krijgt als een case tegenvalt",
             "De begroting voor de volgende investering opstellen",
@@ -2653,25 +2653,25 @@ export default {
           why: "Een gevoeligheidsanalyse verandert één aanname tegelijk; scenario’s combineren veranderingen die vaak samen optreden.",
         },
         {
-          q: "Welke van deze dingen kopen informatie voordat de grote uitgave komt? Selecteer alles wat past.",
+          q: "Een bedrijf twijfelt over een groot plan en wil meer weten voordat het veel geld uitgeeft. Welke stappen helpen daarbij? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "De drempel voor het hele pakket verhogen",
             "Het volledige plan in één keer goedkeuren",
-            "Een pilotcel",
-            "Een lease in plaats van kopen",
+            "Eerst één cel als pilot",
+            "Een opzegbare lease in plaats van kopen",
             "De case opnieuw indienen met een langere levensduur",
             "Een eerste fase van een groter plan",
           ],
           answers: [
-            "Een pilotcel",
-            "Een lease in plaats van kopen",
+            "Eerst één cel als pilot",
+            "Een opzegbare lease in plaats van kopen",
             "Een eerste fase van een groter plan",
           ],
           why: "Een pilotcel, een lease en een eerste fase laten je leren voordat je je vastlegt. Een hogere drempel, goedkeuring in één keer of een langere levensduur voegen geen informatie toe.",
         },
         {
-          q: "Koppel elke term aan de betekenis.",
+          q: "Een directie beslist over een grote investering. Wat betekent elke term die daarbij valt?",
           kind: "match",
           pairs: [
             [
@@ -2690,7 +2690,7 @@ export default {
           why: "Optimisme-bias is de gewoonte, reference class forecasting is de remedie, en een reële optie is de waarde van later kunnen beslissen.",
         },
         {
-          q: "Een slide laat alleen zien dat de case het drempelrendement haalt. Wat laat de commissie dan nog onbeantwoord?",
+          q: "Een slide voor de directie toont alleen dat de investering het minimale rendement (drempelrendement) haalt. Wat laat die dan nog onbeantwoord?",
           options: [
             "Of de case het drempelrendement van het bedrijf haalt",
             "Of de commissie de case zonder vragen mag goedkeuren",
@@ -2846,7 +2846,7 @@ export default {
       said: "Wat een controller zegt: “Zevenhonderdduizend kasgeld, één keer. Zesenvijftigduizend per jaar. Zet geen honderdvijfenzeventig op de slide.”",
       recall: [
         {
-          q: "De voorraad daalt van €1,2 miljoen naar €0,9 miljoen. Wat beschrijft het effect het best?",
+          q: "Een fabriek brengt haar voorraad terug van €1,2 miljoen naar €0,9 miljoen. Wat beschrijft het effect het best?",
           options: [
             "€300.000 minder kosten in de winst-en-verliesrekening, vanaf nu",
             "Een besparing van €300.000 in de winst, in de komende jaren",
@@ -2909,7 +2909,7 @@ export default {
           why: "Een volledig percentage als harde besparing, lege eigen ruimte en vergeten afboekingen overdrijven de winst. Kasgeld en besparing uit elkaar houden en vragen wat uit de P&L verdwijnt zijn de goede gewoontes.",
         },
         {
-          q: "Koppel elke term aan de betekenis.",
+          q: "Een controller wil dat de voorraad in de fabriek omlaag gaat. Wat betekenen de woorden die hij gebruikt?",
           kind: "match",
           pairs: [
             [
@@ -3119,7 +3119,7 @@ export default {
           why: "Het loon wordt hoe dan ook betaald. Het wordt geld als de vrije tijd overwerk of uitzendkrachten vervangt, of extra verkochte output maakt.",
         },
         {
-          q: "Welke van deze zijn geldverspillingen, waarbij echt geld uitgaat? Selecteer alles wat past.",
+          q: "Lean noemt veel dingen verspilling. Bij welke hiervan gaat er ook echt geld de deur uit? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Spoedvracht om een leverdatum te halen",
@@ -3211,7 +3211,7 @@ export default {
       title: "Waardestroomkosten en de absorptieval",
       pre: [
         {
-          q: "Een fabriek werkt met standaardkostprijzen: elk product heeft een standaardkostprijs. Wat verklaart het verschil tussen die standaard en de kosten die werkelijk zijn gemaakt?",
+          q: "Een fabriek rekent per product vooraf een standaardkostprijs uit. Achteraf blijken de echte kosten anders. Waarmee wordt dat verschil verklaard?",
           options: [
             "Afwijkingen, uitgesplitst in prijs-, verbruiks- en volume-effecten",
             "De overhead die maandelijks opnieuw wordt vastgesteld in het ERP",
@@ -3325,7 +3325,7 @@ export default {
           why: "Elk stuk draagt zo’n €30 overhead mee in de voorraad, dus de 4.000 extra stuks parkeren zo’n €120.000 overhead van dit jaar op de balans. De winst ziet er beter uit, terwijl het kasgeld slechter wordt.",
         },
         {
-          q: "Een waardestroom verzendt per week meer eenheden met dezelfde kosten. Wat gebeurt er met de gemiddelde kosten per eenheid?",
+          q: "Een waardestroom is de reeks stappen voor een productfamilie. Die verzendt per week meer stuks met dezelfde kosten. Wat gebeurt er met de gemiddelde kosten per stuk?",
           options: [
             "Ze blijven gelijk, omdat de kosten van de stroom niet veranderden",
             "Ze stijgen, omdat meer verzenden meer mensen vraagt",
@@ -3336,19 +3336,19 @@ export default {
           why: "Gemiddelde kosten per eenheid = kosten van de waardestroom gedeeld door verzonden eenheden. Bij dezelfde kosten betekent meer verzonden eenheden een lager gemiddelde, bijvoorbeeld €40 dat naar €36 daalt als 4.500 naar 5.000 eenheden per week gaat bij €180.000.",
         },
         {
-          q: "Een Lean-accountant bekijkt een fabriek die haar prestaties meet met standaardkostprijzen. Waarom heeft de accountant kritiek op overheadabsorptie in die standaardkostprijzen?",
+          q: "Bij standaardkostprijzen gaat een deel van de vaste overhead mee in de waarde van de voorraad (absorptie). Waarom heeft een Lean-accountant daar kritiek op?",
           options: [
             "Ze negeert materiaal, en dat is het grootste deel van de kosten",
             "Ze laat overhead niet meer toe in de jaarrekening onder IFRS",
-            "Ze beloont voorraad maken, die overhead parkeert",
+            "Ze beloont voorraad maken, want daarin wordt overhead geparkeerd",
             "Ze verlaagt de gerapporteerde winst zodra er voorraad wordt opgebouwd",
           ],
-          answer: "Ze beloont voorraad maken, die overhead parkeert",
+          answer: "Ze beloont voorraad maken, want daarin wordt overhead geparkeerd",
           why: "Meer maken dan je verkoopt schuift overhead naar de voorraad en tilt de winst op, en dat duwt naar grote series en hoge bezetting.",
         },
         {
           hint: 'Een standaardkostenrapport praat vooral in geld. Waar kijkt een team op de vloer nog meer naar?',
-          q: "Een Lean-team wil weten of het werk geld oplevert en vergelijkt een wekelijkse box score met het standaardkostprijsrapport. Wat laat de box score zien dat dat rapport niet laat zien?",
+          q: "Een Lean-team wil weten of zijn werk geld oplevert. Naast het rapport met standaardkostprijzen kijkt het naar een wekelijkse box score. Wat laat die zien dat het rapport niet laat zien?",
           options: [
             "De standaardkostprijs van de afzonderlijke artikelnummers in het ERP",
             "Operationele, capaciteits- en financiële maten op één pagina",
@@ -3377,7 +3377,7 @@ export default {
           why: "Value stream costing verzamelt de eigen kosten van de stroom per week, met weinig toerekening, en deelt door de verzonden eenheden. Standaardkosten, absorptie en bezettingsresultaten horen bij het andere beeld.",
         },
         {
-          q: "Koppel elke term aan de betekenis.",
+          q: "Een Lean-accountant bespreekt met je de maandcijfers van een fabriek. Wat betekent elke term?",
           kind: "match",
           pairs: [
             [
@@ -3571,10 +3571,10 @@ export default {
           why: "Een budgetverlaging zet de besparing in de cijfers waarop de fabriek wordt afgerekend; niks anders toont hetzelfde vertrouwen.",
         },
         {
-          q: "Welke van deze zijn fouten in een besparingsclaim? Selecteer alles wat past.",
+          q: "Een projectleider zet op papier wat zijn project heeft bespaard. Welke van deze dingen zijn fouten in zo’n claim? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
-            "De besparing waarderen tegen de eigen tarieven van de controller",
+            "De besparing waarderen met de tarieven die de controller hanteert",
             "Een daling van de materiaalprijs als jouw besparing claimen",
             "De plantmanager een budgetverlaging laten tekenen",
             "Hetzelfde overwerk in twee projecten tellen",
@@ -3589,14 +3589,14 @@ export default {
           why: "Een prijsdaling die van inkoop is, hetzelfde overwerk dubbel geteld en voorraadkasgeld als P&L-besparing blazen de claim op. De andere drie zijn goede gewoontes.",
         },
         {
-          q: "Zet de schakels van een besparingsbrug in volgorde, van de operationele verandering tot de besparing.",
+          q: "Een team heeft een kengetal (KPI) verbeterd en wil weten wat dat in geld scheelt. Zet de stappen in de goede volgorde.",
           kind: "order",
           items: [
-            "De KPI verandert, zoals het herwerkpercentage",
-            "De fysieke verandering, zoals minder uren herwerk per week",
-            "De kostenregel die beweegt, zoals overwerk",
-            "Het tarief van de controller voor die kostenregel",
-            "De besparing in euro’s per jaar",
+            "Vaststellen hoeveel de KPI verschoof, zoals het herwerkpercentage",
+            "Dat omrekenen naar iets tastbaars, zoals uren herwerk per week",
+            "Opzoeken op welke kostenregel die uren staan, zoals overwerk",
+            "Het tarief van de controller voor die kostenregel erbij pakken",
+            "Uitrekenen wat het in euro’s per jaar scheelt",
           ],
           why: "De brug loopt van de KPI via de fysieke verandering, de kostenregel en het tarief naar euro’s, zodat elke schakel te controleren is.",
         },

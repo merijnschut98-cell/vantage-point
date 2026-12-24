@@ -73,7 +73,7 @@ export default {
       said: 'Wat een collega je kan zeggen na een lang verhaal: “Ja… en toen?”',
       recall: [
         {
-          q: 'Vier collega’s vertellen over hun ochtend. Wie vertelt een verhaal met een draai? Kies alle juiste antwoorden.',
+          q: 'Een verhaal heeft een draai als iets anders loopt dan de verteller dacht. Vier collega’s vertellen over hun ochtend. Wie vertelt zo’n verhaal? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Waar had de spreker zelf iets anders verwacht?',
           options: [
@@ -115,7 +115,7 @@ export default {
           why: 'Tijd, plek en iemand die iets zoekt: je staat er meteen in. “Iets grappigs” werkt aan de keukentafel, maar belooft een lach in plaats van een punt. En met de buren in je eerste zin is de draai al weg.',
         },
         {
-          q: 'Zet dit verhaal in de volgorde begin, draai, punt.',
+          q: 'Je vertelt een collega kort iets wat je meemaakte bij een klant. Zet de drie zinnen in een goede volgorde.',
           kind: 'order',
           hint: 'Welke zin kun je pas zeggen als de andere twee gebeurd zijn?',
           items: [
@@ -140,7 +140,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je oom is op een verjaardag bij “en toen” nummer zeven over zijn caravan. Welke vraag redt hem, vriendelijk?',
+          q: 'Je oom vertelt op een verjaardag over zijn caravanreis en is al bij de zevende “en toen”. Welke vraag helpt hem, vriendelijk, op weg?',
           hint: 'Hij weet zelf misschien ook niet meer waar hij heen ging.',
           options: [
             '“Wacht, hoe oud was die caravan nou eigenlijk ongeveer?”',
@@ -252,7 +252,7 @@ export default {
           why: 'Eerst de plek, dan wat jij moest doen, dan wat je deed, dan wat er daarna anders was.',
         },
         {
-          q: 'Je vertelt over een verhuizing van het archief. Welke zin is jouw taak?',
+          q: 'Je vertelt over een verhuizing van het archief in vier stukken: de situatie, jouw taak, wat je deed en het resultaat. Welke zin is je taak?',
           hint: 'Wat stond er op jouw bord voordat je ook maar iets had gedaan?',
           options: [
             '“Ik moest zorgen dat niemand een dag zonder dossiers zat.”',
@@ -306,7 +306,7 @@ export default {
           why: 'Ze weet hoe ver het is en wat jij nog doet. “De meesten” klopt, maar volgende week ontdekt ze zelf dat er een ontbreekt. En of het aan de persoon ligt of dat hij niet wil, weet je nog niet: dat hoor je maandag.',
         },
         {
-          q: 'Je luistert je opname van een minuut terug. Na veertig seconden ben je nog bij hoe de klant eraan toe was. Wat verander je?',
+          q: 'Je oefent het verhaal over een probleem dat je voor een klant oploste. In je opname van een minuut ben je na veertig seconden nog aan het vertellen hoe de klant eraan toe was. Wat verander je?',
           hint: 'Over welk van de vier stukken ging de vraag?',
           options: [
             'Ik verdeel de minuut eerlijk: vier stukken van vijftien seconden',
@@ -320,11 +320,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Je krijgt de vraag: “Vertel eens over iets wat mislukte.” Kan dat met dezelfde vier stukken?',
+          q: 'Je vertelt over je werk meestal in vier stukken: situatie, taak, actie en resultaat. Nu vraagt iemand: “Vertel eens over iets wat mislukte.” Kan dat met dezelfde vier stukken?',
           hint: 'Wat zou je als resultaat kunnen noemen als het niet lukte?',
           options: [
             'Ja, maar dan stop je na de actie en laat je het resultaat weg',
-            'Nee, want STAR is bedoeld voor iets wat uiteindelijk lukte',
+            'Nee, want die vier stukken zijn voor iets wat uiteindelijk lukte',
             'Ja, met als resultaat wat er gebeurde en wat je nu anders doet',
             'Ja, als je vooral vertelt welke stukken wel goed gingen',
           ],
@@ -447,7 +447,7 @@ export default {
       said: 'Wat je kunt horen na een verhaal vol details: “En wat wil je daar nou mee zeggen?”',
       recall: [
         {
-          q: 'Een monteur stond voor een leeg huis: de klant was in april verhuisd. Koppel elke luisteraar aan het detail dat je voor hem houdt.',
+          q: 'Een monteur stond voor een leeg huis: de klant was in april verhuisd. Je vertelt het aan drie mensen, met voor ieder één detail. Welk detail past bij wie?',
           kind: 'match',
           hint: 'Wat kan ieder na het verhaal zelf doen?',
           pairs: [
@@ -458,7 +458,7 @@ export default {
           why: 'De planner is de rit kwijt, de beheerder kan het adres laten bijwerken, en de klantenservice heeft iets goed te maken met de klant.',
         },
         {
-          q: 'De plantmanager heeft één minuut en wil weten waarom de ochtend uitliep. Wat is de beste zin om mee te beginnen?',
+          q: 'In een kaaspakhuis liep de ochtend uit, en jij weet inmiddels waarom. De plantmanager heeft één minuut. Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Welk detail raakt zijn vraag, en welk detail raakt de oplossing?',
           options: [
@@ -487,10 +487,10 @@ export default {
             'Dat de doos met een andere vervoerder terugkwam',
             'Dat de handleiding in mei nog helemaal is vernieuwd',
           ],
-          why: 'Het briefje en de plek van de handleiding dragen het punt. Dat hij in mei is vernieuwd, gaat ook over de handleiding, maar niet over waar hij ligt. Haal je dat weg, samen met de lunch en de vervoerder, dan valt er niets om.',
+          why: 'Het briefje en de plek van de handleiding dragen het punt. Dat hij in mei is vernieuwd, gaat ook over de handleiding, maar niet over waar hij ligt. Haal je dat weg, samen met de lunch en de vervoerder, dan valt er niets om. Die lunch was vast goed, alleen doet hij niets voor je punt.',
         },
         {
-          q: 'Je vertelde over die nacht. De plantmanager vraagt: “Is dat nou een keer of gebeurt dat vaker?” Je hebt vier meldingen sinds september geteld. Wat zeg je?',
+          q: 'Je vertelde de plantmanager over een nacht waarin een machine vier uur stilstond. Hij vraagt: “Is dat nou een keer of gebeurt dat vaker?” Je hebt vier meldingen sinds september geteld. Wat zeg je?',
           hint: 'Wat moet hij kunnen vergelijken met zijn andere problemen?',
           options: [
             '“Vaker, en deze keer duurde het zelfs vier uur.”',
@@ -641,7 +641,7 @@ export default {
       said: 'Wat een teamgenoot kan zeggen: “Had je mij dat niet even kunnen vragen?”',
       recall: [
         {
-          q: 'Je wilt donderdag iets vertellen. Koppel elk verhaal aan wat je eerst doet.',
+          q: 'Donderdag wil je je sportteam iets vragen en daar een verhaal bij vertellen. Wat doe je eerst met elk van deze verhalen?',
           kind: 'match',
           hint: 'Kijk bij elk verhaal wie erin zit en wat die al heeft gezegd.',
           pairs: [
@@ -708,7 +708,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Dennis zegt: “Vertel het maar, maar niet met mijn naam.” Je hele team weet dat hij zaterdag moest fluiten. Wat zeg je tegen hem?',
+          q: 'Je wilt je team vragen eerder af te zeggen en daarbij vertellen dat Dennis zaterdag alleen moest fluiten. Dennis zegt: “Vertel het maar, maar niet met mijn naam.” Het hele team weet dat hij moest fluiten. Wat zeg je?',
           hint: 'Kun je beloven wat hij vraagt?',
           options: [
             '“Ze weten dat jij floot. Zo nog goed, of laat ik het zitten?”',

@@ -147,7 +147,7 @@ export default {
           why: 'Je zegt wat je denkt en vraagt daarna echt. De drie andere zinnen hebben jouw antwoord al in zich: de voorman hoort wat je wilt, en zegt het na.',
         },
         {
-          q: 'Een collega zegt: “De nieuwe planner neemt de telefoon niet op.” Wat zeg je?',
+          q: 'Een collega zegt: “De nieuwe planner neemt de telefoon niet op.” Je weet verder niets en wilt horen wat er aan de hand is. Wat vraag je?',
           hint: 'Hoeveel vragen kan hij in zijn hoofd houden?',
           options: [
             '“Wanneer belde je hem, hoe vaak al, en heb je het gezegd?”',
@@ -318,7 +318,7 @@ export default {
           why: 'Drie zinnen vullen het al in: een risico, een achterstand, een vergelijking. Haar woord herhalen is dus niet genoeg. Alleen zij weet wat erin zit: wachten, uitleggen aan de klant, of overwerken.',
         },
         {
-          q: 'Vera zegt: “Gisteren kwamen er zes broeken terug van de klant. Nog steeds de zoom. Ik zeg er maar niks meer van.” Welke woorden zijn goede haken? Kies alle juiste antwoorden.',
+          q: 'Vera zegt: “Gisteren kwamen er zes broeken terug van de klant. Nog steeds de zoom. Ik zeg er maar niks meer van.” Welke woorden laten horen dat er meer achter zit, om op door te vragen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Bij welke woorden wil je weten wat eraan voorafging?',
           options: ['nog steeds', 'gisteren', 'ik zeg er maar niks meer van', 'zes', 'de klant'],
@@ -326,7 +326,7 @@ export default {
           why: '“Nog steeds” wijst op een geschiedenis, en bij “niks meer” heeft ze het dus eerder wel gezegd. “Gisteren”, “zes” en “de klant” zijn feiten die je later kunt vragen.',
         },
         {
-          q: 'Je hoort één zin: “Ik heb de hele cursus gedaan en eigenlijk weet ik nog niet of ik het ga gebruiken.” Welke vraag pakt het woord met het meeste erin?',
+          q: 'Een collega zegt: “Ik heb de hele cursus gedaan en eigenlijk weet ik nog niet of ik het ga gebruiken.” Je wilt doorvragen op het woord waar het meeste achter zit. Welke vraag stel je?',
           hint: 'Welk woord kondigt iets aan dat nog niet gezegd is?',
           options: [
             '“Hoe lang duurde die cursus bij elkaar?”',
@@ -338,7 +338,7 @@ export default {
           why: '“Eigenlijk weet ik het niet” is het stuk dat openstaat. De duur en de aanmelding zijn feiten, en uitleggen aan iemand anders is jouw plan.',
         },
         {
-          q: 'Zet in de goede volgorde hoe je doorvraagt op Vera.',
+          q: 'Vera vertelt over een probleem in haar naaiatelier. Je wilt doorvragen op één woord dat opvalt. Zet je stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Wat moet je eerst hebben gehoord, voordat je iets kunt kiezen?',
           items: [
@@ -350,7 +350,7 @@ export default {
           why: 'Eerst luisteren, dan kiezen, dan vragen, dan stil. Kies je al terwijl ze praat, dan mis je het einde van haar zin, en daar zit vaak de beste haak.',
         },
         {
-          q: 'Koppel elke zin aan de vraag die op de sterkste haak doorgaat.',
+          q: 'Drie collega’s zeggen iets waar meer achter zit. Welke vraag stel je bij welke zin?',
           kind: 'match',
           hint: 'Zoek in elke zin wat terugkomt, wat niet klopt of wat eraan hangt.',
           pairs: [
@@ -507,7 +507,7 @@ export default {
           why: 'Breed eerst, zonder gok erin. “Wat is er mis met de indeling” begint ook met wat, maar over de indeling zei hij niets. Lopen is ook jouw idee. En controleren kan pas als je iets gehoord hebt.',
         },
         {
-          q: 'Je loopt met Stefan de trechter door. Zet jouw zinnen in de goede volgorde.',
+          q: 'Stefan, dierenverzorger, komt bij je met een probleem over het voer. Zet jouw vier zinnen in een goede volgorde.',
           kind: 'order',
           hint: 'Waarmee eindig je, en waarom niet daarmee beginnen?',
           items: [
@@ -574,7 +574,7 @@ export default {
       ],
       practice: [
         {
-          q: 'De dierentuin heeft een pinguïn die ’s ochtends alleen haring uit de linkerbak eet. Stefan klaagt. Welke brede vraag stel je?',
+          q: 'Stefan, dierenverzorger, klaagt: een pinguïn eet ’s ochtends alleen haring uit de linkerbak. Je weet verder nog niets en wilt zijn hele verhaal horen. Welke vraag stel je?',
           hint: 'Begint die vraag bij zijn verhaal of bij de bak?',
           options: [
             '“Heeft de rechterbak soms een andere soort haring?”',
@@ -754,7 +754,7 @@ export default {
           ],
           answer: '“Wanneer kan ik er bij u op terugkomen? Het team vraagt ernaar.”',
           close: '“Ik begrijp het. Dan vraag ik het in het volgende overleg weer.”',
-          why: 'Je vraagt kleiner: een moment in plaats van het antwoord, en zij kiest het. “Dan vraag ik het weer” is netjes, maar misschien weet ze het dan nog steeds niet. Aandringen maakt haar alleen voorzichtiger.',
+          why: 'Je vraagt kleiner: een moment in plaats van het antwoord, en zij kiest het. “Dan vraag ik het weer” is netjes, en genoeg als je weet dat het er dan ligt. Nu weet ze het dan misschien nog steeds niet. Aandringen maakt haar alleen voorzichtiger.',
         },
         {
           q: 'Je vroeg de directeur of de extra monteur er in maart én in mei is. Antwoord: “Maart is geregeld.” Welke zin neemt dit mee en vraagt de rest?',
@@ -769,16 +769,16 @@ export default {
           why: 'Over mei zei ze niets: geen ja en geen nee. Wie een van de twee invult, belooft het team iets wat zij niet zei. En met “duidelijk” loop je weg met een half antwoord.',
         },
         {
-          q: 'Zet een lastige vraag naar boven in de goede volgorde.',
+          q: 'Je wilt je directeur iets lastigs vragen, bijvoorbeeld of jullie afdeling verdwijnt. Zet de stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Wat moet zij weten, voordat de vraag komt?',
           items: [
             'Kies of je het alleen of in het overleg vraagt',
             'Zeg in één zin waarom je het vraagt',
             'Stel één vraag en wees dan stil',
-            'Geef terug wat je kreeg en vraag de rest of een moment',
+            'Herhaal wat je wel hoorde en vraag de rest of een moment',
           ],
-          why: 'Eerst de plek, want daar hangt het antwoord van af. Dan de reden, dan de vraag, en pas na de stilte wat je met haar antwoord doet.',
+          why: 'Eerst de plek, want daar hangt het antwoord van af. Dan de reden, dan de vraag, en pas na de stilte wat je met het antwoord doet.',
         },
       ],
       practice: [

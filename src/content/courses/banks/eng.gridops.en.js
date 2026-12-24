@@ -64,22 +64,20 @@ export default {
       level: 2,
       source: { lesson: 'eng.gridops.chain', quote: 'A simple readiness check stops crews arriving at jobs that cannot be done.' },
       kind: 'best',
-      q: 'On Friday afternoon the planner fills next week\'s schedule. Job X, a joint replacement for 80 customers, has a switching plan, a crew and material, but the permit is only expected on Wednesday. Job Y, a lower-priority cable job, is complete on design, permit, material, switching plan and crew. What is the best way to plan the crew for Monday and Tuesday?',
+      q: 'On Friday afternoon the planner fills next week\'s schedule. Job X, a joint replacement for 80 customers, has a switching plan, a crew and material, but no permit yet: it comes on Monday, or not until Wednesday. Job Y, a lower-priority cable job, is complete on design, permit, material, switching plan and crew. What is the best way to plan the crew for Monday and Tuesday?',
       options: ['Plan job X and tell the customers, then swap in job Y if the permit turns out late', 'Leave the crew without a job until the permit for job X arrives, to keep the priority order', 'Plan job X and have the crew prepare the cable route already, so the permit can follow', 'Plan job Y on those days, and let job X enter the schedule once its permit is in hand'],
       answer: 'Plan job Y on those days, and let job X enter the schedule once its permit is in hand',
       close: 'Plan job X and tell the customers, then swap in job Y if the permit turns out late',
-      why: 'A job enters the schedule only when design, permit, material, switching plan and crew are all ready. Job Y is ready and uses the crew. Announcing job X first and swapping later is the close second, but if the date then moves, 80 customers get a second letter, the most expensive kind of failure. Leaving the crew idle wastes capacity, and starting on a route without a permit breaks the readiness rule itself.',
+      why: 'A job enters the schedule only when everything is ready, the permit included. Job Y is ready and keeps the crew at work. Announcing job X and swapping later is defensible only when the permit is almost certain to arrive in time; here it may be Wednesday, and then 80 customers get a second letter.',
     },
     {
       id: 'b7',
       topic: 'connect',
       level: 3,
       source: { lesson: 'eng.gridops.data', quote: 'A twin is only as good as its topology.' },
-      kind: 'best',
       q: 'An operator must finish a congestion calculation within six weeks for a district whose digital twin rests on LV connections that are about 70% right. The result decides how many new connections fit. What is the best way to deal with the data?',
       options: ['Run the calculation as it is and add a safety margin for the error in the register, then repeat it when the cleanup of the GIS is complete', 'Verify the topology first where the model shows overload, with station and per-street smart-meter data, and accept less accuracy elsewhere', 'Postpone the calculation until the whole GIS register of the region has been cleaned up, and then run it on the clean data', 'Replace the twin by the load measured at the primary substation, without any model of the LV network below it'],
       answer: 'Verify the topology first where the model shows overload, with station and per-street smart-meter data, and accept less accuracy elsewhere',
-      close: 'Run the calculation as it is and add a safety margin for the error in the register, then repeat it when the cleanup of the GIS is complete',
       why: 'Wrong topology gives wrong congestion answers for whole streets, so a margin on a bad model does not repair it; a margin fits a small random error, not a house on the wrong cable. A region-wide cleanup would take years and decay again. Verifying where the decision is made, with measurements per station and street (privacy rules limit smart-meter data to that level), gives a usable answer in time.',
     },
     {
@@ -220,7 +218,7 @@ export default {
       options: ['Start with bundling, because the biggest waste has the most to win and travel is where crews lose most', 'Let the crew leader decide, because the crew knows the work best', 'Run both at once, so no waste is left, and measure again after a year', 'Ask how many points of the shift each one gives back, not how big the waste is that it targets'],
       answer: 'Ask how many points of the shift each one gives back, not how big the waste is that it targets',
       close: 'Start with bundling, because the biggest waste has the most to win and travel is where crews lose most',
-      why: 'The biggest waste is not automatically the biggest gain: what counts is the part an intervention removes. Bundling may remove only a quarter of the travel, kitting half of the material and searching time. Asking for the points each would free settles the order on facts. Starting with the biggest waste is the tempting second choice.',
+      why: 'The biggest waste is not automatically the biggest gain: what counts is the part an intervention removes. Bundling may remove only a quarter of the travel, kitting half of the material and searching time. Asking for the points each would free settles the order on facts. Starting with the biggest waste is defensible only when nobody can estimate the gain.',
     },
 
     // ---- outage: Outages and asset risk ----
@@ -264,7 +262,7 @@ export default {
       options: ['Send the technician to fault B, and let the control room restore fault A by remote switching', 'Send the technician to fault A first, because it has the most customers without power', 'Keep the technician at the depot until the control room has finished fault A, then send them to the largest fault', 'Send the technician to fault A, because remote switching is less reliable on a cold evening'],
       answer: 'Send the technician to fault B, and let the control room restore fault A by remote switching',
       close: 'Send the technician to fault A first, because it has the most customers without power',
-      why: 'After danger, size and vulnerable customers set the order, but only for work that needs the technician. Fault A is restored from the control room in minutes, so the technician\'s time is worth most at fault B, where a care home sits without power on a cold evening. If fault A needed a technician on site, its 1,100 customers would weigh heavily and the order could flip.',
+      why: 'Fault A is restored from the control room in minutes, so the technician\'s time is worth most at fault B, where a care home sits without power on a cold evening. If fault A needed a technician on site, its 1,100 customers would weigh heavily and the order could flip.',
     },
     {
       id: 'b25',
@@ -291,11 +289,9 @@ export default {
       topic: 'outage',
       level: 3,
       source: { lesson: 'eng.gridops.assets', quote: 'such as switching it only remotely so nobody stands in front of it' },
-      kind: 'best',
       q: 'An operator finds that a type of MV switchgear has a failure mode that can cause an internal arc. 40 units of that type are in the grid and the budget allows replacing 6 a year. 9 of them are in stations that feed a hospital or a tunnel, and the 12 oldest are in industrial areas. What is the best approach?',
       options: ['Replace the 12 oldest first, because age is the strongest sign of the failure mode and they have been under load the longest', 'Replace 6 randomly chosen units a year, so that no region is favoured and the budget is spread evenly', 'Wait for the first failure of a unit before acting, since the failure probability per unit is low in any given year', 'Have the 40 units operated remotely now, and replace by consequence, starting with the 9 at the hospital and the tunnel'],
       answer: 'Have the 40 units operated remotely now, and replace by consequence, starting with the 9 at the hospital and the tunnel',
-      close: 'Replace the 12 oldest first, because age is the strongest sign of the failure mode and they have been under load the longest',
       why: 'A known weakness in a type is a type issue: it gets a programme across the whole population, with an interim measure meanwhile, such as remote-only switching so nobody stands in front of the cabinet. The likelihood is the same for all 40, so the order of replacement follows the consequence. Age is a weaker guide than consequence here; the oldest in industrial areas come after the units that feed a hospital and a tunnel.',
     },
     {
@@ -343,7 +339,7 @@ export default {
         ['The same station peaks every winter weekday evening and the operator wants certainty without hoping for bids', 'A capacity contract with a call-off'],
         ['A greenhouse grower wants to offer its flexibility but cannot trade on a platform itself', 'A CSP that pools it with other customers'],
       ],
-      why: 'Redispatch moves load or feed-in from inside the area to outside it and fits a one-off shortfall tomorrow. A capacity contract gives certainty for a recurring peak. A CSP lets businesses that cannot trade themselves take part.',
+      why: 'Redispatch moves load or feed-in from inside the area to outside it and fits a one-off shortfall tomorrow. A capacity contract gives certainty for a recurring peak. Bids are only allowed through a recognised CSP, which also pools smaller customers.',
     },
     {
       id: 'b32',
@@ -404,7 +400,7 @@ export default {
       q: 'The forecast for tomorrow 17:00 to 19:00 is 3 MW above the limit of a station. For three weeks the real load at that hour has been above the forecast, and customer A, who can be called off here, delivered only part of what was ordered each time. How does the desk plan?',
       options: ['Call off exactly 3 MW, because forecast and order are the best information it has', 'Call off nothing, since the forecast may be too high as often as too low', 'Correct the forecast for its known bias and order more than 3 MW, counting on only part of what customer A delivers', 'Wait for the evening and see what the control room measures, because acting on a forecast costs money if it turns out wrong'],
       answer: 'Correct the forecast for its known bias and order more than 3 MW, counting on only part of what customer A delivers',
-      why: 'A forecast that has been too low for weeks has a bias, and a customer that delivers 80% should be counted at 80%. Planning on the raw forecast and the full order leaves the station over its limit. Too low a forecast overloads the station, too high costs flexibility that was not needed, so the desk measures both and corrects.',
+      why: 'A forecast that has been too low for weeks has a bias, and a customer that keeps delivering only a part should be counted for that part only. Planning on the raw forecast and the full order leaves the station over its limit. Too low a forecast overloads the station, too high costs flexibility that was not needed, so the desk measures both and corrects.',
     },
     {
       id: 'b38',
@@ -416,7 +412,7 @@ export default {
       options: ['Raise it in the weekly planning meeting and move the job to the weekend if that is cheaper than buying 5 MW of flexibility', 'Keep the job on Tuesday and Wednesday and buy 5 MW of flexibility through GOPACS for those evenings, to keep the plan stable', 'Keep the job and ask the control room to accept a load of 118% on those two evenings, as the forecast suggests', 'Cancel the job until the reinforcement of the station is finished, so that the limit is not lowered'],
       answer: 'Raise it in the weekly planning meeting and move the job to the weekend if that is cheaper than buying 5 MW of flexibility',
       close: 'Keep the job on Tuesday and Wednesday and buy 5 MW of flexibility through GOPACS for those evenings, to keep the plan stable',
-      why: 'Planned work and the congestion desk touch each other, which is why the desk sits in the weekly meeting. The cheapest answer may be to avoid the shortfall by moving the job to a low-forecast weekend, and the comparison is simple: extra crew cost against the cost of 5 MW of flexibility. Buying the 5 MW (33 − 28) is a sound second choice when the job cannot move. Accepting 118% asks for an overload, and cancelling the job delays the reinforcement.',
+      why: 'On a low-forecast weekend there may be no shortfall. The comparison is simple: extra crew cost against the cost of 5 MW of flexibility. Buying the 5 MW (33 − 28) is a sound second choice when the job cannot move. Accepting 118% asks for an overload, and cancelling the job delays the reinforcement.',
     },
     {
       id: 'b39',

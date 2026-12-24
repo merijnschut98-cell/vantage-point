@@ -1,22 +1,10 @@
 // Pictures of the Intake module (v18 G2, in the pm.intake pass). Plain data, drawn by
 // src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson
-// that shows it (tests/picture.test.js). Four static structures: a grid, a table of
+// that shows it (tests/picture.test.js). Three static structures: a table of
 // the worked example, a table and a short flow. Nothing here replaces a film.
 const L = (en, nl) => ({ en, nl });
 
 export default {
-  // pm.intake.stakeholders: the stakeholder map, influence against interest
-  'pm.intake.stakeholders.grid': {
-    kind: 'grid',
-    xTitle: L('Interest', 'Belang'),
-    yTitle: L('Influence', 'Invloed'),
-    cols: [L('Low', 'Weinig'), L('High', 'Veel')],
-    rows: [L('High', 'Veel'), L('Low', 'Weinig')],
-    cells: [
-      [L('Keep satisfied', 'Tevreden houden'), L('Involve weekly', 'Wekelijks betrekken')],
-      [L('Keep an eye on', 'In de gaten houden'), L('Keep informed', 'Goed informeren')],
-    ],
-  },
   // pm.intake.charter: the one-page layout, filled in with the press brake example
   'pm.intake.charter.layout': {
     kind: 'table',

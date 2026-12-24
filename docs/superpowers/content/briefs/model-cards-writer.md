@@ -1,0 +1,12 @@
+# Model cards: what a writer must know
+
+1. One file per module: `src/content/courses/models/<moduleId>.js` (copy `pm.intake.js`). A new file also goes into `SHELL` in `sw.js`. The id ends in the micro lesson that shows it. A picture that shows the same goes out of the lesson and of `pictures/`.
+2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
+3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
+4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
+5. Shapes and their data: `src/ui/modelshapes.js`. Fixed numbers: loop 4, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Aim lower: at 360 px the back should need little scrolling.
+7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
+8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
+9. Check: `node src/content/courses/validate.js`, add the id to `LIVE` in `tests/modelcards.test.js`, then `LOOK_ONLY='deck model' node e2e/look.mjs <folder>` measures every drawing in nl and en.
+10. Look at each card yourself, front and back, 360 px, light and dark: the checker cannot see whether the picture explains the model.

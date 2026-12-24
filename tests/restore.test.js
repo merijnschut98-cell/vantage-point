@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { defaultState, load, parseBackup, importBackup, mergesOnRestore, KEY } from '../src/core/storage.js';
+import { defaultState, load, parseBackup, importBackup, exportText, mergesOnRestore, KEY } from '../src/core/storage.js';
 import { mergeStates, restoreState, joinTabs } from '../src/core/sync.js';
 import { STRINGS } from '../src/i18n.js';
 
@@ -82,9 +82,11 @@ test('a damaged backup is refused or cleaned: no later sync throws, with sync on
   assert.deepEqual(failures.slice(0, 12), [], `${failures.length} failures`);
 });
 
-test('a backup that cannot even be read is refused with the shape message, not thrown', () => {
-  const text = JSON.stringify({ ...rich(), courseReviews: { a: { box: TRAP } } });
-  assert.deepEqual(parseBackup(text), { ok: false, error: 'shape' });
+test('a backup with a value that cannot be counted is read without it, not thrown and not refused', () => {
+  const read = parseBackup(JSON.stringify({ ...rich(), courseReviews: { a: { box: TRAP, due: '2026-12-01' } } }));
+  assert.equal(read.ok, true);
+  assert.deepEqual(read.state.courseReviews, { a: { box: 1, due: '2026-12-01' } });
+  assert.equal(read.state.xp, rich().xp);
 });
 
 test('a valid backup, also an old one, comes through unchanged', () => {
@@ -219,4 +221,26 @@ test('the restore card has its own text for somebody else’s backup, in both la
   }
   const ui = readFileSync(new URL('../src/ui/settings.js', import.meta.url), 'utf8');
   assert.match(ui, /mergesOnRestore\(app\.state, backup\) \? 'importConfirmSync'/);
+});
+
+test('the exported file leaves the API key out, and says nothing about it anywhere in the text', () => {
+  const state = { ...rich(), settings: { ...defaultState().settings, apiKey: 'sk-ant-secret', lang: 'en' } };
+  const text = exportText(state);
+  assert.equal(text.includes('sk-ant'), false);
+  const out = JSON.parse(text);
+  assert.equal('apiKey' in out.settings, false);
+  assert.deepEqual({ ...out, settings: { ...out.settings, apiKey: 'sk-ant-secret' } }, JSON.parse(JSON.stringify(state)), 'everything else is in it');
+  assert.equal(state.settings.apiKey, 'sk-ant-secret', 'the state itself is not touched');
+});
+
+test('a restore keeps this phone’s own API key, also with an older file that holds one', () => {
+  const withKey = (key) => ({ ...defaultState(), settings: { ...defaultState().settings, apiKey: key } });
+  const older = JSON.stringify({ ...rich(), settings: { ...defaultState().settings, apiKey: 'sk-ant-old' } });
+  assert.equal(restore(withKey('sk-ant-mine'), exportText(rich())).state.settings.apiKey, 'sk-ant-mine');
+  assert.equal(restore(withKey('sk-ant-mine'), older).state.settings.apiKey, 'sk-ant-mine');
+  assert.equal(restore(withKey(''), older).state.settings.apiKey, '', 'a file never puts a key on a phone');
+});
+
+test('the note under the export says in both languages that the key is not in the file', () => {
+  for (const l of ['nl', 'en']) assert.match(STRINGS[l].exportNoKey, /API/);
 });

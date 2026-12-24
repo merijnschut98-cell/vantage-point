@@ -564,9 +564,9 @@ export default {
           why: 'You see saturation in what a group stops absorbing: missed training, falling back and fatigue. A late supplier and a budget overrun are project problems, not a sign that the group is full.',
         },
         {
-          q: 'An SRO wants to know how you get from a tranche to a decision. Put the steps in a sensible order.',
+          q: 'A large programme changes the work in the plant in blocks, called tranches. Put the steps of such a block in order, up to the decision on what follows.',
           kind: 'order',
-          items: ['Use a heatmap to see what the hardest-hit group can handle', 'Design the tranche to stay within that and deliver a new capability', 'Set up the transition, with support on the floor and old and new side by side', 'Let the board decide at the end-of-tranche review: continue, adjust, pause or stop'],
+          items: ['Check how much change the hardest-hit group can handle', 'Design the tranche to stay within that and deliver a new capability', 'Set up the transition, with support on the floor and old and new side by side', 'Let the board decide at the end-of-tranche review: continue, adjust, pause or stop'],
           why: 'First the group’s limit, then a tranche within it, then the move over with support, and only after use does the board decide on what follows.',
         },
       ],
@@ -679,9 +679,9 @@ export default {
           why: 'Correct the value first: 60% of €480k is €288k, and €288k over 32 days is €9k a day. €15k ignores the risk, €6k uses the 40% chance of failure, and €25k applies the 60% to the days.',
         },
         {
-          q: 'Why rank by value per scarce day rather than by total value?',
-          options: ['It shows what each day of your bottleneck people buys', 'It favours the biggest projects, which carry the strategy', 'It puts the smallest projects first, as they finish soonest', 'It makes the risk of each project irrelevant'],
-          answer: 'It shows what each day of your bottleneck people buys',
+          q: 'All your projects need the same few engineers. Why then rank by what each day of those engineers yields, rather than by total value?',
+          options: ['Those days run out first, so each one has to yield a lot', 'It favours the biggest projects, which carry the strategy', 'It puts the smallest projects first, as they finish soonest', 'It makes the risk of each project irrelevant'],
+          answer: 'Those days run out first, so each one has to yield a lot',
           why: 'The scarce people are the constraint, so their days are the currency.',
         },
         {
@@ -707,9 +707,9 @@ export default {
           why: 'You score on value, effort in scarce days, risk and fit with the strategy. The department’s headcount says nothing about the days of the two engineers who are the limit.',
         },
         {
-          q: 'You have to draw the capacity line for the two process engineers. Put the steps in a sensible order.',
+          q: 'There are more projects than your two process engineers can handle. Put the steps for deciding which ones still fit in order.',
           kind: 'order',
-          items: ['Count the project days of the scarce people: that is your capacity', 'Work out the value per scarce day of each project', 'Rank the list from high to low', 'Draw the line where the running total reaches the capacity'],
+          items: ['First count how many project days they have together', 'Work out what each project yields per such day', 'Rank the list from high to low', 'Draw the line where the running total reaches the capacity'],
           why: 'First you know how many days there are and what each project yields per day, then you rank, and only then can you draw the line where the days run out.',
         },
       ],
@@ -973,25 +973,25 @@ export default {
       said: 'What you hear in capex meetings: “It’s been waiting a year already, so another quarter won’t matter.”',
       recall: [
         {
-          q: 'A plant project will save €168k a year once live and needs 2 months of the engineering team. What is its CD3, with the cost of delay in thousands of euros per month?',
+          q: 'A plant project will save €168k a year once live and needs 2 months of the engineering team. What is its CD3 if you take the cost of delay in thousands of euros per month?',
           options: ['14', '28', '84', '7'],
           answer: '7',
           why: '€168k a year is €14k a month, and 14 ÷ 2 = 7. 14 leaves out the duration, 28 multiplies by it, and 84 divides the yearly figure.',
         },
         {
-          q: 'A plant must have a new system running by a legal cut-off date. What does the urgency profile of that fixed date look like?',
+          q: 'A plant must have a new system running before a legal cut-off date. How does the cost of waiting then develop over time?',
           options: ['A cost of delay that stays about the same every month', 'A cost of delay that is highest now and then fades quickly', 'A value that grows slowly the longer you wait for it', 'Little cost until a deadline, then a large cost all at once'],
           answer: 'Little cost until a deadline, then a large cost all at once',
           why: 'Before the deadline waiting is cheap; after it, the whole value or a penalty is at stake.',
         },
         {
-          q: 'One team, two projects. A: €20k a month, 2 months. B: €20k a month, 4 months. Which order costs less in total delay, and why?',
+          q: 'One team does two projects one after the other. Each costs €20k a month while unfinished. A takes 2 months, B takes 4. Which order loses least to waiting, and why?',
           options: ['B first, because the bigger project carries more value', 'A first: with equal cost of delay, the shorter job goes first', 'It makes no difference, because the monthly values are equal', 'Both in parallel at half speed, so that neither of them waits'],
           answer: 'A first: with equal cost of delay, the shorter job goes first',
           why: 'A first: B waits 2 months, €40k. B first: A waits 4 months, €80k.',
         },
         {
-          q: 'Your team is discussing how to use CD3. What is CD3 not meant for?',
+          q: 'Your team is going to use CD3, the cost of waiting divided by how long the work takes. What is that number not meant for?',
           options: ['Deciding whether a project is worth doing at all', 'Ordering a queue of ready work for one team', 'Comparing projects whose savings are in euros', 'Making the price of waiting visible in a meeting'],
           answer: 'Deciding whether a project is worth doing at all',
           why: 'CD3 orders work that is already worth doing; whether to do it is a business-case question.',
@@ -999,16 +999,16 @@ export default {
       ],
       practice: [
         {
-          q: 'An investment committee sees four projects. Which have a fixed date as urgency profile? Select all that apply.',
+          q: 'An investment committee looks at four projects. For which does the urgency hang on a fixed date? Select all that apply.',
           kind: 'all',
           options: ['An energy saving that yields about the same per month', 'A packing line that must be ready for a new customer’s production start', 'A line that has stopped and must run again right now', 'A system change due to a new legal requirement with a deadline'],
           answers: ['A packing line that must be ready for a new customer’s production start', 'A system change due to a new legal requirement with a deadline'],
           why: 'With a fixed date the cost is low until a deadline and then suddenly high, as with a customer start or a legal requirement. An even saving is standard and a stopped line is expedite.',
         },
         {
-          q: 'You need to put two projects for one team in order. Put the steps in a sensible order.',
+          q: 'One team has two projects and you decide the order. Put the steps in order.',
           kind: 'order',
-          items: ['Work out the cost of delay per month for each project', 'Divide that cost by the duration in months (CD3)', 'Calculate the total waiting cost for each order', 'Choose the order with the lowest total'],
+          items: ['Work out the cost of delay per month for each project', 'Divide that cost by the duration, for a first order (CD3)', 'Check that order against the reverse, in total waiting cost', 'Choose the order with the lowest total'],
           why: 'First the cost per month, then CD3 to suggest an order, then you check the totals for each order and choose the lowest.',
         },
       ],
@@ -1151,9 +1151,9 @@ export default {
           why: 'Mandatory is what must happen to keep safety, legal compliance or a permit. A board preference or a sponsor’s label without a law or customer requirement is not: there you ask for the smallest scope and simply rank it.',
         },
         {
-          q: 'You are preparing a quarterly review. Put the steps in a sensible order.',
+          q: 'You are preparing the quarterly discussion of all running projects. Put the steps in order.',
           kind: 'order',
-          items: ['Look at every running project: still in line with the strategy and feasible?', 'Ask the question: would we start it today?', 'Stop the zombie projects that do not survive it', 'Use the freed capacity for what is waiting'],
+          items: ['Look at every running project: still in line with the strategy and feasible?', 'Ask of each of them: would we start it today?', 'Stop the zombie projects that do not survive it', 'Use the freed capacity for what is waiting'],
           why: 'First you look at each project, then you test them with the question of whether you would start today, then you stop what does not hold, and only then does capacity free up for the work that waits.',
         },
       ],
@@ -1445,7 +1445,7 @@ export default {
           why: 'Cutting one investment into slices hides it from the level that should decide on it. With phased investment that level does see the full amount.',
         },
         {
-          q: 'Why should gatekeepers be the people who own the money and the people?',
+          q: 'At fixed moments a group decides whether a project may go on. Why should it consist of the people who own the money and the staff?',
           options: ['They know the technical details better than anyone', 'Only then does a go actually release the resources', 'The method says the most senior people must attend', 'They are ultimately accountable for the project’s technical quality'],
           answer: 'Only then does a go actually release the resources',
           why: 'A go from people who can’t commit resources is a decision that nothing follows.',
@@ -1573,7 +1573,7 @@ export default {
           q: 'You are writing a paper for the board that may only be one page. What goes at the top?',
           options: ['The background of the project', 'The decision you need', 'Your method and approach', 'A summary of the progress so far'],
           answer: 'The decision you need',
-          why: 'Readers stop after the first paragraph; it must contain the ask.',
+          why: 'Readers stop after the first paragraph; it must contain the ask. An ask that waits until page three has not been made yet.',
         },
         {
           q: 'A colleague is unhappy: the board started asking questions a few minutes in, and she never finished her slides. What do you advise for next time?',
@@ -2018,7 +2018,7 @@ export default {
       said: 'What you hear in IT-led programmes: “The benefit is real-time data.”',
       recall: [
         {
-          q: 'In a benefits map, what is a business change?',
+          q: 'A benefits map is a diagram of how projects lead to benefits. What on it is a business change?',
           options: ['A deliverable from a project, such as a new system module', 'A new way of working people must adopt for the benefit to appear', 'A measurable gain for the organisation, such as lower stock', 'A formal change request that alters the scope of one of the projects'],
           answer: 'A new way of working people must adopt for the benefit to appear',
           why: 'Business changes sit between enablers and benefits: people working differently.',
@@ -2030,7 +2030,7 @@ export default {
           why: 'The drop is €1.4M and 20% of that is €280k a year. €1,400k is the one-off cash, €1,420k is the holding cost of the stock that remains, and €1,700k that of the old stock.',
         },
         {
-          q: 'You find an enabler on the map with no line to any benefit. What does that suggest?',
+          q: 'On your benefits map, the diagram from projects to benefits, there is an enabler with no line to a benefit. What does that suggest?',
           options: ['It is the most important enabler, because the other enablers rely on it', 'It needs a bigger budget so that it can reach a benefit later', 'It may be a candidate to cut, or a link is missing', 'It should be moved to the objectives column of the map'],
           answer: 'It may be a candidate to cut, or a link is missing',
           why: 'Every enabler should feed a benefit through a business change; if not, ask why it is there.',
@@ -2045,14 +2045,14 @@ export default {
       ],
       practice: [
         {
-          q: 'You are making the benefits map for a programme. What belongs on it? Select all that apply.',
+          q: 'You draw a benefits map for a programme, a diagram that runs from the projects to the goal. What belongs on it? Select all that apply.',
           kind: 'all',
           options: ['The detailed planning of the projects', 'The business changes between enablers and benefits', 'The project costs, set against the benefits', 'The dis-benefits, with an owner'],
           answers: ['The business changes between enablers and benefits', 'The dis-benefits, with an owner'],
           why: 'A benefits map shows how enablers lead through business changes to benefits and goals, and includes the dis-benefits. Day planning belongs in the projects’ plan, and costs against benefits in the business case.',
         },
         {
-          q: 'Put the steps for building a benefits map in the right order.',
+          q: 'You and your team build a benefits map, the diagram that links projects to the goal. You work backwards. Put the steps in order.',
           kind: 'order',
           items: ['The goal', 'The benefits that show you are there', 'The business changes needed for them', 'The enablers that make that possible'],
           why: 'You build it backwards: first the goal, then which benefit shows it, which change that benefit needs, and only then which enablers are needed for it.',
@@ -2196,7 +2196,7 @@ export default {
           why: 'A reliable register gives each benefit one home, has the controller sign the definitions, tracks the ramp-up and tests the sum against the P&L. Adding up unchecked leads to double counting.',
         },
         {
-          q: 'Match each term from following up benefits to what it means.',
+          q: 'You track for your projects whether the promised benefits really arrive. Which example goes with which term?',
           kind: 'match',
           pairs: [['Several projects claim the same euro', 'Double counting'], ['Benefits build up: a quarter of the full amount in the first quarter', 'Ramp-up'], ['The share of orders planned in the system', 'Leading indicator'], ['Delivery reliability over the whole year', 'Lagging indicator']],
           why: 'Claiming the same euro twice is double counting, growing benefits are tracked against the ramp-up, what moves first is leading, and what shows the end result is lagging.',
@@ -2341,7 +2341,7 @@ export default {
           why: 'A good test looks at who gains from approval, tests how sensitive the benefit is and requires a benefit owner. The manager’s belief and “this project is unique” are exactly why cases get too rosy.',
         },
         {
-          q: 'Put the steps of a correction with the outside view in the right order.',
+          q: 'You want to correct the promise in a new business case with experience from outside the project. Put the steps in order.',
           kind: 'order',
           items: ['Find comparable earlier projects, the reference class', 'Work out how much of the promise they delivered on average', 'Correct the new case with that percentage', 'Hold a review after start-up and feed the result back'],
           why: 'You start with comparable projects, work out the average they delivered, correct the new case with it, and after the review feed the result back into the reference class.',

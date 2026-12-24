@@ -125,7 +125,7 @@ export default {
           "why": "Het zwaartepunt van ISA-95 is de grens tussen niveau 3 (MES) en niveau 4 (ERP): welke gegevens daar heen en weer gaan."
         },
         {
-          "q": "Het ERP valt een uur uit. Wat gebeurt er meestal op de lijn?",
+          "q": "Het bedrijfssysteem (ERP) ligt een uur plat. Wat gebeurt er meestal op de productielijn?",
           "options": [
             "De machines stoppen meteen, want ze krijgen geen opdrachten meer",
             "De PLC’s schakelen over op halve snelheid tot het ERP terug is",
@@ -313,7 +313,7 @@ export default {
         },
         {
           hint: 'De vraag gaat over de taak, niet over de plek. Wat doet een MES, ongeacht waar de server staat?',
-          "q": "Een MES draait als dienst in de cloud. Op welk ISA-95-niveau hoort het functioneel?",
+          "q": "Een productiesysteem (MES) draait als dienst in de cloud. De norm ISA-95 deelt taken in niveaus in. Op welk niveau hoort dit systeem qua taak?",
           "options": [
             "Niveau 5, omdat het in de cloud draait",
             "Niveau 3, omdat het de productie stuurt",
@@ -347,7 +347,7 @@ export default {
           "why": "Lagen op papier zeggen niets. Pas de regels tussen de netwerkdelen laten zien of de scheiding echt is."
         },
         {
-          "q": "Welke vragen helpt het Purdue-model, zoals security-mensen het gebruiken, je beantwoorden?",
+          "q": "Security-mensen werken met het Purdue-model. Welke vragen kun je daarmee beantwoorden? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "In welk netwerkdeel een systeem staat",
@@ -509,7 +509,7 @@ export default {
       "said": "Wat de data-engineer zegt: “Eerst de namenlijst, dan de dashboards. Anders bouw ik voor elke site een vertaaltabel.”",
       "recall": [
         {
-          "q": "Zet de lagen van de ISA-95-apparatuurhiërarchie op volgorde, van groot naar klein.",
+          "q": "De norm ISA-95 deelt een bedrijf met zijn apparatuur in lagen in. Zet ze op volgorde, van groot naar klein.",
           "kind": "order",
           "items": [
             "Onderneming",
@@ -522,7 +522,7 @@ export default {
         },
         {
           "lintOk": "Dit zijn taken van de niveaus onder het MES; niveau 2 en 3 worden vaak door elkaar gehaald.",
-          "q": "Welke vier werkgebieden onderscheidt ISA-95 binnen MOM op niveau 3?",
+          "q": "ISA-95 verdeelt het werk van de productiesturing (niveau 3) in vier gebieden. Welke zijn dat?",
           "options": [
             "Productie, kwaliteit, onderhoud en voorraad",
             "Productie, inkoop, verkoop en voorraad",
@@ -555,20 +555,20 @@ export default {
           "why": "Met dezelfde lagen in dezelfde volgorde vind je overal dezelfde machine op dezelfde plek in het pad."
         },
         {
-          "q": "Een leverancier zegt dat het MES-pakket “alles doet”. Welke vraag laat zien wat je echt krijgt?",
+          "q": "Een leverancier zegt dat zijn productiesysteem (MES) “alles doet”. Welke vraag laat zien wat je echt krijgt?",
           "options": [
             "Hoeveel andere sites dit pakket nu al in de dagelijkse productie gebruiken",
-            "Welke van de vier werkgebieden standaard zijn en welke maatwerk",
+            "Welke werkgebieden, zoals kwaliteit en onderhoud, standaard zijn en welke maatwerk",
             "Op welke database en welk besturingssysteem het pakket moet draaien",
             "Hoeveel merken PLC’s het pakket kan uitlezen op de fabrieksvloer"
           ],
-          "answer": "Welke van de vier werkgebieden standaard zijn en welke maatwerk",
-          "why": "MOM heeft vier werkgebieden: productie, kwaliteit, onderhoud en voorraad. Pakketten zijn vaak sterk in productie en zwak in de rest, dus vraag je per gebied."
+          "answer": "Welke werkgebieden, zoals kwaliteit en onderhoud, standaard zijn en welke maatwerk",
+          "why": "ISA-95 kent vier werkgebieden: productie, kwaliteit, onderhoud en voorraad. Pakketten zijn vaak sterk in productie en zwak in de rest, dus vraag je per gebied."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elk soort werkcentrum aan wat het maakt of doet.",
+          "q": "De norm ISA-95 geeft een groep apparatuur in de fabriek een naam die past bij wat ze maakt. Wat hoort bij elkaar?",
           "kind": "match",
           "pairs": [
             [
@@ -627,7 +627,7 @@ export default {
       "title": "Waar de piramide wringt: cloud, edge en IIoT",
       "pre": [
         {
-          "q": "Een leverancier zegt: “Met ons cloudplatform is de automatiseringspiramide dood.” Wat is de beste reactie?",
+          "q": "Een leverancier zegt: “Met ons cloudplatform is de automatiseringspiramide, de opbouw van fabriekssystemen in lagen, dood.” Wat is de beste reactie?",
           "options": [
             "Akkoord: de niveaus van ISA-95 zijn met cloud niet meer nodig",
             "Weigeren: een fabriek mag geen gegevens naar de cloud sturen",
@@ -748,31 +748,31 @@ export default {
           "why": "Het is een eis aan de architectuur, bijvoorbeeld acht uur zonder cloud kunnen doordraaien."
         },
         {
-          "q": "Een fabriek stapt over op een cloud-MES. Welke rol heeft de edge-laag tussen de machines en die cloud?",
+          "q": "Een fabriek verhuist haar productiesysteem (MES) naar de cloud. Tussen de machines en de cloud komt een zogeheten edge-laag. Wat doet die?",
           "options": [
             "De edge-laag vervangt de PLC’s van de machines op de lijn",
             "De edge-laag vertaalt PLC-data naar het formaat van het ERP",
-            "De edge-laag buffert data en doet kritieke taken lokaal",
+            "De edge-laag bewaart data even en doet kritieke taken lokaal",
             "De edge-laag maakt de internetlijn sneller en goedkoper"
           ],
-          "answer": "De edge-laag buffert data en doet kritieke taken lokaal",
+          "answer": "De edge-laag bewaart data even en doet kritieke taken lokaal",
           "why": "De edge-laag vangt uitval van de verbinding op: data wordt bewaard en de belangrijkste taken lopen door."
         },
         {
-          "q": "Een leverancier laat een cloud-MES zien met indrukwekkende dashboards. Welk verzoek toetst het ontwerp het best?",
+          "q": "Een leverancier laat een productiesysteem in de cloud (cloud-MES) zien, met mooie dashboards. Wat vraag je om het ontwerp het best te toetsen?",
           "options": [
             "Een lijst met dashboardfuncties, per site en per lijn",
             "Een prijs per site die de eerste jaren van het contract vastligt",
-            "Wat de operator ziet als het internet een hele dienst weg is",
+            "Een demo van wat de operator ziet als internet een dienst weg is",
             "Een referentiebezoek bij een fabriek in hetzelfde land met dezelfde cloud"
           ],
-          "answer": "Wat de operator ziet als het internet een hele dienst weg is",
+          "answer": "Een demo van wat de operator ziet als internet een dienst weg is",
           "why": "Dashboards laten de goede dagen zien. De fabriek staat of valt met wat de operator nog kan als de lijn naar de cloud is afgesneden."
         }
       ],
       "practice": [
         {
-          "q": "Welke van deze dingen bepalen waar een taak hoort: in de PLC, aan de edge of in de cloud?",
+          "q": "Je kiest per taak waar die draait: in de besturing van de machine (PLC), op een computer in de fabriek (edge) of in de cloud. Wat bepaalt die keuze? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Hoe snel de taak moet reageren",
@@ -789,16 +789,16 @@ export default {
           "why": "Reactietijd, het effect van een weggevallen verbinding en een lokale eigenaar bepalen waar een taak hoort. Het merk cloud en het aantal dashboards niet."
         },
         {
-          "q": "Koppel elke taak aan de plek waar die hoort.",
+          "q": "Niet elke taak in een fabriek hoort op dezelfde plek te draaien. Wat hoort waar?",
           "kind": "match",
           "pairs": [
             [
               "Een pers binnen milliseconden stoppen",
-              "De PLC bij de machine"
+              "De besturing (PLC) bij de machine"
             ],
             [
-              "Orders en recepten beschikbaar houden als de cloudlijn wegvalt",
-              "De edge-laag"
+              "Orders en recepten beschikbaar houden als de internetverbinding wegvalt",
+              "Een computer in de fabriek (edge-laag)"
             ],
             [
               "Resultaten van vijf sites in één rapport vergelijken",
@@ -931,7 +931,7 @@ export default {
       "said": "Wat de planner zegt: “In SAP staat de order op 2.000. Wat de machine er echt van maakt, hoor ik pas morgen van het MES.”",
       "recall": [
         {
-          "q": "Welke van deze bewaart het MES meestal, en niet het ERP?",
+          "q": "Het productiesysteem (MES) en het bedrijfssysteem (ERP) bewaren elk hun eigen gegevens. Welke van deze staan meestal in het MES, en niet in het ERP? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De stuklijst van een product",
@@ -972,14 +972,14 @@ export default {
           "why": "De HMI is het bedieningsscherm. De PLC stuurt de machine, maar de operator kijkt en tikt op de HMI. SCADA bewaakt de hele installatie en het MES verdeelt de orders."
         },
         {
-          "q": "In de stamdata staat 10 seconden cyclustijd; de machine haalt er 12. Wat zie je in de rapportage?",
+          "q": "In de vaste gegevens van een product staat 10 seconden per stuk. De machine kan in het echt niet sneller dan 12 seconden. Wat zie je in de rapportage?",
           "options": [
             "Elke dienst lijkt beter te presteren dan in werkelijkheid",
             "De machine wordt automatisch sneller gezet",
             "Het MES past de stamdata automatisch aan de werkelijke tijd aan",
-            "Elke dienst lijkt trager dan in werkelijkheid"
+            "Elke dienst lijkt te traag, ook als er niets aan de hand is"
           ],
-          "answer": "Elke dienst lijkt trager dan in werkelijkheid",
+          "answer": "Elke dienst lijkt te traag, ook als er niets aan de hand is",
           "why": "De norm is te scherp, dus elke werkelijke tijd lijkt een verlies. Foute stamdata vertekenen alle cijfers erna."
         },
         {
@@ -1143,7 +1143,7 @@ export default {
       "said": "Wat de logistiek manager zegt: “Volgens SAP hebben we nog drie zakken. In het magazijn ligt er niets meer.”",
       "recall": [
         {
-          "q": "Het ERP stuurt een productieorder naar het MES. Waar maakt het MES die van?",
+          "q": "Het bedrijfssysteem (ERP) stuurt een productieorder naar het productiesysteem (MES). Wat maakt het MES daarvan?",
           "options": [
             "Een goederenontvangst die de stuks op voorraad zet",
             "Een recept met de temperaturen en snelheden",
@@ -1155,7 +1155,7 @@ export default {
         },
         {
           hint: 'Het ERP vroeg om iets te maken. Wat wil het daarna terughoren om de administratie bij te werken?',
-          "q": "Wat gaat er volgens ISA-95 omhoog van MES naar ERP?",
+          "q": "De norm ISA-95 beschrijft wat het bedrijfssysteem (ERP) en het productiesysteem (MES) elkaar sturen. Wat gaat er omhoog, van MES naar ERP?",
           "options": [
             "De productieplanning met de orders voor deze week",
             "De recepten met de instellingen van de machines",
@@ -1166,7 +1166,7 @@ export default {
           "why": "Omlaag gaan planning en stamdata, omhoog de prestaties: gemaakt, afgekeurd, verbruikt, uren."
         },
         {
-          "q": "Wat is een recept in deze keten?",
+          "q": "Een order gaat van het kantoorsysteem via het productiesysteem naar de besturing van de machine. Wat is daarbij een recept?",
           "options": [
             "De set machine-instellingen voor één product",
             "De lijst met materialen die in het product gaan",
@@ -1178,7 +1178,7 @@ export default {
         },
         {
           hint: 'Niemand telt aan de lijn hoeveel granulaat er per dop verbruikt is. Toch moet de voorraad kloppen. Hoe zou het systeem dat oplossen?',
-          "q": "Wat is backflush?",
+          "q": "Het bedrijfssysteem (ERP) houdt de voorraad bij. Wat betekent daarbij ‘backflush’?",
           "options": [
             "Een order terugsturen naar het ERP als die niet past",
             "Het spoelen van een machine na een productwissel",
@@ -1189,7 +1189,7 @@ export default {
           "why": "Het scheelt scannen, maar rekent met de norm. Klopt de norm niet, of telt de afkeur niet mee, dan wijkt de voorraad af."
         },
         {
-          "q": "Een terugmelding komt bij het ERP aan. Wat doet het ERP met de goede stuks?",
+          "q": "Het productiesysteem (MES) meldt aan het bedrijfssysteem (ERP) hoeveel er gemaakt is. Wat doet het ERP met de goede stuks?",
           "options": [
             "Een goederenontvangst boeken die ze op voorraad zet",
             "Een nieuw recept naar de PLC sturen",
@@ -1197,7 +1197,7 @@ export default {
             "De stuklijst van het product wijzigen"
           ],
           "answer": "Een goederenontvangst boeken die ze op voorraad zet",
-          "why": "De terugmelding geeft het ERP de getallen om te boeken. Goede stuks gaan als goederenontvangst op voorraad, en het verbruikte materiaal wordt afgeboekt."
+          "why": "Deze melding, de terugmelding, geeft het ERP de getallen om te boeken. Goede stuks gaan als goederenontvangst op voorraad, en het verbruikte materiaal wordt afgeboekt."
         }
       ],
       "practice": [
@@ -1213,18 +1213,18 @@ export default {
           "why": "De telling begint bij de PLC, het MES verzamelt en meldt terug, en het ERP boekt."
         },
         {
-          "q": "Welke van deze kunnen de voorraad in het ERP laten afwijken van de voorraad in het schap?",
+          "q": "Waardoor kan de voorraad in het bedrijfssysteem (ERP) afwijken van wat er echt in het schap ligt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Backflush op een stuklijst die verouderd is",
+            "Automatisch afboeken (backflush) met een oude stuklijst",
             "Een recept dat bij de start naar de PLC gaat",
-            "Een terugmelding in de verkeerde eenheid",
+            "Een gereedmelding in de verkeerde eenheid",
             "Een PLC die de cycli telt",
             "Een werkorder die in een goede volgorde is gepland"
           ],
           "answers": [
-            "Backflush op een stuklijst die verouderd is",
-            "Een terugmelding in de verkeerde eenheid"
+            "Automatisch afboeken (backflush) met een oude stuklijst",
+            "Een gereedmelding in de verkeerde eenheid"
           ],
           "why": "Backflush boekt materiaal af met de stuklijst en de terugmelding, dus een oude stuklijst of een verkeerde eenheid laat de voorraad afwijken. Een recept, tellen en volgorde raken de voorraad niet."
         }
@@ -1269,7 +1269,7 @@ export default {
       "title": "De koppeling tussen machine en MES",
       "pre": [
         {
-          "q": "Een PLC-teller kan tot 65.535 tellen en springt dan terug naar 0. Om 10:00 staat de teller op 65.000, om 11:00 op 300. Wat rekent een naïeve koppeling uit?",
+          "q": "De teller in een machinebesturing (PLC) telt tot 65.535 en springt dan naar 0. Om 10:00 staat hij op 65.000, om 11:00 op 300. Een koppeling trekt de eerste stand van de tweede af en weet niets van dat terugspringen. Wat komt eruit?",
           "options": [
             "Een productie van 835 stuks in dat uur",
             "Een negatieve productie, of een storing",
@@ -1412,7 +1412,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet de stappen van een handshake in volgorde.",
+          "q": "Een machinebesturing (PLC) geeft elk gemaakt stuk door aan het productiesysteem (MES) en wacht op bevestiging, een handshake. Zet de stappen in volgorde.",
           "kind": "order",
           "items": [
             "De PLC zet “nieuw stuk klaar” en de gegevens",
@@ -1423,11 +1423,11 @@ export default {
           "why": "De PLC biedt een stuk aan, het MES leest en bevestigt het, en pas dan gaat de PLC door naar het volgende stuk."
         },
         {
-          "q": "Koppel elke situatie aan de regel die een goede koppeling toepast.",
+          "q": "Een koppeling haalt tellingen en meetwaarden uit de besturing van een machine. Wat doet een goede koppeling in elke situatie?",
           "kind": "match",
           "pairs": [
             [
-              "Een stand die lager is dan de vorige",
+              "Een tellerstand die lager is dan de vorige",
               "Behandelen als overloop of reset"
             ],
             [
@@ -1483,7 +1483,7 @@ export default {
       "pre": [
         {
           "lintOk": "Het systeem het dichtst bij de machine vertrouwen is de gewone reflex; de les laat zien dat elk systeem iets anders telt.",
-          "q": "De PLC telt 10.240 stuks, het MES 10.160 en het ERP 9.700. Welk systeem heeft gelijk?",
+          "q": "Voor dezelfde order telt de besturing van de machine (PLC) 10.240 stuks, het productiesysteem (MES) 10.160 en het bedrijfssysteem (ERP) 9.700. Welk systeem heeft gelijk?",
           "options": [
             "De PLC, want die zit het dichtst bij de machine",
             "Het ERP, want dat is de officiële administratie",
@@ -1568,7 +1568,7 @@ export default {
       "said": "Wat de SAP-consultant zegt: “Het ERP rekent met wat teruggemeld is. Als het MES niets stuurt, kan ik niets boeken.”",
       "recall": [
         {
-          "q": "Welke van deze horen in een plan voor uitval van de MES-ERP-koppeling?",
+          "q": "Het productiesysteem (MES), het bedrijfssysteem (ERP) of de koppeling ertussen kan uitvallen. Wat hoort in een plan daarvoor? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De stuks een voor een naar het ERP sturen",
@@ -1598,7 +1598,7 @@ export default {
         {
           hint: 'Vraag je af waar het ERP mee plant en boekt. Heeft het daarvoor elke dop apart nodig?',
           "lintOk": "Een boekhouder denkt aan de kwartaalafsluiting; voor voorraad en planning is dat te laat.",
-          "q": "Op welke granulariteit wil het ERP meestal horen wat er gemaakt is?",
+          "q": "Het productiesysteem (MES) meldt aan het bedrijfssysteem (ERP) wat er gemaakt is. Wanneer wil het ERP dat meestal horen?",
           "options": [
             "Per stuk, direct na de cyclus",
             "Per order of per dienst van de lijn",
@@ -1772,7 +1772,7 @@ export default {
       "said": "Wat de procesengineer zegt: “Die druk wil ik onbewerkt. Comprimeer de tanktemperaturen maar, daar gebeurt toch niets snel.”",
       "recall": [
         {
-          "q": "Welke van deze verminderen het aantal waarden dat een historian moet opslaan?",
+          "q": "Waardoor hoeft de database voor machinewaarden (historian) minder waarden op te slaan? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een deadband op een trage temperatuurtag",
@@ -1790,7 +1790,7 @@ export default {
         },
         {
           hint: 'Een temperatuur die stil staat, trilt toch een beetje. Wat wil je met die kleine schommelingen niet hoeven doen?',
-          "q": "Wat doet een deadband van 0,5 °C op een temperatuurtag?",
+          "q": "In de historian, de database voor machinewaarden, heeft een temperatuurmeting een deadband van 0,5 °C. Wat doet die?",
           "options": [
             "De temperatuur mag nooit meer dan 0,5 °C afwijken",
             "De waarde wordt voortaan elke 0,5 seconde uitgelezen",
@@ -1813,7 +1813,7 @@ export default {
           "why": "Zonder tijdstip weet je niet wanneer, zonder kwaliteit niet of je de waarde kunt vertrouwen."
         },
         {
-          "q": "Waarom geef je een kritieke druktag in een kwaliteitsproces vaak geen of een kleine deadband?",
+          "q": "Met een deadband bewaar je kleine veranderingen niet. Waarom stel je die voor een belangrijke drukmeting in een kwaliteitsproces vaak niet of maar klein in?",
           "options": [
             "Druktags mogen volgens de norm nooit gecomprimeerd worden",
             "Een korte piek is precies wat je bij een probleem zoekt",
@@ -1824,12 +1824,12 @@ export default {
           "why": "Te ruim filteren kan de korte afwijking weghalen die een kwaliteitsprobleem verklaart."
         },
         {
-          "q": "Welke van deze tags heeft het kortste sample-interval nodig?",
+          "q": "Welke van deze metingen moet het vaakst worden uitgelezen?",
           "options": [
             "De wandtemperatuur van een oven die langzaam opwarmt",
             "De druk in een filter, waar pieken milliseconden duren",
             "Het niveau van een grote opslagtank die in uren vol raakt",
-            "De buitentemperatuur bij de fabriekspoort, als tagwaarde uitgelezen"
+            "De buitentemperatuur bij de fabriekspoort, bewaard in de historian"
           ],
           "answer": "De druk in een filter, waar pieken milliseconden duren",
           "why": "Het interval volgt de snelheid van het proces. Een piek van milliseconden vraagt snel uitlezen, terwijl trage temperaturen en niveaus veel minder vaak hoeven."
@@ -1837,7 +1837,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat die betekent.",
+          "q": "Je praat met de technische dienst over het bewaren van machinewaarden. Wat betekent elke term?",
           "kind": "match",
           "pairs": [
             [
@@ -1900,7 +1900,7 @@ export default {
       "title": "OPC UA: machinedata met betekenis",
       "pre": [
         {
-          "q": "Een machinebouwer levert een lijst: “register 40001 = teller, register 40002 = status”. Wat ontbreekt er vooral?",
+          "q": "Een machinebouwer levert voor de koppeling een lijst met geheugenplaatsen: “register 40001 = teller, register 40002 = status”. Wat ontbreekt er vooral?",
           "options": [
             "Een snellere netwerkkabel van de kast naar de machine",
             "Een versleutelde verbinding tussen de machine en het MES",
@@ -1985,7 +1985,7 @@ export default {
       "recall": [
         {
           hint: 'Stel je een lijst voor met alleen getallen. Wat moet je nog weten voordat je er iets mee kunt?',
-          "q": "Wat voegt het informatiemodel van OPC UA toe aan een lijst waarden?",
+          "q": "OPC UA is een standaard waarmee machines gegevens delen. Een onderdeel ervan is het informatiemodel. Wat voegt dat toe aan een kale lijst waarden?",
           "options": [
             "Een snellere verbinding dan gewoon Ethernet kan leveren",
             "Namen, eenheden en relaties, dus betekenis",
@@ -1997,7 +1997,7 @@ export default {
         },
         {
           hint: 'De basisstandaard weet niet wat er bijzonder is aan een spuitgietmachine of een robot. Wat ontbreekt er dan nog?',
-          "q": "Wat is een companion specification?",
+          "q": "OPC UA is een standaard waarmee machines gegevens delen. Wat is daarbij een companion specification?",
           "options": [
             "Een afgesproken informatiemodel voor één soort machine",
             "Een tweede OPC-server die als reserve met de eerste meedraait",
@@ -2020,7 +2020,7 @@ export default {
         },
         {
           hint: 'Vergelijk elke minuut vragen of er post is met een bel aan de deur. Wat scheelt dat?',
-          "q": "Wat is het voordeel van een abonnement boven polling?",
+          "q": "Een systeem haalt machinegegevens op via OPC UA. Het kan steeds opnieuw vragen (polling) of een abonnement nemen. Wat is het voordeel van een abonnement?",
           "options": [
             "De client heeft dan geen certificaat of wachtwoord meer nodig",
             "De data wordt dan automatisch in het ERP geboekt",
@@ -2067,7 +2067,7 @@ export default {
           "why": "De client vraagt, de server biedt aan, het informatiemodel geeft de data betekenis en certificaten bewijzen wie wie is."
         },
         {
-          "q": "Welke van deze zitten in OPC UA ingebouwd?",
+          "q": "Machines delen gegevens vaak via de standaard OPC UA. Wat zit daarin ingebouwd? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Ondertekende en versleutelde verbindingen",
@@ -2227,7 +2227,7 @@ export default {
         },
         {
           hint: 'MQTT kent twee wildcards die zich verschillend gedragen. Kijk waar deze staat: wat komt ervoor en wat erna?',
-          "q": "Een dashboard abonneert zich op fabriek/lijn1/+/status. Wat betekent de wildcard + in dat abonnement?",
+          "q": "Bij MQTT, een manier om berichten te versturen, heeft elk bericht een adres in lagen (topic). Een dashboard abonneert zich op fabriek/lijn1/+/status. Wat betekent de + daarin?",
           "options": [
             "Precies één laag van het topic",
             "Alle lagen eronder, hoe diep ook",
@@ -2238,7 +2238,7 @@ export default {
           "why": "+ vervangt één laag; # vervangt alle lagen eronder."
         },
         {
-          "q": "Twee machinebouwers sturen MQTT-berichten in een eigen opbouw. Wat voegt Sparkplug toe aan MQTT?",
+          "q": "Met MQTT sturen machines berichten via een centraal punt. Twee machinebouwers bouwen hun berichten elk anders op. Wat voegt Sparkplug aan MQTT toe?",
           "options": [
             "Een snellere verbinding via satelliet of 4G",
             "Een vaste opbouw van topics, berichten en status",
@@ -2260,7 +2260,7 @@ export default {
           "why": "De broker bewaart het laatste bericht op het topic en geeft het meteen aan een nieuwe lezer."
         },
         {
-          "q": "Een fabriek gebruikt zowel OPC UA als MQTT. Welke verdeling is zinvol?",
+          "q": "Een fabriek gebruikt OPC UA en MQTT, twee manieren om machinegegevens te delen. Welke verdeling is zinvol?",
           "options": [
             "MQTT bij de machine en OPC UA voor het ERP",
             "Hetzelfde protocol bij de machine, in de cloud en bij het ERP",
@@ -2296,7 +2296,7 @@ export default {
           "why": "Een publisher stuurt, een subscriber vraagt, de broker geeft berichten door en het topic zegt waar een bericht bij hoort."
         },
         {
-          "q": "Een fabriek wil dat alle zenders op de broker dezelfde regels volgen. Welke van deze legt Sparkplug vast bovenop MQTT?",
+          "q": "Machines sturen berichten via MQTT naar een centraal punt, de broker. Je wilt dat ze allemaal dezelfde regels volgen. Wat legt Sparkplug daarvoor vast bovenop MQTT? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De snelheid van de MQTT-verbinding",
@@ -2357,7 +2357,7 @@ export default {
       "title": "Unified namespace: belofte en grenzen",
       "pre": [
         {
-          "q": "Een leverancier zegt: “Met een unified namespace heb je geen koppelingen meer nodig.” Wat klopt daarvan?",
+          "q": "Een leverancier zegt: “Met een unified namespace, een centraal knooppunt voor fabrieksgegevens, heb je geen koppelingen meer nodig.” Wat klopt daarvan?",
           "options": [
             "Volledig: koppelingen verdwijnen zodra er een broker staat",
             "Niets: een unified namespace is een andere naam voor ERP",
@@ -2443,7 +2443,7 @@ export default {
       "said": "Wat de architect zegt: “De UNS laat zien hoe het nu is. Wat er moet gebeuren, zoals een order, gaat nog steeds via een koppeling met bevestiging.”",
       "recall": [
         {
-          "q": "Alle fabrieksdata loopt nu via een MQTT-broker. Wat maakt dat van de broker?",
+          "q": "Alle fabrieksdata loopt nu via één centraal doorgeefpunt voor berichten, de MQTT-broker. Wat betekent dat voor die broker?",
           "options": [
             "Een extra broker die later in het project kan worden toegevoegd",
             "Een cruciaal systeem dat back-up en strenge toegang nodig heeft",
@@ -2455,7 +2455,7 @@ export default {
         },
         {
           hint: 'Vraag jezelf af: welke organisatie zou dit hebben vastgelegd, met een nummer en een tekst? Ken je die?',
-          "q": "Een leverancier noemt de unified namespace een standaard. Wat is de unified namespace formeel?",
+          "q": "Een leverancier noemt de unified namespace, een centrale plek voor fabrieksgegevens, een standaard. Wat is het formeel?",
           "options": [
             "Een officiële ISO-norm sinds 2016, net als MQTT zelf",
             "Een product van één bepaalde leverancier",
@@ -2468,7 +2468,7 @@ export default {
         {
           hint: 'Denk aan waar een scoreboard voor is, en wat je juist in een archief of een brievenbus zou zoeken.',
           "lintOk": "Trenddata lijkt thuis te horen op de plek waar alle data samenkomt; de les geeft die aan de historian.",
-          "q": "Een fabriek zet een unified namespace op. Welke gegevens passen daar het best in?",
+          "q": "Een fabriek zet een unified namespace op: een centrale plek waar systemen gegevens delen. Welke gegevens passen daar het best in?",
           "options": [
             "De huidige toestand, zoals een machinestatus",
             "Orders die zonder dubbelen bij het MES moeten aankomen",
@@ -2479,7 +2479,7 @@ export default {
           "why": "Een UNS deelt hoe het nu is. Geschiedenis hoort in een historian, transacties in een koppeling met bevestiging."
         },
         {
-          "q": "Een fabriek bouwt een unified namespace. Wat blijkt in de praktijk meestal het moeilijkste deel?",
+          "q": "Een fabriek bouwt een unified namespace, een centrale plek waar systemen gegevens delen. Wat blijkt in de praktijk meestal het moeilijkste deel?",
           "options": [
             "Een MQTT-broker installeren op een eigen server in de fabriek",
             "Datagovernance: afspraken over namen en eigenaarschap",
@@ -2490,7 +2490,7 @@ export default {
           "why": "De techniek staat in een dag. Zonder afspraken en iemand die ze bewaakt, wordt het een rommelzolder."
         },
         {
-          "q": "Een manager wil een project voor een unified namespace starten. Wat moet er het eerst komen?",
+          "q": "Een manager wil een project starten voor een unified namespace, een centrale plek voor fabrieksgegevens. Wat moet er het eerst komen?",
           "options": [
             "De grootste broker op de markt voor de groep kopen",
             "Het probleem benoemen en de systemen om mee te beginnen",
@@ -2503,7 +2503,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Een fabriek zet een unified namespace op een MQTT-broker op. Welke van deze passen er slecht in?",
+          "q": "Een fabriek zet een unified namespace op een MQTT-broker: een centrale plek waar systemen gegevens delen. Wat past daar slecht in? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De huidige status van pers 2 in de perserij",
@@ -2519,7 +2519,7 @@ export default {
           "why": "Een UNS deelt hoe het nu is. Transacties vragen bevestiging en historie hoort in een historian."
         },
         {
-          "q": "Koppel elke term aan wat die betekent.",
+          "q": "Je bespreekt hoe fabriekssystemen gegevens met elkaar delen. Wat betekent elke term?",
           "kind": "match",
           "pairs": [
             [
@@ -2908,7 +2908,7 @@ export default {
         },
         {
           hint: 'Niet elke update van de softwaremaker mag zomaar op een machine. Wie moet er eerst naar kijken, en wat doet die dan?',
-          "q": "Wat is een vrijgegeven patch?",
+          "q": "Bij de computer van een machine hoor je over een “vrijgegeven patch”. Wat is dat voor update?",
           "options": [
             "Een update die gratis te downloaden is voor iedereen",
             "Een update die automatisch ’s nachts wordt geïnstalleerd",
@@ -2951,31 +2951,31 @@ export default {
             "De pc’s uitzetten tot het patchvenster"
           ],
           "answer": "Samen met productie en de bouwer beslissen of het eerder moet",
-          "why": "Kritieke lekken wachten niet altijd op het venster. De beslissing nemen je samen met productie, die de stilstand draagt, en de bouwer, die weet wat de patch met de software doet. Op je telefoon kun je wekenlang op “herinner me morgen” tikken. Bij een ernstig lek op de vloer hoort uitstellen een besluit te zijn dat iemand vandaag bewust neemt."
+          "why": "Kritieke lekken wachten niet altijd op het venster. De beslissing neem je samen met productie, die de stilstand draagt, en de bouwer, die weet wat de patch met de software doet. Op je telefoon kun je wekenlang op “herinner me morgen” tikken. Bij een ernstig lek op de vloer hoort uitstellen een besluit te zijn dat iemand vandaag bewust neemt."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elke situatie aan de maatregel die past.",
+          "q": "Op de productievloer kun je computers niet zomaar updaten. Welke maatregel past bij welke situatie?",
           "kind": "match",
           "pairs": [
             [
-              "Een pc die de bouwer niet meer patcht",
+              "Een pc die de machinebouwer niet meer patcht",
               "Een compenserende maatregel, zoals een eigen netwerkzone"
             ],
             [
               "Een herstart legt de lijn stil",
-              "Patchen in een geplant patchvenster"
+              "Patchen in een gepland patchvenster"
             ],
             [
               "Een patch kan de software van de bouwer breken",
               "Alleen vrijgegeven patches installeren"
             ]
           ],
-          "why": "Een pc die niet gepatcht kan worden, vraagt een compenserende maatregel, een herstart hoort in een gepland venster, en een ongetest patch kan de software breken, daarom installeer je alleen vrijgegeven patches."
+          "why": "Een pc die niet gepatcht kan worden, vraagt een compenserende maatregel, een herstart hoort in een gepland venster, en een ongeteste patch kan de software breken, daarom installeer je alleen vrijgegeven patches."
         },
         {
-          "q": "Welke van deze zijn levenscyclusstatussen van een systeem?",
+          "q": "Van elk systeem in de fabriek, zoals een PLC, houd je de levenscyclusstatus bij. Welke van deze zijn zulke statussen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Actief",
@@ -3122,14 +3122,14 @@ export default {
       "said": "Wat het hoofd automatisering zegt: “Online wijzigen mag bij een storing. Maar als het niet in het logboek staat, is het niet gebeurd, en morgen zoekt iedereen zich suf.”",
       "recall": [
         {
-          "q": "Vier fabrieken beschrijven hun wijzigingsbeheer voor PLC’s. Welke beschrijving laat het best zien dat het echt werkt?",
+          "q": "Vier fabrieken beschrijven hoe ze wijzigingen aan hun machinebesturingen (PLC’s) beheren. Welke beschrijving laat het best zien dat het echt werkt?",
           "options": [
-            "Een formulier van één kantje, en iemand die elke week de PLC-verschillen langsloopt",
+            "Een formulier van één kantje, en iemand die wekelijks nakijkt wat er in de PLC’s veranderd is",
             "Een uitgebreide procedure, en de handtekening van de directie onder de laatste versie",
             "Een dik formulier, en een tool die de PLC-verschillen ’s nachts in een map opslaat",
             "Een formulier van één kantje, en een back-up van de PLC’s, gemaakt bij de oplevering"
           ],
-          "answer": "Een formulier van één kantje, en iemand die elke week de PLC-verschillen langsloopt",
+          "answer": "Een formulier van één kantje, en iemand die wekelijks nakijkt wat er in de PLC’s veranderd is",
           "hint": "Bedenk hoe je erachter komt wat er vandaag in een PLC staat.",
           "why": "Papier laat zien wat er zou moeten gebeuren. Wie regelmatig nakijkt waar de PLC’s afwijken, ziet wat er echt gebeurd is, met een kort of een lang formulier."
         },
@@ -3180,19 +3180,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet deze stappen van wijzigingsbeheer in volgorde.",
+          "q": "Iemand wil het programma van een machinebesturing aanpassen. Zet de stappen van het wijzigingsbeheer in volgorde.",
           "kind": "order",
           "items": [
-            "Een aanvraag met een reden",
-            "Een beoordeling van de risico’s",
-            "Goedkeuring",
-            "Een test",
-            "Uitvoering"
+            "Iemand vraagt de wijziging aan, met de reden",
+            "De risico’s van die aanvraag worden beoordeeld",
+            "Op grond van die risico’s geeft iemand akkoord",
+            "Wat akkoord is, wordt eerst getest",
+            "Wat de test doorstaat, gaat de machine in"
           ],
           "why": "Een wijziging begint met een aanvraag, daarna volgen de beoordeling en de goedkeuring, en pas na een test wordt ze uitgevoerd."
         },
         {
-          "q": "Koppel elke term aan wat die betekent.",
+          "q": "Je wilt grip op wijzigingen in de programma’s van machinebesturingen. Wat betekent elke term?",
           "kind": "match",
           "pairs": [
             [
@@ -3255,14 +3255,14 @@ export default {
       "title": "IT/OT-convergentie organiseren",
       "pre": [
         {
-          "q": "Een groep met drie fabrieken twijfelt of OT onder de IT-directeur of onder engineering moet vallen. Wat is het beste uitgangspunt?",
+          "q": "Een groep met drie fabrieken twijfelt of de techniek op de vloer (OT) onder de IT-directeur of onder engineering moet vallen. Wat is het beste uitgangspunt?",
           "options": [
             "OT hoort onder IT te vallen, want dat is de norm",
             "OT hoort onder engineering te vallen, want het is pure techniek",
             "Het maakt niet uit welk model, zolang de machines draaien",
-            "Afspraken over taken en standaarden wegen zwaarder dan de lijn"
+            "Afspraken over taken en standaarden wegen zwaarder dan wie de baas is"
           ],
-          "answer": "Afspraken over taken en standaarden wegen zwaarder dan de lijn",
+          "answer": "Afspraken over taken en standaarden wegen zwaarder dan wie de baas is",
           "why": "Er is geen enkel model dat overal werkt. Wat wel overal nodig is: wie beslist, welke standaarden gelden en wie het budget heeft."
         }
       ],
@@ -3387,7 +3387,7 @@ export default {
           "why": "OT gaat lang mee; zonder jaarlijkse reservering staat er ineens een grote rekening, en meestal op het slechtste moment."
         },
         {
-          "q": "Een stuurgroep wil weten of de afspraken worden gevolgd. Welk cijfer laat voortgang zien bij IT/OT-governance?",
+          "q": "Een stuurgroep wil weten of de afspraken tussen IT en de fabriekstechniek (OT) worden nagekomen. Welk cijfer laat dat zien?",
           "options": [
             "Het percentage PLC’s met een recente back-up",
             "Het aantal vergaderingen dat de groep hield in een jaar",

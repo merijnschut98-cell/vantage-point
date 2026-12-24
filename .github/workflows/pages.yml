@@ -26,7 +26,7 @@ jobs:
       - run: node src/content/courses/validate.js
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: read
     steps:
@@ -46,6 +46,7 @@ jobs:
       - run: node e2e/sync.mjs
       - run: node e2e/framed.mjs
       - run: node e2e/csp.mjs
+      - run: node e2e/swupdate.mjs
       - run: node e2e/chart.mjs
   build:
     needs: [unit, e2e]
@@ -54,10 +55,17 @@ jobs:
     # looked the artifact up in the same second it was uploaded and twice found none
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
       - name: Collect site files
         run: |
           mkdir _site
           cp -r index.html styles.css manifest.webmanifest sw.js src icons brand fonts LICENSES.md _site/
+      - name: List the shell files with their hashes
+        run: |
+          node scripts/shell.mjs _site
+          node scripts/shell.mjs --verify _site
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
         with:
           enablement: true

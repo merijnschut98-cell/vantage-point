@@ -125,7 +125,7 @@ export default {
       ],
       answer: "Nog wachten: bij een maandcijfer zegt twee weken stilte weinig",
       close: "De zes managers vragen wanneer ze het voor het laatst gebruikten",
-      why: "De proef moet lang genoeg duren om een gebruiksmoment te raken; twee weken kan helemaal tussen twee overleggen vallen. Vragen naar het laatste gebruik helpt ook, maar maakt de proef niet af.",
+      why: "De proef moet lang genoeg duren om een gebruiksmoment te raken; twee weken kan helemaal tussen twee overleggen vallen. Vragen naar het laatste gebruik is goed als je niet zo lang kunt wachten. Maar dan hoor je wat mensen zich herinneren, niet of ze het missen.",
     }),
     q('b11', 'collect', 4, 'burden', "Stoppen is een besluit van de proceseigenaar, niet van wie er genoeg van heeft.", {
       q: "Een monteur vindt een tweede aftekenlijst onzin en haalt hem uit alle bussen. De lijst blijkt door niemand verplicht. Wat ging er toch mis?",
@@ -318,7 +318,7 @@ export default {
       ],
       answer: "Navragen bij wie het werk deed, en melden hoeveel je er niet kon gebruiken",
       close: "De zes regels buiten het gemiddelde laten en erbij zetten dat het er zes zijn",
-      why: "Zelf invullen maakt van een gat een verzonnen waarde. Navragen kan de echte minuten opleveren. Weglaten met het aantal erbij is eerlijk, maar laat die kans liggen.",
+      why: "Zelf invullen maakt van een gat een verzonnen waarde. Bij zes regels kun je nog navragen, en dat kan de echte minuten opleveren. Weglaten met het aantal erbij is eerlijk, en het beste als niemand het meer weet.",
     }),
     q('b27', 'source', 3, 'reconcile', "Controleer vóór het koppelen vier dingen: gebruiken beide lijsten dezelfde definitie, periode, hetzelfde filter en hetzelfde verversmoment (wanneer de gegevens voor het laatst zijn opgehaald)?", {
       q: "Verkoop telt 120 orders in mei, expeditie 135. Verkoop telt op besteldatum, expeditie op verzenddatum. Wat doe je eerst?",

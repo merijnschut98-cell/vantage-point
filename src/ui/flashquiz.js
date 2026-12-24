@@ -10,7 +10,7 @@ import { ico } from './icons.js';
 import { startCard, tryCard, answerOnce, revealCard, cardXp, cardFirstTry, canReveal, againOrder } from '../core/cards.js';
 import { questionHint } from '../core/hint.js';
 import { kindOf, shuffled, valueText } from '../core/questionkinds.js';
-import { flipTo, buzz, markWrongOption, backFace, selectAll } from './flashcard.js';
+import { flipTo, slideOff, buzz, markWrongOption, backFace, selectAll } from './flashcard.js';
 import { answerNode, guessSteps, hintLines, KIND_LABEL } from './quiz.js';
 import { hasBody, kindBody } from './quizkinds.js';
 import { questionChart, chartAgain } from './chart.js';
@@ -232,9 +232,11 @@ export function renderFlashQuiz(app, {
 
   function draw() {
     const face = front();
+    const off = slideOff(host);
     host.replaceChildren(face);
     for (const sel of ['.reel-card', '.reel']) { const n = typeof host.closest === 'function' ? host.closest(sel) : null; if (n) n.scrollTop = 0; }
     host.classList.remove('card-rise');
+    if (off) return; // the whole card came up
     void host.offsetWidth;
     host.classList.add('card-rise');
   }

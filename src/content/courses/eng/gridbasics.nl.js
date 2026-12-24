@@ -187,7 +187,7 @@ export default {
           ],
           answer: 'Benoem de verwarring: kW is vermogen op een moment, jaarverbruik is kWh',
           close: 'Vraag hoeveel uur hij draait, zodat het getal om te rekenen is naar kWh',
-          why: 'kW is het vermogen op één moment en kWh de energie over tijd, dus een jaarcijfer moet energie zijn. Vragen naar de uren helpt, maar benoem eerst de verwarring.',
+          why: 'Hij haalt twee dingen door elkaar: kW is vermogen op één moment, en een jaarcijfer hoort in kWh. Als je dat eerst zegt, begrijpt hij ook waarom de uren tellen. Meteen naar de uren vragen is goed bij iemand die het verschil al kent en zich alleen versprak.',
         },
       ],
       situation: {
@@ -394,7 +394,7 @@ export default {
           ],
           answer: 'Vragen waar het getal vandaan komt en het plan testen met een hoge en een lage waarde',
           close: 'Een hoge waarde nemen voor de zekerheid, want een overbelast net is erger dan te vroeg graven',
-          why: 'Experts zijn het niet eens over het getal, dus de scherpe zet is naar de bron vragen en kijken hoe het plan bij beide uiteinden standhoudt. Eén veilig lijkende waarde kan straten jaren te vroeg openleggen.',
+          why: 'Experts zijn het niet eens over dit getal, dus vraag naar de bron en kijk of het plan bij een hoge en een lage waarde standhoudt. Eén hoge waarde kan straten jaren te vroeg openleggen. Die keuze is wel goed als de straat nu toch al open ligt.',
         },
         {
           q: 'Een wijk gaat van het gas af. Welke dingen duwen de avondpiek omhoog? Kies alle juiste antwoorden.',
@@ -654,7 +654,7 @@ export default {
           ],
           answer: 'Zit deze kabel vol op stroom of op spanning?',
           close: 'Hebben we spanningsmetingen per kabel?',
-          why: 'Eerst moet duidelijk zijn welke grens bereikt wordt, stroom of spanning, want de oplossingen verschillen. Metingen zijn de volgende stap, als je weet wat je meet.',
+          why: 'Stroom en spanning vragen elk een andere oplossing, dus eerst moet duidelijk zijn welke grens bereikt wordt. Dat vertelt je ook wát je moet meten en waar. Naar metingen vragen is de beste eerste vraag als je al weet dat het om de spanning gaat.',
         },
         {
           q: 'Maak de zin af.',
@@ -888,7 +888,7 @@ export default {
           ],
           answer: 'De metingen combineren met scenario’s voor de nieuwe belasting',
           close: 'Een scenario voor de nieuwe belasting nemen in plaats van de metingen',
-          why: 'De piek van vorig jaar zegt weinig over een wijk die gaat veranderen, en een scenario zonder metingen heeft niets om op te steunen. Planners combineren die twee.',
+          why: 'De metingen laten zien wat de wijk nu gebruikt, het scenario wat de warmtepompen erbij doen. Je hebt beide nodig, want de huizen van nu blijven staan. Alleen een scenario is goed voor een wijk die nog gebouwd moet worden: daar valt niets te meten.',
         },
       ],
       situation: {
@@ -1069,7 +1069,6 @@ export default {
         },
         {
           q: 'Een glastuinbouwgebied wil er 20 MW bij. De regionale netbeheerder zegt: “De 150/20 kV-transformator in het onderstation zit vol.” Wat is de beste eerste vraag?',
-          kind: 'best',
           options: [
             'Wie is de eigenaar, en zit de grens bij TenneT of bij ons?',
             'Kunnen de kwekers zelf dikkere kabels in hun eigen straat leggen?',
@@ -1077,7 +1076,6 @@ export default {
             'Kan de leverancier voor het gebied meer kWh inkopen?',
           ],
           answer: 'Wie is de eigenaar, en zit de grens bij TenneT of bij ons?',
-          close: 'Kan TenneT naast de kassen een nieuw 380 kV-station bouwen?',
           why: 'Zoek eerst uit aan wiens kant de grens zit en wie in actie moet komen. Een nieuw 380 kV-station kan uiteindelijk nodig zijn, maar het staat ver van een eerste vraag. Dikkere kabels helpen niet als de transformator vol zit, en kWh van een leverancier zijn het probleem niet.',
         },
       ],
@@ -1836,7 +1834,7 @@ export default {
           ],
           answer: 'Hoeveel van die 12 weken is handwerk, en hoeveel gaat op aan wachten op vergunningen, materiaal of planning?',
           close: 'Kunnen aansluitingen in grotere pakketten worden gepland, zodat er minder ritten nodig zijn?',
-          why: 'Zoek eerst uit waar de weken echt blijven. Grotere werkpakketten kunnen best helpen, maar pas als je weet waar de tijd weglekt. Aannemen is lastig als monteurs schaars zijn, en een snellere materiaalleverancier helpt alleen als je op materiaal wacht.',
+          why: 'Je weet nog niet waar de vier extra weken zitten, dus zoek eerst uit wat handwerk is en wat wachten. Grotere pakketten zijn de goede vraag als blijkt dat de tijd in losse ritten gaat zitten. Aannemen is lastig als monteurs schaars zijn, en sneller materiaal helpt alleen als je op materiaal wacht.',
         },
       ],
       practice: [
@@ -2004,7 +2002,6 @@ export default {
         },
         {
           q: 'Een logistiek bedrijf in een congestiegebied vraagt een aansluiting aan voor 20 laadpunten op zijn depot. De netbeheerder zegt: “Ja voor de aansluiting, maar beperkt transport.” Wat is de beste uitleg van dat antwoord?',
-          kind: 'best',
           options: [
             'De aansluitplicht staat vast; de transportplicht mag beperkt worden als er redelijkerwijs geen ruimte is',
             'Verwijs het bedrijf naar de ACM, want die beslist over transport',
@@ -2012,7 +2009,6 @@ export default {
             'Transport moet volledig geleverd worden, dus de netbeheerder heeft het mis',
           ],
           answer: 'De aansluitplicht staat vast; de transportplicht mag beperkt worden als er redelijkerwijs geen ruimte is',
-          close: 'Verwijs het bedrijf naar de ACM, want die beslist over transport',
           why: 'Beide plichten gelden tegelijk: de aansluiting is verschuldigd, het transport mag beperkt worden als er redelijkerwijs geen capaciteit is. De ACM kan bij een geschil helpen, maar de uitleg begint daar niet.',
         },
         {
@@ -2219,7 +2215,6 @@ export default {
         },
         {
           q: 'Een koelhuis in een congestiegebied heeft een GTV van 600 kW en haalde vorig jaar een piek van 480 kW. Een nieuwe vrieslijn voegt 150 kW toe. De bedrijfsleider wil 1.100 kW aanvragen “voor de zekerheid”. Wat is het beste advies?',
-          kind: 'best',
           options: [
             'Vraag aan wat het profiel laat zien, ongeveer 650 kW: de piek plus de nieuwe lijn, met een kleine marge',
             'Vraag toch 1.100 kW aan en geef later terug wat te veel blijkt',
@@ -2227,7 +2222,6 @@ export default {
             'Wacht tot de netbeheerder meer capaciteit heeft gebouwd en vraag dan pas aan',
           ],
           answer: 'Vraag aan wat het profiel laat zien, ongeveer 650 kW: de piek plus de nieuwe lijn, met een kleine marge',
-          close: 'Vraag toch 1.100 kW aan en geef later terug wat te veel blijkt',
           why: 'Het gesprek gaat over het profiel: de piek plus de nieuwe lijn komt op ongeveer 630 kW, dus een kleine stap omhoog is genoeg. 1.100 kW aanvragen voor de zekerheid maakt de wachtrij langer, en wachten of niets aanvragen kost alleen tijd.',
         },
         {
@@ -2241,7 +2235,7 @@ export default {
           ],
           answer: 'Het opstarten van de machines spreiden, zodat ze niet tegelijk aangaan',
           close: 'Een hoger GTV aanvragen zodat zo’n ochtend erin past',
-          why: 'Een eenmalige piek door tegelijk opstarten is een gewoonte die je gratis kunt veranderen. Een hoger GTV kost elk jaar geld en maakt de wachtrij langer, en het transporttarief betaal je aan de netbeheerder, niet aan je leverancier.',
+          why: 'De piek kwam één keer, doordat alles tegelijk aanging. Spreiden kost niets en voorkomt hem voortaan. Een hoger GTV kost elk jaar geld en is alleen goed als zulke pieken bij het gewone werk horen. Het transporttarief betaal je aan de netbeheerder, niet aan je leverancier.',
         },
       ],
       practice: [
@@ -2450,7 +2444,7 @@ export default {
           ],
           answer: 'Dezelfde mensen kunnen meer aansluiten en verzwaren',
           close: 'Klanten betalen op termijn minder',
-          why: 'De besparing zelf gaat via de jaarlijkse correctie naar de klanten, dus het is geen winstargument en een lager tarief is geen eigen winst. Wat de netbeheerder wint is capaciteit terwijl de wachtrij groeit, en een kostenniveau waar de ACM geen vragen over stelt.',
+          why: 'De vraag is wat de netbeheerder er zelf aan heeft. De besparing gaat naar de klanten, maar de vrijgekomen mensen blijven, en daarmee kan hij meer aansluiten terwijl de wachtrij groeit. Dat klanten op termijn minder betalen klopt ook, en is het beste argument in een gesprek met klanten of de ACM.',
         },
       ],
       practice: [
@@ -3263,7 +3257,6 @@ export default {
         },
         {
           q: 'Een programmamanager zegt: “Elektrificatie van industrie en woningen, wind op zee, waterstof en woningbouw hebben nu allemaal net nodig, dus we doen alles tegelijk.” Welk antwoord is het beste voor een consultant bij de netbeheerder?',
-          kind: 'best',
           options: [
             'Vragen welke projecten eerst komen: monteurs en materiaal zijn schaars',
             'Vragen om meer monteurs van andere netbeheerders in de regio, voor hulp',
@@ -3271,7 +3264,6 @@ export default {
             'De ACM vragen te bepalen welke sector voorgaat',
           ],
           answer: 'Vragen welke projecten eerst komen: monteurs en materiaal zijn schaars',
-          close: 'Vragen om meer monteurs van andere netbeheerders in de regio, voor hulp',
           why: 'Monteurs en materiaal zijn schaars, dus prioriteren en tempo maken horen bij elkaar. Meer monteurs kunnen helpen, maar ze zijn moeilijk te vinden, en het beantwoordt niet welk werk eerst moet. Alles tegelijk doen en de keuze aan de ACM laten prioriteert geen van beide.',
         },
       ],

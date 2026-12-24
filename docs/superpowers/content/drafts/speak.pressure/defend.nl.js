@@ -274,7 +274,7 @@ export default {
           why: 'Samenvatten kan pas als hij klaar is. Zijn ja komt vóór jouw mening, anders luistert hij naar je antwoord terwijl hij nog denkt: dat zei ik niet.',
         },
         {
-          q: 'Je wilt dat de retouren voortaan ’s ochtends worden verwerkt. Om elf uur vertrekt de grootste vrachtwagen. Wat is het beste bezwaar om zelf vooraf te bedenken?',
+          q: 'Je wilt dat de retouren voortaan ’s ochtends worden verwerkt. Om elf uur vertrekt de grootste vrachtwagen. Je bedenkt vooraf wat er tegen je plan te zeggen is. Welk bezwaar kun je het beste voorbereiden?',
           kind: 'best',
           hint: 'Welk bezwaar zet je plan stil als het waar is?',
           options: [
@@ -285,7 +285,7 @@ export default {
           ],
           answer: '“Tot elf uur heb ik iedereen nodig aan de inpaktafels.”',
           close: '“De retourtafel staat ’s ochtends in de tocht van de deur.”',
-          why: 'Klopt het, dan is er ’s ochtends niemand voor je retouren en kan het plan zo niet. De tocht is echt vervelend, maar die los je op met een andere plek voor de tafel.',
+          why: 'Klopt het, dan is er ’s ochtends niemand voor je retouren en kan het plan zo niet. De tocht is echt vervelend, maar die los je op met een andere plek voor de tafel. Zijn er ’s ochtends wel mensen over, dan is de tocht het eerste om op te lossen.',
         },
         {
           q: 'Je wilt een vaste plek voor tape en dozen; de inpakkers kiezen die zelf. Je bewijs: dinsdag, in een rustig uur, zag je één inpakker veertien keer zoeken. Waar zit je zwakke plek?',
@@ -318,7 +318,7 @@ export default {
           why: 'Meten, navragen en een eerlijk antwoord klaar hebben maken je verhaal sterker. Het getal of het woord “rustig” weglaten verstopt de plek. Wie dan doorvraagt, vindt hem toch, en gelooft de rest minder.',
         },
         {
-          q: 'In je oefendebat klonk de tegenkant veel zwakker dan de voorkant: je kwam niet verder dan “dat willen sommige mensen niet”. Wat doe je de volgende keer?',
+          q: 'Je oefent hardop: eerst de voorkant, vóór je voorstel, dan de tegenkant. Tegen kwam je niet verder dan “dat willen sommige mensen niet”, veel zwakker dan vóór. Wat doe je de volgende keer?',
           hint: 'Wat had je in de tweede helft nodig en niet bij de hand?',
           options: [
             'Vooraf bedenken wat een slimme tegenstander het eerst zou zeggen',
@@ -498,7 +498,6 @@ export default {
         },
         {
           q: 'Volgende week beslist de directie. Je weet dat daar leeft: “Kiezen op de dag zelf is duurder.” Je hebt dat nog niet uitgezocht. Wat is het beste?',
-          kind: 'best',
           hint: 'Je hebt een week. Wat heb je nodig voordat je het zelf noemt?',
           options: [
             'Zelf zeggen dat het wat duurder kan zijn, en doorgaan',
@@ -507,11 +506,10 @@ export default {
             'Zeggen dat in een ziekenhuis het geld niet voorop hoort te staan',
           ],
           answer: 'De kosten uitzoeken en het bezwaar met je antwoord noemen',
-          close: 'Afwachten of de directie erover begint, en het dan uitzoeken',
           why: 'Je hebt de tijd, dus je kunt het antwoord meenemen. Afwachten kan goed aflopen, maar begint iemand erover, dan is het besluit misschien genomen voordat je iets weet. Noemen en doorgaan legt de twijfel er zelf in.',
         },
         {
-          q: 'Je zei net tegen Yvonne: “Klopt, de keuken hoort de aantallen later.” Met welke zin eindig je het best?',
+          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Yvonne van de keuken zegt dat ze de aantallen dan later weet. Jij zei net: “Klopt, de keuken hoort de aantallen later.” Met welke zin eindig je het best?',
           hint: 'Wat moet ze straks nog weten: haar punt, of iets anders?',
           options: [
             '“Die aantallen zijn dus iets waar we goed naar moeten kijken.”',
@@ -662,7 +660,7 @@ export default {
       said: 'Wat een klant maanden later kan zeggen: “Jij was het niet met me eens, en ik kon gewoon blijven zitten.”',
       recall: [
         {
-          q: 'Je advies: op zaterdag iemand bij de kartonbak, want bezoekers gooien er ander afval in. Welke zijn een bruikbaar omslagpunt? Kies alle juiste antwoorden.',
+          q: 'Je adviseert iemand op zaterdag bij de kartonbak te zetten, want bezoekers gooien er ander afval in. Wat zou voor jou een goede reden zijn om dat advies te veranderen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Welke kun je nakijken, en welke raken echt aan de reden van je advies?',
           options: [
@@ -706,7 +704,7 @@ export default {
           why: 'Ze heeft deels gelijk, en het ontbrekende stuk komt erbij voordat er besloten wordt. Onder vier ogen is netjes als het kan wachten; hier valt het besluit eerder. “Dat klopt niet” zet haar tegenover haar eigen mensen.',
         },
         {
-          q: 'Uit de weegbonnen en foto’s blijkt: de vervoerder keurde drie zaterdagen schone containers af. Dat was je omslagpunt. Ingrid kijkt je aan. Wat zeg je?',
+          q: 'Je adviseerde iemand bij de kartonbak, en zei vooraf: komt de afkeur niet door bezoekers, dan verandert mijn advies. Nu blijkt dat de vervoerder drie zaterdagen schone containers afkeurde. Ingrid kijkt je aan. Wat zeg je?',
           hint: 'Wat moet ze na je zin weten, behalve dat je bent bijgedraaid?',
           options: [
             '“Dit verandert mijn advies: eerst de keuring samen nalopen.”',
@@ -736,7 +734,7 @@ export default {
           why: 'Zuiverder woorden, haar maatregel en het goede nieuws maken het beeld vollediger. Een bijlage die niet meegaat en “soms” halen de bevinding in feite weg.',
         },
         {
-          q: 'Ingrid houdt vol: “Die alinea gaat eruit, ik betaal dit rapport.” De telling klopt. Wat doe je?',
+          q: 'In je rapport voor Ingrid, de klant, staat een alinea met een telling die klopt. Ze zegt: “Die alinea gaat eruit, ik betaal dit rapport.” Wat doe je?',
           hint: 'Wie van jullie kant hoort dit te weten voordat er iets verandert?',
           options: [
             'Eruit halen, want de klant beslist over haar eigen rapport',

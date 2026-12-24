@@ -188,7 +188,7 @@ export default {
       options: ['Welcome it, since a negative price means there is room, so charging also helps the cables in the neighbourhood', 'Let it go ahead, since the battery steers for the national balance and that is a matter for TenneT', 'Admit it once the neighbourhood has more distribution substations, since there is no room for it now', 'Agree that the battery does not charge at the evening peak, as its offtake adds to the neighbourhood'],
       answer: 'Agree that the battery does not charge at the evening peak, as its offtake adds to the neighbourhood',
       close: 'Admit it once the neighbourhood has more distribution substations, since there is no room for it now',
-      why: 'On this evening offtake is the bottleneck: charging comes on top of the heat pump peak. That is good for the national balance but bad for the neighbourhood, because balance is national and congestion is local. Agreements on charging moments solve that. Waiting for new substations is also defensible, but it takes years and is not needed if the battery can charge in other hours.',
+      why: 'On this evening offtake is the bottleneck: charging comes on top of the heat pump peak. That is good for the national balance but bad for the neighbourhood. Agreements on charging moments solve that. Waiting for new substations fits if charging in other hours is impossible, but takes years.',
     },
     {
       id: 'b18',

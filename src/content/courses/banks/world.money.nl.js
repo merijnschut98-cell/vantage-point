@@ -146,7 +146,7 @@ export default {
       ],
       answer: 'Jullie klanten lenen vaak wel, dus zij kunnen minder bestellen',
       close: 'De euro kan sterker worden, en dat raakt jullie prijs buiten de eurozone',
-      why: 'De rente werkt vooral doordat klanten minder kopen en investeren, ook bij een verkoper zonder schuld. Een sterkere euro is ook een echte weg, maar die weegt lichter voor wie vooral in Nederland verkoopt.',
+      why: 'De rente werkt vooral doordat klanten minder kopen en investeren, ook bij een verkoper zonder schuld. Een sterkere euro is ook een echte weg, en het beste antwoord aan een bedrijf dat veel buiten de eurozone verkoopt. Deze directeur verkoopt vooral in Nederland.',
     },
     {
       id: 'b10',
@@ -317,7 +317,6 @@ export default {
       topic: 'debt',
       level: 3,
       source: { lesson: 'world.money.bonds', quote: 'Anderen, zoals De Grauwe en Ji, vonden dat een flink deel van de sprong door paniek kwam, en ook dat beleggers ineens wel op hoge schulden gingen letten.' },
-      kind: 'best',
       q: 'In een discussie zegt iemand dat de ECB nooit obligaties van een land in de knel zou moeten kopen. Wat is het beste argument van een voorstander van zulk ingrijpen?',
       options: [
         'Een vaste koper zorgt dat de regering sneller op orde komt',
@@ -326,7 +325,6 @@ export default {
         'Angst kan een rente opdrijven, ook los van de cijfers van het land',
       ],
       answer: 'Angst kan een rente opdrijven, ook los van de cijfers van het land',
-      close: 'Een vaste koper zorgt dat de regering sneller op orde komt',
       why: 'Voorstanders wijzen op paniek die zichzelf voedt: een koper kan die breken. Dat zo’n koper de druk op de begroting verhoogt, is juist omgekeerd aan de zorg van de Duitse centrale bank. Kopen is geen kwijtschelden.',
     },
     {
@@ -344,7 +342,7 @@ export default {
       ],
       answer: 'Hoe in elk land de rente zich tot de groei verhoudt',
       close: 'Hoe groot het tekort van dit jaar in beide landen is',
-      why: 'Rente naast groei bepaalt of de schuldquote vanzelf zakt of oploopt. Het tekort telt ook mee, maar zegt zonder die twee weinig. Euro’s per inwoner zeggen niets over wat het inkomen kan dragen.',
+      why: 'Rente naast groei bepaalt of de schuldquote vanzelf zakt of oploopt. Het tekort telt ook mee, en is de betere keuze als je al weet dat rente en groei in beide landen gelijk zijn. Zonder die twee zegt het weinig. Euro’s per inwoner zeggen niets over wat het inkomen kan dragen.',
     },
     {
       id: 'b22',
@@ -475,7 +473,7 @@ export default {
       ],
       answer: 'Nu extra voorraad kopen en intussen een tweede print keuren',
       close: 'Een tweede leverancier laten keuren en de voorraad zo laten',
-      why: 'De tweede bron is er pas over een half jaar; voorraad dekt dat gat. Alleen keuren laat de lijn zolang onbeschermd. Zelf maken duurt langer, en een scherpere prijs verkleint het risico niet.',
+      why: 'De tweede bron is er pas over een half jaar; voorraad dekt dat gat. Alleen keuren is genoeg als je al voor een half jaar voorraad hebt. Zelf maken duurt langer, en een scherpere prijs verkleint het risico niet.',
     },
     {
       id: 'b30',
@@ -543,7 +541,7 @@ export default {
       ],
       answer: 'Dat saldo hangt aan de periode, en sommige streken verloren wel',
       close: 'Dat saldo klopt tot 2011, al was er tot 2007 nog wel een klein verlies',
-      why: 'Met de banen door alle Amerikaanse uitvoer erbij was het landelijke saldo tot 2011 ongeveer nul, tot 2007 niet. Wie alleen de periode noemt, vergeet de streken die zwaar verloren. Dat verlies vonden beide studies.',
+      why: 'Met de banen door alle Amerikaanse uitvoer erbij was het landelijke saldo tot 2011 ongeveer nul, tot 2007 niet. Alleen de periode noemen is genoeg als het echt alleen om het hele land gaat. Dan vergeet je wel de streken die zwaar verloren. Dat verlies vonden beide studies.',
     },
     {
       id: 'b34',
@@ -732,7 +730,7 @@ export default {
       ],
       answer: 'Minder cijfers kiezen en die los naast elkaar blijven tonen',
       close: 'Een totaalscore bovenaan zetten, met de delen eronder',
-      why: 'Een korter dashboard blijft leesbaar zonder verborgen weging. Een score met de delen eronder is ook verdedigbaar, maar brengt juist de weging terug waar zij tegen is. Eén cijfer laat te veel weg.',
+      why: 'Zij is tegen een verborgen weging, en een korter dashboard blijft leesbaar zonder. Een score met de delen eronder is goed als de leiding in één blik een oordeel wil en over de weging eens is. Hier brengt die juist terug waar zij tegen is. Eén cijfer laat te veel weg.',
     },
   ],
 };

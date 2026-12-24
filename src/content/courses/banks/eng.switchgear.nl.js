@@ -89,7 +89,7 @@ export default {
       options: ['Mechanische klasse M2 en herontstekingsklasse C2', 'Mechanische klasse M2 en herontstekingsklasse C1', 'Mechanische klasse M1 en herontstekingsklasse C2', 'Elektrische klasse E2, die het vaak schakelen van kabels dekt'],
       answer: 'Mechanische klasse M2 en herontstekingsklasse C2',
       close: 'Mechanische klasse M2 en herontstekingsklasse C1',
-      why: 'Meerdere schakelingen per dag lopen binnen een paar jaar op tot duizenden: klasse M1 (2.000 schakelingen) is dan snel op, dus M2 (10.000) is het minimum. Een lange kabel schakelen is een capacitieve taak waarbij de contacten kunnen herontsteken; C2 heeft daar een heel kleine kans op, C1 een kleine. Klasse E2 gaat over het aantal foutonderbrekingen, niet over de schakelfrequentie.',
+      why: 'Meerdere schakelingen per dag lopen binnen een paar jaar op tot duizenden: klasse M1 (2.000 schakelingen) is dan snel op, dus M2 (10.000) is het minimum. Een lange kabel schakelen is een capacitieve taak waarbij de contacten kunnen herontsteken; C2 heeft daar een heel kleine kans op, C1 een kleine. C1 is verdedigbaar bij zelden schakelen.',
     },
     {
       id: 'b9',
@@ -178,11 +178,9 @@ export default {
       topic: 'stations',
       level: 3,
       source: { lesson: 'eng.switchgear.substation', quote: 'Dicht delen beide transformatoren de belasting, en valt er één uit, dan gaat de ander door.' },
-      kind: 'best',
       q: 'Een 150/10 kV-onderstation draait met geopende railkoppeling. Transformator 2 valt uit op een interne fout en zijn railsectie valt zonder stroom. Wat is de beste volgende stap voor het bedrijfsvoeringscentrum?',
       options: ['Wachten tot transformator 2 is gerepareerd, want een railsectie wordt door zijn eigen transformator gevoed', 'De railkoppeling meteen sluiten om beide secties te voeden en daarna naar de belasting van transformator 1 kijken', 'Controleren of transformator 1 beide secties kan dragen en dan de railkoppeling sluiten om ze allebei te voeden', 'Het inkomende veld van transformator 2 weer inschakelen, want de uitschakeling kwam waarschijnlijk door overbelasting'],
       answer: 'Controleren of transformator 1 beide secties kan dragen en dan de railkoppeling sluiten om ze allebei te voeden',
-      close: 'De railkoppeling meteen sluiten om beide secties te voeden en daarna naar de belasting van transformator 1 kijken',
       why: 'Daar is de koppeling voor: dicht kan één transformator voor beide secties doorgaan. Maar transformator 1 draagt dan de hele belasting, dus controleer eerst of hij dat kan: een gesloten koppeling op een overbelaste transformator veroorzaakt de volgende uitschakeling. Het inkomende veld inschakelen op een interne fout is gevaarlijk.',
     },
     {
@@ -322,12 +320,10 @@ export default {
       topic: 'protection',
       level: 4,
       source: { lesson: 'eng.switchgear.studies', quote: 'In de praktijk hoort bij een aansluitaanvraag voor een park een beveiligingsstudie; instellingen veranderen; relais worden vervangen door richtingsgevoelige.' },
-      kind: 'best',
       q: 'Een windpark van 30 MW vraagt aansluiting aan op een 20 kV-onderstation waarvan de strengen niet-richtingsgevoelige overstroomrelais uit de jaren negentig hebben. Wat is het beste wat de netbeheerder kan doen voordat hij de aansluiting tekent?',
       options: ['Vertrouwen op de eigen beveiliging van het park, want een omvormer levert maar 1 tot 1,5 keer zijn nominale stroom in een fout', 'De beveiligingsstudie opnieuw doen voor het onderstation en de strengen ernaast, en richtingsgevoelige relais plannen waar die nodig blijken', 'Eerst de relais van de strengen door richtingsgevoelige vervangen en de gevolgen bestuderen als het park draait', 'Het park vragen om ontheffing van fault ride-through, zodat het bij het eerste teken van een fout afschakelt'],
       answer: 'De beveiligingsstudie opnieuw doen voor het onderstation en de strengen ernaast, en richtingsgevoelige relais plannen waar die nodig blijken',
-      close: 'Eerst de relais van de strengen door richtingsgevoelige vervangen en de gevolgen bestuderen als het park draait',
-      why: 'Een park verandert de richting en de grootte van foutstromen, dus verblinding en onterecht afschakelen op de strengen ernaast moeten vóór de aansluiting worden bestudeerd, en relais worden vervangen waar de studie dat laat zien. Blind relais vervangen is de runner-up: het lost misschien het probleem op, maar zonder te weten welke relais en instellingen. Fault ride-through is een plicht, geen ontheffing waard.',
+      why: 'Een park verandert de richting en de grootte van foutstromen. Daardoor kunnen relais een fout missen of onterecht afschakelen, dus dat bestudeer je vóór de aansluiting. Eerst relais vervangen en pas studeren als het park draait, is te laat: je weet dan niet welke relais en welke instellingen nodig waren. Fault ride-through is een plicht, geen ontheffing waard.',
     },
 
     // ---- switching: Veilig schakelen ----
@@ -387,12 +383,10 @@ export default {
       topic: 'switching',
       level: 3,
       source: { lesson: 'eng.switchgear.bei', quote: 'de ontvanger herhaalt de opdracht woord voor woord, de zender bevestigt, en pas dan wordt hij uitgevoerd en gereedgemeld' },
-      kind: 'best',
       q: 'Het bedrijfsvoeringscentrum zegt via de portofoon: “Schakelaar 14 openen in station 3 op de Noordring.” De monteur antwoordt: “Begrepen, ik open 14.” Wat is de beste reactie van het bedrijfsvoeringscentrum?',
       options: ['Niets zeggen, want hij heeft de opdracht bevestigd en meldt het als het klaar is', 'Hem vragen ook het stationsnummer te herhalen, want daar doet een verwisseling de meeste schade', 'Hem laten doorgaan en achteraf de stand van de schakelaar op de standaanwijzer controleren', 'Hem vragen de hele opdracht woord voor woord te herhalen, met station en ring, en bevestigen als hij klopt'],
       answer: 'Hem vragen de hele opdracht woord voor woord te herhalen, met station en ring, en bevestigen als hij klopt',
-      close: 'Hem vragen ook het stationsnummer te herhalen, want daar doet een verwisseling de meeste schade',
-      why: 'De herhaalprocedure vangt het verkeerde station of de verkeerde schakelaar op voordat het te laat is: de ontvanger herhaalt de hele opdracht, de zender bevestigt, en pas dan wordt hij uitgevoerd. Alleen het station laten herhalen is de runner-up: het dekt de meest waarschijnlijke slip, maar laat de ring en de handeling ongecontroleerd.',
+      why: 'De herhaalprocedure vangt het verkeerde station of de verkeerde schakelaar op voordat het te laat is: de ontvanger herhaalt de hele opdracht, de zender bevestigt, en pas dan wordt hij uitgevoerd. Alleen het station laten herhalen is niet genoeg: dat laat de ring en de handeling ongecontroleerd.',
     },
     {
       id: 'b37',
@@ -434,7 +428,7 @@ export default {
       options: ['De hoofdbeveiliging midden in die tijd zetten en af en toe een uitschakeling accepteren die de hele streng meeneemt, buren inbegrepen', 'De hoofdbeveiliging op dezelfde tijd zetten als het relais van de netbeheerder, zodat beide een fout samen opruimen en niemand op de ander wacht', 'De vertraging van de hoofdbeveiliging weghalen, zodat zij eerder afschakelt dan al het andere in de fabriek', 'De instellingen samen afspreken en de tijd vergroten door de uitgaande strengen te versnellen of met relais die met elkaar communiceren'],
       answer: 'De instellingen samen afspreken en de tijd vergroten door de uitgaande strengen te versnellen of met relais die met elkaar communiceren',
       close: 'De hoofdbeveiliging midden in die tijd zetten en af en toe een uitschakeling accepteren die de hele streng meeneemt, buren inbegrepen',
-      why: 'Als het venster kleiner is dan de toleranties, is elke instelling daarbinnen af en toe niet selectief. De uitweg is het venster vergroten: snellere uitgaande strengen, een snellere vorm van beveiliging, of relais die via een communicatieverbinding met elkaar praten en snel afschakelen zonder selectiviteit te verliezen, af te spreken met de netbeheerder, die ook selectief moet blijven. Af en toe een uitschakeling van de streng accepteren is de runner-up: het werkt tot de eerste fout, en dan vallen de buren uit.',
+      why: 'Als het venster kleiner is dan de toleranties, is elke instelling daarbinnen af en toe niet selectief. De uitweg is het venster vergroten: snellere uitgaande strengen, een snellere beveiliging, of relais die met elkaar communiceren, af te spreken met de netbeheerder. Af en toe een uitschakeling accepteren is alleen verdedigbaar als afgesproken overbrugging, want ook de buren vallen uit.',
     },
   ],
 };

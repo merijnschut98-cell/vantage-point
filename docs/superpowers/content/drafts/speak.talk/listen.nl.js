@@ -174,16 +174,16 @@ export default {
           ],
           answer: '“Het hout is twee keer veranderd, en vrijdag bleef vrijdag. Klopt dat?”',
           close: '“De klant koos eerst eiken, daarna teak en nu weer eiken. Klopt dat?”',
-          why: 'Het knelt tussen het wisselen en de vrijdag, en deze zin heeft allebei. De drie soorten hout op een rij klopt ook, maar daar mist de vrijdag. Dat hij het niet redt, heeft hij niet gezegd.',
+          why: 'Het knelt tussen het wisselen en de vrijdag, en deze zin heeft allebei. De drie soorten hout op een rij klopt ook, en is de beste als je alleen de bestelling wilt nalopen. Maar daar mist de vrijdag, en daar eindigde hij mee. Dat hij het niet redt, heeft hij niet gezegd.',
         },
       ],
       practice: [
         {
-          q: 'De bakker zucht: “Die kassa weer.” Zet het gesprek in de goede volgorde.',
+          q: 'De bakker moppert: “Die kassa weer.” Zet het gesprek dat volgt in de goede volgorde.',
           kind: 'order',
           hint: 'Waar hoor je iets verbeteren, en wat moet daar dus voor zitten?',
           items: [
-            'Je kijkt hem aan en wacht tot hij is uitgepraat',
+            'Je luistert tot hij klaar is met mopperen',
             '“Je kassa is kapot, en nu reken je alles uit je hoofd. Klopt dat?”',
             '“Rekenen doet hij nog. Alleen de bon komt er niet meer uit.”',
             '“Ah, en wie een bon wil, krijgt hem van jou met de pen.”',
@@ -338,7 +338,7 @@ export default {
           why: 'Ze kan nu ja zeggen, of “nee hoor, ik zag het aankomen”. “Je bent teleurgesteld” is misschien raak, maar je vertelt haar wat ze voelt en hoe je haar betrapt hebt. Met “nuchter” geloof je haar woorden en mis je de tekening.',
         },
         {
-          q: 'Een collega werkte drie maanden aan een poster. “Mijn naam is er afgehaald.” Zijn stem trilt. Welk antwoord is even groot als wat je hoort?',
+          q: 'Een collega werkte drie maanden aan een poster en zegt met trillende stem: “Mijn naam is er afgehaald.” Welk antwoord past bij hoe hard dit hem raakt?',
           hint: 'Leg de zinnen op volgorde van klein naar groot.',
           options: [
             '“Dat is best wel jammer voor je, hè?”',
@@ -743,7 +743,7 @@ export default {
           why: 'Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet, dus aan Loes valt er niets te vertellen. En vraag je de groep om een klacht, dan moet hij de enige zijn die er een heeft.',
         },
         {
-          q: 'Een projectgroep praat een half uur over nieuwe stellingen. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat doe je?',
+          q: 'Een projectgroep praat een half uur over nieuwe stellingen. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat is het beste?',
           hint: 'Wie moet dit horen, en wie hoeft daar niet bij te zijn?',
           options: [
             'Je zegt het nu, dan hoort iedereen het tegelijk',
@@ -752,7 +752,7 @@ export default {
             'Je vraagt de groep of de datum voor iedereen goed is',
           ],
           answer: 'Je loopt na afloop met hem mee en noemt de week',
-          why: 'Er is tijd, dus hij kan het rustig horen en zelf herstellen. De groep vragen of de datum goed is, lijkt netjes. Maar iedereen weet wie hem koos, dus je hoort vooral “ja hoor”. In een verslag leest hij eroverheen, of net te laat.',
+          why: 'Er is tijd, dus hij kan het rustig horen en zelf herstellen. Nu zeggen is goed als er vandaag besloten wordt. De groep vragen lijkt netjes, maar iedereen weet wie de week koos, dus je hoort vooral “ja hoor”. In een verslag leest hij eroverheen.',
         },
         {
           q: 'Een ploeg bespreekt waarom pakketten te laat weggaan. Het gaat steeds over de lift. Jij zag dat de telling van vier uur elke dag een uur kost, en die noemt niemand. Niemand van de aanwezigen heeft die telling bedacht. Wat zeg je?',
@@ -793,7 +793,7 @@ export default {
           why: 'Jij hebt de eerste fout al op tafel gelegd, en de vraag ligt weer bij hen. “Iedereen maakt fouten” klopt, maar niemand ziet er een van jou. Met die tape geef je zelf het antwoord. En “wie durft er?” maakt van praten een heldendaad.',
         },
         {
-          q: 'Na een lange stilte zegt een uitzendkracht, met de hele ploeg erbij: “Ik weet vaak niet waar ik moet beginnen. Maar dat zal wel aan mij liggen.” Wat zeg je?',
+          q: 'Na een lange stilte zegt een uitzendkracht, met de hele ploeg erbij: “Ik weet vaak niet waar ik moet beginnen. Maar dat zal wel aan mij liggen.” Wat kun je het best zeggen?',
           hint: 'Waar kijken de anderen naar na jouw zin: naar hem, of naar het werk?',
           options: [
             '“Dat ligt echt niet aan jou, joh. Je doet het hartstikke goed.”',
@@ -823,13 +823,13 @@ export default {
           why: 'Een briefje of de koffie kan iemand laten lopen, en niemand merkt het. “Zeg het maar gerust” klinkt warm, maar wie nu zwijgt, zegt eigenlijk dat hij zich niet op zijn gemak voelt. Dat is ook iets zeggen.',
         },
         {
-          q: 'Kerstavond. Iedereen prijst de soep van papa, naar het recept van oma. Alleen oma zegt niets. Zet het vervolg in de goede volgorde.',
+          q: 'Kerstavond. Iedereen prijst de soep van papa, naar het recept van oma. Alleen oma zegt niets, en jij wilt weten waarom. Zet in de goede volgorde wat er dan gebeurt.',
           kind: 'order',
           hint: 'Wat heb je van oma nodig voordat papa iets mag weten?',
           items: [
             '“Oma, het is jouw recept. Is er iets wat we moeten weten? Mag ook straks.”',
-            '“Nee hoor, kind. Eet maar lekker door.”',
-            'In de keuken fluistert ze: “Er zit geen foelie in.”',
+            '“Er is niets, kind. Eet maar lekker door.”',
+            'Later, in de keuken, fluistert ze: “Er zit geen foelie in.”',
             '“Mag ik dat aan papa vertellen?”',
             'Papa krijgt een potje foelie, en vraagt niet van wie',
           ],

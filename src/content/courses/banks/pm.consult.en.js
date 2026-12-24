@@ -119,7 +119,6 @@ export default {
       topic: 'offer',
       level: 3,
       source: { lesson: 'pm.consult.valuefee', quote: 'The part of a fee that depends on a measured result.' },
-      kind: 'best',
       q: 'A consultant proposes a fee of which 40% is a success fee on savings that she helps to calculate. Which safeguard for her independence is best?',
       options: [
         'Agree in writing, before the work starts, that the client’s controller sets the method and does the calculation',
@@ -128,7 +127,6 @@ export default {
         'Round savings figures down by a tenth, so that the client sees a cautious claim, however the project turns out'
       ],
       answer: 'Agree in writing, before the work starts, that the client’s controller sets the method and does the calculation',
-      close: 'Add a sentence to the final report stating that part of her fee depends on the savings, so that readers can see the interest',
       why: 'The risk is that your income depends on a number you help to measure. The cleanest safeguard takes the measuring out of your hands: the method is agreed before the work and the client’s controller does the calculation. Disclosure at the end, review by your own firm and a self-imposed discount all leave you in control of the number.'
     },
     {
@@ -152,7 +150,6 @@ export default {
       topic: 'offer',
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'The lowest bid you will accept; below it you decline.' },
-      kind: 'best',
       q: 'It is the end of the year. A firm 16-day assignment at €1,300 a day is waiting for you in the same weeks, and a new client asks for a fixed bid on a job of about 16 days, with a visible risk of overrun. What is the best way to set your walk-away price for the new bid?',
       options: [
         'At your usual day rate times 16 days, because a bid below your rate sets a precedent for later talks with this client',
@@ -161,7 +158,6 @@ export default {
         'At what the firm assignment pays for those weeks, plus a premium for the risk in the new bid'
       ],
       answer: 'At what the firm assignment pays for those weeks, plus a premium for the risk in the new bid',
-      close: 'At your usual day rate times 16 days, because a bid below your rate sets a precedent for later talks with this client',
       why: 'Your walk-away price follows from your alternatives: here €20,800 for the same weeks, without overrun risk. The new bid has to beat that after you have priced its risk, or you decline. Your usual rate, the client’s budget and your last bid say nothing about what you give up by saying yes.'
     },
     {
@@ -179,7 +175,7 @@ export default {
       ],
       answer: 'A fixed price for a first phase of 10 days, then time and materials with a not-to-exceed amount set from what you found',
       close: 'A fixed price for the full 55 days of the upper estimate, so that the client has a certain bill and you carry the unknown',
-      why: 'With a range this wide, a flat price is a bet. A short fixed first phase, then time and materials against a ceiling based on what you learned, gives the finance director her ceiling without you carrying the whole unknown. A 55-day price is safe for you but expensive for the client, and an open day rate has no ceiling at all.'
+      why: 'With a range this wide, a flat price is a bet. A short fixed first phase, then time and materials against a ceiling based on what you learned, gives the finance director her ceiling without you carrying the whole unknown. A 55-day price is expensive, and wins only if she wants certainty above all.'
     },
     {
       id: 'b11',
@@ -249,14 +245,13 @@ export default {
       ],
       answer: 'Expert: take the problem, find the cause and deliver the fix yourself, and explain it afterwards',
       close: 'Collaborative: set up a working group with store managers and the IT team and build the solution together over several weeks',
-      why: 'Block favours the collaborative role, but the expert role is fine when the client lacks both the knowledge and the time, as in a crisis. A working group or a joint search takes weeks, and acting only as a pair of hands leaves your own knowledge unused.'
+      why: 'It has to work before the weekend, and only you know how the integration works. Then you fix it yourself and explain it afterwards. Block prefers collaborating, and that is also the best role once there are weeks to do it in. As an extra pair of hands your knowledge stays unused.'
     },
     {
       id: 'b15',
       topic: 'advisor',
       level: 2,
       source: { lesson: 'pm.consult.roles', quote: 'A helper who helps the client see and solve his own problem (Schein).' },
-      kind: 'best',
       q: 'A hospital director asks you to “look at why discharge takes so long”. In the first hour you notice that the ward nurses and the doctors describe the problem very differently. Which next step fits a process consultant best?',
       options: [
         'Study a week of discharge data on your own, and then present the director with your diagnosis of which group causes the delay',
@@ -265,7 +260,6 @@ export default {
         'Offer to take over the discharge planning for a month, so that the wards can carry on with their own work undisturbed'
       ],
       answer: 'Ask the nurses and the doctors to each draw the discharge steps as they see them, and compare the drawings together',
-      close: 'Study a week of discharge data on your own, and then present the director with your diagnosis of which group causes the delay',
       why: 'A process consultant helps the client see and solve the problem themselves. Letting both groups draw their own picture and compare them does that, and shows where the views split. Presenting a diagnosis is the doctor role, a benchmark is expert information, and taking over the planning is a pair of hands.'
     },
     {
@@ -273,7 +267,6 @@ export default {
       topic: 'advisor',
       level: 3,
       source: { lesson: 'pm.consult.resistance', quote: 'Agreeing to everything without acting on it; a form of resistance that looks like support.' },
-      kind: 'best',
       q: 'Three weeks ago you presented your findings to the finance director of a regional hospital group. She said: “Excellent, we agree with all of it, let’s implement.” Since then you have seen no change in the rosters, and she answers your emails briefly. What is the best next step?',
       options: [
         'Send her a written reminder with the action list, the owners and the deadlines that were agreed in the meeting, and copy her assistant',
@@ -282,7 +275,6 @@ export default {
         'Ask for a short one-to-one and say: “We agreed on everything, but I see no change yet. What makes it hard to start?”'
       ],
       answer: 'Ask for a short one-to-one and say: “We agreed on everything, but I see no change yet. What makes it hard to start?”',
-      close: 'Send her a written reminder with the action list, the owners and the deadlines that were agreed in the meeting, and copy her assistant',
       why: 'Agreeing to everything and then changing nothing is nodding along, a form of resistance that looks like support. More logic or more pressure tends to make it worse. Name what you see in neutral words, ask what makes starting hard, and then let her answer.'
     },
     {
@@ -334,7 +326,6 @@ export default {
         lesson: 'pm.consult.humble',
         quote: 'A small step taken together, after which you watch the effect and decide the next one.'
       },
-      kind: 'best',
       q: 'The COO of a retail chain asks you for a plan to “fix morale and performance in the stores”. You suspect a mess: results vary by region, managers keep changing and nobody agrees on the cause. Which proposal fits Schein’s way best?',
       options: [
         'A programme of six months in four phases, with the plan fixed up front so that the COO can see the end state',
@@ -343,7 +334,6 @@ export default {
         'A leadership workshop to agree the target culture, followed by a rollout of the workshop results across the whole chain'
       ],
       answer: 'Two weeks in three very different stores, then one small trial that the COO and you choose together, and a review of what it did',
-      close: 'A survey of the 4,000 employees first, so that the diagnosis rests on complete, reliable data from the stores before anything is changed',
       why: 'In a mess you cannot predict the effect of a big plan, so you take a small step together, watch what it does and choose the next one; the step itself is part of the diagnosis. A fixed programme or a full survey assumes the problem holds still, and rolling out a workshop result skips the watching.'
     },
     {
@@ -351,7 +341,6 @@ export default {
       topic: 'advisor',
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'build a personal level 2 relationship, ask humbly and take small adaptive moves' },
-      kind: 'best',
       q: 'You have built a warm, personal relationship with the CEO of a client. Now your analysis shows that their flagship project will miss its target by a wide margin. Which approach is best?',
       options: [
         'Tell them privately and plainly, with the facts, using the trust you have built, and then discuss what to do',
@@ -360,7 +349,6 @@ export default {
         'Ask a colleague to bring the message, because you are too close to them to be objective'
       ],
       answer: 'Tell them privately and plainly, with the facts, using the trust you have built, and then discuss what to do',
-      close: 'Put it in the next steering group report, with the full table of figures, and let the numbers speak for themselves in the meeting',
       why: 'Closeness makes bad news harder to bring, but a Level 2 relationship is exactly what lets you say it plainly and in private. The report would surprise them in public, a hint leaves it unsaid, and handing it to a colleague gives up the relationship you built for this moment.'
     },
     {
@@ -445,7 +433,6 @@ export default {
       topic: 'ethics',
       level: 2,
       source: { lesson: 'pm.consult.data', quote: 'Replacing names with codes so people can’t be identified directly.' },
-      kind: 'best',
       q: 'Your project has ended. On your laptop are the client’s stop logs, pseudonymised with codes. The agreement says to delete data at the end, but you would like to keep them to test a forecasting model for another client. What is the best action?',
       options: [
         'Delete them as agreed, and ask the client in writing if you want to keep anything',
@@ -454,7 +441,6 @@ export default {
         'Pass them on to the other client without the codes, so that it can compare its own stops with them'
       ],
       answer: 'Delete them as agreed, and ask the client in writing if you want to keep anything',
-      close: 'Keep them in an encrypted folder in your own cloud storage, where you hold the key',
       why: 'The agreement says where data lives and when it goes, and what you learn at one client stays there. Pseudonymised data can still be traced back to people, and a private cloud is not where the agreement lets the data live. If you want to keep or reuse anything, ask the client in writing first.'
     },
     {
@@ -472,7 +458,7 @@ export default {
       ],
       answer: 'Run them only if the director either tells the planners beforehand what the plan may mean for jobs, or holds the interviews until the director can',
       close: 'Refuse the assignment, because the planners are being kept in the dark about what the interviews are really for, and you cannot take part in that',
-      why: 'Two legitimate values clash: your confidence to the director and honesty to the planners. Going ahead with the director’s wording makes you part of the misleading, and a quiet warning breaks the director’s confidence. Refusing at once ends the conversation before the director has had a choice. What serves both is a real choice for the director: say beforehand what the plan may mean, or wait until the director can.'
+      why: 'Two legitimate values clash: your confidence to the director and honesty to the planners. The director’s wording makes you part of the misleading, and a quiet warning breaks their confidence. What serves both is a real choice for the director: say beforehand what the plan may mean, or wait. Refusing wins once they turn down both.'
     },
     {
       id: 'b27',
@@ -498,7 +484,6 @@ export default {
       topic: 'ethics',
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'Ending your part in an assignment because you can’t stand behind what is asked.' },
-      kind: 'best',
       q: 'You write the final report for a manufacturer’s board. The sponsor’s new shift plan missed its target at three of the four pilot sites. The sponsor accepts your report but asks you to change “three of the four sites” to “most sites” in the summary. The table with all four sites stays in the appendix. What is the best response?',
       options: [
         'Withdraw: once the sponsor edits your wording, the report is no longer yours and you cannot stand behind it any more',
@@ -507,7 +492,6 @@ export default {
         'Insist on “three of the four sites” word for word in the summary, and say that you will otherwise stop working on the report'
       ],
       answer: 'Accept “most sites”, because it is still true, and keep the full table with the four sites in the appendix',
-      close: 'Insist on “three of the four sites” word for word in the summary, and say that you will otherwise stop working on the report',
       why: 'Withdrawing is the last step, and most conflicts end earlier. “Most sites” is a fair description of three out of four, and the table shows the facts, so you can stand behind it. Dropping the table would hide the evidence, and an ultimatum over a wording you can accept escalates a dispute that is not there.'
     },
     {
@@ -515,7 +499,6 @@ export default {
       topic: 'ethics',
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'No public fight, no stories at the next networking event.' },
-      kind: 'best',
       q: 'You withdrew from an assignment after a disagreement over a report. Months later, a journalist writing about the consulting trade asks why you left that assignment. What is the best answer?',
       options: [
         'A short version of what happened with the names left out, since a reader cannot tell which client it was about',
@@ -524,7 +507,6 @@ export default {
         'The story off the record, after they have promised that it will not be printed'
       ],
       answer: 'That you do not discuss a former client’s affairs, and that the assignment was not the right fit in the end',
-      close: 'A short version of what happened with the names left out, since a reader cannot tell which client it was about',
       why: 'Confidentiality continues after you leave. Even without names, readers can often tell who is meant, and “off the record” protects nothing once you have said it. A short, neutral answer keeps your name and the client’s information safe.'
     },
     {
@@ -569,7 +551,6 @@ export default {
       topic: 'grow',
       level: 1,
       source: { lesson: 'pm.consult.account', quote: 'Unpaid contact after a project to check the result holds, without a pitch.' },
-      kind: 'best',
       q: 'Four months after you finished a project, the client’s finance controller e-mails you: could you “quickly” rebuild the savings tracker for two new production lines? You estimate it would take four days. What is the best way to handle it?',
       options: [
         'Build it over a few evenings and send it as a thank-you for a good relationship',
@@ -578,7 +559,6 @@ export default {
         'Explain that you do not take on work once a project has been closed'
       ],
       answer: 'Give her half an hour of pointers by phone, and offer to build it properly as a short paid job',
-      close: 'Send a quote for four days at your usual day rate the same day, without first asking what she needs',
       why: 'A short call of pointers is goodwill and belongs to follow-up; four days are work, and doing them for free teaches the client that your time costs nothing. A short paid job keeps the door open for both sides. Quoting at once without asking what she needs is a sales call, and refusing closes the way to the next project.'
     },
     {
@@ -586,7 +566,6 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'The days a client pays for, usually 120–140 a year for an independent.' },
-      kind: 'best',
       q: 'You aim for a yearly revenue of €175,000 at €1,400 a day. You have about 210 working days, and selling, admin and learning will take 40% of them. Which conclusion about the numbers is best?',
       options: [
         'It is easy: the 210 days available leave plenty of room for the 125 billable days that you need',
@@ -595,7 +574,6 @@ export default {
         'It is just possible, with no slack: you need 125 billable days and can bill about 126 of them'
       ],
       answer: 'It is just possible, with no slack: you need 125 billable days and can bill about 126 of them',
-      close: 'It is easy: the 210 days available leave plenty of room for the 125 billable days that you need',
       why: 'With 40% non-billable, 60% of 210 days is left: about 126 billable days. €175,000 divided by €1,400 is 125 days, which is just within your capacity, with no room for sickness, a late start or a quiet month. So the plan needs a higher rate, a lower target or more days.'
     },
     {
@@ -603,7 +581,6 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'A one-page story of a project with numbers before and after, used with permission.' },
-      kind: 'best',
       q: 'You are collecting case histories for your practice. Which line, to be used with the client’s permission, is the best?',
       options: [
         'Order picking at a 250-person warehouse: 4.8 to 3.1 minutes per order in five months by regrouping pick zones; “it stuck”, says the operations director',
@@ -612,7 +589,6 @@ export default {
         'Order picking at a 250-person warehouse now takes 3.1 minutes per order, the best in the group, since we introduced our own five-step method there in the spring'
       ],
       answer: 'Order picking at a 250-person warehouse: 4.8 to 3.1 minutes per order in five months by regrouping pick zones; “it stuck”, says the operations director',
-      close: 'Order picking at a 250-person warehouse now takes 3.1 minutes per order, the best in the group, since we introduced our own five-step method there in the spring',
       why: 'A strong case gives the situation and the result in numbers, before and after, what you did, and a sentence from the client. Activity figures say what you did, not what changed; a claim without a starting point cannot be checked; and an end figure alone, without a before or a client’s word, proves little.'
     },
     {
@@ -620,7 +596,6 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'The share of your proposals that turn into work, such as one in three.' },
-      kind: 'best',
       q: 'In March you have four proposals out and none in preparation. Your win rate is one in four, and to stay fully booked you need a new project to start every month. Which conclusion is best?',
       options: [
         'Four proposals cover the next four months, so there is no need to write more now',
@@ -629,7 +604,6 @@ export default {
         'Raise your day rate on the open proposals, so that the one you win pays for the empty months as well'
       ],
       answer: 'Expect about one win, so a gap is likely around a quarter from now unless you write more proposals now',
-      close: 'Wait for the four answers before you decide whether to write more proposals, so that no time goes into proposals you may not need',
       why: 'With one win in four, four proposals give you about one project, not four. A dip in the pipeline shows as empty months about a quarter later, so the time to write proposals is now. Waiting costs weeks, and a higher rate lowers your win rate even further.'
     },
     {
@@ -682,7 +656,6 @@ export default {
       topic: 'grow',
       level: 3,
       source: { lesson: 'pm.consult.thought', quote: 'Giving your ideas away freely, because clients hire you to apply them.' },
-      kind: 'best',
       q: 'A prospect says: “Why would I pay you for the assessment template? You give it away in your article.” What is the best reply?',
       options: [
         'You are right, I will take the template out of the article and offer it to clients',
@@ -691,7 +664,6 @@ export default {
         'The template is the easy part; the work is filling it with your own data and getting your people to act on it'
       ],
       answer: 'The template is the easy part; the work is filling it with your own data and getting your people to act on it',
-      close: 'The template in the article is a simplified version; the complete template is part of the paid method I use with clients',
       why: 'Giving ideas away is the point of thought leadership: clients pay you to apply them to their situation, not to hear them. Making the free version look smaller or hiding methods turns generosity into a teaser, and withdrawing the template admits that the article had no value.'
     },
     {
@@ -716,7 +688,6 @@ export default {
       topic: 'grow',
       level: 4,
       source: { lesson: 'pm.consult.scale', quote: 'The share of your revenue that comes from your biggest client.' },
-      kind: 'best',
       q: 'Your yearly revenue is €210,000. Your biggest client pays €84,000 and your second €60,000. Which conclusion is best?',
       options: [
         'It is fine: the usual warning level is half of your revenue, and at 40% you are comfortably below that level of concern',
@@ -725,7 +696,6 @@ export default {
         'At 40% you are above the one-third rule of thumb, so start bringing it down, because it makes saying no harder'
       ],
       answer: 'At 40% you are above the one-third rule of thumb, so start bringing it down, because it makes saying no harder',
-      close: 'It is fine: the usual warning level is half of your revenue, and at 40% you are comfortably below that level of concern',
       why: '€84,000 is 40% of €210,000. The common rule of thumb says one client above about a third is a risk, and certainly above half, because losing it hurts and saying no to it gets hard, which costs independence. The rule looks at your biggest client, not at two clients added together. It is a rule of thumb, not a law, and false self-employment depends on how you work, not on a percentage.'
     },
     {
@@ -749,7 +719,6 @@ export default {
       topic: 'ethics',
       level: 1,
       source: { lesson: 'pm.consult.independence', quote: 'A situation where your own gain could bend the advice you give.' },
-      kind: 'best',
       q: 'A client asks you whether it should extend its contract with an IT supplier. Your own firm earns a fee from that same supplier for an unrelated project. What is the best way to handle this?',
       options: [
         'Give the advice that the data supports and mention nothing, since the other project has no bearing on this question',
@@ -758,7 +727,6 @@ export default {
         'Decline to advise the client on the extension, since your firm earns from the supplier and the client could not be sure of your motives'
       ],
       answer: 'Tell the client in writing about your firm’s project for the supplier before you advise, then give your advice with the reasoning',
-      close: 'Give the advice that the data supports and mention nothing, since the other project has no bearing on this question',
       why: 'Your firm’s income from the supplier is a link that could bend your advice, or look as if it does. Disclose it in writing before you advise, and let the client weigh your advice knowing the link. Sound advice is still not independent while the link stays hidden; a deliberately negative answer bends the advice the other way, and declining takes away advice that the client needs.'
     }
   ],

@@ -5,9 +5,9 @@ export default {
   v: 1,
   title: 'Het omstelproject dat stil valt',
   opening: {
-    scene: 'Je leidt als Lean-consultant sinds acht weken een omstelproject bij een spuitgieterij van kunststof verpakkingen in Noord-Brabant, 180 mensen. Het charter, getekend door operationsmanager Hans: de omsteltijd op lijn 4 in twaalf weken van gemiddeld 90 naar 45 minuten. De nulmeting is klaar: gemiddeld 92 minuten over 20 omstellingen, van 70 tot 140. Van de laatste vier workshops gingen er twee niet door. Op de gang houdt Hans je staande.',
+    scene: 'Je leidt als Lean-consultant sinds acht weken een omstelproject bij een spuitgieterij van kunststof verpakkingen in Noord-Brabant, 180 mensen. De projectopdracht, getekend door operationsmanager Hans: de omsteltijd op lijn 4 in twaalf weken van gemiddeld 90 naar 45 minuten. De nulmeting is klaar: gemiddeld 92 minuten over 20 omstellingen, van 70 tot 140. Van de laatste vier workshops gingen er twee niet door. Op de gang houdt Hans je staande.',
     known: [
-      'Het charter en de nulmeting.',
+      'De projectopdracht en de nulmeting.',
       'Lijn 4 draait sinds het voorjaar ook op zaterdag.',
       'Het team krijgt steeds minder tijd voor het project.',
     ],
@@ -98,8 +98,8 @@ export default {
           why: 'Het voorstel vraagt minder mensen, spaart wie voor de audit nodig is en heeft een besluitmoment. Met de zaterdagdienst op lijn 4 kan het laten zien waar geld zit, zonder een bedrag te beloven dat je niet kent.',
           then: '"Vier weken," zegt Hans. "Dan wil ik iets zien."' },
         { id: 'b', tier: 'risky', sets: ['charter'],
-          text: 'Vasthouden aan het charter: de mensen zijn toegezegd, en met halve inzet haal je de 45 minuten niet.',
-          why: 'Je hebt gelijk over de inzet, maar het charter is afgesproken in een andere situatie. Iemand aan papier houden levert hooguit meegaandheid op, geen steun. En zijn nieuwe probleem raak je niet.',
+          text: 'Vasthouden aan de projectopdracht: de mensen zijn toegezegd, en met halve inzet haal je de 45 minuten niet.',
+          why: 'Je hebt gelijk over de inzet, maar de projectopdracht is afgesproken in een andere situatie. Iemand aan papier houden levert hooguit meegaandheid op, geen steun. En zijn nieuwe probleem raak je niet.',
           then: 'Hans "kijkt wat hij kan doen".' },
       ],
     },

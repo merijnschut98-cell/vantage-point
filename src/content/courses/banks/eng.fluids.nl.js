@@ -146,7 +146,6 @@ export default {
         lesson: 'eng.fluids.valves',
         quote: 'Experts discussiëren over het eindorgaan: een klep regelt snel en fijn; een toerenregeling (volgend onderwerp) verspilt minder.'
       },
-      kind: 'best',
       q: 'Een pomp tilt water naar een tank 40 m hoger. Het grootste deel van het jaar draait hij op deellast, en een regelklep in de persleiding verstookt veel druk. De fabriek overweegt een frequentieregelaar in plaats van het smoren, en een leverancier zegt dat het vermogen met de derde macht van het toerental daalt. Wat is het beste oordeel?',
       options: [
         'Een regelaar bespaart een deel van het klepverlies, maar de pomp moet nog steeds de lift halen, dus de besparing is kleiner dan de derdemachtswet zegt',
@@ -155,7 +154,6 @@ export default {
         'Houd de klep: die regelt fijner dan een regelaar en verstookt op deellast geen extra energie'
       ],
       answer: 'Een regelaar bespaart een deel van het klepverlies, maar de pomp moet nog steeds de lift halen, dus de besparing is kleiner dan de derdemachtswet zegt',
-      close: 'Een regelaar bespaart niets, want een pomp die water naar een tank tilt moet op vol toerental draaien, wat het debiet ook is',
       why: 'Bij een grote statische opvoerhoogte kan het toerental maar beperkt omlaag voordat het debiet instort, want de pomp moet de hoogte van de lift nog steeds halen. De derdemachtswet geldt voor een systeem dat alleen uit wrijving bestaat. Hier haalt een regelaar wel een deel terug van wat de klep op deellast verstookt, maar duidelijk minder dan de leverancier zegt, dus vraag om de besparing uit de echte systeemkarakteristiek. Veel fabrieken combineren een regelaar die de druk instelt met een klep voor het laatste beetje bijregelen.'
     },
     {
@@ -194,7 +192,7 @@ export default {
       ],
       answer: 'Bouw de parallelle leiding: het debiet verdeelt zich over twee leidingen, dus de drukval zakt naar een fractie en er gaat geen productie verloren',
       close: 'Vervang de leiding door een grotere diameter: de drukval daalt het meest en de pomp heeft jaren lang de minste energie nodig',
-      why: 'Wrijving volgt het debiet in het kwadraat, dus zo’n kwart meer debiet geeft ruim anderhalf keer zoveel wrijving in de oude leiding, meer dan de pomp erbij kan leveren. Twee gelijke leidingen dragen elk de helft van het debiet, dus bij hetzelfde totale debiet zakt de drukval naar zo’n kwart, en zelfs met een kwart meer debiet blijft hij ruim onder de huidige waarde, zonder dat er iets stilstaat. Een grotere leiding lost de drukval ook op, maar kost tien dagen productie. Een sterkere pomp op de oude leiding draait voor de rest van de levensduur op een hoog wrijvingsverlies, en een drukval die meestijgt met het debiet is de bekende lineaire denkfout.'
+      why: 'Twee gelijke leidingen dragen elk de helft van het debiet. De drukval zakt dan tot onder de helft, ook bij het hogere debiet, en de fabriek blijft draaien. Een grotere leiding werkt ook, maar kost tien dagen productie; die wint als de fabriek toch stilligt. Een sterkere pomp blijft betalen voor de hoge wrijving.'
     },
     // ---- pumps: Pompen ----
     {
@@ -378,7 +376,7 @@ export default {
       ],
       answer: 'De waaier afdraaien op de behoefte: het vermogen daalt ongeveer evenveel als met een regelaar, voor een fractie van de kosten, en de vraag blijft gelijk',
       close: 'Een frequentieregelaar op het juiste toerental plaatsen: hetzelfde debiet bij ongeveer hetzelfde vermogen, en hij volgt een latere vraagverandering',
-      why: 'In een circuit met alleen wrijving geeft het afdraaien van de waaier of het even ver terugtoeren van de pomp ongeveer hetzelfde vermogen. De regelaar voegt zo’n 3% verlies toe en kost ongeveer tien keer zoveel; omdat de vraag niet verandert, is er geen deellastvariatie om voor te betalen. Varieerde de vraag door het jaar, dan won de regelaar. Smoren verstookt het overschot in de klep, en ver onder zo’n 70% van de diameter afdraaien kost rendement en geeft ook het debiet niet.'
+      why: 'Met alleen wrijving geeft het afdraaien van de waaier of het even ver terugtoeren van de pomp ongeveer hetzelfde vermogen. De regelaar voegt zo’n 3% verlies toe en kost ongeveer tien keer zoveel. De vraag verandert niet, dus dat verdient zich niet terug. Varieerde de vraag door het jaar, dan won de regelaar. Smoren verstookt het overschot in de klep.'
     },
     {
       id: 'b20',
@@ -536,7 +534,6 @@ export default {
         lesson: 'eng.fluids.lmtd',
         quote: 'Een krappe naderingstemperatuur verkleint de LMTD, dus het oppervlak moet groeien.'
       },
-      kind: 'best',
       q: 'Een warmteterugwinwisselaar is te koop met drie plaatpakketten. Een krappe nadering wint meer warmte terug maar vraagt veel meer plaatoppervlak. De leverancier geeft de eenvoudige terugverdientijd van elke stap: van de ruimste naar de middelste nadering 2 jaar, van de middelste naar de krapste nadering 10 jaar. De fabriek accepteert stappen die zichzelf binnen 5 jaar terugbetalen, zoals de Nederlandse energiebesparingsplicht vraagt, en de wisselaar gaat minstens 15 jaar mee. Wat is de beste keuze?',
       options: [
         'Het ruimste pakket: het heeft het kleinste oppervlak, en extra platen zijn hun prijs niet waard, ook niet de eerste',
@@ -545,7 +542,6 @@ export default {
         'Een willekeurig pakket, want de teruggewonnen warmte is gelijk, welke nadering je ook kiest'
       ],
       answer: 'Het middelste pakket: de extra platen verdienen zich binnen de grens terug, de laatste stap niet',
-      close: 'Het krapste pakket: het wint de meeste warmte terug en de wisselaar gaat minstens 15 jaar mee',
       why: 'De middelste stap verdient zich in 2 jaar terug, binnen de grens van 5; de laatste stap in 10 jaar, erbuiten, ook al gaat de wisselaar 15 jaar mee. Een krappe nadering wint veel warmte terug, maar elke stap kost meer oppervlak voor minder extra warmte. Het ruimste pakket laat een stap met 2 jaar terugverdientijd liggen, en de drie pakketten winnen niet dezelfde warmte terug.'
     },
     {
@@ -706,7 +702,6 @@ export default {
         lesson: 'eng.fluids.steamloss',
         quote: 'Nederlandse fabrieken wegen nu ook e-boilers en warmtepompen af tegen gas; de gas- en stroomprijs beslissen.'
       },
-      kind: 'best',
       q: 'Een leverancier stelt een elektrische ketel voor ter vervanging van een gasgestookte stoomketel: “99% rendement tegen 88%, dus hij moet goedkoper zijn.” Wat is het beste antwoord?',
       options: [
         'Wijs hem af: elektriciteit kan de temperatuur die nodig is om stoom te maken in een ketel niet halen',
@@ -715,7 +710,6 @@ export default {
         'Ga akkoord als de e-boiler langer meegaat, want gas en elektriciteit kosten ongeveer hetzelfde per kWh energie'
       ],
       answer: 'Vergelijk de kosten per eenheid warmte in de stoom: elektriciteit kost per eenheid energie meestal meer dan gas',
-      close: 'Het rendement beslist: een ketel die 1% verspilt maakt goedkopere stoom dan een die 12% verspilt, wat de energieprijs ook is',
       why: 'De kosten per MJ in de stoom zijn de prijs per MJ van de energie gedeeld door het rendement. Een beter rendement van 99% tegen 88% is zo’n 12% waard, veel minder dan het gebruikelijke prijsverschil tussen elektriciteit en gas per eenheid energie. De e-boiler loont als stroom goedkoop is, bijvoorbeeld in overschoturen, of als gas en CO₂ duurder worden; netkosten en belastingen tellen ook mee. In Nederland beslissen de gas- en stroomprijs. Elektrische ketels kunnen wel stoom maken, dus dat bezwaar vervalt.'
     },
     {
@@ -744,7 +738,6 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Voorkom dubbeltellingen tussen projecten die dezelfde kWh claimen.'
       },
-      kind: 'best',
       q: 'Een compressorhuis gebruikt 1.000.000 kWh per jaar. Project A herstelt lekken en is uitgeschreven als 20% besparing. Project B plaatst een toerengeregelde compressor en is uitgeschreven als 15% besparing, ook op het huidige verbruik. De energiemanager telt ze op en meldt 35% besparing. Wat is het beste oordeel?',
       options: [
         'Te hoog: project B bespaart 15% van wat er na project A nog over is, dus het echte totaal ligt onder de twee claims opgeteld',
@@ -753,7 +746,6 @@ export default {
         'Klopt, zodra beide projecten een vol jaar hebben gedraaid, want dan zijn de claims door de rekeningen bevestigd'
       ],
       answer: 'Te hoog: project B bespaart 15% van wat er na project A nog over is, dus het echte totaal ligt onder de twee claims opgeteld',
-      close: 'Klopt: beide claims zijn een percentage van hetzelfde jaarverbruik, dus ze mogen gewoon worden opgeteld tot een besparing van 35%',
       why: 'Zodra project A het verbruik heeft verlaagd, kan project B alleen nog zijn 15% besparen van wat er over is, niet van het oorspronkelijke verbruik. In kWh: A bespaart 200.000 en laat 800.000 over; B bespaart dan 120.000 in plaats van de 150.000 die het claimt. Het echte totaal is 320.000 kWh, niet 350.000, en het verschil van 30.000 kWh is dubbel geteld. Schrijf het tweede project uit ten opzichte van de situatie na het eerste, anders belooft het rapport meer dan de rekeningen laten zien. Een jaar wachten verandert dit niet: de rekeningen laten het lagere totaal zien, en de projecten versterken elkaar hier niet.'
     },
     {
@@ -764,7 +756,6 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Dicht lekken voordat je een nieuwe compressor of ketel dimensioneert, anders koop je capaciteit voor verliezen.'
       },
-      kind: 'best',
       q: 'Een zuivelfabriek plant een nieuwe ketel voor de huidige piekvraag naar stoom. Een condenspotonderzoek vindt defecte potten die een groot deel van die piek verliezen, en blote afsluiters en leidingen verliezen daar nog meer bovenop. Beide reparaties verdienen zich binnen een jaar terug. De leverancier biedt een grote ketel, gedimensioneerd op de huidige piek plus marge, of een kleinere die onder de huidige piek blijft. Wat is het beste plan?',
       options: [
         'Bestel nu de grote ketel en repareer de potten later: de besparing zie je dan terug als lager brandstofverbruik',
@@ -773,7 +764,6 @@ export default {
         'Bestel nu de kleinere ketel en repareer de potten later: dan past hij bij wat de fabriek nodig heeft'
       ],
       answer: 'Repareer eerst potten en isolatie, meet de nieuwe piek en dimensioneer de ketel daarop plus marge',
-      close: 'Repareer de potten nu maar houd de bestelling voor de grote ketel aan, zodat een latere groei van de productie gedekt is',
       why: 'De huidige piek bevat de stoom die door defecte potten en blote leidingen verloren gaat. Na de reparaties is de echte vraag duidelijk lager, en kan de ketel daarop met marge gedimensioneerd worden. Een ketel op de huidige piek koopt capaciteit voor verliezen en draait daarna op lage last, waar zijn rendement daalt. De kleinere ketel die voor de reparaties wordt besteld, zou tot die klaar zijn onder de huidige piek blijven. Los eerst de vraag op, meet opnieuw, dimensioneer dan het aanbod.'
     },
   ],

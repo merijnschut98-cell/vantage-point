@@ -108,14 +108,14 @@ export default {
       "said": "What the security manager says: “Secret recipes are nice, but what really hurts us is a line standing still for three days.”",
       "recall": [
         {
-          "q": "Ransomware encrypts the MES, and nobody can book orders any more. Which property is mainly hit?",
+          "q": "Ransomware encrypts the production system (MES), and nobody can book orders any more. Which property of information security is mainly hit?",
           "options": [
             "The confidentiality of the order data in the MES",
-            "The availability of the system",
+            "The availability of data and systems",
             "The integrity of the recipes in the machines",
             "The safety of the operators on the line"
           ],
-          "answer": "The availability of the system",
+          "answer": "The availability of data and systems",
           "why": "The system does not work when you need it: that is an availability problem, the most feared effect in plants."
         },
         {
@@ -142,7 +142,7 @@ export default {
           "why": "The flaw is the weak spot. The threat is whoever can abuse it; the risk is chance times damage."
         },
         {
-          "q": "Why does integrity often rank next to availability at the top in OT?",
+          "q": "Security is about secrecy, correctness (integrity) and availability. Why does integrity often rank next to availability at the top in the technology of the shop floor (OT)?",
           "options": [
             "Because confidentiality stops mattering in OT once the OT network is separate",
             "Because integrity is the easiest to measure with the monitoring already there",
@@ -153,13 +153,13 @@ export default {
           "why": "A wrong setpoint or a modified PLC program causes scrap, damage or unsafe situations, often without anyone noticing at once."
         },
         {
-          "q": "A new plant manager wants a first security plan. Put the steps in the order the plan should follow.",
+          "q": "A new plant manager makes a first security plan. Put the steps so that each one uses the one before.",
           "kind": "order",
           "items": [
             "Name the systems that stop the line within an hour",
-            "Price an hour of downtime",
-            "Make an honest guess at the chance",
-            "Choose the measures"
+            "Work out what an hour of downtime of those systems costs",
+            "Make an honest guess at the chance of losing that amount",
+            "Choose measures that are worth it against that risk"
           ],
           "why": "Choosing measures only makes sense once you know what stops the line, what that costs and how likely it is."
         },
@@ -385,7 +385,7 @@ export default {
           "why": "Urgency, a nearly right sender and a link that leads elsewhere are the classic signs. A mail about something you know happened is not suspicious by itself."
         },
         {
-          "q": "Match each situation to what it is.",
+          "q": "Attackers try to fool you in different ways. Which name fits each situation best?",
           "kind": "match",
           "pairs": [
             [
@@ -452,10 +452,10 @@ export default {
           "options": [
             "A code you receive by text message and type into the login page",
             "A push notification you approve on your phone",
-            "A physical security key or passkey",
+            "A physical security key or a passkey on your device",
             "An extra password that you enter next to your normal password"
           ],
-          "answer": "A physical security key or passkey",
+          "answer": "A physical security key or a passkey on your device",
           "why": "A key or passkey (FIDO2) is tied to the real web address. A fake site gets nothing usable. Text codes and push approvals can be handed to a fraudster."
         }
       ],
@@ -574,14 +574,14 @@ export default {
         },
         {
           hint: 'The fake site passes on at once whatever you give it. With which kind of proof does that get the attacker nowhere?',
-          "q": "An employee enters the login details on a perfectly copied login page. Which MFA still stops the attacker getting in?",
+          "q": "An employee enters name and password on a perfectly copied login page. Which second login step (MFA) still stops the attacker?",
           "options": [
-            "A key or passkey, tied to the real web address",
+            "A security key or passkey that only works on the real web address",
             "A push notification, because the employee must tap approve personally",
             "A text code, because it goes to the employee’s own phone",
             "No MFA helps: with the right password an attacker gets in"
           ],
-          "answer": "A key or passkey, tied to the real web address",
+          "answer": "A security key or passkey that only works on the real web address",
           "why": "A text code or push can be passed on to the fake site or approved by the employee. A FIDO2 key checks the web address itself."
         },
         {
@@ -596,16 +596,16 @@ export default {
           "why": "Prompts you did not request mean a leaked password. Do not approve, report it, and have the password reset."
         },
         {
-          "q": "Which of these accesses should get MFA first? Select all that apply.",
+          "q": "You do not introduce two-step verification (MFA) everywhere at once. Which accesses get it first? Select all that apply.",
           "kind": "all",
           "options": [
-            "The machine builder’s remote access (VPN) into the plant",
-            "An HMI reachable just from the shop floor itself",
+            "The machine builder’s remote access into the plant",
+            "An operator screen (HMI) reachable just from the shop floor itself",
             "The email accounts of the plant staff",
             "Administrator accounts of the IT systems"
           ],
           "answers": [
-            "The machine builder’s remote access (VPN) into the plant",
+            "The machine builder’s remote access into the plant",
             "The email accounts of the plant staff",
             "Administrator accounts of the IT systems"
           ],
@@ -1025,7 +1025,7 @@ export default {
         },
         {
           hint: 'Of all the parties around a new line, whose work is largely done before your plant is even in the picture?',
-          "q": "What role does the product supplier have under IEC 62443?",
+          "q": "IEC 62443, the standard for securing plant systems, divides responsibility over roles. What does the product supplier do?",
           "options": [
             "He owns the installation and carries the risk",
             "He designs and connects the line on site at the plant",
@@ -1059,17 +1059,17 @@ export default {
           "why": "No measure is perfect. Physical, network, accounts, hardening and monitoring together hold an attacker up if one layer fails."
         },
         {
-          "q": "Put the steps of the packaging line purchase in order.",
+          "q": "A plant buys a new packaging line and wants it secure under IEC 62443, the standard for plant systems. Put the steps in order.",
           "kind": "order",
           "items": [
             "The plant decides which zone the line goes in and how strict it must be",
-            "The requirements for integrator, components and remote access go into the specification (URS)",
-            "Everything is tested at the factory acceptance test"
+            "Requirements for builder, parts and remote access go into the purchase spec",
+            "Everything is checked at the test in the builder’s factory"
           ],
           "why": "The asset owner starts, because the zone and its strictness set the requirements. Those requirements belong in the specification before anything is ordered, and the test at the end checks they were delivered."
         },
         {
-          "q": "Match each party or idea to what it delivers.",
+          "q": "IEC 62443, the standard for securing plant systems, has roles and the idea of defence in depth. What goes with each?",
           "kind": "match",
           "pairs": [
             [
@@ -1078,7 +1078,7 @@ export default {
             ],
             [
               "Service provider",
-              "Builds or maintains the system, as part 2-4 describes"
+              "Builds or maintains the system for the owner"
             ],
             [
               "Product supplier",
@@ -1086,7 +1086,7 @@ export default {
             ],
             [
               "Defence in depth",
-              "Several layers, so one failure does not open everything"
+              "Several layers, so one failure does not open everything up"
             ]
           ],
           "why": "Each IEC 62443 role has its own deliverable, and defence in depth is the idea that no single layer carries the whole defence."
@@ -1211,7 +1211,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A food plant has an office, a DMZ, plant-wide systems (MES, historian), three production lines and an ammonia cooling plant with a safety system.\n\nStep 1, zones: office, DMZ, plant systems, line 1, line 2, line 3, cooling with safety system: seven zones. Step 2, conduits: office–DMZ, DMZ–plant systems, plant systems to each line (three), plant systems–cooling: six conduits. Step 3: the cooling only sends measurements out, so it gets a data diode. Step 4: for each conduit, note which ports and which direction."
+            "text": "A food plant has an office, a DMZ, plant-wide systems (MES, historian), three production lines and an ammonia cooling plant with a safety system.\n\nStep 1, zones: office, DMZ, plant systems, line 1, line 2, line 3, cooling, safety system of the cooling: eight zones. Step 2, conduits: office–DMZ, DMZ–plant systems, plant systems to each line (three), plant systems–cooling, cooling–safety system: seven conduits. Step 3: the cooling only sends measurements out, so it gets a data diode. Step 4: for each conduit, note which ports and which direction."
           },
           "ask": [
             "r1"
@@ -1237,7 +1237,7 @@ export default {
       "said": "What the OT engineer says: “Nice drawing, but the service technician just plugs a laptop into the line 2 switch. That is a conduit too.”",
       "recall": [
         {
-          "q": "Under IEC 62443-3-2, what is the first step in dividing into zones?",
+          "q": "IEC 62443, the standard for securing plant systems, divides a network into zones (shielded parts). What is the first step in doing that?",
           "options": [
             "Buying a firewall for the production lines with the most PLCs",
             "Replacing the line’s PLCs with newer models that have security built in",
@@ -1283,7 +1283,7 @@ export default {
           "why": "A data diode lets measurements out, for example, but nothing can get back into the zone."
         },
         {
-          "q": "Which of these get a zone of their own, or are kept apart from the rest? Select all that apply.",
+          "q": "You divide a plant network into shielded zones. Which of these get a zone of their own, or are kept apart? Select all that apply.",
           "kind": "all",
           "options": [
             "The safety system (SIS) of the plant",
@@ -1296,10 +1296,10 @@ export default {
             "Wireless devices on the plant floor",
             "Devices of outside parties"
           ],
-          "why": "A safety system, wireless devices, service laptops and outside parties each carry their own risk. Devices with the same function, risk and owner belong together."
+          "why": "A safety system, wireless devices and outside parties each carry their own risk. Devices with the same function, risk and owner belong together."
         },
         {
-          "q": "Put the steps of the zone method in order.",
+          "q": "IEC 62443 describes how to divide a plant network into zones and connections. Put the steps in order.",
           "kind": "order",
           "items": [
             "Define the system under consideration",
@@ -1355,7 +1355,7 @@ export default {
       "title": "Security levels: how strict per zone",
       "pre": [
         {
-          "q": "What is the difference between security level 2 and 3 in IEC 62443?",
+          "q": "IEC 62443, the standard for securing plant systems, has security levels (SL). What is the difference between SL 2 and SL 3?",
           "options": [
             "SL 3 is for zones with a firewall, SL 2 for zones without one",
             "SL 3 requires a second firewall and a stronger password per zone",
@@ -1459,7 +1459,7 @@ export default {
       "recall": [
         {
           hint: 'The supplier states this number before the component is in your plant. What can the supplier know at that moment, and what not?',
-          "q": "A supplier quotes the capability level (SL-C) of its component. What does that number tell you about your installation?",
+          "q": "IEC 62443 works with security levels. A supplier quotes the capability level (SL-C) of its component. What does that number tell you about your installation?",
           "options": [
             "The level your zone has really reached in practice",
             "The number of attacks the component stops per year",
@@ -1470,57 +1470,57 @@ export default {
           "why": "Capability is what the product can do. What your zone reaches (SL-A) also depends on settings and the rest of the zone."
         },
         {
-          "q": "An OT engineer reports on a cell zone: above target on system integrity and resource availability, below target on data confidentiality. A manager says: “On balance we meet the target.” What is the right reply?",
+          "q": "IEC 62443 works with target levels for security. A production cell is above target on integrity and availability, and below it on keeping data secret. A manager says: “On balance we meet the target.” What is the right reply?",
           "options": [
             "Agreed: two above target make up for one below it, so the zone passes",
             "Agreed: a plant puts availability first, so a confidentiality gap does not count",
-            "Not so: a requirement is met or missed on its own, so confidentiality is still a gap",
+            "Not so: a requirement is met or missed on its own, so secrecy is still a gap",
             "Not so: a zone is rated at its weakest point, so the other two drop to that level too"
           ],
-          "answer": "Not so: a requirement is met or missed on its own, so confidentiality is still a gap",
+          "answer": "Not so: a requirement is met or missed on its own, so secrecy is still a gap",
           "hint": "What does strength in one area do for another?",
           "why": "A security level is a row of seven, and each foundational requirement has its own target and achieved level. Extra strength in integrity or availability does nothing to keep data secret, so that gap stays and needs its own measure."
         },
         {
           "q": "A buyer asks what kind of attacker a zone with security level 2 is designed for. What do you answer?",
           "options": [
-            "A deliberate attacker with simple means",
+            "A deliberate attacker who uses only simple means",
             "A state as attacker, with extensive resources and plenty of patience",
             "A technician who accidentally plugs in the wrong laptop",
             "A group with deep knowledge of this installation and its weak spots"
           ],
-          "answer": "A deliberate attacker with simple means",
+          "answer": "A deliberate attacker who uses only simple means",
           "why": "SL 1 is accidental, SL 2 deliberate but simple, SL 3 sophisticated with OT knowledge, SL 4 with extensive resources."
         },
         {
-          "q": "A supplier says: “Our PLC is certified for SL 2, so your zone now reaches SL 2.” What is wrong with that?",
+          "q": "A supplier says: “Our PLC is certified for security level 2, so your zone now reaches level 2 as well.” What is wrong with that?",
           "options": [
             "PLCs cannot be certified under IEC 62443",
-            "A component’s SL-C is not the zone’s SL-A",
+            "What one component can do is not yet what the whole zone reaches",
             "A PLC is outside IEC 62443: the standard is about zones and conduits",
-            "SL 2 is too low for a zone in a plant"
+            "Level 2 is too low for a zone in a plant"
           ],
-          "answer": "A component’s SL-C is not the zone’s SL-A",
+          "answer": "What one component can do is not yet what the whole zone reaches",
           "why": "The achieved level depends on the settings, the other components and the zone’s conduits. A certified PLC with a default password does not reach it."
         },
         {
-          "q": "Which of these are sensible in practice? Select all that apply.",
+          "q": "A plant chooses security levels (1 to 4) for the zones of its network. What is sensible in practice? Select all that apply.",
           "kind": "all",
           "options": [
             "A target of 2 for ordinary cell zones and 3 for critical parts",
             "A target of 4 everywhere, to be safe",
             "Asking suppliers for the capability level per component",
-            "A stricter conduit to make up for a component with a lower capability level"
+            "Making up for a component with a lower capability level with a stricter connection (conduit)"
           ],
           "answers": [
             "A target of 2 for ordinary cell zones and 3 for critical parts",
             "Asking suppliers for the capability level per component",
-            "A stricter conduit to make up for a component with a lower capability level"
+            "Making up for a component with a lower capability level with a stricter connection (conduit)"
           ],
           "why": "Many plants pick 2 for ordinary cells and 3 for critical parts, ask suppliers for capability levels, and make up gaps at zone level. Target 4 everywhere is unaffordable and not tied to a risk assessment."
         },
         {
-          "q": "Match each security level to the attacker it is meant for.",
+          "q": "IEC 62443 has four security levels (SL). Which attacker is each level meant for?",
           "kind": "match",
           "pairs": [
             [
@@ -1711,16 +1711,16 @@ export default {
           "q": "Which set-up of remote access for a machine builder is best?",
           "options": [
             "A standing account with a strong password that stays open permanently",
-            "Personal account with MFA, released per session and logged",
+            "Personal account with two-step login, released per session and logged",
             "Remote support software on the HMI that stays on permanently, for quick help",
             "A 4G modem in the cabinet, so the plant network is not touched"
           ],
-          "answer": "Personal account with MFA, released per session and logged",
+          "answer": "Personal account with two-step login, released per session and logged",
           "why": "That way you know who is in, when and what the technician did, and the door is only open when needed."
         },
         {
           hint: 'You can only patch a few flaws this quarter and many score high. What would help you choose?',
-          "q": "Why is CISA’s KEV catalogue often a better signal in OT than the CVSS score alone?",
+          "q": "CISA, the US cyber agency, keeps a list of flaws: the KEV catalogue. Why does it often tell a plant more than the severity score (CVSS) of a flaw alone?",
           "options": [
             "It gives a higher score than CVSS for OT flaws",
             "It lists flaws that were found in European products and systems",
@@ -1731,7 +1731,7 @@ export default {
           "why": "With few stops you want to close the flaws attackers really use first. A high score on an unreachable flaw can wait."
         },
         {
-          "q": "Put these steps of the OT patch process in order.",
+          "q": "A new flaw is known in devices like the ones in your plant. Put the steps of updating (patching) in order.",
           "kind": "order",
           "items": [
             "Know what you have: the asset inventory",
@@ -1743,7 +1743,7 @@ export default {
           "why": "You cannot judge a flaw without knowing your assets, and you only install after approval and a test, in a planned stop with a back-out plan."
         },
         {
-          "q": "Match each term to what it means.",
+          "q": "With flaws in software you hear these terms. What does each mean?",
           "kind": "match",
           "pairs": [
             [
@@ -1813,9 +1813,9 @@ export default {
           "q": "Since when has the Dutch Cybersecurity Act, the Dutch implementation of NIS2, applied?",
           "options": [
             "Since 15 August 2026",
-            "Since 1 January 2026, the start of the year",
-            "Since 17 October 2024, the European deadline",
-            "Since 1 January 2028, after a transition period"
+            "Since 1 January 2026",
+            "Since 17 October 2024",
+            "Since 1 January 2028"
           ],
           "answer": "Since 15 August 2026",
           "why": "The European deadline was 17 October 2024, but the Netherlands was late. According to the official bulletin, the act entered into force on 15 August 2026."
@@ -1923,7 +1923,7 @@ export default {
           "why": "NIS2 is a European directive; the Dutch Cybersecurity Act is the Dutch implementation of it."
         },
         {
-          "q": "The European deadline for NIS2 was 17 October 2024; the Dutch act applies from 15 August 2026. What does that tell you?",
+          "q": "NIS2 is an EU directive that countries had to put into their own law by 17 October 2024. The Dutch act only applies from 15 August 2026. What does that tell you?",
           "options": [
             "The Netherlands was late, and details can still change",
             "Companies had no security duties whatsoever before August 2026",
@@ -1935,7 +1935,7 @@ export default {
         },
         {
           hint: 'Think of the NCSC on the day something goes wrong at your plant. What should it already have on file?',
-          "q": "What does the registration obligation involve?",
+          "q": "What does the registration obligation in the Cybersecurity Act involve?",
           "options": [
             "Logging incidents within 24 hours in your own logbook",
             "Registering employees with OT access with the NCSC",
@@ -1946,7 +1946,7 @@ export default {
           "why": "Organisations covered by the act register with the NCSC, so government and regulator know who is in scope."
         },
         {
-          "q": "A supplier is not covered by the act itself, but its customer is. What will the supplier probably notice?",
+          "q": "A supplier is not covered by the Cybersecurity Act itself, but its customer is. What will the supplier probably notice?",
           "options": [
             "Nothing, because the act applies to organisations that are covered themselves",
             "A mandatory registration with the NCSC through its customer",
@@ -1957,19 +1957,19 @@ export default {
           "why": "Under the duty of care the customer must secure its supply chain, and passes those requirements on to its suppliers."
         },
         {
-          "q": "Put the first steps for a company in the order the example gives.",
+          "q": "Your company wants to start complying with the Cybersecurity Act. Put the first steps in order.",
           "kind": "order",
           "items": [
             "Establish whether we are covered, by sector and size",
-            "Register with the NCSC",
-            "Appoint one owner who reports to the board",
-            "Do a first scan of the duty of care",
-            "Test the reporting route"
+            "If we are: register with the NCSC",
+            "Give the duties that come with that registration to one owner",
+            "That owner has us check what we have and what is missing",
+            "With what comes out of that, rehearse the reporting route"
           ],
           "why": "You can only register once you know you are covered, and the owner and the scan come before the reporting test, which needs people and facts to be in place."
         },
         {
-          "q": "Which of these does the act impose on organisations that are covered? Select all that apply.",
+          "q": "What does the Cybersecurity Act require of the organisations it covers? Select all that apply.",
           "kind": "all",
           "options": [
             "A duty of care: appropriate measures",
@@ -2032,12 +2032,12 @@ export default {
           "q": "A plastic injection moulding company with 120 employees makes packaging for the food industry. Is it covered by the Dutch Cybersecurity Act itself?",
           "options": [
             "Yes, because a company with more than 50 employees is covered",
-            "Probably not, but its customers will set demands",
+            "That is not clear at once: have the sector checked",
             "Yes, because it supplies the food industry",
             "No, because plastics are expressly excluded in the act"
           ],
-          "answer": "Probably not, but its customers will set demands",
-          "why": "Size alone is not enough: the sector must also be in the act. Plastic products are not on the manufacturing list. Its customers in the food sector are covered and set requirements."
+          "answer": "That is not clear at once: have the sector checked",
+          "why": "Size alone is not enough: the sector must also be in the act. Plastics are not listed under manufacturing, but under chemicals the act also names companies that make articles from substances or mixtures. An injection moulder may fall under that. Its customers may set requirements too."
         }
       ],
       "parts": [
@@ -2061,7 +2061,7 @@ export default {
           "id": "manuf",
           "title": "Which manufacturing counts",
           "teach": [
-            "Manufacturing in Annex II covers making: medical devices; computer, electronic and optical products; electrical equipment; machinery; motor vehicles and trailers; and other transport equipment. Chemicals and food (production, processing and wholesale) are separate sectors.\n\nNot listed are, for example, metal products, plastics and paper. The classification follows the European NACE codes, in the Netherlands the activity code in your Chamber of Commerce registration. The NCSC has a referral chart per sector to work it through."
+            "Manufacturing in Annex II covers making: medical devices; computer, electronic and optical products; electrical equipment; machinery; motor vehicles and trailers; and other transport equipment. Chemicals and food (industrial production and processing, and wholesale) are separate sectors.\n\nPlastics, metal products and paper are not on that list. Yet such makers are not certainly outside: under chemicals the act also names companies that make articles from substances or mixtures. How far that reaches is not always clear. Start with your activity code (Chamber of Commerce) and the NCSC’s referral chart."
           ],
           "why": [
             "The list follows a fixed European classification of activities, so what counts depends on what you make, not on what you call yourself. A product on the list brings you in."
@@ -2120,7 +2120,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Three companies, all three independent.\n\nA makes electric motors, 140 employees. Step 1, sector: electrical equipment, Annex II. Step 2, size: 140 is medium-sized. So: important entity.\n\nB is a food producer with 400 employees and €120 million turnover. Sector: food, Annex II. Size: large. Still an important entity, because food is in Annex II.\n\nC is a metal stamping shop with 80 employees that supplies car makers. Sector: metal products, not in the annexes. So not itself, but as a supply chain partner of the car maker, C does get requirements."
+            "text": "Three companies, all three independent.\n\nA makes electric motors, 140 employees. Step 1, sector: electrical equipment, Annex II. Step 2, size: 140 is medium-sized. So: important entity.\n\nB is a food producer with 400 employees and €120 million turnover. Sector: food, Annex II. Size: large. Still an important entity, because food is in Annex II.\n\nC is a maintenance company with 80 employees that repairs machines at car makers. Sector: repair, not in the annexes. So not itself, but as a supply chain partner of the car maker, C may still get requirements."
           },
           "ask": [
             "r5"
@@ -2141,13 +2141,13 @@ export default {
           "why": "That is the threshold of a medium-sized enterprise. Small and micro companies are generally outside the act."
         },
         {
-          "q": "Which of these makers are in the manufacturing list of the act (Annex II)? Select all that apply.",
+          "q": "The Cybersecurity Act has a list of kinds of manufacturers (Annex II of NIS2). Which of these companies are on it? Select all that apply.",
           "kind": "all",
           "options": [
             "A maker of medical devices",
-            "A maker of plastic products",
+            "A painting company",
             "A maker of machinery",
-            "A metal stamping shop",
+            "An architecture company",
             "A maker of electrical equipment"
           ],
           "answers": [
@@ -2155,10 +2155,10 @@ export default {
             "A maker of machinery",
             "A maker of electrical equipment"
           ],
-          "why": "Medical devices, machinery and electrical equipment are listed. Metal products and plastics are not, although such makers may still be suppliers of covered customers."
+          "why": "Medical devices, machinery and electrical equipment are listed. A painting company and an architecture company make none of those products, although they may supply a customer that is covered."
         },
         {
-          "q": "A food plant has 500 employees. What kind of entity is it as a rule?",
+          "q": "A food plant has 500 employees. What kind of organisation is it as a rule under the Cybersecurity Act?",
           "options": [
             "An essential entity, because it is large",
             "No entity, because food is not covered by the act",
@@ -2169,7 +2169,7 @@ export default {
           "why": "Essential are mainly large organisations in Annex I. Food is in Annex II, so even a large food plant is as a rule important."
         },
         {
-          "q": "The CFO says: “Our Dutch subsidiary has 48 employees, so we are not covered.” The company belongs to a German group with 600 employees. What do you say?",
+          "q": "The finance director says: “Our Dutch subsidiary has 48 employees, so the Cybersecurity Act does not cover us.” It belongs to a German group with 600 employees. What do you say?",
           "options": [
             "Have it checked: linked companies often count too",
             "Right, because the German group falls under German law",
@@ -2180,13 +2180,13 @@ export default {
           "why": "For size, the act follows the European SME definition, in which linked and partner companies often count. Then the subsidiary may still be above the threshold."
         },
         {
-          "q": "Which of these organisations are in a sector listed in the annexes of the act? Select all that apply.",
+          "q": "Which of these organisations are in a sector that the Cybersecurity Act names? Select all that apply.",
           "kind": "all",
           "options": [
             "A drinking water company",
             "A gym",
             "A waste processor",
-            "A clothing shop",
+            "A clothing chain",
             "A food producer"
           ],
           "answers": [
@@ -2194,10 +2194,10 @@ export default {
             "A waste processor",
             "A food producer"
           ],
-          "why": "Drinking water is in Annex I; waste management and food are in Annex II. A gym and a clothing shop are in neither annex."
+          "why": "Drinking water is in Annex I; waste management and food are in Annex II. A gym and a clothing chain are in neither annex."
         },
         {
-          "q": "Match each company to how the act treats it.",
+          "q": "How does the Cybersecurity Act treat each of these companies?",
           "kind": "match",
           "pairs": [
             [
@@ -2205,7 +2205,7 @@ export default {
               "Important entity, covered itself"
             ],
             [
-              "Metal stamping shop with 80 staff, supplying car makers",
+              "Company with 80 staff that repairs machines at car makers",
               "Not covered itself, but gets supplier requirements"
             ],
             [
@@ -2217,7 +2217,7 @@ export default {
               "Small, so generally outside the act"
             ]
           ],
-          "why": "Sector and size decide. Electrical equipment is in Annex II and 140 staff is medium-sized; a large organisation in Annex I is essential; metal products are not listed; small companies are generally outside."
+          "why": "Sector and size decide. Electrical equipment is in Annex II and 140 staff is medium-sized; a large organisation in Annex I is essential; repairing machines is not in the annexes; small companies are generally outside."
         }
       ],
       "situation": {
@@ -2368,7 +2368,7 @@ export default {
       "said": "What the managing director says: “I have to sign for this? Then I want an overview every quarter of where we stand.”",
       "recall": [
         {
-          "q": "The duty of care demands “appropriate” measures. The director of a mid-sized plant asks what that means for the plant. What do you say?",
+          "q": "The Cybersecurity Act demands “appropriate” security measures, the duty of care. The director of a mid-sized plant asks what that means for them. What do you say?",
           "options": [
             "The same measures as a bank or energy company takes",
             "What is technically possible, whatever the cost",
@@ -2391,18 +2391,18 @@ export default {
           "why": "The maximum is the higher of the fixed amount (€7 million for an important entity) and 1.4% of worldwide annual turnover. With a modest turnover the fixed amount is therefore the ceiling; the percentage raises it for large companies. It is a maximum, not the fine you will get."
         },
         {
-          "q": "A board member asks what the act demands of the board itself in cybersecurity, besides what the IT department does. What do you say?",
+          "q": "A board member asks what the Cybersecurity Act demands of the board itself, besides the work of the IT department. What do you say?",
           "options": [
-            "Approve, oversee and take training",
+            "Approve it, oversee it and follow training",
             "Run a monthly phishing test on the staff yourself",
             "Approve and sign the IT supplier’s annual accounts",
             "Personally report the incidents to the NCSC"
           ],
-          "answer": "Approve, oversee and take training",
+          "answer": "Approve it, oversee it and follow training",
           "why": "The board does not have to do the work itself, but must approve it, monitor it and understand it."
         },
         {
-          "q": "You go through the duty of care with the management of a plant. Which of these measures falls under supply chain security?",
+          "q": "You go through the security duties (duty of care) with the management of a plant. Which of these measures falls under supply chain security?",
           "options": [
             "Placing an extra firewall between office and plant",
             "Rules for the machine builder’s remote access",
@@ -2430,7 +2430,7 @@ export default {
           "why": "Continuity, supply chain security and MFA with secured communication are among the ten topics. The duty of care prescribes neither a certificate nor a brand."
         },
         {
-          "q": "A plant director buys an expensive monitoring tool and says: “Now we comply with the duty of care.” What is the problem?",
+          "q": "A plant director buys an expensive tool that monitors the network and says: “Now we comply with the duty of care in the cyber act.” What is the problem?",
           "options": [
             "The duty of care covers ten topics and needs evidence; one tool is one measure",
             "The tool must first be certified by the NCSC",
@@ -2443,7 +2443,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You meet these terms with the Cybersecurity Act. What goes with each?",
           "kind": "match",
           "pairs": [
             [
@@ -2506,7 +2506,7 @@ export default {
       "title": "Reporting incidents: 24 hours, 72 hours, one month",
       "pre": [
         {
-          "q": "The on-call team finds on Sunday at 03:00 that ransomware is encrypting the planning servers. When must the first report be in at the latest?",
+          "q": "On Sunday at 03:00 the on-call team finds ransomware encrypting the planning servers. Under the Cybersecurity Act, when must the first report be in at the latest?",
           "options": [
             "Sunday at 06:00, within three hours",
             "In a month, when the investigation is done",
@@ -2610,7 +2610,7 @@ export default {
       "recall": [
         {
           hint: 'After 24 hours you know very little. What can you already say that helps others watch out?',
-          "q": "You are writing the early warning that must reach the NCSC within 24 hours. What belongs in it, and what does not yet?",
+          "q": "Your company has a serious cyber incident. Within 24 hours a first warning goes to the NCSC, the national cyber centre. What is in it already, and what not yet?",
           "options": [
             "Suspected malice and possible cross-border impact",
             "The full cause and the measures taken",
@@ -2621,7 +2621,7 @@ export default {
           "why": "The first report is short and quick. The assessment follows after 72 hours, the cause in the final report."
         },
         {
-          "q": "Ransomware at a machine builder: the early warning has gone out, the incident notification not yet. The team has found the addresses the attacker connected from and fingerprints of the malware files. The cause is unknown. The IT lead wants to save these findings for the final report. What do you advise?",
+          "q": "A machine builder has ransomware. The first warning has gone out, the incident notification (72 hours) not yet. The team has the attacker’s addresses and fingerprints of the files, not the cause. The IT lead wants to save these for the final report. What do you advise?",
           "options": [
             "Put them in the incident notification, so others can look for the same things early",
             "Keep them for the final report, so they can be verified and tied to a proven cause",
@@ -2655,7 +2655,7 @@ export default {
           "why": "The GDPR has its own reporting obligation for personal data breaches. It runs alongside the reporting obligation of the Dutch Cybersecurity Act."
         },
         {
-          "q": "Which of these are probably significant incidents? Select all that apply.",
+          "q": "An incident that is “significant” under the Cybersecurity Act has to be reported. Which of these probably are? Select all that apply.",
           "kind": "all",
           "options": [
             "An incident in which ransomware stops a production line",
@@ -2670,7 +2670,7 @@ export default {
           "why": "A significant incident causes or can cause severe disruption or financial loss. A blocked phishing email or a password reset is routine."
         },
         {
-          "q": "Match each report to its deadline or moment.",
+          "q": "With a serious incident the Cybersecurity Act asks for more than one report. Which deadline or moment goes with each?",
           "kind": "match",
           "pairs": [
             [
@@ -2696,7 +2696,7 @@ export default {
       "situation": {
         "scene": "Friday afternoon at a machine builder: IT suspects an attacker is in, but is not yet sure. The IT manager wants to decide only on Monday whether to report: “Certainty first.”",
         "ask": "What do you advise?",
-        "model": "If it is significant, the 24-hour clock has been running since IT got the suspicion, and Monday is too late. Let us decide now with management and IT whether it may be significant. If so, we send a short early warning today; it may be incomplete and we add to it within 72 hours.",
+        "model": "Waiting until Monday is no option: as soon as we know the incident is significant, the 24-hour clock runs, also at the weekend. Let us decide now with management and IT whether it may be significant. If so, we send a short early warning today; it may be incomplete and we add to it within 72 hours.",
         "rubric": [
           "Explains that the clock runs from awareness",
           "Proposes a quick decision on significance, with management",
@@ -2878,13 +2878,13 @@ export default {
             "Because the PC will not start again afterwards",
             "Because the infected PC can then no longer be restored from backup",
             "Because switching off takes down the plant network",
-            "Because traces in memory are then lost"
+            "Because the traces in memory are then lost"
           ],
-          "answer": "Because traces in memory are then lost",
+          "answer": "Because the traces in memory are then lost",
           "why": "Memory holds traces of the attack that investigators need. Disconnecting from the network stops the spread without wiping those traces."
         },
         {
-          "q": "Match each phase to what it means.",
+          "q": "You handle a cyber incident in phases. What does each phase mean?",
           "kind": "match",
           "pairs": [
             [
@@ -2907,13 +2907,13 @@ export default {
           "why": "Each phase has its own job in the cycle; the review closes the cycle and feeds preparation."
         },
         {
-          "q": "Put the bakery example in order.",
+          "q": "On Monday morning the planner of a bakery sees a ransom message on the PC. Put what happens next in order.",
           "kind": "order",
           "items": [
             "The planner pulls the network cable, leaves the PC on and calls IT",
-            "IT sees that the file server is being encrypted too",
-            "IT closes the connection between office and baking lines",
-            "The cause is removed and the server goes back clean",
+            "IT looks into that call: the file server is being encrypted too",
+            "Because it is spreading, IT closes the connection to the baking lines",
+            "With it contained, the cause is removed and the server goes back clean",
             "Two weeks later everyone looks back"
           ],
           "why": "Detection comes first, then analysis, containment, eradication and recovery, and last the review."
@@ -3076,7 +3076,7 @@ export default {
         },
         {
           hint: 'Picture the same outage at two companies, one of which has practised with paper. What happens on the floor?',
-          "q": "Why does a company with a practised manual fallback procedure lose less margin during a two-week MES and ERP outage?",
+          "q": "The systems for production (MES) and administration (ERP) are out for two weeks. Why does a company with a practised manual fallback procedure lose less margin after such an outage?",
           "options": [
             "Production carries on at a reduced rate instead of stopping",
             "The outage ends sooner, because the fallback speeds up the recovery",
@@ -3098,7 +3098,7 @@ export default {
           "why": "Such an exercise shows where the plan falters, who does not know what and which decisions are hard, with no risk to production."
         },
         {
-          "q": "What does the Norsk Hydro case teach about communication in an incident?",
+          "q": "Aluminium company Norsk Hydro was hit by ransomware in 2019. What does its approach teach about dealing with customers and press during an incident?",
           "options": [
             "Open, frequent updates kept customers’ and investors’ trust",
             "Telling press and customers suspicions as soon as they come up",
@@ -3109,7 +3109,7 @@ export default {
           "why": "Hydro gave daily updates from day one. It is often cited as an example of how to do it."
         },
         {
-          "q": "Match each item to what it is for.",
+          "q": "A plant prepares for a cyber incident. What is each of these for?",
           "kind": "match",
           "pairs": [
             [
@@ -3320,12 +3320,12 @@ export default {
         {
           "q": "Why do you restore backups only after the way in has been closed?",
           "options": [
-            "Because it would be reinfected",
+            "Because otherwise it all gets infected again",
             "Because backups are otherwise restored far too slowly to be useful",
             "Because the insurer will otherwise not pay out",
             "Because the reporting obligation prescribes it"
           ],
-          "answer": "Because it would be reinfected",
+          "answer": "Because otherwise it all gets infected again",
           "why": "As long as the flaw or the stolen passwords work, the attacker comes back into your clean systems."
         },
         {
@@ -3571,7 +3571,7 @@ export default {
           "why": "Zurich invoked an exclusion for acts of war; the case was only settled in 2022. Insurance is only worth something if you know what it excludes."
         },
         {
-          "q": "Put the recovery order in sequence.",
+          "q": "After ransomware you bring the systems back. Put them in the right order.",
           "kind": "order",
           "items": [
             "The basics: network, login system and backup environment",
@@ -3581,7 +3581,7 @@ export default {
           "why": "You start with what everything else depends on, then what earns money, and last what has slack."
         },
         {
-          "q": "Match each term to what it means.",
+          "q": "After a cyber incident you want to recover cleanly and learn from it. What goes with each term?",
           "kind": "match",
           "pairs": [
             [
