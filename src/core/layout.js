@@ -6,8 +6,8 @@ import { MODULES, TRACKS, trackOf } from '../content/courses/index.js';
 
 // The speaking home, top to bottom. Items are rendered by ui/home.js.
 export const SPEAK_BANDS = [
-  { id: 'today', items: ['next', 'lesson', 'reviews', 'quests'] },
-  { id: 'practise', items: ['modules', 'quick', 'allDrills'] },
+  { id: 'today', items: ['lesson', 'reviews', 'quests'] },
+  { id: 'practise', items: ['quick', 'allDrills'] },
   { id: 'challenge', items: ['boss', 'programme', 'targeted'] },
   { id: 'real', items: ['realweek', 'conversation', 'finder', 'listen'] },
 ];

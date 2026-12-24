@@ -17,11 +17,12 @@ test('speaking home: four bands in order, each item in exactly one band', () => 
   assert.deepEqual(SPEAK_BANDS.map((b) => b.id), ['today', 'practise', 'challenge', 'real']);
   const items = SPEAK_BANDS.flatMap((b) => b.items);
   assert.equal(new Set(items).size, items.length);
-  // The next round is on top; the lesson and a due review follow, the quests come last in the band.
-  assert.deepEqual(SPEAK_BANDS[0].items, ['next', 'lesson', 'reviews', 'quests']);
+  // The next round (the strip) and the module cards sit above the bands (24 Dec); the lesson and a due review come
+  // first here, the quests last in the band.
+  assert.deepEqual(SPEAK_BANDS[0].items, ['lesson', 'reviews', 'quests']);
   assert.deepEqual([...SPEAK_BANDS[2].items].sort(), ['boss', 'programme', 'targeted']);
   assert.deepEqual([...SPEAK_BANDS[3].items].sort(), ['conversation', 'finder', 'listen', 'realweek']);
-  assert.deepEqual(SPEAK_BANDS[1].items, ['modules', 'quick', 'allDrills']);
+  assert.deepEqual(SPEAK_BANDS[1].items, ['quick', 'allDrills']);
 });
 
 test('drill groups: four groups that hold every drill exactly once', () => {
@@ -107,9 +108,9 @@ test('Projecten has two tracks: projects and agile', () => {
   assert.ok(MODULES.some((m) => m.subject === 'pm' && m.track === 'agile'));
 });
 
-test('speakLayout: the next round is first and quests and practice start closed', () => {
+test('speakLayout: the lesson is first and quests and practice start closed', () => {
   const lay = speakLayout(defaultState());
-  assert.equal(lay[0].items[0].id, 'next');
+  assert.equal(lay[0].items[0].id, 'lesson');
   assert.equal(lay[0].items[0].fold, null);
   const flat = lay.flatMap((b) => b.items);
   const quests = flat.find((i) => i.id === 'quests');

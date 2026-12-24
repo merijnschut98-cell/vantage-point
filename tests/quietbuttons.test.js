@@ -78,7 +78,7 @@ test('progress bars scale, they do not animate width', () => {
 });
 
 test('icons: one fixed size, heading or muted colour; petrol only on the next step', () => {
-  for (const sel of ['.start-subject .ico', '.row-icon', '.row-chev', '.due-card .hero-title .ico', '.today-what .ico']) {
+  for (const sel of ['.start-subject .ico', '.row-icon', '.row-chev', '.today-what .ico']) {
     const r = rule(sel);
     assert.doesNotMatch(r, /accent-dark/, sel);
   }

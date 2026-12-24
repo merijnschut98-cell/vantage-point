@@ -104,6 +104,7 @@ const STRINGS = {
     stepsLabel: 'Lesson steps', step_guess: 'Guess', step_read: 'Read', step_film: 'Film', step_example: 'Example', step_check: 'Check',
     // Micro lessons (a lesson in 3 to 8 short parts)
     // The module page (24 Dec)
+    subjectCountSr: (a, b) => `${a} of ${b} lessons passed`, themesLabel: 'Themes', themeSoon: 'Still to come', themeBack: 'Turn back', themeNext: 'Your next lesson is here', themeDue: (n) => `${n} to repeat`, subjectAllDone: 'All done', subjectReviews: (n) => `${n} ${n === 1 ? 'question' : 'questions'} to repeat`,
     nextLessonLabel: 'Next lesson', nextGoOn: (n, total) => `Go on, card ${n} of ${total}`, cardsCount: (n) => `${n} ${n === 1 ? 'card' : 'cards'}`, moduleAbout: 'About this module', learnHere: 'What you learn here',
     chapterDone: (n, total) => `, ${n} of ${total} lessons finished`, moduleDoneSr: (n, total) => `${n} of ${total} lessons finished`, lessonFirst: (title) => `First comes: ${title}`, grownNew: (n) => `${n} new ${n === 1 ? 'question' : 'questions'}`,
     moduleDone: 'Module finished', moduleAllDone: 'Every lesson is finished', nextTest: (name) => `Practice test: ${name}`, nextDue: (n) => `${n} ${n === 1 ? 'question' : 'questions'} to review`,
@@ -878,6 +879,7 @@ const STRINGS = {
     stepsLabel: 'Stappen van de les', step_guess: 'Raden', step_read: 'Lezen', step_film: 'Film', step_example: 'Voorbeeld', step_check: 'Check',
     // Microlessen (een les in 3 tot 8 korte delen)
     // De modulepagina (24 dec)
+    subjectCountSr: (a, b) => `${a} van ${b} lessen gehaald`, themesLabel: 'Thema’s', themeSoon: 'Komt nog', themeBack: 'Draai terug', themeNext: 'Hier staat je volgende les', themeDue: (n) => `${n} herhalen`, subjectAllDone: 'Alles gedaan', subjectReviews: (n) => `${n} ${n === 1 ? 'vraag' : 'vragen'} om te herhalen`,
     nextLessonLabel: 'Volgende les', nextGoOn: (n, total) => `Ga verder, kaart ${n} van ${total}`, cardsCount: (n) => `${n} ${n === 1 ? 'kaart' : 'kaarten'}`, moduleAbout: 'Over deze module', learnHere: 'Wat je hier leert',
     chapterDone: (n, total) => `, ${n} van ${total} lessen klaar`, moduleDoneSr: (n, total) => `${n} van ${total} lessen klaar`, lessonFirst: (title) => `Eerst komt: ${title}`, grownNew: (n) => `${n} nieuwe ${n === 1 ? 'vraag' : 'vragen'}`,
     moduleDone: 'Module klaar', moduleAllDone: 'Alle lessen zijn klaar', nextTest: (name) => `Oefentoets: ${name}`, nextDue: (n) => `${n} ${n === 1 ? 'vraag' : 'vragen'} te herhalen`,
