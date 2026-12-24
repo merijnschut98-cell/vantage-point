@@ -103,7 +103,7 @@ export default {
           q: 'An operator places a part and presses two buttons, and then a press does the work. What kind of station is this?',
           options: ['Manual', 'Semi-automatic', 'Fully automatic', 'A buffer'],
           answer: 'Semi-automatic',
-          why: 'A person loads and starts it, a machine does the work.',
+          why: 'The person loads and starts, the machine does the heavy or precise part. So while the operator is away, the station stands still. It is fully automatic only when loading and starting happen by themselves too.',
         },
         {
           q: 'You walk along an assembly line for the first time. What is a sensible way to start?',
@@ -279,7 +279,7 @@ export default {
           q: 'In a paced line (a line that moves at one fixed rhythm), what sets the rhythm?',
           options: ['The conveyor, moving at takt', 'The pace of the operators at the stations', 'The slowest supplier', 'The end-of-line test'],
           answer: 'The conveyor, moving at takt',
-          why: 'In a paced line the conveyor moves at a fixed speed or steps on at takt (the time available per product), and every station has to keep up.',
+          why: 'The conveyor moves on after the same time each round: the takt, the time available per product. Each station must be done by then, whether you work fast or slowly. Anyone who cannot make it needs help or has to stop the line.',
         },
         {
           q: 'Eight stations that each run 95% of the time are linked without any buffer. How does the line as a whole do?',
@@ -301,11 +301,11 @@ export default {
           why: 'A paced line moves as a whole, an unpaced line lets each station keep its own pace with queues in between. A cell keeps the work compact, and without buffers one stop reaches every station.',
         },
         {
-          q: 'Which signs on the floor point to a hard-linked line? Select all that apply.',
+          q: 'On some lines each product goes straight to the next station, with no place to wait. Such a line is called hard-linked. You walk along a line. How can you see that it is built this way? Select all that apply.',
           kind: 'all',
-          options: ['Neighbouring stations that stop soon after a stop', 'Products waiting in long queues between the stations', 'One stack light red and, soon after, the others yellow', 'Stations that keep running while their neighbour stands still'],
-          answers: ['One stack light red and, soon after, the others yellow', 'Neighbouring stations that stop soon after a stop'],
-          why: 'Without buffers one red station soon turns the stack lights next to it yellow, because the neighbours must wait. Long queues and running neighbours belong to lines that do have buffers.',
+          options: ['If one station stops, its neighbours soon stand still too', 'There are long queues of products between the stations', 'One lamp turns red and soon after the others turn yellow', 'A station works on while its neighbour stands still'],
+          answers: ['One lamp turns red and soon after the others turn yellow', 'If one station stops, its neighbours soon stand still too'],
+          why: 'Without places to wait, the station before cannot pass its product on and the station after gets nothing. The yellow lamps mean: I am not broken, but I am waiting. Queues of products and stations that work on belong to a line with buffers.',
         },
       ],
       situation: {
@@ -522,7 +522,7 @@ export default {
           q: 'What does WIP (work in progress) mean on a line?',
           options: ['The products shipped last week', 'The products in the warehouse waiting for the customer', 'The products rejected at the end of the line', 'The products inside the line, in stations and buffers'],
           answer: 'The products inside the line, in stations and buffers',
-          why: 'WIP is everything that has started but is not finished yet, inside the stations and the buffers.',
+          why: 'Work in progress is work that has been started but is not finished yet. The more of it lies on the line, the longer each product takes. What is in the warehouse or has been shipped is finished, so it does not count.',
         },
       ],
       parts: [
@@ -610,10 +610,10 @@ export default {
       recall: [
         {
           hint: 'Think of a queue at a till: how many people are in it is tied to two other things. Which ones?',
-          q: 'Which three measures does Little’s law connect on a stable line?',
-          options: ['The products in the line, the output and the time in the line', 'The takt, the cycle time and the number of stations', 'The buffer size, the stop length and the output', 'The output, the availability and the quality of the whole line'],
-          answer: 'The products in the line, the output and the time in the line',
-          why: 'Little’s law says the products inside the line equal the output times the time a product spends in the line, so any two of them fix the third.',
+          q: 'There are 60 unfinished products on a line. Every minute one product is completed. About how long does a new product take to get through the line?',
+          options: ['About 60 minutes, as there are 60 ahead of it', 'About 1 minute, as that is how often one is finished', 'That depends on the number of stations on the line', 'That depends on how many products are rejected'],
+          answer: 'About 60 minutes, as there are 60 ahead of it',
+          why: 'It is like a queue at the till: the longer the queue, the longer you wait. This is called Little’s law: products in the line = output times time in the line. To deliver faster at the same output, put less work on the line.',
         },
         {
           hint: 'The plan already has a target for output. What can a second figure tell that the count alone cannot?',
@@ -712,7 +712,7 @@ export default {
           q: 'An industrial robot arm has six joints that each turn. What are those joints called?',
           options: ['Stations', 'Grippers', 'Axes', 'Pallets'],
           answer: 'Axes',
-          why: 'Each turning joint is an axis; six axes let the arm reach a point from almost any angle.',
+          why: 'Each joint turns around its own axis, like your wrist and your elbow. With six axes the arm can reach almost any point and also hold its hand there in almost any position. With fewer axes it can handle fewer positions.',
         },
       ],
       parts: [
@@ -793,23 +793,23 @@ export default {
         },
         {
           hint: 'Picture a robot welding along an edge or picking something up. Which small spot has to arrive in exactly the right place?',
-          q: 'What is the tool centre point (TCP)?',
-          options: ['The working tip of the tool, which the program positions', 'The middle of the robot base, the point where the arm is bolted down', 'The controller cabinet next to the cell', 'The emergency stop on the pendant cable'],
-          answer: 'The working tip of the tool, which the program positions',
-          why: 'Every taught position is a position of the TCP.',
+          q: 'A robot is told to go to a certain point. Which part of the robot then ends up exactly on that point?',
+          options: ['The tip of the tool, such as the welding torch', 'The middle of the base on which the arm stands', 'The joint where the arm bends in the middle', 'The wrist to which the tool is attached'],
+          answer: 'The tip of the tool, such as the welding torch',
+          why: 'That point is called the TCP, the tool centre point. If you fit a longer gripper to the arm, you have to set the TCP again. Otherwise the robot thinks its hand is still in the old place and just misses everywhere.',
         },
         {
           hint: 'A setter is close to the robot, gets a fright and lets go of the switch. As its maker, what would you want then?',
-          q: 'A setter lets go of the enabling switch on the teach pendant. What does the robot do?',
-          options: ['It keeps moving at the speed set on the pendant', 'It stops moving right away', 'It returns to its start position', 'It switches to automatic mode'],
-          answer: 'It stops moving right away',
+          q: 'A setter stands by a robot and moves it slowly with a handheld unit. To do that he keeps a safety switch half pressed. He gets a fright and lets go of the switch. What does the robot do?',
+          options: ['It moves on slowly to the end of its movement', 'It stops at once and stays where it is', 'It goes back slowly to its start position', 'It switches over to automatic mode'],
+          answer: 'It stops at once and stays where it is',
           why: 'This switch proves that someone is steering on purpose. If the setter gets a fright or falls, he lets go and the arm must stop at once. If the robot kept going, it could hit someone who is already in trouble.',
         },
         {
           q: 'The same robot model welds in one cell and loads a machine in another. What makes the difference?',
           options: ['The number of axes', 'The number of robots in the cell', 'The tool on the wrist', 'The controller cabinet'],
           answer: 'The tool on the wrist',
-          why: 'The tool, a gripper or a welding torch, decides the job.',
+          why: 'The arm itself can just move. Fit a welding torch and it welds; with a gripper it picks up parts. That is why the question “what is on the wrist?” is more useful than “which brand of robot is it?”',
         },
         {
           q: 'Where do the computer and the drives that move the arm sit?',
@@ -819,7 +819,7 @@ export default {
         },
         {
           q: 'A robot crashes and its tool gets bent. Since then every taught position is slightly off. What does the setter check?',
-          options: ['The working point of the tool (TCP), which moved too', 'The emergency stop on the pendant, which cuts power', 'The position of the robot base on the cell floor', 'The servo motor of the axis in the robot base'],
+          options: ['The working point of the tool (TCP), which moved too', 'The emergency stop on the pendant and the cable of the tool', 'The position of the robot base on the cell floor', 'The servo motor of the axis in the robot base'],
           answer: 'The working point of the tool (TCP), which moved too',
           why: 'The working tip now sits somewhere else; every taught position is a position of the TCP, so everything shifts alike.',
         },
@@ -962,15 +962,15 @@ export default {
       said: 'What engineers say: “The robot can do it on paper, but with that gripper you’re at the edge of the payload curve.” The payload curve shows how much weight is allowed at each distance from the wrist.',
       recall: [
         {
-          q: 'A part weighs 7 kg and the gripper 5 kg. The team wants to stay well below the robot’s rated payload. Which rating fits?',
+          q: 'A robot has to pick up a product of 7 kg with a gripper of 5 kg. The brochure gives for each robot how much weight its wrist can take. Which robot do you choose?',
           options: [
-            'A rating clearly above 12 kg, so some margin remains',
-            'A rating of 7 kg, since the part is what counts',
-            'A rating of 5 kg, since the gripper is what counts',
-            'A rating of 12 kg, so that the capacity is used to the full',
+            'A robot for 20 kg, so that some room is left',
+            'A robot for 7 kg, as that is what the product weighs',
+            'A robot for 5 kg, as that is what the gripper weighs',
+            'A robot for 12 kg, as it is then used well',
           ],
-          answer: 'A rating clearly above 12 kg, so some margin remains',
-          why: 'The payload covers everything on the flange: gripper plus part, here 12 kg. The rating should be clearly above that.',
+          answer: 'A robot for 20 kg, so that some room is left',
+          why: 'Everything hangs on the wrist together: 7 plus 5 is 12 kg. If you are right at the limit, nothing is left when the product gets slightly heavier or sticks out further. This weight is called the payload.',
         },
         {
           q: 'Which robot type fits fast picking and placing of small parts in a horizontal plane?',
@@ -1009,11 +1009,11 @@ export default {
           why: 'The six-axis arm is versatile, the SCARA is quick in the plane, the delta is light and fast above a belt, and the cobot limits itself for the safety of people.',
         },
         {
-          q: 'Which statements about payload are right? Select all that apply.',
+          q: 'A robot may carry just a certain weight on its wrist: the payload. A team is choosing a robot for a heavy product. What is right? Select all that apply.',
           kind: 'all',
-          options: ['The gripper does not count, just the part', 'Gripper and part hang together on the flange', 'A part hanging off-centre lowers what the robot can carry', 'The payload diagram in the datasheet shows the allowed weight per distance', 'A heavy gripper leaves more room for the part'],
-          answers: ['Gripper and part hang together on the flange', 'A part hanging off-centre lowers what the robot can carry', 'The payload diagram in the datasheet shows the allowed weight per distance'],
-          why: 'Everything on the flange counts and weight further out lowers the capacity. The diagram shows that per distance; a heavy gripper leaves less room, not more.',
+          options: ['You do not have to count the weight of the gripper', 'The gripper and the product count together as weight', 'If the product sticks out far, the robot can carry less', 'The brochure shows how much weight is allowed at which distance', 'With a heavier gripper the robot can handle a heavier product'],
+          answers: ['The gripper and the product count together as weight', 'If the product sticks out far, the robot can carry less', 'The brochure shows how much weight is allowed at which distance'],
+          why: 'Try holding a full bucket with your arm stretched out: far away it feels much heavier. The same goes for the wrist of a robot. And each kilo that the gripper weighs is a kilo the robot cannot spend on the product.',
         },
       ],
       situation: {
@@ -1133,7 +1133,7 @@ export default {
           q: 'A light curtain stands at a safety distance of 428 mm, calculated with a stopping time of 0.15 s. After a heavier gripper is fitted, the measured stopping time T goes up. The curtain stays where it is. What does that mean for the safety distance?',
           options: ['It stays the same, because the curtain resolution sets the distance', 'It gets smaller, because a heavier gripper brakes the arm harder', 'The distance applies to presses, not to robots', 'It is too small now: the hand moves further while the robot stops'],
           answer: 'It is too small now: the hand moves further while the robot stops',
-          why: 'S = K × T + C: a longer stopping time lets a hand cover more distance before the robot stands still, so the curtain must sit further away.',
+          why: 'The hand keeps moving as long as the robot has not come to a stop. If stopping takes longer, the hand gets further. So the curtain must be further away. After each new gripper, measure the stopping time and work out the distance again before the robot runs.',
         },
         {
           q: 'You design a robot cell and write out where the time of one cycle goes. What do you put in that overview?',
@@ -1173,10 +1173,10 @@ export default {
           why: 'With two grippers the robot only has to go to the machine once. The bowl feeder makes sure each part lies the same way. The stopping time decides how far the light curtain must be from the robot: longer braking means more distance.',
         },
         {
-          q: 'Which statements about the safety distance are right? Select all that apply.',
+          q: 'Which statements about the safety distance of a light curtain at a robot are right? Select all that apply.',
           kind: 'all',
-          options: ['The real gripper must be on the robot when T is measured', 'A finer curtain needs more distance for fingers', 'The datasheet stopping time is good enough without measuring', 'A longer stopping time needs a larger distance', 'The stopping time grows with speed and payload'],
-          answers: ['A longer stopping time needs a larger distance', 'The stopping time grows with speed and payload', 'The real gripper must be on the robot when T is measured'],
+          options: ['The real gripper must be on the robot during the measurement', 'A finer curtain needs more distance for fingers', 'The datasheet stopping time is good enough without measuring', 'A longer stopping time needs a larger distance', 'The stopping time grows with speed and payload'],
+          answers: ['A longer stopping time needs a larger distance', 'The stopping time grows with speed and payload', 'The real gripper must be on the robot during the measurement'],
           why: 'The distance follows from the measured stopping time of the real set-up: speed, payload and gripper count. A finer curtain shrinks the finger allowance instead.',
         },
       ],
@@ -1489,10 +1489,10 @@ export default {
           why: 'Shingo’s point: catch the mistake before it becomes a defect. Shingo first said baka-yoke, something like idiot-proof. Until an employee burst into tears over it, as he tells it. It has been poka-yoke ever since.',
         },
         {
-          q: 'Which of these is the strongest poka-yoke?',
-          options: ['A sign above the bin', 'A press that will not close until the part sits right', 'A buzzer when the wrong part is picked from the bin', 'A note about the press in the work instruction'],
-          answer: 'A press that will not close until the part sits right',
-          why: 'Poka-yoke is a device that makes a mistake impossible or catches it at once. This press leaves no choice: if the part lies wrong, nothing happens. A buzzer, sign or instruction only helps if someone is paying attention.',
+          q: 'At a station a part is sometimes laid crooked in the press. You want such a mistake to give no more bad products. Which measure is the strongest?',
+          options: ['A sign at the press that shows how it should be', 'A press that closes when the part lies right, not before', 'A buzzer that sounds when the part lies crooked', 'An extra line about the press in the work instruction'],
+          answer: 'A press that closes when the part lies right, not before',
+          why: 'This press leaves no choice: if the part lies crooked, nothing happens. A sign, buzzer or line helps if someone pays attention, and after hours of the same work nobody does that perfectly. Such a device is called a poka-yoke.',
         },
         {
           q: 'An operator fitted the wrong part. What is the best first question?',
@@ -1504,7 +1504,7 @@ export default {
           q: 'A buzzer sounds when the wrong part is picked, but the press still closes. What is the weakness?',
           options: ['The buzzer makes the press run slower', 'The buzzer needs a second operator on the line to listen', 'The press closes too fast for a buzzer', 'In a noisy hall or after false alarms the warning gets missed'],
           answer: 'In a noisy hall or after false alarms the warning gets missed',
-          why: 'A warning relies on someone noticing it; a stop does not let the mistake reach the next step.',
+          why: 'A buzzer works only if someone hears it and pays attention. Meanwhile the press simply presses the wrong part in. Better is a press that does not close while the wrong part is in it.',
         },
       ],
       practice: [
@@ -1858,10 +1858,10 @@ export default {
           why: 'The rated range holds for steel; on aluminium, brass or copper the sensing range is clearly shorter.',
         },
         {
-          q: 'Which sensor can detect a liquid through the wall of a plastic bottle?',
-          options: ['A capacitive sensor', 'An inductive sensor', 'A photoelectric sensor', 'A torque sensor on the robot'],
-          answer: 'A capacitive sensor',
-          why: 'A capacitive sensor reacts to non-metals too, also through a plastic wall.',
+          q: 'A sensor has to feel through the wall of a white plastic bottle whether there is liquid in it. Which kind can do that?',
+          options: ['A capacitive sensor: it reacts to almost any material', 'An inductive sensor: it reacts to metal close by', 'A photoelectric sensor: it sees a light beam being broken', 'A torque sensor: it feels how tight a screw is'],
+          answer: 'A capacitive sensor: it reacts to almost any material',
+          why: 'Water affects such a sensor much more than the thin wall, so it notices the difference between full and empty. You know it from a phone screen, which reacts to your finger. You do have to adjust it to the bottle.',
         },
         {
           hint: 'A presence sensor only says whether something is there. What more can you read if you measure during the whole pressing stroke?',
@@ -1891,15 +1891,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each sensor or monitoring method to what it detects or judges in a part.',
+          q: 'A machine has to know whether parts are there and are fixed properly. An engineer names four ways to measure that. What does each do?',
           kind: 'match',
           pairs: [
-            ['Inductive sensor', 'Sees metal at a few millimetres'],
-            ['Capacitive sensor', 'Also sees plastic, wood or liquid'],
-            ['Through-beam', 'Sender and receiver face each other'],
-            ['Force-displacement', 'Judges the joint from the force curve'],
+            ['Inductive sensor', 'Senses metal from very close by'],
+            ['Capacitive sensor', 'Also senses plastic, wood or liquid'],
+            ['Through-beam', 'Notices something breaking the light beam between two boxes'],
+            ['Force-displacement', 'Measures how much force pressing in takes at each point'],
           ],
-          why: 'Each method reads a different property: metal, almost any material, an interrupted beam or a force curve.',
+          why: 'So choose by what you want to know. You find a metal ring inductively, a plastic cap capacitively. Something passing on a belt breaks a light beam. Whether a part is really fixed properly only shows in the force while it is pressed in.',
         },
         {
           q: 'A sensor has to take bad products off a line. Before you rely on it, you want to prove that it does so properly. Put the steps in the right order.',
@@ -1951,10 +1951,10 @@ export default {
       pre: [
         {
           hint: 'Ppm only says how often. What matters is where you count: follow a faulty part and note where it can be caught.',
-          q: 'A plant reports escapes of 5 ppm. What does that figure count?',
-          options: ['Defective parts per million made in the plant overall', 'Defective parts per million that reach the customer', 'Parts per million that inspection rejects', 'Parts per million that are reworked'],
-          answer: 'Defective parts per million that reach the customer',
-          why: 'Escapes are the defects that get past every check and reach the customer.',
+          q: 'A factory checks all its products, but sometimes something slips through. Such defects are called escapes. The factory reports “escapes: 5 ppm”. What does that mean?',
+          options: ['Of each million products 5 break in the factory itself', 'Of each million products 5 bad ones reach the customer', 'Of each million products 5 are rejected by the check', 'Of each million products 5 are repaired'],
+          answer: 'Of each million products 5 bad ones reach the customer',
+          why: 'ppm stands for parts per million. What the check rejects costs money but does not reach the customer. The 5 that slip through give complaints. If you make fewer defects or find more of them, this number goes down.',
         },
       ],
       parts: [
@@ -2060,10 +2060,10 @@ export default {
           why: 'With multiplying, a life-threatening but rare defect could get the same number as a harmless frequent one. In the AIAG-VDA table severity weighs most, so a dangerous defect like that does not end up at the bottom of the list.',
         },
         {
-          q: 'Which part goes through a check at the start of every shift, to prove that it still rejects defects?',
-          options: ['A reference part that is known to be good', 'A red rabbit, a known bad reference part', 'A part made during the ramp-up of the line', 'A defect found by the customer after delivery'],
-          answer: 'A red rabbit, a known bad reference part',
-          why: 'Only with a part you know is bad can you see whether the check really rejects it. If it passes, the check has failed and earlier products were not properly checked either. A good part only proves that good parts get through.',
+          q: 'A camera takes bad products off the line. At the start of each shift you want to know whether it still does. What do you send past it?',
+          options: ['A product that you know is good', 'A product that you know is bad', 'The first product off the line that day', 'A product the customer once approved'],
+          answer: 'A product that you know is bad',
+          why: 'If the camera takes out the bad product, it works. If it passes, the products since the last test were not properly checked either. A part made bad on purpose like this is called a red rabbit. A good part just proves that good parts get through.',
         },
         {
           q: 'In a PFMEA (a risk analysis of a process) a possible error scores 10 for detection. What does that score say?',
@@ -2240,7 +2240,7 @@ export default {
         },
         {
           q: 'What happens when a line makes bigger batches?',
-          options: ['More changeovers per week', 'Less stock and fewer changeovers per week', 'Variants are available sooner', 'Less time lost to changeovers, but more stock'],
+          options: ['More changeovers per week', 'Less stock, because there are fewer changeovers', 'Variants are available sooner', 'Less time lost to changeovers, but more stock'],
           answer: 'Less time lost to changeovers, but more stock',
           why: 'Fewer switches cost less time, but each variant is built further ahead of demand.',
         },
@@ -2252,7 +2252,7 @@ export default {
         },
         {
           q: 'Why build all variants on one line instead of a line per variant?',
-          options: ['It makes changeovers unnecessary', 'It saves floor space and investment', 'It lowers the number of parts at the line', 'It cuts the work content at the stations'],
+          options: ['It makes changeovers unnecessary', 'It saves floor space and investment', 'It lowers the number of parts at the line', 'It makes the takt shorter'],
           answer: 'It saves floor space and investment',
           why: 'A shared line saves floor space and investment, but every difference must be absorbed somewhere on the line.',
         },
@@ -2273,7 +2273,7 @@ export default {
             ['Changeover', 'From the last good product of one variant to the first good one of the next'],
             ['Batch size', 'Number of products of one variant between two changeovers'],
           ],
-          why: 'A variant is a version, the mixed-model line builds them mixed, a changeover is the switch and batch size sets how often you switch.',
+          why: 'The more products of one variant you make in a row, the less often you change over, but the more lies in stock. On a mixed-model line a batch is sometimes just one piece. That is possible only if a changeover takes almost no time.',
         },
         {
           q: 'Which of these belong to a changeover on a line? Select all that apply.',
@@ -2416,7 +2416,7 @@ export default {
           q: 'Change parts are the parts of a line that you swap for each product version. Why put them on fixed locating pins?',
           options: ['They are cheaper to buy', 'They make the recipe unnecessary', 'They let the line run faster, with fewer stops during the shift', 'They sit right first time, so less adjusting'],
           answer: 'They sit right first time, so less adjusting',
-          why: 'Adjusting is often the biggest part of a changeover; pins cut most of it.',
+          why: 'A locating pin fits in a hole, so the part can sit in just one place. Otherwise you have to shift it, make a trial product and shift it again. That adjusting often takes the most time in a changeover.',
         },
         {
           q: 'A recipe is the set of machine settings for one product version. Picking the wrong one is a classic mistake. How do good lines prevent it?',
@@ -2622,7 +2622,7 @@ export default {
           q: 'A line builds ten variants of one component. How are those parts usually supplied to the line?',
           options: [
             'Ten big boxes at the line, a box per variant',
-            'From the stock of the variants in a central store',
+            'On request of the variant, from a central store',
             'By the operator walking to the warehouse',
             'In kits or in the same order as the products',
           ],
@@ -2790,10 +2790,10 @@ export default {
           why: 'A supplier loads his truck in the order the line builds. If you change the order when he is already on the way, the wrong part lies on top at the line and the right one is missing.',
         },
         {
-          q: 'Which price does a plant pay for heijunka when it mixes the variants in a small pattern?',
-          options: ['Many more switches between variants, so changeovers must be near zero', 'More finished stock of the variants in the warehouse of the plant', 'Larger batches of the variants on the line', 'A longer takt for the stations of the line'],
-          answer: 'Many more switches between variants, so changeovers must be near zero',
-          why: 'A small mixed pattern switches variant almost every product.',
+          q: 'A factory makes versions A, B and C mixed all day in a small pattern, instead of in large blocks. This is called heijunka. What must it have in order first?',
+          options: ['That switching between versions takes almost no time', 'That a large stock of the versions is ready', 'That customers order the same number of A, B and C', 'That the line gets more time per product than before'],
+          answer: 'That switching between versions takes almost no time',
+          why: 'In a small pattern you switch at almost each product. If each switch takes ten minutes, the line stands still more than it runs. The stock gets smaller, as each version comes by every day.',
         },
         {
           q: 'At a station a heavy variant runs over takt and a light one has time to spare. What follows for the sequence?',
@@ -2960,10 +2960,10 @@ export default {
         },
         {
           hint: 'HMI stands for human-machine interface. What can you do while you stand in front of the machine with the cabinet closed?',
-          q: 'What does the HMI let an operator do?',
-          options: ['Rewire the sensors of the machine in the cabinet', 'Rewrite the program of the PLC', 'Measure whether a part sits properly in the clamp', 'See the machine state and alarms and pick recipes'],
-          answer: 'See the machine state and alarms and pick recipes',
-          why: 'The HMI is the touch screen between the operator and the PLC. The sensors do the measuring, and the program is changed with the software of the PLC.',
+          q: 'A machine has a touch screen for the operator: the HMI. What can he do with it?',
+          options: ['Connect the wires of the sensors in the cabinet differently', 'Rewrite the program by which the machine works', 'Measure by hand whether a part lies properly', 'See what the machine is doing and choose the right settings'],
+          answer: 'See what the machine is doing and choose the right settings',
+          why: 'The HMI is the window on the controller: you see faults and choose the recipe, the settings for a product. You do not change the program itself with it. A technician does that on a laptop, so that nobody changes it by accident.',
         },
         {
           lintOk: 'Suspecting a broken PLC is a common first reaction to a machine that stops mid cycle.', q: 'The controller of a machine (the PLC) only takes a step when a sensor reports that it can. In the middle of its work the machine suddenly stops. Which question gets you further fastest?',
@@ -3127,16 +3127,16 @@ export default {
       recall: [
         {
           hint: 'PL stands for performance level. Which notation would carry that abbreviation, and is more reliability further along it or nearer the start?',
-          lintOk: 'Machine safety standards come in types A, B and C, so a range of classes A to C is a real mix-up with performance levels.', q: 'The standard ISO 13849-1 states in “performance levels” how reliable a safety function of a machine must be. Which levels are there?',
-          options: ['PL 1 to PL 5, with 1 the highest', 'Class A to class C', 'Level 0 to level 10, with 10 the highest', 'PL a to PL e, with e the highest'],
-          answer: 'PL a to PL e, with e the highest',
-          why: 'PL a asks the least of a safety function, PL e the most.',
+          lintOk: 'Machine safety standards come in types A, B and C, so a range of classes A to C is a real mix-up with performance levels.', q: 'A fence with a door switch stops a robot as soon as the door opens. The report says that this protection must reach “PL e”, under ISO 13849-1. The scale runs from a to e. What does that say?',
+          options: ['It is the lowest demand: the switch may be simple', 'It is a kind of fence: type e is for robots', 'It is the fifth inspection the fence has to pass', 'It is the highest demand: the switch may hardly ever fail'],
+          answer: 'It is the highest demand: the switch may hardly ever fail',
+          why: 'PL stands for performance level: how surely a protection must work. If someone can be badly hurt and is often there, the demand is high. There are then often two switches, so the robot also stops if one is broken.',
         },
         {
-          lintOk: '2006 is the year of the old Machinery Directive, so it is the date a learner may confuse with the new one.', q: 'From when does the EU Machinery Regulation 2023/1230 apply in place of the Machinery Directive?',
-          options: ['From 20 January 2027', 'It has applied since 2006', 'From 2030', 'For new robots'],
-          answer: 'From 20 January 2027',
-          why: 'The old directive (2006/42/EC) applies until that day. A machine placed on the market after it must meet the regulation. If you order a machine now for delivery in 2027, ask which rules it meets.',
+          lintOk: '2006 is the year of the old Machinery Directive, so it is the date a learner may confuse with the new one.', q: 'A factory orders a new machine, which is placed on the market and delivered in March 2027. The contract says that it meets the old EU Machinery Directive. What is wrong with that?',
+          options: ['From 20 January 2027 the new Machinery Regulation applies', 'The Machinery Directive is for machines from outside the EU', 'The Machinery Directive only starts to apply in 2030', 'The Machinery Directive is for robots, not for machines'],
+          answer: 'From 20 January 2027 the new Machinery Regulation applies',
+          why: 'What counts is the day the machine is placed on the market, not the day of ordering. The directive (2006/42/EC) applies until that date, and then regulation 2023/1230. So put the right rules in the contract, or you get a machine with the wrong papers.',
         },
         {
           q: 'Why is an emergency stop never enough on its own?',
@@ -3165,15 +3165,15 @@ export default {
           why: 'Designing it away works for good, a guard works while it stays in place, and warnings depend on people.',
         },
         {
-          q: 'In machine safety you hear these terms. What does each mean?',
+          q: 'The safety report of a machine contains four codes. The stop category says how it stops, the PL (performance level) how reliable the protection must be. What does each code mean?',
           kind: 'match',
           pairs: [
-            ['Stop category 0', 'Cut power at once'],
-            ['Stop category 1', 'Brake first, then cut power'],
-            ['PL a', 'Lowest demand on reliability'],
-            ['PL e', 'Highest demand on reliability'],
+            ['Stop category 0', 'The power is cut at once'],
+            ['Stop category 1', 'The machine brakes first, then the power is cut'],
+            ['PL a', 'The protection has to meet the lowest demand'],
+            ['PL e', 'The protection has to meet the highest demand'],
           ],
-          why: 'The stop categories describe how the emergency stop stops, the PLs how reliable the safety function must be.',
+          why: 'A heavy arm that moves fast stands still sooner if it can brake first, and that takes power. A small motor can be switched off at once. The worse someone can be hurt, the further the PL moves towards e.',
         },
       ],
       situation: {
@@ -3345,15 +3345,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each machine state to its description.',
+          q: 'A system keeps track of what each station on a line is doing. Four words are on the screen. What does each mean?',
           kind: 'match',
           pairs: [
-            ['Running', 'The station is producing'],
-            ['Faulted', 'The station stands still because of a fault'],
-            ['Starved', 'The station waits for a part from upstream'],
-            ['Blocked', 'The station cannot pass its part downstream'],
+            ['Running', 'The station is making products'],
+            ['Faulted', 'The station itself is broken or jammed'],
+            ['Starved', 'The station works, but gets nothing from the previous one'],
+            ['Blocked', 'The station works, but cannot pass its product on'],
           ],
-          why: 'Starved points to something upstream and blocked to something downstream; faulted is the station’s own fault.',
+          why: 'Only with faulted do you need to go to this station itself. With starved you look before it on the line, with blocked after it. If you send a mechanic to the station that stands still each time, he is often in the wrong place.',
         },
         {
           q: 'Which statements about micro-stops on an automated line are right? Select all that apply.',
@@ -3495,7 +3495,7 @@ export default {
           q: 'After one fault the control reports dozens of alarms in a row. What is a first-out alarm?',
           options: ['The first alarm in a chain, usually the cause', 'The alarm with the most counts', 'The oldest alarm in the log', 'The alarm an operator confirms first on the HMI'],
           answer: 'The first alarm in a chain, usually the cause',
-          why: 'The alarms after it follow from it.',
+          why: 'If one product gets stuck, the belt, the next machine and the robot also report that something is wrong. Solving those reports changes nothing. So start with the first alarm of the row: the others then often disappear by themselves.',
         },
         {
           q: 'A team puts the stops of a line in a bar chart from largest to smallest (Pareto). Why make one by count and one by lost minutes?',
@@ -3667,10 +3667,10 @@ export default {
         },
         {
           hint: 'A robot maker only delivers the arm. What still has to happen before a working cell stands there, and who does it?',
-          lintOk: 'Finance is the one easy option beside two real mix-ups, the robot maker and the customer.', q: 'What does an integrator do?',
-          options: ['Makes the robot arm', 'Designs, builds and programs the complete cell', 'Writes the requirements the cell must meet', 'Finances the investment'],
-          answer: 'Designs, builds and programs the complete cell',
-          why: 'The robot maker supplies the arm; the integrator turns it into a working cell.',
+          lintOk: 'Finance is the one easy option beside two real mix-ups, the robot maker and the customer.', q: 'A factory buys a robot arm, but that is not yet a working cell. It hires an integrator. What does that company do?',
+          options: ['It makes the robot arm and sells it to the factory', 'It designs, builds and programs the whole cell', 'It writes down which requirements the cell must meet', 'It lends the factory the money for the cell'],
+          answer: 'It designs, builds and programs the whole cell',
+          why: 'An arm on its own cannot do anything yet: it needs a gripper, a fence, sensors and a program. The integrator makes it all work together. You write down yourself what the cell has to do, or he builds something you do not need.',
         },
         {
           hint: 'Think of home: which chore have you handed over, and to what? Then look at the feed of the press.',
@@ -3682,13 +3682,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the four questions about automating in the order you ask them.',
+          q: 'You look into whether a machine can take over work from people. You ask four questions, and each builds on the previous one. Put them in the right order.',
           kind: 'order',
           items: [
             'Which work would a machine take over, and from how many people?',
             'How many products a year pass through that work?',
             'How different are those products from each other?',
-            'Does a machine also make all those kinds more consistently?',
+            'Does a machine also make all those kinds more consistently than a person?',
           ],
           why: 'Without knowing which work the machine takes over, a number of products means nothing. The number decides whether it pays. Then you check whether those products are alike enough, because with many kinds a machine struggles to work consistently.',
         },
@@ -3741,7 +3741,7 @@ export default {
           q: 'What does the payback time of a cell tell you?',
           options: ['How long the cell lasts before it is worn out, in years', 'How much the cell costs per year to run', 'How many operators the cell replaces', 'After how many years the cell has earned back its cost'],
           answer: 'After how many years the cell has earned back its cost',
-          why: 'Payback time is the time until the savings have repaid the investment.',
+          why: 'If a cell costs €200,000 and leaves you €100,000 a year, you have the money back after two years. The number says nothing about what happens after that. So also ask how long the product will still be made.',
         },
       ],
       parts: [
@@ -3807,16 +3807,16 @@ export default {
           why: 'More shifts replace more operators for nearly the same investment, so the payback time gets shorter.',
         },
         {
-          q: 'Which of these belongs in the capex of a robot cell?',
-          options: ['The yearly maintenance', 'The energy it uses per year', 'The gripper and the guarding', 'The wage of the operator'],
-          answer: 'The gripper and the guarding',
-          why: 'Capex is the one-off investment; the others are yearly costs.',
+          q: 'The plan for a robot cell has two kinds of cost: what you pay once to buy it (capex) and what it costs each year. What belongs to the first kind?',
+          options: ['The maintenance by a mechanic', 'The power that the robot uses', 'The gripper and the safety fence', 'The wage of the operator who loads'],
+          answer: 'The gripper and the safety fence',
+          why: 'You buy the gripper and the fence together with the robot, and they last for years. Together those extras often cost more than the robot itself. Maintenance, power and wages come back each year and are taken off the saving.',
         },
         {
           q: 'Someone says about a new robot cell: “It frees half an operator.” When is that a real saving?',
           options: ['As soon as the investment is made', 'When the robot is brand new', 'When the payback is under 2 years for the cell', 'When a vacancy stays open or overtime stops'],
           answer: 'When a vacancy stays open or overtime stops',
-          why: 'Only then does money really stop going out.',
+          why: 'You cannot send half an operator home: he simply gets his wage. Less money goes out only when you need not hire someone or overtime stops. Until then you have gained time, which is useful too, but it is not money.',
         },
       ],
       practice: [
@@ -4122,9 +4122,9 @@ export default {
           why: 'Counting back already includes the required 10%. If money is still left, the cell does better than required. A result like that is called a positive NPV. It does not show how fast the money comes back.',
         },
         {
-          q: 'A company works through an automation case and quotes the residual value of the cell. What is the residual value of a cell?',
-          options: ['The saving the cell makes per year', 'What it is still worth at the project end', 'The output lost while the cell starts up', 'The rate used to discount future cash'],
-          answer: 'What it is still worth at the project end',
+          q: 'A robot cell makes one product for five years, and then that product stops. The plan gives a residual value of €30,000. What does that mean?',
+          options: ['The cell saves €30,000 a year in wages', 'The cell is estimated to be worth €30,000 after those five years', 'The cell misses €30,000 of savings during start-up', 'The cell costs €30,000 to take down after those five years'],
+          answer: 'The cell is estimated to be worth €30,000 after those five years',
           why: 'A cell is rarely worthless after the project. You can sell a standard robot arm or use it elsewhere. A gripper made for one product is usually worth nothing by then. The residual value counts as income in the last year.',
         },
         {
@@ -4140,10 +4140,10 @@ export default {
           why: 'As long as the cell does not reach its pace, you miss the saving you are counting on. And if you can reuse the cell after this product, you get part of the money back. Power and maintenance are smaller sums for a robot.',
         },
         {
-          q: 'The cycle time in a quote comes from a datasheet, not from a test. What is the risk?',
-          options: ['The cell makes less in practice than the case assumes', 'The residual value of the cell is guessed too high at sale', 'The discount rate has to go up', 'The sensitivity analysis is then not allowed'],
-          answer: 'The cell makes less in practice than the case assumes',
-          why: 'A datasheet says little about stops and parts in practice, so the saving may disappoint.',
+          q: 'A supplier offers a robot cell. He took the time per product from the robot brochure, not from a test. You use that time to work out what the cell earns. What is the risk?',
+          options: ['The cell will make less per hour than you count on', 'The cell will be worth less later than the supplier says', 'The cell will cost more to buy than the quote says', 'The cell will use more power than the brochure says'],
+          answer: 'The cell will make less per hour than you count on',
+          why: 'In the brochure the arm moves at full speed without waiting. In reality it also has to grip, place precisely and stop now and then. Then there are fewer products and so a smaller saving. Ask for a test with your own parts.',
         },
       ],
       practice: [

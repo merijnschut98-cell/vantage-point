@@ -103,7 +103,7 @@ export default {
           q: 'Een operator legt een onderdeel in en drukt op twee knoppen, daarna doet een pers het werk. Wat voor station is dit?',
           options: ['Handmatig', 'Halfautomatisch', 'Volledig automatisch', 'Een buffer'],
           answer: 'Halfautomatisch',
-          why: 'Een mens legt in en start, een machine doet het werk.',
+          why: 'De mens legt in en start, de machine doet het zware of precieze deel. Zolang de operator er niet is, staat het station dus stil. Volledig automatisch is het pas als ook het inleggen en het starten vanzelf gaan.',
         },
         {
           q: 'Je loopt voor het eerst langs een assemblagelijn. Wat is een verstandige manier om te beginnen?',
@@ -279,7 +279,7 @@ export default {
           q: 'Wat bepaalt het ritme in een getakte lijn (een lijn die op één vast ritme loopt)?',
           options: ['De transportband, die op takt loopt', 'Het tempo van de operators bij de stations', 'De langzaamste leverancier', 'De eindtest'],
           answer: 'De transportband, die op takt loopt',
-          why: 'In een getakte lijn loopt de band op een vaste snelheid of schuift hij door op takt (de tijd per product), en elk station moet bijblijven.',
+          why: 'De band schuift steeds door na dezelfde tijd: de takt, de tijd die er per product is. Elk station moet dan klaar zijn, of je nu snel of langzaam werkt. Wie het niet redt, moet hulp krijgen of de lijn stilzetten.',
         },
         {
           q: 'Acht stations die elk 95% van de tijd draaien, zijn zonder enige buffer aan elkaar gekoppeld. Hoe doet de lijn als geheel het?',
@@ -301,11 +301,11 @@ export default {
           why: 'Een getakte lijn beweegt als geheel, een vrije lijn laat elk station zijn eigen tempo en heeft wachtrijen ertussen. Een cel houdt het werk compact, en zonder buffers werkt één stop door op alle stations.',
         },
         {
-          q: 'Welke signalen op de vloer wijzen op een star gekoppelde lijn? Kies alles wat past.',
+          q: 'Op sommige lijnen gaat elk product direct naar het volgende station, zonder plek om te wachten. Zo’n lijn heet star gekoppeld. Je loopt langs een lijn. Waaraan zie je dat deze zo gebouwd is? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De buurstations die kort na een stop ook stilvallen', 'Producten die in lange rijen tussen de stations staan', 'Eén signaalzuil op rood en kort daarna de andere op geel', 'Stations die doordraaien terwijl een buurman stilstaat'],
-          answers: ['Eén signaalzuil op rood en kort daarna de andere op geel', 'De buurstations die kort na een stop ook stilvallen'],
-          why: 'Zonder buffers loopt één rood station meteen over in gele zuilen, want de buren wachten. Lange rijen en doordraaiende buren horen bij lijnen mét buffers.',
+          options: ['Valt één station stil, dan staan de buren ook snel stil', 'Er staan lange rijen producten tussen de stations', 'Eén lamp gaat op rood en kort daarna de andere op geel', 'Een station werkt door terwijl zijn buurman stilstaat'],
+          answers: ['Eén lamp gaat op rood en kort daarna de andere op geel', 'Valt één station stil, dan staan de buren ook snel stil'],
+          why: 'Zonder wachtplekken kan het station ervoor zijn product niet kwijt en krijgt het station erna niets. De gele lampen betekenen: ik ben heel, maar ik wacht. Rijen producten en stations die doorwerken zie je juist op een lijn met buffers.',
         },
       ],
       situation: {
@@ -522,7 +522,7 @@ export default {
           q: 'Wat betekent WIP (work in progress) op een lijn?',
           options: ['De producten die vorige week zijn verzonden', 'De producten in het magazijn die op de klant wachten', 'De producten die aan het eind van de lijn zijn afgekeurd', 'De producten in de lijn, in stations en buffers'],
           answer: 'De producten in de lijn, in stations en buffers',
-          why: 'WIP is alles wat is begonnen maar nog niet af is, in de stations en de buffers.',
+          why: 'Work in progress is werk dat begonnen is maar nog niet af. Hoe meer ervan op de lijn ligt, hoe langer elk product erover doet. In het Nederlands heet het onderhanden werk.',
         },
       ],
       parts: [
@@ -610,10 +610,10 @@ export default {
       recall: [
         {
           hint: 'Denk aan een rij bij de kassa: hoeveel mensen erin staan hangt samen met twee andere dingen. Welke?',
-          q: 'Welke drie grootheden verbindt de wet van Little op een stabiele lijn?',
-          options: ['De producten in de lijn, de output en de tijd in de lijn', 'De takt, de cyclustijd en het aantal stations', 'De buffergrootte, de duur van een stop en de output', 'De output, de beschikbaarheid en de kwaliteit van de hele lijn'],
-          answer: 'De producten in de lijn, de output en de tijd in de lijn',
-          why: 'De wet van Little zegt dat de producten in de lijn gelijk zijn aan de output maal de tijd in de lijn, dus twee grootheden leggen de derde vast.',
+          q: 'Op een lijn liggen 60 producten die nog niet af zijn. Elke minuut komt er één product klaar. Hoe lang doet een nieuw product er ongeveer over om door de lijn te komen?',
+          options: ['Ongeveer 60 minuten, want er zijn er 60 voor hem', 'Ongeveer 1 minuut, want zo vaak komt er één product klaar', 'Dat hangt af van het aantal stations op de lijn', 'Dat hangt af van hoeveel producten er worden afgekeurd'],
+          answer: 'Ongeveer 60 minuten, want er zijn er 60 voor hem',
+          why: 'Het is net als een rij bij de kassa: hoe langer de rij, hoe langer je wacht. Dit heet de wet van Little: producten in de lijn = output maal tijd in de lijn. Wil je sneller leveren bij dezelfde output, leg dan minder werk op de lijn.',
         },
         {
           hint: 'Het plan heeft al een doel voor de output. Wat kan een tweede cijfer vertellen dat het aantal alleen niet laat zien?',
@@ -712,7 +712,7 @@ export default {
           q: 'Een industriële robotarm heeft zes gewrichten die elk draaien. Hoe heten die gewrichten?',
           options: ['Stations', 'Grijpers', 'Assen', 'Pallets'],
           answer: 'Assen',
-          why: 'Elk draaiend gewricht is een as; met zes assen komt de arm bij een punt onder bijna elke hoek.',
+          why: 'Elk gewricht draait om een eigen as, net als je pols en je elleboog. Met zes assen kan de arm bijna elk punt bereiken én zijn hand daar in bijna elke stand houden. Met minder assen kan hij minder standen aan.',
         },
       ],
       parts: [
@@ -793,23 +793,23 @@ export default {
         },
         {
           hint: 'Stel je een robot voor die langs een rand last of iets oppakt. Welk plekje moet precies op de juiste plaats komen?',
-          q: 'Wat is het tool centre point (TCP)?',
-          options: ['De werkende punt van het gereedschap, die het programma positioneert', 'Het midden van de robotvoet, het punt waar de arm op de vloer staat', 'De besturingskast naast de cel', 'De noodstop op de kabel van de pendant'],
-          answer: 'De werkende punt van het gereedschap, die het programma positioneert',
-          why: 'Elke ingeleerde positie is een positie van de TCP.',
+          q: 'Een robot krijgt de opdracht om naar een bepaald punt te gaan. Welk deel van de robot komt dan precies op dat punt?',
+          options: ['De punt van het gereedschap, zoals de lastoorts', 'Het midden van de voet waarop de arm staat', 'Het gewricht waar de arm in het midden buigt', 'De pols waar het gereedschap aan vastzit'],
+          answer: 'De punt van het gereedschap, zoals de lastoorts',
+          why: 'Dat punt heet het TCP, het tool centre point. Zet je een langere grijper op de arm, dan moet je het TCP opnieuw instellen. Anders denkt de robot dat zijn hand nog op de oude plek zit, en grijpt hij overal net mis.',
         },
         {
           hint: 'Een insteller staat dicht bij de robot en schrikt, en laat de knop los. Wat wil je als maker dat er dan gebeurt?',
-          q: 'Een insteller laat de vrijgaveknop op de teach pendant los. Wat doet de robot?',
-          options: ['De robot beweegt door op de snelheid van de pendant', 'De robot stopt direct en blijft stilstaan', 'De robot gaat terug naar de startpositie', 'De robot schakelt over naar automatische bediening'],
-          answer: 'De robot stopt direct en blijft stilstaan',
+          q: 'Een insteller staat bij een robot en laat hem langzaam bewegen met een handtablet. Daarvoor houdt hij een veiligheidsknop half ingedrukt. Hij schrikt en laat de knop los. Wat doet de robot?',
+          options: ['Hij beweegt langzaam door tot het einde van zijn beweging', 'Hij stopt direct en blijft stilstaan', 'Hij gaat langzaam terug naar zijn startpositie', 'Hij schakelt over naar automatisch bedrijf'],
+          answer: 'Hij stopt direct en blijft stilstaan',
           why: 'Deze knop bewijst dat er iemand bewust stuurt. Schrikt de insteller of valt hij, dan laat hij los en moet de arm meteen stil. Zou de robot nog doorgaan, dan raakt hij juist iemand die in nood is.',
         },
         {
           q: 'Hetzelfde robottype last in de ene cel en belaadt een machine in de andere. Wat maakt het verschil?',
-          options: ['Het aantal assen', 'De kleur van het hek', 'Het gereedschap op de pols', 'De besturingskast naast de robot'],
+          options: ['Het aantal assen', 'Het aantal robots in de cel', 'Het gereedschap op de pols', 'De besturingskast naast de robot'],
           answer: 'Het gereedschap op de pols',
-          why: 'Het gereedschap, een grijper of een lastoorts, bepaalt de klus.',
+          why: 'De arm zelf kan alleen bewegen. Zet je er een lastoorts op, dan last hij; met een grijper pakt hij onderdelen. Daarom is de vraag “wat zit er op de pols?” nuttiger dan “welk merk robot is het?”',
         },
         {
           q: 'Waar zitten de computer en de aandrijvingen die de arm laten bewegen?',
@@ -962,15 +962,15 @@ export default {
       said: 'Wat engineers zeggen: “Op papier kan die robot het, maar met die grijper zit je op de rand van de payloadcurve.” De payloadcurve laat zien hoeveel gewicht mag op elke afstand van de pols.',
       recall: [
         {
-          q: 'Een product weegt 7 kg en de grijper 5 kg. Het team wil ruim onder de payload van de robot blijven. Welke rating past?',
+          q: 'Een robot moet een product van 7 kg oppakken met een grijper van 5 kg. In de folder staat bij elke robot hoeveel gewicht zijn pols aankan. Welke robot kies je?',
           options: [
-            'Een rating ruim boven 12 kg, zodat er marge is',
-            'Een rating van 7 kg, want het product telt zwaar mee',
-            'Een rating van 5 kg, want de grijper telt',
-            'Een rating van 12 kg, zodat het draagvermogen volledig wordt benut',
+            'Een robot voor 20 kg, zodat er ruimte overblijft',
+            'Een robot voor 7 kg, want dat weegt het product',
+            'Een robot voor 5 kg, want dat weegt de grijper',
+            'Een robot voor 12 kg, want zo wordt hij goed benut',
           ],
-          answer: 'Een rating ruim boven 12 kg, zodat er marge is',
-          why: 'De payload geldt voor alles aan de flens: grijper plus product, hier 12 kg. De rating moet daar duidelijk boven liggen.',
+          answer: 'Een robot voor 20 kg, zodat er ruimte overblijft',
+          why: 'Aan de pols hangt alles samen: 7 plus 5 is 12 kg. Zit je precies op de grens, dan is er niets over als het product iets zwaarder wordt of verder uitsteekt. Dit gewicht heet de payload.',
         },
         {
           q: 'Welk type robot past bij snel oppakken en neerzetten van kleine onderdelen in een horizontaal vlak?',
@@ -1009,11 +1009,11 @@ export default {
           why: 'De zesassige arm is veelzijdig, de SCARA snel in het vlak, de delta licht en snel boven de band, en de cobot beperkt zichzelf voor de veiligheid van mensen.',
         },
         {
-          q: 'Welke uitspraken over payload kloppen? Kies alles wat past.',
+          q: 'Een robot mag aan zijn pols maar een bepaald gewicht dragen: de payload. Een team kiest een robot voor een zwaar product. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De grijper telt niet mee, maar het product wel', 'Grijper en product hangen samen aan de flens', 'Een product dat uit het midden hangt verlaagt wat de robot draagt', 'Het payloaddiagram in de datasheet toont het toegestane gewicht per afstand', 'Een zware grijper laat meer ruimte voor het product'],
-          answers: ['Grijper en product hangen samen aan de flens', 'Een product dat uit het midden hangt verlaagt wat de robot draagt', 'Het payloaddiagram in de datasheet toont het toegestane gewicht per afstand'],
-          why: 'Alles aan de flens telt mee en een gewicht verder naar buiten verlaagt de capaciteit. Het diagram toont dat per afstand; een zware grijper laat juist minder ruimte over.',
+          options: ['Het gewicht van de grijper hoef je niet mee te tellen', 'De grijper en het product tellen samen als gewicht', 'Steekt het product ver uit, dan kan de robot minder dragen', 'De folder laat zien hoeveel gewicht op welke afstand mag', 'Met een zwaardere grijper kan de robot een zwaarder product aan'],
+          answers: ['De grijper en het product tellen samen als gewicht', 'Steekt het product ver uit, dan kan de robot minder dragen', 'De folder laat zien hoeveel gewicht op welke afstand mag'],
+          why: 'Houd een volle emmer maar eens met gestrekte arm: ver weg voelt hij veel zwaarder. Voor de pols van een robot geldt hetzelfde. En elke kilo die de grijper weegt, kan de robot niet meer aan het product besteden.',
         },
       ],
       situation: {
@@ -1133,7 +1133,7 @@ export default {
           q: 'Een lichtscherm staat op een veiligheidsafstand van 428 mm, berekend met een stoptijd van 0,15 s. Na het monteren van een zwaardere grijper wordt de gemeten stoptijd T langer. Het scherm blijft staan waar het stond. Wat betekent dat voor de veiligheidsafstand?',
           options: ['Die blijft gelijk, want de resolutie van het scherm bepaalt de afstand', 'Die wordt kleiner, want een zwaardere grijper remt de arm harder', 'De afstand geldt voor persen, niet voor robots', 'De afstand is te klein: de hand beweegt verder terwijl de robot stopt'],
           answer: 'De afstand is te klein: de hand beweegt verder terwijl de robot stopt',
-          why: 'S = K × T + C: bij een langere stoptijd legt een hand meer afstand af voordat de robot stilstaat, dus het scherm moet verder weg staan.',
+          why: 'De hand beweegt door zolang de robot nog niet stilstaat. Duurt het stoppen langer, dan komt de hand verder. Dus moet het scherm verder weg. Meet na elke nieuwe grijper de stoptijd en reken de afstand opnieuw uit voordat de robot weer draait.',
         },
         {
           q: 'Je ontwerpt een robotcel en schrijft uit waar de tijd van één cyclus in gaat zitten. Wat zet je in dat overzicht?',
@@ -1489,10 +1489,10 @@ export default {
           why: 'Het punt van Shingo: vang de vergissing voordat hij een defect wordt. Shingo zei eerst baka-yoke, zoiets als idiootbestendig. Tot een medewerkster erom in tranen uitbarstte, vertelt hij. Sindsdien heet het poka-yoke.',
         },
         {
-          q: 'Welke van deze is de sterkste poka-yoke?',
-          options: ['Een bord boven de bak', 'Een pers die pas dichtgaat als het onderdeel goed ligt', 'Een zoemer als het verkeerde onderdeel uit de bak wordt gepakt', 'Een opmerking over de pers in de werkinstructie'],
+          q: 'Op een station wordt soms een onderdeel scheef in de pers gelegd. Je wilt dat zo’n vergissing geen fout product meer kan geven. Welke maatregel is het sterkst?',
+          options: ['Een bord bij de pers dat laat zien hoe het hoort', 'Een pers die pas dichtgaat als het onderdeel goed ligt', 'Een zoemer die klinkt als het onderdeel scheef ligt', 'Een extra regel over de pers in de werkinstructie'],
           answer: 'Een pers die pas dichtgaat als het onderdeel goed ligt',
-          why: 'Poka-yoke is een voorziening die een vergissing onmogelijk maakt of meteen vangt. Deze pers laat geen keus: ligt het deel verkeerd, dan gebeurt er niets. Een zoemer, bord of instructie helpt alleen als iemand oplet.',
+          why: 'Deze pers laat geen keus: ligt het onderdeel scheef, dan gebeurt er niets. Een bord, zoemer of regel helpt alleen als iemand oplet, en na uren hetzelfde werk doet niemand dat perfect. Zo’n voorziening heet een poka-yoke.',
         },
         {
           q: 'Een operator heeft het verkeerde onderdeel gemonteerd. Wat is de beste eerste vraag?',
@@ -1504,7 +1504,7 @@ export default {
           q: 'Een zoemer klinkt als het verkeerde onderdeel wordt gepakt, maar de pers gaat toch dicht. Wat is de zwakte?',
           options: ['De zoemer maakt de pers langzamer', 'De zoemer vraagt een tweede operator op de lijn die meeluistert', 'De pers sluit te snel voor een zoemer', 'In een lawaaiige hal of na valse alarmen mis je de waarschuwing'],
           answer: 'In een lawaaiige hal of na valse alarmen mis je de waarschuwing',
-          why: 'Een waarschuwing hangt af van iemand die het merkt; een stop laat de vergissing de volgende stap niet bereiken.',
+          why: 'Een zoemer werkt alleen als iemand hem hoort en erop let. De pers perst het verkeerde onderdeel intussen gewoon vast. Beter is een pers die niet dichtgaat zolang het verkeerde onderdeel erin ligt.',
         },
       ],
       practice: [
@@ -1858,10 +1858,10 @@ export default {
           why: 'Het opgegeven bereik geldt voor staal; bij aluminium, messing of koper is de schakelafstand duidelijk korter.',
         },
         {
-          q: 'Welke sensor kan een vloeistof zien door de wand van een kunststof fles?',
-          options: ['Een capacitieve sensor', 'Een inductieve sensor', 'Een foto-elektrische sensor', 'Een momentsensor'],
-          answer: 'Een capacitieve sensor',
-          why: 'Een capacitieve sensor reageert ook op niet-metalen, ook door een kunststof wand heen.',
+          q: 'Een sensor moet door de wand van een witte kunststof fles heen voelen of er vloeistof in zit. Welke soort kan dat?',
+          options: ['Een capacitieve sensor: die reageert op bijna elk materiaal', 'Een inductieve sensor: die reageert op metaal vlakbij', 'Een foto-elektrische sensor: die ziet een lichtstraal onderbroken worden', 'Een momentsensor: die voelt hoe vast een schroef zit'],
+          answer: 'Een capacitieve sensor: die reageert op bijna elk materiaal',
+          why: 'Water heeft veel meer invloed op zo’n sensor dan de dunne wand, dus hij merkt het verschil tussen vol en leeg. Je kent het van een telefoonscherm, dat op je vinger reageert. Je moet hem wel afstellen op de fles.',
         },
         {
           hint: 'Een aanwezigheidssensor zegt alleen of iets er zit. Wat kun je méér aflezen als je tijdens het hele persen meet?',
@@ -1891,15 +1891,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke sensor of bewakingsmethode aan wat hij in een onderdeel ziet of beoordeelt.',
+          q: 'Een machine moet weten of onderdelen er zijn en goed vastzitten. Een engineer noemt vier manieren om dat te meten. Wat doet elke manier?',
           kind: 'match',
           pairs: [
-            ['Inductieve sensor', 'Ziet metaal op enkele millimeters'],
-            ['Capacitieve sensor', 'Ziet ook kunststof, hout of vloeistof'],
-            ['Eenwegsysteem', 'Zender en ontvanger staan tegenover elkaar'],
-            ['Kracht-wegbewaking', 'Beoordeelt de verbinding aan de krachtcurve'],
+            ['Inductieve sensor', 'Voelt metaal van heel dichtbij'],
+            ['Capacitieve sensor', 'Voelt ook kunststof, hout of vloeistof'],
+            ['Eenwegsysteem', 'Merkt dat iets de lichtstraal tussen twee kastjes onderbreekt'],
+            ['Kracht-wegbewaking', 'Meet hoeveel kracht het indrukken op elk punt kost'],
           ],
-          why: 'Elke methode leest een andere eigenschap: metaal, bijna elk materiaal, een onderbroken straal of een krachtcurve.',
+          why: 'Kies dus op wat je wilt weten. Een metalen ring vind je inductief, een kunststof dop capacitief. Iets dat langskomt op een band onderbreekt een lichtstraal. Of een deel echt goed vastzit, zie je pas aan de kracht tijdens het indrukken.',
         },
         {
           q: 'Een sensor moet foute producten van een lijn halen. Voordat je erop vertrouwt, wil je bewijzen dat hij dat goed doet. Zet de stappen in de goede volgorde.',
@@ -1951,10 +1951,10 @@ export default {
       pre: [
         {
           hint: 'Ppm zegt alleen hoe vaak. Het gaat erom waar je telt: volg een fout deel en kijk waar het gevangen kan worden.',
-          q: 'Een fabriek meldt escapes van 5 ppm. Wat telt dat getal?',
-          options: ['Foute delen per miljoen die in de fabriek worden gemaakt', 'Foute delen per miljoen die de klant bereiken', 'Delen per miljoen die de inspectie afkeurt', 'Delen per miljoen die opnieuw worden bewerkt'],
-          answer: 'Foute delen per miljoen die de klant bereiken',
-          why: 'Escapes zijn de fouten die langs alle checks komen en de klant bereiken.',
+          q: 'Een fabriek controleert al haar producten, maar er glipt soms iets doorheen. Zulke fouten heten escapes. De fabriek meldt “escapes: 5 ppm”. Wat betekent dat?',
+          options: ['Van elk miljoen producten gaan er 5 stuk in de fabriek', 'Van elk miljoen producten krijgt de klant er 5 die fout zijn', 'Van elk miljoen producten keurt de controle er 5 af', 'Van elk miljoen producten worden er 5 gerepareerd'],
+          answer: 'Van elk miljoen producten krijgt de klant er 5 die fout zijn',
+          why: 'ppm staat voor parts per million: stuks per miljoen. Wat de controle afkeurt, kost geld maar komt niet bij de klant. De 5 die erdoor glippen, leveren klachten op. Maak je minder fouten of vind je er meer, dan daalt dit getal.',
         },
       ],
       parts: [
@@ -2055,15 +2055,15 @@ export default {
         },
         {
           q: 'In een PFMEA schat een team per mogelijke fout hoe ernstig hij is, hoe vaak hij voorkomt en hoe goed je hem vindt. Vroeger werden die drie cijfers vermenigvuldigd. Hoe bepaalt het team sinds het handboek van 2019 wat het eerst aanpakt?',
-          options: ['Met een tabel die hoog, middel of laag aangeeft (actieprioriteit)', 'Met een getal voor de kans op fouten in het proces (Cpk)', 'Met het deel van de ideale output dat de lijn haalt (OEE)', 'Met de tijd per product die de klant vraagt (takt)'],
+          options: ['Met een tabel die hoog, middel of laag aangeeft (actieprioriteit)', 'Met een getal voor de ruimte tot een fout product (Cpk)', 'Met het deel van de ideale output dat de lijn haalt (OEE)', 'Met de tijd per product die de klant vraagt (takt)'],
           answer: 'Met een tabel die hoog, middel of laag aangeeft (actieprioriteit)',
           why: 'Bij vermenigvuldigen kon een levensgevaarlijke maar zeldzame fout hetzelfde getal krijgen als een onschuldige die vaak voorkomt. In de tabel van AIAG-VDA weegt de ernst het zwaarst, dus zo’n gevaarlijke fout verdwijnt niet onderaan de lijst.',
         },
         {
-          q: 'Welk onderdeel gaat aan het begin van elke dienst door een controle, om te bewijzen dat die nog fouten afkeurt?',
-          options: ['Een referentiedeel waarvan bekend is dat het goed is', 'Een red rabbit, een bekend fout referentiedeel', 'Een deel uit de opstartfase van de lijn', 'Een fout die de klant vond na levering'],
-          answer: 'Een red rabbit, een bekend fout referentiedeel',
-          why: 'Alleen van een deel waarvan je weet dat het fout is, kun je zien of de controle het echt afkeurt. Gaat het erdoor, dan is de controle stuk en zijn de vorige producten ook niet goed bekeken. Een goed deel bewijst alleen dat goede delen doorgaan.',
+          q: 'Een camera haalt foute producten van de lijn. Aan het begin van elke dienst wil je weten of hij dat nog doet. Wat laat je erlangs gaan?',
+          options: ['Een product waarvan je weet dat het goed is', 'Een product waarvan je weet dat het fout is', 'Het eerste product dat die dag van de lijn komt', 'Een product dat de klant ooit heeft goedgekeurd'],
+          answer: 'Een product waarvan je weet dat het fout is',
+          why: 'Haalt de camera het foute product eruit, dan werkt hij. Gaat het erdoor, dan zijn de producten sinds de vorige test ook niet goed bekeken. Zo’n expres fout deel heet een red rabbit. Een goed deel bewijst alleen dat goede delen doorgaan.',
         },
         {
           q: 'In een PFMEA (risicoanalyse van een proces) krijgt een mogelijke fout voor detectie de score 10. Wat zegt die score?',
@@ -2273,7 +2273,7 @@ export default {
             ['Omstellen', 'Van het laatste goede product van de ene variant tot het eerste goede van de volgende'],
             ['Seriegrootte', 'Aantal producten van één variant tussen twee keer omstellen'],
           ],
-          why: 'Een variant is een versie, de mixed-model lijn bouwt ze gemengd, omstellen is de wissel en de seriegrootte bepaalt hoe vaak je wisselt.',
+          why: 'Hoe meer producten van één variant je achter elkaar maakt, hoe minder vaak je omstelt, maar hoe meer er op voorraad ligt. Op een mixed-model lijn is de serie soms maar één stuk. Dat kan alleen als omstellen bijna geen tijd kost.',
         },
         {
           q: 'Wat hoort bij omstellen op een lijn? Kies alles wat past.',
@@ -2416,7 +2416,7 @@ export default {
           q: 'Formaatdelen zijn de delen van een lijn die je per productversie wisselt. Waarom zet je die op vaste paspennen?',
           options: ['Ze zijn goedkoper', 'Dan is het recept niet meer nodig', 'Dan draait de lijn sneller en met minder stops in de dienst', 'Ze zitten in één keer goed, dus minder bijstellen'],
           answer: 'Ze zitten in één keer goed, dus minder bijstellen',
-          why: 'Bijstellen is vaak het grootste deel van het omstellen; paspennen halen er het meeste van weg.',
+          why: 'Een paspen past in een gat, dus het deel kan maar op één plek zitten. Anders moet je schuiven, een proefproduct maken en weer schuiven. Dat bijstellen kost bij het omstellen vaak de meeste tijd.',
         },
         {
           q: 'Een recept is de set machine-instellingen voor één productversie. Het verkeerde kiezen is een klassieke fout. Hoe voorkomen goede lijnen dat?',
@@ -2790,10 +2790,10 @@ export default {
           why: 'Een leverancier laadt zijn vrachtwagen in de volgorde waarin de lijn bouwt. Verander je de volgorde als hij al onderweg is, dan ligt bij de lijn het verkeerde onderdeel bovenop en mis je het goede.',
         },
         {
-          q: 'Welke prijs betaalt een fabriek voor heijunka als varianten in een klein patroon worden gemengd?',
-          options: ['Veel meer wissels tussen varianten, dus omstellen moet bijna nul zijn', 'Meer voorraad eindproduct van de varianten in het magazijn van de fabriek', 'Grotere series van de varianten op de lijn', 'Een langere takt voor de stations van de lijn'],
-          answer: 'Veel meer wissels tussen varianten, dus omstellen moet bijna nul zijn',
-          why: 'Een klein gemengd patroon wisselt bijna bij elk product van variant.',
+          q: 'Een fabriek maakt versie A, B en C de hele dag door elkaar in een klein patroon, in plaats van in grote blokken. Dat heet heijunka. Wat moet ze daarvoor eerst op orde hebben?',
+          options: ['Dat wisselen tussen versies bijna geen tijd kost', 'Dat er een grote voorraad van de versies klaarligt', 'Dat klanten van versie A, B en C evenveel bestellen', 'Dat de lijn per product meer tijd krijgt dan eerst'],
+          answer: 'Dat wisselen tussen versies bijna geen tijd kost',
+          why: 'In een klein patroon wissel je bijna bij elk product. Kost elke wissel tien minuten, dan staat de lijn meer stil dan dat ze draait. De voorraad wordt juist kleiner, want elke versie komt elke dag langs.',
         },
         {
           q: 'Op een station loopt een zware variant boven de takt uit en houdt een lichte tijd over. Wat volgt daaruit voor de volgorde?',
@@ -2959,10 +2959,10 @@ export default {
           why: 'Sensoren brengen informatie binnen; ventielen, motoren en lampen zijn uitgangen.',
         },
         {
-          hint: 'HMI staat voor human-machine interface. Wat kun je doen terwijl je voor de machine staat en de kast dicht blijft?', q: 'Wat kan een operator met de HMI?',
-          options: ['De sensoren van de machine opnieuw bedraden in de kast', 'Het programma van de PLC herschrijven', 'Meten of een onderdeel goed in de klem ligt', 'De machinestatus en alarmen zien en recepten kiezen'],
-          answer: 'De machinestatus en alarmen zien en recepten kiezen',
-          why: 'De HMI is het touchscreen tussen de operator en de PLC. Meten doen de sensoren, en het programma pas je aan met de software van de PLC.',
+          hint: 'HMI staat voor human-machine interface. Wat kun je doen terwijl je voor de machine staat en de kast dicht blijft?', q: 'Op een machine zit een aanraakscherm voor de operator: de HMI. Wat kan hij daarmee?',
+          options: ['De draden van de sensoren in de kast anders aansluiten', 'Het programma waarmee de machine werkt herschrijven', 'Met de hand meten of een onderdeel goed ligt', 'Zien wat de machine doet en de juiste instellingen kiezen'],
+          answer: 'Zien wat de machine doet en de juiste instellingen kiezen',
+          why: 'De HMI is het venster op de besturing: je ziet storingen en kiest het recept, de instellingen voor een product. Het programma zelf pas je er niet mee aan. Dat doet een technicus op een laptop, zodat niemand het per ongeluk verandert.',
         },
         {
           q: 'De besturing van een machine (de PLC) zet een stap pas als een sensor meldt dat het kan. Midden in haar werk staat de machine opeens stil. Welke vraag helpt je het snelst verder?',
@@ -3126,16 +3126,16 @@ export default {
       recall: [
         {
           hint: 'PL staat voor performance level. Welke notatie draagt die afkorting, en ligt meer betrouwbaarheid verderop in de reeks of juist vooraan?',
-          lintOk: 'Machine safety standards come in types A, B and C, so a range of classes A to C is a real mix-up with performance levels.', q: 'De norm ISO 13849-1 zegt in “performance levels” hoe betrouwbaar een veiligheidsfunctie van een machine moet zijn. Welke niveaus zijn er?',
-          options: ['PL 1 tot PL 5, met 1 als hoogste', 'Klasse A tot klasse C', 'Niveau 0 tot niveau 10, met 10 als hoogste', 'PL a tot PL e, met e als hoogste'],
-          answer: 'PL a tot PL e, met e als hoogste',
-          why: 'PL a vraagt het minst van een veiligheidsfunctie, PL e het meest.',
+          lintOk: 'Machine safety standards come in types A, B and C, so a range of classes A to C is a real mix-up with performance levels.', q: 'Een hek met een deurschakelaar stopt een robot zodra de deur opengaat. In het rapport staat dat deze beveiliging “PL e” moet halen, volgens ISO 13849-1. De schaal loopt van a tot e. Wat zegt dat?',
+          options: ['Het is de laagste eis: de schakelaar mag eenvoudig zijn', 'Het is een soort hek: type e is voor robots', 'Het is de vijfde controle die het hek moet doorstaan', 'Het is de hoogste eis: de schakelaar mag bijna niet falen'],
+          answer: 'Het is de hoogste eis: de schakelaar mag bijna niet falen',
+          why: 'PL staat voor performance level: hoe zeker een beveiliging moet werken. Kan iemand zwaar gewond raken en is hij er vaak, dan is de eis hoog. Vaak zijn er dan twee schakelaars, zodat de robot ook stopt als er één stuk is.',
         },
         {
-          q: 'Vanaf wanneer geldt de EU-Machineverordening 2023/1230 in plaats van de Machinerichtlijn?',
-          options: ['Vanaf 20 januari 2027', 'Die geldt al sinds 2006', 'Vanaf 2030', 'Voor nieuwe robots'],
-          answer: 'Vanaf 20 januari 2027',
-          why: 'De oude richtlijn (2006/42/EG) blijft gelden tot die dag. Een machine die daarna op de markt komt, moet aan de verordening voldoen. Bestel je nu een machine die pas in 2027 wordt geleverd, vraag dan aan welke regels hij voldoet.',
+          q: 'Een fabriek bestelt een nieuwe machine, die in maart 2027 op de markt komt en wordt geleverd. In het contract staat dat hij aan de oude EU-Machinerichtlijn voldoet. Wat klopt daar niet aan?',
+          options: ['Vanaf 20 januari 2027 geldt de nieuwe Machineverordening', 'De Machinerichtlijn geldt voor machines van buiten de EU', 'De Machinerichtlijn gaat pas in vanaf 2030', 'De Machinerichtlijn geldt voor robots, niet voor machines'],
+          answer: 'Vanaf 20 januari 2027 geldt de nieuwe Machineverordening',
+          why: 'Het gaat om de dag waarop de machine op de markt komt, niet om de dag van bestellen. De richtlijn (2006/42/EG) geldt tot die datum, daarna verordening 2023/1230. Zet de juiste regels dus in het contract, anders krijg je een machine met de verkeerde papieren.',
         },
         {
           q: 'Waarom is een noodstop alleen nooit genoeg?',
@@ -3164,15 +3164,15 @@ export default {
           why: 'Wegontwerpen werkt blijvend, afscherming werkt zolang ze op de plek blijft, en waarschuwen hangt van mensen af.',
         },
         {
-          q: 'Bij de veiligheid van een machine hoor je deze termen. Wat betekent elk?',
+          q: 'In het veiligheidsrapport van een machine staan vier codes. De stopcategorie zegt hoe hij stopt, de PL (performance level) hoe betrouwbaar de beveiliging moet zijn. Wat betekent elke code?',
           kind: 'match',
           pairs: [
-            ['Stopcategorie 0', 'Vermogen direct afsluiten'],
-            ['Stopcategorie 1', 'Eerst remmen, dan vermogen afsluiten'],
-            ['PL a', 'Laagste eis aan de betrouwbaarheid'],
-            ['PL e', 'Hoogste eis aan de betrouwbaarheid'],
+            ['Stopcategorie 0', 'De stroom gaat er meteen af'],
+            ['Stopcategorie 1', 'Eerst remt de machine, dan gaat de stroom eraf'],
+            ['PL a', 'De beveiliging hoeft aan de laagste eis te voldoen'],
+            ['PL e', 'De beveiliging moet aan de hoogste eis voldoen'],
           ],
-          why: 'De stopcategorieën beschrijven hoe de noodstop stopt, de PL’s hoe betrouwbaar de veiligheidsfunctie moet zijn.',
+          why: 'Een zware arm die snel beweegt, staat sneller stil als hij eerst kan remmen, en daarvoor is stroom nodig. Een kleine motor mag je meteen uitzetten. Hoe erger iemand gewond kan raken, hoe verder de PL naar de e gaat.',
         },
       ],
       situation: {
@@ -3344,15 +3344,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke machinetoestand aan de omschrijving.',
+          q: 'Een systeem houdt van elk station op een lijn bij wat het doet. Op het scherm staan vier woorden. Wat betekent elk?',
           kind: 'match',
           pairs: [
-            ['Running', 'Het station produceert'],
-            ['Faulted', 'Het station staat stil door een storing'],
-            ['Starved', 'Het station wacht op een onderdeel van stroomopwaarts'],
-            ['Blocked', 'Het station kan zijn onderdeel niet kwijt stroomafwaarts'],
+            ['Running', 'Het station maakt producten'],
+            ['Faulted', 'Het station is zelf kapot of vastgelopen'],
+            ['Starved', 'Het station werkt, maar krijgt niets van het vorige'],
+            ['Blocked', 'Het station werkt, maar kan zijn product niet kwijt'],
           ],
-          why: 'Starved wijst naar iets stroomopwaarts en blocked naar iets stroomafwaarts; faulted is een eigen storing.',
+          why: 'Alleen bij faulted moet je bij dit station zelf zijn. Bij starved zoek je ervoor op de lijn, bij blocked erna. Stuur je bij elke stilstand een monteur naar het station dat stilstaat, dan staat hij vaak op de verkeerde plek.',
         },
         {
           q: 'Welke uitspraken over microstops op een geautomatiseerde lijn kloppen? Kies alles wat past.',
@@ -3494,7 +3494,7 @@ export default {
           q: 'Na één storing meldt de besturing tientallen alarmen vlak na elkaar. Wat is een first-out alarm?',
           options: ['Het eerste alarm in een keten, meestal de oorzaak', 'Het alarm dat het vaakst voorkomt', 'Het oudste alarm in de log', 'Het alarm dat een operator als eerste bevestigt in de HMI'],
           answer: 'Het eerste alarm in een keten, meestal de oorzaak',
-          why: 'De alarmen erna volgen eruit.',
+          why: 'Loopt er één product vast, dan melden ook de band, de volgende machine en de robot dat er iets mis is. Los je die meldingen op, dan verandert er niets. Begin dus bij het eerste alarm van de reeks: de andere verdwijnen daarna vaak vanzelf.',
         },
         {
           lintOk: '"The system asks for it" is what people say who make both charts from habit.', q: 'Een team zet de stops van een lijn in een staafdiagram van groot naar klein (pareto). Waarom maken ze er een op aantal én een op verloren minuten?',
@@ -3666,10 +3666,10 @@ export default {
         },
         {
           hint: 'Een robotfabrikant levert alleen de arm. Wat moet er allemaal nog gebeuren voordat er een werkende cel staat, en wie doet dat?',
-          lintOk: 'Writing the requirements is the customer’s job and easily taken for the integrator’s.', q: 'Wat doet een integrator?',
-          options: ['Hij maakt de robotarm', 'Hij ontwerpt, bouwt en programmeert de hele cel', 'Hij schrijft de eisen waar de cel aan moet voldoen', 'Hij financiert de investering van de cel'],
-          answer: 'Hij ontwerpt, bouwt en programmeert de hele cel',
-          why: 'De robotfabrikant levert de arm; de integrator maakt er een werkende cel van.',
+          lintOk: 'Writing the requirements is the customer’s job and easily taken for the integrator’s.', q: 'Een fabriek koopt een robotarm, maar heeft daarmee nog geen werkende cel. Ze huurt een integrator in. Wat doet dat bedrijf?',
+          options: ['Het maakt de robotarm en verkoopt die aan de fabriek', 'Het ontwerpt, bouwt en programmeert de hele cel', 'Het schrijft op aan welke eisen de cel moet voldoen', 'Het leent de fabriek het geld voor de cel'],
+          answer: 'Het ontwerpt, bouwt en programmeert de hele cel',
+          why: 'Een losse arm kan nog niets: er moeten een grijper, een hek, sensoren en een programma bij. De integrator zorgt dat het samen werkt. Wat de cel moet kunnen, schrijf je zelf op, anders bouwt hij iets wat jij niet nodig hebt.',
         },
         {
           hint: 'Denk aan thuis: welk karweitje heb je uit handen gegeven, en waaraan? Kijk daarna naar de aanvoer van de pers.',
@@ -3681,7 +3681,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de vier vragen over automatiseren in de volgorde waarin je ze stelt.',
+          q: 'Je onderzoekt of een machine werk van mensen kan overnemen. Je stelt vier vragen, en elke vraag bouwt op de vorige. Zet ze in de goede volgorde.',
           kind: 'order',
           items: ['Welk werk zou een machine overnemen, en van hoeveel mensen?', 'Hoeveel producten per jaar komen er langs dat werk?', 'Hoe verschillend zijn die producten van elkaar?', 'Maakt een machine al die soorten ook constanter dan een mens?'],
           why: 'Zonder te weten welk werk de machine overneemt, zegt een aantal producten niets. Het aantal bepaalt of het loont. Dan kijk je of die producten genoeg op elkaar lijken, want bij veel soorten wordt constant werken voor een machine moeilijk.',
@@ -3733,9 +3733,9 @@ export default {
         {
           hint: 'Denk aan de dag van aankoop: de bankrekening zakt in één keer. Wat wil degene die tekende vanaf dat moment weten?',
           q: 'Wat zegt de terugverdientijd van een cel?',
-          options: ['Hoeveel de investering voor de cel bedraagt, inclusief het hek', 'Hoeveel de cel per jaar kost om te draaien', 'Hoeveel operators de cel vervangt', 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend'],
+          options: ['Hoeveel jaar de cel meegaat tot hij versleten is', 'Hoeveel de cel per jaar kost om te draaien', 'Hoeveel operators de cel vervangt', 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend'],
           answer: 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend',
-          why: 'De terugverdientijd is de tijd tot de besparingen de investering hebben terugbetaald.',
+          why: 'Kost een cel € 200.000 en houd je er per jaar € 100.000 aan over, dan heb je het geld na twee jaar terug. Over wat er daarna gebeurt, zegt het getal niets. Vraag dus ook hoe lang het product nog wordt gemaakt.',
         },
       ],
       parts: [
@@ -3801,16 +3801,16 @@ export default {
           why: 'Meer diensten vervangen meer operators voor bijna dezelfde investering, dus de terugverdientijd wordt korter.',
         },
         {
-          q: 'Welke hoort bij de capex van een robotcel?',
-          options: ['Het jaarlijkse onderhoud', 'De energie die hij per jaar gebruikt', 'De grijper en de afscherming', 'Het loon van de operator'],
-          answer: 'De grijper en de afscherming',
-          why: 'Capex is de eenmalige investering; de rest zijn jaarlijkse kosten.',
+          q: 'In het plan voor een robotcel staan twee soorten kosten: wat je één keer betaalt om hem te kopen (capex) en wat hij elk jaar kost. Wat hoort bij de eerste soort?',
+          options: ['Het onderhoud door een monteur', 'De stroom die de robot verbruikt', 'De grijper en het hek om de cel', 'Het loon van de operator die inlegt'],
+          answer: 'De grijper en het hek om de cel',
+          why: 'De grijper en het hek koop je samen met de robot, en ze gaan jaren mee. Samen zijn die extra’s vaak duurder dan de robot zelf. Onderhoud, stroom en loon komen elk jaar terug en gaan van de besparing af.',
         },
         {
           q: 'Iemand zegt over een nieuwe robotcel: “Die maakt een halve operator vrij.” Wanneer is dat een echte besparing?',
           options: ['Zodra de investering is gedaan', 'Als de robot gloednieuw is', 'Als de terugverdientijd onder 2 jaar ligt voor de cel', 'Als een vacature open blijft of overuren stoppen'],
           answer: 'Als een vacature open blijft of overuren stoppen',
-          why: 'Pas dan gaat er echt geld niet meer uit.',
+          why: 'Een halve operator kun je niet naar huis sturen: hij krijgt gewoon zijn loon. Pas als je iemand niet hoeft aan te nemen of overwerk stopt, gaat er minder geld uit. Tot die tijd heb je tijd gewonnen, en dat is ook nuttig, maar het is geen geld.',
         },
       ],
       practice: [
@@ -4128,9 +4128,9 @@ export default {
           why: 'In het terugrekenen zit de eis van 10% al verwerkt. Blijft er dan nog geld over, dan doet de cel het beter dan geëist. Zo’n uitkomst heet een positieve NPV. Hoe snel het geld terugkomt, zie je er niet aan.',
         },
         {
-          q: 'Een bedrijf rekent een automatiseringscase door en noemt de restwaarde van de cel. Wat is de restwaarde van een cel?',
-          options: ['De besparing die de cel per jaar oplevert', 'Wat hij aan het eind van het project nog waard is', 'Het opstartverlies', 'Het percentage waarmee toekomstig geld wordt verdisconteerd'],
-          answer: 'Wat hij aan het eind van het project nog waard is',
+          q: 'Een robotcel maakt vijf jaar lang één product, en dan stopt dat product. In het plan staat een restwaarde van € 30.000. Wat betekent dat?',
+          options: ['De cel bespaart per jaar € 30.000 aan loon', 'De cel is na die vijf jaar naar schatting nog € 30.000 waard', 'De cel loopt bij het opstarten € 30.000 aan besparing mis', 'De cel kost na die vijf jaar € 30.000 om af te breken'],
+          answer: 'De cel is na die vijf jaar naar schatting nog € 30.000 waard',
           why: 'Een cel is na het project zelden waardeloos. Een gewone robotarm kun je verkopen of elders inzetten. Een grijper die voor één product is gemaakt, is dan meestal niets meer waard. De restwaarde telt mee als opbrengst in het laatste jaar.',
         },
         {
@@ -4146,10 +4146,10 @@ export default {
           why: 'Zolang de cel zijn tempo niet haalt, mis je de besparing waarop je rekent. En kun je de cel na dit product hergebruiken, dan krijg je een deel van het geld terug. Stroom en onderhoud zijn bij een robot kleinere bedragen.',
         },
         {
-          q: 'De cyclustijd in een offerte komt uit een datasheet, niet uit een test. Wat is het risico?',
-          options: ['De cel haalt in de praktijk minder dan de case aanneemt', 'De restwaarde van de cel wordt te hoog geschat bij verkoop', 'De disconteringsvoet moet omhoog', 'De gevoeligheidsanalyse is dan verboden'],
-          answer: 'De cel haalt in de praktijk minder dan de case aanneemt',
-          why: 'Een datasheet zegt weinig over stops en onderdelen in de praktijk, dus de besparing kan tegenvallen.',
+          q: 'Een leverancier biedt een robotcel aan. De tijd per product heeft hij uit de folder van de robot gehaald, niet gemeten in een proef. Jij rekent met die tijd uit wat de cel oplevert. Wat is het risico?',
+          options: ['De cel maakt straks minder producten dan je rekent', 'De cel is bij verkoop later minder waard dan je rekent', 'De cel kost bij de aankoop meer dan je rekent', 'De cel verbruikt per jaar meer stroom dan je rekent'],
+          answer: 'De cel maakt straks minder producten dan je rekent',
+          why: 'In de folder beweegt de arm op volle snelheid zonder te wachten. In het echt moet hij ook grijpen, precies neerzetten en af en toe stoppen. Dan zijn het minder producten en dus minder besparing. Vraag om een proef met jouw onderdelen.',
         },
       ],
       practice: [
