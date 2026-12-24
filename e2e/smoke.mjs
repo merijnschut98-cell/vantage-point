@@ -1865,13 +1865,13 @@ await step('boss card shows on a Friday', async () => {
   await p2.clock.setFixedTime(new Date(2026, 9, 30, 10, 0));
   await p2.goto(BASE);
   await p2.locator('.boss-card').waitFor({ timeout: 5000 });
-  // The next round stays the only filled button: the boss card is outlined like the lesson card, in both themes.
+  // Nothing is filled: the boss card has the card colour of the next round's strip, in both themes.
   await noPrimary(p2, 'speaking home with the boss card');
   for (const theme of ['light', 'dark']) {
     await p2.evaluate((th) => window.__app.updateSettings({ theme: th }), theme);
     await p2.locator('.boss-card').waitFor();
     // Colours ease between themes: compare once they have settled.
-    const bg = () => p2.evaluate(() => [getComputedStyle(document.querySelector('.boss-card')).backgroundColor, getComputedStyle(document.querySelector('.today-card')).backgroundColor]);
+    const bg = () => p2.evaluate(() => [getComputedStyle(document.querySelector('.boss-card')).backgroundColor, getComputedStyle(document.querySelector('.today-card .today-go')).backgroundColor]);
     let [boss, card] = await bg();
     for (let i = 0; i < 20 && boss !== card; i++) { await p2.waitForTimeout(100); [boss, card] = await bg(); }
     if (boss !== card) throw new Error(`${theme}: boss card is filled (${boss}), expected the card colour ${card}`);
