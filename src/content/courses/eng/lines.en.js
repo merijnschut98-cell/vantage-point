@@ -303,8 +303,8 @@ export default {
         {
           q: 'Which signs on the floor point to a hard-linked line? Select all that apply.',
           kind: 'all',
-          options: ['Neighbouring stations that stop soon after a stop', 'Products waiting in long queues between the stations', 'One stack light red while the others turn yellow', 'Stations that keep running while their neighbour stands still'],
-          answers: ['One stack light red while the others turn yellow', 'Neighbouring stations that stop soon after a stop'],
+          options: ['Neighbouring stations that stop soon after a stop', 'Products waiting in long queues between the stations', 'One stack light red and, soon after, the others yellow', 'Stations that keep running while their neighbour stands still'],
+          answers: ['One stack light red and, soon after, the others yellow', 'Neighbouring stations that stop soon after a stop'],
           why: 'Without buffers one red station soon turns the stack lights next to it yellow, because the neighbours must wait. Long queues and running neighbours belong to lines that do have buffers.',
         },
       ],
@@ -3685,12 +3685,12 @@ export default {
           q: 'Put the four questions about automating in the order you ask them.',
           kind: 'order',
           items: [
-            'How much labour does it replace?',
-            'How many products are there per year?',
-            'How much variation is there?',
-            'What does it do for quality?',
+            'Which work would a machine take over, and from how many people?',
+            'How many products a year pass through that work?',
+            'How different are those products from each other?',
+            'Does a machine also make all those kinds more consistently?',
           ],
-          why: 'Labour first, then volume, then variation and then quality.',
+          why: 'Labour first, then volume, then variation and then quality. That way you do not jump straight to a machine.',
         },
         {
           q: 'A plant considers automating a task. What do the words in that talk mean?',
@@ -3834,8 +3834,8 @@ export default {
         {
           q: 'Put the steps towards a payback time in the right order.',
           kind: 'order',
-          items: ['Determine the full capex', 'Work out the labour saving per year', 'Subtract the running costs', 'Divide the investment by the net saving'],
-          why: 'First the investment and the saving, then the running costs come off, and finally divide.',
+          items: ['Determine the full capex of the cell', 'Work out how much labour cost that purchase saves a year', 'Take the running costs off that saving', 'Divide the capex by what is left net'],
+          why: 'First the investment, then what it saves a year, then the running costs come off, and finally divide.',
         },
       ],
       situation: {

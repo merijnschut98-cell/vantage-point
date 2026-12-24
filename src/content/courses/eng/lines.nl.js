@@ -303,8 +303,8 @@ export default {
         {
           q: 'Welke signalen op de vloer wijzen op een star gekoppelde lijn? Kies alles wat past.',
           kind: 'all',
-          options: ['De buurstations die kort na een stop ook stilvallen', 'Producten die in lange rijen tussen de stations staan', 'Eén signaalzuil op rood terwijl de andere op geel gaan', 'Stations die doordraaien terwijl een buurman stilstaat'],
-          answers: ['Eén signaalzuil op rood terwijl de andere op geel gaan', 'De buurstations die kort na een stop ook stilvallen'],
+          options: ['De buurstations die kort na een stop ook stilvallen', 'Producten die in lange rijen tussen de stations staan', 'Eén signaalzuil op rood en kort daarna de andere op geel', 'Stations die doordraaien terwijl een buurman stilstaat'],
+          answers: ['Eén signaalzuil op rood en kort daarna de andere op geel', 'De buurstations die kort na een stop ook stilvallen'],
           why: 'Zonder buffers loopt één rood station meteen over in gele zuilen, want de buren wachten. Lange rijen en doordraaiende buren horen bij lijnen mét buffers.',
         },
       ],
@@ -3683,8 +3683,8 @@ export default {
         {
           q: 'Zet de vier vragen over automatiseren in de volgorde waarin je ze stelt.',
           kind: 'order',
-          items: ['Hoeveel arbeid vervangt het?', 'Hoeveel producten zijn er per jaar?', 'Hoeveel variatie is er?', 'Wat doet het voor de kwaliteit?'],
-          why: 'Eerst arbeid, dan volume, dan variatie en dan kwaliteit.',
+          items: ['Welk werk zou een machine overnemen, en van hoeveel mensen?', 'Hoeveel producten per jaar komen er langs dat werk?', 'Hoe verschillend zijn die producten van elkaar?', 'Maakt een machine al die soorten ook constanter dan een mens?'],
+          why: 'Eerst arbeid, dan volume, dan variatie en dan kwaliteit. Zo spring je niet meteen naar een machine.',
         },
         {
           q: 'Een fabriek overweegt een taak te automatiseren. Wat betekenen de woorden in dat gesprek?',
@@ -3829,12 +3829,12 @@ export default {
           q: 'Zet de stappen naar een terugverdientijd in de goede volgorde.',
           kind: 'order',
           items: [
-            'De volledige capex bepalen',
-            'De arbeidsbesparing per jaar uitrekenen',
-            'De lopende kosten aftrekken',
-            'De investering delen door de netto besparing',
+            'De volledige capex van de cel bepalen',
+            'Uitrekenen hoeveel arbeidskosten die aankoop per jaar bespaart',
+            'Van die besparing de lopende kosten aftrekken',
+            'De capex delen door wat er netto overblijft',
           ],
-          why: 'Eerst de investering en de besparing, dan de lopende kosten eraf en tot slot delen.',
+          why: 'Eerst de investering, dan wat die per jaar bespaart, dan de lopende kosten eraf en tot slot delen.',
         },
       ],
       situation: {
