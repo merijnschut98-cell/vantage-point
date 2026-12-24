@@ -131,11 +131,11 @@ export default {
           hint: 'What does your colleague hear at the moment you say those words?',
           options: [
             'Explain those two words as well, one after the other',
-            'Use something there that he already knows',
+            'Say something in their place that he already knows',
             'Talk a bit more slowly, so he can think along with you',
             'Move the explanation of those two right to the front',
           ],
-          answer: 'Use something there that he already knows',
+          answer: 'Say something in their place that he already knows',
           why: 'He doesn’t know those two words either, so he still doesn’t follow you. With something he does know, one sentence is enough. If you explain the two words as well, he has to remember three new things at once.',
         },
       ],
@@ -507,10 +507,10 @@ export default {
           kind: 'order',
           hint: 'What do you need to know before you choose a picture?',
           items: [
-            '“Ask what she already knows about it.”',
-            '“Explain at the level that fits her answer.”',
-            '“Say what is not right about your comparison.”',
-            '“Let her apply it to a new case.”',
+            'Ask what she already knows about it',
+            'Explain it at the level that fits her answer',
+            'Say what is not right about your comparison',
+            'Let her apply it to a new case',
           ],
           why: 'What she already knows decides how you explain it. No comparison fits completely, so then you say where the difference is. If you only do that after she has applied it, she may already have learned something wrong.',
         },
@@ -692,7 +692,7 @@ export default {
           why: 'More fitters, less experience and double the rostering: that is what you give up for two crews. The extra half hour on the road is a downside too, but of the other choice. Mention just that one, and your advice seems to cost nothing.',
         },
         {
-          q: 'The director has to choose between one and two crews of engineers. He knows that, he has two minutes, and money has not come up yet. What is the best first sentence?',
+          q: 'The director is about to choose between one and two crews of engineers. Two crews cost more, and he does not know that yet. He has two minutes and wants your advice. What is the best first sentence?',
           kind: 'best',
           hint: 'What does he want to hear before he looks at the clock?',
           options: [
@@ -718,7 +718,7 @@ export default {
           why: 'Now the listener can compare for himself: he hears the same about both. Name three upsides for each, and it looks fair, but he still doesn’t know what your option costs. Saying you have a preference is polite, but doesn’t fill that gap.',
         },
         {
-          q: 'You are practising your advice to the director: two crews of engineers instead of one. In your recording you end like this: “So yeah, that’s more or less both sides.” How do you end the second time?',
+          q: 'The director has to choose today: one crew of engineers or two. You advise two and practise what you will say. In your recording you end like this: “So yeah, that’s more or less both sides.” How do you end the second time?',
           hint: 'What should the decision maker do after your last sentence?',
           options: [
             '“So: two crews cost more, but customers get their power back sooner.”',

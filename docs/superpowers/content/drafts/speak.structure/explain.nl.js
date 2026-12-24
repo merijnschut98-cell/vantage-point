@@ -507,10 +507,10 @@ export default {
           kind: 'order',
           hint: 'Wat moet je weten voordat je een beeld kiest?',
           items: [
-            '“Vraag wat ze er al van weet.”',
-            '“Leg uit op het niveau dat bij haar antwoord past.”',
-            '“Zeg erbij wat er aan je vergelijking niet klopt.”',
-            '“Laat haar het toepassen op een nieuw geval.”',
+            'Vraag wat ze er al van weet',
+            'Leg het uit op het niveau dat bij haar antwoord past',
+            'Zeg erbij wat er aan je vergelijking niet klopt',
+            'Laat haar het toepassen op een nieuw geval',
           ],
           why: 'Wat ze al weet, bepaalt hoe je het uitlegt. Geen vergelijking klopt helemaal, dus zeg je daarna waar het verschil zit. Doe je dat pas nadat ze het heeft toegepast, dan heeft ze misschien al iets verkeerds geleerd.',
         },
@@ -692,7 +692,7 @@ export default {
           why: 'Meer monteurs, minder ervaring en dubbel roosterwerk: dat lever je in voor twee ploegen. Het half uur langer rijden is ook een nadeel, maar van de andere keuze. Noem je alleen dat, dan lijkt het alsof jouw advies niets kost.',
         },
         {
-          q: 'De directeur moet kiezen tussen één en twee ploegen monteurs. Dat weet hij, hij heeft twee minuten, en over geld is nog niet gesproken. Wat is de beste eerste zin?',
+          q: 'De directeur kiest zo tussen één en twee ploegen monteurs. Twee ploegen kosten meer, en dat weet hij nog niet. Hij heeft twee minuten en wil jouw advies. Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Wat wil hij horen voordat hij op de klok kijkt?',
           options: [
@@ -718,7 +718,7 @@ export default {
           why: 'Nu kan de luisteraar zelf vergelijken: hij hoort van beide hetzelfde. Noem je van beide drie voordelen, dan lijkt dat eerlijk, maar weet hij nog niet wat jouw optie kost. Zeggen dat je een voorkeur hebt is netjes, maar vult dat gat niet.',
         },
         {
-          q: 'Je oefent je advies aan de directeur: twee ploegen monteurs in plaats van één. In je opname eindig je zo: “Dus ja, dat zijn zo’n beetje de twee kanten.” Hoe eindig je de tweede keer?',
+          q: 'De directeur moet vandaag kiezen: één ploeg monteurs of twee. Jij adviseert er twee en oefent wat je gaat zeggen. In je opname eindig je zo: “Dus ja, dat zijn zo’n beetje de twee kanten.” Hoe eindig je de tweede keer?',
           hint: 'Wat moet de beslisser na je laatste zin doen?',
           options: [
             '“Dus: twee ploegen zijn duurder, maar klanten hebben eerder stroom.”',

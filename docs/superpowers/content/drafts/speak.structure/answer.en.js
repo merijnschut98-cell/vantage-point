@@ -632,7 +632,7 @@ export default {
       said: 'What you might hear a director say: “Good story. So what do you want from us now?”',
       recall: [
         {
-          q: 'You’re updating the management team on the help desk. Put your sentences in the order situation, complication, question, answer.',
+          q: 'You’re updating the management team on the help desk. You give your advice once they see why there is something to choose. Put your sentences in an order they can follow.',
           kind: 'order',
           hint: 'Which sentence could they have told you themselves? Start there.',
           items: [
@@ -641,7 +641,7 @@ export default {
             '“Do we wait for it to die down, or do we add someone?”',
             '“I advise one extra intern, until the end of February.”',
           ],
-          why: 'You begin with something familiar, then something changes, and the question follows from that. Your advice answers it, with a number and an end date.',
+          why: 'First something they already know: the situation. Then what changed: the complication. That is why they understand your question, and your advice is the answer to it. Start with the intern, and they don’t know yet what the intern is for.',
         },
         {
           q: 'You’re closing your update on the lab. To which sentence can the management team say yes or no today?',

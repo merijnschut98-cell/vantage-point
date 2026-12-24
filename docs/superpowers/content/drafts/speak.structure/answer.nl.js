@@ -632,7 +632,7 @@ export default {
       said: 'Wat je een directeur kunt horen zeggen: “Prima verhaal. En wat wil je nu van ons?”',
       recall: [
         {
-          q: 'Je praat het MT bij over de helpdesk. Zet je zinnen in de volgorde situatie, complicatie, vraag, antwoord.',
+          q: 'Je praat het MT bij over de helpdesk. Je geeft je advies pas als ze snappen waarom er iets te kiezen valt. Zet je zinnen in een volgorde die ze kunnen volgen.',
           kind: 'order',
           hint: 'Welke zin kunnen ze zelf al vertellen? Daar begin je.',
           items: [
@@ -641,7 +641,7 @@ export default {
             '“Wachten we tot het zakt, of zetten we er iemand bij?”',
             '“Ik adviseer één stagiair erbij, tot eind februari.”',
           ],
-          why: 'Ze beginnen bij iets bekends, dan verandert er iets, en daaruit volgt de vraag. Je advies geeft er antwoord op, met een aantal en een einddatum.',
+          why: 'Eerst iets wat ze al weten: de situatie. Dan wat er veranderde: de complicatie. Daardoor snappen ze waarom je een vraag stelt, en je advies is het antwoord op die vraag. Begin je met de stagiair, dan weten ze nog niet waar die voor nodig is.',
         },
         {
           q: 'Je sluit je update over het lab af. Op welke zin kan het MT vandaag ja of nee zeggen?',

@@ -77,7 +77,7 @@ export default {
           kind: 'all',
           hint: 'Where had the speaker expected something else?',
           options: [
-            '“This morning I sat in traffic for an hour, a real disaster, and got in late.”',
+            '“I sat in traffic for an hour, a real disaster, and I was late, just as I’d feared.”',
             '“I went to complain about late material. It had been there since six.”',
             '“We had a great morning: three measurements done and time left for coffee.”',
             '“I went to report the printer, and the receptionist turned out to be fixing it herself.”',
@@ -86,7 +86,7 @@ export default {
             '“I went to complain about late material. It had been there since six.”',
             '“I went to report the printer, and the receptionist turned out to be fixing it herself.”',
           ],
-          why: 'In these two something went differently from what the speaker thought. “A real disaster” sounds exciting, but that jam does what you expect of a jam. And a great morning is nice for the speaker, only nothing turns.',
+          why: 'In these two something went differently from what the speaker thought. “A real disaster” sounds exciting, but the man in the traffic jam saw it coming. And a great morning is nice for the speaker, only nothing in it is a surprise.',
         },
         {
           q: 'Dennis waited an hour at a client’s gate because his name wasn’t on the visitor list. He’s telling the planner in his own team. Which sentence is his point?',
@@ -174,8 +174,8 @@ export default {
       title: 'Say what you did',
       pre: [
         {
-          q: 'Your manager asks what you did at your last client. You say: “We tackled the planning and we talked to people a lot.” What does she still not know?',
-          hint: 'She wants to know what she can give you to do next time.',
+          q: 'Your manager wants to decide which work to give you next. She asks what you did at your last client. You say: “We tackled the planning and we talked to people a lot.” What does she miss most?',
+          hint: 'Which word do you use twice, and what does she not hear because of it?',
           options: [
             'How the team went about it and why it did it that way',
             'Which part of that work was yours, and what came out of it',
@@ -240,7 +240,7 @@ export default {
       said: 'What you hear in a talk about your work: “Nice project. But what did you actually do?”',
       recall: [
         {
-          q: 'Your manager asks: “Tell me about a job you did well.” You answer in four sentences: the situation, your task, what you did and the result. Put the sentences in that order.',
+          q: 'Your manager asks: “Tell me about a job you did well.” You answer in four sentences. Put them in an order she can follow at once.',
           kind: 'order',
           hint: 'First find the sentence that sets the place, then the one about what was asked of you.',
           items: [
@@ -249,7 +249,7 @@ export default {
             '“I counted who came in for a week and put a bell at the second desk.”',
             '“Since then someone steps in, and the queue is shorter.”',
           ],
-          why: 'First she knows where it happened, then what was asked of you. That is why she understands your counting and the bell. The shorter queue comes last: it shows that it helped.',
+          why: 'First the situation: she knows where it happened. Then your task: what was asked of you. That is why she understands what you did, the counting and the bell. The result comes last: the shorter queue shows that it helped.',
         },
         {
           q: 'You are telling someone about moving the archive in four parts: the situation, your task, what you did and the result. Which sentence is your task?',
@@ -666,7 +666,7 @@ export default {
           why: 'One thing, with a moment and a person. “Will be counted” does have a moment, but nobody knows by whom. Ask everyone, and they all look at someone else. “Pay more attention” will do if you want to set the mood.',
         },
         {
-          q: 'An operator told you that she had entered an order wrongly. You want to tell her team tomorrow, so they learn from it. With which sentences can she really choose, because she knows what you will say? Select all that apply.',
+          q: 'An operator told you that she had entered an order wrongly. You want to tell her team tomorrow, so they learn from it. Which sentences really ask for her permission? Select all that apply.',
           kind: 'all',
           hint: 'With which sentence can she say no, and does she know what she says yes to?',
           options: [

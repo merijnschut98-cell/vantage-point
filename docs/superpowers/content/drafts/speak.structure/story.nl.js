@@ -77,7 +77,7 @@ export default {
           kind: 'all',
           hint: 'Waar had de spreker zelf iets anders verwacht?',
           options: [
-            '“Ik stond een uur in de file, echt een ramp, en ik kwam veel te laat.”',
+            '“Ik stond een uur in de file, echt een ramp, en zoals ik al vreesde kwam ik te laat.”',
             '“Ik kwam klagen over te laat materiaal. Het lag er al sinds zes uur.”',
             '“We hadden een heel goede ochtend: drie metingen en nog tijd voor koffie.”',
             '“Ik ging melden dat de printer stuk was, en de receptionist zat hem al te repareren.”',
@@ -86,7 +86,7 @@ export default {
             '“Ik kwam klagen over te laat materiaal. Het lag er al sinds zes uur.”',
             '“Ik ging melden dat de printer stuk was, en de receptionist zat hem al te repareren.”',
           ],
-          why: 'Bij deze twee liep iets anders dan de spreker dacht. “Echt een ramp” klinkt spannend, maar in die file gebeurt wat je van een file verwacht. En een goede ochtend is leuk voor de spreker, alleen draait er niets.',
+          why: 'Bij deze twee liep iets anders dan de spreker dacht. “Echt een ramp” klinkt spannend, maar de man in de file zag het al aankomen. En een goede ochtend is leuk voor de spreker, alleen verrast er niets.',
         },
         {
           q: 'Dennis wachtte een uur bij de poort van een klant, omdat zijn naam niet op de bezoekerslijst stond. Hij vertelt het aan de planner van zijn eigen team. Welke zin is zijn punt?',
@@ -174,8 +174,8 @@ export default {
       title: 'Vertel wat jij deed',
       pre: [
         {
-          q: 'Je manager vraagt wat jij bij de laatste klant hebt gedaan. Jij zegt: “We hebben de planning aangepakt en we hebben veel met de mensen gepraat.” Wat weet ze nu nog niet?',
-          hint: 'Ze wil weten wat ze jou de volgende keer kan laten doen.',
+          q: 'Je manager wil bepalen welk werk ze jou hierna kan geven. Ze vraagt wat jij bij de laatste klant hebt gedaan. Jij zegt: “We hebben de planning aangepakt en we hebben veel met de mensen gepraat.” Wat mist ze het meest?',
+          hint: 'Welk woord gebruik je twee keer, en wat hoort ze daardoor niet?',
           options: [
             'Hoe jullie het hebben aangepakt en waarom op die manier',
             'Welk deel van dat werk van jou was, en wat het opleverde',
@@ -240,7 +240,7 @@ export default {
       said: 'Wat je in een gesprek over je werk hoort: “Leuk project. Maar wat heb jíj nou gedaan?”',
       recall: [
         {
-          q: 'Je manager vraagt: “Vertel eens over een klus die je goed hebt gedaan.” Je antwoordt in vier zinnen: de situatie, jouw taak, wat je deed en het resultaat. Zet de zinnen in die volgorde.',
+          q: 'Je manager vraagt: “Vertel eens over een klus die je goed hebt gedaan.” Je antwoordt in vier zinnen. Zet ze in een volgorde die ze meteen kan volgen.',
           kind: 'order',
           hint: 'Zoek eerst de zin die de plek neerzet, en dan de zin over wat van jou werd gevraagd.',
           items: [
@@ -249,7 +249,7 @@ export default {
             '“Ik telde een week lang wie er kwam en zette een bel bij de tweede balie.”',
             '“Sindsdien springt er iemand bij, en de rij is korter.”',
           ],
-          why: 'Eerst weet ze waar het speelde, dan wat er van jou werd gevraagd. Daardoor snapt ze waarom je ging tellen en een bel neerzette. De kortere rij komt als laatste: die laat zien dat het hielp.',
+          why: 'Eerst de situatie: ze weet waar het speelde. Dan je taak: wat er van jou werd gevraagd. Daardoor snapt ze wat je deed, het tellen en de bel. Het resultaat komt als laatste: de kortere rij laat zien dat het hielp.',
         },
         {
           q: 'Je vertelt over een verhuizing van het archief in vier stukken: de situatie, jouw taak, wat je deed en het resultaat. Welke zin is je taak?',
@@ -666,7 +666,7 @@ export default {
           why: 'Eén ding, met een moment en een persoon. “Worden geteld” heeft wel een moment, maar niemand weet door wie. Vraag je het aan iedereen, dan kijkt iedereen naar een ander. “Beter letten” kan als je de sfeer wilt zetten.',
         },
         {
-          q: 'Een operator vertelde jou dat ze een order verkeerd had ingevoerd. Jij wilt dat morgen aan haar team vertellen, zodat zij ervan leren. Met welke zinnen kan ze echt kiezen, omdat ze weet wat je gaat zeggen? Kies alle juiste antwoorden.',
+          q: 'Een operator vertelde jou dat ze een order verkeerd had ingevoerd. Jij wilt dat morgen aan haar team vertellen, zodat zij ervan leren. Met welke zinnen vraag je haar echt om toestemming? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Bij welke zin kan ze nee zeggen, en weet ze waar ze ja op zegt?',
           options: [
