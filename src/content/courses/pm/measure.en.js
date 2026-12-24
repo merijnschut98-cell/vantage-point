@@ -66,16 +66,16 @@ export default {
           why: 'Moving things from place to place is transport. Motion is about people walking or reaching, so it fits a technician fetching a key, not a pallet on a truck.',
         },
         {
-          q: 'A planner types the data of a request into the design system, although the same data is already in the form system. According to the eight wastes, what is this?',
-          options: ['Overproduction: more data than the customer asked for', 'Defects: the first system holds wrong data', 'Unused talent: the planner could have built an interface', 'Overprocessing: the same data typed into two systems'],
-          answer: 'Overprocessing: the same data typed into two systems',
-          why: 'Doing a step twice that the customer does not value is overprocessing. Nothing is wrong with the data, so it is not a defect, and no extra product is made.',
+          q: 'A planner retypes the data of a request into the design system, although it is already in another system. In Lean, work that brings the customer nothing is called waste. Which kind of waste is this mainly?',
+          options: ['Overproduction: making more than the customer asks for', 'Defects: work that is wrong and has to be redone', 'Unused talent: leaving people’s knowledge unused', 'Overprocessing: doing more work than is needed'],
+          answer: 'Overprocessing: doing more work than is needed',
+          why: 'The data already exists, so retyping adds nothing. It is not a defect, because the data is right. Nothing extra is made either, so it is not overproduction. A link between the systems takes this work away.',
         },
         {
           q: 'You are new on a project and want to know how the work really runs today. You go to the work floor. The main steps of the process are already on one page. What do you do first?',
           options: ['Interview the process owner and draw the procedure as written', 'Pull the average lead time from the system and write it next to the main steps on that page', 'Follow one real item from the first to the last main step and write down what you see', 'Show the team the new design and collect their reactions'],
           answer: 'Follow one real item from the first to the last main step and write down what you see',
-          why: 'The walk shows how the process runs, not how it should run. The procedure and the system average hide the waits and rework, and a new design belongs to Improve.',
+          why: 'If you follow one real item, you see where it lies waiting and where it comes back. The manual says how it should go, and an average does not show at which step it waits. A new design comes later: first you want to know what goes wrong now.',
         },
         {
           q: 'Ohno listed seven wastes at Toyota. Which one was added later as the eighth?',
@@ -100,7 +100,7 @@ export default {
             ['A report nobody reads', 'Overproduction'],
             ['A planner’s idea nobody asks for', 'Unused talent'],
           ],
-          why: 'Moving without gain is transport and lying still is waiting. Making what nobody uses is overproduction, and ideas nobody asks for are unused talent.',
+          why: 'In transport the work moves, in waiting it lies still, and neither makes it any better. A report nobody reads was made without anyone needing it. With unused talent, something useful is left lying around: what your people know.',
         },
         {
           q: 'You follow a request for a power connection, from the form to the confirmation. You look for waste: work that does nothing for the customer. What belongs to that? Select all that apply.',
@@ -471,7 +471,7 @@ export default {
           hint: 'Think about what the people who know the work can honestly put their name to.',
           options: ['That the map is perfect and the process is no longer open to discussion', 'That the improvements on the map are approved and the sponsor carries them out next phase', 'That the map is the property of the sponsor and goes to the board', 'That the managers involved agree this is how it runs now, with what the drawing leaves out noted'],
           answer: 'That the managers involved agree this is how it runs now, with what the drawing leaves out noted',
-          why: 'The signature is agreement on the starting point, not on a solution and not on perfection. That is why you note what the map leaves out. Approving improvements belongs to Analyse and Improve.',
+          why: 'The signature says: this is how it runs now, and this is where we start. That prevents an argument about the starting point later. A drawing always leaves something out, so you write that next to it. You decide on improvements once you know why things go wrong.',
         },
       ],
       practice: [
@@ -570,7 +570,7 @@ export default {
         {
           q: 'A colleague wants to take the baseline after the first quick fixes, “because the numbers are cleaner then”. What is wrong with that?',
           hint: 'Picture the comparison at the end of the project. What is the baseline for then?',
-          options: ['Nothing, as long as the quick fixes are listed with the baseline', 'You would measure a process that has already changed, so the starting line is better than the real one', 'The baseline would be measured by someone else than the people who do the work, so nobody in the team would trust it', 'Quick fixes are not allowed during Measure, so the numbers would be rejected'],
+          options: ['Nothing, as long as the quick fixes are listed with the baseline', 'You would measure a process that has already changed, so the starting line is better than the real one', 'The baseline would be measured by someone else than the people who do the work, so nobody in the team would trust it', 'Quick fixes are not allowed while you are still measuring, so the numbers would be rejected'],
           answer: 'You would measure a process that has already changed, so the starting line is better than the real one',
           why: 'A baseline describes the process before any change. Listing the fixes does not undo them, and they are not forbidden, they only come after the baseline.',
         },
@@ -598,7 +598,7 @@ export default {
             ['Median', 'The middle value when you sort them'],
             ['Measuring period', 'The period you measure over, long enough for the normal swing'],
           ],
-          why: 'The project metric is what the goal is about and the baseline is its value today. The median is the middle value and the measuring period must show the normal swing.',
+          why: 'Without a baseline you cannot show later what has improved. The median is handy because one outlier hardly changes it. A measuring period that is too short misses the ordinary busy or quiet weeks, and then a chance figure looks like the normal level.',
         },
         {
           q: 'You want to record the baseline of the time to quote. What belongs to a good baseline? Select all that apply.',
@@ -730,7 +730,7 @@ export default {
         {
           q: 'You measure how well the process runs now, so that later you can show what has improved. You choose the period to measure. Which choices are sensible? Select all that apply.',
           kind: 'all',
-          options: ['Lower the customer requirement to what your data show', 'Extend the period when events are few', 'Mark a storm week with the reason', 'Spread 200 requests over ten types and judge the types separately', 'Say which season is not in the period'],
+          options: ['Lower the customer requirement to what your data show', 'Extend the period when events are few', 'Mark a storm week with the reason', 'Split 200 requests into ten types of about 20 and judge those separately', 'Say which season is not in the period'],
           answers: ['Extend the period when events are few', 'Mark a storm week with the reason', 'Say which season is not in the period'],
           why: 'When something happens rarely, you measure longer. You keep an unusual week in, with the reason, and you name a missed season. Lowering the requirement changes the problem, and many small groups leave too few figures per group.',
         },
@@ -771,7 +771,7 @@ export default {
           q: 'You are replacing the system that requests come into with a new one. The sponsor says this is not an improvement project, so there is no need to measure. What do you measure anyway, before the old system is switched off?',
           options: ['The current lead time, the share of returned requests and the reports the planners rely on', 'The expected gain of the new system, so that the business case is approved', 'The wishes of the users, so that the requirements on the new system are fixed before the design', 'The causes of today’s delays, so that the new system does not take them over'],
           answer: 'The current lead time, the share of returned requests and the reports the planners rely on',
-          why: 'Once the old system is off, today’s level can no longer be measured, and “at least as good as before” has no number. The business case belongs to Define, requirements to the design and causes to Analyse.',
+          why: 'Once the old system is off, you can no longer measure how well it worked. Then you cannot show either that the new one is at least as good. The expected gain, the wishes and the causes are useful, but they do not say how things run now.',
         },
       ],
       parts: [
@@ -1009,10 +1009,10 @@ export default {
       title: 'Lead time, process time and work in progress',
       pre: [
         {
-          q: 'A request type has a lead time of 20 working days, and a planner’s actual work on one request adds up to 8 hours. What does that tell you?',
-          options: ['The planners work too slowly, so the team needs more people to bring the lead time down', 'Almost all of the lead time is waiting, so the work is not the place to look first', 'The 8 hours must be cut by a quarter to reach the target', 'The lead time is wrong, because work cannot take 20 days'],
-          answer: 'Almost all of the lead time is waiting, so the work is not the place to look first',
-          why: '20 working days are 160 hours, so 8 hours of work is only 5% of the time. The rest is waiting. Adding people or trimming the 8 hours would hardly move the lead time.',
+          q: 'A request takes 20 working days before it is finished. In that time a planner works on it for 8 hours. It has to be faster. What do you conclude?',
+          options: ['Planners work too slowly, so more people are needed', 'The request is mostly waiting, so look there first', 'The 8 hours of work must first be cut by a quarter', 'The 20 days are wrong, as the work is much shorter'],
+          answer: 'The request is mostly waiting, so look there first',
+          why: '20 working days are 160 hours, so 8 hours of work is only 5% of the time. The rest of the time the request lies still. Working faster gains a few hours at most. More people helps only if it turns out that requests are waiting for them.',
         },
       ],
       parts: [
@@ -1091,7 +1091,7 @@ export default {
             ['Waiting time', 'Lead time minus process time: the time the item lies still'],
             ['Touch time', 'Another word for process time'],
           ],
-          why: 'Lead time counts everything, process time (also called touch time) only the work. The difference is waiting time.',
+          why: 'The customer notices the lead time. Take off the time in which somebody really works on it, and you are left with the waiting time. That is often the largest part, so most time can be won there. Touch time is the time somebody has the work in their hands.',
         },
         {
           q: 'From now on a team starts more requests a week, but does not finish more than before. What happens then? Select all that apply.',
@@ -1229,7 +1229,7 @@ export default {
             ['Throughput', 'Items finished per period'],
             ['Stable process', 'Condition: averages over the same period, the same items'],
           ],
-          why: 'The law links lead time, work in progress and throughput and holds for a stable process with averages over the same period and the same items.',
+          why: 'An example: 40 requests are under way and 10 are finished per week. Then a request takes 4 weeks on average. If you have fewer running at once, that gets shorter. The sum works when about as many come in as get finished.',
         },
         {
           q: 'The sponsor asks three questions about a request: how long does it take, what part of that is real work and how many go right the first time? You answer them in that order. Put the steps in order.',
@@ -1364,7 +1364,7 @@ export default {
             ['The share of quotes revised after sending', 'Balancing measure: what could get worse'],
             ['What the customer says really matters, such as: within 10 days', 'The requirement you derive the main measure from'],
           ],
-          why: 'The outcome measure shows what the customer notices, the process measure whether a step runs as intended and the balancing measure what could get worse. You derive the main measure from what really matters to the customer.',
+          why: 'The customer notices whether a quote comes on time, so your choice starts there. The process measure shows at which step things go wrong. The balancing measure warns you: if quotes come faster but have to be revised more often, you have moved the problem.',
         },
         {
           q: 'Customers were promised a quote within 10 days. You measured how long 20 quotes took. The sponsor has to see what customers notice of it. Which figures do you show? Select all that apply.',
@@ -1838,7 +1838,7 @@ export default {
         },
         {
           q: 'You measure for twelve weeks how long quotes take. In a chart the last six weeks all lie below the middle. What do you do before you say how well the process performs now?',
-          options: ['Find out what changed after week 6: there are probably two levels', 'Average the 12 weeks into one capability figure', 'Use the first six weeks, because they came first', 'Report the last six weeks, because they are the most recent and the fairest'],
+          options: ['Find out what changed after week 6: there are probably two levels', 'Average the 12 weeks into one figure for the whole process', 'Use the first six weeks, because they came first', 'Report the last six weeks, because they are the most recent and the fairest'],
           answer: 'Find out what changed after week 6: there are probably two levels',
           why: 'Six points in a row on one side of the middle value point to a shift: there are then two levels. An average describes neither, and choosing one half yourself hides the break.',
         },

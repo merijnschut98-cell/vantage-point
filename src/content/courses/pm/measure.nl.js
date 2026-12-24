@@ -66,16 +66,16 @@ export default {
           why: 'Dingen van plek naar plek brengen is transport. Beweging gaat over mensen die lopen of reiken, dus dat past bij een monteur die een sleutel gaat halen, niet bij een pallet op een truck.',
         },
         {
-          q: 'Een planner typt de gegevens van een aanvraag in het ontwerpsysteem, terwijl dezelfde gegevens al in het formuliersysteem staan. Wat is dit volgens de acht verspillingen?',
-          options: ['Overproductie: meer gegevens dan de klant vroeg', 'Fouten: het eerste systeem bevat verkeerde gegevens', 'Onbenut talent: de planner had een koppeling kunnen bouwen', 'Overbewerking: dezelfde gegevens in twee systemen typen'],
-          answer: 'Overbewerking: dezelfde gegevens in twee systemen typen',
-          why: 'Een stap twee keer doen die de klant niet waardeert is overbewerking. Er is niets mis met de gegevens, dus het is geen fout, en er wordt geen extra product gemaakt.',
+          q: 'Een planner typt de gegevens van een aanvraag over in het ontwerpsysteem, terwijl ze al in een ander systeem staan. In Lean heet werk waar de klant niets aan heeft verspilling. Welke soort verspilling is dit vooral?',
+          options: ['Overproductie: meer maken dan de klant vraagt', 'Fouten: werk dat niet klopt en opnieuw moet', 'Onbenut talent: kennis van mensen laten liggen', 'Overbewerking: meer werk doen dan nodig is'],
+          answer: 'Overbewerking: meer werk doen dan nodig is',
+          why: 'De gegevens bestaan al, dus overtypen voegt niets toe. Het is geen fout, want de gegevens kloppen. Er wordt ook niets extra’s gemaakt, dus het is geen overproductie. Een koppeling tussen de systemen haalt dit werk weg.',
         },
         {
           q: 'Je bent nieuw in een project en wilt weten hoe het werk nu echt loopt. Je gaat de afdeling op. De hoofdstappen van het proces staan al op één pagina. Wat doe je als eerste?',
           options: ['De proceseigenaar interviewen en de procedure tekenen zoals die in het handboek is opgeschreven', 'De gemiddelde doorlooptijd uit het systeem halen en bij de hoofdstappen op die pagina zetten', 'Eén echt item volgen van de eerste tot de laatste hoofdstap en opschrijven wat je ziet', 'Het team het nieuwe ontwerp laten zien en hun reacties ophalen'],
           answer: 'Eén echt item volgen van de eerste tot de laatste hoofdstap en opschrijven wat je ziet',
-          why: 'De wandeling laat zien hoe het proces loopt, niet hoe het hoort te lopen. De procedure en het gemiddelde uit het systeem verbergen de wachttijd en het herwerk, en een nieuw ontwerp hoort bij Improve.',
+          why: 'Volg je één echt item, dan zie je waar het blijft liggen en waar het terugkomt. In het handboek staat hoe het hoort te gaan, en een gemiddelde laat niet zien bij welke stap het wacht. Een nieuw ontwerp komt later: eerst wil je weten wat er nu misgaat.',
         },
         {
           q: 'Ohno noemde bij Toyota zeven verspillingen. Welke kwam er later als achtste bij?',
@@ -100,7 +100,7 @@ export default {
             ['Een rapport dat niemand leest', 'Overproductie'],
             ['Een idee van een planner waar niemand om vraagt', 'Onbenut talent'],
           ],
-          why: 'Verplaatsen zonder winst is transport en stilliggen is wachten. Maken wat niemand gebruikt is overproductie, en ideeën waar niemand om vraagt zijn onbenut talent.',
+          why: 'Bij transport beweegt het werk, bij wachten ligt het stil, en van geen van beide wordt het beter. Een rapport dat niemand leest, is gemaakt zonder dat iemand het nodig had. Bij onbenut talent blijft juist iets liggen waar je wel wat aan hebt: wat je mensen weten.',
         },
         {
           q: 'Je volgt een aanvraag voor een stroomaansluiting, van het formulier tot de bevestiging. Je let op verspilling: werk waar de klant niets aan heeft. Wat hoort daarbij? Kies alle juiste antwoorden.',
@@ -471,7 +471,7 @@ export default {
           hint: 'Bedenk waar de mensen die het werk kennen eerlijk hun naam onder kunnen zetten.',
           options: ['Dat de kaart perfect is en het proces niet meer ter discussie staat', 'Dat de verbeteringen op de kaart zijn goedgekeurd en in de volgende fase worden doorgevoerd door de sponsor', 'Dat de kaart eigendom van de sponsor is en naar de directie gaat', 'Dat de betrokken managers vinden dat het zo nu gaat, en dat erbij staat wat de tekening weglaat'],
           answer: 'Dat de betrokken managers vinden dat het zo nu gaat, en dat erbij staat wat de tekening weglaat',
-          why: 'De handtekening is akkoord over het uitgangspunt, niet over een oplossing en niet over perfectie. Daarom noteer je wat de kaart buiten beeld laat. Verbeteringen goedkeuren hoort bij Analyse en Improve.',
+          why: 'De handtekening zegt: zo loopt het nu, en hier beginnen we. Dat voorkomt later een discussie over het uitgangspunt. Een tekening laat altijd iets weg, dus dat schrijf je erbij. Over verbeteringen beslis je pas als je weet waardoor het misgaat.',
         },
       ],
       practice: [
@@ -570,7 +570,7 @@ export default {
         {
           q: 'Een collega wil de nulmeting nemen na de eerste snelle verbeteringen, “want dan zijn de getallen schoner”. Wat is daar mis mee?',
           hint: 'Stel je de vergelijking aan het eind van het project voor. Waar is de nulmeting dan voor?',
-          options: ['Niets, zolang de snelle verbeteringen bij de nulmeting worden genoemd', 'Je meet een proces dat al veranderd is, dus de startlijn is beter dan de echte', 'De nulmeting zou gedaan worden door iemand anders dan de mensen die het werk doen', 'Snelle verbeteringen zijn niet toegestaan tijdens Measure, dus de getallen worden afgewezen'],
+          options: ['Niets, zolang de snelle verbeteringen bij de nulmeting worden genoemd', 'Je meet een proces dat al veranderd is, dus de startlijn is beter dan de echte', 'De nulmeting zou gedaan worden door iemand anders dan de mensen die het werk doen', 'Snelle verbeteringen mogen niet zolang je nog meet, dus de getallen worden afgewezen'],
           answer: 'Je meet een proces dat al veranderd is, dus de startlijn is beter dan de echte',
           why: 'Een nulmeting beschrijft het proces voor elke verandering. De verbeteringen opsommen maakt ze niet ongedaan, en ze zijn niet verboden, ze komen alleen na de nulmeting.',
         },
@@ -598,7 +598,7 @@ export default {
             ['Mediaan', 'De middelste waarde als je ze sorteert'],
             ['Meetperiode', 'De periode waarover je meet, lang genoeg voor de normale schommeling'],
           ],
-          why: 'De projectmaat is waar het doel over gaat en de nulmeting is zijn waarde van vandaag. De mediaan is de middelste waarde en de meetperiode moet de normale schommeling laten zien.',
+          why: 'Zonder nulmeting kun je later niet laten zien wat er beter is geworden. De mediaan is handig omdat één uitschieter hem nauwelijks verandert. Een te korte meetperiode mist de gewone drukke of rustige weken, en dan lijkt een toevallig getal de normale stand.',
         },
         {
           q: 'Je wilt de nulmeting van de tijd tot offerte vastleggen. Wat hoort bij een goede nulmeting? Kies alle juiste antwoorden.',
@@ -730,7 +730,7 @@ export default {
         {
           q: 'Je meet hoe goed het proces nu loopt, zodat je later kunt aantonen wat er verbeterd is. Je kiest over welke periode je meet. Welke keuzes zijn verstandig? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De eis van de klant verlagen tot wat je gegevens laten zien', 'Bij weinig gebeurtenissen de periode verlengen', 'Een stormweek markeren met de reden', '200 aanvragen over tien soorten verdelen en de soorten apart beoordelen', 'Erbij zeggen welk seizoen niet in de periode zit'],
+          options: ['De eis van de klant verlagen tot wat je gegevens laten zien', 'Bij weinig gebeurtenissen de periode verlengen', 'Een stormweek markeren met de reden', '200 aanvragen verdelen over tien soorten van zo’n 20 en die apart beoordelen', 'Erbij zeggen welk seizoen niet in de periode zit'],
           answers: ['Bij weinig gebeurtenissen de periode verlengen', 'Een stormweek markeren met de reden', 'Erbij zeggen welk seizoen niet in de periode zit'],
           why: 'Gebeurt iets weinig, dan meet je langer. Een ongewone week laat je staan met de reden erbij, en een gemist seizoen noem je. De eis verlagen verandert het probleem, en veel kleine groepen geven te weinig cijfers per groep.',
         },
@@ -771,7 +771,7 @@ export default {
           q: 'Je vervangt het systeem waarin aanvragen binnenkomen door een nieuw. De sponsor zegt dat dit geen verbeterproject is en dat je dus niet hoeft te meten. Wat meet je toch, voordat het oude systeem uitgaat?',
           options: ['De huidige doorlooptijd, het aandeel terugkomers en de rapporten waar planners op leunen', 'De verwachte winst van het nieuwe systeem, zodat de business case wordt goedgekeurd', 'De wensen van de gebruikers, zodat de eisen aan het nieuwe systeem vastliggen vóór het ontwerp', 'De oorzaken van de huidige vertragingen, zodat het nieuwe systeem ze niet overneemt'],
           answer: 'De huidige doorlooptijd, het aandeel terugkomers en de rapporten waar planners op leunen',
-          why: 'Zodra het oude systeem uitgaat, is de huidige stand niet meer te meten, en “minstens zo goed als eerst” heeft dan geen getal. De business case hoort bij Define, eisen bij het ontwerp en oorzaken bij Analyse.',
+          why: 'Als het oude systeem uit is, kun je niet meer meten hoe goed het werkte. Dan kun je ook niet aantonen dat het nieuwe minstens zo goed is. De verwachte winst, de wensen en de oorzaken zijn nuttig, maar ze zeggen niet hoe het nu loopt.',
         },
       ],
       parts: [
@@ -1009,10 +1009,10 @@ export default {
       title: 'Doorlooptijd, bewerkingstijd en onderhanden werk',
       pre: [
         {
-          q: 'Een aanvraagtype heeft een doorlooptijd van 20 werkdagen, en het echte werk van een planner aan één aanvraag telt op tot 8 uur. Wat vertelt dat je?',
-          options: ['De planners werken te langzaam en het team heeft meer mensen nodig om de doorlooptijd omlaag te brengen', 'Bijna de hele doorlooptijd is wachten, dus het werk zelf is niet de plek om eerst te kijken', 'De 8 uur moeten een kwart korter om het doel te halen', 'De doorlooptijd klopt niet, want werk kan geen 20 dagen duren'],
-          answer: 'Bijna de hele doorlooptijd is wachten, dus het werk zelf is niet de plek om eerst te kijken',
-          why: '20 werkdagen zijn 160 uur, dus 8 uur werk is maar 5% van de tijd. De rest is wachten. Mensen toevoegen of de 8 uur inkorten verandert de doorlooptijd nauwelijks.',
+          q: 'Een aanvraag is 20 werkdagen onderweg voordat hij klaar is. In die tijd werkt een planner er 8 uur aan. Het moet sneller. Wat concludeer je?',
+          options: ['Planners werken te langzaam, dus er moeten meer mensen bij', 'De aanvraag ligt vooral te wachten, dus kijk daar het eerst', 'Het werk van 8 uur moet eerst een kwart korter worden', 'De 20 dagen kloppen niet, want zo lang duurt het werk niet'],
+          answer: 'De aanvraag ligt vooral te wachten, dus kijk daar het eerst',
+          why: '20 werkdagen zijn 160 uur, dus 8 uur werk is maar 5% van de tijd. De rest ligt de aanvraag stil. Sneller werken levert hooguit een paar uur op. Meer mensen helpt pas als blijkt dat aanvragen op hen liggen te wachten.',
         },
       ],
       parts: [
@@ -1091,7 +1091,7 @@ export default {
             ['Wachttijd', 'Doorlooptijd min bewerkingstijd: de tijd dat het item stilligt'],
             ['Aanraaktijd', 'Een ander woord voor bewerkingstijd'],
           ],
-          why: 'Doorlooptijd telt alles, bewerkingstijd (ook aanraaktijd genoemd) alleen het werk. Het verschil is wachttijd.',
+          why: 'De klant merkt de doorlooptijd. Haal je daar de tijd af waarin iemand echt werkt, dan houd je de wachttijd over. Vaak is dat het grootste deel, en daar valt dus de meeste tijd te winnen. Aanraaktijd is de tijd dat iemand het werk in handen heeft.',
         },
         {
           q: 'Een team begint voortaan aan meer aanvragen per week, maar krijgt er niet meer af dan eerst. Wat gebeurt er dan? Kies alle juiste antwoorden.',
@@ -1229,7 +1229,7 @@ export default {
             ['Throughput', 'Items die per periode klaar komen'],
             ['Stabiel proces', 'Voorwaarde: gemiddelden over dezelfde periode, dezelfde items'],
           ],
-          why: 'De wet verbindt doorlooptijd, onderhanden werk en throughput en geldt voor een stabiel proces met gemiddelden over dezelfde periode en dezelfde items.',
+          why: 'Een voorbeeld: er lopen 40 aanvragen en er komen er 10 per week klaar. Dan is een aanvraag gemiddeld 4 weken onderweg. Laat je er minder tegelijk lopen, dan wordt dat korter. De som klopt als er ongeveer evenveel binnenkomt als er klaarkomt.',
         },
         {
           q: 'De sponsor stelt drie vragen over een aanvraag: hoe lang duurt die, welk deel daarvan is echt werk en hoeveel gaat in één keer goed? Je beantwoordt ze in die volgorde. Zet de stappen goed.',
@@ -1364,7 +1364,7 @@ export default {
             ['Het aandeel offertes dat na verzending is herzien', 'Tegenmaat: wat slechter kan worden'],
             ['Wat de klant zegt dat echt belangrijk is, zoals: binnen 10 dagen', 'De eis waaruit je de hoofdmaat afleidt'],
           ],
-          why: 'De uitkomstmaat laat zien wat de klant merkt, de procesmaat of een stap loopt zoals bedoeld en de tegenmaat wat er slechter kan worden. De hoofdmaat leid je af uit wat de klant echt belangrijk vindt.',
+          why: 'De klant merkt of een offerte op tijd komt, dus daar begint je keuze. De procesmaat laat zien bij welke stap het misgaat. De tegenmaat waarschuwt je: komen offertes sneller maar moeten ze vaker worden herzien, dan heb je het probleem verplaatst.',
         },
         {
           q: 'Klanten is een offerte binnen 10 dagen beloofd. Van 20 offertes heb je gemeten hoe lang ze duurden. De sponsor moet zien wat klanten daarvan merken. Welke cijfers laat je zien? Kies alle juiste antwoorden.',
@@ -1838,7 +1838,7 @@ export default {
         },
         {
           q: 'Je meet twaalf weken hoe lang offertes duren. In een grafiek liggen de laatste zes weken allemaal onder het midden. Wat doe je voordat je zegt hoe goed het proces nu presteert?',
-          options: ['Uitzoeken wat er na week 6 veranderde: er zijn waarschijnlijk twee niveaus', 'De 12 weken middelen tot één geschiktheidscijfer', 'De eerste zes weken gebruiken, want die kwamen eerst', 'De laatste zes weken noemen, want die zijn het recentst en het eerlijkst'],
+          options: ['Uitzoeken wat er na week 6 veranderde: er zijn waarschijnlijk twee niveaus', 'De 12 weken middelen tot één cijfer voor het hele proces', 'De eerste zes weken gebruiken, want die kwamen eerst', 'De laatste zes weken noemen, want die zijn het recentst en het eerlijkst'],
           answer: 'Uitzoeken wat er na week 6 veranderde: er zijn waarschijnlijk twee niveaus',
           why: 'Zes punten op rij aan één kant van de middelste waarde wijzen op een verschuiving: er zijn dan twee niveaus. Een gemiddelde beschrijft geen van beide, en zelf een helft kiezen verbergt de knik.',
         },
