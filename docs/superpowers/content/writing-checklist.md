@@ -94,3 +94,7 @@ A model, framework or format that a lesson introduces gets its known picture, re
 - A disputed or often misread model says so on the back, in one line.
 - No picture twice: if the read card already draws the model, that drawing moves to the card.
 - No card on purpose? Say why in `noModel`. The checker only warns.
+
+## When a wrong option is too weak (24 Dec, from the check of 94 Projecten questions)
+
+Read only the question and the option, not the lesson. An option is weak when it contradicts the question, gives itself away ("nog voordat je zelf rustig bent"), is about something else, or nobody would say it aloud in a meeting. One weak option in four is fine; two means a rewrite. "People really do this" is no reason for a `lintOk`: say why someone would think it answers this question (a `lintOk` switches off every lint rule for that question). Good wrong options are a neighbouring idea from the same lesson, the right step at the wrong moment, or the right thing for the wrong reason. Then try to defend the option to an expert: if you can, change it or add the missing fact to the question. The writer of an option does not judge it; a fresh reader does.
