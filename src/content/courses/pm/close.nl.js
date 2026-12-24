@@ -379,7 +379,7 @@ export default {
           "why": "Op volgorde: 8, 11, 12, 15, 18, 23. Bij zes waarden neem je het gemiddelde van de twee middelste: (12 + 15) / 2 = 13,5%. 14,5% is het gemiddelde, 13% neemt de twee middelste weken zonder te sorteren en 12% stopt bij een van de twee middelste waarden."
         },
         {
-          "q": "Je kijkt naar de run chart van de stilstand na de verandering. Welke reeks telt als verschuiving?",
+          "q": "Je zet de stilstand per week uit, met de mediaan van vóór de verandering als lijn. Welke reeks telt als verschuiving, een teken dat er echt iets veranderd is?",
           "options": [
             "Vijf weken op rij onder de mediaan, met dalende waarden",
             "Het gemiddelde van de weken na de verandering ligt onder de oude mediaan",
@@ -3456,7 +3456,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Wat is nuttig blijven bij een klant na het project? Kies alle juiste antwoorden.",
+          "q": "Je project is klaar en je wilt nuttig blijven voor de klant. Wat past daarbij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een kort artikel sturen dat bij hun probleem past",

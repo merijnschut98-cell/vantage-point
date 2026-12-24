@@ -106,7 +106,7 @@ export default {
       "said": "What you hear in projects: “Nice numbers, but sales were lower this quarter anyway. How much of this is really you?”",
       "recall": [
         {
-          "q": "A line sells everything it makes and is planned for 8,000 hours a year. Downtime falls from 15% to 12% of those hours. An hour of output brings 900 euro and costs 650 euro in variable costs. What extra does the drop bring per year?",
+          "q": "A line sells everything it makes and is planned for 8,000 hours a year. Downtime falls from 15% to 12% of those hours. An hour of output brings 900 euro and costs 650 euro in variable costs. How much extra does the drop bring in per year?",
           "options": [
             "216,000 euro",
             "60,000 euro",
@@ -379,7 +379,7 @@ export default {
           "why": "Sorted: 8, 11, 12, 15, 18, 23. With six values you take the mean of the two middle ones: (12 + 15) / 2 = 13.5%. 14.5% is the mean, 13% takes the two middle weeks without sorting and 12% stops at one of the two middle values."
         },
         {
-          "q": "You look at the run chart of downtime after the change. Which series counts as a shift?",
+          "q": "You plot downtime per week, with the median from before the change as a line. Which series counts as a shift, a sign that something has really changed?",
           "options": [
             "Five weeks in a row below the median, with falling values",
             "The average of the weeks after the change lies below the old median",
@@ -3456,7 +3456,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "What counts as staying useful to a client after the project? Select all that apply.",
+          "q": "Your project is finished and you want to stay useful to the client. What fits that? Select all that apply.",
           "kind": "all",
           "options": [
             "Send a short article that fits their problem",
