@@ -7,10 +7,10 @@ export default {
       title: 'Walking the process',
       pre: [
         {
-          q: 'Define gave you a signed charter with the goal, the scope and the SIPOC of a connection process. A manager says the team can go straight to solutions. What does the Measure phase add that you do not have yet?',
-          options: ['A picture of how the process runs today and a number to compare against later', 'A list of root causes, checked against data from the process', 'A shortlist of solutions the team can start to pilot', 'A stakeholder list with the names of the people who will resist the change, per department'],
-          answer: 'A picture of how the process runs today and a number to compare against later',
-          why: 'Measure shows the current state: a picture and a number. Root causes belong to Analyse and solutions to Improve. The charter and stakeholders came from Define, so those are not what is missing.',
+          q: 'You want customers to get a connection faster. The problem, the goal and the limits of your project are on paper. A manager says: “Just start with solutions.” You want to measure first. What does that give you that you do not have yet?',
+          options: ['A picture of how it runs today, and a number to compare with later', 'A list of the deeper causes, checked against figures from the process', 'A short list of solutions that the team can start trying out', 'A list of people who will probably resist the change'],
+          answer: 'A picture of how it runs today, and a number to compare with later',
+          why: 'Without a figure for today you cannot show later that things improved, and you are guessing where to start. You look for causes after that, and for solutions later still. Who may be against it is something you ask people. You do not measure it. In DMAIC this phase is called Measure.',
         },
       ],
       parts: [
@@ -66,16 +66,16 @@ export default {
           why: 'Moving things from place to place is transport. Motion is about people walking or reaching, so it fits a technician fetching a key, not a pallet on a truck.',
         },
         {
-          q: 'A planner types the data of a request into the design system, although the same data is already in the form system. According to the eight wastes, what is this?',
-          options: ['Overproduction: more data than the customer asked for', 'Defects: the first system holds wrong data', 'Unused talent: the planner could have built an interface', 'Overprocessing: the same data typed into two systems'],
-          answer: 'Overprocessing: the same data typed into two systems',
-          why: 'Doing a step twice that the customer does not value is overprocessing. Nothing is wrong with the data, so it is not a defect, and no extra product is made.',
+          q: 'A planner retypes the data of a request into the design system, although it is already in another system. In Lean, work that brings the customer nothing is called waste. Which kind of waste is this mainly?',
+          options: ['Overproduction: making more than the customer asks for', 'Defects: work that is wrong and has to be redone', 'Unused talent: leaving people’s knowledge unused', 'Overprocessing: doing more work than is needed'],
+          answer: 'Overprocessing: doing more work than is needed',
+          why: 'The data already exists, so retyping adds nothing. It is not a defect, because the data is right. Nothing extra is made either, so it is not overproduction. A link between the systems takes this work away.',
         },
         {
           q: 'You are new on a project and want to know how the work really runs today. You go to the work floor. The main steps of the process are already on one page. What do you do first?',
           options: ['Interview the process owner and draw the procedure as written', 'Pull the average lead time from the system and write it next to the main steps on that page', 'Follow one real item from the first to the last main step and write down what you see', 'Show the team the new design and collect their reactions'],
           answer: 'Follow one real item from the first to the last main step and write down what you see',
-          why: 'The walk shows how the process runs, not how it should run. The procedure and the system average hide the waits and rework, and a new design belongs to Improve.',
+          why: 'If you follow one real item, you see where it lies waiting and where it comes back. The manual says how it should go, and an average does not show at which step it waits. A new design comes later: first you want to know what goes wrong now.',
         },
         {
           q: 'Ohno listed seven wastes at Toyota. Which one was added later as the eighth?',
@@ -100,14 +100,14 @@ export default {
             ['A report nobody reads', 'Overproduction'],
             ['A planner’s idea nobody asks for', 'Unused talent'],
           ],
-          why: 'Moving without gain is transport and lying still is waiting. Making what nobody uses is overproduction, and ideas nobody asks for are unused talent.',
+          why: 'In transport the work moves, in waiting it lies still, and neither makes it any better. A report nobody reads was made without anyone needing it. With unused talent, something useful is left lying around: what your people know.',
         },
         {
-          q: 'You follow a connection request from the form to the confirmation. Which of what you see is waste? Select all that apply.',
+          q: 'You follow a request for a power connection, from the form to the confirmation. You look for waste: work that does nothing for the customer. What belongs to that? Select all that apply.',
           kind: 'all',
           options: ['A designer calculates the connection', 'The same data is typed into two systems', 'A planner confirms the date to the customer', 'The form goes back to the customer for a missing field', 'The customer gets the confirmation of the connection date'],
           answers: ['The same data is typed into two systems', 'The form goes back to the customer for a missing field'],
-          why: 'Retyping is overprocessing and sending a form back is a defect. Calculating and confirming the date is work the customer pays for.',
+          why: 'Typing twice gives the customer nothing extra, and a form that has to go back could have been right the first time. Without a calculation there is no safe connection, and the customer has to know when someone will come. So that work they do want.',
         },
       ],
       situation: {
@@ -471,7 +471,7 @@ export default {
           hint: 'Think about what the people who know the work can honestly put their name to.',
           options: ['That the map is perfect and the process is no longer open to discussion', 'That the improvements on the map are approved and the sponsor carries them out next phase', 'That the map is the property of the sponsor and goes to the board', 'That the managers involved agree this is how it runs now, with what the drawing leaves out noted'],
           answer: 'That the managers involved agree this is how it runs now, with what the drawing leaves out noted',
-          why: 'The signature is agreement on the starting point, not on a solution and not on perfection. That is why you note what the map leaves out. Approving improvements belongs to Analyse and Improve.',
+          why: 'The signature says: this is how it runs now, and this is where we start. That prevents an argument about the starting point later. A drawing always leaves something out, so you write that next to it. You decide on improvements once you know why things go wrong.',
         },
       ],
       practice: [
@@ -562,30 +562,30 @@ export default {
       said: 'What you hear on projects: “We all know it is slow. Let us start the changes and look at the result later.”',
       recall: [
         {
-          q: 'Which of these is an operational definition of the project metric “time to quote”?',
-          options: ['How quickly customers feel they receive their quote after they ask', 'The hours a planner needs to write a quote in the quote tool, from the first keystroke to the last click', 'The working days from a complete request to the quote sent, from the planning system’s time stamps', 'The monthly estimate of the team leads for the time to quote'],
-          answer: 'The working days from a complete request to the quote sent, from the planning system’s time stamps',
-          why: 'An operational definition says what counts, how, when and from which source. A feeling and an estimate cannot be repeated, and the hours to write a quote are process time, not the time to quote.',
+          q: 'You measure how long a customer waits for a quote. Two colleagues must arrive at the same figure without talking to each other. Which description is suitable for that?',
+          options: ['How quickly customers feel they get their quote after they ask for it', 'The hours a planner spends writing a quote, from the first letter to the last', 'The working days from a complete request to the sent quote, from the planning system', 'The time that team leaders estimate for a quote at the end of the month'],
+          answer: 'The working days from a complete request to the sent quote, from the planning system',
+          why: 'This says where the time starts, where it ends and where you look it up. That is called an operational definition. A feeling and an estimate differ per person. You can measure the writing time precisely, but the customer waits much longer than those few hours.',
         },
         {
           q: 'A colleague wants to take the baseline after the first quick fixes, “because the numbers are cleaner then”. What is wrong with that?',
           hint: 'Picture the comparison at the end of the project. What is the baseline for then?',
-          options: ['Nothing, as long as the quick fixes are listed with the baseline', 'You would measure a process that has already changed, so the starting line is better than the real one', 'The baseline would be measured by someone else than the people who do the work, so nobody in the team would trust it', 'Quick fixes are not allowed during Measure, so the numbers would be rejected'],
+          options: ['Nothing, as long as the quick fixes are listed with the baseline', 'You would measure a process that has already changed, so the starting line is better than the real one', 'The baseline would be measured by someone else than the people who do the work, so nobody in the team would trust it', 'Quick fixes are not allowed while you are still measuring, so the numbers would be rejected'],
           answer: 'You would measure a process that has already changed, so the starting line is better than the real one',
           why: 'A baseline describes the process before any change. Listing the fixes does not undo them, and they are not forbidden, they only come after the baseline.',
         },
         {
-          q: 'Seven quotes had lead times of 15, 4, 22, 16, 7, 14 and 6 working days. What is the median?',
+          q: 'Seven quotes took 15, 4, 22, 16, 7, 14 and 6 working days. You want to know the median: the middle value. Which one is it?',
           options: ['12 working days', '13 working days', '14 working days', '16 working days'],
           answer: '14 working days',
-          why: 'Sorted: 4, 6, 7, 14, 15, 16, 22, so the fourth value is 14. 16 is the fourth as listed, 12 the average and 13 halfway between shortest and longest.',
+          why: 'First put them in order from short to long: 4, 6, 7, 14, 15, 16, 22. The fourth is the middle one: 14. In the row as it was given, 16 is in the middle, but that is chance. 12 is the average, and 13 lies halfway between the shortest and the longest.',
           hint: 'Think about what the middle means for a set of values like these.',
         },
         {
-          q: 'Two analysts measure “lead time of a quote” from the same data and get 6 days and 11 days. What is the most likely reason?',
-          options: ['They counted from different starting moments, because there is no operational definition', 'The sample of quotes was too small for either of them to be right, so the two numbers differ by chance', 'One of them used the wrong system for the data', 'Lead time varies too much to be measured'],
-          answer: 'They counted from different starting moments, because there is no operational definition',
-          why: 'From the same data, a gap like this comes from a different start or end point. Sample size and the wrong system would give other symptoms, and lead time can be measured when it is defined.',
+          q: 'Two colleagues look up in the same list how long quotes take on average. One gets 6 days, the other 11. What is the likely reason?',
+          options: ['They start counting at a different moment, as nothing was agreed on it', 'There are too few quotes in the list to get a good average', 'One of the two took the figures from the wrong system', 'The time that quotes take varies too much to calculate an average'],
+          answer: 'They start counting at a different moment, as nothing was agreed on it',
+          why: 'One may count from the first email, the other from the moment the request is complete. Then both can have calculated correctly. Few quotes or large variation do not explain it: they use the same list, so that affects both of them equally.',
         },
       ],
       practice: [
@@ -598,7 +598,7 @@ export default {
             ['Median', 'The middle value when you sort them'],
             ['Measuring period', 'The period you measure over, long enough for the normal swing'],
           ],
-          why: 'The project metric is what the goal is about and the baseline is its value today. The median is the middle value and the measuring period must show the normal swing.',
+          why: 'Without a baseline you cannot show later what has improved. The median is handy because one outlier hardly changes it. A measuring period that is too short misses the ordinary busy or quiet weeks, and then a chance figure looks like the normal level.',
         },
         {
           q: 'You want to record the baseline of the time to quote. What belongs to a good baseline? Select all that apply.',
@@ -645,10 +645,10 @@ export default {
       title: 'A data collection plan',
       pre: [
         {
-          q: 'You are about to collect baseline data on quote lead time. Analyse will probably want to split it by request type and region. When do you record request type and region?',
-          options: ['In Improve, once you know which split matters', 'For the slowest quotes only, to save collection time and to find out why they are late', 'Now, next to each lead time, because you cannot add them afterwards', 'Later, when Analyse asks for them, from the system'],
-          answer: 'Now, next to each lead time, because you cannot add them afterwards',
-          why: 'A split that was not recorded cannot be recovered, and the baseline would have to be redone. The system may not hold it, and recording it for the slowest quotes only would bias the comparison.',
+          q: 'For four weeks you note how long quotes take. Later you want to compare which kind of request and which region is slow. When do you write down the kind and the region?',
+          options: ['Later, when you know which of the two makes the most difference', 'With the slowest quotes, because that is where the problem is', 'Right now, next to the time that you note for a quote', 'Later, by taking them from the system at the end'],
+          answer: 'Right now, next to the time that you note for a quote',
+          why: 'What you do not write down now may be lost later, and then you can start again. The system may not know the region. And if you write it down for the slow quotes only, you do not know whether the fast ones came from another region.',
         },
       ],
       parts: [
@@ -690,10 +690,10 @@ export default {
       said: 'What you hear on projects: “We have the system. Just pull everything and sort it out afterwards.”',
       recall: [
         {
-          q: 'A plan logs 14 requests each working day for five weeks of five working days. One of those days is a public holiday with no requests. How many records will the baseline hold?',
-          options: ['70 records', '336 records', '350 records', '476 records'],
-          answer: '336 records',
-          why: 'There are 25 − 1 = 24 days with requests, so 14 × 24 = 336. 70 counts five days, 350 keeps the holiday and 476 counts weekends too.',
+          q: 'For five weeks you note each request that comes in. There are 14 per working day, and a week has five working days. One of those days is a public holiday: nothing comes in. How many requests have you noted at the end?',
+          options: ['70 requests', '336 requests', '350 requests', '476 requests'],
+          answer: '336 requests',
+          why: 'Five weeks of five days is 25 days, minus the holiday is 24. And 24 × 14 = 336. So you know beforehand whether you will get enough requests to say something. 70 is one week, 350 forgets the holiday and 476 counts the weekends too.',
           hint: 'Count the days on which something is really logged.',
         },
         {
@@ -730,7 +730,7 @@ export default {
         {
           q: 'You measure how well the process runs now, so that later you can show what has improved. You choose the period to measure. Which choices are sensible? Select all that apply.',
           kind: 'all',
-          options: ['Lower the customer requirement to what your data show', 'Extend the period when events are few', 'Mark a storm week with the reason', 'Spread 200 requests over ten types and judge the types separately', 'Say which season is not in the period'],
+          options: ['Lower the customer requirement to what your data show', 'Extend the period when events are few', 'Mark a storm week with the reason', 'Split 200 requests into ten types of about 20 and judge those separately', 'Say which season is not in the period'],
           answers: ['Extend the period when events are few', 'Mark a storm week with the reason', 'Say which season is not in the period'],
           why: 'When something happens rarely, you measure longer. You keep an unusual week in, with the reason, and you name a missed season. Lowering the requirement changes the problem, and many small groups leave too few figures per group.',
         },
@@ -771,7 +771,7 @@ export default {
           q: 'You are replacing the system that requests come into with a new one. The sponsor says this is not an improvement project, so there is no need to measure. What do you measure anyway, before the old system is switched off?',
           options: ['The current lead time, the share of returned requests and the reports the planners rely on', 'The expected gain of the new system, so that the business case is approved', 'The wishes of the users, so that the requirements on the new system are fixed before the design', 'The causes of today’s delays, so that the new system does not take them over'],
           answer: 'The current lead time, the share of returned requests and the reports the planners rely on',
-          why: 'Once the old system is off, today’s level can no longer be measured, and “at least as good as before” has no number. The business case belongs to Define, requirements to the design and causes to Analyse.',
+          why: 'Once the old system is off, you can no longer measure how well it worked. Then you cannot show either that the new one is at least as good. The expected gain, the wishes and the causes are useful, but they do not say how things run now.',
         },
       ],
       parts: [
@@ -973,7 +973,7 @@ export default {
           q: 'Next week you will sit in with a team. You want to know how many percent more requests they finish while you watch than normally. You record what is normal beforehand. Put the steps in order.',
           kind: 'order',
           items: ['Take the weekly average from the system for earlier weeks', 'Count the weekly average in the weeks you sit in', 'Subtract the system average from the observed average', 'Divide the difference by the system average'],
-          why: 'First you record the normal level, then you count while sitting in, then you take the difference and divide it by the normal level. With 40 normally and 47 while you watch, that is 7 of 40: 17.5%.',
+          why: 'Without the usual number you have nothing to compare with. You divide the difference by that usual number, because you want to know how much faster it went than normal. From 40 to 47 is 7 out of 40: 17.5%.',
         },
       ],
       situation: {
@@ -1009,10 +1009,10 @@ export default {
       title: 'Lead time, process time and work in progress',
       pre: [
         {
-          q: 'A request type has a lead time of 20 working days, and a planner’s actual work on one request adds up to 8 hours. What does that tell you?',
-          options: ['The planners work too slowly, so the team needs more people to bring the lead time down', 'Almost all of the lead time is waiting, so the work is not the place to look first', 'The 8 hours must be cut by a quarter to reach the target', 'The lead time is wrong, because work cannot take 20 days'],
-          answer: 'Almost all of the lead time is waiting, so the work is not the place to look first',
-          why: '20 working days are 160 hours, so 8 hours of work is only 5% of the time. The rest is waiting. Adding people or trimming the 8 hours would hardly move the lead time.',
+          q: 'A request takes 20 working days before it is finished. In that time a planner works on it for 8 hours. It has to be faster. What do you conclude?',
+          options: ['Planners work too slowly, so more people are needed', 'The request is mostly waiting, so look there first', 'The 8 hours of work must first be cut by a quarter', 'The 20 days are wrong, as the work is much shorter'],
+          answer: 'The request is mostly waiting, so look there first',
+          why: '20 working days are 160 hours, so 8 hours of work is only 5% of the time. The rest of the time the request lies still. Working faster gains a few hours at most. More people helps only if it turns out that requests are waiting for them.',
         },
       ],
       parts: [
@@ -1062,10 +1062,10 @@ export default {
           why: 'Throughput is what is finished per period. 45 is the work in progress, 5 weeks is what 45 ÷ 9 suggests for the lead time, and 9 of 45 is no measure at all.',
         },
         {
-          q: 'A planner has 480 working minutes a day and customers ask for 60 quotes a day. What is the takt time?',
-          options: ['0.125 minutes per quote: 60 divided by 480', '8 minutes per quote: 480 divided by 60', '420 minutes per quote: 480 minus 60', '60 quotes a day: the pace of demand'],
-          answer: '8 minutes per quote: 480 divided by 60',
-          why: 'Takt is the available time divided by demand: 480 ÷ 60 = 8 minutes per quote. The reverse division gives quotes per minute and the 60 a day is the demand itself.',
+          q: 'Customers ask for 60 quotes a day. A team works 480 minutes a day. Every how many minutes must a quote be finished to keep up with the customers?',
+          options: ['Every 0.125 minutes: 60 divided by 480', 'Every 8 minutes: 480 divided by 60', 'Every 7 minutes: 480 minus 60, divided by 60', 'Every 60 minutes: that is the number per day'],
+          answer: 'Every 8 minutes: 480 divided by 60',
+          why: 'You divide the working time over what customers ask for: 480 ÷ 60 = 8 minutes. This rhythm is called the takt time. If the team takes longer, the pile grows each day. At 60 minutes per quote, just 8 are finished at the end of the day.',
         },
         {
           q: '80 requests are checked for completeness. 52 go straight through, 12 are repaired by a planner first, and 16 go back to the customer and come in correctly later. What share went right the first time?',
@@ -1075,10 +1075,10 @@ export default {
           hint: 'Decide first which of the three groups needed no extra work.',
         },
         {
-          q: 'A request is worked on for 8 hours but needs 20 working days from start to end. A manager says: “Hire two faster planners.” Why will that barely shorten the lead time?',
-          options: ['Most of the 20 days is waiting, and faster work only shrinks the 8 hours', 'Faster planners make more mistakes, so the first pass yield falls and rework grows', 'The lead time is set by the customer’s wishes, not by the team', 'Work in progress will rise when the planners work faster'],
-          answer: 'Most of the 20 days is waiting, and faster work only shrinks the 8 hours',
-          why: 'Of 160 hours only 8 are work, so a planner who needs 25% less time saves 2 hours. The wait between the steps is where the days sit.',
+          q: 'A request is finished after 20 working days, while just 8 hours of work go into it. A manager wants to hire two faster planners. Why does that hardly help the customer?',
+          options: ['The request is mostly waiting, and working faster does not change that', 'Faster planners make more mistakes, so more work has to be redone', 'How long it takes depends on what the customer wants, not on the team', 'If the planners work faster, more requests will be open at the same time'],
+          answer: 'The request is mostly waiting, and working faster does not change that',
+          why: '20 working days are 160 hours, and 8 of those are work. If you are a quarter faster, you gain 2 hours. The other 152 hours the request lies still somewhere. So find out what it is waiting for: that is where the days are.',
         },
       ],
       practice: [
@@ -1091,14 +1091,14 @@ export default {
             ['Waiting time', 'Lead time minus process time: the time the item lies still'],
             ['Touch time', 'Another word for process time'],
           ],
-          why: 'Lead time counts everything, process time (also called touch time) only the work. The difference is waiting time.',
+          why: 'The customer notices the lead time. Take off the time in which somebody really works on it, and you are left with the waiting time. That is often the largest part, so most time can be won there. Touch time is the time somebody has the work in their hands.',
         },
         {
-          q: 'A team starts more requests and finishes the same number per week. What is true? Select all that apply.',
+          q: 'From now on a team starts more requests a week, but does not finish more than before. What happens then? Select all that apply.',
           kind: 'all',
-          options: ['The work in progress goes up', 'The throughput goes up with it', 'The lead time goes up', 'The throughput stays the same', 'A request waits longer on average'],
-          answers: ['The work in progress goes up', 'The lead time goes up', 'The throughput stays the same', 'A request waits longer on average'],
-          why: 'More started requests is more work in progress. At the same throughput that means a longer lead time, so a request waits longer. The throughput does not go up with it.',
+          options: ['There are more and more half-finished requests', 'After a while the team completes more requests a week', 'A new request is finished later than before', 'The throughput, what gets done per week, stays the same', 'A request lies waiting longer on average'],
+          answers: ['There are more and more half-finished requests', 'A new request is finished later than before', 'The throughput, what gets done per week, stays the same', 'A request lies waiting longer on average'],
+          why: 'More comes in than goes out, so the pile grows. A new request has to join the back of the queue and so is finished later. Everyone being busy feels like progress, but all the customer notices is a longer wait.',
         },
       ],
       situation: {
@@ -1146,10 +1146,10 @@ export default {
       title: 'Calculating flow',
       pre: [
         {
-          q: 'A team doubles the number of open requests it accepts and finishes the same 30 requests a week. What happens to the lead time?',
-          options: ['It stays the same, because the team works at the same speed and finishes the same number', 'It falls, because the team is busier and wastes less time', 'It rises a little, because more requests come in', 'It doubles, because lead time is the work in progress divided by the throughput'],
-          answer: 'It doubles, because lead time is the work in progress divided by the throughput',
-          why: 'With the same throughput, twice the pile means twice the waiting. The speed of the team has not changed, so a bigger pile cannot make it shorter.',
+          q: 'A team finishes 30 requests a week. Usually 60 are open. From now on it accepts so many that 120 are open, and the pace stays the same. What does that mean for how long a request takes?',
+          options: ['That time stays the same, because the team works at the same pace', 'That time gets shorter, because the team waits less for new work', 'That time gets slightly longer, because a bit more work comes in', 'That time gets twice as long, because the queue is twice as long'],
+          answer: 'That time gets twice as long, because the queue is twice as long',
+          why: 'At first a new request had 60 in the queue, so 60 ÷ 30 = 2 weeks. Now that is 120 ÷ 30 = 4 weeks. The team does nothing more slowly, and still the customer waits twice as long. This link is called Little’s law.',
         },
       ],
       parts: [
@@ -1193,11 +1193,11 @@ export default {
       said: 'What you hear on projects: “We are busy all day, so how can the pile be the problem?”',
       recall: [
         {
-          q: 'A team has 84 requests of type A open and finishes 12 of type A a week. It also has 36 of type B open and finishes 3 of type B a week. By Little’s law, how long does a type A request take on average?',
+          q: 'A team has 84 requests of kind A open and finishes 12 of those a week. Of kind B 36 are open and 3 a week get finished. How long does a request of kind A take on average if this pace stays the same?',
           options: ['7 weeks', '8 weeks', '10 weeks', '12 weeks'],
           answer: '7 weeks',
-          why: 'Open and finished must count the same items: 84 ÷ 12 = 7 weeks. 8 weeks mixes both types, 10 divides all open requests by the type A rate and 12 is type B.',
-          hint: 'Check which items each number counts.',
+          why: 'For kind A you count just kind A: 84 ÷ 12 = 7 weeks. If you put the two kinds on one heap, you get 120 ÷ 15 = 8 weeks, and that is right for neither. Kind B takes 36 ÷ 3 = 12 weeks. This sum is called Little’s law.',
+          hint: 'Look at which kind the requests are that you put together.',
         },
         {
           q: 'Many requests are always lying half done, so each request takes long. The sponsor wants it to go faster, without extra people. What can you best do?',
@@ -1206,10 +1206,10 @@ export default {
           why: 'If the same number gets finished each week, things take less time when fewer lie around at once. This is Little’s law. It works beside your bed too: with ten unread books, one added and one finished a month, a book waits ten months on average.',
         },
         {
-          q: 'A request has 6 hours of process time and a lead time of 15 working days of 8 hours. What is the process cycle efficiency?',
-          options: ['About 20%: the process time divided by 30 hours of lead time', 'About 95%: the lead time minus the process time, as a share', 'About 40%: the process time divided by 15 days', 'About 5%: 6 hours of work divided by 120 hours of lead time'],
-          answer: 'About 5%: 6 hours of work divided by 120 hours of lead time',
-          why: 'PCE is process time divided by lead time in the same unit: 15 days of 8 hours is 120 hours, and 6 ÷ 120 = 0.05, so 5%. The 95% is the share of waiting.',
+          q: 'A request is finished after 15 working days of 8 hours. In that time 6 hours of work went into it. What share of the time was really spent working on the request?',
+          options: ['About 20%: 6 hours of work out of 30 hours', 'About 95%: 114 of the 120 hours', 'About 40%: 6 hours of work divided by 15 days', 'About 5%: 6 hours of work out of 120 hours'],
+          answer: 'About 5%: 6 hours of work out of 120 hours',
+          why: '15 days of 8 hours is 120 hours, and 6 ÷ 120 is 5%. The other 95% of the time the request was waiting. With 40% you divide hours by days, and that does not work. This share is called process cycle efficiency. In office work a low percentage is quite normal.',
         },
         {
           q: 'A request goes through four steps. Per step 98%, 95%, 90% and 99% go right the first time, without repair. How many requests get through all four steps right the first time?',
@@ -1229,7 +1229,7 @@ export default {
             ['Throughput', 'Items finished per period'],
             ['Stable process', 'Condition: averages over the same period, the same items'],
           ],
-          why: 'The law links lead time, work in progress and throughput and holds for a stable process with averages over the same period and the same items.',
+          why: 'An example: 40 requests are under way and 10 are finished per week. Then a request takes 4 weeks on average. If you have fewer running at once, that gets shorter. The sum works when about as many come in as get finished.',
         },
         {
           q: 'The sponsor asks three questions about a request: how long does it take, what part of that is real work and how many go right the first time? You answer them in that order. Put the steps in order.',
@@ -1332,11 +1332,11 @@ export default {
           why: 'The primary metric follows the customer requirement, which is a limit. An average hides the late ones, volume says nothing about the wait, and process time is only the work, not the wait the customer feels.',
         },
         {
-          q: 'A baseline has 120 lead times, sorted from low to high. By the nearest-rank method, at which position do you read the 85th percentile?',
-          options: ['Position 18', 'Position 60', 'Position 85', 'Position 102'],
-          answer: 'Position 102',
-          why: '0.85 × 120 = 102. Position 18 uses the 15% above the percentile, 60 is the middle of the list and 85 takes the percentage as a position.',
-          hint: 'The position depends on how many values the list holds.',
+          q: 'You measured how long 120 quotes took, and put those times in a row from short to long. You are looking for the time within which 85% was finished. At which place in the row is it?',
+          options: ['Place 18', 'Place 60', 'Place 85', 'Place 102'],
+          answer: 'Place 102',
+          why: '85% of 120 is 102, so you count to the 102nd time. That is called the 85th percentile. Place 85 would be right with a hundred quotes. At place 60 you are just halfway, and 18 is the number that took longer.',
+          hint: 'It is about 85% of the number of quotes in your row.',
         },
         {
           q: 'Your project has to get quotes out faster. You also want to watch that this does not come at the cost of something else, a so-called balancing measure. Which measure do you choose for that?',
@@ -1364,14 +1364,14 @@ export default {
             ['The share of quotes revised after sending', 'Balancing measure: what could get worse'],
             ['What the customer says really matters, such as: within 10 days', 'The requirement you derive the main measure from'],
           ],
-          why: 'The outcome measure shows what the customer notices, the process measure whether a step runs as intended and the balancing measure what could get worse. You derive the main measure from what really matters to the customer.',
+          why: 'The customer notices whether a quote comes on time, so your choice starts there. The process measure shows at which step things go wrong. The balancing measure warns you: if quotes come faster but have to be revised more often, you have moved the problem.',
         },
         {
-          q: 'You report the baseline of 20 quotes to the sponsor. What belongs in it? Select all that apply.',
+          q: 'Customers were promised a quote within 10 days. You measured how long 20 quotes took. The sponsor has to see what customers notice of it. Which figures do you show? Select all that apply.',
           kind: 'all',
-          options: ['The average as the single number, because it is the simplest', 'The share of quotes that falls within the promise', 'The fastest item as proof it can be done', 'The 85th percentile next to the average'],
-          answers: ['The share of quotes that falls within the promise', 'The 85th percentile next to the average'],
-          why: 'The share within the promise and the 85th percentile next to the average show the tail the customer feels. An average as the single number or the fastest item hides that tail.',
+          options: ['The average as a single figure, because that is simplest', 'Which share of the quotes was finished within the 10 days', 'The fastest quote, as proof that it can be done', 'The average, together with the time within which 85% was finished'],
+          answers: ['Which share of the quotes was finished within the 10 days', 'The average, together with the time within which 85% was finished'],
+          why: 'An average of 9 days sounds good, but there may be customers among them who waited three weeks. The share on time shows how often you keep the promise. The time within which 85% is finished, the 85th percentile, shows how long the slower ones take.',
         },
       ],
       situation: {
@@ -1452,11 +1452,11 @@ export default {
       said: 'What you hear on projects: “Stock is cash. Cut it and the money is ours.”',
       recall: [
         {
-          q: 'A line has 900 pieces of work in progress, each worth 40 euro, and finishes 180 pieces a day. A project cuts the lead time by a third at the same output. How much cash is freed once?',
+          q: 'On a production line there are 900 half-finished pieces, each worth 40 euro. 180 a day get finished. Through your project a piece spends a third less time on the line, with the same number of pieces per day. How much cash is freed once?',
           options: ['7,200 euro', '12,000 euro', '24,000 euro', '36,000 euro'],
           answer: '12,000 euro',
-          why: 'At the same output, a third less lead time is a third less work in progress: 300 pieces × 40 = 12,000 euro. 7,200 is one day of output, 24,000 the stock that stays and 36,000 the whole stock.',
-          hint: 'Only the pieces that are no longer there free money.',
+          why: 'If the same number is finished per day while each piece is under way for less time, there is less in between: a third of 900 is 300 pieces. And 300 × 40 = 12,000 euro. 24,000 is what stays, 36,000 is everything, and 7,200 is what is finished in one day.',
+          hint: 'If a piece is under way a third shorter, there is also a third less on the line.',
         },
         {
           q: 'Thanks to your project there is 19,125 euro less stock in the warehouse. The sponsor reports: “This saves 19,125 euro a year.” That is not quite right. What is the best correction?',
@@ -1473,10 +1473,10 @@ export default {
           why: 'A team defends the figure it is judged on. So agree a fitting measure with its manager and the controller in advance. Setting it aside causes resistance, ignoring it postpones the fight and a utilisation target works against your improvement.',
         },
         {
-          q: 'The customer promise is “95% within 10 days”. Your baseline shows an average of 9 days and an 85th percentile of 14 days. What does that tell you?',
-          options: ['The promise is missed: 85% need up to 14 days, so no more than 85% is within 10', 'The promise is met, because the average of 9 days is below the limit of 10', 'A small gap remains, because 85% is close to the promised 95%', 'Nothing can be said without the 95th percentile of the lead times'],
-          answer: 'The promise is missed: 85% need up to 14 days, so no more than 85% is within 10',
-          why: 'If 85% of the items are done within 14 days, at most 85% are done within 10. The average hides this, and the 85% is a percentage of items within 14 days, not within the promise.',
+          q: 'Customers were promised that 95% of the quotes are finished within 10 days. You measure an average of 9 days, and see that it takes 14 days before 85% is finished. Is the promise kept?',
+          options: ['No, because after 10 days at most 85% is finished, and it should be 95%', 'Yes, because the average of 9 days is below the limit of 10 days', 'Almost, because 85% is close to the promised 95% of the quotes', 'You know that once you measure after how many days 95% is finished'],
+          answer: 'No, because after 10 days at most 85% is finished, and it should be 95%',
+          why: 'If 85% is finished after 14 days, it cannot be more than that after 10 days. That is enough to say no. “Almost” is wrong: that 85% belongs to 14 days, not to 10. And an average hides the quotes that take very long.',
         },
       ],
       practice: [
@@ -1571,10 +1571,10 @@ export default {
       said: 'What you hear on projects: “The system says so, and the system does not lie.”',
       recall: [
         {
-          q: 'You are about to build the baseline on 18 months of system data. What is the first check?',
-          options: ['Follow ten records back to what really happened', 'Remove the highest and lowest 5% of the records', 'Ask IT how many records the system holds', 'Compare the average with last year’s report'],
-          answer: 'Follow ten records back to what really happened',
-          why: 'Only a trace to the real work shows whether the data tell the truth. Cutting the extremes removes real cases, a record count says nothing about accuracy and last year’s report may carry the same error.',
+          q: 'The system holds a year and a half of dates on which quotes were finished. You want to use them to show how long quotes take today. What do you check first?',
+          options: ['Whether the dates of ten quotes match what really happened', 'Whether the 5% shortest and longest times can be taken out', 'How many quotes the system holds according to IT', 'Whether the average is like the one in last year’s report'],
+          answer: 'Whether the dates of ten quotes match what really happened',
+          why: 'Perhaps someone fills in the date days later. Then whatever you calculate with it is wrong, however many quotes you have. Last year’s report may contain the same error. And the longest times are often real customers who had to wait long.',
         },
         {
           q: 'Before you trust figures from the system, you check for ten quotes whether the dates are right. Four are off by a few hours, some earlier and some later. A quote takes weeks. What do you do with the figures?',
@@ -1598,10 +1598,10 @@ export default {
       ],
       practice: [
         {
-          q: 'You trace ten records back to see whether the data are right. Put the steps in the right order.',
+          q: 'You doubt whether the dates in the system match when work was really finished. You want to check that with a small sample. Put the steps in the right order.',
           kind: 'order',
-          items: ['Take ten items from the data', 'Check with the people or documents when the work was really done', 'Count how many records are wrong, in which direction and by how much', 'Decide: note, correct or collect new data'],
-          why: 'First you pick the records, then you look up the truth, then you count the deviation and only then decide what to do with it.',
+          items: ['Pick ten quotes from the system', 'Ask the makers of those quotes when they were really finished', 'Count how many dates are off, and whether they are too early or too late', 'Decide whether you use the dates, correct them or collect them again'],
+          why: 'You must know which quotes it is about before you can ask anyone about them. Without those answers you have nothing to compare the dates with. And how large the difference is decides whether you can still use the dates.',
         },
         {
           q: 'You want to measure how long something takes now with dates from the system. First you check whether those dates match reality. What do you do then? Select all that apply.',
@@ -1838,17 +1838,17 @@ export default {
         },
         {
           q: 'You measure for twelve weeks how long quotes take. In a chart the last six weeks all lie below the middle. What do you do before you say how well the process performs now?',
-          options: ['Find out what changed after week 6: there are probably two levels', 'Average the 12 weeks into one capability figure', 'Use the first six weeks, because they came first', 'Report the last six weeks, because they are the most recent and the fairest'],
+          options: ['Find out what changed after week 6: there are probably two levels', 'Average the 12 weeks into one figure for the whole process', 'Use the first six weeks, because they came first', 'Report the last six weeks, because they are the most recent and the fairest'],
           answer: 'Find out what changed after week 6: there are probably two levels',
           why: 'Six points in a row on one side of the middle value point to a shift: there are then two levels. An average describes neither, and choosing one half yourself hides the break.',
         },
         {
-          q: 'Of 40 quotes, 30 were ready within 10 days, and that level is stable. The sponsor asks for a sigma level, because the plant reports in it. The sigma level is about 2.2. What is the best answer?',
+          q: '30 of the 40 quotes were on time. The sponsor asks for a sigma level: a figure with which their plant compares quality, the higher the better. You arrive at about 2.2. What is the best answer?',
           kind: 'best',
-          options: ['Give the sigma level and drop the percentage, as the sponsor asked', 'Give the percentage without a sigma level, because that confuses people', 'Add another technical figure, so that the plant can compare', 'First 75% on time, then the sigma level, and say that 40 quotes is few'],
-          answer: 'First 75% on time, then the sigma level, and say that 40 quotes is few',
-          close: 'Give the sigma level and drop the percentage, as the sponsor asked',
-          why: 'Everyone understands the percentage, the sigma level answers the plant’s question and the remark about 40 quotes says how firm it is. Only the sigma level is the runner-up: choose it when a fixed report format allows nothing else.',
+          options: ['Give “2.2 sigma” and leave it at that, since the sponsor asked for it', 'Give “75% on time” and leave out sigma, because it makes things confusing', 'Give “2.2 sigma”, with one more technical quality figure added', 'Say “75% on time, so 2.2 sigma”, and that 40 quotes is a small number'],
+          answer: 'Say “75% on time, so 2.2 sigma”, and that 40 quotes is a small number',
+          close: 'Give “2.2 sigma” and leave it at that, since the sponsor asked for it',
+          why: 'Everyone understands 75% on time, and with 2.2 sigma the plant can compare. That it is about 40 quotes says how certain it is: next month may be different. If a fixed report has room for one figure, you give just the sigma level.',
         },
         {
           q: 'Process A makes 6,210 defects per million, process B 250,000. Plants also express this as a sigma level. What do you then know about the sigma levels of A and B?',
@@ -1877,10 +1877,10 @@ export default {
           why: 'These are four ways of saying the same thing: does the process meet the requirement? Choose the way your listener understands. You use Cpk only for stable measured values.',
         },
         {
-          q: 'You express a baseline as a percentage within the requirement and as DPMO. Put the steps in the right order.',
+          q: 'The sponsor wants to know how many quotes would be late if you made a million of them. Such a figure is called DPMO. You have the times of 80 quotes. Put the steps in the right order.',
           kind: 'order',
-          items: ['Check on the run chart that the process is stable', 'Count how many quotes stay within the requirement', 'Work out the percentage within the requirement', 'Convert the share that misses the requirement to defects per million'],
-          why: 'First the process must be stable, then you count, then you work out the share within the requirement. The rest misses it, and that share gives the defects per million.',
+          items: ['Check whether the times stay about the same from week to week', 'In those steady weeks, count how many quotes are on time', 'Use that count to work out the percentage on time', 'Convert what is missing from the 100% to a million'],
+          why: 'If the process is just getting better or worse, a count says nothing about next month. So you first look whether it stays the same. You can work out the percentage once you have counted, and the late share follows from that percentage.',
         },
       ],
       situation: {
@@ -1998,10 +1998,10 @@ export default {
       ],
       practice: [
         {
-          q: 'A supplier reports a much better figure about its performance than you measure. You want to find out why. Put the steps in the right order.',
+          q: 'A supplier says they almost always deliver on time. You measure a much lower figure and want to know how that can be. Put the steps in the right order.',
           kind: 'order',
-          items: ['Ask the supplier how they count and where the data come from', 'Check a number of cases: what really happened', 'For those checked cases, see where their count and yours part', 'Put the possible choices with their cost to the sponsor'],
-          why: 'First you need to know what they count, then what really happened, then where the two ways of counting part. Only then can the sponsor choose what to do about it.',
+          items: ['Ask the supplier what they count as “on time”, and for their list', 'For a number of deliveries on that list, find out when they really came', 'For those deliveries, see where their count differs from yours', 'Let the sponsor choose how you will count from now on, with the cost'],
+          why: 'Without their list you do not know which deliveries to check. Without the real dates you cannot see which of you is wrong. And the sponsor can choose once it is clear where the difference comes from.',
         },
         {
           q: 'Two people show a different figure for the same thing, for example how often delivery was on time. Match each cause of such a difference to an example.',
@@ -2010,7 +2010,7 @@ export default {
             ['They mean something different', 'On time to the confirmed or the requested date'],
             ['They do not count the same cases', 'Only completed orders in the count'],
             ['They do not look at the same time', 'One figure over a year, the other over a quarter'],
-            ['Nobody knows what is being measured', 'Two systems disagree by 20 points and nobody can define on time'],
+            ['Nobody knows what is being measured', 'If you ask what “on time” means, nobody has an answer'],
           ],
           why: 'When figures differ, first ask what was counted, which cases and over what time. If nobody can say, that is your finding: the measuring has to be sorted out first.',
         },
