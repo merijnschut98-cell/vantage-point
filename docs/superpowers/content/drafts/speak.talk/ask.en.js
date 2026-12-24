@@ -614,7 +614,7 @@ export default {
           id: 'reason',
           title: 'The reason first',
           teach: [
-            'Margriet is sponsor at a housing association. You want to know if the money for phase two is coming. Ask it bare and she thinks: who has been talking?\n\nGive your reason first, one true sentence: “The builder has to order materials on Friday.” Then the question: “Is the money for phase two coming?”\n\n“Humble consulting: a level 2 relationship” has more about really asking.',
+            'Margriet is sponsor at a housing association. You want to know if the money for phase two is coming. Ask it bare and she thinks: who has been talking?\n\nGive your reason first, one true sentence: “The builder has to order materials on Friday.” Then the question: “Is the money for phase two coming?”\n\n“Humble consulting: a Level 2 relationship” has more about really asking.',
           ],
           why: [
             'Without a reason she fills one in herself, often a worse one than the real one. With a true reason she knows what you will do with the answer.',
