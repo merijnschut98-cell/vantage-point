@@ -413,7 +413,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it describes.',
+          q: 'An engineer judges whether a bracket will hold and not give too much. What does he mean by each of these four words?',
           kind: 'match',
           pairs: [
             ['Strength', 'How much load a part takes before it deforms permanently or breaks'],
@@ -620,7 +620,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it describes.',
+          q: 'An engineer explains what happens to a beam under a heavy load. What does he mean by each term?',
           kind: 'match',
           pairs: [
             ['Bending moment', 'The turning effect that bends a beam'],
@@ -811,15 +811,15 @@ export default {
           why: 'Most wrong results come from boundary conditions and from comparing with the wrong limit; the element count or software says little on its own.',
         },
         {
-          q: 'Put the steps in order to read an FEA plot critically.',
+          q: 'An engineer shows a coloured strength calculation of a part (an FEA plot) that you want to check critically. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Ask which loads and supports were used',
-            'Ask what the stress is compared with',
-            'Check whether a peak stabilises with a finer mesh',
-            'Let a hand calculation check the order of magnitude',
+            'Ask which loads and supports went into it',
+            'Ask which limit the stress from that model is compared with',
+            'Refine the mesh where the plot exceeds that limit',
+            'Check the stress that remains with a hand calculation',
           ],
-          why: 'You start with the input, then the yardstick, then the peaks, and you finish with an independent hand check.',
+          why: 'You start with the input and then the yardstick. Only then do you see which peaks matter and whether they hold with a finer mesh. You finish with an independent hand check.',
         },
       ],
       practice: [
@@ -1056,7 +1056,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to its description.',
+          q: 'You read a report on a steel of which a test bar was pulled until it broke. What does each word in it mean?',
           kind: 'match',
           pairs: [
             ['Yield strength', 'The stress at which permanent deformation begins'],
@@ -1947,7 +1947,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each feature of a shaft to what it means.',
+          q: 'A shaft has broken by fatigue and you look at the fracture surface and the test data with an engineer. What does each of these three tell you?',
           kind: 'match',
           pairs: [
             ['A rough, grainy final fracture', 'The remaining metal broke in one blow'],
@@ -2312,7 +2312,7 @@ export default {
       said: 'What engineers say: “The running load is harmless. It’s the start-stops: fifty a day at full torque eat up most of the life.”',
       recall: [
         {
-          q: 'A redesign lowers the stress range of a welded detail by 20%. The S-N slope is 3. What happens to the life, roughly?',
+          q: 'A redesign makes the stress at a weld swing 20% less (a lower stress range). For welds the S-N curve has slope 3: the life changes with that range to the third power. What happens to the life, roughly?',
           options: [
             'The life becomes 20% longer',
             'The life becomes about twice as long',
@@ -2387,15 +2387,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of a life calculation in the right order.',
+          q: 'A part gets repeated loads of different sizes. You want to know how much of its life that uses up. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Determine the stress range per load level',
-            'Read the cycles to failure from the S-N curve for each level',
-            'Divide the cycles by that life',
-            'Add the damage of the levels up to D',
+            'Determine per load level how far the stress swings',
+            'Read for each swing after how many cycles it breaks',
+            'Divide the cycles it gets by that number to failure',
+            'Add up those shares of all the load levels',
           ],
-          why: 'First the stress range per level, then the cycles to failure from the curve, then the ratio with the actual number of cycles, and finally add up to D.',
+          why: 'First the stress range per level, then the cycles to failure from the S-N curve, then the ratio with the actual number, and finally add up. The sum is called D.',
         },
       ],
       situation: {
@@ -2530,11 +2530,11 @@ export default {
       said: 'What engineers say: “S690 won’t help a fillet weld in fatigue. Change the detail or bring the stress range down.”',
       recall: [
         {
-          q: 'A weld detail has FAT 80 and gets a stress range of 100 MPa. What does that say about the life?',
+          q: 'A weld detail has FAT 80: it lasts 2 million cycles at a stress range of 80 MPa. Your detail gets 100 MPa. What does that say about the life?',
           options: [
             'The life is above 2 million cycles, because 100 is larger than 80',
             'The life is below 2 million cycles, because 100 is higher than 80',
-            'The life equals 2 million cycles, because that is what FAT means',
+            'The life stays at 2 million cycles, because those go with FAT 80',
             'The life depends mostly on the steel grade, not on the stress range',
           ],
           answer: 'The life is below 2 million cycles, because 100 is higher than 80',
@@ -2563,7 +2563,7 @@ export default {
           why: 'Grinding removes the notch and flaws; peening adds compressive stress. Both are recognised by the IIW, with conditions.',
         },
         {
-          q: 'A new bracket must survive 5 million cycles at a stress range of 50 MPa. Detail category FAT 71 gives about 5.7 million by the formula. What is the verdict?',
+          q: 'A new bracket must survive 5 million cycles at a stress range of 50 MPa. By the standard for this weld detail it lasts about 5.7 million. What is the verdict?',
           options: [
             'Plenty: the life is enough, so no check is needed',
             'Just enough: the margin is small, so check the stress',
@@ -2591,7 +2591,7 @@ export default {
           why: 'The weld toe is a notch, welding leaves residual stress up to about the yield strength, and small flaws act as cracks. That is why you design welds on stress range.',
         },
         {
-          q: 'For a complex shape no detail category fits. How do you still get a life?',
+          q: 'Standards sort welds into types, each with its own fatigue strength (detail category). Your shape is so complex that no type fits. How do you still get a life?',
           options: [
             'Take the highest stress from a FEM plot, even in a singularity',
             'Estimate a detail category from the weight of the frame',
@@ -2604,7 +2604,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each measure to what it does.',
+          q: 'A welded frame has to last longer before fatigue cracks appear at the welds. What does each measure do?',
           kind: 'match',
           pairs: [
             ['Grinding the weld toe smooth', 'Removes the sharp notch and small flaws'],
@@ -3465,7 +3465,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each material or property to what goes with it.',
+          q: 'You help choose what a part is made of, one that has to be machined and maybe welded. What goes with each?',
           kind: 'match',
           pairs: [
             ['Free-cutting steel 11SMnPb30', 'Cuts fast, welds badly'],

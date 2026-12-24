@@ -121,7 +121,7 @@ export default {
           why: "De daarom-toets laat elke stap zien die niet uit de vorige volgt.",
         },
         {
-          q: "Waarom noemt Toyota de actie een tegenmaatregel en geen oplossing?",
+          q: "Een team voert iets in om een probleem op de lijn weg te nemen. Bij Toyota heet zo’n actie een tegenmaatregel en geen oplossing. Waarom?",
           hint: 'Een oplossing klinkt als klaar. Wat weet je op de dag van invoeren nog niet?',
           options: [
             "Het is een stap die je test en kunt aanpassen",
@@ -291,7 +291,7 @@ export default {
           why: "Het diagram somt alleen mogelijkheden op. Feiten over waar en wanneer het probleem optreedt halen kandidaten weg die niet passen, zodat je niet alles hoeft te testen.",
         },
         {
-          q: "Wat is Cards belangrijkste kritiek op 5 keer waarom?",
+          q: "5 keer waarom betekent: bij een probleem steeds doorvragen tot je bij de oorzaak komt. Wat is de belangrijkste kritiek van onderzoeker Alan Card op die methode?",
           options: [
             "Het kost veel tijd voor een druk productieteam in een gewone dienst",
             "Het geeft geen cijfers over hoeveel uitval per oorzaak ontstaat",
@@ -521,7 +521,7 @@ export default {
           why: "Gereedschap, programma’s, leveranciers, mensen en onderhoudsklussen zijn de gebruikelijke triggers. Thuis net zo: “niemand is eraan geweest” betekent meestal dat iemand eraan is geweest. Vraag wat er veranderde, niet wie het deed.",
         },
         {
-          q: "Een tegelpers maakt geglazuurde vloertegels. Koppel elke notitie bij het probleem aan de lijn van de is/is-niet-tabel waar die thuishoort.",
+          q: "Een tegelpers heeft een defect. Je beschrijft het in vier regels: wat, waar, wanneer en hoeveel, elk met wat wel en wat niet zo is. Op welke regel hoort elke notitie?",
           kind: "match",
           pairs: [
             ["Haarscheurtjes in het glazuur", "Wat"],
@@ -705,7 +705,7 @@ export default {
           why: "Aan/uit-controle sluit toeval en andere gelijktijdige wijzigingen uit.",
         },
         {
-          q: "De oorzaak van een defect op machine 4 is weggehaald. Wat doe je volgens read-across daarna met machine 5 en 6?",
+          q: "Op machine 4 is de oorzaak van een defect weggehaald en bewezen. Machine 5 en 6 zijn van hetzelfde type. Wat doe je daar?",
           hint: 'Machine 5 en 6 lijken op machine 4, maar zijn niet dezelfde. Wat weet je nog niet over die twee?',
           options: [
             "Het 8D-rapport van machine 4 aan het bord voorlezen aan de operators",
@@ -745,7 +745,7 @@ export default {
           why: "De fix moet in de documenten komen (PFMEA, control plan, werkinstructies, onderhoudsplan) en worden doorgetrokken naar vergelijkbare machines en leveranciers.",
         },
         {
-          q: "Koppel elke situatie aan het idee uit de les dat haar beschrijft.",
+          q: "Je controleert of een defect echt is opgelost. Welk begrip past bij elke situatie?",
           kind: "match",
           pairs: [
             ["Als je de oude situatie terugzet, komt het defect terug", "Aan/uit-verificatie"],
@@ -865,14 +865,14 @@ export default {
       said: "Wat engineers zeggen: “Laat me niet de grafiek zien, laat me het deel zien.”",
       recall: [
         {
-          q: "De eindinspectie heeft vijftien kastdeurtjes apart gezet, elk met een kleine deuk op dezelfde plek boven het onderste scharniergat. Een collega zegt: “De scharnierboor werkt precies daar, dus die maakt de deuk.” Wat zeg je?",
+          q: "Bij de eindcontrole liggen vijftien kastdeurtjes apart, elk met een kleine deuk op dezelfde plek boven het onderste scharniergat. Een collega zegt: “Daar werkt de scharnierboor, dus die maakt de deuk.” Wat zeg je?",
           options: [
-            "Nog niet: één bron is waarschijnlijk, maar welke dat is moet je op de route zien",
+            "Nog niet: één bron is waarschijnlijk, maar ga de stappen langs om te zien welke",
             "Eens: de boor werkt het dichtst bij die plek, dus die zal het deurtje raken",
             "Nog niet: vijftien deurtjes zijn te weinig om van één gezamenlijke bron te spreken",
             "Eens: een deuk op dezelfde plek komt van een machine, dus hanteren valt af",
           ],
-          answer: "Nog niet: één bron is waarschijnlijk, maar welke dat is moet je op de route zien",
+          answer: "Nog niet: één bron is waarschijnlijk, maar ga de stappen langs om te zien welke",
           hint: "Vergelijk wat er tot nu toe is gezien met wat de collega concludeert.",
           why: "Dezelfde plek wijst op één bron, maar zegt niet welke. Ook een mal, een rek of de manier van vastpakken kan die plek raken. Volg dus de route en ga kijken.",
         },
@@ -889,7 +889,7 @@ export default {
           why: "Je begrijpt een probleem door het te zien waar het gebeurt, niet uit een rapport.",
         },
         {
-          q: "Welke vraag aan een operator opent het meest?",
+          q: "Je wilt van een operator horen wat er misgaat aan zijn machine. Met welke vraag vertelt hij waarschijnlijk het meest?",
           options: [
             "“Kun je me laten zien waar je het voor het eerst ziet?”",
             "“Waarom heb je dit probleem niet eerder bij de teamleider gemeld?”",
@@ -1060,7 +1060,7 @@ export default {
       said: "Wat engineers zeggen: “Uitval in het algemeen kunnen we niet oplossen. Short shots op caviteit 3 van machine 7, dat lossen we deze week op.”",
       recall: [
         {
-          q: "Een fabriek deelt zijn afval op per lijn en daarna per defect. Lijn B veroorzaakt het meeste afval, en kortschoten zijn het grootste deel van het afval van lijn B. Wat is de beste conclusie?",
+          q: "Een fabriek splitst haar afval eerst per lijn en dan per soort defect. Lijn B heeft het meeste afval, en op die lijn zijn dat vooral onvolledig gevulde spuitgietdelen (kortschoten). Wat concludeer je?",
           options: [
             "De lijnen delen dezelfde oorzaak, namelijk kortschoten",
             "Lijn B moet stoppen tot het afval weg is",
@@ -1106,23 +1106,23 @@ export default {
           why: "Een concreet probleem op één plek heeft weinig oorzaken; een fabrieksbreed probleem mengt er tientallen.",
         },
         {
-          q: "Zet de stappen van een opdeling in de volgorde waarin de les ze gebruikt.",
+          q: "Je weet alleen hoeveel afval de hele fabriek heeft en wilt uitkomen bij de plek waar je moet gaan kijken. Zet de stappen in de goede volgorde.",
           kind: "order",
           items: [
             "Splits het afval per afdeling",
             "Splits de grootste afdeling per machine",
             "Splits de grootste machine per defecttype",
-            "Zoek het punt van ontstaan bij die machine",
+            "Ga bij die machine kijken waar dat defect ontstaat",
           ],
-          why: "Elke stap zoomt verder in: afdeling, dan machine, dan defecttype, tot je bij de plek komt waar het probleem ontstaat.",
+          why: "Elke stap zoomt verder in: afdeling, dan machine, dan soort defect, tot je bij de plek komt waar het probleem voor het eerst optreedt (het punt van ontstaan).",
         },
         {
-          q: "Welke van deze zijn tekenen van een zwakke opdeling? Kies alle juiste antwoorden.",
+          q: "Een team wil van “te veel afval in de fabriek” naar één plek om aan te werken. Welke dingen laten zien dat dat slecht gaat? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Het doel noemt wat, hoeveel en tegen wanneer",
             "Het team gaat van “afval 4,8%” direct naar een visgraat",
-            "Het aantal van de stukken wordt gecontroleerd aan de kosten",
+            "Het aantal afgekeurde stukken wordt nagerekend tegen de kosten",
             "Afval wordt geboekt per dienst, dus niet te splitsen naar machine of defect",
             "Het probleem waaraan gewerkt wordt, is nog “afval in het algemeen”",
           ],
@@ -1284,7 +1284,7 @@ export default {
           why: "Een aanhoudende reeks, als vuistregel zo’n 8 punten, ontstaat zelden door toeval.",
         },
         {
-          q: "Een gauge R&R komt uit op 35% van de tolerantie. Wat betekent dat?",
+          q: "Je test hoe goed een meetmiddel meet (gauge R&R). De meetfout blijkt 35% van de tolerantie op het deel te zijn. Wat betekent dat?",
           options: [
             "Het proces zit voor 35% buiten zijn tolerantie",
             "35% van de gemaakte delen is afkeur",
@@ -1312,7 +1312,7 @@ export default {
           why: "Je vergelijkt met de normale variatie, sluit andere veranderingen uit en vertrouwt de meting. De goedkeuring van een manager of de beste dag bewijst niets.",
         },
         {
-          q: "Koppel elke term aan wat die betekent.",
+          q: "Een team wil weten of een verandering de uitval echt heeft verlaagd. Wat betekent elke term die het daarbij gebruikt?",
           kind: "match",
           pairs: [
             ["Normale variatie", "De beweging van dag tot dag als niemand aan het proces zit"],
@@ -1490,24 +1490,24 @@ export default {
           why: "Opwarmen, gereedschapsslijtage en materiaalcharges veranderen in de tijd; een willekeurige volgorde verdeelt ze over alle factoren.",
         },
         {
-          q: "Welke van deze horen bij goede praktijk in een proefplan? Kies alle juiste antwoorden.",
+          q: "Een engineer gaat in een proef meerdere machine-instellingen tegelijk variëren. Wat hoort bij een goede proefopzet? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Niveaus zo dicht bij elkaar kiezen dat de machine nauwelijks verandert",
             "Runs herhalen om te zien hoeveel ruis er is",
             "De combinaties draaien in de handigste volgorde",
             "Niveaus kiezen die breed genoeg zijn om een effect te tonen maar veilig te draaien",
-            "Veel factoren screenen met een fractioneel factorieel plan",
+            "Veel instellingen screenen met een deel van alle combinaties",
           ],
           answers: [
             "Runs herhalen om te zien hoeveel ruis er is",
             "Niveaus kiezen die breed genoeg zijn om een effect te tonen maar veilig te draaien",
-            "Veel factoren screenen met een fractioneel factorieel plan",
+            "Veel instellingen screenen met een deel van alle combinaties",
           ],
-          why: "Herhalingen tonen de ruis, brede maar veilige niveaus tonen een effect, en een fractioneel plan screent veel factoren in minder runs.",
+          why: "Herhalingen tonen de ruis, brede maar veilige niveaus tonen een effect, en een deel van alle combinaties (fractioneel factorieel) screent veel instellingen in minder runs.",
         },
         {
-          q: "Koppel elke term aan zijn voorbeeld.",
+          q: "Een engineer legt je uit hoe hij een proef met machine-instellingen opzet. Welke omschrijving hoort bij elke term die hij gebruikt?",
           kind: "match",
           pairs: [
             ["Niveau", "Een waarde die je test, zoals laag of hoog"],
@@ -2078,14 +2078,14 @@ export default {
           why: "Sorteren is indammen; het proces maakt de fout nog steeds.",
         },
         {
-          q: "Zet deze 8D-stappen in de volgorde waarin het team ze neemt.",
+          q: "Een klant heeft foute delen gekregen en jullie pakken dat aan in een 8D, een vaste reeks stappen. Zet deze stappen in de goede volgorde.",
           kind: "order",
           items: [
-            "Het probleem in cijfers beschrijven (D2)",
-            "Het indammen (D3)",
-            "De grondoorzaak vinden (D4)",
-            "De blijvende maatregel kiezen en bewijzen (D5)",
-            "Herhaling voorkomen (D7)",
+            "Het probleem beschrijven in cijfers",
+            "De beschreven foute delen bij de klant weghouden",
+            "Met de klant beschermd de oorzaak zoeken",
+            "Tegen die oorzaak een maatregel kiezen en bewijzen",
+            "Documenten en vergelijkbare processen daarop aanpassen",
           ],
           why: "Het probleem wordt beschreven, daarna ingedamd, dan wordt de oorzaak gevonden, de blijvende maatregel gekozen en bewezen, en ten slotte herhaling voorkomen.",
         },
@@ -2109,7 +2109,7 @@ export default {
           why: "D7 past de FMEA, het control plan en de werkinstructies aan en kijkt vergelijkbare processen na. Hertrainen en meer sorteren halen de oorzaak niet weg.",
         },
         {
-          q: "Wie moet de 8D schrijven in een fabriek die de oorzaak wil vinden?",
+          q: "Na een klacht moet er een 8D komen, een rapport over oorzaak en maatregelen in acht stappen. De fabriek wil de oorzaak echt vinden. Wie schrijft het?",
           options: [
             "De kwaliteitsafdeling zonder anderen, want die is het snelst",
             "Een team met de operator en de insteller, ook al duurt het langer",
@@ -2160,11 +2160,11 @@ export default {
       title: "Een A3 bespreken: begeleiden met vragen",
       pre: [
         {
-          q: "De A3 van een teamleider heeft een zwakke analyse. Wat helpt haar als beoordelaar het meest?",
+          q: "Een teamleidster zet haar probleem, oorzaak en plan op één blad (een A3). Jij leest het mee en haar analyse van de oorzaak is zwak. Wat helpt haar het meest?",
           options: [
             "De analyse voor haar herschrijven, zodat de A3 sterker wordt",
             "Vragen hoe ze de oorzaak weet, en haar laten gaan kijken",
-            "Hem goedkeuren, want de tegenmaatregel lijkt verstandig",
+            "Het blad goedkeuren, want de tegenmaatregel lijkt verstandig",
             "De engineeringafdeling vragen de A3 over te nemen",
           ],
           answer: "Vragen hoe ze de oorzaak weet, en haar laten gaan kijken",
@@ -2303,7 +2303,7 @@ export default {
           why: "Een goede beoordelingsvraag stuurt de eigenaar terug naar de feiten en de voorspelling. Aanbieden om een vak te herschrijven of op te stellen haalt de pen uit de hand van de eigenaar.",
         },
         {
-          q: "Koppel elke opmerking over A3’s aan het idee erachter.",
+          q: "Een mentor bespreekt een A3, een plan op één blad, en maakt deze opmerkingen. Welk idee zit achter elke opmerking?",
           kind: "match",
           pairs: [
             [
@@ -2311,9 +2311,9 @@ export default {
               "Verantwoordelijkheid zonder zeggenschap",
             ],
             ["Een A3 die netjes is ingevuld voor het dossier", "Beoordeeld op netheid, niet op logica"],
-            ["Wat volgens Shook meer telt dan het format", "Het denken en het gesprek"],
+            ["Wat bij een A3 meer telt dan de vaste vakken", "Het denken en het gesprek"],
           ],
-          why: "Elke opmerking noemt een idee uit de les: zeggenschap, beoordeling van vorm en het echte doel van een A3.",
+          why: "Elke opmerking hoort bij één idee: verantwoordelijk zijn zonder de baas te zijn, een A3 op vorm beoordelen, en waar het volgens Shook om gaat: het denken en het gesprek.",
         },
       ],
       situation: {
@@ -2489,19 +2489,19 @@ export default {
           why: "Kleine problemen horen bij dagelijkse kaizen; een event loont als veel handen samen aan één gebied moeten werken.",
         },
         {
-          q: "Zet de fasen van een kaizen-event in de volgorde waarin ze plaatsvinden.",
+          q: "Een fabriek gaat in een paar dagen intensief één gebied verbeteren (een kaizen-event). Zet in volgorde wat er gebeurt.",
           kind: "order",
           items: [
-            "Het gebied kiezen, data verzamelen en het doel stellen",
-            "Training en gaan kijken",
-            "Analyse",
-            "Veranderingen op de vloer uitproberen",
-            "Standaardiseren en presenteren",
+            "Het gebied kiezen en met data een doel stellen",
+            "Het team de methode leren en samen gaan kijken",
+            "Uitzoeken waarom het loopt zoals het team zag",
+            "Veranderingen tegen die oorzaken op de vloer uitproberen",
+            "Vastleggen wat werkte en dat presenteren",
           ],
           why: "Eerst komen de voorbereidingsweken. Daarna lopen de dagen van training en gaan kijken, via analyse en veranderingen uitproberen, naar standaardiseren en presenteren.",
         },
         {
-          q: "Koppel elke term aan wat hij betekent.",
+          q: "Een fabriek gaat beginnen met kaizen-events, een paar dagen intensief verbeteren in één gebied. Wat betekent elke term die daarbij valt?",
           kind: "match",
           pairs: [
             ["Kaizen", "Stap voor stap verbeteren, door de mensen die het werk doen"],
@@ -2568,14 +2568,14 @@ export default {
       title: "Waardestroomanalyse (VSM)",
       pre: [
         {
-          q: "Een beugel zit van staalcoil tot verzending zo’n 25 dagen in de fabriek. Hoeveel van die tijd wordt er ongeveer echt aan gewerkt?",
+          q: "Een beugel doet er in een fabriek die in series werkt zo’n 25 dagen over van rol staal tot verzending. Hoe lang wordt er in die tijd ongeveer echt aan gewerkt?",
           options: [
-            "Hooguit een paar minuten",
+            "Hooguit een paar minuten in totaal",
             "Ongeveer de helft van de tijd",
             "Ongeveer een kwart van de tijd",
             "Bijna de hele tijd, behalve in het weekend",
           ],
-          answer: "Hooguit een paar minuten",
+          answer: "Hooguit een paar minuten in totaal",
           why: "In een typische fabriek die in series werkt, ligt het deel bijna de hele tijd op voorraad; de bewerking telt op tot minuten of seconden.",
         },
       ],
@@ -2660,14 +2660,14 @@ export default {
       said: "Wat engineers zeggen: “Vijfentwintig dagen doorlooptijd en drie minuten werk. De rest is wachten.”",
       recall: [
         {
-          q: "De orders voor een beugel dalen, maar bij de lascel ligt nog dezelfde stapel delen te wachten als vorige maand. Wat gebeurt er met die stapel op de tijdlijn van de kaart?",
+          q: "Op een waardestroomkaart staat elke voorraad als een aantal dagen. De orders voor een beugel dalen, maar vóór het lassen ligt een even grote stapel als vorige maand. Wat gebeurt er met het aantal dagen?",
           options: [
-            "Het telt als minder dagen, want de klant neemt nu minder van deze delen af",
-            "Het telt als evenveel dagen, want in de stapel liggen nog even veel delen",
-            "Het telt als meer dagen, want het lassen heeft nu meer tijd nodig voor deze delen",
-            "Het telt als meer dagen, want de klant heeft langer nodig om die te gebruiken",
+            "Het worden minder dagen, want de klant neemt nu minder van deze delen af",
+            "Het blijven evenveel dagen, want in de stapel liggen nog even veel delen",
+            "Het worden meer dagen, want het lassen heeft nu meer tijd nodig voor deze delen",
+            "Het worden meer dagen, want de klant doet nu langer over deze stapel",
           ],
-          answer: "Het telt als meer dagen, want de klant heeft langer nodig om die te gebruiken",
+          answer: "Het worden meer dagen, want de klant doet nu langer over deze stapel",
           hint: "Kijk hoe een stapel delen op de kaart in tijd wordt omgerekend.",
           why: "Voorraaddagen zijn de stapel afgezet tegen wat de klant per dag afneemt. Bij dezelfde stapel en minder vraag lopen de dagen en de productiedoorlooptijd op.",
         },
@@ -2683,14 +2683,14 @@ export default {
           why: "Beginnen aan de klantkant houdt de kaart gekoppeld aan wat de klant echt afneemt.",
         },
         {
-          q: "Wat vergelijkt de tijdlijn onderaan de kaart?",
+          q: "Onderaan een waardestroomkaart, de tekening van alle stappen van grondstof tot verzending, loopt een tijdlijn. Welke twee tijden zet die naast elkaar?",
           options: [
             "Geplande en werkelijke bewerkingstijd per dienst",
             "De kosten per stap en de verkoopprijs",
-            "Doorlooptijd en bewerkingstijd",
+            "De doorlooptijd en de bewerkingstijd",
             "Beschikbaarheid en omsteltijd per machine",
           ],
-          answer: "Doorlooptijd en bewerkingstijd",
+          answer: "De doorlooptijd en de bewerkingstijd",
           why: "Hij laat zien hoe lang een deel in de fabriek is tegenover hoe lang er echt aan gewerkt wordt.",
         },
         {
@@ -2951,16 +2951,16 @@ export default {
           why: "Elke vraag heeft een eigen taak: ze vraagt bewijs, toetst een idee eerlijk, maakt een uitleg zichtbaar of haalt de groep van schuld terug naar feiten.",
         },
         {
-          q: "Zet deze zetten van de gespreksleider in de volgorde waarin ze meestal in een sessie komen.",
+          q: "Je leidt een sessie om de oorzaak van een terugkerend defect te vinden, en een senior engineer denkt die al te weten. Zet je stappen in de goede volgorde.",
           kind: "order",
           items: [
-            "Een probleemstelling met cijfers voorbereiden",
-            "Het bord verdelen in feiten, theorieën en open vragen",
-            "Het idee van de senior engineer als eerste theorie opschrijven",
-            "Vragen wat het zou uitsluiten",
-            "Elke theorie koppelen aan een test, een eigenaar en een datum",
+            "Vooraf het probleem met cijfers opschrijven",
+            "In de zaal kolommen voor feiten, theorieën en open vragen zetten",
+            "Wat de engineer noemt in de kolom theorieën zetten",
+            "Bij die theorie vragen wat ze zou uitsluiten",
+            "Voor die toets een eigenaar en een datum afspreken",
           ],
-          why: "Je bereidt eerst voor, richt het bord in, schrijft dan het idee van de expert op als theorie en toetst het met een vraag, en sluit af met een test, een eigenaar en een datum bij elke theorie.",
+          why: "Je bereidt eerst voor, richt het bord in, schrijft dan het idee van de expert op als theorie, vraagt hoe je die zou kunnen uitsluiten en spreekt af wie dat wanneer test.",
         },
       ],
       situation: {
@@ -3106,7 +3106,7 @@ export default {
           why: "Een trage reactie leert operators niet meer te trekken, dus een werkregel is dat de teamleider binnen een minuut of twee komt.",
         },
         {
-          q: "Spear en Bowen noemen vier regels. Welke daarvan zegt hoe verbeteren hoort te gaan?",
+          q: "De onderzoekers Spear en Bowen beschreven Toyota met vier regels over hoe het werk loopt en beter wordt. Welke regel zegt hoe verbeteren hoort te gaan?",
           hint: 'Drie van de regels gaan over hoe het werk loopt. Zoek de regel over veranderen: wie doet het, en hoe?',
           options: [
             "Het werk ligt vast in inhoud, volgorde, tijd en uitkomst",
@@ -3141,7 +3141,7 @@ export default {
           why: "Het laat zien of problemen zichtbaar worden en dagelijks opgelost worden, en daar is het systeem voor.",
         },
         {
-          q: "Koppel elk idee aan wat het doet in het systeem.",
+          q: "Bij Toyota is het werk zo ingericht dat problemen vanzelf zichtbaar worden. Wat hoort bij elk van deze vier?",
           kind: "match",
           pairs: [
             ["Ingebouwde test", "Een controle in het werk zelf die meteen laat zien wanneer iets afwijkt"],
@@ -3152,7 +3152,7 @@ export default {
           why: "Elk idee heeft een eigen plek: de test laat de afwijking zien, een verzoek zonder antwoord is een signaal, een trage reactie doodt het signaleren en escalatie vangt de rest op.",
         },
         {
-          q: "Een operator trekt aan de andon voor een probleem. Welke van deze passen bij de routine van dagelijks verbeteren? Kies alle juiste antwoorden.",
+          q: "Een operator meldt een probleem door aan het meldkoord (andon) te trekken. Wat past bij een fabriek die elke dag van zulke meldingen leert? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Eerst een snelle oplossing",
