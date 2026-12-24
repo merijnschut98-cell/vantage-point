@@ -1195,3 +1195,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Structuren" practice test, second blind check | sonnet | - | - | - | common sense 21, about 11 after repair; accepted |
 | 2026-12-24 | Blind test of six live practice tests (120 items) | sonnet | - | - | - | 101 of 120 right on common sense or a tell |
 | 2026-12-24 | "Onder druk": contract and first topic | opus | - | - | - | pattern for three writers |
+| 2026-12-24 | Forty long examples split over two cards | sonnet | - | - | - | 3252 pass; opus review follows |
