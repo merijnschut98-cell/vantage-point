@@ -611,7 +611,7 @@ export default {
         lesson: 'eng.fluids.steam',
         quote: 'Condenseert 1 kg van ongeveer 7 bar(g), dan komt er zo’n 2.050 kJ vrij, bij een vaste temperatuur van ongeveer 170 °C.'
       },
-      q: 'Een voedingsmiddelenfabriek verwarmt een product tot 95 °C met stoom van 3 bar(g), die condenseert bij zo’n 143 °C. Een project stelt voor in plaats daarvan water van 90 °C uit een warmteterugwinlus te gebruiken, omdat die warmte gratis is. Wat is het probleem?',
+      q: 'Een voedingsmiddelenfabriek verwarmt een product tot 95 °C met stoom van 3 bar(g), die condenseert bij zo’n 144 °C. Een project stelt voor in plaats daarvan water van 90 °C uit een warmteterugwinlus te gebruiken, omdat die warmte gratis is. Wat is het probleem?',
       options: [
         'Heet water draagt per kilogram meer warmte dan condenserende stoom, dus de verwarmer moet kleiner worden gemaakt',
         'Heetwaterlussen hebben bij de verwarmer een condenspot nodig, dus het project bespaart geen apparatuur en ook geen onderhoud',
@@ -619,7 +619,7 @@ export default {
         'Het water is kouder dan het doel, dus het haalt geen 95 °C; het kan voorverwarmen, en stoom moet de laatste graden leveren'
       ],
       answer: 'Het water is kouder dan het doel, dus het haalt geen 95 °C; het kan voorverwarmen, en stoom moet de laatste graden leveren',
-      why: 'Warmte stroomt alleen van warm naar koud, dus een product kan niet tot de temperatuur van het medium of erboven worden verwarmd, en in de praktijk heeft het een marge eronder nodig. Water van 90 °C kan het product voorverwarmen, een goed gebruik van teruggewonnen warmte, maar de laatste graden vragen een heetere bron zoals stoom. Stoom draagt bovendien veel meer warmte per kilogram, omdat het grootste deel latente warmte is die bij een vaste temperatuur vrijkomt, terwijl water alleen afgeeft wat het afkoelt.'
+      why: 'Warmte stroomt alleen van warm naar koud, dus een product kan niet tot de temperatuur van het medium of erboven worden verwarmd, en in de praktijk heeft het een marge eronder nodig. Water van 90 °C kan het product voorverwarmen, een goed gebruik van teruggewonnen warmte, maar de laatste graden vragen een hetere bron zoals stoom. Stoom draagt bovendien veel meer warmte per kilogram, omdat het grootste deel latente warmte is die bij een vaste temperatuur vrijkomt, terwijl water alleen afgeeft wat het afkoelt.'
     },
     {
       id: 'b33',
