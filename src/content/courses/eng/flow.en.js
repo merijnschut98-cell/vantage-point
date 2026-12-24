@@ -108,7 +108,7 @@ export default {
           why: 'The same available time divided by fewer units: the customer pulls more slowly.',
         },
         {
-          q: 'For one part, which of these is usually by far the largest?',
+          q: 'A plant makes metal parts. For one part, which of these four times is usually by far the longest?',
           options: ['Cycle time', 'Lead time', 'Takt time', 'Machine time'],
           answer: 'Lead time',
           why: 'Lead time includes all the waiting between steps, which dwarfs the processing.',
@@ -135,7 +135,7 @@ export default {
           why: 'Only the minutes on the machine are work. Buffers, queues and the warehouse are waiting, and together they make lead time days long.',
         },
         {
-          q: 'You need to know whether a station keeps up with demand. Put the steps in a sensible order.',
+          q: 'You want to know whether a station on the line is fast enough for the customer. First look at what the station manages, then work out what is needed. Put the steps in that order.',
           kind: 'order',
           items: [
             'Ask which cycle time is meant',
@@ -288,7 +288,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A station is over takt. Which measures belong among the fixes? Select all that apply.',
+          q: 'One station on a line takes longer over its tasks than takt, the pace the customer asks for. What can you do? Select all that apply.',
           kind: 'all',
           options: [
             'Split a task over two stations',
@@ -304,7 +304,7 @@ export default {
           why: 'You lower the load of the slow station by moving or splitting work. Takt comes from the customer, speeding up a station that is not the constraint gains nothing, and stopping lowers output.',
         },
         {
-          q: 'Match each term to what it is.',
+          q: 'You are going to share out the work on a line over the stations again. Which word do you use for what?',
           kind: 'match',
           pairs: [
             ['Line balancing', 'Dividing work so every station is under takt'],
@@ -340,7 +340,7 @@ export default {
       title: 'Balancing with precedence and variation',
       pre: [
         {
-          q: 'You are sharing out the tasks of an assembly line over its stations. Which task does the best-known rule of thumb assign to station 1 first?',
+          q: 'You are sharing out the work of an assembly line over its stations. Some tasks must come before others. Which task do you usually place on station 1 first?',
           options: ['The task with the shortest task time', 'The task with the most work after it', 'The task with the most expensive tool', 'The task that causes the most defects at final inspection'],
           answer: 'The task with the most work after it',
           why: 'A task with a lot of work waiting behind it blocks the rest if you place it late. That is the idea behind the positional weight.',
@@ -427,14 +427,14 @@ export default {
       said: 'What engineers say: “On paper we have zero balance loss, but station three walks to the rack every cycle. That metre of walking isn’t in there anywhere.”',
       recall: [
         {
-          q: 'How do you work out the positional weight of a task in the RPW method?',
+          q: 'RPW is a fixed calculation rule for sharing tasks over a line. It gives every task a positional weight. How do you work out that weight?',
           hint: 'The word positional matters: look at where the task sits in the precedence diagram, not only at how long it takes itself.',
           options: ['The time of the longest single task that must follow it', 'The number of tasks that must come before it on the line', 'Its own time divided by the takt of the whole line', 'Its own time plus the times of all tasks that must follow'],
           answer: 'Its own time plus the times of all tasks that must follow',
           why: 'The weight counts how much work still hangs behind a task, including the task itself. A high weight means a lot of work is waiting on it.',
         },
         {
-          q: 'Why does the RPW method place tasks with a high positional weight first?',
+          q: 'RPW is a calculation rule for sharing tasks over a line. Every task gets a figure, its positional weight, and the highest goes first. Why that order?',
           options: ['They have the longest single task time on the whole line', 'The quality standard says they belong on the first station of the line', 'Much work hangs behind them; placing them late blocks the rest', 'That way the first station stays the least loaded one of the line'],
           answer: 'Much work hangs behind them; placing them late blocks the rest',
           why: 'The weight counts the work waiting on the task. Place such a task late, and all that work can only go late too.',
@@ -452,13 +452,13 @@ export default {
           why: '6 metres there and back easily costs more than 4 seconds. First the real time, then decide.',
         },
         {
-          q: 'On a precedence diagram there is no arrow between task D and task E. What does that mean?',
+          q: 'In a diagram of an assembly line every task is a box, and some boxes are linked by arrows. There is no arrow between task D and task E. What does that mean for D and E?',
           options: ['D must come before E, or it will not fit', 'D and E may go in any order or at the same time', 'D and E have to be done at the same station', 'D and E may not sit directly beside one another on the line'],
           answer: 'D and E may go in any order or at the same time',
           why: 'An arrow means “must come before”. With no arrow no order is agreed, so the tasks can go at any moment or on different stations at the same time.',
         },
         {
-          q: 'A balance that only looks at the arrows often falls over on the floor. Which other limits belong in it? Select all that apply.',
+          q: 'You share out the work over a line and only watch which task must come before which. On the floor it still does not work. What else should you have watched? Select all that apply.',
           kind: 'all',
           options: ['Where a task must happen, because of tools or the side of the product', 'The operators’ break times', 'Safety of tasks that happen side by side', 'The number of operators the line would like', 'The length of the line'],
           answers: ['Where a task must happen, because of tools or the side of the product', 'Safety of tasks that happen side by side', 'The length of the line'],
@@ -467,7 +467,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You fill the stations of a new line with the RPW method. Put the steps in a sensible order.',
+          q: 'You share tasks over the stations of a new line with RPW, a calculation rule that looks at how much work hangs on each task. Put the steps in a sensible order.',
           kind: 'order',
           items: [
             'Work out the positional weight of each task',
@@ -478,7 +478,7 @@ export default {
           why: 'First the weight of each task, then sort, then fill station 1 and only then move on to station 2.',
         },
         {
-          q: 'Match each term to what it is.',
+          q: 'You are going to share assembly tasks over the stations of a line. Which explanation goes with which word?',
           kind: 'match',
           pairs: [
             ['Precedence diagram', 'Boxes with tasks and arrows for what must come before what'],
@@ -614,7 +614,7 @@ export default {
           why: 'Weighted work content is the average weighted by volumes, so you need each variant’s share. A plain average ignores the volumes and B alone gives too many people if A is most of the volume; the order only matters later, for the backlog.',
         },
         {
-          q: 'A mixed-model line is balanced on weighted work content, below takt. Yet it jams when five heavy variants come in a row. Why?',
+          q: 'Light and heavy variants run mixed on one line. On average the work fits within takt, the pace the customer asks for. Yet the line jams on five heavy ones in a row. Why?',
           options: ['Takt gets longer as soon as a heavy variant comes', 'They put some stations over takt; in a row it piles up', 'The average is no longer right as soon as the mix changes', 'Operators work more slowly on heavy variants, and that is nowhere in the balance'],
           answer: 'They put some stations over takt; in a row it piles up',
           why: 'One heavy variant is absorbed by the light ones after it. Five in a row are not: the sequence has to mix heavy and light.',
@@ -632,7 +632,7 @@ export default {
           why: 'You cannot hire part of an operator. Five gives waiting time, four needs overtime or a better balance, and you weigh those two against each other. Takt comes from demand, so you cannot shorten it to fill a person.',
         },
         {
-          q: 'Sales peaks every month and the line has to keep changing its staffing. What does heijunka do about that?',
+          q: 'Customer demand peaks every month, so the line keeps having to run with more or fewer people. A colleague suggests heijunka. What does that approach do?',
           hint: 'Look at where the swings come from. Does the measure deal only with the effect, or with the cause?',
           options: ['It shortens takt so the line just copes with the peak', 'It keeps agency workers ready for every peak in demand', 'It schedules the peaks for the best operators', 'It levels demand, with the same mix and volume each day'],
           answer: 'It levels demand, with the same mix and volume each day',
@@ -641,7 +641,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it is.',
+          q: 'You are setting up a line that builds several variants of one product. What does each of these words mean?',
           kind: 'match',
           pairs: [
             ['Standard work', 'The fixed order and time of tasks at a station'],
@@ -652,7 +652,7 @@ export default {
           why: 'Standard work fixes the work, the skills matrix shows who can do what, a mixed-model line mixes variants and the weighted work content calculates with that.',
         },
         {
-          q: 'Demand in spring rises by 30%. Put the steps in a sensible order.',
+          q: 'In spring the customer asks 30% more of your line. For every staffing level a split of the work is already prepared. Put the steps in a sensible order.',
           kind: 'order',
           items: [
             'Work out the new takt from demand and available time',
@@ -782,7 +782,7 @@ export default {
           why: 'The 60-second station is the bottleneck: 3,600 / 60 = 60 parts per hour.',
         },
         {
-          q: 'A plant wants a shorter lead time but has no money for faster machines. Output is fine. What does Little’s law point to?',
+          q: 'A plant wants orders finished sooner but has no money for faster machines. It makes enough parts per day. You know Little’s law, a rule about lead time. What do you advise?',
           options: ['Run the bottleneck at a higher utilisation', 'Release work earlier, so it leaves the line sooner', 'Hold less work in progress at the same output', 'Add a buffer of parts in front of the stations'],
           answer: 'Hold less work in progress at the same output',
           why: 'Lead time = WIP / throughput. With the same output, less WIP means a shorter lead time, without any machine going faster. Starting earlier or adding buffers only adds WIP.',
@@ -809,7 +809,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it is.',
+          q: 'You walk along a production line with an engineer and he uses these words. What does he mean by each one?',
           kind: 'match',
           pairs: [
             ['Bottleneck', 'The slowest step, which sets the output'],
@@ -967,13 +967,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps in the order you use to find the realistic capacity of a machine.',
+          q: 'You want to know how many parts you can really count on from a machine. First work out what is possible on paper, then take off the losses. Put the steps in that order.',
           kind: 'order',
           items: ['Take the available time of the shift model', 'Divide by the cycle time', 'Correct for OEE', 'Plan on that realistic number'],
           why: 'You start from available time, divide by cycle time for the paper capacity, correct for OEE and plan on what remains.',
         },
         {
-          q: 'Match each term to what it is.',
+          q: 'A planner checks whether a machine can cope with demand and uses these words. What does each one mean?',
           kind: 'match',
           pairs: [
             ['Utilisation', 'Busy time divided by available time'],
@@ -1096,7 +1096,7 @@ export default {
       said: 'What engineers say: “As long as the welding robot stands still during the break, there’s no point talking about a second robot.”',
       recall: [
         {
-          q: 'In the five focusing steps, which step comes before investing in an extra machine?',
+          q: 'One machine is the slowest step and holds up the whole plant. For such a bottleneck there are five fixed steps, the focusing steps. What do you do in that approach before buying an extra machine?',
           hint: 'An extra machine costs a lot of money and time. Which steps cost almost nothing and so come first?',
           options: ['Push utilisation of the whole line as high as possible', 'Build up a lot more stock at the very start of the line', 'Calculate a new takt for the bottleneck', 'Exploit the bottleneck and subordinate the rest to it'],
           answer: 'Exploit the bottleneck and subordinate the rest to it',
@@ -1109,7 +1109,7 @@ export default {
           why: 'The bottleneck sets the output of the whole plant. Covering breaks costs only organisation, not a machine.',
         },
         {
-          q: 'A plant releases new work every morning, however full it already is in front of the bottleneck. That queue keeps growing. What is missing in their drum-buffer-rope?',
+          q: 'A plant puts new work on the floor every morning, however full it is in front of the slowest machine. The queue there grows. They say they use drum-buffer-rope, a way of managing work around that machine. What is missing?',
           options: ['A second machine placed right next to the bottleneck', 'A signal that releases work when the bottleneck has room', 'A bigger stock of parts just before the bottleneck', 'A pace that follows from the customer’s order book'],
           answer: 'A signal that releases work when the bottleneck has room',
           why: 'The rope ties release at the start to the pace of the drum. The stock before the bottleneck is the buffer.',
@@ -1129,13 +1129,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the five focusing steps in the right order.',
+          q: 'One machine is holding up the whole plant. Put the five focusing steps for tackling that in the right order.',
           kind: 'order',
           items: ['Identify the bottleneck', 'Exploit it', 'Subordinate the rest to it', 'Elevate its capacity', 'Start again'],
           why: 'Find it, exploit it without money, subordinate the rest, only then elevate with investment, and then start again.',
         },
         {
-          q: 'Match each term to what it is.',
+          q: 'With drum-buffer-rope you arrange all the work around the slowest machine in the plant. Which explanation goes with which word?',
           kind: 'match',
           pairs: [
             ['Drum', 'The pace of the bottleneck'],
@@ -1280,7 +1280,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it is.',
+          q: 'The Theory of Constraints, an approach built around the bottleneck, looks at money differently from ordinary costing. What does each of these terms mean?',
           kind: 'match',
           pairs: [
             ['Throughput', 'Sales minus totally variable costs'],
@@ -1291,7 +1291,7 @@ export default {
           why: 'Throughput is what a sold part earns after variable costs, operating expense is paid anyway, investment is tied up in stock and machines, and the cost price spreads the fixed costs.',
         },
         {
-          q: 'Put the steps in the order you use to fill a full bottleneck with products.',
+          q: 'The slowest machine is full and you cannot make every order. You want to decide which product gets priority. Put the steps in the right order.',
           kind: 'order',
           items: ['Work out the throughput per product', 'Divide by the minutes on the bottleneck', 'Rank from high to low', 'Give the top products priority'],
           why: 'First the throughput per product, then per bottleneck minute, then rank and give the best priority.',
@@ -1430,14 +1430,14 @@ export default {
           why: 'A very high OEE usually comes from leaving losses out of planned time, or from a slow ideal cycle.',
         },
         {
-          q: 'Which losses fall under performance?',
+          q: 'OEE, a score for machines, puts every loss under availability, performance or quality. Which of these losses count under performance?',
           hint: 'OEE has three factors. What are the other two besides performance, and which losses already belong there?',
           options: ['Small stops and reduced speed', 'Changeovers', 'Start-up rejects', 'A two-hour stoppage on the filling machine'],
           answer: 'Small stops and reduced speed',
           why: 'Changeovers and breakdowns are availability; rejects are quality.',
         },
         {
-          q: 'Which losses belong to availability? Select all that apply.',
+          q: 'OEE, a score for machines, puts every loss under availability, performance or quality. Which losses count under availability? Select all that apply.',
           kind: 'all',
           options: ['Breakdowns', 'Start-up rejects', 'Setups and adjustments', 'Small stops', 'Reduced speed'],
           answers: ['Breakdowns', 'Setups and adjustments'],
@@ -1452,7 +1452,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each part of OEE to what it measures.',
+          q: 'OEE is a score for how well a machine runs. These words come with that score. What does each one mean?',
           kind: 'match',
           pairs: [
             ['Availability', 'Run time divided by planned production time'],
@@ -1463,7 +1463,7 @@ export default {
           why: 'Each part has its own numerator and denominator: time, speed or good parts. Rework is a quality loss.',
         },
         {
-          q: 'Put the steps in the order you work out the OEE of a shift.',
+          q: 'After a shift you work out the OEE of a machine. Look at time first, then speed, then good parts. Put the steps in that order.',
           kind: 'order',
           items: ['Work out availability', 'Work out performance', 'Work out quality', 'Multiply the three'],
           why: 'First time (availability), then speed (performance), then good parts (quality), and finally you multiply them.',
@@ -1626,7 +1626,7 @@ export default {
           why: 'First the minutes per cause, then sort them, then the bars with the biggest on the left, and the cumulative line on top shows how few causes hold most of the time.',
         },
         {
-          q: 'Match each term to what it is.',
+          q: 'You and a team are going to track why a machine stands still. What does each of these words mean?',
           kind: 'match',
           pairs: [
             ['Reason code', 'A fixed choice from a short list for a stop'],
@@ -1783,7 +1783,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'You are using figures to compare how well machines and lines are used. What does each of these terms mean?',
           kind: 'match',
           pairs: [
             ['TEEP', 'OEE × calendar utilisation'],
@@ -1794,7 +1794,7 @@ export default {
           why: 'TEEP multiplies OEE by calendar utilisation, line OEE looks at the end of the line and the ideal cycle time is the yardstick for performance.',
         },
         {
-          q: 'Put the steps in the order you find the TEEP of a machine.',
+          q: 'TEEP shows what a machine achieves out of all hours in the week, nights and weekend included. Start from the shift plan, then look at what happens within those hours. Put the steps in the right order.',
           kind: 'order',
           items: ['Determine the planned hours per week', 'Divide by 168 for the calendar utilisation', 'Measure the OEE over the planned time', 'Multiply the two to get the TEEP'],
           why: 'First the planned hours and calendar utilisation, then the OEE within those hours, and finally the product of the two.',
@@ -1924,7 +1924,7 @@ export default {
           why: 'Every machine and definition is different. A target against your own starting point, aimed at the biggest loss, yields real parts.',
         },
         {
-          q: 'What decides how many good parts per week one OEE point yields?',
+          q: 'Suppose the OEE of a machine, its score in per cent, goes up by one point. What decides how many extra good parts per week that yields?',
           options: ['The cost price of the machine', 'Planned time × ideal speed × 1%', 'The number of operators making the parts per week', 'The OEE of the best machine in the plant'],
           answer: 'Planned time × ideal speed × 1%',
           why: 'One percentage point of what the machine can make in planned time at ideal speed is the value of one OEE point in parts.',
@@ -1932,7 +1932,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'You are explaining to a director what can be gained on a machine with a low OEE, its score in per cent. What does each of these terms mean?',
           kind: 'match',
           pairs: [
             ['OEE point', 'One percentage point of OEE'],
@@ -1943,7 +1943,7 @@ export default {
           why: 'An OEE point is a percentage point, hidden capacity is paid-for output you do not get, the loss tree splits the lost time and the baseline is your starting point.',
         },
         {
-          q: 'A loss tree shows the biggest branches. Which are paired with the usual way to tackle them? Select all that apply.',
+          q: 'You have broken down where a machine loses time, in a so-called loss tree. Now you pick an approach for each big loss. Which pairs match common practice? Select all that apply.',
           kind: 'all',
           options: ['Changeovers: SMED', 'Breakdowns: a stricter OEE definition', 'Breakdowns: maintenance', 'Changeovers: a second machine', 'Micro-stops: small technical fixes'],
           answers: ['Changeovers: SMED', 'Breakdowns: maintenance', 'Micro-stops: small technical fixes'],
@@ -2060,13 +2060,13 @@ export default {
       said: 'What engineers say: “Half our changeover is waiting for the forklift with the next mould. That’s external work done internally.”',
       recall: [
         {
-          q: 'Which of these is external work?',
+          q: 'You are changing a press over from one product to another. Which of these jobs is external work?',
           options: ['Unbolting the old die', 'Preheating the next mould on a separate station', 'Trial shots until the first parts come out good again', 'Swapping the clamping plates'],
           answer: 'Preheating the next mould on a separate station',
           why: 'It can be done while the machine is still producing the previous product.',
         },
         {
-          q: 'A team has filmed a 50-minute changeover and listed every step. What is the next SMED step?',
+          q: 'A team wants to shorten the changeover of a machine with the SMED approach. They have filmed a 50-minute changeover and listed every step. What do they do now?',
           options: ['Fit quick clamps instead of bolts', 'Ask the setters to work faster during the stop', 'Mark each step as internal or external', 'Move the whole changeover to the next shift'],
           answer: 'Mark each step as internal or external',
           hint: 'Look at the order of the SMED steps: what comes right after the list?',
@@ -2094,14 +2094,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Which of these are SMED steps to shorten the stop itself? Select all that apply.',
+          q: 'You want to change a machine over to another product faster. Which steps of the SMED approach make the standstill itself shorter? Select all that apply.',
           kind: 'all',
           options: ['Move external work out of the stop', 'Run bigger batches, so changeovers come less often', 'Convert internal work to external work', 'Add an extra trial run at the end to be safe', 'Streamline what is left, for example with quick clamps'],
           answers: ['Move external work out of the stop', 'Convert internal work to external work', 'Streamline what is left, for example with quick clamps'],
           why: 'SMED moves external work out, converts internal to external and streamlines the rest. Bigger batches avoid changeovers instead of shortening them, and an extra trial run only lengthens the stop.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A team is going to shorten the time it takes to change a machine over to another product. What does each of these words mean?',
           kind: 'match',
           pairs: [
             ['Internal work', 'Can only be done with the machine stopped'],
@@ -2229,7 +2229,7 @@ export default {
           why: 'Two people split the work, but coordination is a new task for both. With 4 minutes each, for example, 30 minutes becomes 15 + 4 = 19, not 15. Splitting work rarely halves the time cleanly.',
         },
         {
-          q: 'A changeover analysis shows that a large part of the changeover is external work. What do you do with it?',
+          q: 'A team has written out a machine changeover step by step. A large part turns out to be external work. What do you do with that part?',
           options: ['Delete that part, because external work is superfluous', 'Have two people do that part together during the stop', 'Move it to before the stop, so the machine stands still less', 'Do that part after the stop, once the machine runs again'],
           answer: 'Move it to before the stop, so the machine stands still less',
           why: 'External work does not need the stopped machine. Doing it beforehand takes it out of the standstill. Same with a hockey substitution: you wait at the halfway line, mouthguard in and stick in hand. Anyone still looking for their shin pads has turned external work into internal work.',
@@ -2262,7 +2262,7 @@ export default {
           why: 'After the organisational gains of the first round it gets more technical: quick clamps, fixed stops and presetting away from the machine. Longer batches avoid changeovers instead of shortening them.',
         },
         {
-          q: 'Match each term to what it is.',
+          q: 'You are helping a team shorten a machine changeover. What do they mean by each of these aids?',
           kind: 'match',
           pairs: [
             ['Changeover analysis', 'Every step with its time, internal or external'],
@@ -2391,7 +2391,7 @@ export default {
           why: 'The best batch follows the square root of the setup cost. A quarter of the setup cost gives half the batch, because the square root of a quarter is a half. Cheaper changeovers mean smaller batches and less stock.',
         },
         {
-          q: 'What happens to the number of changeovers that fit in the changeover time budget when the changeover time halves?',
+          q: 'On a busy machine a fixed amount of time per week is left for changing it over. One changeover is going to take half as long. What happens to the number of changeovers you can do?',
           options: ['The number stays the same', 'The number roughly doubles', 'The number halves too', 'The number drops by about 30%'],
           answer: 'The number roughly doubles',
           why: 'The time budget stays the same. If a changeover takes half as long, about twice as many fit in.',
@@ -2423,13 +2423,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of the changeover time budget in the right order.',
+          q: 'You want to know how often per week you can change a busy machine over to another product. Put the steps in the right order.',
           kind: 'order',
           items: ['Take the available time', 'Subtract the production time', 'Divide the budget by the changeover time', 'Spread the changeovers over the products'],
           why: 'Available time minus production time gives the budget, which you divide by one changeover and spread over the products.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A planner is choosing how big a batch of one product will be and uses these terms. What does each one mean?',
           kind: 'match',
           pairs: [
             ['Setup cost', 'Hours, start-up scrap and lost output per changeover'],
@@ -2552,13 +2552,13 @@ export default {
       said: 'What engineers say: “We plan by due date now, so we go from black to white three times a week. With a wheel it’s once.”',
       recall: [
         {
-          q: 'A machine has 15 hours a week left for changeovers and runs ten products on a product wheel. Management wants every product to come round more often. Which lever helps most?',
+          q: 'A machine makes ten products in a fixed repeating order, a product wheel. There are 15 hours a week for changeovers. Management wants each product to get its turn more often. What helps most?',
           options: ['Lengthen the batches, so a turn makes more of the products', 'Shorten the changeover: the same hours then buy more turns of the wheel', 'Add more products to the wheel, so a changeover serves more output', 'Plan by due date instead of the fixed sequence, so products come when ordered'],
           answer: 'Shorten the changeover: the same hours then buy more turns of the wheel',
           why: 'The wheel turns as often as the changeover hours allow. A shorter changeover gives more changeovers in the same hours, so a shorter EPEI. More products or longer batches slow the wheel down.',
         },
         {
-          q: 'Which two figures set the length of one turn of a product wheel in a plant?',
+          q: 'A product wheel is a fixed order of products that a machine keeps repeating. Which two things set how long one turn can be?',
           options: ['The cost price and the selling price of the wheel', 'The changeover time budget and the stock you want to hold', 'The number of operators and the number of machines on the wheel', 'The batch size and the changeover time of one product'],
           answer: 'The changeover time budget and the stock you want to hold',
           why: 'The budget sets how many turns fit per week, the wanted stock how long a turn may take.',
@@ -2570,19 +2570,19 @@ export default {
           why: 'A trace of light disappears in dark. A trace of dark in white is scrap straight away.',
         },
         {
-          q: 'According to Peter King, how do you fit a low-demand product into the product wheel?',
+          q: 'A machine makes its products in a fixed repeating order, a product wheel. One product sells only in small numbers. How do you usually plan that product?',
           options: ['Every second or fourth turn, with a bit more stock', 'A batch every turn, however small', 'Never in the wheel; you plan that product separately outside it', 'Only when a rush order comes in for it'],
           answer: 'Every second or fourth turn, with a bit more stock',
           why: 'That way it doesn’t cost a changeover every turn, and a slightly bigger stock covers the longer gap.',
         },
         {
-          q: 'What happens to batch size and stock when you shorten a machine’s EPEI?',
+          q: 'EPEI is the time in which a machine makes each of its products once. You make that time shorter. What happens to batches and stock?',
           options: ['Batches get bigger and stock rises, with fewer changeovers', 'Batches get smaller and stock falls, with more changeovers', 'Batches and stock stay the same, just the order changes', 'The changeovers disappear, so the stock disappears too'],
           answer: 'Batches get smaller and stock falls, with more changeovers',
           why: 'Coming round more often means each batch has to cover less time. That costs more changeovers.',
         },
         {
-          q: 'A planner wants to drop the product wheel and plan straight from customer due dates in the ERP system, for flexibility. What does the plant usually get?',
+          q: 'A planner wants to drop the fixed order of products on a machine and plan purely on customers’ due dates, to be more flexible. What does the plant usually get?',
           options: ['Smaller batches, with less stock and fewer changeovers in total', 'Random sequences, with more long cleanings between products', 'The same changeover time, spread in a different order', 'A shorter EPEI, because orders run on their due dates'],
           answer: 'Random sequences, with more long cleanings between products',
           why: 'Due dates do not follow the short route through the changeover matrix, so dark comes before light and the long cleanings come back. A fixed wheel keeps the short sequence.',
@@ -2590,7 +2590,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'A machine makes several products in turn. What does each of these planning words mean?',
           kind: 'match',
           pairs: [
             ['EPEI', 'How often each product comes round on the machine'],
@@ -2601,9 +2601,9 @@ export default {
           why: 'EPEI is the interval, the wheel the fixed sequence, high runners come every turn and the matrix shows the changeover times per sequence.',
         },
         {
-          q: 'Put the steps of designing a product wheel in the right order.',
+          q: 'You are designing a product wheel: the fixed order in which a machine makes its products again and again. Put the steps in the right order.',
           kind: 'order',
-          items: ['Determine the changeover time budget', 'Choose the sequence via the short route in the matrix', 'Let each batch cover demand until the next turn', 'Reserve time for breakdowns and rush orders'],
+          items: ['Work out how much time there is for changeovers', 'Choose the order with the least changeover work', 'In that order, make each batch big enough to last until the next turn', 'Besides those batches, keep time free for breakdowns and rush orders'],
           why: 'The budget gives the number of turns, the matrix the sequence, the batches follow from demand and the reserve keeps the wheel stable.',
         },
       ],
