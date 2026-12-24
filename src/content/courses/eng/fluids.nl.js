@@ -1110,7 +1110,7 @@ export default {
           kind: 'all',
           options: ['Een stijgende opvoerhoogte naarmate de bellen groeien', 'Een knetterend geluid alsof er grind doorheen gaat', 'Een pomp die tegen een dichte afsluiter rondroert', 'Trillingen en een dalend debiet', 'Putjes in de waaier, die er sponsachtig uitziet'],
           answers: ['Een knetterend geluid alsof er grind doorheen gaat', 'Trillingen en een dalend debiet', 'Putjes in de waaier, die er sponsachtig uitziet'],
-          why: 'De dampbellen imploderen verderop in de waaier: dat geeft geluid, trillingen, dalend debiet en dalende opvoerhoogte, en uiteindelijk putjes in het metaal. De opvoerhoogte stijgt niet, en rondroeren tegen een dichte afsluiter is een ander verschijnsel. De pistoolgarnaal doet dit expres: zijn schaar spuit zo’n snelle straal dat er een dampbel ontstaat, en de knal komt van die imploderende bel, niet van de schaar. Zulke klappen vreten aan je waaier.',
+          why: 'De dampbellen imploderen verderop in de waaier: dat geeft geluid, trillingen, dalend debiet en dalende opvoerhoogte, en uiteindelijk putjes in het metaal. De opvoerhoogte stijgt niet, en rondroeren tegen een dichte afsluiter is een ander verschijnsel. De pistoolgarnaal doet dit expres: zijn dichtklappende schaar maakt een dampbel, en de knal komt van die bel. Zulke klappen vreten aan je waaier.',
         },
         {
           q: 'Een pomp heeft bij het ontwerpdebiet een NPSHr van 4,0 m en bij ontwerp een NPSHa van 4,3 m. Wat is de beste conclusie?',

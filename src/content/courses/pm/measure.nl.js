@@ -1203,7 +1203,7 @@ export default {
           q: 'Een sponsor wil een kortere doorlooptijd zonder meer mensen. Wat suggereert de wet van Little?',
           options: ['Het onderhanden werk verlagen: minder items starten tot de stapel kleiner wordt', 'Het onderhanden werk verhogen, zodat niemand op werk hoeft te wachten en de planners bezig blijven', 'De stappen 10% versnellen, want de doorlooptijd volgt de snelheid', 'Buffers tussen de stappen toevoegen, zodat wachten wordt opgevangen'],
           answer: 'Het onderhanden werk verlagen: minder items starten tot de stapel kleiner wordt',
-          why: 'Bij dezelfde throughput daalt de doorlooptijd alleen als de stapel daalt. Een grotere stapel of meer buffers verlengen het wachten, en een stap die 10% sneller is verkort de bewerkingstijd maar niet de stapel. De wet van Little werkt ook naast je bed. Liggen daar tien ongelezen boeken, komt er elke maand één bij en lees je er elke maand één uit, dan wacht een boek gemiddeld zo’n tien maanden. Wil je sneller, leg dan minder op de stapel.',
+          why: 'Bij dezelfde throughput daalt de doorlooptijd alleen als de stapel daalt. Een grotere stapel of meer buffers verlengen het wachten, en een stap die 10% sneller is verkort de bewerkingstijd maar niet de stapel. De wet van Little werkt ook naast je bed: tien ongelezen boeken, elke maand één erbij en één uit, dan wacht een boek gemiddeld tien maanden.',
         },
         {
           q: 'Een aanvraag heeft 6 uur bewerkingstijd en een doorlooptijd van 15 werkdagen van 8 uur. Wat is de procesefficiëntie?',

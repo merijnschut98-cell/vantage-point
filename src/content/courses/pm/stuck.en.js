@@ -2638,7 +2638,7 @@ export default {
             "A manager who names a date and a person at the decision"
           ],
           "answer": "A commitment without name and date, with new questions after it",
-          "why": "A vague commitment lets someone say yes without having to do anything. The new questions keep the decision open. The term pocket veto comes from American politics. If Congress adjourns within the ten days the president has to sign, he can stop a bill by not signing it. He never has to say no, and Congress cannot vote to override it."
+          "why": "A vague commitment lets someone say yes without having to do anything. The new questions keep the decision open. The term pocket veto comes from American politics: if Congress adjourns before the ten days for signing are up, the president stops a bill by not signing it. There is not even a vote to hold."
         },
         {
           "q": "Someone nods in the steering group, but you suspect their own boss thinks differently. Which question to that person helps most?",

@@ -899,7 +899,7 @@ export default {
           kind: 'all',
           options: ['Hoeveel de klus de klant kost', 'Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert'],
           answers: ['Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert'],
-          why: 'Elke stap noemt de schakelaar en het station, open of dicht, door wie en in welke volgorde, en wat je daarna controleert. De kosten voor de klant staan niet in het schakelplan. En verschuift het tijdstip, dan moet iedereen opnieuw kunnen controleren. Op 4 november 2006 schakelde een Duitse netbeheerder een 380 kV-lijn over de Eems ruim drie uur eerder uit dan gepland, zodat het cruiseschip Norwegian Pearl erlangs kon. De buurnetbeheerders hoorden het laat. Ruim 15 miljoen Europese huishoudens kwamen zonder stroom.',
+          why: 'Elke stap noemt de schakelaar en het station, open of dicht, door wie en in welke volgorde, en wat je daarna controleert. De kosten voor de klant staan niet in het schakelplan. Verschuift het tijdstip, controleer dan opnieuw. In 2006 ging een 380 kV-lijn over de Eems ruim drie uur eerder uit, voor het cruiseschip Norwegian Pearl. De buurnetten hoorden het laat, en ruim 15 miljoen Europese huishoudens kwamen zonder stroom.',
         },
       ],
       practice: [
