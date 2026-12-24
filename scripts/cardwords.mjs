@@ -7,7 +7,8 @@ import { filmIsMain } from '../src/core/course.js';
 import { pathToFileURL } from 'node:url';
 
 export const LANGS = ['nl', 'en'];
-// The most words of one text (scripts/cardwords.mjs is the one place): an example or its answer, and an explanation.
+// The most words of one text (this is the one place): a read card (teach), an example, the answer of a faded
+// example (reveal) and an explanation (why).
 export const LIMITS = { teach: 90, example: 120, reveal: 120, why: 60 };
 export const words = (s) => (String(s || '').match(/\S+/g) || []).length;
 
