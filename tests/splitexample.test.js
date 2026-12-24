@@ -20,6 +20,15 @@ test('splitExample: the two halves at the marker; without one, or with one that 
   assert.deepEqual(splitExample({ text: 'a b c', split: 'a' }), ['a b c']);
 });
 
+test('splitExample: a wrong split gives one card with the whole text, never an empty or a broken one', () => {
+  for (const [text, split] of [['a b b c', 'b'], ['one two', 'wo'], [' \n a b', 'a'], ['a b c', ' '], ['a b c', 7], ['', 'a'], ['a. The van', 'De']]) {
+    assert.deepEqual(splitExample({ text, split }), [text], JSON.stringify([text, split]));
+    assert.equal(exCards(withExample({ kind: 'worked', text, split })).length, 1);
+  }
+  assert.deepEqual(splitExample({ text: 'a. b c', split: ' b ' }), ['a.', 'b c']);
+  assert.deepEqual(splitExample(undefined), ['']);
+});
+
 test('reel: a split example is two cards in a row in its part, before the question', () => {
   const cards = reelCards(withExample(long()));
   const part = cards.filter((c) => c.part === 3);
@@ -68,4 +77,9 @@ test('validator: each half at most 120 words, the ask counted with the second', 
 test('validator: split in both languages or in neither, and only for a long example', () => {
   has(check(long(), { kind: 'worked', text: `${HEAD}\n\n${TAIL}` }), /split in one language only/);
   has(check({ kind: 'worked', text: 'Short start. Then short.', split: 'Then' }), /split is not needed/);
+});
+
+test('validator: the first card ends with a whole sentence', () => {
+  has(check({ kind: 'worked', text: `${w(70)}, then ${w(70)}.`, split: 'then' }), /first card of the example must end with a whole sentence/);
+  assert.deepEqual(check({ kind: 'worked', text: `He said: “${w(70)}.” Then ${w(70)}.`, split: 'Then' }), []);
 });

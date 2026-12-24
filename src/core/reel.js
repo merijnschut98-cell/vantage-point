@@ -39,11 +39,14 @@ export function splitBlock(text, maxWords = 90) {
 export const EXAMPLE_WORDS = 120;
 
 // A long example is two cards: `split` holds the first words of the second. The text stays one string, so
-// everything else reads it whole. Without a split that stands in the text, the whole text is the one piece.
+// everything else reads it whole. A split that is not the start of a word, or does not stand exactly once in
+// the text after its start, gives the whole text as one piece: never an empty card, never half a word.
 export function splitExample(ex) {
   const text = String((ex && ex.text) || '');
-  const at = ex && typeof ex.split === 'string' && ex.split ? text.indexOf(ex.split) : -1;
-  return at > 0 ? [text.slice(0, at).trimEnd(), text.slice(at)] : [text];
+  const mark = ex && typeof ex.split === 'string' ? ex.split.trim() : '';
+  const at = mark ? text.indexOf(mark) : -1;
+  if (at <= 0 || at !== text.lastIndexOf(mark) || !/\s/.test(text[at - 1]) || !text.slice(0, at).trim()) return [text];
+  return [text.slice(0, at).trimEnd(), text.slice(at)];
 }
 
 // The cards of a lesson. Card = { kind, part, k?, g?, text?, piece?, pieces?, faded? }.

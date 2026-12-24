@@ -1173,3 +1173,32 @@ test('split faded example: the first card turns freely, the second asks and lock
   still(() => cur(root).querySelector('.fc-turn').click());
   assert.ok(cur(root).querySelector('.fc-open-back').textContent.includes('Vraag naar de piek.'));
 });
+test('split example: a swipe back goes to the first half; a micro lesson done before the split resumes and replays without a lock', async () => {
+  const faded = splitMod({ kind: 'faded', ask: 'Wat vraag je?', reveal: 'Vraag naar de piek.' });
+  const root = await open(fakeApp(withParts(done('push', 'kwh', 'phases')), faded).app);
+  const i = at(root);
+  key('PageDown');
+  key('PageUp');
+  assert.equal(at(root), i);
+  assert.equal(cur(root).querySelector('.teach-text').textContent, 'Een gezin kookt om zes uur.');
+  // passed when the example was still one card: the record knows micro lessons, not cards
+  const old = await open(fakeApp(withParts(done('push', 'kwh', 'phases', 'peak'), { read: 200, passed: 200 }), faded).app);
+  old.querySelectorAll('.part-bar li')[3].querySelector('button').click();
+  assert.equal(at(old), i);
+  key('PageDown');
+  assert.equal(at(old), i + 1);
+  key('PageDown');
+  assert.equal(at(old), i + 2, 'the faded half does not lock a micro lesson that is done');
+});
+test('split example: its pictures stand on the second card, once', async () => {
+  const withPicture = splitMod();
+  withPicture.lessons[0] = { ...withPicture.lessons[0], pictures: [{ id: 'pm.approach.families.map', alt: 'A table of method families.', after: 'example' }] };
+  const root = document.createElement('div');
+  stops.push(renderLesson(fakeApp(withParts(done('push', 'kwh', 'phases')), withPicture).app, params('pm.approach'), root));
+  for (let i = 0; i < 20 && !root.querySelector('.trail-go'); i++) await tick();
+  root.querySelector('.trail-go').click();
+  assert.equal(cur(root).querySelector('.teach-text').textContent, 'Een gezin kookt om zes uur.');
+  assert.equal(cur(root).querySelectorAll('.picture').length, 0);
+  key('PageDown');
+  assert.equal(cur(root).querySelectorAll('.picture').length, 1);
+});

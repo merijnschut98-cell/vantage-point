@@ -9,7 +9,7 @@ import { flipTo, autoGrow } from './flashcard.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
 import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, newQuestions, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, listRuns, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
-import { pictureSvg, pictureLabels } from './picture.js';
+import { pictureSvg } from './picture.js';
 import { chartFigure } from './chart.js';
 import { hasChart, withCharts } from '../core/chart.js';
 import { openerCard } from './opener.js';
@@ -19,7 +19,7 @@ import { runExplain, runExplainBack } from '../core/coursecoach.js';
 import { figureFrame } from './figure.js';
 import { filmStep, filmButton, closeFilms } from './film.js';
 import { partFinish } from './partfinish.js';
-import { reelOn, reelCards, firstCardOf, gated, splitExample } from '../core/reel.js';
+import { reelOn, reelCards, firstCardOf, gated } from '../core/reel.js';
 import { reelPager } from './reelpager.js';
 import { levelUpStep, noteLevelUp } from './levelup.js';
 import { trailModel, lessonTrail } from './lessontrail.js';
@@ -453,13 +453,6 @@ export function renderLesson(app, params, root) {
       return [prose('teach-text', ex.text, terms), pics, filmLink(level)];
     }
 
-    // Which half of a split example its pictures explain: the one that names more of their labels, else the second.
-    function picturePiece() {
-      const labels = picturesAfter(lesson, 'example').filter((p) => pictures[p.id]).flatMap((p) => pictureLabels(pictures[p.id], app.lang));
-      const [a, b] = splitExample(lesson.example).map((half) => labels.filter((l) => half.toLowerCase().includes(String(l).toLowerCase())).length);
-      return a > b ? 0 : 1;
-    }
-
     // The example: a card, and its way on.
     // extras(): what closes the lesson under it (endExtras), for a faded example only once the answer shows.
     function exampleNodes(onNext, back, extras = () => []) {
@@ -798,10 +791,10 @@ export function renderLesson(app, params, root) {
           body.push(host, ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
         } else if (c.kind === 'example') {
           el.classList.add('example-card');
-          // A split example is two cards: the first only reads, the second closes it as the whole one does.
+          // A split example is two cards: the first only reads, the second closes it as the whole one does, pictures too.
           const ex = c.pieces ? { ...lesson.example, text: c.text } : lesson.example;
-          const pics = !c.pieces || c.piece === picturePiece() ? picturesOf('example') : [];
-          if (c.pieces && c.piece === 0) body.push(prose('teach-text', ex.text, terms), pics);
+          const pics = c.pieces && c.piece === 0 ? [] : picturesOf('example');
+          if (c.pieces && c.piece === 0) body.push(prose('teach-text', ex.text, terms));
           else if (c.faded && ex.kind === 'faded') {
             const host = h('div', { class: 'fc' });
             const input = h('textarea', { class: 'text-input fc-grow', rows: 2, maxlength: 600, placeholder: t('lessonWhatNextPh'), 'aria-label': ex.ask });

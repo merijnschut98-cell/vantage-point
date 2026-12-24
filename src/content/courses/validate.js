@@ -104,10 +104,10 @@ function checkPushback(p, at, errs) {
 
 // A long example on two cards: `split` = the first words of the second, standing once in the text after its start.
 function checkSplit(ex, at, errs) {
-  const text = String(ex.text || '');
-  const i = str(ex.split) ? text.indexOf(ex.split) : -1;
-  if (i <= 0 || i !== text.lastIndexOf(ex.split) || !/\s/.test(text[i - 1])) { errs.push(`${at}: example split must be words that stand once in the example text, after its start`); return; }
-  splitExample(ex).forEach((half, k) => {
+  const halves = splitExample(ex);
+  if (halves.length !== 2) { errs.push(`${at}: example split must be words that stand once in the example text, after its start`); return; }
+  if (!/[.!?][”"’')]*$/.test(halves[0])) errs.push(`${at}: the first card of the example must end with a whole sentence`);
+  halves.forEach((half, k) => {
     const n = words(half) + (k === 1 && ex.kind === 'faded' ? words(ex.ask || '') : 0);
     if (n > EXAMPLE_WORDS) errs.push(`${at}: the ${k ? 'second' : 'first'} card of the example has ${n} words (max ${EXAMPLE_WORDS})`);
   });
