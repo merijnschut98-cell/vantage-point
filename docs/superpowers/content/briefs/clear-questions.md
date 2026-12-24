@@ -147,6 +147,12 @@ Measured 24 December, by one reader, in Dutch. "To repair" is S plus V.
 | pm.stuck | 138 | 28 | 4 | done, 32 rewritten |
 | pm.lead | 135 | 33 | 6 | done, 34 rewritten |
 
+First round, lesson questions: done for all modules (Projects, Speaking, Engineering, Performance data, World money), each with a fresh reader.
+
+First round, practice-test banks: Projects analyse, measure, intake, approach, plan, run, formats, land and close done. The others are being written or read.
+
+**Second round, stricter (24 December, evening).** Merijn met a question that two readers had marked clear and did not understand it (see step 1). The first round judged easy sentences too much. So every module and bank gets a second reading in which the reader writes, per question, one sentence why the answer follows from the card alone. Order: pm.run, intake, plan, stuck, lead; then the other Projects modules, Speaking, Engineering, Performance and World. Until a module has had it, do not call it clear.
+
 Second round, with the four checks and a written proof per question (24 December). "Explanation only" is feedback that did not say why.
 
 | Module | Questions | Not clear | Rewritten | Explanation only |
@@ -156,13 +162,6 @@ Second round, with the four checks and a written proof per question (24 December
 | pm.plan | 131 | 55 | 55 | 7 |
 | pm.stuck | 138 | 39 | 39 | 7 |
 | pm.lead | 135 | 56 | 56 | 6 |
-
-To do, in this order (number of questions):
-
-- Projects: land 114, close 131, stuck 138, lead 135, perform 80, negotiate 118, outside 128, portfolio 112, consult 118, agile 112, scaled 119, devops 112, itproject 116.
-- Speaking: words 115, voice 120, structure 122, talk 136, pressure 128.
-- Engineering: flow 133, quality 133, process 117, mechanics 126, maintenance 133, drawings 129, safety 138, fluids 128, power 117, improve 116, spc 114, reliability 131, machining 202, joining 197, moulding 211, lines 201, cost 115, itbasics 113, ot 122, cyber 114, industry40 122, gridbasics 133, transformers 135, switchgear 122, gridops 120, gridplanning 131.
-- Performance: data 128. World: money 146.
 
 ### The sample
 
