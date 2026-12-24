@@ -107,7 +107,7 @@ export default {
           q: 'Een project is vijf maanden groen gemeld en springt twee weken voor de deadline op rood. Wat maakt dit zo duur?',
           options: ['De opties om bij te sturen zijn dan grotendeels verdwenen', 'Het team raakt gedemotiveerd doordat het project zo lang goed leek', 'De kleuren zijn niet meer te vergelijken met die van andere projecten', 'De rapportage over het slechte nieuws kost meer tijd dan eerdere updates'],
           answer: 'De opties om bij te sturen zijn dan grotendeels verdwenen',
-          why: 'Slecht nieuws laat laat alleen schadebeperking over; vroeg is het goedkoop en zijn er nog opties. Motivatie of vergelijkbare kleuren bepalen de prijs niet.',
+          why: 'Vroeg kun je nog schuiven, hulp vragen of minder doen. Twee weken voor de deadline lukt dat bijna niet meer, en wat nog kan, kost veel geld. Een teleurgesteld team is vervelend, maar daar zit de rekening niet.',
         },
         {
           q: 'Je moet de stuurgroep slecht nieuws melden over een late levering. In welke volgorde breng je het?',
@@ -703,7 +703,7 @@ export default {
           q: 'Je project wordt duurder dan de marge die de stuurgroep je gaf. In een uitzonderingsrapport vraag je haar hoe het verder moet. De projectleider wil het kort houden en alleen het extra bedrag noemen. Wat mag er niet ontbreken?',
           options: ['Een overzicht van de uren per week, zodat de stuurgroep de overschrijding kan verklaren', 'De nieuwe planning met de volledige takenlijst, zodat de stuurgroep het plan opnieuw beoordeelt', 'De maatregelen die het team al genomen heeft, met het excuus van de projectleider', 'De oorzaak, de gevolgen, de opties en jouw advies, naast het extra bedrag'],
           answer: 'De oorzaak, de gevolgen, de opties en jouw advies, naast het extra bedrag',
-          why: 'De stuurgroep moet kunnen kiezen; daarvoor heeft ze oorzaak, gevolgen, opties en een advies nodig. Het bedrag alleen laat niets te kiezen, een uren- of planningsoverzicht is detail.',
+          why: 'Met alleen een bedrag kan de stuurgroep niet kiezen: ze weet niet waardoor het komt, wat het betekent en wat er nog kan. Uren per week en een volledige takenlijst zijn te veel detail voor die keuze.',
         },
         {
           q: 'Een fase heeft een budget van 160 duizend euro en mag daar hooguit 5% boven komen: de kostentolerantie. De prognose komt uit op 175 duizend. Hoeveel ligt de prognose boven die grens?',
@@ -738,15 +738,15 @@ export default {
             'Kosten mogen 10% van het budget afwijken',
             'De stuurgroep vergadert op de eerste dinsdag van de maand',
             'De einddatum mag twee weken schuiven',
-            'Geen must-have deel van de scope mag vervallen',
+            'Extra wensen mogen vervallen, de onmisbare onderdelen niet',
             'De projectleider stuurt op vrijdag een voortgangsrapportage',
           ],
           answers: [
             'Kosten mogen 10% van het budget afwijken',
             'De einddatum mag twee weken schuiven',
-            'Geen must-have deel van de scope mag vervallen',
+            'Extra wensen mogen vervallen, de onmisbare onderdelen niet',
           ],
-          why: 'Een tolerantie is een toegestane afwijking van het plan, zoals in kosten, tijd of scope. Een vergaderdag en een rapportagemoment zijn geen afwijking.',
+          why: 'Een tolerantie zegt hoever je van het plan mag afwijken zonder het eerst te vragen: in geld, in tijd of in wat je oplevert. Een vergaderdag en een rapportage zijn afspraken over het overleg, geen ruimte om af te wijken.',
         },
         {
           q: 'Een project heeft een budget (BAC) van 60 duizend euro. Elke uitgegeven euro levert maar 75 cent aan begroot werk op: de CPI is 0,75. Dat blijft zo tot het eind. Op welke eindkosten (EAC) kom je uit?',
@@ -767,7 +767,7 @@ export default {
             'Een eenmalige overschrijding, zoals één dure meting',
             'Een leverancier vroeg eenmalig een toeslag en rekent nu weer normaal',
           ],
-          why: 'Die aanname past bij een eenmalige tegenvaller. Bij structureel duurder werk loopt de overschrijding door en past BAC gedeeld door CPI.',
+          why: 'Je rekent hier alsof de rest van het werk volgens het budget gaat. Dat klopt na een eenmalige tegenvaller. Blijft het werk duurder, dan wordt de rest dat ook. Dan deel je het hele budget door de CPI: hoeveel werk elke uitgegeven euro oplevert.',
         },
         {
           q: 'Je project mag van de stuurgroep hooguit 10% duurder worden dan begroot. Halverwege twijfel je of dat gaat lukken. Zet je stappen op een verstandige volgorde.',
@@ -1114,7 +1114,7 @@ export default {
             'Voer de goedgekeurde wijziging uit',
             'Meld de betrokkenen dat de wijziging is doorgevoerd en wat die betekent',
           ],
-          why: 'Eerst vastleggen, dan de impact, dan het besluit, dan uitvoeren, en tot slot communiceren.',
+          why: 'In de log raakt het verzoek niet zoek. Wie beslist, moet weten wat het kost en oplevert, dus zoek je dat eerst uit. Uitvoeren mag pas na een ja. En aan het eind kun je zeggen wat er echt veranderd is.',
         },
         {
           q: 'Je sorteert elke week de nieuwe wijzigingsverzoeken van je project. Koppel elke uitkomst, en de wijzigingslog, aan wat erbij hoort.',
@@ -1638,7 +1638,7 @@ export default {
             'Maak de besluitnotitie met de vraag, de opties, je advies en de deadline',
             'Stuur de agenda en de notitie twee dagen vooraf',
           ],
-          why: 'Eerst bepaal je wat voor punt het is, dan formuleer je het als vraag, dan werk je het uit en stuur je het op tijd.',
+          why: 'Alleen over een besluit hoeft de stuurgroep ja of nee te zeggen, dus bepaal je eerst wat het is. De vraag bepaalt welke opties en welk advies in de notitie horen. En met twee dagen leestijd kunnen de leden zich voorbereiden.',
         },
       ],
       situation: {
@@ -1796,7 +1796,7 @@ export default {
             'De toezegging opschrijven op het bord en in het volgende overleg nagaan',
             'De taak klein en concreet maken, met een duidelijk moment',
           ],
-          why: 'Klein, concreet, in eigen woorden en in het openbaar: zo wordt de belofte van hem en wordt ze nagegaan.',
+          why: 'Aan iets kleins en duidelijks begin je eerder. Wie iets hardop toezegt waar collega’s bij zijn, wil dat ook waarmaken. En als hij weet dat je er volgende week naar vraagt, blijft het niet liggen. Een mail naar zijn baas voelt als klikken.',
         },
       ],
       situation: {
@@ -1946,9 +1946,9 @@ export default {
             ['Standpunt', '“Geen stops meer door de week.”'],
             ['Belang', '“We mogen de donderdaglevering niet missen.”'],
             ['Objectief criterium', '“Laten we tellen hoeveel uur de lijn stilstaat en hoeveel leveringen we missen.”'],
-            ['BATNA', 'Zonder akkoord riskeert onderhoud een storing en productie een gemiste levering'],
+            ['BATNA', '“Komt er geen afspraak, dan laten we de donderdagorder ergens anders maken.”'],
           ],
-          why: 'Het standpunt is wat iemand eist, het belang is waarom. Een objectief criterium is een maat die beide kanten eerlijk vinden. De BATNA is wat je te wachten staat als jullie er samen niet uitkomen.',
+          why: 'Het standpunt is wat iemand eist, het belang is waarom. Een objectief criterium is een maat die beide kanten eerlijk vinden. De BATNA is het beste wat je zelf kunt doen als er geen afspraak komt. Is dat duur, dan loont het om verder te praten.',
         },
         {
           q: 'Een collega levert zijn gegevens steeds te laat en je gaat hem daarop aanspreken. Zet de stappen van dat gesprek in de goede volgorde.',
@@ -1959,7 +1959,7 @@ export default {
             'Vraag naar hun kijk en luister',
             'Spreek samen de volgende stap af',
           ],
-          why: 'Eerst het feit, dan het effect, dan hun kijk. Pas daarna spreek je de volgende stap samen af.',
+          why: 'Over een feit hoef je niet te twisten, dus dat is een rustig begin. Door het effect snapt hij waarom je het zegt. Vraag dan zijn kant, want misschien weet je iets nog niet. Maak je de afspraak eerder, dan los je misschien het verkeerde op.',
         },
       ],
       situation: {
@@ -2342,7 +2342,7 @@ export default {
             'Bepaal de prioriteit op gevolg en urgentie',
             'Spreek de volgende actie en een datum af',
           ],
-          why: 'Eerst leg je het vast, dan maak je het van iemand, dan bepaal je hoe belangrijk het is en wat de volgende stap is.',
+          why: 'Wat niet op de lijst staat, raakt zoek. De eigenaar komt vóór de prioriteit, want hij weet wat het probleem aanricht. En hoe dringend het is, bepaalt welke datum jullie afspreken.',
         },
       ],
       situation: {

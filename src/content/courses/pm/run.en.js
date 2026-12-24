@@ -107,7 +107,7 @@ export default {
           q: 'A project was reported green for five months and jumps to red two weeks before the deadline. What makes this so expensive?',
           options: ['By then most of the options for correcting course are gone', 'The team loses motivation because the project looked fine for so long', 'The colours can no longer be compared with those of other projects', 'Reporting the bad news takes more time than earlier updates did'],
           answer: 'By then most of the options for correcting course are gone',
-          why: 'Bad news late leaves only damage control; early it is cheap and options remain. Motivation or comparable colours do not set the price.',
+          why: 'Early on you can still move things, ask for help or do less. Two weeks before the deadline that is hardly possible, and what is still possible costs a lot. A disappointed team is a pity, but that is not where the bill comes from.',
         },
         {
           q: 'You have to tell the steering group bad news about a late delivery. In what order do you bring it?',
@@ -703,7 +703,7 @@ export default {
           q: 'Your project will cost more than the margin the steering group gave you. In an exception report you ask them how to go on. The project manager wants to keep it short and name just the extra amount. What must not be missing?',
           options: ['An overview of the hours per week, so the steering group can explain the overrun', 'The new schedule with the full task list, so the steering group reviews the plan again', 'The measures the team has already taken, with the project manager’s apology', 'The cause, the consequences, the options and your recommendation, next to the amount'],
           answer: 'The cause, the consequences, the options and your recommendation, next to the amount',
-          why: 'The steering group must be able to choose; for that it needs cause, consequences, options and a recommendation. The amount alone leaves nothing to choose, an hours or schedule overview is detail.',
+          why: 'With just an amount the steering group cannot choose: it does not know what caused it, what it means and what can still be done. Hours per week and a full task list are too much detail for that choice.',
         },
         {
           q: 'A stage has a budget of 160 thousand euros and may go at most 5% over it: the cost tolerance. The forecast comes out at 175 thousand. By how much is the forecast above that limit?',
@@ -738,15 +738,15 @@ export default {
             'Costs may deviate 10% from the budget',
             'The steering group meets on the first Tuesday of the month',
             'The end date may slip two weeks',
-            'No must-have part of the scope may drop out',
+            'Extra wishes may drop out, the must-have parts may not',
             'The project manager sends a progress report on Fridays',
           ],
           answers: [
             'Costs may deviate 10% from the budget',
             'The end date may slip two weeks',
-            'No must-have part of the scope may drop out',
+            'Extra wishes may drop out, the must-have parts may not',
           ],
-          why: 'A tolerance is a permitted deviation from the plan, such as in cost, time or scope. A meeting day and a reporting moment are not a deviation.',
+          why: 'A tolerance says how far you may deviate from the plan without asking first: in money, in time or in what you deliver. A meeting day and a report are agreements about how you keep in touch, not room to deviate.',
         },
         {
           q: 'A project has a budget (BAC) of 60 thousand euros. Each euro spent delivers just 75 cents of budgeted work: the CPI is 0.75. That stays the same until the end. What final cost (EAC) do you arrive at?',
@@ -767,7 +767,7 @@ export default {
             'A one-off overrun, such as one expensive measurement',
             'A supplier added a one-off surcharge to the work and now charges normally again',
           ],
-          why: 'That assumption fits a one-off setback. With structurally more expensive work the overrun continues and BAC divided by CPI fits.',
+          why: 'Here you calculate as if the rest of the work goes by the budget. That is right after a one-off setback. If the work stays more expensive, so will the rest. Then you divide the whole budget by the CPI: how much work each euro spent delivers.',
         },
         {
           q: 'The steering group allows your project to cost at most 10% more than budgeted. Halfway through you doubt whether you will manage. Put your steps in a sensible order.',
@@ -1114,7 +1114,7 @@ export default {
             'Implement the approved change',
             'Tell those involved that the change has been made and what it means',
           ],
-          why: 'First capture, then the impact, then the decision, then implement, and finally communicate.',
+          why: 'In the log the request does not get lost. Whoever decides has to know what it costs and brings, so you find that out first. You can only implement it after a yes. And at the end you can say what has really changed.',
         },
         {
           q: 'Every week you sort the new change requests of your project. Match each outcome, and the change log, with what belongs to it.',
@@ -1638,7 +1638,7 @@ export default {
             'Make the decision note with the question, the options, your advice and the deadline',
             'Send the agenda and the note two days before',
           ],
-          why: 'First you decide what kind of item it is, then you phrase it as a question, then you work it out and send it in time.',
+          why: 'The steering group only has to say yes or no to a decision, so first you work out what kind of item it is. The question sets which options and advice belong in the note. And with two days to read it, the members can prepare.',
         },
       ],
       situation: {
@@ -1796,7 +1796,7 @@ export default {
             'Writing the commitment on the board and checking it at the next meeting',
             'Making the task small and specific, with a clear moment',
           ],
-          why: 'Small, specific, in their own words and in public: that makes the promise theirs and it gets followed up.',
+          why: 'You start sooner on something small and clear. People who promise something aloud in front of colleagues want to live up to it. And if they know you will ask about it next week, it does not get left. An email to their boss feels like telling tales.',
         },
       ],
       situation: {
@@ -1946,9 +1946,9 @@ export default {
             ['Position', '“No more stops during the week.”'],
             ['Interest', '“We can’t miss the Thursday delivery.”'],
             ['Objective criterion', '“Let’s count how many hours the line stands still and how many deliveries we miss.”'],
-            ['BATNA', 'With no agreement maintenance risks a breakdown and production a missed delivery'],
+            ['BATNA', '“If there is no agreement, we will have the Thursday order made somewhere else.”'],
           ],
-          why: 'The position is what someone demands, the interest is why. An objective criterion is a measure both sides find fair. The BATNA is what you are left with if you do not work it out together.',
+          why: 'The position is what someone demands, the interest is why. An objective criterion is a measure both sides find fair. The BATNA is the best you can do yourself if there is no agreement. If that is expensive, it pays to keep talking.',
         },
         {
           q: 'A colleague keeps delivering his data too late and you are going to raise it with him. Put the steps of that conversation in the right order.',
@@ -1959,7 +1959,7 @@ export default {
             'Ask for their view and listen',
             'Agree the next step together',
           ],
-          why: 'First the fact, then the effect, then their view. Only then do you agree the next step together.',
+          why: 'There is no need to argue about a fact, so that is a calm start. The effect shows him why you bring it up. Then ask for his side, because there may be something you do not know. If you agree a step before that, you may solve the wrong thing.',
         },
       ],
       situation: {
@@ -2342,7 +2342,7 @@ export default {
             'Set the priority on consequence and urgency',
             'Agree the next action and a date',
           ],
-          why: 'First you record it, then you make it someone’s, then you decide how important it is and what the next step is.',
+          why: 'What is not on the list gets lost. The owner comes before the priority, because they know what harm the problem does. And how urgent it is sets the date you agree.',
         },
       ],
       situation: {
