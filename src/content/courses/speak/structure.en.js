@@ -2751,7 +2751,7 @@ export default {
       "End on a thank you, because after three points they want to go"
      ],
      "answer": "End on your request, with who does what and by when",
-     "why": "A summary helps people remember, but the crew still doesn’t know what changes today. Take questions before your close. Otherwise it is the last answer that walks out of the door, and not your request."
+     "why": "A summary helps people remember, but the crew still doesn’t know what changes today. Take questions before your close. Otherwise they walk out with the answer to the last question, and not with your request."
     }
    ],
    "practice": [

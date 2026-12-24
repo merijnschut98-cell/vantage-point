@@ -2218,7 +2218,7 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'A line assembles coffee machines in four colours. Assume a shift of 7 hours of working time (420 minutes) and a bottleneck cycle time of 60 seconds, so the line makes one machine per minute when it runs.\n\nToday it switches colour 4 times per shift, and each changeover takes 20 minutes, so 80 minutes without output. The line makes 340 machines instead of 420, more than a fifth fewer.\n\nWith 2 switches per shift (bigger batches), the loss is 40 minutes and the output 380. The price: each colour waits longer, so there is more stock of finished machines.',
+          text: 'A line assembles coffee machines in four colours. Assume a shift of 7 hours of working time (420 minutes) and a bottleneck cycle time of 60 seconds, so the line makes one machine per minute when it runs.\n\nToday it switches colour 4 times per shift, and each changeover takes 20 minutes, so 80 minutes without output. The line makes 340 machines instead of 420, almost a fifth fewer.\n\nWith 2 switches per shift (bigger batches), the loss is 40 minutes and the output 380. The price: each colour waits longer, so there is more stock of finished machines.',
         },
         ask: ['r5'],
       },
@@ -4134,7 +4134,7 @@ export default {
           why: 'You change one assumption at a time and so see which one the case really rests on. If several go wrong together you do not see that, and the analysis does not say how likely anything is.',
         },
         {
-          q: 'Which two assumptions can move an automation case the most in a real project?',
+          q: 'Which of these pairs of assumptions can move an automation case the most in a real project?',
           options: ['The price of the robot arm and the warranty', 'The energy price and the maintenance cost of the robot', 'The number of robot axes and the size of the cabinet', 'The ramp-up loss and the residual value'],
           answer: 'The ramp-up loss and the residual value',
           why: 'Ramp-up loss and residual value often decide whether the case holds. The price of the arm is simply in the quote, and energy and maintenance are smaller items.',

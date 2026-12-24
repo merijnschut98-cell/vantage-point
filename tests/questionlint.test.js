@@ -228,3 +228,13 @@ test('order: the same step twice is found with another end mark or spacing', () 
   assert.deepEqual(rules(qn(['Meet het verschil', 'Kies de oorzaak', 'Meet  het verschil.'])), ['duplicate']);
   assert.deepEqual(rules(qn(['Meet het verschil', 'Kies de oorzaak', 'Meet het verschil opnieuw'])), []);
 });
+
+test('byplace: an explanation that names an option by its place, also beside a lintOk', () => {
+  const qn = (why, extra = {}) => mc('Wat doe je nu?', ['Je belt', 'Je wacht', 'Je meet', 'Je stopt'], 'Je meet', { why, ...extra });
+  assert.ok(rules(qn('Het derde antwoord meet niets.')).includes('byplace'));
+  assert.ok(rules(qn('De eerste en vierde optie zijn goed.', { lintOk: 'om een andere reden' })).includes('byplace'));
+  assert.ok(rules(qn('Meten komt eerst.', { hint: 'Kijk naar de laatste optie.' })).includes('byplace'));
+  assert.ok(lintQuestion(qn('The last option only waits.'), { lang: 'en' }).some((f) => f.rule === 'byplace'));
+  assert.ok(!rules(qn('De eerste stap is meten; optie B uit het plan is een andere zaak. Een derde optie maakt het niet eerlijker.')).includes('byplace'));
+  assert.ok(!lintQuestion(qn('Waiting is the first choice of many.'), { lang: 'en' }).some((f) => f.rule === 'byplace'));
+});

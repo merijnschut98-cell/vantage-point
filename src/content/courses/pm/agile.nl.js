@@ -3403,7 +3403,7 @@ export default {
             'De tijd van begin tot klaar van één item',
           ],
           answer: 'De tijd van begin tot klaar van één item',
-          why: 'De tijd per stuk op één station is Lean-cyclustijd. Van aanvraag tot levering is lead time, inclusief wachten voordat het werk begint. Spreek in elk gesprek de definitie af.',
+          why: 'De tijd per stuk op één station is Lean-cyclustijd. De tijd van aanvraag tot levering is lead time, inclusief wachten voordat het werk begint. Spreek in elk gesprek de definitie af.',
         },
         {
           q: 'Een item op het bord is al twaalf dagen in behandeling en nog niet af. Welke omschrijving past bij de work item age van dat item?',

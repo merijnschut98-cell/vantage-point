@@ -1166,7 +1166,7 @@ export default {
             "“Helaas verlagen wij onze tarieven niet, ook niet voor vaste klanten.”"
           ],
           "answer": "“Als je deze week de startdatum bevestigt, kan ik naar het tarief kijken.”",
-          "why": "De startdatum in ruil voor het tarief koppelt jouw stap aan een stap van hen. 5% eraf halen geeft voor niets, “kijken wat ik kan doen” wordt als ja gehoord, en “helaas verlagen wij niet” sluit het gesprek af."
+          "why": "De startdatum laten bevestigen koppelt jouw stap aan een stap van hen. 5% van het totaal afhalen geeft weg zonder iets terug te krijgen, “ik zal kijken wat ik kan doen” wordt als ja gehoord, en “helaas verlagen wij onze tarieven niet” sluit het gesprek af."
         }
       ],
       "parts": [

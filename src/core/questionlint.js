@@ -5,7 +5,7 @@
 // A question may carry `lintOk: 'reason'` to be skipped (testgen strips that field from generated items).
 // Pure.
 
-export const RULES = ['absolute', 'length', 'offtopic', 'duplicate', 'echo', 'definition', 'shortstem', 'nobody'];
+export const RULES = ['absolute', 'length', 'offtopic', 'duplicate', 'echo', 'definition', 'shortstem', 'nobody', 'byplace'];
 
 const ABSOLUTE = {
   nl: ['altijd', 'nooit', 'alle', 'alles', 'alleen', 'precies', 'elke', 'elk', 'steeds', 'uitsluitend', 'enkel', 'verdere', 'geen enkele'],
@@ -20,6 +20,13 @@ const NOBODY = {
   // anchored at the start of the option: "negeert" or "geen verschil" inside a real option is common
   nl: /^((er is )?geen verschil|negeer|negeren|(niets|niks) doen|doe (niets|niks)|aantal (slides|pagina)|hoeveel (slides|pagina))/i,
   en: /^((there is )?no difference|ignore|ignoring|do nothing|number of (slides|pages)|how many (slides|pages))/i,
+};
+// An explanation or hint that names an option by its place ("the first answer"): the place is not the
+// same every time an option list is shown. Name the option by what it says. Only an ordinal right before
+// "answer" or "option" counts (not "a third option"); "the first" alone too often means a step, a number or a sentence.
+const PLACE = {
+  nl: /(?<!\been )\b(eerste|tweede|derde|vierde|vijfde|zesde|laatste)( (en|of) (de )?(eerste|tweede|derde|vierde|vijfde|zesde|laatste))? (antwoord|antwoorden|optie|opties)\b/i,
+  en: /(?<!\ba )\b(first|second|third|fourth|fifth|sixth|last)( (and|or) (the )?(first|second|third|fourth|fifth|sixth|last))? (answers?|options?)\b/i,
 };
 // "Wat is de eerste stap" is a decision question, not a definition question.
 const DECISION_STEM = /^(wat\s+is\s+(de|het|je|uw)\s+(eerste|beste|juiste|volgende|slimste|verstandigste|belangrijkste|grootste|eerste)\b|what\s+is\s+the\s+(first|best|right|next|smartest|most|biggest|main)\b)/i;
@@ -110,8 +117,14 @@ function lengthFinding({ options, keys, wrong }) {
 export function lintQuestion(qn, ctx = {}) {
   const lang = ctx.lang === 'en' ? 'en' : 'nl';
   const out = [];
-  if (!qn || 'lintOk' in qn) return out;
+  if (!qn) return out;
   const set = choiceSet(qn);
+  // 9. an option named by its place. Before lintOk: a reason given for another rule does not cover this one.
+  if (set || listsOf(qn).length) {
+    const by = [qn.why, qn.hint].map((x) => PLACE[lang].exec(String(x || ''))).find(Boolean);
+    if (by) out.push(finding('byplace', `an option named by its place: "${by[0]}"`));
+  }
+  if ('lintOk' in qn) return out;
   if (!set) {
     for (const list of listsOf(qn)) {
       const dup = sameText(list);

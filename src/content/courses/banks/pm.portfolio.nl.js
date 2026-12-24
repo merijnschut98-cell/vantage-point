@@ -304,6 +304,7 @@ export default {
       source: { lesson: 'pm.portfolio.balance', quote: 'voordat je rangschikt: veiligheid, wettelijke eisen, een vergunning houden' },
       kind: 'all',
       q: 'Een geneesmiddelenfabrikant reserveert capaciteit voor verplichte projecten voordat de rest wordt gerangschikt. Welke van deze verzoeken mogen terecht bovenaf? Selecteer alles wat past.',
+      lintOk: 'an audit sounds mandatory, but a customer asks for this one and no law does',
       options: [
         'De ventilatie van de oplosmiddelenopslag vervangen, wat het rapport van de inspectie vóór 1 juni eist',
         'Compressors vervangen die de leverancier na 15 jaar aanraadt, hoewel ze nog goed draaien',

@@ -71,6 +71,7 @@ export default {
       source: { lesson: 'pm.devops.tests', quote: 'Een end-to-end-test (end-to-end test) speelt een hele handeling na zoals een gebruiker die doet' },
       kind: 'all',
       q: 'Een webshop voor tuinmeubelen wil dat zijn pipeline snel blijft. Welke van deze controles passen het beste bij een unittest? Kies alles wat klopt.',
+      lintOk: 'a check worth having, but of a whole task, so an end-to-end test; the payment provider belongs to the case',
       options: [
         'Of de functie die de verzendkosten voor een pakket van 12 kg naar België berekent het juiste bedrag geeft',
         'Of een klant kan afrekenen via de betaalprovider en daarna een bevestigingsmail ontvangt',

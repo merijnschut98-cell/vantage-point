@@ -203,6 +203,7 @@ export default {
       },
       kind: 'all',
       q: 'A solar installer’s strategy is “be the fastest from signed contract to a working installation”. Its management scorecard holds the measures below. Which are orphan measures, with no arrow to this strategy? Select all that apply.',
+      lintOk: 'a second visit sounds like a quality figure; the learner has to see that it slows the installation, so it has an arrow',
       options: [
         'Days from signed contract to the first installation visit',
         'Number of cars in the managers’ lease pool',
@@ -429,6 +430,7 @@ export default {
       },
       kind: 'all',
       q: 'A manager prepares questions for the weekly review of a shipping team that missed its on-time target. Which of these are open questions? Select all that apply.',
+      lintOk: 'a closed question that sounds inviting; the loading docks belong to the case in the question',
       options: [
         'Which step of the loading takes the most time, and what happens in that step?',
         'Was the delay caused by the new carrier who started running the routes last month?',

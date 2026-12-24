@@ -618,7 +618,7 @@ export default {
         "Dat 5% van de tijd van de planners aan herwerk verloren gaat"
       ],
       "answer": "Dat er in 5% van de tijd gewerkt wordt en de rest wachten is",
-      "why": "PCE is bewerkingstijd gedeeld door doorlooptijd, dus 5% betekent dat er maar in 5% van de tijd gewerkt wordt. De eerste optie beschrijft het ketenrendement en de andere meet PCE niet."
+      "why": "PCE is bewerkingstijd gedeeld door doorlooptijd, dus 5% betekent dat er maar in 5% van de tijd gewerkt wordt. Items die in één keer goed gaan horen bij het ketenrendement; afgeronde aanvragen per week en tijd aan herwerk meten PCE ook niet."
     },
     {
       "id": "b27",

@@ -14,7 +14,7 @@
     "duplicate": 0
   },
   "eng.lines": {},
-  "eng.cost": {},
+  "eng.cost": { "byplace": 2 },
   "eng.itbasics": {},
   "eng.ot": {},
   "eng.cyber": {},

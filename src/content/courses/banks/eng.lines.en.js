@@ -455,7 +455,7 @@ export default {
       q: "A team wants to base its improvement work on the stop data of a packaging line. Which of these would make that data misleading? Select all that apply.",
       options: ["Alarm texts are stored in two languages","The clocks of the machine PLCs differ by minutes, so alarms of different machines cannot be put in order","Short stops are classified automatically from the alarm code","A stop is timed from the moment the operator presses reset, not from the moment the fault occurred","Operators pick a reason from a short, fixed list per machine"],
       answers: ["The clocks of the machine PLCs differ by minutes, so alarms of different machines cannot be put in order","A stop is timed from the moment the operator presses reset, not from the moment the fault occurred"],
-      why: "Without a common clock, a chain of alarms across machines cannot be put in order, so the first-out alarm cannot be found. Timing from the reset hides how long the line really stood still. The language of the texts, an automatic classification from the code and a short fixed list of reasons do not distort the data; the last two are how good stop data is collected.",
+      why: "Without a common clock, alarms of different machines cannot be put in order, so the first-out alarm cannot be found. Timing from the reset hides how long the line really stood still. Two languages distort nothing, and automatic classification by code and a short fixed list of reasons are how good stop data is collected.",
     },
     // ---- business ----
     {

@@ -1166,7 +1166,7 @@ export default {
             "“Sorry, we don’t lower our rates, not even for regular clients.”"
           ],
           "answer": "“If you confirm the start date this week, I can look at the fee.”",
-          "why": "The start date in return for the fee ties your step to one of theirs. Taking 5% off gives for nothing, “I’ll see what I can do” is heard as yes, and “we don’t lower our rates” closes the talk."
+          "why": "Asking them to confirm the start date ties your step to one of theirs. “5% off” gives for nothing, “I’ll see what I can do” is heard as yes, and “we don’t lower our rates” closes the talk."
         }
       ],
       "parts": [

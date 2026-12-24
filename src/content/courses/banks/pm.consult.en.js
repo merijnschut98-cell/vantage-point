@@ -312,6 +312,7 @@ export default {
       source: { lesson: 'pm.consult.humble', quote: 'A changing problem with many causes and no single fix (Schein).' },
       kind: 'all',
       q: 'Which of these client problems are more a mess than a puzzle, in Schein’s sense? Select all that apply.',
+      lintOk: 'a hard question that data can settle, so a puzzle; the forecast model is a new case for the difference',
       options: [
         'Why one packaging machine on a single line overheats in the afternoons, when sensor logs exist and one fault is suspected',
         'Merging the customer desks of two utilities, while systems, targets and managers keep changing and nobody agrees what success is',
@@ -638,6 +639,7 @@ export default {
       source: { lesson: 'pm.consult.thought', quote: 'A claim about a problem that people could disagree with.' },
       kind: 'all',
       q: 'You are choosing titles for articles. Which of these state a point of view that clients could dispute? Select all that apply.',
+      lintOk: 'a title that sounds like an opinion and that nobody can disagree with, which is the mistake the lesson warns about',
       options: [
         'Waiting times fall faster when the discharge planner reports to the ward, not to the bed office',
         'Why operational excellence matters more than ever in a sector under pressure',
@@ -660,6 +662,7 @@ export default {
       source: { lesson: 'pm.consult.thought', quote: 'built on your own anonymised cases and budgeted as time' },
       kind: 'all',
       q: 'You want to write an article about a project at a regional bus operator, the only one in its province with an electric depot. Which details in your draft would still make the client recognisable, even with its name left out? Select all that apply.',
+      lintOk: 'the cause feels like the most private detail, but it points to nobody; the break rosters belong to the case',
       options: [
         'That it is the sole operator in its province with an electric depot',
         'That late departures fell by about a third in five months',
