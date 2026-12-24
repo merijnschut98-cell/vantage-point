@@ -499,7 +499,7 @@ export default {
       said: 'What engineers say: “Keep that bearing, don’t bin it. I want to see the track before anyone says what caused it.”',
       recall: [
         {
-          q: 'A pump failure stops a non-bottleneck unit for 3 hours and costs €6,000. The site investigates the root cause (RCFA) for a safety event, over €10,000, a bottleneck stop over four hours or a repeat failure. It is the third time this year; nobody is hurt. What applies?',
+          q: 'A pump fails for the third time this year: €6,000 in costs, 3 hours down, no bottleneck, nobody hurt. The plant investigates the root cause (RCFA) for a safety event, over €10,000, a bottleneck stop over four hours or a repeat failure. What applies?',
           options: [
             'An RCFA is needed: a repeat failure is a trigger in itself',
             'No RCFA: it costs less than €10,000',
@@ -698,7 +698,7 @@ export default {
       said: 'What engineers say: “Beta 2.3 on five failures? Show me the interval before you show me a replacement interval.”',
       recall: [
         {
-          q: 'The failure ages are sorted, given median ranks and plotted as a straight line on Weibull paper. What do you read from that line?',
+          q: 'You sort the ages at which parts failed and estimate for each age what share has failed by then (the median rank). On Weibull paper those points form a straight line. What do you read from it?',
           options: [
             'Eta from the slope, beta from the age at 63.2%',
             'Beta from the slope, eta from the age at 63.2%',
@@ -1158,7 +1158,7 @@ export default {
           why: 'The failure mode describes what fails, the effect sets the consequence, and the cause sets the likelihood and points to the task.',
         },
         {
-          q: 'Why do many sites score an equipment FMECA on their own criticality matrix?',
+          q: 'In an FMECA you list how an installation can fail, with a score for how bad that is. Why do many plants use their own criticality matrix for it?',
           options: [
             'So the FMECA and the asset ranking share a language',
             'Because IEC 60812 prescribes that matrix',
@@ -1578,12 +1578,12 @@ export default {
           q: 'You use risk in euros to decide whether an intervention on an asset pays off. In what order do you work it out?',
           kind: 'order',
           items: [
-            'Estimate how much risk there is per year now, without the intervention',
-            'Estimate how much of that risk remains per year after the intervention',
-            'Turn the price of the intervention into an amount per year',
-            'Compare the gap between both risks with that yearly amount',
+            'Estimate the risk per year without the intervention',
+            'Estimate what part of that risk remains after the intervention',
+            'Subtract the two: that is the risk the intervention removes per year',
+            'Compare what you remove with the cost of the intervention per year',
           ],
-          why: 'First you know how much risk there is now and how much stays, then you convert the price to an amount per year, and only then you compare what you remove with what it costs.',
+          why: 'First the risk now, then what remains of it. The difference is what the intervention brings in per year. If that is more than its price, turned into an amount per year, it pays off.',
         },
         {
           q: 'An analyst reports a risk of €18,437 a year, derived from a health index full of estimates. What is the most honest way to put that?',
@@ -1986,7 +1986,7 @@ export default {
           q: 'You test a standby pump at an interval of 2 × the MTBF × the unavailability you accept. The MTBF is 10 years. What happens to the interval if the plant accepts 4% instead of 2% unavailability?',
           options: [
             'The interval stays the same: the MTBF is unchanged',
-            'The interval becomes twice as short',
+            'The interval becomes half as long',
             'The interval becomes twice as long',
             'The interval becomes ten times as long',
           ],

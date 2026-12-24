@@ -499,7 +499,7 @@ export default {
       said: 'Wat engineers zeggen: “Bewaar dat lager, gooi het niet weg. Ik wil de loopbaan zien voordat iemand zegt wat de oorzaak was.”',
       recall: [
         {
-          q: 'Een pompstoring legt een unit die geen knelpunt is 3 uur stil en kost €6.000. De site doet een grondoorzaakanalyse (RCFA) bij een veiligheidsincident, meer dan €10.000, een knelpuntstop van meer dan vier uur of een herhaalstoring. Dit is de derde keer dit jaar, niemand is gewond. Wat geldt?',
+          q: 'Een pomp valt voor de derde keer dit jaar uit: €6.000 kosten, 3 uur stilstand, geen knelpunt, geen gewonden. De fabriek onderzoekt de grondoorzaak (RCFA) bij een veiligheidsincident, meer dan €10.000, een knelpuntstop boven vier uur of een herhaalstoring. Wat geldt?',
           options: [
             'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
             'Geen RCFA: het kost minder dan €10.000',
@@ -703,7 +703,7 @@ export default {
       said: 'Wat engineers zeggen: “Bèta 2,3 op vijf storingen? Laat me eerst het interval zien, dan pas een vervanginterval.”',
       recall: [
         {
-          q: 'De faalleeftijden zijn gesorteerd, van mediaanrangen voorzien en als rechte lijn op Weibull-papier gezet. Wat lees je van die lijn af?',
+          q: 'Je sorteert de leeftijden waarop onderdelen faalden en schat bij elke leeftijd welk deel dan kapot is (de mediaanrang). Op Weibull-papier vormen die punten een rechte lijn. Wat lees je daarvan af?',
           options: [
             'Èta uit de helling, bèta uit de leeftijd bij 63,2%',
             'Bèta uit de helling, èta uit de leeftijd bij 63,2%',
@@ -1163,7 +1163,7 @@ export default {
           why: 'De faalwijze beschrijft wat faalt, het effect bepaalt het gevolg en de oorzaak bepaalt de kans en wijst naar de taak.',
         },
         {
-          q: 'Waarom scoren veel sites een installatie-FMECA op hun eigen kritikaliteitsmatrix?',
+          q: 'In een FMECA zet je op een rij hoe een installatie kan falen, met een score voor hoe erg dat is. Waarom gebruiken veel fabrieken daarvoor hun eigen kritikaliteitsmatrix?',
           options: [
             'Zodat de FMECA en de assetranking dezelfde taal spreken',
             'Omdat IEC 60812 die matrix voorschrijft',
@@ -1578,12 +1578,12 @@ export default {
           q: 'Je beslist met risico in euro’s of een ingreep aan een asset loont. In welke volgorde reken je?',
           kind: 'order',
           items: [
-            'Schat hoeveel risico er nu per jaar is, zonder de ingreep',
-            'Schat hoeveel van dat risico na de ingreep per jaar overblijft',
-            'Reken de prijs van de ingreep om naar een bedrag per jaar',
-            'Vergelijk het verschil tussen beide risico’s met dat jaarbedrag',
+            'Schat het risico per jaar zonder de ingreep',
+            'Schat welk deel van dat risico na de ingreep overblijft',
+            'Trek die twee van elkaar af: zoveel risico neemt de ingreep per jaar weg',
+            'Vergelijk wat je wegneemt met de kosten van de ingreep per jaar',
           ],
-          why: 'Eerst weet je hoeveel risico er nu is en hoeveel er overblijft, dan zet je de prijs om naar een bedrag per jaar, en pas dan vergelijk je wat je wegneemt met wat het kost.',
+          why: 'Eerst het risico van nu, dan wat ervan overblijft. Het verschil is wat de ingreep per jaar oplevert. Is dat meer dan de prijs van de ingreep, omgerekend naar een bedrag per jaar, dan loont hij.',
         },
         {
           q: 'Een analist meldt een risico van €18.437 per jaar, afgeleid uit een health index vol schattingen. Wat is de eerlijkste manier om dat te zeggen?',
@@ -3341,7 +3341,7 @@ export default {
             ['Contante waarde', 'Wat een toekomstige uitgave vandaag waard is'],
             ['Equivalente jaarkosten', 'Levensduurkosten omgerekend naar een jaarbedrag'],
           ],
-          why: 'De discontovoet rekent terug, de contante waarde is het resultaat, en jaarkosten maken optie met een andere levensduur vergelijkbaar.',
+          why: 'De discontovoet rekent terug, de contante waarde is het resultaat, en jaarkosten maken opties met een verschillende levensduur vergelijkbaar.',
         },
       ],
       situation: {
