@@ -126,7 +126,7 @@ export default {
           why: 'Kleinverbruik gaat tot en met 3 × 80 A en hangt aan de LS-kabel in de straat. Een eigen kabel uit het netstation of een MS-aansluiting is grootverbruik.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een klant wil een aansluiting en leest de informatie van de netbeheerder. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Kleinverbruik', 'Tot en met 3 × 80 A, aan de LS-kabel in de straat'],
@@ -139,7 +139,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van een aanvraag op volgorde, van eerst naar laatst.',
+          q: 'Een klant wil een nieuwe aansluiting. Zet op volgorde wat er gebeurt, van eerst naar laatst.',
           kind: 'order',
           items: [
             'De klant dient een complete aanvraag in',
@@ -249,7 +249,7 @@ export default {
       said: 'Wat engineers zeggen: “Het ontwerp ligt er sinds maart. We wachten op de gemeente, en daarna heeft de trafo 30 weken levertijd.”',
       recall: [
         {
-          q: 'De vergunning duurt 6 weken en het materiaal 14 weken. Beide kunnen starten zodra het ontwerp vastligt. Hoe lang duurt dat stuk van de keten dan?',
+          q: 'Voor een verzwaring duurt de vergunning 6 weken en het materiaal 14 weken. Beide kunnen starten zodra het ontwerp vastligt. Hoeveel weken daarna kan de uitvoering op z’n vroegst beginnen?',
           options: ['Zo’n 6 weken, de snelste van de twee bepaalt het tempo', 'Zo’n 14 weken, de langste stap bepaalt het tempo', 'Zo’n 20 weken, de tijden tellen op', 'Zo’n 10 weken, het gemiddelde van de twee'],
           answer: 'Zo’n 14 weken, de langste stap bepaalt het tempo',
           why: 'Stappen die naast elkaar lopen kosten alleen de tijd van de langste. Pas als ze na elkaar komen, tellen ze op.',
@@ -269,13 +269,13 @@ export default {
           why: 'Het GIS klopt dan niet meer met wat er in de grond ligt.',
         },
         {
-          q: 'Je volgt tien orders. Wat leg je per stap vast?',
-          options: ['Kosten en afwijking van de begroting van de stap', 'Wie de stap deed en wanneer die klaar was', 'Einddatum en of de stap op tijd klaar was', 'Wachttijd en werktijd van de order'],
-          answer: 'Wachttijd en werktijd van de order',
+          q: 'Je wilt weten waarom aansluitorders zo lang duren en volgt er tien door alle stappen. Wat noteer je bij elke stap?',
+          options: ['Kosten en afwijking van de begroting van de stap', 'Wie de stap deed en wanneer die klaar was', 'Einddatum en of de stap op tijd klaar was', 'Hoe lang de order wachtte en hoe lang eraan gewerkt is'],
+          answer: 'Hoe lang de order wachtte en hoe lang eraan gewerkt is',
           why: 'Doorlooptijd is vooral wachten; dat zie je alleen als je het per stap meet.',
         },
         {
-          q: 'Zet de grote stappen van de keten op volgorde, van offerte tot afsluiting.',
+          q: 'Een netbeheerder maakt een nieuwe aansluiting. Zet de grote stappen op volgorde.',
           kind: 'order',
           items: [
             'Offerte en contract',
@@ -603,12 +603,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen voor een eerlijke datum op volgorde.',
+          q: 'Een klant vraagt wanneer zijn aansluiting klaar is. Je wilt een eerlijke datum geven en ervan leren. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'Kijk hoe lang vergelijkbare orders de afgelopen kwartalen echt duurden',
             'Noem een datum die je in zo’n acht op de tien gevallen haalt',
-            'Laat de klant de status van zijn order zelf zien',
+            'Laat de klant tot die datum de status van zijn order zelf zien',
             'Meet achteraf hoeveel van de toegezegde datums gehaald zijn',
           ],
           why: 'Een datum baseer je op gemeten doorlooptijd, liefst met een status die de klant zelf ziet. Achteraf meet je de leverbetrouwbaarheid, zodat je ervan leert.',
@@ -748,7 +748,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke hefboom aan wat hij oplevert.',
+          q: 'Een netbeheerder heeft meer werk dan zijn monteurs aankunnen. Wat levert elke maatregel op?',
           kind: 'match',
           pairs: [
             ['Bundelen', 'Eén keer graven, schakelen en vergunnen'],
@@ -1029,7 +1029,7 @@ export default {
       said: 'Wat engineers zeggen: “De brief naar de klanten is al weg, maar het schakelmoment is eruit. Dan bellen we alle 80 adressen opnieuw.”',
       recall: [
         {
-          q: 'Een manager ziet dat de schedule compliance van een regio hoog is. Wat is de beste conclusie die daaruit te trekken is?',
+          q: 'In een regio is bijna alles wat in de weekplanning stond ook zo gedaan: de schedule compliance is hoog. Wat is de beste conclusie voor een manager?',
           kind: 'best',
           options: ['Dat de planning realistisch was, niet dat ploegen harder werkten', 'Dat de ploegen harder werkten dan de ploegen in andere regio’s', 'Dat er weinig spoedwerk was en dat storingen uitbleven', 'Dat de klanten tevreden zijn over de planning van de regio'],
           answer: 'Dat de planning realistisch was, niet dat ploegen harder werkten',
@@ -1037,7 +1037,7 @@ export default {
           why: 'Schedule compliance zegt welk deel van de ingeplande klussen volgens plan is gedaan. Een hoog getal laat dus zien dat de planning klopte met wat kon. Weinig spoedwerk kan daarbij geholpen hebben, maar dat mag je pas concluderen als je ook de storingscijfers van de regio ziet.',
         },
         {
-          q: 'Een ploegleider ziet een betere volgorde voor de klussen van volgende week, maar dat is een bevroren week. Mag de ploegleider het plan wijzigen?',
+          q: 'Het plan voor volgende week ligt vast, een “bevroren week”. Een ploegleider ziet een betere volgorde voor de klussen. Mag hij het plan wijzigen?',
           hint: 'Waarom wordt een plan bevroren, en wat gaat er verloren als elk beter idee het nog mag veranderen?',
           options: ['Ja, binnen de week mag de ploegleider zelf herschikken wat past', 'Alleen bij echte nood; anders blijft het plan zoals aangekondigd', 'Nee, maar klussen mogen van dag wisselen als de uren gelijk blijven', 'Ja, als de klant van de klus daarmee akkoord is'],
           answer: 'Alleen bij echte nood; anders blijft het plan zoals aangekondigd',
@@ -1065,7 +1065,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de planlagen op volgorde, van grof naar fijn.',
+          q: 'Een netbeheerder plant het veldwerk in lagen, van ver vooruit tot heel precies. Zet de lagen op volgorde, van grof naar fijn.',
           kind: 'order',
           items: [
             'Jaarplan met projecten en budgetten',
@@ -1188,7 +1188,7 @@ export default {
       said: 'Wat engineers zeggen: “We stonden er om half acht, maar de schakelmonteur kwam om tien uur. Twee uur koffie voor vier man.”',
       recall: [
         {
-          q: 'Een ploeg verhoogt zijn wrench time zonder dat er monteurs bij komen. Wat is de beste omschrijving van wat dat de netbeheerder oplevert?',
+          q: 'Een ploeg besteedt voortaan een groter deel van de dienst aan echt handwerk (wrench time), zonder extra monteurs. Wat levert dat de netbeheerder op?',
           options: ['Minder werk, omdat monteurs dan sneller moeten doorwerken', 'Hetzelfde werk, maar met meer controle op de monteurs', 'Meer werk met dezelfde mensen, dus minder extra monteurs nodig', 'Meer werk, maar pas na het werven van extra monteurs'],
           answer: 'Meer werk met dezelfde mensen, dus minder extra monteurs nodig',
           why: 'Wrench time is het deel van de dienst dat een monteur echt handwerk doet. Wie dat deel laat stijgen, krijgt meer werk uit dezelfde mensen: winst die sneller komt dan werven.',
@@ -1200,7 +1200,7 @@ export default {
           why: 'Reistijd los je op in de planning, niet in het tempo van de monteur.',
         },
         {
-          q: 'De regio wil een multimomentopname invoeren, maar monteurs ervaren meten snel als controle. Hoe pak je het aan?',
+          q: 'De regio wil op willekeurige momenten noteren wat monteurs aan het doen zijn, een multimomentopname. Monteurs zien dat als controle. Hoe pak je het aan?',
           options: ['Als persoonlijke beoordeling per monteur voor het functioneringsgesprek', 'In het geheim, zodat de ploeg zich niet anders gaat gedragen', 'Met de ploeg, anoniem, gericht op obstakels en niet op mensen', 'Eerst bij de traagste ploegen, daar is de winst het grootst'],
           answer: 'Met de ploeg, anoniem, gericht op obstakels en niet op mensen',
           why: 'Het doel is obstakels vinden; als het voelt als controle, krijg je verzet en geen eerlijke data.',
@@ -1369,7 +1369,7 @@ export default {
           why: 'CAIDI is de duur per onderbreking; zelfde frequentie, langere duur, dus SAIDI = SAIFI × CAIDI stijgt ook met 25%.',
         },
         {
-          q: 'Na vrijschakelen en omschakelen: welke klanten wachten nog op de reparatie?',
+          q: 'Na een kabelfout is het kapotte stuk vrijgeschakeld en is de ring omgeschakeld. Welke klanten wachten nu nog op de reparatie?',
           options: ['Alle klanten op de streng, tot de reparatie klaar is', 'Klanten op de naburige ring waar het openpunt dichtging', 'Niemand meer, zodra het schakelen klaar is', 'Alleen klanten binnen het vrijgeschakelde deel'],
           answer: 'Alleen klanten binnen het vrijgeschakelde deel',
           why: 'Alles buiten de twee open schakelaars kan van de ene of de andere kant gevoed worden.',
@@ -1724,7 +1724,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke drijfveer van vervanging aan wat je ermee doet.',
+          q: 'Een netbeheerder vervangt onderdelen van zijn net om drie redenen. Wat doe je bij elke reden?',
           kind: 'match',
           pairs: [
             ['Conditie', 'Inspecteren of vervangen op grond van metingen en storingen'],
@@ -1884,7 +1884,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een netbeheerder kijkt terug op een jaar storingen en zoekt wat opvalt. Welke uitleg hoort bij welke term?',
           kind: 'match',
           pairs: [
             ['Herhaalstoring', 'Dezelfde faalwijze op dezelfde asset die terugkomt'],
@@ -2039,13 +2039,13 @@ export default {
           why: 'Congestiemanagement stuurt afname of invoeding op piekmomenten met contracten of betaalde flexibiliteit, zodat er meer klanten op een vol net passen. Verzwaren is wat het overbrugt.',
         },
         {
-          q: 'Zet de dagelijkse cyclus van het congestieteam op volgorde.',
+          q: 'Het congestieteam van een netbeheerder doorloopt voor elke dag dezelfde ronde. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'Prognose voor morgen maken',
             'Beslissen of er een tekort is',
             'Flexibiliteit inkopen of afroepen',
-            'De belasting in de gaten houden',
+            'Op de dag zelf de belasting volgen: is de inkoop genoeg?',
             'Achteraf controleren of de klant leverde en afrekenen',
           ],
           why: 'Het team begint met de prognose, beslist over een tekort, koopt flexibiliteit in of roept af, houdt de belasting in de gaten en controleert achteraf de levering.',
@@ -2053,7 +2053,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk middel aan hoe het werkt.',
+          q: 'Een onderstation dreigt in de drukke uren te vol te raken. Hoe werkt elk van deze middelen?',
           kind: 'match',
           pairs: [
             ['Redispatch', 'Productie of verbruik verschuiven van binnen naar buiten het congestiegebied'],
@@ -2214,13 +2214,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van het congestieonderzoek op volgorde.',
+          q: 'Een onderstation krijgt meer aanvragen dan het aankan. De netbeheerder onderzoekt of congestiemanagement kan helpen. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'Het onderzoek wordt aangekondigd en klanten worden om flexibel vermogen gevraagd',
             'Klanten met een aansluiting boven 500 kW bieden vrijwillig aan',
             'Bij te weinig aanbod volgt verplichte deelname',
-            'Het rapport zegt of congestiemanagement ruimte vrijmaakt, en tot wanneer',
+            'Het rapport zegt of dat vermogen samen genoeg ruimte geeft, en tot wanneer',
           ],
           why: 'Eerst kondigt de netbeheerder het onderzoek aan en bieden klanten vrijwillig aan. Pas bij te weinig aanbod volgt verplichte deelname, en het rapport zegt wat er uitkomt.',
         },
@@ -2349,7 +2349,7 @@ export default {
           why: 'Wat een klant zonder afroep had gedaan, meet je niet; je schat het, en wie de dagen ervoor meer afneemt, lijkt meer te leveren.',
         },
         {
-          q: 'Een partij geeft in een vol gebied eerst veel invoeding op en wordt daarna betaald om die weer terug te nemen. Wat is hier aan de hand?',
+          q: 'Het net in een gebied is vol. Een bedrijf meldt eerst dat het daar veel gaat invoeden, en krijgt daarna geld om toch minder in te voeden. Wat is hier aan de hand?',
           options: ['Inc-dec: betaald worden voor een knelpunt dat je zelf veroorzaakte', 'Een gewone redispatchbieding: de partij levert flexibiliteit', 'Een baselinefout: de baseline van de partij is te laag vastgesteld', 'Een intraday-aanpassing van de prognose door de desk'],
           answer: 'Inc-dec: betaald worden voor een knelpunt dat je zelf veroorzaakte',
           why: 'Eerst veel opgeven in een vol gebied, dan geld krijgen om het terug te nemen; regels en toezicht moeten dat voorkomen.',
@@ -2376,7 +2376,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een netbeheerder betaalt een klant om even minder af te nemen en controleert dat later. Welke uitleg hoort bij welk begrip?',
           kind: 'match',
           pairs: [
             ['Baseline', 'Wat de klant zonder afroep zou hebben afgenomen of ingevoed'],
@@ -2524,7 +2524,7 @@ export default {
           why: 'Het doel is klanten eerder aansluiten; uitgaven zonder vrijgespeelde MW leveren niets op.',
         },
         {
-          q: 'Welke dingen weegt de afweging over congestiemanagement tegelijk? Kies alles wat past.',
+          q: 'Een netbeheerder wil een vol station helpen door klanten op drukke uren te laten schuiven. Welke dingen weegt hij daarbij tegelijk? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De kosten per vrijgespeelde MW', 'De naam van de CSP die de flexibiliteit levert', 'De zekerheid van de flexibiliteit op het piekmoment', 'Hoeveel reserve het net overhoudt'],
           answers: ['De kosten per vrijgespeelde MW', 'De zekerheid van de flexibiliteit op het piekmoment', 'Hoeveel reserve het net overhoudt'],
@@ -2533,7 +2533,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een station is vol en de verzwaring komt pas over een paar jaar. Welke uitleg hoort bij welk begrip?',
           kind: 'match',
           pairs: [
             ['Overbruggingsperiode', 'De tijd tot de verzwaring klaar is'],

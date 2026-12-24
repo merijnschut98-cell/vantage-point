@@ -126,7 +126,7 @@ export default {
           why: 'Small consumption goes up to and including 3 × 80 A and hangs on the LV cable in the street. A cable of its own from the substation or an MV connection is large consumption.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A customer wants a connection and reads the grid operator’s information. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Small consumption', 'Up to and including 3 × 80 A, on the LV cable in the street'],
@@ -139,7 +139,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of a request in order, first to last.',
+          q: 'A customer wants a new connection. Put what happens in order, from first to last.',
           kind: 'order',
           items: [
             'The customer submits a complete request',
@@ -249,7 +249,7 @@ export default {
       said: 'What engineers say: “The design’s been ready since March. We’re waiting on the municipality, and then the transformer has a 30-week delivery time.”',
       recall: [
         {
-          q: 'The permit takes 6 weeks and the materials 14 weeks. Both can start as soon as the design is fixed. How long does that stretch of the chain take?',
+          q: 'For a reinforcement the permit takes 6 weeks and the materials 14 weeks. Both can start as soon as the design is fixed. How many weeks after that can the work begin at the earliest?',
           options: ['About 6 weeks, the quicker of the two sets the pace', 'About 14 weeks, the longest step sets the pace', 'About 20 weeks, the times add up', 'About 10 weeks, the average of the two'],
           answer: 'About 14 weeks, the longest step sets the pace',
           why: 'Steps that run side by side cost only the time of the longest one. Only when they come one after the other do they add up.',
@@ -269,13 +269,13 @@ export default {
           why: 'The GIS no longer matches what is in the ground.',
         },
         {
-          q: 'Following ten orders, what should you record per step?',
-          options: ['Cost and deviation from budget of the step', 'Who did the step and when it was finished', 'End date and whether the step finished on time', 'Waiting time and working time of the order'],
-          answer: 'Waiting time and working time of the order',
+          q: 'You want to know why connection orders take so long, and you follow ten of them through every step. What do you note at each step?',
+          options: ['Cost and deviation from budget of the step', 'Who did the step and when it was finished', 'End date and whether the step finished on time', 'How long it waited and how long work was done'],
+          answer: 'How long it waited and how long work was done',
           why: 'Lead time is mostly waiting; you only see that if you measure it per step.',
         },
         {
-          q: 'Put the main steps of the chain in order, from quote to close-out.',
+          q: 'A grid operator makes a new connection. Put the main steps in order.',
           kind: 'order',
           items: [
             'Quote and contract',
@@ -603,12 +603,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps for an honest date in order.',
+          q: 'A customer asks when the connection will be ready. You want to give an honest date and learn from it. Put the steps in order.',
           kind: 'order',
           items: [
             'Look at how long comparable orders really took in past quarters',
             'Give a date you meet in about eight cases out of ten',
-            'Let the customer see the status of the order themselves',
+            'Until that date, let the customer see the status of the order',
             'Afterwards, measure how many of the promised dates were met',
           ],
           why: 'You base a date on measured lead time, preferably with a status the customer can see themselves. Afterwards you measure delivery reliability, so you learn from it.',
@@ -748,7 +748,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each lever to what it delivers.',
+          q: 'A grid operator has more work than its technicians can handle. What does each measure deliver?',
           kind: 'match',
           pairs: [
             ['Bundling', 'Digging, switching and permits once'],
@@ -1029,7 +1029,7 @@ export default {
       said: 'What engineers say: “The letter to the customers has gone, but the switching slot is out. Now we call all 80 addresses again.”',
       recall: [
         {
-          q: 'A manager sees that the schedule compliance of a region is high. What is the best conclusion that can be drawn from that?',
+          q: 'In a region almost everything in the weekly plan was done as planned: schedule compliance is high. What is the best conclusion for a manager?',
           kind: 'best',
           options: ['That the plan was realistic, not that the crews worked harder', 'That the crews worked harder than the crews in other regions', 'That there was little break-in work and faults stayed away', 'That the customers are happy with the plan of the region'],
           answer: 'That the plan was realistic, not that the crews worked harder',
@@ -1037,7 +1037,7 @@ export default {
           why: 'Schedule compliance says what share of the planned jobs was done as planned. So a high number shows that the plan matched what was possible. Little emergency work may have helped, but you can only conclude that once you also see the fault figures of the region.',
         },
         {
-          q: 'A crew leader sees a better order for next week’s jobs, but it is a frozen week. May the crew leader change the plan?',
+          q: 'The plan for next week is fixed, a “frozen week”. A crew leader sees a better order for the jobs. May the crew leader change the plan?',
           hint: 'Why is a plan frozen at all, and what is lost if every better idea can still change it?',
           options: ['Yes, within the week the crew leader may rearrange what fits', 'Only for a real emergency; otherwise the plan stays as announced', 'No, but jobs may swap days as long as the hours stay the same', 'Yes, if the customer of the job agrees'],
           answer: 'Only for a real emergency; otherwise the plan stays as announced',
@@ -1065,7 +1065,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the planning layers in order, from coarse to fine.',
+          q: 'A grid operator plans its field work in layers, from far ahead to very detailed. Put the layers in order, from coarse to fine.',
           kind: 'order',
           items: [
             'Annual plan with projects and budgets',
@@ -1188,7 +1188,7 @@ export default {
       said: 'What engineers say: “We were there at half past seven, but the switching technician came at ten. Two hours of coffee for four men.”',
       recall: [
         {
-          q: 'A crew raises its wrench time without any technicians being added. What is the best description of what that delivers for the grid operator?',
+          q: 'A crew now spends a larger share of the shift on real hands-on work (wrench time), without extra technicians. What does that deliver for the grid operator?',
           options: ['Less work, because technicians then have to work faster', 'The same work, but with more control over the technicians', 'More work with the same people, so fewer recruits are needed', 'More work, but after recruiting extra technicians first'],
           answer: 'More work with the same people, so fewer recruits are needed',
           why: 'Wrench time is the share of the shift in which a technician does real hands-on work. Raising that share gets more work out of the same people: a gain that comes faster than recruiting.',
@@ -1200,7 +1200,7 @@ export default {
           why: 'Travel time is solved in the planning, not in the technician’s pace.',
         },
         {
-          q: 'The region wants to introduce work sampling, but technicians quickly experience measuring as control. How do you go about it?',
+          q: 'The region wants to note at random moments what technicians are doing, known as work sampling. Technicians see it as being checked up on. How do you go about it?',
           options: ['As a personal assessment per technician for the performance review', 'Secretly, so the crew does not change its behaviour', 'With the crew, anonymously, aimed at obstacles and not at people', 'First at the slowest crews, where the gain is biggest'],
           answer: 'With the crew, anonymously, aimed at obstacles and not at people',
           why: 'The aim is to find obstacles; if it feels like control, you get resistance and no honest data.',
@@ -1369,7 +1369,7 @@ export default {
           why: 'CAIDI is duration per interruption; same frequency, longer duration, so SAIDI = SAIFI × CAIDI rises by 25% too.',
         },
         {
-          q: 'After isolation and switching, which customers still wait for the repair?',
+          q: 'After a cable fault the damaged section has been isolated and the ring has been switched over. Which customers are now still waiting for the repair?',
           options: ['All customers on the feeder, until the repair', 'Customers on the neighbouring ring', 'Nobody, once the switching is done', 'Only those inside the isolated section'],
           answer: 'Only those inside the isolated section',
           why: 'Everything outside the two open switches can be fed from one side or the other.',
@@ -1724,7 +1724,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each driver of replacement to what you do with it.',
+          q: 'A grid operator replaces parts of its grid for three reasons. What do you do for each reason?',
           kind: 'match',
           pairs: [
             ['Condition', 'Inspect or replace on the basis of measurements and outages'],
@@ -1884,7 +1884,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'A grid operator looks back on a year of outages to see what stands out. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Repeat outage', 'The same failure mode on the same asset coming back'],
@@ -2039,13 +2039,13 @@ export default {
           why: 'Congestion management steers consumption or feed-in at peak moments with contracts or paid flexibility, so more customers fit on a full grid. Reinforcing is what it bridges.',
         },
         {
-          q: 'Put the daily cycle of the congestion team in order.',
+          q: 'The congestion team of a grid operator goes through the same round for every day. Put the steps in order.',
           kind: 'order',
           items: [
             'Make the forecast for tomorrow',
             'Decide whether there is a shortfall',
             'Buy or call off flexibility',
-            'Watch the load',
+            'On the day itself, watch the load: was enough bought?',
             'Afterwards check whether the customer delivered and settle',
           ],
           why: 'The team starts with the forecast, decides on a shortfall, buys or calls off flexibility, watches the load and afterwards checks the delivery.',
@@ -2053,7 +2053,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each means to how it works.',
+          q: 'A substation is about to become too full in the busy hours. How does each of these means work?',
           kind: 'match',
           pairs: [
             ['Redispatch', 'Shifting generation or consumption from inside to outside the congestion area'],
@@ -2214,13 +2214,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of the congestion study in order.',
+          q: 'A substation gets more applications than it can handle. The grid operator studies whether congestion management can help. Put the steps in order.',
           kind: 'order',
           items: [
             'The study is announced and customers are asked for flexible capacity',
             'Customers with a connection above 500 kW offer voluntarily',
             'If the offer is too small, mandatory participation follows',
-            'The report says whether congestion management frees up room, and until when',
+            'The report says whether all that capacity gives enough room, and until when',
           ],
           why: 'First the operator announces the study and customers offer voluntarily. Only if the offer is too small does mandatory participation follow, and the report says what comes out.',
         },
@@ -2349,7 +2349,7 @@ export default {
           why: 'What a customer would have done without the call-off cannot be measured; you estimate it, and whoever takes more on the days before seems to deliver more.',
         },
         {
-          q: 'In a full area, a party first declares a lot of feed-in and is then paid to take it back. What is going on here?',
+          q: 'The grid in an area is full. A company first reports that it will feed in a lot there, and then gets money to feed in less after all. What is going on here?',
           options: ['Inc-dec: being paid for a bottleneck you caused yourself', 'An ordinary redispatch bid: the party provides flexibility', 'A baseline error: the party’s baseline was set too low', 'An intraday adjustment of the forecast by the desk'],
           answer: 'Inc-dec: being paid for a bottleneck you caused yourself',
           why: 'First declare a lot in a full area, then get money to take it back; rules and oversight must prevent that.',
@@ -2376,7 +2376,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each concept to what it is.',
+          q: 'A grid operator pays a customer to draw less for a while and checks it afterwards. Which explanation goes with which concept?',
           kind: 'match',
           pairs: [
             ['Baseline', 'What the customer would have consumed or fed in without a call-off'],
@@ -2524,7 +2524,7 @@ export default {
           why: 'The goal is connecting customers sooner; spending without MW released brings nothing.',
         },
         {
-          q: 'Which things does the trade-off on congestion management weigh at the same time? Select all that apply.',
+          q: 'A grid operator wants to help a full substation by having customers shift in busy hours. Which things does it weigh at the same time? Select all that apply.',
           kind: 'all',
           options: ['The cost per released MW', 'The name of the CSP that supplies the flexibility', 'The certainty of the flexibility at the peak moment', 'How much reserve the grid keeps'],
           answers: ['The cost per released MW', 'The certainty of the flexibility at the peak moment', 'How much reserve the grid keeps'],
@@ -2533,7 +2533,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each concept to what it is.',
+          q: 'A substation is full and the reinforcement is still a few years away. Which explanation goes with which concept?',
           kind: 'match',
           pairs: [
             ['Bridging period', 'The time until the reinforcement is ready'],
