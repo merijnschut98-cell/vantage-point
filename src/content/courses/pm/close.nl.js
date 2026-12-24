@@ -975,7 +975,7 @@ export default {
           "why": "Een bandbreedte met aannames laat zien wat je weet en wat niet. De controller kan elke aanname zelf checken; een schijnzeker bedrag valt bij de eerste vraag om."
         },
         {
-          "q": "Door je project kan een lijn die alles verkoopt wat ze maakt 5 uur per week extra draaien, 40 weken per jaar. Elk uur levert na de variabele kosten 320 euro op. Het effect moet opbouwen: het eerste jaar haal je 60%. Wat is de waarde in het eerste jaar?",
+          "q": "Door je project draait een lijn die alles verkoopt 5 uur per week extra, 40 weken per jaar. Elk uur levert na de variabele kosten 320 euro op. Het eerste jaar haal je pas 60% van dat effect. Hoeveel levert dat eerste jaar op?",
           "options": [
             "64.000 euro",
             "25.600 euro",
@@ -1011,20 +1011,20 @@ export default {
       ],
       "practice": [
         {
-          "q": "Je project levert allerlei effecten op. Welke daarvan zijn eenmalig? Kies alle juiste antwoorden.",
+          "q": "Je project levert de klant op verschillende manieren geld op. Sommige dingen leveren één keer iets op, andere elk jaar opnieuw. Welke zijn eenmalig? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Minder overwerk",
             "Minder voorraad",
             "Een ploeg minder",
             "Een investering die niet meer nodig is",
-            "Minder verloren klantminuten per jaar"
+            "Minder geld kwijt aan klachten"
           ],
           "answers": [
             "Minder voorraad",
             "Een investering die niet meer nodig is"
           ],
-          "why": "Wat je één keer vrijmaakt of niet hoeft uit te geven is eenmalig. Overwerk, een ploeg en klantminuten leveren elk jaar opnieuw iets op."
+          "why": "Voorraad die weg is, maakt één keer geld vrij, en een investering spaar je één keer uit. Overwerk, een ploeg en klachten zouden elk jaar opnieuw geld kosten, dus daar houd je elk jaar iets aan over."
         },
         {
           "q": "Je wilt de terugverdientijd van een project uitrekenen. Zet de stappen in de juiste volgorde.",
@@ -1758,7 +1758,7 @@ export default {
           "why": "De beëindigingsclausule zegt wat er na een voortijdige stop gefactureerd wordt, vaak het gedane werk plus een opzegtermijn. Wie besluit te stoppen, regelt de stuurgroep, niet het contract."
         },
         {
-          "q": "De stuurgroep heeft besloten het project met de cel van drie machines te stoppen. Wat doe je als eerste?",
+          "q": "Een project zet drie machines bij elkaar in één werkcel. Halverwege besluit de stuurgroep ermee te stoppen. Wat doe je als eerste?",
           "options": [
             "De verplaatste machines meteen terugzetten op de oude plek",
             "De balans opmaken: wat is af, wat is half af, waar is nooit aan begonnen",
@@ -1787,7 +1787,7 @@ export default {
           "why": "In deze twee gevallen werkt iedereen op één manier en staat vast welke dat is. Oud of nieuw maakt dan niet uit. Werken ploegen verschillend of staat een machine half om, dan gaat het mis bij de eerste wissel. Zo’n goede eindsituatie heet een veilig stoppunt."
         },
         {
-          "q": "De stuurgroep heeft besloten je project voortijdig te stoppen. Elke open dag kost de klant geld, dus uren en rekening regel je zodra het werk veilig stil ligt. Je eindrapport noemt ook wie wat overneemt. Zet de afsluiting in de juiste volgorde.",
+          "q": "De stuurgroep stopt je project voortijdig. Elke dag dat het project uren schrijft, kost de klant geld. Die kosten stop je dus zodra het werk veilig stilligt. Je eindrapport noemt ook wie wat heeft overgenomen. Zet de afsluiting in de juiste volgorde.",
           "kind": "order",
           "items": [
             "De balans opmaken van het werk",
@@ -2492,7 +2492,7 @@ export default {
           "q": "Je project is afgerond. Je wilt er zelf van leren en er later over kunnen vertellen. Zet de stappen in de juiste volgorde.",
           "kind": "order",
           "items": [
-            "Een uur reflecteren op je eigen aandeel, met de drie vragen",
+            "Een uur zelf terugkijken: wat deed ik goed, wat niet en wat doe ik anders?",
             "Je eigen beeld toetsen door de klant en een collega om feedback te vragen",
             "Een casus-A4 schrijven met situatie, aanpak, resultaat en les",
             "De casus gebruiken in je ontwikkelgesprek en voor de volgende klant"

@@ -975,7 +975,7 @@ export default {
           "why": "A range with assumptions shows what you know and what you do not. The controller can check each assumption; a falsely certain amount falls at the first question."
         },
         {
-          "q": "Thanks to your project a line that sells everything it makes can run 5 extra hours a week, 40 weeks a year. Each hour brings 320 euro after variable costs. The effect has to build up: in the first year you reach 60%. What is the first-year value?",
+          "q": "Thanks to your project a line that sells everything runs 5 extra hours a week, 40 weeks a year. Each hour brings 320 euro after variable costs. In the first year you reach only 60% of that effect. How much does that first year bring?",
           "options": [
             "64,000 euro",
             "25,600 euro",
@@ -1011,20 +1011,20 @@ export default {
       ],
       "practice": [
         {
-          "q": "Your project produces all kinds of effects. Which of them are one-off? Select all that apply.",
+          "q": "Your project earns the client money in different ways. Some things pay off once, others again every year. Which are one-off? Select all that apply.",
           "kind": "all",
           "options": [
             "Less overtime",
             "Less stock",
             "One shift fewer",
             "An investment that is no longer needed",
-            "Fewer customer minutes lost per year"
+            "Less money lost on complaints"
           ],
           "answers": [
             "Less stock",
             "An investment that is no longer needed"
           ],
-          "why": "What you free once or no longer have to spend is one-off. Overtime, a shift and customer minutes give something again every year."
+          "why": "Stock that is gone frees money once, and an investment is saved once. Overtime, a shift and complaints would cost money again every year, so those save you something every year."
         },
         {
           "q": "You want to work out the payback period of a project. Put the steps in the right order.",
@@ -1758,7 +1758,7 @@ export default {
           "why": "The early termination clause says what is invoiced after a premature stop, often the work done plus a notice period. Who decides to stop is the steering group’s business, not the contract’s."
         },
         {
-          "q": "The steering group has decided to stop the project with the three-machine cell. What do you do first?",
+          "q": "A project is putting three machines together in one work cell. Halfway through, the steering group decides to stop it. What do you do first?",
           "options": [
             "Move the relocated machines back to their old place at once",
             "Take stock: what is finished, what is half done, what never started",
@@ -1787,7 +1787,7 @@ export default {
           "why": "In these two cases everyone works in one way and it is recorded which way that is. Old or new does not matter then. If shifts work differently or a machine is half rebuilt, things go wrong at the first handover. Such a good end state is called a safe stopping point."
         },
         {
-          "q": "The steering group has decided to stop your project early. Every open day costs the client money, so you settle hours and invoice as soon as the work is safely at rest. Your closing report also names who takes over what. Put the closure in the right order.",
+          "q": "The steering group stops your project early. Every day the project books hours costs the client money. So you stop those costs as soon as the work is safely at rest. Your closing report also names who took over what. Put the closure in the right order.",
           "kind": "order",
           "items": [
             "Take stock of the work",
@@ -2492,7 +2492,7 @@ export default {
           "q": "Your project is finished. You want to learn from it yourself and be able to talk about it later. Put the steps in the right order.",
           "kind": "order",
           "items": [
-            "Reflect for an hour on your own share, with the three questions",
+            "Look back yourself for an hour: what did I do well, what not and what will I do differently?",
             "Test your own view by asking the client and a colleague for feedback",
             "Write a case A4 with situation, approach, result and lesson",
             "Use the case in your development talk and for the next client"
