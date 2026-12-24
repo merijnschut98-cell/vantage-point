@@ -1240,3 +1240,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Contradictions, 11 Engineering modules | opus | - | - | - | 15 repaired, among them a factor ten in compressed air; review started |
 | 2026-12-24 | Review of the contradiction repairs; answers named by content | sonnet | 34 | 14 min | 258k | 27 explanations no longer point by place; new lint rule byplace (needs an opus look) |
 | 2026-12-24 | Review of 15 Engineering repairs, Dutch of five modules read | sonnet | - | - | - | all 15 right; 3 Dutch slips repaired; merged into dev |
+| 2026-12-24 | Security read since v786 | opus | - | - | - | sound; damaged stored value could stop the app at start, repaired; 4 proposals; review started |
