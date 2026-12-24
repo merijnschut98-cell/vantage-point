@@ -121,14 +121,14 @@ export default {
           hint: 'Ask yourself what a requirement is meant to improve.',
         },
         {
-          q: 'Which of these is a non-functional requirement?',
+          q: 'A requirement says what the system does (functional) or how well it does it (non-functional). Which of these is non-functional?',
           options: [
-            'The order screen opens within 2 seconds for 50 users at once',
+            'The order screen opens within 2 seconds, even with 50 users at once',
             'The system blocks a batch that quality has not yet released for shipping',
             'The system shows the planner tomorrow’s orders per line with their materials',
             'The system creates a work order automatically as soon as a customer order comes in',
           ],
-          answer: 'The order screen opens within 2 seconds for 50 users at once',
+          answer: 'The order screen opens within 2 seconds, even with 50 users at once',
           why: 'It says how well the system works (speed under load), not what it does. The other three describe functions.',
         },
         {
@@ -354,7 +354,7 @@ export default {
           hint: 'Think about what the list is for, besides telling the builders what to make.',
           options: [
             'Because the vendor bills per line on the requirements list',
-            'So it is built on its own in the first sprint after go-live',
+            'So it gets built automatically in the first sprint after go-live',
             'Because DSDM prescribes that a written-down requirement is not deleted any more',
             'So everyone sees it was discussed and it does not creep back in',
           ],
@@ -397,14 +397,14 @@ export default {
           why: 'The Must test is whether go-live has to wait. A Should has a workaround, a Could is the first to drop, and a Won’t have is deliberately left out but still on the list.',
         },
         {
-          q: 'An MES team ranks its requirements by importance and draws a line under the last one that must be ready for go-live. What is that line called and what does it mean?',
+          q: 'An MES team ranks its requirements by importance and draws the MVP line in that list. What does that line say?',
           options: [
-            'The MVP line: what is above it must be ready for go-live',
-            'The Won’t-have line: what is below it is written off',
-            'The price line: what is above it is paid for by the vendor',
-            'The sprint limit: what is above it is for the first sprint',
+            'What is above it must be ready before you can go live',
+            'What is below it is struck off the list for good',
+            'What is above it is included in the price of the vendor',
+            'What is above it gets built in the first sprint',
           ],
-          answer: 'The MVP line: what is above it must be ready for go-live',
+          answer: 'What is above it must be ready before you can go live',
           why: 'The MVP line is the line in the sorted list. Everything above it must be ready to go live; what is below it can come later and is not written off by that.',
         },
         {
@@ -631,7 +631,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A new SaaS ERP approves work orders differently from how a plastics processor does it now. Such a difference is called a gap. Which answers to a gap does the fit-gap analysis have? Select all that apply.',
+          q: 'A plastics processor must later be able to show its customer digitally who approved each work order. Its new SaaS ERP approves differently from how it does now: a gap. Which fit-gap answers can close that gap? Select all that apply.',
           options: [
             'Leave the gap and give the users a paper workaround',
             'Adapt its own process to the standard of the package',
@@ -645,7 +645,7 @@ export default {
             'Have an extension built next to the system',
             'Have customisation built: own code in the system',
           ],
-          why: 'For each gap there are four answers: adapt the process, configuration, an extension next to the system, or customisation. Leaving a gap with a paper workaround is none of the four.',
+          why: 'There are four answers to a gap: adapt the process, configuration, an extension next to the system, or customisation. A paper workaround is none of the four and leaves nothing digital behind.',
         },
         {
           kind: 'match',
@@ -2286,14 +2286,14 @@ export default {
           why: 'Reconciliation also compares quantities per warehouse: a total can match while the stock sits in the wrong place.',
         },
         {
-          q: 'Which of these is master data?',
+          q: 'Master data is the basic information that stays the same for a long time and is used by many orders. Which of these belongs to it?',
           options: [
-            'A bill of materials of a product',
+            'A bill of materials of an end product',
             'An open customer order for next week',
             'The stock on a pallet in the warehouse',
             'An unpaid invoice from a supplier',
           ],
-          answer: 'A bill of materials of a product',
+          answer: 'A bill of materials of an end product',
           why: 'Master data is fixed information that many orders use. Open orders, stock and invoices are open items on the day of go-live.',
         },
         {

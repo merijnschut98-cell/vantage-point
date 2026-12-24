@@ -121,14 +121,14 @@ export default {
           hint: 'Vraag je af wat een requirement beter moet maken.',
         },
         {
-          q: 'Welke van deze is een niet-functionele eis?',
+          q: 'Een eis zegt wat het systeem doet (functioneel) of hoe goed het dat doet (niet-functioneel). Welke van deze is niet-functioneel?',
           options: [
-            'Het orderscherm opent binnen 2 seconden bij 50 gebruikers tegelijk',
+            'Het orderscherm opent binnen 2 seconden, ook bij 50 gebruikers tegelijk',
             'Het systeem blokkeert een batch die kwaliteit nog niet heeft vrijgegeven voor verzending',
             'Het systeem laat de planner de orders van morgen per lijn zien, met hun materialen',
             'Het systeem maakt automatisch een werkorder aan zodra een klantorder binnenkomt',
           ],
-          answer: 'Het orderscherm opent binnen 2 seconden bij 50 gebruikers tegelijk',
+          answer: 'Het orderscherm opent binnen 2 seconden, ook bij 50 gebruikers tegelijk',
           why: 'Het zegt hoe goed het systeem werkt (snelheid onder belasting), niet wat het doet. De andere drie beschrijven functies.',
         },
         {
@@ -399,14 +399,14 @@ export default {
           why: 'De Must-toets is of de go-live moet wachten. Een Should heeft een omweg, een Could valt als eerste af, en een Won’t have komt er bewust niet in en staat toch op de lijst.',
         },
         {
-          q: 'Een MES-team zet zijn eisen op volgorde van belang en trekt een streep onder de laatste eis die voor de go-live klaar moet zijn. Hoe heet die streep en wat betekent hij?',
+          q: 'Een MES-team zet zijn eisen op volgorde van belang en trekt in die lijst de MVP-lijn. Wat zegt die lijn?',
           options: [
-            'De MVP-lijn: alles erboven moet klaar zijn voor go-live',
-            'De Won’t-have-lijn: wat eronder staat wordt afgeschreven',
-            'De prijslijn: wat erboven staat betaalt de leverancier',
-            'De sprintgrens: wat erboven staat is voor de eerste sprint',
+            'Wat erboven staat, moet klaar zijn om live te kunnen gaan',
+            'Wat eronder staat, wordt voorgoed van de lijst geschrapt',
+            'Wat erboven staat, betaalt de leverancier binnen zijn prijs',
+            'Wat erboven staat, wordt in de eerste sprint gebouwd',
           ],
-          answer: 'De MVP-lijn: alles erboven moet klaar zijn voor go-live',
+          answer: 'Wat erboven staat, moet klaar zijn om live te kunnen gaan',
           why: 'De MVP-lijn is de streep in de gesorteerde lijst. Alles erboven moet klaar zijn om live te kunnen; wat eronder staat kan later komen en is niet daarmee afgeschreven.',
         },
         {
@@ -634,7 +634,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een nieuw SaaS-ERP keurt werkorders anders goed dan een kunststofverwerker nu doet. Zo’n verschil heet een gat. Welke antwoorden op een gat kent de fit-gapanalyse? Kies alle juiste antwoorden.',
+          q: 'Een kunststofverwerker moet zijn klant later digitaal kunnen laten zien wie elke werkorder goedkeurde. Zijn nieuwe SaaS-ERP keurt anders goed dan hij nu doet: een gat. Welke antwoorden uit de fit-gapanalyse kunnen dat gat dichten? Kies alle juiste antwoorden.',
           options: [
             'Het gat laten staan en de gebruikers een omweg op papier geven',
             'Het eigen proces aanpassen aan de standaard van het pakket',
@@ -648,7 +648,7 @@ export default {
             'Een uitbreiding naast het systeem laten bouwen',
             'Maatwerk laten bouwen: eigen code in het systeem',
           ],
-          why: 'Voor elk gat zijn vier antwoorden: het proces aanpassen, configuratie, een uitbreiding naast het systeem of maatwerk. Een gat laten staan met een omweg op papier is geen van de vier.',
+          why: 'Voor een gat zijn er vier antwoorden: het proces aanpassen, configuratie, een uitbreiding naast het systeem of maatwerk. Een omweg op papier is geen van de vier en laat ook niets digitaals achter.',
         },
         {
           kind: 'match',
@@ -1371,9 +1371,9 @@ export default {
             'Hoeveel gebruikers en vestigingen hebben jullie nu op het systeem?',
             'Zijn jullie tevreden over de software en over de leverancier?',
             'Welke versie van de software draaien jullie op dit moment?',
-            'Wat zou je anders doen, en hoe ging de go-live?',
+            'Wat zouden jullie nu anders doen, en hoe ging de go-live?',
           ],
-          answer: 'Wat zou je anders doen, en hoe ging de go-live?',
+          answer: 'Wat zouden jullie nu anders doen, en hoe ging de go-live?',
           why: 'Die haalt lessen en problemen boven. “Zijn jullie tevreden?” levert meestal een beleefd ja op.',
         },
         {
@@ -2289,14 +2289,14 @@ export default {
           why: 'Reconciliatie vergelijkt ook de aantallen per magazijn: een totaal kan kloppen terwijl de voorraad op de verkeerde plek staat.',
         },
         {
-          q: 'Welke hiervan is stamdata?',
+          q: 'Stamdata zijn de basisgegevens die lang hetzelfde blijven en door veel orders worden gebruikt. Welke hiervan hoort daarbij?',
           options: [
-            'Een stuklijst van een product',
+            'Een stuklijst van een eindproduct',
             'Een open klantorder voor volgende week',
             'De voorraad op een pallet in het magazijn',
             'Een onbetaalde factuur van een leverancier',
           ],
-          answer: 'Een stuklijst van een product',
+          answer: 'Een stuklijst van een eindproduct',
           why: 'Stamdata zijn vaste gegevens die veel orders gebruiken. Open orders, voorraad en facturen zijn open posten op de dag van de go-live.',
         },
         {
