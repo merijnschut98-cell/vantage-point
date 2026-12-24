@@ -111,11 +111,11 @@ export default {
           "q": "Ransomware encrypts the production system (MES), and nobody can book orders any more. Which property of information security is mainly hit?",
           "options": [
             "The confidentiality of the order data in the MES",
-            "The availability of the system",
+            "The availability of data and systems",
             "The integrity of the recipes in the machines",
             "The safety of the operators on the line"
           ],
-          "answer": "The availability of the system",
+          "answer": "The availability of data and systems",
           "why": "The system does not work when you need it: that is an availability problem, the most feared effect in plants."
         },
         {
@@ -452,10 +452,10 @@ export default {
           "options": [
             "A code you receive by text message and type into the login page",
             "A push notification you approve on your phone",
-            "A physical security key or passkey",
+            "A physical security key or a passkey on your device",
             "An extra password that you enter next to your normal password"
           ],
-          "answer": "A physical security key or passkey",
+          "answer": "A physical security key or a passkey on your device",
           "why": "A key or passkey (FIDO2) is tied to the real web address. A fake site gets nothing usable. Text codes and push approvals can be handed to a fraudster."
         }
       ],
@@ -576,12 +576,12 @@ export default {
           hint: 'The fake site passes on at once whatever you give it. With which kind of proof does that get the attacker nowhere?',
           "q": "An employee enters name and password on a perfectly copied login page. Which second login step (MFA) still stops the attacker?",
           "options": [
-            "A key or passkey, tied to the real web address",
+            "A security key or passkey that only works on the real web address",
             "A push notification, because the employee must tap approve personally",
             "A text code, because it goes to the employee’s own phone",
             "No MFA helps: with the right password an attacker gets in"
           ],
-          "answer": "A key or passkey, tied to the real web address",
+          "answer": "A security key or passkey that only works on the real web address",
           "why": "A text code or push can be passed on to the fake site or approved by the employee. A FIDO2 key checks the web address itself."
         },
         {
@@ -1025,7 +1025,7 @@ export default {
         },
         {
           hint: 'Of all the parties around a new line, whose work is largely done before your plant is even in the picture?',
-          "q": "What role does the product supplier have under IEC 62443?",
+          "q": "IEC 62443, the standard for securing plant systems, divides responsibility over roles. What does the product supplier do?",
           "options": [
             "He owns the installation and carries the risk",
             "He designs and connects the line on site at the plant",
@@ -1237,7 +1237,7 @@ export default {
       "said": "What the OT engineer says: “Nice drawing, but the service technician just plugs a laptop into the line 2 switch. That is a conduit too.”",
       "recall": [
         {
-          "q": "Under IEC 62443-3-2, what is the first step in dividing into zones?",
+          "q": "IEC 62443, the standard for securing plant systems, divides a network into zones (shielded parts). What is the first step in doing that?",
           "options": [
             "Buying a firewall for the production lines with the most PLCs",
             "Replacing the line’s PLCs with newer models that have security built in",
@@ -1296,7 +1296,7 @@ export default {
             "Wireless devices on the plant floor",
             "Devices of outside parties"
           ],
-          "why": "A safety system, wireless devices, service laptops and outside parties each carry their own risk. Devices with the same function, risk and owner belong together."
+          "why": "A safety system, wireless devices and outside parties each carry their own risk. Devices with the same function, risk and owner belong together."
         },
         {
           "q": "IEC 62443 describes how to divide a plant network into zones and connections. Put the steps in order.",
@@ -1355,7 +1355,7 @@ export default {
       "title": "Security levels: how strict per zone",
       "pre": [
         {
-          "q": "What is the difference between security level 2 and 3 in IEC 62443?",
+          "q": "IEC 62443, the standard for securing plant systems, has security levels (SL). What is the difference between SL 2 and SL 3?",
           "options": [
             "SL 3 is for zones with a firewall, SL 2 for zones without one",
             "SL 3 requires a second firewall and a stronger password per zone",
@@ -1470,7 +1470,7 @@ export default {
           "why": "Capability is what the product can do. What your zone reaches (SL-A) also depends on settings and the rest of the zone."
         },
         {
-          "q": "An OT engineer checks the control system of one production cell. On integrity and availability the cell is above target, on keeping data secret below it. A manager says: “On balance we meet the target.” What is the right reply?",
+          "q": "IEC 62443 works with target levels for security. A production cell is above target on integrity and availability, and below it on keeping data secret. A manager says: “On balance we meet the target.” What is the right reply?",
           "options": [
             "Agreed: two above target make up for one below it, so the zone passes",
             "Agreed: a plant puts availability first, so a confidentiality gap does not count",
@@ -1484,12 +1484,12 @@ export default {
         {
           "q": "A buyer asks what kind of attacker a zone with security level 2 is designed for. What do you answer?",
           "options": [
-            "A deliberate attacker with simple means",
+            "A deliberate attacker who uses only simple means",
             "A state as attacker, with extensive resources and plenty of patience",
             "A technician who accidentally plugs in the wrong laptop",
             "A group with deep knowledge of this installation and its weak spots"
           ],
-          "answer": "A deliberate attacker with simple means",
+          "answer": "A deliberate attacker who uses only simple means",
           "why": "SL 1 is accidental, SL 2 deliberate but simple, SL 3 sophisticated with OT knowledge, SL 4 with extensive resources."
         },
         {
@@ -1510,12 +1510,12 @@ export default {
             "A target of 2 for ordinary cell zones and 3 for critical parts",
             "A target of 4 everywhere, to be safe",
             "Asking suppliers for the capability level per component",
-            "A stricter connection (conduit) for a component with a lower capability level"
+            "Making up for a component with a lower capability level with a stricter connection (conduit)"
           ],
           "answers": [
             "A target of 2 for ordinary cell zones and 3 for critical parts",
             "Asking suppliers for the capability level per component",
-            "A stricter connection (conduit) for a component with a lower capability level"
+            "Making up for a component with a lower capability level with a stricter connection (conduit)"
           ],
           "why": "Many plants pick 2 for ordinary cells and 3 for critical parts, ask suppliers for capability levels, and make up gaps at zone level. Target 4 everywhere is unaffordable and not tied to a risk assessment."
         },
@@ -1813,9 +1813,9 @@ export default {
           "q": "Since when has the Dutch Cybersecurity Act, the Dutch implementation of NIS2, applied?",
           "options": [
             "Since 15 August 2026",
-            "Since 1 January 2026, the start of the year",
-            "Since 17 October 2024, the European deadline",
-            "Since 1 January 2028, after a transition period"
+            "Since 1 January 2026",
+            "Since 17 October 2024",
+            "Since 1 January 2028"
           ],
           "answer": "Since 15 August 2026",
           "why": "The European deadline was 17 October 2024, but the Netherlands was late. According to the official bulletin, the act entered into force on 15 August 2026."
@@ -1962,7 +1962,7 @@ export default {
           "items": [
             "Establish whether we are covered, by sector and size",
             "If we are: register with the NCSC",
-            "With the registration done, appoint one owner for the rest",
+            "Give the duties that come with that registration to one owner",
             "That owner has us check what we have and what is missing",
             "With what comes out of that, rehearse the reporting route"
           ],
@@ -2393,12 +2393,12 @@ export default {
         {
           "q": "A board member asks what the Cybersecurity Act demands of the board itself, besides the work of the IT department. What do you say?",
           "options": [
-            "Approve, oversee and take training",
+            "Approve it, oversee it and follow training",
             "Run a monthly phishing test on the staff yourself",
             "Approve and sign the IT supplier’s annual accounts",
             "Personally report the incidents to the NCSC"
           ],
-          "answer": "Approve, oversee and take training",
+          "answer": "Approve it, oversee it and follow training",
           "why": "The board does not have to do the work itself, but must approve it, monitor it and understand it."
         },
         {
@@ -2878,9 +2878,9 @@ export default {
             "Because the PC will not start again afterwards",
             "Because the infected PC can then no longer be restored from backup",
             "Because switching off takes down the plant network",
-            "Because traces in memory are then lost"
+            "Because the traces in memory are then lost"
           ],
-          "answer": "Because traces in memory are then lost",
+          "answer": "Because the traces in memory are then lost",
           "why": "Memory holds traces of the attack that investigators need. Disconnecting from the network stops the spread without wiping those traces."
         },
         {
@@ -3320,12 +3320,12 @@ export default {
         {
           "q": "Why do you restore backups only after the way in has been closed?",
           "options": [
-            "Because it would be reinfected",
+            "Because otherwise it all gets infected again",
             "Because backups are otherwise restored far too slowly to be useful",
             "Because the insurer will otherwise not pay out",
             "Because the reporting obligation prescribes it"
           ],
-          "answer": "Because it would be reinfected",
+          "answer": "Because otherwise it all gets infected again",
           "why": "As long as the flaw or the stolen passwords work, the attacker comes back into your clean systems."
         },
         {

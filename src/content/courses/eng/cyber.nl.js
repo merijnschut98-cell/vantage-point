@@ -111,11 +111,11 @@ export default {
           "q": "Ransomware versleutelt het productiesysteem (MES), en niemand kan nog orders afmelden. Welke eigenschap van informatiebeveiliging is vooral geraakt?",
           "options": [
             "De vertrouwelijkheid van de ordergegevens in het MES",
-            "De beschikbaarheid van het systeem",
+            "De beschikbaarheid van gegevens en systemen",
             "De integriteit van de recepturen in de machines",
             "De veiligheid van de operators aan de lijn"
           ],
-          "answer": "De beschikbaarheid van het systeem",
+          "answer": "De beschikbaarheid van gegevens en systemen",
           "why": "Het systeem werkt niet als je het nodig hebt: dat is een beschikbaarheidsprobleem, het meest gevreesde gevolg in fabrieken."
         },
         {
@@ -576,12 +576,12 @@ export default {
           hint: 'De nepsite geeft alles wat je invoert of goedkeurt meteen door. Aan welk soort bewijs heeft de aanvaller dan niets?',
           "q": "Een medewerker vult naam en wachtwoord in op een perfect nagemaakte inlogpagina. Welke tweede inlogstap (MFA) houdt de aanvaller dan nog tegen?",
           "options": [
-            "Een sleutel of passkey, gekoppeld aan het echte webadres",
+            "Een fysieke sleutel of passkey, gekoppeld aan het echte webadres",
             "Een pushmelding, want de medewerker moet zelf op goedkeuren drukken",
             "Een sms-code, want die komt op de eigen telefoon van de medewerker",
             "Geen van de drie: met het juiste wachtwoord komt een aanvaller binnen"
           ],
-          "answer": "Een sleutel of passkey, gekoppeld aan het echte webadres",
+          "answer": "Een fysieke sleutel of passkey, gekoppeld aan het echte webadres",
           "why": "Een sms-code of push kan de medewerker aan de nepsite doorgeven of goedkeuren. Een FIDO2-sleutel controleert het webadres zelf."
         },
         {
@@ -820,10 +820,10 @@ export default {
           "options": [
             "Iedereen krijgt een persoonlijk beheerdersaccount op de HMI",
             "Het gedeelde account krijgt een langer wachtwoord dat maandelijks wordt gewijzigd",
-            "Gedeeld om te kijken, eigen badge om te wijzigen",
+            "Gedeeld account om te kijken, eigen badge om iets te wijzigen",
             "De HMI krijgt geen login meer, zodat niemand zich buitengesloten voelt"
           ],
-          "answer": "Gedeeld om te kijken, eigen badge om te wijzigen",
+          "answer": "Gedeeld account om te kijken, eigen badge om iets te wijzigen",
           "why": "Kijken mag snel en gedeeld. Wie een instelling (setpoint) wijzigt, moet herleidbaar zijn: dat beschermt de integriteit en helpt bij het zoeken naar oorzaken."
         },
         {
@@ -1025,7 +1025,7 @@ export default {
         },
         {
           hint: 'Welke partij rond een lijn heeft haar werk grotendeels al gedaan voordat jouw fabriek in beeld komt?',
-          "q": "Welke rol heeft volgens IEC 62443 de productleverancier?",
+          "q": "IEC 62443, de norm voor de beveiliging van fabriekssystemen, verdeelt de verantwoordelijkheid over rollen. Wat doet de productleverancier?",
           "options": [
             "Hij is eigenaar van de installatie en draagt het risico",
             "Hij ontwerpt en koppelt de lijn op locatie bij de fabriek",
@@ -1237,14 +1237,14 @@ export default {
       "said": "Wat de OT-engineer zegt: “Mooie tekening, maar de servicemonteur prikt gewoon een laptop in de switch van lijn 2. Dat is ook een conduit.”",
       "recall": [
         {
-          "q": "Wat is volgens IEC 62443-3-2 de eerste stap bij het indelen in zones?",
+          "q": "IEC 62443, de norm voor de beveiliging van fabriekssystemen, verdeelt een netwerk in zones (afgeschermde delen). Wat is daarbij de eerste stap?",
           "options": [
             "Een firewall kopen voor de productielijnen met de meeste PLC’s",
             "De PLC’s van de lijn vervangen door nieuwere modellen met beveiliging",
-            "Het systeem in scope bepalen en afbakenen",
+            "Vastleggen welk systeem je bekijkt en waar het ophoudt",
             "De zones overnemen uit de lagen van het Purdue-model"
           ],
-          "answer": "Het systeem in scope bepalen en afbakenen",
+          "answer": "Vastleggen welk systeem je bekijkt en waar het ophoudt",
           "why": "Eerst weten wat je bekijkt en waar het ophoudt; daarna de risico’s, en pas dan de zones en conduits."
         },
         {
@@ -1288,7 +1288,7 @@ export default {
           "options": [
             "Het veiligheidssysteem (SIS) van de fabriek",
             "Draadloze apparaten op de werkvloer",
-            "De drie PLC’s van één lijn, zelfde eigenaar",
+            "De drie PLC’s van één lijn, zelfde eigenaar en risico",
             "Apparaten van externe partijen"
           ],
           "answers": [
@@ -1296,7 +1296,7 @@ export default {
             "Draadloze apparaten op de werkvloer",
             "Apparaten van externe partijen"
           ],
-          "why": "Een veiligheidssysteem, draadloze apparaten, servicelaptops en externe partijen brengen elk een eigen risico mee. Apparaten met dezelfde functie, hetzelfde risico en dezelfde eigenaar horen bij elkaar."
+          "why": "Een veiligheidssysteem, draadloze apparaten en externe partijen brengen elk een eigen risico mee. Apparaten met dezelfde functie, hetzelfde risico en dezelfde eigenaar horen bij elkaar."
         },
         {
           "q": "IEC 62443 beschrijft hoe je een fabrieksnetwerk in zones en verbindingen verdeelt. Zet de stappen in volgorde.",
@@ -1355,7 +1355,7 @@ export default {
       "title": "Securitylevels: hoe streng per zone",
       "pre": [
         {
-          "q": "Wat is het verschil tussen securitylevel 2 en 3 in IEC 62443?",
+          "q": "IEC 62443, de norm voor de beveiliging van fabriekssystemen, kent beveiligingsniveaus (securitylevels, SL). Wat is het verschil tussen SL 2 en SL 3?",
           "options": [
             "SL 3 is voor zones met een firewall, SL 2 voor zones zonder firewall",
             "SL 3 vraagt een tweede firewall en een sterker wachtwoord per zone",
@@ -1470,7 +1470,7 @@ export default {
           "why": "Capaciteit is wat het product kan. Wat je zone haalt (SL-A) hangt ook af van instellingen en de rest van de zone."
         },
         {
-          "q": "Een OT-engineer toetst de besturing van één productiecel. Op juistheid en beschikbaarheid zit de cel boven het doel, op geheimhouding van gegevens eronder. Een manager zegt: “Per saldo halen we het doel.” Wat is het juiste antwoord?",
+          "q": "IEC 62443 werkt met doelniveaus voor beveiliging. Een productiecel zit op juistheid en beschikbaarheid boven het doel, op geheimhouding van gegevens eronder. Een manager zegt: “Per saldo halen we het doel.” Wat is het juiste antwoord?",
           "options": [
             "Mee eens: twee boven het doel maken één eronder goed, dus de zone is in orde",
             "Mee eens: in een fabriek gaat beschikbaarheid voor, dus dit gat telt niet mee",
@@ -1510,12 +1510,12 @@ export default {
             "Doelniveau 2 voor gewone celzones en 3 voor kritieke delen",
             "Overal doelniveau 4, voor de zekerheid",
             "Leveranciers per component om het capaciteitsniveau vragen",
-            "Een strengere verbinding (conduit) voor een onderdeel met een lager capaciteitsniveau"
+            "Een onderdeel met een lager capaciteitsniveau opvangen met een strengere verbinding (conduit)"
           ],
           "answers": [
             "Doelniveau 2 voor gewone celzones en 3 voor kritieke delen",
             "Leveranciers per component om het capaciteitsniveau vragen",
-            "Een strengere verbinding (conduit) voor een onderdeel met een lager capaciteitsniveau"
+            "Een onderdeel met een lager capaciteitsniveau opvangen met een strengere verbinding (conduit)"
           ],
           "why": "Veel fabrieken kiezen 2 voor gewone cellen en 3 voor kritieke delen, vragen leveranciers om capaciteitsniveaus en dichten gaten op zoneniveau. Overal doelniveau 4 is onbetaalbaar en niet gebaseerd op een risicobeoordeling."
         },
@@ -1813,9 +1813,9 @@ export default {
           "q": "Sinds wanneer geldt in Nederland de Cyberbeveiligingswet, de Nederlandse uitwerking van NIS2?",
           "options": [
             "Sinds 15 augustus 2026",
-            "Sinds 1 januari 2026, het begin van het jaar",
-            "Sinds 17 oktober 2024, de Europese deadline",
-            "Sinds 1 januari 2028, na een overgangsperiode"
+            "Sinds 1 januari 2026",
+            "Sinds 17 oktober 2024",
+            "Sinds 1 januari 2028"
           ],
           "answer": "Sinds 15 augustus 2026",
           "why": "De Europese deadline was 17 oktober 2024, maar Nederland was laat. Volgens het Staatsblad trad de wet op 15 augustus 2026 in werking."
@@ -1962,7 +1962,7 @@ export default {
           "items": [
             "Vaststellen of we eronder vallen, op sector en omvang",
             "Als dat zo is: ons aanmelden bij het NCSC",
-            "Na de aanmelding één eigenaar voor de rest aanwijzen",
+            "De plichten die bij die aanmelding horen aan één eigenaar geven",
             "Die eigenaar laat nagaan wat we al hebben en wat ontbreekt",
             "Met wat daaruit komt de meldroute oefenen"
           ],
@@ -2739,12 +2739,12 @@ export default {
         {
           "q": "Op een planningspc verschijnt een losgeldbericht. Wat doe je als eerste?",
           "options": [
-            "Netwerk en wifi los, pc aan laten, en melden",
+            "Netwerkkabel en wifi los, de pc aan laten, en het melden",
             "De pc uitzetten en opnieuw opstarten om de besmetting te wissen",
             "Het losgeld betalen om de bestanden terug te krijgen",
             "Meteen een back-up terugzetten op de pc en gewoon verder werken"
           ],
-          "answer": "Netwerk en wifi los, pc aan laten, en melden",
+          "answer": "Netwerkkabel en wifi los, de pc aan laten, en het melden",
           "why": "Loskoppelen stopt verspreiding. Aan laten bewaart sporen in het geheugen. Meteen melden zet de rest in gang."
         }
       ],
@@ -3332,11 +3332,11 @@ export default {
           "q": "Een bedrijf overweegt bij NotPetya het losgeld te betalen om de data terug te krijgen. Waarom hielp dat niet?",
           "options": [
             "Omdat de politie de betaalpagina van de aanvallers bijna meteen offline haalde",
-            "Omdat het een wiper was die data vernietigde",
+            "Omdat het een wiper was: de data werd echt vernietigd",
             "Omdat het losgeld te hoog was voor de meeste bedrijven",
             "Omdat bedrijven buiten Oekraïne niet mochten betalen"
           ],
-          "answer": "Omdat het een wiper was die data vernietigde",
+          "answer": "Omdat het een wiper was: de data werd echt vernietigd",
           "why": "NotPetya deed alsof het ransomware was, maar er bestond geen werkende manier om de data terug te krijgen. Alleen herinstalleren en back-ups hielpen."
         },
         {
@@ -3564,10 +3564,10 @@ export default {
           "options": [
             "Dat een cyberverzekering de schade volledig vergoedt",
             "Dat verzekeraars bij ransomware geen oorlogsuitsluiting inroepen",
-            "Dat je moet weten wat je cyberpolis uitsluit",
+            "Dat je vooraf moet weten wat je cyberpolis uitsluit",
             "Dat een verzekering de meldplicht van het bedrijf overneemt"
           ],
-          "answer": "Dat je moet weten wat je cyberpolis uitsluit",
+          "answer": "Dat je vooraf moet weten wat je cyberpolis uitsluit",
           "why": "Zurich beriep zich op een uitsluiting voor oorlogshandelingen; de zaak werd pas in 2022 geschikt. Een verzekering is pas iets waard als je weet wat ze uitsluit."
         },
         {
