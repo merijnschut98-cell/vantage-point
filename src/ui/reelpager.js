@@ -50,9 +50,16 @@ function typing(doc, e) {
 // Restart a CSS animation class: off, a reflow, on again.
 const restart = (c, cls) => { c.classList.remove(cls); void c.offsetWidth; c.classList.add(cls); };
 
-// The roomy card (CARD_ROOM): the lines about where he is go into the header, under the title. Returns the way back.
-export function roomHeader(header, title, nodes) {
+// The roomy card (CARD_ROOM): the lines about where he is go into the header, under the title. A title or
+// place too long for its line ends in an ellipsis: a tap on it shows all of it, another tap folds it (onFold: the card's
+// height is measured again). A screen reader always reads the whole text. Returns the way back.
+export function roomHeader(header, title, nodes, onFold = () => {}) {
   const box = h('div', { class: 'round-head' });
+  box.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('.part-bar-wrap')) return;
+    box.classList.toggle('open');
+    onFold();
+  });
   title.replaceWith(box);
   box.append(title, ...nodes);
   header.classList.add('room-top');

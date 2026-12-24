@@ -76,14 +76,13 @@ export function prose(cls, text, terms = []) {
 // explained, as a quiet fold button under the teach text, the same weight as "Snap ik niet". Closed on every visit;
 // the panel holds the why and, where there is one, the whyMore as a second paragraph. Nothing is saved. Null when
 // the part has no why for this block.
-export function whyBlock(t, part, k) {
+export function whyBlock(t, part, k, label = t('whyLabel')) {
   const text = part && Array.isArray(part.why) ? part.why[k] : null;
   if (!text) return null;
   const more = Array.isArray(part.whyMore) ? part.whyMore[k] : null;
   const id = `why-more-${part.id}-${k}`;
   const panel = h('div', { class: 'why-more', id, hidden: true }, paraNodes(text), more ? paraNodes(more) : null);
-  const [word, ...rest] = t('whyLabel').split(' '); // the bottom row of a card (CARD_ROOM B) shows the first word only
-  const btn = h('button', { type: 'button', class: 'why-btn', 'aria-expanded': 'false', 'aria-controls': id }, h('span', {}, word, h('span', { class: 'why-rest' }, ` ${rest.join(' ')}`)), ' ', ico('chevron-down'));
+  const btn = h('button', { type: 'button', class: 'why-btn', 'aria-expanded': 'false', 'aria-controls': id }, label, ' ', ico('chevron-down'));
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -551,13 +550,15 @@ export function renderLesson(app, params, root) {
         first && filmHere && !filmAtEnd(lesson) ? filmButton(app, lesson.film, level, { video: true }) : null,
         prose('teach-text', it.text, terms),
         tail ? picturesOf(it.g) : null,
-        ...(tail ? foldsOf(deck, whyBlock(t, part, it.k), helpBlock(app, lesson, part, it.k, { terms })) : []),
+        ...(tail ? foldsOf(deck, whyBlock(t, part, it.k, whyWord(deck)), helpBlock(app, lesson, part, it.k, { terms })) : []),
         last && filmHere && filmAtEnd(lesson) ? filmLink(level) : null,
         ...(last && lastPart ? endExtras() : []),
       ];
     }
 
 
+    // The label of the why: on the roomy card short enough to stand beside "Snap ik niet" (whyDeck), in B between the arrows (whyShort).
+    const whyWord = (deck) => t(!deck || !roomClass() ? 'whyLabel' : CARD_ROOM === 'B' ? 'whyShort' : 'whyDeck');
     // The two folds under a block: under each other, or on the deck side by side in one row (CARD_ROOM).
     const foldsOf = (deck, ...folds) => {
       const list = folds.filter(Boolean);
@@ -931,7 +932,7 @@ export function renderLesson(app, params, root) {
       main.className = `screen lesson reel-on ${roomClass()}`.trim();
       window.scrollTo(0, 0);
       placeEl = h('p', { class: 'lesson-place reel-place muted small' }, placeLine());
-      const headBack = roomClass() ? roomHeader(header, title, [placeEl, barEl]) : null;
+      const headBack = roomClass() ? roomHeader(header, title, [placeEl, barEl], measure) : null;
       main.replaceChildren(...(headBack ? [] : [placeEl, barEl]), reelEl);
       measure();
       // Begin or Verder came from the trail, which is gone: focus goes to the start card, card 0 too (going to the

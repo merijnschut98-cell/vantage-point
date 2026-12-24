@@ -304,7 +304,7 @@ export function renderCase(app, params, root) {
     }
     main.className = `screen lesson case-screen reel-on ${roomClass()}`.trim();
     window.scrollTo(0, 0);
-    const headBack = roomClass() ? roomHeader(header, title, [place]) : null;
+    const headBack = roomClass() ? roomHeader(header, title, [place], measure) : null;
     main.replaceChildren(...(headBack ? [] : [place]), pager.el);
     pager.go(at, { instant: true });
     build(at);

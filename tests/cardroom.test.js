@@ -9,7 +9,7 @@ import { normaliseModule } from '../src/content/courses/index.js';
 import { LESSON_ID, sampleModule } from './fixtures/micro-sample.js';
 
 installFakeDom();
-const { renderLesson } = await import('../src/ui/lesson.js');
+const { renderLesson, whyBlock } = await import('../src/ui/lesson.js');
 const { roomClass, CARD_ROOM } = await import('../src/core/reel.js');
 const { panelScroll, roomHeader } = await import('../src/ui/reelpager.js');
 const { h } = await import('../src/ui/dom.js');
@@ -49,9 +49,19 @@ test('the header takes the place and the progress, and gives the title back', ()
   const title = h('div', { class: 'round-title' }, 'Titel');
   const header = h('header', { class: 'top round-top' }, h('button', {}), title, h('div', {}));
   const place = h('p', {}, 'Basis');
-  const back = roomHeader(header, title, [place]);
+  const bar = h('div', { class: 'part-bar-wrap' });
+  let folds = 0;
+  const back = roomHeader(header, title, [place, bar], () => { folds += 1; });
   assert.ok(header.classList.contains('room-top'));
   assert.equal(header.querySelector('.round-head').textContent, 'TitelBasis');
+  const tap = (target) => header.querySelector('.round-head').dispatch('click', { target });
+  tap(title);
+  assert.ok(header.querySelector('.round-head').classList.contains('open'), 'a tap shows a cut title in full');
+  assert.equal(folds, 1, 'the card is measured again');
+  tap(place);
+  assert.ok(!header.querySelector('.round-head').classList.contains('open'), 'another tap folds it');
+  tap(bar);
+  assert.equal(folds, 2, 'the progress line is its own control');
   back();
   assert.ok(!header.classList.contains('room-top'));
   assert.equal(header.querySelector('.round-head'), null);
@@ -68,6 +78,28 @@ test('the lesson: title, place, count and bar in the header; the cross brings th
   root.querySelector('.icon-btn').click();
   assert.equal(root.querySelector('.round-head'), null);
   assert.equal(root.querySelector('main').className, 'screen lesson');
+});
+
+test('a tap on the title or the place never jumps: the tap area of the progress line starts at the line', () => {
+  assert.match(css, /\.round-head \.part-jump::before \{ inset: 0 0 -\d+px; \}/);
+});
+
+test("'now' keeps the plain why button; the folds of the roomy card have a label that says what they do", () => {
+  const part = { id: 'p', why: ['Omdat.'] };
+  for (const lang of ['nl', 'en']) {
+    const t = translator(lang);
+    const btn = whyBlock(t, part, 0).querySelector('.why-btn');
+    assert.equal(btn.textContent, `${t('whyLabel')} `);
+    assert.equal(btn.querySelector('span'), null);
+    assert.match(t('whyDeck'), /\?$/);
+    assert.match(t('whyShort'), /\?$/);
+  }
+});
+
+test('the roomy header and card stay clear of the status bar, a camera hole and the gesture bar', () => {
+  const room = css.slice(css.indexOf('/* The roomy card'), css.indexOf('/* ---- "Wereld nu"'));
+  for (const side of ['top', 'right', 'left']) assert.match(room.match(/\.top\.room-top \{([^}]*)\}/)[1], new RegExp(`safe-area-inset-${side}`));
+  assert.match(room.match(/\.room \.reel \{([^}]*)\}/)[1], /safe-area-inset-bottom/);
 });
 
 test('body text keeps its size and a line height of at least 1.45', () => {
