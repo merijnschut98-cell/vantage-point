@@ -1239,3 +1239,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Weak options in practice tests; contradictions in 8 modules | opus | - | - | - | 5 bank texts, 8 contradictions repaired; lint 0; review started |
 | 2026-12-24 | Contradictions, 11 Engineering modules | opus | - | - | - | 15 repaired, among them a factor ten in compressed air; review started |
 | 2026-12-24 | Review of the contradiction repairs; answers named by content | sonnet | 34 | 14 min | 258k | 27 explanations no longer point by place; new lint rule byplace (needs an opus look) |
+| 2026-12-24 | Review of 15 Engineering repairs, Dutch of five modules read | sonnet | - | - | - | all 15 right; 3 Dutch slips repaired; merged into dev |
