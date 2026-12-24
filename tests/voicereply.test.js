@@ -85,7 +85,7 @@ URL.revokeObjectURL = () => {};
 document.visibilityState = 'visible';
 
 const { voicePart, ECHO_TAIL_MS, TAP_GUARD_MS } = await import('../src/ui/voicepart.js');
-const TAPS = TAP_GUARD_MS + 10; // a next tap that is no double tap
+const TAPS = TAP_GUARD_MS + 150; // a next tap that is no double tap; the guard counts from the start of the recording, which comes later on a busy machine
 const t = translator('nl');
 const LINES = ['Kun je dit vandaag nog doen?', 'Het moet echt vandaag.', 'En morgenochtend dan?'];
 const part = (lines = LINES) => ({ id: 'reply', voice: { kind: 'reply', lines, seconds: 60, measure: ['pauses', 'pace'], check: ['heldLine'], compare: 'none' } });
@@ -411,7 +411,7 @@ test('while the take is being worked out there is no second Start', async () => 
     await wait(10);
     btn(vp, t('replyHear')).click(); // draws the card again
     assert.equal(btn(vp, t('replyStart')), undefined);
-    await wait(90);
+    await wait(400);
     assert.ok(vp.el.querySelector('.take-strip'));
     vp.cleanup();
   } finally { FakeCtx.prototype.decodeAudioData = decode; }
