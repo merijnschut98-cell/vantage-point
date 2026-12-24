@@ -310,15 +310,15 @@ export default {
           why: 'A thicker wire has a bigger cross-section, so every metre of it holds more metal. At the same wire speed, more metal reaches the pool every minute.',
         },
         {
-          q: 'How does the heat input in MAG welding compare with the arc energy?',
+          q: 'You work out how much heat a MAG weld puts into the workpiece. You start from the energy of the arc, from voltage, current and travel speed. How much of that ends up in the workpiece?',
           hint: 'Picture the open arc above the plate. Where can the heat go?',
           options: [
-            'The same: the arc heat goes fully into the workpiece',
-            'Higher, because the wire brings extra heat',
-            'Lower: the arc energy times 0.8',
-            'The same for MAG and TIG, the process makes no difference',
+            'The full arc energy, because the heat goes into the workpiece',
+            'More than that, because the wire brings extra heat',
+            'Less than that: about 80 percent of the arc energy',
+            'As much as with TIG, because the process makes no difference',
           ],
-          answer: 'Lower: the arc energy times 0.8',
+          answer: 'Less than that: about 80 percent of the arc energy',
           why: 'Part of the arc heat is lost to the surroundings. For MAG, EN 1011-1 uses an efficiency of 0.8 and for TIG 0.6.',
         },
         {
@@ -358,7 +358,7 @@ export default {
           why: 'The wire speed drives the current and the voltage the arc length. The travel speed spreads the heat over the seam and the stick-out is the wire section between contact tip and arc.',
         },
         {
-          q: 'What goes with the spray arc? Pick all correct answers.',
+          q: 'In MAG welding the metal of the wire can get into the weld in different ways. One way is called spray arc. What goes with it? Select all that apply.',
           kind: 'all',
           options: [
             'The wire keeps tapping into the weld pool',
@@ -489,7 +489,7 @@ export default {
       said: 'What engineers say: “That WPS is qualified on twelve millimetre, so we’re covered up to twenty-four. This order is thirty: we need a new test plate first, not afterwards.”',
       recall: [
         {
-          q: 'A qualification was made on a butt-welded test plate in several runs. Which plate falls outside its thickness range?',
+          q: 'A welding procedure was approved by welding a test plate, with several layers in a butt joint. The approval covers a range of plate thicknesses. Which plate falls outside it?',
           options: [
             'A plate somewhat thinner than the test plate that was used',
             'A plate somewhat thicker than the test plate',
@@ -500,14 +500,14 @@ export default {
           why: 'The range reaches up to about twice the test thickness, so a plate of more than three times that is far outside it.',
         },
         {
-          q: 'The test plate was welded at a certain heat input and impact requirements apply. What about the heat input in production?',
+          q: 'A weld has to stay tough in the cold. The welding procedure was therefore tested for toughness, at a certain amount of heat per millimetre. How much heat may you put in during production?',
           options: [
-            'May not be more than a quarter above the test value',
-            'May be freely higher, because heat makes the weld stronger',
-            'Must equal the heat input of the test',
-            'Does not count for the qualification',
+            'At most a quarter more than in the test',
+            'Freely much more, because heat makes the weld stronger',
+            'The same amount as in the test',
+            'Your own choice, because the test is not about that',
           ],
-          answer: 'May not be more than a quarter above the test value',
+          answer: 'At most a quarter more than in the test',
           why: 'More heat makes the weld and HAZ coarser and less tough. With impact requirements ISO 15614-1 therefore allows at most about 25% above the test value.',
         },
         {
@@ -522,14 +522,14 @@ export default {
           why: 'The certificate must be confirmed every six months; a welder who has not welded within the range for more than six months loses it.',
         },
         {
-          q: 'Production wants to switch from argon with 18% CO₂ to pure CO₂ on a qualified welding procedure. What does the welding engineer check?',
+          q: 'A welding procedure was approved with argon and 18% CO₂ as shielding gas. Production now wants to use pure CO₂. What does the welding engineer check?',
           options: [
             'Nothing: the gas is not part of the procedure',
-            'Whether the wire diameter is still the same',
-            'Whether the new gas is outside the range',
+            'Whether the welding current is still the same',
+            'Whether this gas is still covered by the approval',
             'Whether the new gas is cheaper per cylinder',
           ],
-          answer: 'Whether the new gas is outside the range',
+          answer: 'Whether this gas is still covered by the approval',
           why: 'Shielding gas is an essential variable; a different gas group often needs a new qualification.',
         },
         {
@@ -546,19 +546,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Before a weld counts as covered by the paperwork, which things must you know? Pick all correct answers.',
+          q: 'A customer asks you to show that the paperwork for this one weld is in order. What do you need to know for that? Select all that apply.',
           kind: 'all',
           options: [
             'Whether the weld looks good visually',
-            'Which welding procedure belongs to this weld',
-            'Which qualification sits behind it',
+            'Which welding instruction (WPS) belongs to this weld',
+            'Which test record (WPQR) supports that instruction',
             'Which torch the welder prefers',
-            'Which welder may make this weld',
+            'Whether this welder may make this weld',
           ],
           answers: [
-            'Which welding procedure belongs to this weld',
-            'Which qualification sits behind it',
-            'Which welder may make this weld',
+            'Which welding instruction (WPS) belongs to this weld',
+            'Which test record (WPQR) supports that instruction',
+            'Whether this welder may make this weld',
           ],
           why: 'Covered means the weld belongs to a procedure, a qualification supports that procedure and the welder is qualified for this weld. Appearance or the welder’s favourite torch says nothing about that.',
         },
@@ -713,13 +713,13 @@ export default {
           why: 'Remove one, with dry filler, preheating or less restraint, and the crack does not come.',
         },
         {
-          q: 'Same weld, same heat input, but on 30 mm plate instead of 10 mm. What does t8/5 do?',
+          q: 'You make the same weld with the same heat on 30 mm plate instead of 10 mm. What happens to t8/5, the time the weld takes to cool from 800 to 500 °C?',
           options: ['It gets longer', 'It gets shorter', 'It stays the same', 'It goes to zero'],
           answer: 'It gets shorter',
           why: 'Thick plate draws the heat away faster; the weld cools faster and gets harder.',
         },
         {
-          q: 'A frame of aluminium 6082-T6 is welded. How strong is the HAZ?',
+          q: 'A frame of aluminium 6082-T6 is welded. How strong is the material right next to the weld, where it got hot?',
           hint: '6082-T6 is strong because of an earlier heat treatment. What does welding heat do to that effect?',
           options: [
             'As strong as the base metal',
@@ -731,44 +731,44 @@ export default {
           why: 'The heat partly undoes the heat treatment; Eurocode 9 uses about half the yield strength for 6082-T6.',
         },
         {
-          q: 'What holds for welding austenitic stainless such as 304 and 316? Pick all correct answers.',
+          q: 'You weld the common stainless steel grades 304 and 316 (austenitic). What applies? Select all that apply.',
           kind: 'all',
           options: [
-            'Heat tint next to the weld is harmless',
+            'You can leave the discolouration next to the weld as it is',
             'It does not harden and has no hydrogen cracks',
             'It expands a lot and conducts heat poorly, so it warps',
-            'The interpass temperature has to stay low',
-            'A pipe is purged with argon on the inside',
+            'The weld must not stay too hot between two layers',
+            'With a pipe you fill the inside with argon gas',
           ],
           answers: [
             'It does not harden and has no hydrogen cracks',
             'It expands a lot and conducts heat poorly, so it warps',
-            'The interpass temperature has to stay low',
-            'A pipe is purged with argon on the inside',
+            'The weld must not stay too hot between two layers',
+            'With a pipe you fill the inside with argon gas',
           ],
           why: 'Austenitic stainless does not harden, but expands a lot and conducts poorly, so you keep the interpass temperature low. Heat tint has to come off and you purge the inside of a pipe with argon.',
         },
         {
-          q: 'A company welds thick plate of a steel with a lower CEV than S355. What changes for preheating?',
+          q: 'CEV is a number for how hard steel can get from welding. A company welds thick plate of a steel with a lower CEV than the common S355. What changes for preheating?',
           options: [
-            'Less preheating needed, because the steel hardens less easily',
-            'More preheating needed, because a low CEV gives more hydrogen',
-            'The same, because thickness decides on preheating',
-            'Preheating is dropped, thick plate too',
+            'Less preheating is needed, sometimes none at all',
+            'More preheating is needed, because more hydrogen is released',
+            'Nothing, because preheating goes by thickness and not by the steel',
+            'You can skip preheating, however thick the plate is',
           ],
-          answer: 'Less preheating needed, because the steel hardens less easily',
+          answer: 'Less preheating is needed, sometimes none at all',
           why: 'The CEV says how quickly a steel hardens. A lower CEV gives a softer HAZ, so EN 1011-2 then asks for a lower preheat temperature or none.',
         },
       ],
       practice: [
         {
-          q: 'Match each subject to what you need to know about it.',
+          q: 'With welding, each of these four brings its own issue. Which goes with which?',
           kind: 'match',
           pairs: [
             ['Thick plate', 'The mass pulls the heat away, so the weld cools fast'],
-            ['Hydrogen crack', 'Can come days later, so the check waits out a hold time'],
-            ['Austenitic stainless', 'Does not harden, but warps a lot'],
-            ['Aluminium 6082-T6', 'Loses strength in the HAZ'],
+            ['Hydrogen crack', 'Can appear days later, so you do not check straight away'],
+            ['Stainless steel 304', 'Does not harden, but warps a lot'],
+            ['Aluminium 6082-T6', 'Gets much weaker next to the weld'],
           ],
           why: 'Thick plate cools fast, a hydrogen crack can come late, stainless warps without hardening and tempered aluminium gets weaker in the HAZ.',
         },
@@ -895,14 +895,14 @@ export default {
       said: 'What engineers say: “Don’t just turn up the current. Check the dresser first. If the tips are mushroomed, grown wide and flat, more amps just gives you expulsion: sparks and a weaker weld.”',
       recall: [
         {
-          q: 'Your shop’s spot welds have long met the usual rule of thumb for nugget size. Next month you build a part with the same sheets for another carmaker. A colleague says the welds are already approved. What is your view?',
+          q: 'For years your spot welds have been big enough by the usual rule of thumb. Now you make a part from the same sheets for a different carmaker. A colleague says the welds are therefore already approved. What do you think?',
           options: [
-            'Agreed: the same sheets need no bigger nugget for a different customer',
-            'Agreed: our teardowns proved these welds, whoever buys the part',
-            'Not yet: their minimum may be higher, so compare our nuggets with that',
-            'Not yet: raise the current first, so the nuggets have some size to spare',
+            'Agreed: the same sheets need no bigger weld for a different customer',
+            'Agreed: our teardown tests already show the welds are good, whoever buys',
+            'Not yet: that customer may require a bigger weld, so check that first',
+            'Not yet: raise the current first, so the welds have some size to spare',
           ],
-          answer: 'Not yet: their minimum may be higher, so compare our nuggets with that',
+          answer: 'Not yet: that customer may require a bigger weld, so check that first',
           why: '4√t is a common rule of thumb and carmakers differ: some ask for 5√t. Nuggets that passed your limit can be too small under theirs, so check their requirement first. Turning up the current blindly risks expulsion.',
         },
         {
@@ -917,14 +917,14 @@ export default {
           why: 'Heat is current squared times resistance times time. A small rise in current therefore gives a bigger rise in heat.',
         },
         {
-          q: 'The electrode tips have mushroomed (grown wider and flatter). What happens to the welds?',
+          q: 'The copper tips of a spot welding gun have become wider and flatter with use. Nothing in the settings has changed. What happens to the welds?',
           options: [
-            'The nuggets get bigger and stronger',
-            'The current stays the same, so does the nugget',
-            'The current density drops and nuggets shrink',
-            'The current per mm² rises, so the nugget grows',
+            'They get bigger and stronger',
+            'They stay the same, because the current is the same',
+            'They get smaller, because the current spreads out',
+            'They get bigger, because the current per mm² rises',
           ],
-          answer: 'The current density drops and nuggets shrink',
+          answer: 'They get smaller, because the current spreads out',
           why: 'The same current spreads over a larger contact area, so less heat per mm².',
         },
         {
@@ -969,12 +969,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it does or means.',
+          q: 'In spot welding two copper tips squeeze the sheets together and current runs through. What goes with each?',
           kind: 'match',
           pairs: [
-            ['Too little heat', 'A small lens or a stick weld'],
+            ['Too little heat', 'A weld that is too small, or sheets that only stick'],
             ['Too much heat', 'Spatter and deep dents'],
-            ['Stepper', 'Raises the current as the tip wears'],
+            ['Stepper', 'Gives more current as the tip wears'],
             ['Tip dresser', 'Cuts the tip back into shape'],
           ],
           why: 'Too little heat gives a small lens or stick weld, too much gives spatter and dents. The stepper compensates wear with more current and the dresser cuts the tip back into shape.',
@@ -1026,7 +1026,7 @@ export default {
       title: 'Tips, dressing and the stepper in practice',
       pre: [
         {
-          q: 'The tip face of a spot welding gun wears from Ø6 to Ø6.5 mm. How much more current is needed to keep the same current density?',
+          q: 'The copper tip of a spot welding gun has worn wider: the contact face has gone from 6 to 6.5 mm across. How much more current is needed to keep the same current per mm²?',
           options: ['About 4%', 'About 8%', 'About 17%', 'About 50%'],
           answer: 'About 17%',
           why: 'The area grows with the diameter squared: (6.5/6)² = 1.17.',
@@ -1103,14 +1103,14 @@ export default {
       said: 'What setters say: “Gun seven is on plus fifteen percent on the stepper again. Look at the dresser first: if that blade is blunt, those tips aren’t getting trimmed.”',
       recall: [
         {
-          q: 'A tip face gets wider. How does the extra current the stepper gives relate to the rise in diameter?',
+          q: 'The tip of a spot welding gun gets wider as it wears. The stepper in the control therefore turns up the current. How should that extra current grow with the diameter of the tip?',
           options: [
-            'Equal to the rise in diameter',
-            'Nothing: diameter does not matter',
-            'Half the rise in diameter',
-            'About the square of that rise',
+            'By the same percentage as the diameter',
+            'Hardly: the diameter does not play a part',
+            'By half the percentage that the diameter grows',
+            'With the square of the diameter of the tip',
           ],
-          answer: 'About the square of that rise',
+          answer: 'With the square of the diameter of the tip',
           why: 'Current density is current divided by tip face area, and that area grows with the square of the diameter. The current therefore has to follow that square.',
         },
         {
@@ -1125,66 +1125,66 @@ export default {
           why: 'Dressing removes copper. After enough times too little tip is left to squeeze and cool, so the changer fits a new one.',
         },
         {
-          q: 'The cooling water flow to a gun halves because of a dirty filter. What happens?',
+          q: 'Because of a dirty filter only half of the cooling water still flows through a spot welding gun. What happens?',
           hint: 'Every weld makes the tips hot. What happens to copper when that heat stays in?',
           options: [
-            'The tips go soft and wear faster',
-            'The nuggets of the spots get bigger',
-            'Nothing: copper carries the heat away anyway',
+            'The copper tips go soft and wear faster',
+            'The spot welds from that gun get bigger',
+            'Nothing special: copper carries the heat away anyway',
             'There is less spatter',
           ],
-          answer: 'The tips go soft and wear faster',
+          answer: 'The copper tips go soft and wear faster',
           why: 'Without cooling, copper loses its hardness and the tip face deforms quickly.',
         },
         {
-          q: 'The stepper of a gun is switched off for a week. What do you expect between two dressings?',
+          q: 'The copper tips of a spot welding gun wear wider until they are dressed. The stepper, which raises the current in the meantime, is off for a week. What do you expect?',
           options: [
-            'The nuggets stay the same, thanks to the dresser',
-            'The nuggets shrink as the tip face grows wider',
-            'The nuggets grow, because the tips cool better',
-            'The gun spits from the first weld on',
+            'The welds stay the same, because dressing makes up for it',
+            'Between two dressings the welds keep getting smaller',
+            'The welds get bigger, because the tips cool better',
+            'The gun spatters from the first weld after dressing',
           ],
-          answer: 'The nuggets shrink as the tip face grows wider',
+          answer: 'Between two dressings the welds keep getting smaller',
           why: 'Between dressings the tip face keeps growing, so the current density falls. Without the stepper raising the current, the lens gets smaller and smaller.',
         },
         {
-          q: 'A gun makes small, oval lenses. What does the setter check before touching the current? Pick all correct answers.',
+          q: 'A spot welding gun makes welds that are too small and oval. What does the setter check before touching the current? Select all that apply.',
           kind: 'all',
           options: [
             'Turning the current up',
-            'The alignment of the tips',
-            'The shape of the tips and the dresser',
+            'Whether the copper tips line up with each other',
+            'The shape of the copper tips and the dresser',
             'Resetting the spot counter to zero',
-            'The gun force with a force meter',
+            'The squeeze force of the gun, with a force meter',
           ],
           answers: [
-            'The alignment of the tips',
-            'The shape of the tips and the dresser',
-            'The gun force with a force meter',
+            'Whether the copper tips line up with each other',
+            'The shape of the copper tips and the dresser',
+            'The squeeze force of the gun, with a force meter',
           ],
           why: 'A setter first looks for the cause in tips, dresser, cooling water, alignment and gun force. More current on a bad tip only gives spatter and dents.',
         },
         {
-          q: 'A plant switches the same guns from bare steel to galvanised steel and keeps its old dressing interval. What is most likely to happen?',
+          q: 'A plant moves the same spot welding guns from bare steel to galvanised steel. The copper tips are still dressed after the same number of welds. What is likely to happen?',
           options: [
-            'Nothing: zinc has no effect on copper tips',
-            'The tips wear faster and the lens shrinks sooner',
-            'The tips last longer because zinc acts as a lubricant',
-            'The stepper is no longer needed',
+            'Nothing: zinc does nothing to copper tips',
+            'The tips wear faster and the weld gets too small sooner',
+            'The tips last longer, because zinc lubricates',
+            'The current no longer needs to rise as the tips wear',
           ],
-          answer: 'The tips wear faster and the lens shrinks sooner',
+          answer: 'The tips wear faster and the weld gets too small sooner',
           why: 'Zinc eats into the copper, so the tip face grows faster than on bare steel. With the same interval the lens gets too small before the next dressing.',
         },
       ],
       practice: [
         {
-          q: 'Match each symptom to its likely cause.',
+          q: 'You are tracing faults on a spot welding gun. What is the likely cause of each symptom?',
           kind: 'match',
           pairs: [
-            ['Tips go soft quickly', 'The cooling water flow drops'],
-            ['Lens is oval and small', 'Tips are misaligned'],
-            ['Stepper is at a high percentage', 'Dresser does not remove the wear'],
-            ['Tip print is not round', 'The tip face is crooked or uneven'],
+            ['The copper tips go soft quickly', 'Too little cooling water flows'],
+            ['The welds are oval and small', 'The tips do not line up with each other'],
+            ['The current has already been raised far automatically', 'Dressing does not remove the wear'],
+            ['The print of the tip is not round', 'The face of the tip itself is crooked or uneven'],
           ],
           why: 'Without cooling water the tips go soft, crooked tips give an oval lens and a high stepper masks a dresser that no longer works. A print that is not round points to a crooked or uneven tip face.',
         },
@@ -1320,7 +1320,7 @@ export default {
       said: 'What engineers say: “One button under 4.9 on gun twelve and one interfacial. Everything since the last good check into quarantine, and the next body goes to teardown.”',
       recall: [
         {
-          q: 'A spot-welded joint has sheets of 0.8 mm and 2.5 mm. Which sheet sets the minimum button diameter?',
+          q: 'You spot weld a 0.8 mm sheet to a 2.5 mm sheet. Which sheet decides how wide the weld must be at least?',
           options: [
             'The thickest sheet',
             'The sheet that is welded first',
@@ -1331,36 +1331,36 @@ export default {
           why: 'The rule of thumb 4√t uses the thinnest sheet, because that one tears out first. A lens too small for the thinnest sheet does not hold the spot together.',
         },
         {
-          q: 'A button is oval and measures more in one direction than the other. How do you determine the button diameter?',
+          q: 'In a test you pull a spot weld apart. An oval disc (a button) comes out of the sheet, wider one way than the other. Which size do you compare with the requirement?',
           options: [
-            'The smallest diameter, because that holds the spot',
-            'The largest diameter, that is the best measurement',
-            'The average of the largest and the smallest diameter',
-            'The button diameter divided by the sheet thickness',
+            'The smallest width, because that holds the weld',
+            'The largest width, because that is the best measurement',
+            'The average of the largest and the smallest width',
+            'The largest width divided by the sheet thickness',
           ],
-          answer: 'The average of the largest and the smallest diameter',
+          answer: 'The average of the largest and the smallest width',
           why: 'A button is rarely perfectly round. You measure the largest and smallest diameter at right angles and take the average to compare with the requirement.',
         },
         {
-          q: 'In an ultrasonic check you only see echoes at the spacing of the top sheet. What does that mean?',
+          q: 'You check a spot weld in two sheets with ultrasound. You only see echoes coming from the top sheet. What does that mean?',
           options: [
-            'A good, fully fused nugget',
+            'A good weld, melted through both sheets',
             'A stick weld: the sound returns',
             'Too much current during welding',
-            'An extra thick nugget',
+            'An extra thick weld between the sheets',
           ],
           answer: 'A stick weld: the sound returns',
           why: 'Without a fused nugget the sound does not get into the bottom sheet.',
         },
         {
-          q: 'An adaptive control corrects a spot while it is being welded. Which signal does the control use for that?',
+          q: 'A smart spot welding control corrects the current while a weld is being made (adaptive). What does it measure to follow how the weld grows?',
           options: [
-            'The resistance or the tip movement',
-            'The sound the gun makes',
-            'The distance between two spots',
-            'The temperature of the cooling water',
+            'The resistance or how the tips move',
+            'The sound that the gun makes',
+            'The distance between two welds',
+            'The temperature of the copper tips',
           ],
-          answer: 'The resistance or the tip movement',
+          answer: 'The resistance or how the tips move',
           why: 'Those signals change as the nugget grows, so the controller can correct within the weld.',
         },
         {
@@ -1381,13 +1381,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each check to what it shows.',
+          q: 'You can check a spot weld in four ways. What does each way do or show?',
           kind: 'match',
           pairs: [
-            ['Peel test', 'A good spot pulls a button out of the sheet'],
-            ['Chisel test', 'A wedge beside the spot, non-destructive up to a set gap'],
-            ['Ultrasonic', 'Echoes show whether the lens runs through the sheets'],
-            ['Adaptive control', 'Measures each spot while it is being welded'],
+            ['Peel test', 'A good weld tears a disc out of the sheet'],
+            ['Chisel test', 'A wedge beside the weld, up to a set gap, without breaking it'],
+            ['Ultrasonic', 'Echoes show whether the weld runs through both sheets'],
+            ['Adaptive control', 'Measures each weld while it is being made'],
           ],
           why: 'The peel test shows the button, the chisel test drives a wedge beside the spot, ultrasonic reads echoes and the adaptive control measures during welding.',
         },
@@ -1517,10 +1517,10 @@ export default {
       said: 'What engineers say: “On the old coating we had two kA of lobe, on this one barely one and a half. Set it at 8.7 and you’re three hundred amps from expulsion: one bad fit-up and it spits.”',
       recall: [
         {
-          q: 'A window test gives a small margin between the current for the minimum size and the current at which it spits out. What does that say?',
+          q: 'You test at which current a spot weld is big enough and at which current it starts to spatter. The two values lie close together. What does that tell you?',
           options: [
-            'The weld window is wide and the process stable',
-            'The tips should actually get wider',
+            'You have plenty of room and the process is stable',
+            'The copper tips should actually get wider',
             'The sheets are too thick for the gun',
             'There is little room for wear and variation',
           ],
@@ -1528,7 +1528,7 @@ export default {
           why: 'The width of the window is your margin. A narrow window leaves little room for tip wear, poor fit-up and coating variation before the lens gets too small or spits out.',
         },
         {
-          q: 'A new coating makes the weld window narrower. What does that mean for production? Pick all correct answers.',
+          q: 'The weld window is the range of current in which a spot weld is big enough without spattering. A new coating makes it narrower. What does that mean? Select all that apply.',
           kind: 'all',
           options: [
             'There is less margin against tip wear',
@@ -1566,26 +1566,26 @@ export default {
           why: 'Aluminium needs two to three times the current, and it alloys with the copper of the tips.',
         },
         {
-          q: 'Purchasing picks another steel supplier with a different coating for the same sheet combination. What is the best proposal?',
+          q: 'Purchasing will now order the sheets from another supplier, with a different coating. The thickness stays the same and the sheets are spot welded. What do you propose?',
           hint: 'Note what changes and what stays the same. Where is the coating during a spot, and what could that affect?',
           options: [
-            'Leave the current: it is the same thickness anyway',
-            'Measure the weld window for that combination again',
-            'Halve the gun force to compensate',
-            'Consider aluminium for this sheet right away',
+            'Leave the current: the thickness is the same anyway',
+            'Test again at which current the weld is good',
+            'Halve the squeeze force of the gun',
+            'Switch to aluminium sheets right away',
           ],
-          answer: 'Measure the weld window for that combination again',
+          answer: 'Test again at which current the weld is good',
           why: 'A different coating shifts the limits of the window. Only measuring shows whether the current setting is still inside the window, before the fault is in production.',
         },
       ],
       practice: [
         {
-          q: 'Match each material to what it does to spot welding.',
+          q: 'You are going to spot weld. What applies to each material?',
           kind: 'match',
           pairs: [
-            ['Uncoated steel', 'The widest window of the four'],
+            ['Uncoated steel', 'The most room in the settings'],
             ['Galvanised steel', 'More current needed and a narrower window'],
-            ['AHSS', 'More gun force and often several pulses'],
+            ['Very strong steel (AHSS)', 'More gun force and often several pulses'],
             ['Aluminium', 'Very high current and fast-wearing tips'],
           ],
           why: 'Uncoated steel gives the widest window, galvanised steel needs more current with a narrower window and AHSS more force and pulses. Aluminium needs a lot of current and wears the tips fast.',
@@ -1977,7 +1977,7 @@ export default {
           why: 'UT detects flat flaws inside the weld, such as lack of fusion.',
         },
         {
-          q: 'What is the difference between a WPQR and a WPS?',
+          q: 'Two documents go with a welding procedure: the WPQR and the WPS. What is the difference?',
           hint: 'One of the two comes from the lab, the other lies at the workplace. Which question does each answer?',
           options: [
             'The WPS is the test report; the WPQR is the instruction',
@@ -2148,7 +2148,7 @@ export default {
       said: 'What engineers say: “It’s EXC2, so level C unless the drawing says otherwise. The spec asks ten percent UT on the butt welds in tension; if one fails, we test more of that welder’s work.”',
       recall: [
         {
-          q: 'You plan the ultrasonic testing for a bridge in a higher execution class than the hall you built last. A colleague says: test the same share of welds as on the hall. What do you do?',
+          q: 'You plan ultrasonic testing of the welds in a bridge. It is in a higher execution class, with stricter requirements, than your previous hall. A colleague says: test the same percentage of welds as on the hall. What do you do?',
           options: [
             'Double it: a higher class means twice the share, so that is enough',
             'Keep it: the drawing’s quality level fixes the share, whatever the job',
@@ -2202,23 +2202,23 @@ export default {
           why: 'RT gives a lasting record and needs a cleared area. It can miss flat flaws lying across the beam, and magnetism plays no part in it.',
         },
         {
-          q: 'An NDT test of a weld in high-strength steel was done by a colleague without certification, right after welding. What is the best next step?',
+          q: 'A weld in very strong steel was tested with ultrasound right after welding, by a colleague without the certificate for it. What is the best next step?',
           options: [
             'Let the test stand: the colleague is experienced',
-            'Retest by a certified operator after hold time',
+            'Have someone certified test it again later',
             'Choose a higher quality level for the weld',
             'Approve the weld without a new test',
           ],
-          answer: 'Retest by a certified operator after hold time',
+          answer: 'Have someone certified test it again later',
           why: 'A test without certification or right after welding does not count, because the operator may misread the echo and a hydrogen crack only appears later. A new test after the hold time solves both.',
         },
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'These terms belong to ultrasonic testing of welds. What does each mean?',
           kind: 'match',
           pairs: [
-            ['A peak on the A-scan', 'The echo of a flaw in the steel'],
+            ['A peak on the screen (A-scan)', 'The echo of a flaw in the steel'],
             ['A calibration block', 'Reference for the height of the echo'],
             ['ISO 9712 level 2', 'Performs and assesses the test'],
             ['ISO 9712 level 3', 'Writes the test procedures'],
@@ -2361,14 +2361,14 @@ export default {
           why: 'A ratio takes into account how much was tested. The total length simply rises if you test more, even when the quality stays the same.',
         },
         {
-          q: 'A fillet weld is made with a slightly larger throat than the drawing asks for. What happens to the weld metal?',
+          q: 'A welder makes a fillet weld a bit thicker than the drawing asks: the throat (the thickness of the weld) is larger. What happens to the amount of weld metal?',
           options: [
-            'It grows with the throat, in proportion',
-            'It grows faster than the throat itself',
-            'It stays the same, but the weld time rises',
-            'The weld metal shrinks, because the weld is deeper',
+            'It grows by the same percentage as the throat',
+            'It grows much more, in proportion, than the throat',
+            'It stays the same, but welding takes longer',
+            'It falls, because the weld penetrates deeper',
           ],
-          answer: 'It grows faster than the throat itself',
+          answer: 'It grows much more, in proportion, than the throat',
           why: 'The cross-section of a fillet weld is a triangle and grows in two directions. A slightly larger throat therefore costs much more weld metal, even if the difference seems small.',
         },
         {
@@ -2411,28 +2411,28 @@ export default {
           why: 'Type of defect, welder, position, shift, WPS and robot program make patterns visible. The customer name and the colour of the helmet say nothing about the cause.',
         },
         {
-          q: 'The repair rate rises this quarter. What is the best first step?',
+          q: 'In a welding shop a larger share of the welds needs repair this quarter than before. What is the best first step?',
           kind: 'best',
           options: [
             'Organise a welding course for the welders',
-            'Put the repairs in a Pareto by defect and pattern',
+            'Count which defects occur most often, and where',
             'Lower the quality level of the welds',
             'Remove the repair rate from the report',
           ],
-          answer: 'Put the repairs in a Pareto by defect and pattern',
+          answer: 'Count which defects occur most often, and where',
           close: 'Organise a welding course for the welders',
           why: 'You do not know yet which defect causes the rise. A Pareto shows which defect and which pattern cost the most repairs, so where to start. A welding course is the right step if it shows that most defects come from the welders’ manual work.',
         },
       ],
       practice: [
         {
-          q: 'Match each pattern to the direction of the cause.',
+          q: 'You are looking for the source of weld defects. Where do you look first for each pattern?',
           kind: 'match',
           pairs: [
-            ['The defect follows one welder', 'Skill or instruction'],
-            ['The defect follows a position', 'The technique or the WPS'],
-            ['The defect follows one robot', 'Equipment, gas or fixture'],
-            ['The defect follows a material batch', 'The supplier'],
+            ['The defect is mostly with one welder', 'The skill or instruction of that person'],
+            ['The defect is mostly in one welding position', 'The technique or welding instruction for that position'],
+            ['The defect is mostly with one robot', 'The equipment, gas or fixture there'],
+            ['The defect is mostly in one batch of material', 'The supplier of that material'],
           ],
           why: 'If the defect follows a welder it is skill; a position points to technique or WPS; a robot to equipment, gas or fixture; a batch to the supplier.',
         },
@@ -2604,7 +2604,7 @@ export default {
           why: 'Preload stops the parts slipping; thread-locking adhesive adds to it. Spring washers do nothing in vibration tests.',
         },
         {
-          q: 'Which statements about the stress area of a bolt are true? Pick all correct answers.',
+          q: 'To work out what a bolt can carry, an engineer uses the tensile stress area. Which statements about it are true? Select all that apply.',
           kind: 'all',
           options: [
             'It is larger than the cross-section of the smooth shank',
@@ -2619,7 +2619,7 @@ export default {
           why: 'The stress area is smaller than that of the shank and applies to the thread, where the bolt breaks. You look it up in a table per size.',
         },
         {
-          q: 'A fitter finds a bolt stamped A2-70 in a joint where the drawing shows zinc-plated class 8.8. What does the stamp tell you is the best reading?',
+          q: 'The drawing shows a zinc-plated class 8.8 bolt. A fitter finds a bolt stamped A2-70 in that joint. What does the stamp mean?',
           options: [
             'Stainless and stronger than 8.8, so the same torque works',
             'Stainless at 700 MPa, so it needs its own torque',
@@ -2776,14 +2776,14 @@ export default {
       said: 'What engineers say: “The tool says fifty newton-metre, fine, but what’s the clamp load, the actual preload? Somebody oiled those bolts, so we’re way over.”',
       recall: [
         {
-          q: 'Your team wants less scatter in preload and will control the friction in the thread closely. The face under the bolt head is left as it comes, because it only rests on the part. What do you say?',
+          q: 'The preload (the pull you put into a bolt by tightening) varies too much from bolt to bolt. Your team will tightly control the friction in the thread, but not under the bolt head. What do you say?',
           options: [
-            'Enough: the thread does the clamping, so its friction decides the preload',
-            'Not enough: a rough face under the head adds grip, and so adds more preload',
-            'Enough: the head just slides there, and the wrench torque already covers it',
-            'Not enough: the face under the head takes even more torque than the thread',
+            'Enough: the thread does the clamping, so that friction counts',
+            'Not enough: a rough face under the head adds grip, and so more preload',
+            'Enough: the head slides a little, and the wrench torque covers that',
+            'Not enough: even more turning effort is lost under the head than in the thread',
           ],
-          answer: 'Not enough: the face under the head takes even more torque than the thread',
+          answer: 'Not enough: even more turning effort is lost under the head than in the thread',
           why: 'Roughly half of the torque goes into friction under the head, more than the 40% in the thread. A change in that face therefore changes the preload at the same torque, so control it as well.',
         },
         {
@@ -2868,13 +2868,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each cause to the effect.',
+          q: 'These can play a part when a bolted joint is tightened and used. What is the effect of each?',
           kind: 'match',
           pairs: [
             ['Oil on the thread', 'More preload at the same torque'],
             ['Rust on the thread', 'Less preload at the same torque'],
-            ['Settlement', 'Preload that slowly sinks away'],
-            ['Sideways slip', 'The nut turns back'],
+            ['The surfaces bed down a little (settlement)', 'Preload that slowly sinks away'],
+            ['The parts slide back and forth', 'The nut turns back'],
           ],
           why: 'Oil lowers the friction and gives more preload, rust raises the friction and gives less. Settlement lets preload sink away and sideways slip turns the nut back.',
         },
@@ -3012,7 +3012,7 @@ export default {
       said: 'What engineers say: “As long as we tighten on torque with an estimated mu, there’s a factor 1.8 between low and high. Measure the friction on the real bolts and we can keep the M12.”',
       recall: [
         {
-          q: 'A tightening method has a tightening factor of 1.6. How does the highest preload relate to the lowest preload the method can give?',
+          q: 'The tightening factor of a tightening method says how far the preload can differ from bolt to bolt. Here it is 1.6. What does that mean?',
           hint: 'Read 1.6 as a ratio between two preloads. Set the lowest at 100.',
           options: [
             'The lowest is sixty percent higher than the highest',
@@ -3024,14 +3024,14 @@ export default {
           why: 'The tightening factor is the highest preload divided by the lowest. A factor of 1.6 therefore means that the highest lies sixty percent above the lowest.',
         },
         {
-          q: 'Why is the angle a measure of the stretch of the bolt in torque-angle tightening?',
+          q: 'In torque-angle tightening you first tighten to a low torque and then turn through a fixed angle, for example a quarter turn. Why does that angle tell you how far the bolt stretches?',
           options: [
             'The angle measures how warm the thread gets from friction',
-            'The nut moves a fixed distance per degree, and that stretches the bolt',
+            'Each degree moves the nut a fixed step, which stretches the bolt',
             'The angle is a direct signal of the friction in the thread',
             'The pitch changes as the angle gets larger',
           ],
-          answer: 'The nut moves a fixed distance per degree, and that stretches the bolt',
+          answer: 'Each degree moves the nut a fixed step, which stretches the bolt',
           why: 'The pitch fixes how far the nut moves per revolution. That distance is shared between stretching the bolt and compressing the parts, so the angle gives the stretch.',
         },
         {
@@ -3041,9 +3041,9 @@ export default {
             'The thread of the nut is damaged by the tightening',
             'The head of the bolt is pressed in too far',
             'The coating of the bolt has worn off',
-            'It is permanently stretched, so weaker next time',
+            'It is permanently stretched and now has less stretch left',
           ],
-          answer: 'It is permanently stretched, so weaker next time',
+          answer: 'It is permanently stretched and now has less stretch left',
           why: 'Each time it yields it uses up stretch reserve; after a few times it breaks.',
         },
         {
@@ -3058,7 +3058,7 @@ export default {
           why: 'Most of the torque goes into friction, so a difference in friction gives the largest difference in preload. That is why you ask which friction coefficient the specification assumes.',
         },
         {
-          q: 'Which tightening methods give less scatter than torque with estimated friction? Pick all correct answers.',
+          q: 'You tighten bolts with a torque wrench and an estimated friction. So the preload differs a lot from bolt to bolt. Which methods give less difference? Select all that apply.',
           kind: 'all',
           options: [
             'Tightening with an impact wrench',
@@ -3083,12 +3083,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each tightening method to its characteristic.',
+          q: 'Four ways to get preload into a bolt. What marks each of them?',
           kind: 'match',
           pairs: [
-            ['Torque with estimated friction', 'The largest scatter of the four'],
+            ['Torque wrench, friction estimated', 'The largest scatter of the four'],
             ['Torque-angle', 'Smaller scatter, often past the yield point'],
-            ['Yield-controlled', 'Stops as soon as the curve bends over'],
+            ['Yield-controlled', 'Stops as soon as the bolt starts to give'],
             ['Measuring stretch with ultrasonic', 'Most accurate, but expensive and slow'],
           ],
           why: 'Torque with estimated friction is the coarsest, torque-angle is more accurate and often goes past the yield point. Yield-controlled stops at the bend and ultrasonic is the most accurate but expensive.',
@@ -3135,7 +3135,7 @@ export default {
       title: 'Designing bolted joints: joint diagram and fatigue',
       pre: [
         {
-          q: 'A preloaded bolted joint gets an external pulling force of 10 kN. How much of it ends up as extra load in the bolt?',
+          q: 'A tightened bolt clamps two parts together. Then an outside force of 10 kN pulls on the joint. How much of that is added to the load in the bolt?',
           options: [
             'The full 10 kN extra in the bolt itself',
             'Nothing: the clamped parts take the whole force',
@@ -3219,7 +3219,7 @@ export default {
       said: 'What engineers say: “As long as the joint stays closed, the bolt only sees a fifth of the alternating load. Once it opens up, it breaks in the first thread.”',
       recall: [
         {
-          q: 'In the joint diagram the line of the clamped parts is steeper than that of the bolt. What does that say about stiffness?',
+          q: 'A graph plots force against deformation for a bolt and the parts it clamps. The line of the parts is steeper than that of the bolt. What does that say about stiffness?',
           options: [
             'The bolt is stiffer than the parts',
             'The bolt gets more preload than the parts',
@@ -3230,7 +3230,7 @@ export default {
           why: 'A steep line means much force for little deformation, so a stiff spring. The parts are stiff and the bolt stretches more easily.',
         },
         {
-          q: 'An external pulling force takes clamp force away between the parts. What must happen to the residual clamp force to limit fatigue?',
+          q: 'A bolt clamps two parts together. When something pulls on them from outside, the clamp force between the parts drops. What must happen to the remaining clamp force to limit fatigue?',
           options: [
             'Stay above zero, or the parts open up',
             'Become equal to the external pulling force',
@@ -3263,7 +3263,7 @@ export default {
           why: 'That is where the notch of the thread and the highest force come together.',
         },
         {
-          q: 'Which trade-offs belong to the design of a bolted joint? Pick all correct answers.',
+          q: 'When designing a bolted joint you weigh up choices. Which statements are true? Select all that apply.',
           kind: 'all',
           options: [
             'A stronger class helps against fatigue',
@@ -3278,24 +3278,24 @@ export default {
           why: 'A better method costs tools and validation, a bigger bolt weight and space. A stronger class does not help against fatigue and 12.9 can turn brittle after galvanising because of hydrogen.',
         },
         {
-          q: 'To save weight, a designer swaps a long, slim bolt for a short, thick one of the same class in the same joint. What is the best description of what happens to the load factor Φ?',
+          q: 'To save weight a designer replaces a long, slim bolt with a short, thick one of the same class. The load factor Φ is the share of an outside force that goes into the bolt. What happens to Φ?',
           options: [
-            'Φ rises: the bolt takes more of the alternating force',
+            'Φ rises: the bolt has to carry more of the alternating force',
             'Φ falls, because a thicker bolt is stronger',
             'Φ stays the same, because the strength class is the same',
             'Φ changes when the preload changes',
           ],
-          answer: 'Φ rises: the bolt takes more of the alternating force',
+          answer: 'Φ rises: the bolt has to carry more of the alternating force',
           why: 'Φ is the bolt stiffness divided by the total stiffness. A short, thick bolt is stiffer, so Φ goes up and the bolt takes a larger share of the swing, which shortens its fatigue life.',
         },
       ],
       practice: [
         {
-          q: 'Match each term to its meaning.',
+          q: 'These terms are about a tightened bolt that is pulled on from outside. What does each mean?',
           kind: 'match',
           pairs: [
-            ['Load factor Φ', 'The part of the external force that goes extra into the bolt'],
-            ['Residual clamp load', 'What is left of the clamp force after the external force'],
+            ['Load factor Φ', 'The share of the outside force that goes extra into the bolt'],
+            ['Residual clamp load', 'What is left of the clamp force while it is being pulled'],
             ['Clamp length', 'The thickness the bolt clamps together'],
             ['Stress amplitude', 'Half the swing between highest and lowest stress'],
           ],
@@ -3497,7 +3497,7 @@ export default {
           why: 'A crack starts where the stress peaks. If the adhesive spreads the force over the area, those peaks are smaller and it takes much longer for a crack to grow.',
         },
         {
-          q: 'Which statements about clinching are true? Pick all correct answers.',
+          q: 'Clinching is a way of joining two thin sheets. Which statements about it are true? Select all that apply.',
           kind: 'all',
           options: [
             'It is stronger than a spot weld',
@@ -3663,14 +3663,14 @@ export default {
       said: 'What engineers say: “Look at the fracture surface. One side bare? Then it’s adhesion, not the glue. Who touched that surface after cleaning?”',
       recall: [
         {
-          q: 'A robot makes the adhesive bead slightly thicker than specified. What happens to the amount of adhesive?',
+          q: 'A robot lays a round line of adhesive (a bead) a bit thicker than specified. What happens to the amount of adhesive?',
           options: [
-            'It stays the same, but the width changes',
-            'It grows as fast as the diameter',
-            'It grows faster than the diameter',
-            'It falls, because the bead gets shorter',
+            'It stays the same, but the line gets wider',
+            'It grows by the same percentage as the thickness',
+            'It grows more, in proportion, than the thickness',
+            'It falls, because the line gets shorter',
           ],
-          answer: 'It grows faster than the diameter',
+          answer: 'It grows more, in proportion, than the thickness',
           why: 'The cross-section of a round bead grows with the square of the diameter. A slightly thicker bead therefore holds much more adhesive, and a slightly thinner one much less.',
         },
         {
@@ -3730,20 +3730,20 @@ export default {
           why: 'A 1K adhesive holds everything in one pack and waits for heat, for example in the paint oven. A 2K adhesive stores resin and hardener apart, so it starts reacting the moment they are mixed.',
         },
         {
-          q: 'Why do you weigh a test bead per shift in addition to a camera?',
+          q: 'A camera checks every line of adhesive the robot lays. Still, you also weigh a test line every shift. Why?',
           options: [
             'The standard prescribes a scale next to the camera',
             'The camera cannot see adhesive because it is transparent',
             'Weighing is cheaper than maintaining a camera',
-            'The camera sees the shape, not the amount of adhesive',
+            'The camera sees the shape, but not how much adhesive is in it',
           ],
-          answer: 'The camera sees the shape, not the amount of adhesive',
+          answer: 'The camera sees the shape, but not how much adhesive is in it',
           why: 'A camera measures the outside shape of the bead. A bead that is thinner or airier than specified can look normal, and only the weight shows how much is in it.',
         },
       ],
       practice: [
         {
-          q: 'Match each term to its meaning.',
+          q: 'You hear these terms with adhesive bonding in production. What does each mean?',
           kind: 'match',
           pairs: [
             ['Cohesive failure', 'Adhesive on both parts: the bond was good'],
@@ -3880,10 +3880,10 @@ export default {
       said: 'What engineers say: “The curves are creeping to the top of the window. Before the cell starts stopping: cut a cross-section and look at that die.”',
       recall: [
         {
-          q: 'The bottom thickness of clinch joints creeps slowly away, still within the limit. What is the most likely cause?',
+          q: 'With clinching (pressing sheets into each other) you measure how thick the bottom of each joint is. That size is slowly drifting, but is still within the limit. What is the most likely cause?',
           options: [
             'Wear of the punch or die, or a new batch of sheet',
-            'Too high a temperature of the clinch tool',
+            'Wear of the rivet itself',
             'The grip thickness of the blind rivets does not fit',
             'A wrong colour of the coating on the sheet',
           ],
@@ -3891,31 +3891,31 @@ export default {
           why: 'A slow trend points to something that changes slowly: wear of punch or die, or sheet of a different thickness or hardness. A sudden jump points more to a single fault.',
         },
         {
-          q: 'Which dimension in the cross-section of a self-piercing rivet mainly decides its strength?',
+          q: 'A self-piercing rivet drives itself into the sheets without a pre-drilled hole. You cut one through to inspect it. Which size mainly decides the strength?',
           options: [
-            'The head height above the sheet surface',
-            'The colour of the coating on the rivet head',
-            'The interlock of the flared leg',
+            'How far the head sticks out above the top sheet',
+            'The thickness of the rivet head',
+            'How far the foot hooks into the bottom sheet',
             'The length of the rivet before setting',
           ],
-          answer: 'The interlock of the flared leg',
+          answer: 'How far the foot hooks into the bottom sheet',
           why: 'The interlock is the mechanical hook that holds the sheets together; head height and remaining thickness are mainly about corrosion.',
         },
         {
-          q: 'A blind rivet is loose after setting. What is the most likely cause?',
+          q: 'A blind rivet, which you set from one side, is loose after setting. What is the most likely cause?',
           options: [
-            'The mandrel was pulled back too far',
+            'The pin in the middle was pulled back too far while setting',
             'The rivet was set from the wrong side of the sheet',
             'The rivet is too strong for the sheet thickness',
-            'The grip thickness is off, or the hole is too wide',
+            'The rivet does not suit the thickness, or the hole is too wide',
           ],
-          answer: 'The grip thickness is off, or the hole is too wide',
+          answer: 'The rivet does not suit the thickness, or the hole is too wide',
           why: 'Each blind rivet has a grip range; outside it, the collar does not form properly against the sheet.',
         },
         {
-          q: 'A force-displacement curve of a rivet falls outside the window. How does the controller handle it?',
+          q: 'For every rivet the tool measures how the force builds up during pressing. One measurement falls outside the allowed limits. What should the control do?',
           options: [
-            'Just store the curve and let the part go on',
+            'Store the measurement and simply let the part go on',
             'Hold the part: stop or send to repair',
             'Automatically raise the press force of the cell',
             'Skip the next rivet in the part',
@@ -3924,35 +3924,35 @@ export default {
           why: 'A curve outside the window points to a possibly bad joint; it must not move on unseen.',
         },
         {
-          q: 'What belongs to process monitoring of self-piercing rivets? Pick all correct answers.',
+          q: 'You want to monitor in production whether self-piercing rivets are set well. What is part of that? Select all that apply.',
           kind: 'all',
           options: [
             'Estimating the head height of the rivets by eye',
-            'Recording the force-displacement curve of the rivets',
-            'Sawing one rivet per shift and then stopping',
-            'Laying the curves over a window from the validation',
+            'Recording for every rivet how the force builds up in pressing',
+            'Cutting one rivet per shift and nothing else',
+            'Comparing each measurement with limits from earlier trials',
           ],
           answers: [
-            'Recording the force-displacement curve of the rivets',
-            'Laying the curves over a window from the validation',
+            'Recording for every rivet how the force builds up in pressing',
+            'Comparing each measurement with limits from earlier trials',
           ],
           why: 'The tool records the rivet curve and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and judging by eye proves nothing. Sawing them all open is like cutting every cake to see whether it is done: now you know, and there is nothing left to serve.',
         },
         {
-          q: 'A cross-section of a self-piercing rivet shows a good interlock, but the head sits far above the sheet and little thickness is left under the rivet. What is the best description of your worry?',
+          q: 'You cut a self-piercing rivet through. The foot hooks well into the bottom sheet, but the head sticks out far and little sheet is left under the rivet. What worries you most?',
           options: [
-            'Corrosion at the joint, not its strength',
-            'The strength of the joint, because the interlock is poor',
+            'That water gets in and it corrodes, not the strength',
+            'That it is not strong, because a raised head does not hook',
             'Whether the rivet has the right colour',
             'The cycle time of the setting tool',
           ],
-          answer: 'Corrosion at the joint, not its strength',
+          answer: 'That water gets in and it corrodes, not the strength',
           why: 'The interlock decides strength, and that is fine here. A high head and a thin remaining bottom sheet mainly decide whether water gets in, so the risk is corrosion.',
         },
       ],
       practice: [
         {
-          q: 'Match each measure to what it says.',
+          q: 'You inspect cut-through rivets and clinched sheets. What does each size tell you?',
           kind: 'match',
           pairs: [
             ['Head height', 'How far the head lies above or below the sheet'],
@@ -4153,7 +4153,7 @@ export default {
           why: 'Adhesive has to cure before the joint is strong, which takes an oven or waiting time and floor space, and its bead must be checked in production. Those costs come on top of the price of the adhesive itself.',
         },
         {
-          q: 'Why does welding often drop out with a mix of steel, aluminium and plastic?',
+          q: 'Why does a designer usually not choose welding for a mix of steel, aluminium and plastic?',
           options: [
             'It is too expensive for small series of a product',
             'Welders are not allowed by the standard to work with plastic',
@@ -4336,7 +4336,7 @@ export default {
           why: 'A clean nozzle keeps the gas flow right and prevents porosity.',
         },
         {
-          q: 'What is a positioner for?',
+          q: 'A welding robot cell often has a positioner. What is it for?',
           hint: 'Think of the name: something is put into a position. What, and why would a welder want that?',
           options: [
             'Rotating the workpiece so the robot welds flat',
@@ -4360,7 +4360,7 @@ export default {
           why: 'A fence with door switches and a light curtain stop the robot when someone comes near. An extra power source or a curtain without a switch protects nobody from the robot arm.',
         },
         {
-          q: 'In a two-station cell the operator is always done loading before the robot has finished welding. Which change is best to raise the output per hour?',
+          q: 'A welding robot has two fixture stations: while it welds at one, the operator loads the other. The operator is always done first. Which change is best for making more parts per hour?',
           options: [
             'Shorten the welding time per part',
             'Put a faster operator on the loading side',
@@ -4519,7 +4519,7 @@ export default {
       said: 'What welders say: “Start at one end and weld straight through, and it pulls crooked. Tack first, then from the middle outwards, alternating sides.”',
       recall: [
         {
-          q: 'A robot welds blind. What happens if the seam lies slightly shifted?',
+          q: 'A welding robot has no camera or sensor. On one part the seam lies a few millimetres out of place. What happens?',
           options: [
             'The arc follows the seam because the metal is warm',
             'The robot corrects the seam by itself with the wire',
@@ -4542,7 +4542,7 @@ export default {
           why: 'Stops put a part in a fixed place according to the 3-2-1 principle, and clamps hold it there during welding.',
         },
         {
-          q: 'Why does an engineer prefer a better fixture to seam finding on every part?',
+          q: 'A welding robot can first find the seam on every part by touching it with the wire (seam finding). Why does an engineer prefer a better fixture that holds each part in place?',
           options: [
             'Seam finding works on stainless steel',
             'Seam finding needs a welding procedure of its own',
@@ -4591,7 +4591,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each method to what it does.',
+          q: 'Four techniques you meet in robot welding of a seam. What does each do?',
           kind: 'match',
           pairs: [
             ['Seam finding', 'Touches the workpiece with the wire beforehand'],
@@ -4727,7 +4727,7 @@ export default {
       said: 'What engineers say: “The robot doesn’t weld faster than Jan, but it isn’t grinding or searching. If it drops below forty-five percent arc-on time, Jan is cheaper.”',
       recall: [
         {
-          q: 'A weld needs a fixed arc time per metre. What happens to the paid time per metre if the operating factor rises?',
+          q: 'The operating factor is the share of paid time in which the welding arc burns. A metre of weld needs a fixed arc time. What happens to the paid time per metre if the operating factor rises?',
           options: [
             'It stays the same, because the arc time is fixed',
             'It rises, because the arc burns longer per hour',
@@ -4738,7 +4738,7 @@ export default {
           why: 'Paid time is arc time divided by the operating factor. With the same arc time and a larger factor, less paid time is left per metre.',
         },
         {
-          q: 'The deposition efficiency of a wire falls from ninety to eighty percent. What happens to the wire cost per metre of weld?',
+          q: 'Of every kilo of welding wire, 90 percent used to end up in the weld (the deposition efficiency), now only 80 percent. What happens to the wire cost per metre of weld?',
           options: [
             'They rise, because more wire is needed',
             'They fall, because less wire goes into the weld',
@@ -4760,7 +4760,7 @@ export default {
           why: 'Paid time per metre is arc time divided by the operating factor, and it weighs far more than wire or gas.',
         },
         {
-          q: 'A power source has a 60% duty cycle at 300 A. What does that mean?',
+          q: 'A welding power source is marked: 60% duty cycle at 300 amps. What does that mean?',
           hint: 'Duty cycle is about the power source, not the welder. What limits a device that delivers a lot of current for a long time?',
           options: [
             'The welder reaches sixty percent arc-on time',
@@ -4772,7 +4772,7 @@ export default {
           why: 'Duty cycle is a property of the power source over a 10-minute cycle, not a measure of productivity.',
         },
         {
-          q: 'What raises the operating factor of a welder? Pick all correct answers.',
+          q: 'The operating factor is the share of paid time in which a welder’s arc burns. What makes that share larger? Select all that apply.',
           kind: 'all',
           options: [
             'Using wire from a small spool',
@@ -4784,7 +4784,7 @@ export default {
           why: 'Kitting and a positioner remove time in which the arc does not burn. A small spool means more wire changes and an oversized weld more time.',
         },
         {
-          q: 'Why do you use the operating factor to improve and not to hold welders to account?',
+          q: 'You measure in what share of working time the welding arc burns (the operating factor). Why do you use that number to improve the work and not to judge welders?',
           options: [
             'Grinding and preparing is necessary work without a burning arc',
             'The welder cannot measure the operating factor himself',
@@ -4795,7 +4795,7 @@ export default {
           why: 'A welder who grinds or prepares does necessary work but lets no arc burn. The good question is where the time goes that is not arc time.',
         },
         {
-          q: 'A robot cell reaches only forty percent operating factor. What is the best proposal?',
+          q: 'On a welding robot the arc burns only 40 percent of the time. The department wants more output from the robot. What is the best proposal?',
           kind: 'best',
           options: [
             'First find out where the other time goes',
@@ -4810,7 +4810,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to its meaning.',
+          q: 'These terms are about welding and what it costs. What does each mean?',
           kind: 'match',
           pairs: [
             ['Operating factor', 'Arc-on time divided by paid time'],
@@ -4862,7 +4862,7 @@ export default {
       title: 'Weld quality as a system: ISO 3834, EN 1090 and the IWE',
       pre: [
         {
-          q: 'A steel fabricator supplies to EXC2. Which part of ISO 3834 goes with it under EN 1090-2?',
+          q: 'A steel fabricator delivers in EXC2, the second lightest execution class of four. Under EN 1090-2, which part of ISO 3834, on welding quality in a company, goes with that?',
           options: ['Part 2: comprehensive', 'Part 3: standard', 'Part 4: elementary', 'No part'],
           answer: 'Part 3: standard',
           why: 'EXC1 goes with part 4, EXC2 with part 3, EXC3 and EXC4 with part 2.',
@@ -4996,17 +4996,17 @@ export default {
           options: [
             'The coordinator must be the welder with the neatest work',
             'The coordinator is responsible for the welding processes in the company',
-            'The level is that of a basic welder',
-            'The level depends on class, steel grade and plate thickness',
+            'The level of a beginning welder is enough',
+            'The level needed depends on class, steel grade and plate thickness',
           ],
           answers: [
             'The coordinator is responsible for the welding processes in the company',
-            'The level depends on class, steel grade and plate thickness',
+            'The level needed depends on class, steel grade and plate thickness',
           ],
           why: 'The coordinator is responsible for everything to do with welding, and the level follows from class, steel grade and plate thickness. The coordinator does not have to be the best welder.',
         },
         {
-          q: 'A steel fabricator wants to quote for a stadium in a high execution class. What is the best first proposal?',
+          q: 'A steel fabricator wants to quote for a stadium. Strict requirements apply to such a job. What is the best first step?',
           options: [
             'Quote right away and adjust the system later',
             'First check which class the stadium needs',
@@ -5017,20 +5017,20 @@ export default {
           why: 'The class decides the part of ISO 3834, the level of the coordinator and the amount of NDT. Only when you know that can you put the costs in the quote.',
         },
         {
-          q: 'Why does a higher execution class give more costs in the quote?',
+          q: 'Why does a higher execution class make a steel fabricator’s quote more expensive?',
           options: [
-            'It comes with a more comprehensive system and more NDT',
+            'It comes with a heavier quality system and more weld testing',
             'The steel price rises as soon as the class is higher',
             'Welders ask more pay for a higher class',
             'The customer pays for the inspection of the standard himself',
           ],
-          answer: 'It comes with a more comprehensive system and more NDT',
+          answer: 'It comes with a heavier quality system and more weld testing',
           why: 'A higher class needs a more comprehensive part of ISO 3834, a coordinator at a higher level and more NDT. Each costs time and money and therefore belongs in the quote.',
         },
       ],
       practice: [
         {
-          q: 'Match each class to the part of ISO 3834.',
+          q: 'ISO 3834 is about welding quality in a company. What goes with each execution class, and what with CE marking?',
           kind: 'match',
           pairs: [
             ['EXC1', 'Part 4: elementary'],
