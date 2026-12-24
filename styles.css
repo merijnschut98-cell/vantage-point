@@ -1425,7 +1425,8 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .reel-x .deck-sheet { position: absolute; inset: 12px 8px; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--card); transform: rotate(3deg); z-index: 0; }
 .reel-x .reel-card { position: absolute; inset: 12px 8px; height: auto; border-radius: var(--radius-lg); touch-action: pan-y; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
 .reel-x .reel-card.deck-later, .reel-x .reel-card.deck-gone { visibility: hidden; }
-.reel-x .reel-card.deck-under { z-index: 1; transform: translateY(12px) scale(.93); transition-duration: 600ms; } /* it waits a little lower and smaller, and comes up when the top card leaves */
+.reel-x .reel-card.deck-under, .reel-x .reel-card.deck-later { transform: translateY(12px) scale(.93); } /* it waits a little lower and smaller, and comes up when the top card leaves */
+.reel-x .reel-card.deck-under { z-index: 1; transition-duration: 600ms; }
 .reel-x .reel-card.deck-top { z-index: 2; }
 .reel-x .reel-card.card-off { z-index: 3; pointer-events: none; }
 .reel-x .reel-card.deck-drag { transition: none; }
