@@ -217,7 +217,7 @@ export default {
             'Dat hij een andere machine wil',
             'Dat het hem moeite heeft gekost',
             'Dat hij niet weet wat er stuk was',
-            'Dat hij de storing jou verwijt',
+            'Dat hij boos is op jou om de machine',
           ],
           answer: 'Dat het hem moeite heeft gekost',
           why: 'Dat hoor je aan “eindelijk” en “rotding”. Een andere machine wil hij misschien ook, maar daar zei hij niets over. In deze les geef je zo’n tweede boodschap terug.',
@@ -388,7 +388,7 @@ export default {
             '“Volgende keer met twee handen, hè?”',
           ],
           answer: '“O nee. En je was nog maar net begonnen.”',
-          why: 'Dat is precies het drama. Een nieuw ijsje is een uitstekende oplossing, als tweede zin. Bij “maar een klein ijsje” maak je het kleiner dan het voor hem is. En die twee handen onthoudt hij nu toch niet.',
+          why: 'Dat is precies het drama. Een nieuw ijsje is een uitstekende oplossing, zodra hij is uitgehuild. Bij “maar een klein ijsje” maak je het kleiner dan het voor hem is. En die twee handen onthoudt hij nu toch niet.',
         },
       ],
       situation: {
@@ -433,7 +433,7 @@ export default {
             'Rianne leidt een werkplaats voor brandweerwagens. Vorige week praatte ze honderduit. Vandaag krijg je “Prima.” “Kan.” “Zie maar.”\n\nDat is de stemming: open, voorzichtig of verhit. De M van Mood in MORE PIES. Vergelijk haar met hoe ze anders is, niet met een lijstje uit een boek. Armen over elkaar? Misschien heeft ze het koud.\n\nMerk je verschil, zeg het dan luchtig: “Je bent korter dan vorige week. Zit er iets, of heb je haast?”',
           ],
           why: [
-            'Je hoort wel eens dat 93 procent van een boodschap lichaamstaal en toon is, en dat klopt niet. Onderzoeker Albert Mehrabian schrijft zelf dat zijn getallen alleen gelden als iemand over gevoelens of houdingen praat. Haar woorden tellen dus gewoon mee.',
+            'Je hoort wel eens dat 93 procent van een boodschap lichaamstaal en toon is, en dat klopt niet. Onderzoeker Albert Mehrabian schrijft zelf dat zijn getallen alleen gelden bij praten over gevoelens of houdingen. Haar woorden tellen dus gewoon mee.',
           ],
           ask: ['r0'],
         },
@@ -455,7 +455,7 @@ export default {
             '“Jij bent bang dat je monteurs worden afgerekend.” Misschien klopt het. Maar je vertelt Rianne nu wat zij denkt.\n\nVraag liever één laag dieper. MORE PIES noemt dat inquiry: “Stel dat het bord er hangt. Wat mag er dan niet gebeuren?” Heb je een vermoeden, leg het dan als vraag op tafel: “Speelt het mee dat iedereen de vertraging ziet?”\n\nEn dan stil. Wat er komt, geef je terug. Over je bord praat je daarna.',
           ],
           why: [
-            'In 25 proeven werden mensen niet beter in raden door zich in de ander te verplaatsen. Wat wel hielp, in de laatste proef: het de ander vragen (Eyal en collega’s, 2018).',
+            'In 25 proeven werden mensen niet beter in raden door zich in de ander te verplaatsen. Wat wel hielp, in de laatste proef, met stellen: het de ander vragen (Eyal en collega’s, 2018).',
           ],
           ask: ['r2', 'r3'],
         },

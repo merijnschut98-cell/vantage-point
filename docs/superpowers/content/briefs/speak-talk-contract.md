@@ -174,7 +174,7 @@ No card for `room`, `open`, `hook`, `upward`, `opener`, `exit`, `floor`, `busine
 |---|---|---|---|
 | `gaveBack` | Zei je terug wat de ander zei, voordat je met iets van jezelf kwam? | Did you say back what the other person said before you added anything of your own? | `summary`, `feeling`, `worry`, `room`, `cool` |
 | `noFix` | Hield je je oplossing nog even voor je? | Did you keep your solution to yourself for now? | `feeling`, `worry`, `funnel` |
-| `oneOpen` | Stelde je één vraag, en was die open? | Did you ask one question, and was it open? | `worry`, `room`, `open`, `hook`, `funnel`, `upward`, `floor` |
+| `oneOpen` | Stelde je één vraag, en was die open? | Did you ask one question, and was it open? | `room`, `open`, `hook`, `funnel`, `upward`, `floor` |
 | `hisWord` | Kwam er een woord van de ander terug in je zin? | Did one of the other person's words come back in your sentence? | `hook`, `exit`, `build` |
 
 2. **Wanted: `earFirst: true` on a Reply.** The line is spoken and its text appears only after he has answered (or at once with "show the text", without sound, or for a screen reader). Reason: with the text on screen he reads; he does not have to listen. The lessons work without it: the card asks him to tap "Hear it" and look away.
