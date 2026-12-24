@@ -8,6 +8,7 @@
 // of every kind of picture: the kit kinds, the chart and the figure page), and the end screen opens at the top.
 // Run: node e2e/look.mjs [outDir]
 import { startServer } from './serve.mjs';
+import { cardStill } from './still.mjs';
 import { loadModule, metaOf, partsOf } from '../src/content/courses/index.js';
 import { KINDS } from '../src/ui/picture.js';
 import { splitExample } from '../src/core/reel.js';
@@ -365,6 +366,7 @@ async function run(browser, server, out, size, scheme, screen) {
     await page.goto(server.base);
     await page.waitForFunction(() => window.__app);
     await screen.setup(page);
+    await cardStill(page);
     await page.waitForTimeout(600);
     await page.evaluate(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
     const m = await page.evaluate((w) => {
@@ -545,6 +547,7 @@ async function reelEndCheck(page, lang, check) {
     await page.waitForTimeout(80);
   }
   await page.waitForTimeout(600);
+  await cardStill(page);
   check(scrolled > 0, 'no card of the last part was long enough to scroll');
   const at = await page.evaluate(() => {
     const c = document.querySelector('.reel-card.reel-done:not([aria-hidden])');
@@ -585,7 +588,8 @@ async function deckCheck(page, c, check, shot) {
 
 // The card on screen: nothing on it sticks out sideways.
 async function cardCheck(page, check, shot) {
-  await page.waitForTimeout(900); // the card settles, a figure page draws
+  await page.waitForTimeout(900); // a figure page draws
+  await cardStill(page);
   const bad = await page.evaluate(() => {
     const card = document.querySelector('.reel-card:not([aria-hidden])');
     const box = card.getBoundingClientRect();

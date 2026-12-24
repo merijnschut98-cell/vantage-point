@@ -5,7 +5,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { renderQuiz } from './quiz.js';
 import { renderFlashQuiz } from './flashquiz.js';
-import { flipTo, autoGrow } from './flashcard.js';
+import { flipTo, slideOff, autoGrow } from './flashcard.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
 import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, newQuestions, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, listRuns, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
@@ -764,6 +764,7 @@ export function renderLesson(app, params, root) {
           ctl[i] = {
             next() {
               if (guesses[n] == null || n >= total - 1) return false;
+              slideOff(host);
               n += 1;
               if (nextBtns[i] && gate(i)) nextBtns[i].hidden = true;
               drawGuess();

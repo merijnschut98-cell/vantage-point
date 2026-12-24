@@ -11,6 +11,7 @@
 // 320, 360 and 390 px: buzz and lock, the flip, the repeat series, a reload mid-series, the end screen.
 // Run: node e2e/micro.mjs [outDir] (MICRO_ONLY=<regex> runs the matching sections only). e2e/smoke.mjs runs the same sections as steps (microSections).
 import { startServer } from './serve.mjs';
+import { cardStill } from './still.mjs';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -469,7 +470,7 @@ const filmScrubSection = (width) => async ({ browser, server }) => {
   check(await reelIndex(page) === at0, 'and does not page');
   // the once-only swipe hint moves the whole card to and fro (deck-nudge): a press then can land beside the video, on
   // the card below, and rightly turns the card. So wait until the card lies still, and measure again
-  await page.waitForFunction(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); return c && c.getAnimations().every((x) => x.playState === 'finished'); }, null, { timeout: 10000 });
+  await cardStill(page);
   const now = await video.boundingBox();
   const y2 = Math.round(now.y + now.height / 2);
   const under = await page.evaluate(([px, py]) => { const e = document.elementFromPoint(px, py); return e ? `${e.tagName}.${e.className}` : 'nothing'; }, [a, y2]);
@@ -510,6 +511,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   check(await reelIndex(page) === 3 && await page.locator(`${CUR}.teach-card`).count() === 1, 'it opens on the second micro lesson');
   check(await page.locator(`${CUR} .deck-scene`).count() === 0 && await page.locator(`${CUR} .deck-peek`).count() === 0, 'no painting or Ken on a later read card');
   // the whole card is in view: the home stack's margin once pushed its lower edge out of the reel (v795)
+  await cardStill(page);
   const edge = await page.evaluate(() => { const r = document.querySelector('.reel.reel-x').getBoundingClientRect(); const c = document.querySelector('.reel-card:not([aria-hidden])').getBoundingClientRect(); return { top: c.top - r.top, bottom: r.bottom - c.bottom, screen: innerHeight - c.bottom }; });
   check(edge.top >= 8 && edge.bottom >= 8 && edge.screen >= 8, `the card's upper and lower edge are in view (${JSON.stringify(edge)})`);
   // a short sideways mouse drag let go outside the reel: the card goes back and does not follow the hovering mouse
@@ -541,6 +543,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   check(loaded, 'the painting loads');
   check(await page.locator(`${CUR} .deck-peek img.guide`).count() === 1, 'Ken peeks on the first read card');
   // minimal buttons (Merijn, 23 Dec): two small arrows, always there, without a word, a fill, a border or a line
+  await cardStill(page);
   const quiet = await page.evaluate(() => {
     const card = document.querySelector('.reel-card:not([aria-hidden])');
     const row = card.querySelector('.reel-row'); const b = card.querySelector('.reel-next');
@@ -586,6 +589,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
     await page.locator(`${CUR} .fc-back`).waitFor();
     check(await page.locator(`${CUR} .fc-back[data-result]`).count() === 1, 'the card is flipped to its back after an answer');
     check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && await page.locator(`${CUR} .reel-next.btn-chunky`).count() === 0, 'one quiet way on from the flipped card');
+    if (left.last) await cardStill(page);
     if (left.last) await page.screenshot({ path: `${out}/deck-${width}-answered.png` });
     await swipeLeft(page);
     if (left.last) {
@@ -625,6 +629,7 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   await fits('first card');
   check(await page.locator('.part-bar li').count() === 4 && await page.locator('.dots').count() === 0, 'one part bar of four segments and no dots');
   check(await page.locator('.part-finish').count() === 0, 'no .part-finish in the reel');
+  await cardStill(page);
   await page.screenshot({ path: `${out}/reel-${width}-pre.png` });
   // a forward swipe (a sideways mouse drag: the deck) and a key on the unanswered guess card stay on it
   const swipeUp = () => swipeLeft(page);
@@ -638,6 +643,7 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   await page.waitForTimeout(350);
   check(await reelIndex(page) === 1, 'the guess is given: PageDown moves to the first read card');
   await fits('read card');
+  await cardStill(page);
   await page.screenshot({ path: `${out}/reel-${width}-read.png` });
   await page.keyboard.press('PageDown');
   await page.waitForTimeout(350);
@@ -650,7 +656,7 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   await answerOnCard(page);
   check(await page.locator(`${CUR} .fc-back`).count() === 1, 'the card flips to its back after an answer');
   check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && (await page.locator(`${CUR} .reel-next`).textContent()).trim() === '', 'one arrow without a word in the card');
-  await page.waitForTimeout(300);
+  await cardStill(page);
   check(await page.evaluate(() => {
     const b = document.querySelector('.reel-card:not([aria-hidden]) .reel-next');
     if (!b) return false;
@@ -664,6 +670,7 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   await page.locator(`${CUR} .fc-front .quiz-q`).waitFor();
   check((await page.locator(`${CUR} .fc-count`).textContent()).trim() === 'Vraag 2 van 2' && await page.locator(`${CUR} .quiz-done-row`).count() === 0, 'the arrow brings question 2 of 2, with no answered row above it');
   await fits('question card, second question');
+  await cardStill(page);
   await page.screenshot({ path: `${out}/reel-${width}-question.png` });
   await answerOnCard(page);
   check(await page.locator('.part-bar .part-done').count() === 1, 'the segment fills when the micro lesson is done');
@@ -671,6 +678,7 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   await page.waitForTimeout(350);
   check(await reelIndex(page) === 3 && await page.locator(`${CUR} .reel-strip`).count() === 0, 'the next card opens without a strip');
   await fits('next card');
+  await cardStill(page);
   await page.screenshot({ path: `${out}/reel-${width}-strip.png` });
   // a reload opens on part 2's first card with one segment filled
   await page.reload();
@@ -804,7 +812,7 @@ async function answerQ(page, mode = 'right') {
 
 // Layout facts of the card on screen, for check 2: its bottom edge, sideways room, and every option scrolled into view
 // in turn against the card's top and the top of the row that sticks to its bottom.
-const layoutOf = (page) => page.evaluate(() => {
+const layoutOf = (page) => cardStill(page).then(() => page.evaluate(() => {
   const card = document.querySelector('.reel-card:not([aria-hidden])');
   const cr = card.getBoundingClientRect();
   const row = card.querySelector('.reel-row');
@@ -824,7 +832,7 @@ const layoutOf = (page) => page.evaluate(() => {
   }
   card.scrollTop = 0;
   return out;
-});
+}));
 
 async function checkLayout(page, w, label, check) {
   const l = await layoutOf(page);
@@ -883,7 +891,7 @@ const flashSection = (width) => async ({ browser, server, out }) => {
   try {
     await page.goto(server.base);
     await openBalance(page);
-    const shot = (name) => page.screenshot({ path: `${out}/flash-${width}-${name}.png` });
+    const shot = async (name) => { await cardStill(page); await page.screenshot({ path: `${out}/flash-${width}-${name}.png` }); };
     const seen = new Set();
     const lay = async (info, label) => {
       const key = `${info.idx}|${info.q}|${label}`;
@@ -930,7 +938,7 @@ const flashSection = (width) => async ({ browser, server, out }) => {
     check((await page.locator(`${CUR} .fc-xp`).textContent()).trim() === '+1 XP', 'a right answer on try 2 shows +1 XP');
     check((await page.locator(`${CUR} .fc-note`).textContent()).includes('komt aan het eind'), 'the comes-back line is on the back');
     check(await page.locator(`${CUR} .reel-next:visible`).count() === 1, 'one way on in the card');
-    await page.waitForTimeout(500);
+    await cardStill(page);
     const top = await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); const r = document.querySelector('.reel'); return { card: c.scrollTop, reel: r.scrollTop, top: c.getBoundingClientRect().top }; });
     check(top.card === 0 && top.reel === 0 && top.top >= 0, `the back opens at its top (card scroll ${top.card}, reel scroll ${top.reel}, card top ${Math.round(top.top)})`);
     await shot('back-retry');
@@ -964,6 +972,7 @@ const flashSection = (width) => async ({ browser, server, out }) => {
       open: async () => {
         const c = CUR;
         const ta = page.locator(`${c} textarea.fc-grow`);
+        await cardStill(page);
         const info = await page.evaluate(() => {
           const card = document.querySelector('.reel-card:not([aria-hidden])');
           const r = card.getBoundingClientRect();
@@ -1089,6 +1098,7 @@ const flashDarkSection = async ({ browser, server, out }) => {
     const colors = await opts.nth(idx.index).evaluate((e) => ({ label: getComputedStyle(e.querySelector('.fc-wrong-label')).color, text: getComputedStyle(e).color }));
     check(colors.label !== colors.text, `the wrong label differs from the option text (${colors.label} / ${colors.text})`);
     await noOverflow(page, 'dark wrong option', check);
+    await cardStill(page);
     await page.screenshot({ path: `${out}/flash-390-dark-wrong.png` });
     await opts.nth(idx.right).click();
     await page.locator(`${CUR} .fc-back`).waitFor();
@@ -1096,10 +1106,12 @@ const flashDarkSection = async ({ browser, server, out }) => {
     await answerQ(page, 'right');
     check(await page.locator(`${CUR} .fc-back[data-result="first"]`).count() === 1, 'a first-try back');
     await noOverflow(page, 'dark first-try back', check);
+    await cardStill(page);
     await page.screenshot({ path: `${out}/flash-390-dark-first.png` });
     await play(page, { front: async (info) => (info.again ? 'stop' : 'right') });
     check((await page.locator(`${CUR} .fc-count`).textContent()).startsWith('Herhaling'), 'the repeat card is up');
     await noOverflow(page, 'dark series card', check);
+    await cardStill(page);
     await page.screenshot({ path: `${out}/flash-390-dark-series.png` });
   } catch (e) { errors.push(`[flash dark] ${e.message}`); }
   await ctx.close();
@@ -1425,8 +1437,8 @@ export const knownCheckSection = (width, { pass, scheme = 'light', reduced = fal
   const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference', deviceScaleFactor: scale, hasTouch: true });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(`${where}: ${e.message}`));
-  const shot = async (name) => { if (!out) return; await page.waitForTimeout(name === 'intro' ? 2500 : 450); await page.screenshot({ path: `${dir || out}/known-${name}-${width}-${scheme}.png`, fullPage: /module|button/.test(name) }); };
-  const tall = async (sel) => { const b = await page.locator(sel).first().boundingBox(); check(!!b && b.height >= 44, `${sel} is lower than 44 px`); };
+  const shot = async (name) => { if (!out) return; await page.waitForTimeout(name === 'intro' ? 2500 : 450); await cardStill(page); await page.screenshot({ path: `${dir || out}/known-${name}-${width}-${scheme}.png`, fullPage: /module|button/.test(name) }); };
+  const tall = async (sel) => { await cardStill(page); const b = await page.locator(sel).first().boundingBox(); check(!!b && b.height >= 44, `${sel} is lower than 44 px`); };
   const setUp = async () => {
     await page.waitForFunction(() => window.__app);
     if (big) await page.evaluate(() => { // every text size token a third larger, as in the hard cases
@@ -1569,7 +1581,7 @@ const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false, offlin
   }) : null);
   const card = page.locator('.reel-card.deck-top');
   const settle = () => page.waitForTimeout(600);
-  const shot = async (name) => { await scale(); await page.screenshot({ path: `${out}/${tag}-${name}.png` }); };
+  const shot = async (name) => { await scale(); await cardStill(page); await page.screenshot({ path: `${out}/${tag}-${name}.png` }); };
   const tidy = async (where) => {
     await scale();
     await noOverflow(page, `${tag} ${where}`, check);
