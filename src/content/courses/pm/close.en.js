@@ -106,7 +106,7 @@ export default {
       "said": "What you hear in projects: “Nice numbers, but sales were lower this quarter anyway. How much of this is really you?”",
       "recall": [
         {
-          "q": "A sold-out line is planned for 8,000 hours a year. Downtime, as a share of those hours, falls from 15% to 12%. The product from one running hour sells for 900 euro and has 650 euro of variable costs. What is the yearly value?",
+          "q": "A line sells everything it makes and is planned for 8,000 hours a year. Downtime falls from 15% to 12% of those hours. An hour of output brings 900 euro and costs 650 euro in variable costs. What extra does the drop bring per year?",
           "options": [
             "216,000 euro",
             "60,000 euro",
@@ -390,7 +390,7 @@ export default {
           "why": "A shift is six or more points in a row on one side of the median. Five falling points are a trend, one striking point is an outlier and a lower average can be noise."
         },
         {
-          "q": "After the change, five weeks lie below the median, then one week exactly on the median, then two weeks below again. What does the rule say?",
+          "q": "You plot downtime per week in a chart, with the old middle value (median) as a line. After the change five weeks lie below it, then one week exactly on the line, then two weeks below again. Is this a shift, a run that no longer fits chance?",
           "options": [
             "No shift: the point on the median breaks the run, so you start counting again from zero",
             "Too early to say: a shift needs at least ten points",
@@ -425,7 +425,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "You read the run chart of a project. Put the steps in the right order.",
+          "q": "You want to see in the weekly figures of your project whether something has really changed. You look for a shift first and only then for other patterns. Put the steps in the right order.",
           "kind": "order",
           "items": [
             "Sort the baseline weekly values from low to high and find the median",
@@ -637,7 +637,7 @@ export default {
       "said": "What you hear on projects: “Line B got better too, and you did nothing there. How do you know it’s because of you?”",
       "recall": [
         {
-          "q": "Overdue maintenance jobs, as a share of all jobs, fell from 28 to 17% in depot East, which ran your project. In depot West, without it, they fell from 25 to 21% in the same weeks. How many percentage points do you attribute to the project with difference-in-differences?",
+          "q": "Depot East, which ran your project, first had 28% overdue maintenance jobs and now 17%. Depot West, without the project, went from 25 to 21% in the same weeks. How many percentage points do you attribute to your project if you use West as the comparison (difference-in-differences)?",
           "options": [
             "11 percentage points",
             "4 percentage points",
@@ -649,14 +649,14 @@ export default {
           "why": "East fell 11 points (28 to 17), West 4 points (25 to 21). The difference is 11 − 4 = 7. 11 ignores West, 15 adds the two drops and 4 is only what West did, or the gap between the depots afterwards."
         },
         {
-          "q": "You compare line A, with the project, to line B, without it. In the baseline B swung up and down a lot and A hardly moved. What does that mean for your difference-in-differences?",
+          "q": "You want to know what your project achieved by comparing line A, with the project, to line B, without it. In the weeks before the project B swung up and down a lot and A hardly moved. What does that mean for your comparison?",
           "options": [
-            "The parallel trend does not hold well: pick another comparison line or report the effect as uncertain",
-            "It does not matter much, because the level of the two lines does not have to be the same",
+            "B is not a good comparison: pick another line or report the effect as uncertain",
+            "It does not matter for the comparison, because the levels of the lines may differ",
             "You work out the difference over a much longer period, and then the swings will average out by themselves",
             "You take the average of both lines as the new baseline and compare against that"
           ],
-          "answer": "The parallel trend does not hold well: pick another comparison line or report the effect as uncertain",
+          "answer": "B is not a good comparison: pick another line or report the effect as uncertain",
           "why": "The method only works if, without the project, the lines would have followed about the same course. The level may differ, the course may not; with a deviating line you estimate the effect wrongly."
         },
         {
@@ -725,7 +725,7 @@ export default {
           "why": "A second project, new people, the season and the product mix change the result itself. What the sponsor thinks does not touch the line’s downtime."
         },
         {
-          "q": "You want to estimate your own effect with difference-in-differences. Put the steps in the right order.",
+          "q": "You want to know which part of an improvement is due to your project, using a line without the project as comparison (difference-in-differences). Put the steps in the right order.",
           "kind": "order",
           "items": [
             "Pick a comparable line without a project",
@@ -736,7 +736,7 @@ export default {
           "why": "First you pick what you compare with, then you work out the two changes, then you take the difference, and only then do you report it, with the assumption behind it."
         },
         {
-          "q": "You use a comparison line for difference-in-differences. Match each situation to what you do.",
+          "q": "To see what your project did, you compare your line with a line where nothing changed. Match each situation to what you do.",
           "kind": "match",
           "pairs": [
             [
@@ -745,7 +745,7 @@ export default {
             ],
             [
               "Both lines moved up and down together before the project",
-              "The parallel trend is plausible"
+              "The comparison is fair enough to use"
             ],
             [
               "The comparison line improved too, without a project",
@@ -975,7 +975,7 @@ export default {
           "why": "A range with assumptions shows what you know and what you do not. The controller can check each assumption; a falsely certain amount falls at the first question."
         },
         {
-          "q": "At full effect a project gives 5 extra running hours a week on a sold-out line that runs 40 weeks a year. An hour is worth 320 euro contribution margin. Because of ramp-up you expect 60% of the full effect in the first year. What is the first-year value?",
+          "q": "Thanks to your project a line that sells everything it makes can run 5 extra hours a week, 40 weeks a year. Each hour brings 320 euro after variable costs. The effect has to build up: in the first year you reach 60%. What is the first-year value?",
           "options": [
             "64,000 euro",
             "25,600 euro",
@@ -1038,7 +1038,7 @@ export default {
           "why": "First you work out the net benefit per month, then you divide the project cost by it, and then you report the months with the assumptions. Divide by the gross benefit and the project looks paid back sooner than it is."
         },
         {
-          "q": "The sponsor wants a yearly amount after eight weeks. Match each way of calculating to what makes it better.",
+          "q": "After eight weeks the sponsor already wants to hear what your project brings per year. Some ways of calculating make that amount look too good. Match each way to what you had better do.",
           "kind": "match",
           "pairs": [
             [
@@ -1712,7 +1712,7 @@ export default {
       "said": "What you hear on projects: “It’s been stopped, so why would we still write anything down?”",
       "recall": [
         {
-          "q": "After the stop decision three pieces of work are half done. The label template costs 8,000 euro to finish and then brings 14,000. The parts rack costs 9,000 to finish and brings 6,000; 20,000 has already gone into it. The order screen costs 2,000 to finish and brings 7,000. You finish only what is worth it. What is the total net value?",
+          "q": "At the stop some work is half done. Finishing the label template costs 8,000 euro and brings 14,000, the parts rack 9,000 and 6,000 (20,000 already spent), the order screen 2,000 and 7,000. You finish only what pays off. What do you keep net?",
           "options": [
             "8,000 euro",
             "21,000 euro",
@@ -1787,7 +1787,7 @@ export default {
           "why": "A safe stopping point is a stable, recorded state the line can run without you. Two ways of working side by side, an empty budget or a half-rebuilt machine are not that."
         },
         {
-          "q": "The steering group has stopped. Put the closure in the right order.",
+          "q": "The steering group has decided to stop your project early. Every open day costs the client money, so you settle hours and invoice as soon as the work is safely at rest. Your closing report also names who takes over what. Put the closure in the right order.",
           "kind": "order",
           "items": [
             "Take stock of the work",
@@ -2035,12 +2035,12 @@ export default {
           "why": "What may still happen is a risk, what is happening now is an issue, and what was decided, by whom and why belongs in the decision log."
         },
         {
-          "q": "The project is being closed. Put the steps in the right order.",
+          "q": "Your project is finished and is being closed formally. Put the steps in the right order.",
           "kind": "order",
           "items": [
             "Go through every open risk: lapse, open points list or the line’s register",
             "Move the decision log to the archive",
-            "The project manager recommends closing the project",
+            "The project manager reports the lists are complete and recommends closing",
             "The steering group decides to close",
             "The closure notification goes to everyone involved"
           ],
@@ -2442,7 +2442,7 @@ export default {
           "why": "Defending stops the feedback; curiosity gets you more of it."
         },
         {
-          "q": "You start on your case-history page for the project. What goes on it?",
+          "q": "You want to be able to tell your boss or a new client about your project later, so you make one page about it. What goes on it?",
           "hint": "Think about what a new client would ask you about an earlier job.",
           "options": [
             "Your hours, your invoices and the settlement with the client, per project",
@@ -2489,30 +2489,30 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put the steps after a project in the right order.",
+          "q": "Your project is finished. You want to learn from it yourself and be able to talk about it later. Put the steps in the right order.",
           "kind": "order",
           "items": [
             "Reflect for an hour on your own share, with the three questions",
-            "Ask the client and a colleague for feedback, in person or by phone",
+            "Test your own view by asking the client and a colleague for feedback",
             "Write a case A4 with situation, approach, result and lesson",
             "Use the case in your development talk and for the next client"
           ],
           "why": "First you look back yourself, then you collect the view of others, then you record it in a case and after that you use it."
         },
         {
-          "q": "Match each situation to the best response.",
+          "q": "After a project you want to know what the client thought of your work. Match each situation to the best response.",
           "kind": "match",
           "pairs": [
             [
-              "The client gives feedback that rubs",
+              "The client gives criticism that hurts and you want to defend yourself",
               "Listen, thank them and do not defend"
             ],
             [
-              "The feedback surprises you",
+              "You do not understand what the client’s remark is about",
               "Ask for an example: “When did you see that?”"
             ],
             [
-              "You want feedback after the project",
+              "After the project you want to know what the client thought of you",
               "In person or by phone, with a concrete question"
             ]
           ],
@@ -2571,7 +2571,7 @@ export default {
       "title": "Designing a retrospective",
       "pre": [
         {
-          "q": "You design a 90-minute retro for a team that mostly wants to talk about what went wrong. How do you divide the minutes over the five phases, in order?",
+          "q": "A retrospective has five parts: setting the stage, gathering facts, finding insights, deciding and closing. You have 90 minutes with a team that mostly wants to talk about what went wrong. How many minutes do you give each part, in that order?",
           "options": [
             "10, 25, 25, 20 and 10 minutes, so there is time to decide",
             "10, 50, 20, 5 and 5 minutes, so the stories get enough room",
@@ -2687,7 +2687,7 @@ export default {
       "said": "What you hear on projects: “Another retro with sticky notes? Can’t we just go round and say what could be better?”",
       "recall": [
         {
-          "q": "At the end of a retrospective most people hold up 3 or 4 fingers for ROTI, but two hold up 1. You are about to close. What do you do about those two scores?",
+          "q": "At the end of a retrospective everyone holds up fingers for how useful the time was (ROTI). Most give 3 or 4, two people give 1. You are about to close. What do you do about those two?",
           "options": [
             "Ask the group what the two have missed, and go through it again",
             "Ask the two what would have made the time worth it for them",
@@ -2699,7 +2699,7 @@ export default {
           "why": "The two can tell you what was lacking, and that improves the next session. Explaining the content again, or making the two defend their score, loses that."
         },
         {
-          "q": "Your 90-minute retro has gathered the data: the highs and lows are up on the timeline. A team member says: “We know enough, let’s pick actions.” Which phase of Derby and Larsen comes next?",
+          "q": "In a retrospective the highs and lows of the project are up on a timeline. A team member says: “We know enough, let’s pick actions.” What comes next, according to the five phases of Derby and Larsen?",
           "options": [
             "Deciding what to do, because the facts are now clearly on the table",
             "Closing with ROTI, because the data has been collected",
@@ -2747,7 +2747,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each part of a retrospective to the phase in which you use it.",
+          "q": "You lead a retrospective with the team on a finished project. Match each activity to what you use it for.",
           "kind": "match",
           "pairs": [
             [
@@ -2763,7 +2763,7 @@ export default {
               "Decide what to do"
             ],
             [
-              "ROTI with fingers",
+              "Holding up fingers for how useful the session was",
               "Close"
             ]
           ],
@@ -2935,15 +2935,15 @@ export default {
       "said": "What you hear on projects: “Lessons learned? They’re somewhere on SharePoint. Does anyone know where?”",
       "recall": [
         {
-          "q": "A firm starts with a full value stream map at every client. Which reaction from a consultant is double-loop learning?",
+          "q": "A firm starts with every client by drawing the whole process from order to delivery. In double-loop learning not only what you do changes, but also something behind it. Which reaction from a consultant is that?",
           "hint": "The firm’s habit is in the first sentence. Check what each reaction does with that habit.",
           "options": [
-            "Questioning whether a full value stream map is really needed for a small client with one line",
-            "Making the value stream map faster by requesting the client’s data beforehand",
+            "Questioning whether such a full drawing is really needed for a small client with one line",
+            "Making the drawing faster by requesting the client’s data beforehand",
             "Fixing a formula error in the planning spreadsheet before the steering group gets to see the figures",
             "Requesting access a week earlier at the next client so the project starts sooner"
           ],
-          "answer": "Questioning whether a full value stream map is really needed for a small client with one line",
+          "answer": "Questioning whether such a full drawing is really needed for a small client with one line",
           "why": "Double-loop learning questions the assumption behind how you work. The other options only improve the execution."
         },
         {
@@ -2982,39 +2982,39 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which responses to a lesson learned are double-loop learning? Select all that apply.",
+          "q": "In double-loop learning not only what you do changes, but also something behind it. Which responses to a lesson from a project are that? Select all that apply.",
           "kind": "all",
           "options": [
             "Request access a week earlier at the next client",
-            "Question whether a full value stream map is really needed for a small client with one line",
+            "Question whether a drawing of the whole process is really needed for a small client",
             "Fix an error in the planning spreadsheet before the steering group sees it",
             "Ask why the firm starts new projects with the same step",
             "Word the kick-off rule on access more neatly"
           ],
           "answers": [
-            "Question whether a full value stream map is really needed for a small client with one line",
+            "Question whether a drawing of the whole process is really needed for a small client",
             "Ask why the firm starts new projects with the same step"
           ],
           "why": "Double-loop learning questions the assumption behind the way of working. The other options only improve the execution."
         },
         {
-          "q": "Match each lesson to where it belongs.",
+          "q": "After a project your team has four things to remember. Match each to the place where it fits best.",
           "kind": "match",
           "pairs": [
             [
-              "Request IT access in week 1",
+              "At every start, ask straight away who arranges IT access",
               "A rule in the kick-off template"
             ],
             [
-              "Two users in the pilot design",
+              "Every project must plan time for two users to help design the pilot",
               "A step in the standard plan"
             ],
             [
-              "Three weeks of standstill over a badge",
+              "How a missing access badge cost three weeks of work",
               "A short story at the next kick-off"
             ],
             [
-              "Twelve lessons without an action",
+              "Twelve remarks that nobody tied an action to",
               "The lessons report"
             ]
           ],
@@ -3237,7 +3237,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put the layers of the pyramid principle in order from top to bottom.",
+          "q": "For advice to management you build your story as a pyramid (the pyramid principle). Put the layers in order from top to bottom.",
           "kind": "order",
           "items": [
             "The main message",
@@ -3475,20 +3475,20 @@ export default {
           "why": "Staying useful is help that fits their problem: an article, a benchmark, an introduction and a question with listening. A standard quote or a general mail is selling."
         },
         {
-          "q": "Match each situation to what you do.",
+          "q": "After your project you may see new work at the client. Match each situation to what then applies.",
           "kind": "match",
           "pairs": [
             [
               "The client names a problem they recognise themselves",
-              "A proposal is help"
+              "Then a proposal helps the client"
             ],
             [
-              "You are the one who names the problem",
-              "A proposal is selling"
+              "You name a problem the client did not name themselves",
+              "With a proposal you are then selling"
             ],
             [
               "The client says no to your proposal",
-              "Let it go and stay useful"
+              "You let it go and stay useful"
             ]
           ],
           "why": "A proposal for a problem the client named is help, for a problem you named it is selling, and after a no you let it go so the trust stays."
@@ -3712,7 +3712,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each score on the recommendation question to the group.",
+          "q": "You ask clients to rate from 0 to 10 how likely they are to recommend your firm (Net Promoter Score). Match each score to the name of the group.",
           "kind": "match",
           "pairs": [
             [
@@ -3731,7 +3731,7 @@ export default {
           "why": "A 9 or 10 counts as a promoter, a 7 or 8 as passive and a 6 or lower as a detractor. Only promoters and detractors go into the subtraction."
         },
         {
-          "q": "The project becomes a client case on the website. What do you arrange? Select all that apply.",
+          "q": "You asked the client for feedback and now also want to put the project on your website as a client case. What do you arrange with the client? Select all that apply.",
           "kind": "all",
           "options": [
             "Publish the story without consulting, because the result belongs to the firm",
@@ -3939,7 +3939,7 @@ export default {
           "why": "Openness and real alternatives make your advice credible, even if it means more work for you."
         },
         {
-          "q": "A client asks whether you will stay now the project is closed. For the last phase of a consulting assignment Block names three choices. Which three does he put to you?",
+          "q": "Your assignment is finished and the client asks whether you will stay. Peter Block, who wrote a well-known book on consulting, names three choices for that moment. What are they?",
           "options": [
             "Extension, recycle or termination",
             "Handover, tapering off or referral",
@@ -3992,7 +3992,7 @@ export default {
           "why": "Signs of dependency are that the work only runs with you. Critical questions and a follow-up are just good client behaviour."
         },
         {
-          "q": "Match each choice to what it means.",
+          "q": "Your assignment at a client is ending and you choose together what happens next. Match each choice to what it means.",
           "kind": "match",
           "pairs": [
             [
