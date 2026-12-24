@@ -2217,7 +2217,7 @@ export default {
         },
         {
           "term": "Drie niveaus van weerstand",
-          "def": "Rick Maurers indeling: ik snap het niet (informatie), ik vind het niks (emotie), ik vertrouw jou niet (relatie)."
+          "def": "Rick Maurers indeling: ik snap het niet (informatie), ik vind het niks (emotie), ik mag jou niet (relatie)."
         },
         {
           "term": "Bezwaar",

@@ -224,7 +224,7 @@ export default {
       source: { lesson: 'pm.stuck.blocker', quote: 'Niveau 1, “ik snap het niet”: er ontbreekt informatie.' },
       kind: 'match',
       q: 'Koppel wat elke persoon zegt aan het niveau van weerstand in Maurers model.',
-      pairs: [['“Niemand heeft me verteld wat de nieuwe planningsregel moet oplossen.”', 'Niveau 1: ik snap het niet'], ['“Twintig jaar plan ik dit op gevoel, en nu moet een spreadsheet me vertellen hoe het moet?”', 'Niveau 2: ik vind het niks'], ['“De vorige keer dat iemand van jullie bureau kwam, kwam er niks van terecht.”', 'Niveau 3: ik vertrouw jou niet']],
+      pairs: [['“Niemand heeft me verteld wat de nieuwe planningsregel moet oplossen.”', 'Niveau 1: ik snap het niet'], ['“Twintig jaar plan ik dit op gevoel, en nu moet een spreadsheet me vertellen hoe het moet?”', 'Niveau 2: ik vind het niks'], ['“De vorige keer dat iemand van jullie bureau kwam, kwam er niks van terecht.”', 'Niveau 3: ik mag jou niet']],
       why: 'Ontbrekende informatie is niveau 1 en vraagt om uitleg. Angst om status of vakmanschap te verliezen is niveau 2 en vraagt om luisteren. Wantrouwen tegen jou of je bureau is niveau 3 en vraagt om vertrouwen dat je opbouwt met kleine beloftes die je nakomt.',
     },
     {
