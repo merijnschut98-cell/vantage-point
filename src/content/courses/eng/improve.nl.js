@@ -385,15 +385,15 @@ export default {
       title: "Is/is-niet en stratificatie",
       pre: [
         {
-          q: "Lekkages zitten op delen van bewerkingscentrum 2 (een computergestuurde frees- en boormachine), niet op die van bewerkingscentrum 1. Beide draaien dezelfde gietcharges. Welke theorie verzwakt deze data het meest?",
+          q: "Onderdelen van freesmachine 2 lekken, die van freesmachine 1 niet. Beide machines bewerken gietstukken uit dezelfde partijen. Welke verklaring wordt door dit verschil het minst waarschijnlijk?",
           options: [
-            "Een versleten boor of tap op centrum 2",
+            "Een versleten boor of tap op machine 2",
             "Poreus gietwerk van de leverancier",
-            "Een programmawijziging op centrum 2 van vorige maand",
-            "Een andere koelvloeistofmix op centrum 2",
+            "Een programmawijziging op machine 2 van vorige maand",
+            "Een andere koelvloeistofmix op machine 2",
           ],
           answer: "Poreus gietwerk van de leverancier",
-          why: "Hetzelfde gietwerk is goed op centrum 1, dus een leveranciersoorzaak moet ook verklaren waarom centrum 1 niet lekt.",
+          why: "Machine 1 krijgt hetzelfde gietwerk en daar lekt niets. Lag het aan het gietwerk, dan zouden beide machines lekkende delen geven. De oorzaak zit dus eerder in iets wat alleen bij machine 2 anders is, zoals de boor, het programma of de koelvloeistof.",
         },
       ],
       parts: [
@@ -681,7 +681,7 @@ export default {
       said: "Wat engineers zeggen: “Kun je het aan- en uitzetten? Zo niet, dan heb je een correlatie, geen grondoorzaak.”",
       recall: [
         {
-          q: "Op dezelfde dag zijn er twee fixes ingevoerd, op twee lijnen met ongeveer dezelfde productie. Fout A kwam vele keren per dienst voor, fout B een paar keer per maand. Beide zijn een week niet gezien. Hoe sterk is die week als bewijs dat elke fix werkt?",
+          q: "Op twee lijnen met evenveel productie is op dezelfde dag een fix ingevoerd. Fout A kwam vele keren per dienst voor, fout B een paar keer per maand. Beide zijn nu een week niet gezien. Hoe sterk bewijst die week dat elke fix werkt?",
           options: [
             "Even sterk voor B als voor A: beide lijnen zagen ongeveer evenveel delen",
             "Sterker voor A dan voor B: van A had je er intussen veel meer moeten zien",
@@ -714,7 +714,7 @@ export default {
             "De resultaten van de operators op de drie machines met elkaar vergelijken",
           ],
           answer: "Nagaan of dezelfde oorzaak daar zit en de fix ook daar toepassen",
-          why: "Dezelfde oorzaak zit vaak ook in zustermachines en vergelijkbare ontwerpen.",
+          why: "Machines van hetzelfde type hebben vaak dezelfde zwakke plek, dus de fout kan daar ook ontstaan. Kijk wel eerst: misschien zijn ze anders afgesteld of maken ze iets anders. Zo voorkom je dat je hetzelfde probleem later nog twee keer oplost.",
         },
         {
           q: "Een deel is bij het lassen fout gemaakt. Er volgden drie controles, maar het kwam toch bij de klant. Welke controle verbeter je, zodat een volgende fout minder ver komt?",
@@ -1317,7 +1317,7 @@ export default {
           pairs: [
             ["Normale variatie", "De beweging van dag tot dag als niemand aan het proces zit"],
             ["Run chart", "De dagwaarden in tijdvolgorde met een middenlijn"],
-            ["Regel van drie", "Bij nul defecten in n delen ligt het percentage onder zo’n 3 / n"],
+            ["Regel van drie", "Geen fout in 300 delen: waarschijnlijk is minder dan 1% fout"],
             ["Gauge R&R", "Hoeveel van de tolerantie de meetfout opeet"],
           ],
           why: "Eerst wil je weten hoeveel de uitval vanzelf schommelt; dat zie je in de grafiek. Bij een zeldzame fout zegt nul weinig als je maar een paar delen bekeek; daarvoor is de regel van drie. En klopt de meting zelf niet, dan zeggen de andere cijfers ook niets.",
@@ -1705,7 +1705,7 @@ export default {
           why: "Een proef die anders uitpakt, leert je iets: de oorzaak zit net anders dan je dacht. Met die kennis maak je een beter plan en probeer je het nog eens. Voer je het toch in, dan zit je vast aan iets wat niet werkt. In de PDCA-cyclus is dit Act, bijsturen.",
         },
         {
-          q: "Koppel elke situatie aan de PDCA-fout die erin zit.",
+          q: "PDCA staat voor plannen, doen, checken en bijsturen. Drie teams proberen zo een verbetering uit en maken elk een andere fout. Welke fout hoort bij wat ze doen?",
           kind: "match",
           pairs: [
             [
@@ -1714,14 +1714,14 @@ export default {
             ],
             [
               "Het plan zegt alleen “verwacht beter”, dus elk resultaat lijkt een succes",
-              "Een voorspelling die niemand kan falen",
+              "Een voorspelling die altijd uitkomt",
             ],
             [
               "De proef draait een maand op alle lijnen",
               "Niet klein genoeg om af te lezen of terug te draaien",
             ],
           ],
-          why: "Kijk je niet naar het resultaat, dan weet je niet wat hielp. “Beter” kun je niet nakijken: noem een getal. En een proef op alle lijnen is duur als het idee tegenvalt; één lijn en een paar dagen is vaak genoeg. PDCA staat voor plannen, doen, checken en bijsturen.",
+          why: "Kijk je niet naar het resultaat, dan weet je niet wat hielp. “Beter” kun je niet nakijken: noem een getal. En een proef op alle lijnen is duur als het idee tegenvalt; één lijn en een paar dagen is vaak genoeg.",
         },
       ],
       situation: {
@@ -2056,7 +2056,7 @@ export default {
           why: "Er ging twee keer iets mis: het deel werd fout gemaakt, en de controle liet het door. Los je er maar één op, dan kan het weer gebeuren. En bewijs weegt zwaarder dan het met elkaar eens zijn. In een 8D, een klachtaanpak in acht stappen, is dit stap D4.",
         },
         {
-          q: "In een concept-8D staat “operatorfout” als grondoorzaak. Wat is de sterkste vervolgvraag?",
+          q: "In een 8D-rapport laat een team zien hoe het een klacht van een klant oplost. In een concept staat “operatorfout” als grondoorzaak. Wat is de sterkste vervolgvraag?",
           options: [
             "Welke operator was het, en hoe lang werkt die hier al?",
             "Is de operator opnieuw getraind en is de instructie getekend?",
@@ -2064,7 +2064,7 @@ export default {
             "Waarom liet het proces dit toe, en waarom werd het niet gevangen?",
           ],
           answer: "Waarom liet het proces dit toe, en waarom werd het niet gevangen?",
-          why: "Een menselijke fout is een symptoom; de oorzaak is een procesontwerp dat de fout mogelijk en onzichtbaar maakte.",
+          why: "Iedereen maakt weleens een fout. Train of vervang je de operator, dan kan de volgende dezelfde fout maken. Zoek dus wat in het proces de fout mogelijk maakte, en waarom geen enkele controle hem vond. Daar kun je iets aan veranderen.",
         },
         {
           q: "De klant eist na de klacht dat jullie blijven sorteren. Waarom is 100% sorteren geen blijvende corrigerende maatregel?",
@@ -2075,7 +2075,7 @@ export default {
             "Er is een eigen aparte 8D voor nodig die goedgekeurd moet worden",
           ],
           answer: "Het mist een deel van de fouten en laat de oorzaak bestaan",
-          why: "Sorteren is indammen; het proces maakt de fout nog steeds.",
+          why: "Sorteren houdt slechte delen tegen, maar het proces blijft ze maken. En mensen zien bij het sorteren nooit alles. Het is een goede eerste stap om de klant te beschermen, tot de oorzaak weg is.",
         },
         {
           q: "Een klant heeft foute delen gekregen en jullie pakken dat aan in een 8D, een vaste reeks stappen. Zet deze stappen in de goede volgorde.",
@@ -2277,12 +2277,12 @@ export default {
         {
           q: "Een afdelingshoofd stelt een doel voor. Het team zegt wat haalbaar is, het hoofd past het doel aan, en zo gaat het door tot beide ja zeggen. Welke naam past bij die manier van werken?",
           options: [
-            "Catchball: het doel gaat als een bal heen en weer",
-            "Nemawashi: het team maakt de grond klaar voor een besluit",
-            "Top-down: het doel gaat van boven naar beneden",
-            "Sign-off: het doel krijgt een handtekening",
+            "Catchball: een voorstel gaat heen en weer tussen lagen",
+            "Nemawashi: het team vooraf een voor een bijpraten",
+            "Top-down: de leiding bepaalt en het team voert uit",
+            "Sign-off: de leiding keurt goed wat het team schreef",
           ],
-          answer: "Catchball: het doel gaat als een bal heen en weer",
+          answer: "Catchball: een voorstel gaat heen en weer tussen lagen",
           why: "Net als bij overgooien komt het voorstel steeds terug, met iets erbij wat de ander weet. Daardoor klopt het doel beter en staat het team erachter. Nemawashi is iets anders: mensen vooraf een voor een bijpraten, zodat een besluit niemand verrast.",
         },
         {
@@ -2360,7 +2360,7 @@ export default {
             "De cel was de verkeerde plek om te beginnen",
           ],
           answer: "Niemand was eigenaar van de opvolging na het event",
-          why: "Onderzoek naar kaizen-events koppelt blijvende resultaten aan opvolging op de werkplek.",
+          why: "Tijdens het event let iedereen op. Daarna gaan mensen terug naar hun gewone werk en sluipt de oude manier weer in. Uit onderzoek naar zulke events blijkt dat resultaten blijven als iemand op de werkplek blijft kijken en bijsturen.",
         },
       ],
       parts: [
@@ -2672,7 +2672,7 @@ export default {
           why: "Voorraaddagen zijn de stapel afgezet tegen wat de klant per dag afneemt. Bij dezelfde stapel en minder vraag lopen de dagen en de productiedoorlooptijd op.",
         },
         {
-          q: "Je wilt tekenen hoe een product door de fabriek gaat en loopt de route zelf. Waar kun je het best beginnen?",
+          q: "Je tekent hoe een product door de fabriek gaat. Je wilt zien waar meer ligt dan de klant afneemt, en loopt de route zelf. Waar kun je het best beginnen?",
           options: [
             "Bij de verzending, en dan terug naar de grondstof",
             "Bij de grondstof, en dan met de delen mee",
@@ -2691,7 +2691,7 @@ export default {
             "Beschikbaarheid en omsteltijd per machine",
           ],
           answer: "De doorlooptijd en de bewerkingstijd",
-          why: "Hij laat zien hoe lang een deel in de fabriek is tegenover hoe lang er echt aan gewerkt wordt.",
+          why: "De doorlooptijd is hoe lang een deel in de fabriek is, de bewerkingstijd hoe lang er echt aan gewerkt wordt. Vaak zijn dat dagen tegenover minuten. Het verschil is wachten, en daar valt meestal het meeste te winnen.",
         },
         {
           q: "Een team tekent de hele route van een product door de fabriek, met bij elke stap hoe lang het daar ligt. Waar gebruik je die kaart vooral voor?",
@@ -2887,16 +2887,16 @@ export default {
           why: "Een gok krijgt zo een eigen plek, en blijft daar staan tot iemand hem getest heeft. De open vragen laten zien wat je nog moet uitzoeken. Met kolommen als machines en mensen sorteer je op onderwerp, maar zie je niet wat bewezen is.",
         },
         {
-          q: "Een senior engineer zegt dat die de oorzaak al weet. Wat is de beste reactie?",
+          q: "Een team zoekt de oorzaak van een defect. Een senior engineer zegt: “Ik weet de oorzaak al.” Wat is de beste reactie?",
           hint: 'Misschien heeft de engineer gelijk. Hoe houd je dat idee serieus zonder dat het zoeken stopt?',
           options: [
             "Vragen of de engineer de zaal wil verlaten zodat de anderen vrij kunnen praten",
-            "Het als theorie noteren en vragen wat het zou uitsluiten",
+            "Het als theorie noteren en vragen waaraan je zou zien dat het niet klopt",
             "De theorie als oorzaak accepteren en meteen de acties plannen",
             "De technische redenering direct aanvallen, punt voor punt",
           ],
-          answer: "Het als theorie noteren en vragen wat het zou uitsluiten",
-          why: "Zo houd je de expert erbij en leg je het idee langs dezelfde lat als de rest.",
+          answer: "Het als theorie noteren en vragen waaraan je zou zien dat het niet klopt",
+          why: "Zo houd je de expert erbij en krijgt het idee dezelfde toets als de andere. Neem je het meteen aan, dan stopt het zoeken terwijl er nog geen bewijs is. Val je het aan, dan gaat het over wie gelijk heeft in plaats van over het defect.",
         },
         {
           q: "Een engineer noemt een oorzaak zonder bewijs. Waarom vraag je dan: “wat zouden we zien als dat klopt?”",
@@ -2907,7 +2907,7 @@ export default {
             "Om een mening om te zetten in iets wat je kunt checken",
           ],
           answer: "Om een mening om te zetten in iets wat je kunt checken",
-          why: "Een theorie met een voorspelde waarneming kun je testen met data of een deel.",
+          why: "Als de oorzaak klopt, moet er iets te zien zijn: een spoor op het deel, of een patroon in de cijfers. Dat kun je gaan bekijken. Zo gaat het gesprek over wat je vindt, en niet over wie het hardst praat.",
         },
         {
           q: "Het team heeft twee uur gebrainstormd over een lekprobleem. Waarmee moet de grondoorzaaksessie eindigen?",
@@ -2918,7 +2918,7 @@ export default {
             "Een datum voor de volgende sessie om het gesprek voort te zetten",
           ],
           answer: "Bij elke theorie een test, een eigenaar en een datum",
-          why: "De sessie versmalt de theorieën; de tests bewijzen de oorzaak.",
+          why: "In een zaal kun je een oorzaak bedenken, maar niet bewijzen. Dat doet pas een test aan de machine of het deel. Zonder naam en datum blijft die test liggen. Dat iedereen het eens is, bewijst niets: een hele groep kan zich vergissen.",
         },
         {
           q: "Je bereidt een grondoorzaaksessie voor over een terugkerend defect. Welke van deze horen bij de voorbereiding? Kies alle juiste antwoorden.",
@@ -2957,10 +2957,10 @@ export default {
             "Vooraf het probleem met cijfers opschrijven",
             "In de zaal kolommen voor feiten, theorieën en open vragen zetten",
             "Wat de engineer noemt in de kolom theorieën zetten",
-            "Bij die theorie vragen wat ze zou uitsluiten",
+            "Bij die theorie vragen waaraan je ziet dat ze niet klopt",
             "Voor die toets een eigenaar en een datum afspreken",
           ],
-          why: "Met cijfers vooraf praat iedereen over hetzelfde probleem. Staan de kolommen klaar, dan kan het idee van de engineer meteen bij de theorieën, zonder strijd. Weet je wat het zou uitsluiten, dan heb je een test. En een test zonder naam en datum gebeurt meestal niet.",
+          why: "Met cijfers vooraf praat iedereen over hetzelfde probleem. Staan de kolommen klaar, dan kan het idee van de engineer meteen bij de theorieën, zonder strijd. Weet je waaraan je ziet dat het niet klopt, dan heb je een test. En een test zonder naam en datum gebeurt meestal niet.",
         },
       ],
       situation: {

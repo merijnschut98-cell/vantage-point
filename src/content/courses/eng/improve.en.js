@@ -125,7 +125,7 @@ export default {
           hint: 'A solution sounds finished. What do you not know yet on the day you put it in?',
           options: [
             "The idea may still disappoint and has to be tested",
-            "It is a stopgap that has to go again soon",
+            "It solves the problem for a short while and no more",
             "It makes the idea look cheaper than it is",
             "A solution has to go past management first",
           ],
@@ -385,15 +385,15 @@ export default {
       title: "Is/is-not and stratification",
       pre: [
         {
-          q: "Leaks appear on parts from machining centre 2 (a computer-controlled milling and drilling machine) but not from machining centre 1. Both use the same casting lots. Which theory does this data weaken most?",
+          q: "Parts from milling machine 2 leak, those from milling machine 1 do not. Both machines work on castings from the same lots. Which explanation does this difference make least likely?",
           options: [
-            "A worn drill or tap on centre 2",
+            "A worn drill or tap on machine 2",
             "Porous castings from the supplier",
-            "A program change made on centre 2 last month",
-            "A different coolant mix used on centre 2",
+            "A program change made on machine 2 last month",
+            "A different coolant mix used on machine 2",
           ],
           answer: "Porous castings from the supplier",
-          why: "The same castings are fine on centre 1, so a supplier cause must also explain why centre 1 has no leaks.",
+          why: "Machine 1 gets the same castings and nothing leaks there. If the castings were to blame, both machines would give leaking parts. So the cause is more likely something that differs at machine 2, such as the drill, the program or the coolant.",
         },
       ],
       parts: [
@@ -681,7 +681,7 @@ export default {
       said: "What engineers say: “Can you turn it on and off? If not, you’ve got a correlation, not a root cause.”",
       recall: [
         {
-          q: "Two fixes went in on the same day, on two lines with about the same output. Defect A used to turn up many times a shift, defect B a few times a month. Neither has been seen for a week. How strong is that week as proof that each fix works?",
+          q: "Two lines with equal output each got a fix on the same day. Defect A used to turn up many times a shift, defect B a few times a month. Neither has been seen for a week. How strongly does that week prove that each fix works?",
           options: [
             "As strong for B as for A: both lines have seen about as many parts",
             "Stronger for A than for B: by now you would have seen many more of A",
@@ -714,7 +714,7 @@ export default {
             "Compare the results of the operators on the three machines",
           ],
           answer: "See if the same cause is there and apply the fix there too",
-          why: "The same cause often lives on sister equipment and similar designs.",
+          why: "Machines of the same type often have the same weak spot, so the defect can arise there too. But look first: they may be set up differently or make something else. That way you do not solve the same problem twice more later on.",
         },
         {
           q: "A part was made wrong at welding. Three checks followed, but it still reached the customer. Which check do you improve, so that a next defect does not get as far?",
@@ -1320,7 +1320,7 @@ export default {
           pairs: [
             ["Normal variation", "The day-to-day movement when nobody touches the process"],
             ["Run chart", "The daily values in time order with a centre line"],
-            ["Rule of three", "With zero defects in n parts, the rate is below about 3 / n"],
+            ["Rule of three", "No defect in 300 parts: probably fewer than 1% are defective"],
             ["Gauge R&R", "How much of the tolerance the measurement error eats up"],
           ],
           why: "First you want to know how much the scrap varies by itself; you see that in the chart. With a rare defect, zero says little if you only looked at a few parts; that is what the rule of three is for. And if the measurement itself is off, the other figures say nothing either.",
@@ -1708,17 +1708,17 @@ export default {
           why: "A trial that turns out differently teaches you something: the cause is not quite what you thought. With that knowledge you make a better plan and try again. Bring it in anyway and you are stuck with something that does not work. In the PDCA cycle this is Act, adjusting.",
         },
         {
-          q: "Match each situation to the PDCA mistake it shows.",
+          q: "PDCA stands for plan, do, check and act. Three teams use it to try out an improvement and each makes a different mistake. Which mistake goes with what they do?",
           kind: "match",
           pairs: [
             ["Change after change goes in and nobody looks at the result", "Skipping Check"],
             [
               "The plan says only “expect better”, so every result looks like success",
-              "A prediction nobody can fail",
+              "A prediction that always comes true",
             ],
             ["The trial runs on all lines for a month", "Not small enough to read or undo"],
           ],
-          why: "If you do not look at the result, you do not know what helped. “Better” cannot be checked: name a number. And a trial on all the lines is costly if the idea disappoints; one line and a few days is often enough. PDCA stands for plan, do, check and act.",
+          why: "If you do not look at the result, you do not know what helped. “Better” cannot be checked: name a number. And a trial on all the lines is costly if the idea disappoints; one line and a few days is often enough.",
         },
       ],
       situation: {
@@ -2053,7 +2053,7 @@ export default {
           why: "Two things went wrong: the part was made badly, and the check let it through. Solve only one and it can happen again. And proof counts for more than agreeing with each other. In an 8D, a way to handle complaints in eight steps, this is step D4.",
         },
         {
-          q: "A draft 8D names “operator error” as the root cause. What is the strongest follow-up question?",
+          q: "In an 8D report a team shows how it solves a customer complaint. A draft names “operator error” as the root cause. What is the strongest follow-up question?",
           options: [
             "Which operator was it, and how long have they worked here?",
             "Has the operator been retrained and signed the instruction?",
@@ -2061,7 +2061,7 @@ export default {
             "Why did the process allow it, and why was it not caught?",
           ],
           answer: "Why did the process allow it, and why was it not caught?",
-          why: "Human error is a symptom; the cause is the process design that made the error possible and invisible.",
+          why: "Everyone makes a mistake sometimes. Retrain or replace the operator and the next one can make the same mistake. So look for what in the process made the error possible, and why no check found it. That is something you can change.",
         },
         {
           q: "After the complaint the customer demands that you keep sorting. Why is a 100% sort not a permanent corrective action?",
@@ -2072,7 +2072,7 @@ export default {
             "It needs its own separate 8D report to be approved",
           ],
           answer: "It misses some defects and leaves the cause in place",
-          why: "Sorting is containment; the process still makes the defect.",
+          why: "Sorting holds back bad parts, but the process keeps making them. And people who sort never see everything. It is a good first step to protect the customer, until the cause is gone.",
         },
         {
           q: "A customer has received bad parts and you handle it with an 8D, a fixed series of steps. Put these steps in the right order.",
@@ -2274,12 +2274,12 @@ export default {
         {
           q: "A department head proposes a target. The team says what is feasible, the head adjusts the target, and so it goes on until both say yes. Which name fits that way of working?",
           options: [
-            "Catchball: the target goes to and fro like a ball",
-            "Nemawashi: the team prepares the ground for a decision",
-            "Top-down: the target goes from the top to the bottom",
-            "Sign-off: the target gets a signature",
+            "Catchball: a proposal goes to and fro between levels",
+            "Nemawashi: telling the team one by one beforehand",
+            "Top-down: management decides and the team carries out",
+            "Sign-off: management approves what the team wrote",
           ],
-          answer: "Catchball: the target goes to and fro like a ball",
+          answer: "Catchball: a proposal goes to and fro between levels",
           why: "As in a game of catch, the proposal keeps coming back with something added that the other side knows. That makes the target sounder, and the team stands behind it. Nemawashi is something else: talking to people one by one beforehand, so that a decision surprises nobody.",
         },
         {
@@ -2357,7 +2357,7 @@ export default {
             "The cell was the wrong place to start",
           ],
           answer: "Nobody owned and checked the follow-up after the event",
-          why: "Research on kaizen events ties lasting results to follow-up in the work area.",
+          why: "During the event everyone pays attention. Afterwards people go back to their normal work and the old way creeps back in. Research on such events shows that results last when someone keeps checking and adjusting in the work area.",
         },
       ],
       parts: [
@@ -2669,7 +2669,7 @@ export default {
           why: "Stock days are the pile set against what the customer takes each day. With the same pile and lower demand, the days and the production lead time go up.",
         },
         {
-          q: "You want to draw how a product moves through the plant, and you walk the route yourself. Where is the best place to start?",
+          q: "You are drawing how a product moves through the plant. You want to see where more is lying than the customer takes, and you walk the route yourself. Where is the best place to start?",
           options: [
             "At shipping, and then back to the raw material",
             "At the raw material, and then along with the parts",
@@ -2688,7 +2688,7 @@ export default {
             "Uptime and changeover time per machine",
           ],
           answer: "Production lead time and processing time",
-          why: "It shows how long a part is in the plant against how long it is actually worked on.",
+          why: "Lead time is how long a part is in the plant, processing time how long it is really worked on. Often that is days against minutes. The difference is waiting, and that is usually where most can be gained.",
         },
         {
           q: "A team draws the whole route of a product through the plant, with at each step how long it lies there. What do you mainly use that map for?",
@@ -2887,16 +2887,16 @@ export default {
           why: "A guess gets a place of its own that way, and stays there until someone has tested it. The open questions show what you still have to find out. Columns such as machines and people sort by subject, but do not show what has been proven.",
         },
         {
-          q: "A senior engineer says they already know the cause. What is the best response?",
+          q: "A team is looking for the cause of a defect. A senior engineer says: “I already know the cause.” What is the best response?",
           hint: 'The engineer may well be right. How do you take the idea seriously without ending the search?',
           options: [
             "Ask them to leave the room so the others can speak freely",
-            "Record it as a theory and ask what would rule it out",
+            "Record it as a theory and ask what would show that it is wrong",
             "Accept their theory as the cause and plan the actions straight away",
             "Challenge their technical reasoning directly, point by point",
           ],
-          answer: "Record it as a theory and ask what would rule it out",
-          why: "You keep the expert engaged and hold their idea to the same standard as the rest.",
+          answer: "Record it as a theory and ask what would show that it is wrong",
+          why: "You keep the expert engaged, and the idea gets the same test as the others. Accept it at once and the search stops while there is no proof yet. Attack it and the talk is about who is right instead of about the defect.",
         },
         {
           q: "An engineer names a cause without evidence. Why do you then ask: “what would we see if that were true?”",
@@ -2907,7 +2907,7 @@ export default {
             "To turn an opinion into something you can check",
           ],
           answer: "To turn an opinion into something you can check",
-          why: "A theory with a predicted observation can be tested with data or a part.",
+          why: "If the cause is right, there must be something to see: a mark on the part, or a pattern in the figures. You can go and look for that. So the talk is about what you find, not about who speaks loudest.",
         },
         {
           q: "The team has brainstormed for two hours on a leak problem. What should the root-cause session end with?",
@@ -2918,7 +2918,7 @@ export default {
             "A date for the next session to continue the discussion",
           ],
           answer: "Each theory linked to a test, an owner and a date",
-          why: "The session narrows the theories; the tests prove the cause.",
+          why: "In a room you can think of a cause, but you cannot prove it. That takes a test on the machine or the part. Without a name and a date, that test is left undone. Agreement proves nothing: a whole group can be wrong.",
         },
         {
           q: "You are preparing a root-cause session on a repeat defect. Which of these belong in the preparation? Select all that apply.",
@@ -2957,10 +2957,10 @@ export default {
             "Write down the problem with numbers beforehand",
             "In the room, set up columns for facts, theories and open questions",
             "Put what the engineer names in the theories column",
-            "Ask about that theory what would rule it out",
+            "Ask about that theory what would show it is wrong",
             "Agree on an owner and a date for that test",
           ],
-          why: "With figures beforehand, everyone talks about the same problem. If the columns are ready, the engineer’s idea can go straight under theories, without a fight. Once you know what would rule it out, you have a test. And a test without a name and a date usually does not happen.",
+          why: "With figures beforehand, everyone talks about the same problem. If the columns are ready, the engineer’s idea can go straight under theories, without a fight. Once you know what would show it is wrong, you have a test. And a test without a name and a date usually does not happen.",
         },
       ],
       situation: {
