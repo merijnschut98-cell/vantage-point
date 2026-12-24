@@ -250,7 +250,7 @@ export default {
           why: 'Het gewicht volgt uit wat huishoudens samen uitgeven. Bij dezelfde stijging trekt de grotere post het gemiddelde harder.',
         },
         {
-          q: 'Stel: de hypotheekrente stijgt fors, terwijl huren en huizenprijzen gelijk blijven. Wat gebeurt er rechtstreeks met de CPI door die renteverhoging?',
+          q: 'Stel: de hypotheekrente stijgt fors, terwijl huren en huizenprijzen gelijk blijven. De CPI is het cijfer dat de inflatie meet. Wat gebeurt er door die hogere rente rechtstreeks met de CPI?',
           hint: 'Ga na wat het CBS voor een koophuis meetelt, en wat niet.',
           options: ['Niets rechtstreeks, want rente zit niet in de CPI', 'Die stijgt, want maandlasten tellen mee als woonkosten', 'Die stijgt, omdat de toegerekende huur de hypotheek volgt', 'Die daalt, omdat mensen dan minder huizen kopen'],
           answer: 'Niets rechtstreeks, want rente zit niet in de CPI',
@@ -291,7 +291,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Wat zit in de CPI? Kies alle juiste.',
+          q: 'De CPI is het cijfer van het CBS dat de inflatie meet. Welke van deze posten tellen daarin mee? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per post of een huishouden iets verbruikt, of vermogen opbouwt of leent.',
           options: ['De huur van een appartement', 'De aankoopprijs van een koophuis', 'De rente op een autolening', 'Een bezoek aan de kapper', 'De toegerekende huur van een eigen woning'],
@@ -399,7 +399,7 @@ export default {
           why: 'De ECB beslist voor alle eurolanden samen. De Nederlandsche Bank (DNB) denkt mee in de ECB, maar kiest geen eigen rente. Het kabinet heeft er geen knop voor.',
         },
         {
-          q: 'De ECB verhoogt de depositorente. Wat is de eerste schakel op weg naar jouw hypotheekrente?',
+          q: 'De Europese Centrale Bank (ECB) verhoogt de rente die ze zelf voor banken vaststelt. Wat is de eerste schakel op weg naar een hogere rente voor jouw hypotheek?',
           hint: 'Begin bij wie die depositorente als eerste krijgt.',
           options: ['De ECB stuurt banken een nieuw tarief voor hypotheken', 'Winkels passen hun prijzen aan de nieuwe rente aan', 'Geld stallen levert banken meer op, dus lenen wordt duurder', 'Werkgevers verhogen de lonen, dus lenen wordt duurder'],
           answer: 'Geld stallen levert banken meer op, dus lenen wordt duurder',
@@ -623,7 +623,7 @@ export default {
           why: 'Een tweederonde-effect maakt van een eenmalige schok blijvende inflatie. Daarom let de ECB op lonen en op verwachtingen.',
         },
         {
-          q: 'Koppel elk standpunt aan zijn argument.',
+          q: 'De ECB mikt op 2 procent inflatie. Niet iedereen vindt dat het beste doel. Koppel elk standpunt aan zijn argument.',
           kind: 'match',
           hint: 'Vraag per standpunt welk probleem het wil oplossen of voorkomen.',
           pairs: [
@@ -758,10 +758,10 @@ export default {
           why: 'A kost €300 rente plus €80 kosten, samen €380. B kost €400 aan rente. Zonder kosten is dus niet vanzelf goedkoper.',
         },
         {
-          q: 'Welke uitspraken over een hypotheek kloppen? Kies alle juiste.',
+          q: 'Een vriend koopt zijn eerste huis en vraagt hoe een hypotheek werkt. Welke uitspraken kun je hem als juist meegeven? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per zin wat de bank en de lener elkaar beloven.',
-          options: ['Het huis dient als onderpand voor de bank', 'Een vaste rente daalt mee met de markt', 'De rentevaste periode houdt je rente tijdelijk gelijk', 'Rente trek je af, ongeacht hoe je aflost'],
+          options: ['Het huis dient als onderpand voor de bank', 'Een vaste rente daalt mee met de markt', 'De rentevaste periode houdt je rente tijdelijk gelijk', 'Je trekt de rente af van de belasting, hoe je ook aflost'],
           answers: ['Het huis dient als onderpand voor de bank', 'De rentevaste periode houdt je rente tijdelijk gelijk'],
           why: 'Het huis is de zekerheid en de vaste periode houdt de rente gelijk. Voor renteaftrek gelden voorwaarden aan de manier van aflossen.',
         },
@@ -884,7 +884,7 @@ export default {
           why: 'Van de €510 miljard kwam het meeste uit belastingen en premies. Bijna de helft van de uitgaven waren sociale uitkeringen; rente was een veel kleiner deel.',
         },
         {
-          q: 'Een jaar lang heeft de overheid een klein overschot. Wat gebeurt er met de schuld in de badkuip, als er verder niets gebeurt?',
+          q: 'Zie de staatsschuld als het water in een bad. De overheid heeft een jaar lang een klein overschot: er komt meer geld binnen dan ze uitgeeft. Wat gebeurt er met het water, als er verder niets gebeurt?',
           hint: 'Stel je voor wat er uit de kraan komt en wat er wegloopt.',
           options: ['Het water stijgt, want er komt geld binnen', 'Het water blijft gelijk, want de schuld is van eerder', 'Het bad loopt in één jaar leeg', 'Het water zakt, want er wordt meer terugbetaald'],
           answer: 'Het water zakt, want er wordt meer terugbetaald',
@@ -1065,21 +1065,21 @@ export default {
           why: 'De spread is de prijs van twijfel: hoe groter de kans op problemen, hoe meer vergoeding een belegger wil.',
         },
         {
-          q: 'De rente van een land springt omhoog, terwijl de schuldcijfers maar een klein deel van die sprong verklaren. Waar zouden De Grauwe en Ji vooral naar kijken?',
+          q: 'De rente die een land betaalt springt omhoog, terwijl zijn schuldcijfers maar een klein deel van die sprong verklaren. Waar zouden de economen De Grauwe en Ji vooral naar kijken?',
           hint: 'Wat kan er bij beleggers veranderen als de cijfers hetzelfde blijven?',
           options: ['Naar de coupon op de oude leningen', 'Naar een aparte rente die de ECB daar rekent', 'Naar angst onder beleggers die zichzelf voedt', 'Naar de winst van de banken in dat land'],
           answer: 'Naar angst onder beleggers die zichzelf voedt',
           why: 'Zij vonden voor 2010 en 2011 dat de schuldcijfers de sprong maar deels verklaarden. Andere onderzoekers leggen meer nadruk op de cijfers zelf.',
         },
         {
-          q: 'Welk land maakt volgens de opzet van TPI de meeste kans dat de ECB zijn obligaties koopt?',
+          q: 'De ECB heeft een vangnet, TPI, waarmee ze staatsleningen van een land kan kopen. Welk land maakt volgens de opzet de meeste kans op zulke steun?',
           hint: 'Weeg twee dingen: hoe de financiën ervoor staan en waarom de rente oploopt.',
           options: ['Gezonde financiën, maar de rente schiet zonder duidelijke reden omhoog', 'Een oplopende schuld, waardoor beleggers om goede redenen meer rente vragen', 'De hoogste rente van de eurozone, wat daar ook de oorzaak van is', 'Een lege schatkist, waardoor de regering een directe ECB-lening vraagt'],
           answer: 'Gezonde financiën, maar de rente schiet zonder duidelijke reden omhoog',
           why: 'TPI is bedoeld tegen ongegronde onrust, voor landen met houdbare financiën. De ECB koopt op de markt en leent niet rechtstreeks aan regeringen.',
         },
         {
-          q: 'Een land heeft een schuld van 110 procent van het bbp en wil zijn uitgaven snel verhogen. Wat speelt volgens de Europese afspraken van 2024?',
+          q: 'De EU heeft sinds 2024 nieuwe begrotingsregels. Een land met een schuld van 110 procent van het bbp wil snel veel meer gaan uitgeven. Wat geldt er volgens die regels?',
           hint: 'Kijk naar de grens bij 90 procent en naar wat het plan begrenst.',
           options: ['Niets, want het gaat om het tekort van dit jaar', 'Het land volgt een uitgavenplan en de schuld moet dalen', 'Het land moet de schuld boven 60 meteen aflossen', 'De ECB beslist welke uitgaven het land mag doen'],
           answer: 'Het land volgt een uitgavenplan en de schuld moet dalen',
@@ -1096,7 +1096,7 @@ export default {
           why: 'De spread is de extra rente die beleggers vragen.',
         },
         {
-          q: 'Zet de keten in volgorde: hoe twijfel zichzelf kan versterken.',
+          q: 'Een land heeft veel schuld. Dan kan twijfel bij de mensen die het geld lenen zichzelf versterken. Zet de stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Begin bij wat beleggers denken en eindig bij de gevolgen voor de schuld.',
           items: ['Beleggers gaan twijfelen aan het land', 'Ze vragen meer rente of verkopen', 'Nieuw lenen wordt duurder voor de staat', 'De schuld wordt zwaarder en de twijfel groeit'],
@@ -1124,7 +1124,7 @@ export default {
       title: 'Wat kan een land dragen',
       pre: [
         {
-          q: 'Raad eens: tussen 2020 en 2025 daalde de Griekse schuld als deel van de economie met 64 punten. Wat deed de schuld in euro’s?',
+          q: 'Raad eens: de Griekse overheidsschuld, gemeten als deel van de economie, daalde tussen 2020 en 2025 met 64 procentpunten. Wat deed het bedrag van de schuld in euro’s?',
           hint: 'De breuk heeft twee delen. Welke kan sneller veranderen dan het andere?',
           options: ['De euroschuld werd een derde kleiner', 'De euroschuld werd de helft kleiner', 'Die steeg zelfs een klein beetje', 'De euroschuld verdween bijna'],
           answer: 'Die steeg zelfs een klein beetje',
@@ -1234,7 +1234,7 @@ export default {
           why: 'Blanchard zelf noemde voorwaarden: rente onder groei. Die kan omslaan, en ook beleggers kunnen een toeslag eisen. Dat maakt “voor altijd” te stellig.',
         },
         {
-          q: 'De schuld van een land gaat van 89 naar 91 procent van het bbp. Een collega zegt: “Nu zakt de groei in.” Wat klopt na de discussie van 2013?',
+          q: 'In 2013 kregen economen ruzie over een studie die 90 procent schuld als grens voor de groei zag. Een land gaat van 89 naar 91 procent van het bbp en een collega zegt: “Nu zakt de groei in.” Wat klopt na die discussie?',
           hint: 'Kijk naar wat er bij de nameting veranderde en wat er bleef.',
           options: ['Twee punten erbij geeft geen bewezen knik in de groei', 'Boven 90 procent krimpt de economie gemiddeld', 'Schuld en groei hebben niets met elkaar te maken', 'De grens ligt niet bij 90 maar precies bij 60'],
           answer: 'Twee punten erbij geeft geen bewezen knik in de groei',
@@ -1256,7 +1256,7 @@ export default {
           why: 'Er is een eigen pot, en de uitkering hangt sterker af van de beleggingen. Oude opbouw wordt meestal omgezet, niet gewist.',
         },
         {
-          q: 'Welke uitspraken over het debat rond invaren kloppen? Kies alle juiste.',
+          q: 'Bij de overstap op het nieuwe pensioenstelsel is voorgesteld dat ieder zelf mag kiezen of zijn oude pensioen meegaat, het zogeheten invaren. Welke uitspraken over dat debat kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per zin welke kant zoiets zou zeggen, en of het bij het voorstel past.',
           options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast', 'Invaren betekent dat oude aanspraken worden gewist'],
@@ -1271,7 +1271,7 @@ export default {
           why: 'Kopen op de markt, van beleggers, is iets anders dan de staat zelf betalen. Het tweede sluit het Europese verdrag uit.',
         },
         {
-          q: 'Een collega van 50 zegt: “Die overstap raakt mij net zo als iemand van 25.” Wat is het beste antwoord?',
+          q: 'Nederlandse pensioenen gaan over naar een nieuw stelsel. Een collega van 50 zegt: “Die overstap raakt mij net zo als iemand van 25.” Wat is het beste antwoord?',
           hint: 'Denk aan hoe lang een premie nog kan renderen.',
           options: ['Je kunt zelf weigeren dat je oude pensioen meegaat', 'Vooral mensen onder de 30 gaan er waarschijnlijk op achteruit', 'Je oude opbouw valt weg, dus je begint opnieuw bij nul', 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie'],
           answer: 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie',
@@ -1280,7 +1280,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk standpunt over schuld aan wie of wat erbij past.',
+          q: 'Je leest drie bekende, omstreden uitspraken uit de economie. Koppel elke uitspraak aan wie erbij hoort.',
           kind: 'match',
           hint: 'Vraag per zin of het over rente, een grens of geld gaat.',
           pairs: [
@@ -1402,7 +1402,7 @@ export default {
           why: 'Loon, winst en belasting vormen samen de toegevoegde waarde. Voor de eigenaar is loon een kostenpost, voor het bbp is het inkomen van de kapper. Shampoo en stroom tellen bij de leveranciers.',
         },
         {
-          q: 'Wat maakt de volumegroei van een land hoger? Kies alle juiste.',
+          q: 'Het CBS meldt hoeveel de economie in volume is gegroeid. Wat maakt zo’n volumecijfer hoger? Kies alle juiste.',
           kind: 'all',
           hint: 'Haal in gedachten de prijsverandering weg en kijk wat er overblijft.',
           options: ['Er rollen meer fietsen van de band tegen dezelfde prijs', 'Dezelfde fietsen worden 10 procent duurder', 'Een ziekenhuis behandelt meer patiënten', 'Benzine wordt duurder en er wordt evenveel getankt', 'Kappers knippen meer klanten voor hetzelfde bedrag'],
@@ -1545,10 +1545,10 @@ export default {
           why: 'De regel vraagt twee dalingen achter elkaar. Er zit een kwartaal met groei tussen. De grootte van de krimp speelt in de regel geen rol.',
         },
         {
-          q: 'Zet in volgorde wat er met het groeicijfer over 2023 gebeurde.',
+          q: 'Over de groei van de Nederlandse economie in 2023 kwam eerst een ander cijfer dan later. Zet in de goede volgorde wat er gebeurde.',
           kind: 'order',
           hint: 'Begin bij wat er in de economie zelf gebeurde, niet bij wat er werd gemeld.',
-          items: ['Het bbp daalt drie kwartalen op rij', 'Het CBS meldt over het hele jaar een kleine plus', 'Er komen meer gegevens over dat jaar binnen', 'Het jaarcijfer wordt bijgesteld tot een krimp'],
+          items: ['Het bbp daalt drie kwartalen op rij', 'Voor dat hele jaar meldt het CBS toch een kleine plus', 'Daarna komen er meer gegevens over dat jaar binnen', 'Met die gegevens wordt de plus alsnog een krimp'],
           why: 'Eerst was er de snelle raming. Pas later, met meer gegevens, werd de kleine plus een krimp van 0,6 procent.',
         },
         {
@@ -1712,7 +1712,7 @@ export default {
           why: 'Geen extra waarde per uur en geen hogere prijzen: dan gaat het geld van het deel voor winst naar het deel voor werk.',
         },
         {
-          q: 'Koppel elk begrip aan wat het meet.',
+          q: 'In een rapport over werk en loon staan drie begrippen. Koppel elk begrip aan wat het meet.',
           kind: 'match',
           hint: 'Let op waardoor er bij elk gedeeld wordt.',
           pairs: [
@@ -1732,14 +1732,14 @@ export default {
           why: 'Meet de een loonkosten en de ander cao-lonen, over andere jaren, dan kunnen beide kloppen. Dat kijk je dus eerst na. Wie betaalde is een goede vraag als ze hetzelfde meten en toch verschillen.',
         },
         {
-          q: 'Een vakbondslid zegt: “In Amerika is elk verband tussen productiviteit en loon weg.” Wat past bij wat Stansbury en Summers vonden?',
+          q: 'De economen Stansbury en Summers onderzochten of het loon in Amerika nog meebeweegt met de productiviteit. Een vakbondslid zegt: “Dat verband is helemaal weg.” Wat past bij wat zij vonden?',
           hint: 'Ze vonden twee dingen die tegelijk waar kunnen zijn.',
           options: ['Klopt, sinds 1973 beweegt het loon er niet meer mee', 'Klopt niet, loon en productiviteit groeiden even hard', 'Klopt, maar vooral bij de best betaalde werknemers', 'Het verband is er nog, maar toch ontstond een kloof'],
           answer: 'Het verband is er nog, maar toch ontstond een kloof',
           why: 'Meer productiviteit ging samen met meer loon. Andere krachten drukten het loon tegelijk, waardoor de afstand groeide.',
         },
         {
-          q: 'Bij een klant in de zorg gaan de lonen mee omhoog, al kost een wasbeurt evenveel tijd als vroeger. Welke verklaring past?',
+          q: 'In fabrieken wordt per uur steeds meer gemaakt en de lonen stijgen. Bij een klant in de zorg stijgen ze ook, al kost iemand wassen nog evenveel tijd als vroeger. Welke verklaring past?',
           hint: 'Kijk naar meer dan deze ene sector: wie zoekt er nog meer personeel?',
           options: ['Zorgpersoneel is per uur veel productiever geworden', 'De inflatie dwingt de sectoren tot hetzelfde loon', 'Anders stapt het personeel over naar beter betaald werk', 'De winst uit de zorg wordt over de lonen verdeeld'],
           answer: 'Anders stapt het personeel over naar beter betaald werk',
@@ -1756,7 +1756,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Hoe kan de arbeidsinkomensquote dalen terwijl de lonen in euro’s stijgen?',
+          q: 'De arbeidsinkomensquote (aiq) is het deel van al het verdiende inkomen dat naar werk gaat. Hoe kan die dalen terwijl de lonen in euro’s stijgen?',
           hint: 'Een quote is een deel van een geheel.',
           options: ['Omdat de aiq de lonen na belasting telt', 'Omdat de rest van het inkomen sneller kan stijgen', 'Omdat de aiq met de prijzen van vorig jaar rekent', 'Omdat zelfstandigen er niet in meetellen'],
           answer: 'Omdat de rest van het inkomen sneller kan stijgen',
@@ -1886,23 +1886,23 @@ export default {
           why: 'Hier en nu gaat over de huidige inwoners, later over volgende generaties en elders over de gevolgen buiten Nederland.',
         },
         {
-          q: 'Een directeur zegt: “Bijna 85 procent is tevreden, dus met de brede welvaart zit het goed.” Wat mist hij?',
+          q: 'Het CBS meet brede welvaart: hoe het met mensen gaat, ook los van geld. Een directeur zegt over 2025: “Bijna 85 procent is tevreden, dus het zit goed.” Wat liet die meting ook zien?',
           hint: 'Tevredenheid is één onderdeel. Kijk naar de andere kant van het beeld.',
           options: ['Dat de inkomens in Nederland laag zijn binnen de EU', 'Dat natuur, contact en vertrouwen onder druk staan', 'Dat tevredenheid geen onderdeel is van brede welvaart', 'Dat de monitor vooral het bbp per inwoner meet'],
           answer: 'Dat natuur, contact en vertrouwen onder druk staan',
           why: 'De monitor over 2025 liet beide zien. Tevredenheid telt wel mee, en de inkomens zijn juist hoog.',
         },
         {
-          q: 'Een klein land meldt 20 procent groei in één jaar. Lonen en banen veranderden er nauwelijks. Wat is de beste eerste vraag?',
+          q: 'Een klein land meldt dat zijn economie in één jaar 20 procent is gegroeid. De lonen en het aantal banen veranderden nauwelijks. Wat is de beste eerste vraag?',
           kind: 'best',
           hint: 'Wat kan het bbp laten stijgen zonder dat er iemand meer werkt?',
-          options: ['Is de prijsstijging wel van dat cijfer afgetrokken?', 'Zijn er dat jaar veel meer toeristen gekomen?', 'Is er bezit van grote bedrijven heen verplaatst?', 'Zijn de mensen er meer uren gaan maken?'],
-          answer: 'Is er bezit van grote bedrijven heen verplaatst?',
+          options: ['Is de prijsstijging wel van dat cijfer afgetrokken?', 'Zijn er dat jaar veel meer toeristen gekomen?', 'Hebben grote bedrijven daar bezit ondergebracht?', 'Zijn de mensen er meer uren gaan maken?'],
+          answer: 'Hebben grote bedrijven daar bezit ondergebracht?',
           close: 'Is de prijsstijging wel van dat cijfer afgetrokken?',
           why: 'Lonen en banen bewogen nauwelijks, en bezit op papier geeft zo’n sprong die bijna niemand merkt. Meer toeristen of meer uren zou je daar wel zien. Bij een groeicijfer zijn de prijzen meestal al afgetrokken; ernaar vragen gaat voor als iemand een bedrag in euro’s noemt.',
         },
         {
-          q: 'Een wethouder wil één welvaartscijfer voor zijn gemeente. Wat is het beste bezwaar van voorstanders van een dashboard?',
+          q: 'Een wethouder wil alles over hoe het met de gemeente gaat samenvoegen tot één cijfer. Anderen willen de cijfers los naast elkaar zien, op een dashboard. Wat is hun beste bezwaar tegen dat ene cijfer?',
           kind: 'best',
           hint: 'Vergelijk de twee vormen uit de les: wat heeft de ene nodig en de andere niet?',
           options: ['De weging is een keuze die als feit kan overkomen', 'Sommige onderdelen van welvaart zijn nog slecht gemeten', 'Een samengesteld cijfer mag niet openbaar worden', 'Een gemeente heeft te weinig inwoners voor een cijfer'],
@@ -1911,7 +1911,7 @@ export default {
           why: 'Hij wil één cijfer, en juist daarin raakt de weging verstopt. Gebrekkige metingen raken een dashboard ook, dus daarmee kies je niet tussen de twee. Dat bezwaar is goed als de vraag is of je welvaart al kunt meten.',
         },
         {
-          q: 'De totaalscore van je klant stijgt, terwijl de klachten flink toenemen. Wat doe je?',
+          q: 'Je klant telt een paar cijfers, waaronder klachten, op tot één totaalscore. Die score stijgt, terwijl de klachten flink toenemen. Wat doe je?',
           hint: 'Wat kan een optelling verbergen?',
           options: ['Je rapporteert de score, want die is zo afgesproken', 'Je haalt de klachten eruit, dan blijft de score zuiver', 'Je wacht een kwartaal om te zien of het toeval is', 'Je toont de delen erbij en bespreekt de weging'],
           answer: 'Je toont de delen erbij en bespreekt de weging',
@@ -1927,7 +1927,7 @@ export default {
           why: 'Lucht en zorg horen bij brede welvaart, niet bij het bbp. Over verdeling of toekomstige groei zegt dit voorbeeld niets.',
         },
         {
-          q: 'Een collega zegt: “Schaf het bbp dan maar af.” Wat is een sterke reden om het te houden?',
+          q: 'Een collega moppert op het bbp, het bekende cijfer voor de economie van een land: “Schaf het maar af.” Wat is een sterke reden om het te houden?',
           hint: 'Waar is de maat wel voor gemaakt?',
           options: ['Het meet hoe tevreden mensen met hun leven zijn', 'Het houdt al rekening met schade aan het milieu', 'Het meet productie volgens internationale afspraken', 'Het laat zien hoe inkomens in een land verdeeld zijn'],
           answer: 'Het meet productie volgens internationale afspraken',
@@ -2045,7 +2045,7 @@ export default {
           why: 'Met meer klanten over de grens worden vaste kosten over meer stuks verdeeld. Eén product maakt juist kwetsbaarder, en inkopen blijft nodig.',
         },
         {
-          q: 'Priya schrijft een offerte in 1 uur en een analyse in 4 uur. Tom doet over de offerte 3 uur en over de analyse 5 uur. Wie doet bij ruilen de analyses?',
+          q: 'Priya schrijft een offerte in 1 uur en een analyse in 4 uur, Tom in 3 en 5 uur. Ze willen samen zo veel mogelijk afkrijgen door het werk te verdelen. Wie doet de analyses?',
           hint: 'Reken voor ieder uit hoeveel offertes er in de tijd van één analyse passen.',
           options: ['Priya, want zij is bij de analyse een uur sneller dan Tom', 'Priya, want zij is bij beide taken de snelste van de twee', 'Geen van beiden, Priya doet ze beter zelf erbij', 'Tom, want zijn analyse kost hem minder offertes'],
           answer: 'Tom, want zijn analyse kost hem minder offertes',
@@ -2375,7 +2375,7 @@ export default {
           why: 'Voorraad is tijd, een tweede leverancier is keus, dichterbij is afstand. Geen van de drie helpt tegen alles.',
         },
         {
-          q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. In welk vak van Kraljic hoort het, en wat doe je?',
+          q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. Kraljic deelt inkoop in vakken in, op geld en op risico. In welk vak hoort het schroefje, en wat doe je?',
           hint: 'Zet het schroefje eerst op de as van het geld en dan op de as van het risico.',
           options: ['Hefboom: hard onderhandelen over de prijs', 'Routine: zo eenvoudig mogelijk bestellen', 'Strategisch: met de leverancier jaren vooruit plannen', 'Knelpunt: voorraad opbouwen en een tweede adres zoeken'],
           answer: 'Knelpunt: voorraad opbouwen en een tweede adres zoeken',
@@ -2389,7 +2389,7 @@ export default {
           why: 'Dichterbij verkort de weg, maar één leverancier blijft één leverancier. Een brand daar raakt je even hard.',
         },
         {
-          q: 'Welke uitspraken over onderzoek naar sancties kloppen volgens de les? Kies alle juiste.',
+          q: 'Onderzoekers kijken of sancties, zoals een handelsverbod, een land van koers doen veranderen. Welke uitspraken over dat onderzoek kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Let op wat de studie telde en waar de kritiek op gericht was.',
           options: ['Een grote studie telde succes in ongeveer een derde van de gevallen', 'Onderzoekers zijn het eens over hoeveel sancties bijdragen', 'Een criticus vindt het optimisme van die studie niet terecht', 'Een sanctie die schade doet, heeft daarmee haar doel bereikt'],
@@ -2519,14 +2519,14 @@ export default {
       said: 'Wat je hoort: “Zolang wij die machine maken, houden we China gewoon tegen.”',
       recall: [
         {
-          q: 'Een land is de enige leverancier van een smeermiddel dat elke turbine nodig heeft. Volgens het idee van Farrell en Newman: wanneer kan het dat als drukmiddel gebruiken?',
+          q: 'Farrell en Newman beschreven hoe landen handel als wapen kunnen gebruiken. Een land is de enige leverancier van een smeermiddel dat elke turbine nodig heeft. Wanneer werkt dat volgens hun idee als drukmiddel?',
           hint: 'Stel je de dag voor dat de levering stopt.',
           options: ['Als het smeermiddel duurder is dan de andere onderdelen', 'Als het smeermiddel in eigen land ook veel gebruikt wordt', 'Als de afnemer de grondstof zelf in de grond heeft', 'Als de afnemer niet snel een ander adres kan vinden'],
           answer: 'Als de afnemer niet snel een ander adres kan vinden',
           why: 'Macht komt van het ontbreken van een uitweg, niet van de prijs. Kan de afnemer overstappen of zelf maken, dan valt de druk weg.',
         },
         {
-          q: 'Drie spelers legden de chipbeperkingen uit of reageerden erop. Koppel elke speler aan wat hij zelf zei.',
+          q: 'In 2022 en 2023 kwamen er nieuwe regels voor de uitvoer van geavanceerde chips en chipmachines. Drie regeringen zeiden daar iets over. Koppel elke regering aan wat zij zelf zei.',
           kind: 'match',
           hint: 'Let op welk woord ieder zelf gebruikt voor waarom.',
           pairs: [
@@ -2551,7 +2551,7 @@ export default {
           why: 'De-risking verkleint kwetsbaarheid zonder te ontkoppelen. Een vaste prijs verandert niets aan het ontbreken van een uitweg.',
         },
         {
-          q: 'Uit een studie blijkt dat invoer een regio veel banen kostte. Een ander cijfer voor het hele land, met de banen door uitvoer erbij, is ongeveer in evenwicht. Wat verbergt dat landcijfer?',
+          q: 'Een studie vond dat goedkope invoer in één regio veel banen kostte. Tel je het hele land, met de nieuwe banen door uitvoer erbij, dan is het ongeveer in evenwicht. Wat zie je niet aan dat landelijke cijfer?',
           hint: 'Denk aan waar de nieuwe banen ontstaan en wie ze krijgt.',
           options: ['Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere', 'Dat de studie over de regio de uitvoer veel te zwaar heeft meegeteld', 'Dat er in werkelijkheid in het hele land geen banen verloren gingen', 'Dat invoer uit China ook in de regio zelf nieuwe fabrieken meebracht'],
           answer: 'Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere',
@@ -2574,7 +2574,7 @@ export default {
           why: 'Een vergunningplicht is geen verbod. Wel kan de uitvoer later of niet doorgaan, dus een tweede bron en wat voorraad blijven verstandig.',
         },
         {
-          q: 'Welke vragen horen bij het wegen van een exportverbod? Kies alle juiste.',
+          q: 'Een regering denkt erover de uitvoer van een machine naar een bepaald land te verbieden. Welke vragen helpen om te wegen of dat verstandig is? Kies alle juiste.',
           kind: 'all',
           hint: 'Denk aan werking, tegenzetten en kosten.',
           options: ['Kan de ander zelf een alternatief bouwen', 'Staat de machine op de prijslijst van de fabrikant', 'Kan de ander met iets anders terugslaan', 'Doen bondgenoten met het verbod mee'],
