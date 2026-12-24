@@ -22,7 +22,7 @@ export default {
         "quote": "Onderin de aangetoonde oorzaken: daarvan heb je laten zien dat het effect de oorzaak volgt."
       },
       "kind": "match",
-      "q": "Verbind elke stap van de trechter met zijn omschrijving.",
+      "q": "Bij het zoeken naar oorzaken ga je van veel ideeën naar een paar bewezen oorzaken, en dan naar een actie. Koppel elke stap aan wat hij inhoudt.",
       "pairs": [
         [
           "Mogelijke oorzaken",
@@ -69,7 +69,7 @@ export default {
         "lesson": "pm.analyse.choose",
         "quote": "Vermenigvuldig score en gewicht, en tel op per kandidaat."
       },
-      "q": "Twee uitkomsten scoren de kandidaat-oorzaken van late leveringen: leverbetrouwbaarheid (gewicht 6) en kosten van herwerk (gewicht 2). “Late ophaling” scoort 7 en 2, “fout adres” scoort 4 en 9. Welke kandidaat staat bovenaan?",
+      "q": "Je geeft twee mogelijke oorzaken van late leveringen punten voor hoe sterk ze twee doelen raken: leverbetrouwbaarheid (gewicht 6) en kosten van herwerk (gewicht 2). “Late ophaling” krijgt 7 en 2 punten, “fout adres” 4 en 9. Welke oorzaak staat bovenaan?",
       "options": [
         "Fout adres: 13 punten tegen 9 voor late ophaling",
         "Late ophaling: 46 punten tegen 42 voor fout adres",
@@ -111,13 +111,13 @@ export default {
       id: 'b7',
       topic: 'cause',
       level: 3,
-      source: { lesson: 'pm.analyse.delivery', quote: 'Niet “waarom faalt het proces?”, maar “wat kan ons beletten op te leveren, en waar past de nieuwe oplossing niet op het werk dat ze moet dragen?”.' },
+      source: { lesson: 'pm.analyse.delivery', quote: 'ontwerp je iets heel nieuws, dan past DMADV' },
       kind: 'best',
-      q: 'Over zes weken gaat een magazijn werken met nieuwe handscanners. Jij wilt eerst een korte analyse doen, de magazijnmanager wil die overslaan. Wat is het beste voorstel?',
-      options: ['Een paar dagen nagaan wat kan misgaan, wat van wat afhangt en wat niet past, met een besluit', 'De pickfouten van de oude scanners in het magazijn met 5 keer waarom uitzoeken, voor de start', 'De analyse schrappen en die dagen aan de training van de medewerkers besteden', 'Eerst de oorzaken van de huidige pickfouten volledig uitzoeken, en dan pas invoeren'],
-      answer: 'Een paar dagen nagaan wat kan misgaan, wat van wat afhangt en wat niet past, met een besluit',
-      close: 'De pickfouten van de oude scanners in het magazijn met 5 keer waarom uitzoeken, voor de start',
-      why: 'Bij een invoering is de analyse licht: wat kan de start tegenhouden, en waar past het nieuwe niet bij het werk? De fouten van de oude scanners uitzoeken is het naaste alternatief, en wint als die fouten de reden voor de vervanging zijn.',
+      q: 'Een netbeheerder wil een dienst opzetten die nog niet bestaat: klanten hun eigen stroom laten terugverkopen. Een collega wil het aanpakken zoals een gewoon verbeterproject, met DMAIC. Wat is het beste voorstel?',
+      options: ['Een ontwerpaanpak kiezen, zoals DMADV of een stage-gate', 'DMAIC houden, met een lichte analyse van de risico’s', 'DMAIC houden en eerst de huidige verliezen goed uitzoeken', 'Meteen gaan bouwen en de analyse overslaan'],
+      answer: 'Een ontwerpaanpak kiezen, zoals DMADV of een stage-gate',
+      close: 'DMAIC houden, met een lichte analyse van de risico’s',
+      why: 'Bij iets heel nieuws staat het ontwerp voorop: DMADV (Define, Measure, Analyse, Design, Verify) of een stage-gate past dan beter. DMAIC met een lichte analyse wint als je iets bestaands alleen oplevert, zoals een gekocht systeem.',
     },
     {
       "id": "b8",
@@ -149,17 +149,17 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Just culture (Dekker) vraagt iets anders: wat maakte de fout waarschijnlijk?"
+        "quote": "het antwoord hangt af van wie vraagt, de keten stopt waar de vrager iets kan doen"
       },
-      "q": "Een retour wordt in het rapport toegeschreven aan “vergissing van de planner”. Wat is volgens just culture de goede vervolgvraag?",
+      "q": "Twee teams zoeken apart met 5 keer waarom naar de oorzaak van dezelfde klacht. Het ene komt uit bij een formulier, het andere bij de planning. Wat is de meest waarschijnlijke verklaring?",
       "options": [
-        "Wat de vergissing waarschijnlijk maakte, zoals een scherm of tijdsdruk",
-        "Wie van de planners deze vergissing vaker maakt, om hem te coachen en te trainen",
-        "Of de planner de procedure heeft gelezen en getekend",
-        "Hoeveel vergissingen per planner acceptabel zijn als norm"
+        "Elke keten volgt wie er vraagt en wat die zelf kan veranderen",
+        "Eén team vroeg te weinig door, want pas na vijf keer klopt het antwoord",
+        "Een klacht heeft één grondoorzaak, dus een van de twee zit fout",
+        "De teams hadden hun eerste vraag in andere woorden moeten stellen"
       ],
-      "answer": "Wat de vergissing waarschijnlijk maakte, zoals een scherm of tijdsdruk",
-      "why": "Just culture zoekt de omstandigheid die de fout waarschijnlijk maakte. Coachen, een handtekening en een norm per persoon laten het systeem ongemoeid."
+      "answer": "Elke keten volgt wie er vraagt en wat die zelf kan veranderen",
+      "why": "Bij 5 keer waarom hangt de uitkomst af van wie vraagt, stopt de keten waar die iets kan doen en blijven oorzaken die samenwerken buiten beeld. Beide kunnen dus meespelen. Toets ze met data."
     },
     {
       "id": "b10",
@@ -187,22 +187,22 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "De lijn geeft het opgetelde percentage, van links naar rechts."
+        "quote": "De lijn eindigt altijd op 100%."
       },
       "kind": "gap",
-      "q": "Vul het ontbrekende woord in.",
-      "text": "De lijn in een paretodiagram toont het ___ percentage.",
+      "q": "Vul het ontbrekende getal in.",
+      "text": "Een pareto van klachten heeft een lijn die de aandelen optelt. Boven de laatste staaf staat die lijn op ___ procent.",
       "accept": [
-        "opgetelde"
+        "100",
+        "honderd"
       ],
       "choices": [
-        "opgetelde",
-        "gemiddelde",
-        "verwachte",
-        "gewogen",
-        "laagste"
+        "100",
+        "80",
+        "50",
+        "20"
       ],
-      "why": "De lijn telt de aandelen van links naar rechts op. Een gemiddelde of een gewogen percentage hoort niet bij de lijn."
+      "why": "De lijn telt de aandelen van alle soorten op, en samen zijn die het hele probleem. De 80 en 20 komen uit een vuistregel over scheve verdelingen, niet uit het einde van de lijn."
     },
     {
       "id": "b12",
@@ -319,7 +319,7 @@ export default {
         "quote": "Een gewogen pareto vermenigvuldigt het aantal met het gemiddelde gewicht per geval, in dagen of euro’s."
       },
       "kind": "best",
-      "q": "De sponsor wil minder herwerk in de uren van het team. Een pareto op aantal zet “verkeerd tarief” bovenaan, een op verloren uren “ontbrekende locatiegegevens”. Wat is de beste keuze?",
+      "q": "De sponsor wil dat het team minder uren kwijt is aan herwerk. Een pareto op aantal fouten zet “verkeerd tarief” bovenaan, een pareto op verloren uren “ontbrekende locatiegegevens”. Wat is de beste keuze?",
       "options": [
         "De pareto op aantal gebruiken, want aantallen zijn objectiever dan uren",
         "De pareto op uren gebruiken, want het doel telt uren",
@@ -412,25 +412,29 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Houd drie lijsten bij, op de muur of in het verslag."
+        "quote": "“Ontwerp heeft meer mensen nodig” is een oplossing. “Mensen geven er niet om” is een oordeel."
       },
       "kind": "match",
-      "q": "Je team praat over te late aanvragen. Je houdt drie lijstjes bij: feiten, theorieën en open vragen. Op welk lijstje hoort elke uitspraak?",
+      "q": "Je onderzoekt klachten over verkeerde leveringen uit een magazijn. In een overleg hoor je vier uitspraken. Wat voor uitspraak is elk?",
       "pairs": [
         [
-          "Van de 300 aanvragen waren er 100 te laat, volgens de datumstempels",
-          "Feit"
+          "“We moeten er een orderpicker bij aannemen”",
+          "Een oplossing"
         ],
         [
-          "Papieren formulieren veroorzaken de te late aanvragen",
-          "Theorie"
+          "“Die nachtploeg interesseert het gewoon niet”",
+          "Een oordeel over mensen"
         ],
         [
-          "Waarom is de wachttijd op maandag langer?",
-          "Open vraag"
+          "“Er komen te veel pakketten retour”",
+          "Een vaststelling zonder oorzaak"
+        ],
+        [
+          "“Spoedorders gaan vaker fout dan gewone orders”",
+          "Een toetsbare hypothese"
         ]
       ],
-      "why": "Een gemeten getal met een bron is een feit. Een oorzaak zonder cijfers is een theorie. Wat nog niemand weet is een open vraag. Door ze apart te houden wordt een theorie niet ongemerkt een feit."
+      "why": "Een toetsbare hypothese noemt een groep, een maat en een richting, zodat data haar kunnen weerleggen. Een oplossing, een oordeel en een vaststelling geven nog geen oorzaak om na te kijken."
     },
     {
       "id": "b23",
@@ -572,7 +576,7 @@ export default {
       "options": [
         "“Het nieuwe intakeformulier verlaagt de retouren in de hele afdeling.”",
         "“Het formulier is bewezen effectief, want alle zes weken verbeterden.”",
-        "“Er is een kleine aanwijzing dat het formulier helpt, maar meer onderzoek is nodig.”",
+        "“Er is een eerste, kleine aanwijzing dat het formulier helpt, maar er is meer onderzoek nodig.”",
         "“In één regio daalden de retouren in alle zes weken; de andere regio’s hebben we nog niet getest.”"
       ],
       "answer": "“In één regio daalden de retouren in alle zes weken; de andere regio’s hebben we nog niet getest.”",

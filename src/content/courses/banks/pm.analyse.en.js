@@ -22,7 +22,7 @@ export default {
         "quote": "At the bottom are the verified causes: for these you showed that the effect follows the cause."
       },
       "kind": "match",
-      "q": "Match each step of the funnel to its description.",
+      "q": "When looking for causes you go from many ideas to a few proven causes, and then to an action. Match each step to what it means.",
       "pairs": [
         [
           "Possible cause",
@@ -69,7 +69,7 @@ export default {
         "lesson": "pm.analyse.choose",
         "quote": "Multiply score by weight and add up per candidate."
       },
-      "q": "Two outputs score the candidate causes of late deliveries: delivery reliability (weight 6) and cost of rework (weight 2). “Late pickup” scores 7 and 2, “wrong address” scores 4 and 9. Which candidate ranks first?",
+      "q": "You give two possible causes of late deliveries points for how strongly they affect two goals: delivery reliability (weight 6) and cost of rework (weight 2). “Late pickup” gets 7 and 2 points, “wrong address” 4 and 9. Which cause ranks first?",
       "options": [
         "Wrong address: 13 points against 9 for late pickup",
         "Late pickup: 46 points against 42 for wrong address",
@@ -111,13 +111,13 @@ export default {
       id: 'b7',
       topic: 'cause',
       level: 3,
-      source: { lesson: 'pm.analyse.delivery', quote: 'Not “why does the process fail?”, but “what can stop us from delivering, and where does the new solution not fit the work it must carry?”.' },
+      source: { lesson: 'pm.analyse.delivery', quote: 'if you are designing something entirely new, DMADV (Define, Measure, Analyse, Design, Verify) or a stage-gate fits better than DMAIC.' },
       kind: 'best',
-      q: 'In six weeks a warehouse starts working with new handheld scanners. You want to do a short analysis first, the warehouse manager wants to skip it. What is the best proposal?',
-      options: ['Spend a few days on what can go wrong, what depends on what and what does not fit, then decide', 'Use 5 whys on the faults of the old scanners, so that they do not come back', 'Drop the analysis and spend those days on training the staff', 'First find the causes of the current picking errors in full, then introduce the scanners'],
-      answer: 'Spend a few days on what can go wrong, what depends on what and what does not fit, then decide',
-      close: 'Use 5 whys on the faults of the old scanners, so that they do not come back',
-      why: 'For a roll-out the analysis is light: what can block the start, and where does the new tool not fit the work? Looking into the faults of the old scanners is the closest alternative, and wins when those faults are why they are being replaced.',
+      q: 'A grid operator wants to set up a service that does not exist yet: letting customers sell their own power back. A colleague wants to run it like an ordinary improvement project, with DMAIC. What is the best proposal?',
+      options: ['Choose a design approach, such as DMADV or a stage-gate', 'Keep DMAIC, with a light analysis of the risks', 'Keep DMAIC and first look into the current losses', 'Start building at once and skip the analysis'],
+      answer: 'Choose a design approach, such as DMADV or a stage-gate',
+      close: 'Keep DMAIC, with a light analysis of the risks',
+      why: 'With something wholly new the design comes first: DMADV (Define, Measure, Analyse, Design, Verify) or a stage-gate fits better then. DMAIC with a light analysis wins when you only deliver something that exists, such as a bought system.',
     },
     {
       "id": "b8",
@@ -149,17 +149,17 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Just culture (Dekker) asks something else: what made the error likely?"
+        "quote": "the answer depends on who asks, the chain stops where the asker can act"
       },
-      "q": "A return is attributed in the report to “planner’s slip”. According to just culture, what is the right follow-up question?",
+      "q": "Two teams separately use 5 whys to find the cause of the same complaint. One ends at a form, the other at the planning. What is the most likely explanation?",
       "options": [
-        "What made the slip likely, such as a screen or time pressure",
-        "Which of the planners makes this slip more often, in order to coach",
-        "Whether the planner has read and signed the procedure",
-        "How many slips per planner are acceptable as a norm"
+        "Each chain follows who is asking and what they can change",
+        "One team stopped too soon, as the answer is only right after five whys",
+        "A complaint has one root cause, so one of the two is wrong",
+        "The teams should have worded their first question differently"
       ],
-      "answer": "What made the slip likely, such as a screen or time pressure",
-      "why": "Just culture looks for the condition that made the error likely. Coaching, a signature and a norm per person leave the system alone."
+      "answer": "Each chain follows who is asking and what they can change",
+      "why": "With 5 whys the outcome depends on who asks, the chain stops where that person can act, and causes that work together stay out of sight. So both may play a part. Test them with data."
     },
     {
       "id": "b10",
@@ -187,22 +187,22 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "The line gives the cumulative percentage, from left to right."
+        "quote": "The line always ends at 100%."
       },
       "kind": "gap",
-      "q": "Fill in the missing word.",
-      "text": "The line in a pareto chart shows the ___ percentage.",
+      "q": "Fill in the missing number.",
+      "text": "A pareto of complaints has a line that adds up the shares. Above the last bar that line stands at ___ percent.",
       "accept": [
-        "cumulative"
+        "100",
+        "hundred"
       ],
       "choices": [
-        "cumulative",
-        "average",
-        "expected",
-        "weighted",
-        "lowest"
+        "100",
+        "80",
+        "50",
+        "20"
       ],
-      "why": "The line adds up the shares from left to right. An average or a weighted percentage does not belong to the line."
+      "why": "The line adds up the shares of all kinds, and together they are the whole problem. The 80 and 20 come from a rule of thumb about uneven spreads, not from the end of the line."
     },
     {
       "id": "b12",
@@ -319,7 +319,7 @@ export default {
         "quote": "A weighted pareto multiplies the count by the average weight per case, in days or euros."
       },
       "kind": "best",
-      "q": "The sponsor wants less rework in the hours of the team. A pareto by count puts “wrong tariff” at the top, one by lost hours “missing site data”. What is the best choice?",
+      "q": "The sponsor wants the team to lose fewer hours to rework. A pareto by number of errors puts “wrong tariff” at the top, a pareto by lost hours “missing site data”. What is the best choice?",
       "options": [
         "Use the pareto by count, because counts are more objective than hours",
         "Use the pareto by hours, because the goal counts hours",
@@ -412,25 +412,29 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Keep three lists, on the wall or in the report."
+        "quote": "“Design needs more people” is a solution. “People do not care” is a judgement."
       },
       "kind": "match",
-      "q": "Your team is talking about late requests. You keep three lists: facts, theories and open questions. On which list does each statement belong?",
+      "q": "You are looking into complaints about wrong deliveries from a warehouse. In a meeting you hear four statements. What kind of statement is each?",
       "pairs": [
         [
-          "Of the 300 requests, 100 were late, according to the date stamps",
-          "Fact"
+          "“We need to hire another order picker”",
+          "A solution"
         ],
         [
-          "Paper forms cause the late requests",
-          "Theory"
+          "“That night shift just does not care”",
+          "A judgement about people"
         ],
         [
-          "Why is the wait longer on Mondays?",
-          "Open question"
+          "“Too many parcels are coming back”",
+          "An observation without a cause"
+        ],
+        [
+          "“Rush orders go wrong more often than normal orders”",
+          "A testable hypothesis"
         ]
       ],
-      "why": "A measured number with a source is a fact. A cause without figures is a theory. What nobody knows yet is an open question. Keeping them apart stops a theory turning into a fact unnoticed."
+      "why": "A testable hypothesis names a group, a measure and a direction, so that data can prove it wrong. A solution, a judgement and an observation give no cause to check yet."
     },
     {
       "id": "b23",
@@ -572,7 +576,7 @@ export default {
       "options": [
         "“The new intake form lowers returns in the whole department.”",
         "“The form is proven to work, since all six weeks improved.”",
-        "“There is a small indication that the form helps, but more research is needed.”",
+        "“There is a first, small indication that the form might help, but more research is needed.”",
         "“In one region the returns fell in all six weeks; the other regions we have not tested yet.”"
       ],
       "answer": "“In one region the returns fell in all six weeks; the other regions we have not tested yet.”",
