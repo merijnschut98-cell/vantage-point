@@ -2032,12 +2032,12 @@ export default {
           "q": "Een kunststof spuitgieterij met 120 medewerkers maakt verpakkingen voor de voedingsindustrie. Valt hij zelf onder de Cyberbeveiligingswet?",
           "options": [
             "Ja, want een bedrijf met meer dan 50 medewerkers valt eronder",
-            "Waarschijnlijk niet zelf, wel via zijn klanten",
+            "Dat is niet meteen duidelijk: laat de sector nagaan",
             "Ja, want hij levert aan de voedingsindustrie",
             "Nee, want kunststof is in de wet uitdrukkelijk uitgezonderd"
           ],
-          "answer": "Waarschijnlijk niet zelf, wel via zijn klanten",
-          "why": "Omvang alleen is niet genoeg: de sector moet ook in de wet staan. Kunststofproducten staan niet in de lijst van de maakindustrie. Zijn klanten in de voedingssector vallen er wel onder en stellen eisen."
+          "answer": "Dat is niet meteen duidelijk: laat de sector nagaan",
+          "why": "Omvang alleen is niet genoeg: de sector moet ook in de wet staan. Kunststof staat niet bij de maakindustrie, maar onder chemie noemt de wet ook bedrijven die voorwerpen maken uit stoffen of mengsels. Een spuitgieter kan daaronder vallen. Ook zijn klanten kunnen eisen stellen."
         }
       ],
       "parts": [
@@ -2061,7 +2061,7 @@ export default {
           "id": "manuf",
           "title": "Welke productie telt mee",
           "teach": [
-            "De maakindustrie in bijlage II gaat over het maken van: medische hulpmiddelen; computers, elektronische en optische producten; elektrische apparatuur; machines; motorvoertuigen en aanhangers; en andere transportmiddelen. Daarnaast zijn chemie en levensmiddelen (productie, verwerking en groothandel) aparte sectoren.\n\nNiet genoemd zijn bijvoorbeeld metaalproducten, kunststof en papier. De indeling volgt de Europese NACE-codes, in Nederland de SBI-code van je inschrijving bij de KvK. Het NCSC heeft een verwijsboom om het na te lopen."
+            "De maakindustrie in bijlage II gaat over het maken van: medische hulpmiddelen; computers, elektronische en optische producten; elektrische apparatuur; machines; motorvoertuigen en aanhangers; en andere transportmiddelen. Daarnaast zijn chemie en levensmiddelen (productie, verwerking en groothandel) aparte sectoren.\n\nKunststof, metaalproducten en papier staan daar niet bij. Toch vallen zulke makers er niet zeker buiten: onder chemie noemt de wet ook bedrijven die voorwerpen maken uit stoffen of mengsels. Hoe ver dat reikt, is niet altijd duidelijk. Begin bij je SBI-code (KvK) en de verwijsboom van het NCSC."
           ],
           "why": [
             "De lijst volgt een vaste Europese indeling van activiteiten, dus wat telt hangt af van wat je maakt, niet van hoe je jezelf noemt. Een product op de lijst haalt je erbinnen."
@@ -2120,7 +2120,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Drie bedrijven, alle drie zelfstandig.\n\nA maakt elektromotoren, 140 medewerkers. Stap 1, sector: elektrische apparatuur, bijlage II. Stap 2, omvang: 140 is middelgroot. Dus: belangrijke entiteit.\n\nB is een voedingsproducent met 400 medewerkers en €120 miljoen omzet. Sector: levensmiddelen, bijlage II. Omvang: groot. Toch belangrijke entiteit, omdat levensmiddelen in bijlage II staat.\n\nC is een metaalponserij met 80 medewerkers die aan autofabrikanten levert. Sector: metaalproducten, niet in de bijlagen. Dus zelf niet, maar als ketenpartner van de autofabrikant krijgt C wel eisen."
+            "text": "Drie bedrijven, alle drie zelfstandig.\n\nA maakt elektromotoren, 140 medewerkers. Stap 1, sector: elektrische apparatuur, bijlage II. Stap 2, omvang: 140 is middelgroot. Dus: belangrijke entiteit.\n\nB is een voedingsproducent met 400 medewerkers en €120 miljoen omzet. Sector: levensmiddelen, bijlage II. Omvang: groot. Toch belangrijke entiteit, omdat levensmiddelen in bijlage II staat.\n\nC is een onderhoudsbedrijf met 80 medewerkers dat machines repareert bij autofabrikanten. Sector: reparatie, niet in de bijlagen. Dus zelf niet, maar als ketenpartner van de autofabrikant kan C wel eisen krijgen."
           },
           "ask": [
             "r5"
@@ -2141,13 +2141,13 @@ export default {
           "why": "Dat is de grens van een middelgrote onderneming. Klein en micro vallen in de regel buiten de wet."
         },
         {
-          "q": "De Cyberbeveiligingswet heeft een lijst met soorten maakbedrijven (bijlage II van NIS2). Welke van deze makers staan erop? Kies alle juiste antwoorden.",
+          "q": "De Cyberbeveiligingswet heeft een lijst met soorten maakbedrijven (bijlage II van NIS2). Welke van deze bedrijven staan erop? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een maker van medische hulpmiddelen",
-            "Een maker van kunststofproducten",
+            "Een schildersbedrijf",
             "Een maker van machines",
-            "Een metaalstampbedrijf",
+            "Een architectenbureau",
             "Een maker van elektrische apparatuur"
           ],
           "answers": [
@@ -2155,7 +2155,7 @@ export default {
             "Een maker van machines",
             "Een maker van elektrische apparatuur"
           ],
-          "why": "Medische hulpmiddelen, machines en elektrische apparatuur staan op de lijst. Metaalproducten en kunststof niet, al kunnen zulke makers wel leverancier van een klant onder de wet zijn."
+          "why": "Medische hulpmiddelen, machines en elektrische apparatuur staan op de lijst. Een schildersbedrijf en een architectenbureau maken geen van die producten, al kunnen ze wel leverancier zijn van een klant onder de wet."
         },
         {
           "q": "Een voedingsfabriek heeft 500 medewerkers. Wat voor organisatie is zij in de regel volgens de Cyberbeveiligingswet?",
@@ -2186,7 +2186,7 @@ export default {
             "Een drinkwaterbedrijf",
             "Een sportschool",
             "Een afvalverwerker",
-            "Een kledingwinkel",
+            "Een kledingketen",
             "Een producent van levensmiddelen"
           ],
           "answers": [
@@ -2194,7 +2194,7 @@ export default {
             "Een afvalverwerker",
             "Een producent van levensmiddelen"
           ],
-          "why": "Drinkwater staat in bijlage I; afvalbeheer en levensmiddelen staan in bijlage II. Een sportschool en een kledingwinkel staan in geen van beide bijlagen."
+          "why": "Drinkwater staat in bijlage I; afvalbeheer en levensmiddelen staan in bijlage II. Een sportschool en een kledingketen staan in geen van beide bijlagen."
         },
         {
           "q": "Hoe behandelt de Cyberbeveiligingswet elk van deze bedrijven?",
@@ -2205,7 +2205,7 @@ export default {
               "Belangrijke entiteit, valt er zelf onder"
             ],
             [
-              "Metaalstampbedrijf met 80 medewerkers dat autofabrikanten levert",
+              "Onderhoudsbedrijf met 80 medewerkers dat bij autofabrikanten werkt",
               "Valt er zelf niet onder, maar krijgt leverancierseisen"
             ],
             [

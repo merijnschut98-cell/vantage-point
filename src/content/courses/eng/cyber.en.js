@@ -2032,12 +2032,12 @@ export default {
           "q": "A plastic injection moulding company with 120 employees makes packaging for the food industry. Is it covered by the Dutch Cybersecurity Act itself?",
           "options": [
             "Yes, because a company with more than 50 employees is covered",
-            "Probably not, but its customers will set demands",
+            "That is not clear at once: have the sector checked",
             "Yes, because it supplies the food industry",
             "No, because plastics are expressly excluded in the act"
           ],
-          "answer": "Probably not, but its customers will set demands",
-          "why": "Size alone is not enough: the sector must also be in the act. Plastic products are not on the manufacturing list. Its customers in the food sector are covered and set requirements."
+          "answer": "That is not clear at once: have the sector checked",
+          "why": "Size alone is not enough: the sector must also be in the act. Plastics are not listed under manufacturing, but under chemicals the act also names companies that make articles from substances or mixtures. An injection moulder may fall under that. Its customers may set requirements too."
         }
       ],
       "parts": [
@@ -2061,7 +2061,7 @@ export default {
           "id": "manuf",
           "title": "Which manufacturing counts",
           "teach": [
-            "Manufacturing in Annex II covers making: medical devices; computer, electronic and optical products; electrical equipment; machinery; motor vehicles and trailers; and other transport equipment. Chemicals and food (production, processing and wholesale) are separate sectors.\n\nNot listed are, for example, metal products, plastics and paper. The classification follows the European NACE codes, in the Netherlands the activity code in your Chamber of Commerce registration. The NCSC has a referral chart per sector to work it through."
+            "Manufacturing in Annex II covers making: medical devices; computer, electronic and optical products; electrical equipment; machinery; motor vehicles and trailers; and other transport equipment. Chemicals and food (production, processing and wholesale) are separate sectors.\n\nPlastics, metal products and paper are not on that list. Yet such makers are not certainly outside: under chemicals the act also names companies that make articles from substances or mixtures. How far that reaches is not always clear. Start with your activity code (Chamber of Commerce) and the NCSC’s referral chart."
           ],
           "why": [
             "The list follows a fixed European classification of activities, so what counts depends on what you make, not on what you call yourself. A product on the list brings you in."
@@ -2120,7 +2120,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Three companies, all three independent.\n\nA makes electric motors, 140 employees. Step 1, sector: electrical equipment, Annex II. Step 2, size: 140 is medium-sized. So: important entity.\n\nB is a food producer with 400 employees and €120 million turnover. Sector: food, Annex II. Size: large. Still an important entity, because food is in Annex II.\n\nC is a metal stamping shop with 80 employees that supplies car makers. Sector: metal products, not in the annexes. So not itself, but as a supply chain partner of the car maker, C does get requirements."
+            "text": "Three companies, all three independent.\n\nA makes electric motors, 140 employees. Step 1, sector: electrical equipment, Annex II. Step 2, size: 140 is medium-sized. So: important entity.\n\nB is a food producer with 400 employees and €120 million turnover. Sector: food, Annex II. Size: large. Still an important entity, because food is in Annex II.\n\nC is a maintenance company with 80 employees that repairs machines at car makers. Sector: repair, not in the annexes. So not itself, but as a supply chain partner of the car maker, C may still get requirements."
           },
           "ask": [
             "r5"
@@ -2141,13 +2141,13 @@ export default {
           "why": "That is the threshold of a medium-sized enterprise. Small and micro companies are generally outside the act."
         },
         {
-          "q": "The Cybersecurity Act has a list of kinds of manufacturers (Annex II of NIS2). Which of these makers are on it? Select all that apply.",
+          "q": "The Cybersecurity Act has a list of kinds of manufacturers (Annex II of NIS2). Which of these companies are on it? Select all that apply.",
           "kind": "all",
           "options": [
             "A maker of medical devices",
-            "A maker of plastic products",
+            "A painting company",
             "A maker of machinery",
-            "A metal stamping shop",
+            "An architecture company",
             "A maker of electrical equipment"
           ],
           "answers": [
@@ -2155,7 +2155,7 @@ export default {
             "A maker of machinery",
             "A maker of electrical equipment"
           ],
-          "why": "Medical devices, machinery and electrical equipment are listed. Metal products and plastics are not, although such makers may still be suppliers of covered customers."
+          "why": "Medical devices, machinery and electrical equipment are listed. A painting company and an architecture company make none of those products, although they may supply a customer that is covered."
         },
         {
           "q": "A food plant has 500 employees. What kind of organisation is it as a rule under the Cybersecurity Act?",
@@ -2186,7 +2186,7 @@ export default {
             "A drinking water company",
             "A gym",
             "A waste processor",
-            "A clothing shop",
+            "A clothing chain",
             "A food producer"
           ],
           "answers": [
@@ -2194,7 +2194,7 @@ export default {
             "A waste processor",
             "A food producer"
           ],
-          "why": "Drinking water is in Annex I; waste management and food are in Annex II. A gym and a clothing shop are in neither annex."
+          "why": "Drinking water is in Annex I; waste management and food are in Annex II. A gym and a clothing chain are in neither annex."
         },
         {
           "q": "How does the Cybersecurity Act treat each of these companies?",
@@ -2205,7 +2205,7 @@ export default {
               "Important entity, covered itself"
             ],
             [
-              "Metal stamping shop with 80 staff, supplying car makers",
+              "Maintenance company with 80 staff, working at car makers",
               "Not covered itself, but gets supplier requirements"
             ],
             [
