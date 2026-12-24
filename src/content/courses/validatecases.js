@@ -12,7 +12,16 @@ const CARD = 90; // words on one phone card
 // progress then starts again), leave it for a typing error. Either way put the value from the message here.
 export const LOCKS = {
   'eng.case.pomphuis': '1:1cxiej5',
-  'pm.case.omstellen': '1:11j6nqy',
+  'pm.case.omstellen': '1:1gyu63n',
+  'eng.case.ovenlager': '1:h75n8n',
+  'eng.case.lasstroom': '1:lj7o0u',
+  'eng.case.aansluiting': '1:pipoel',
+  'eng.case.modem': '1:1eoayun',
+  'eng.case.proefje': '1:ic5qs3',
+  'pm.case.golive': '1:1m4oik3',
+  'pm.case.overdracht': '1:1jyjq5y',
+  'pm.case.wiezei': '1:4vfqrr',
+  'pm.case.aanvoerder': '1:9fb5lf',
 };
 
 // The fields each part may have: a typing error such as `set` for `sets` would lose a consequence without a sound.

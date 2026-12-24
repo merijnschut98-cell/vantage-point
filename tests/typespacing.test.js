@@ -6,8 +6,8 @@ import fs from 'node:fs';
 // 4 px grid, uppercase mono labels kept for eyebrows and data only.
 const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
-// SVG text (the map, the radar, the picture figures) has its own legibility rules.
-const svgSel = /\.subject-map|\.radar-label|\.pic-|\.ch-|::cue/;
+// SVG text (the map, the radar, the picture figures, the model drawings) has its own legibility rules.
+const svgSel = /\.subject-map|\.radar-label|\.pic-|\.ch-|\.mc-(?:t|s|big)\b|::cue/;
 const decls = (prop) => rules.filter((r) => !svgSel.test(r.sel))
   .flatMap((r) => [...r.body.matchAll(new RegExp(`(?:^|[;\\s])${prop}\\s*:\\s*([^;]+)`, 'g'))].map((m) => ({ sel: r.sel, value: m[1].trim() })));
 

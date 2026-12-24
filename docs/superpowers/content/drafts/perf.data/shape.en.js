@@ -71,7 +71,7 @@ export default {
       said: 'What you hear at the client: “On average it takes us 20 days.”',
       recall: [
         {
-          q: 'A board shows only “average lead time 12 days”. What can you not tell for certain from that one number?',
+          q: 'A board shows only “average lead time 12 days”, measured from order to delivery. Which of these things can you not get from that one number?',
           options: [
             'That lead time is counted in days and not in hours',
             'How long the orders took altogether, on average',
@@ -120,7 +120,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each description to the shape that fits it.',
+          q: 'You line up how long every job of one kind took. Match each description of those times to the name of the shape.',
           pairs: [
             ['Nearly all cases lie close together', 'Bunched'],
             ['Most are short, a few are very long', 'Long tail'],
@@ -266,7 +266,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'You write a weekly line on delivery times. What do you add? Choose all the right answers.',
+          q: 'Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Choose all the right answers.',
           options: [
             'How many orders are behind the percentage',
             'Whether open orders are already past the promise',
@@ -403,7 +403,7 @@ export default {
       said: 'What you hear at the client: “The percentage has dropped, so the crew is doing worse.”',
       recall: [
         {
-          q: 'Both kinds of work got better, yet the total fell. What is the most likely explanation to check?',
+          q: 'A crew does easy and hard jobs. For both the percentage on time went up, yet the percentage over all jobs together went down. What is the most likely explanation to check?',
           options: [
             'The share of the hard work has gone up a great deal',
             'Both kinds have in fact quietly become worse in the end',
@@ -415,7 +415,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A manager points at a total percentage that fell. What do you ask for? Choose all the right answers.',
+          q: 'A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Choose all the right answers.',
           options: [
             'The percentage per kind of work in both periods',
             'The number of cases per kind of work in both periods',
@@ -438,7 +438,7 @@ export default {
           why: 'Crew A has five times as many jobs, so it weighs more. Averaging 90 and 50 acts as if they were equal in size.',
         },
         {
-          q: 'Two crews each have a 90th percentile of their lead time. How do you get a single one for both crews together?',
+          q: 'Each crew knows within how many days 90 percent of its jobs are done. That line is called the 90th percentile. How do you work it out for two crews together?',
           options: [
             'You take the average of the two percentiles',
             'You give the crew with the most jobs more weight',
@@ -450,11 +450,11 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each situation to what you do to show it fairly.',
+          q: 'You want to put figures about two kinds of work or two crews on the board fairly. Match each case to what you do.',
           pairs: [
             ['The total falls while both kinds rise', 'Show the mix per kind'],
-            ['Two percentages of groups of unequal size', 'Add up the counts, then divide'],
-            ['Two percentiles of two crews', 'Work it out again on the single cases'],
+            ['One percentage for two groups of unequal size', 'Add up the counts, then divide'],
+            ['One percentile for two crews together', 'Work it out again on the single cases'],
           ],
           why: 'With a shifted mix you show the counts, percentages you do not simply add, and a percentile comes from all cases together.',
         },
@@ -462,7 +462,7 @@ export default {
       practice: [
         {
           kind: 'best',
-          q: 'Senior management wants one on-time number, but the mix shifts each month. What is the best proposal?',
+          q: 'Senior management wants one number: what share of all jobs was on time. The share of easy and hard jobs shifts every month. What is the best proposal?',
           options: [
             'The total by itself, since that is what they ask for',
             'The total with the groups and the counts next to it',
@@ -629,7 +629,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'After a change of summary you want an honest wall board. What belongs on it? Choose all the right answers.',
+          q: 'The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Choose all the right answers.',
           options: [
             'Average and median side by side for a while',
             'A mark at the month in which it was switched',
@@ -645,7 +645,7 @@ export default {
           why: 'Both summaries, the mark and the reason show where the jump comes from. Without the old months, or with one summary, nobody can see that.',
         },
         {
-          q: 'You think a manager chose the switch on purpose to look better. Whom do you tell?',
+          q: 'A manager at the client had the average on the board replaced by the median, which makes his delivery time look shorter. You suspect he did it on purpose. Whom do you tell?',
           options: [
             'Nobody; you leave the wall board as it is',
             'The manager’s crew, to gather support',
@@ -665,7 +665,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'The director wants to show only the new, nicer number. What is the best proposal?',
+          q: 'Since July delivery time has been worked out differently, which makes it look shorter. From now on the director wants to show only the new number. What is the best proposal?',
           options: [
             '“Show the old one next to it for three months, with the reason.”',
             '“Fine, the new number is clear enough, nothing more is needed here.”',

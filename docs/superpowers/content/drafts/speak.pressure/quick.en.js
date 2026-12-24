@@ -85,7 +85,7 @@ export default {
           why: 'You choose first and give one reason. “That depends on who reads the results” is sensible, but he hears nothing he can act on. Putting it off makes no sense: you can change it tomorrow.',
         },
         {
-          q: 'A colleague asks: “Sandwiches or soup at the training day?” You pick soup. What comes next?',
+          q: 'A colleague asks: “Sandwiches or soup at the training?” You choose soup. What is the best answer to give?',
           hint: 'How much does someone need before they start doubting your choice?',
           options: [
             '“Soup. I gave it some thought and weighed it up.”',
@@ -97,7 +97,7 @@ export default {
           why: 'One reason the other person notices, then you’re done. “Warm, cheap and quicker” is three reasons, and the weakest one gets the reply. “Though sandwiches are fine” takes your choice back.',
         },
         {
-          q: 'All sorts of things come up. On which do you not give your choice straight away? Pick all that apply.',
+          q: 'Some things at work you can choose straight away, for others you take some time first. Which ones do you not give your choice on at once? Choose all that apply.',
           kind: 'all',
           hint: 'What can easily be undone tomorrow, and who pays if it goes wrong?',
           options: [
@@ -114,7 +114,7 @@ export default {
           why: 'Those touch someone’s job and a lot of money. Stickers, the tour and breakfast can be chosen differently tomorrow. Choosing off the top of your head saves time there.',
         },
         {
-          q: 'Match the question to what you say at that moment.',
+          q: 'Three things that come up at work. What do you say to each one there and then?',
           kind: 'match',
           hint: 'Ask yourself each time: can I still change this tomorrow?',
           pairs: [
@@ -451,7 +451,7 @@ export default {
       said: 'What a host may say afterwards: “You had prepared that, hadn’t you?” And you know you hadn’t.',
       recall: [
         {
-          q: 'The planner asks: “Why do you want to move those tables?” Which peg fits best?',
+          q: 'The planner suddenly asks: “Why do you want to move those tables?” Which way of building your answer fits best?',
           lintOk: 'offtopic: the options are names of frames, the tables stand in the question',
           hint: 'What does she want to hear from you?',
           options: [
@@ -464,7 +464,7 @@ export default {
           why: '“Why” asks for a reason, and an example shows that reason. Then, now, next suits how something changes. “Situation, task, action, result” is for something you have already done, and she didn’t ask that.',
         },
         {
-          q: 'A colleague says: “I’m in two minds: do we order now or wait until January?” Which answer uses the right peg?',
+          q: 'A colleague asks what you think: “I’m not sure: do we order now or wait until January?” Which answer is built best for a choice like this?',
           hint: 'What is side by side in the question?',
           options: [
             '“There’s a lot to say about it, so let’s sit down some time.”',
@@ -476,7 +476,7 @@ export default {
           why: 'Two sides, then what you would do. The point about stock is a good reason, but it chooses before the other side has been heard. Then, now, next doesn’t suit a choice.',
         },
         {
-          q: 'Match each question with the peg that suits it.',
+          q: 'For an unexpected question you can build your answer in a set way. Which way fits which question?',
           kind: 'match',
           hint: 'In each question, look for the word that says what kind of answer is wanted.',
           pairs: [
@@ -487,7 +487,7 @@ export default {
           why: '“Since May” is about time. “What do we do with it” asks what it means for them and what happens now. “One or three” is a choice between two.',
         },
         {
-          q: 'Halfway through your answer you have nothing for “next”. Which sentence helps most?',
+          q: 'Someone asks about the start time of the line. You answer in three steps: how it was, how it is now and what comes next. At the third step you find you have nothing to say. Which sentence helps you most?',
           hint: 'What does the other person actually want to know, and what do you still have?',
           options: [
             '“Really it comes down to one thing: the line now starts earlier.”',
@@ -499,7 +499,7 @@ export default {
           why: 'You switch to what you do know, and nobody notices an empty box. A promised plan you don’t have must be delivered later, and an apology draws attention to your story.',
         },
         {
-          q: 'In the interview you get: “What rule does everyone in your field follow?” about queueing. What do you do first?',
+          q: 'You are doing a speaking exercise: you are interviewed as an expert in the made-up field of ‘queueing’. The question is: “Which rule does everyone in your field follow?” What do you do first?',
           hint: 'What do you need within two seconds to carry on?',
           options: [
             'You first look for a rule that really exists',
@@ -524,7 +524,7 @@ export default {
       ],
       practice: [
         {
-          q: 'At a birthday an uncle asks: “How was your holiday?” You have a few seconds. Which sentence starts then, now and next?',
+          q: 'At a birthday an uncle asks: “How was your holiday?” You want to answer in three steps: what happened then, how things are now and what comes next. Which sentence do you start with?',
           hint: 'Which sentence can have two more follow it?',
           options: [
             '“Well, where do I start, there was so much.”',
@@ -687,7 +687,7 @@ export default {
           why: 'Those two have a day, a place and something he did. The other three are qualities: anyone can say them about anyone.',
         },
         {
-          q: 'Put a three-sentence toast in order.',
+          q: 'You give a short toast to someone, three sentences long, and then raise your glass. Put these in the right order.',
           kind: 'order',
           hint: 'What must people know before the moment makes sense, and what closes it?',
           items: [
@@ -725,7 +725,7 @@ export default {
       ],
       practice: [
         {
-          q: 'At a wedding someone asks you to say something about the groom. Which opening is a moment?',
+          q: 'At a wedding someone asks you to say something about the groom. You want to start with one thing you saw happen yourself. Which first sentence does that?',
           hint: 'Where is he, and what is he doing?',
           options: [
             '“The groom is the most loyal friend I know.”',

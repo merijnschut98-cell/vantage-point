@@ -99,7 +99,7 @@ export default {
           why: 'Kantoren pieken overdag en woningen ’s avonds. Wat op hetzelfde moment optreedt is kleiner dan de som van de maxima.',
         },
         {
-          q: 'Koppel elke belasting aan wat hij op het drukste moment doet.',
+          q: 'In een wijk staat niet alles tegelijk aan; een factor zegt welk deel wel. Wat doet elk van deze op het drukste moment?',
           kind: 'match',
           pairs: [
             ['Warmtepompen op een koude avond', 'Bijna allemaal tegelijk: factor 0,8 tot 1'],
@@ -123,7 +123,7 @@ export default {
           why: 'Een meting geldt voor het weer van de meetperiode; een planner ontwerpt voor een koudere winter, waarin meer warmtepompen tegelijk draaien.',
         },
         {
-          q: 'Welke uitspraken over de gelijktijdigheidsfactor kloppen? Kies alle juiste.',
+          q: 'Welke uitspraken over de gelijktijdigheidsfactor kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Hij is gelijk aan het aantal aansluitingen in de groep', 'Hij is de gezamenlijke piek gedeeld door de som van de losse pieken', 'Een factor boven 1 laat zien dat aansluitingen elkaar in de piek versterken', 'Een factor van 0,1 betekent dat de groep in de piek een tiende vraagt van wat de aansluitingen samen kunnen'],
           answers: ['Hij is de gezamenlijke piek gedeeld door de som van de losse pieken', 'Een factor van 0,1 betekent dat de groep in de piek een tiende vraagt van wat de aansluitingen samen kunnen'],
@@ -284,14 +284,14 @@ export default {
           why: 'Het station draagt de som van alle strengen. Verbruik en opwek zijn ongelijk verdeeld; één streng kan vol zitten terwijl de rest veel ruimte heeft.',
         },
         {
-          q: 'Welke getallen krijg je per asset uit een loadflow terug? Kies alle juiste.',
+          q: 'Welke getallen krijg je per asset uit een loadflow terug? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het aantal klanten op de streng', 'De belasting: de stroom in % van wat de asset mag dragen', 'De kans dat de asset volgend jaar uitvalt', 'De spanning in % van de nominale spanning'],
           answers: ['De belasting: de stroom in % van wat de asset mag dragen', 'De spanning in % van de nominale spanning'],
           why: 'Per asset geeft een loadflow twee getallen: de belasting en de spanning. Het aantal klanten en de uitvalkans komen uit andere gegevens.',
         },
         {
-          q: 'Koppel elk moment aan het probleem dat daar maatgevend kan zijn.',
+          q: 'Een planner kijkt op meer dan één slecht moment naar een wijknet. Welk probleem speelt in elke situatie?',
           kind: 'match',
           pairs: [
             ['Winteravond met warmtepompen en laadpalen, weinig zon', 'Afnamecongestie: te veel stroom van het net'],
@@ -303,13 +303,13 @@ export default {
       ],
       practice: [
         {
-          q: 'In het voorbeeld komt de streng op 118% van de belastbaarheid, terwijl het station half vol is. Wat is de beste volgende stap van de planner?',
+          q: 'Een fabriek vraagt extra vermogen aan. Daarmee zou de kabelstreng op 118% komen van wat hij mag dragen, terwijl het station erboven half vol is. Wat is de beste volgende stap van de planner?',
           options: ['Een zwaardere trafo in het station laten plaatsen', 'De spanning aan het eind checken en opties voor de streng zoeken', 'De aanvraag afwijzen, want een streng boven 100% kan niets meer aan', 'Wachten tot de volgende winterpiek en dan opnieuw meten'],
           answer: 'De spanning aan het eind checken en opties voor de streng zoeken',
           why: 'De streng is de beperking, niet het station. De planner checkt ook de spanning aan het eind en zoekt opties: het openpunt verleggen, een eigen kabel of de aanvraag non-firm aanbieden. Een zwaardere trafo helpt de streng niet.',
         },
         {
-          q: 'Zet de stappen waarmee de planner in het voorbeeld de aanvraag beoordeelt in volgorde.',
+          q: 'Een fabriek vraagt extra vermogen aan op een middenspanningsstreng. De planner gaat na of de streng dat kan dragen. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'De extra stroom van de aanvraag bepalen',
@@ -432,7 +432,7 @@ export default {
       said: 'Wat engineers zeggen: “In het hoge scenario zit hij in 2028 vol, in het lage in 2030. Maar als al die toezeggingen echt komen, is het volgend jaar al.”',
       recall: [
         {
-          q: 'Welke uitspraken over de lagen van een stationsprognose kloppen? Kies alle juiste.',
+          q: 'Een planner bouwt de prognose van een station op in lagen, zoals de gemeten piek, de toezeggingen en de groei. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Autonome groei komt van nieuwe klanten die nog moeten aansluiten', 'De gemeten piek staat vast, de scenariogroei is een verwachting', 'Wat is toegezegd telt maar voor een deel mee, via de realisatiefactor', 'Toezeggingen en scenariogroei worden het best samengevoegd tot één getal', 'Gescheiden lagen laten zien waar de prognose zeker is en waar niet', 'De gemeten piek wordt gecorrigeerd voor temperatuur en omschakelingen'],
           answers: ['De gemeten piek staat vast, de scenariogroei is een verwachting', 'Wat is toegezegd telt maar voor een deel mee, via de realisatiefactor', 'Gescheiden lagen laten zien waar de prognose zeker is en waar niet', 'De gemeten piek wordt gecorrigeerd voor temperatuur en omschakelingen'],
@@ -457,7 +457,7 @@ export default {
           why: 'Een grote aanvraag geeft een sprong, geen geleidelijke groei; als percentage komt het knelpunt op het verkeerde jaar.',
         },
         {
-          q: 'Welke uitspraken over de scenario’s voor de prognose kloppen? Kies alle juiste.',
+          q: 'Een netbeheerder schat met landelijke scenario’s hoeveel stroom er later nodig is. Wat klopt er over die scenario’s? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Netbeheerders moeten van de ACM hetzelfde scenario gebruiken', 'Koersvaste Middenweg is de verwachte koers op basis van trends en beleid', 'Planners verdelen de landelijke getallen over buurten en stations', 'Een netbeheerder kiest zelf welk scenario hij in zijn plan gebruikt'],
           answers: ['Koersvaste Middenweg is de verwachte koers op basis van trends en beleid', 'Planners verdelen de landelijke getallen over buurten en stations', 'Een netbeheerder kiest zelf welk scenario hij in zijn plan gebruikt'],
@@ -474,7 +474,7 @@ export default {
           why: 'Niemand weet hoeveel er komt, dus elk getal is een aanname. Een factor met een gevoeligheid laat zien hoe sterk het jaar van overschrijding daarvan afhangt. Alles meetellen is hier te voorzichtig, maar wel goed als de contracten getekend zijn en de bouw al loopt.',
         },
         {
-          q: 'Koppel elke valkuil aan wat er misgaat.',
+          q: 'Een planner voorspelt hoe vol een station wordt. Wat gaat er mis bij elke valkuil?',
           kind: 'match',
           pairs: [
             ['Laadpleinen in de wachtrij én in de scenariogroei', 'Dubbeltelling: de prognose valt te hoog uit'],
@@ -602,26 +602,26 @@ export default {
           why: 'Het 95e percentiel is de waarde waar de jaarpiek in 95% van de trekkingen onder blijft; in één op de twintig gevallen zit de echte piek erboven.',
         },
         {
-          q: 'Wat bepaalt hoeveel extra invoeding of afname er op een punt in het net nog bij kan? Kies alle juiste.',
+          q: 'Wat bepaalt hoeveel extra invoeding of afname er op een punt in het net nog bij kan? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De prijs die de klant voor de aansluiting betaalt', 'De belastbaarheid van kabels en trafo’s', 'De beveiliging in het net', 'De spanningsband bij de klant', 'De leeftijd van de kabel'],
           answers: ['De belastbaarheid van kabels en trafo’s', 'De beveiliging in het net', 'De spanningsband bij de klant'],
           why: 'De hostingcapaciteit is het ruimste wat er bij kan voordat een grens van belasting, spanning of beveiliging wordt geraakt.',
         },
         {
-          q: 'Waarom gebruiken planners voor een eerste toets vaak nog een momentopname?',
+          q: 'Bij een momentopname rekent een planner maar één moment door. Waarom gebruiken planners die vaak nog voor een eerste toets?',
           options: ['Een tijdreeks kan geen spanning of belasting doorrekenen', 'Het is snel gedaan en veilig, maar vaak te voorzichtig', 'Een momentopname geeft een nauwkeuriger beeld van het jaar', 'Een tijdreeks heeft geen meetdata of profielen nodig'],
           answer: 'Het is snel gedaan en veilig, maar vaak te voorzichtig',
           why: 'Een momentopname rekent één slecht moment door: snel en veilig, maar het laat niet zien hoe vaak of hoe lang de grens wordt gehaald.',
         },
         {
-          q: 'Waarom is de hostingcapaciteit voor invoeding meestal het laagst aan het eind van een lange streng?',
+          q: 'Hostingcapaciteit is wat er op een punt in het net nog bij kan. Waarom is die voor invoeding, zoals van zonnepanelen, meestal het laagst aan het eind van een lange streng?',
           options: ['Daar liggen vaak de dunste en oudste kabels van het net', 'Daar ontbreekt de beveiliging tegen kortsluiting', 'Daar loopt de spanning het eerst buiten de band', 'Daar zijn de meeste klanten aangesloten'],
           answer: 'Daar loopt de spanning het eerst buiten de band',
           why: 'Invoeding verhoogt de spanning over de hele kabellengte; aan het eind is de stijging het grootst.',
         },
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een planner rekent door hoe vol een net kan worden. Welke uitleg hoort bij elk begrip?',
           kind: 'match',
           pairs: [
             ['Tijdreeksberekening', 'Een loadflow voor alle uren van het jaar met een profiel per type aansluiting'],
@@ -642,7 +642,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van een probabilistische loadflow in volgorde.',
+          q: 'Bij een probabilistische loadflow rekent een planner met heel veel willekeurige gevallen, ‘trekkingen’. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'Per trekking willekeurig bepalen wie een warmtepomp of auto heeft en wanneer die laadt',
@@ -764,7 +764,7 @@ export default {
       said: 'Wat engineers zeggen: “Thermisch kan hij het makkelijk, maar met die lengte haal je de spanning aan het eind niet.”',
       recall: [
         {
-          q: 'Wat vergroot de spanningsdaling over een LS-kabel? Kies alle juiste.',
+          q: 'Wat vergroot de spanningsdaling over een LS-kabel? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een kleinere stroom door de kabel', 'Een grotere stroom door de kabel', 'Een hogere weerstand van de kabel', 'Een lagere weerstand van de kabel'],
           answers: ['Een grotere stroom door de kabel', 'Een hogere weerstand van de kabel'],
@@ -795,7 +795,7 @@ export default {
           why: 'Aan het eind van een lange, dunne kabel is de kortsluitstroom klein. Dan duurt het lang voor een zekering smelt, en dat is een toets op kortsluiting.',
         },
         {
-          q: 'Koppel elke toets aan de vraag die hij stelt.',
+          q: 'Een netontwerper keurt een ontwerp op vier punten. Welke vraag hoort bij welke toets?',
           kind: 'match',
           pairs: [
             ['Thermisch', 'Blijft de stroom onder de belastbaarheid van kabels en trafo’s?'],
@@ -808,8 +808,8 @@ export default {
       ],
       practice: [
         {
-          q: 'In het voorbeeld zit de kabel op 81% van zijn belastbaarheid, maar de spanning aan het eind komt net boven het budget. Wat is de beste oplossing?',
-          options: ['De kabel laten liggen: hij blijft onder zijn belastbaarheid', 'De woningen over twee kabels verdelen of een dikkere kabel leggen', 'Het spanningsbudget van de LS-kabel verhogen tot 10%', 'Een zwaardere trafo in het netstation plaatsen'],
+          q: 'Een nieuwe laagspanningskabel naar 40 woningen met warmtepompen zit op 81% van de stroom die hij mag dragen. Tot het eind zakt de spanning net iets meer dan de richtlijn toestaat. Wat is de beste oplossing?',
+          options: ['Het ontwerp zo laten: de kabel blijft onder zijn belastbaarheid', 'De woningen over twee kabels verdelen of een dikkere kabel leggen', 'Het spanningsbudget van de LS-kabel verhogen tot 10%', 'Een zwaardere trafo in het netstation plaatsen'],
           answer: 'De woningen over twee kabels verdelen of een dikkere kabel leggen',
           why: 'De spanning is maatgevend. Minder woningen per kabel of een dikkere kabel verlaagt de daling; een zwaardere trafo helpt de spanning aan het eind van de kabel niet.',
         },
@@ -949,7 +949,7 @@ export default {
           why: 'Ze verkorten de onderbreking, maar maken geen extra capaciteit.',
         },
         {
-          q: 'Wat hoort bij een MS-ring? Kies alle juiste.',
+          q: 'Wat hoort bij een MS-ring? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Twee strengen raken elkaar bij een normaal openpunt', 'Het normaal openpunt staat in bedrijf dicht', 'Na een kabelstoring scheiden monteurs het defecte stuk af en sluiten ze het openpunt', 'Een kabelstoring legt de hele ring plat tot de reparatie klaar is'],
           answers: ['Twee strengen raken elkaar bij een normaal openpunt', 'Na een kabelstoring scheiden monteurs het defecte stuk af en sluiten ze het openpunt'],
@@ -1102,7 +1102,7 @@ export default {
           why: 'Tijdens gepland werk draai je vaak zonder reserve. Valt er dan iets uit, dan zijn de gevolgen bij weinig belasting kleiner.',
         },
         {
-          q: 'Een kabel in een MS-ring valt uit door graafschade. Wat is daarna de reserve?',
+          q: 'Bij graafwerk is een kabel in een middenspanningsring kapotgetrokken. Hoe krijgen de klanten vóór de reparatie weer stroom?',
           options: ['Omschakelen via het normaal openpunt in de ring', 'Een tweede kabel die zonder onderbreking overneemt', 'Een batterij die in een MS-station staat', 'Een noodaggregaat bij de getroffen klanten'],
           answer: 'Omschakelen via het normaal openpunt in de ring',
           why: 'MS-ringen worden open bedreven; klanten vallen uit en worden daarna hersteld door het open punt te sluiten.',
@@ -1115,7 +1115,7 @@ export default {
           why: 'Hij gebruikt de N-1-reserve, dus hij geeft die terug als de reserve nodig is.',
         },
         {
-          q: 'Koppel elk netniveau aan zijn reserve na een storing.',
+          q: 'Niet elk deel van het stroomnet is even goed beschermd tegen uitval. Wat geldt na een storing op elk netniveau?',
           kind: 'match',
           pairs: [
             ['110 kV en hoger', 'De Energiewet eist een enkelvoudige storingsreserve: hooguit een korte onderbreking'],
@@ -1125,7 +1125,7 @@ export default {
           why: 'De eis verschilt per spanningsniveau: vermaasd en wettelijk op het transmissienet, omschakelen in MS-ringen, wachten op de reparatie in LS.',
         },
         {
-          q: 'Een commerciële afdeling heeft non-firm contracten verkocht voor de reserve van een station. Wat is de beste volgende stap van de planner?',
+          q: 'Een verkoopafdeling heeft de reserve van een station aan klanten verkocht als non-firm: transport dat bij een uitval mag worden teruggeregeld. Wat is de beste volgende stap van de planner?',
           options: ['Meer non-firm verkopen, zodat de reserve volledig wordt benut', 'De N-1-eis voor het station schrappen, nu de reserve verkocht is', 'Een overzicht van de non-firm klanten aan de directie geven', 'Testen of de klanten echt binnen minuten kunnen worden teruggeregeld'],
           answer: 'Testen of de klanten echt binnen minuten kunnen worden teruggeregeld',
           why: 'Een non-firm contract werkt alleen als de control room het in minuten kan uitvoeren. Een overzicht voor de directie helpt daar niet bij: zonder test weet niemand of het werkt.',
@@ -1133,11 +1133,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Een station moet onder N-1 blijven leveren. Welke gebeurtenissen dekt N-1 daarbij wel? Kies alle juiste.',
+          q: 'Een station is volgens N-1 ontworpen: het moet blijven leveren, ook als er iets uitvalt. Welke gebeurtenissen vangt zo’n ontwerp op? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Twee storingen tegelijk', 'Uitval van één trafo', 'Een storing terwijl een ander deel in onderhoud is', 'Uitval van één kabel', 'Uitval van één rail in het station'],
           answers: ['Uitval van één trafo', 'Uitval van één kabel', 'Uitval van één rail in het station'],
-          why: 'N-1 dekt de uitval van één component: een trafo, een kabel of een rail. Twee storingen tegelijk, of een storing tijdens onderhoud, valt erbuiten.',
+          why: 'N-1 vangt de uitval van één component op: een trafo, een kabel of een rail. Bij twee storingen tegelijk ontbreekt er meer dan het ontwerp dekt. Hetzelfde geldt tijdens onderhoud: dan is de reserve al in gebruik.',
         },
       ],
       situation: {
@@ -1258,7 +1258,7 @@ export default {
           why: 'Risico in euro’s is de kans op falen per jaar maal het gevolg, en het gevolg is vooral niet-geleverde energie maal wat een MWh waard is.',
         },
         {
-          q: 'Een maatregel heeft jaarkosten van €100.000. Wanneer loont hij volgens de risicoredenering?',
+          q: 'Een maatregel tegen een storing kost omgerekend €100.000 per jaar. Wanneer is hij dat geld waard, als de netbeheerder op risico beslist?',
           options: ['Als het risico dat hij per jaar wegneemt groter is dan die €100.000', 'Als de maatregel meer dan 40 jaar meegaat, zonder onderhoud', 'Als de kans op de storing kleiner is dan 1% per jaar, zonder gevolgen', 'Als de netbeheerder de VOLL van de ACM gebruikt voor de uitkomst'],
           answer: 'Als het risico dat hij per jaar wegneemt groter is dan die €100.000',
           why: 'Een maatregel loont als het weggenomen risico per jaar groter is dan zijn equivalente jaarkosten; anders is een goedkopere route, zoals non-firm contracten, verstandiger.',
@@ -1277,17 +1277,17 @@ export default {
           why: 'De Energiewet legt daar de enkelvoudige storingsreserve vast; de ACM kan ontheffing geven.',
         },
         {
-          q: 'Zet de stappen van een risicogestuurde afweging in volgorde.',
+          q: 'Een netbeheerder wil op basis van risico beslissen of een maatregel tegen een storing zijn geld waard is. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'De kans op falen per jaar en de niet-geleverde energie als het misgaat schatten',
-            'Daar de waarde per MWh op zetten tot een risico per jaar',
+            'Die energie met de waarde per MWh omrekenen tot een risico per jaar',
             'Dat risico naast de jaarkosten van de maatregel leggen',
           ],
           why: 'Eerst de kans en het gevolg, dan de waarde per MWh, en pas dan de vergelijking met wat de maatregel per jaar kost.',
         },
         {
-          q: 'Welke kanttekeningen horen bij een besluit om N-1 los te laten op basis van risico? Kies alle juiste.',
+          q: 'Welke kanttekeningen horen bij een besluit om N-1 los te laten op basis van risico? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een wettelijke eis kan worden afgekocht als de uitkomst in euro’s gunstig is', 'De waarde per MWh kan de uitkomst omdraaien', 'Een kans die niemand gemeten heeft, geeft schijnprecisie', 'Een zeldzame, lange storing telt in het risico niet mee', 'Een ziekenhuis aan het station weegt buiten de euro’s mee'],
           answers: ['De waarde per MWh kan de uitkomst omdraaien', 'Een kans die niemand gemeten heeft, geeft schijnprecisie', 'Een ziekenhuis aan het station weegt buiten de euro’s mee'],
@@ -1296,7 +1296,7 @@ export default {
       ],
       practice: [
         {
-          q: 'De netbeheerder waardeert niet-geleverde energie op €20 per kWh; de VOLL van de ACM is €68.887 per MWh. Wat is de beste manier om dat in een besluit te presenteren?',
+          q: 'Een netbeheerder waardeert niet-geleverde stroom zelf op €20 per kWh (€20.000 per MWh). De toezichthouder ACM stelde die waarde, de VOLL, vast op €68.887 per MWh. Wat is de beste manier om dat in een besluit te presenteren?',
           options: ['De hoogste waarde gebruiken, omdat die het veiligst is', 'Beide uitkomsten tonen en zeggen welke waarde je gebruikt', 'De eigen waarde gebruiken, omdat die goedkoper uitpakt', 'Het gemiddelde van beide waarden nemen'],
           answer: 'Beide uitkomsten tonen en zeggen welke waarde je gebruikt',
           why: 'Het verschil tussen de waarden kan de uitkomst omdraaien, dus noem altijd welke waarde je gebruikt en laat beide uitkomsten zien.',
@@ -1414,7 +1414,7 @@ export default {
       said: 'Wat engineers zeggen: “In het IP staan 120 knelpunten, maar we halen er negen per jaar. Dat staat er nu ook eerlijk in.”',
       recall: [
         {
-          q: 'Wat staat er in het investeringsplan van een netbeheerder? Kies alle juiste.',
+          q: 'Wat staat er in het investeringsplan van een netbeheerder? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het jaarverslag van de ACM', 'De scenario’s waartegen gepland is', 'De knelpunten in de komende jaren', 'De mening van de klanten over het plan', 'De maatregelen en wat die kosten', 'Wat niet op tijd lukt'],
           answers: ['De scenario’s waartegen gepland is', 'De knelpunten in de komende jaren', 'De maatregelen en wat die kosten', 'Wat niet op tijd lukt'],
@@ -1441,14 +1441,14 @@ export default {
           why: 'Zoals alternatieve transportrechten, tijdsafhankelijke tarieven, batterijen en energiehubs.',
         },
         {
-          q: 'Zet de stappen van de interne planningscyclus achter het investeringsplan in volgorde.',
+          q: 'Achter het investeringsplan van een netbeheerder zit een ronde die steeds terugkomt. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
-            'Prognose',
-            'Knelpunten',
-            'Oplossingen',
-            'Prioriteren',
-            'Werkpakket',
+            'De prognose maken: hoeveel vraag komt er',
+            'De knelpunten vinden: waar wordt het te vol',
+            'Per knelpunt oplossingen bedenken',
+            'Prioriteren: kiezen welke oplossing eerst gaat',
+            'Van de gekozen oplossingen het werkpakket samenstellen',
           ],
           why: 'Het plan is de openbare kant van een interne cyclus: eerst de prognose, dan de knelpunten en oplossingen, dan prioriteren en tot slot het werkpakket.',
         },
@@ -1461,7 +1461,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Een netbeheerder legt zijn investeringsplan voor aan de toezichthouder, de ACM. Welke uitleg hoort bij elk begrip?',
           kind: 'match',
           pairs: [
             ['Zichttermijn', 'Hoe ver het plan vooruitkijkt: minstens tien jaar'],
@@ -1608,7 +1608,7 @@ export default {
           why: 'Die maken ruimte voor anderen, dus ze gaan voor veiligheid en basisbehoeften; zonder voorrang gaat de oudste aanvraag eerst.',
         },
         {
-          q: 'Waarmee houdt een regio in zijn scenario rekening? Kies alle juiste.',
+          q: 'Een netbeheerder schetst in een scenario hoe de vraag naar stroom in een regio groeit. Waarmee houdt hij voor die regio rekening? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het aantal stations dat aannemers per jaar kunnen bouwen', 'De regionale energiestrategieën (RES)', 'De warmteplannen van gemeenten', 'Het aantal nieuwe monteurs per jaar', 'De echte wachtrij van aanvragen'],
           answers: ['De regionale energiestrategieën (RES)', 'De warmteplannen van gemeenten', 'De echte wachtrij van aanvragen'],
@@ -1628,12 +1628,12 @@ export default {
       ],
       practice: [
         {
-          q: 'In het voorbeeld gaat station B alleen in het hoge scenario over zijn grens, maar de netbeheerder heeft er al een locatie. Wat is de beste stap voor B?',
+          q: 'Een station komt alleen in het hoge groeiscenario boven zijn grens, rond 2030. De netbeheerder heeft al een locatie voor een nieuw station. Wat is de beste stap?',
           kind: 'best',
-          options: ['Het hele station nu bouwen, omdat het hoge scenario kan komen', 'Vergunningen starten op de eigen locatie en later beslissen over bouwen', 'B uit het plan halen, omdat hij niet in het lage scenario nodig is', 'Wachten tot de vraag zeker is en dan de locatie zoeken'],
+          options: ['Het hele station nu bouwen, omdat het hoge scenario kan komen', 'Vergunningen starten op de eigen locatie en later beslissen over bouwen', 'Het uit het plan halen, omdat het lage scenario het niet vraagt', 'Wachten tot de vraag zeker is en dan de locatie zoeken'],
           answer: 'Vergunningen starten op de eigen locatie en later beslissen over bouwen',
           close: 'Het hele station nu bouwen, omdat het hoge scenario kan komen',
-          why: 'B is alleen in het hoge scenario nodig. Vergunningen duren lang, dus start je ze nu, dan ben je op tijd als dat scenario komt. Blijft het uit, dan heb je nog niets gebouwd. Het hele station nu bouwen is goed als B ook in het lage scenario over zijn grens gaat.',
+          why: 'Het nieuwe station is alleen in het hoge scenario nodig. Vergunningen duren lang, dus start je ze nu, dan ben je op tijd als dat scenario komt. Blijft het uit, dan heb je nog niets gebouwd. Nu alles bouwen is goed als de grens ook in het lage scenario wordt overschreden.',
         },
       ],
       situation: {
@@ -1769,13 +1769,13 @@ export default {
           why: 'Het gaat over wie als eerste vrije capaciteit krijgt, niet over de bouwvolgorde. Terugregelen spreekt de netbeheerder apart af, in contracten.',
         },
         {
-          q: 'Waarom rangschikken netbeheerders steeds vaker op mensen in plaats van op geld?',
+          q: 'Waarom rangschikken netbeheerders hun projecten steeds vaker op de mensen die ze vragen, in plaats van op het geld?',
           options: ['Mensen zijn nu krapper dan budget', 'De ACM verbiedt projecten op geld te rangschikken', 'Mensen zijn de grootste kostenpost', 'Geld telt pas mee na de bouw'],
           answer: 'Mensen zijn nu krapper dan budget',
           why: 'De budgetten groeiden hard; het aantal ontwerpers, voorbereiders en monteurs niet.',
         },
         {
-          q: 'Een kabelverzwaring staat op rang 9, het vervangen van oude kabels in dezelfde straat op rang 14. Wat is de beste afweging?',
+          q: 'Op de ranglijst van een netbeheerder staat een kabelverzwaring op plek 9 en het vervangen van oude kabels in dezelfde straat op plek 14. Wat is de beste afweging?',
           kind: 'best',
           options: ['De ranglijst strikt volgen, want de volgorde is al onderbouwd', 'De verzwaring doen en de vervanging laten wachten tot later', 'Beide combineren en iets later verzwaren, als dat graven scheelt', 'Beide combineren, ook als de verzwaring daardoor jaren later komt'],
           answer: 'Beide combineren en iets later verzwaren, als dat graven scheelt',
@@ -1783,7 +1783,7 @@ export default {
           why: 'Eén keer graven bespaart vaak meer dan de precieze volgorde, dus iets later mag. Maar de verzwaring staat niet voor niets hoger: jaren wachten laat het knelpunt bestaan. Combineren met jaren uitstel is alleen goed als het knelpunt zelf ook pas over jaren komt.',
         },
         {
-          q: 'Een planner prioriteert knelpunten in een regio. Welke valkuilen horen daarbij? Kies alle juiste.',
+          q: 'Een planner prioriteert knelpunten in een regio. Welke valkuilen horen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een project dat eerder gaat omdat bundelen graafwerk scheelt', 'Projecten worden bijna allemaal als urgent bestempeld', 'Gewichten die niemand kan uitleggen', 'Een tweede getal naast de score, zoals MW per teamjaar', 'Een ranglijst die telkens opnieuw wordt omgegooid'],
           answers: ['Projecten worden bijna allemaal als urgent bestempeld', 'Gewichten die niemand kan uitleggen', 'Een ranglijst die telkens opnieuw wordt omgegooid'],
@@ -1792,7 +1792,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Uit het voorbeeld blijkt dat P 20 MW ontsluit met alle drie de teamjaren en dat Q plus R samen 6 MW en een risicovermindering geven. Wat is de beste volgende vraag voordat je kiest?',
+          q: 'Dit jaar zijn er 3 teamjaren stationsengineering. Project P vraagt er 3 en helpt 20 MW uit de wachtrij. Q en R passen samen: Q helpt 6 MW, R verlaagt het storingsrisico van een oud station. Wat is de beste eerste vraag?',
           kind: 'best',
           options: ['Welke van de drie projecten het goedkoopste is', 'Of een aannemer Q kan voorbereiden zonder stationsengineers', 'Of het risico van R een veiligheidsrisico is', 'Hoeveel klanten in de wachtrij achter Q zitten'],
           answer: 'Of het risico van R een veiligheidsrisico is',
@@ -1800,7 +1800,7 @@ export default {
           why: 'Is het risico van R een veiligheidsrisico, dan gaat R voor, hoeveel MW P ook ontsluit. Dat antwoord kan de hele keuze omdraaien, dus dat vraag je eerst. Gaat het bij R niet om veiligheid, dan is de vraag of een aannemer Q kan voorbereiden de beste volgende.',
         },
         {
-          q: 'Koppel elk criterium aan de vraag die het stelt.',
+          q: 'Een netbeheerder kiest welke knelpunten het eerst worden aangepakt. Welke vraag stelt elk criterium?',
           kind: 'match',
           pairs: [
             ['Wettelijke plicht en veiligheid', 'Moet dit project om de wet of om de veiligheid?'],
@@ -1955,7 +1955,7 @@ export default {
           why: 'Een plek voor een MS-station of onderstation vinden kan langer duren dan het bouwen, en gemeenten beslissen over de ruimte. Daarom schelen vroege afspraken jaren.',
         },
         {
-          q: 'Welke stappen horen in de keten van ontwerp tot een gebouwd net? Kies alle juiste.',
+          q: 'Welke stappen horen in de keten van ontwerp tot een gebouwd net? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Raamcontract per klus', 'Werkvoorbereiding', 'Vergunningen', 'Tarieven van aannemers', 'Inbedrijfname'],
           answers: ['Werkvoorbereiding', 'Vergunningen', 'Inbedrijfname'],
@@ -1964,7 +1964,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In het voorbeeld is de voorbereiding de smalste stap en komt 30% van de klussen terug voor herstel. Wat is de beste eerste actie?',
+          q: 'Een regio wil volgend jaar 1.200 klussen laten bouwen. Aannemers kunnen er 1.300 aan, maar de werkvoorbereiders krijgen er zo’n 765 klaar: 30% van hun klussen komt terug voor herstel. Wat is de beste eerste actie?',
           kind: 'best',
           options: ['Extra aannemers inhuren om de 1.300 klussen te halen', 'De grootste oorzaken van herstelwerk zoeken en aanpakken', 'De werkvoorbereiders sneller laten werken met minder controle', 'De 1.200 klussen vrijgeven en zien wat er gebeurt'],
           answer: 'De grootste oorzaken van herstelwerk zoeken en aanpakken',
@@ -1972,7 +1972,7 @@ export default {
           why: 'De voorbereiding is de smalste stap, dus extra ploegen buiten wachten alleen maar langer. Minder herstelwerk geeft diezelfde voorbereiders tijd terug, zonder nieuwe mensen. Aannemers inhuren is goed als het werk buiten de smalste stap is en er klussen klaarliggen.',
         },
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Werk in het net moet voorbereid worden voor een ploeg het kan bouwen. Welke uitleg hoort bij elk begrip?',
           kind: 'match',
           pairs: [
             ['Werkvoorbereiding', 'Van een ontwerp een complete, bouwbare klus maken'],
@@ -2100,7 +2100,7 @@ export default {
           why: 'Een groepscontract verdeelt het vermogen onderling: de gezamenlijke piek is lager dan de som van de losse pieken, en dat verschil is de ruimte.',
         },
         {
-          q: 'Koppel elk transportrecht of contract aan wat het regelt.',
+          q: 'Op een vol net bieden netbeheerders ook transport aan dat niet altijd gegarandeerd is. Wat regelt elk recht of contract?',
           kind: 'match',
           pairs: [
             ['Tijdsblokgebonden recht', 'Capaciteit alleen in vaste blokken, op regionale netten'],
@@ -2118,13 +2118,13 @@ export default {
           why: 'In de overige uren mag de netbeheerder beperken, een dag van tevoren aangekondigd.',
         },
         {
-          q: 'Wat moet een planner bij cable pooling vooral weten?',
+          q: 'Een zonnepark en een windpark willen samen één aansluiting delen (cable pooling). Wat moet een planner daarbij vooral weten?',
           options: ['Of zon en wind tegelijk hun hoogste piek halen', 'Of beide parken van dezelfde eigenaar zijn', 'Of het windpark ouder is dan het zonnepark', 'Of de gemeente cable pooling heeft goedgekeurd'],
           answer: 'Of zon en wind tegelijk hun hoogste piek halen',
           why: 'Alleen als ze samen boven de gedeelde aansluiting komen, moet er teruggeregeld worden; dat is zelden.',
         },
         {
-          q: 'Een netbeheerder ziet een knelpunt op een landelijke streng. Wat is de beste eerste vraag voordat hij een verzwaring plant?',
+          q: 'Een netbeheerder ziet dat een kabelstreng in het buitengebied te vol raakt. Wat is de beste eerste vraag voordat hij een verzwaring plant?',
           kind: 'best',
           options: ['Hoe lang de verzwaring duurt en wat die kost per kilometer', 'Welke opties ruimte maken zonder bouwen, en hoeveel MW ze opleveren', 'Of de klanten op de streng bereid zijn meer te betalen voor transport', 'Of de ACM de verzwaring wil goedkeuren voordat de netbeheerder begint'],
           answer: 'Welke opties ruimte maken zonder bouwen, en hoeveel MW ze opleveren',
@@ -2132,7 +2132,7 @@ export default {
           why: 'Misschien is bouwen niet nodig, of pas later. Dus vraag je eerst wat er zonder bouwen kan en hoeveel MW dat geeft. Hoe lang verzwaren duurt en wat het kost, is de beste vraag zodra blijkt dat die opties te weinig ruimte maken.',
         },
         {
-          q: 'Welke grenzen horen bij deze opties voor slimmer benutten? Kies alle juiste.',
+          q: 'Een netbeheerder kan ook slimmer met het bestaande net omgaan in plaats van te verzwaren, bijvoorbeeld met flexcontracten. Welke beperkingen heeft dat? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Ze maken investeringsplannen overbodig', 'Ze kopen vaak tijd en vervangen zelden verzwaring', 'Contracten moeten gemeten, gestuurd en gehandhaafd worden', 'Ze gelden voor zonneparken, niet voor bedrijven', 'Het is nog niet duidelijk wie het risico draagt als een klant niet levert'],
           answers: ['Ze kopen vaak tijd en vervangen zelden verzwaring', 'Contracten moeten gemeten, gestuurd en gehandhaafd worden', 'Het is nog niet duidelijk wie het risico draagt als een klant niet levert'],
@@ -2141,12 +2141,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen uit het voorbeeld in volgorde.',
+          q: 'Op een streng die 12 MW invoeding aankan zit al 4 MW. Een zonnepark van 10 MWp en een windpark van 6 MW willen erbij. Zet de aanpak op volgorde.',
           kind: 'order',
           items: [
             'Los en vast aangesloten: 20 MW tegen de 12 MW die de streng aankan',
             'Het zonnepark aftoppen op 70%',
-            'Zon en wind laten delen op één aansluiting van 8 MW',
+            'Het afgetopte zonnepark en het windpark één aansluiting van 8 MW geven',
             'Het totaal van 12 MW op de streng toetsen',
           ],
           why: 'Eerst blijkt dat los aansluiten niet past, dan toppen we het zonnepark af, dan delen zon en wind een aansluiting, en tot slot toets je het totaal op de streng.',
@@ -2301,7 +2301,7 @@ export default {
           why: 'De namen en voorwaarden veranderen, dus check de actuele regels: het CSC verruimt het CBC, want het kent ook verhogen.',
         },
         {
-          q: 'Wat hoort bij redispatch via GOPACS? Kies alle juiste.',
+          q: 'Een gebied zit vol. De netbeheerder lost dat op met redispatch via het platform GOPACS. Wat hoort daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het congestiegebied wordt afgesloten van het landelijke net', 'Eén partij binnen het congestiegebied regelt omlaag', 'Eén partij buiten het congestiegebied regelt omhoog', 'De landelijke balans blijft kloppen'],
           answers: ['Eén partij binnen het congestiegebied regelt omlaag', 'Eén partij buiten het congestiegebied regelt omhoog', 'De landelijke balans blijft kloppen'],
@@ -2461,7 +2461,7 @@ export default {
           why: 'In die uren mag de netbeheerder hem beperken, en daarom kan hij eerder aangesloten worden. De 15% gaat over uren, niet over een kleiner vermogen; daarbuiten mag hij gewoon handelen.',
         },
         {
-          q: 'Een netbeheerder zet een batterij in bij een knelpunt. Waar helpt die het net? Kies alle juiste.',
+          q: 'Een netbeheerder zet een batterij in bij een knelpunt. Waar helpt die het net? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Als hij ’s avonds vol laadt, op het moment van de lokale piek', 'Achter de meter, als hij de afnamepiek van een fabriek aftopt', 'In een gebied vol zon, waar hij ’s middags laadt en ’s avonds ontlaadt', 'Als hij gestuurd wordt op de landelijke prijs in plaats van op het knelpunt', 'Op een druk LS-station, als een kleine batterij een trafowissel een paar jaar uitstelt'],
           answers: ['Achter de meter, als hij de afnamepiek van een fabriek aftopt', 'In een gebied vol zon, waar hij ’s middags laadt en ’s avonds ontlaadt', 'Op een druk LS-station, als een kleine batterij een trafowissel een paar jaar uitstelt'],
@@ -2476,7 +2476,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van het voorbeeld in volgorde.',
+          q: 'Een wijkstation is op winteravonden te zwaar belast en iemand stelt een buurtbatterij voor. Zet op volgorde hoe je dat beoordeelt.',
           kind: 'order',
           items: [
             'Het overbelaste vermogen en de duur van het piekvenster bepalen',
@@ -2605,7 +2605,7 @@ export default {
           why: 'Een jaar later uitgeven scheelt de rente op het bedrag: investering maal discontovoet, hier zo’n €500.000. Het volledige bedrag scheelt het niet, want de verzwaring komt er alsnog.',
         },
         {
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Een netbeheerder betaalt een klant voor flexibiliteit om een verzwaring uit te stellen. Welke uitleg hoort bij elk begrip?',
           kind: 'match',
           pairs: [
             ['Beschikbaarheidsvergoeding', 'Een bedrag per kW per jaar om klaar te staan'],
@@ -2627,14 +2627,14 @@ export default {
           why: 'De belastingduurkromme schuift omhoog, dus er moet vaker en meer geschoven worden.',
         },
         {
-          q: 'Wat hoort in het vangnet voor als de flex niet komt? Kies alle juiste.',
+          q: 'Wat hoort in het vangnet voor als de flex niet komt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het omslagjaar op papier naar achteren schuiven', 'Een afschakelplan', 'Omschakelen via het MS-net', 'De verzwaring uit het plan schrappen', 'Een mobiele trafo'],
           answers: ['Een afschakelplan', 'Omschakelen via het MS-net', 'Een mobiele trafo'],
           why: 'Een klant die niet terugregelt of een koude week met te weinig flex vraagt om een vangnet: een afschakelplan, omschakelen of een mobiele trafo.',
         },
         {
-          q: 'Hoe behandelt de kostengebaseerde regulering van 2027 tot 2031 flexcontracten ten opzichte van investeringen?',
+          q: 'Van 2027 tot 2031 geldt voor netbeheerders kostengebaseerde regulering. Wat betekent die voor flexcontracten, vergeleken met investeringen?',
           options: ['Flexcontracten krijgen een lager rendement dan verzwaringen van de kabel', 'Investeringen in kabels komen in aanmerking voor vergoeding, flexcontracten niet', 'De netbeheerder krijgt efficiënte kosten terug, ook die van flexcontracten', 'Flexcontracten moeten uit de winst van de netbeheerder betaald worden'],
           answer: 'De netbeheerder krijgt efficiënte kosten terug, ook die van flexcontracten',
           why: 'Onder kostengebaseerde regulering krijgen netbeheerders efficiënte kosten terug, of het nu investeringen of flexcontracten zijn.',

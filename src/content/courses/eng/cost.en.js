@@ -352,7 +352,7 @@ export default {
           why: "Depreciation spreads the purchase price minus the residual value over the life, so a higher residual value leaves less to write off each year.",
         },
         {
-          q: "Why is imputed interest usually calculated on half of the purchase price?",
+          q: "A machine hour rate includes imputed interest: what the money in the machine could have earned elsewhere. Why is it usually calculated on half of the purchase price?",
           options: [
             "Banks finance about half of the price of a machine",
             "Half of the purchase price counts as residual value",
@@ -363,7 +363,7 @@ export default {
           why: "With straight-line depreciation the capital tied up falls from the full price to nothing, so the average over the life is about half.",
         },
         {
-          q: "A rate was set assuming 4,000 productive hours a year. The machine actually runs 2,500. What is the consequence?",
+          q: "The hour rate of a machine was worked out on 4,000 productive hours a year. In reality it runs 2,500. What is the consequence?",
           options: [
             "No effect: the rate is a standard, so it stays valid for quotes",
             "The real cost per hour is higher, so quotes based on the rate are too low",
@@ -391,7 +391,7 @@ export default {
           why: "Breakdowns, longer setups and longer maintenance stops all cut the productive hours the yearly cost is shared over. A second shift adds hours and cheaper energy only lowers one small variable part.",
         },
         {
-          q: "Match each term to what it means.",
+          q: "You work out what an hour on a new machine costs. What does each term mean there?",
           kind: "match",
           pairs: [
             [
@@ -561,7 +561,7 @@ export default {
       said: "What engineers say: “The specials look great because the high runners pay for their setups. Put the setups where they happen and the picture flips.”",
       recall: [
         {
-          q: "A setup pool costs the same next year, but the plant needs twice as many setups. What happens to the ABC rate per setup?",
+          q: "In activity-based costing (ABC) all setup costs sit in one cost pool. Next year it costs the same, but there are twice as many setups. What happens to the rate per setup?",
           options: [
             "It halves, as the pool is shared over more setups",
             "It doubles, as twice the work costs twice as much",
@@ -573,7 +573,7 @@ export default {
         },
         {
           hint: 'A rate is a division, and the name says of what. What goes above the line, and what below it?',
-          q: "You want a capacity cost rate for time-driven ABC. Which two numbers do you ask the department for?",
+          q: "You want the capacity cost rate of a department: what a minute of work there costs (time-driven ABC). Which two numbers do you ask for?",
           options: [
             "Its yearly cost and the number of orders it has handled",
             "Its headcount and the average cost per person",
@@ -584,7 +584,7 @@ export default {
           why: "Time-driven ABC divides the department’s cost by its practical capacity in minutes. An order then costs the minutes it takes times that rate.",
         },
         {
-          q: "Why does time-driven ABC divide a department’s cost by its practical capacity, not by the hours people say they were busy?",
+          q: "In time-driven ABC you divide a department’s cost by its practical capacity: the time it can really work. Why not by the hours people say they were busy?",
           options: [
             "Because practical capacity is the legal standard for cost prices",
             "Because it makes the cost prices of the products come out lower",
@@ -606,7 +606,7 @@ export default {
           why: "Specials cause much setup, purchasing and engineering work but get overhead only by their labour hours, so the high runners pay part of it.",
         },
         {
-          q: "Which of these are warning signs of an ABC model that has gone wrong? Select all that apply.",
+          q: "Activity-based costing (ABC) shares overhead over products by the activities they need. Which signs show that such a model has gone wrong? Select all that apply.",
           kind: "all",
           options: [
             "The pools match activities such as setups and inspections",
@@ -844,7 +844,7 @@ export default {
           why: "A should-cost gives you a factual build-up to ask questions with and to test a quote against. Demanding a number without its build-up, or reusing an old price, is haggling again.",
         },
         {
-          q: "Match each term to what it means.",
+          q: "You are going to discuss the price of a part with a supplier. What does each term mean?",
           kind: "match",
           pairs: [
             [
@@ -1072,10 +1072,10 @@ export default {
             "The order fills capacity the plant needs later",
             "Other customers ask for the same price",
           ],
-          why: "The two risks the lesson names are that the order uses capacity you need later and that other customers want the same price. The fixed costs are not paid twice and variable costs do not turn into fixed ones.",
+          why: "The risks are that the order uses capacity you need later and that other customers want the same price. The fixed costs are not paid twice and variable costs do not turn into fixed ones.",
         },
         {
-          q: "Match each term to what it means.",
+          q: "You check whether a product line makes money. What does each term mean there?",
           kind: "match",
           pairs: [
             [
@@ -1308,7 +1308,7 @@ export default {
           why: "Transport and duties, inspection, safety stock and supplier risks all come with buying. The machine depreciation stays whichever you choose, and the material you stop buying belongs on the make side.",
         },
         {
-          q: "Match each term to what it means.",
+          q: "A plant is in doubt whether to make a part or buy it. What does each term mean there?",
           kind: "match",
           pairs: [
             [
@@ -1489,7 +1489,7 @@ export default {
           why: "A mark-up on cost and a margin on price are different numbers: the same profit is a smaller percentage of the price than of the cost.",
         },
         {
-          q: "A product’s cost estimate is above its allowable cost. What does that gap become?",
+          q: "A new product may cost no more than the market price minus the margin wanted. The cost estimate is above that. What is that gap for the team?",
           options: [
             "A reason to raise the price by the size of the gap",
             "The profit margin that the product earns",
@@ -1542,21 +1542,21 @@ export default {
           why: "The floor follows the capacity: spare capacity needs only the variable cost, a full bottleneck adds what the order pushes out, and long-running business has to cover the full cost.",
         },
         {
-          q: "Which of these are classic mistakes in quoting? Select all that apply.",
+          q: "You look at how a plant makes its quotes. Which of these are classic mistakes? Select all that apply.",
           kind: "all",
           options: [
             "Using cost-plus on costs that include waste",
             "Starting from the market price and subtracting the margin",
             "Mixing up mark-up and margin in one spreadsheet",
             "Asking which order and which capacity the floor is for",
-            "Pricing orders at contribution until fixed costs are not covered",
+            "Taking so many cheap orders that fixed costs are not covered",
           ],
           answers: [
             "Using cost-plus on costs that include waste",
             "Mixing up mark-up and margin in one spreadsheet",
-            "Pricing orders at contribution until fixed costs are not covered",
+            "Taking so many cheap orders that fixed costs are not covered",
           ],
-          why: "Cost-plus on waste, mixed-up percentages and pricing at contribution too often are the three mistakes the lesson names. Starting from the market price and asking which floor applies are the right habits.",
+          why: "Cost-plus on waste, mixed-up percentages and pricing at contribution too often are the three mistakes. Starting from the market price and asking which floor applies are the right habits.",
         },
       ],
       situation: {
@@ -1725,7 +1725,7 @@ export default {
         },
         {
           hint: 'The curve adds up profit one customer at a time. Is that line bound to keep rising to the very end?',
-          q: "A sales manager claims that every customer is profitable. A whale curve is drawn of the customer base. What does such a curve typically show?",
+          q: "A sales manager says every customer makes a profit. You rank the customers from most to least profitable and add up their profit in a graph (a whale curve). What do you usually see?",
           options: [
             "That profit per customer grows in line with the revenue of the customer",
             "That the customers bring in about the same share of the plant’s profit",
@@ -1749,7 +1749,7 @@ export default {
           why: "The costs come from the small lots and the rush, so you tackle that pattern: then the cost-to-serve falls and the contribution margin stays. No longer supplying is right when the customer will not change anything and still loses you money. A blunt price increase may simply lose the customer.",
         },
         {
-          q: "Match each cost-to-serve driver to the change that fits it.",
+          q: "Some customers take a lot of work to serve (cost-to-serve). Which agreement tackles which cause?",
           kind: "match",
           pairs: [
             [
@@ -2011,7 +2011,7 @@ export default {
           why: "Cash moves when you pay, depreciation spreads a payment over years, and spent money cannot be brought back.",
         },
         {
-          q: "The capex budget is used up, and a supplier offers to lease the machine for a yearly fee. What does the lease change?",
+          q: "The investment budget (capex) is used up. A supplier offers the machine on a lease, for a fixed amount a year. What does the lease change?",
           options: [
             "Nothing: the machine is still paid from the capex budget",
             "The machine leaves the balance sheet and its cash cost disappears",
@@ -2233,7 +2233,7 @@ export default {
           why: "Freed hours as cash, the best year’s volume, no ramp-up and missing running costs flatter the case. Listing running costs and showing a sensitivity table make it honest.",
         },
         {
-          q: "Match each measure to what it does.",
+          q: "An investment proposal for a machine names these three measures. What does each do or measure?",
           kind: "match",
           pairs: [
             [
@@ -2420,7 +2420,7 @@ export default {
           why: "Both clear 8%, but B adds €250,000 of value against €80,000. IRR ranks rates, not euros.",
         },
         {
-          q: "The machine hour rate of a new machine includes imputed interest. How do you treat interest in the NPV for that machine?",
+          q: "The hour rate of a new machine includes imputed interest. Now you work out the net present value (NPV) for that machine. What do you do with that interest?",
           options: [
             "Add it as a yearly cost, the same as in the hour rate",
             "Add it once, in year zero, on top of the investment",
@@ -2431,7 +2431,7 @@ export default {
           why: "The discount rate is the cost of money; interest in the cash flows would count it twice.",
         },
         {
-          q: "Which of these are failure modes in a finance template? Select all that apply.",
+          q: "You work through an investment in a spreadsheet from the finance department. Which of these make the result wrong or too rosy? Select all that apply.",
           kind: "all",
           options: [
             "Asking which rate finance uses and what is in it",
@@ -2450,7 +2450,7 @@ export default {
           why: "Double-counted interest, savings without ramp-up, an unchecked residual value and a mismatched rate flatter or distort the case. Asking about the rate and testing assumptions are good habits.",
         },
         {
-          q: "Match each term to its meaning.",
+          q: "A company judges whether an investment earns enough. What does each term mean?",
           kind: "match",
           pairs: [
             [
@@ -2505,7 +2505,7 @@ export default {
       title: "Defending a case at the investment board",
       pre: [
         {
-          q: "Engineering’s last five capex cases delivered on average 65% of the savings they promised. A new case arrives. What does a sensible controller do?",
+          q: "Engineering asks for money for a new investment. Their last five requests delivered on average 65% of the promised saving. What does a sensible controller do?",
           options: [
             "Approve it as presented; past cases say nothing about this one",
             "Reject it until engineering proves its track record",
@@ -2620,7 +2620,7 @@ export default {
           why: "At break-even the discounted savings equal the investment, so the saving is the investment divided by the annuity factor. Dividing by the years ignores discounting.",
         },
         {
-          q: "A cell is built for a product with a fixed end date. The start slips by six months. What does the delay do to the case?",
+          q: "A new production cell is built for a product that ends on a fixed date. The cell starts six months late. What does the delay do to the investment case?",
           options: [
             "Nothing, since the NPV is calculated over the whole life anyway",
             "It adds the lost six months to the investment as extra cost",
@@ -2631,7 +2631,7 @@ export default {
           why: "The product ends on the same date, so a later start removes six months of savings. That is the price of waiting.",
         },
         {
-          q: "A committee approves dozens of capex cases a year and wants to know how reliable the applicants are. What is a post-investment review for?",
+          q: "A management team approves dozens of investments a year and wants to know how reliable the people asking are. What is a review a year after the start for?",
           options: [
             "Finding out who is to blame when a case falls short",
             "Drawing up the budget for the next investment",
@@ -2653,25 +2653,25 @@ export default {
           why: "Sensitivity moves one assumption at a time; scenarios combine moves that tend to happen together.",
         },
         {
-          q: "Which of these buy information before the big spend? Select all that apply.",
+          q: "A company is unsure about a big plan and wants to know more before it spends a lot of money. Which steps help with that? Select all that apply.",
           kind: "all",
           options: [
             "Raising the hurdle rate across the board",
             "Approving the full plan at once",
-            "A pilot cell",
-            "A lease instead of buying",
+            "One pilot cell first",
+            "A lease you can cancel, instead of buying",
             "Resubmitting the case with a longer life",
             "A first phase of a larger plan",
           ],
           answers: [
-            "A pilot cell",
-            "A lease instead of buying",
+            "One pilot cell first",
+            "A lease you can cancel, instead of buying",
             "A first phase of a larger plan",
           ],
           why: "A pilot cell, a lease and a first phase let you learn before committing. A higher hurdle, approval at once or a longer life add no information.",
         },
         {
-          q: "Match each term to its meaning.",
+          q: "A management team decides on a big investment. What does each term that comes up mean?",
           kind: "match",
           pairs: [
             [
@@ -2690,7 +2690,7 @@ export default {
           why: "Optimism bias is the habit, reference class forecasting is the cure, and a real option is the value of being able to decide later.",
         },
         {
-          q: "A slide only shows that the case clears the hurdle rate. What does that leave unanswered for the board?",
+          q: "A slide for management only shows that the investment clears the minimum return (the hurdle rate). What does that still leave unanswered?",
           options: [
             "Whether the case clears the company’s hurdle rate",
             "Whether the board may approve the case without questions",
@@ -2846,7 +2846,7 @@ export default {
       said: "What a controller says: “Seven hundred thousand cash, once. Fifty-six thousand a year. Don’t put a hundred and seventy-five on the slide.”",
       recall: [
         {
-          q: "Stock falls from €1.2 million to €0.9 million. What best describes the effect?",
+          q: "A plant brings its stock down from €1.2 million to €0.9 million. What best describes the effect?",
           options: [
             "€300,000 less cost in the profit and loss account, from now on",
             "A saving of €300,000 in profit, in the coming years",
@@ -2909,7 +2909,7 @@ export default {
           why: "A full percentage as hard saving, empty owned space and forgotten write-offs overstate the gain. Keeping cash and saving apart and asking what leaves the P&L are the right habits.",
         },
         {
-          q: "Match each term to its meaning.",
+          q: "A controller wants the stock in the plant to come down. What do the words he uses mean?",
           kind: "match",
           pairs: [
             [
@@ -3119,7 +3119,7 @@ export default {
           why: "The wage is paid either way. It becomes money when the freed time replaces overtime or temps, or makes extra sold output.",
         },
         {
-          q: "Which of these are cash wastes, where money really goes out? Select all that apply.",
+          q: "Lean calls many things waste. With which of these does money really go out of the door? Select all that apply.",
           kind: "all",
           options: [
             "Express freight to meet a delivery date",
@@ -3211,7 +3211,7 @@ export default {
       title: "Value stream costing and the absorption trap",
       pre: [
         {
-          q: "A plant uses standard costing: every product has a standard cost price. What explains the gap between that standard and the costs that were actually incurred?",
+          q: "A plant works out a standard cost price for each product in advance. Afterwards the real costs turn out different. What explains that difference?",
           options: [
             "Variances, split into price, usage and volume effects",
             "The overhead, which is reset monthly",
@@ -3325,7 +3325,7 @@ export default {
           why: "Every unit carries about €30 of overhead into stock, so the 4,000 extra units park about €120,000 of this year’s overhead on the balance sheet. Profit looks better, although cash gets worse.",
         },
         {
-          q: "A value stream ships more units a week with the same costs. What happens to the average cost per unit?",
+          q: "A value stream is the chain of steps for a product family. It ships more units a week at the same cost. What happens to the average cost per unit?",
           options: [
             "It stays the same, as the costs of the stream did not change",
             "It rises, as shipping more needs more people",
@@ -3336,7 +3336,7 @@ export default {
           why: "Average cost per unit = value stream costs divided by units shipped. With the same costs, more units shipped means a lower average, for example €40 falling to €36 when 4,500 becomes 5,000 units a week at €180,000.",
         },
         {
-          q: "A Lean accountant looks at a plant that measures its performance with standard costs. Why does the accountant criticise overhead absorption in those standard costs?",
+          q: "With standard cost prices, part of the fixed overhead goes into the value of the stock (absorption). Why does a Lean accountant criticise that?",
           options: [
             "It ignores material, which is most of the cost",
             "It no longer allows overhead in the annual accounts under IFRS",
@@ -3348,7 +3348,7 @@ export default {
         },
         {
           hint: 'A standard cost report mostly talks in money. What else does a team on the floor look at?',
-          q: "A Lean team wants to know whether its work pays off and compares a weekly box score with the standard cost report. What does the box score show that the report does not?",
+          q: "A Lean team wants to know whether its work makes money. Besides the standard cost report it looks at a weekly box score. What does that show that the report does not?",
           options: [
             "The standard cost price of the individual part numbers in the ERP",
             "Operational, capacity and financial measures on one page",
@@ -3377,7 +3377,7 @@ export default {
           why: "Value stream costing collects the stream’s own costs per week, with few allocations, and divides by units shipped. Standard costs, absorption and volume variances belong to the other view.",
         },
         {
-          q: "Match each term to its meaning.",
+          q: "A Lean accountant goes through the monthly figures of a plant with you. What does each term mean?",
           kind: "match",
           pairs: [
             [
@@ -3571,10 +3571,10 @@ export default {
           why: "A budget take-down puts the saving into the numbers the plant is judged on; nothing else shows the same confidence.",
         },
         {
-          q: "Which of these are mistakes in a savings claim? Select all that apply.",
+          q: "A project lead writes down what his project has saved. Which of these are mistakes in such a claim? Select all that apply.",
           kind: "all",
           options: [
-            "Valuing the saving at the controller’s own rates",
+            "Valuing the saving at the rates the controller uses",
             "Claiming a material price drop as your saving",
             "Letting the plant manager sign a budget take-down",
             "Counting the same overtime in two projects",
@@ -3589,14 +3589,14 @@ export default {
           why: "A price drop that purchasing owns, the same overtime counted twice and stock cash booked as P&L saving all inflate the claim. The other three are good habits.",
         },
         {
-          q: "Put the links of a savings bridge in order, from the operational change to the saving.",
+          q: "A team has improved a key figure (KPI) and wants to know what that saves in money. Put the steps in the right order.",
           kind: "order",
           items: [
-            "The KPI changes, such as the rework rate",
-            "The physical change, such as fewer rework hours a week",
-            "The cost line that moves, such as overtime",
-            "The controller’s rate for that cost line",
-            "The saving in euros a year",
+            "Establish how far the KPI moved, such as the rework rate",
+            "Turn that into something physical, such as rework hours a week",
+            "Find the cost line those hours sit on, such as overtime",
+            "Take the controller’s rate for that cost line",
+            "Work out what it saves in euros a year",
           ],
           why: "The bridge runs from the KPI to the physical change, the cost line and the rate, and ends in euros, so every link can be checked.",
         },

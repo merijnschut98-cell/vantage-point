@@ -794,6 +794,11 @@ export async function loadPictures(moduleId, attempt = 0) {
   return mod.default;
 }
 
+// The model cards of a module, { [cardId]: { shape, name, draw, parts, ... } }: loaded only for a lesson that has one.
+export async function loadModels(moduleId) {
+  return (await import(`./models/${moduleId}.js`)).default;
+}
+
 export async function loadOpeners(subject, attempt = 0) {
   if (!ALL_SUBJECTS.includes(subject)) throw new Error(`no openers for ${subject}`);
   const mod = await import(`./openers.${subject}.js${attempt ? `?retry=${attempt}` : ''}`);

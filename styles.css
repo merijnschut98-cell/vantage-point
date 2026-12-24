@@ -45,6 +45,7 @@
   --mark: rgba(168, 116, 51, 0.24); /* filler highlight: ochre wash */
   --tint: rgba(39, 111, 129, 0.1); /* petrol wash for quiet panels */
   --radius: var(--radius-md);
+  --scrim: rgba(23, 35, 28, 0.45); /* behind a sheet: dark in both themes, so never made from --ink */
   color-scheme: light;
 }
 
@@ -74,6 +75,7 @@
     --zone-better: color-mix(in srgb, color-mix(in srgb, var(--danger-300) 70%, var(--warn-500)) 75%, var(--bone));
     --mark: rgba(168, 116, 51, 0.4);
     --tint: rgba(92, 159, 174, 0.12);
+    --scrim: rgba(0, 0, 0, 0.6);
     --border-subtle: var(--border-subtle-inverse);
     --shadow-card: var(--shadow-card-inverse);
     --shadow-lift: 0 6px 28px rgba(0,0,0,.6);
@@ -104,6 +106,7 @@
   --zone-better: color-mix(in srgb, color-mix(in srgb, var(--danger-300) 70%, var(--warn-500)) 75%, var(--bone));
   --mark: rgba(168, 116, 51, 0.4);
   --tint: rgba(92, 159, 174, 0.12);
+  --scrim: rgba(0, 0, 0, 0.6);
   --border-subtle: var(--border-subtle-inverse);
   --shadow-card: var(--shadow-card-inverse);
   --shadow-lift: 0 6px 28px rgba(0,0,0,.6);
@@ -566,7 +569,8 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 .badges-top { display: flex; align-items: center; gap: 12px; padding: 4px 0 8px; }
 .badges-ken { flex: none; border: 0; background: none; padding: 0; line-height: 0; cursor: pointer; border-radius: var(--radius-md); -webkit-tap-highlight-color: transparent; }
 .badges-count { margin: 0 0 8px; font-size: var(--text-sm); }
-.badges-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* three columns, two where large text would break a word of a name ("weggeweest") */
+.badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max((100% - 24px) / 3, var(--text-sm) * 6.2), 1fr)); gap: 12px; }
 .badge-btn {
   display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; background: none;
   font: inherit; color: var(--heading); cursor: pointer; border-radius: var(--radius-md);
@@ -589,7 +593,7 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 
 .badge-sheet-overlay {
   position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center;
-  background: color-mix(in srgb, var(--ink) 45%, transparent); animation: vp-fade var(--motion-base) var(--ease-entrance) both;
+  background: var(--scrim); animation: vp-fade var(--motion-base) var(--ease-entrance) both;
 }
 .badge-sheet {
   position: relative; width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; box-sizing: border-box;
@@ -1459,6 +1463,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .reel-x .reel-card.deck-nudge:not(.card-turn-out):not(.card-turn-in) { animation: deck-pg-nudge 1200ms cubic-bezier(.2,.8,.2,1) 700ms; }
 .reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 18px; left: 56px; right: 56px; margin: 0; padding: 4px 0; color: var(--muted); background: var(--card); text-align: center; pointer-events: none; }
 .reel-x .swipe-tip[hidden] { display: none; }
+@media (max-width: 399px) { .reel-x .swipe-tip { font-size: var(--text-xs); } } /* one line, also with large text: two would cover the card's text */
 /* the header and the space around the card take the same sideways swipe */
 .screen.lesson.reel-on, .round-top:has(+ .reel-on) { touch-action: pan-y; }
 @media (max-width: 479px) {
@@ -1936,6 +1941,73 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .pic-line, .pic-ring { stroke: color-mix(in srgb, var(--muted) 70%, var(--card)); stroke-width: 1.5; fill: none; }
 .pic-bar { fill: var(--ink); stroke: none; }
 .pic-arrow, .pic-dot { fill: var(--accent-dark); stroke: none; }
+/* The model card of a lesson (src/ui/modelcard.js): the drawing on the front, what it means on the back. Every colour is a
+   token, so light and dark both work. */
+.model-card { cursor: pointer; }
+.fc.mc { flex: 1 0 auto; perspective: 2400px; }
+.mc-face { flex: 1 0 auto; gap: 12px; }
+.mc-title:focus { outline: none; }
+.mc-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.mc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+@media (max-width: 399px) { .mc-title { font-size: var(--text-md); } } /* a long name stays whole with large text on a small phone */
+/* 18 px to see, 44 px to tap */
+.mc-turn { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -8px -12px -8px 0; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.mc-turn:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 8px; }
+.mc-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mc-pic { margin: auto -12px; } /* the drawing runs almost to the card's edges */
+.mc-svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.mc-parts { margin: 0; }
+.mc-parts dt { font-weight: 600; color: var(--accent-dark); }
+.mc-parts dd { margin: 0 0 8px; }
+.mc-work { background: var(--tint); border-radius: var(--radius-sm); padding: 8px 12px; }
+.mc-work p { margin: 0; }
+.mc-work-title { margin: 0 0 4px; font: 600 var(--text-sm)/1.4 var(--font-read); letter-spacing: normal; }
+.mc-by { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+/* the once-only hint between the arrows, in the place of the deck's own .swipe-tip */
+.reel-card > .reel-row .mc-tip { flex: 1; align-self: center; margin: 0; padding: 0 4px; font-size: var(--text-sm); color: var(--muted); text-align: center; pointer-events: none; }
+.reel-card > .reel-row .mc-tip[hidden] { display: none; }
+/* the drawings (src/ui/modelshapes.js) */
+.mc-t { font: 400 14px var(--font-read); fill: var(--ink); }
+.mc-b { font-weight: 600; }
+.mc-s { font-size: 13px; }
+.mc-m { fill: var(--muted); }
+.mc-t.mc-on { fill: var(--bone); }
+.mc-line, .mc-link, .mc-axis { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.mc-thin { stroke: var(--hairline); stroke-width: 1.5; }
+.mc-frame { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+.mc-dash { fill: none; stroke: var(--ok-text); stroke-width: 2; stroke-dasharray: 5 4; }
+.mc-dot-on { fill: var(--accent-fill); stroke: var(--accent); stroke-width: 2; }
+.mc-arc { fill: none; stroke: var(--accent); stroke-width: 3; }
+.mc-head { fill: var(--accent); }
+.mc-head-on { fill: var(--ok-text); }
+.mc-node, .mc-cell { fill: var(--tint); stroke: var(--hairline); stroke-width: 1; }
+.mc-node-on, .mc-cell-on, .mc-stone { fill: var(--accent-fill); }
+.mc-gap { fill: var(--card); }
+.mc-zone { fill: var(--tint); }
+.mc-curve { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.mc-wave { fill: none; stroke: var(--accent); stroke-opacity: .45; stroke-width: 1.5; stroke-linecap: round; }
+.mc-bank { fill: var(--line); }
+.mc-hop { fill: none; stroke: var(--ok-text); stroke-width: 2; stroke-dasharray: 4 4; stroke-linecap: round; }
+.mc-big { font-size: 22px; font-weight: 600; }
+.mc-spine { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.mc-bone { stroke: var(--accent); stroke-width: 2.5; }
+.mc-twig { stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+.mc-rule { stroke: var(--muted); stroke-opacity: .55; stroke-width: 2; stroke-linecap: round; }
+.mc-lost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.mc-ext { fill: var(--card); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; }
+.mc-stop { stroke: var(--ink); stroke-width: 2; }
+.mc-warn { fill: var(--card); stroke: var(--ok-text); stroke-width: 2; stroke-linejoin: round; }
+.mc-ladder { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.mc-stripe { fill: var(--ink); }
+.mc-head-m { fill: var(--muted); }
+.mc-head-bone { fill: var(--bone); }
+/* the watermelon: the same green and red in light and dark; the thin edge keeps it apart from a dark card */
+.mc-rind { fill: var(--green-600); stroke: var(--good); stroke-width: 1.5; }
+.mc-rind-line { fill: none; stroke: var(--green-300); stroke-opacity: .7; stroke-width: 5; stroke-linecap: round; }
+.mc-rind-plate { fill: var(--green-600); }
+.mc-pith { fill: var(--green-100); }
+.mc-flesh { fill: var(--danger-500); }
+.mc-seed { fill: var(--green-900); }
 /* Charts (src/ui/chart.js). Every colour is a token; looks also differ in fill, dash or shape. */
 .chart-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
 .ch-text { fill: var(--ink); font-size: 14px; font-family: inherit; }
@@ -2207,6 +2279,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .case-end { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .case-block { display: flex; flex-direction: column; gap: 8px; }
 .case-block .card-title { margin: 0; }
+.case-more > summary { min-height: 44px; display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--text-sm); cursor: pointer; }
+.case-more > .case-row + .case-row { margin-top: 8px; }
 .case-locked { display: flex; align-items: center; gap: 12px; padding: 8px 12px; min-height: 48px; color: var(--muted); }
 
 /* A lesson part that starts a drill (ui/drillround.js): its buttons in the middle, as on the reply card. */

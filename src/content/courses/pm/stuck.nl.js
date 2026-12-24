@@ -177,10 +177,10 @@ export default {
               "Capaciteitsprobleem"
             ]
           ],
-          "why": "Ruzie over de oplossing wijst op het doel, rondjes draaien op de weg, de stilte van één persoon op een mens en volle agenda’s op capaciteit."
+          "why": "Steeds een nieuw voorstel en geen keuze wijst op het doel: niemand weet waarop je kiest. Wachten op cijfers wijst op de weg, de stilte van één persoon op een mens en volle agenda’s op capaciteit."
         },
         {
-          "q": "Twee soorten vastzitten lopen door elkaar. Zet de vier soorten in de volgorde waarin je ze aanpakt.",
+          "q": "Een project zit vast op vier dingen tegelijk: het doel is onduidelijk, niemand weet hoe, mensen doen niet mee en niemand heeft tijd. Je begint steeds met wat je nodig hebt om het volgende te kunnen oplossen. In welke volgorde?",
           "kind": "order",
           "items": [
             "Onduidelijk doel",
@@ -188,7 +188,7 @@ export default {
             "Mensenprobleem",
             "Capaciteitsprobleem"
           ],
-          "why": "Elke soort bouwt op de vorige: een onduidelijk doel maakt elke weg zinloos, en zonder weg is onduidelijk waarvoor tijd of steun nodig is."
+          "why": "Elke soort bouwt op de vorige: zonder duidelijk doel is elke weg zinloos, zonder weg weet je niet wiens ja je nodig hebt, en pas als mensen meedoen weet je hoeveel tijd je van wie nodig hebt."
         }
       ],
       "situation": {
@@ -346,7 +346,7 @@ export default {
       "said": "Wat je hoort in projecten: “Iedereen is gewoon druk. Dat is hier altijd zo.”",
       "recall": [
         {
-          "q": "In een week zijn 20 acties toegezegd. Er zijn er 14 helemaal af en 3 half af. Wat is de PPC, in procent?",
+          "q": "De PPC is het deel van de toegezegde acties dat af is. In een week zijn 20 acties toegezegd. Er zijn er 14 helemaal af en 3 half af. Wat is de PPC, in procent?",
           "options": [
             "85%",
             "70%",
@@ -381,7 +381,7 @@ export default {
         },
         {
           "lintOk": "Twijfelen aan de rekensom is een echte eerste reactie op een hoge PPC met schuivende mijlpalen; de les wijst op wat PPC meet.",
-          "q": "Een team haalt week na week een PPC van 90%, maar de mijlpalen schuiven. Wat is een waarschijnlijke verklaring?",
+          "q": "Een team haalt week na week 90% van de acties die het zelf toezegt (de PPC), maar de mijlpalen van het project schuiven. Wat is een waarschijnlijke verklaring?",
           "options": [
             "De mijlpalen zijn door de sponsor te ambitieus gezet",
             "Het team zegt vooral makkelijke dingen toe",
@@ -422,7 +422,7 @@ export default {
           "why": "Papier, de vloer en gesprekken onder vier ogen vullen elkaar aan. In een groep zeggen mensen minder, en een gevoel overtuigt pas als er feiten onder liggen."
         },
         {
-          "q": "Koppel elke bron aan wat hij laat zien.",
+          "q": "Je wilt weten waarom je project vastzit en kijkt op meerdere plekken. Koppel elke bron aan wat die je laat zien.",
           "kind": "match",
           "pairs": [
             [
@@ -612,7 +612,7 @@ export default {
           "why": "Wie alleen het zichtbare aanpakt, ziet het probleem terugkomen."
         },
         {
-          "q": "Een afdeling wordt alleen beoordeeld op het aantal verwerkte orders per uur en krijgt geen tijd voor projectwerk. Op welke laag van het ijsbergmodel zit die beoordelingsregel?",
+          "q": "Het ijsbergmodel verdeelt een probleem in lagen, van wat je ziet tot wat mensen geloven. Een afdeling wordt alleen beoordeeld op orders per uur en krijgt geen tijd voor projectwerk. Op welke laag zit die beoordelingsregel?",
           "options": [
             "Gebeurtenis",
             "Patroon",
@@ -658,7 +658,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet de lagen van het ijsbergmodel van boven (zichtbaar) naar onder (diepst).",
+          "q": "Het ijsbergmodel zoekt onder wat je ziet gebeuren steeds een diepere verklaring. Zet de lagen van boven (zichtbaar) naar onder (diepst).",
           "kind": "order",
           "items": [
             "Gebeurtenis",
@@ -885,19 +885,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet de stappen van een projectreview in de goede volgorde.",
+          "q": "Een sponsor vraagt je een vastgelopen project van een collega door te lichten. Zet de stappen in de juiste volgorde.",
           "kind": "order",
           "items": [
             "De vraag en de afspraken met de sponsor",
             "De stukken lezen",
-            "Mensen op alle lagen interviewen",
+            "Mensen op alle lagen interviewen over wat je in de stukken opvalt",
             "Het oordeel en de aanbevelingen schrijven",
-            "Het rapport eerst aan de projectleider laten zien"
+            "Het geschreven rapport aan de projectleider laten zien, vóór de sponsor het krijgt"
           ],
           "why": "Je spreekt eerst de vraag af, verzamelt dan feiten, schrijft het oordeel en laat het eerst aan de projectleider zien. Zo komt er niets onverwachts bij de sponsor aan."
         },
         {
-          "q": "Koppel elke term aan wat hij betekent.",
+          "q": "Je moet als buitenstaander een vastgelopen project van een collega doorlichten. Koppel elke term die daarbij hoort aan wat hij betekent.",
           "kind": "match",
           "pairs": [
             [
@@ -1146,7 +1146,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke uitspraak aan wat het is.",
+          "q": "Een klant vraagt hoe het met een probleem staat. Je houdt uit elkaar wat je weet, wat je denkt en wat je nog niet weet. Koppel elke uitspraak aan de juiste soort.",
           "kind": "match",
           "pairs": [
             [
@@ -1353,7 +1353,7 @@ export default {
           "why": "Voor hoe hun organisatie werkt, is de klant de beste bron."
         },
         {
-          "q": "Waarom vraag je de klant “Met wie zou jij hierover praten?”",
+          "q": "Je project zit vast op iets waar jij weinig van weet. Je vraagt de klant: “Met wie zou jij hierover praten?” Waarom is dat een goede vraag?",
           "options": [
             "Zo weet je bij wie je straks kunt escaleren",
             "Het is een manier om te peilen wat ze van het plan vinden",
@@ -1411,7 +1411,7 @@ export default {
           "why": "Methode en politiek zitten bij ervaring, technische feiten bij een specialist, de organisatie bij de klant en eerdere ervaringen bij gelijken."
         },
         {
-          "q": "Zet de stappen van goed hulp vragen in volgorde.",
+          "q": "Je zit vast en wilt straks goed om hulp vragen, zonder iemand te vroeg te storen. Zet de stappen in volgorde.",
           "kind": "order",
           "items": [
             "Twee aanpakken zelf proberen",
@@ -1670,7 +1670,7 @@ export default {
             "Het testteam krijgt veel extra aandacht",
             "Het stopcriterium wordt vooraf afgesproken",
             "Er is geen vergelijkingsgroep",
-            "De uitkomst wordt open geëvalueerd"
+            "De uitkomst wordt met het hele team eerlijk besproken"
           ],
           "answers": [
             "Het testteam krijgt veel extra aandacht",
@@ -1839,7 +1839,7 @@ export default {
       "said": "Wat je hoort in projecten: “We moeten eerst precies begrijpen hoe het zit, anders doen we iets verkeerds.”",
       "recall": [
         {
-          "q": "In welk domein van Cynefin zoek je vooral een expert of een grondige analyse?",
+          "q": "Het Cynefin-model verdeelt problemen in soorten die elk een eigen aanpak vragen. In welke soort zoek je vooral een expert of een grondige analyse?",
           "options": [
             "Eenvoudig",
             "Gecompliceerd",
@@ -1861,7 +1861,7 @@ export default {
           "why": "Oorzaak en gevolg zie je pas achteraf, dus je leert door kleine, veilige proeven."
         },
         {
-          "q": "Een project zit al weken vast en het team schrijft elke week een nieuw rapport. Wat is volgens deze les de typische fout?",
+          "q": "Een project zit al weken vast en het team schrijft elke week een nieuw rapport. Welke fout maakt het team waarschijnlijk?",
           "options": [
             "Te snel een expert inschakelen bij een storing",
             "Blijven analyseren waar je moet uitproberen",
@@ -1896,7 +1896,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke situatie aan het domein.",
+          "q": "Het Cynefin-model verdeelt problemen in soorten die elk een eigen aanpak vragen. Koppel elke situatie aan de soort.",
           "kind": "match",
           "pairs": [
             [
@@ -2113,7 +2113,7 @@ export default {
           "why": "Dit is niveau 2, angst. Meer uitleg voelt dan als druk."
         },
         {
-          "q": "Waarom voer je het gesprek met een blokkeerder onder vier ogen?",
+          "q": "Een manager wiens medewerking je nodig hebt, houdt je project tegen. Waarom bespreek je dat met hem onder vier ogen?",
           "options": [
             "Omdat het veel sneller gaat dan in een groep",
             "Omdat de sponsor er niks van mag weten",
@@ -2125,14 +2125,14 @@ export default {
         },
         {
           "lintOk": "Het in het teamoverleg aankaarten is een gewone stap voor escaleren; de les zegt het hem eerst zelf te zeggen.",
-          "q": "Het gesprek levert niks op. Wat doe je voordat je escaleert naar de sponsor?",
+          "q": "Je praatte onder vier ogen met een manager die je project tegenhoudt, zonder resultaat. Nu wil je naar de sponsor, de baas achter het project. Wat doe je eerst?",
           "options": [
             "Zijn mensen direct benaderen",
-            "Het hem eerst zelf zeggen",
+            "Hem zelf vertellen dat je dat gaat doen",
             "Eerst een paar weken aankijken of het beter wordt",
             "Het in het teamoverleg aankaarten"
           ],
-          "answer": "Het hem eerst zelf zeggen",
+          "answer": "Hem zelf vertellen dat je dat gaat doen",
           "why": "Escaleren zonder het hem te zeggen beschadigt het vertrouwen voorgoed."
         },
         {
@@ -2348,7 +2348,7 @@ export default {
         },
         {
           "lintOk": "Alle vier zijn vragen die je onder druk echt stelt; alleen de vraag wat hij moet laten zien raakt de behoefte.",
-          "q": "Welke vraag laat vaak zien dat de echte behoefte kleiner is dan de eis?",
+          "q": "Een klant eist boos dat alles volgende week klaar is. Welke vraag laat vaak zien dat er in werkelijkheid minder nodig is?",
           "options": [
             "“Wat moet je maandag kunnen laten zien?”",
             "“Waarom heb je me dit niet eerder gezegd?”",
@@ -2360,14 +2360,14 @@ export default {
         },
         {
           "lintOk": "Afwegingen binnen het team houden omdat daar de kennis zit is een geloofwaardige keuze; de les legt ze bij de stuurgroep.",
-          "q": "Waar horen afwegingen tussen tijd, scope en risico?",
+          "q": "Een klant wil het project eerder af. Dan moet er iets wijken: meer risico, of minder opleveren (scope). Waar wordt die keuze gemaakt?",
           "options": [
             "Bij de manager die er het meest last van heeft",
             "Binnen het projectteam, waar de kennis zit",
             "Bij de consultant, die het overzicht heeft",
-            "In de stuurgroep, met de sponsor"
+            "In de stuurgroep, samen met de sponsor"
           ],
-          "answer": "In de stuurgroep, met de sponsor",
+          "answer": "In de stuurgroep, samen met de sponsor",
           "why": "Dat zijn besluiten voor de sponsor, genomen met het hele beeld."
         },
         {
@@ -2406,11 +2406,11 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet de eerste stappen bij klantdruk in volgorde.",
+          "q": "Een klant belt boos en eist iets van je. Zet in volgorde wat je in het gesprek en daarna doet.",
           "kind": "order",
           "items": [
             "De druk erkennen",
-            "Een terugbelmoment noemen",
+            "Zeggen wanneer je terugbelt en ophangen",
             "De feiten opschrijven",
             "Opties met advies voorbereiden"
           ],
@@ -2604,7 +2604,7 @@ export default {
         },
         {
           "lintOk": "Vragen of iemand het eens is levert het ja op dat later een stil veto wordt; dat onderscheid test de vraag.",
-          "q": "Welke vraag in een gesprek vóór de stuurgroep helpt een stil veto te voorkomen?",
+          "q": "Je spreekt een directeur vóór de stuurgroep. Je wilt voorkomen dat hij daar ja zegt en daarna niets doet. Welke vraag helpt daarbij het meest?",
           "options": [
             "“Ben je het eens met het plan?”",
             "“Kun je dit voor maart regelen?”",
@@ -2615,7 +2615,7 @@ export default {
           "why": "Het brengt de verborgen prijs van het besluit op tafel voordat iemand ja zegt."
         },
         {
-          "q": "Een toezegging blijft liggen, ook na een gesprek onder vier ogen. Hoe breng je het in de stuurgroep?",
+          "q": "Een manager zegde iets toe, maar doet het niet, ook niet na een gesprek onder vier ogen. Je brengt het nu in de stuurgroep, de managers die het project sturen. Hoe doe je dat?",
           "options": [
             "Als beschuldiging, zodat de zaal ziet wie het tegenhoudt en waarom",
             "Niet melden, je lost het buiten de stuurgroep op",
@@ -2626,7 +2626,7 @@ export default {
           "why": "Zo gaat het over het besluit, niet over de persoon, en kan de stuurgroep kiezen."
         },
         {
-          "q": "Een collega vindt dat politiek gedrag per definitie vies is. Waar ligt volgens deze les de grens?",
+          "q": "Een collega vindt elk gesprek achter de schermen over een besluit vies politiek spel. Welke regel trekt de grens tussen gewoon werk en vies spel?",
           "options": [
             "Niets terugbrengen naar de stuurgroep",
             "Geen gesprekken vooraf met stuurgroepleden",
@@ -2648,7 +2648,7 @@ export default {
           "why": "Wie ervan uitgaat dat kwade wil de oorzaak is, gaat de strijd aan. Wie de reden zoekt, vindt vaak een bezwaar dat besproken kan worden."
         },
         {
-          "q": "Na een stuurgroep valt je iets op in het gedrag van een manager. Welk signaal past het best bij een stil veto?",
+          "q": "In de stuurgroep zei een manager ja. Daarna vermoed je dat hij het besluit toch stil gaat tegenhouden, zonder nee te zeggen. Welk signaal past daar het best bij?",
           "options": [
             "Een toezegging zonder naam en datum, met nieuwe vragen erachteraan",
             "Een open bezwaar met argumenten tijdens de stuurgroep",
@@ -2672,7 +2672,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet de stappen bij een toezegging die blijft liggen in volgorde.",
+          "q": "Een manager zegt in de stuurgroep “dat regel ik”, en het blijft daarna liggen. Zet in volgorde wat je doet, vanaf het moment dat hij het zegt.",
           "kind": "order",
           "items": [
             "De toezegging specifiek maken en vastleggen",
@@ -2682,13 +2682,13 @@ export default {
           "why": "Eerst maak je de afspraak scherp, dan geef je de ander de kans om te reageren, en pas daarna ga je openbaar naar de stuurgroep."
         },
         {
-          "q": "Welke signalen wijzen op een stil veto? Kies alle juiste antwoorden.",
+          "q": "Een afdeling kan een besluit tegenhouden zonder ooit nee te zeggen (een stil veto). Welke signalen wijzen daarop? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Besluiten klinken in het verslag anders dan in de kamer",
             "Een open bezwaar met argumenten",
             "Toezeggingen zonder naam en datum",
-            "Een manager die voor het besluit al begint",
+            "Een manager die al begint voordat het besluit genomen is",
             "Een afdeling die de resultaten deelt"
           ],
           "answers": [
@@ -2862,7 +2862,7 @@ export default {
           "why": "Elk onderdeel doet het beste voor zijn eigen getal, en het geheel betaalt de rekening."
         },
         {
-          "q": "Waarom keuren beide hoofden het A4 goed voordat het naar boven gaat?",
+          "q": "Twee afdelingshoofden worden het niet eens. Je zet beide standpunten op één A4 en legt dat voor aan hun gezamenlijke baas. Waarom keuren beide hoofden het A4 eerst goed?",
           "options": [
             "Omdat de baas het anders niet leest",
             "Omdat dat in de projectopdracht staat",
@@ -2906,7 +2906,7 @@ export default {
           "why": "Elke boodschap loopt door jouw filter, dus niemand hoort de ander rechtstreeks en elk beeld wordt gekleurd."
         },
         {
-          "q": "Een van de twee hoofden voelt zich verraden nadat je de keuze bij hun baas hebt neergelegd. Wat is de meest waarschijnlijke oorzaak?",
+          "q": "Twee afdelingshoofden waren het oneens en je legde de keuze op één A4 voor aan hun baas. Een van hen voelt zich nu verraden. Wat is de meest waarschijnlijke oorzaak?",
           "options": [
             "Je ging naar de baas zonder dat zij het A4 kenden",
             "Je hebt de keuze eerlijk met cijfers onderbouwd",
@@ -2930,10 +2930,10 @@ export default {
           "why": "Eerst zoek je of het zonder baas kan, dan leg je de keuze eerlijk vast, dan wordt het gedeeld en pas daarna gaat het omhoog."
         },
         {
-          "q": "Welke aanpakken maken het conflict tussen twee afdelingen erger? Kies alle juiste antwoorden.",
+          "q": "Twee afdelingen hebben ruzie over je project en de hoofden komen er niet uit. Welke aanpakken maken dat erger? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Beide hoofden het A4 laten goedkeuren",
+            "Beide hoofden je samenvatting laten goedkeuren",
             "Zonder de hoofden naar de baas stappen",
             "Pendelen tussen de kamers met boodschappen",
             "Een gedeeld getal gebruiken om te vergelijken"
@@ -3141,7 +3141,7 @@ export default {
           "why": "Rugdekking is bescherming tegen tegenwerking, plus zichtbaar belang."
         },
         {
-          "q": "Hoe sterk is Prosci’s bevinding over sponsoring?",
+          "q": "Adviesbureau Prosci meldt al jaren dat veranderingen met een actieve sponsor, de baas erachter, vaker slagen. Hoe sterk is dat bewijs?",
           "options": [
             "Bewezen in gecontroleerde experimenten",
             "Consistent in enquêtes van een adviesbureau",
@@ -3680,7 +3680,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat het betekent.",
+          "q": "Je herstart met je sponsor een project dat vastzit. Koppel elke term die daarbij valt aan wat hij betekent.",
           "kind": "match",
           "pairs": [
             [
@@ -3867,7 +3867,7 @@ export default {
       "said": "Wat je hoort in projecten: “Alles op die lijst is essentieel. Als we iets schrappen, heeft het hele project geen zin.”",
       "recall": [
         {
-          "q": "Het team heeft nog 40 werkdagen, en de must haves zijn geschat op 34 dagen. Volgens de DSDM-richtlijn van ongeveer 60% voor must haves: hoeveel dagen aan must haves schuif je door naar should have?",
+          "q": "Volgens de projectmethode DSDM gaat hooguit ongeveer 60% van je dagen naar wat echt moet (must have). Je hebt 40 werkdagen en 34 dagen aan must haves. Hoeveel dagen daarvan schuif je door naar should have, belangrijk maar niet noodzakelijk?",
           "options": [
             "18 werkdagen",
             "10 werkdagen",
@@ -3891,7 +3891,7 @@ export default {
           "why": "Kort en concreet: wat er in vier tot zes weken af moet, wie het doet en hoe je het elke week ziet."
         },
         {
-          "q": "Een sponsor zet bij elke wens “must have”. Wat zegt dat volgens MoSCoW over de planning?",
+          "q": "Met MoSCoW sorteer je wensen in moet, zou moeten, zou kunnen en nu niet. Een sponsor zet bij elke wens “must have” (moet). Wat zegt dat over de planning?",
           "options": [
             "Dat er meer budget nodig is",
             "Dat het team ambitieus is",
@@ -3925,7 +3925,7 @@ export default {
           "why": "Zonder vooraf afgesproken stopvoorwaarden blijft doorgaan de standaardkeuze, omdat stoppen op het moment zelf als falen voelt."
         },
         {
-          "q": "Na twee goede weken wil iemand het herstelritme loslaten. Wat doe je?",
+          "q": "Een vastgelopen project werkt tijdelijk in een strakker herstelritme, met extra korte controles. Na twee goede weken wil iemand daarmee stoppen. Wat doe je?",
           "options": [
             "Het herstel afronden als de afgesproken voorwaarden gehaald zijn",
             "Direct terug naar het normale ritme, want het gaat nu goed",
@@ -3938,7 +3938,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke taak aan de MoSCoW-categorie.",
+          "q": "Na een herstart sorteer je het resterende werk met MoSCoW: must, should, could en won’t have. Koppel elke taak aan de juiste groep.",
           "kind": "match",
           "pairs": [
             [
@@ -3946,11 +3946,11 @@ export default {
               "Must have"
             ],
             [
-              "Een betere meetopstelling die helpt maar niet nodig is",
+              "Een betere meetopstelling die veel helpt, maar het project werkt ook zonder, met moeite",
               "Should have"
             ],
             [
-              "Een extra rapport voor de directie",
+              "Een extra rapport voor de directie, aardig om te hebben maar met weinig effect",
               "Could have"
             ],
             [
@@ -3961,7 +3961,7 @@ export default {
           "why": "De categorie volgt uit wat er gebeurt als het werk wegvalt: geen resultaat, minder goed resultaat, niemand merkt het, of het hoort bij later."
         },
         {
-          "q": "Welke maatregelen horen bij een strakker herstelritme? Kies alle juiste antwoorden.",
+          "q": "Een vastgelopen project volg je een paar weken strakker dan normaal om het te herstellen. Welke maatregelen horen daarbij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een korte wekelijkse check met de sponsor",

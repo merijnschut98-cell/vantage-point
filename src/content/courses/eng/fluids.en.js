@@ -268,7 +268,7 @@ export default {
           why: 'In laminar flow f is simply 64 divided by the Reynolds number; wall roughness hardly matters then. Only in turbulent flow do you read f off the Moody chart.',
         },
         {
-          q: 'On a Moody chart, which two things do you need to read off the friction factor for turbulent flow?',
+          q: 'The Moody chart is a graph from which you read off the friction factor of a pipe. Which two things do you need to know to read it for turbulent (swirling) flow?',
           hint: 'Picture the chart: one number runs along the bottom, and each curve stands for a property of the pipe wall.',
           options: ['The Reynolds number and the relative roughness', 'The pump speed and the total length of the pipe', 'The liquid temperature and the number of bends', 'The flow in m³ per hour and the price of the pipe'],
           answer: 'The Reynolds number and the relative roughness',
@@ -296,12 +296,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each symbol with what it means in the friction formulas.',
+          q: 'These symbols appear in the formulas for friction in pipes. What does each mean?',
           kind: 'match',
           pairs: [
             ['f', 'Friction factor, a number without units'],
             ['L / D', 'Pipe length divided by inside diameter'],
-            ['ρ × v² / 2', 'Velocity head, expressed as pressure'],
+            ['ρ × v² / 2', 'The pressure that goes with the flow speed'],
             ['K', 'Number per fitting for the minor loss'],
           ],
           why: 'Together they make up the equations for straight pipe and for bends, valves and strainers.',
@@ -436,7 +436,7 @@ export default {
           why: 'Surge = density × wave speed × change in velocity, so a larger velocity change gives a larger surge. Plastic pipe has a slower wave, a lighter liquid a lower density, and slow closing damps the surge.',
         },
         {
-          q: 'In a pressure survey, a strainer shows 0.9 bar drop at design flow. Its datasheet gives 0.2 bar when clean. What do you conclude?',
+          q: 'You measure that a strainer costs 0.9 bar of pressure at normal flow. According to the maker it is 0.2 bar when clean. What do you conclude?',
           options: ['It is clogged: clean it and add a pressure-difference check', 'The datasheet is wrong; strainers in practice lose about 1 bar of pressure', 'The pump is too small for this circuit and must be replaced first', 'The strainer is fine: a higher drop just means it catches more dirt'],
           answer: 'It is clogged: clean it and add a pressure-difference check',
           why: 'More than four times the clean drop at the same flow means debris; a pressure-difference gauge across it tells operators when to clean.',
@@ -611,7 +611,7 @@ export default {
           why: 'In laminar flow the friction drop rises roughly in proportion to velocity: 20% more flow, about 20% more drop. The 44% (1.2²) applies to turbulent flow.',
         },
         {
-          q: 'Which statements about relieving a line that is too tight are right? Choose all that apply.',
+          q: 'A pipe is too tight: it loses too much pressure. Which statements about solutions are right? Choose all that apply.',
           kind: 'all',
           options: ['Two equal parallel lines do not lower the drop, because the total flow stays the same', 'A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'A smaller line costs less pumping energy', 'First measure the drop per section, so you tackle the real bottleneck'],
           answers: ['A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'First measure the drop per section, so you tackle the real bottleneck'],
@@ -628,7 +628,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term with what it means.',
+          q: 'These terms belong to choosing a pipe size and to thick products such as sauces. What does each mean?',
           kind: 'match',
           pairs: [
             ['Economic diameter', 'The diameter with the lowest life-cycle cost'],
@@ -770,7 +770,7 @@ export default {
           why: 'Hydraulic power = density × g × flow × head. At the same flow and density the power doubles with the head: it is not a square.',
         },
         {
-          q: 'A centrifugal pump runs at 40% of its best-efficiency flow, all year. What is the likely consequence?',
+          q: 'A centrifugal pump delivers only 40% of the flow it was built for (its BEP), all year. What is the likely consequence?',
           options: ['It runs at its most efficient point', 'More vibration, heating, and seal and bearing wear', 'Less wear, because it pumps far less than it was built for', 'No noticeable consequence for the pump'],
           answer: 'More vibration, heating, and seal and bearing wear',
           why: 'Far left of BEP, flow inside the pump becomes unstable and loads the shaft, seals and bearings.',
@@ -1077,19 +1077,19 @@ export default {
       said: 'What engineers say: “It’s hot condensate with a metre and a half of liquid above the pump. Of course it cavitates. Raise the tank.”',
       recall: [
         {
-          q: 'A pump draws from an open tank and starts to cavitate. Which change lowers the available NPSH even further?',
+          q: 'A pump draws from an open tank and starts to cavitate: vapour bubbles form. Which change gives the pump even less suction pressure (NPSHa)?',
           options: ['A higher liquid level in the suction tank', 'Hotter liquid in the suction tank', 'A wider, shorter suction pipe from the tank', 'Running the pump at a lower speed'],
           answer: 'Hotter liquid in the suction tank',
           why: 'Hotter liquid has a higher vapour pressure, which is subtracted in NPSHa.',
         },
         {
-          q: 'An installation with a pump below an open tank is checked for cavitation. Which condition must hold?',
+          q: 'A pump sits below an open tank. You want to be sure that it will not cavitate (form vapour bubbles). Which condition must then hold?',
           options: ['The vapour pressure of the liquid must stay above the pressure at the pump inlet', 'NPSHa above NPSHr, with a margin', 'NPSHr must stay above NPSHa', 'The suction pipe must be as narrow as possible so the liquid enters faster'],
           answer: 'NPSHa above NPSHr, with a margin',
           why: 'The installation must offer more suction head than the pump needs at that flow, and NPSHr already includes a 3% head loss.',
         },
         {
-          q: 'The liquid level in the suction tank of a pump is raised with a new filling line. Flow and speed stay the same. What happens to the NPSHa and the NPSHr?',
+          q: 'The level in a pump’s suction tank goes up, at the same flow and speed. What happens to the NPSHa, which the installation offers, and the NPSHr, which the pump needs?',
           options: ['NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself', 'NPSHa rises and NPSHr falls, because the pump asks for less with more liquid above it', 'NPSHa stays and NPSHr falls, because the need of the pump follows the level in the tank', 'NPSHa and NPSHr both stay, because the pump pulls in its liquid at whatever level'],
           answer: 'NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself',
           hint: 'Compare what the level changes with what the pump itself decides.',
@@ -1109,15 +1109,15 @@ export default {
           why: 'The vapour bubbles collapse further along the impeller: that gives noise, vibration, falling flow and head, and finally pits in the metal. Head does not rise, and churning against a closed valve is something else. The snapping shrimp does this on purpose: the bang of its closing claw comes from a vapour bubble. Blows like that eat your impeller.',
         },
         {
-          q: 'A pump has an NPSHr of 4.0 m at the duty flow and an NPSHa of 4.3 m at design. What is the best conclusion?',
-          options: ['The pump is safe, because NPSHa is above NPSHr', 'The pump needs a larger impeller right away', 'There is no risk as long as the pump does not crackle', 'The margin is thin: test at the lowest level and hottest day too'],
-          answer: 'The margin is thin: test at the lowest level and hottest day too',
+          q: 'At its normal flow a pump needs 4.0 m of suction head (NPSHr). By design the installation offers 4.3 m (NPSHa). What is the best conclusion?',
+          options: ['The pump is safe, because NPSHa is above what the pump needs', 'The pump needs a larger impeller right away', 'There is no risk as long as the pump does not crackle', 'The margin is thin: check lowest level and hottest day'],
+          answer: 'The margin is thin: check lowest level and hottest day',
           why: 'NPSHr is measured where the head has already dropped 3%, so a margin of a few percent is too little. The Hydraulic Institute suggests roughly 1.1 to 2 times NPSHr, and NPSHa must hold for the worst case, not for design.',
         },
       ],
       practice: [
         {
-          q: 'Match each term with what it means.',
+          q: 'These terms belong to the suction side of a pump. What does each mean?',
           kind: 'match',
           pairs: [
             ['NPSHr', 'Suction head the pump needs, from the maker’s curve; rises with flow'],
@@ -1240,7 +1240,7 @@ export default {
       said: 'What engineers say: “Forty-three percent wire to water and fifty percent more head than anyone needs. That pump house is a heater.”',
       recall: [
         {
-          q: 'How do you work out the wire-to-water efficiency of a pump system with a motor, a drive and a pump?',
+          q: 'A pump system has a motor, a variable speed drive and a pump, each with its own efficiency. How do you work out the efficiency of the whole system, from socket to water?',
           hint: 'Try it with round numbers: feed 100 units of electricity in and follow them through each part.',
           options: ['The average of the motor, drive and pump efficiencies', 'The pump efficiency, because motor and drive lose little', 'The product of the motor, drive and pump efficiencies', 'The lowest of the three efficiencies'],
           answer: 'The product of the motor, drive and pump efficiencies',
@@ -1265,9 +1265,9 @@ export default {
           why: 'More flow means more friction: the system curve climbs steeply, so the duty point moves to a higher head and the second pump adds much less.',
         },
         {
-          q: 'Put the saving options for a pump system in the order in which you usually tackle them.',
+          q: 'You want to bring down the energy use of a pump system. Put the steps in the usual order.',
           kind: 'order',
-          items: ['Switch off what is not needed, such as pumps running for nothing and open bypass lines', 'Remove system losses: valves open, strainers clean', 'Right-size: trim the impeller or use a smaller pump', 'Add speed control', 'Restore efficiency by refurbishing'],
+          items: ['Switch off what does not need to run, such as open bypass lines', 'Take out resistance in what keeps running: valves open, strainers clean', 'Fit the pump to that lower resistance: smaller, or trim the impeller', 'Follow whatever still varies in demand with speed control', 'Refurbish the speed-controlled pump that remains, to restore its efficiency'],
           why: 'First you stop wasting energy, then you make what remains more efficient. A speed drive on a pump that is oversized or throttled through a closed valve hides the problem instead of solving it.',
         },
         {
@@ -1281,10 +1281,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Which signs say a pump system deserves attention? Choose all that apply.',
+          q: 'Which signs say a pump system deserves attention? The BEP is the flow at which the pump runs most efficiently. Choose all that apply.',
           kind: 'all',
-          options: ['The pump runs 30% or more away from its BEP flow', 'Two parallel pumps both run close to their BEP', 'The delivered hydraulic power is over a fifth above the demand', 'The specific energy has stayed the same for years', 'The valve after the pump is fully open', 'The specific pumping energy rises month after month'],
-          answers: ['The pump runs 30% or more away from its BEP flow', 'The delivered hydraulic power is over a fifth above the demand', 'The specific pumping energy rises month after month'],
+          options: ['The pump runs 30% or more away from its BEP flow', 'Two parallel pumps both run close to their BEP', 'The pump gives the water over a fifth more power than is needed', 'The kWh per m³ pumped has stayed the same for years', 'The valve after the pump is fully open', 'The kWh per m³ pumped rises month after month'],
+          answers: ['The pump runs 30% or more away from its BEP flow', 'The pump gives the water over a fifth more power than is needed', 'The kWh per m³ pumped rises month after month'],
           why: 'The DOE sourcebook names a pump running 30% or more from its BEP and an imbalance above 20% as warning signs, and a rising specific energy shows drift over months. The other three point to a healthy system.',
         },
       ],
@@ -1724,10 +1724,10 @@ export default {
       said: 'What engineers say: “U is down a fifth since the last clean, and it’s the same plate pack. Don’t buy a chiller, plan a CIP.”',
       recall: [
         {
-          q: 'A counterflow exchanger has a temperature gap of 40 °C at one end and 10 °C at the other. How does its LMTD compare with the simple average of 25 °C?',
+          q: 'For a heat exchanger an engineer works with the log mean temperature difference (LMTD). At one end the difference is 40 °C, at the other 10 °C. How does the LMTD compare with the simple average, 25 °C?',
           options: ['Higher than 25 °C: the log mean leans toward the large gap', 'Lower than 25 °C: the log mean leans toward the small gap', 'Equal to 25 °C: the log mean is the simple average', 'Equal to 10 °C: the log mean follows the smallest gap'],
           answer: 'Lower than 25 °C: the log mean leans toward the small gap',
-          why: 'The LMTD here is about 21.6 °C. It lies below the simple average of 25 °C, as in the lesson’s example of 18.2 against 20.',
+          why: 'The LMTD here is about 21.6 °C. It lies below the simple average of 25 °C, because the log mean leans toward the small difference.',
         },
         {
           q: 'Which changes increase the area a heat exchanger needs at the same heat duty? Choose all that apply.',
@@ -1737,19 +1737,19 @@ export default {
           why: 'Q = U × A × LMTD: at the same duty a lower U or a smaller LMTD needs more area. Colder water, a higher U and dropping the margin all reduce the area needed.',
         },
         {
-          q: 'U calculated from plant data has slid from 4,000 to 3,000 W per m² per °C over three months, with the same flows. What is the best response?',
+          q: 'The U of a heat exchanger says how well it passes heat on. Plant data show U sliding from 4,000 to 3,000 over three months, at the same flows. What is the best response?',
           options: ['Replace the sensors, because U is a fixed value of the exchanger', 'Raise the product flow to scour the plates clean', 'Order a larger exchanger straight away', 'Treat it as fouling and plan the clean on the trend'],
           answer: 'Treat it as fouling and plan the clean on the trend',
           why: 'A steady fall in U at constant flows is the signature of fouling; the trend lets you clean before it hurts production.',
         },
         {
-          q: 'Why does a cooler designed for a 2 °C approach need far more area than one designed for 8 °C?',
+          q: 'The approach of a cooler is the smallest temperature difference between product and cooling water. Why does a cooler for a 2 °C approach need far more area than one for 8 °C?',
           options: ['The mean gap that drives the heat is smaller', 'Tight approaches need stainless steel plates', 'The cooling water must flow four times as fast', 'U is far lower at a tight approach'],
           answer: 'The mean gap that drives the heat is smaller',
           why: 'Q = U × A × LMTD: a smaller LMTD needs a larger A for the same duty.',
         },
         {
-          q: 'Match each quantity or term with what it means.',
+          q: 'These terms belong to designing a heat exchanger. What does each mean?',
           kind: 'match',
           pairs: [
             ['U', 'Heat transfer coefficient in W per m² per °C'],
@@ -1760,7 +1760,7 @@ export default {
           why: 'U and LMTD sit in Q = U × A × LMTD; the fouling resistance and the TEMA tables decide how much extra area a designer adds.',
         },
         {
-          q: 'A rating calculation at a 2 °C approach gives a U that swings strongly from day to day. What is the best explanation?',
+          q: 'From measurements you work out how well an exchanger passes heat on (U). Product and cooling water come within 2 °C of each other. The result swings strongly from day to day. What is the best explanation?',
           options: ['Fouling varies strongly from day to day, so U swings with the product', 'A correction factor above 1 on the LMTD, which changes with the flow from day to day', 'Sensors that are 0.5 °C off: at such a tight approach that makes U swing strongly', 'The U of an exchanger is not constant by nature, so swinging is normal'],
           answer: 'Sensors that are 0.5 °C off: at such a tight approach that makes U swing strongly',
           why: 'At a 2 °C approach an error of 0.5 °C is a quarter of the gap, and it feeds straight into the calculated U. Fouling changes slowly, over weeks, not from day to day.',
@@ -1798,7 +1798,7 @@ export default {
       title: 'Heat recovery and cleaning economics',
       pre: [
         {
-          q: 'A milk pasteuriser’s regeneration runs at 85%. The supplier offers extra plates to reach 93%. What does that mainly buy?',
+          q: 'Regeneration is recovering heat from milk that has already been pasteurised. A milk pasteuriser now reaches 85%. The supplier offers extra plates to reach 93%. What does that mainly buy?',
           options: ['Less heating and cooling, for more area and pressure drop', 'A shorter cleaning time between production runs', 'A higher pasteurisation temperature for the same milk', 'Less product held in the plant that is lost when it is cleaned'],
           answer: 'Less heating and cooling, for more area and pressure drop',
           why: 'More regeneration means the incoming milk arrives hotter at the heater and the outgoing milk arrives colder at the cooler; the price is plate area, pressure drop and hold-up.',
@@ -1896,7 +1896,7 @@ export default {
           why: 'All four recover heat that would otherwise be lost. Storage is needed when the hot and cold streams are not available at the same time.',
         },
         {
-          q: 'A pasteuriser has 90% regeneration, raw milk at 5 °C and a pasteurisation temperature of 75 °C. Which part of the temperature rise does the heater still have to supply?',
+          q: 'A pasteuriser recovers 90% of the heat from the outgoing milk (regeneration). Raw milk comes in at 5 °C and has to reach 75 °C. Which part of that rise does the heater still supply?',
           options: ['The first 10% of the rise, from 5 to 12 °C', 'The last 10% of the rise, from 68 to 75 °C', '90% of the rise, from 5 to 68 °C', 'The full rise from 5 to 75 °C: regeneration does not change the heater load'],
           answer: 'The last 10% of the rise, from 68 to 75 °C',
           why: '90% regeneration covers 90% of the 70 °C rise, from 5 to 68 °C. The heater only supplies the last 10%, from 68 to 75 °C.',
@@ -1914,16 +1914,16 @@ export default {
           why: 'Storage holds the heat until the cold stream needs it; without it the streams never meet.',
         },
         {
-          q: 'Which statements about extra regeneration in a milk pasteuriser with a plate exchanger are right? Choose all that apply.',
+          q: 'In a milk pasteuriser with a plate exchanger you want to recover more heat from the pasteurised milk. Which statements about that are right? Choose all that apply.',
           kind: 'all',
           options: ['More plates mean more area and more pressure drop', 'More regeneration reduces the product held up in the plant', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'With enough plates the efficiency goes above 100%', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
           answers: ['More plates mean more area and more pressure drop', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
           why: 'Extra regeneration saves on two sides, but costs plates, pressure drop and more product held up in the plant, and the pressure safety rule still holds. An efficiency above 100% does not exist.',
         },
         {
-          q: 'A plant has four heat recovery loops. What is the best first question on a walk?',
-          options: ['How many plates does an exchanger have, according to the drawing?', 'Can the recovery loops get one more exchanger, so more comes back?', 'Which recovery loop has the lowest regeneration efficiency on paper?', 'Which recovery exchangers are actually in service, and what temperature do they reach today?'],
-          answer: 'Which recovery exchangers are actually in service, and what temperature do they reach today?',
+          q: 'A plant recovers waste heat with exchangers in four places. What is the best first question on a walk round?',
+          options: ['How many plates does an exchanger have, according to the drawing?', 'Can more exchangers be added, so that more heat comes back?', 'Which place, on paper, recovers the smallest share of the heat in its stream?', 'Which exchangers are really in service, and what do they reach today?'],
+          answer: 'Which exchangers are really in service, and what do they reach today?',
           why: 'A typical failure is a recovery exchanger that fouled years ago and is now bypassed, while everyone thinks it works. Today’s measurements tell more than drawings and design values.',
         },
       ],
@@ -2071,10 +2071,10 @@ export default {
           why: 'Saturated steam at higher pressure condenses at a higher temperature (about 144 °C at 3 bar(g), 165 °C at 6 bar(g)).',
         },
         {
-          q: 'Which statements about flash steam are right? Choose all that apply.',
+          q: 'At a steam system you sometimes see puffs of vapour that are flash steam. Which statements about flash steam are right? Choose all that apply.',
           kind: 'all',
-          options: ['Flash steam means a steam trap is stuck open', 'It forms when hot condensate drops to a lower pressure and partly boils', 'Flash steam is clear for a few centimetres from the outlet', 'Flash steam forms with steam above 20 bar, not below', 'A vent on a condensate tank often shows some'],
-          answers: ['It forms when hot condensate drops to a lower pressure and partly boils', 'A vent on a condensate tank often shows some'],
+          options: ['Flash steam means a steam trap is stuck open', 'It forms when hot condensate drops to a lower pressure and partly boils', 'With flash steam you see nothing for the first few centimetres', 'Flash steam forms with steam above 20 bar, not below', 'Some often comes out of the vent of a condensate tank'],
+          answers: ['It forms when hot condensate drops to a lower pressure and partly boils', 'Some often comes out of the vent of a condensate tank'],
           why: 'From 7 bar(g) to the open air about 13% of the condensate boils off. Experts tell them apart by the look: live steam from a failed trap is clear at first, flash steam is white from the start, lazy and wet.',
         },
         {
@@ -2214,14 +2214,14 @@ export default {
           why: 'Evaporating 1 kg takes about 2,400 kJ, and a tower loses roughly 1% of its water per 6 °C of cooling. Twice the range removes twice the heat, so twice the water evaporates.',
         },
         {
-          q: 'A cooling tower goes from 2 cycles of concentration to 4, at the same evaporation. Roughly what happens to the blowdown?',
+          q: 'A cooling tower drains water (blowdown) to keep the salts in check. The cycles of concentration, how many times saltier the tower water is than fresh water, go from 2 to 4, at the same evaporation. Roughly what happens to the blowdown?',
           options: ['It halves, as the cycles double', 'It falls to about a third of its value', 'It stays the same, as the evaporation does', 'It doubles, as the cycles double'],
           answer: 'It falls to about a third of its value',
           why: 'Blowdown = evaporation / (cycles − 1). At 2 cycles the blowdown equals the evaporation, at 4 only a third of it: higher cycles save a lot of water, provided the water treatment can cope.',
         },
         {
-          q: 'A tower delivers cold water at 30 °C while the wet-bulb temperature is 21 °C. Its design approach is 4 °C. What do you conclude?',
-          options: ['Normal for a cooling tower on a warm day', 'The tower is fine, but the cycles of concentration are set too high', 'The water treatment is dosing far too many chemicals', 'The tower performs badly: check fill, fans and spray'],
+          q: 'A cooling tower can cool water at best to the wet-bulb temperature, 21 °C today. By design it stays 4 °C above that, but it delivers water at 30 °C. What do you conclude?',
+          options: ['Normal for a cooling tower on a warm day', 'The tower is fine, but its water has become far too salty', 'The water treatment is dosing far too many chemicals', 'The tower performs badly: check fill, fans and spray'],
           answer: 'The tower performs badly: check fill, fans and spray',
           why: 'An approach of 9 °C against a design of 4 °C means the tower is not doing its job: fouled fill, a failed fan or poor water distribution are typical causes.',
         },
@@ -2560,7 +2560,7 @@ export default {
           why: 'Cutting demand first avoids buying supply capacity for losses, and it is usually cheapest.',
         },
         {
-          q: 'A plant reads its consumption on a Saturday with production stopped. Which findings point to waste that the weekend test makes visible? Choose all that apply.',
+          q: 'A plant measures on a Saturday, with production stopped, what energy is being used. Which findings point to waste? Choose all that apply.',
           kind: 'all',
           options: ['The consumption per tonne of product at full production', 'Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'The payback time of a measure', 'Chillers and tower fans still running'],
           answers: ['Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'Chillers and tower fans still running'],

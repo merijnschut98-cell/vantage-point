@@ -51,6 +51,9 @@ export const markAndonIntroSeen = (state) => (andonIntroSeen(state) ? state : { 
 // Has he swiped a card on this device? Until then the deck shows the gesture once. Device-only (state.ui).
 export const swipeSeen = (state) => !!(state && state.ui && state.ui.swipeSeen === true);
 export const markSwipeSeen = (state) => (swipeSeen(state) ? state : { ...state, ui: { ...(state.ui || {}), swipeSeen: true } });
+// Has he turned a model card on this device? Until then the card shows "Tap to turn". Device-only (state.ui).
+export const turnSeen = (state) => !!(state && state.ui && state.ui.turnSeen === true);
+export const markTurnSeen = (state) => (turnSeen(state) ? state : { ...state, ui: { ...(state.ui || {}), turnSeen: true } });
 // The introduction lasts the visit to the home it started on: a redraw of that
 // home (sync after boot) keeps it; a subject switch or the next navigation away
 // from home (app.go) ends it. Session memory on the app object, never stored.

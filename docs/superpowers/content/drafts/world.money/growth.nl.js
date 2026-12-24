@@ -87,7 +87,7 @@ export default {
           why: 'A heeft twee keer zoveel economie om dezelfde schuld te dragen: als deel van het bbp is de schuld daar half zo groot. Over de rente zegt dat niet genoeg.',
         },
         {
-          q: 'Wat maakt de volumegroei van een land hoger? Kies alle juiste.',
+          q: 'Het CBS meldt hoeveel de economie in volume is gegroeid. Wat maakt zo’n volumecijfer hoger? Kies alle juiste.',
           kind: 'all',
           hint: 'Haal in gedachten de prijsverandering weg en kijk wat er overblijft.',
           options: ['Er rollen meer fietsen van de band tegen dezelfde prijs', 'Dezelfde fietsen worden 10 procent duurder', 'Een ziekenhuis behandelt meer patiënten', 'Benzine wordt duurder en er wordt evenveel getankt', 'Kappers knippen meer klanten voor hetzelfde bedrag'],
@@ -229,10 +229,10 @@ export default {
           why: 'De regel vraagt twee dalingen achter elkaar. Er zit een kwartaal met groei tussen. De grootte van de krimp speelt in de regel geen rol.',
         },
         {
-          q: 'Zet in volgorde wat er met het groeicijfer over 2023 gebeurde.',
+          q: 'Over de groei van de Nederlandse economie in 2023 kwam eerst een ander cijfer dan later. Zet in de goede volgorde wat er gebeurde.',
           kind: 'order',
           hint: 'Begin bij wat er in de economie zelf gebeurde, niet bij wat er werd gemeld.',
-          items: ['Het bbp daalt drie kwartalen op rij', 'Het CBS meldt over het hele jaar een kleine plus', 'Er komen meer gegevens over dat jaar binnen', 'Het jaarcijfer wordt bijgesteld tot een krimp'],
+          items: ['Het bbp daalt drie kwartalen op rij', 'Voor dat hele jaar meldt het CBS toch een kleine plus', 'Daarna komen er meer gegevens over dat jaar binnen', 'Met die gegevens wordt de plus alsnog een krimp'],
           why: 'Eerst was er de snelle raming. Pas later, met meer gegevens, werd de kleine plus een krimp van 0,6 procent.',
         },
         {
@@ -394,7 +394,7 @@ export default {
           why: 'Geen extra waarde per uur en geen hogere prijzen: dan gaat het geld van het deel voor winst naar het deel voor werk.',
         },
         {
-          q: 'Koppel elk begrip aan wat het meet.',
+          q: 'In een rapport over werk en loon staan drie begrippen. Koppel elk begrip aan wat het meet.',
           kind: 'match',
           hint: 'Let op waardoor er bij elk gedeeld wordt.',
           pairs: [
@@ -405,7 +405,7 @@ export default {
           why: 'De eerste deelt door uren, de tweede door het totale inkomen en de derde door het aantal werklozen.',
         },
         {
-          q: 'Een collega zegt: “De ene studie zegt dat lonen meegaan, de andere dat ze achterblijven. Eentje is dus fout.” Wat is de beste reactie?',
+          q: 'Een collega zegt: “De ene studie zegt dat de lonen gelijk opgaan met wat we per uur maken, de andere dat ze achterblijven. Eentje is dus fout.” Wat is de beste reactie?',
           kind: 'best',
           hint: 'Wat moet hetzelfde zijn voordat twee uitkomsten elkaar kunnen tegenspreken?',
           options: ['Neem voor het loon het gemiddelde van de twee', 'Kijk eerst welk loon en welke jaren elk meet', 'Kijk eerst wie voor elk onderzoek betaalde', 'Neem het nieuwste onderzoek, dat vervangt het oude'],
@@ -414,14 +414,14 @@ export default {
           why: 'Meet de een loonkosten en de ander cao-lonen, over andere jaren, dan kunnen beide kloppen. Dat kijk je dus eerst na. Wie betaalde is een goede vraag als ze hetzelfde meten en toch verschillen.',
         },
         {
-          q: 'Een vakbondslid zegt: “In Amerika is elk verband tussen productiviteit en loon weg.” Wat past bij wat Stansbury en Summers vonden?',
+          q: 'De economen Stansbury en Summers onderzochten of het loon in Amerika nog meebeweegt met de productiviteit. Een vakbondslid zegt: “Dat verband is helemaal weg.” Wat past bij wat zij vonden?',
           hint: 'Ze vonden twee dingen die tegelijk waar kunnen zijn.',
           options: ['Klopt, sinds 1973 beweegt het loon er niet meer mee', 'Klopt niet, loon en productiviteit groeiden even hard', 'Klopt, maar vooral bij de best betaalde werknemers', 'Het verband is er nog, maar toch ontstond een kloof'],
           answer: 'Het verband is er nog, maar toch ontstond een kloof',
           why: 'Meer productiviteit ging samen met meer loon. Andere krachten drukten het loon tegelijk, waardoor de afstand groeide.',
         },
         {
-          q: 'Bij een klant in de zorg gaan de lonen mee omhoog, al kost een wasbeurt evenveel tijd als vroeger. Welke verklaring past?',
+          q: 'In fabrieken wordt per uur steeds meer gemaakt en de lonen stijgen. Bij een klant in de zorg stijgen ze ook, al kost iemand wassen nog evenveel tijd als vroeger. Welke verklaring past?',
           hint: 'Kijk naar meer dan deze ene sector: wie zoekt er nog meer personeel?',
           options: ['Zorgpersoneel is per uur veel productiever geworden', 'De inflatie dwingt de sectoren tot hetzelfde loon', 'Anders stapt het personeel over naar beter betaald werk', 'De winst uit de zorg wordt over de lonen verdeeld'],
           answer: 'Anders stapt het personeel over naar beter betaald werk',
@@ -438,7 +438,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Hoe kan de arbeidsinkomensquote dalen terwijl de lonen in euro’s stijgen?',
+          q: 'De arbeidsinkomensquote (aiq) is het deel van al het verdiende inkomen dat naar werk gaat. Hoe kan die dalen terwijl de lonen in euro’s stijgen?',
           hint: 'Een quote is een deel van een geheel.',
           options: ['Omdat de aiq de lonen na belasting telt', 'Omdat de rest van het inkomen sneller kan stijgen', 'Omdat de aiq met de prijzen van vorig jaar rekent', 'Omdat zelfstandigen er niet in meetellen'],
           answer: 'Omdat de rest van het inkomen sneller kan stijgen',
@@ -561,11 +561,11 @@ export default {
           why: 'Hier en nu gaat over de huidige inwoners, later over volgende generaties en elders over de gevolgen buiten Nederland.',
         },
         {
-          q: 'Een directeur zegt: “Bijna 85 procent is tevreden, dus met de brede welvaart zit het goed.” Wat mist hij?',
-          hint: 'Tevredenheid is één onderdeel. Kijk naar de andere kant van het beeld.',
-          options: ['Dat de inkomens in Nederland laag zijn binnen de EU', 'Dat natuur, contact en vertrouwen onder druk staan', 'Dat tevredenheid geen onderdeel is van brede welvaart', 'Dat de monitor vooral het bbp per inwoner meet'],
-          answer: 'Dat natuur, contact en vertrouwen onder druk staan',
-          why: 'De monitor over 2025 liet beide zien. Tevredenheid telt wel mee, en de inkomens zijn juist hoog.',
+          q: 'Het CBS meet brede welvaart: hoe het met mensen gaat, ook los van geld. Een directeur zegt: “Bijna 85 procent is tevreden, dus met de brede welvaart zit het goed.” Wat ziet hij over het hoofd?',
+          hint: 'Tevredenheid is één onderdeel. Welke andere horen erbij?',
+          options: ['Dat de inkomens in Nederland laag zijn binnen de EU', 'Dat natuur en vertrouwen toch onder druk kunnen staan', 'Dat tevredenheid geen onderdeel is van brede welvaart', 'Dat de monitor vooral het bbp per inwoner meet'],
+          answer: 'Dat natuur en vertrouwen toch onder druk kunnen staan',
+          why: 'Eén goed cijfer zegt niets over de andere delen. De CBS-monitor over 2025 zag veel tevredenheid, maar ook te veel stikstof en minder sociaal contact en vertrouwen. Tevredenheid telt wel mee, en de inkomens zijn juist hoog.',
         },
         {
           q: 'Een klant vraagt of het in Nederland goed gaat. Wat is de beste samenvatting van de monitor van 2026?',
@@ -577,7 +577,7 @@ export default {
           why: 'Het goede nieuws klopt, maar alleen dat noemen laat de zorgen over natuur en volgende generaties weg.',
         },
         {
-          q: 'Een wethouder wil één welvaartscijfer voor zijn gemeente. Wat is het beste bezwaar van voorstanders van een dashboard?',
+          q: 'Een wethouder wil alles over hoe het met de gemeente gaat samenvoegen tot één cijfer. Anderen willen de cijfers los naast elkaar zien, op een dashboard. Wat is hun beste bezwaar tegen dat ene cijfer?',
           kind: 'best',
           hint: 'Vergelijk de twee vormen uit de les: wat heeft de ene nodig en de andere niet?',
           options: ['De weging is een keuze die als feit kan overkomen', 'Sommige onderdelen van welvaart zijn nog slecht gemeten', 'Een samengesteld cijfer mag niet openbaar worden', 'Een gemeente heeft te weinig inwoners voor een cijfer'],
@@ -586,7 +586,7 @@ export default {
           why: 'Hij wil één cijfer, en juist daarin raakt de weging verstopt. Gebrekkige metingen raken een dashboard ook, dus daarmee kies je niet tussen de twee. Dat bezwaar is goed als de vraag is of je welvaart al kunt meten.',
         },
         {
-          q: 'De totaalscore van je klant stijgt, terwijl de klachten flink toenemen. Wat doe je?',
+          q: 'Je klant telt een paar cijfers, waaronder klachten, op tot één totaalscore. Die score stijgt, terwijl de klachten flink toenemen. Wat doe je?',
           hint: 'Wat kan een optelling verbergen?',
           options: ['Je rapporteert de score, want die is zo afgesproken', 'Je haalt de klachten eruit, dan blijft de score zuiver', 'Je wacht een kwartaal om te zien of het toeval is', 'Je toont de delen erbij en bespreekt de weging'],
           answer: 'Je toont de delen erbij en bespreekt de weging',
@@ -602,7 +602,7 @@ export default {
           why: 'Lucht en zorg horen bij brede welvaart, niet bij het bbp. Over verdeling of toekomstige groei zegt dit voorbeeld niets.',
         },
         {
-          q: 'Een collega zegt: “Schaf het bbp dan maar af.” Wat is een sterke reden om het te houden?',
+          q: 'Een collega moppert op het bbp, het bekende cijfer voor de economie van een land: “Schaf het maar af.” Wat is een sterke reden om het te houden?',
           hint: 'Waar is de maat wel voor gemaakt?',
           options: ['Het meet hoe tevreden mensen met hun leven zijn', 'Het houdt al rekening met schade aan het milieu', 'Het meet productie volgens internationale afspraken', 'Het laat zien hoe inkomens in een land verdeeld zijn'],
           answer: 'Het meet productie volgens internationale afspraken',

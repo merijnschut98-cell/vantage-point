@@ -120,7 +120,7 @@ export default {
           "why": "The expert owns how it works; you own how the work gets done and whether it serves the goal."
         },
         {
-          "q": "Which split is right?",
+          "q": "You lead a technical project with experts. Who decides the scope, meaning what the project delivers, and who decides the technical solution?",
           "options": [
             "Scope belongs to the experts, the solution to you and the sponsor",
             "Scope and solution both belong to the supplier",
@@ -154,7 +154,7 @@ export default {
           "why": "You burn credibility on ground you can’t hold, and neglect the planning and the people meanwhile."
         },
         {
-          "q": "You are asked to lead a robot-cell project and you have never worked with robots. Which view of your role fits a director?",
+          "q": "You lead a robot-cell project and have never worked with robots. You want to work like a film director, who does not operate the camera himself. Which view of your role fits that?",
           "options": [
             "Learn the robot technology fast enough to judge the engineers’ work",
             "Leave the goal to the engineers and keep the minutes",
@@ -390,7 +390,7 @@ export default {
           "why": "“I’m asking to understand the risk” and “what does that mean for the date?” keep the question on your role."
         },
         {
-          "q": "What is fake humility?",
+          "q": "A project lead who does not know a field asks the experts many questions. What makes such humility fake?",
           "options": [
             "Asking but never learning, so experts keep repeating themselves",
             "Asking so few questions that experts assume you already know it",
@@ -430,7 +430,7 @@ export default {
           "why": "Fake humility is asking without learning, so the same question comes back and nothing is built. Asking why, writing answers down and asking about consequences are real humility."
         },
         {
-          "q": "Match each term to what it means.",
+          "q": "These four habits help when you work in a field you do not know. Which description goes with each?",
           "kind": "match",
           "pairs": [
             [
@@ -609,7 +609,7 @@ export default {
       "said": "What you hear in projects: “He doesn’t know a transformer from a toaster, but if he says it’s handled, it’s handled.”",
       "recall": [
         {
-          "q": "In the trust equation of Maister, Green and Galford, what sits below the line, dividing everything else?",
+          "q": "In a well-known equation for trust, three things sit above the line and one below it, which shrinks the rest. What sits below?",
           "hint": "Think of an adviser you did not trust, although they knew their field.",
           "options": [
             "Credibility, what you say and know",
@@ -654,7 +654,7 @@ export default {
           "why": "Trust comes back through kept promises, not through explanations."
         },
         {
-          "q": "A team member brings you bad news about a delay. Which reaction builds the safety that the trust equation calls intimacy?",
+          "q": "A team member tells you something is delayed. You want people to keep bringing you bad news because they feel safe with you. What do you do?",
           "options": [
             "Ask first who is to blame for the delay",
             "Thank them for telling you and ask how you can help",
@@ -667,7 +667,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You want experts to take you seriously. Which description goes with each of these four things?",
           "kind": "match",
           "pairs": [
             [
@@ -687,7 +687,7 @@ export default {
               "Chasing what you promised and reporting back"
             ]
           ],
-          "why": "The four names fit the four parts of how trust is built: belief, kept promises, the divider and visible proof."
+          "why": "Being believed and doing what you say build trust, and follow-up makes that visible. Self-orientation works the other way: the more you seem focused on yourself, the less the rest counts."
         },
         {
           "q": "Which of these damage trust with experts? Select all that apply.",
@@ -896,7 +896,7 @@ export default {
           "why": "The supplier’s goal, such as finishing on budget, isn’t always the client’s goal. And you stay accountable for the risk picture: you delegate tasks, not answering for it."
         },
         {
-          "q": "An expert says: “We’ll skip that test, it’s technical.” What is the better reading?",
+          "q": "An expert in your project says: “We’ll skip that test, it’s a technical thing.” What kind of choice is this really?",
           "options": [
             "A purely technical choice, so leave it to him",
             "A time-cost-risk trade-off for the accountable person to decide",
@@ -920,7 +920,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You lead a project and want to keep track of roles, risks and choices. Which description goes with each?",
           "kind": "match",
           "pairs": [
             [
@@ -1114,7 +1114,7 @@ export default {
       "recall": [
         {
           "lintOk": "A familiar project sequence (goals, stakeholders and reviews) as an alternative to the five question areas.",
-          "q": "What are the five areas of the question set, in order?",
+          "q": "Before you promise a date on an unfamiliar project, you check five things. Which list is that, in an order where each builds on the one before?",
           "options": [
             "Budget, resources, milestones, quality, communication",
             "Goals, stakeholders, constraints, methods, reviews",
@@ -1125,7 +1125,7 @@ export default {
           "why": "Each builds on the one before: you can’t estimate without knowing the scope and the assumptions."
         },
         {
-          "q": "Which half of the scope question matters most?",
+          "q": "You ask a client what the project does and does not include. Which half of that question prevents the most misunderstandings?",
           "options": [
             "What is explicitly not included",
             "What the full scope will cost",
@@ -1147,18 +1147,18 @@ export default {
           "why": "One-on-one, people name worries they’d keep to themselves in front of a senior colleague."
         },
         {
-          "q": "What causes most delays in projects outside your field, according to the lesson?",
+          "q": "On a project outside your field, work often stands still while the experts do nothing wrong. What usually causes this?",
           "options": [
             "Technology that turns out not to work",
             "Experts who underestimate their work",
-            "Dependencies nobody owned",
+            "Dependencies that nobody owned or chased",
             "Too many meetings and status reports eating up time"
           ],
-          "answer": "Dependencies nobody owned",
+          "answer": "Dependencies that nobody owned or chased",
           "why": "The work often waits on something from another party that nobody was chasing."
         },
         {
-          "q": "The robot supplier can only test the cell after the client has laid a new power cable. Which area of the question set does this fall under?",
+          "q": "The robot supplier can only test the cell after the client has laid a new power cable. What kind of item is this for your plan?",
           "options": [
             "Dependency: the work waits on something from someone else",
             "Assumption: something treated as true without proof",
@@ -1188,7 +1188,7 @@ export default {
           "why": "Separate questions, a look at similar jobs and “what worries you” bring out real risks. A group answer follows the senior voice, and “Any risks?” invites a quick no."
         },
         {
-          "q": "Match each term to what it means.",
+          "q": "At the start of a project you write down these four things. Which description goes with each?",
           "kind": "match",
           "pairs": [
             [
@@ -1378,7 +1378,7 @@ export default {
           "why": "Imagined hindsight makes it easier to name causes; writing alone first keeps it honest."
         },
         {
-          "q": "In the 1989 study Klein cites, roughly how many more reasons did people come up with when they imagined the event had already happened?",
+          "q": "A team imagines that something has already failed and then thinks of why. In a 1989 study this produced more reasons. About how many more?",
           "options": [
             "About 80% more",
             "About 30% more",
@@ -1443,7 +1443,7 @@ export default {
           "why": "A single point of failure is one part, person or supplier whose failure stops everything. A spare route or a second plant takes that risk away."
         },
         {
-          "q": "Match each term to what it means.",
+          "q": "You test a plan without knowing the technology. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -1680,7 +1680,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You want to check an expert’s estimate without judging his work. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -1888,7 +1888,7 @@ export default {
         },
         {
           "lintOk": "Other useful question sets (owner and blocker, repeated why, scope and sign-off) that do not lead to date, cost and risk.",
-          "q": "An expert uses jargon you don’t follow. Which three questions turn it into a project consequence?",
+          "q": "An expert uses jargon you do not follow. Which three questions do you ask to hear how it affects the project?",
           "options": [
             "Who owns it, what does it need, where is it stuck?",
             "Why, why and why again, until you reach the root cause?",
@@ -1935,7 +1935,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "An expert explains something to you in jargon. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -1958,13 +1958,13 @@ export default {
           "why": "Each of these is a step between a specialist’s sentence and a plain consequence you can pass on."
         },
         {
-          "q": "Put the steps of translating an expert’s jargon in order.",
+          "q": "An expert explains something in jargon and you have to pass it on to the sponsor. Put your steps in order.",
           "kind": "order",
           "items": [
-            "Paraphrase the point in plain words",
-            "Check: “Have I got that right?”",
-            "Ask what it means for date, cost and risk",
-            "Explain it back as you would tell the sponsor"
+            "First restate the point in plain words",
+            "Let the expert confirm or correct those plain words",
+            "After that, ask what the point means for date, cost and risk",
+            "Finally, explain point and consequences back, as to the sponsor"
           ],
           "why": "You restate and check first, then ask for the consequence, then explain the result back so the expert can fix it."
         }
@@ -2124,7 +2124,7 @@ export default {
       "said": "What you hear in projects: “Just trust us, we’ve done this before.” And the answer: “I do. Show me the test anyway.”",
       "recall": [
         {
-          "q": "What do you verify when you can’t judge the method?",
+          "q": "An expert does work whose content you cannot judge. What do you check instead?",
           "options": [
             "The expert’s CV and the references from his previous projects",
             "Nothing more; trust is enough with a good expert",
@@ -2158,7 +2158,7 @@ export default {
           "why": "Check hardest where a mistake hurts most; spot-check the routine."
         },
         {
-          "q": "When should you agree the checks with experts?",
+          "q": "You want a second person to check the experts’ important work. When do you agree these checks with them?",
           "options": [
             "After the first problem",
             "At the start, as routine",
@@ -2182,7 +2182,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You cannot judge all of the experts’ work yourself. Which description goes with each way of checking?",
           "kind": "match",
           "pairs": [
             [
@@ -2384,7 +2384,7 @@ export default {
         },
         {
           "lintOk": "Schedule figures and contract wording are real points of dispute; the lesson says the gap usually sits in judgements.",
-          "q": "Where do most expert disagreements sit?",
+          "q": "Two experts disagree about a technical choice. Where does such a disagreement usually sit?",
           "options": [
             "In judgements and assumptions",
             "In facts that can be checked",
@@ -2432,7 +2432,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You help experts who disagree to reach a choice. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -2683,7 +2683,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "Experts are short of time and need to stay motivated. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -2903,7 +2903,7 @@ export default {
         },
         {
           "lintOk": "A sudden rise in meetings is a warning sign a colleague might name; it is not one of the three red flags.",
-          "q": "Which of the three red flags is the strongest after months of building?",
+          "q": "A software supplier has been building for months. Which signal should worry you most?",
           "options": [
             "No demo of anything working",
             "Weeks of “almost done” reports",
@@ -2911,7 +2911,7 @@ export default {
             "Vague answers to direct questions"
           ],
           "answer": "No demo of anything working",
-          "why": "Working results can’t be faked in a live demo; their absence after months says a lot."
+          "why": "Working results can’t be faked in a live demo, so their absence after months says a lot. “Almost done” is a warning too, but those are words; a demo shows what is really there."
         },
         {
           "q": "You spot one red flag in a project, for example a demo that keeps being postponed. What is the right response?",
@@ -2938,7 +2938,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "Without knowing the technology you want to see whether a project is in trouble. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -3129,8 +3129,8 @@ export default {
       "recall": [
         {
           "lintOk": "Too coarse is a believable objection to a percentage, but a yes-or-no milestone is coarser still; the lesson says it is an opinion.",
-          "q": "Why is percent complete a weak measure outside your field?",
-          "hint": "Picture a supplier telling you a part is 70% done. What would you want to ask?",
+          "q": "A supplier reports that a part is 70% done. You cannot judge the work yourself. Why does such a percentage tell you little?",
+          "hint": "Suppose you had to check it yourself. What would you look at?",
           "options": [
             "It is too coarse to base a decision on",
             "A percentage says nothing about cost",
@@ -3189,7 +3189,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You want to know whether the experts’ work is really done. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -3399,7 +3399,7 @@ export default {
           "why": "From his shareholder letter for 2016 (published 2017): wait for 90% and you’re usually too slow. For a one-way door you slow down anyway."
         },
         {
-          "q": "How should you escalate?",
+          "q": "A decision goes beyond what you may decide and has to go to the sponsor. How do you bring it to them?",
           "options": [
             "Late, once you are sure there really is a problem",
             "With the expert in the room to explain it",
@@ -3410,7 +3410,7 @@ export default {
           "why": "Early keeps options open; a recommendation saves the sponsor’s thinking time."
         },
         {
-          "q": "Which advice about communicating a decision fits Pfeffer’s rule to show up in powerful fashion?",
+          "q": "You have to announce a decision. Jeffrey Pfeffer, who writes about power, advises coming across as strong. What do you do?",
           "options": [
             "Start with an apology so people don’t feel overruled",
             "State it calmly and firmly, without undercutting it",
@@ -3434,7 +3434,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "In a project decisions have to be made, sometimes by you and sometimes higher up. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -3644,7 +3644,7 @@ export default {
           "why": "Barbara Minto: senior readers decide from the first lines whether to read on."
         },
         {
-          "q": "You have to announce a decision that not everyone will like. What do Pfeffer’s 7 Rules of Power suggest?",
+          "q": "You have to announce a decision that not everyone likes. What does Jeffrey Pfeffer, who writes about power and influence, advise?",
           "options": [
             "Announce it plainly and confidently, without over-explaining",
             "Apologise first, to keep people on your side",
@@ -3691,7 +3691,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You write a message to the people around your project. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -3883,7 +3883,7 @@ export default {
       "said": "What you hear in projects: “You’ll pick it up as you go.” Faster if you plan it.",
       "recall": [
         {
-          "q": "Day 45 of your 30-60-90 plan on a grid project. Which activity fits that phase best?",
+          "q": "You are learning a new field with a 90-day plan in which each month has its own goal. You are on day 45 of a grid project. Which activity fits best?",
           "options": [
             "Building your list of the ten core words",
             "Reading the contract and the tender carefully for the first time",
@@ -3941,7 +3941,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You start in a field you do not know. Which description goes with each term?",
           "kind": "match",
           "pairs": [
             [

@@ -143,7 +143,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term with what it means.",
+          "q": "Two parties are negotiating an assignment. Which explanation goes with which term from such a negotiation?",
           "kind": "match",
           "pairs": [
             [
@@ -321,7 +321,7 @@ export default {
       "said": "What you hear in projects: “Before we go in: what do we do if they say no?”",
       "recall": [
         {
-          "q": "What is the ZOPA?",
+          "q": "Before a price talk your colleague says: “Let’s hope there is a ZOPA.” What does he mean by ZOPA?",
           "hint": "Think about what has to be true before you both want to sign.",
           "options": [
             "Your opening offer minus your own walk-away point, in euros",
@@ -391,7 +391,7 @@ export default {
           "why": "Your walk-away point comes from your own alternative, so that goes first. Only with the other side’s limit added can you see whether there is a zone in which an agreement is possible."
         },
         {
-          "q": "Match each term with what it means.",
+          "q": "You are preparing a negotiation about your price. Which explanation goes with which term?",
           "kind": "match",
           "pairs": [
             [
@@ -590,7 +590,7 @@ export default {
           "why": "It makes people miss trades across issues that would leave both sides better off."
         },
         {
-          "q": "You are negotiating a renewal with purchasing. Which question fits investigative negotiation, rather than testing a position?",
+          "q": "You are negotiating a renewal with purchasing and want to learn what is going on at their end, not just test their position. Which question fits?",
           "options": [
             "“Is this really the best price you can give us on this job?”",
             "“How long will this price stay open for us?”",
@@ -603,7 +603,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each line of the preparation sheet with what goes on it.",
+          "q": "Before a negotiation you fill in a sheet with four lines. What goes on each line?",
           "kind": "match",
           "pairs": [
             [
@@ -626,17 +626,17 @@ export default {
           "why": "Each line says something different: the issues are what you talk about, the target where you want to go, the walk-away point where you stop and your BATNA what you do then."
         },
         {
-          "q": "You are preparing what you can give that costs you little and is worth a lot to the other side. Which of these fit? Select all that apply.",
+          "q": "Before a negotiation you look for things to give that cost you little and are worth a lot to the client. Which of these fit? Select all that apply.",
           "kind": "all",
           "options": [
             "Lowering your bottom line",
-            "A shorter final report",
+            "A shorter final report, as they have little time to read",
             "A flexible start date",
             "Extra days of work with no invoice",
             "A handover to their planner"
           ],
           "answers": [
-            "A shorter final report",
+            "A shorter final report, as they have little time to read",
             "A flexible start date",
             "A handover to their planner"
           ],
@@ -783,7 +783,7 @@ export default {
       "said": "What you hear in projects: “They need us more than they let on. What does it cost them if we’re gone?”",
       "recall": [
         {
-          "q": "A client says: “You are 15% more expensive than the competition.” What is your value proposition in this talk?",
+          "q": "A client says: “You are 15% more expensive than the competition.” You want to answer with your value proposition. What do you explain then?",
           "hint": "Hear the remark from his side. What is he really asking you?",
           "options": [
             "What you offer that he can’t easily get elsewhere, in his own terms",
@@ -806,7 +806,7 @@ export default {
           "why": "It uses a real fact about their situation. The others rely on a lie, a threat or hiding something."
         },
         {
-          "q": "You are the weaker side. Which move gives your weakness away for nothing?",
+          "q": "In a negotiation you are weaker than the client. Which move shows it and gets you nothing in return?",
           "options": [
             "Asking what happens to their project if your team is not there",
             "Naming what your team knows that a new firm would have to learn",
@@ -841,7 +841,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term with what it means.",
+          "q": "Even from a weak position you can do something. Which explanation goes with which term?",
           "kind": "match",
           "pairs": [
             [
@@ -1066,7 +1066,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term with what it means.",
+          "q": "In a price talk both sides name numbers. Which explanation goes with which term?",
           "kind": "match",
           "pairs": [
             [
@@ -1259,7 +1259,7 @@ export default {
           "why": "The condition ties your step to one of theirs, so nothing is given for free."
         },
         {
-          "q": "You open at 30 days. You then make three concessions of 4, 2 and 1 days. At how many days do you end after all three?",
+          "q": "You offer a job of 30 days of work. In the talk you give ground three times: 4 days, then 2 and then 1 more. How many days are left?",
           "options": [
             "13 days",
             "23 days",
@@ -1323,7 +1323,7 @@ export default {
           "why": "A conditional concession has the form “if you…, then I…”. The discount in one go and the vague “I’ll see what I can do” ask for nothing back."
         },
         {
-          "q": "Match each term with what it means.",
+          "q": "In a price talk you give ground step by step. Which explanation goes with which term?",
           "kind": "match",
           "pairs": [
             [
@@ -1496,7 +1496,7 @@ export default {
           "why": "Because the sides value issues differently, both can end up with their top priority."
         },
         {
-          "q": "You want to learn what the client values most without asking him directly. What do you do, following the MESO idea?",
+          "q": "You want to learn what the client values most without asking him directly. What can you best do?",
           "hint": "Ask what you could read from his reaction under each option.",
           "options": [
             "Offer one strong package and scale it back step by step when he objects",
@@ -1505,10 +1505,10 @@ export default {
             "Offer two or three packages that are worth the same to you"
           ],
           "answer": "Offer two or three packages that are worth the same to you",
-          "why": "Multiple equivalent simultaneous offers. The other side’s choice shows what it values."
+          "why": "This is called a MESO: several packages of equal value at once. What the other side picks or rejects shows what matters to them."
         },
         {
-          "q": "You score issues in points. Package A gives you 40 points on the fee, 20 on the scope and 10 on the start date. Package B gives you 30 on the fee and 25 on the scope. How many points must the start date give you in B for both packages to be worth the same to you?",
+          "q": "You give points for what a package is worth to you. Package A gets 40 for the fee, 20 for the scope and 10 for the start date. Package B gets 30 and 25 for fee and scope. What must the start date score in B for the same total?",
           "options": [
             "10 points",
             "15 points",
@@ -1533,7 +1533,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term with what it means.",
+          "q": "In a negotiation over several issues you meet these terms. Which explanation goes with which term?",
           "kind": "match",
           "pairs": [
             [
@@ -1556,11 +1556,11 @@ export default {
           "why": "Distributive is about dividing a fixed amount, integrative about making it bigger. Logrolling is the engine of that and a MESO is the form in which you offer packages at once."
         },
         {
-          "q": "You are building packages for the client. Put the steps in the right order.",
+          "q": "You want to offer a client a few packages that are equally good for you. Put the steps in the right order.",
           "kind": "order",
           "items": [
             "Give each issue a score for yourself",
-            "Estimate the other side’s scores",
+            "Estimate what those same issues are worth to the other side",
             "Build packages with the same total for you",
             "Put two or three packages forward at once"
           ],
@@ -1710,7 +1710,7 @@ export default {
       "said": "What you hear in projects: “Help me understand where that deadline comes from.”",
       "recall": [
         {
-          "q": "Fisher and Ury give three steps against a hard tactic. Which order is right?",
+          "q": "The other side uses a hard trick to pressure you. Fisher and Ury, who wrote about negotiating, advise three steps. Which sequence is right?",
           "options": [
             "Recognise it, ignore it, then wait for him to stop by himself",
             "Recognise it, name it openly, then play the same tactic back",
@@ -1721,7 +1721,7 @@ export default {
           "why": "Once a tactic is named and its fairness questioned, it usually loses its force."
         },
         {
-          "q": "Midway through, the client suddenly raises his demand and you feel yourself getting angry. What do you do when you “go to the balcony”?",
+          "q": "Midway through, the client suddenly raises his demand and you feel yourself getting angry. Your colleague told you beforehand: “Go to the balcony then.” What do you do?",
           "hint": "Think about what anger does to your next sentence.",
           "options": [
             "You step back in your mind, so you don’t react on impulse",
@@ -1744,7 +1744,7 @@ export default {
           "why": "An open how or what question that asks them to solve your problem. The others can be answered with yes or no."
         },
         {
-          "q": "What is the main caveat when you use Voss’s tools with a client?",
+          "q": "You want to use the conversation techniques from Chris Voss’s book with a regular client. What is the main caveat?",
           "options": [
             "They work mainly when both sides speak English as their first language, or the nuance is lost",
             "They begin to work once the client already knows and recognises Voss’s techniques",
@@ -1757,7 +1757,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each move with the tool it belongs to.",
+          "q": "These are four techniques for a difficult conversation. Which move belongs to which technique?",
           "kind": "match",
           "pairs": [
             [
@@ -1780,7 +1780,7 @@ export default {
           "why": "Mirroring repeats the last words, labelling names the feeling, a calibrated question starts with what or how, and going to the balcony is taking distance."
         },
         {
-          "q": "Which of these statements about Voss’s tools are true? Select all that apply.",
+          "q": "Chris Voss wrote a book with conversation techniques, such as repeating someone’s last words. Which statements about it are true? Select all that apply.",
           "kind": "all",
           "options": [
             "It has been tested extensively in business deals with regular clients",
@@ -2000,7 +2000,7 @@ export default {
           "why": "First you know what the request serves, then you set out the options with their price. The client chooses, and only then do you write down the choice so the agreement stands."
         },
         {
-          "q": "Match each term with what it means.",
+          "q": "During a project more and more work gets added. Which explanation goes with which term?",
           "kind": "match",
           "pairs": [
             [
@@ -2191,9 +2191,9 @@ export default {
           "why": "It tells you what the comparison is: a budget, another quote, or a target. The others give ground or pressure before you know."
         },
         {
-          "q": "Which is a lever other than price that you can trade against a lower total?",
+          "q": "A client wants a lower total. You want to keep your day rate, and you only lower the total if you get something in return. What can you ask for?",
           "options": [
-            "Removing the scope section from the proposal",
+            "Dropping the description of the scope from your proposal",
             "Dropping your change request process for this client",
             "Faster payment terms or a longer commitment",
             "Doing the extra work in the weekends instead"
@@ -2204,7 +2204,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term with what it means.",
+          "q": "A buyer wants you to get cheaper. Which explanation goes with which word from such a talk?",
           "kind": "match",
           "pairs": [
             [
@@ -2227,15 +2227,15 @@ export default {
           "why": "Fee pressure is normal and often comes from purchasing’s savings target. Rate integrity keeps your price believable, and the payment terms are a lever you can trade."
         },
         {
-          "q": "Purchasing says you are too expensive. Put your steps in the order in which you take them.",
+          "q": "Purchasing says you are too expensive. Put in order what you do, from their remark to your answer on paper.",
           "kind": "order",
           "items": [
             "Ask what they are comparing your rate with",
             "Show what the result is worth to them",
-            "Hold your rate and let the scope move",
-            "Write your answer short and sure"
+            "Stick to your rate and then propose less work",
+            "Put that proposal in writing, short and sure"
           ],
-          "why": "First you find out which problem you are solving, then you set out the value. After that you move the scope and hold the rate, and write it short and sure."
+          "why": "First you find out what they compare you with, then you set out the value. After that you offer less work at the same rate, and you write that down short and sure."
         }
       ],
       "situation": {
@@ -2366,14 +2366,14 @@ export default {
       "said": "What you hear in projects: “Let’s write down what we each need, so we both know what happens if it slips.”",
       "recall": [
         {
-          "q": "Your quote assumes “access to the line on measurement days”. What is that in your proposal?",
+          "q": "In your proposal you write: “We get access to the production line on measurement days.” What kind of sentence is that?",
           "options": [
             "A guess at what the analysis will probably deliver, written down in advance",
             "A promise from the client to pay your invoices on time",
             "A list of the methods the team wants to use per phase",
-            "A written condition your price depends on"
+            "A written condition that your price depends on"
           ],
-          "answer": "A written condition your price depends on",
+          "answer": "A written condition that your price depends on",
           "why": "If the condition fails, the written assumption is the basis for a change request."
         },
         {
@@ -2389,7 +2389,7 @@ export default {
           "why": "Without them, rounds of comments can go on forever."
         },
         {
-          "q": "You know the client’s data is a risk to the plan. When is the best moment to agree on dependencies and acceptance?",
+          "q": "You know that late data from the client can break your plan. When is it best to agree what the client delivers and when your work counts as done?",
           "options": [
             "After the first problem appears, so it is concrete",
             "Early, when goodwill is at its highest",
@@ -2413,7 +2413,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term with what it means.",
+          "q": "A proposal for a client project often contains these four things. Which explanation goes with each?",
           "kind": "match",
           "pairs": [
             [
@@ -2650,18 +2650,18 @@ export default {
       ],
       "practice": [
         {
-          "q": "An assumption failed and you are going into the conversation. Put the steps in the right order.",
+          "q": "The client’s data came late, so an assumption in your proposal no longer holds. Put the steps of the talk about it in order.",
           "kind": "order",
           "items": [
-            "Agree on what happened, using the change log",
-            "Say which part of the cause is yours",
-            "Discuss the options",
+            "Agree together on what happened, using your change log",
+            "Say which part of that cause is yours",
+            "Discuss the possible solutions",
             "Confirm the chosen solution in writing"
           ],
           "why": "First what happened is settled, and naming your own share makes it easier for the other side. Then you choose an option, and you put the choice in writing so nobody is surprised."
         },
         {
-          "q": "Match each term with what it means.",
+          "q": "Halfway through a project it turns out to be more work than agreed. Which explanation goes with which term?",
           "kind": "match",
           "pairs": [
             [
@@ -2670,7 +2670,7 @@ export default {
             ],
             [
               "Forecast",
-              "An expectation you report already in week three"
+              "An expectation you report early in the project"
             ],
             [
               "Overrun",
@@ -2822,7 +2822,7 @@ export default {
       "said": "What you hear in projects: “I can do that, but then something else has to move. Which one?”",
       "recall": [
         {
-          "q": "What is the order of William Ury’s positive no?",
+          "q": "William Ury describes the “positive no”: refusing in three parts, so the relationship stays good. What is the order?",
           "options": [
             "No, Yes, No",
             "Yes, No, Yes",
@@ -2868,7 +2868,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term with what it means.",
+          "q": "A colleague asks for something that does not fit your week. Which explanation goes with which term?",
           "kind": "match",
           "pairs": [
             [
@@ -3061,7 +3061,7 @@ export default {
           "why": "It sits between passive (giving way) and aggressive (pushing at the other’s expense)."
         },
         {
-          "q": "What is the line-crossing illusion?",
+          "q": "After a talk in which you asked for or refused something, you may fall for the “line-crossing illusion”. What mistake is that?",
           "hint": "Compare how hard you thought you sounded with how others heard it.",
           "options": [
             "Believing you came across as too passive when others actually saw you as pushy",
@@ -3084,7 +3084,7 @@ export default {
           "why": "The five modes are placed on how much you pursue your own goals and how much the other’s."
         },
         {
-          "q": "Which line follows “appreciation without deference”?",
+          "q": "A client has sent you data, but part is still missing. Which line thanks him without making yourself small and asks for what you need?",
           "options": [
             "“Sorry to take up your time; I know you’re far busier than me.”",
             "“You probably know best, but maybe we could look at it once more together?”",
@@ -3127,7 +3127,7 @@ export default {
           "why": "Sorry, maybe, just and “if that’s okay” water down your message. “This won’t work” and “My proposal is Tuesday” put the position first."
         },
         {
-          "q": "Match each writing rule with what you do with it.",
+          "q": "Four writing rules help you sound clear and respectful in business writing. What do you do for each rule?",
           "kind": "match",
           "pairs": [
             [
@@ -3294,7 +3294,7 @@ export default {
       "said": "What you hear in projects: “Can I add one thing from the data before we decide?”",
       "recall": [
         {
-          "q": "Which three things do you prepare and keep apart when you disagree with someone senior?",
+          "q": "You disagree with a manager and are preparing what to say. Which three things do you keep apart?",
           "options": [
             "Fact, view, request",
             "View, emotion, request",
@@ -3352,7 +3352,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each part with an example sentence.",
+          "q": "You tell a manager that you disagree, in three parts. Which sentence belongs to which part?",
           "kind": "match",
           "pairs": [
             [
@@ -3585,7 +3585,7 @@ export default {
           "why": "First the other person hears it from you, then you describe both options together. Then someone with more authority decides, and you close by carrying out the decision."
         },
         {
-          "q": "Match each term with what it means.",
+          "q": "You and a client cannot agree. Which explanation goes with which technique for getting there?",
           "kind": "match",
           "pairs": [
             [

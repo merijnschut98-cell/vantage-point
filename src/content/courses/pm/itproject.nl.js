@@ -121,14 +121,14 @@ export default {
           hint: 'Vraag je af wat een requirement beter moet maken.',
         },
         {
-          q: 'Welke van deze is een niet-functionele eis?',
+          q: 'Een eis zegt wat het systeem doet (functioneel) of hoe goed het dat doet (niet-functioneel). Welke van deze is niet-functioneel?',
           options: [
-            'Het orderscherm opent binnen 2 seconden bij 50 gebruikers tegelijk',
+            'Het orderscherm opent binnen 2 seconden, ook bij 50 gebruikers tegelijk',
             'Het systeem blokkeert een batch die kwaliteit nog niet heeft vrijgegeven voor verzending',
             'Het systeem laat de planner de orders van morgen per lijn zien, met hun materialen',
             'Het systeem maakt automatisch een werkorder aan zodra een klantorder binnenkomt',
           ],
-          answer: 'Het orderscherm opent binnen 2 seconden bij 50 gebruikers tegelijk',
+          answer: 'Het orderscherm opent binnen 2 seconden, ook bij 50 gebruikers tegelijk',
           why: 'Het zegt hoe goed het systeem werkt (snelheid onder belasting), niet wat het doet. De andere drie beschrijven functies.',
         },
         {
@@ -143,7 +143,7 @@ export default {
           why: 'Alleen deze geeft een meetbaar resultaat onder vaste voorwaarden, dus een test kan zeggen: geslaagd of gezakt.',
         },
         {
-          q: 'Waarom beschrijf je het to-be-proces voordat je requirements schrijft?',
+          q: 'Voor een nieuw systeem beschrijf je eerst hoe het werk straks moet lopen (het to-be-proces). Waarom doe je dat voordat je de eisen opschrijft?',
           options: [
             'Omdat de leverancier het to-be-proces nodig heeft om de licentieprijs te berekenen',
             'Zodat de requirements het nieuwe werk volgen, niet de oude schermen',
@@ -177,7 +177,7 @@ export default {
             'Het to-be-proces beschrijven, stap voor stap',
             'Per stap vragen wat het systeem moet doen',
             'De eis zo opschrijven dat je hem kunt toetsen',
-            'De eis een nummer en een bron geven',
+            'De toetsbare eis een nummer en een bron geven',
           ],
           why: 'Eerst moet duidelijk zijn hoe het werk loopt, dan volgt per stap wat het systeem moet doen. Daarna maak je de eis toetsbaar en geef je hem een nummer en een bron, zodat je later kunt nagaan waar hij vandaan komt.',
         },
@@ -338,7 +338,7 @@ export default {
         },
         {
           lintOk: 'In de praktijk telt de stem van een manager vaak als bewijs van een Must; de les vraagt naar de go-live.',
-          q: 'Wat is de toetsvraag voor een Must have?',
+          q: 'Je deelt de wensen voor een nieuw systeem in bij Must, Should, Could en Won’t have. Met welke vraag toets je of een wens echt een Must have is?',
           hint: 'Vraag bij elk antwoord: kan iets dat hierop ja scoort toch gemist worden?',
           options: [
             'Als dit ontbreekt, stellen we de go-live dan uit?',
@@ -351,7 +351,7 @@ export default {
         },
         {
           lintOk: 'Wie leveranciers kent denkt aan geld per requirement; de lijst is er voor de afspraak met de gebruikers.',
-          q: 'Waarom gaat een Won’t have this time toch op de lijst?',
+          q: 'Je deelt wensen in bij Must, Should, Could en Won’t have. Waarom zet je een wens die er nu niet in komt (Won’t have this time) toch op de lijst?',
           hint: 'Bedenk waar de lijst voor dient, behalve de bouwers vertellen wat ze moeten maken.',
           options: [
             'Omdat de leverancier per regel op de requirementslijst rekent',
@@ -399,14 +399,14 @@ export default {
           why: 'De Must-toets is of de go-live moet wachten. Een Should heeft een omweg, een Could valt als eerste af, en een Won’t have komt er bewust niet in en staat toch op de lijst.',
         },
         {
-          q: 'Een MES-team sorteert zijn lijst en trekt een streep onder de laatste regel die voor de go-live klaar moet zijn. Wat is die streep?',
+          q: 'Een MES-team zet zijn eisen op volgorde van belang en trekt in die lijst de MVP-lijn. Wat zegt die lijn?',
           options: [
-            'De MVP-lijn: alles erboven moet klaar zijn voor go-live',
-            'De Won’t-have-lijn: wat eronder staat wordt afgeschreven',
-            'De prijslijn: wat erboven staat betaalt de leverancier',
-            'De sprintgrens: wat erboven staat is voor de eerste sprint',
+            'Wat erboven staat, moet klaar zijn om live te kunnen gaan',
+            'Wat eronder staat, wordt voorgoed van de lijst geschrapt',
+            'Wat erboven staat, betaalt de leverancier binnen zijn prijs',
+            'Wat erboven staat, wordt in de eerste sprint gebouwd',
           ],
-          answer: 'De MVP-lijn: alles erboven moet klaar zijn voor go-live',
+          answer: 'Wat erboven staat, moet klaar zijn om live te kunnen gaan',
           why: 'De MVP-lijn is de streep in de gesorteerde lijst. Alles erboven moet klaar zijn om live te kunnen; wat eronder staat kan later komen en is niet daarmee afgeschreven.',
         },
         {
@@ -622,7 +622,7 @@ export default {
         },
         {
           lintOk: 'Een rapport dat niet past is in de praktijk een van de meest gevraagde aanpassingen; het is geen terechte reden.',
-          q: 'Een metaalbedrijf bekijkt na de fit-to-standardworkshops 15 gaten die om maatwerk vragen. Welk gat is het meest waarschijnlijk een terechte reden daarvoor?',
+          q: 'Een metaalbedrijf legt een nieuw softwarepakket naast zijn werk en vindt 15 punten waarop het niet past. Voor welk punt is eigen code (maatwerk) het meest waarschijnlijk terecht?',
           options: [
             'De planners maken de weekplanning in hun eigen Excel-lijst',
             'De controller rekent de kostprijs al jaren op zijn manier uit',
@@ -634,7 +634,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een kunststofverwerker vindt in zijn nieuwe SaaS-ERP een gat bij het goedkeuren van een werkorder. Welke antwoorden uit de fit-gapanalyse zijn mogelijk? Kies alle juiste antwoorden.',
+          q: 'Een kunststofverwerker moet zijn klant later digitaal kunnen laten zien wie elke werkorder goedkeurde. Zijn nieuwe SaaS-ERP keurt anders goed dan hij nu doet: een gat. Welke antwoorden uit de fit-gapanalyse kunnen dat gat dichten? Kies alle juiste antwoorden.',
           options: [
             'Het gat laten staan en de gebruikers een omweg op papier geven',
             'Het eigen proces aanpassen aan de standaard van het pakket',
@@ -648,11 +648,11 @@ export default {
             'Een uitbreiding naast het systeem laten bouwen',
             'Maatwerk laten bouwen: eigen code in het systeem',
           ],
-          why: 'Voor elk gat zijn vier antwoorden: het proces aanpassen, configuratie, een uitbreiding naast het systeem of maatwerk. Een gat laten staan met een omweg op papier is geen van de vier.',
+          why: 'Voor een gat zijn er vier antwoorden: het proces aanpassen, configuratie, een uitbreiding naast het systeem of maatwerk. Een omweg op papier is geen van de vier en laat ook niets digitaals achter.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een team richt een nieuw softwarepakket in voor zijn bedrijf. Koppel elk begrip aan wat het betekent.',
           pairs: [
             [
               'Configuratie',
@@ -668,7 +668,7 @@ export default {
             ],
             [
               'Design authority',
-              'Kleine groep die beslist over gaten, met de kosten over de levensduur',
+              'Kleine groep die beslist waar het pakket niet past, met oog op de kosten over de levensduur',
             ],
           ],
           why: 'Configuratie is een instelling die de leverancier ondersteunt en dus updates overleeft; maatwerk is eigen code die steeds opnieuw getest moet worden. De sandbox is het oefensysteem waarin gebruikers de standaard zien werken, en de design authority weegt de kosten over de hele levensduur.',
@@ -730,7 +730,7 @@ export default {
       title: 'Vaste datum, flexibele scope',
       pre: [
         {
-          q: 'Het oude ERP van een netbeheerder verliest op 31 december zijn ondersteuning, dus de go-live moet daarvoor. Halverwege loopt de leverancier vier weken achter. Wat is meestal de verstandigste knop?',
+          q: 'Het oude ERP van een netbeheerder verliest op 31 december zijn ondersteuning, dus de go-live moet daarvoor. Halverwege loopt de leverancier vier weken achter. Wat kun je dan meestal het beste doen?',
           options: [
             'De go-live toch naar maart schuiven en de oude leverancier betalen voor extra ondersteuning',
             'Meer consultants aan het team toevoegen zodat het toch op tijd past',
@@ -880,7 +880,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Een netbeheerder legt de keten uit van zijn werkordersysteem. Koppel elke maat aan wat hij betekent.',
+          q: 'Een netbeheerder voert een nieuw systeem voor werkorders in. Koppel elk voorbeeld uit dat project aan het begrip dat erbij past.',
           pairs: [
             [
               'De go-live van het nieuwe systeem',
@@ -903,7 +903,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een project heeft een vaste datum en een vast budget en loopt vier weken achter. Welke maatregelen passen bij de aanpak van DSDM? Kies alle juiste antwoorden.',
+          q: 'Een project heeft een vaste datum en budget en loopt vier weken achter. De eisen zijn verdeeld in Must, Should en Could. Welke maatregelen passen bij de agile aanpak DSDM? Kies alle juiste antwoorden.',
           options: [
             'De Coulds uit de planning halen',
             'De Shoulds laten vallen als de Coulds niet genoeg zijn',
@@ -919,14 +919,14 @@ export default {
           why: 'DSDM zet tijd en geld vast en laat de scope meebewegen: eerst vallen de Coulds, dan de Shoulds. Een vervolgrelease maakt dat geloofwaardig. De datum schuiven of het budget verhogen draait de aanpak om.',
         },
         {
-          q: 'Een netbeheerder moet volgens de wet elk kwartaal een rapport aan de toezichthouder sturen. Het project loopt vier weken achter. Hoe behandel je dat rapport in de scope?',
+          q: 'Een netbeheerder moet van de wet elk kwartaal een rapport aan de toezichthouder sturen. Het nieuwe systeem moet dat maken, maar het project loopt vier weken achter. Welke plek krijgt het rapport in de scope?',
           options: [
-            'Als vaste kern: een Must die niet onder de reserve valt',
-            'Als Could: de reserve is er juist voor dit soort tegenvallers',
+            'Als Must die blijft staan, ook als je andere eisen schrapt',
+            'Als Could, want die eisen vallen als eerste bij een tegenvaller',
             'Als Should: een omweg kan de eerste maanden volstaan',
             'Als Won’t have: het rapport kan in een vervolgrelease komen',
           ],
-          answer: 'Als vaste kern: een Must die niet onder de reserve valt',
+          answer: 'Als Must die blijft staan, ook als je andere eisen schrapt',
           why: 'Wat de wet of de toezichthouder eist, kan niet meebewegen en is dus nooit een Could. De reserve bestaat uit de Coulds, het deel dat zonder gevolgen kan vallen.',
         },
       ],
@@ -978,7 +978,7 @@ export default {
       title: 'Bouwen, kopen of huren: SaaS en wie wat doet',
       pre: [
         {
-          q: 'Een bakkerijgroep kiest een SaaS-ERP. Het abonnement kost zo’n € 137.000 per jaar. De implementatiepartner offreert € 350.000 om het in te richten. Wat is het gebruikelijke patroon?',
+          q: 'Een bakkerijgroep kiest een SaaS-ERP. Het abonnement kost zo’n € 137.000 per jaar en de implementatiepartner offreert € 350.000 om het in te richten. Hoe verhoudt inrichten zich meestal tot het abonnement?',
           options: [
             'Inrichten kost ongeveer evenveel als een paar jaar abonnement',
             'Inrichten kost maar een klein deel van één jaar abonnement',
@@ -1366,14 +1366,14 @@ export default {
           why: 'Gewichten die je kiest na het zien van de scores, bevoordelen meestal de optie die iemand al wilde.',
         },
         {
-          q: 'Welke vraag is het nuttigst bij een referentiebezoek?',
+          q: 'Voordat je een softwarepakket kiest, bezoek je een bedrijf dat het al gebruikt. Welke vraag levert daar het meeste op?',
           options: [
             'Hoeveel gebruikers en vestigingen hebben jullie nu op het systeem?',
             'Zijn jullie tevreden over de software en over de leverancier?',
             'Welke versie van de software draaien jullie op dit moment?',
-            'Wat zou je anders doen, en hoe ging de go-live?',
+            'Wat zouden jullie nu anders doen, en hoe ging de go-live?',
           ],
-          answer: 'Wat zou je anders doen, en hoe ging de go-live?',
+          answer: 'Wat zouden jullie nu anders doen, en hoe ging de go-live?',
           why: 'Die haalt lessen en problemen boven. “Zijn jullie tevreden?” levert meestal een beleefd ja op.',
         },
         {
@@ -1389,7 +1389,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een voedingsbedrijf kiest een MES-leverancier. Welke situaties maken van de beoordelingsmatrix een versiering? Kies alle juiste antwoorden.',
+          q: 'Een voedingsbedrijf kiest een MES-leverancier met een scoretabel van criteria en gewichten. In welke situaties is die tabel alleen nog voor de vorm? Kies alle juiste antwoorden.',
           options: [
             'De criteria en gewichten staan vast voordat de voorstellen worden geopend',
             'De IT-directeur heeft al een favoriet voordat de scores binnen zijn',
@@ -1575,7 +1575,7 @@ export default {
           hint: 'Reken eerst de deeltijduren van alle key users om naar voltijdmaanden.',
         },
         {
-          q: 'Een directeur vergelijkt twee ERP-offertes en kijkt alleen naar de prijs van de licentie of het abonnement. Welke maat past beter?',
+          q: 'Een directeur vergelijkt twee ERP-offertes en kijkt alleen naar de prijs van de licentie of het abonnement. Waar kan hij beter op vergelijken?',
           options: [
             'De licentieprijs per gebruiker per maand, keer het aantal gebruikers',
             'De kosten van de implementatiepartner, inclusief reiskosten',
@@ -1626,7 +1626,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Een metaalbewerker rekent de totale kosten van een SaaS-ERP door. Koppel elke kostenpost aan wat hij is.',
+          q: 'Een metaalbewerker rekent uit wat een SaaS-ERP in totaal gaat kosten. Koppel elk begrip uit die berekening aan wat het is.',
           pairs: [
             [
               'Backfill',
@@ -2072,7 +2072,7 @@ export default {
           why: 'Oude en nieuwe systemen moeten een tijd met elkaar praten, en het project duurt langer. Dat is de prijs van een kleiner risico.',
         },
         {
-          q: 'Wat is de les van de go-live van Hershey in 1999?',
+          q: 'Chocoladefabrikant Hershey ging in 1999 live met nieuwe systemen en kreeg daarna grote problemen met leveren. Welke les over de planning van een go-live leer je hieruit?',
           options: [
             'Gebruik altijd een big bang om de pijn kort te houden',
             'Gebruik nooit één systeem voor orders en voorraad',
@@ -2084,7 +2084,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Een zuivelgroep bereidt een invoering voor. Koppel elke omschrijving aan het begrip.',
+          q: 'Een zuivelgroep voert nieuwe software in. Koppel de twee systemen en de twee projectfasen aan hun omschrijving.',
           pairs: [
             [
               'Het bedrijfssysteem voor orders, inkoop, voorraad en kosten',
@@ -2289,14 +2289,14 @@ export default {
           why: 'Reconciliatie vergelijkt ook de aantallen per magazijn: een totaal kan kloppen terwijl de voorraad op de verkeerde plek staat.',
         },
         {
-          q: 'Welke hiervan is stamdata?',
+          q: 'Stamdata zijn de basisgegevens die lang hetzelfde blijven en door veel orders worden gebruikt. Welke hiervan hoort daarbij?',
           options: [
-            'Een stuklijst van een product',
+            'Een stuklijst van een eindproduct',
             'Een open klantorder voor volgende week',
             'De voorraad op een pallet in het magazijn',
             'Een onbetaalde factuur van een leverancier',
           ],
-          answer: 'Een stuklijst van een product',
+          answer: 'Een stuklijst van een eindproduct',
           why: 'Stamdata zijn vaste gegevens die veel orders gebruiken. Open orders, voorraad en facturen zijn open posten op de dag van de go-live.',
         },
         {
@@ -2312,7 +2312,7 @@ export default {
           why: 'IT kan laten zien wat er mis is, maar alleen inkoop, engineering en planning weten welke data klopt.',
         },
         {
-          q: 'Wat doe je bij de afstemming?',
+          q: 'Na het laden van data in een nieuw systeem volgt de afstemming, ook wel reconciliatie. Wat doe je dan?',
           hint: 'Bedenk wat de business moet zien voordat ze de nieuwe data vertrouwt.',
           options: [
             'De data een tweede keer laden om zeker te weten dat alles is aangekomen',
@@ -2414,7 +2414,7 @@ export default {
       title: 'Het cutover-weekend',
       pre: [
         {
-          q: 'In een go-liveweekend is het oude systeem zo nodig in 10 uur teruggezet. De eerste ploeg begint maandag om 06:00. Waarom noemt het cutoverdraaiboek een moment waarna je niet meer teruggaat?',
+          q: 'Je stapt in een weekend over op een ander systeem. Teruggaan naar het oude kost 10 uur, en maandag om 06:00 begint de eerste ploeg. Waarom spreek je vooraf een tijdstip af waarna je niet meer teruggaat?',
           options: [
             'Daarna zou terugzetten niet op tijd klaar zijn en zou nieuw werk verloren gaan',
             'Omdat de leverancier na dat moment een flinke extra vergoeding rekent voor het werk',
@@ -2506,7 +2506,7 @@ export default {
       said: 'Wat je om 02:00 in een cutovernacht hoort: “We zijn te ver om nog te stoppen. Gewoon doordrukken.”',
       recall: [
         {
-          q: 'De go/no-go van zaterdag zegt nee. Een paar lijnen draaiden die ochtend en noteerden hun productie op papier. Het plan zegt hoe het oude systeem weer aan gaat. Wat ontbreekt nog?',
+          q: 'Zaterdag valt het besluit dat het nieuwe systeem niet live gaat. Een paar lijnen draaiden die ochtend en schreven hun productie op papier. In het plan staat al hoe het oude systeem weer aangaat. Wat ontbreekt nog?',
           options: [
             'Wie de papieren notities van het weekend in het nieuwe systeem zet, en wanneer',
             'Wie het oude systeem bevroren houdt tot er een nieuwe datum is, en hoe lang',
@@ -2540,7 +2540,7 @@ export default {
           why: 'Tegen vooraf afgesproken criteria. De partner heeft belang bij doorgaan, dus die adviseert maar beslist niet.',
         },
         {
-          q: 'Het draaiboek noemt zondag 08:00 het point of no return. Wat betekent dat voor een probleem dat daarna opduikt?',
+          q: 'In het draaiboek voor het go-liveweekend is zondag 08:00 het point of no return. Wat betekent dat voor een probleem dat daarna opduikt?',
           options: [
             'Je zet het oude systeem terug, ook als dat de eerste ploeg op maandag kost',
             'Je pauzeert het nieuwe systeem tot de leverancier de oorzaak heeft gevonden',
@@ -2575,7 +2575,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Zaterdag staat de go/no-go bij een snackfabrikant gepland. Welke zaken horen in de criteria of in het gesprek? Kies alle juiste antwoorden.',
+          q: 'Zaterdag beslist een snackfabrikant of het nieuwe systeem echt live gaat (de go/no-go). Welke van deze punten zijn een goede reden om ja of nee te zeggen? Kies alle juiste antwoorden.',
           options: [
             'De afstemming van voorraad en open orders valt binnen de tolerantie',
             'Het weekend is al begonnen, dus we zijn te ver om nog te stoppen',
@@ -3047,7 +3047,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een kunststofverwerker kiest testers voor de UAT. Welke uitspraken over key users kloppen? Kies alle juiste antwoorden.',
+          q: 'Een kunststofverwerker zoekt testers voor de gebruikerstest (UAT) van een nieuw systeem en vraagt de key users. Wat klopt er over key users? Kies alle juiste antwoorden.',
           options: [
             'Ze zijn ervaren medewerkers van een afdeling',
             'Ze komen van de partner en kennen de configuratie',
@@ -3231,7 +3231,7 @@ export default {
           why: 'Prioriteit volgt meestal de ernst, maar een datum, zoals een lancering bij een klant, kan hem verhogen.',
         },
         {
-          q: 'Waarom draai je na een oplossing een regressietest?',
+          q: 'Een fout die bij het testen is gevonden, is hersteld. Waarom draai je daarna ook een regressietest?',
           hint: 'Vergelijk met het hertesten van het defect zelf: waarom heeft een team beide nodig?',
           options: [
             'Om te controleren of de oplossing echt werkt voor de vastgelegde bevinding',
@@ -3243,7 +3243,7 @@ export default {
           why: 'De hertest controleert de oplossing; de regressietest controleert de rest.',
         },
         {
-          q: 'Wie moet het laatste woord hebben over de ernst van een bevinding?',
+          q: 'Een key user vindt in de gebruikerstest een fout. Partner en klant zijn het oneens over hoe ernstig die is. Wie moet daarover het laatste woord hebben?',
           options: [
             'De partner, omdat die de oplossing moet bouwen',
             'De proceseigenaar aan de kant van de klant',
@@ -3485,11 +3485,11 @@ export default {
           hint: 'Stel je een training voor na de go-live, als het echte systeem draait. Welke redenen gelden dan nog?',
           options: [
             'Omdat het echte systeem te traag is als veel mensen tegelijk inloggen',
-            'Zodat oefenorders nooit met echte mengen, op data die per sessie wordt teruggezet',
+            'Zodat oefenorders niet tussen de echte komen en je de data per sessie kunt terugzetten',
             'Omdat de leverancier per trainingssessie in het live systeem een vergoeding rekent',
             'Omdat het echte systeem pas in het go-liveweekend wordt aangezet',
           ],
-          answer: 'Zodat oefenorders nooit met echte mengen, op data die per sessie wordt teruggezet',
+          answer: 'Zodat oefenorders niet tussen de echte komen en je de data per sessie kunt terugzetten',
           why: 'Een kopie met je eigen data geeft betekenis zonder risico, en terugzetten geeft elke groep dezelfde start.',
         },
         {
@@ -3727,19 +3727,19 @@ export default {
           why: 'Zolang het oude systeem beschrijfbaar is, gaan sommige mensen ernaar terug. Na de periode archiveer je.',
         },
         {
-          q: 'Wat is de beste aanpak voor gebruikers die het nieuwe systeem niet gebruiken?',
+          q: 'Na de go-live werkt een deel van de gebruikers nog niet in het nieuwe systeem. Wat is de beste aanpak?',
           options: [
             'Het oude systeem op de allereerste dag blokkeren, wat hun redenen ook zijn',
-            'Opzoeken in de data, vragen waarom, oplossen, dan een einddatum',
+            'In de data opzoeken wie het zijn, vragen waarom, dat oplossen en pas dan een einddatum zetten',
             'Eerst het gebruik bij de ploegleiders afdwingen en de rest laten volgen',
             'Een verplichte e-learning laten volgen en daarna de toegang tot het oude systeem sluiten',
           ],
-          answer: 'Opzoeken in de data, vragen waarom, oplossen, dan een einddatum',
+          answer: 'In de data opzoeken wie het zijn, vragen waarom, dat oplossen en pas dan een einddatum zetten',
           why: 'Eerst luisteren vindt de echte problemen; een datum zorgt dat de oude manier echt stopt.',
         },
         {
           kind: 'all',
-          q: 'Een kabelfabriek kijkt acht weken na de go-live naar gebruiksdata. Welke gegevens horen daarbij? Kies alle juiste antwoorden.',
+          q: 'Acht weken na de go-live wil een kabelfabriek weten of mensen het nieuwe systeem echt gebruiken. Welke gegevens laten dat zien? Kies alle juiste antwoorden.',
           options: [
             'Het deel van de productie dat binnen de ploeg is teruggemeld',
             'De tevredenheid van de directie over het systeem',

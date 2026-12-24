@@ -135,7 +135,7 @@ export default {
           why: 'Ja, nee en “op één pagina na” zijn alle drie een antwoord. Bij de andere twee staat het antwoord er ook, maar pas in de tweede zin. De eerste gaat over Ruud of over jouw avond.',
         },
         {
-          q: 'In je opname hoor je: “Nou, kijk, de laatste test is gelukt, dus we halen het.” Hoe zeg je het de tweede keer tegen je manager?',
+          q: 'Je manager wil weten of jullie de datum halen. In je proefopname hoor je jezelf: “Nou, kijk, de laatste test is gelukt, dus we halen het.” Hoe zeg je het de tweede keer?',
           hint: 'Stel dat ze na vier woorden doorloopt. Met welke versie weet ze genoeg?',
           options: [
             '“De laatste test is gelukt, dus we halen het.”',
@@ -149,7 +149,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke vraag zit er waarschijnlijk achter? Koppel.',
+          q: 'Je werkt als consultant bij een klant en iemand stelt je deze vragen. Wat wil diegene waarschijnlijk eigenlijk weten?',
           kind: 'match',
           hint: 'Denk bij elke vraag aan het moment waarop iemand hem stelt. Waar maakt hij zich zorgen over?',
           pairs: [
@@ -255,13 +255,13 @@ export default {
       said: 'Wat je in een overleg hoort: “Oké, dat vind je. Maar waar heb je dat dan gezien?”',
       recall: [
         {
-          q: 'Iemand vraagt: “Moeten we de klant echt elke week bellen?” Zet het antwoord in de volgorde van PREP.',
+          q: 'Iemand vraagt: “Moeten we de klant echt elke week bellen?” Jij vindt van wel en wilt dat meteen zeggen. Zet je vier zinnen in een goede volgorde.',
           kind: 'order',
           hint: 'Zoek eerst de zin die ook zonder de andere een antwoord is.',
           items: [
             '“Ja, bel hem elke week, ook als er niets speelt.”',
-            '“Dan hoort hij het van ons en niet van een ander.”',
-            '“In april las hij in een mail van de vervoerder dat zijn order later kwam.”',
+            '“Want dan hoort hij het van ons en niet van een ander.”',
+            '“Neem april: toen las hij in een mail van de vervoerder dat zijn order later kwam.”',
             '“Dus: elke week bellen, al is het twee minuten.”',
           ],
           why: 'Eerst wat je vindt, dan waarom, dan de keer dat het misging. Met “dus” kom je terug bij je punt.',
@@ -305,7 +305,7 @@ export default {
           why: 'Iedereen liep eromheen en niemand zei iets: dat is wat de plas laat zien. “Van de mensen zelf horen” ligt dichtbij, maar hier vertelde juist niemand iets. Voor die reden heb je een ander voorbeeld nodig.',
         },
         {
-          q: 'Je begon met: “Hang de instructie op de machine, niet in een map.” Met welke zinnen kom je terug bij dat punt? Kies alle juiste antwoorden.',
+          q: 'Je begon je korte betoog met: “Hang de instructie op de machine, niet in een map.” Aan het eind wil je dat punt nog eens zeggen. Welke zinnen doen dat? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Stel dat iemand pas bij je laatste zin binnenkomt. Weet hij dan wat je wilt?',
           options: [
@@ -324,7 +324,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je neefje van zestien kent PREP ook: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke zin maakt het af?',
+          q: 'Je neefje van zestien wil tot één uur op een feest blijven. Hij zegt tegen zijn vader: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke laatste zin maakt zijn verhaal af?',
           hint: 'Zijn vader heeft zijn mond al open. Wat moet hij als laatste horen?',
           options: [
             '“En om elf uur wordt het daar net een beetje leuk.”',
@@ -428,19 +428,19 @@ export default {
       said: 'Wat een ervaren collega je kan zeggen: “Mooi verhaal. Maar dat vroeg hij niet.”',
       recall: [
         {
-          q: 'Vier mensen vragen je iets. Koppel elke vraag aan de volgorde die erbij past.',
+          q: 'Vier mensen vragen je iets. In welke volgorde bouw je elk antwoord op?',
           kind: 'match',
           hint: 'Zeg bij elke vraag eerst in één woord wat hij wil horen.',
           pairs: [
             ['“Zou jij iedereen op vrijdag thuis laten werken?”', 'Punt, reden, voorbeeld, punt'],
             ['“Vertel eens over een klus die flink tegenzat.”', 'Situatie, taak, actie, resultaat'],
-            ['“Ik zag een mail over de verhuizing. Wat speelt er?”', 'Wat, dus wat, wat nu'],
+            ['“Ik zag een mail over de verhuizing. Wat speelt er?”', 'Wat er is, wat het betekent, wat nu'],
             ['“Jij had een idee voor dat volle archief?”', 'Probleem, oplossing, voordeel'],
           ],
           why: 'Zou jij: een mening. Vertel eens: iets wat je hebt meegemaakt. Wat speelt er: nieuws. Een idee: een voorstel.',
         },
         {
-          q: 'De zij-ingang gaat maandag drie weken dicht. Je vertelt het aan het hoofd van de receptie. Welke zin is haar “dus wat”?',
+          q: 'De zij-ingang gaat maandag drie weken dicht. Je vertelt het aan het hoofd van de receptie. Welke zin zegt wat zij daarvan gaat merken?',
           hint: 'Loop in gedachten maandagochtend een uur met haar mee.',
           options: [
             '“Er komt een nieuwe vloer in, en die moet goed drogen.”',
@@ -452,7 +452,7 @@ export default {
           why: 'Dit is wat zij ervan merkt. Dat het magazijn moet omrijden is ook een gevolg, maar dan voor een ander. Het bordje is een goede volgende stap; zonder deze zin weet ze niet waarom.',
         },
         {
-          q: 'Je belt een collega van IT. Zet je zinnen in de volgorde wat, dus wat, wat nu.',
+          q: 'Je belt een collega van IT over de paslezer bij de ingang. Zet je drie zinnen zo dat hij meteen snapt waarom je iets van hem vraagt.',
           kind: 'order',
           hint: 'Welke zin kun je pas begrijpen als je de andere twee kent?',
           items: [
@@ -463,7 +463,7 @@ export default {
           why: 'Eerst wat er is, dan wat het betekent, dan wat jij doet en wat hij kan doen. Begin je met de vraag, dan vraagt hij meteen: hoezo?',
         },
         {
-          q: 'Je hebt een dag meegelopen met de schoonmaak en gezien dat de bakken bij de middagronde nog leeg zijn. Het hoofd facilitair vraagt: “En, moet ik iets aan het rooster doen?” Wat is de beste eerste zin?',
+          q: 'Je liep een dag mee met de schoonmaak. Bij de middagronde zijn de bakken nog leeg, en jij vindt dat die ronde eruit kan. Het hoofd facilitair vraagt: “En, moet ik iets aan het rooster doen?” Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Welk soort vraag stelt hij: wat je zag, of wat je ervan vindt?',
           options: [

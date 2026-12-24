@@ -1097,6 +1097,10 @@ export async function runAll() {
   const whyPending = JSON.parse(fs.readFileSync(new URL(WHY_FILE, root), 'utf8')).lessons;
   const whyFound = new Map(); // split lessons without their full why
   report('fields', checkFields(FIELDS, MODULES));
+  const { allModels, checkModuleModels } = await import('./validatemodels.js');
+  const models = await allModels(fs);
+  const cardIds = new Set(Object.values(models).flatMap(Object.keys));
+  report('model files', Object.keys(models).filter((id) => !MODULES.some((m) => m.id === id && !m.coming)).map((id) => `models/${id}.js: no such open module`));
   for (const subject of ALL_SUBJECTS) {
     const map = mapFor(subject);
     if (!map) continue;
@@ -1110,6 +1114,7 @@ export async function runAll() {
     const raw = async (lang) => (await import(`./${m.subject}/${m.id.split('.')[1]}.${lang}.js`)).default;
     const errs = [...checkIntro(m), ...checkComing(m), ...checkRetiring(m), ...validateModule(await raw('en'), await raw('nl'), m, { whyPending })]; // validateModule includes checkTopics
     errs.push(...checkModulePictures(en, nl, fs.existsSync(new URL(`src/content/courses/pictures/${m.id}.js`, root)) ? await loadPictures(m.id) : null, m.id)); // v18 G1
+    errs.push(...checkModuleModels(en, nl, models[m.id] || null, m.id, cardIds)); // the model cards
     for (const lang of [en, nl]) {
       for (const l of lang.lessons.filter((x) => x.figure)) {
         if (!fs.existsSync(new URL(`src/content/courses/figures/${l.figure}.html`, root))) errs.push(`${l.id}: figure ${l.figure} missing`);

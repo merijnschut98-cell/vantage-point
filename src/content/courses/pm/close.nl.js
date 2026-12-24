@@ -106,7 +106,7 @@ export default {
       "said": "Wat je hoort in projecten: “Mooie cijfers, maar de afzet was dit kwartaal toch al lager. Hoeveel hiervan komt echt door jullie?”",
       "recall": [
         {
-          "q": "Een uitverkochte lijn is gepland op 8.000 uur per jaar. De stilstand, als deel van die uren, daalt van 15% naar 12%. Het product van één draaiuur wordt verkocht voor 900 euro en heeft 650 euro variabele kosten. Wat is de waarde per jaar?",
+          "q": "Een lijn verkoopt alles wat ze maakt en is 8.000 uur per jaar gepland. De stilstand daalt van 15% naar 12% van die uren. Een uur productie brengt 900 euro op en kost 650 euro aan variabele kosten. Wat levert de daling per jaar extra op?",
           "options": [
             "216.000 euro",
             "60.000 euro",
@@ -379,7 +379,7 @@ export default {
           "why": "Op volgorde: 8, 11, 12, 15, 18, 23. Bij zes waarden neem je het gemiddelde van de twee middelste: (12 + 15) / 2 = 13,5%. 14,5% is het gemiddelde, 13% neemt de twee middelste weken zonder te sorteren en 12% stopt bij een van de twee middelste waarden."
         },
         {
-          "q": "Je kijkt naar de run chart van de stilstand na de verandering. Welke reeks telt als verschuiving?",
+          "q": "Je zet de stilstand per week uit, met de mediaan van vóór de verandering als lijn. Welke reeks telt als verschuiving, een teken dat er echt iets veranderd is?",
           "options": [
             "Vijf weken op rij onder de mediaan, met dalende waarden",
             "Het gemiddelde van de weken na de verandering ligt onder de oude mediaan",
@@ -390,7 +390,7 @@ export default {
           "why": "Een verschuiving is zes of meer punten op rij aan één kant van de mediaan. Vijf dalende punten zijn een trend, één opvallend punt is een uitschieter en een lager gemiddelde kan ruis zijn."
         },
         {
-          "q": "Na de verandering liggen vijf weken onder de mediaan, dan één week precies op de mediaan, dan twee weken weer eronder. Wat zegt de regel?",
+          "q": "Je zet de stilstand per week in een grafiek, met de oude middenwaarde (mediaan) als lijn. Na de verandering liggen vijf weken eronder, dan één week precies op de lijn, dan weer twee weken eronder. Is dit een verschuiving, een reeks die niet meer bij toeval past?",
           "options": [
             "Geen verschuiving: het punt op de mediaan breekt de reeks, dus je telt opnieuw vanaf nul",
             "Nog niet te zeggen: voor een verschuiving heb je minstens tien punten nodig",
@@ -425,7 +425,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Je leest de run chart van een project. Zet de stappen in de juiste volgorde.",
+          "q": "Je wilt in de weekcijfers van je project zien of er echt iets veranderd is. Je kijkt eerst naar een verschuiving en dan pas naar andere patronen. Zet de stappen in de juiste volgorde.",
           "kind": "order",
           "items": [
             "De weekwaarden van de nulmeting van laag naar hoog zetten en de mediaan bepalen",
@@ -637,7 +637,7 @@ export default {
       "said": "Wat je hoort in projecten: “Lijn B is ook beter geworden, en daar hebben jullie niks gedaan. Hoe weet je dat het door jullie komt?”",
       "recall": [
         {
-          "q": "Achterstallige onderhoudsklussen, als deel van alle klussen, daalden in depot Oost, waar jouw project liep, van 28 naar 17%. In depot West, zonder project, daalden ze in dezelfde weken van 25 naar 21%. Hoeveel procentpunt schrijf je met verschil-in-verschillen toe aan het project?",
+          "q": "Depot Oost, waar jouw project liep, had eerst 28% achterstallige onderhoudsklussen en nu 17%. Depot West, zonder project, ging in dezelfde weken van 25 naar 21%. Hoeveel procentpunt schrijf je aan je project toe als je West als vergelijking gebruikt (verschil-in-verschillen)?",
           "options": [
             "11 procentpunt",
             "4 procentpunt",
@@ -649,14 +649,14 @@ export default {
           "why": "Oost daalde 11 punten (28 naar 17), West 4 punten (25 naar 21). Het verschil is 11 − 4 = 7. 11 negeert West, 15 telt de twee dalingen op en 4 is alleen wat West deed, of het gat tussen de depots achteraf."
         },
         {
-          "q": "Je vergelijkt lijn A, met project, met lijn B, zonder project. In de nulmeting bewoog B sterk op en neer en A bijna niet. Wat betekent dat voor je verschil-in-verschillen?",
+          "q": "Je wilt weten wat je project opleverde door lijn A, met project, te vergelijken met lijn B, zonder. In de weken vóór het project ging B sterk op en neer en A bijna niet. Wat betekent dat voor je vergelijking?",
           "options": [
-            "De parallelle trend klopt niet goed: kies een andere vergelijkingslijn of meld het effect als onzeker",
-            "Het maakt niet uit, want het niveau van de twee lijnen hoeft niet gelijk te zijn",
+            "B is geen goede vergelijking: kies een andere lijn of meld het effect als onzeker",
+            "Voor de vergelijking maakt het niet uit, want de niveaus van de lijnen mogen verschillen",
             "Je rekent het verschil over een veel langere periode uit, en dan middelen de schommelingen vanzelf weg",
             "Je neemt het gemiddelde van beide lijnen als nieuwe nulmeting en vergelijkt daarmee"
           ],
-          "answer": "De parallelle trend klopt niet goed: kies een andere vergelijkingslijn of meld het effect als onzeker",
+          "answer": "B is geen goede vergelijking: kies een andere lijn of meld het effect als onzeker",
           "why": "De methode werkt alleen als de lijnen zonder project ongeveer hetzelfde verloop hadden. Het niveau mag verschillen, het verloop niet; met een afwijkende lijn schat je het effect scheef."
         },
         {
@@ -725,7 +725,7 @@ export default {
           "why": "Een tweede project, nieuwe mensen, het seizoen en de productmix veranderen het resultaat zelf. Wat de sponsor vindt, raakt de stilstand van de lijn niet."
         },
         {
-          "q": "Je wilt je eigen effect schatten met verschil-in-verschillen. Zet de stappen in de juiste volgorde.",
+          "q": "Je wilt weten welk deel van een verbetering door jouw project komt, met een lijn zonder project als vergelijking (verschil-in-verschillen). Zet de stappen in de juiste volgorde.",
           "kind": "order",
           "items": [
             "Een vergelijkbare lijn zonder project kiezen",
@@ -736,7 +736,7 @@ export default {
           "why": "Eerst kies je wat je vergelijkt, dan reken je de twee veranderingen uit, dan neem je het verschil en pas dan meld je het, met de aanname die erachter zit."
         },
         {
-          "q": "Je gebruikt een vergelijkingslijn voor verschil-in-verschillen. Koppel elke situatie aan wat je doet.",
+          "q": "Om te zien wat je project deed, vergelijk je jouw lijn met een lijn waar niets veranderde. Koppel elke situatie aan wat je doet.",
           "kind": "match",
           "pairs": [
             [
@@ -745,7 +745,7 @@ export default {
             ],
             [
               "Beide lijnen gingen vóór het project samen op en neer",
-              "De parallelle trend is aannemelijk"
+              "De vergelijking is eerlijk genoeg om te gebruiken"
             ],
             [
               "De vergelijkingslijn verbeterde ook, zonder project",
@@ -975,7 +975,7 @@ export default {
           "why": "Een bandbreedte met aannames laat zien wat je weet en wat niet. De controller kan elke aanname zelf checken; een schijnzeker bedrag valt bij de eerste vraag om."
         },
         {
-          "q": "Bij vol effect levert een project 5 extra draaiuren per week op een uitverkochte lijn die 40 weken per jaar draait. Een uur is 320 euro dekkingsbijdrage waard. Door de aanloop verwacht je in het eerste jaar 60% van het volle effect. Wat is de waarde in het eerste jaar?",
+          "q": "Door je project kan een lijn die alles verkoopt wat ze maakt 5 uur per week extra draaien, 40 weken per jaar. Elk uur levert na de variabele kosten 320 euro op. Het effect moet opbouwen: het eerste jaar haal je 60%. Wat is de waarde in het eerste jaar?",
           "options": [
             "64.000 euro",
             "25.600 euro",
@@ -1038,7 +1038,7 @@ export default {
           "why": "Eerst reken je de netto opbrengst per maand uit, dan deel je de projectkosten daardoor, en dan meld je het aantal maanden met de aannames. Deel je door de bruto opbrengst, dan lijkt het project sneller terugverdiend dan het is."
         },
         {
-          "q": "De sponsor wil een jaarbedrag na acht weken. Koppel elke manier van rekenen aan wat je er beter van maakt.",
+          "q": "Na acht weken wil de sponsor al horen wat je project per jaar oplevert. Sommige manieren van rekenen maken dat bedrag te mooi. Koppel elke manier aan wat je beter kunt doen.",
           "kind": "match",
           "pairs": [
             [
@@ -1712,7 +1712,7 @@ export default {
       "said": "Wat je hoort in projecten: “Het is toch gestopt, waarom zouden we nog iets opschrijven?”",
       "recall": [
         {
-          "q": "Na het stopbesluit zijn drie stukken werk half af. Het labelsjabloon kost nog 8.000 euro om af te maken en levert dan 14.000 op. Het onderdelenrek kost nog 9.000 en levert 6.000 op; er zit al 20.000 in. Het orderscherm kost nog 2.000 en levert 7.000 op. Je maakt alleen af wat het waard is. Wat is de netto waarde samen?",
+          "q": "Bij het stoppen is werk half af. Afmaken van het labelsjabloon kost 8.000 euro en levert 14.000 op, van het onderdelenrek 9.000 en 6.000 (er zit al 20.000 in), van het orderscherm 2.000 en 7.000. Je maakt alleen af wat loont. Wat houd je netto over?",
           "options": [
             "8.000 euro",
             "21.000 euro",
@@ -1787,7 +1787,7 @@ export default {
           "why": "Een veilig stoppunt is een stabiele, vastgelegde toestand waarin de lijn zonder jou kan draaien. Twee werkwijzen naast elkaar, een lege portemonnee of een half omgebouwde machine zijn dat niet."
         },
         {
-          "q": "De stuurgroep heeft gestopt. Zet de afsluiting in de juiste volgorde.",
+          "q": "De stuurgroep heeft besloten je project voortijdig te stoppen. Elke open dag kost de klant geld, dus uren en rekening regel je zodra het werk veilig stil ligt. Je eindrapport noemt ook wie wat overneemt. Zet de afsluiting in de juiste volgorde.",
           "kind": "order",
           "items": [
             "De balans opmaken van het werk",
@@ -2035,12 +2035,12 @@ export default {
           "why": "Wat nog kan gebeuren is een risico, wat nu speelt is een issue en wat is besloten, door wie en waarom, hoort in de besluitenlijst."
         },
         {
-          "q": "Het project wordt afgesloten. Zet de stappen in de juiste volgorde.",
+          "q": "Je project is klaar en wordt officieel afgesloten. Zet de stappen in de juiste volgorde.",
           "kind": "order",
           "items": [
             "Elk open risico langslopen: vervalt het, openpuntenlijst of register van de lijn",
             "De besluitenlijst naar het archief brengen",
-            "De projectleider stelt voor het project af te sluiten",
+            "De projectleider meldt dat de lijsten rond zijn en stelt voor af te sluiten",
             "De stuurgroep besluit tot afsluiting",
             "Het afsluitingsbericht naar iedereen die erbij betrokken was"
           ],
@@ -2442,7 +2442,7 @@ export default {
           "why": "Verdedigen stopt de feedback; nieuwsgierigheid levert je er meer van op."
         },
         {
-          "q": "Je begint aan je casus-A4 van het project. Wat zet je erop?",
+          "q": "Je wilt je project later kunnen navertellen aan je baas of een nieuwe klant, en maakt er daarom één A4 over. Wat zet je erop?",
           "hint": "Bedenk wat een nieuwe klant je over een eerdere klus zou vragen.",
           "options": [
             "Je uren, je facturen en de afrekening met de klant, per project",
@@ -2489,30 +2489,30 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet de stappen na een project in de juiste volgorde.",
+          "q": "Je project is afgerond. Je wilt er zelf van leren en er later over kunnen vertellen. Zet de stappen in de juiste volgorde.",
           "kind": "order",
           "items": [
             "Een uur reflecteren op je eigen aandeel, met de drie vragen",
-            "Feedback vragen bij de klant en een collega, persoonlijk of telefonisch",
+            "Je eigen beeld toetsen door de klant en een collega om feedback te vragen",
             "Een casus-A4 schrijven met situatie, aanpak, resultaat en les",
             "De casus gebruiken in je ontwikkelgesprek en voor de volgende klant"
           ],
           "why": "Eerst kijk je zelf terug, dan haal je het beeld van anderen op, dan leg je het vast in een casus en daarna gebruik je die."
         },
         {
-          "q": "Koppel elke situatie aan de beste reactie.",
+          "q": "Na een project wil je weten hoe de klant jouw werk vond. Koppel elke situatie aan de beste reactie.",
           "kind": "match",
           "pairs": [
             [
-              "De klant geeft feedback die schuurt",
+              "De klant geeft kritiek die je raakt en je wilt je verdedigen",
               "Luisteren, bedanken en je niet verdedigen"
             ],
             [
-              "De feedback verrast je",
+              "Je begrijpt niet waar de opmerking van de klant op slaat",
               "Vragen om een voorbeeld: “Wanneer zag je dat?”"
             ],
             [
-              "Je wilt feedback ophalen na het project",
+              "Je wilt na het project weten wat de klant van je vond",
               "Persoonlijk of telefonisch, met een concrete vraag"
             ]
           ],
@@ -2571,7 +2571,7 @@ export default {
       "title": "Een terugblik ontwerpen",
       "pre": [
         {
-          "q": "Je ontwerpt een terugblik van 90 minuten voor een team dat vooral wil praten over wat er misging. Hoe verdeel je de minuten over de vijf fases, in volgorde?",
+          "q": "Een terugblik heeft vijf delen: de toon zetten, feiten verzamelen, inzichten zoeken, besluiten en afsluiten. Je hebt 90 minuten met een team dat vooral wil praten over wat misging. Hoeveel minuten geef je elk deel, in die volgorde?",
           "options": [
             "10, 25, 25, 20 en 10 minuten, zodat er tijd is om te besluiten",
             "10, 50, 20, 5 en 5 minuten, zodat de verhalen genoeg ruimte krijgen",
@@ -2687,7 +2687,7 @@ export default {
       "said": "Wat je hoort in projecten: “Weer een retro met post-its? Kunnen we niet gewoon even rondgaan wat er beter kan?”",
       "recall": [
         {
-          "q": "Aan het eind van een terugblik steken de meesten 3 of 4 vingers op voor ROTI, maar twee mensen 1. Je gaat bijna afsluiten. Wat doe je met die twee scores?",
+          "q": "Aan het eind van een terugblik steekt iedereen vingers op voor hoe nuttig de tijd was (ROTI). De meesten geven 3 of 4, twee mensen geven 1. Je gaat bijna afsluiten. Wat doe je met die twee?",
           "options": [
             "Vraag de groep wat die twee gemist hebben en loop dat nog eens door",
             "Vraag die twee wat de tijd voor hen de moeite waard had gemaakt",
@@ -2699,7 +2699,7 @@ export default {
           "why": "Die twee kunnen vertellen wat er ontbrak, en daar wordt de volgende sessie beter van. De inhoud nog eens uitleggen, of die twee hun score laten verdedigen, gooit dat weg."
         },
         {
-          "q": "Je terugblik van 90 minuten heeft de gegevens verzameld: de hoogte- en dieptepunten hangen op de tijdlijn. Een teamlid zegt: “We weten genoeg, laten we acties kiezen.” Welke fase van Derby en Larsen komt daarna?",
+          "q": "In een terugblik hangen de hoogte- en dieptepunten van het project op een tijdlijn. Een teamlid zegt: “We weten genoeg, laten we acties kiezen.” Wat komt nu, volgens de vijf fases van Derby en Larsen?",
           "options": [
             "Besluiten wat je gaat doen, want de feiten liggen nu duidelijk op tafel",
             "Afsluiten met ROTI, want de gegevens zijn verzameld",
@@ -2747,7 +2747,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk onderdeel van een terugblik aan de fase waarin je het gebruikt.",
+          "q": "Je leidt een terugblik met het team over een afgelopen project. Koppel elke werkvorm aan waar je die voor gebruikt.",
           "kind": "match",
           "pairs": [
             [
@@ -2763,7 +2763,7 @@ export default {
               "Besluiten wat je gaat doen"
             ],
             [
-              "ROTI met vingers",
+              "Vingers opsteken voor hoe nuttig de sessie was",
               "Afsluiten"
             ]
           ],
@@ -2935,15 +2935,15 @@ export default {
       "said": "Wat je hoort in projecten: “Lessons learned? Die staan ergens op SharePoint. Weet iemand waar?”",
       "recall": [
         {
-          "q": "Een bureau begint bij elke klant met een volledige waardestroomkaart. Welke reactie van een consultant is dubbele-lusleren?",
+          "q": "Een bureau begint bij elke klant door het hele proces van bestelling tot levering te tekenen. Bij dubbele-lusleren verandert niet alleen wat je doet, maar ook iets daarachter. Welke reactie van een consultant is dat?",
           "hint": "De gewoonte van het bureau staat in de eerste zin. Kijk wat elke reactie met die gewoonte doet.",
           "options": [
-            "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
-            "De waardestroomkaart sneller maken door vooraf de data van de klant op te vragen",
+            "Bevragen of zo’n volledige tekening bij een kleine klant met één lijn echt nodig is",
+            "De tekening sneller maken door vooraf de data van de klant op te vragen",
             "Een fout in het planningsrekenblad herstellen voordat de stuurgroep die ziet",
             "De toegang bij de volgende klant een week eerder aanvragen, zodat het project daar sneller kan starten"
           ],
-          "answer": "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
+          "answer": "Bevragen of zo’n volledige tekening bij een kleine klant met één lijn echt nodig is",
           "why": "Dubbele-lusleren bevraagt de aanname achter hoe je werkt. De andere opties verbeteren alleen de uitvoering."
         },
         {
@@ -2982,39 +2982,39 @@ export default {
       ],
       "practice": [
         {
-          "q": "Welke reacties op een geleerde les zijn dubbele-lusleren? Kies alle juiste antwoorden.",
+          "q": "Bij dubbele-lusleren verandert niet alleen wat je doet, maar ook iets daarachter. Welke reacties op een les uit een project zijn dat? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De toegang bij de volgende klant een week eerder aanvragen",
-            "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
+            "Bevragen of een tekening van het hele proces bij een kleine klant echt nodig is",
             "Een fout in het planningsrekenblad herstellen voordat de stuurgroep die ziet",
             "Vragen waarom het bureau bij ieder project met dezelfde stap begint",
             "De kick-off-regel over toegang netter formuleren"
           ],
           "answers": [
-            "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
+            "Bevragen of een tekening van het hele proces bij een kleine klant echt nodig is",
             "Vragen waarom het bureau bij ieder project met dezelfde stap begint"
           ],
           "why": "Dubbele-lusleren bevraagt de aanname achter de manier van werken. De andere opties verbeteren alleen de uitvoering."
         },
         {
-          "q": "Koppel elke les aan waar hij hoort.",
+          "q": "Na een project heeft je team vier dingen om te onthouden. Koppel elk aan de plek waar het het beste terechtkomt.",
           "kind": "match",
           "pairs": [
             [
-              "IT-toegang aanvragen in week 1",
+              "Bij elke start meteen vragen wie de IT-toegang regelt",
               "Een regel in het kick-off-sjabloon"
             ],
             [
-              "Twee gebruikers in het pilotontwerp",
+              "Elk project moet tijd inplannen om twee gebruikers de pilot te laten ontwerpen",
               "Een stap in de standaardplanning"
             ],
             [
-              "Drie weken stilstand door een pasje",
+              "Hoe een ontbrekend toegangspasje drie weken werk kostte",
               "Een kort verhaal bij de volgende kick-off"
             ],
             [
-              "Twaalf lessen zonder actie",
+              "Twaalf opmerkingen waar niemand een actie aan verbond",
               "Het lessenrapport"
             ]
           ],
@@ -3128,12 +3128,7 @@ export default {
             "Denk aan een krant. De kop zegt wat er gebeurde, de openingsalinea geeft de belangrijkste feiten en onderaan staan de details. Wie na de kop stopt, weet al het belangrijkste.",
             "Denk aan een vakantieverhaal: we wilden naar het strand, de weg was afgesloten, we namen de trein en kwamen er toch. Dat onthoud je beter dan een lijstje met plaatsen en tijden."
           ],
-          "pictures": [
-            {
-              "id": "pm.close.report.pyramid",
-              "alt": "Boom van het piramideprincipe: bovenaan de hoofdboodschap, daaronder een stuk of drie onderbouwende punten en daaronder het bewijs."
-            }
-          ],
+          "model": { "id": "pm.close.report.pyramid", "after": 0 },
           "ask": [
             "r4",
             "c0"
@@ -3237,7 +3232,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet de lagen van het piramideprincipe van boven naar beneden.",
+          "q": "Voor een advies aan het management bouw je je verhaal op als een piramide (het piramideprincipe). Zet de lagen van boven naar beneden.",
           "kind": "order",
           "items": [
             "De hoofdboodschap",
@@ -3456,7 +3451,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Wat is nuttig blijven bij een klant na het project? Kies alle juiste antwoorden.",
+          "q": "Je project is klaar en je wilt nuttig blijven voor de klant. Wat past daarbij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een kort artikel sturen dat bij hun probleem past",
@@ -3475,20 +3470,20 @@ export default {
           "why": "Nuttig blijven is hulp die bij hun probleem past: een artikel, een benchmark, een introductie en een vraag met luisteren. Een standaardofferte of een algemene mail is verkopen."
         },
         {
-          "q": "Koppel elke situatie aan wat je doet.",
+          "q": "Na je project zie je misschien nieuw werk bij de klant. Koppel elke situatie aan wat er dan geldt.",
           "kind": "match",
           "pairs": [
             [
               "De klant noemt zelf een probleem dat hij herkent",
-              "Een voorstel is hulp"
+              "Dan help je de klant met een voorstel"
             ],
             [
-              "Jij bent degene die het probleem noemt",
-              "Een voorstel is verkopen"
+              "Jij noemt een probleem dat de klant zelf niet noemde",
+              "Met een voorstel ben je dan aan het verkopen"
             ],
             [
               "De klant zegt nee op je voorstel",
-              "Loslaten en nuttig blijven"
+              "Je laat het los en blijft nuttig"
             ]
           ],
           "why": "Een voorstel bij een probleem dat de klant zelf noemt is hulp, bij een probleem dat jij noemt is het verkopen, en bij een nee laat je het los zodat het vertrouwen blijft."
@@ -3712,7 +3707,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke score op de aanbevelingsvraag aan de groep.",
+          "q": "Je vraagt klanten met een cijfer van 0 tot 10 hoe waarschijnlijk ze je bureau aanbevelen (Net Promoter Score). Koppel elke score aan de naam van de groep.",
           "kind": "match",
           "pairs": [
             [
@@ -3731,7 +3726,7 @@ export default {
           "why": "Een 9 of 10 telt als promotor, een 7 of 8 als passief en een 6 of lager als criticus. Alleen promotors en critici gaan in de aftreksom."
         },
         {
-          "q": "Het project wordt een klantcase op de website. Wat regel je? Kies alle juiste antwoorden.",
+          "q": "Je hebt de klant om feedback gevraagd en wilt het project nu ook als klantcase op je website zetten. Wat regel je met de klant? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Het verhaal publiceren zonder overleg, want het resultaat is van het bureau",
@@ -3939,7 +3934,7 @@ export default {
           "why": "Openheid en echte alternatieven maken je advies geloofwaardig, ook als het meer werk voor jou betekent."
         },
         {
-          "q": "Een klant vraagt of je blijft nu het project is afgesloten. Block noemt voor de laatste fase van een adviesopdracht drie keuzes. Welke drie legt hij je voor?",
+          "q": "Je opdracht is klaar en de klant vraagt of je blijft. Peter Block, die een bekend boek over advieswerk schreef, noemt voor dat moment drie keuzes. Welke zijn dat?",
           "options": [
             "Verlengen, opnieuw beginnen of beëindigen",
             "Overdragen, afbouwen of doorverwijzen",
@@ -3992,7 +3987,7 @@ export default {
           "why": "Signalen van afhankelijkheid zijn dat het werk alleen loopt met jou. Kritische vragen en een follow-up zijn gewoon goed klantgedrag."
         },
         {
-          "q": "Koppel elke keuze aan wat ze betekent.",
+          "q": "Je opdracht bij een klant loopt af en jullie kiezen wat er daarna gebeurt. Koppel elke keuze aan wat ze betekent.",
           "kind": "match",
           "pairs": [
             [

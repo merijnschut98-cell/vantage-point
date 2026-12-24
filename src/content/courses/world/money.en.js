@@ -250,7 +250,7 @@ export default {
           why: 'The weight follows from what all households together spend. At the same rise the bigger item pulls the average harder.',
         },
         {
-          q: 'Say mortgage rates rise sharply while rents and house prices stay the same. What happens directly to the CPI because of that rate rise?',
+          q: 'Say mortgage rates rise sharply while rents and house prices stay the same. The CPI is the figure that measures inflation. What happens to the CPI directly because of the higher rate?',
           hint: 'Check what CBS counts for an owned home, and what it does not.',
           options: ['Nothing directly, since interest is not in the CPI', 'It rises, as monthly payments count as housing costs', 'It rises, because imputed rent follows the mortgage', 'It falls, because people then buy fewer houses'],
           answer: 'Nothing directly, since interest is not in the CPI',
@@ -291,7 +291,7 @@ export default {
       ],
       practice: [
         {
-          q: 'What is in the CPI? Choose all that apply.',
+          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Choose all that apply.',
           kind: 'all',
           hint: 'For each item ask whether a household consumes something, or builds wealth or borrows.',
           options: ['The rent of a flat', 'The purchase price of a house', 'The interest on a car loan', 'A visit to the hairdresser', 'The imputed rent of an owned home'],
@@ -399,7 +399,7 @@ export default {
           why: 'The ECB decides for all euro countries together. The Dutch central bank (DNB) takes part in the ECB, but picks no rate of its own. The cabinet has no say in it.',
         },
         {
-          q: 'The ECB raises the deposit facility rate. What is the first link on the way to your mortgage rate?',
+          q: 'The European Central Bank (ECB) raises the rate it sets itself for banks. What is the first link on the way to a higher rate on your mortgage?',
           hint: 'Start with who gets that rate first.',
           options: ['The ECB sends banks a new rate for mortgages', 'Shops adjust their prices to the new rate', 'Parking money earns banks more, so borrowing gets pricier', 'Employers raise wages, so borrowing gets more expensive'],
           answer: 'Parking money earns banks more, so borrowing gets pricier',
@@ -583,7 +583,7 @@ export default {
           why: 'A little inflation keeps room between the target and falling prices. Interest, pay rises and money growth can all exist at zero percent inflation.',
         },
         {
-          q: 'A manager says: “Make the target 3 percent and the problem is solved.” What do opponents see as the best argument against it?',
+          q: 'Inflation is high. A manager says: “Let the ECB raise its inflation target from 2 to 3 percent and the problem is solved.” What do opponents see as the best argument against it?',
           kind: 'best',
           hint: 'Why does a target work in the first place?',
           options: ['Moving the target in the middle of the fight costs trust', 'At 3 percent savings lose their value faster', 'At 3 percent the central bank may not cut the rate', 'The European treaty literally fixes the target at 2 percent'],
@@ -623,7 +623,7 @@ export default {
           why: 'A second-round effect turns a one-off shock into lasting inflation. That is why the ECB watches wages and expectations.',
         },
         {
-          q: 'Match each position to its argument.',
+          q: 'The European Central Bank aims for 2 percent inflation. Not everyone thinks that is the best target. Match each position to its argument.',
           kind: 'match',
           hint: 'Ask of each position which problem it wants to solve or avoid.',
           pairs: [
@@ -758,10 +758,10 @@ export default {
           why: 'A costs €300 interest plus an €80 fee, €380 together. B costs €400 in interest. No fee does not automatically mean cheaper.',
         },
         {
-          q: 'Which statements about a mortgage are right? Pick all that apply.',
+          q: 'A friend is buying a first home and asks how a mortgage works. Which statements can you give as correct? Pick all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the bank and the borrower promise each other.',
-          options: ['The house serves as collateral for the bank', 'A fixed rate falls along with the market', 'The fixed period keeps your rate the same for a while', 'You deduct the interest however you repay'],
+          options: ['The house serves as collateral for the bank', 'A fixed rate falls along with the market', 'The fixed period keeps your rate the same for a while', 'You deduct the interest from tax however you repay'],
           answers: ['The house serves as collateral for the bank', 'The fixed period keeps your rate the same for a while'],
           why: 'The house is the security and the fixed period keeps the rate the same. Tax relief comes with conditions on how you repay.',
         },
@@ -884,7 +884,7 @@ export default {
           why: 'Most of the €510 billion came from taxes and contributions. Almost half of spending was social benefits; interest was a far smaller share.',
         },
         {
-          q: 'For a year the government runs a small surplus. What happens to the debt in the bathtub, if nothing else changes?',
+          q: 'Picture government debt as the water in a bath. For a year the government runs a small surplus: more money comes in than it spends. What happens to the water, if nothing else changes?',
           hint: 'Picture what comes from the tap and what drains away.',
           options: ['The water rises, because money comes in', 'The water stays level, because debt is old', 'The bath empties within that one year', 'The water drops, because more is paid off'],
           answer: 'The water drops, because more is paid off',
@@ -1064,21 +1064,21 @@ export default {
           why: 'The spread is the price of doubt: the bigger the chance of trouble, the more an investor wants in return.',
         },
         {
-          q: 'A country’s interest rate jumps, while the debt figures explain only a small part of that jump. What would De Grauwe and Ji mainly look at?',
+          q: 'The interest rate a country pays jumps, while its debt figures explain only a small part of that jump. What would the economists De Grauwe and Ji mainly look at?',
           hint: 'What can change among investors while the figures stay the same?',
           options: ['The coupon on the old loans', 'A separate rate the ECB charges there', 'Fear among investors that feeds itself', 'The profits of the banks in that country'],
           answer: 'Fear among investors that feeds itself',
           why: 'For 2010 and 2011 they found that the debt figures explained only part of the jump. Other researchers put more weight on the figures themselves.',
         },
         {
-          q: 'Under the design of the TPI, which country is most likely to see the ECB buy its bonds?',
+          q: 'The European Central Bank has a safety net, the TPI, under which it can buy a country’s government bonds. Under its design, which country is most likely to get this help?',
           hint: 'Weigh two things: the state of the finances and why the rate is rising.',
           options: ['Sound finances, but the rate shoots up without a clear reason', 'A rising debt, so investors have good reasons to ask a higher rate', 'The highest rate in the euro area, whatever the cause of it', 'An empty treasury, so the government asks the ECB for a direct loan'],
           answer: 'Sound finances, but the rate shoots up without a clear reason',
           why: 'The TPI is meant against unrest without good reason, for countries with sustainable finances. The ECB buys on the market and does not lend straight to governments.',
         },
         {
-          q: 'A country has debt of 110 percent of GDP and wants to raise spending fast. What applies under the 2024 European rules?',
+          q: 'The EU has had new budget rules since 2024. A country with debt of 110 percent of GDP wants to spend much more, fast. What applies under those rules?',
           hint: 'Look at the line at 90 percent and at what the plan limits.',
           options: ['Nothing, as it is about this year’s deficit', 'It follows a spending plan and debt must fall', 'It must pay off the debt above 60 at once', 'The ECB decides what the country may spend'],
           answer: 'It follows a spending plan and debt must fall',
@@ -1095,7 +1095,7 @@ export default {
           why: 'The spread is the extra rate investors ask.',
         },
         {
-          q: 'Put the chain in order: how doubt can feed itself.',
+          q: 'A country has a lot of debt. Then doubt among the people who lend it money can feed itself. Put the steps in the right order.',
           kind: 'order',
           hint: 'Start with what investors think and end with the effect on the debt.',
           items: ['Investors start to doubt the country', 'They ask a higher rate or sell', 'New borrowing gets dearer for the state', 'The debt weighs more and the doubt grows'],
@@ -1123,7 +1123,7 @@ export default {
       title: 'What a country can carry',
       pre: [
         {
-          q: 'Take a guess: between 2020 and 2025 Greek debt fell by 64 points as a share of the economy. What did the debt in euros do?',
+          q: 'Take a guess: Greek government debt, measured as a share of the economy, fell by 64 percentage points between 2020 and 2025. What did the amount of debt in euros do?',
           hint: 'The fraction has two parts. Which one can change faster than the other?',
           options: ['The euro debt shrank by a third', 'The euro debt shrank by half', 'It even rose a little bit', 'The euro debt almost vanished'],
           answer: 'It even rose a little bit',
@@ -1233,7 +1233,7 @@ export default {
           why: 'Blanchard himself named a condition: rate below growth. That can flip, and investors can ask a premium. So “forever” claims too much.',
         },
         {
-          q: 'A country’s debt goes from 89 to 91 percent of GDP. A colleague says: “Now growth will collapse.” What holds after the debate of 2013?',
+          q: 'In 2013 economists argued over a study that saw 90 percent debt as a limit for growth. A country goes from 89 to 91 percent of GDP and a colleague says: “Now growth will collapse.” What holds after that debate?',
           hint: 'Look at what changed on rechecking and what remained.',
           options: ['Two points more brings no proven kink in growth', 'Above 90 percent the economy shrinks on average', 'Debt and growth have nothing to do with each other', 'The line is not at 90 but exactly at 60 percent'],
           answer: 'Two points more brings no proven kink in growth',
@@ -1255,12 +1255,12 @@ export default {
           why: 'There is a personal pot, and the payout depends more strongly on the investments. Old accrual is usually converted, not wiped.',
         },
         {
-          q: 'Which statements about the debate on converting pensions are right? Pick all that apply.',
+          q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Pick all that apply.',
           kind: 'all',
           hint: 'For each line, ask which side would say it and whether it fits the proposal.',
-          options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity', 'Converting means old entitlements are wiped'],
+          options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity', 'Anyone who did not want to switch would lose their built-up pension'],
           answers: ['Supporters of own choice pointed to more investment risk', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity'],
-          why: 'The proposal gave each person a choice; it did not keep everyone in the old system. Converting turns old entitlements into a personal pot.',
+          why: 'Under the proposal you could move across or stay in the old system, without losing what you had built up. Moving across is called converting: old entitlements then become a personal pot.',
         },
         {
           q: 'An acquaintance suggests: “Just let the ECB pay for the state’s new spending directly.” What holds in the euro area?',
@@ -1270,7 +1270,7 @@ export default {
           why: 'Buying on the market, from investors, is not the same as paying the state itself. The European treaty rules out the second.',
         },
         {
-          q: 'A colleague of 50 says: “That switch hits me the same as someone of 25.” What is the best answer?',
+          q: 'Dutch pensions are moving to a new system. A colleague of 50 says: “That switch hits me the same as someone of 25.” What is the best answer?',
           hint: 'Think of how long a contribution still has to earn returns.',
           options: ['You can refuse to have your old pension moved over', 'It is mainly people under 30 who are likely to lose out', 'Your old accrual is wiped, so you start again from zero', 'Around your age you may lose out, so ask about compensation'],
           answer: 'Around your age you may lose out, so ask about compensation',
@@ -1279,7 +1279,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each view about debt to who or what goes with it.',
+          q: 'You read three well-known, disputed claims from economics. Match each claim to who goes with it.',
           kind: 'match',
           hint: 'For each sentence, ask whether it is about interest, a limit or money.',
           pairs: [
@@ -1401,7 +1401,7 @@ export default {
           why: 'Wages, profit and tax together make up added value. To the owner wages are a cost, to GDP they are the barber’s income. Shampoo and power are counted at the suppliers.',
         },
         {
-          q: 'What raises a country’s volume growth? Choose all that apply.',
+          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Choose all that apply.',
           kind: 'all',
           hint: 'Take the price change away in your head and see what is left.',
           options: ['More bikes come off the line at the same price', 'The same bikes get 10 percent more expensive', 'A hospital treats more patients', 'Petrol gets more expensive and the same amount is filled up', 'Barbers cut more customers’ hair for the same fee'],
@@ -1544,10 +1544,10 @@ export default {
           why: 'The rule asks for two falls in a row. There is a quarter of growth in between. The size of the fall plays no part in the rule.',
         },
         {
-          q: 'Put what happened to the growth figure for 2023 in order.',
+          q: 'For the growth of the Dutch economy in 2023, the first figure differed from the later one. Put what happened in the right order.',
           kind: 'order',
           hint: 'Start with what happened in the economy itself, not with what was reported.',
-          items: ['GDP falls three quarters in a row', 'CBS reports a small plus for the year as a whole', 'More data about that year come in', 'The figure for the year is revised to a fall'],
+          items: ['GDP falls three quarters in a row', 'For that whole year, CBS still reports a small plus', 'After that, more data about that year come in', 'With those data the plus turns into a fall after all'],
           why: 'First came the quick estimate. Only later, with more data, did the small plus become a fall of 0.6 percent.',
         },
         {
@@ -1711,7 +1711,7 @@ export default {
           why: 'No extra value per hour and no higher prices: then the money moves from the share for profit to the share for work.',
         },
         {
-          q: 'Match each term to what it measures.',
+          q: 'A report on work and pay uses three terms. Match each term to what it measures.',
           kind: 'match',
           hint: 'Look at what each one is divided by.',
           pairs: [
@@ -1722,7 +1722,7 @@ export default {
           why: 'The first divides by hours, the second by total income and the third by the number of unemployed.',
         },
         {
-          q: 'A colleague says: “One study says pay keeps up, another says it falls behind. So one is wrong.” What is the best reply?',
+          q: 'A colleague says: “One study says pay keeps up with what we make per hour, another says it falls behind. So one is wrong.” What is the best reply?',
           kind: 'best',
           hint: 'What has to be the same before two results can contradict each other?',
           options: ['Average the pay figures from the two studies', 'First see which pay and which years each measures', 'First see who paid for each piece of research', 'Take the newest research, it replaces the older'],
@@ -1731,14 +1731,14 @@ export default {
           why: 'If one measures labour costs and the other agreed pay, over other years, both can be right. So you check that first. Who paid is a good question if they measure the same thing and still differ.',
         },
         {
-          q: 'A union member says: “In the United States every link between productivity and pay is gone.” What fits what Stansbury and Summers found?',
+          q: 'The economists Stansbury and Summers studied whether pay in the United States still moves with productivity. A union member says: “That link is completely gone.” What fits what they found?',
           hint: 'They found two things that can be true at once.',
           options: ['True, since 1973 pay no longer moves with it', 'Not true, pay and productivity grew equally fast', 'True, but mainly for the best paid employees', 'The link is still there, but a gap opened anyway'],
           answer: 'The link is still there, but a gap opened anyway',
           why: 'More productivity went together with more pay. Other forces pushed pay down at the same time, so the distance grew.',
         },
         {
-          q: 'At a client in care, pay goes up along with other sectors, although washing a patient takes as long as before. Which explanation fits?',
+          q: 'Factories make more and more per hour and pay goes up. At a client in care pay goes up too, although washing a patient takes as long as before. Which explanation fits?',
           hint: 'Look beyond this one sector: who else is looking for staff?',
           options: ['Care staff have become far more productive per hour', 'Inflation forces the sectors to pay the same', 'Otherwise staff will move to better paid work', 'The profit made in care is shared out as pay'],
           answer: 'Otherwise staff will move to better paid work',
@@ -1755,7 +1755,7 @@ export default {
       ],
       practice: [
         {
-          q: 'How can the labour income share fall while pay in euros rises?',
+          q: 'The labour income share is the part of all income earned that goes to work. How can it fall while pay in euros rises?',
           hint: 'A share is a part of a whole.',
           options: ['Because the share counts pay after tax', 'Because the rest of the income can rise faster', 'Because the share uses last year’s prices', 'Because the self-employed are not counted in it'],
           answer: 'Because the rest of the income can rise faster',
@@ -1885,14 +1885,14 @@ export default {
           why: 'Here and now is about today’s residents, later about coming generations and elsewhere about effects outside the Netherlands.',
         },
         {
-          q: 'A director says: “Almost 85 percent are satisfied, so broad prosperity is fine.” What is he missing?',
-          hint: 'Satisfaction is one part. Look at the other side of the picture.',
-          options: ['That Dutch incomes are low compared with the rest of the EU', 'That nature, contact and trust are under pressure', 'That satisfaction is not part of broad prosperity', 'That the monitor mainly measures GDP per head'],
-          answer: 'That nature, contact and trust are under pressure',
-          why: 'The monitor on 2025 showed both sides. Satisfaction does count, and incomes are in fact high.',
+          q: 'CBS measures broad prosperity: how people are doing, apart from money too. A director says: “Almost 85 percent are satisfied, so broad prosperity is fine.” What is he overlooking?',
+          hint: 'Satisfaction is one part. Which others belong to it?',
+          options: ['That Dutch incomes are low compared with the rest of the EU', 'That nature and trust can still be under pressure', 'That satisfaction is not part of broad prosperity', 'That the monitor mainly measures GDP per head'],
+          answer: 'That nature and trust can still be under pressure',
+          why: 'One good figure says nothing about the other parts. The CBS monitor on 2025 found much satisfaction, but also too much nitrogen and less social contact and trust. Satisfaction does count, and incomes are in fact high.',
         },
         {
-          q: 'A small country reports 20 percent growth in one year. Wages and jobs there hardly changed. What is the best first question?',
+          q: 'A small country reports that its economy grew 20 percent in one year. Pay and the number of jobs hardly changed. What is the best first question?',
           kind: 'best',
           hint: 'What can push GDP up without anyone working more?',
           options: ['Have price rises been taken out of that figure?', 'Did many more tourists come that year?', 'Did big companies move assets there?', 'Did people there start working more hours?'],
@@ -1901,7 +1901,7 @@ export default {
           why: 'Wages and jobs hardly moved, and assets on paper give just such a jump that hardly anyone notices. More tourists or more hours would show up there. Price rises are usually already taken out of a growth figure; asking about them comes first when someone quotes an amount in euros.',
         },
         {
-          q: 'An alderman wants one prosperity figure for the town. What is the best objection from supporters of a dashboard?',
+          q: 'An alderman wants to merge everything about how the town is doing into one figure. Others want the figures side by side, on a dashboard. What is their best objection to that single figure?',
           kind: 'best',
           hint: 'Compare the two forms from the lesson: what does one need that the other does not?',
           options: ['The weighting is a choice that can pass for a fact', 'Some parts of prosperity are still measured poorly', 'A composite figure is not allowed to be published', 'A town has too few residents for a single figure'],
@@ -1910,7 +1910,7 @@ export default {
           why: 'He wants one figure, and that is just where the weighting gets hidden. Weak measurements hurt a dashboard too, so they do not help you choose between the two. That objection is right when the question is whether you can measure prosperity yet.',
         },
         {
-          q: 'Your client’s total score rises while complaints go up sharply. What do you do?',
+          q: 'Your client adds a few figures, complaints among them, into one total score. The score rises while complaints go up sharply. What do you do?',
           hint: 'What can adding things up hide?',
           options: ['Report the score, because that is what was agreed', 'Take complaints out, so that the score stays clean', 'Wait a quarter to see whether it is just chance', 'Show the parts too and discuss the weighting'],
           answer: 'Show the parts too and discuss the weighting',
@@ -1926,7 +1926,7 @@ export default {
           why: 'Air and care belong to broad prosperity, not to GDP. This example says nothing about sharing or future growth.',
         },
         {
-          q: 'A colleague says: “Then just scrap GDP.” What is a strong reason to keep it?',
+          q: 'A colleague grumbles about GDP, the well-known figure for a country’s economy: “Just scrap it.” What is a strong reason to keep it?',
           hint: 'What was the measure made for?',
           options: ['It measures how satisfied people are with life', 'It already takes damage to the environment into account', 'It measures production by international rules', 'It shows how incomes are shared within a country'],
           answer: 'It measures production by international rules',
@@ -2044,7 +2044,7 @@ export default {
           why: 'With more customers across the border, fixed costs are shared over more units. A single product makes you more fragile, and buying in stays necessary.',
         },
         {
-          q: 'Priya writes a quote in 1 hour and an analysis in 4 hours. Tom needs 3 hours for a quote and 5 for an analysis. If they swap work, who does the analyses?',
+          q: 'Priya writes a quote in 1 hour and an analysis in 4 hours, Tom in 3 and 5 hours. They want to get as much done together as they can by splitting the work. Who does the analyses?',
           hint: 'For each of them, work out how many quotes fit in the time of one analysis.',
           options: ['Priya, as she is an hour faster than Tom at the analysis', 'Priya, as she is the faster of the two at both tasks', 'Neither, as Priya had better keep both tasks herself', 'Tom, as an analysis costs him fewer quotes than her'],
           answer: 'Tom, as an analysis costs him fewer quotes than her',
@@ -2374,7 +2374,7 @@ export default {
           why: 'Stock is time, a second supplier is choice, closer is distance. None of the three helps against everything.',
         },
         {
-          q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Which Kraljic box is it in, and what do you do?',
+          q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Kraljic sorts purchasing into boxes, by weight for profit and supply risk. Which box is the screw in, and what do you do?',
           hint: 'Put the screw on the money axis first and then on the risk axis.',
           options: ['Leverage: negotiate hard on the price', 'Routine: order it as simply as possible', 'Strategic: plan years ahead with the supplier', 'Bottleneck: build stock and find a second supplier'],
           answer: 'Bottleneck: build stock and find a second supplier',
@@ -2388,7 +2388,7 @@ export default {
           why: 'Closer shortens the road, but one supplier is still one supplier. A fire there hits you just as hard.',
         },
         {
-          q: 'Which statements about research on sanctions are correct according to the lesson? Choose all that apply.',
+          q: 'Sanctions, such as a trade ban, are meant to make a country change course. Researchers look at whether that works. Which statements about that research are correct? Choose all that apply.',
           kind: 'all',
           hint: 'Note what the study counted and what the criticism aimed at.',
           options: ['A large study counted success in about a third of cases', 'Researchers agree on how much sanctions contribute', 'A critic finds that study’s optimism unjustified', 'A sanction that does damage has thereby reached its goal'],
@@ -2519,14 +2519,14 @@ export default {
       said: 'What you hear: “As long as we make that machine, we just hold China back.”',
       recall: [
         {
-          q: 'A country is the only supplier of a lubricant that every turbine needs. Following the idea of Farrell and Newman: when can it use that as pressure?',
+          q: 'Farrell and Newman described how countries can use mutual dependence as a weapon. A country is the only supplier of a lubricant that every turbine needs. Following their idea, when does that work as pressure?',
           hint: 'Picture the day the deliveries stop.',
           options: ['When the lubricant costs more than the other parts', 'When the lubricant is also used a lot at home', 'When the buyer has the raw material in its own soil', 'When the buyer cannot quickly find another address'],
           answer: 'When the buyer cannot quickly find another address',
           why: 'Power comes from the lack of a way out, not from the price. If the buyer can switch or make it, the pressure is gone.',
         },
         {
-          q: 'Three players explained the limits on chips or their reaction to them. Match each player to what it said itself.',
+          q: 'In 2022 and 2023 new rules came in for exporting advanced chips and chip machines. Three governments spoke about them. Match each government to what it said itself.',
           kind: 'match',
           hint: 'Watch which word each one uses for why.',
           pairs: [
@@ -2551,7 +2551,7 @@ export default {
           why: 'De-risking lowers vulnerability without decoupling. A fixed price changes nothing about the lack of a way out.',
         },
         {
-          q: 'A study finds that imports cost one region many jobs. Another figure for the whole country, with jobs from exports added, is roughly in balance. What does that national figure hide?',
+          q: 'A study found that cheap imports cost one region many jobs. Count the whole country, with new jobs from exports added, and it is roughly in balance. What does that national figure not show you?',
           hint: 'Think about where new jobs arise and who gets them.',
           options: ['That a loss in one place is not made good in another by itself', 'That the study of the region gave exports far too much weight', 'That in reality no jobs were lost anywhere in the country', 'That imports from China also brought new factories to the region'],
           answer: 'That a loss in one place is not made good in another by itself',
@@ -2574,7 +2574,7 @@ export default {
           why: 'A licence requirement is not a ban. Exports can still be delayed or refused though, so a second source and some stock remain wise.',
         },
         {
-          q: 'Which questions belong to weighing an export ban? Choose all that apply.',
+          q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Choose all that apply.',
           kind: 'all',
           hint: 'Think about effect, counter-moves and costs.',
           options: ['Can the other side build an alternative itself', 'Is the machine on the maker’s price list', 'Can the other side hit back with something else', 'Do allies join the ban'],
