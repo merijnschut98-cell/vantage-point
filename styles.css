@@ -1428,6 +1428,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .reel-x .reel-card.deck-nudge { animation: deck-pg-nudge 1200ms cubic-bezier(.2,.8,.2,1) 700ms; }
 .reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 18px; left: 72px; right: 72px; margin: 0; padding: 4px 0; color: var(--muted); background: var(--card); text-align: center; pointer-events: none; }
 .reel-x .swipe-tip[hidden] { display: none; }
+@media (max-width: 399px) { .reel-x .swipe-tip { font-size: var(--text-xs); } } /* one line, also with large text: two would cover the card's text */
 /* the header and the space around the card take the same sideways swipe */
 .screen.lesson.reel-on, .round-top:has(+ .reel-on) { touch-action: pan-y; }
 @media (max-width: 479px) {
@@ -1879,6 +1880,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-title:focus { outline: none; }
 .mc-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 .mc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+@media (max-width: 399px) { .mc-title { font-size: var(--text-md); } } /* a long name stays whole with large text on a small phone */
 /* 18 px to see, 44 px to tap */
 .mc-turn { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -8px -12px -8px 0; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
 .mc-turn:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 8px; }
