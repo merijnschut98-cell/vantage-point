@@ -1100,7 +1100,7 @@ export default {
           hint: 'An extra machine costs a lot of money and time. Which steps cost almost nothing and so come first?',
           options: ['Push utilisation of the whole line as high as possible', 'Build up a lot more stock at the very start of the line', 'Calculate a new takt for the bottleneck', 'Exploit the bottleneck and subordinate the rest to it'],
           answer: 'Exploit the bottleneck and subordinate the rest to it',
-          why: 'Steps 2 and 3 cost little or nothing. Only after that, at step 4, do you spend money. The Goal is written as a novel, and its best-known bottleneck is not a machine but a boy scout: Herbie, the slowest on a hike. Let him walk at the front and take some weight out of his backpack, and the troop stays together and gets there sooner.',
+          why: 'Steps 2 and 3 cost little or nothing. Only after that, at step 4, do you spend money. The Goal is a novel, and its best-known bottleneck is not a machine but a boy scout: Herbie, the slowest on a hike. Let him walk in front and lighten his backpack, and the troop stays together and gets there sooner.',
         },
         {
           q: 'Break time on the bottleneck is lost. What does covering the breaks yield for the plant?',

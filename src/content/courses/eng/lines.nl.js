@@ -1647,7 +1647,8 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'Op één station draaien operators 8 schroeven in een behuizing (de buitenkast van het product), met een gewone handschroevendraaier. Ongeveer 1 op de 2.000 behuizingen gaat de deur uit met een ontbrekende schroef. De eindcontrole vangt zo’n 85% daarvan.\n\nDe klant heeft dit kwartaal drie keer geklaagd, en de kwaliteitsmanager wil een tweede controleur erbij.\n\nEen tweede controleur vangt een deel van wat de eerste mist, maar nog steeds niet alles, en kost elke dienst geld.\n\nGa naar de bron: een momentgestuurde schroefmachine die de schroeven telt en moment en hoek controleert, met een interlock in de PLC, zodat de behuizing pas doorgaat als alle 8 schroeven OK zijn. Laat de schroefvolgorde op een scherm zien, zodat de operator ziet welke schroef de volgende is. Volg daarna de eerste weken het overbruggen en de valse alarmen.',
+          text: 'Op één station draaien operators 8 schroeven in een behuizing (de buitenkast van het product), met een gewone handschroevendraaier. Ongeveer 1 op de 2.000 behuizingen gaat de deur uit met een ontbrekende schroef. De eindcontrole vangt zo’n 85% daarvan.\n\nDe klant heeft dit kwartaal drie keer geklaagd, en de kwaliteitsmanager wil een tweede controleur erbij.\n\nEen tweede controleur vangt een deel van wat de eerste mist, maar nog steeds niet alles, en kost elke dienst geld.\n\nVoorkom liever de ontbrekende schroef. Ga naar de bron: een momentgestuurde schroefmachine die de schroeven telt en moment en hoek controleert, met een interlock in de PLC, zodat de behuizing pas doorgaat als alle 8 schroeven OK zijn. Laat de schroefvolgorde op een scherm zien, zodat de operator ziet welke schroef de volgende is. Volg daarna de eerste weken het overbruggen en de valse alarmen.',
+          split: 'Voorkom liever de ontbrekende schroef.',
         },
         ask: ['r3'],
       },

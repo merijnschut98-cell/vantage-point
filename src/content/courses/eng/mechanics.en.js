@@ -550,7 +550,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A steel bracket of S235, a flat strip 20 mm wide and 60 mm high, sticks out 500 mm from a column and carries 2 kN at its tip. The moment at the column is 1,000,000 Nmm. With a section modulus of 12,000 mm³ the bending stress is 83 MPa. S235 only guarantees 225 MPa yield strength at 20 mm thickness: a safety factor of 2.7.\n\nDuring a modification a fitter mounts the same strip flat, 60 mm wide and 20 mm high, because it fits better. The section modulus is then a third: 4,000 mm³. The bending stress comes out at 250 MPa and the deflection becomes nine times as big.',
+            text: 'An S235 steel bracket, a flat strip 20 mm wide and 60 mm high, sticks out 500 mm from a column and carries 2 kN at its tip. The moment at the column is 1,000,000 Nmm. With a section modulus of 12,000 mm³ the bending stress is 83 MPa. S235 only guarantees 225 MPa yield strength at 20 mm thickness: a safety factor of 2.7.\n\nDuring a modification a fitter mounts the same strip flat, 60 mm wide and 20 mm high, because it fits better. The section modulus is then a third: 4,000 mm³. The bending stress becomes 250 MPa, the deflection nine times as big.',
             ask: 'Can the strip stay like this, and what do you ask the fitter?',
             reveal: 'No. At 250 MPa the stress is above the yield strength of 225 MPa: the strip bends permanently. The safety factor of 2.7 has dropped below 1.\n\nSame strip, same load, turned 90°: only the height in the load direction changed. Ask why the strip was turned, who reviewed that change and whether it can go back on its edge. If that does not fit, choose another section with the same height.',
           },

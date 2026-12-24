@@ -251,7 +251,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A 10 kV feeder has a rating of 300 A and peaks at 210 A on a winter evening. The HV/MV station above it has 80 MVA of transformers and peaks at 45 MVA. A food factory at the end of the feeder asks for 2.5 MVA of extra offtake, mostly in the evening. Sales says: “The station is barely half full.”\n\nThose 2.5 MVA correspond to about 144 A. The feeder then peaks at 354 A, 118% of its rating: the feeder is the limit, not the station. Then check the voltage at the end. Options: move the normally open point so the neighbouring feeder takes some over, a dedicated cable from the station, or offer the 2.5 MVA non-firm or outside the evening peak until it is reinforced.',
+            text: 'A 10 kV feeder, rated 300 A, peaks at 210 A on a winter evening. The HV/MV station above it has 80 MVA of transformers and peaks at 45 MVA. A food factory at its end asks for 2.5 MVA extra offtake, mostly in the evening. Sales says: “The station is barely half full.”\n\nThose 2.5 MVA are about 144 A. The feeder then peaks at 354 A, 118% of its rating: the feeder is the limit, not the station. Then check the voltage at the end. Options: move the normally open point so the neighbouring feeder takes some over, a dedicated cable from the station, or offer the 2.5 MVA non-firm or outside the evening peak until reinforced.',
           },
           ask: ['r5', 'c0', 'c1'],
         },
@@ -920,7 +920,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Feeders A and B form a ring and can each carry 300 A. A peaks at 190 A, B at 150 A. A fault close to the substation leaves all of feeder A without supply.\n\nAll of A onto B comes to 340 A, 113% of 300 A: too much. Half of A onto B, about 95 A, gives B 245 A, 82%: that works. The other half waits for the repair, or goes via a third link. So the reserve is only partial.\n\nFor full reserve the sum must stay below 300 A: it is 40 A too much. Moving the open point doesn’t help, because the sum stays the same. Options: a link to a feeder from a neighbouring station, or a new feeder that takes over part of A.',
+            text: 'Feeders A and B form a ring and can each carry 300 A. A peaks at 190 A, B at 150 A. A fault close to the substation leaves all of feeder A without supply.\n\nAll of A onto B comes to 340 A, 113% of 300 A: too much. Half of A onto B, about 95 A, gives B 245 A, 82%: that works. The other half waits for the repair, or goes via a third link. So the reserve is only partial.\n\nFor full reserve of feeder A via feeder B, the two peaks together, 340 A, must stay below 300 A: it is 40 A too much. Moving the open point doesn’t help, because the sum stays the same. Options: a link to a feeder from a neighbouring station, or a new feeder that takes over part of A.',
+            split: 'For full reserve of feeder A via feeder B, the two peaks together, 340 A,',
           },
           ask: ['r5'],
         },
@@ -1580,7 +1581,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A region has one team of substation engineers free to start one new HV/MV substation this year. Station A goes over its limit in 2029 in every scenario, with 15 MW of requests waiting behind it. Station B only goes over in the high scenario, around 2030, but the operator already owns a site there. Separately, feeder C is over its limit today; the fix is 2 km of cable, 18 months, by the cable team.\n\nC uses a different team, so start it now. A: demand is certain, and with a 5 to 10-year lead time it is already late, so the substation team starts A, with non-firm contracts for the 15 MW in the meantime. B gets a no-regret step: start permits on the owned site, and decide on building once the scenarios are clearer.',
+            text: 'A region has one team of substation engineers free to start one new HV/MV substation this year. Station A goes over its limit in 2029 in every scenario, with 15 MW of requests waiting behind it. Station B only goes over in the high scenario, around 2030, but the operator already owns a site there. Separately, feeder C is over its limit today; the fix is 2 km of cable, 18 months, by the cable team.\n\nFeeder C needs the cable team, not the substation engineers, so start it now. Station A: demand is certain, and with a 5 to 10-year lead time it is already late, so the substation team starts A, with non-firm contracts for the 15 MW in the meantime. Station B gets a no-regret step: start permits on the owned site, and decide on building once the scenarios are clearer.',
+            split: 'Feeder C needs the cable team, not the substation engineers, so start it now. Station A:',
           },
           ask: ['r2', 'c0'],
         },

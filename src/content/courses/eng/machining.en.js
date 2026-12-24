@@ -2567,7 +2567,7 @@ export default {
           title: 'Rough-turning a steel shaft',
           example: {
             kind: 'worked',
-            text: 'A setter needs an insert for roughing a steel shaft. The box on the shelf says CNMG 120408 with a P grade. Read it: 80° diamond, usable on both faces, 12.7 mm size, 4.76 mm thick, 0.8 mm nose radius, for steel. The right insert.\n\nThis shape has two usable 80° corners per face, and two faces: 4 edges. Assume €14 per insert (this shop’s price): €3.50 per edge. Each edge lasts 70 parts: €3.50 / 70 = €0.05 of insert per part.\n\nAn HSS tool would be cheaper to buy, but at about a quarter of the cutting speed each pass takes about four times as long. At €90 an hour of machine time, that costs far more than five cents a part.',
+            text: 'A setter needs an insert for roughing a steel shaft. The box says CNMG 120408 with a P grade. Read it: 80° diamond, usable on both faces, 12.7 mm size, 4.76 mm thick, 0.8 mm nose radius, for steel. The right insert.\n\nThis shape has two usable 80° corners per face, and two faces: 4 edges. Assume €14 per insert (this shop’s price): €3.50 per edge. Each edge lasts 70 parts: €3.50 / 70 = €0.05 of insert per part.\n\nAn HSS tool would be cheaper to buy, but at about a quarter of the cutting speed each pass takes about four times as long. At €90 per machine hour, that costs far more than five cents a part.',
           },
           ask: ['r4'],
         },

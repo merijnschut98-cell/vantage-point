@@ -707,7 +707,8 @@ export default {
           title: 'Een matrijswissel op een pers',
           example: {
             kind: 'worked',
-            text: 'Een matrijswissel op een hydraulische pers bij een onderdelenfabrikant: het gereedschap dat de delen vormt wordt gewisseld. De monteur laat het de operators weten en stopt de pers met de stoter, het zware deel dat naar beneden komt, bovenin.\n\nHij zet de hoofdschakelaar uit en draait de persluchtkraan dicht, en hangt op allebei zijn eigen slot en label. Hij zet een mechanisch veiligheidsblok onder de opgeheven stoter, zodat die niet kan zakken, en laat pas daarna de hydraulische accumulator, een vat dat olie onder druk opslaat, leeglopen tot de manometer 0 bar aangeeft.\n\nHij drukt op de startknop: er gebeurt niks. Hij zet de bediening terug op uit. Pas dan grijpt hij naar binnen. Na afloop: gereedschap eruit, afschermingen dicht, iedereen vrij, en hij haalt zijn eigen sloten eraf.',
+            text: 'Een matrijswissel op een hydraulische pers bij een onderdelenfabrikant: het gereedschap dat de delen vormt wordt gewisseld. De monteur laat het de operators weten en stopt de pers met de stoter, het zware deel dat naar beneden komt, bovenin.\n\nHij zet de hoofdschakelaar uit en draait de persluchtkraan dicht, en hangt op allebei zijn eigen slot en label. Nu de pers voor de matrijswissel uit en op slot is, zet de monteur een mechanisch veiligheidsblok onder de opgeheven stoter, zodat die niet kan zakken, en laat pas daarna de hydraulische accumulator, een vat dat olie onder druk opslaat, leeglopen tot de manometer 0 bar aangeeft.\n\nHij drukt op de startknop: er gebeurt niks. Hij zet de bediening terug op uit. Pas dan grijpt hij naar binnen. Na afloop: gereedschap eruit, afschermingen dicht, iedereen vrij, en hij haalt zijn eigen sloten eraf.',
+            split: 'Nu de pers voor de matrijswissel uit en op slot is, zet de monteur een mechanisch veiligheidsblok onder',
           },
           ask: ['r5'],
         },
@@ -879,7 +880,8 @@ export default {
           title: 'Meelopen bij een kabelreparatie',
           example: {
             kind: 'worked',
-            text: 'Een consultant bij een netbeheerder wil de tijd opnemen van een kabelreparatie bij een netstation, een klein gebouwtje waar het middenspanningsnet wordt geschakeld en omlaag getransformeerd. Een dag van tevoren vraagt ze de planner wie de WV van de klus is en belt ze hem: mag ze meekijken, en wat heeft ze nodig?\n\nTer plaatse geeft de WV haar instructie: ze blijft buiten het afgezette gebied, draagt de helm en de vlamboogwerende kleding die hij haar geeft, en komt nergens aan. De ploeg schakelt de kabel vrij, vergrendelt hem, meet dat hij spanningsloos is en aardt hem (verbindt hem met aarde, zodat spanning die per ongeluk terugkomt naar de aarde wegvloeit en niet door iemand heen) volgens een schakelprogramma dat de IV heeft goedgekeurd. Zij noteert tijden en stelt haar vragen in de pauzes, niet tijdens het schakelen.',
+            text: 'Een consultant bij een netbeheerder wil de tijd opnemen van een kabelreparatie bij een netstation, een klein gebouwtje waar het middenspanningsnet wordt geschakeld en omlaag getransformeerd. Een dag van tevoren vraagt ze de planner wie de WV van de klus is en belt ze hem: mag ze meekijken, en wat heeft ze nodig?\n\nOp de dag zelf, bij het netstation, geeft de WV de consultant haar instructie: ze blijft buiten het afgezette gebied, draagt de helm en de vlamboogwerende kleding die hij haar geeft, en komt nergens aan. De ploeg schakelt de kabel vrij, vergrendelt hem, meet dat hij spanningsloos is en aardt hem (verbindt hem met aarde, zodat spanning die per ongeluk terugkomt naar de aarde wegvloeit en niet door iemand heen) volgens een schakelprogramma dat de IV heeft goedgekeurd. Zij noteert tijden en stelt haar vragen in de pauzes, niet tijdens het schakelen.',
+            split: 'Op de dag zelf, bij het netstation, geeft de WV de consultant haar instructie:',
           },
           ask: ['r5'],
         },
@@ -1377,7 +1379,7 @@ export default {
           title: 'Een verpakkingsmachine',
           example: {
             kind: 'worked',
-            text: 'Een verpakkingsmachine bij een levensmiddelenbedrijf. Operators halen ongeveer 12 keer per dienst een opstopping weg door een vaste kap met vier bouten te openen; om tijd te winnen ontbreken er nu twee bouten en wordt de kap met de hand eraf getild.\n\nHet team loopt de opties af. Eerst de bron: waarom loopt hij vast? Een versleten geleider veroorzaakt de meeste opstoppingen; vervangen halveert ze. Dan de afscherming: de kap wordt een beveiligde deur met scharnieren, zodat openen de machine stopt, en die pas weer kan starten als de deur dicht is en is gereset.\n\nResultaat: van 12 naar ongeveer 6 opstoppingen per dienst, elk in 20 seconden opgelost in plaats van twee minuten, en niemand tilt nog een kap van een draaiende machine.',
+            text: 'Een verpakkingsmachine bij een levensmiddelenbedrijf. Operators halen ongeveer 12 keer per dienst een opstopping weg door een vaste kap met vier bouten te openen; om tijd te winnen ontbreken er nu twee bouten en wordt de kap met de hand eraf getild.\n\nHet team loopt de opties af. Eerst de bron: waarom loopt hij vast? Een versleten geleider veroorzaakt de meeste opstoppingen; vervangen halveert ze. Dan de afscherming: de kap wordt een beveiligde deur met scharnieren, zodat openen de machine stopt; herstarten kan pas na sluiten en resetten.\n\nResultaat: van 12 naar ongeveer 6 opstoppingen per dienst, elk in 20 seconden opgelost in plaats van twee minuten, en niemand tilt nog een kap van een draaiende machine.',
           },
           ask: ['r5'],
         },
@@ -1568,7 +1570,7 @@ export default {
           ],
           answer: 'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
           hint: 'Wat heeft de wijziging met de machine gedaan, en waar is niets aan veranderd?',
-          why: 'De veiligheidsafstand volgt uit de totale stoptijd, en die hangt af van massa en snelheid, niet alleen van de rem. Een zwaardere, snellere pers heeft met dezelfde rem langer nodig om te stoppen, dus de oude afstand kan te kort zijn. De handsnelheid uit de norm verandert niet met de pers en de reactietijd van het lichtscherm hangt af van het scherm, niet van de matrijs.',
+          why: 'De veiligheidsafstand volgt uit de totale stoptijd, en die hangt van massa en snelheid af, niet alleen van de rem. Een zwaardere, snellere pers doet er met dezelfde rem langer over, dus de oude afstand kan te kort zijn. De handsnelheid uit de norm verandert niet met de pers; de reactietijd hangt af van het lichtscherm, niet van de matrijs.',
         },
         {
           q: 'Waarom meet je een stoptijd in plaats van hem uit de catalogus te halen?',
@@ -2194,7 +2196,7 @@ export default {
           title: 'Het mes wisselen',
           example: {
             kind: 'worked',
-            text: 'Bij een onderdelenfabrikant snijdt een monteur zich aan een mes bij het wisselen ervan op een langssnijmachine, die brede coils in stroken snijdt. Eerste concept van het rapport: “Droeg geen snijbestendige handschoenen. Actie: opnieuw trainen.”\n\nDe onderzoeker maakt met hem een tijdlijn. Het was de derde omstelling die dienst; de handschoenen in de kast waren de verkeerde maat; het mes wisselen vraagt twee handen en een haak, en die haak was al weken weg; de nachtdienst doet het precies zo.\n\nBijdragende factoren: ontbrekend gereedschap, verkeerde handschoenen, tijdsdruk door drie omstellingen. Acties: een hoes die het mes afdekt tijdens het wisselen, de haak op een schaduwbord, handschoenen in alle maten, en uitzoeken waarom er drie omstellingen zijn. Opnieuw trainen valt van de lijst.',
+            text: 'Bij een onderdelenfabrikant snijdt een monteur zich aan een mes bij het wisselen ervan op een langssnijmachine, die brede coils in stroken snijdt. Eerste conceptrapport: “Droeg geen snijbestendige handschoenen. Actie: opnieuw trainen.”\n\nDe onderzoeker maakt met hem een tijdlijn. Het was de derde omstelling die dienst; de handschoenen in de kast waren de verkeerde maat; het mes wisselen vraagt twee handen en een haak, en die haak was al weken weg; de nachtdienst doet het precies zo.\n\nBijdragende factoren: ontbrekend gereedschap, verkeerde handschoenen, tijdsdruk door drie omstellingen. Acties: een hoes die het mes afdekt tijdens het wisselen, de haak op een schaduwbord, handschoenen in alle maten, en uitzoeken waarom er drie omstellingen zijn. Opnieuw trainen valt van de lijst.',
           },
           ask: ['r5'],
         },

@@ -1647,7 +1647,8 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'At one station, operators fasten 8 screws in a housing (the outer casing of the product) with a plain hand-held screwdriver. About 1 in 2,000 housings leaves with a missing screw. Final inspection catches about 85% of these.\n\nThe customer has complained three times this quarter, and the quality manager wants to add a second inspector.\n\nA second inspector catches part of what the first misses, but still not everything, and costs money every shift.\n\nGo to the source: a torque-controlled screwdriver that counts the screws and checks torque and angle, linked to the PLC with an interlock, so the housing is only released when all 8 screws are OK. Show the screw order on a screen so the operator sees which screw is next. Then track bypasses and false alarms for the first weeks.',
+          text: 'At one station, operators fasten 8 screws in a housing (the outer casing of the product) with a plain hand-held screwdriver. About 1 in 2,000 housings leaves with a missing screw. Final inspection catches about 85% of these.\n\nThe customer has complained three times this quarter, and the quality manager wants to add a second inspector.\n\nA second inspector catches part of what the first misses, but still not everything, and costs money every shift.\n\nPrevent the missing screw instead. Go to the source: a torque-controlled screwdriver that counts the screws and checks torque and angle, linked to the PLC with an interlock, so the housing is only released when all 8 screws are OK. Show the screw order on a screen so the operator sees which screw is next. Then track bypasses and false alarms for the first weeks.',
+          split: 'Prevent the missing screw instead.',
         },
         ask: ['r3'],
       },
@@ -3103,7 +3104,7 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'An operator opens the door of a robot cell about 10 times per hour to take out finished parts. The safety function: “door opens, robot stops”. Which performance level does it need?\n\nSeverity: a robot arm can cause serious, lasting injury, so severe. Exposure: we assume 10 times an hour counts as frequent; that is our reading, not a number from the standard. Avoiding: in this zone the robot moves slowly, so getting out of the way is possible.\n\nIn the risk graph of ISO 13849-1, severe, frequent and possible to avoid gives PL d. Had the robot been fast, so hard to avoid, it would be PL e. The door switch, the safety relay and the robot’s stop must reach that level together.',
+          text: 'An operator opens the door of a robot cell about 10 times per hour to take out finished parts. The safety function: “door opens, robot stops”. Which performance level does it need?\n\nSeverity: a robot arm can cause serious, lasting injury, so severe. Exposure: we assume 10 times an hour counts as frequent; our reading, not a number from the standard. Avoiding: in this zone the robot moves slowly, so getting out of the way is possible.\n\nIn the risk graph of ISO 13849-1, severe, frequent and possible to avoid gives PL d. A fast robot, hard to avoid, would give PL e. The door switch, the safety relay and the robot’s stop must reach that level together.',
         },
         ask: ['r0', 'c1'],
       },

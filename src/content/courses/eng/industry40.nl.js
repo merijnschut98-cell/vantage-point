@@ -343,7 +343,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Een klant heeft twaalf oude persen uitgerust met sensoren op de signaallamp. Na twee weken laten de data 61% beschikbaarheid zien; de handmatige logs over dezelfde periode zeggen 84%. De productiemanager zegt dat de sensoren niet kloppen.\n\nStap 1: ga een dienst lang met een stopwatch bij één pers staan en vergelijk jouw log stop voor stop met de data. Stap 2: je ziet dat geel als “gestopt” telt, terwijl geel op deze persen wachten op materiaal of op de operator betekent. Dat is nog steeds verloren tijd, maar een ander verlies dan een storing, dus het krijgt een eigen categorie. Stap 3: tel de korte stops op die het handmatige log miste. Stap 4: deel beide getallen met de uitleg, en daarna een pareto-diagram van stopduur en oorzaak, grootste eerst."
+            "text": "Een klant heeft twaalf oude persen uitgerust met sensoren op de signaallamp. Na twee weken laten de data 61% beschikbaarheid zien; de handmatige logs over dezelfde periode zeggen 84%. Volgens de productiemanager kloppen de sensoren niet.\n\nStap 1: klok een dienst lang één pers met een stopwatch en vergelijk stop voor stop met de data. Stap 2: geel telt als “gestopt”, maar betekent op deze persen wachten op materiaal of operator. Dat is nog steeds verloren tijd, maar een ander verlies dan een storing, dus het krijgt een eigen categorie. Stap 3: tel de korte stops op die het handmatige log miste. Stap 4: deel beide getallen met de uitleg, en daarna een pareto-diagram van stopduur en oorzaak, grootste eerst."
           },
           "ask": [
             "r3"
@@ -1242,7 +1242,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Je bouwt een weekpagina met OEE voor twee lijnen. Lijn 1 had 100 geplande uren en 70 uur volledig productieve tijd; lijn 2 had 20 geplande uren en 18 volledig productieve uren.\n\nStap 1, per lijn: lijn 1 = 70 ÷ 100 = 70%; lijn 2 = 18 ÷ 20 = 90%. Stap 2, het foute totaal: de percentages middelen geeft (70 + 90) ÷ 2 = 80%. Stap 3, het goede totaal: deel de sommen, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Stap 4: schrijf OEE als DAX-meting die de opgetelde volledig productieve tijd deelt door de opgetelde geplande tijd, zodat elk filter, van één dienst tot de hele fabriek, het goede getal geeft."
+            "text": "Je bouwt een weekpagina met OEE voor twee lijnen. Lijn 1 had 100 geplande uren en 70 uur volledig productieve tijd; lijn 2 had 20 geplande uren en 18 volledig productieve uren.\n\nStap 1, per lijn: lijn 1 = 70 ÷ 100 = 70%; lijn 2 = 18 ÷ 20 = 90%. Stap 2, het foute totaal: de percentages middelen geeft (70 + 90) ÷ 2 = 80%. Stap 3, het goede totaal: deel de sommen, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Stap 4: schrijf OEE als DAX-meting die de opgetelde volledig productieve tijd deelt door de opgetelde geplande tijd, zodat elk filter, van dienst tot fabriek, het goede getal geeft."
           },
           "ask": [
             "r0",
@@ -1973,7 +1973,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Een klant in metaalproducten wil een live OEE-dashboard voor zijn zes perslijnen. IT stelt voor om elke nacht de productieaantallen uit SAP te halen, want “SAP is onze single source of truth”.\n\nStap 1, waar wordt het getal geboren? Slagtellingen en machinestatussen zitten in de PLC’s; SAP krijgt een aantal als een order sluit, vaak twee of drie dagen later, en helemaal geen stops. Stap 2: SAP kan dus geen beschikbaarheid binnen een dienst laten zien. Stap 3: lees statussen en tellingen uit de PLC’s via SCADA of de historian als die er is, of via een edge gateway. Stap 4: voeg order en product uit MES of ERP toe als context. Stap 5: betrek de besturingsengineer en OT-security voordat er iets wordt aangesloten."
+            "text": "Een metaalklant wil een live OEE-dashboard voor zijn zes perslijnen. IT stelt voor om elke nacht de productieaantallen uit SAP te halen, want “SAP is onze single source of truth”.\n\nStap 1, waar wordt het getal geboren? Slagtellingen en machinestatussen zitten in de PLC’s; SAP krijgt een aantal als een order sluit, vaak twee of drie dagen later, en helemaal geen stops. Stap 2: SAP kan dus geen beschikbaarheid binnen een dienst laten zien. Stap 3: lees statussen en tellingen uit de PLC’s via SCADA of een eventuele historian, of via een edge gateway. Stap 4: voeg order en product uit MES of ERP toe als context. Stap 5: betrek de besturingsengineer en OT-security voordat er iets wordt aangesloten."
           },
           "ask": [
             "r3"

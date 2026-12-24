@@ -1319,7 +1319,7 @@ export default {
           options: ['Een pomprevisie die stilligt totdat haar reserveonderdelen binnen zijn', 'Een lek dat een operator vanochtend heeft gemeld, nog niet beoordeeld', 'Een lagerwissel die voor de stop van volgende week is ingepland', 'Een preventieve taak waarvan de vervaldatum inmiddels is verstreken'],
           answer: 'Een lek dat een operator vanochtend heeft gemeld, nog niet beoordeeld',
           hint: 'Kijk waar iedere post in de loop van een werkorder staat.',
-          why: 'De backlog is goedgekeurd werk dat nog niet gedaan is. Een melding die niemand heeft beoordeeld is nog geen goedgekeurd werk, dus die blijft buiten de som tot ze is goedgekeurd. Een taak die op onderdelen wacht, een klus die in een stilstand is ingepland en een te late preventieve taak zijn goedgekeurd en nog te doen, dus die tellen mee.',
+          why: 'De backlog is goedgekeurd werk dat nog niet gedaan is. Een melding die niemand heeft beoordeeld is nog geen goedgekeurd werk, dus die telt pas na goedkeuring mee. Een taak die op onderdelen wacht, een klus die in een stilstand is ingepland en een te late preventieve taak zijn goedgekeurd en nog te doen, dus die tellen mee.',
         },
         {
           q: 'Een fabriek rangschikt haar assets op kritikaliteit. Welke van deze assets krijgt waarschijnlijk klasse A?',

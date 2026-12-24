@@ -2777,7 +2777,7 @@ export default {
             "From 09:30, halfway to the first signal, as that is when the change most likely began"
           ],
           "answer": "From 09:00, as the 10:00 point shows the change came at some moment after that check",
-          "why": "The 10:00 point was already a signal, so the process changed somewhere between 09:00 and 10:00, and nobody can say when. The 09:00 point is the last one that showed it in order, so every part from then on is held. Running on after 10:00 does not move that start, it only makes the pile bigger. One point outside the limits is a signal on its own, and a midpoint is a guess that lets bad parts go."
+          "why": "The 10:00 point was already a signal: the process changed somewhere between 09:00 and 10:00. The 09:00 point was the last good one, so every part from then on is held. Running on after 10:00 only grows the pile. One point outside the limits is signal enough, and a midpoint is a guess that lets bad parts go."
         },
         {
           "q": "Which of these is a process parameter rather than a product characteristic?",

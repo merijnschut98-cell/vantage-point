@@ -263,7 +263,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een saplijn zou ‘capaciteit verliezen’. Je begint bij het blokschema: tankpark, pasteur, buffertank, vuller. De PFD voegt het detail toe: na de heethoudbuis zit een terugloopklep (divert valve) die sap terugstuurt naar de balanstank (het kleine voedingstankje vóór de pasteur) zodra het onder zijn streeftemperatuur zakt.\n\nDe stroomtabel geeft het ontwerpdebiet naar de vuller: 15.000 kg per uur. De trend laat zien dat de terugloopklep elk uur 5 minuten openstaat. Teruggestuurd sap gaat nog een rondje in plaats van naar de vuller.\n\nDe vuller krijgt dus 15.000 × 55 / 60 = 13.750 kg per uur: 1.250 kg per uur minder dan ontwerp, zonder dat er een machine traag is. De P&ID geeft je daarna de codes van de terugloopklep en de temperatuurtransmitter, zodat je de juiste engineer kunt vragen waarom de temperatuur zakt.',
+            text: 'Een saplijn zou ‘capaciteit verliezen’. Je begint bij het blokschema: tankpark, pasteur, buffertank, vuller. De PFD voegt het detail toe: na de heethoudbuis zit een terugloopklep (divert valve) die sap terugstuurt naar de balanstank (het kleine voedingstankje vóór de pasteur) zodra het onder zijn streeftemperatuur zakt.\n\nVoor de saplijn die ‘capaciteit verliest’ geeft de stroomtabel het ontwerpdebiet naar de vuller: 15.000 kg per uur. De trend laat zien dat de terugloopklep elk uur 5 minuten openstaat. Teruggestuurd sap gaat nog een rondje in plaats van naar de vuller.\n\nDe vuller krijgt dus 15.000 × 55 / 60 = 13.750 kg per uur: 1.250 kg per uur minder dan ontwerp, zonder dat er een machine traag is. De P&ID geeft je daarna de codes van de terugloopklep en de temperatuurtransmitter, zodat je de juiste engineer kunt vragen waarom de temperatuur zakt.',
+            split: 'Voor de saplijn die ‘capaciteit verliest’ geeft de stroomtabel',
           },
           ask: ['r4', 'c1'],
         },
@@ -987,7 +988,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een warmtewisselaar verwarmt een saus met stoom. De temperatuursensor zit 30 meter verder in een leiding met 2 liter inhoud per meter: 60 liter tussen wisselaar en sensor. Bij 3,6 m³ per uur, dat is 1 liter per seconde, is de dode tijd 60 / 1 = 60 seconden.\n\nDe regelaar opent de stoomklep en ziet een hele minuut niets, dus opent hij verder, en de temperatuur schiet door. Operators klagen dat de kring ‘pendelt’, op en neer slingert, en zetten hem in handbediening.\n\nDe sensor verplaatsen naar 2 meter na de wisselaar verkleint het leidingvolume tot 4 liter: een dode tijd van 4 seconden. ’s Nachts halveert het debiet naar 0,5 liter per seconde, en de oude dode tijd zou verdubbeld zijn tot 120 seconden. Daarom kan een kring die overdag goed is ingesteld ’s nachts pendelen.',
+            text: 'Een warmtewisselaar verwarmt een saus met stoom. De temperatuursensor zit 30 meter verder in een leiding met 2 liter inhoud per meter: 60 liter tussen wisselaar en sensor. Bij 3,6 m³ per uur, dat is 1 liter per seconde, is de dode tijd 60 / 1 = 60 seconden.\n\nBij de sauswarmtewisselaar met 60 seconden dode tijd opent de regelaar de stoomklep en ziet een hele minuut niets, dus opent hij verder, en de temperatuur schiet door. Operators klagen dat de kring ‘pendelt’, op en neer slingert, en zetten hem in handbediening.\n\nDe sensor verplaatsen naar 2 meter na de wisselaar verkleint het leidingvolume tot 4 liter: een dode tijd van 4 seconden. ’s Nachts halveert het debiet naar 0,5 liter per seconde, en de oude dode tijd zou verdubbeld zijn tot 120 seconden. Daarom kan een kring die overdag goed is ingesteld ’s nachts pendelen.',
+            split: 'Bij de sauswarmtewisselaar met 60 seconden dode tijd opent de regelaar de stoomklep en ziet een hele minuut niets,',
           },
           ask: ['r0', 'r1'],
         },
@@ -2534,7 +2536,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een reactie gaat van een labreactor van 10 liter naar een fabrieksreactor van 10 m³ met dezelfde vorm: het volume wordt 1.000 keer zo groot en het wandoppervlak 100 keer. In het lab gaf een uur doseren 0,5 kW warmte, makkelijk af te voeren.\n\nStel dat de grondstof meteen reageert zodra hij erin gaat, zodat de warmteproductie het doseertempo volgt. In de fabriek geeft dezelfde doseertijd dan 500 kW. De mantel heeft 25 m² en voert hooguit 250 kW af.\n\nDe fabriek moet het doseren dus minstens twee keer zo lang laten duren, en met marge nog langer: in 2,5 uur is de warmte zo’n 200 kW. De batch duurt dan ongeveer anderhalf uur langer: een opschaalkost die in de capaciteitsplanning hoort.',
+            text: 'Een reactie gaat van een labreactor van 10 liter naar een fabrieksreactor van 10 m³ met dezelfde vorm: het volume wordt 1.000 keer zo groot en het wandoppervlak 100 keer. In het lab gaf een uur doseren 0,5 kW warmte, makkelijk af te voeren.\n\nStel dat de grondstof meteen reageert zodra hij erin gaat, zodat de warmteproductie het doseertempo volgt. In de fabriek geeft dezelfde doseertijd dan 500 kW. De mantel heeft 25 m² en voert hooguit 250 kW af.\n\nDe fabriek moet het doseren dus minstens twee keer zo lang laten duren, en met marge nog langer: in 2,5 uur is de warmte zo’n 200 kW. De batch duurt zo’n anderhalf uur langer: een opschaalkost voor de capaciteitsplanning.',
           },
           ask: ['r4', 'c0'],
         },
@@ -2925,7 +2927,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een batchfabriek maakt 2 ton per batch en draait 8.000 uur per jaar. Stappen: twee reactoren van 8 uur (samen 4 uur per batch), één filter van 3,5 uur en één droger van 4,5 uur. De droger is de bottleneck: 3.556 ton per jaar.\n\nOptie A: een beter filterdoek laat minder water in de filterkoek (filter cake), waardoor drogen 3,8 uur kost. Kosten € 150.000. Dan beperken de reactoren met 4 uur per batch: 4.000 ton per jaar, 444 ton meer.\n\nOptie B: een tweede droger, dus 2,25 uur per batch. Kosten € 2,5 miljoen. Ook dan beperken de reactoren: dezelfde 4.000 ton.',
+            text: 'Een batchfabriek maakt 2 ton per batch en draait 8.000 uur per jaar. Stappen: twee reactoren van 8 uur (samen 4 uur per batch), één filter van 3,5 uur en één droger van 4,5 uur. De droger is de bottleneck: 3.556 ton per jaar.\n\nOptie A: een beter filterdoek laat minder water in de filterkoek (filter cake), waardoor drogen 3,8 uur kost. Kosten € 150.000. Dan beperken de reactoren met 4 uur per batch: 4.000 ton per jaar, 444 meer.\n\nOptie B: een tweede droger, dus 2,25 uur per batch. Kosten € 2,5 miljoen. Ook dan beperken de reactoren: dezelfde 4.000 ton.',
             ask: 'Welke optie kies je, en wat is je volgende vraag als de fabriek daarna nog meer wil halen?',
             reveal: 'Optie A: dezelfde extra 444 ton voor ongeveer € 340 per ton per jaar, tegen ongeveer € 5.600 bij optie B. De tweede droger koopt niets voorbij de grens van de reactoren.\n\nDe volgende vraag is wat de reactoren kunnen: kan hun cyclustijd korter (reinigen, wachten, labvrijgave), of is er een extra reactor nodig? Pas daarna loopt de volgende stap tegen zijn grens.',
           },

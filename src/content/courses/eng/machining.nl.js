@@ -2567,7 +2567,7 @@ export default {
           title: 'Een stalen as voordraaien',
           example: {
             kind: 'worked',
-            text: 'Een insteller zoekt een wisselplaat om een stalen as voor te draaien. De doos op de plank zegt CNMG 120408 met een P-soort. Lees het: ruit van 80°, beide kanten bruikbaar, maat 12,7 mm, 4,76 mm dik, hoekradius 0,8 mm, voor staal. De goede plaat.\n\nDeze vorm heeft twee bruikbare hoeken van 80° per kant, en twee kanten: 4 snijkanten. Neem €14 per plaat aan (de prijs bij dit bedrijf): €3,50 per snijkant. Elke kant doet 70 stuks: €3,50 / 70 = €0,05 aan wisselplaat per stuk.\n\nEen HSS-beitel is goedkoper in aanschaf, maar op zo’n kwart van de snijsnelheid duurt elke snede zo’n vier keer zo lang. Bij €90 per uur machinetijd kost dat veel meer dan vijf cent per stuk.',
+            text: 'Een insteller zoekt een wisselplaat om een stalen as voor te draaien. De doos op de plank zegt CNMG 120408 met een P-soort. Lees het: ruit van 80°, beide kanten bruikbaar, maat 12,7 mm, 4,76 mm dik, hoekradius 0,8 mm, voor staal. De goede plaat.\n\nDeze vorm heeft twee bruikbare hoeken van 80° per kant, en twee kanten: 4 snijkanten. Reken €14 per plaat (prijs van dit bedrijf): €3,50 per snijkant. Elke kant doet 70 stuks: €3,50 / 70 = €0,05 aan wisselplaat per stuk.\n\nEen HSS-beitel is goedkoper in aanschaf, maar op zo’n kwart van de snijsnelheid duurt elke snede zo’n vier keer zo lang. Bij €90 per uur machinetijd kost dat veel meer dan vijf cent per stuk.',
           },
           ask: ['r4'],
         },

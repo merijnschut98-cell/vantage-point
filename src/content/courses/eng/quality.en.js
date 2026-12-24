@@ -765,7 +765,7 @@ export default {
           title: "Example: the motor housing",
           example: {
             kind: "faded",
-            text: "An electric motor: in a housing 60.0 ±0.10 mm deep sit a bearing of 20.0 ±0.05, a spacer of 25.0 ±0.05 and a second bearing of 14.5 ±0.05 mm. The closing dimension is the axial play, a good 0.5 mm nominal. The designer demands at least 0.2 mm of play, otherwise the bearing runs hot.\n\nWith these tolerances worst case gives a play between 0.25 and 0.75 mm: always at least 0.2, so safe.",
+            text: "An electric motor: in a housing 60.0 ±0.10 mm deep sit a bearing of 20.0 ±0.05, a spacer of 25.0 ±0.05 and a second bearing of 14.5 ±0.05 mm. The closing dimension, axial play, is a good 0.5 mm nominal. The designer demands at least 0.2 mm, otherwise the bearing runs hot.\n\nWorst case gives 0.25 to 0.75 mm of play: always at least 0.2, so safe.",
             ask: "The buyer wants to open up the housing to ±0.20 mm, which saves €1.10 per part. The designer calculates: worst case gives at least 0.15 mm of play, RSS about 0.28 mm and RSS with factor 1.5 about 0.17 mm. Which method meets the 0.2 mm requirement, and what do you ask then?",
             reveal: "Only pure RSS meets the 0.2 mm; worst case and RSS with factor 1.5 are too tight. That holds only with a proven centred housing. So first ask the housing supplier for a Cpk of at least 1.33 on that depth, and weigh €1.10 against the risk of hot-running bearings.",
           },
@@ -3252,7 +3252,7 @@ export default {
           ],
           answer: "Unreliable: pins a few thousandths apart read the same, so the real spread is hidden",
           hint: "What would this caliper show for two pins that differ by three thousandths of a millimetre?",
-          why: "The band is 0.03 mm and the caliper steps in 0.01 mm, a third of the band; the rule of ten asks for 0.003 mm or finer. Pins that really differ by a few thousandths all read 8.00, so the readings hide the spread the Cpk is built on. A valid calibration says the caliper reads right, not that it reads finely enough. Readings that hop one step around 8.00 are the caliper’s steps, not a drifting process.",
+          why: "The band is 0.03 mm and the caliper steps in 0.01 mm, a third of it; the rule of ten asks for 0.003 mm or finer. Pins a few thousandths apart read alike, hiding the real spread. Calibration shows the caliper reads right, not that it reads finely enough. Three values mean coarse steps, not instability.",
         },
         {
           q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",

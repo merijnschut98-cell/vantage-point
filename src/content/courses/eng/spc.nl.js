@@ -2777,7 +2777,7 @@ export default {
             "Vanaf 09:30, halverwege naar het eerste signaal, want toen begon de verandering waarschijnlijk"
           ],
           "answer": "Vanaf 09:00, want het punt van 10:00 toont dat de verandering ergens na die meting kwam",
-          "why": "Het punt van 10:00 was al een signaal, dus het proces veranderde ergens tussen 09:00 en 10:00, en niemand weet precies wanneer. Het punt van 09:00 is het laatste dat liet zien dat alles klopte, dus elk stuk vanaf dat moment houd je apart. Doordraaien na 10:00 verschuift dat begin niet, het maakt de stapel alleen groter. Eén punt buiten de grenzen is op zich al een signaal, en een middenpunt is een gok waarbij foute stuks doorgaan."
+          "why": "Het punt van 10:00 was al een signaal: het proces veranderde ergens tussen 09:00 en 10:00. Om 09:00 was het punt nog goed, dus elk stuk vanaf dat moment houd je apart. Doordraaien na 10:00 maakt alleen de stapel groter. Eén punt buiten de grenzen is al een signaal; een middenpunt is een gok waarbij foute stuks doorgaan."
         },
         {
           "q": "Welke hiervan is een procesparameter en geen productkenmerk?",

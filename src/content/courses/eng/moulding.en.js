@@ -405,7 +405,7 @@ export default {
           title: 'A PP lid on two presses',
           example: {
             kind: 'faded',
-            text: 'A PP lid runs in a 2-cavity mould. Projected area is 180 cm² per part plus 20 cm² of runner: 380 cm² in total. With thin walls, the engineer assumes a mean cavity pressure of 450 bar, about 0.45 tonne per cm². Each part is 45 cm³ and the runner 10 cm³: a shot of 100 cm³.\n\nWith a 15% margin the clamp force comes to about 197 tonnes. Two presses are free, and the mould fits both for height and tie bars. Press A: 200 tonnes, maximum shot volume 120 cm³, so the shot is 83% of the barrel. Press B: 250 tonnes, maximum shot volume 250 cm³, so 40%.',
+            text: 'A PP lid runs in a 2-cavity mould. Projected area is 180 cm² per part plus 20 cm² runner: 380 cm² total. With thin walls, the engineer assumes a mean cavity pressure of 450 bar, about 0.45 tonne per cm². Each part is 45 cm³ and the runner 10 cm³: a shot of 100 cm³.\n\nWith a 15% margin the clamp force comes to about 197 tonnes. Two presses are free, and the mould fits both for height and tie bars. Press A: 200 tonnes, maximum shot volume 120 cm³, so it uses 83% of the barrel. Press B: 250 tonnes, maximum shot volume 250 cm³, so 40%.',
             ask: 'Which press do you choose, and why is tonnage alone not enough?',
             reveal: 'Press B. The tonnage is enough on both presses, but on press A the shot is above 80%: unmelted granules and a cycle that waits for dosing. On press B it is 40%, in the sweet spot. Anyone who looks at tonnage alone picks the wrong one.',
           },

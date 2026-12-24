@@ -862,7 +862,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een regio heeft 6 schakelmonteurs. Voor gepland werk doet elk 2 schakelklussen per dag, 4 dagen per week; de vijfde dag is storingsdienst. Het komende kwartaal (12 weken) staan er 700 klussen in de planning die een deel van het net uit bedrijf vragen. Elke klus vraagt 2 schakelmomenten: één om uit te schakelen, één om terug te schakelen.\n\nDe capaciteit is 576 schakelmomenten. De vraag is 1.400, ruim twee keer zo veel (2,4 keer). Het kwartaalplan kan zo niet, wat de ploegen ook doen.\n\nDus: maak schakelen de beperking in de planning, zodat ploegen op schakelmomenten worden ingepland en niet andersom. Zoek klussen op dezelfde delen van het net; elk paar dat één onderbreking deelt, scheelt 2 momenten. En kies openlijk welke klussen naar het volgende kwartaal gaan.',
+            text: 'Een regio heeft 6 schakelmonteurs. Voor gepland werk doet elk 2 schakelklussen per dag, 4 dagen per week; de vijfde dag is storingsdienst. Het komende kwartaal (12 weken) staan er 700 klussen in de planning die een deel van het net uit bedrijf vragen. Elke klus vraagt 2 schakelmomenten: één om uit te schakelen, één om terug te schakelen.\n\nDe capaciteit is 576 schakelmomenten. De vraag is 1.400, ruim twee keer zo veel (2,4 keer). Het kwartaalplan kan zo niet, wat de ploegen ook doen.\n\nBij 1.400 gevraagde en 576 beschikbare schakelmomenten maak je schakelen de beperking in de planning, zodat ploegen op schakelmomenten worden ingepland en niet andersom. Zoek klussen op dezelfde delen van het net; elk paar dat één onderbreking deelt, scheelt 2 momenten. En kies openlijk welke klussen naar het volgende kwartaal gaan.',
+            split: 'Bij 1.400 gevraagde en 576 beschikbare schakelmomenten maak je schakelen de beperking',
           },
           ask: ['r2'],
         },
@@ -899,7 +900,7 @@ export default {
           kind: 'all',
           options: ['Hoeveel de klus de klant kost', 'Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert'],
           answers: ['Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert'],
-          why: 'Elke stap noemt de schakelaar en het station, open of dicht, door wie en in welke volgorde, en wat je daarna controleert. De kosten voor de klant staan niet in het schakelplan. Verschuift het tijdstip, controleer dan opnieuw. In 2006 ging een Duitse 380 kV-lijn ruim drie uur eerder uit voor het cruiseschip Norwegian Pearl: ruim 15 miljoen huishoudens in Europa zonder stroom.',
+          why: 'Elke stap noemt de schakelaar en het station, open of dicht, door wie en in welke volgorde, en wat je daarna controleert. Klantkosten staan niet in het plan. Verschuift het tijdstip, controleer dan opnieuw. In 2006 ging een Duitse 380 kV-lijn ruim drie uur eerder uit voor het cruiseschip Norwegian Pearl: ruim 15 miljoen huishoudens in Europa zonder stroom.',
         },
       ],
       practice: [

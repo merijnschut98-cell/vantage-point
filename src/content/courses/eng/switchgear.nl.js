@@ -2043,7 +2043,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Werk aan een MS-kabel tussen netstation 8 en 9. Het bedrijfsvoeringscentrum en de IV maken een schakelprogramma. Een monteur opent de schakelaars in beide stations (regel 1), vergrendelt ze en hangt labels op (regel 2).\n\nIn beide stations meet hij dat alle drie de aders spanningsloos zijn, nadat hij de spanningzoeker eerst op een bron onder spanning heeft gecontroleerd (regel 3). Hij sluit de aardingsschakelaars aan beide kanten (regel 4) en schermt delen in het netstation af die nog onder spanning staan (regel 5). Pas dan geeft de WV de kabel vrij voor de moffenploeg. In de sleuf zoekt de ploeg vóór het doorzagen eerst de juiste kabel op en toont nog eens aan dat hij spanningsloos is, bijvoorbeeld door hem op afstand aan te schieten (spiking).',
+            text: 'Werk aan een MS-kabel tussen netstation 8 en 9. Het bedrijfsvoeringscentrum en de IV maken een schakelprogramma. Een monteur opent de schakelaars in beide stations (regel 1), vergrendelt ze en hangt labels op (regel 2).\n\nIn beide stations meet hij dat alle drie de aders spanningsloos zijn, na eerst de spanningzoeker op een bron onder spanning te testen (regel 3). Hij sluit de aardingsschakelaars aan beide kanten (regel 4) en schermt delen onder spanning in het netstation af (regel 5). Pas dan geeft de WV de kabel vrij voor de moffenploeg. In de sleuf zoekt de ploeg vóór het doorzagen de juiste kabel op en bewijst weer dat die spanningsloos is, bijvoorbeeld door hem op afstand aan te schieten (spiking).',
           },
           ask: ['r4'],
         },

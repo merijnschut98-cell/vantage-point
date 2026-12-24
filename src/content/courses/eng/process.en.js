@@ -263,7 +263,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A juice line is said to “lose capacity”. You start at the block flow diagram: tank farm, pasteuriser, buffer tank, filler. The PFD adds the detail: after the holding tube sits a divert valve that sends juice back to the balance tank (the small feed tank before the pasteuriser) whenever it is below its target temperature.\n\nThe stream table gives the design flow to the filler: 15,000 kg per hour. The trend shows the divert valve open for 5 minutes in every hour. Juice that is diverted goes round again instead of to the filler.\n\nSo the filler gets 15,000 × 55 / 60 = 13,750 kg per hour: 1,250 kg per hour less than design, without any machine being slow. The P&ID then gives you the tags of the divert valve and the temperature transmitter, so you can ask the right engineer why the temperature dips.',
+            text: 'A juice line is said to “lose capacity”. You start at the block flow diagram: tank farm, pasteuriser, buffer tank, filler. The PFD adds the detail: after the holding tube sits a divert valve that sends juice back to the balance tank (the small feed tank before the pasteuriser) whenever it is below its target temperature.\n\nFor the juice line that “loses capacity”, the stream table gives the design flow to the filler: 15,000 kg per hour. The trend shows the divert valve open for 5 minutes in every hour. Juice that is diverted goes round again instead of to the filler.\n\nSo the filler gets 15,000 × 55 / 60 = 13,750 kg per hour: 1,250 kg per hour less than design, without any machine being slow. The P&ID then gives you the tags of the divert valve and the temperature transmitter, so you can ask the right engineer why the temperature dips.',
+            split: 'For the juice line that “loses capacity”, the stream table gives',
           },
           ask: ['r4', 'c1'],
         },
@@ -835,7 +836,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A tank has a level meter that works on pressure at the bottom, set up for water (1,000 kg/m³). It now holds syrup of 1,250 kg/m³ to a real height of 2.0 m.\n\nSyrup is 1.25 times as heavy as water, so it presses 1.25 times as hard on the bottom. The meter thinks it is water and so reads 1.25 × 2.0 = 2.5 m. The screen shows 2.5 m while the real level is 2.0 m, so the high-level alarm may trip early and the tank looks fuller than it is.\n\nThe mass the meter implies is still correct, because the pressure at the bottom is the weight of the contents per square metre. The fix: enter the right density, or read the tank in kg.',
+            text: 'A tank’s level meter works on bottom pressure, set up for water (1,000 kg/m³). It now holds syrup of 1,250 kg/m³ to a real height of 2.0 m.\n\nSyrup is 1.25 times as heavy as water, so it presses 1.25 times as hard. The meter thinks it is water and so reads 1.25 × 2.0 = 2.5 m. The screen shows 2.5 m while the real level is 2.0 m, so the high-level alarm may trip early and the tank looks fuller than it is.\n\nThe mass the meter implies is still correct, because the pressure at the bottom is the weight of the contents per square metre. The fix: enter the right density, or read the tank in kg.',
           },
           ask: ['r3', 'c1'],
         },
@@ -987,7 +988,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A heat exchanger heats a sauce with steam. The temperature sensor sits 30 metres further along a pipe that holds 2 litres per metre: 60 litres between the exchanger and the sensor. At 3.6 m³ per hour, which is 1 litre per second, the dead time is 60 / 1 = 60 seconds.\n\nThe controller opens the steam valve and sees nothing for a full minute, so it opens further, and the temperature overshoots. Operators complain the loop “hunts”, swinging up and down, and put it in manual.\n\nMoving the sensor to 2 metres after the exchanger cuts the pipe volume to 4 litres: a dead time of 4 seconds. At night the flow halves to 0.5 litres per second, and the old dead time would have doubled to 120 seconds. That is why a loop tuned by day can hunt at night.',
+            text: 'A heat exchanger heats a sauce with steam. The temperature sensor sits 30 metres further along a pipe that holds 2 litres per metre: 60 litres between the exchanger and the sensor. At 3.6 m³ per hour, which is 1 litre per second, the dead time is 60 / 1 = 60 seconds.\n\nOn the sauce heat exchanger with 60 seconds of dead time, the controller opens the steam valve and sees nothing for a full minute, so it opens further, and the temperature overshoots. Operators complain the loop “hunts”, swinging up and down, and put it in manual.\n\nMoving the sensor to 2 metres after the exchanger cuts the pipe volume to 4 litres: a dead time of 4 seconds. At night the flow halves to 0.5 litres per second, and the old dead time would have doubled to 120 seconds. That is why a loop tuned by day can hunt at night.',
+            split: 'On the sauce heat exchanger with 60 seconds of dead time, the controller opens the steam valve and sees nothing for a full minute,',
           },
           ask: ['r0', 'r1'],
         },
@@ -1572,7 +1574,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A syrup step dissolves 1,000 kg of sugar in 500 kg of water per batch: 1,500 kg in. Out: 1,440 kg of syrup on the load cells (weighing sensors under the vessel) and 30 kg of filter cake: 1,470 kg.\n\nMissing: 30 kg, 2% of the input. Yield of syrup on input: 1,440 / 1,500 = 96%.\n\nWhere do the 30 kg go? The batch is heated to 85 °C in an open vessel, so some water evaporates.\n\nA sugar balance settles it: if all 1,000 kg of sugar is in the syrup and the cake, the missing mass is water, and the syrup is slightly stronger than the recipe. If sugar is missing too, look for spills or product left in the lines.',
+            text: 'A syrup step dissolves 1,000 kg of sugar in 500 kg of water per batch: 1,500 kg in. Out: 1,440 kg of syrup on the load cells (sensors under the vessel) and 30 kg of filter cake: 1,470 kg.\n\nMissing: 30 kg, 2% of the input. Syrup yield: 1,440 / 1,500 = 96%.\n\nWhere do the 30 kg go? The batch is heated to 85 °C in an open vessel, so some water evaporates.\n\nA sugar balance settles it: if all 1,000 kg of sugar is in the syrup and the cake, the missing mass is water, and the syrup is slightly stronger than the recipe. If sugar is missing too, look for spills or product left in the lines.',
           },
           ask: ['r2', 'c1'],
         },
@@ -2531,7 +2533,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A reaction goes from a 10-litre lab reactor to a 10 m³ plant reactor of the same shape: the volume becomes 1,000 times as large and the wall area 100 times. In the lab, dosing over 1 hour released 0.5 kW of heat, easily removed.\n\nSuppose the reagent reacts as soon as it goes in, so the heat release follows the dosing rate. In the plant, the same dosing time then releases 500 kW. The jacket has 25 m² and removes at most 250 kW.\n\nSo the plant must stretch the dosing to at least twice as long, and with some margin longer still: over 2.5 hours the heat is about 200 kW. The batch then takes about 1.5 hours longer: a scale-up cost that belongs in the capacity plan.',
+            text: 'A reaction goes from a 10-litre lab reactor to a 10 m³ plant reactor of the same shape: 1,000 times the volume, 100 times the wall area. In the lab, dosing over 1 hour released 0.5 kW of heat, easily removed.\n\nSuppose the reagent reacts as soon as it goes in, so the heat release follows the dosing rate. In the plant, the same dosing time releases 500 kW. The jacket has 25 m² and removes at most 250 kW.\n\nSo the plant must at least double the dosing time, with margin longer still: over 2.5 hours the heat is about 200 kW. The batch then takes about 1.5 hours longer: a scale-up cost that belongs in the capacity plan.',
           },
           ask: ['r4', 'c0'],
         },
@@ -2922,7 +2924,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A batch plant makes 2 tonnes per batch and runs 8,000 hours a year. Stages: two reactors of 8 hours (4 hours per batch together), one filter of 3.5 hours, one dryer of 4.5 hours. The dryer is the bottleneck: 3,556 tonnes a year.\n\nOption A: a better filter cloth leaves less water in the cake, which cuts drying to 3.8 hours. Cost €150,000. The reactors at 4 hours per batch then limit it: 4,000 tonnes a year, 444 more.\n\nOption B: a second dryer, so 2.25 hours per batch. Cost €2.5 million. The reactors limit it then too: the same 4,000 tonnes.',
+            text: 'A batch plant makes 2 tonnes per batch and runs 8,000 hours a year. Stages: two reactors of 8 hours (together 4 hours per batch), one filter of 3.5 hours, one dryer of 4.5 hours. The dryer is the bottleneck: 3,556 tonnes a year.\n\nOption A: a better filter cloth leaves less water in the cake, cutting drying to 3.8 hours. Cost €150,000. The reactors at 4 hours per batch then limit it: 4,000 tonnes a year, 444 more.\n\nOption B: a second dryer, so 2.25 hours per batch. Cost €2.5 million. Again the reactors limit it: 4,000 tonnes.',
             ask: 'Which option do you pick, and what is your next question if the plant wants to get still more out afterwards?',
             reveal: 'Option A: the same extra 444 tonnes for about €340 per tonne per year, against about €5,600 for option B. The second dryer buys nothing beyond the reactor limit.\n\nThe next question is what the reactors can do: can their cycle time get shorter (cleaning, waiting, lab release), or is an extra reactor needed? Only then does the next step run into its limit.',
           },
