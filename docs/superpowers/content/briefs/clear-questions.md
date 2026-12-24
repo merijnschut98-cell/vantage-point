@@ -112,7 +112,7 @@ Measured 24 December, by one reader, in Dutch. "To repair" is S plus V.
 | pm.analyse | 112 | 81 | 23 | done |
 | pm.approach | 124 | 42 (another marking of the same sheet: 34) | 12 | done, 40 rewritten |
 | pm.intake | 118 | 31 | 2 | done |
-| pm.measure | 116 | 70 | 8 | measured; the ids are below |
+| pm.measure | 116 | 70 | 8 | done, 70 rewritten |
 
 To do, in this order (number of questions):
 
