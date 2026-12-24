@@ -11,7 +11,7 @@ Draft only, not wired into the app (not in `banklist.js`; the module has no `top
 | `contact` | b21-b23 | b24-b25 | b26-b28 | b29-b30 | 3/2/3/2 |
 | `tension` | b31-b32 | b33-b35 | b36-b37 | b38-b40 | 2/3/2/3 |
 
-Kinds: 22 mc, 10 best, 6 select-all (b3, b8, b12, b28, b35, b40), 1 order (b16), 1 match (b30). No gap or num item (the checker warns).
+Kinds: 22 mc, 10 best, 6 select-all (b3, b8, b12, b28, b35, b40), 2 match (b16, b30). No gap or num item (the checker warns).
 
 ## The rule behind each item, and what someone without the lesson does
 
@@ -32,7 +32,7 @@ Kinds: 22 mc, 10 best, 6 select-all (b3, b8, b12, b28, b35, b40), 1 order (b16),
 | b13 | De volgende vraag komt uit de laatste zin van de ander. | Open vragen van de lijst stellen. |
 | b14 | Vraag door met het woord van de ander, niet met jouw uitleg. | Zeggen dat ze overwerkt, of dat het niet zou moeten. |
 | b15 | Kies het woord waar nog iets achter zit. | Een compliment geven, of zelf invullen wat ze liever wil. |
-| b16 | Gevaar gaat eerst en precies; daarna breed, precies, controle. | Breed beginnen, of meteen naar de oorzaak vragen. |
+| b16 | Gevaar: kort en precies. Verder hangt de vraag af van wat je al weet: breed, precies of controle. | Bij gevaar breed beginnen, of controleren voor je genoeg weet. |
 | b17 | Wil je dat iemand zelf nadenkt, vraag dan iets wat jij niet hebt voorgezegd. | Je eigen idee geven en vragen wat zij vindt. |
 | b18 | Geef je reden vooraf, in één ware zin. | Eerlijk zeggen welk gerucht je hoorde. |
 | b19 | Niet drie keer vragen in een vol overleg; kom er later op terug. | De goede volgende vraag toch nu stellen. |
@@ -70,5 +70,5 @@ By script outside the repo, against the lessons on this branch and the reviewed 
 
 - Four items are about the hockey team (b10, b15, b23, b32), one in ten, as he asked.
 - In several items the tempting option is a good move from the same lesson at the wrong moment (b5, b13, b19, b36, b38).
-- b16 and b30: the wording does not give the order or the pairs away. The four conversations of b30 have the same kind of problem.
+- b16 and b30: the wording does not give the pairs away. The four conversations of b30 have the same kind of problem.
 - Blind review and repairs: `docs/superpowers/content/reviews/speak-talk-bank-review.md`.
