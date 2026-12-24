@@ -127,21 +127,21 @@ export default {
           why: 'Rejecting, searching and arriving on time are things anyone knows. ‘Lead time’ and ‘wastes’ sound like ordinary words, and that is exactly why you no longer notice them. On his first day he doesn’t know what you mean by them.',
         },
         {
-          q: 'In your recording you hear that you explain the concept with two other technical words. What do you do the second time?',
+          q: 'You explain a technical word to a new colleague and record yourself. You hear that your explanation uses two other technical words. What do you do the second time?',
           hint: 'What does your colleague hear at the moment you say those words?',
           options: [
             'Explain those two words as well, one after the other',
-            'Swap those two for something the other person knows',
+            'Use something there that he already knows',
             'Talk a bit more slowly, so he can think along with you',
             'Move the explanation of those two right to the front',
           ],
-          answer: 'Swap those two for something the other person knows',
-          why: 'Explaining two new words to explain a third costs time and makes it three times as hard. Slowing down doesn’t help if he doesn’t know the words.',
+          answer: 'Use something there that he already knows',
+          why: 'He doesn’t know those two words either, so he still doesn’t follow you. With something he does know, one sentence is enough. If you explain the two words as well, he has to remember three new things at once.',
         },
       ],
       practice: [
         {
-          q: 'Match each concept to a picture that someone outside the trade already knows.',
+          q: 'A friend who never sets foot in a factory asks what three words from your work mean. You explain each word with something he knows from home. Which picture fits which word?',
           kind: 'match',
           hint: 'For each concept, think of what goes wrong or gets counted.',
           pairs: [
@@ -149,7 +149,7 @@ export default {
             ['Rework', 'An email you have to send a second time'],
             ['Inventory', 'A full freezer: paid for, not yet eaten'],
           ],
-          why: 'Each picture shows the main thing: the agreed way, the double work and the money that is waiting.',
+          why: 'Standard work is one agreed way of working that you keep improving together. Rework is doing something over that wasn’t right the first time. Inventory is paid for but doesn’t bring in anything yet.',
         },
       ],
       situation: {
@@ -252,7 +252,7 @@ export default {
           why: 'He has just had the problem himself, so he doesn’t have to take your word for anything. Showing him line 4 is a good idea for later, but he doesn’t work there. And “with 5S” starts from the very word he doesn’t know.',
         },
         {
-          q: 'You told Wouter that you want to note the reason for every rejected bag. He asks: “And what am I supposed to do with that?” What is the best answer?',
+          q: 'For every rejected bag you want to know why it was rejected. You tell Wouter, who checks the bags on the line. He asks: “And what am I supposed to do with that?” What is the best answer?',
           kind: 'best',
           hint: 'What does he do differently tomorrow if he nods?',
           options: [
@@ -263,7 +263,7 @@ export default {
           ],
           answer: '“From now on, tick the reason on this sheet for each rejected bag.”',
           close: '“It helps us get fewer rejected bags, and that is the aim.”',
-          why: 'His question is about his hands, so he gets an action. The aim is a good second sentence if he asks why he should do it. “Keep a close eye” sounds like a task too, but what does he do with the next bag?',
+          why: 'He wants to know what he has to do himself, and now he can start with the next bag. The aim comes when he asks why. “Keep a close eye” sounds like a task too, but then he doesn’t know what to write down.',
         },
         {
           q: 'From Monday the orders come in a day earlier. Wouter works on the line and will not notice anything. What do you tell him?',
@@ -278,9 +278,9 @@ export default {
           why: 'Now he knows he can carry on as usual. Give him just the news about the orders, and he has to work out what it means for him. And with “not much for now” he is waiting for something that isn’t coming.',
         },
         {
-          q: 'You explain quick changeover to an operator. Which sentences do you keep? Pick all the right ones.',
+          q: 'You want to film an operator while he switches his machine to another product. In one minute you explain what a changeover is and what is going to happen. Which sentences do you keep? Select all that apply.',
           kind: 'all',
-          hint: 'For each sentence, ask: is this what, where or today?',
+          hint: 'Picture him at his machine. At which sentences does he think: and what use is that to me?',
           options: [
             '“The idea comes from car plants, where they switch within ten minutes.”',
             '“A changeover is the time from the last good part to the first new one.”',
@@ -293,24 +293,24 @@ export default {
             '“For you it is that half hour you spend lugging the mould around.”',
             '“Today I will film one changeover, and you work as you always do.”',
           ],
-          why: 'Those are what, where and today. The car plants and your report may well be true and interesting, but they don’t help him with his mould. If he wants to know, he will ask.',
+          why: 'He hears what the word means, where he sees it in his own work and what he does today. The car plants and your report may be interesting, but they are no use to him now. If he wants to know, he will ask.',
         },
         {
           q: 'You are explaining to a new colleague how to reorder material with a card. Put your three sentences in a good order.',
           kind: 'order',
           hint: 'Start with the sentence that says what the thing is.',
           items: [
-            '“A card is an order for a new full bin.”',
-            '“A card like that sits at the bottom of the bin with the caps: look, the yellow one.”',
-            '“See it lying there? Then, from today, hang it on the board.”',
+            '“We use a card to order a new full bin.”',
+            '“Look, here is one: that yellow one, at the bottom of the bin with the caps.”',
+            '“When that yellow one shows up, you hang it on the board.”',
           ],
-          why: 'First what it is, then where he sees it, then what he does. Start with the action and he doesn’t know yet what you are talking about.',
+          why: 'First he hears what a card is for, then he sees one, and then he knows what to do with it. Start with what he has to do, and he doesn’t know yet what you are talking about.',
         },
       ],
       practice: [
         {
           q: 'You tell an operator what quick changeover is, where the method comes from, how it went on line 4 and how long he spends with his own mould. The minute is up, and you haven’t said what he does today. What do you take out?',
-          hint: 'Go through the pieces: what, where, today. What is left over?',
+          hint: 'Which pieces are about his own machine, or does he need to understand it?',
           options: [
             'What quick changeover is, and how it went on line 4',
             'Where the method comes from, and his time with the mould',
@@ -318,7 +318,7 @@ export default {
             'What quick changeover is, and his time with the mould',
           ],
           answer: 'Where the method comes from, and how it went on line 4',
-          why: 'What, where and today stay in. Line 4 looks like good proof, but he doesn’t work there. His own mould takes time as well, but that is exactly where he sees what it is about.',
+          why: 'He needs to know what it is, what he notices of it himself and what he does today. Line 4 looks like good proof, but he doesn’t work there. The time with his own mould is what you keep: it shows him why this is about him.',
         },
       ],
       situation: {
@@ -343,7 +343,7 @@ export default {
       title: 'What do they know already?',
       pre: [
         {
-          q: 'Fatma, an R&D engineer, points at your control chart: “What are those two lines? I really want to understand it.” You don’t know her yet. What do you say first?',
+          q: 'Fatma, an engineer you don’t know yet, points at a chart of measurements you made: “What are those two lines? I really want to understand it.” You don’t want to explain too much or too little. What do you say first?',
           hint: 'Suppose she knows all about it. Now suppose she knows nothing. Which sentence suits both?',
           options: [
             '“Those lines sit three standard deviations either side of the mean.”',
@@ -352,7 +352,7 @@ export default {
             '“They are the limits that the process normally stays inside.”',
           ],
           answer: '“Have you worked with a chart like this before, or is it your first?”',
-          why: 'Her answer decides where you begin. “They are the limits” is a good answer when one sentence will do, but she really wants to understand it. Start at the beginning, or at standard deviations, and you are guessing what she knows.',
+          why: 'You don’t know what she already knows, and her answer decides where you begin. Saying they are limits is fine when she wants a short answer. With standard deviations, or by starting from zero, you are guessing how much she knows.',
         },
       ],
       parts: [
@@ -503,16 +503,16 @@ export default {
           why: 'A football corner can go straight in, this one can’t: that is where your picture stops. The other sentences are true too, but football is just the same. They make your explanation longer and don’t stop him getting it wrong.',
         },
         {
-          q: 'You are going to explain something new to a colleague using a comparison. Put the steps in a good order.',
+          q: 'You are going to explain something new to a colleague. You use a comparison, such as “stock is a full freezer”. Put the steps in a good order.',
           kind: 'order',
           hint: 'What do you need to know before you choose a picture?',
           items: [
             '“Ask what she already knows about it.”',
             '“Explain at the level that fits her answer.”',
-            '“Say where your picture stops working.”',
-            '“Let her use it on a new case.”',
+            '“Say what is not right about your comparison.”',
+            '“Let her apply it to a new case.”',
           ],
-          why: 'First know where she stands, then explain, mark the edge of the picture and only then let her use it. The other way round she uses a picture that is not yet right.',
+          why: 'What she already knows decides how you explain it. No comparison fits completely, so then you say where the difference is. If you only do that after she has applied it, she may already have learned something wrong.',
         },
       ],
       practice: [
@@ -674,22 +674,22 @@ export default {
           why: 'That is how he would explain his own proposal. “Cheaper” and “a fine choice” sound fair, but your objection is attached in the same sentence. And being used to it is not why he wants that crew.',
         },
         {
-          q: 'You advise two crews. Which sentences name the price of your advice? Pick all the right ones.',
+          q: 'A grid operator is choosing between one crew of fitters for the whole country and two regional crews. You advise two crews and want to be honest about the downside. Which sentences do that? Select all that apply.',
           kind: 'all',
           hint: 'Which sentences are about what you have to give up?',
           options: [
             '“This costs us two more fitters.”',
-            '“Each fitter does the special work less often.”',
+            '“Each fitter gets less experience with rare faults.”',
             '“Customers in the north wait less long.”',
             '“We have to make two rosters side by side.”',
             '“With one crew we spend half an hour more on the road.”',
           ],
           answers: [
             '“This costs us two more fitters.”',
-            '“Each fitter does the special work less often.”',
+            '“Each fitter gets less experience with rare faults.”',
             '“We have to make two rosters side by side.”',
           ],
-          why: 'Money, experience and rostering work are what you give up. The extra half hour on the road is a price too, but it belongs to the other option. Mention just that one, and your advice seems to be free.',
+          why: 'More fitters, less experience and double the rostering: that is what you give up for two crews. The extra half hour on the road is a downside too, but of the other choice. Mention just that one, and your advice seems to cost nothing.',
         },
         {
           q: 'The director has to choose between one and two crews of engineers. He knows that, he has two minutes, and money has not come up yet. What is the best first sentence?',
@@ -706,7 +706,7 @@ export default {
           why: 'He gets your advice with the price attached. Without the price it is a good start too, if he already knows the cost. Now he would hear it later anyway, and then it feels like selling. The other two leave him guessing what you want.',
         },
         {
-          q: 'You listen back to your round. You named three upsides for your own option and two downsides for the other. What do you do the second time?',
+          q: 'You practise a piece of advice about two options and listen to your recording. For the option you want you name three upsides, for the other two downsides. What do you do the second time?',
           hint: 'How would the supporter of the other option hear this?',
           options: [
             'Say for both options what they bring and what they cost',
@@ -715,7 +715,7 @@ export default {
             'Say up front that you have a preference for the first one',
           ],
           answer: 'Say for both options what they bring and what they cost',
-          why: 'Only then do you compare along the same points. Naming as many upsides looks fair, but he still doesn’t know what your option costs. Announcing a preference is polite, and changes nothing about that.',
+          why: 'Now the listener can compare for himself: he hears the same about both. Name three upsides for each, and it looks fair, but he still doesn’t know what your option costs. Saying you have a preference is polite, but doesn’t fill that gap.',
         },
         {
           q: 'You are practising your advice to the director: two crews of engineers instead of one. In your recording you end like this: “So yeah, that’s more or less both sides.” How do you end the second time?',
@@ -732,7 +732,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each choice to the price that comes with it.',
+          q: 'You give three pieces of advice. With each one you name the downside yourself, so nobody has to ask. Which downside belongs to which advice?',
           kind: 'match',
           hint: 'What do you have to give up to get the choice?',
           pairs: [
@@ -740,7 +740,7 @@ export default {
             ['Buying a spare machine', 'Money sitting idle until a breakdown'],
             ['Outsourcing maintenance', 'Know-how that leaves the company'],
           ],
-          why: 'Every choice has something you give up for it. Say it yourself and nobody has to ask.',
+          why: 'Someone has to make those weekly calls, and that takes hours. A spare machine is paid for, but does nothing until another one fails. If another company does the maintenance, your own people no longer get to know the machines.',
         },
       ],
       situation: {

@@ -437,7 +437,7 @@ export default {
             ['“Ik zag een mail over de verhuizing. Wat speelt er?”', 'Wat er is, wat het betekent, wat nu'],
             ['“Jij had een idee voor dat volle archief?”', 'Probleem, oplossing, voordeel'],
           ],
-          why: 'Zou jij: een mening. Vertel eens: iets wat je hebt meegemaakt. Wat speelt er: nieuws. Een idee: een voorstel.',
+          why: 'Bij een mening wil iemand eerst je punt horen en dan waarom. Een ervaring vertel je als verhaal, van begin tot uitkomst. Bij nieuws hoort hij eerst wat er is en dan wat hij ermee moet. Een idee snapt hij pas als hij het probleem kent.',
         },
         {
           q: 'De zij-ingang gaat maandag drie weken dicht. Je vertelt het aan het hoofd van de receptie. Welke zin zegt wat zij daarvan gaat merken?',
@@ -486,7 +486,7 @@ export default {
             '“De poort gaat te laat open. Ik stel voor dat er iemand eerder begint.”',
           ],
           answer: '“Nee, morgen wel. Dan begint er iemand om zeven uur.”',
-          why: 'Een korte vraag krijgt een kort antwoord. Wagens, rit, morgen: dat is keurig wat, dus wat, wat nu, maar zijn antwoord zit er ergens achterin. En “zo goed als” klopt niet: vandaag is het niet opgelost.',
+          why: 'Hij vroeg of het vandaag is opgelost, dus het eerste woord is nee, met erachter wanneer wel. Begin je bij de wagens en de late rit, dan moet hij zijn antwoord zelf zoeken. “Zo goed als” klopt niet: vandaag is het nog niet opgelost.',
         },
         {
           q: 'Je vertelt Ruud hoe jullie bij een andere klant de wachtrij oplosten. Halverwege zegt hij: “Ja, maar wat wil je nu híér?” Wat zeg je?',
@@ -512,7 +512,7 @@ export default {
             '“De situatie was dat een klant zijn levertijd niet haalde, en mijn taak was…”',
           ],
           answer: '“Ik kijk mee in fabrieken en zoek met de mensen daar wat handiger kan.”',
-          why: 'Dit kan ze doorvertellen. “Processen” klinkt gewoon, maar de buurvrouw vraagt dan: welke processen? En STAR bewaar je voor een sollicitatie, niet voor bij de taart.',
+          why: 'Hier ziet ze iets voor zich, en ze kan het doorvertellen. “Processen” klinkt gewoon, maar dan vraagt de buurvrouw: welke processen? Een verhaal met situatie en taak past bij een sollicitatie, niet bij de taart.',
         },
       ],
       situation: {
@@ -670,7 +670,7 @@ export default {
           why: 'Ze weten al een maand dat er iets te kiezen valt, dus het advies kan voorop. De zin over vorige maand is beter als er nieuwe mensen aan tafel zitten: die missen anders de aanleiding. Goedkoper en dichterbij zijn je redenen voor daarna.',
         },
         {
-          q: 'Er staat sinds september ’s nachts een eigen monteur, als proef. Het MT keurde dat toen goed, maar hoorde er sindsdien niets over. Je hebt twee minuten en wilt dat de proef doorloopt. Welke zinnen houd je? Kies alle juiste antwoorden.',
+          q: 'In september keurde het MT een proef goed: ’s nachts een eigen monteur. Sindsdien hoorde het er niets meer over. Jij wilt dat ze de proef vandaag verlengen en je hebt twee minuten. Welke zinnen houd je? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Schrap een zin en kijk of ze nog kunnen kiezen.',
           options: [
@@ -685,7 +685,7 @@ export default {
             '“De dagploeg leent hem nu twee nachten per week.”',
             '“Ik vraag jullie: houd hem tot maart in de nacht.”',
           ],
-          why: 'Eén zin over wat ze weten, één over wat er schuurt, en je besluit. Dat je drie manieren bekeek is degelijk werk, maar die keuze is al gemaakt. Het compliment is terecht, maar geef dat aan de ploegleiders zelf.',
+          why: 'Ze hebben er maanden niets over gehoord, dus je zegt eerst weer waar het over gaat. Daarna horen ze wat er misgaat: de dagploeg leent hem. Dan kunnen ze over je vraag beslissen. Hoe je tot de proef kwam en wie er hielp, verandert hun besluit niet.',
         },
         {
           q: 'Bij je tweede zin vraagt de financieel directeur: “En wat gaat dat kosten?” Het enige wat je hebt is één offerte van 8.000 euro. De tweede komt vrijdag. Wat zeg je?',

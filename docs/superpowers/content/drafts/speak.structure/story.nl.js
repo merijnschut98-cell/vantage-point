@@ -240,7 +240,7 @@ export default {
       said: 'Wat je in een gesprek over je werk hoort: “Leuk project. Maar wat heb jíj nou gedaan?”',
       recall: [
         {
-          q: 'Zet dit antwoord in de volgorde situatie, taak, actie, resultaat.',
+          q: 'Je manager vraagt: “Vertel eens over een klus die je goed hebt gedaan.” Je antwoordt in vier zinnen: de situatie, jouw taak, wat je deed en het resultaat. Zet de zinnen in die volgorde.',
           kind: 'order',
           hint: 'Zoek eerst de zin die de plek neerzet, en dan de zin over wat van jou werd gevraagd.',
           items: [
@@ -249,7 +249,7 @@ export default {
             '“Ik telde een week lang wie er kwam en zette een bel bij de tweede balie.”',
             '“Sindsdien springt er iemand bij, en de rij is korter.”',
           ],
-          why: 'Eerst de plek, dan wat jij moest doen, dan wat je deed, dan wat er daarna anders was.',
+          why: 'Eerst weet ze waar het speelde, dan wat er van jou werd gevraagd. Daardoor snapt ze waarom je ging tellen en een bel neerzette. De kortere rij komt als laatste: die laat zien dat het hielp.',
         },
         {
           q: 'Je vertelt over een verhuizing van het archief in vier stukken: de situatie, jouw taak, wat je deed en het resultaat. Welke zin is je taak?',
@@ -306,16 +306,16 @@ export default {
           why: 'Ze weet hoe ver het is en wat jij nog doet. “De meesten” klopt, maar volgende week ontdekt ze zelf dat er een ontbreekt. En of het aan de persoon ligt of dat hij niet wil, weet je nog niet: dat hoor je maandag.',
         },
         {
-          q: 'Je oefent het verhaal over een probleem dat je voor een klant oploste. In je opname van een minuut ben je na veertig seconden nog aan het vertellen hoe de klant eraan toe was. Wat verander je?',
-          hint: 'Over welk van de vier stukken ging de vraag?',
+          q: 'Iemand vraagt welk probleem jij voor een klant hebt opgelost. Je oefent je antwoord van een minuut. In de opname vertel je na veertig seconden nog steeds hoe de klant eraan toe was. Wat verander je?',
+          hint: 'Lees nog eens wat er aan je werd gevraagd.',
           options: [
-            'Ik verdeel de minuut eerlijk: vier stukken van vijftien seconden',
-            'Ik knip in de actie, want daar kan de ander naar doorvragen',
-            'Ik praat iets sneller, zodat de vier stukken er nog in passen',
-            'Ik knip de situatie in tot twee zinnen en geef actie de ruimte',
+            'Ik geef de situatie, mijn taak, mijn werk en het resultaat even veel tijd',
+            'Ik vertel korter wat ik deed, want daar kan de ander naar doorvragen',
+            'Ik praat iets sneller, zodat ook de rest nog binnen de minuut past',
+            'Ik zeg in twee zinnen hoe het daar was en vertel vooral wat ik deed',
           ],
-          answer: 'Ik knip de situatie in tot twee zinnen en geef actie de ruimte',
-          why: 'De ander wil weten wat jij deed, dus daar gaat de meeste tijd heen. Vier gelijke stukken klinkt netjes, maar dan krijgt de plek net zoveel tijd als jouw werk. En wat je in de actie weglaat, is juist waar de vraag over ging.',
+          answer: 'Ik zeg in twee zinnen hoe het daar was en vertel vooral wat ik deed',
+          why: 'De vraag gaat over wat jij hebt opgelost, dus daar gaat de meeste tijd heen. Alles even lang klinkt netjes, maar dan krijgt de situatie net zo veel tijd als jouw werk. Laat je juist jouw werk weg, dan mist het antwoord op de vraag.',
         },
       ],
       practice: [
@@ -666,7 +666,7 @@ export default {
           why: 'Eén ding, met een moment en een persoon. “Worden geteld” heeft wel een moment, maar niemand weet door wie. Vraag je het aan iedereen, dan kijkt iedereen naar een ander. “Beter letten” kan als je de sfeer wilt zetten.',
         },
         {
-          q: 'Een operator vertelde je over een fout die ze zelf maakte. Je wilt het in de teamstart gebruiken. Welke zinnen vragen haar echt om toestemming? Kies alle juiste antwoorden.',
+          q: 'Een operator vertelde jou dat ze een order verkeerd had ingevoerd. Jij wilt dat morgen aan haar team vertellen, zodat zij ervan leren. Met welke zinnen kan ze echt kiezen, omdat ze weet wat je gaat zeggen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Bij welke zin kan ze nee zeggen, en weet ze waar ze ja op zegt?',
           options: [
@@ -679,11 +679,11 @@ export default {
             '“Mag ik morgen vertellen hoe die order verkeerd ging, met je naam?”',
             '“Zal ik die verkeerde order morgen noemen zonder je naam? Nee mag ook.”',
           ],
-          why: 'Vooraf, met wat je gaat zeggen, en met ruimte voor nee. Bij “iets over die order” weet ze niet waar ze ja op zegt. En “dan is het goed, toch?” klinkt als een vraag, maar het besluit is al genomen.',
+          why: 'In deze twee zinnen weet ze wat het team hoort, ook over haar naam, en ze kan nee zeggen. Bij “iets over die order” weet ze niet wat je gaat vertellen. “Dan is het goed, toch?” klinkt als een vraag, maar jij hebt al besloten.',
         },
         {
           q: 'Je vertelt nieuwe collega’s hoe een levering misging. Dit weet je: één bestelling bleef een dag liggen, en de klant belde er twee keer over. Welke zin houd je?',
-          hint: 'Wat kun je nog volhouden als de planner erbij zit?',
+          hint: 'Stel dat de klant meeluistert. Bij welke zin zou hij niets verbeteren?',
           options: [
             '“Een bestelling lag een dag stil, en de klant hing meteen boos aan de lijn.”',
             '“Een bestelling lag een dag stil, en de klant moest er twee keer over bellen.”',
@@ -691,7 +691,7 @@ export default {
             '“Een bestelling lag een dag stil, en daar raakte de klant ons bijna om kwijt.”',
           ],
           answer: '“Een bestelling lag een dag stil, en de klant moest er twee keer over bellen.”',
-          why: 'Een dag en twee keer bellen: dat weet je. “Meteen boos” en “bijna kwijt” maak jij ervan, en in “dagenlang” is één dag gegroeid. Het zijn kleine stapjes, en juist die hoort de planner als hij erbij zit.',
+          why: 'Een dag en twee keer bellen: dat weet je. Of de klant boos was of bijna wegging, weet je niet, en één dag is geen “dagenlang”. Zulke kleine overdrijvingen maken je verhaal spannender, maar wie erbij was, gelooft de rest dan ook niet meer.',
         },
         {
           q: 'In het overleg vertelde je over een kapotte lamp: de doos was te leeg, dus vul ze beter. Na afloop zegt Hanneke: “Die doos is gevallen bij de vervoerder.” Wat doe je?',
