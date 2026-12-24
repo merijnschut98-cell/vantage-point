@@ -124,7 +124,7 @@ export default {
           ],
           answer: 'Een kilogramgetal is geen kracht: reken het eerst om naar newton',
           hint: 'Wat geeft de datasheet, en wat geeft het label?',
-          why: 'Belastingen zijn krachten in N of kN; een label in kg geeft een massa, de hoeveelheid materiaal. Die wordt via de zwaartekracht een kracht (ongeveer 1 kN per 100 kg) voordat je hem naast een krachtwaarde kunt leggen.',
+          why: 'Belastingen zijn krachten in N of kN; een label in kg geeft een massa, de hoeveelheid materiaal. Die wordt via de zwaartekracht een kracht (ongeveer 1 kN per 100 kg) voordat je hem naast een krachtwaarde kunt leggen. En 1 N? Ongeveer een appel van 100 gram in je hand. Toepasselijk fruit.',
         },
         {
           q: 'Een bout moet met 60 Nm worden aangedraaid. De monteur pakt een sleutel die twee keer zo lang is. Wat klopt?',

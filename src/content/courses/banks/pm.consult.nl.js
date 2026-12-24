@@ -714,7 +714,7 @@ export default {
       ],
       answer: 'Bij 40% zit je boven de vuistregel van een derde, dus begin het terug te brengen, want het maakt nee zeggen moeilijker',
       close: 'Het is prima: het gebruikelijke waarschuwingsniveau is de helft van je omzet, en met 40% zit je daar ruim onder en hoef je niets te doen',
-      why: '€84.000 is 40% van €210.000. De gangbare vuistregel zegt dat één klant boven ongeveer een derde een risico is, en zeker boven de helft, omdat verlies hard aankomt en nee zeggen tegen die klant moeilijk wordt, wat je onafhankelijkheid kost. De vuistregel kijkt naar je grootste klant, niet naar twee klanten samen. De vuistregel kijkt naar je grootste klant, niet naar twee klanten samen. Het is een vuistregel, geen wet, en schijnzelfstandigheid hangt af van hoe je werkt, niet van een percentage.'
+      why: '€84.000 is 40% van €210.000. De gangbare vuistregel zegt dat één klant boven ongeveer een derde een risico is, en zeker boven de helft, omdat verlies hard aankomt en nee zeggen tegen die klant moeilijk wordt, wat je onafhankelijkheid kost. De vuistregel kijkt naar je grootste klant, niet naar twee klanten samen. Het is een vuistregel, geen wet, en schijnzelfstandigheid hangt af van hoe je werkt, niet van een percentage.'
     },
     {
       id: 'b41',

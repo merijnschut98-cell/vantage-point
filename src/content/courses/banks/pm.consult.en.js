@@ -723,7 +723,7 @@ export default {
       ],
       answer: 'At 40% you are above the one-third rule of thumb, so start bringing it down, because it makes saying no harder',
       close: 'It is fine: the usual warning level is half of your revenue, and at 40% you are comfortably below that level of concern',
-      why: '€84,000 is 40% of €210,000. The common rule of thumb says one client above about a third is a risk, and certainly above half, because losing it hurts and saying no to it gets hard, which costs independence. The rule looks at your biggest client, not at two clients added together. The rule looks at your biggest client, not at two clients added together. It is a rule of thumb, not a law, and false self-employment depends on how you work, not on a percentage.'
+      why: '€84,000 is 40% of €210,000. The common rule of thumb says one client above about a third is a risk, and certainly above half, because losing it hurts and saying no to it gets hard, which costs independence. The rule looks at your biggest client, not at two clients added together. It is a rule of thumb, not a law, and false self-employment depends on how you work, not on a percentage.'
     },
     {
       id: 'b41',

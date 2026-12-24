@@ -1515,7 +1515,7 @@ export default {
             "Hoeveel gigabyte is de nachtelijke back-up van het MES groot?"
           ],
           "answer": "Wanneer is er voor het laatst een back-up teruggezet, en hoe snel?",
-          "why": "Alleen een restoretest bewijst dat de back-up werkt, en geeft je de echte hersteltijd."
+          "why": "Alleen een restoretest bewijst dat de back-up werkt, en geeft je de echte hersteltijd. Tot de eerste restoretest is het de back-up van Schrödinger: hij werkt en werkt niet."
         },
         {
           "q": "Welke uitspraken over RPO en RTO per systeem kloppen? Selecteer alles wat klopt.",

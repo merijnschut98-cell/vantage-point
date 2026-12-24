@@ -112,7 +112,7 @@ export default {
           q: 'Why does a planner use a lower peak per home at a primary substation than on an LV cable?',
           options: ['Primary substations have larger transformers that absorb short peaks', 'The bigger the group, the smaller the share that peaks together', 'MV has lower grid losses than LV', 'Homes on a primary substation use less power'],
           answer: 'The bigger the group, the smaller the share that peaks together',
-          why: 'In a large group the peaks average out; the factor falls with the number of connections.',
+          why: 'In a large group the peaks average out; the factor falls with the number of connections. Unless everyone does the same thing at once. After the England v West Germany penalty shootout in 1990, British demand jumped by 2,800 MW: over a million kettles.',
         },
         {
           q: 'A study measures a peak of 2.3 kW per all-electric home. Why does a planner still use a higher value?',

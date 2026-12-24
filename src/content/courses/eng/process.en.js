@@ -78,7 +78,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A juice plant pasteurises continuously: it heats the juice to kill germs. Then the juice flows through a holding tube, a pipe where it stays hot for a set time: 0.1 m³ inside, 12 m³ per hour flowing through. Residence time = 0.1 / 12 hours = 30 seconds. The food safety plan demands at least 20 seconds at temperature.\n\nProduction wants to raise the flow to 18 m³ per hour. Then the residence time is 0.1 / 18 hours = 20 seconds: exactly on the minimum, with no margin.\n\nAnd that is the average: in the centre of a tube the liquid flows faster than average, so the fastest juice spends less than 20 seconds in it. That is why holding tubes are sized on the fastest particle, not the average. In a continuous plant, throughput (output per hour) and holding time are linked: more output needs a longer tube, not just a faster pump.',
+            text: 'A juice plant pasteurises continuously: it heats the juice to kill germs. Then the juice flows through a holding tube, a pipe where it stays hot for a set time: 0.1 m³ inside, 12 m³ per hour flowing through. Residence time = 0.1 / 12 hours = 30 seconds. The food safety plan demands at least 20 seconds at temperature.\n\nProduction wants to push the juice through faster: 18 instead of 12 m³ per hour. Then the residence time in the 0.1 m³ holding tube is 0.1 / 18 hours = 20 seconds: exactly on the minimum, with no margin.\n\nAnd that is the average: in the centre of a tube the liquid flows faster than average, so the fastest juice spends less than 20 seconds in it. That is why holding tubes are sized on the fastest particle, not the average. In a continuous plant, throughput (output per hour) and holding time are linked: more output needs a longer tube, not just a faster pump.',
+            split: 'Production wants',
           },
           ask: ['r0'],
         },
@@ -302,7 +303,7 @@ export default {
             'It adds extra symbols that make the line harder to read',
           ],
           answer: 'Product stands still there and cleaning hardly reaches it',
-          why: 'In a side branch without flow, cleaning liquid barely gets in, so product residue stays and germs can grow.',
+          why: 'In a side branch without flow, cleaning liquid barely gets in, so product residue stays and germs can grow. A dead leg is the junk drawer of the plant: you rarely look in it and all sorts of things stay behind.',
         },
         {
           q: 'Operators tell you a bypass shown on the P&ID was removed years ago. What does that mean for your analysis?',

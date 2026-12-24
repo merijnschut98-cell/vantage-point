@@ -78,7 +78,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een sapfabriek pasteuriseert continu: ze verhit het sap om ziektekiemen te doden. Daarna stroomt het door een heethoudbuis (holding tube), waarin het een vaste tijd heet blijft: 0,1 m³ inhoud, 12 m³ per uur erdoorheen. Verblijftijd = 0,1 / 12 uur = 30 seconden. Het voedselveiligheidsplan eist minstens 20 seconden op temperatuur.\n\nProductie wil naar 18 m³ per uur. Dan is de verblijftijd 0,1 / 18 uur = 20 seconden: precies op het minimum, zonder marge.\n\nEn dat is nog het gemiddelde: midden in een buis stroomt het sap sneller dan gemiddeld, dus het snelste sap zit er korter dan 20 seconden in. Daarom ontwerp je een heethoudbuis op het snelste deeltje, niet op het gemiddelde. In een continu proces hangen doorzet (throughput, output per uur) en verblijftijd aan elkaar: meer output vraagt een langere buis, niet alleen een snellere pomp.',
+            text: 'Een sapfabriek pasteuriseert continu: ze verhit het sap om ziektekiemen te doden. Daarna stroomt het door een heethoudbuis (holding tube), waarin het een vaste tijd heet blijft: 0,1 m³ inhoud, 12 m³ per uur erdoorheen. Verblijftijd = 0,1 / 12 uur = 30 seconden. Het voedselveiligheidsplan eist minstens 20 seconden op temperatuur.\n\nProductie wil het sap van de fabriek sneller verwerken: 18 in plaats van 12 m³ per uur. Dan is de verblijftijd in de heethoudbuis (0,1 m³ inhoud) 0,1 / 18 uur = 20 seconden: precies op het minimum, zonder marge.\n\nEn dat is nog het gemiddelde: midden in een buis stroomt het sap sneller dan gemiddeld, dus het snelste sap zit er korter dan 20 seconden in. Daarom ontwerp je een heethoudbuis op het snelste deeltje, niet op het gemiddelde. In een continu proces hangen doorzet (throughput, output per uur) en verblijftijd aan elkaar: meer output vraagt een langere buis, niet alleen een snellere pomp.',
+            split: 'Productie wil',
           },
           ask: ['r0'],
         },
@@ -302,7 +303,7 @@ export default {
             'Het maakt de P&ID veel lastiger te lezen voor nieuwe operators',
           ],
           answer: 'Het product staat er stil en de reiniging komt er nauwelijks',
-          why: 'In een zijtak zonder stroming komt reinigingsvloeistof nauwelijks, dus blijven productresten achter en kunnen kiemen groeien.',
+          why: 'In een zijtak zonder stroming komt reinigingsvloeistof nauwelijks, dus blijven productresten achter en kunnen kiemen groeien. Zo’n dood stuk is de rommella van de fabriek: je kijkt er zelden in en er blijft van alles liggen.',
         },
         {
           q: 'Operators vertellen je dat een bypass op de P&ID jaren geleden is verwijderd. Wat betekent dat voor je analyse?',

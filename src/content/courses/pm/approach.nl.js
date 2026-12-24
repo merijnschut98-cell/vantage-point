@@ -352,7 +352,7 @@ export default {
             'Tegen het plan dat de vorige projectleider het laatst heeft toegelicht',
           ],
           answer: 'Tegen het plan waarmee sponsor en klant formeel akkoord zijn gegaan',
-          why: 'Je meet tegen het vastgesteld plan (plan of record): daarover zijn de partijen het eens. Een nieuwere of realistischer planning is pas het plan van het project als sponsor en klant haar hebben goedgekeurd.',
+          why: 'Je meet tegen het vastgesteld plan (plan of record): daarover zijn de partijen het eens. Een nieuwere of realistischer planning is pas het plan van het project als sponsor en klant haar hebben goedgekeurd. Ook niet als het bestand planning_v7_definitief_echt.xlsx heet.',
         },
         {
           q: 'Zes weken nadat je een project hebt overgenomen, vraagt de sponsor of het beter gaat. In je eerste week deed je een statuscheck. Wat doe je nu?',
@@ -971,7 +971,8 @@ export default {
           title: 'Eén probleem, alle aanpakken',
           example: {
             kind: 'worked',
-            text: 'Eén probleem bij een netbeheerder: van de 100 werkorders per week komen er 30 te laat bij de monteurs. Hoe pakt elke familie dat aan?\n\nVoorspellend: je ontwerpt, bouwt en introduceert een nieuw orderproces; na zo’n zes maanden is het klaar. Een nieuw idee halverwege wordt eerst tegen het plan gewogen; wie het plan goedkeurde beslist.\n\nAgile: in rondes van twee weken test je met één team een nieuwe wekelijkse afsluittijd, kijk je wat er gebeurt en pas je aan.\n\nLean-verbeteren: in een kaizenevent van drie dagen tekent een team met de planners de waardestroom van een order en haalt de eerste wachttijd weg.\n\nDMAIC: je legt het doel vast, meet vier weken waar orders wachten, vindt de grootste vertraging (de goedkeuring), verbetert die stap en houdt dat vast met een wekelijkse meting. Met statistiek heet dit Six Sigma; zonder is het een goed gestructureerd verbeterproject.\n\nHybride: DMAIC als structuur, met korte testrondes in de fase Verbeteren.',
+            text: 'Eén probleem bij een netbeheerder: van de 100 werkorders per week komen er 30 te laat bij de monteurs. Hoe pakt elke familie dat aan?\n\nVoorspellend: je ontwerpt, bouwt en introduceert een nieuw orderproces; na zo’n zes maanden is het klaar. Een nieuw idee halverwege wordt eerst tegen het plan gewogen; wie het plan goedkeurde beslist.\n\nAgile: in rondes van twee weken test je met één team een nieuwe wekelijkse afsluittijd, kijk je wat er gebeurt en pas je aan.\n\nHetzelfde probleem, 30 van de 100 werkorders te laat bij de monteurs, kun je ook zo aanpakken.\n\nLean-verbeteren: in een kaizenevent van drie dagen tekent een team met de planners de waardestroom van een order en haalt de eerste wachttijd weg.\n\nDMAIC: je legt het doel vast, meet vier weken waar orders wachten, vindt de grootste vertraging (de goedkeuring), verbetert die stap en houdt dat vast met een wekelijkse meting. Met statistiek heet dit Six Sigma; zonder is het een goed gestructureerd verbeterproject.\n\nHybride: DMAIC als structuur, met korte testrondes in de fase Verbeteren.',
+            split: 'Hetzelfde probleem',
           },
           ask: ['r3'],
         },

@@ -167,7 +167,7 @@ export default {
             'We willen een dashboard met rode en groene vakjes voor de orders',
             'Het systeem zet iedere ochtend een mailtje klaar voor de planners',
           ],
-          why: 'Een knop, een dashboard en een mailtje zijn manieren om iets te doen, geen behoefte. De behoefte is wat de planner of ploegleider moet weten of beslissen, zoals het materiaal in huis of de omstelling.',
+          why: 'Een knop, een dashboard en een mailtje zijn manieren om iets te doen, geen behoefte. De behoefte is wat de planner of ploegleider moet weten of beslissen, zoals het materiaal in huis of de omstelling. Wie om een knop vraagt, krijgt een knop en houdt zijn probleem.',
         },
         {
           kind: 'order',
@@ -2002,7 +2002,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een zuivelgroep voert een nieuw MES in bij drie fabrieken. Fabriek A maakt 20% van het volume, B 35% en C 45%. December is de piek, met de kerstdesserts.\n\nOptie 1, big bang: alle drie de fabrieken schakelen in één weekend in oktober om. Gaat het mis, dan staat 100% van de productie op het spel, twee maanden voor de piek.\nOptie 2, gefaseerd: A als pilot in maart, B in juni, C in september. Een tijdelijke koppeling houdt B en C een paar maanden verbonden met het oude systeem; de partner offreert daar € 40.000 voor, en het project duurt zes maanden langer.\n\nDe groep kiest optie 2. Gaat de pilot mis, dan staat 20% van het volume op het spel in plaats van 100%, en de lessen uit A maken B en C soepeler. C, de grootste, gaat in september live, met drie maanden om te stabiliseren voor december.',
+            text: 'Een zuivelgroep voert een nieuw MES in bij drie fabrieken. Fabriek A maakt 20% van het volume, B 35% en C 45%. December is de piek, met de kerstdesserts.\n\nOptie 1, big bang: alle drie de fabrieken schakelen in één weekend in oktober om. Gaat het mis, dan staat 100% van de productie op het spel, twee maanden voor de piek.\nOptie 2 voor de drie zuivelfabrieken, gefaseerd: A als pilot in maart, B in juni, C in september. Een tijdelijke koppeling houdt B en C een paar maanden verbonden met het oude systeem; de partner offreert daar € 40.000 voor, en het project duurt zes maanden langer.\n\nDe groep kiest optie 2. Gaat de pilot mis, dan staat 20% van het volume op het spel in plaats van 100%, en de lessen uit A maken B en C soepeler. C, de grootste, gaat in september live, met drie maanden om te stabiliseren voor december.',
+            split: 'Optie 2 voor',
           },
           ask: [
             'r2',
@@ -3046,7 +3047,7 @@ export default {
             'Ze zijn ervaren medewerkers van een afdeling',
             'Ze trainen later hun collega’s',
           ],
-          why: 'Key users zijn ervaren medewerkers van een afdeling, helpen het systeem testen en trainen later hun collega’s. Niet de partner of de leverancier doet de UAT.',
+          why: 'Key users zijn ervaren medewerkers van een afdeling, helpen het systeem testen en trainen later hun collega’s. Niet de partner of de leverancier doet de UAT. Laat de bouwer testen en alles werkt: hij stapt vanzelf over de losse stoeptegel heen.',
         },
       ],
       situation: {
@@ -3634,7 +3635,8 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Acht weken na de go-live van een nieuw ERP en MES bij een kabelfabrikant kijk je naar de gebruiksdata.\n\nOrders binnen de ploeg teruggemeld: lijn 1 tot 3 rond de 95%, lijn 4 55%. Handmatige voorraadcorrecties: 140 per week, tegen een doel van minder dan 30. En de planners houden nog steeds hun eigen Excel-planning bij.\n\nStap 1: bij lijn 4 hoor je waarom. De afgewerkte kabelhaspels staan op het buitenterrein, en in de kou kan de handscanner de etiketten vaak niet lezen. Operators schrijven de haspelnummers op papier en melden aan het eind van de ploeg terug.\nStap 2: de meeste voorraadcorrecties komen van lijn 4: haspels die laat of met een tikfout zijn teruggemeld. Eén oorzaak, twee symptomen. De oplossing: etiketten die tegen de kou kunnen en een vaste scanner bij de poort van het terrein.',
+            text: 'Acht weken na de go-live van een nieuw ERP en MES bij een kabelfabrikant kijk je naar de gebruiksdata.\n\nOrders binnen de ploeg teruggemeld: lijn 1 tot 3 rond de 95%, lijn 4 55%. Handmatige voorraadcorrecties: 140 per week, tegen een doel van minder dan 30. En de planners houden nog steeds hun eigen Excel-planning bij.\n\nStap 1: bij lijn 4, met maar 55% van de orders op tijd teruggemeld, hoor je waarom. De afgewerkte kabelhaspels staan op het buitenterrein, en in de kou kan de handscanner de etiketten vaak niet lezen. Operators schrijven de haspelnummers op papier en melden aan het eind van de ploeg terug.\nStap 2: de meeste voorraadcorrecties komen van lijn 4: haspels die laat of met een tikfout zijn teruggemeld. Eén oorzaak, twee symptomen. De oplossing: etiketten die tegen de kou kunnen en een vaste scanner bij de poort van het terrein.',
+            split: 'Stap 1',
             ask: 'Wat doe je met de Excel van de planners en het oude planningsprogramma?',
             reveal: 'Vraag de planners wat de Excel toevoegt. Hier: de echte omsteltijden tussen kabeltypes, die niet in de routings staan. Zet die in de stamdata, zodat het systeem ermee plant. Spreek dan een datum af waarop het oude planningsprogramma op alleen-lezen gaat, en volg de voorraadbetrouwbaarheid als uitkomst: dalen de correcties richting 30 per week?',
           },

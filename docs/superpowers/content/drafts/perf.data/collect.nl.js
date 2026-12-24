@@ -103,7 +103,7 @@ export default {
           q: 'Op een klachtenlijst staan het soort klacht, de datum en de afdeling. Een engineer wil vijf klachten over dezelfde pomp nader bekijken. Wat ontbreekt?',
           options: ['Een totaal per soort klacht onder aan de lijst, per maand geteld', 'Een klachtnummer en het serienummer van de pomp in kwestie', 'Het tijdstip tot op de minuut waarop de klachten binnenkwamen', 'De naam van de medewerker die de klacht heeft ingevoerd'],
           answer: 'Een klachtnummer en het serienummer van de pomp in kwestie',
-          why: 'Zonder kenmerk vind je de klacht en de pomp niet terug. Een totaal of een tijdstip helpt daar niet bij.',
+          why: 'Zonder kenmerk vind je de klacht en de pomp niet terug. Een totaal of een tijdstip helpt daar niet bij. “Er was iets met een pomp” is een verhaal voor bij de koffie, nog geen geval.',
         },
       ],
       practice: [

@@ -954,6 +954,7 @@ export default {
         example: {
           kind: 'worked',
           text: 'A team wants a robot to take 6 kg castings (metal parts made by pouring liquid metal into a mould) out of a machine. The integrator, the company that would build the whole cell, proposes a 10 kg robot.\n\nThe gripper with fingers and sensors weighs 4 kg, and because of the casting’s shape its weight sits 150 mm from the flange. The target cycle is 12 seconds; the datasheet says the motion takes 4 seconds.\n\nCheck the weight first. Gripper plus part is 10 kg: 100% of the rating, with the load off-centre, so the robot will have to slow down or be overloaded. Ask for the payload diagram, and consider a 20 kg class robot or a lighter gripper.\n\nThen build the real cycle: 4 seconds of motion plus two gripper actions, the approach, slow placing and waiting for the machine door, often 7 to 9 seconds in all. Check that against the 12 seconds, and against the machine cycle the robot really has to keep up with.',
+          split: 'Check the weight',
         },
         ask: ['r2'],
       },
@@ -1485,7 +1486,7 @@ export default {
           q: 'What is the difference between a mistake and a defect?',
           options: ['A mistake is the human action, a defect the faulty product', 'They mean the same thing in a factory', 'A defect is caused by a machine, a mistake by a person on the line', 'A mistake is found by the customer, a defect by the operator'],
           answer: 'A mistake is the human action, a defect the faulty product',
-          why: 'Shingo’s point: catch the mistake before it becomes a defect.',
+          why: 'Shingo’s point: catch the mistake before it becomes a defect. Shingo first said baka-yoke, something like idiot-proof. Until an employee burst into tears over it, as he tells it. It has been poka-yoke ever since.',
         },
         {
           q: 'Which of these is the strongest poka-yoke?',

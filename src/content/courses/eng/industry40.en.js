@@ -1808,7 +1808,7 @@ export default {
             "There were 228 problems nobody solved"
           ],
           "answer": "Most alerts are noise and need pruning",
-          "why": "An alert precision of 5% means 95% of the alerts led to nothing: prune and retune them."
+          "why": "An alert precision of 5% means 95% of the alerts led to nothing: prune and retune them. At that point it is not an alarm any more but background music."
         },
         {
           "q": "Which of these keep an alert system useful? Select all that apply.",

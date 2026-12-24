@@ -2203,7 +2203,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A Liander crew must replace a joint in a 10 kV cable between stations 14 and 15. In station 14 the technician opens the cable switch, locks it, plugs the test unit into the voltage indicator sockets to check they work, then reads all three phases: no voltage. Only then does he close the earthing switch. His colleague does the same in station 15.\n\nIn the trench the jointing crew identifies the cable, spikes it remotely (a tool fired from a distance drives a spike through it, to prove it dead) and fits an earthing set on both sides of the joint. The fault level here is 12 kA; their set is rated 16 kA for 1 s, so it can carry a fault until the protection trips. The WV records both station earths and both work earths, and they come off in reverse order afterwards.',
+            text: 'A Liander crew must replace a joint in a 10 kV cable between stations 14 and 15. In station 14 the technician opens the cable switch, locks it, plugs the test unit into the voltage indicator sockets to check they work, then reads all three phases: no voltage. Only then does he close the earthing switch. His colleague does the same in station 15.\n\nIn the trench between stations 14 and 15 the jointing crew identifies the cable, spikes it remotely (a tool fired from a distance drives a spike through it, to prove it dead) and fits an earthing set on both sides of the joint. The fault level here is 12 kA; their set is rated 16 kA for 1 s, so it can carry a fault until the protection trips. The WV records both station earths and both work earths, and they come off in reverse order afterwards.',
+            split: 'In the trench',
           },
           ask: ['r4', 'c0'],
         },

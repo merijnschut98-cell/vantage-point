@@ -102,7 +102,7 @@ export default {
             'The stop will not fit into one weekend, so an order moves',
             'The complaints come mostly from one department',
           ],
-          why: '“Will not fit into one weekend” and “mostly from one department” can be true or false and invite a next step. The other three only say what it is about.',
+          why: '“Will not fit into one weekend” and “mostly from one department” can be true or false and invite a next step. The other three only say what it is about. Say only “the changeover time” and your team lead starts bracing for impact.',
           hint: 'Try saying “oh, so...” after each one. Does it work?',
         },
         {
@@ -1032,7 +1032,7 @@ export default {
             '“Could one of you clock the changeover times on line 3 by ten o’clock on Friday?”',
           ],
           answer: '“Joost, will you have the changeovers on line 3 clocked and send them by ten on Friday?”',
-          why: 'Who, what and when are all in there. Each of the other sentences loses one: the time (“some time this week”), the what (“figures”) or the who (“one of you”).',
+          why: 'Who, what and when are all in there. Each of the other sentences loses one: the time (“some time this week”), the what (“figures”) or the who (“one of you”). “Someone” is the busiest colleague there is: they get everything and get round to nothing.',
         },
         {
           q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Pick every correct answer.',
@@ -1559,7 +1559,7 @@ export default {
           hint: 'Say you have to choose what to pick up today. What does this sentence give you?',
           options: ['You cannot tell how serious it is and let it lie', 'You think he is already working on the waiting time', 'You hear criticism of your work and get defensive', 'You think it is urgent and drop your own work'],
           answer: 'You cannot tell how serious it is and let it lie',
-          why: 'Four softeners in one sentence: you cannot hear whether this is urgent or a passing thought. So it stays on the shelf, which he did not want.',
+          why: 'Four softeners in one sentence: you cannot hear whether this is urgent or a passing thought. So it stays on the shelf, which he did not want. One more “maybe” and it is a weather forecast.',
         },
         {
           q: 'Match each sentence to the kind it contains.',

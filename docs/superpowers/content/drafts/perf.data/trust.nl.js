@@ -242,7 +242,7 @@ export default {
           options: ['Een paar spoedklussen uit het systeem nabellen bij de monteur', 'Het aantal spoedklussen vergelijken met dat van vorig jaar', 'De monteurs vragen of hun spoedklussen goed in het systeem staan', 'De belregistratie van de storingsdienst naast het systeem leggen'],
           answer: 'De belregistratie van de storingsdienst naast het systeem leggen',
           close: 'De monteurs vragen of hun spoedklussen goed in het systeem staan',
-          why: 'De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen.',
+          why: 'De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was.',
         },
         {
           kind: 'best',

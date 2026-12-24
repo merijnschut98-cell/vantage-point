@@ -288,7 +288,8 @@ export default {
           title: 'The gearboxes',
           example: {
             kind: 'worked',
-            text: 'A distribution centre has 40 identical gear reducers on its conveyors (gearboxes that turn the high motor speed into the low belt speed). In three years 14 failed. A first Weibull fit on those 14 gave beta = 1.1. The conclusion: “Random failures, so run them to failure.”\n\nThe reliability engineer reads the work orders and finds two kinds of failure: bearing failures, mostly within four months of an overhaul (a complete refurbishment), and gear-tooth wear on reducers older than six years. The 26 that never failed had been left out.\n\nThe engineer splits the data per failure mode and adds the 26 as suspensions. The bearing failures now give a beta below 1, early failures, so the engineer looks at the overhaul: alignment, bearing fitting, lubricant and start-up check. The tooth wear gives a beta above 1, wear-out, so oil analysis (testing oil for metal particles) or planned replacement around the age where wear starts. One fit on mixed failure modes hid two solvable problems.',
+            text: 'A distribution centre has 40 identical gear reducers on its conveyors (gearboxes that turn the high motor speed into the low belt speed). In three years 14 failed. A first Weibull fit on only those 14 gave beta = 1.1: the 26 that never failed had been left out. The conclusion: “Random failures, so run them to failure.”\n\nThe reliability engineer reads the work orders of the 14 failed reducers and finds two kinds of failure: bearing failures, mostly within four months of an overhaul (a complete refurbishment), and gear-tooth wear on reducers older than six years.\n\nThe engineer splits the data per failure mode and adds the 26 that never failed as suspensions. The bearing failures now give a beta below 1, early failures, so the engineer looks at the overhaul: alignment, bearing fitting, lubricant and start-up check. The tooth wear gives a beta above 1, wear-out, so oil analysis (testing oil for metal particles) or planned replacement around the age where wear starts. One fit on mixed failure modes hid two solvable problems.',
+            split: 'The reliability engineer',
           },
           ask: ['r4'],
         },
@@ -885,7 +886,8 @@ export default {
           title: 'The soft-drink plant',
           example: {
             kind: 'worked',
-            text: 'A beverage plant ran a criticality workshop on 350 assets. Result: 210 in class A, “critical”. That is 60%, so there is no real ranking, and the maintenance manager’s plan to put all 210 on monthly vibration monitoring would spread the budget far too thin. The reliability engineer re-scores with a process view.\n\nThe filler stays A: it is the bottleneck with no backup and stops the site. The parallel labellers drop, because one can carry the full line speed. The air compressor drops for production, because a standby unit stands next to it, but the team adds a test that the standby starts. The pallet wrapper (it wraps film around finished pallets) has a manual workaround and drops to C.\n\nThe filler and the wrapper become the anchor assets for scoring the rest. After re-scoring, 42 assets are A, 12%, and those get monthly vibration monitoring; the C assets run to failure.',
+            text: 'A beverage plant ran a criticality workshop on 350 assets. Result: 210 in class A, “critical”. That is 60%, so there is no real ranking, and the maintenance manager’s plan to put all 210 on monthly vibration monitoring would spread the budget far too thin. The reliability engineer re-scores with a process view.\n\nIn the re-scoring at the beverage plant, the filler stays A: it is the bottleneck with no backup and stops the site. The parallel labellers drop, because one can carry the full line speed. The air compressor drops for production, because a standby unit stands next to it, but the team adds a test that the standby starts. The pallet wrapper (it wraps film around finished pallets) has a manual workaround and drops to C.\n\nThe filler and the wrapper become the anchor assets for scoring the rest. After re-scoring, 42 assets are A, 12%, and those get monthly vibration monitoring; the C assets run to failure.',
+            split: 'In the re-scoring',
           },
           ask: ['r5'],
         },
@@ -1940,7 +1942,8 @@ export default {
           title: 'The cooling-water system',
           example: {
             kind: 'worked',
-            text: 'An RCM workshop on a cooling-water system at a chemical plant. Pump A runs; standby pump B starts automatically when pressure drops. The PM plan has a monthly visual inspection of pump B: “no leaks, no noise, looks fine”. In eight years nobody has tested whether pump B actually starts.\n\nThe facilitator stops the team marking pump B as covered. Its failure to start is a hidden failure: nobody notices in normal running, and you find out on the day pump A trips (shuts down on a fault). A visual check sees leaks, not whether the pressure switch, the controls and the motor start the pump.\n\nThe team writes a failure-finding task: drop the pressure and check that pump B starts and delivers flow. Pump B’s MTBF is about 15 years and the plant tolerates 1% unavailability; the formula gives about 0.3 years, so a test every three to four months. Then they ask the same question of every protective device in the system.',
+            text: 'An RCM workshop on a cooling-water system at a chemical plant. Pump A runs; standby pump B starts automatically when pressure drops. The PM plan has a monthly visual inspection of pump B: “no leaks, no noise, looks fine”. In eight years nobody has tested whether pump B actually starts.\n\nThe facilitator stops the team marking standby pump B as covered. Its failure to start is a hidden failure: nobody notices in normal running, and you find out on the day pump A trips (shuts down on a fault). A visual check sees leaks, not whether the pressure switch, the controls and the motor start the pump.\n\nThe team writes a failure-finding task: drop the pressure and check that pump B starts and delivers flow. Pump B’s MTBF is about 15 years and the plant tolerates 1% unavailability; the formula gives about 0.3 years, so a test every three to four months. Then they ask the same question of every protective device in the system.',
+            split: 'The facilitator',
           },
           ask: ['r4'],
         },
@@ -2655,7 +2658,7 @@ export default {
             'About one in 100 cables fails per year',
           ],
           answer: 'About one in 100 cables fails per year',
-          why: 'The MTBF follows from the fleet’s failures and says nothing about wear-out. One divided by 100 years is a failure rate of 1% a year.',
+          why: 'The MTBF follows from the fleet’s failures and says nothing about wear-out. One divided by 100 years is a failure rate of 1% a year. So your one cable does not come with a hundred-year warranty.',
         },
       ],
       practice: [

@@ -288,7 +288,8 @@ export default {
           title: 'De reductoren',
           example: {
             kind: 'worked',
-            text: 'Een distributiecentrum heeft 40 identieke reductoren op de transportbanden (tandwielkasten die het hoge motortoerental omzetten in de lage bandsnelheid). In drie jaar vielen er 14 uit. Een eerste Weibull-fit op die 14 gaf bèta = 1,1. De conclusie: “Willekeurige uitval, dus laten draaien tot ze stukgaan.”\n\nDe reliability engineer leest de werkorders en vindt twee soorten storingen: lageruitval, meestal binnen vier maanden na een revisie (een complete opknapbeurt), en tandslijtage bij reductoren ouder dan zes jaar. De 26 die nooit uitvielen, waren weggelaten.\n\nDe engineer splitst de data per faalwijze en voegt de 26 toe als suspensies. De lageruitval geeft nu een bèta onder 1, vroege uitval, dus kijkt de engineer naar de revisie: uitlijnen, lagers monteren, smeermiddel en opstartcontrole. De tandslijtage geeft een bèta boven 1, slijtage, dus olieanalyse (olie testen op metaaldeeltjes) of gepland vervangen rond de leeftijd waarop de slijtage begint. Eén fit op gemengde faalwijzen verborg twee oplosbare problemen.',
+            text: 'Een distributiecentrum heeft 40 identieke reductoren op de transportbanden (tandwielkasten die het hoge motortoerental omzetten in de lage bandsnelheid). In drie jaar vielen er 14 uit. Een eerste Weibull-fit op alleen die 14 gaf bèta = 1,1: de 26 die nooit uitvielen, waren weggelaten. De conclusie: “Willekeurige uitval, dus laten draaien tot ze stukgaan.”\n\nDe reliability engineer leest de werkorders van de 14 uitgevallen reductoren en vindt twee soorten storingen: lageruitval, meestal binnen vier maanden na een revisie (een complete opknapbeurt), en tandslijtage bij reductoren ouder dan zes jaar.\n\nDe engineer splitst de data per faalwijze en voegt de 26 die nooit uitvielen toe als suspensies. De lageruitval geeft nu een bèta onder 1, vroege uitval, dus kijkt de engineer naar de revisie: uitlijnen, lagers monteren, smeermiddel en opstartcontrole. De tandslijtage geeft een bèta boven 1, slijtage, dus olieanalyse (olie testen op metaaldeeltjes) of gepland vervangen rond de leeftijd waarop de slijtage begint. Eén fit op gemengde faalwijzen verborg twee oplosbare problemen.',
+            split: 'De reliability engineer',
           },
           ask: ['r4'],
         },
@@ -890,7 +891,8 @@ export default {
           title: 'De frisdrankfabriek',
           example: {
             kind: 'worked',
-            text: 'Een frisdrankfabriek hield een kritikaliteitsworkshop over 350 assets. Uitkomst: 210 in klasse A, “kritiek”. Dat is 60%, dus er is geen echte ranking, en het plan van de onderhoudsmanager om alle 210 maandelijks op trillingen te meten zou het budget veel te dun uitsmeren. De reliability engineer scoort opnieuw met een procesblik.\n\nDe vuller blijft A: dat is de bottleneck zonder reserve en hij legt de site stil. De parallelle etiketteermachines zakken, want één kan de volle lijnsnelheid aan. De persluchtcompressor zakt voor productie, want er staat een reserve-unit naast, maar het team voegt een test toe dat de reserve start. De palletwikkelaar (die folie om volle pallets wikkelt) heeft een handmatige noodoplossing en zakt naar C.\n\nDe vuller en de wikkelaar worden de ankerassets om de rest tegen te scoren. Na het herscoren zijn 42 assets A, 12%, en die krijgen maandelijkse trillingsmetingen; de C-assets draaien tot ze stukgaan.',
+            text: 'Een frisdrankfabriek hield een kritikaliteitsworkshop over 350 assets. Uitkomst: 210 in klasse A, “kritiek”. Dat is 60%, dus er is geen echte ranking, en het plan van de onderhoudsmanager om alle 210 maandelijks op trillingen te meten zou het budget veel te dun uitsmeren. De reliability engineer scoort opnieuw met een procesblik.\n\nBij het herscoren in de frisdrankfabriek blijft de vuller A: dat is de bottleneck zonder reserve en hij legt de site stil. De parallelle etiketteermachines zakken, want één kan de volle lijnsnelheid aan. De persluchtcompressor zakt voor productie, want er staat een reserve-unit naast, maar het team voegt een test toe dat de reserve start. De palletwikkelaar (die folie om volle pallets wikkelt) heeft een handmatige noodoplossing en zakt naar C.\n\nDe vuller en de wikkelaar worden de ankerassets om de rest tegen te scoren. Na het herscoren zijn 42 assets A, 12%, en die krijgen maandelijkse trillingsmetingen; de C-assets draaien tot ze stukgaan.',
+            split: 'Bij het herscoren',
           },
           ask: ['r5'],
         },
@@ -1945,7 +1947,8 @@ export default {
           title: 'Het koelwatersysteem',
           example: {
             kind: 'worked',
-            text: 'Een RCM-workshop over het koelwatersysteem van een chemische fabriek. Pomp A draait; reservepomp B start automatisch als de druk zakt. In het PM-plan staat een maandelijkse visuele inspectie van pomp B: “geen lekkage, geen geluid, ziet er goed uit”. In acht jaar heeft niemand getest of pomp B echt start.\n\nDe begeleider laat het team pomp B niet als afgedekt afvinken. Dat hij niet start, is een verborgen storing: in normaal bedrijf merkt niemand het, en je komt erachter op de dag dat pomp A tript (uitvalt op een storing). Een visuele check ziet lekkage, niet of de drukschakelaar, de besturing en de motor de pomp laten starten.\n\nHet team schrijft een failure-finding-taak: de druk laten zakken en controleren of pomp B start en levert. De MTBF van pomp B is zo’n 15 jaar en de fabriek accepteert 1% onbeschikbaarheid; de formule geeft ongeveer 0,3 jaar, dus een test elke drie à vier maanden. Daarna stellen ze dezelfde vraag over elke beveiliging in het systeem.',
+            text: 'Een RCM-workshop over het koelwatersysteem van een chemische fabriek. Pomp A draait; reservepomp B start automatisch als de druk zakt. In het PM-plan staat een maandelijkse visuele inspectie van pomp B: “geen lekkage, geen geluid, ziet er goed uit”. In acht jaar heeft niemand getest of pomp B echt start.\n\nDe begeleider van de workshop laat het team reservepomp B niet als afgedekt afvinken. Dat hij niet start, is een verborgen storing: in normaal bedrijf merkt niemand het, en je komt erachter op de dag dat pomp A tript (uitvalt op een storing). Een visuele check ziet lekkage, niet of de drukschakelaar, de besturing en de motor de pomp laten starten.\n\nHet team schrijft een failure-finding-taak: de druk laten zakken en controleren of pomp B start en levert. De MTBF van pomp B is zo’n 15 jaar en de fabriek accepteert 1% onbeschikbaarheid; de formule geeft ongeveer 0,3 jaar, dus een test elke drie à vier maanden. Daarna stellen ze dezelfde vraag over elke beveiliging in het systeem.',
+            split: 'De begeleider',
           },
           ask: ['r4'],
         },
@@ -2664,7 +2667,7 @@ export default {
             'Per jaar valt ongeveer één op de 100 kabels uit',
           ],
           answer: 'Per jaar valt ongeveer één op de 100 kabels uit',
-          why: 'De MTBF volgt uit de storingen van het park en zegt niets over slijtage. Eén gedeeld door 100 jaar is een faalkans van 1% per jaar.',
+          why: 'De MTBF volgt uit de storingen van het park en zegt niets over slijtage. Eén gedeeld door 100 jaar is een faalkans van 1% per jaar. Op jouw ene kabel zit dus geen garantiebewijs van honderd jaar.',
         },
       ],
       practice: [

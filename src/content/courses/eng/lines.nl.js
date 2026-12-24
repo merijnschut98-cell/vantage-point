@@ -954,6 +954,7 @@ export default {
         example: {
           kind: 'worked',
           text: 'Een team wil een robot gietstukken van 6 kg (metalen onderdelen, gemaakt door vloeibaar metaal in een mal te gieten) uit een machine laten halen. De integrator, het bedrijf dat de hele cel zou bouwen, stelt een robot van 10 kg voor.\n\nDe grijper met vingers en sensoren weegt 4 kg, en door de vorm van het gietstuk zit het gewicht 150 mm van de flens. De doelcyclus is 12 seconden; volgens de datasheet duurt de beweging 4 seconden.\n\nKijk eerst naar het gewicht. Grijper plus product is 10 kg: 100% van de payload, met de last uit het midden. De robot moet dus langzamer of raakt overbelast. Vraag het payloaddiagram op, en kijk naar een robot uit de 20 kg-klasse of een lichtere grijper.\n\nBouw daarna de echte cyclus op: 4 seconden beweging plus twee grijperacties, de nadering, langzaam plaatsen en wachten op de machinedeur, samen vaak 7 tot 9 seconden. Leg dat naast de 12 seconden, en naast de machinecyclus die de robot echt moet bijhouden.',
+          split: 'Kijk eerst',
         },
         ask: ['r2'],
       },
@@ -1485,7 +1486,7 @@ export default {
           q: 'Wat is het verschil tussen een vergissing en een defect?',
           options: ['Een vergissing is de menselijke handeling, een defect het foute product', 'Ze betekenen hetzelfde in een fabriek', 'Een defect komt van een machine, een vergissing van een persoon op de lijn', 'Een vergissing vindt de klant, een defect de operator'],
           answer: 'Een vergissing is de menselijke handeling, een defect het foute product',
-          why: 'Het punt van Shingo: vang de vergissing voordat hij een defect wordt.',
+          why: 'Het punt van Shingo: vang de vergissing voordat hij een defect wordt. Shingo zei eerst baka-yoke, zoiets als idiootbestendig. Tot een medewerkster erom in tranen uitbarstte, vertelt hij. Sindsdien heet het poka-yoke.',
         },
         {
           q: 'Welke van deze is de sterkste poka-yoke?',

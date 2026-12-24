@@ -167,7 +167,7 @@ export default {
             'We want a dashboard with red and green boxes for the orders',
             'The system prepares a little mail for the planners on weekday mornings',
           ],
-          why: 'A button, a dashboard and a little mail are ways of doing something, not a need. The need is what the planner or shift leader must know or decide, such as the material in stock or the changeover.',
+          why: 'A button, a dashboard and a little mail are ways of doing something, not a need. The need is what the planner or shift leader must know or decide, such as the material in stock or the changeover. Ask for a button and you get a button, and keep your problem.',
         },
         {
           kind: 'order',
@@ -2002,7 +2002,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A dairy group is introducing a new MES at three plants. Plant A makes 20% of the volume, B 35% and C 45%. December is the peak, with the Christmas desserts.\n\nOption 1, big bang: all three plants switch over in one weekend in October. If it goes wrong, 100% of production is at risk, two months before the peak.\nOption 2, phased: A as the pilot in March, B in June, C in September. A temporary interface keeps B and C linked to the old system for a few months; the partner quotes €40,000 for it, and the project runs six months longer.\n\nThe group chooses option 2. If the pilot goes wrong, 20% of the volume is at risk instead of 100%, and the lessons from A make B and C smoother. C, the biggest, goes live in September, with three months to settle before December.',
+            text: 'A dairy group is introducing a new MES at three plants. Plant A makes 20% of the volume, B 35% and C 45%. December is the peak, with the Christmas desserts.\n\nOption 1, big bang: all three plants switch over in one weekend in October. If it goes wrong, 100% of production is at risk, two months before the peak.\nOption 2 for the three dairy plants, phased: A as the pilot in March, B in June, C in September. A temporary interface keeps B and C linked to the old system for a few months; the partner quotes €40,000 for it, and the project runs six months longer.\n\nThe group chooses option 2. If the pilot goes wrong, 20% of the volume is at risk instead of 100%, and the lessons from A make B and C smoother. C, the biggest, goes live in September, with three months to settle before December.',
+            split: 'Option 2 for',
           },
           ask: [
             'r2',
@@ -3046,7 +3047,7 @@ export default {
             'They are experienced employees of a department',
             'They later train their colleagues',
           ],
-          why: 'Key users are experienced employees of a department, help test the system and later train their colleagues. It is not the partner or the vendor who does the UAT.',
+          why: 'Key users are experienced employees of a department, help test the system and later train their colleagues. It is not the partner or the vendor who does the UAT. Let the builder test and everything works: they step over the loose paving slab without thinking.',
         },
       ],
       situation: {
@@ -3634,7 +3635,8 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Eight weeks after the go-live of a new ERP and MES at a cable manufacturer, you look at the usage data.\n\nOrders confirmed within the shift: lines 1 to 3 around 95%, line 4 55%. Manual stock corrections: 140 a week, against a target of under 30. And the planners still keep their own Excel planning.\n\nStep 1: at line 4 you hear why. The finished cable drums stand in the outside yard, and in the cold the handheld scanner often cannot read the labels. Operators note the drum numbers on paper and confirm at the end of the shift.\nStep 2: most stock corrections come from line 4: drums confirmed late or with a typo. One cause, two symptoms. The fix: labels that hold up in the cold and a fixed scanner at the yard gate.',
+            text: 'Eight weeks after the go-live of a new ERP and MES at a cable manufacturer, you look at the usage data.\n\nOrders confirmed within the shift: lines 1 to 3 around 95%, line 4 55%. Manual stock corrections: 140 a week, against a target of under 30. And the planners still keep their own Excel planning.\n\nStep 1: at line 4, with only 55% of orders confirmed in time, you hear why. The finished cable drums stand in the outside yard, and in the cold the handheld scanner often cannot read the labels. Operators note the drum numbers on paper and confirm at the end of the shift.\nStep 2: most stock corrections come from line 4: drums confirmed late or with a typo. One cause, two symptoms. The fix: labels that hold up in the cold and a fixed scanner at the yard gate.',
+            split: 'Step 1',
             ask: 'What do you do about the planners’ Excel and the old planning tool?',
             reveal: 'Ask the planners what the Excel adds. Here: real changeover times between cable types, which are not in the routings. Put them into the master data, so the system plans with them. Then agree a date on which the old planning tool becomes read-only, and track stock accuracy as the outcome: are the corrections falling towards 30 a week?',
           },

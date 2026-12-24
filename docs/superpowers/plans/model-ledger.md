@@ -1198,3 +1198,26 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Forty long examples split over two cards | sonnet | - | - | - | 3252 pass; opus review follows |
 | 2026-12-24 | Pilot: sharper practice test pm.negotiate, blind tool | opus | 27 | 20 min | 308k | 35 to 31 of 40 for a blind reader; small effect, on hold |
 | 2026-12-24 | Two blind readers | haiku | 2+2 | 2 min | 207k | - |
+| 2026-12-24 | "Structuren": app parts, hidden wiring, open script | opus | - | - | - | 3261 pass; final review opens it on the branch |
+| 2026-12-24 | "Onder druk" topic quick | sonnet | 46 | 19 min | 261k | draft; module review follows |
+| 2026-12-24 | "Onder druk" topic defend | sonnet | - | - | - | draft; module review follows |
+| 2026-12-24 | "Onder druk" topic hard | sonnet | - | - | - | draft; module review started |
+| 2026-12-24 | "Onder druk" review of sixteen lessons | opus | - | - | - | good after repairs; blind 126 of 128, one wrong key found |
+| 2026-12-24 | "Onder druk" practice test, 40 items | opus | - | - | - | draft; blind review follows |
+| 2026-12-24 | "Onder druk" practice test, blind review | sonnet | - | - | - | 38 of 40; five with a second right answer repaired |
+| 2026-12-24 | Split examples review | opus | - | - | - | live; 79 of 80 cards fit his phone with layout A, 62 today |
+| 2026-12-24 | "Gesprek en luisteren": contract and first topic | opus | - | - | - | pattern for three writers |
+| 2026-12-24 | "Gesprek" topic contact | sonnet | 44 | 18 min | 283k | draft |
+| 2026-12-24 | "Gesprek" topic tension | sonnet | - | - | - | draft |
+| 2026-12-24 | "Gesprek" topic ask | sonnet | - | - | - | draft; module review started |
+| 2026-12-24 | "Gesprek" practice test, 40 items | opus | - | - | - | draft; blind review follows |
+| 2026-12-24 | "Gesprek" review of sixteen lessons | opus | - | - | - | good after repairs; no wrong keys, five serious text faults |
+| 2026-12-24 | "Onder druk" and "Gesprek" wired in, hidden | opus | - | - | - | started, on top of struct-app |
+| 2026-12-24 | "Gesprek" practice test, blind review | sonnet | - | - | - | 39 of 40; six with a second answer or a missing fact repaired |
+| 2026-12-24 | "Structuren" final review and opening | opus | 75 | 106 min | 360k | open; next lesson, cut-off button and nine options repaired |
+| 2026-12-24 | Compact card layout review (card-room) | opus | 65 | 132 min | 266k | A and B can go live; nine faults repaired; waits for Merijn's choice |
+| 2026-12-24 | Playful touches, third 22 | sonnet | 38 | 12 min | 231k | review running |
+| 2026-12-24 | Long cards batch 2 (Projecten, 107 texts) | sonnet | 32 | 12 min | 210k | review running |
+| 2026-12-24 | v799 release (Structuren, long and split cards) | opus (main) | - | - | - | 3274 pass, all browser suites 0 |
+| 2026-12-24 | Playful touches review, third 22 | sonnet | 42 | 10 min | 193k | 9 kept, 12 changed, 1 cut |
+| 2026-12-24 | Long cards batch 3 (Engineering, 93 texts) | sonnet | - | - | - | list empty; review running |
