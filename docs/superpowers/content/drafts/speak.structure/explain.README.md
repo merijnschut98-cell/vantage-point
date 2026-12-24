@@ -12,7 +12,7 @@ Draft in `explain.nl.js` and `explain.en.js`, 24 December 2026. Reviewed on 24 D
 | `speak.structure.tradeoff` | 4 | measures, fair, advice, round, take | 7 | 1 | drill `frame` (`frame:f51`), free take, 90 s |
 
 - `tradeoff` `take` uses the self-check `decisionSaid`, which the app does not have yet.
-- Two differences from the contract: in `check` the part `breaks` comes before `apply` (the limit of a picture is said before the other person uses it; the order question follows this), and `floor` has a second term (`verandering voor vandaag` / `today's change`), because a lesson needs two.
+- Two differences from the contract: in `check` the part `breaks` comes before `apply` (the limit of a picture is said before the other person uses it; the order question follows this), and `floor` has a second term (`wat, waar, vandaag` / `what, where, today`), because a lesson needs two.
 - No film, figure or picture. No set piece (it belongs to the last topic).
 - Check: `node docs/superpowers/content/validcheck/speakcheck.mjs . speak.structure explain`.
 

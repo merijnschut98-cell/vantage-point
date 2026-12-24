@@ -14,7 +14,7 @@ Draft in `present.nl.js` and `present.en.js`, 24 December 2026. Reviewed on 24 D
 - `cut` uses `endPoint`, which the app does not have yet (see the contract).
 - The live cut (`short`): he starts the long version again in a 30-second take and wraps up in his third sentence. The cue is in his own talk, so he does not have to watch the counter.
 - The `frame` round in `pitch` has f10; no card before it names that frame or mentions looking for tools.
-- Terms: opening, slot, brugzin, rode draad, voordeel voor hem, volgende stap, kernversie, uitloop (EN: opening, close, bridge sentence, thread, benefit for him, next step, core version, overrun).
+- Terms: opening, slot, brugzin, rode draad, voordeel voor hem, volgende stap, kernversie, uitloop (EN: opening, close, bridge sentence, thread, benefit for him, next step, core version, run over).
 - No film, figure or picture. Practice test and set piece follow when all four topics are there.
 - Check: `node docs/superpowers/content/validcheck/speakcheck.mjs . speak.structure present`.
 

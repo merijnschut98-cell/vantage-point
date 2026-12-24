@@ -1240,6 +1240,10 @@ export default {
     {
      "term": "eigen werk als voorbeeld",
      "def": "Je legt uit met iets uit zijn dag: zijn machine, zijn rek of zijn dienst."
+    },
+    {
+     "term": "wat, waar, vandaag",
+     "def": "De drie stukjes van een korte uitleg op de vloer: wat het is, waar hij het ziet en wat hij vandaag doet."
     }
    ]
   },

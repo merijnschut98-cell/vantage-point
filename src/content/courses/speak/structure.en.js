@@ -1240,6 +1240,10 @@ export default {
     {
      "term": "own work as the example",
      "def": "You explain with something from his day: his machine, his rack or his shift."
+    },
+    {
+     "term": "what, where, today",
+     "def": "The three pieces of a short explanation on the floor: what it is, where he sees it and what he does today."
     }
    ]
   },
