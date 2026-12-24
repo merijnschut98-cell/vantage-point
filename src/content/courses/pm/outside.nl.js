@@ -120,7 +120,7 @@ export default {
           "why": "De expert is eigenaar van hoe het werkt; jij van hoe het werk gebeurt en of het het doel dient."
         },
         {
-          "q": "Welke verdeling klopt?",
+          "q": "Je leidt een technisch project met experts. Wie gaat over de scope, dus wat het project oplevert, en wie over de technische oplossing?",
           "options": [
             "De scope is van de experts, de oplossing van jou en de sponsor",
             "Scope en oplossing zijn allebei van de leverancier",
@@ -154,7 +154,7 @@ export default {
           "why": "Je verspeelt geloofwaardigheid op terrein dat je niet kunt houden, en laat ondertussen de planning en de mensen liggen."
         },
         {
-          "q": "Je leidt een robotcelproject en hebt nog nooit met robots gewerkt. Welke kijk op je rol past bij een regisseur?",
+          "q": "Je leidt een robotcelproject en hebt nog nooit met robots gewerkt. Je wilt werken als een filmregisseur, die zelf geen camera bedient. Welke kijk op je rol past daarbij?",
           "options": [
             "De robottechniek snel genoeg leren om het werk van de engineers te beoordelen",
             "Het doel aan de engineers overlaten en de notulen bijhouden",
@@ -390,7 +390,7 @@ export default {
           "why": "“Ik vraag het om het risico te snappen” en “wat betekent dat voor de datum?” houden de vraag bij jouw rol."
         },
         {
-          "q": "Wat is valse bescheidenheid?",
+          "q": "Een projectleider die een vak niet kent, stelt de experts veel vragen. Wat maakt zulke bescheidenheid vals?",
           "options": [
             "Vragen blijven stellen zonder te leren, zodat experts zich herhalen",
             "Zo weinig vragen stellen dat de experts denken dat je het allang weet",
@@ -430,7 +430,7 @@ export default {
           "why": "Valse bescheidenheid is vragen zonder te leren, zodat dezelfde vraag terugkomt en er niets groeit. Waarom vragen, antwoorden opschrijven en naar gevolgen vragen is echte bescheidenheid."
         },
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Deze vier gewoontes helpen als je in een vak werkt dat je niet kent. Welke omschrijving hoort bij elk?",
           "kind": "match",
           "pairs": [
             [
@@ -609,7 +609,7 @@ export default {
       "said": "Wat je hoort in projecten: “Hij kent het verschil tussen een transformator en een broodrooster niet, maar als hij zegt dat het geregeld is, is het geregeld.”",
       "recall": [
         {
-          "q": "Wat staat in de vertrouwensformule van Maister, Green en Galford onder de streep, en deelt al het andere?",
+          "q": "In een bekende formule voor vertrouwen staan drie dingen boven de streep en één eronder, dat de rest kleiner maakt. Wat staat eronder?",
           "hint": "Denk aan een adviseur die je niet vertrouwde, al kende die zijn vak.",
           "options": [
             "Geloofwaardigheid, wat je zegt en weet",
@@ -655,7 +655,7 @@ export default {
           "why": "Vertrouwen komt terug via nagekomen beloftes, niet via uitleg."
         },
         {
-          "q": "Een teamlid brengt je slecht nieuws over een vertraging. Welke reactie bouwt de veiligheid op die de vertrouwensformule nabijheid noemt?",
+          "q": "Een teamlid vertelt je dat iets vertraging heeft. Je wilt dat mensen je slecht nieuws blijven brengen, omdat ze zich veilig bij je voelen. Wat doe je?",
           "options": [
             "Eerst vragen wie er schuld heeft aan de vertraging",
             "Bedanken voor het melden en vragen hoe je kunt helpen",
@@ -668,7 +668,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je wilt dat experts je serieus nemen. Welke omschrijving hoort bij elk van deze vier dingen?",
           "kind": "match",
           "pairs": [
             [
@@ -688,7 +688,7 @@ export default {
               "Najagen wat je beloofde en terugkoppelen"
             ]
           ],
-          "why": "De vier namen passen bij de vier delen van vertrouwen opbouwen: geloof, gehouden beloften, de deler en zichtbaar bewijs."
+          "why": "Geloofd worden en doen wat je zegt bouwen vertrouwen op, en opvolging maakt dat zichtbaar. Eigenbelang werkt andersom: hoe meer je op jezelf gericht lijkt, hoe minder de rest telt."
         },
         {
           "q": "Welke van deze dingen beschadigen het vertrouwen van experts? Kies alles wat past.",
@@ -900,7 +900,7 @@ export default {
           "why": "Het doel van de leverancier, zoals binnen budget blijven, is niet altijd het doel van de klant. En jij blijft eindverantwoordelijk voor het risicobeeld: je delegeert taken, niet het instaan ervoor."
         },
         {
-          "q": "Een expert zegt: “Die test slaan we over, dat is technisch.” Wat is de betere lezing?",
+          "q": "Een expert in je project zegt: “Die test slaan we over, dat is iets technisch.” Wat voor keuze is dit eigenlijk?",
           "options": [
             "Een puur technische keuze, dus laat het aan hem",
             "Een afweging tussen tijd, kosten en risico voor de eindverantwoordelijke",
@@ -924,7 +924,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je leidt een project en wilt overzicht houden over rollen, risico’s en keuzes. Welke omschrijving hoort bij elk?",
           "kind": "match",
           "pairs": [
             [
@@ -1118,7 +1118,7 @@ export default {
       "recall": [
         {
           "lintOk": "Bekende reeksen uit projectwerk (de bouwfasen, doelen en stakeholders) als alternatief voor de vijf vraaggebieden.",
-          "q": "Wat zijn de vijf gebieden van de vragenset, op volgorde?",
+          "q": "Voor je in een onbekend project een datum belooft, vraag je vijf dingen na. Welk rijtje is dat, in een volgorde waarin elk op het vorige bouwt?",
           "options": [
             "Budget, middelen, mijlpalen, kwaliteit, communicatie",
             "Doelen, stakeholders, randvoorwaarden, methodes, evaluaties",
@@ -1129,7 +1129,7 @@ export default {
           "why": "Elk bouwt voort op de vorige: je kunt niet schatten zonder de scope en de aannames te kennen."
         },
         {
-          "q": "Welke helft van de scopevraag is het belangrijkst?",
+          "q": "Je vraagt een klant wat het project wel en niet omvat. Welke helft van die vraag voorkomt de meeste misverstanden?",
           "options": [
             "Wat er uitdrukkelijk niet in zit",
             "Wat de volledige scope gaat kosten",
@@ -1152,7 +1152,7 @@ export default {
           "why": "Eén op één noemen mensen zorgen die ze bij een senior collega voor zich houden."
         },
         {
-          "q": "Wat veroorzaakt volgens de les de meeste vertragingen in projecten buiten je vak?",
+          "q": "In een project buiten je vak ligt het werk vaak stil, terwijl de experts niets fout doen. Waardoor komt dat meestal?",
           "options": [
             "Techniek die niet blijkt te werken",
             "Experts die hun werk onderschatten",
@@ -1163,7 +1163,7 @@ export default {
           "why": "Het werk wacht vaak op iets van een andere partij dat niemand najoeg."
         },
         {
-          "q": "De robotleverancier kan de cel pas testen nadat de klant een nieuwe stroomkabel heeft gelegd. Onder welk gebied van de vragenset valt dit?",
+          "q": "De robotleverancier kan de cel pas testen nadat de klant een nieuwe stroomkabel heeft gelegd. Wat voor soort punt is dit voor je planning?",
           "options": [
             "Afhankelijkheid: het werk wacht op iets van iemand anders",
             "Aanname: iets dat voor waar wordt aangenomen zonder bewijs",
@@ -1193,7 +1193,7 @@ export default {
           "why": "Apart vragen, kijken naar vergelijkbare klussen en vragen waar ze zich zorgen over maken brengt echte risico’s boven. Een groepsantwoord volgt de senior stem, en “Nog risico’s?” nodigt uit tot een snel nee."
         },
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Aan het begin van een project schrijf je deze vier dingen op. Welke omschrijving hoort bij elk?",
           "kind": "match",
           "pairs": [
             [
@@ -1383,7 +1383,7 @@ export default {
           "why": "Ingebeelde terugblik maakt het makkelijker oorzaken te noemen; eerst alleen schrijven houdt het eerlijk."
         },
         {
-          "q": "Hoeveel meer redenen bedachten mensen ongeveer in het onderzoek uit 1989 dat Klein aanhaalt, als ze zich voorstelden dat de gebeurtenis al had plaatsgevonden?",
+          "q": "Een team stelt zich voor dat iets al mislukt is en bedenkt dan waarom. In een onderzoek uit 1989 leverde dat meer redenen op. Ongeveer hoeveel meer?",
           "options": [
             "Ongeveer 80% meer",
             "Ongeveer 30% meer",
@@ -1448,7 +1448,7 @@ export default {
           "why": "Een single point of failure is één onderdeel, persoon of leverancier waarvan de uitval alles stilzet. Een reserveroute of een andere vestiging neemt dat risico weg."
         },
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je toetst een plan zonder de techniek te kennen. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -1687,7 +1687,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je wilt de schatting van een expert toetsen zonder zijn werk te beoordelen. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -1895,7 +1895,7 @@ export default {
         },
         {
           "lintOk": "Andere bekende drietallen (eigenaar en blokkade, vijf keer waarom, scope en aftekenen): nuttige vragen die niet tot datum, kosten en risico leiden.",
-          "q": "Een expert gebruikt jargon dat je niet volgt. Welke drie vragen maken er een gevolg voor het project van?",
+          "q": "Een expert gebruikt vaktaal die je niet volgt. Welke drie vragen stel je, zodat je hoort wat het project ervan merkt?",
           "options": [
             "Wie is eigenaar, wat is er nodig, waar zit het vast?",
             "Waarom, waarom en nog eens waarom, tot aan de grondoorzaak?",
@@ -1942,7 +1942,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Een expert legt je iets uit in vaktaal. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -1965,13 +1965,13 @@ export default {
           "why": "Elk van deze is een stap tussen de zin van een specialist en een gewoon gevolg dat je kunt doorgeven."
         },
         {
-          "q": "Zet de stappen om het jargon van een expert te vertalen op volgorde.",
+          "q": "Een expert legt iets uit in vaktaal en jij moet het doorgeven aan de sponsor. Zet je stappen in volgorde.",
           "kind": "order",
           "items": [
-            "Parafraseer het punt in gewone woorden",
-            "Check: “Klopt dat?”",
-            "Vraag wat het betekent voor datum, kosten en risico",
-            "Vertel het terug zoals je het aan de sponsor zou vertellen"
+            "Herhaal het punt eerst in gewone woorden",
+            "Laat de expert die gewone woorden bevestigen of verbeteren",
+            "Vraag daarna wat dat punt betekent voor datum, kosten en risico",
+            "Vertel tot slot punt en gevolgen terug, zoals aan de sponsor"
           ],
           "why": "Je herhaalt en checkt eerst, vraagt dan naar het gevolg en vertelt het resultaat terug zodat de expert het kan verbeteren."
         }
@@ -2131,7 +2131,7 @@ export default {
       "said": "Wat je hoort in projecten: “Vertrouw ons nou maar, we hebben dit vaker gedaan.” En het antwoord: “Doe ik. Laat me de test toch zien.”",
       "recall": [
         {
-          "q": "Wat controleer je als je de methode niet kunt beoordelen?",
+          "q": "Een expert doet werk dat jij inhoudelijk niet kunt beoordelen. Wat controleer je dan wel?",
           "options": [
             "Het cv van de expert en de referenties van zijn vorige drie projecten",
             "Niets meer; bij een goede expert is vertrouwen genoeg",
@@ -2165,7 +2165,7 @@ export default {
           "why": "Controleer het hardst waar een fout het meest pijn doet; neem een steekproef van de routine."
         },
         {
-          "q": "Wanneer spreek je de controles met experts af?",
+          "q": "Je wilt dat een tweede persoon het belangrijke werk van experts nakijkt. Wanneer spreek je die controles met ze af?",
           "options": [
             "Na het eerste probleem",
             "Bij de start, als routine",
@@ -2189,7 +2189,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je kunt niet al het werk van experts zelf beoordelen. Welke omschrijving hoort bij elke manier van controleren?",
           "kind": "match",
           "pairs": [
             [
@@ -2391,14 +2391,14 @@ export default {
         },
         {
           "lintOk": "Planningscijfers en contracttekst zijn echte twistpunten in projecten; de les zegt dat het verschil meestal in oordelen zit.",
-          "q": "Waar zitten de meeste meningsverschillen tussen experts?",
+          "q": "Twee experts zijn het oneens over een technische keuze. Waar zit zo’n meningsverschil meestal in?",
           "options": [
-            "In oordelen en aannames",
+            "In hun oordelen en aannames",
             "In feiten die je kunt controleren",
             "In de cijfers van de planning",
             "In de tekst van het contract"
           ],
-          "answer": "In oordelen en aannames",
+          "answer": "In hun oordelen en aannames",
           "why": "Feiten kun je controleren; experts verschillen in wat ze betekenen en wat er gaat gebeuren."
         },
         {
@@ -2439,7 +2439,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je helpt experts die het oneens zijn tot een keuze te komen. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -2689,7 +2689,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Experts hebben weinig tijd en moeten er zin in houden. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -2908,7 +2908,7 @@ export default {
           "why": "Van buiten groen, van binnen rood."
         },
         {
-          "q": "Welke van de drie rode vlaggen is na maanden bouwen de sterkste?",
+          "q": "Een softwareleverancier is al maanden aan het bouwen. Welk signaal moet je dan het meest zorgen baren?",
           "options": [
             "Geen demo van iets werkends",
             "Wekenlang “bijna klaar” melden",
@@ -2916,7 +2916,7 @@ export default {
             "Vage antwoorden op directe vragen"
           ],
           "answer": "Geen demo van iets werkends",
-          "why": "Werkende resultaten kun je in een live demo niet faken; dat ze na maanden ontbreken zegt veel."
+          "why": "Werkende resultaten kun je in een live demo niet faken, dus dat ze na maanden ontbreken zegt veel. “Bijna klaar” is ook een waarschuwing, maar dat zijn woorden; een demo laat zien wat er echt is."
         },
         {
           "q": "Je ziet in een project één rode vlag, bijvoorbeeld een demo die steeds wordt uitgesteld. Wat is de juiste reactie?",
@@ -2943,7 +2943,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Zonder de techniek te kennen wil je zien of een project in de problemen zit. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -3135,8 +3135,8 @@ export default {
       "recall": [
         {
           "lintOk": "Te grof is een geloofwaardig bezwaar tegen een percentage, maar een mijlpaal van ja of nee is nog grover; de les zegt dat het een mening is.",
-          "q": "Waarom is percentage gereed buiten je vak een zwakke maat?",
-          "hint": "Stel dat een leverancier zegt dat een onderdeel voor 70% klaar is. Wat zou je dan willen vragen?",
+          "q": "Een leverancier meldt dat een onderdeel voor 70% klaar is. Je kunt het werk niet zelf beoordelen. Waarom zegt zo’n percentage weinig?",
+          "hint": "Stel dat je het zelf moest nakijken. Waar zou je dan naar kijken?",
           "options": [
             "Het is te grof om er een besluit op te baseren",
             "Een percentage zegt niets over de kosten",
@@ -3194,7 +3194,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je wilt weten of het werk van experts echt af is. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -3404,18 +3404,18 @@ export default {
           "why": "Uit zijn aandeelhoudersbrief over 2016 (verschenen in 2017): wacht je op 90%, dan ben je meestal te laat. Bij een eenrichtingsdeur vertraag je toch."
         },
         {
-          "q": "Hoe escaleer je?",
+          "q": "Een besluit gaat verder dan wat jij mag beslissen en moet naar de sponsor. Hoe leg je het voor?",
           "options": [
             "Laat, als je zeker weet dat er een echt probleem is",
             "Met de expert erbij om het uit te leggen",
             "Per mail aan de betrokkenen, zodat niemand verrast is",
-            "Vroeg, met opties en een advies"
+            "Vroeg, met een paar opties en jouw advies erbij"
           ],
-          "answer": "Vroeg, met opties en een advies",
+          "answer": "Vroeg, met een paar opties en jouw advies erbij",
           "why": "Vroeg houdt opties open; een advies spaart de denktijd van de sponsor."
         },
         {
-          "q": "Welk advies over het brengen van een besluit past bij Pfeffers regel om krachtig over te komen?",
+          "q": "Je moet een genomen besluit aankondigen. Jeffrey Pfeffer, schrijver over macht, raadt aan krachtig over te komen. Wat doe je dan?",
           "options": [
             "Begin met een excuus zodat mensen zich niet overruled voelen",
             "Zeg het rustig en stevig, zonder het te ondergraven",
@@ -3439,7 +3439,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "In een project moeten er besluiten vallen, soms door jou en soms hogerop. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -3649,7 +3649,7 @@ export default {
           "why": "Barbara Minto: senior lezers beslissen op de eerste regels of ze verder lezen."
         },
         {
-          "q": "Je moet een besluit aankondigen dat niet iedereen leuk vindt. Wat suggereren de 7 Rules of Power van Pfeffer daarover?",
+          "q": "Je moet een besluit aankondigen dat niet iedereen leuk vindt. Wat raadt Jeffrey Pfeffer, schrijver over macht en invloed, daarbij aan?",
           "options": [
             "Kondig het helder en zeker aan, zonder te veel uitleg",
             "Bied eerst excuses aan, om mensen mee te houden",
@@ -3695,7 +3695,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je schrijft een bericht aan de mensen rond je project. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -3887,7 +3887,7 @@ export default {
       "said": "Wat je hoort in projecten: “Dat pik je onderweg wel op.” Sneller als je het plant.",
       "recall": [
         {
-          "q": "Dag 45 van je 30-60-90-plan voor een netproject. Welke activiteit past het best bij die fase?",
+          "q": "Je leert een nieuw vak met een plan voor 90 dagen, met elke maand een eigen doel. Je zit nu op dag 45 van een netproject. Welke activiteit past het best?",
           "options": [
             "Je lijst van de tien kernwoorden opbouwen",
             "Het contract en de aanbesteding voor het eerst lezen",
@@ -3945,7 +3945,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk begrip aan wat het betekent.",
+          "q": "Je begint in een vak dat je niet kent. Welke omschrijving hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
