@@ -162,6 +162,23 @@ Second round, with the four checks and a written proof per question (24 December
 | pm.plan | 131 | 55 | 55 | 7 |
 | pm.stuck | 138 | 39 | 39 | 7 |
 | pm.lead | 135 | 56 | 56 | 6 |
+| pm.consult | 118 | 38 | 40 | 16 |
+| pm.negotiate | 118 | 24 | 24 | 11 |
+| pm.outside | 128 | 29 | 29 | 25 |
+| pm.perform | 80 | 25 | 25 | 12 |
+| pm.portfolio | 112 | 30 | 32 | 23 |
+| pm.analyse | 112 | 26 | 26 | 0 |
+| pm.approach | 124 | 50 | 50 | 8 |
+| pm.measure | 116 | 23 | 23 | 1 |
+| pm.formats | 134 | 26 | 26 | 6 |
+| pm.land | 114 | 18 | 18 | 5 |
+| speak.words | 115 | 21 | 21 | 4 |
+| speak.structure | 122 | 17 | 17 | 5 |
+| speak.talk | 136 | 13 | 13 | 1 |
+| speak.pressure | 128 | 30 | 30 | 7 |
+| speak.voice | 120 | 14 | 14 | 7 |
+
+After that a fresh reader read all of these again and repaired 64 (first five), 153 (consult to portfolio, of which 99 only the explanation), 62 (analyse to land) and 80 (Speaking). Weakest point in that reading: explanations that repeat the answer.
 
 ### The sample
 
