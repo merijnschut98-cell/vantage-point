@@ -1,8 +1,10 @@
-// Runs the app's own case checks over the drafts in this folder, without putting them in the app.
+// Runs the app's own case checks over a case, and tells what random and blind picking score. A draft in this folder is
+// read from here (put its entry in DRAFTS); a case that is in the app is read from src/content/cases.
 // node docs/superpowers/content/drafts/cases/check.mjs [ids]. Nothing in src changes.
 import fs from 'node:fs';
 import { checkCase, checkCaseParity, checkVersion, checkCaseList } from '../../../../../src/content/courses/validatecases.js';
 import { MODULES, FIELDS } from '../../../../../src/content/courses/index.js';
+import { CASES } from '../../../../../src/content/cases/index.js';
 import { scoreCase } from '../../../../../src/core/cases.js';
 
 const here = new URL('./', import.meta.url);
@@ -19,27 +21,18 @@ for (const f of fs.readdirSync(courses, { recursive: true }).filter((x) => /\.(n
 }
 const app = { texts, lessons: new Set(MODULES.flatMap((m) => m.lessons)) };
 
-// Field and anchor as they would go into CASES.
-export const DRAFTS = [
-  { id: 'eng.case.ovenlager', subject: 'eng', field: 'eng.field.run', anchor: 'eng.maintenance', minutes: 11 },
-  { id: 'eng.case.proefje', subject: 'eng', field: 'eng.field.better', anchor: 'eng.improve', minutes: 11 },
-  { id: 'eng.case.lasstroom', subject: 'eng', field: 'eng.field.making', anchor: 'eng.joining', minutes: 11 },
-  { id: 'eng.case.aansluiting', subject: 'eng', field: 'eng.field.energy', anchor: 'eng.gridops', minutes: 11 },
-  { id: 'eng.case.modem', subject: 'eng', field: 'eng.field.digital', anchor: 'eng.ot', minutes: 11 },
-  { id: 'pm.case.wiezei', subject: 'pm', field: 'pm.field.portfolio', anchor: 'pm.consult', minutes: 11 },
-  { id: 'pm.case.aanvoerder', subject: 'pm', field: 'pm.field.people', anchor: 'pm.lead', minutes: 11 },
-  { id: 'pm.case.golive', subject: 'pm', field: 'pm.field.it', anchor: 'pm.itproject', minutes: 11 },
-  { id: 'pm.case.overdracht', subject: 'pm', field: 'pm.field.lifecycle', anchor: 'pm.land', minutes: 11 },
-];
+// Field and anchor of a draft as they would go into CASES, for example
+// { id: 'eng.case.name', subject: 'eng', field: 'eng.field.run', anchor: 'eng.maintenance', minutes: 11 }. Empty now.
+export const DRAFTS = [];
 
 let bad = 0;
 const wanted = process.argv.slice(2);
-for (const meta of DRAFTS.filter((d) => (wanted.length ? wanted.includes(d.id) : fs.existsSync(new URL(d.id, here))))) {
+for (const meta of [...CASES, ...DRAFTS].filter((d) => !wanted.length || wanted.includes(d.id))) {
   const errs = [];
   const warns = [];
   const c = {};
   for (const lang of ['nl', 'en']) {
-    c[lang] = (await import(new URL(`${meta.id}/${meta.id}.${lang}.js`, here).href)).default;
+    c[lang] = (await import(new URL(`${meta.id}.${lang}.js`, DRAFTS.includes(meta) ? new URL(`${meta.id}/`, here) : new URL('../cases/', courses)).href)).default;
     checkCase(c[lang], lang, app, errs, warns);
   }
   checkCaseParity(c.nl, c.en, errs);
