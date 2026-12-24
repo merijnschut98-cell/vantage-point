@@ -4527,6 +4527,7 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
 async function answerAnyKind(p) {
   await p.waitForTimeout(200); // the moment the tap shows
   await cardStill(p); // the last card may still be on its way out
+  if (await p.locator('.hand-in.deck-top').count()) return; // that was the last question
   const card = p.locator('.deck-top .quiz-card');
   if (await card.locator('.quiz-num').count()) { await card.locator('.quiz-num').fill('1'); await card.locator('.quiz-actions .btn-primary').click(); return; }
   if (await card.locator('.kind-all').count()) { await card.locator('.opt-tick').first().click(); await card.locator('.quiz-check').click(); return; }
