@@ -1263,3 +1263,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Hard cases lasstroom and aansluiting written | sonnet | 51 | 14 min | 241k | blind review next |
 | 2026-12-24 | Blind review of 38 Projects best-answer questions | opus | 25 | 10 min | 255k | 37 of 38 best equal; 21 repaired; second blind look by the integrator |
 | 2026-12-24 | Blind review of cases lasstroom and aansluiting | opus | 31 | 11 min | 195k | 12 of 12 best found; five options rewritten, looked at blind by the integrator |
+| 2026-12-24 | Second reader of 15 model cards, watermelon card added | opus | 48 | 58 min | 285k | 11 repaired; merged as drafts; building into lessons next |
+| 2026-12-24 | 30 best-answer questions in seven Engineering banks | sonnet | - | - | - | blind review next |
