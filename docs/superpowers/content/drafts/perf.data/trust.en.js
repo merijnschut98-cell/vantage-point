@@ -242,7 +242,7 @@ export default {
           options: ['Phoning the technician about a few urgent jobs from the system', 'Comparing the count with last year', 'Asking the technicians whether their urgent jobs are in the system', 'Laying the fault line’s call records next to the system'],
           answer: 'Laying the fault line’s call records next to the system',
           close: 'Asking the technicians whether their urgent jobs are in the system',
-          why: 'The call records arise outside the system. They also show the job that never got in. You cannot rely on someone’s memory.',
+          why: 'The call records arise outside the system. They also show the job that never got in. You cannot rely on someone’s memory. In the same way you do not find a lost sock by checking the drawer: you start at the laundry.',
         },
         {
           kind: 'best',

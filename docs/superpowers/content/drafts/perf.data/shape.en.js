@@ -413,7 +413,7 @@ export default {
             'The percentage of one of the groups was rounded',
           ],
           answer: 'The share of the hard work has gone up a great deal',
-          why: 'If more of the work comes from the low-scoring kind, the total sinks without any kind getting worse. The others can play a part, but check the counts first.',
+          why: 'If more of the work comes from the low-scoring kind, the total sinks without any kind getting worse. The others can play a part, but check the counts first. This is called Simpson’s paradox, after Edward Simpson, who described it in 1951. Others had spotted it earlier.',
         },
         {
           kind: 'all',

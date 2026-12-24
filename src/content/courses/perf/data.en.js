@@ -136,7 +136,7 @@ export default {
       "The name of the employee who entered the complaint"
      ],
      "answer": "A complaint number and the serial number of the pump concerned",
-     "why": "Without an identifier you cannot find the complaint or the pump again. A total or a time of day does not help with that."
+     "why": "Without an identifier you cannot find the complaint or the pump again. A total or a time of day does not help with that. “There was something with a pump” is a story for the coffee machine, not yet a case."
     }
    ],
    "practice": [
@@ -1341,7 +1341,7 @@ export default {
      ],
      "answer": "Laying the fault line’s call records next to the system",
      "close": "Asking the technicians whether their urgent jobs are in the system",
-     "why": "The call records arise outside the system. They also show the job that never got in. You cannot rely on someone’s memory."
+     "why": "The call records arise outside the system. They also show the job that never got in. You cannot rely on someone’s memory. In the same way you do not find a lost sock by checking the drawer: you start at the laundry."
     },
     {
      "kind": "best",
@@ -3442,7 +3442,7 @@ export default {
       "The percentage of one of the groups was rounded"
      ],
      "answer": "The share of the hard work has gone up a great deal",
-     "why": "If more of the work comes from the low-scoring kind, the total sinks without any kind getting worse. The others can play a part, but check the counts first."
+     "why": "If more of the work comes from the low-scoring kind, the total sinks without any kind getting worse. The others can play a part, but check the counts first. This is called Simpson’s paradox, after Edward Simpson, who described it in 1951. Others had spotted it earlier."
     },
     {
      "kind": "all",

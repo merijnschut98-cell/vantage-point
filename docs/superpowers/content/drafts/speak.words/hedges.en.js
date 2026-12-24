@@ -67,7 +67,7 @@ export default {
           hint: 'Say you have to choose what to pick up today. What does this sentence give you?',
           options: ['You cannot tell how serious it is and let it lie', 'You think he is already working on the waiting time', 'You hear criticism of your work and get defensive', 'You think it is urgent and drop your own work'],
           answer: 'You cannot tell how serious it is and let it lie',
-          why: 'Four softeners in one sentence: you cannot hear whether this is urgent or a passing thought. So it stays on the shelf, which he did not want.',
+          why: 'Four softeners in one sentence: you cannot hear whether this is urgent or a passing thought. So it stays on the shelf, which he did not want. One more “maybe” and it is a weather forecast. One more “maybe” and it is a weather forecast.',
         },
         {
           q: 'Match each sentence to the kind it contains.',

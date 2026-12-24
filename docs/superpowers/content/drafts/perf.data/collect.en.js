@@ -103,7 +103,7 @@ export default {
           q: 'A complaints list shows the type of complaint, the date and the department. An engineer wants to look closer at five complaints about the same pump. What is missing?',
           options: ['A total per type of complaint at the foot of the list, per month', 'A complaint number and the serial number of the pump concerned', 'The exact time, down to the minute, at which the complaints came in', 'The name of the employee who entered the complaint'],
           answer: 'A complaint number and the serial number of the pump concerned',
-          why: 'Without an identifier you cannot find the complaint or the pump again. A total or a time of day does not help with that.',
+          why: 'Without an identifier you cannot find the complaint or the pump again. A total or a time of day does not help with that. “There was something with a pump” is a story for the coffee machine, not yet a case.',
         },
       ],
       practice: [

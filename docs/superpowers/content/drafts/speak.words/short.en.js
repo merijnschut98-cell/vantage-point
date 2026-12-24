@@ -100,7 +100,7 @@ export default {
             'The stop will not fit into one weekend, so an order moves',
             'The complaints come mostly from one department',
           ],
-          why: '“Will not fit into one weekend” and “mostly from one department” can be true or false and invite a next step. The other three only say what it is about.',
+          why: '“Will not fit into one weekend” and “mostly from one department” can be true or false and invite a next step. The other three only say what it is about. Say only “the changeover time” and your team lead starts bracing for impact. Say only “the changeover time” and your team lead starts bracing for impact.',
           hint: 'Try saying “oh, so...” after each one. Does it work?',
         },
         {

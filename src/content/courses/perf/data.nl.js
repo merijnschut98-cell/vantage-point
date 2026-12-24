@@ -136,7 +136,7 @@ export default {
       "De naam van de medewerker die de klacht heeft ingevoerd"
      ],
      "answer": "Een klachtnummer en het serienummer van de pomp in kwestie",
-     "why": "Zonder kenmerk vind je de klacht en de pomp niet terug. Een totaal of een tijdstip helpt daar niet bij."
+     "why": "Zonder kenmerk vind je de klacht en de pomp niet terug. Een totaal of een tijdstip helpt daar niet bij. “Er was iets met een pomp” is een verhaal voor bij de koffie, nog geen geval."
     }
    ],
    "practice": [
@@ -1341,7 +1341,7 @@ export default {
      ],
      "answer": "De belregistratie van de storingsdienst naast het systeem leggen",
      "close": "De monteurs vragen of hun spoedklussen goed in het systeem staan",
-     "why": "De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen."
+     "why": "De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen. Zo vind je ook een kwijtgeraakte sok niet door de la na te kijken: je begint bij de was."
     },
     {
      "kind": "best",
@@ -3442,7 +3442,7 @@ export default {
       "Het percentage van een van de groepen is afgerond"
      ],
      "answer": "Het aandeel van het moeilijke werk is flink toegenomen",
-     "why": "Als meer van het werk uit de soort met de lage score komt, zakt het totaal, zonder dat een soort slechter is geworden. De rest kan spelen, maar de aantallen kijk je eerst na."
+     "why": "Als meer van het werk uit de soort met de lage score komt, zakt het totaal, zonder dat een soort slechter is geworden. De rest kan spelen, maar de aantallen kijk je eerst na. Dit heet de paradox van Simpson, naar Edward Simpson, die hem in 1951 beschreef. Anderen zagen hem al eerder."
     },
     {
      "kind": "all",

@@ -102,7 +102,7 @@ export default {
             'De stop past niet in één weekend, dus een order schuift',
             'De klachten komen vooral van één afdeling',
           ],
-          why: '“Past niet in één weekend” en “vooral van één afdeling” kunnen waar of niet waar zijn en vragen om een vervolg. De andere drie noemen alleen waar het over gaat.',
+          why: '“Past niet in één weekend” en “vooral van één afdeling” kunnen waar of niet waar zijn en vragen om een vervolg. De andere drie noemen alleen waar het over gaat. Zeg je alleen “de omsteltijd”, dan zet je teamleider zich alvast schrap.',
           hint: 'Probeer na elke zin “o, dus...” te zeggen. Lukt dat?',
         },
         {
@@ -1029,7 +1029,7 @@ export default {
             '“Kan iemand van jullie de omsteltijden van lijn 3 voor vrijdag tien uur klokken?”',
           ],
           answer: '“Joost, laat jij de omsteltijden van lijn 3 klokken en stuur je ze vrijdag voor tien uur?”',
-          why: 'Wie, wat en wanneer zitten erin. In de andere zinnen valt er steeds één weg: de tijd (“deze week eens”), het wat (“cijfers”) of het wie (“iemand”).',
+          why: 'Wie, wat en wanneer zitten erin. In de andere zinnen valt er steeds één weg: de tijd (“deze week eens”), het wat (“cijfers”) of het wie (“iemand”). “Iemand” is de drukste collega die er is: hij krijgt alles en komt aan niets toe.',
         },
         {
           q: 'Een collega vraagt of jij een extra workshop geeft. Na welke antwoorden weet hij dat je het niet doet? Kies alle juiste antwoorden.',
@@ -1556,7 +1556,7 @@ export default {
           hint: 'Stel dat jij moet kiezen wat je vandaag oppakt. Wat heb je aan deze zin?',
           options: ['Je weet niet hoe serieus het is en laat het liggen', 'Je denkt dat hij al bezig is met de wachttijd', 'Je hoort er kritiek op jouw werk in en verdedigt je', 'Je denkt dat het haast heeft en laat je werk vallen'],
           answer: 'Je weet niet hoe serieus het is en laat het liggen',
-          why: 'Vier afzwakkers in één zin: je hoort niet of dit haast heeft of een losse gedachte is. Dan blijft het liggen, en dat wilde hij niet.',
+          why: 'Vier afzwakkers in één zin: je hoort niet of dit haast heeft of een losse gedachte is. Dan blijft het liggen, en dat wilde hij niet. Nog één “misschien” erbij en het is een weerbericht.',
         },
         {
           q: 'Koppel elke zin aan de soort die erin zit.',

@@ -422,7 +422,7 @@ export default {
             'Het percentage van een van de groepen is afgerond',
           ],
           answer: 'Het aandeel van het moeilijke werk is flink toegenomen',
-          why: 'Als meer van het werk uit de soort met de lage score komt, zakt het totaal, zonder dat een soort slechter is geworden. De rest kan spelen, maar de aantallen kijk je eerst na.',
+          why: 'Als meer van het werk uit de soort met de lage score komt, zakt het totaal, zonder dat een soort slechter is geworden. De rest kan spelen, maar de aantallen kijk je eerst na. Dit heet de paradox van Simpson, naar Edward Simpson, die hem in 1951 beschreef. Anderen zagen hem al eerder.',
         },
         {
           kind: 'all',

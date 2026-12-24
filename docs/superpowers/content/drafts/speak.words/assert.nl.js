@@ -292,7 +292,7 @@ export default {
             '“Kan iemand van jullie de omsteltijden van lijn 3 voor vrijdag tien uur klokken?”',
           ],
           answer: '“Joost, laat jij de omsteltijden van lijn 3 klokken en stuur je ze vrijdag voor tien uur?”',
-          why: 'Wie, wat en wanneer zitten erin. In de andere zinnen valt er steeds één weg: de tijd (“deze week eens”), het wat (“cijfers”) of het wie (“iemand”).',
+          why: 'Wie, wat en wanneer zitten erin. In de andere zinnen valt er steeds één weg: de tijd (“deze week eens”), het wat (“cijfers”) of het wie (“iemand”). “Iemand” is de drukste collega die er is: hij krijgt alles en komt aan niets toe. “Iemand” is de drukste collega die er is: hij krijgt alles en komt aan niets toe.',
         },
         {
           q: 'Een collega vraagt of jij een extra workshop geeft. Na welke antwoorden weet hij dat je het niet doet? Kies alle juiste antwoorden.',
