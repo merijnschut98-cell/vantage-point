@@ -122,7 +122,7 @@ export function renderCase(app, params, root) {
     }
 
     function dossier(index) {
-      const facts = dossierOf(c, run).filter((d) => stepIds.indexOf(d.stepId) < index);
+      const facts = dossierOf(c, run).filter((d) => stepIds.indexOf(d.stepId) < index - 1); // the answers of the step just before are on the card itself
       if (!facts.length) return null;
       return h('details', { class: 'case-dossier' },
         h('summary', {}, t('caseDossier', facts.length)),
@@ -234,8 +234,7 @@ export function renderCase(app, params, root) {
     function afterCard() {
       const r = reviewOf(c, run);
       return [h('h2', { class: 'case-head' }, t('caseUnknowable')), ...lines('', r.unknowable),
-        list(r.split).length ? h('h3', { class: 'case-sub' }, t('caseSplit')) : null, ...lines('', r.split),
-        list(r.work).length ? h('h3', { class: 'case-sub' }, t('caseWork')) : null, ...lines('', r.work)];
+        list(r.split).length ? h('h3', { class: 'case-sub' }, t('caseSplit')) : null, ...lines('', r.split)];
     }
     function peopleCard() {
       return [h('h2', { class: 'case-head' }, t('casePeople')),
@@ -258,6 +257,7 @@ export function renderCase(app, params, root) {
         // two lessons still to come in the same module are one line
         ...takeawayLinks(c, (id) => lessonOpened(app, id)).map((x) => h('div', { class: 'case-takeaway' }, h('p', {}, x.text),
           x.links.filter((l, k) => l.open || x.links.findIndex((m) => !m.open && m.module === l.module) === k).map(lessonLink))),
+        h('div', { class: 'case-takeaway' }, h('h3', { class: 'case-sub' }, t('caseWork')), lines('', c.debrief.work)),
         h('div', { class: 'case-end' },
           h('button', { type: 'button', class: 'btn btn-quiet case-again', onclick: () => play(c, true) }, ico('repeat'), ' ', t('caseAgain')),
           h('button', { type: 'button', class: 'btn btn-quiet', onclick: leave }, t('backToCourse')),

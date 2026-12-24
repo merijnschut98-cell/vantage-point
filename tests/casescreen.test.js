@@ -187,3 +187,16 @@ test('two harmful choices end as a run to learn from, one never as strong, on th
     assert.equal(app.state.badges?.caseStrong, undefined);
   }
 });
+
+test('the answers he asked for stand on the next card once, and in the dossier from the card after that', async () => {
+  const app = mkApp(opened());
+  const { root } = await open(app);
+  next(root);
+  next(root);
+  for (let i = 0; i < 2; i++) { answer(root, i); next(root); }
+  assert.equal(top(root).querySelectorAll('.case-after .case-answer').length, 2);
+  assert.equal(top(root).querySelector('.case-dossier'), null);
+  answer(root, 2);
+  next(root);
+  assert.equal(top(root).querySelectorAll('.case-dossier .case-answer').length, 2);
+});
