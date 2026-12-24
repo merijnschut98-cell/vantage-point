@@ -30,3 +30,34 @@
 1. speak.voice.silence: the half second for Danish comes from a news report of the study, not from the paper; the stem is about a sharp question in a meeting, the study about ordinary yes-or-no questions.
 2. pm.portfolio.realism: the figures (18 to 30 months, 40%, 7 to 10 years) come from a page quoting the 1993 paper, not from the source itself.
 3. eng.gridops.switching: a 380 kV transmission switch-off, while the lesson is about MV plans; the report is the interim one.
+
+## Review (2026-12-24)
+
+The table above shows the writer's text; where a verdict says "changed" or "cut", the lesson files hold the new text (nl and en).
+
+| touch | verdict | reason |
+|---|---|---|
+| speak.voice.silence | changed | facts hold in the paper itself (Stivers 2009, PNAS, PMC2705608: ten languages, yes-no questions, Danish +469 ms); only shortened |
+| speak.words.trim (Pascal) | keep | Lettre XVI of 4 December 1656, "no leisure to make it shorter" (M'Crie translation, gutenberg.org/ebooks/73959); the French text was not opened |
+| perf.data.average (Daniels) | changed | ten body measurements at once is not the one-dimensional average of the card, so the text now says so; shorter. 4,063 and zero in the report (archive.org DTIC_AD0010203, PDF) |
+| pm.portfolio.realism (Kahneman) | changed | Kahneman and Lovallo 1993 (Management Science 39(1), read): a complete draft of a textbook, 18 to 30 months, about 40% gave up, the rest 7 to 10 more years. "About 8 years" is not in that paper; from LitCharts on the book, chapter 23 |
+| eng.fluids.cavitation (shrimp) | changed | holds (physicsworld.com; Versluis 2000 abstract via search); shortened |
+| eng.gridops.switching (Norwegian Pearl) | changed | same kind of thing (a planned switch-off), but "why check" hung on the after-step check; now ends on the moved time. UCTE final report: planned 5 November 01:00, done 4 November 21:38, more than 15 million households |
+| eng.cyber.mfa (123456) | keep | NCSC page of 21 April 2019: 23.2 million, data from Have I Been Pwned |
+| eng.power.reactive (beer) | cut | worn out, its own note undoes it, and the lesson already has the sled and the empty boxes |
+| pm.measure.little (books) | changed | names the law, shorter |
+| pm.stuck.buytime (coffee) | keep | |
+| pm.stuck.hidden (pocket veto) | changed | "the name" had nothing to point at; shorter. US rule: law.cornell.edu constitution-conan, veto power. No claim about how the word arose |
+| pm.outside.redflags | changed | "wat er nog tussen zit" was unclear Dutch |
+| pm.close.evaluation (8) | keep | bands 9-10, 7-8, 0-6 confirmed by search |
+| pm.lead.stages | keep | |
+| pm.consult.data (train) | changed | a carriage hears, it does not read along |
+| eng.improve.isisnot | keep | |
+| eng.ot.patching | changed | "a serious hole on the floor" read as a hole in the floor; waiting "should be" a decision |
+| eng.transformers.ageing (sprint) | changed | "what matters most is how long" was wrong where temperature counts exponentially; now: a transformer takes more for a short while |
+| pm.land.training | keep | |
+| eng.cost.cashflow (holiday allowance) | changed | the gap runs the other way round from the card's example; May or June confirmed on rijksoverheid.nl |
+
+Length (360 x 740, Dutch, through the app): the cards of speak.voice, eng.fluids, eng.gridops, pm.measure and pm.stuck.hidden scroll inside the card (34 to about 120 px hidden after shortening), so the touch is read after a scroll. Nothing scrolls sideways. The other 14 were not looked at.
+
+For the next batch: a touch behind a long explanation is below the fold; pick a short explanation or keep it to one sentence.
