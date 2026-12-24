@@ -394,7 +394,7 @@ export default {
           why: 'Deze vijf maken van een bijeenkomst een start: iedereen kent doel, rol, ritme, regels en wat er morgen gebeurt. Plannen en begroten zijn werk voor ná de kick-off.',
         },
         {
-          q: 'Twee dagen voor de start van je project heb je één pagina gestuurd met het doel, de scope, de genodigden en de agenda. Waarvoor heb je in de startbijeenkomst zelf nog wel tijd nodig?',
+          q: 'Twee dagen voor de start van je project heb je één pagina gestuurd met het doel, de scope, wie er komt en waarom, en de agenda. Waarvoor heb je in de startbijeenkomst zelf nog wel tijd nodig?',
           options: [
             'Doornemen in welke volgorde de agenda de blokken opsomt',
             'Doornemen waarom ieder van hen is uitgenodigd',
@@ -402,7 +402,7 @@ export default {
             'Doornemen hoe de doelzin van die pagina is ontstaan',
           ],
           answer: 'Doornemen wie het werk overneemt als een teamlid ziek is',
-          why: 'Het doel, de scope, de genodigden en de agenda kun je vooraf lezen. Wie voor wie invalt is een werkafspraak: die bestaat pas als de mensen in de zaal het erover eens zijn.',
+          why: 'Het doel, de scope, wie er komt en waarom, en de agenda kun je vooraf lezen. Wie voor wie invalt is een werkafspraak: die bestaat pas als de mensen in de zaal het erover eens zijn.',
         },
         {
           q: 'Je hebt een stakeholderkick-off gehouden voor de sponsor en de belangrijkste belanghebbenden. Wanneer houd je daarna ook een teamkick-off?',
@@ -684,7 +684,7 @@ export default {
           why: 'Het gesprek is al scherp, dus toon en gezicht tellen. In de zaal zie je meteen dat iemand dichtklapt en kun je ingrijpen; op een scherm mis je dat snel. Een schermoverleg is de beste keuze als de twee niet bij elkaar kunnen komen. Schrijven werkt voor informatie en eenvoudige keuzes, niet voor een conflict.',
         },
         {
-          q: 'Koppel elk overleg aan wat het in het systeem doet.',
+          q: 'Een project heeft vaste overleggen. Koppel elk overleg aan wat het voor het project doet.',
           kind: 'match',
           pairs: [
             [
@@ -952,7 +952,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Na drie keer heeft iemand bij de klant het voorzitten van het weekoverleg van je overgenomen, en jij coacht hem. Nu loopt het overleg vast op een ruzie tussen hem en een collega. Wat is de beste reactie?',
+          q: 'Bij een klant is een teamleider nu de eigenaar van het weekoverleg: na drie keer nam hij het voorzitten van je over, en jij coacht hem. Nu loopt het overleg vast op een ruzie tussen hem en een collega. Wat is de beste reactie?',
           options: [
             'Je laat de eigenaar voorzitten en coacht hem achteraf, zodat het ritme bij de klant blijft',
             'Je stopt het overleg en plant een apart gesprek, het ritme van de week vervalt',
@@ -1482,7 +1482,7 @@ export default {
           why: 'Zes tot twaalf past rond één muur en dekt de rollen in het proces. Met drie of vier mis je rollen, met vijftien of meer valt de groep uit elkaar.',
         },
         {
-          q: 'Koppel elk begrip van de brown paper aan wat het betekent.',
+          q: 'Een groep tekent haar werkproces op een groot vel papier aan de muur (brown paper). Koppel elk woord dat je daarbij gebruikt aan wat het betekent.',
           kind: 'match',
           pairs: [
             [
@@ -2516,7 +2516,7 @@ export default {
           kind: 'order',
           items: [
             'Stil schrijven',
-            'Lezen',
+            'Elkaars briefjes lezen',
             'Clusteren',
             'Stemronde',
             'De top drie krijgen een eigenaar en een datum',
@@ -3020,13 +3020,13 @@ export default {
             'Afspreken wat er met de uitkomst gebeurt',
             'Vooraf al laten instemmen met de uitkomst',
             'Vragen de opening bij te wonen',
-            'Zelf in de zaal laten zeggen wat de groep mag beslissen',
+            'Vragen om zelf in de zaal te zeggen wat de groep mag beslissen',
             'In de zaal namens die persoon vertellen wat die besluit',
           ],
           answers: [
             'Afspreken wat er met de uitkomst gebeurt',
             'Vragen de opening bij te wonen',
-            'Zelf in de zaal laten zeggen wat de groep mag beslissen',
+            'Vragen om zelf in de zaal te zeggen wat de groep mag beslissen',
           ],
           why: 'Als vooraf vaststaat wat er met de uitkomst gebeurt en de manager het zelf zegt, weet de groep waar ze aan toe is. De uitkomst vooraf laten goedkeuren is juist doen alsof mensen meebeslissen.',
         },
@@ -3727,12 +3727,12 @@ export default {
           q: 'Een manager wil dat de sponsor bij de demo aan het planbord het werk goedkeurt, “zoals bij de review in Scrum”. Wat zegt de officiële Scrum-gids over zo’n review?',
           options: [
             'Dat een review een poort is, waarin de sponsor het resultaat vrijgeeft',
-            'Dat een review een werksessie is en geen poort om waarde vrij te geven',
+            'Dat het een werksessie is en geen poort waar het werk eerst door moet',
             'Dat een review voor software geldt en niet op de vloer',
             'Dat een review in een vaste zaal moet met de belanghebbenden erbij',
           ],
-          answer: 'Dat een review een werksessie is en geen poort om waarde vrij te geven',
-          why: 'De Scrum Guide (2020) noemt de review een werksessie en geen poort om waarde vrij te geven; dat uitgangspunt nemen we hier over, als uitgangspunt en niet als voorschrift.',
+          answer: 'Dat het een werksessie is en geen poort waar het werk eerst door moet',
+          why: 'De Scrum Guide (2020) noemt de review een werksessie en geen poort die werk door moet voor het waarde oplevert. Dat nemen we hier over, als uitgangspunt en niet als voorschrift.',
         },
         {
           q: 'Aan het eind van een demo stel je de gebruikers een vraag. Koppel elke vraag aan wat je daarmee van hen vraagt.',
@@ -3744,14 +3744,14 @@ export default {
             ],
             [
               'Is dit goed?',
-              'Goedkeuring: een ja of een nee',
+              'Alleen een ja of nee, waar je weinig van leert',
             ],
             [
               'Kunnen we dit invoeren?',
-              'Goedkeuring: een besluit dat elders valt',
+              'Een besluit over invoeren, dat elders valt',
             ],
           ],
-          why: 'Feedback vraagt wat er beter kan. Goedkeuring vraagt om een ja of nee, en die beslissing valt bij de sponsor of een gate.',
+          why: '“Wat houdt je tegen” levert op wat beter kan. Op “Is dit goed?” krijg je alleen ja of nee. Of het wordt ingevoerd, beslist de sponsor of een fasepoort, niet de demo.',
         },
         {
           q: 'Je wilt iets te weten komen of verbeteren op de werkvloer. Koppel elke vraag aan de werkvorm die erbij past.',
@@ -3855,7 +3855,7 @@ export default {
       title: 'Een kaizen-event laten doen',
       pre: [
         {
-          q: 'Een productiemanager zegt: “Volgende maand gaat een team een week lang lijn 2 verbeteren.” De levering van die week ligt al op voorraad. Wat vraag je eerst?',
+          q: 'Een productiemanager zegt: “Volgende maand gaat een team een week lang lijn 2 verbeteren.” De klant merkt daar niets van, want de producten voor die week liggen al klaar. Wat vraag je eerst?',
           options: [
             'Welke verbetering het team moet halen en hoeveel de besparing moet zijn',
             'Wie de week gaat leiden en of die persoon al is ingepland',

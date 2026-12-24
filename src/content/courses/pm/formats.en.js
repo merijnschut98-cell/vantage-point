@@ -394,7 +394,7 @@ export default {
           why: 'These five turn a gathering into a start: everyone knows the goal, role, rhythm, rules and what happens tomorrow. Planning and budgeting are work for after the kick-off.',
         },
         {
-          q: 'Two days before your project starts, you sent one page with the goal, the scope, who is invited and the agenda. What still needs time in the kick-off meeting itself?',
+          q: 'Two days before your project starts, you sent one page with the goal, the scope, who is coming and why, and the agenda. What still needs time in the kick-off meeting itself?',
           options: [
             'Going through the order in which the agenda blocks come',
             'Going through why people on the list were invited',
@@ -402,7 +402,7 @@ export default {
             'Going through how the goal sentence on the page was drafted',
           ],
           answer: 'Going through who covers when a team member falls sick',
-          why: 'The goal, the scope, the invitees and the agenda can be read in advance. Who covers for whom is a working agreement: it only exists once the people in the room agree on it.',
+          why: 'The goal, the scope, who is coming and why, and the agenda can be read in advance. Who covers for whom is a working agreement: it only exists once the people in the room agree on it.',
         },
         {
           q: 'You have held a stakeholder kick-off for the sponsor and the main stakeholders. When do you also hold a team kick-off afterwards?',
@@ -684,7 +684,7 @@ export default {
           why: 'The conversation is already heated, so tone and faces count. In the room you see at once when someone shuts down and you can step in; on a screen you easily miss that. A meeting on screen is the best choice when the two cannot get together. Writing works for information and simple choices, not for a conflict.',
         },
         {
-          q: 'Match each meeting with what it does in the system.',
+          q: 'A project has regular meetings. Match each meeting with what it does for the project.',
           kind: 'match',
           pairs: [
             [
@@ -933,7 +933,7 @@ export default {
           options: [
             'You limit the talks to the sponsor, so nobody gets a head start',
             'After the steering group you share a report of those talks with the members',
-            'You drop those talks and bring the proposal to the room unprepared',
+            'You drop those talks and first present the proposal in the room',
             'You say openly that you speak to key people separately and why',
           ],
           answer: 'You say openly that you speak to key people separately and why',
@@ -952,7 +952,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'After three times, someone at the client took over chairing the weekly meeting from you, and you coach them. Now the meeting is stuck on a row between them and a colleague. What is the best response?',
+          q: 'At a client, a team lead now owns the weekly meeting: after three times he took over the chair from you, and you coach him. Now the meeting is stuck on a row between him and a colleague. What is the best response?',
           options: [
             'You let the owner chair and coach him afterwards, so the rhythm stays with the client',
             'You stop the meeting and plan a separate talk; this week’s rhythm lapses',
@@ -1482,7 +1482,7 @@ export default {
           why: 'Six to twelve fits around one wall and covers the roles in the process. With three or four you miss roles; with fifteen or more the group falls apart.',
         },
         {
-          q: 'Match each brown-paper term with what it means.',
+          q: 'A group draws its work process on a large sheet of paper on the wall (brown paper). Match each word you use there with what it means.',
           kind: 'match',
           pairs: [
             [
@@ -2516,7 +2516,7 @@ export default {
           kind: 'order',
           items: [
             'Silent writing',
-            'Reading',
+            'Reading each other’s notes',
             'Clustering',
             'Voting round',
             'The top three get an owner and a date',
@@ -3727,12 +3727,12 @@ export default {
           q: 'A manager wants the sponsor to approve the work at the demo of the planning board, “like the review in Scrum”. What does the official Scrum Guide say about such a review?',
           options: [
             'That a review is a gate in which the sponsor releases the result',
-            'That a review is a working session and not a gate to release value',
+            'That it is a working session, not a gate the work must pass',
             'That a review applies to software and not on the floor',
             'That a review must take place in a fixed room with the stakeholders present',
           ],
-          answer: 'That a review is a working session and not a gate to release value',
-          why: 'The Scrum Guide (2020) calls the review a working session and not a gate to release value; we take that principle over here, as a principle and not as a rule.',
+          answer: 'That it is a working session, not a gate the work must pass',
+          why: 'The Scrum Guide (2020) calls the review a working session and not a gate that work must pass before it can deliver value. We take that over here, as a principle and not as a rule.',
         },
         {
           q: 'At the end of a demo you ask the users a question. Match each question to what you are asking of them with it.',
@@ -3744,14 +3744,14 @@ export default {
             ],
             [
               'Is this good?',
-              'Approval: a yes or a no',
+              'Just a yes or no, which teaches you little',
             ],
             [
               'Can we introduce this?',
-              'Approval: a decision that falls elsewhere',
+              'A decision to roll out, which is taken elsewhere',
             ],
           ],
-          why: 'Feedback asks what can be better. Approval asks for a yes or no, and that decision falls with the sponsor or at a gate.',
+          why: '“What would stop you” shows what can be better. “Is this good?” only gets a yes or no. Whether it is rolled out is for the sponsor or a gate to decide, not the demo.',
         },
         {
           q: 'You want to find out or improve something on the work floor. Match each question to the format that fits it.',
@@ -3855,7 +3855,7 @@ export default {
       title: 'Commissioning a kaizen event',
       pre: [
         {
-          q: 'A production manager says: “Next month a team will spend a week improving line 2.” The delivery for that week is already in stock. What do you ask first?',
+          q: 'A production manager says: “Next month a team will spend a week improving line 2.” The customer will not notice, because that week’s products are already in stock. What do you ask first?',
           options: [
             'Which improvement the team must achieve and how large the saving should be',
             'Who will lead the week and whether that person is already booked',
