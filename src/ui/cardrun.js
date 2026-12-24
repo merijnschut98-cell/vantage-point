@@ -1,0 +1,136 @@
+// The card run: questions as one stack of cards. An intro card (optional), the question card (renderFlashQuiz: the
+// card turns after the answer) and the result card. A swipe or the small arrow goes on; an open question stays put.
+// The level check and the review use it; the tests and "Heb je het gebruikt?" follow (design
+// docs/superpowers/specs/2026-12-24-everything-in-cards-design.md). It keeps nothing and scores nothing: the caller does.
+//
+//   const run = cardRun(app, { root, main, name, intro, result });
+//     root     the screen's root: a swipe may start anywhere on it.   main  the <main>; the stack replaces what is in it
+//     name     what a screen reader calls the question card
+//     intro    { name, nodes } or null: without it the first question is the first card
+//     result   (el) => heading: fills the result card once, when he gets there; the heading takes the focus
+//   run.open({ questions, ...options of renderFlashQuiz, onStart })   the questions are there: the way on opens. onDone is
+//            called with the last answer, before the result is on screen, so whatever it stores is safe when he leaves then
+//            lookBack: a swipe back goes through the cards he turned in this run before it leaves the questions
+//   run.skip()       past the open question without an answer (a quiet button of the caller, see `quiet` in flashquiz.js)
+//   run.close(exit)  what the cross does: a result that waits behind the last card is shown first, else exit()
+//   run.stop()       the screen's cleanup.    run.cards  { intro, quiz, result }: the card elements
+import { h } from './dom.js';
+import { ico } from './icons.js';
+import { renderFlashQuiz } from './flashquiz.js';
+import { reelPager } from './reelpager.js';
+import { swipeSeen, markSwipeSeen } from './guide.js';
+
+export function cardRun(app, { root, main, name, intro = null, result }) {
+  const t = app.t;
+  const card = (cls, label) => h('section', { class: `card${cls}`, tabindex: '-1', 'aria-label': label });
+  const cards = {
+    intro: intro ? card('', intro.name) : null,
+    quiz: card(' quiz-pane', name), // the focus lands on the card: without a name a screen reader has nothing to say
+    result: card(' run-done', null),
+  };
+  const els = [cards.intro, cards.quiz, cards.result].filter(Boolean);
+  const QUIZ = els.indexOf(cards.quiz);
+  const RESULT = els.indexOf(cards.result);
+  const arrow = (dir, onclick, hidden = false) => h('button', { type: 'button', class: `btn btn-quiet reel-${dir}`, 'aria-label': t(dir === 'prev' ? 'reelPrevCard' : 'reelNextCard'), hidden, onclick }, ico(dir === 'prev' ? 'chevron-left' : 'chevron-right'));
+  const row = (...btns) => h('div', { class: 'reel-row' }, ...btns);
+  const toQuiz = arrow('next', () => pager.next(), true);
+  let opts = null; // what open() was given
+  let quiz = null;
+  let waiting = false; // the result waits behind the last card
+  let passed = false; // the last question was skipped: there is no turned card to go back to
+  let skippedLast = false; // the same, but an earlier one was turned: back from the result shows that one
+  let heading = null;
+
+  function build() {
+    if (quiz || !opts) return;
+    const { onStart, onDone, onFace, onSkip, lookBack = false, ...rest } = opts;
+    if (onStart) onStart();
+    const box = h('div', { class: 'quiz-box' });
+    const next = arrow('next', () => { if (!quiz.next()) pager.next(); }, true);
+    const prev = cards.intro || lookBack ? arrow('prev', () => { if (!lookBack || !quiz.prev()) pager.prev(); }, !cards.intro) : null;
+    cards.quiz.replaceChildren(box, row(prev, next));
+    quiz = renderFlashQuiz(app, {
+      ...rest,
+      onDone: (r) => {
+        if (onDone) onDone(r);
+        waiting = true;
+        pager.lock(QUIZ, false);
+        main.setAttribute('data-step', '1'); // back shows the result first
+      },
+      onFace: (f) => {
+        cards.quiz.classList.toggle('fc-petrol', f.face === 'back' && !!f.first);
+        next.hidden = f.face === 'front';
+        if (lookBack && !cards.intro) prev.hidden = quiz.before() < 1;
+        if (onFace) onFace(f);
+      },
+      onSkip: (s) => {
+        if (onSkip) onSkip(s);
+        if (!s.last) return;
+        skippedLast = !!lookBack && quiz.before() > 0;
+        passed = !skippedLast;
+        pager.go(RESULT);
+      },
+    }, box);
+  }
+
+  function finish() {
+    if (heading) return;
+    waiting = false;
+    main.removeAttribute('data-step');
+    heading = result(cards.result);
+    if (!passed || cards.intro) cards.result.append(row(arrow('prev', () => pager.prev())));
+  }
+
+  const pager = reelPager(app, {
+    axis: 'x',
+    surface: root,
+    tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state), done: () => app.setState(markSwipeSeen(app.state)) },
+    skip: (i) => i === QUIZ && passed,
+    // still loading: a swipe waits; on a turned card it brings the next question, as in a lesson
+    beforeNext: (i) => (i < QUIZ ? !opts : i === QUIZ && !!quiz && quiz.next()),
+    beforePrev: (i) => i === QUIZ && !!quiz && !!opts.lookBack && quiz.prev(),
+    onEnter(i) {
+      if (i === QUIZ) build();
+      if (i === QUIZ && skippedLast) { skippedLast = false; quiz.prev(); }
+      if (i === RESULT) finish();
+      els[i].scrollTop = 0;
+      const to = (i === RESULT && heading) || els[i];
+      if (typeof to.focus === 'function') to.focus({ preventScroll: true });
+    },
+  });
+  if (cards.intro) cards.intro.append(...intro.nodes.filter(Boolean), row(toQuiz));
+  els.forEach((el) => pager.add(el));
+  for (let i = 0; i < RESULT; i++) pager.lock(i);
+
+  function measure() {
+    if (typeof pager.el.getBoundingClientRect !== 'function' || !main.style || typeof main.style.setProperty !== 'function') return;
+    main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0) + 16)}px`);
+  }
+  const canListen = typeof window !== 'undefined' && typeof window.addEventListener === 'function';
+  let stopped = false;
+  main.classList.add('reel-on', 'card-run');
+  main.replaceChildren(pager.el);
+  measure();
+  if (canListen) window.addEventListener('resize', measure);
+  if (typeof els[0].focus === 'function') els[0].focus({ preventScroll: true });
+
+  return {
+    cards,
+    open(given) {
+      if (opts) return;
+      opts = given;
+      if (!cards.intro) { build(); return; }
+      toQuiz.hidden = false;
+      pager.lock(0, false);
+    },
+    skip: () => !!quiz && quiz.skip(),
+    close(exit) { if (waiting) pager.go(RESULT); else exit(); },
+    stop() {
+      if (stopped) return;
+      stopped = true;
+      pager.destroy();
+      main.classList.remove('reel-on', 'card-run');
+      if (canListen) window.removeEventListener('resize', measure);
+    },
+  };
+}
