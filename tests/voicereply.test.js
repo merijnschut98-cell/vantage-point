@@ -505,3 +505,253 @@ test('the time limit stops the take, and the time the phone reads does not count
   assert.equal(env.tracks[0].readyState, 'ended');
   vp.cleanup();
 });
+
+// ---- hear it first (earFirst), what was in it (after), cut in (cutIn) ----
+const withVoice = (over, lines = LINES.slice(0, 2), app = mkApp()) => { const p = part(lines); Object.assign(p.voice, over); return voicePart(app, { lessonId: 'speak.talk.summary', part: p }); };
+const readOut = async () => { await wait(320); env.speaking = false; env.synth.at(-1).onend(); };
+const has = (vp, key) => vp.el.textContent.includes(STRINGS.nl[key]);
+
+test('earFirst: he hears the line, its text comes after his answer, and a screen reader has it at once', async () => {
+  reset();
+  const vp = withVoice({ earFirst: true });
+  assert.deepEqual(shown(vp), []);
+  assert.ok(has(vp, 'replyEarFirst'));
+  assert.equal(vp.el.querySelector('.reply-line .sr-only').textContent, LINES[0]);
+  assert.match(btn(vp, t('replyRead')).className, /btn-quiet/);
+  btn(vp, t('replyHear')).click();
+  assert.equal(env.synth.at(-1).text, LINES[0]);
+  await readOut();
+  await wait(ECHO_TAIL_MS + 50);
+  assert.deepEqual(shown(vp), [], 'heard, still not on screen');
+  btn(vp, t('replyStart')).click();
+  await wait(20);
+  assert.equal(env.synth.length, 1, 'heard already: Start does not read it again');
+  btn(vp, t('replyNext')).click();
+  assert.deepEqual(shown(vp), [LINES[0]], 'the answered line can be read now');
+  assert.equal(env.synth.at(-1).text, LINES[1], 'the next line is spoken at once');
+  assert.equal(env.tracks[0].enabled, false, 'with the microphone muted');
+  assert.equal(vp.el.querySelector('.reply-live').textContent, '', 'no screen reader talking through the voice');
+  vp.cleanup();
+  assert.equal(env.speaking, false);
+});
+
+test('earFirst: Start without having heard the line reads it first, muted from the beginning', async () => {
+  for (const half of [false, true]) {
+    reset();
+    const vp = withVoice({ earFirst: true });
+    if (half) btn(vp, t('replyHear')).click(); // and Start before it has ended
+    btn(vp, t('replyStart')).click();
+    await wait(20);
+    assert.equal(env.synth.at(-1).text, LINES[0]);
+    assert.equal(env.synth.length, half ? 2 : 1);
+    assert.equal(env.speaking, true);
+    assert.equal(env.tracks[0].enabled, false);
+    await readOut();
+    await wait(ECHO_TAIL_MS + 60);
+    assert.equal(env.tracks[0].enabled, true);
+    assert.equal(state(vp), t('replyNow'));
+    vp.cleanup();
+  }
+});
+
+test('earFirst: "Lees mee" before hearing anything means he reads: every line shows and the phone stays quiet', async () => {
+  reset();
+  const vp = withVoice({ earFirst: true });
+  btn(vp, t('replyRead')).click();
+  assert.deepEqual(shown(vp), [LINES[0]]);
+  assert.equal(btn(vp, t('replyRead')), undefined);
+  btn(vp, t('replyStart')).click();
+  await wait(20);
+  btn(vp, t('replyNext')).click();
+  assert.deepEqual(shown(vp), LINES.slice(0, 2));
+  assert.equal(env.synth.length, 0);
+  assert.ok(vp.el.querySelector('.reply-live').textContent.includes(LINES[1]));
+  vp.cleanup();
+});
+
+test('earFirst: "Lees mee" after hearing it shows this line only', async () => {
+  reset();
+  const vp = withVoice({ earFirst: true });
+  btn(vp, t('replyHear')).click();
+  btn(vp, t('replyRead')).click();
+  assert.deepEqual(shown(vp), [LINES[0]]);
+  await readOut();
+  await wait(ECHO_TAIL_MS + 50);
+  btn(vp, t('replyStart')).click();
+  await wait(20);
+  btn(vp, t('replyNext')).click();
+  assert.deepEqual(shown(vp), [LINES[0]]);
+  vp.cleanup();
+});
+
+test('earFirst: the voice fails, or this phone has no voice in his language: the text is there by itself', async () => {
+  reset();
+  const vp = withVoice({ earFirst: true });
+  btn(vp, t('replyHear')).click();
+  env.speaking = false; env.synth.at(-1).onerror();
+  await wait(5);
+  assert.deepEqual(shown(vp), [LINES[0]], 'at once, not after the echo');
+  await wait(ECHO_TAIL_MS + 50);
+  assert.ok(has(vp, 'replyNoVoice'));
+  btn(vp, t('replyStart')).click();
+  await wait(20);
+  btn(vp, t('replyNext')).click();
+  assert.deepEqual(shown(vp), LINES.slice(0, 2), 'the later lines too');
+  assert.equal(env.synth.length, 1, 'it does not try again by itself');
+  vp.cleanup();
+  const voices = window.speechSynthesis.getVoices;
+  try {
+    window.speechSynthesis.getVoices = () => [{ lang: 'en-US' }];
+    const other = withVoice({ earFirst: true });
+    assert.deepEqual(shown(other), [LINES[0]]);
+    assert.equal(btn(other, t('replyRead')), undefined);
+    other.cleanup();
+    window.speechSynthesis.getVoices = () => [{ lang: 'nl-NL' }];
+    const own = withVoice({ earFirst: true });
+    assert.deepEqual(shown(own), []);
+    own.cleanup();
+  } finally { window.speechSynthesis.getVoices = voices; }
+});
+
+test('earFirst without a microphone: hear, answer, hear; "Lees mee" is there; after the last answer all is on screen, with what was in it', async () => {
+  reset();
+  env.deny = true;
+  const vp = withVoice({ earFirst: true, after: 'Een <b>feit</b> en een zorg.' });
+  btn(vp, t('replyStart')).click();
+  await wait(10);
+  assert.ok(has(vp, 'voiceNoMic'));
+  assert.ok(btn(vp, t('replyRead')));
+  btn(vp, t('replyNext')).click();
+  assert.equal(env.synth.at(-1).text, LINES[1]);
+  assert.equal(vp.el.querySelector('.voice-after'), null, 'not before he has answered');
+  btn(vp, t('voiceSaidIt')).click();
+  assert.deepEqual(shown(vp), LINES.slice(0, 2));
+  const box = vp.el.querySelector('.voice-after');
+  assert.ok(box.textContent.includes(t('replyAfter')) && box.textContent.includes('Een <b>feit</b> en een zorg.'), 'as text, never as markup');
+  assert.equal(box.querySelector('b'), null);
+  vp.cleanup();
+});
+
+test('after: shown with the take, before the self-check, and gone when he records again', async () => {
+  reset();
+  env.samples = quiet(6); tone(env.samples, 0.5, 5);
+  const app = mkApp();
+  const vp = withVoice({ after: 'Een feit en een zorg.' }, LINES.slice(0, 1), app);
+  btn(vp, t('replyStart')).click();
+  await wait(10);
+  assert.equal(vp.el.querySelector('.voice-after'), null);
+  btn(vp, t('replyEnd')).click();
+  await wait(40);
+  const kids = [...vp.el.children[0].children].map((c) => c.className || '');
+  assert.ok(kids.findIndex((c) => c.includes('voice-after')) < kids.findIndex((c) => c.includes('voice-checks')));
+  assert.ok(kids.some((c) => c.includes('voice-after')));
+  assert.ok(!JSON.stringify(app.state).includes('Een feit'), 'nothing of it is stored');
+  btn(vp, t('voiceAgain')).click();
+  assert.equal(vp.el.querySelector('.voice-after'), null);
+  vp.cleanup();
+});
+
+test('cutIn: after his seconds the next line comes by itself, spoken, once; a tap on the old place at that moment does nothing', async () => {
+  reset();
+  const vp = withVoice({ cutIn: 1 }, LINES);
+  btn(vp, t('replyStart')).click();
+  await wait(700);
+  assert.equal(shown(vp).length, 1);
+  await wait(700);
+  assert.deepEqual(shown(vp), LINES.slice(0, 2));
+  assert.equal(env.synth.at(-1).text, LINES[1]);
+  assert.equal(env.tracks[0].enabled, false, 'muted while it is spoken');
+  btn(vp, t('replyNext')).click();
+  assert.equal(shown(vp).length, 2, 'he meant the line before');
+  await readOut();
+  await wait(ECHO_TAIL_MS + 1500);
+  assert.equal(shown(vp).length, 2, 'the third line waits for his tap');
+  btn(vp, t('replyNext')).click();
+  assert.equal(shown(vp).length, 3);
+  assert.equal(env.synth.length, 1, 'and is read on a tap only, as before');
+  vp.cleanup();
+});
+
+test('cutIn on the last line: "Klaar" does not end the take in the moment it appears under his thumb', async () => {
+  reset();
+  const vp = withVoice({ cutIn: 1 });
+  btn(vp, t('replyStart')).click();
+  await wait(1350);
+  assert.equal(shown(vp).length, 2);
+  btn(vp, t('replyEnd')).click();
+  assert.equal(env.recorders[0].state, 'recording');
+  await wait(800);
+  btn(vp, t('replyEnd')).click();
+  assert.equal(env.recorders[0].state, 'inactive');
+  vp.cleanup();
+});
+
+test('cutIn: he taps on himself first, then nobody cuts in; time in which the phone reads does not count', async () => {
+  reset();
+  const vp = withVoice({ cutIn: 1 }, LINES);
+  btn(vp, t('replyStart')).click();
+  await wait(100);
+  btn(vp, t('replyHear')).click();
+  await wait(1400);
+  assert.equal(shown(vp).length, 1, 'he has not had his second yet');
+  env.speaking = false; env.synth.at(-1).onend();
+  await wait(ECHO_TAIL_MS + 50);
+  btn(vp, t('replyNext')).click();
+  await wait(1500);
+  assert.equal(shown(vp).length, 2);
+  vp.cleanup();
+});
+
+for (const [name, stop, key] of [
+  ['stopped before anybody cuts in', async (vp) => { await wait(300); btn(vp, t('voiceStop')).click(); }, 'replyNotAll'],
+  ['stopped while the other cuts in, one line still to come', async (vp) => { await wait(2100); btn(vp, t('voiceStop')).click(); }, 'replyNotAll'],
+  ['the app hidden while the other cuts in', async () => { await wait(1400); hidden(); }, 'voiceStopped'],
+]) test(`cutIn, ${name}: voice and microphone off, nothing kept, no line comes later, he can start again`, async () => {
+  reset();
+  env.samples = quiet(6); tone(env.samples, 0.5, 5);
+  const app = mkApp();
+  const vp = withVoice({ cutIn: 1 }, LINES, app);
+  btn(vp, t('replyStart')).click();
+  await stop(vp);
+  await wait(1300);
+  assert.equal(env.speaking, false);
+  assert.equal(env.tracks[0].readyState, 'ended');
+  assert.equal(app.state.voiceLog.length, 0);
+  assert.ok(has(vp, key));
+  assert.deepEqual(shown(vp), [LINES[0]]);
+  btn(vp, t('replyStart')).click();
+  await wait(1400);
+  assert.equal(shown(vp).length, 2, 'and is cut in on again');
+  vp.cleanup();
+});
+
+test('cutIn: leaving the part halfway ends it all', async () => {
+  reset();
+  const vp = withVoice({ cutIn: 1 });
+  btn(vp, t('replyStart')).click();
+  await wait(300);
+  vp.cleanup();
+  await wait(1200);
+  assert.equal(env.synth.length, 0);
+  assert.equal(env.tracks[0].readyState, 'ended');
+});
+
+test('replyTake after a cut-in: who simply talks on answered after 0 seconds, not never', () => {
+  const x = quiet(8);
+  tone(x, 1, 6);
+  const a = analyseTake(x, SR);
+  assert.deepEqual(replyTake(a, [0, 3], [], true).delays.map((d) => Math.round(d)), [1, 0]);
+  assert.equal(replyTake(a, [0, 3]).delays[1], null, 'a reply without a cut-in is measured as before');
+  const y = quiet(8);
+  tone(y, 1, 3.1); tone(y, 5, 7); // he stops as the other begins
+  assert.ok(Math.abs(replyTake(analyseTake(y, SR), [0, 3], [], true).delays[1] - 2) <= 0.2);
+});
+
+test('a reply without the three fields is drawn as before', () => {
+  reset();
+  const vp = mk();
+  assert.equal(btn(vp, t('replyRead')), undefined);
+  assert.equal(vp.el.querySelector('.reply-line .sr-only'), null);
+  assert.equal(vp.el.querySelector('.voice-after'), null);
+  vp.cleanup();
+});

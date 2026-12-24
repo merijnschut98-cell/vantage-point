@@ -261,26 +261,32 @@ export const VOICE_LINE_CHARS = 160;
 // reply and free: the few facts he needs while he talks stay on screen, also after his first answer.
 export const VOICE_TEXT_WORDS = 40;
 export const VOICE_MEASURES = ['pauses', 'pace', 'phrases', 'pitch', 'volume', 'endings', 'phonation'];
-export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack', 'steadyTone', 'keyWord', 'fallEnd', 'lowerSlower', 'moreMelody', 'easyBreath', 'breathAtPauses', 'calmStart', 'frontHum', 'clearWords', 'strongEnd', 'carries', 'fitsRoom', 'together', 'coreFirst', 'thenQuiet', 'noShrink', 'heldLine', 'oneRequest', 'endPoint', 'decisionSaid'];
+export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack', 'steadyTone', 'keyWord', 'fallEnd', 'lowerSlower', 'moreMelody', 'easyBreath', 'breathAtPauses', 'calmStart', 'frontHum', 'clearWords', 'strongEnd', 'carries', 'fitsRoom', 'together', 'coreFirst', 'thenQuiet', 'noShrink', 'heldLine', 'oneRequest', 'endPoint', 'decisionSaid', 'calmerThanFelt', 'cameBack', 'namedAssumption', 'knowThink', 'gaveBack', 'noFix', 'oneOpen', 'hisWord'];
+// reply: seconds of his first answer after which the second line comes by itself.
+export const VOICE_CUT_IN = [5, 30];
 export const VOICE_COMPARE = ['previous', 'baseline', 'none'];
 export const VOICE_SECONDS = [5, 120];
 
+const shortPlain = (x) => str(x) && words(x) <= VOICE_TEXT_WORDS && !/[<>|\n]|\*\*/.test(x);
 export function checkVoice(v, w, errs, { maxChecks = 3 } = {}) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) { errs.push(`${w}: voice must be an object`); return; }
   if (!VOICE_KINDS.includes(v.kind)) errs.push(`${w}: voice kind must be one of ${VOICE_KINDS.join(', ')}`);
   if ((v.kind === 'read' || v.kind === 'shadow') && !str(v.text)) errs.push(`${w}: a ${v.kind} voice part needs text`);
   if ('text' in v && (v.kind === 'reply' || v.kind === 'free')) {
-    if (!str(v.text) || words(v.text) > VOICE_TEXT_WORDS || /[<>|\n]|\*\*/.test(v.text)) errs.push(`${w}: the text of a ${v.kind} voice part is plain text of at most ${VOICE_TEXT_WORDS} words`);
+    if (!shortPlain(v.text)) errs.push(`${w}: the text of a ${v.kind} voice part is plain text of at most ${VOICE_TEXT_WORDS} words`);
   } else if ('text' in v && v.kind !== 'read' && v.kind !== 'shadow') errs.push(`${w}: only read, shadow, reply and free take text`);
   if (v.kind === 'reply') {
     const l = v.lines;
     if (!Array.isArray(l) || l.length < VOICE_LINES[0] || l.length > VOICE_LINES[1] || !l.every((x) => str(x) && x.length <= VOICE_LINE_CHARS && !/[<>|\n]|\*\*/.test(x))) errs.push(`${w}: a reply voice part needs ${VOICE_LINES[0]} to ${VOICE_LINES[1]} lines of plain text, at most ${VOICE_LINE_CHARS} characters each`);
-  } else if ('lines' in v) errs.push(`${w}: only reply takes lines`);
+    if ('earFirst' in v && v.earFirst !== true) errs.push(`${w}: voice earFirst must be true`);
+    if ('after' in v && !shortPlain(v.after)) errs.push(`${w}: voice after is plain text of at most ${VOICE_TEXT_WORDS} words`);
+    if ('cutIn' in v && !(Number.isInteger(v.cutIn) && v.cutIn >= VOICE_CUT_IN[0] && v.cutIn <= VOICE_CUT_IN[1] && v.cutIn < v.seconds && Array.isArray(l) && l.length > 1)) errs.push(`${w}: voice cutIn is a whole number of seconds from ${VOICE_CUT_IN[0]} to ${VOICE_CUT_IN[1]}, less than the take, in a reply with a second line`);
+  } else for (const k of ['lines', 'earFirst', 'cutIn', 'after']) if (k in v) errs.push(`${w}: only reply takes ${k}`);
   if (!(Number.isInteger(v.seconds) && v.seconds >= VOICE_SECONDS[0] && v.seconds <= VOICE_SECONDS[1])) errs.push(`${w}: voice seconds must be a whole number from ${VOICE_SECONDS[0]} to ${VOICE_SECONDS[1]}`);
   if (!Array.isArray(v.measure) || !v.measure.length || !v.measure.every((m) => VOICE_MEASURES.includes(m)) || !distinct(v.measure)) errs.push(`${w}: voice measure must list known measures (${VOICE_MEASURES.join(', ')})`);
   if (!Array.isArray(v.check) || !v.check.length || v.check.length > maxChecks || !v.check.every((c) => VOICE_CHECKS.includes(c)) || !distinct(v.check)) errs.push(`${w}: voice check must list 1 to ${maxChecks} known self-check items (${VOICE_CHECKS.join(', ')})`);
   if ('compare' in v && !VOICE_COMPARE.includes(v.compare)) errs.push(`${w}: voice compare must be one of ${VOICE_COMPARE.join(', ')}`);
-  for (const k of Object.keys(v)) if (!['kind', 'text', 'lines', 'seconds', 'measure', 'check', 'compare', 'baseline'].includes(k)) errs.push(`${w}: unknown voice field ${k}`);
+  for (const k of Object.keys(v)) if (!['kind', 'text', 'lines', 'earFirst', 'cutIn', 'after', 'seconds', 'measure', 'check', 'compare', 'baseline'].includes(k)) errs.push(`${w}: unknown voice field ${k}`);
   if ('baseline' in v && v.baseline !== true) errs.push(`${w}: voice baseline must be true`);
 }
 
@@ -305,8 +311,8 @@ export function checkVoiceModule(en, nl, meta) {
     const a = ((en && en.lessons) || []).find((l) => l && l.id === id);
     const b = ((nl && nl.lessons) || []).find((l) => l && l.id === id);
     if (!a || !b || !Array.isArray(a.parts) || !Array.isArray(b.parts)) continue;
-    const shape = (l) => JSON.stringify(l.parts.map((p) => (p.voice ? [p.voice.kind, p.voice.seconds, p.voice.measure, p.voice.check, p.voice.compare || null, !!p.voice.baseline, 'text' in p.voice] : null)));
-    if (shape(a) !== shape(b)) errs.push(`${id}: voice parts differ between en and nl (kind, seconds, measure, check, compare, baseline and having a text must match)`);
+    const shape = (l) => JSON.stringify(l.parts.map((p) => (p.voice ? [p.voice.kind, p.voice.seconds, p.voice.measure, p.voice.check, p.voice.compare || null, !!p.voice.baseline, 'text' in p.voice, !!p.voice.earFirst, p.voice.cutIn || null, 'after' in p.voice] : null)));
+    if (shape(a) !== shape(b)) errs.push(`${id}: voice parts differ between en and nl (kind, seconds, measure, check, compare, baseline, earFirst, cutIn, and having a text or an after must match)`);
     const drills = (l) => JSON.stringify(l.parts.map((p) => (p.drill ? [p.drill.id, p.drill.promptId, p.drill.frameKnown === true] : null)));
     if (drills(a) !== drills(b)) errs.push(`${id}: drill parts differ between en and nl (the part, the drill id, the promptId and frameKnown must match)`);
   }

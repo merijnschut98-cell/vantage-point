@@ -8,7 +8,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 const [R, id, ...topics] = process.argv.slice(2);
 if (!R || !id || !topics.length) { console.error('usage: node speakcheck.mjs <repoRoot> <module> <topic> [topic...]'); process.exit(2); }
-const WAITING = ['endPoint', 'decisionSaid', 'calmerThanFelt', 'cameBack', 'namedAssumption', 'knowThink', 'gaveBack', 'noFix', 'oneOpen', 'hisWord'];
+const WAITING = [];
 const at = (...p) => pathToFileURL(path.resolve(R, ...p));
 const V = await import(at('src/content/courses/validate.js'));
 const L = await import(at('src/core/questionlint.js'));
@@ -62,7 +62,7 @@ for (const t of topics) {
   say('lint', lint);
 
   const q = (x) => [x.kind || 'mc', x.options?.length, x.options?.indexOf(x.answer), x.options?.indexOf(x.close), (x.answers || []).map((a) => x.options.indexOf(a)), x.items?.length, x.pairs?.length, !!x.hint];
-  const shape = (l) => JSON.stringify([l.id, ['pre', 'recall', 'practice'].map((k) => (l[k] || []).map(q)), l.parts.map((p) => [p.id, p.ask, (p.teach || []).length, (p.why || []).length, !!p.whyMore, p.simpler?.length, p.voice && [p.voice.kind, p.voice.seconds, p.voice.check, (p.voice.text || '').split('|').length, 'text' in p.voice], p.drill, p.example?.kind]), l.terms.length]);
+  const shape = (l) => JSON.stringify([l.id, ['pre', 'recall', 'practice'].map((k) => (l[k] || []).map(q)), l.parts.map((p) => [p.id, p.ask, (p.teach || []).length, (p.why || []).length, !!p.whyMore, p.simpler?.length, p.voice && [p.voice.kind, p.voice.seconds, p.voice.check, (p.voice.text || '').split('|').length, 'text' in p.voice, p.voice.earFirst, p.voice.cutIn, 'after' in p.voice], p.drill, p.example?.kind]), l.terms.length]);
   say('nl and en differ in shape', raw.nl.flatMap((l, i) => (raw.en[i] && shape(l) === shape(raw.en[i]) ? [] : [`${l.id}\n    ${shape(l)}\n    ${raw.en[i] && shape(raw.en[i])}`])));
 
   const len = []; const long = []; const place = []; const untold = [];
