@@ -10,14 +10,14 @@ There are two primers. Use a separate Gemini chat for each.
 
 1. Open a new Gemini chat and paste **primer 1**. You do not need the wolf picture. Optional: attach [one earlier painting](../../specs/look-and-feel/scenes/eng.process.scheduling.jpg), so the style stays the same.
 2. Wait for "Ready".
-3. Send the requests of one set, one at a time. **Next set: perf.data.**
+3. Send the requests of one set, one at a time. **Next: the 8 left in perf.data, then perf.kpis.**
 4. Send me the pictures. The order does not matter.
 
 **Pictures of Ken** (none needed now): use **primer 2** in its own chat, with [wolf-sit.png](../../specs/look-and-feel/wolf-sit.png) attached.
 
 | Set | Paintings |
 |---|---|
-| **perf.data (next)** | 16 |
+| **perf.data (next)** | 8 |
 | perf.kpis | 16 |
 | perf.goals | 20 |
 | perf.variation | 12 |
@@ -30,7 +30,7 @@ There are two primers. Use a separate Gemini chat for each.
 
 > You are the illustrator for Vantage Point Academy, a calm learning app. For the rest of this chat, every image you make follows these rules, unless I explicitly say otherwise.
 >
-> Style: opaque gouache on warm paper, painted by a skilled landscape painter, in the manner of a natural history field guide. Realistic proportions, realistic light and atmospheric depth. Visible but restrained brushwork, soft edges in the distance and firmer edges up close. A muted palette of grey-green, slate and warm grey. No cartoon or vector look, no digital gloss.
+> Style: opaque gouache on warm paper, painted by a skilled landscape painter, in the manner of a natural history field guide. Realistic proportions, realistic light and atmospheric depth. Visible but restrained brushwork, soft edges in the distance and firmer edges up close. A muted palette of grey-green, slate and warm grey. Thin, soft outlines at most, never heavy black ones. No cartoon or vector look, no digital gloss.
 >
 > Format: landscape 3:2. A scene, not a portrait. The subject sits in the lower two thirds. The top third is calm sky, wall or empty paper, so text can sit near it. The scene fades out at the edges, with a soft, irregular painted edge, into plain warm off-white paper (close to #F4F1EA). The paper fills the whole image, with no frame, border or vignette.
 >
@@ -60,18 +60,10 @@ There are two primers. Use a separate Gemini chat for each.
 
 All with primer 1. Name each one "Scene – <set>.<lesson>", for example "Scene – perf.data.record".
 
-### perf.data (16 lessons)
+### perf.data (8 left of 16)
 
 | Lesson | Request |
 |---|---|
-| record | A sturdy tablet in a rubber case mounted beside a modern CNC machine, its screen a plain soft glow with one bright round button and no text, a work glove lying next to it. |
-| routine | A handheld barcode scanner resting in its charging cradle at the end of a modern packing line, a few plain closed boxes waiting on the rollers, everything in its fixed place. |
-| method | A water sampler: a sample bottle clamped to a long telescopic pole, filled with cloudy water, resting on the concrete edge of a canal beside a small open equipment case. |
-| burden | An office desk almost hidden under two monitors showing only blank grey grids, a laptop, three phones and leaning piles of blank forms, one small clear spot left for a coffee mug. |
-| error | A modern bathroom scale standing half on a tiled floor and half on the edge of a thick bath mat, clearly tilted, its small round display blank. |
-| twoway | The entrance of a modern factory with a rack of safety shoes in neat pairs, one place empty and a single odd shoe lying apart on the floor. |
-| goodenough | A dry-stone field wall built of rough, irregular stones, standing sound and level along the edge of a meadow. |
-| ratings | Three nearly identical slices of cake on plain plates on a long table, an empty chair behind each plate, the forks beside them used to a very different degree. |
 | path | A parcel sorting hall seen from above, one plain parcel travelling along a chain of conveyor belts that hand it over from one to the next, a few parcels fallen beside one of the joints. |
 | extract | A tall automated warehouse rack full of identical plain grey bins, one bin pulled out on the arm of a small crane robot. |
 | reconcile | A workbench with bolts and nuts paired off in a neat line, three bolts without nuts left over at one end. |
