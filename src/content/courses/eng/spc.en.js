@@ -833,7 +833,7 @@ export default {
             ],
             [
               "Nested study",
-              "Each operator tests own, near-identical samples"
+              "Each operator tests their own, near-identical samples"
             ],
             [
               "Guard band",
@@ -2391,13 +2391,13 @@ export default {
             ],
             [
               "One-sided spec",
-              "An upper limit only"
+              "One limit, for example an upper limit only"
             ]
           ],
           "why": "Lognormal and Weibull have long tails, the percentile method measures the spread between two percentiles, a probability plot shows the fit and a one-sided spec has one limit."
         },
         {
-          "q": "Which of these can make data look non-normal even when the process is simple? Select all that apply.",
+          "q": "The variation of a process itself has the ordinary bell shape (normally distributed). What can still make the measured data look different? Select all that apply.",
           "kind": "all",
           "options": [
             "A tight tolerance on the process",
@@ -2605,16 +2605,16 @@ export default {
           "q": "A customer wants proof that your process can stay within spec (capability) for parts you make only a few hundred times a year. Which responses make sense? Select all that apply.",
           "kind": "all",
           "options": [
-            "Agree a plan when the customer accepts 1.33 to 1.67",
+            "Agree a plan when the customer accepts a Cpk of 1.33 to 1.67",
             "Accept capability measured on sorted data",
             "Rely on a machine study and a strong control plan",
             "Demand Cpk from 30 parts on the dimension",
-            "Weigh the cost of reaching 1.67 against 100% inspection"
+            "Weigh the cost of reaching a Cpk of 1.67 against 100% inspection"
           ],
           "answers": [
-            "Agree a plan when the customer accepts 1.33 to 1.67",
+            "Agree a plan when the customer accepts a Cpk of 1.33 to 1.67",
             "Rely on a machine study and a strong control plan",
-            "Weigh the cost of reaching 1.67 against 100% inspection"
+            "Weigh the cost of reaching a Cpk of 1.67 against 100% inspection"
           ],
           "why": "For rare parts a machine study and control plan must do, and cost against inspection and a plan with the customer are the manager’s levers. Sorted data never proves capability."
         }
@@ -2999,7 +2999,7 @@ export default {
             "It stays the same",
             "About 20% larger",
             "About 41% larger",
-            "Twice the spread of marbles"
+            "A spread about twice as large"
           ],
           "answer": "About 41% larger",
           "why": "Correcting after every drop doubles the variance, which makes the standard deviation about 41% larger."
@@ -3235,12 +3235,12 @@ export default {
         {
           "q": "On a chart of averages the line climbs steadily for hours, then drops at each tool change. What is the most likely cause?",
           "options": [
-            "Tool wear",
+            "Wear of the tool",
             "A gauge that drifts",
             "Two cavities mixed",
             "Operator fatigue"
           ],
-          "answer": "Tool wear",
+          "answer": "Wear of the tool",
           "why": "A rising sawtooth that resets at each tool change is the classic wear pattern."
         },
         {
@@ -3502,12 +3502,12 @@ export default {
             "Give time to investigate signals",
             "Fund system changes when a process is stable but not capable",
             "Tighten the limits until most points signal",
-            "Ask who stopped a machine because of a chart this month"
+            "Ask who dared to stop a machine because of a chart, and thank them"
           ],
           "answers": [
             "Give time to investigate signals",
             "Fund system changes when a process is stable but not capable",
-            "Ask who stopped a machine because of a chart this month"
+            "Ask who dared to stop a machine because of a chart, and thank them"
           ],
           "why": "SPC is a way of thinking: stop asking for explanations of noise, give time, fund system changes and check that people dare to stop machines."
         }

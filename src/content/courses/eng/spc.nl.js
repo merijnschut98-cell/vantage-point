@@ -2391,13 +2391,13 @@ export default {
             ],
             [
               "Eenzijdige specificatie",
-              "Alleen een bovengrens"
+              "Eén grens, bijvoorbeeld alleen een bovengrens"
             ]
           ],
           "why": "Lognormaal en Weibull hebben lange staarten, de percentielmethode meet de spreiding tussen twee percentielen, een kansplot toont de fit en een eenzijdige spec heeft één grens."
         },
         {
-          "q": "Wat kan data er niet-normaal uit laten zien terwijl het proces eenvoudig is? Selecteer alles wat past.",
+          "q": "De variatie van een proces heeft zelf gewoon de vorm van een klok (normaal verdeeld). Wat kan de meetdata er toch anders uit laten zien? Selecteer alles wat past.",
           "kind": "all",
           "options": [
             "Een krappe tolerantie op het proces",
@@ -2605,16 +2605,16 @@ export default {
           "q": "Een klant wil bewijs dat je proces binnen de spec kan blijven (capability) voor onderdelen die je maar een paar honderd keer per jaar maakt. Welke reacties zijn zinvol? Selecteer alles wat past.",
           "kind": "all",
           "options": [
-            "Een plan afspreken als de klant 1,33 tot 1,67 accepteert",
+            "Een plan afspreken als de klant een Cpk van 1,33 tot 1,67 accepteert",
             "Capability uit gesorteerde data accepteren",
             "Leunen op een machinestudie en een sterk control plan",
             "Cpk uit 30 onderdelen eisen op de maat",
-            "De kosten van 1,67 afwegen tegen 100%-inspectie"
+            "De kosten van een Cpk van 1,67 afwegen tegen 100%-inspectie"
           ],
           "answers": [
-            "Een plan afspreken als de klant 1,33 tot 1,67 accepteert",
+            "Een plan afspreken als de klant een Cpk van 1,33 tot 1,67 accepteert",
             "Leunen op een machinestudie en een sterk control plan",
-            "De kosten van 1,67 afwegen tegen 100%-inspectie"
+            "De kosten van een Cpk van 1,67 afwegen tegen 100%-inspectie"
           ],
           "why": "Bij zeldzame onderdelen moeten een machinestudie en control plan het doen, en kosten tegen inspectie en een plan met de klant zijn de hefbomen van de manager. Gesorteerde data bewijst nooit capability."
         }
@@ -2996,10 +2996,10 @@ export default {
         {
           "q": "In het trechterexperiment laat je knikkers door een trechter vallen en mik je op een punt. Na elke worp verzet je de trechter om de laatste misser goed te maken. Hoeveel groter wordt de spreiding van de knikkers?",
           "options": [
-            "De knikkers blijven even verspreid",
+            "De spreiding blijft even groot",
             "Ongeveer 20% groter",
             "Ongeveer 41% groter",
-            "Tweemaal de spreiding van knikkers"
+            "Ongeveer twee keer zo groot"
           ],
           "answer": "Ongeveer 41% groter",
           "why": "Corrigeren na elke worp verdubbelt de variantie, waardoor de standaardafwijking ongeveer 41% groter wordt."
@@ -3502,12 +3502,12 @@ export default {
             "Tijd geven om signalen uit te zoeken",
             "Systeemwijzigingen betalen als een proces stabiel maar niet capabel is",
             "De grenzen aanscherpen tot de meeste punten signaleren",
-            "Vragen wie deze maand een machine stilzette vanwege een kaart"
+            "Nagaan wie een machine durfde stil te zetten om een kaart, en dat waarderen"
           ],
           "answers": [
             "Tijd geven om signalen uit te zoeken",
             "Systeemwijzigingen betalen als een proces stabiel maar niet capabel is",
-            "Vragen wie deze maand een machine stilzette vanwege een kaart"
+            "Nagaan wie een machine durfde stil te zetten om een kaart, en dat waarderen"
           ],
           "why": "SPC is een manier van denken: ophouden met uitleg van ruis vragen, tijd geven, systeemwijzigingen betalen en nagaan of mensen durven stil te zetten."
         }
