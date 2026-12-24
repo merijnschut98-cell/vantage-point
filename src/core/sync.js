@@ -5,7 +5,7 @@ import { cleanVoiceLog } from './voicelog.js';
 import { cleanSpoken, mergeSpoken } from './spoken.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { BADGES, FILMS_SEEN_CAP } from './badges.js';
-import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, cleanXp, cleanFreezes, cleanStreak, validRound, isMoment, MEDAL_TIERS, mergesOnRestore } from './storage.js';
+import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, cleanXp, cleanFreezes, cleanStreak, validRound, validQuests, isMoment, MEDAL_TIERS, mergesOnRestore } from './storage.js';
 import { isObject as isObj, obj, UNSAFE_KEYS, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle, isDay, validProgramme, defuse } from './joins.js';
 import { DRILLS } from './progress.js';
 import { cleanLevelChecks, mergeLevelChecks } from './known.js';
@@ -158,9 +158,6 @@ function laterStreak(a, b) {
 
 const finiteOnly = (v) => Object.fromEntries(Object.entries(obj(v)).filter(([, n]) => Number.isFinite(n)));
 
-// The home screen reads these without looking: a wrong shape would crash it on every start, and the merge would
-// push it on to every other device.
-const validQuests = (q) => isObj(q) && (q.day === null || isDay(q.day)) && Array.isArray(q.items) && q.items.every((x) => isObj(x) && typeof x.id === 'string');
 // null when the week is unreadable. A focus this version does not know (a newer app's drill) becomes null and the
 // week stays, so he is not asked again.
 function cleanWeekly(w) {

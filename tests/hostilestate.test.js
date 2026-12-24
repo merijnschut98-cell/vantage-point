@@ -24,6 +24,7 @@ set('history', { replaceState() {} });
 set('navigator', { language: 'nl' });
 
 const { load, defaultState, parseBackup, KEY } = await import('../src/core/storage.js');
+const { dayKey } = await import('../src/core/progress.js');
 const { mergeStates, restoreState } = await import('../src/core/sync.js');
 
 const now = Date.now();
@@ -49,6 +50,8 @@ const HOSTILE = {
   'cases of the wrong shape': course({ cases: [1], spoken: 'x', folded: 7, title: { rank: 99, ts: 1 } }),
   'an event and a review that are nothing': { events: [null], reviews: { a: null } },
   'values that cannot be compared or counted': { courseReviews: { 'nl|eng.flow.push#r0': { box: TRAP, due: TRAP, lesson: TRAP, subject: 'eng' } }, ...course({ sessions: [{ day: '2026-12-23', kind: 'due', ts: TRAP }], lessons: { 'eng.flow.push': { opened: TRAP, situation: { pts: 1, ts: TRAP } } } }) },
+  'quests of today that are no list': { quests: { day: dayKey(new Date()), items: { a: 1 } } },
+  'a quest that is nothing': { quests: { day: dayKey(new Date()), items: [null] } },
   'a reminder text that is no text': { plan: { cue: { toString: 1 }, hour: 'x' } },
 };
 const ways = {

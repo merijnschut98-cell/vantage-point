@@ -72,6 +72,9 @@ export const cleanXp = (v) => count(v, XP_MAX);
 export const cleanFreezes = (v) => count(v, FREEZES_MAX);
 export const cleanStreak = (v) => (isObject(v) && isDay(v.lastDay) ? { count: count(v.count, XP_MAX), lastDay: v.lastDay } : { count: 0, lastDay: null });
 export const validRound = (e) => isObject(e) && isMoment(e.ts) && isObject(e.metrics) && (e.transcript == null || typeof e.transcript === 'string');
+// The home screen reads the quests without looking: a wrong shape would crash it on every start, and a merge would
+// push it on to every other device.
+export const validQuests = (q) => isObject(q) && (q.day === null || isDay(q.day)) && Array.isArray(q.items) && q.items.every((x) => isObject(x) && typeof x.id === 'string');
 export const cleanXpDays = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([d, n]) => isDay(d) && typeof n === 'number' && Number.isFinite(n) && n >= 0));
 export const cleanGoal = (v) => (isObject(v) && GOAL_XP.includes(v.xp) && isTs(v.ts) ? { xp: v.xp, ts: v.ts } : { xp: 30, ts: 0 });
 const validMedal = (m) => isObject(m) && MEDAL_TIERS.includes(m.tier) && isTs(m.ts);
@@ -145,6 +148,7 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   merged.xp = cleanXp(merged.xp);
   merged.freezes = cleanFreezes(merged.freezes);
   merged.streak = cleanStreak(merged.streak);
+  if (!validQuests(merged.quests)) merged.quests = base.quests;
   if (typeof merged.plan.cue !== 'string') merged.plan.cue = '';
   merged.history = (Array.isArray(merged.history) ? merged.history : []).filter(validRound);
   merged.events = (Array.isArray(merged.events) ? merged.events : []).filter(isObject);
