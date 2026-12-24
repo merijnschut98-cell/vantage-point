@@ -412,7 +412,9 @@ export const app = {
       try { cleanup(); } catch { /* ignore */ }
     }
     cleanup = null;
+    this.land = null; // { el, top }: where the new screen puts its element, when it returns to a place (the module page)
     if (screen === 'home') stayHome(this);
+    if (screen === 'home') this.modulePlace = null;
     if (!inRound(screen)) this.lessonRound = null; // after the cleanup: the feedback screen saves on its way out
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     root.replaceChildren();
@@ -436,7 +438,7 @@ export const app = {
       heading.setAttribute('tabindex', '-1');
       try { heading.focus({ preventScroll: true }); } catch { /* old browsers */ }
     }
-    window.scrollTo(0, keepScroll ? scrollY : 0);
+    window.scrollTo(0, keepScroll ? scrollY : this.land ? this.land.el.getBoundingClientRect().top + window.scrollY - this.land.top : 0);
   },
 };
 

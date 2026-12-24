@@ -73,6 +73,25 @@ try {
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'start' && w.vp === 0, `then the start screen ${JSON.stringify(w)}`);
   await left('after the chain');
 
+  // back from a lesson lands on the module page where he left it: the same chapter open, at the same height
+  await open();
+  await tap('.start-tile-eng');
+  await app(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.gridbasics' }));
+  await tap('.topic-row:nth-child(3) .ch-head');
+  await page.waitForTimeout(500);
+  await app(() => window.scrollTo(0, 320));
+  const spot = () => app(() => ({ open: [...document.querySelectorAll('.topic-row')].findIndex((c) => c.classList.contains('is-open')), top: Math.round(document.querySelectorAll('.topic-row')[2].getBoundingClientRect().top), y: window.scrollY }));
+  const spotLeft = await spot();
+  await tap('.topic-row:nth-child(3) .ls-row');
+  await page.locator('.trail-go').waitFor();
+  await back();
+  const spotBack = await spot();
+  check(spotLeft.y > 0 && spotLeft.open === 2 && spotBack.open === 2 && Math.abs(spotBack.top - spotLeft.top) <= 2, `back from a lesson: ${JSON.stringify(spotLeft)} became ${JSON.stringify(spotBack)}`);
+  await app(() => window.scrollTo(0, 0));
+  await tap('.lesson-back');
+  await app(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.gridbasics' }));
+  check((await spot()).y === 0, 'opened from the subject: at the top');
+
   // a turned theme card on the subject page: back turns it back first, then leaves the page
   await open();
   await tap('.start-tile-eng');
@@ -81,8 +100,13 @@ try {
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'eng' && await page.locator('.theme-grid:not([hidden])').count() === 1, `back turns the card back: ${JSON.stringify(w)}`);
   // and from a module opened on a turned card: the module, the turned card, the cards, the start screen
   await tap('.theme-card');
-  await tap('.theme-row');
+  await app(() => window.scrollTo(0, 200));
+  const rowAt = () => app(() => ({ y: window.scrollY, top: Math.round(document.querySelector('.theme-row').getBoundingClientRect().top) }));
+  await app(() => document.querySelector('.theme-row').click());
+  await settle();
+  const leftAt = await app(() => window.__app.subjectView.y);
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'eng' && await page.locator('.theme-back:not([hidden])').count() === 1, `from the module back to the turned card: ${JSON.stringify(w)}`);
+  check(leftAt > 0 && (await rowAt()).y === leftAt, `and at the same scroll place: left at ${leftAt}, back at ${JSON.stringify(await rowAt())}`);
   await back(); check(await page.locator('.theme-grid:not([hidden])').count() === 1, 'then the card turns back');
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'start' && w.vp === 0, `then the start screen ${JSON.stringify(w)}`);
   await left('after the turned card');

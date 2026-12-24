@@ -150,7 +150,7 @@ test('page: a new learner sees the count, the next lesson with its painting, and
   root.querySelector('.module-next').click();
   assert.deepEqual(calls.at(-1), ['go', 'lesson', { subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.ask', from: 'module' }]);
   assert.equal(typeof cleanup, 'function', 'leaving closes an open film');
-  cleanup();
+  assert.doesNotThrow(cleanup);
   const flow = await page('eng.flow', defaultState(), 'en');
   assert.equal(flow.root.querySelector('.next-scene').getAttribute('src'), SCENES['eng.flow.takt']);
   assert.match(flow.text('.next-line'), /5 cards$/);
@@ -161,6 +161,9 @@ test('page: a lesson he is halfway says the card he is at; the card and the coun
   const ids = meta.parts['eng.flow.takt'];
   const { text } = await page('eng.flow', lessonsState('eng', { 'eng.flow.takt': { opened: 5, parts: { [ids[0]]: { ts: 5, ok: true }, [ids[1]]: { ts: 6, ok: true } } } }));
   assert.equal(text('.next-label'), `Ga verder, kaart 3 van ${ids.length}`);
+  // a part done out of order (an older version, another device): the card it opens at, not a count
+  const gap = await page('eng.flow', lessonsState('eng', { 'eng.flow.takt': { opened: 5, parts: { [ids[0]]: { ts: 5, ok: true }, [ids[2]]: { ts: 6, ok: true } } } }));
+  assert.equal(gap.text('.next-label'), `Ga verder, kaart 2 van ${ids.length}`);
   const half = await page('eng.flow', lessonsState('eng', passedAll(meta.topics.flatMap((x) => x.levels.slice(0, 2)))));
   assert.equal(half.root.querySelector('.module-done').children[0].textContent, '8 van 16');
   assert.match(half.text('.next-line'), /Gevorderd/);
@@ -194,6 +197,7 @@ test('page: "About this module" fills at the first opening with the phase, the t
   await tick(50);
   for (const sel of ['.module-phase', '.module-intro-start', '.module-field', '.field-film .film-btn']) assert.ok(body.querySelector(sel), sel);
   assert.equal(body.querySelectorAll('.module-intro-p').length, 3);
+  assert.ok([...body.children].at(-1).className.includes('module-intro-text'), 'the text comes in later, so it stands under what he can tap');
   assert.equal(introSeen(app.state, 'pm.plan'), true, 'a text is seen once opened');
   assert.equal(root.querySelectorAll('.btn-primary').length, 0);
   head.click();
@@ -209,6 +213,23 @@ test('page: a module with an intro film keeps the row on top until the film has 
   root.querySelector('.module-about').querySelector('.ch-head').click();
   assert.ok(root.querySelector('.film-step'));
   assert.equal(introSeen(app.state, 'eng.machining'), false);
+});
+
+test('page: back from a lesson with nothing finished the chapter he left is open; after a finished lesson the next one is', () => {
+  const { app } = fakeApp();
+  const draw = (state = app.state) => { app.state = state; const root = fakeRoot(); const leave = renderModule(app, { subject: 'eng', moduleId: 'eng.flow' }, root); return { root, leave, open: [...root.querySelectorAll('.topic-row')].map((c) => c.classList.contains('is-open')).indexOf(true) }; };
+  const a = draw();
+  assert.equal(a.open, 0);
+  assert.ok(!app.land, 'a first visit starts at the top');
+  a.root.querySelectorAll('.topic-row')[2].querySelector('.ch-head').click();
+  a.leave();
+  const b = draw();
+  assert.equal(b.open, 2);
+  assert.equal(app.land.el.className, 'topics chapters');
+  b.leave();
+  app.land = null;
+  assert.equal(draw(lessonsState('eng', { 'eng.flow.takt': { passed: 5 } })).open, 1, 'the chapter of the next lesson');
+  assert.equal(app.land, null, 'and at the top');
 });
 
 test('page: a damaged stored course draws the page of a new learner', async () => {

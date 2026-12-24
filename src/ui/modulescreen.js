@@ -7,7 +7,7 @@ import { ico } from './icons.js';
 import { metaOf, fieldOf, ALL_SUBJECTS, isComing, topicsOf, isRetiring, partsOf, placeOf, hasBank, loadIntroTexts } from '../content/courses/index.js';
 import { phaseOf } from '../content/courses/maps/index.js';
 import { STRINGS } from '../i18n.js';
-import { introSeen, markIntroSeen, introTextOf, levelsDone, partsDone, nextLesson, dueSkipped } from '../core/course.js';
+import { introSeen, markIntroSeen, introTextOf, levelsDone, nextPart, nextLesson, dueSkipped } from '../core/course.js';
 import { pathModel, chapters, lessonsOf, openLesson, fold } from './pathmap.js';
 import { filmStep, introFilm, closeFilms, filmButton } from './film.js';
 import { guideIntro, guideIntroSeen, unlockBadgeToast } from './flairui.js';
@@ -91,10 +91,12 @@ function aboutRow(app, meta, model, { ken = true } = {}) {
           text: blurb,
           onSeen: () => { app.setState(markIntroSeen(app.state, meta.id)); guideIntroSeen(guide); },
         }))
-        : textIntro(app, meta, model),
+        : null,
       model.field ? h('p', { class: 'module-field muted small' }, model.field.title[app.lang] || model.field.title.en) : null,
       model.fieldFilm ? h('div', { class: 'field-film' },
         filmButton(app, model.fieldFilm, null, { video: true, labelKey: 'fieldFilmWatch', text: () => h('p', { class: 'muted small' }, model.field.blurb[app.lang] || model.field.blurb.en) })) : null,
+      // last: it grows when its text has loaded, and nothing he can tap may move by that
+      model.hasIntro ? null : textIntro(app, meta, model),
     ].filter(Boolean));
   };
   return fold({
@@ -112,15 +114,16 @@ function aboutRow(app, meta, model, { ken = true } = {}) {
 // Seen: the film played, the text opened. Who has finished lessons of a module with a text needs no introduction on top.
 export const aboutSeen = (state, meta) => introSeen(state, meta.id) || (!introFilm(meta) && levelsDone(state, meta).done > 0);
 
-// What the large card opens. A lesson: { kind: 'lesson', lessonId, done, total } (its cards). Every lesson finished:
-// the first level test that is open and not passed, else the questions of this module that are due, else nothing.
+// What the large card opens. A lesson: { kind: 'lesson', lessonId, done, total } (its cards; done: the ones before the
+// card it opens at). Every lesson finished: the first level test that is open and not passed, else the questions of
+// this module that are due, else nothing.
 export function nextStep(app, meta) {
   const { state } = app;
   const lessonId = nextLesson(state, meta);
   if (lessonId) {
     const ids = partsOf(meta, lessonId);
-    const done = ids ? partsDone((((state.courses || {})[meta.subject]) || {}).lessons || {}, lessonId, ids) : 0;
-    return { kind: 'lesson', lessonId, done: ids && done < ids.length ? done : 0, total: ids ? ids.length : 0 };
+    const done = ids ? nextPart((((state.courses || {})[meta.subject]) || {}).lessons || {}, lessonId, ids) : 0;
+    return { kind: 'lesson', lessonId, done, total: ids ? ids.length : 0 };
   }
   const test = !isRetiring(meta) && topicsOf(meta) && hasBank(meta.id) ? levelTests(state, meta).find((x) => x.open && !x.passed) : null;
   const due = dueSkipped(state, meta.subject, app.today()) ? [] : moduleSession(app, meta.subject, meta.id);
@@ -184,6 +187,8 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   const parts = screenParts(meta);
   const { done, total } = levelsDone(app.state, meta);
   const loaded = lessonsOf(app, meta);
+  // Back from a lesson or a test with nothing new finished: the chapter and the place he left. Else the next lesson.
+  const left = app.modulePlace && app.modulePlace.moduleId === meta.id && app.modulePlace.done === done ? app.modulePlace : null;
 
   // The look back: the first time the page opens after a level test opens, one sheet at a time. Marked shown at once,
   // so a redraw never shows it a second time. It has the one filled button of the page.
@@ -203,6 +208,19 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   // One wolf on the page: while the look back shows, Ken stands there and not at the introduction.
   const about = aboutRow(app, meta, model, { ken: !pending });
   const seen = aboutSeen(app.state, meta);
+  const path = parts.path ? chapters(app, meta, model, loaded, left ? left.chapter : undefined) : null;
+  const book = h('div', { class: 'module-book' },
+    seen ? null : about,
+    path,
+    parts.list ? lessonList(app, meta) : null,
+    seen ? about : null,
+    comingTopicsList(app, meta),
+    moduleDrills(app, meta),
+    parts.path ? knownSection(app, meta) : null,
+    parts.tests ? levelTestRows(app, meta) : null,
+    spokenRow(app, meta),
+    parts.medal ? moduleEnd(app, meta) : null,
+    moduleCases(app, meta, FROM_MODULE));
   root.append(h('main', { class: 'screen module-screen' },
     h('header', { class: 'module-head' },
       h('button', { type: 'button', class: 'icon-btn lesson-back', 'data-back': '', 'aria-label': t('backToCourse'), onclick: () => app.setSubject(meta.subject) }, ico('chevron-left')),
@@ -211,18 +229,14 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
         model.titleEn ? h('p', { class: 'term-en module-en-line', lang: 'en', 'aria-hidden': 'true' }, model.titleEn) : null),
       h('p', { class: 'module-done' }, h('span', { 'aria-hidden': 'true' }, t('partLine', done, total)), h('span', { class: 'sr' }, t('moduleDoneSr', done, total)))),
     h('div', { class: 'module-side' }, sheet, nextCard(app, meta, loaded)),
-    h('div', { class: 'module-book' },
-      seen ? null : about,
-      parts.path ? chapters(app, meta, model, loaded) : null,
-      parts.list ? lessonList(app, meta) : null,
-      seen ? about : null,
-      comingTopicsList(app, meta),
-      moduleDrills(app, meta),
-      parts.path ? knownSection(app, meta) : null,
-      parts.tests ? levelTestRows(app, meta) : null,
-      spokenRow(app, meta),
-      parts.medal ? moduleEnd(app, meta) : null,
-      moduleCases(app, meta, FROM_MODULE))));
-  // Leaving the screen closes an open film, as in a lesson.
-  return () => closeFilms();
+    book));
+  const anchor = path || book;
+  if (left) app.land = { el: anchor, top: left.top };
+  // Leaving the screen closes an open film, as in a lesson, and keeps where he was: measured from the chapters, as the
+  // look back and an introduction not seen yet do not stand above them the next time.
+  return () => {
+    closeFilms();
+    const open = path && path.querySelector('.chapter.is-open .ch-panel');
+    app.modulePlace = { moduleId: meta.id, done, chapter: open ? open.getAttribute('id').replace('chapter-', '') : null, top: anchor.getBoundingClientRect ? anchor.getBoundingClientRect().top : 0 };
+  };
 }

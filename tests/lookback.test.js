@@ -84,3 +84,16 @@ test('nl and en carry the same new keys, calm and without exclamation marks', ()
     assert.ok(String(t('lookBackIntro', 'X')).includes('X'));
   }
 });
+
+test('the sheet keeps the room of its picture before that has loaded: the shape in the stylesheet is the shape of the file', async () => {
+  const { readFileSync } = await import('node:fs');
+  const [, w, h] = /\.look-back-wolf \.guide \{ aspect-ratio: (\d+) \/ (\d+); \}/.exec(readFileSync(new URL('../styles.css', import.meta.url), 'utf8'));
+  const src = lookBackSheet({ t: translator('nl'), state: defaultState() }, { moduleId: 'x', level: 1 }).querySelector('.guide').getAttribute('src');
+  const f = readFileSync(new URL(`../${src}`, import.meta.url));
+  const at = f.indexOf('VP8');
+  const kind = f.toString('latin1', at, at + 4);
+  const size = kind === 'VP8X' ? [f.readUIntLE(at + 12, 3) + 1, f.readUIntLE(at + 15, 3) + 1]
+    : kind === 'VP8L' ? [(f.readUInt32LE(at + 9) & 0x3fff) + 1, ((f.readUInt32LE(at + 9) >> 14) & 0x3fff) + 1]
+      : [f.readUInt16LE(at + 14) & 0x3fff, f.readUInt16LE(at + 16) & 0x3fff];
+  assert.deepEqual([Number(w), Number(h)], size);
+});

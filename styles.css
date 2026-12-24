@@ -1411,7 +1411,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
    The ring in the page colour keeps it apart from what passes under it. */
 .btn-chunky.trail-go, .btn.opener-begin { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
 .trail-stop { scroll-margin-bottom: 84px; }
-/* v18 T2: the topic test's stop under the flag, and the level test rows. */
+/* v18 T2: the practice test rows. */
 .tests { display: flex; flex-direction: column; gap: 8px; }
 .tests .topic-title { margin: 0; }
 .test-rows { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
@@ -1620,14 +1620,14 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .module-names { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
 .module-done { flex: none; margin: 0; min-height: 44px; display: flex; align-items: center; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .module-side, .module-book { display: flex; flex-direction: column; min-width: 0; }
-.module-next { display: block; width: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
+.module-next { display: flex; flex-direction: column; min-height: calc(100px + 11.5em); width: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
 button.module-next { cursor: pointer; transition: border-color var(--motion-fast) var(--ease-standard); }
 @media (hover: hover) { button.module-next:hover { border-color: var(--accent); } }
 .module-next:focus-visible, .ch-head:focus-visible, .ls-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.next-scene { display: block; width: 100%; height: 140px; object-fit: cover; background: var(--line); }
-/* Room for a title of two lines, so the page does not move when the title comes in; the same for a lesson's row. */
+.next-scene { flex: 1 0 auto; display: block; width: 100%; height: 100px; object-fit: cover; background: var(--line); }
+/* The card keeps its height and the painting takes what the text leaves, so nothing under it moves when the title
+   comes in and no strip stays empty. A lesson's row keeps room for a title of two lines. */
 .next-text { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; }
-.next-lesson .next-text { min-height: 8.75em; }
 .next-label, .next-line { font-size: var(--text-sm); line-height: 1.4; color: var(--muted); }
 .next-title { min-height: 1.25em; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.25; letter-spacing: var(--tracking-tight); color: var(--heading); overflow-wrap: anywhere; }
 .next-review { align-self: center; }
@@ -1637,8 +1637,10 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
 .ch-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 4px; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .ch-n { flex: none; width: 24px; display: flex; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 500; line-height: 1; color: var(--accent); }
 .ch-n .ico { width: 20px; height: 20px; }
-.ch-name { flex: 1; min-width: 0; font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; line-height: 1.2; letter-spacing: normal; color: var(--heading); overflow-wrap: anywhere; }
+.ch-name { flex: 1; min-width: 0; font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; line-height: 1.2; letter-spacing: normal; color: var(--heading); overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 5 4; }
 .ch-bars { flex: none; width: 64px; display: flex; gap: 4px; }
+/* A narrow phone with large text: the room goes to a long word in the name. */
+@media (max-width: 399px) { .chapter .ch-head { gap: 8px; } .ch-bars { width: 48px; } }
 .ch-bars i { flex: 1; height: 6px; border-radius: 4px; background: var(--mark-off); }
 .ch-bars i.on { background: var(--accent); }
 .ch-more { flex: none; display: flex; color: var(--muted); transition: transform var(--motion-base) var(--ease-standard); }
@@ -1668,11 +1670,15 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
 .about-body > * { margin: 0; }
 /* Under the chapters: quiet, one below the other. */
 .module-book > :not(.chapter):not(.chapters) { margin: 0; padding: 16px 4px; border-top: 1px solid var(--border-subtle); }
-.module-book .test-chip { padding: 8px 0; margin-right: 12px; border: 0; background: none; color: var(--accent-dark); text-align: left; white-space: normal; }
-.module-book .test-chip.locked { color: var(--muted); }
-.module-book .test-rows { gap: 0 8px; }
-.module-book .test-chip { min-width: 44px; }
-.module-book .topic-tests { flex-direction: column; }
+/* The level tests two by two, the topic tests one below the other; the tick stands behind the name. */
+.module-book .test-chip { width: 100%; justify-content: flex-start; padding: 8px 0; border: 0; background: none; color: var(--accent-dark); text-align: left; white-space: normal; }
+.module-book .test-chip.locked { display: block; padding: 12px 0; color: var(--muted); }
+.module-book .test-chip.locked .muted { white-space: nowrap; }
+.module-book .test-chip .ico { order: 1; }
+.module-book .test-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.module-book .topic-tests { grid-template-columns: minmax(0, 1fr); }
+/* The hard cases stand on the page like the rest, not in a card around a card. */
+.module-book > .case-block.case-block { background: none; border-width: 1px 0 0; border-radius: 0; box-shadow: none; }
 /* The check's button comes when its questions are counted: its room is kept. */
 .module-book .known-item:empty { display: block; min-height: 44px; }
 
@@ -1787,7 +1793,7 @@ button.theme-row { cursor: pointer; }
   .screen.module-screen { max-width: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 40px; align-items: start; align-content: start; }
   .module-screen > .module-head { grid-column: 1 / -1; }
   .module-side { position: sticky; top: 24px; }
-  .next-scene { height: 280px; }
+  .module-next { min-height: calc(220px + 11.5em); }
   .ls-row { min-height: 4em; }
 }
 /* the kernzin (17 Nov): the lesson in one line, above the reading or the film */
@@ -1944,13 +1950,11 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* End of charts */
 .film-end { margin: 16px 0 0; }
 .film-end .film-btn { width: auto; font-size: var(--text-sm); }
-/* A topic path with four levels, the flag and a test stop is 20 px too wide at 320 px: trim the cells and lines there. */
 
 /* ---- Micro lessons (a lesson in 3 to 8 short parts) ----
    Rendered at the end state; the animation only runs from the start values, so reduced motion
    (which kills animation above) loses nothing. */
 
-/* The path stop with some, not all, micro lessons done: a thin ring and "3/6" under the level. */
 .lesson-parts { margin-left: auto; }
 /* Film cleanup (10 Dec): the text introduction of a module without an intro film. */
 .module-intro-p { margin: 0 0 8px; line-height: 1.55; }
@@ -2041,6 +2045,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* Look Task 8: look back */
 .look-back { display: flex; align-items: flex-end; gap: 16px; margin: 0 0 16px; padding: 16px; background: var(--card, var(--bg)); border: 1px solid var(--hairline, var(--border)); border-radius: 14px; }
 .look-back-wolf { flex: none; line-height: 0; }
+/* Ken's room before his picture is there: else the words re-wrap and the page under the sheet moves. */
+.look-back-wolf .guide { aspect-ratio: 313 / 480; }
 .look-back-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .look-back-level { margin: 0; font-size: var(--text-base); line-height: 1.5; font-weight: 500; color: var(--muted); }
 .look-back-line { margin: 0; font-size: var(--text-md); line-height: 1.5; color: var(--heading, var(--ink)); overflow-wrap: anywhere; }
