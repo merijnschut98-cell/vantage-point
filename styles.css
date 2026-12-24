@@ -148,6 +148,10 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--heading); font-weigh
   border-bottom: 1px solid var(--border-subtle);
 }
 .brand { display: flex; gap: 8px; align-items: center; color: var(--heading); }
+/* A subject's header holds the way back, a title and the streak: on a narrow phone or with large text the
+   streak goes to its own line, on the right. */
+.top.subject-top { flex-wrap: wrap; row-gap: 0; }
+.subject-top .streak { margin-left: auto; }
 .brand-mark { width: 30px; height: 30px; display: block; flex: none; }
 .mark-dark { display: none; }
 :root[data-theme="dark"] .mark-light { display: none; }
@@ -271,7 +275,7 @@ h1.round-title { margin: 0; }
 .segmented { display: flex; flex-wrap: wrap; background: var(--line); border-radius: var(--radius-md); padding: 4px; gap: 4px; }
 .segmented button {
   flex: 1; border: 0; background: transparent; padding: 8px; border-radius: var(--radius-sm); font-weight: 500; cursor: pointer; min-height: 44px;
-  color: var(--muted); transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+  color: var(--ink-2); transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
 }
 .segmented button.on { background: var(--card); color: var(--heading); font-weight: 600; box-shadow: var(--shadow-card); }
 .segmented button:disabled { opacity: 0.5; cursor: default; }
@@ -1505,6 +1509,10 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .opener-card .opener-plain { display: flex; flex-direction: column; gap: 8px; }
 .opener-card .guide-say { font-size: var(--text-base); }
 .opener-begin { margin-top: 12px; }
+/* The one button of a lesson's introduction stays on the screen: a long trail or large text scrolls behind it.
+   The ring in the page colour keeps it apart from what passes under it. */
+.btn-chunky.trail-go, .btn.opener-begin { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
+.trail-stop { scroll-margin-bottom: 84px; }
 .path-stub { margin-top: 12px; padding-left: 4px; font-size: var(--text-xs); color: var(--muted); }
 .path-flag { margin-top: 12px; padding-left: 4px; display: inline-flex; align-items: center; color: var(--accent-dark); }
 .path-flag .ico-check { width: 0.9em; height: 0.9em; margin-left: -4px; }

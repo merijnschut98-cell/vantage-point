@@ -252,6 +252,17 @@ const SCREENS = [
       check(v === 1, `one way on, the quiet arrow (${v})`);
     },
   },
+  {
+    // The practice test of a module: its first question.
+    name: 'practice-test',
+    setup: async (page) => {
+      await seed(page, stateOf({ basis: true }));
+      await page.evaluate(([m]) => window.__app.go('test', { subject: 'eng', moduleId: m, testId: `${m}/level/1` }), [MODULE]);
+      await page.locator('.test-start').click();
+      await page.locator('.quiz-q').first().waitFor();
+    },
+  },
+  { name: 'account', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('settings')); await page.locator('.version-now', { hasText: /\w/ }).waitFor(); } },
   { name: 'module-lookback', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(([m]) => window.__app.go('module', { subject: 'eng', moduleId: m }), [MODULE]); await page.locator('.look-back').waitFor(); } },
   {
     name: 'badges',
@@ -299,6 +310,50 @@ const SCREENS = [
   },
 ];
 
+// Text against the colour it stands on (WCAG AA: 4.5, large text 3). Text in a drawing, over a painting or a gradient,
+// on a disabled control or out of sight is not measured.
+const contrastFaults = () => {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  const rgba = (colour) => { g.clearRect(0, 0, 1, 1); g.fillStyle = colour; g.fillRect(0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const over = (top, under) => [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3]));
+  const lum = (c) => c.slice(0, 3).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : (((v / 255) + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const out = new Set();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement;
+    if (!/[\p{L}\p{N}]/u.test(n.nodeValue) || !el || el instanceof SVGElement || el.closest('.sr, .reel-card[aria-hidden], .deck-peek, .start-hero, :disabled, [aria-disabled="true"], script, style')) continue;
+    if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    const r = range.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1 || r.right <= 0 || r.left >= window.innerWidth) continue;
+    const layers = [];
+    let opacity = 1;
+    let painted = false;
+    for (let a = el; a; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      opacity *= parseFloat(s.opacity);
+      if (layers.length && layers[layers.length - 1][3] === 1) continue;
+      if (s.backgroundImage !== 'none') painted = true;
+      const bg = rgba(s.backgroundColor);
+      if (bg[3] > 0) layers.push(bg);
+    }
+    if (painted) continue;
+    const bg = layers.reverse().reduce((under, top) => over(top, under), [255, 255, 255]);
+    const style = getComputedStyle(el);
+    const ink = rgba(style.color);
+    const fg = over([ink[0], ink[1], ink[2], ink[3] * opacity], bg);
+    const [hi, lo] = [lum(fg), lum(bg)].sort((a, b) => b - a);
+    const ratio = (hi + 0.05) / (lo + 0.05);
+    const px = parseFloat(style.fontSize);
+    const need = px >= 24 || (px >= 18.66 && Number(style.fontWeight) >= 700) ? 3 : 4.5;
+    if (ratio < need - 0.05) out.add(`${ratio.toFixed(2)} < ${need}: ${el.tagName.toLowerCase()}.${String(el.getAttribute('class') || '').split(' ')[0]} "${n.nodeValue.trim().slice(0, 30)}"`);
+  }
+  return [...out];
+};
+
 async function run(browser, server, out, size, scheme, screen) {
   const tag = `${screen.name} ${size.w}x${size.h} ${scheme}`;
   const errors = [];
@@ -327,6 +382,8 @@ async function run(browser, server, out, size, scheme, screen) {
     check(m.guides.every((g) => g.l >= 0 && g.r <= size.w), `a guide picture crosses the screen edge ${JSON.stringify(m.guides)}`);
     check(m.bubbles.length <= 1, `${m.bubbles.length} bubbles visible, at most one`);
     check(m.guides.every((g) => g.loaded), 'a guide picture did not load');
+    const faint = await page.evaluate(contrastFaults);
+    check(!faint.length, `low contrast: ${faint.join('; ')}`);
     if (screen.extra) await screen.extra(page, check);
     await page.screenshot({ path: `${out}/${screen.name}-${size.w}-${scheme}.png`, fullPage: true });
   } catch (e) {
@@ -638,7 +695,61 @@ async function settingsCheck(page, lang, check) {
   check(!bad.length, bad.join('; '));
 }
 
+// All text at k times its size, as Android's font size does: every element's own size, so pixel, rem and token sizes grow alike.
+const scaleText = (page, k) => page.evaluate((k) => {
+  const all = [...document.querySelectorAll('body, body *')];
+  const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+  all.forEach((e, i) => e.style.setProperty('font-size', `${sizes[i] * k}px`, 'important'));
+}, k);
+
+// The header of a subject home with all it can hold (a title, a long streak, freezes): nothing sticks out.
+async function headerCheck(page, lang, check) {
+  for (const rank of [1, 3]) {
+    await seed(page, { onboarded: true, ui: { subject: 'speak' }, settings: { lang }, streak: { count: 128, lastDay: new Date().toISOString().slice(0, 10) }, freezes: 2, titles: { speak: { rank, ts: 1 } } });
+    for (const k of [1, 1.3]) for (const w of [320, 360, 412]) {
+      await page.setViewportSize({ width: w, height: 740 });
+      await page.evaluate(() => window.__app.go('home')); // drawn afresh: no scaled sizes are left over
+      await page.locator('header.top .title-tag').waitFor();
+      if (k !== 1) await scaleText(page, k);
+      const over = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const top = document.querySelector('header.top');
+        const right = Math.max(...[...top.querySelectorAll('*')].map((e) => e.getBoundingClientRect().right));
+        return Math.round(Math.max(right - (document.documentElement.clientWidth - 16), document.documentElement.scrollWidth - document.documentElement.clientWidth, top.scrollWidth - top.clientWidth));
+      });
+      check(over <= 0, `the header is ${over} px too wide at ${w} px, text ${k}, title ${rank}`);
+    }
+  }
+}
+
+// The one button of a lesson's introduction (the trail, the level opener) is on the screen without a scroll, on a
+// 360x740 phone, also for the longest trail and with large text.
+async function beginCheck(page, lang, check) {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const onScreen = async (sel, what) => {
+    for (const k of [1, 1.3]) {
+      if (k !== 1) await scaleText(page, k);
+      const r = await page.locator(sel).evaluate((b) => { const q = b.getBoundingClientRect(); const hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return { top: Math.round(q.top), bottom: Math.round(q.bottom), own: !!hit && b.contains(hit) }; });
+      check(r.top >= 0 && r.bottom <= 740 && r.own, `the button of ${what} is not on the screen, text ${k} (${JSON.stringify(r)})`);
+    }
+  };
+  for (const [moduleId, lessonId] of [['eng.maintenance', 'eng.maintenance.pmreview'], ['world.money', 'world.money.burden'], ['eng.lines', 'eng.lines.risk']]) {
+    const { subject } = metaOf(moduleId);
+    await seed(page, { onboarded: true, ui: { subject }, settings: { lang } });
+    await page.evaluate((p) => window.__app.go('lesson', p), { subject, moduleId, lessonId });
+    await page.locator('.trail-go, .opener-begin').first().waitFor();
+    if (await page.locator('.opener-begin').count()) {
+      await onScreen('.opener-begin', `the opener of ${lessonId}`);
+      await page.locator('.opener-begin').click();
+    }
+    await page.locator('.trail-go').waitFor();
+    await onScreen('.trail-go', `the trail of ${lessonId}`);
+  }
+}
+
 const PHONE_CHECKS = [
+  { name: 'begin button on screen', run: beginCheck },
+  { name: 'subject header fits', run: headerCheck },
   { name: 'settings text 150%', run: settingsCheck },
   ...PICTURE_LESSONS.map((l) => ({ name: `picture-text ${l.lessonId} (${l.kinds.join(', ')})`, run: (page, lang, check) => pictureCheck(page, l, lang, check) })),
   { name: 'end-at-top pm.land.savings (step by step)', run: endCheck, deckOnly: [MODULE] }, // that flow is what a module switched off gets
@@ -675,26 +786,29 @@ fs.mkdirSync(out, { recursive: true });
 const server = await startServer();
 const browser = await playwright.chromium.launch();
 const all = [];
+// LOOK_ONLY=<regex> runs only the screens, checks and deck cards whose name matches, while working on one of them.
+const only = process.env.LOOK_ONLY ? new RegExp(process.env.LOOK_ONLY) : null;
+const wanted = (name) => !only || only.test(name);
 const DESKTOP = { w: 1280, h: 800 };
 let seenScreens = 0;
-for (const size of [...SIZES, DESKTOP]) for (const scheme of SCHEMES) for (const screen of SCREENS.filter((s) => size !== DESKTOP || s.desktop)) {
+for (const size of [...SIZES, DESKTOP]) for (const scheme of SCHEMES) for (const screen of SCREENS.filter((s) => (size !== DESKTOP || s.desktop) && wanted(s.name))) {
   const r = await run(browser, server, out, size, scheme, screen);
   seenScreens += 1;
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
 // Every kind of picture the app has is measured: a new kind needs a lesson in PICTURE_LESSONS.
-if (seenScreens < SCREENS.length * SIZES.length * SCHEMES.length) all.push(`only ${seenScreens} screens were looked at`);
+if (!only && seenScreens < SCREENS.length * SIZES.length * SCHEMES.length) all.push(`only ${seenScreens} screens were looked at`);
 const unmeasured = [...KINDS, 'chart', 'figure'].filter((k) => !PICTURE_LESSONS.some((l) => l.kinds.includes(k)));
 if (unmeasured.length) all.push(`no lesson measures the picture kind(s): ${unmeasured.join(', ')}`);
-for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS) {
+for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS.filter((c) => wanted(c.name))) {
   const r = await phoneCheck(browser, server, lang, one);
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
 server.deckOnly(null);
 // The deck's cards, all at once: each is its own context and takes a few seconds.
-for (const r of await Promise.all(DECK_CARDS.flatMap((c) => [{ w: 360, h: 740, scheme: 'light' }, { w: 412, h: 820, scheme: 'dark' }].map((v) => runDeck(browser, server, out, c, v))))) {
+for (const r of await Promise.all(DECK_CARDS.filter((c) => wanted(`deck ${c.name}`)).flatMap((c) => [{ w: 360, h: 740, scheme: 'light' }, { w: 412, h: 820, scheme: 'dark' }].map((v) => runDeck(browser, server, out, c, v))))) {
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
