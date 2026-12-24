@@ -80,6 +80,7 @@ export default {
       },
       kind: 'all',
       q: 'Een rederij wil met een nieuw boekingssysteem live gaan. Welke van deze scopes kan als MVP dienen? Kies alles wat klopt.',
+      lintOk: 'one module finished completely is the usual misreading of an MVP; the words come from the case in the question',
       options: [
         'Boeking, laadplan, cognossement en factuur voor één route, in een eenvoudige vorm',
         'De boekingsschermen volledig uitgewerkt met opties en rapporten, en nog niets voor laden of factureren',

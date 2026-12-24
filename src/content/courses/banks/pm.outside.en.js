@@ -233,6 +233,7 @@ export default {
       source: { lesson: 'pm.outside.trust', quote: 'Check results, not methods. You can’t judge how a cable was sized, but you can ask' },
       kind: 'all',
       q: 'A supplier delivers the new interface to the patient record. You cannot read code. Which requests fit the rule “check results, not methods”? Select all that apply.',
+      lintOk: 'asking for the reasoning sounds critical, but it is about the method, which the learner cannot judge',
       options: ['Watching a test in which an order from ward 3 travels through the interface to the pharmacy', 'A test report that someone other than the programmer has read and signed', 'Having the programmer walk through the code so that you can judge whether it is well built', 'Seeing that a failure from the test was retested after the fix and now passes', 'Having the programmer explain which design pattern they chose and why', 'A statement from the supplier’s director that the interface meets the standard'],
       answers: ['Watching a test in which an order from ward 3 travels through the interface to the pharmacy', 'A test report that someone other than the programmer has read and signed', 'Seeing that a failure from the test was retested after the fix and now passes'],
       why: 'You check results: a test you watch, a report that a second person has read and signed, and proof that a failure was fixed and retested. How the code is built is method, which you cannot judge, and a director’s statement is an assurance without evidence.',

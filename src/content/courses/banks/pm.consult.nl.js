@@ -58,6 +58,7 @@ export default {
       source: { lesson: 'pm.consult.pricing', quote: 'De opgeschreven lijst van wat je oplevert, en wat niet.' },
       kind: 'all',
       q: 'In een offerte met vaste prijs voor een voedselfabriek staat deze scope: analyse van vullijn 1 en 2, 8 interviews met operators, één schriftelijk rapport en twee workshops van drie uur. Welke latere verzoeken vallen buiten de afgesproken scope? Selecteer alles wat past.',
+      lintOk: 'a new request that only refines the report already owed; the learner has to weigh it against the written scope',
       options: [
         'Vullijn 3 aan de analyse toevoegen',
         'De grafieklabels in het rapport duidelijker maken, omdat de sponsor ze lastig te lezen vond',
@@ -626,6 +627,7 @@ export default {
       source: { lesson: 'pm.consult.thought', quote: 'Een bewering over een probleem waar mensen het oneens mee kunnen zijn.' },
       kind: 'all',
       q: 'Je kiest titels voor artikelen. Welke daarvan geven een standpunt waar klanten het mee oneens kunnen zijn? Selecteer alles wat past.',
+      lintOk: 'a title that sounds like an opinion and that nobody can disagree with, which is the mistake the lesson warns about',
       options: [
         'Wachttijden dalen sneller als de ontslagplanner onder de afdeling valt in plaats van onder het bedbureau',
         'Waarom operational excellence belangrijker is dan ooit in een sector onder druk',
@@ -648,6 +650,7 @@ export default {
       source: { lesson: 'pm.consult.thought', quote: 'gebouwd op je eigen geanonimiseerde cases en begroot als tijd' },
       kind: 'all',
       q: 'Je wilt een artikel schrijven over een project bij een regionaal busbedrijf, het enige in zijn provincie met een elektrische remise. Welke details in je concept maken de klant nog herkenbaar, ook als de naam weg is? Selecteer alles wat past.',
+      lintOk: 'the cause feels like the most private detail, but it points to nobody; the break rosters belong to the case',
       options: [
         'Dat het de enige vervoerder in zijn provincie is met een elektrische remise',
         'Dat de vertrekvertragingen in vijf maanden met ongeveer een derde daalden',

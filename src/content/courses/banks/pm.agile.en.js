@@ -399,6 +399,7 @@ export default {
       source: { lesson: 'pm.agile.flowmetrics', quote: 'It holds for averages over a period, not for a single item.' },
       kind: 'all',
       q: 'A team lead wants to use Little’s law. Which statements are correct? Select all that apply.',
+      lintOk: 'forecasting is what people hope the law does; the lesson says it links averages over a past period',
       options: ['It connects averages over a period, not the duration of one item', 'It needs a roughly stable system: what comes in also goes out', 'At equal throughput, halving the average WIP halves the average cycle time', 'It predicts the end date of next quarter’s backlog', 'It still holds well when the pile of work in progress grows week after week', 'It gives the maximum time any item will take'],
       answers: ['It connects averages over a period, not the duration of one item', 'It needs a roughly stable system: what comes in also goes out', 'At equal throughput, halving the average WIP halves the average cycle time'],
       why: 'Little’s law is a relationship between averages afterwards, for a stable system, and at equal throughput halving the WIP halves the cycle time. It is not a forecasting machine, it fails when the WIP grows substantially, and it says nothing about the longest item.',

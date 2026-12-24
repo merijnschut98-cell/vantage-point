@@ -204,6 +204,7 @@ export default {
       },
       kind: 'all',
       q: 'An insurer must go live before the new tax year, and the date cannot move. Which of these can honestly be counted as scope contingency, to drop if the project runs late? Select all that apply.',
+      lintOk: 'the learner has to see that the law fixes this part of the scope; the premium belongs to the case in the question',
       options: [
         'The premium calculation according to the new tax rules',
         'Automatic reminder letters for unpaid premiums, which staff can send by hand for a few months',
