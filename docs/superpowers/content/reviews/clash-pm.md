@@ -30,7 +30,7 @@ Kinds: 1 two places differ; 2 a sum; 3 an explanation points at a place or fits 
 | 3 | pm.consult r4 | explains a full diary | the option is a large client with a known name | done |
 | 1 | pm.formats 1-2-4-All | a quarter of an hour | lesson: twelve minutes | done |
 | 1 | pm.formats gemba, situation | "without asking or changing anything" | lesson: ask | done |
-| 4 | pm.formats interviews r4 | sponsor's list plus your own names marked wrong | lesson tells you to do that | done, option is now only the sponsor's names |
+| 4 | pm.formats interviews r4 | sponsor's list plus your own names marked wrong | lesson tells you to do that | done, option is now the sponsor's list as given |
 | 1 | pm.formats bank b19 | psychological safety = rules | lesson: the feeling | done |
 | 1 | pm.formats demo length | 30 to 60 minutes | demo lesson: 30 to 45 | done |
 | 1 | pm.outside humility p0 (nl) | "nepbescheidenheid" | lesson and term: "valse bescheidenheid" | done |

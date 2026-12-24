@@ -3493,7 +3493,7 @@ export default {
           options: [
             'Uitvoerders aan de vloer',
             'Een teamleider en een manager',
-            'Alleen de namen die de sponsor op zijn lijst zet',
+            'De lijst van de sponsor, precies zoals hij die geeft',
             'Iemand uit het proces ervoor of erna',
             'Twintig mensen uit dezelfde laag, want dat is sneller',
           ],
