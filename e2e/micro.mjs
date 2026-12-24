@@ -1554,6 +1554,174 @@ export const knownCheckSection = (width, { pass, scheme = 'light', reduced = fal
   return errors;
 };
 
+// "Ophalen" (ui/due.js) as one stack of cards: every kind of question once, one skipped, a wrong first try, a swipe and
+// the arrow, left halfway by the cross, by the phone's back and by a reload, and what each of those keeps.
+export const dueSection = (width, { scheme = 'light', reduced = false, big = false, height = 760, scale = 1, dir = null }) => async ({ browser, server, out }) => {
+  const errors = [];
+  const where = `due ${width} ${scheme}`;
+  const check = (ok, m) => { if (!ok) errors.push(`${where}: ${m}`); };
+  const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference', deviceScaleFactor: scale, hasTouch: true });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${where}: ${e.message}`));
+  const shot = async (name) => { if (!out) return; await cardStill(page); await page.screenshot({ path: `${dir || out}/due-${name}-${width}-${scheme}.png` }); };
+  const top = '.screen.due .deck-top';
+  const tall = async (sel) => { await cardStill(page); const b = await page.locator(sel).first().boundingBox(); check(!!b && b.height >= 44 && b.width >= 44, `${sel} is smaller than 44 px`); };
+  // The questions come from real modules, put in one lesson so that a session holds every kind.
+  const setUp = async (first) => {
+    await page.waitForFunction(() => window.__app);
+    if (big) await page.evaluate(() => {
+      const root = document.documentElement;
+      for (const k of ['2xs', 'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl']) { const v = parseFloat(getComputedStyle(root).getPropertyValue(`--text-${k}`)); if (v) root.style.setProperty(`--text-${k}`, `${v * 1.3}px`); }
+    });
+    await page.evaluate(async (seed) => {
+      const { loadModule, loadPictures } = await import('/src/content/courses/index.js');
+      const get = async (id) => { const [l, n] = id.split('#r'); const m = l.split('.').slice(0, 2).join('.'); const mod = await loadModule(m.split('.')[0], m, 'nl'); return mod.lessons.find((x) => x.id === l).recall[n]; };
+      const recall = await Promise.all(['eng.flow.takt#r0', 'eng.flow.takt#r4', 'eng.quality.tolerance#r5', 'eng.quality.gauges#r1', 'eng.transformers.rating#r5', 'pm.perform.kpis#r3', 'eng.quality.variation#r5'].map(get));
+      const pics = await loadPictures('world.money');
+      const chart = Object.keys(pics).find((k) => pics[k].kind === 'chart');
+      recall.push({ ...recall[0], q: 'Wat lees je uit deze grafiek?', chart });
+      window.__recall = recall;
+      const a = window.__app;
+      a.openModule = () => Promise.resolve({ lessons: [{ id: 'eng.flow.takt', terms: [], recall }] });
+      a.loadPictures = () => Promise.resolve(pics);
+      if (seed) {
+        const y = new Date(Date.now() - 86400000);
+        const due = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+        a.setState({ ...a.state, courseReviews: Object.fromEntries(recall.map((_, i) => [`nl|eng.flow.takt#r${i}`, { box: 1, due, lesson: 'eng.flow.takt', subject: 'eng', lastSure: true }])) });
+      }
+    }, first);
+  };
+  const go = (ids) => page.evaluate((n) => window.__app.go('due', { subject: 'eng', questionIds: n.map((i) => `eng.flow.takt#r${i}`) }), ids);
+  const state = () => page.evaluate(() => { const s = JSON.parse(localStorage.getItem('spraakwater:v1')); return { box: Object.values(s.courseReviews).map((r) => r.box), xp: s.xp, days: Object.values(s.days || {}).reduce((x, y) => x + y, 0), log: s.courses.eng.sessions.map((x) => [x.correct, x.total]) }; });
+  const swipe = async () => {
+    await cardStill(page);
+    const b = await page.locator(top).boundingBox();
+    const y = b.y + Math.min(60, b.height / 2);
+    await page.mouse.move(b.x + b.width * 0.8, y);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width * 0.5, y, { steps: 4 });
+    await page.mouse.move(b.x + 10, y, { steps: 4 });
+    await page.mouse.up();
+  };
+  const tapText = async (sel, text) => {
+    const i = await page.locator(`${top} ${sel}`).evaluateAll((els, x) => els.findIndex((e) => (e.querySelector('.item, .opt-text') || e.childNodes[0]).textContent.trim() === x.trim()), String(text));
+    await page.locator(`${top} ${sel}`).nth(i).click();
+  };
+  const answer = async (n) => {
+    const q = await page.evaluate((i) => window.__recall[i], n);
+    await page.locator(`${top} .fc-front .quiz-q`, { hasText: q.q.trim() }).waitFor();
+    await page.waitForTimeout(80);
+    const kind = q.kind || ('number' in q ? 'num' : 'mc');
+    if (kind === 'mc' || kind === 'best') await tapText('.opt', q.answer);
+    else {
+      if (kind === 'all') for (const a of q.answers) await tapText('.opt-tick', a);
+      if (kind === 'order') for (const x of q.items) await tapText('.order-item', x);
+      if (kind === 'match') for (const [l, r] of q.pairs) { await tapText('.match-col:first-child .match-item', l); await tapText('.match-col:last-child .match-item', r); }
+      if (kind === 'gap') { if (q.choices) await tapText('.gap-chip', q.accept.find((a) => q.choices.includes(a))); else await page.locator(`${top} .gap-input`).fill(q.accept[0]); }
+      if (kind === 'num') await page.locator(`${top} .quiz-num`).fill(String(q.number).replace('.', ','));
+      await noOverflow(page, `${where} ${kind} filled in`, check);
+      await page.locator(`${top} .quiz-check`).click();
+    }
+    await page.locator(`${top} .fc-back`).waitFor();
+    await page.waitForFunction((sel) => { const b = document.querySelector(`${sel} .fc-back`); const next = document.querySelector(`${sel} .reel-next`); return b && !next.hidden; }, top);
+  };
+  try {
+    await page.addInitScript(SKIP_WELCOME);
+    await page.goto(server.base);
+    await setUp(true);
+    await go([0, 1, 2, 3, 4, 5, 6, 7]);
+    await page.locator(`${top} .fc-front`).waitFor();
+    check(await page.locator('.screen.due .btn-primary').count() === 0, 'a filled button next to the answers');
+    check(await page.locator(top).getAttribute('aria-label') === 'Ophalen', 'the card has no name');
+    await tall(`${top} .quiz-skip`);
+    await noOverflow(page, where, check);
+    await shot('question');
+    await swipe(); // no peeking
+    check(await page.locator(`${top} .fc-front`).count() === 1, 'a swipe turned or passed an open question');
+    const wrong = await page.evaluate(() => window.__recall[0].options.find((o) => o !== window.__recall[0].answer));
+    await tapText('.opt', wrong);
+    check(await page.locator(`${top} .quiz-skip`).count() === 0, 'a tried question can still be skipped');
+    await shot('wrong');
+    await answer(0);
+    check(await page.locator(`${top} .fc-back`).evaluate((f) => f.contains(document.activeElement)), 'the turned card has no focus');
+    await tall(`${top} .reel-next`);
+    await noOverflow(page, where, check);
+    await shot('back');
+    await swipe();
+    await page.locator(`${top} .kind-all`).waitFor();
+    check(await page.evaluate((sel) => { const a = document.activeElement; const c = document.querySelector(sel); return a === c || c.contains(a); }, top), 'the focus is not on the new card');
+    await shot('all');
+    // back to the card he turned, and on again: the open question is still there
+    const swipeBack = async () => { await cardStill(page); const b = await page.locator(top).boundingBox(); const y = b.y + 40; await page.mouse.move(b.x + 40, y); await page.mouse.down(); await page.mouse.move(b.x + b.width * 0.5, y, { steps: 4 }); await page.mouse.move(b.x + b.width - 20, y, { steps: 4 }); await page.mouse.up(); };
+    await swipeBack();
+    await page.locator(`${top} .fc-back`).waitFor();
+    check(await page.evaluate((sel) => document.querySelector(sel).contains(document.activeElement), top), 'looking back: the focus is not on the card');
+    check(await page.locator(`${top} .reel-prev:visible`).count() === 0, 'an arrow back on the first card');
+    await noOverflow(page, where, check);
+    await shot('look-back');
+    await swipe();
+    await page.locator(`${top} .kind-all`).waitFor();
+    // the quiet buttons of a long question can be scrolled to and tapped
+    await page.locator(`${top} .quiz-skip`).scrollIntoViewIfNeeded();
+    await tall(`${top} .quiz-skip`);
+    check(await page.locator(`${top} .quiz-skip`).evaluate((b) => { const r = b.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b; }), 'Overslaan lies under something');
+    await shot('all-end');
+    await answer(1);
+    await page.locator(`${top} .reel-next`).click();
+    await page.locator(`${top} .kind-order`).waitFor();
+    // the cross halfway: two are kept, nothing else moved
+    await page.locator('.round-top .icon-btn').click();
+    await page.locator('.screen.due').waitFor({ state: 'detached' });
+    let s = await state();
+    check(JSON.stringify(s) === JSON.stringify({ box: [1, 2, 1, 1, 1, 1, 1, 1], xp: 1, days: 0, log: [[1, 2]] }), `after the cross: ${JSON.stringify(s)}`);
+    // the phone's back does the same
+    await go([2, 3, 4]);
+    await answer(2);
+    await shot('order-back');
+    await page.locator(`${top} .reel-next`).click();
+    await page.locator(`${top} .kind-match`).waitFor();
+    await noOverflow(page, where, check);
+    await shot('match');
+    await page.goBack();
+    await page.locator('.screen.due').waitFor({ state: 'detached' });
+    s = await state();
+    check(s.box[2] === 2 && s.box[3] === 1 && s.log.length === 2, `after back: ${JSON.stringify(s)}`);
+    // the page goes away halfway: kept too
+    await go([3, 4]);
+    await answer(3);
+    await page.reload();
+    await setUp(false);
+    s = await state();
+    check(s.box[3] === 2 && s.box[4] === 1 && s.log.length === 3, `after a reload: ${JSON.stringify(s)}`);
+    // the rest to the end, the last but one skipped
+    await go([4, 5, 6, 7]);
+    await answer(4); await swipe();
+    await page.locator(`${top} .quiz-num`).waitFor();
+    await shot('number');
+    await answer(5); await swipe();
+    await page.locator(`${top} .quiz-kind`).waitFor();
+    await page.locator(`${top} .quiz-skip`).click();
+    await page.locator(`${top} .chart-svg`).waitFor();
+    await noOverflow(page, where, check);
+    await shot('chart');
+    await answer(7);
+    await page.goBack(); // back on the last card shows the result first
+    await page.locator('.due-done.deck-top').waitFor();
+    await page.waitForFunction(() => document.activeElement && document.activeElement.matches('.due-done .card-title'), null, { timeout: 3000 }).catch(() => check(false, 'the result heading has no focus'));
+    s = await state();
+    check(s.box[6] === 1 && s.box[7] === 2 && s.days === 1 && s.xp === 3 + 13, `at the end: ${JSON.stringify(s)}`);
+    check((await page.locator('.due-done').textContent()).includes('+13 XP'), 'the result does not show the XP');
+    check(await page.locator('.screen.due .btn-primary').count() === 0, 'a filled button on the result');
+    await tall('.due-done .due-back');
+    await noOverflow(page, where, check);
+    await shot('result');
+    await page.locator('.due-done .due-back').click();
+    await page.locator('.screen.due').waitFor({ state: 'detached' });
+    check((await state()).xp === 16, 'leaving after the end counted again');
+  } catch (e) { check(false, e.message.split('\n')[0]); await shot('error').catch(() => {}); } finally { await ctx.close(); }
+  return errors;
+};
+
 // The hard cases: both pilots played to the end once at 360 or 412 px. The block on the subject home (locked, then
 // open), a choice confirmed by a drag, a key and the small arrow, nothing about quality before the end, a reload
 // half way, the review, and no sideways scroll. `big`: all text at 130 percent. `offline`: the last part without a network.
@@ -1746,6 +1914,8 @@ export const microSections = [
     { name: `Dit ken ik al at 360 px (${scheme}): not passed, the lessons to open and tomorrow again`, run: knownCheckSection(360, { pass: false, scheme }) },
   ]),
   { name: 'Dit ken ik al at 320 px with text at 130 percent and reduced motion', run: knownCheckSection(320, { pass: true, reduced: true, big: true, height: 640 }) },
+  { name: 'Ophalen as cards at 360 px with text at 130 percent: every kind, skipped, left halfway three ways', run: dueSection(360, { big: true }) },
+  { name: 'Ophalen as cards at 412 px, dark, reduced motion', run: dueSection(412, { scheme: 'dark', reduced: true, height: 892 }) },
   ...[360, 412].map((w) => ({ name: `hard cases at ${w} px: both pilots played to the end, reload half way, the review`, run: caseSection({ width: w }) })),
   { name: 'hard cases at 360 px, dark, English, reduced motion, offline after a reload', run: caseSection({ width: 360, scheme: 'dark', lang: 'en', offline: true, ids: ['pm.case.omstellen'] }) },
   { name: 'hard cases at 360 px with all text at 130 percent', run: caseSection({ width: 360, big: true, ids: ['eng.case.pomphuis'] }) },
