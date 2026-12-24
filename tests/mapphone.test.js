@@ -15,7 +15,7 @@ const CSS = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const phone = pmMap.phone;
 const asMap = { subject: pmMap.subject, ...phone };
 
-// Card content width at a phone viewport, as e2e/mapfit.mjs measures it: 390 -> 324, 320 -> 254.
+// Card content width at a phone viewport, as measured in the app: 390 -> 324, 320 -> 254.
 const CARD = { 390: 324, 360: 294, 320: 254, 430: 364 };
 
 test('the default mapSvg output is pinned (the films depend on it; re-pinned for the DMAIC road, D2)', () => {

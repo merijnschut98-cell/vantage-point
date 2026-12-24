@@ -11,7 +11,6 @@ import { mapFor } from '../src/content/courses/maps/index.js';
 import engMap from '../src/content/courses/maps/eng.js';
 import pmMap from '../src/content/courses/maps/pm.js';
 import { mapSvg, wrapLabel, MAP_OBJECTS } from '../src/ui/subjectmap.js';
-import { homeOrder } from '../src/ui/coursehome.js';
 import { mapStyles } from '../films/_kit/mapscene.mjs';
 import { textUnits } from '../films/_kit/assert.mjs';
 
@@ -72,7 +71,6 @@ test('mapFor: Engineering has its map now, with a phone layout, and no road', ()
   assert.equal(engMap.subject, 'eng');
   assert.deepEqual(engMap.routes || [], []);
   assert.deepEqual(phone.routes || [], []);
-  assert.deepEqual(homeOrder('eng', true), ['next', 'map', 'quick', 'due', 'tracks', 'cases']);
 });
 
 test('both layouts pass checkMap: 26 places, every module once, inside its zone, no overlaps', () => {

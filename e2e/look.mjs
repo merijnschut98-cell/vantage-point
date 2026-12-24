@@ -1,5 +1,5 @@
 // The look on phone sizes (look plan Task 7): 390x844 and 320x640, light and dark. Opens the start screen, a course home
-// (with the standing panel), the Prestaties home with its subject tabs, a lesson part, the lesson end and a module screen with the look-back card, from seeded
+// (its theme cards), the Prestaties home with its subject tabs, a lesson part, the lesson end and a module screen with the look-back card, from seeded
 // localStorage state, and asserts: no horizontal scroll; .bubble and img.guide inside the viewport; at most one .bubble
 // visible per screen; the summit dot inside the hero on the lesson end; the guide images loaded. One screenshot per screen
 // in e2e/out-look/. Prints "ok ..." / "FAIL ..." per check; exits non-zero on any FAIL.
@@ -149,15 +149,23 @@ const choiceIdx = (page) => page.evaluate(async ([moduleId, lessonId]) => {
 
 const SCREENS = [
   { name: 'start', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.screen.start').waitFor(); } },
-  { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.standing').waitFor(); } },
+  { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.subject-page .theme-grid').waitFor(); } },
   {
     // Prestaties: one module open (perf.data) among seven still to come; and the four subject tabs, at every phone width and with larger text.
     name: 'course-perf',
     desktop: true,
-    setup: async (page) => { await seed(page, stateOf({ subject: 'perf' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.map-place').first().waitFor(); },
+    setup: async (page) => { await seed(page, stateOf({ subject: 'perf' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.course-perf .theme-grid').waitFor(); },
     extra: async (page, check) => {
-      check((await page.locator('.map-place.coming[role="img"]').count()) === 7 && (await page.locator('.map-place[role="button"], .map-place[tabindex]').count()) === 1
-        && (await page.locator('.map-place[role="button"][data-module="perf.data"]').count()) === 1, 'the seven coming places are pictures, not buttons; perf.data is the one button');
+      let soon = 0; let open = 0;
+      for (let i = 0; i < await page.locator('.theme-card').count(); i++) {
+        await page.locator('.theme-card').nth(i).click();
+        await page.locator('.theme-back').waitFor(); // half a turn later
+        soon += await page.locator('div.theme-row.is-soon').count();
+        open += await page.locator('button.theme-row').count();
+        await page.locator('.theme-turn').click();
+        await page.locator('.theme-grid').waitFor();
+      }
+      check(soon === 7 && open === 1, `the seven coming modules are rows without a button, perf.data is the one button (${soon}, ${open})`);
       const size = page.viewportSize();
       const widths = size.width < 560 ? (size.width === 390 ? [320, 360, 384, 390, 430] : [320]) : [size.width];
       // Android's font size 1.3 scales the pixel text sizes, so the tokens are scaled here.
@@ -800,7 +808,50 @@ async function beginCheck(page, lang, check) {
   }
 }
 
+// The subject pages, front and every turned card, at 320, 360 and 412 px, plain and with large text: nothing sticks out,
+// no title is cut, every control is 44 px high, and a turned card is not wider than the grid was.
+async function subjectCheck(page, lang, check) {
+  const look = (what) => page.evaluate((w) => {
+    const out = [];
+    const W = innerWidth;
+    if (document.documentElement.scrollWidth > W) out.push(`${w}: sideways scroll ${document.documentElement.scrollWidth - W}`);
+    const main = document.querySelector('.subject-page');
+    for (const e of main.querySelectorAll('h1, h2, .theme-name, .theme-row-name, .strip-title, .strip-kicker, .theme-count, .theme-coming')) {
+      const r = e.getBoundingClientRect();
+      if (r.width && (r.left < 0 || r.right > W + 0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')) out.push(`${w}: "${e.textContent.slice(0, 30)}" is cut`);
+    }
+    for (const b of main.querySelectorAll('.theme-stage button, .subject-next button, .subject-quiet button')) {
+      const r = b.getBoundingClientRect();
+      if (r.height && r.height < 43.5) out.push(`${w}: ${b.className} is ${Math.round(r.height)} px high`);
+    }
+    return [...new Set(out)];
+  }, what);
+  for (const subject of ['eng', 'pm', 'perf', 'world', 'speak']) {
+    await seed(page, { onboarded: true, ui: { subject }, settings: { lang } });
+    for (const k of [1, 1.3]) for (const w of [320, 360, 412]) {
+      await page.setViewportSize({ width: w, height: 740 });
+      await page.evaluate(() => { window.__app.subjectView = null; window.__app.go('home'); });
+      if (!(await page.locator('.subject-page').count())) { check(subject === 'world', `${subject}: no subject page`); continue; } // World knowledge is still hidden
+      if (k !== 1) await scaleText(page, k);
+      const at = `${subject} ${w} px text ${k}`;
+      for (const b of await look(at)) check(false, b);
+      if (subject === 'speak') continue;
+      for (let i = 0; i < await page.locator('.theme-card').count(); i++) {
+        await page.locator('.theme-card').nth(i).click();
+        await page.locator('.theme-back').waitFor();
+        if (k !== 1) await page.evaluate((x) => { for (const e of document.querySelectorAll('.theme-back *')) e.dataset.fs = parseFloat(getComputedStyle(e).fontSize) * x; for (const e of document.querySelectorAll('.theme-back *')) e.style.setProperty('font-size', `${e.dataset.fs}px`, 'important'); }, k);
+        await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
+        for (const b of await look(`${at}, card ${i + 1} turned`)) check(false, b);
+        await page.locator('.theme-turn').click();
+        await page.locator('.theme-grid').waitFor();
+        await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
+      }
+    }
+  }
+}
+
 const PHONE_CHECKS = [
+  { name: 'subject pages fit, front and back', run: subjectCheck },
   { name: 'begin button on screen', run: beginCheck },
   { name: 'subject header fits', run: headerCheck },
   { name: 'settings text 150%', run: settingsCheck },
