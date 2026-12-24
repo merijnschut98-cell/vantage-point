@@ -270,3 +270,12 @@ test('every word of the page exists in both languages', () => {
 test('a coming module is never a button on the card back', () => {
   assert.ok(MODULES.some(isComing));
 });
+
+test('the class names of the page have no older style rule of their own (24 Dec: ".strip" was the progress chart, 52 px high)', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const from = css.indexOf('/* The subject page (24 Dec');
+  const before = css.slice(0, from).replace(/\/\*[\s\S]*?\*\//g, '');
+  const own = new Set([...css.slice(from, css.indexOf('/* Desktop layout (16 Nov).')).matchAll(/\.((?:next-strip|strip-|subject-|theme-)[a-z-]*)/g)].map((m) => m[1]));
+  const shared = new Set(['subject-page', 'subject-map', 'subject-tab', 'subject-bar']);
+  for (const name of own) if (!shared.has(name)) assert.doesNotMatch(before, new RegExp(`\\.${name}(?![\\w-])`), name);
+});

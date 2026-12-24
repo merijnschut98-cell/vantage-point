@@ -89,7 +89,7 @@ export function stripCard(app, { kicker, title, line = null, scene, onOpen = nul
   const titleEl = h('span', { class: 'strip-title' }, title);
   const el = h('section', { class: `course-today subject-next ${cls}`.trim(), ...data },
     h(onOpen ? 'button' : 'div', {
-      class: `strip${onOpen ? ' today-go' : ''}`,
+      class: `next-strip${onOpen ? ' today-go' : ''}`,
       ...(onOpen ? { type: 'button', onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, onOpen()); } } : {}),
     },
     sceneImg('strip-scene', ...scene),
