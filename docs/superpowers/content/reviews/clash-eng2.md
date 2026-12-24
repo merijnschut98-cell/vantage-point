@@ -34,3 +34,6 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | zones, example (safety) | "Cooling with safety system" is one zone, seven zones and six conduits | Text and pre-question: a safety system gets its own zone | 1, 4 | Done, nl and en: eight zones, seven conduits |
 | reporting, model answer | The 24 hours run "since IT got the suspicion" | Text, example and recall 2: from the moment you are aware that it is significant | 1, 4 | Done, nl and en |
 | patchlevel, zones, incident (nl) | "het HMI", "een puur IT-aanpak", "herstelsoefening" | "de HMI" elsewhere | 1 | Done |
+| **eng.industry40** | | | | |
+| dqrules, recall | The question gives no percentages | The explanation used "the 90% of the weakest check" as if given | 3 | Done, nl and en: introduced as an example |
+| bank b6 | Option: extend the list of reason codes | Explanation rejected "a faster counter", which is no option | 3 | Done, nl and en |
