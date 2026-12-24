@@ -622,7 +622,7 @@ export default {
         'A chain test across the systems before the UAT started',
       ],
       answer: 'Scenarios from awkward cases in daily work, next to the simple ones',
-      why: 'A UAT that passes only straightforward cases proves little about real work. Scenarios taken from awkward situations, such as shortages, returns or holds, are where the system gets tested. More scripts of the same kind, or tests by the partner, would repeat the gap.',
+      why: 'A test with only simple cases proves little about real work. It is with a shortage, a return or a blocked order that you see whether the system can cope. More scripts of the same kind, or the same scripts run by the partner, leave those awkward cases untested again.',
     },
     {
       id: 'b32',
@@ -641,7 +641,7 @@ export default {
         'The owner of the warehouse process, who confirms the agreed criteria were met',
       ],
       answer: 'The owner of the warehouse process, who confirms the agreed criteria were met',
-      why: 'Sign-off is the formal acceptance by the people who own the process and live with the result. The project lead, the partner and IT all have a stake, but none of them owns the warehouse process, and the partner’s acceptance of its own work proves nothing.',
+      why: 'Whoever is in charge of the warehouse process will work with the result every day and knows whether it is good enough. That is why that person signs (the sign-off). The project lead and IT are not responsible for this process. And the partner would be approving its own work, which proves nothing.',
     },
     {
       id: 'b33',
@@ -660,7 +660,7 @@ export default {
         'The logo on the screen is outdated, a fault the director is angry about',
       ],
       answer: 'Customers cannot pay by card, and this shop does not accept cash',
-      why: 'Without payment the shop cannot sell anything, and there is no other way. So that fault has to go before you start. With the receipt and the daily report the work goes on with a workaround: annoying, but not blocking. How angry somebody is does not count: an old colour stops no customer.',
+      why: 'Without payment the shop cannot sell anything, and there is no other way. So that fault has to go before you start. With the receipt and the daily report the work goes on with a workaround: annoying, but not blocking. How angry somebody is does not count: an old logo stops no customer.',
     },
     {
       id: 'b34',
@@ -698,7 +698,7 @@ export default {
         'Letting the key users add scripts freely during the test, from whatever they come across by chance',
       ],
       answer: 'Linking each test script to the requirements it tests, so a requirement without one stands out',
-      why: 'When every scenario links back to requirements, a list of Musts against scenarios shows at once which Must has no test, before the test starts. The partner’s system test checks its own configuration, not what the users need. A second round of the same scripts repeats the gap, and scripts added on the fly give no overview.',
+      why: 'Put the requirements next to the scripts that test them and you see beforehand which requirement has no script. The partner’s system test shows whether its settings work, not whether every user requirement is covered. Running the same scripts again misses the same requirement, and scripts added along the way depend on chance.',
     },
     {
       id: 'b36',

@@ -625,7 +625,7 @@ export default {
         'Een ketentest over de systemen heen voordat de UAT begon',
       ],
       answer: 'Scenario’s uit lastige gevallen in het dagelijkse werk, naast de eenvoudige gevallen',
-      why: 'Een UAT die alleen rechttoe-rechtaan gevallen laat slagen bewijst weinig over het echte werk. Scenario’s uit lastige situaties, zoals tekorten, retouren of blokkades, zijn waar het systeem echt wordt getest. Meer scripts van dezelfde soort, of tests door de partner, herhalen het gat.',
+      why: 'Een test met alleen eenvoudige gevallen bewijst weinig over het echte werk. Juist bij een tekort, een retour of een geblokkeerde order blijkt of het systeem het aankan. Meer scripts van dezelfde soort, of dezelfde scripts door de partner, laten die lastige gevallen opnieuw liggen.',
     },
     {
       id: 'b32',
@@ -644,7 +644,7 @@ export default {
         'De eigenaar van het magazijnproces, die bevestigt dat de criteria zijn gehaald',
       ],
       answer: 'De eigenaar van het magazijnproces, die bevestigt dat de criteria zijn gehaald',
-      why: 'Sign-off is de formele acceptatie door de mensen die het proces bezitten en met het resultaat leven. De projectleider, de partner en IT hebben allemaal belang, maar geen van hen bezit het magazijnproces, en dat de partner zijn eigen werk accepteert bewijst niets.',
+      why: 'Wie het magazijnproces in handen heeft, werkt straks elke dag met het resultaat en weet of het goed genoeg is. Daarom tekent die persoon (de sign-off). De projectleider en IT zijn niet verantwoordelijk voor dit proces. En de partner zou zijn eigen werk goedkeuren, wat niets bewijst.',
     },
     {
       id: 'b33',
@@ -663,7 +663,7 @@ export default {
         'Het logo op het scherm is verouderd, een fout waar de directeur boos om is',
       ],
       answer: 'Klanten kunnen niet pinnen, en contant betalen kan in deze winkel niet',
-      why: 'Zonder betaling kan de winkel niets verkopen, en er is geen andere manier. Dus die fout moet weg voordat je start. Bij de bon en het dagrapport loopt het werk door met een omweg: vervelend, maar niet blokkerend. Hoe boos iemand is telt niet mee: een oude kleur houdt geen klant tegen.',
+      why: 'Zonder betaling kan de winkel niets verkopen, en er is geen andere manier. Dus die fout moet weg voordat je start. Bij de bon en het dagrapport loopt het werk door met een omweg: vervelend, maar niet blokkerend. Hoe boos iemand is telt niet mee: een oud logo houdt geen klant tegen.',
     },
     {
       id: 'b34',
@@ -701,7 +701,7 @@ export default {
         'De key users tijdens de test vrij scripts laten toevoegen uit wat ze tegenkomen',
       ],
       answer: 'Elk testscript koppelen aan de eisen die het test, zodat een eis zonder script opvalt',
-      why: 'Als elk scenario terugverwijst naar requirements, laat een lijst van Musts tegenover scenario’s meteen zien welke Must geen test heeft, nog voor de test begint. De systeemtest van de partner controleert zijn eigen configuratie, niet wat de gebruikers nodig hebben. Een tweede ronde met dezelfde scripts herhaalt het gat, en scripts die onderweg worden toegevoegd geven geen overzicht.',
+      why: 'Zet je de eisen naast de scripts die ze testen, dan zie je vooraf welke eis geen script heeft. De systeemtest van de partner laat zien of zijn instellingen werken, niet of elke eis van de gebruikers is gedekt. Dezelfde scripts nog eens draaien mist dezelfde eis, en scripts die je onderweg toevoegt hangen van toeval af.',
     },
     {
       id: 'b36',
