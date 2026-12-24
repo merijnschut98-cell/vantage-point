@@ -1716,8 +1716,10 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
 .ch-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 4px; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .ch-n { flex: none; width: 24px; display: flex; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 500; line-height: 1; color: var(--accent); }
 .ch-n .ico { width: 20px; height: 20px; }
-.ch-name { flex: 1; min-width: 0; font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; line-height: 1.2; letter-spacing: normal; color: var(--heading); overflow-wrap: anywhere; }
+.ch-name { flex: 1; min-width: 0; font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; line-height: 1.2; letter-spacing: normal; color: var(--heading); overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 5 4; }
 .ch-bars { flex: none; width: 64px; display: flex; gap: 4px; }
+/* A narrow phone with large text: the room goes to a long word in the name. */
+@media (max-width: 399px) { .chapter .ch-head { gap: 8px; } .ch-bars { width: 48px; } }
 .ch-bars i { flex: 1; height: 6px; border-radius: 4px; background: var(--mark-off); }
 .ch-bars i.on { background: var(--accent); }
 .ch-more { flex: none; display: flex; color: var(--muted); transition: transform var(--motion-base) var(--ease-standard); }
@@ -1750,6 +1752,7 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
 /* The level tests two by two, the topic tests one below the other; the tick stands behind the name. */
 .module-book .test-chip { width: 100%; justify-content: flex-start; padding: 8px 0; border: 0; background: none; color: var(--accent-dark); text-align: left; white-space: normal; }
 .module-book .test-chip.locked { display: block; padding: 12px 0; color: var(--muted); }
+.module-book .test-chip.locked .muted { white-space: nowrap; }
 .module-book .test-chip .ico { order: 1; }
 .module-book .test-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 .module-book .topic-tests { grid-template-columns: minmax(0, 1fr); }
