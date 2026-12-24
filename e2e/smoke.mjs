@@ -342,7 +342,7 @@ await step('first run: three short screens (subjects, a day, start or look aroun
 await step('home renders', async () => { await openPage(); await page.locator('.btn-hero').waitFor(); await shot('01-home'); });
 
 // Exactly one filled button in view on a screen (the one next thing).
-const SPEAK_TALL = 3.1; // screens of 390x844 with every drill group closed (five module cards since 24 Dec)
+const SPEAK_TALL = 2.6; // screens of 390x844 with every drill group closed (as before the module cards, 24 Dec)
 const onePrimary = async (pg, where) => {
   const n = await pg.locator('.btn-primary:visible').count();
   if (n !== 1) throw new Error(`${where}: ${n} visible .btn-primary, expected 1`);
