@@ -2273,7 +2273,7 @@ export default {
             'Geen van allen, ze horen binnen een week weg',
           ],
           answer: 'Een ops-flag, als noodknop bij problemen',
-          why: 'Release-flags zijn tijdelijk en horen weg te gaan zodra de functie voor iedereen aan staat. Een releaseflag die een jaar later nog in de code zit, is kerstverlichting in juni.',
+          why: 'Release-flags zijn tijdelijk en horen weg te gaan zodra de functie voor iedereen aan staat. Een release-flag die een jaar later nog in de code zit, is kerstverlichting in juni.',
         },
         {
           kind: 'match',
