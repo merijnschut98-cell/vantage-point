@@ -891,6 +891,8 @@ details.finder summary::-webkit-details-marker { display: none; }
 .known-row .btn, .known-missed .btn, .known-on .btn { min-height: 44px; }
 .level-check .reel-card p, .level-check .reel-card h1, .level-check .reel-card h2 { margin: 0; }
 .known-missed .btn { width: 100%; justify-content: flex-start; text-align: left; }
+.fc-yours { margin: 0 0 8px; }
+.level-check .known-done .card-title { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.25; color: var(--ink); outline: none; }
 .known-on { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: auto; }
 .known-row:has(.known-item:not(:empty)) { margin-top: -8px; }
 .known-row .known-item:empty { display: none; }

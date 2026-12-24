@@ -199,7 +199,7 @@ export function renderLevelCheck(app, params, root) {
       h('p', {}, !res.passed ? t('knownFailedLine', res.total - 1) : level < 4 ? t('knownPassedOpen', name, t(`level_${above}`)) : t('knownPassedAll', name)),
       res.passed && !res.xp ? h('p', { class: 'small muted' }, t('knownXpHad')) : null,
       res.passed ? speakNote() : null,
-      c.goal || null,
+      (res.goalReached && c.goal) || null,
       !res.passed ? h('div', {},
         h('h3', { class: 'topic-title' }, t('knownMissed')),
         h('ul', { class: 'known-missed' }, res.missed.map((m) => h('li', {}, h('button', {
