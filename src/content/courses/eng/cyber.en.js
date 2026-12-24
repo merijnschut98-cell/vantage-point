@@ -2061,7 +2061,7 @@ export default {
           "id": "manuf",
           "title": "Which manufacturing counts",
           "teach": [
-            "Manufacturing in Annex II covers making: medical devices; computer, electronic and optical products; electrical equipment; machinery; motor vehicles and trailers; and other transport equipment. Chemicals and food (production, processing and wholesale) are separate sectors.\n\nPlastics, metal products and paper are not on that list. Yet such makers are not certainly outside: under chemicals the act also names companies that make articles from substances or mixtures. How far that reaches is not always clear. Start with your activity code (Chamber of Commerce) and the NCSC’s referral chart."
+            "Manufacturing in Annex II covers making: medical devices; computer, electronic and optical products; electrical equipment; machinery; motor vehicles and trailers; and other transport equipment. Chemicals and food (industrial production and processing, and wholesale) are separate sectors.\n\nPlastics, metal products and paper are not on that list. Yet such makers are not certainly outside: under chemicals the act also names companies that make articles from substances or mixtures. How far that reaches is not always clear. Start with your activity code (Chamber of Commerce) and the NCSC’s referral chart."
           ],
           "why": [
             "The list follows a fixed European classification of activities, so what counts depends on what you make, not on what you call yourself. A product on the list brings you in."
@@ -2205,7 +2205,7 @@ export default {
               "Important entity, covered itself"
             ],
             [
-              "Maintenance company with 80 staff, working at car makers",
+              "Company with 80 staff that repairs machines at car makers",
               "Not covered itself, but gets supplier requirements"
             ],
             [
@@ -2217,7 +2217,7 @@ export default {
               "Small, so generally outside the act"
             ]
           ],
-          "why": "Sector and size decide. Electrical equipment is in Annex II and 140 staff is medium-sized; a large organisation in Annex I is essential; metal products are not listed; small companies are generally outside."
+          "why": "Sector and size decide. Electrical equipment is in Annex II and 140 staff is medium-sized; a large organisation in Annex I is essential; repairing machines is not in the annexes; small companies are generally outside."
         }
       ],
       "situation": {
