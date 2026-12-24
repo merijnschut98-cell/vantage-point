@@ -97,8 +97,8 @@ export default {
         {
           q: 'What happens during the holding pressure phase?',
           hint: 'What does plastic do as it cools in the mould, and what must the screw still do then?',
-          options: ['The screw keeps pushing as it shrinks', 'The mould opens a little to let air out', 'The screw turns back to dose the next shot', 'The ejector pins push the part out'],
-          answer: 'The screw keeps pushing as it shrinks',
+          options: ['The screw keeps pushing while the part shrinks', 'The mould opens a little to let air out', 'The screw turns back to dose the next shot', 'The ejector pins push the part out'],
+          answer: 'The screw keeps pushing while the part shrinks',
           why: 'Plastic shrinks as it cools; holding pressure pushes in extra melt until the gate freezes.',
         },
         {
@@ -264,10 +264,10 @@ export default {
           why: 'Five shots times 24 seconds is 120 seconds: the plastic waits until all those shots ahead of it have been injected.',
         },
         {
-          q: 'In which zone of the screw does the channel get shallower, so that the plastic is squeezed and melts?',
-          options: ['The feed zone', 'The compression zone', 'The metering zone at the end', 'The nozzle'],
-          answer: 'The compression zone',
-          why: 'The shallower channel squeezes and shears the plastic; the feed zone pulls granules in and the metering zone evens out the melt.',
+          q: 'A screw turns in the hot barrel of a press. Between the screw and the wall is a passage for the plastic. Halfway along, that passage gets narrower and narrower. What is that part called?',
+          options: ['The feed zone: it takes the cold granules into the barrel', 'The compression zone: it squeezes granules until they melt', 'The metering zone: it makes the molten plastic even', 'The nozzle: it passes the melt on to the mould'],
+          answer: 'The compression zone: it squeezes granules until they melt',
+          why: 'In a narrow passage the granules rub against each other and the wall, and that friction gives most of the heat. Before it comes the feed zone, where the granules are still hard. After it comes the metering zone, where almost everything has melted.',
         },
         {
           q: 'After each shot the screw melts new plastic for the next one. That takes 14 seconds. Meanwhile the part cools in the mould, which takes 10 seconds. What sets how long the cycle lasts?',
@@ -301,11 +301,11 @@ export default {
           why: 'Each zone does one step, and the ring stops the melt from leaking back during injection.',
         },
         {
-          q: 'What makes the residence time of the plastic in the barrel longer? Select all that apply.',
+          q: 'Plastic must not stay hot for too long, or it breaks down. In which cases does it stay longer in the hot barrel of the press? Select all that apply.',
           kind: 'all',
-          options: ['A small shot in a large barrel', 'A shorter cycle time', 'A press standing still at temperature', 'A bigger shot in the same barrel', 'A faster screw'],
-          answers: ['A small shot in a large barrel', 'A press standing still at temperature'],
-          why: 'Residence time is roughly the number of shots in the barrel times the cycle time, and a press that stands still simply lets the plastic wait.',
+          options: ['The barrel is large and each part uses just a little', 'The press makes more parts per minute than before', 'The press stands still, but the heating stays on', 'Each part uses more plastic from the same barrel', 'The mould opens and closes faster after each part'],
+          answers: ['The barrel is large and each part uses just a little', 'The press stands still, but the heating stays on'],
+          why: 'If little leaves a large stock each time, each granule has to wait long for its turn. If the press stands still, nothing leaves. The more plastic goes through per minute, the shorter this wait, the residence time, becomes.',
         },
       ],
       situation: {
@@ -424,10 +424,10 @@ export default {
           why: 'A stiff, glass-filled melt needs more pressure to fill the cavity, and that pressure acts on the same area. So the clamp force rises.',
         },
         {
-          q: 'A shot is 30% of the maximum shot volume of the press. What do you say?',
-          options: ['It is in the range, but under the ideal of 40 to 60%', 'It is too much: above 80% the plastic does not melt evenly', 'It is ideal: at 30% the screw doses best', 'It is too little: below 40% a press may not run'],
-          answer: 'It is in the range, but under the ideal of 40 to 60%',
-          why: 'The range is 20 to 80%, ideally 40 to 60%. At 30% it is allowed, but the plastic already sits hot a little longer.',
+          q: 'A press can inject at most 100 grams of plastic at a time. Your part uses 30 grams. The rule of thumb: 20 to 80% of the maximum is allowed, 40 to 60% is best. What do you say about this press?',
+          options: ['It will do, but a slightly smaller press fits better', 'It is too small, as 30 grams needs a larger press', 'It fits best, as it has plenty of room to spare', 'It will not do, as 30 grams is below the minimum'],
+          answer: 'It will do, but a slightly smaller press fits better',
+          why: '30 of the 100 grams is 30%: allowed, but not ideal. A lot of plastic waits in the hot barrel and can degrade there. In a smaller barrel each granule gets its turn sooner.',
         },
         {
           q: 'What is the main risk of a shot that uses only 10% of the barrel?',
@@ -768,7 +768,7 @@ export default {
           q: 'Which phase is usually the largest part of the cycle?',
           options: ['Injection', 'Mould opening', 'Cooling', 'Ejection'],
           answer: 'Cooling',
-          why: 'Cooling often takes 50 to 80% of the cycle.',
+          why: 'Plastic gives off its heat slowly, and the part has to be stiff before the pins push it out. That wait often takes 50 to 80% of the cycle. So if you want a press to go faster, look at the cooling first.',
         },
         {
           q: 'The price of a part was worked out with a cycle of 30 seconds, but on the press the cycle takes 36 seconds. Why does that cost the moulder money?',
@@ -1104,15 +1104,15 @@ export default {
           why: 'A cavity that fills earlier gets more plastic and becomes heavier or overflows. The last one falls short. A leaking screw also causes variation, but from shot to shot and in all cavities at once.',
         },
         {
-          q: 'Match each part to its job.',
+          q: 'A mould makes several parts at once. The plastic goes through channels to the cavities, the empty shapes. What does each of these items do?',
           kind: 'match',
           pairs: [
-            ['Hot runner', 'Keeps the plastic liquid up to the cavities'],
-            ['Valve gate', 'Opens and closes each gate on command'],
-            ['Manifold in an H pattern', 'Gives every cavity the same flow path'],
-            ['Family mould', 'Makes different parts in one shot'],
+            ['Hot runner', 'Keeps the plastic liquid right up to the cavities'],
+            ['Valve gate', 'Opens and closes the entrance of a cavity with a needle'],
+            ['Channels in the shape of an H', 'Gives each cavity a path of the same length'],
+            ['Family mould', 'Makes different parts in one go'],
           ],
-          why: 'The hot runner keeps the melt liquid, the needle controls the gate, the H pattern balances and the family mould combines parts.',
+          why: 'In a hot channel nothing sets, so there is no waste. The needle decides when a cavity may fill. With paths of the same length all cavities fill at the same time. That is harder in a family mould, as each cavity is different there.',
         },
       ],
       situation: {
@@ -1400,7 +1400,7 @@ export default {
           q: 'Which plastic usually needs no drying?',
           options: ['PA (nylon)', 'PP (polypropylene)', 'PC (polycarbonate)', 'PET (bottle plastic)'],
           answer: 'PP (polypropylene)',
-          why: 'PP hardly absorbs moisture; PA, PC and PET are hygroscopic.',
+          why: 'It is down to the molecules: those of PP repel water, those of nylon, PC and PET attract it. If there is water in the granules, it attacks the plastic in the hot barrel. Only when PP has got wet on the outside do you blow it dry for a while.',
         },
         {
           q: 'Regrind is scrap and rejects ground up and fed back into the press. Why do customers allow only a limited percentage of it?',
@@ -1422,7 +1422,7 @@ export default {
         },
         {
           q: 'Which plastics shrink more and warp more easily?',
-          options: ['Amorphous ones, such as ABS, PC and PS', 'Semi-crystalline ones, such as PP and PA', 'Both families shrink about equally', 'That depends on the colour'],
+          options: ['Amorphous ones, such as ABS and PC', 'Semi-crystalline ones, such as PP and PA', 'Both families shrink about equally', 'That depends on the colour'],
           answer: 'Semi-crystalline ones, such as PP and PA',
           why: 'Crystals form only in semi-crystalline plastic, and they pack the chains closer. That is extra shrinkage, and they do not form at the same speed everywhere.',
         },
@@ -1553,15 +1553,15 @@ export default {
       recall: [
         {
           q: 'A part must be 50 mm long and the plastic shrinks 2%. What is right for the cavity of the mould?',
-          options: ['As long as the part itself', 'Longer than 50 mm: it shrinks afterwards', 'Shorter than 50 mm, to save room', 'The length does not matter for the final size'],
+          options: ['As long as the part itself', 'Longer than 50 mm: it shrinks afterwards', 'Shorter than 50 mm, because the part shrinks', 'The length does not matter for the final size'],
           answer: 'Longer than 50 mm: it shrinks afterwards',
           why: 'The plastic gets smaller while it cools. So the cavity has to be longer than the part: that way the part ends up on size after shrinking.',
         },
         {
-          q: 'Which of these plastics is amorphous?',
-          options: ['PP', 'PA6', 'PC', 'POM'],
-          answer: 'PC',
-          why: 'PC sets like glass, with tangled molecules; PP, PA6 and POM are semi-crystalline.',
+          q: 'In some plastics the molecules line up in neat rows as they cool. In others, the amorphous ones, they stay tangled, as in glass. You can often see through those. Which one is amorphous?',
+          options: ['PP, a plastic for clothes pegs and bottle caps', 'PA6 (nylon), a plastic for gears', 'PC, a plastic for visors and safety glasses', 'POM, a plastic for zips and small gears'],
+          answer: 'PC, a plastic for visors and safety glasses',
+          why: 'Rows of molecules scatter light, so PP, nylon and POM are milky by nature. PC does not have those rows and is clear. Amorphous plastic also shrinks less, so it is easier to get the size right.',
         },
         {
           q: 'What is post-shrinkage?',
@@ -1635,7 +1635,7 @@ export default {
       pre: [
         {
           lintOk: 'Diluting wet granules with regrind is a real shop-floor shortcut.', q: 'A moisture reading shows 0.04% in PC granules. The supplier’s limit for moulding is 0.02%. What do you do?',
-          options: ['Mould anyway, the gap is small', 'Add more regrind', 'Heat the barrel to boil the water off', 'Keep drying and check the dryer'],
+          options: ['Mould anyway, the gap is small', 'Mix in regrind to dilute it', 'Heat the barrel to boil the water off', 'Keep drying and check the dryer'],
           answer: 'Keep drying and check the dryer',
           why: 'Above the limit, water damages PC in the melt; the dryer, not the process, must solve it.',
         },
@@ -1724,10 +1724,10 @@ export default {
           why: 'A limit such as 0.02% is only twenty grams of water per hundred kilos. You cannot see or feel that, so only a measurement shows whether the granules are dry enough.',
         },
         {
-          q: 'The moisture limit for PET granules is much lower than for nylon (PA). Which measurement checks such a low limit reliably?',
-          options: ['A moisture analyser, as for PA', 'A dew point meter held to the granules', 'Karl Fischer titration in the lab', 'Judging the granules by eye in the bag'],
-          answer: 'Karl Fischer titration in the lab',
-          why: 'At very low limits a weight loss is too inaccurate. Titration reacts only to water, so it measures even very small amounts reliably.',
+          q: 'PET granules may contain almost no water: less than a teaspoon per hundred kilos. An ordinary moisture meter heats the granules and sees how much lighter they get. Why do you send a PET sample to the lab?',
+          options: ['The lab dries the granules at the same time', 'The lab sees from the colour how wet they are', 'The lab measures the water itself, even very little', 'The lab weighs a much larger bag of granules'],
+          answer: 'The lab measures the water itself, even very little',
+          why: 'Heating also drives off other substances, so getting lighter is not precise enough. The lab uses a liquid that reacts with water: the Karl Fischer test. That way you can reliably measure even a few thousandths of a percent of water.',
         },
         {
           q: 'The plastic PC went into the hot barrel too wet. The water attacked the plastic there. Why can no setting save the parts after that?',
@@ -2109,7 +2109,7 @@ export default {
           q: 'Put the way a sink mark forms in the right order.',
           kind: 'order',
           items: ['The outside freezes against the cold mould', 'Inside that solid skin the hot core shrinks', 'The shrinking core pulls the skin inwards', 'A dent stays visible above the thick part'],
-          why: 'First the skin freezes, then the core shrinks, it pulls the skin along and the dent stays visible.',
+          why: 'The outside touches the cold steel and is hard first. Inside it is still hot then, and what cools gets smaller. The hard skin is attached to that core and gets pulled inwards. That is why you see dents mostly above thick areas.',
         },
       ],
       situation: {
@@ -2236,7 +2236,7 @@ export default {
       recall: [
         {
           q: 'A mould makes eight parts per shot. In about one shot in ten, the part from one cavity is not full. How much of all parts is scrap, compared with that 10% of shots?',
-          options: ['Much lower: only one of the eight parts per shot is bad', 'As high as the percentage of shots, since shots count', 'Higher, because the cavities affect each other directly', 'Not to be found without knowing which shot'],
+          options: ['Much lower: only one of the eight parts per shot is bad', 'As high as the percentage of shots, since shots count', 'Higher, because the cavities affect each other directly', 'Not to be found without knowing which cavity'],
           answer: 'Much lower: only one of the eight parts per shot is bad',
           why: 'A bad shot contains only one bad part. The share of all parts is therefore a fraction of the share of shots.',
         },
@@ -2248,7 +2248,7 @@ export default {
         },
         {
           q: 'The setter raises the mould temperature by 10 °C. When can the setter judge the effect?',
-          options: ['After the next shot, since the mould temperature shows at once', 'After about three shots, as with a pressure change', 'When the steel is at temperature, after 20 to 30 minutes', 'The next day, after a night of settling'],
+          options: ['After the next shot, since the mould temperature shows at once', 'After about three shots, as with a pressure change', 'When the steel is at temperature, after 20 to 30 minutes', 'The next day, when the setter is back'],
           answer: 'When the steel is at temperature, after 20 to 30 minutes',
           why: 'Steel heats slowly; parts made before the mould is stable say nothing about the new setting.',
         },
@@ -2397,10 +2397,10 @@ export default {
       said: 'What engineers say: “Don’t cut steel on this morning’s parts. Condition them, measure them on the fixture, and then we correct once.”',
       recall: [
         {
-          q: 'A glass-filled part shrinks much more across the flow than along it. Which source of warpage is this?',
-          options: ['The fibre orientation', 'The wall thickness', 'The mould temperature', 'The conditioning'],
-          answer: 'The fibre orientation',
-          why: 'Fibres slow the shrinkage along the flow. Across it the shrinkage is larger, and that difference is the orientation source.',
+          q: 'In a plate of glass-fibre plastic nearly all the fibres lie lengthwise. The plate shrinks much more in width than in length, and it warps. What is behind that?',
+          options: ['The fibres hold back the shrinkage lengthwise', 'The plate is thicker at the edges than in the middle', 'One half of the mould is warmer than the other', 'The plate takes up moisture from the air after moulding'],
+          answer: 'The fibres hold back the shrinkage lengthwise',
+          why: 'Glass hardly shrinks and holds the plastic along the fibre. Across it there is nothing to hold it back. The fibres lie the way the plastic flows, so with another entrance in the mould you also change how the plate warps.',
         },
         {
           q: 'A moulded box was designed with straight walls. After ejection the walls lean inwards at the corners. What is the most likely cause?',
@@ -2437,7 +2437,7 @@ export default {
             ['Direction of the fibres', 'Fibres slow the shrinkage along the flow'],
             ['Inside corner (corner effect)', 'Heat builds up in the inside corner of the core'],
           ],
-          why: 'Each source creates a different part that shrinks more than the rest, and that bends the product.',
+          why: 'A part stays flat if everything shrinks equally. What is thick or cools slowly shrinks more and pulls the rest along. Fibres do the opposite: they hold the shrinkage back. So look for the spot that shrinks differently from its neighbours.',
         },
         {
           q: 'A new part warps and you want the mould changed for it. Put the usual approach in the right order.',
@@ -2570,15 +2570,15 @@ export default {
       recall: [
         {
           q: 'In a designed experiment (DOE) you change several settings at once, to a plan. What do you learn from it that you miss by changing one at a time?',
-          options: ['You see whether settings change each other’s effect', 'You need fewer runs than with one setting', 'You do not have to measure the results separately', 'You no longer have to record the settings of each run'],
+          options: ['You see whether settings change each other’s effect', 'You need fewer runs than with one setting', 'You do not have to measure the results per setting', 'You no longer have to record the settings of each run'],
           answer: 'You see whether settings change each other’s effect',
           why: 'Changing to a plan compares all combinations. You only see an interaction if you change settings together.',
         },
         {
-          q: 'Where does an expensive monitoring system for a mould pay off first?',
-          options: ['On medical or safety parts', 'On cheap parts that are easy to sort afterwards', 'On the press with the most breakdowns', 'On moulds that rarely run'],
-          answer: 'On medical or safety parts',
-          why: 'Where a bad part is costly, the system pays itself back quickly. On cheap parts the monitoring soon costs more than the scrap, and it does not solve breakdowns of the press.',
+          q: 'A system that checks each part during moulding is expensive. On which mould does it pay for itself fastest?',
+          options: ['On a mould for a part of a breathing machine', 'On a mould for cups that are easy to sort', 'On a press that often stops with a fault', 'On a mould that runs twice a year'],
+          answer: 'On a mould for a part of a breathing machine',
+          why: 'If one bad part reaches a patient, the consequences are serious and a recall costs a lot of money. A bad cup costs a few cents. You do not solve faults of the press by checking the parts.',
         },
         {
           q: 'Sometimes a part is bad while all the press’s own measurements are normal. Why does a cavity pressure sensor see it then?',
@@ -2617,7 +2617,7 @@ export default {
             ['Interaction', 'The effect of one setting depends on another'],
             ['Run', 'One combination of settings that you run'],
           ],
-          why: 'A DOE runs runs, the main effect counts the difference between high and low and an interaction shows how settings affect each other.',
+          why: 'So you run a number of combinations and compare the averages. That shows what one setting does, and also whether two settings together do something you did not see separately. Changing them one by one never shows the latter.',
         },
         {
           q: 'You want a press to sort out bad shots automatically. Put the steps for setting the limits in the right order.',
@@ -2743,10 +2743,10 @@ export default {
       said: 'What engineers say: “Switchover at twelve millimetres, four seconds hold at four hundred bar. Same as the sheet.”',
       recall: [
         {
-          q: 'The screw covers the same distance up to the switchover point. What happens to the fill time if you halve the injection speed?',
-          options: ['The fill time becomes twice as short', 'The fill time stays the same', 'The fill time becomes twice as long', 'The fill time depends on the holding pressure'],
-          answer: 'The fill time becomes twice as long',
-          why: 'Time is distance divided by speed. The same distance at half the speed therefore takes double the time.',
+          q: 'A screw pushes the molten plastic into the mould like a plunger. You set the speed of that push to half. The screw still has to go just as far. What happens to the time the filling takes?',
+          options: ['It halves, as the speed is half', 'It stays the same, as the distance is the same', 'It doubles, as the screw takes longer over the distance', 'It depends on how hard the press packs afterwards'],
+          answer: 'It doubles, as the screw takes longer over the distance',
+          why: 'Same distance, half the speed, so double the time. That is not without danger: the plastic cools for longer on the way and can set before the mould is full. Packing begins only when the filling is done.',
         },
         {
           q: 'The parts flash because the machine keeps filling on speed for too long. Which setting is wrong?',
@@ -2783,15 +2783,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each setting to what it does.',
+          q: 'A setter shows you four settings of an injection moulding press. What does each setting control?',
           kind: 'match',
           pairs: [
-            ['Melt temperature', 'How hot the plastic leaves the barrel'],
-            ['Mould temperature', 'How warm the steel is kept'],
-            ['Switchover point', 'Where filling on speed turns into holding pressure'],
-            ['Holding time', 'How long the screw pushes until the gate freezes'],
+            ['Melt temperature', 'How hot the plastic is when it enters the mould'],
+            ['Mould temperature', 'How warm the steel around the part is'],
+            ['Switchover point', 'When the press stops filling fast and starts packing'],
+            ['Holding time', 'How long the press keeps packing'],
           ],
-          why: 'Each setting steers its own part of the process: the melt, the steel, the transition or the length of the holding.',
+          why: 'Plastic that is too cold, or cold steel, and the mould does not fill. If the press switches too late, plastic runs out along the edge. If it packs too briefly, the part gets dents. So with a defect you first see which of the four fits it.',
         },
         {
           q: 'An injection moulding press makes a part. Put the steps from filling the mould to cooling in the right order.',
@@ -2826,10 +2826,10 @@ export default {
       title: 'The process window',
       pre: [
         {
-          q: 'In scientific moulding (setting up a process with measured studies), most of the cavity is filled on injection speed. When does the machine switch to holding pressure?',
-          options: ['At half of the cavity full', 'When the part is completely full', 'At about 95 to 98% full', 'After a fixed time in seconds'],
-          answer: 'At about 95 to 98% full',
-          why: 'Filling on speed to almost full and then packing on pressure makes the process stable from shot to shot.',
+          q: 'A press fills the mould fast and then switches over to gentle packing. How full is the mould at that moment, if the process has been set up well?',
+          options: ['The mould is half full, so that the air can still get out', 'The mould is full, so that nothing has to be added', 'The mould is almost full, for some 95 to 98%', 'That varies, as the press switches after a fixed time'],
+          answer: 'The mould is almost full, for some 95 to 98%',
+          why: 'If the press keeps pushing at speed until the mould is full, the pressure shoots up and plastic runs out along the edge. If it stops too early, the plastic sets before the end. So it fills the last bit with a gentle pressure.',
         },
       ],
       parts: [
@@ -2922,10 +2922,10 @@ export default {
       said: 'What engineers say: “Don’t chase it with settings. If the cushion is jumping around, the check ring is gone.”',
       recall: [
         {
-          q: 'In scientific moulding the cavity is nearly filled on speed. What does holding pressure do after that?',
-          options: ['It shortens the cooling time', 'It fills most of the cavity', 'It raises the melt temperature', 'It packs in the last bit'],
-          answer: 'It packs in the last bit',
-          why: 'On speed the cavity is nearly full. Holding pressure presses in the last bit of plastic while the part shrinks.',
+          q: 'A mould has been filled almost completely at speed. Then the press keeps pushing gently on the plastic for a few seconds. This is called holding pressure. What is it for?',
+          options: ['It makes the part cool faster', 'It makes the mould open more easily', 'It makes the plastic hotter again', 'It adds plastic while the part shrinks'],
+          answer: 'It adds plastic while the part shrinks',
+          why: 'Plastic gets smaller as it cools. Without holding pressure material is missing and you get dents or a part that is too small. It works until the narrow entrance of the mould is hard: then nothing more can get in.',
         },
         {
           q: 'What does a wide process window mean?',
@@ -2938,7 +2938,7 @@ export default {
           q: 'When a part is not right, an operator quickly turns one of the settings. Why is that risky?',
           options: ['Settings interact, and tweaking hides the cause', 'Operators are not allowed to touch the machine', 'Tweaking voids the warranty on the settings', 'Small adjustments make no difference to the part'],
           answer: 'Settings interact, and tweaking hides the cause',
-          why: 'Each change shifts other variables, and the root cause stays in place.',
+          why: 'If you set the mould warmer against a dent, the part has to cool longer and its size changes too. So you solve one defect and make the next. Meanwhile a blocked channel or wet material has still not been found.',
         },
         {
           q: 'An operator must keep adjusting settings to make good parts. Where does a good engineer look first?',
@@ -2947,10 +2947,10 @@ export default {
           why: 'A process that used to run well by itself and no longer does has changed somewhere: another batch, a blocked channel, a worn part. Find that and nobody has to adjust any more. The operator is catching the problem, not causing it.',
         },
         {
-          q: 'Which setting decides how well the melt mixes during dosing?',
-          options: ['The cooling time', 'The switchover point', 'The back pressure', 'The melt temperature setting'],
-          answer: 'The back pressure',
-          why: 'Back pressure is the resistance the screw turns against. More resistance gives more mixing work in the melt.',
+          q: 'The screw turns and collects molten plastic for the next part. The colour is not mixing well yet: you see streaks. Which setting helps it mix better?',
+          options: ['Keeping the mould shut longer to cool', 'Letting the press switch to packing earlier', 'Letting the screw turn against more resistance', 'Holding the mould shut with more force'],
+          answer: 'Letting the screw turn against more resistance',
+          why: 'With more resistance the screw moves back more slowly and kneads the plastic for longer. This is called back pressure. Do not overdo it: the plastic gets hotter and glass fibres break. The other three are about the mould, not about the screw.',
         },
         {
           q: 'A mould gives bad parts, and four people have between them changed fourteen settings. Why does the engineer first put everything back to the approved setup sheet?',
@@ -2961,20 +2961,20 @@ export default {
       ],
       practice: [
         {
-          q: 'The process window is the range of settings within which a mould gives good parts. What does each term mean?',
+          q: 'A mould gives good parts as long as the temperature and pressure stay within certain limits. That area is called the process window. What goes with each situation?',
           kind: 'match',
           pairs: [
-            ['Wide window', 'Parts stay good through fluctuations'],
-            ['Narrow window', 'Small fluctuations already give scrap'],
-            ['Middle of the window', 'A safe spot with room on both edges'],
-            ['Edge of the window', 'Where parts happened to be good first'],
+            ['Wide window', 'A warm day or another batch makes little difference'],
+            ['Narrow window', 'A small variation already gives scrap'],
+            ['Middle of the window', 'The safest place to set the press'],
+            ['Edge of the window', 'Still good now, but one nudge and it goes wrong'],
           ],
-          why: 'A wide window is robust, a narrow one is not, and someone in the middle has margin on both sides.',
+          why: 'Think of a road: on a wide one you can swerve a bit, on a narrow one you are soon in the ditch. So drive in the middle. If you stop at the first setting that gives a good part, you are often right at the edge.',
         },
         {
           q: 'A mould only gives good parts if operators keep turning the settings. So something in the process keeps changing. What can be behind that? Select all that apply.',
           kind: 'all',
-          options: ['A new operator who works the night shift', 'Granules that are wetter one time than the next', 'A cooling channel that is slowly clogging up', 'A worn ring on the screw that sometimes lets plastic back', 'A mould that has been painted a new colour'],
+          options: ['A new operator', 'Granules that are wetter one time than the next', 'A cooling channel that is slowly clogging up', 'A worn ring on the screw that sometimes lets plastic back', 'A mould with a new colour'],
           answers: ['Granules that are wetter one time than the next', 'A cooling channel that is slowly clogging up', 'A worn ring on the screw that sometimes lets plastic back'],
           why: 'Moisture changes how easily the plastic flows, a clogged channel lets the mould get warmer, and a leaking ring gives less plastic one time than the next. Adjusting hides that for a while. An operator or a colour does not make a good process restless.',
         },
@@ -3089,10 +3089,10 @@ export default {
       said: 'What engineers say: “We’re on the flat of the curve at ninety millimetres a second, and the gate freezes at three seconds, so we hold three and a half.”',
       recall: [
         {
-          q: 'An engineer wants to know how thick the melt is at different injection speeds (the relative viscosity). Which two things does she measure at each speed?',
-          options: ['The holding pressure and the part weight', 'The holding time and the cooling time', 'The melt temperature and the injection speed', 'The peak pressure and the fill time'],
-          answer: 'The peak pressure and the fill time',
-          why: 'Relative viscosity is peak pressure times pressure ratio times fill time. You set the speed yourself; pressure and time are what you measure. The part weight belongs to the gate freeze study.',
+          q: 'The thicker the plastic flows, the more effort it takes to fill the mould. An engineer injects at different speeds and wants to know how thick the plastic is each time. Which two things does she read off?',
+          options: ['How heavy the part is and what it looks like', 'How long it cools and how warm it comes out', 'How warm the mould is and how hard it is held shut', 'How hard the press has to push and how long filling takes'],
+          answer: 'How hard the press has to push and how long filling takes',
+          why: 'Think of honey from a squeeze bottle: you notice from the squeezing and the time how thick it is. Pressure times time gives a number for the thickness. At higher speed plastic gets thinner, until that hardly changes any more.',
         },
         {
           q: 'To fill the cavities a process needs almost all the pressure the press can give. What can then happen?',
@@ -3133,15 +3133,15 @@ export default {
           why: 'The pressure you need depends on the speed, so you choose that first. Only when the cavity fills steadily does the weight tell you anything about the holding time. Cooling comes last: a different holding time changes the sizes you judge it by.',
         },
         {
-          q: 'When you set up a mould from measurements you run studies. What goes with each study or rule?',
+          q: 'An engineer sets up a new mould with trials instead of by feel. What does she find out with each trial or rule?',
           kind: 'match',
           pairs: [
-            ['Viscosity curve', 'Fill time and peak pressure per speed'],
-            ['Pressure drop study', 'How much pressure each part of the flow path costs'],
-            ['Gate freeze study', 'Part weight at ever longer holding time'],
-            ['80% rule', 'Keep the pressure needed under the pressure available'],
+            ['Filling at ever higher speed', 'At which speed the plastic flows steadily'],
+            ['Measuring the pressure at four points on the way', 'Where in the mould most pressure is lost'],
+            ['Packing for longer and longer and weighing the part', 'When the entrance of the cavity is shut'],
+            ['Using at most 80% of the pressure', 'That there is reserve for a thicker batch'],
           ],
-          why: 'The viscosity curve shows at which speed the plastic flows steadily. The pressure drop study shows where pressure is lost along the way, and the 80% rule keeps some in reserve. Gate freeze means the entrance freezes shut: from then on the weight stops rising.',
+          why: 'If the part gets no heavier, the entrance has frozen shut and packing longer has no point. The trials are called viscosity curve, pressure drop study and gate freeze study. The last one is a rule: if you use all the pressure, nothing is left for a bad day.',
         },
       ],
       situation: {
@@ -3267,16 +3267,16 @@ export default {
           why: 'The Cpk measures the distance to the nearest limit in three standard deviations. At 1.0 the limit is at that distance, with no reserve.',
         },
         {
-          q: 'In the validation of a moulding process (proving beforehand that it works well) one step runs the press at the most extreme settings allowed, to show that the parts are still good there. Which step is that?',
-          options: ['IQ', 'OQ', 'PQ', 'PPAP'],
-          answer: 'OQ',
-          why: 'The O stands for operational: you test the edges within which the press may work. IQ is about proper installation, PQ about normal production over a period, and PPAP is the approval used in the car industry.',
+          q: 'A factory proves in three steps that a moulding process works well. In one step it deliberately sets the press to the highest and lowest settings allowed. Which step is that?',
+          options: ['IQ: has the press been installed properly?', 'OQ: are the parts good at the edges too?', 'PQ: does it stay good in normal production?', 'PPAP: does the car maker approve the part?'],
+          answer: 'OQ: are the parts good at the edges too?',
+          why: 'In production each setting varies a little. If the parts are still good at the edges, they are good in between as well. The O stands for operational. PPAP is not one of these three steps: it is the approval in the car industry.',
         },
         {
           q: 'Trials have proven that a moulding process gives good parts. Which change usually means that proof has to be given again?',
           hint: 'What was the proof made on? Find the change that replaces a big part of that.',
-          options: ['A new operator on the night shift', 'Moving the tool to another machine', 'Weighing a shot on the hour', 'Cleaning the vents at the change of shift'],
-          answer: 'Moving the tool to another machine',
+          options: ['A new operator on the night shift', 'Moving the mould to another press', 'Weighing a shot on the hour', 'Cleaning the vents at the change of shift'],
+          answer: 'Moving the mould to another press',
           why: 'Another press can change what the process does, so the evidence has to be renewed.',
         },
         {
@@ -3512,10 +3512,10 @@ export default {
       title: 'Inside a mould',
       pre: [
         {
-          q: 'The nozzle of the press pushes against the mould. Through which part does the plastic get into the mould?',
-          options: ['Directly through the gate into the cavities', 'Through the sprue, a cone-shaped channel', 'Through the vents at the parting line', 'Through the holes of the ejector pins'],
-          answer: 'Through the sprue, a cone-shaped channel',
-          why: 'The nozzle sits against the sprue. From there the runners spread the plastic and each gate lets it into a cavity.',
+          q: 'A press injects molten plastic into a mould that makes four parts at once. Which part does the plastic go through first?',
+          options: ['Through the narrow entrances of the four shapes', 'Through the cone-shaped channel the press pushes against', 'Through the slits where the air escapes', 'Through the holes of the pins that push the part out'],
+          answer: 'Through the cone-shaped channel the press pushes against',
+          why: 'That first channel is called the sprue. Then the way splits into channels to the four shapes, and only at the end is the narrow entrance of each shape. The sprue is tapered, so that the set plastic comes out easily.',
         },
       ],
       parts: [
@@ -3672,7 +3672,7 @@ export default {
           q: 'A mould needs preventive maintenance every 80,000 shots and makes 2,000 shots a day. How often is that?',
           options: ['Every 4 days', 'Every 8 days', 'Every 400 days', 'Every 40 days'],
           answer: 'Every 40 days',
-          why: '80,000 / 2,000 = 40 days.',
+          why: '80,000 divided by 2,000 a day is 40 days. You count in shots and not in weeks, because a mould wears from use: on the shelf the counter does not run. So if it runs in three shifts, its turn comes sooner.',
         },
       ],
       parts: [
@@ -3785,9 +3785,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of a maintenance service in order.',
+          q: 'A mould wears with each part it makes and has to go to the workshop now and then. Put the steps in the right order.',
           kind: 'order',
-          items: ['Read the shot count from the shot counter', 'Plan the maintenance at the end of an order', 'Take the mould with its last shot to the toolroom', 'Replace wear parts and note them in the logbook'],
+          items: ['See on the counter that the mould is nearly due for maintenance', 'Plan the maintenance for the end of the current order', 'Then take the mould with its last parts to the workshop', 'See from those parts what has worn, and replace that'],
           why: 'The counter says when the mould is due for maintenance, and then you can plan it at the end of an order. The last shot goes along, because it shows what has worn. Only then do you know which parts to replace.',
         },
         {
@@ -3929,16 +3929,16 @@ export default {
         },
         {
           q: 'To approve a new mould, a car industry customer asks for a PPAP, with a trial production run. How big must that run be, unless the customer agrees otherwise?',
-          options: ['At least 30 parts straight from the toolroom bench', 'At least 300 consecutive parts at production rate', 'One perfect part from the first cavity', 'A full week of production at the press'],
+          options: ['At least 30 parts straight from the toolroom bench', 'At least 300 consecutive parts at production rate', 'One perfect part per cavity', 'A full week of production at the press'],
           answer: 'At least 300 consecutive parts at production rate',
           why: 'The AIAG PPAP manual sets 300 consecutive parts as the default.',
         },
         {
-          q: 'The customer sends the part design and no steel has been machined yet. What is the aim of a DFM review with the customer?',
+          q: 'A customer wants a new plastic product moulded. Before any steel is bought for the mould, the moulder and the customer look at the drawing of the product together. What do they want to achieve?',
           hint: 'Read the letters: design for manufacturing. Why do it before the steel and not after?',
-          options: ['Choose the press that suits the part', 'Adjust the design so it moulds well', 'Set the holding pressure for the first trial', 'Approve the first parts for the customer'],
-          answer: 'Adjust the design so it moulds well',
-          why: 'Changes are cheap on paper and expensive in steel.',
+          options: ['That the right press is kept free for the customer', 'That the shape becomes one that moulds well', 'That the press has been set for the first trial', 'That the customer approves the first parts already'],
+          answer: 'That the shape becomes one that moulds well',
+          why: 'A wall that is too thick or an edge without a taper takes minutes to change on the drawing. If the mistake is in the steel, it costs weeks. This talk is called a DFM review: design for manufacturing.',
         },
         {
           q: 'A mould maker lets plastic flow into a designed mould on the computer, before any steel is cut. What does he find out this way?',
@@ -3982,7 +3982,7 @@ export default {
             ['Class 104', 'Under 100,000 cycles'],
             ['Class 105', 'A prototype of about 500 cycles'],
           ],
-          why: 'A higher class is built for more cycles, with better steel and build quality.',
+          why: 'A mould for a million parts is made of hardened steel and costs a lot. If you need just 500 to try something out, a simple mould is enough. So first ask how many parts it has to make in its whole life.',
         },
       ],
       situation: {
