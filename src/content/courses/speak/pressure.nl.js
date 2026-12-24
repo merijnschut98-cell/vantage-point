@@ -2192,7 +2192,7 @@ export default {
      "why": "Hij weet dat jij nog even praat en dat de inkt daarna komt. Zeggen dat hij door je heen praat klopt, maar dan gaat het over hem. “Eerst mijn verhaal” vraagt veel meer dan een zin, en hij wacht dat niet af."
     },
     {
-     "q": "Je legt Petra uit waarom vrijdagorders te laat weggaan, en er komt steeds iemand tussen. In welke gevallen geef je het woord bewust weg? Kies alle juiste antwoorden.",
+     "q": "Je legt Petra, de directeur, uit waarom vrijdagorders te laat weggaan, en er komt steeds iemand tussen. In welke gevallen geef je het woord bewust weg? Kies alle juiste antwoorden.",
      "kind": "all",
      "hint": "Stel bij elk geval: kan dit wachten tot je zin af is?",
      "options": [

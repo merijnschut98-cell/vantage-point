@@ -2192,7 +2192,7 @@ export default {
      "why": "He knows you have a little more and the ink comes next. That he is talking over you is true, but then it is about him. “The whole story” asks far more than a sentence, and he won’t wait it out."
     },
     {
-     "q": "You are explaining to Petra why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.",
+     "q": "You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.",
      "kind": "all",
      "hint": "Ask of each case: can this wait until your sentence is done?",
      "options": [
