@@ -159,7 +159,7 @@ export default {
           hint: 'Vraag bij elke rol wat je die persoon kunt verwijten als de baten uitblijven.',
           options: ['De Senior Responsible Owner, een senior manager uit de business', 'De programmamanager, die het dagelijkse werk en de planning draait', 'De projectmanagers samen, per project voor zijn eigen deel ervan', 'Het programmabureau, dat de rapportages en cijfers verzamelt'],
           answer: 'De Senior Responsible Owner, een senior manager uit de business',
-          why: 'MSP legt de eindverantwoordelijkheid bij één senior persoon uit de business, omdat baten pas ontstaan als de business anders gaat werken.',
+          why: 'De baten komen pas als mensen in de fabriek anders gaan werken, vaak nadat het programma klaar is. Daar gaat een manager uit het bedrijf zelf over. De programmamanager zorgt dat alles op tijd af is, maar is daarna weg. En delen vier mensen dit samen, dan voelt niemand zich verantwoordelijk.',
         },
       ],
       parts: [
@@ -259,10 +259,10 @@ export default {
           why: 'Na ieder blok kan het bedrijf iets gebruiken wat het eerst niet had, ook als het programma daarna stopt. Knip je alleen het budget of het team in stukken, dan heb je bij stoppen misschien drie halve systemen en niets wat werkt.',
         },
         {
-          q: 'Wat beschrijft het doelbedrijfsmodel (vroeger de blauwdruk)?',
-          hint: 'De oude naam is blauwdruk. Vraag wat een bouwer aan elke optie zou hebben.',
-          options: ['Hoe de business straks werkt: processen, mensen, systemen, data', 'De volgorde, data en mijlpalen van de projecten in het programma', 'Het budget per tranche en de managers die de onderdelen goedkeuren', 'De risico’s van het programma, met per risico een eigenaar en aanpak'],
-          answer: 'Hoe de business straks werkt: processen, mensen, systemen, data',
+          q: 'Een fabriek begint aan een groot programma met tien projecten. Vooraf laat de directie een doelbedrijfsmodel maken. Wat staat daarin?',
+          hint: 'Denk aan de tekening van een huis: wat zie je daarop?',
+          options: ['Hoe er straks gewerkt wordt: door wie, met welke stappen en systemen', 'Wanneer de projecten beginnen en klaar moeten zijn, met mijlpalen', 'Hoeveel geld er per fase is en welke managers dat moeten goedkeuren', 'Welke risico’s het programma heeft, met een eigenaar en een aanpak'],
+          answer: 'Hoe er straks gewerkt wordt: door wie, met welke stappen en systemen',
           why: 'Vroeger heette dit de blauwdruk: net als bij een huis zie je vooraf hoe het eruit gaat zien. Vergelijk je dat met hoe het bedrijf nu werkt, dan weet je welke projecten je nodig hebt. De planning, de risico’s en het budget komen daarna.',
         },
       ],
@@ -275,10 +275,10 @@ export default {
           why: 'Is de eerste fabriek na blok één echt over, dan heb je iets wat werkt en kun je rustig beslissen over de tweede. Stop je alles in één blok of komen de baten pas aan het eind, dan valt er onderweg niets te kiezen.',
         },
         {
-          q: 'Een directeur vraagt je wat de onderdelen van een MSP-programma zijn. Koppel elke term aan zijn omschrijving.',
+          q: 'Een fabriek leidt een groot programma volgens MSP, een Britse methode voor programma’s. Een directeur vraagt je wat vier woorden daaruit betekenen. Welke omschrijving hoort bij welk woord?',
           kind: 'match',
-          pairs: [['Visie', 'Kort beeld van de toekomst, geschreven voor de mensen op de vloer'], ['Doelbedrijfsmodel', 'Gedetailleerde beschrijving van hoe de business straks werkt'], ['SRO', 'Senior manager uit de business, eindverantwoordelijk voor de baten'], ['Tranche', 'Blok projecten dat eindigt in een bruikbare stap en een review']],
-          why: 'De visie zegt waar je heen wilt en het doelbedrijfsmodel hoe het er dan uitziet. De SRO is eindverantwoordelijk uit de business, en een tranche is een blok met een bruikbaar eindpunt.',
+          pairs: [['Visie', 'Kort beeld van de toekomst, geschreven voor de mensen op de vloer'], ['Doelbedrijfsmodel', 'Gedetailleerde beschrijving van hoe de business straks werkt'], ['SRO (Senior Responsible Owner)', 'Senior manager die ervoor moet zorgen dat het programma iets oplevert'], ['Tranche', 'Blok projecten dat eindigt in een bruikbare stap en een review']],
+          why: 'Je hebt ze alle vier nodig. Zonder visie weten mensen niet waarom het moet, en zonder doelbedrijfsmodel niet hoe hun werk verandert. Is er geen SRO, dan let na afloop niemand op de baten. En door in blokken te werken kun je stoppen of bijsturen voordat al het geld op is.',
         },
       ],
       situation: {
@@ -387,9 +387,9 @@ export default {
       said: 'Wat je hoort in programma’s: “Ons deel was op tijd. Wij zaten op hen te wachten.”',
       recall: [
         {
-          q: 'Welk soort afhankelijkheid kun je niet sturen, alleen vroeg volgen en bufferen?',
-          options: ['Een product van een ander project in je eigen programma', 'Een gedeelde planner die voor twee van je eigen projecten werkt', 'Een externe, zoals een netaansluiting of een levering van een leverancier', 'Een datakoppeling tussen twee systemen die je eigen programma zelf bouwt'],
-          answer: 'Een externe, zoals een netaansluiting of een levering van een leverancier',
+          q: 'Vier dingen moeten op tijd klaar zijn, anders loopt je programma uit. Bij drie kun je zelf ingrijpen. Bij welke kun je alleen vaak vragen hoe het gaat en extra tijd inplannen?',
+          options: ['Het ontwerp dat een ander project in je programma maakt', 'Het werk van een planner die voor twee van je projecten werkt', 'De stroomaansluiting die de netbeheerder komt aanleggen', 'De koppeling tussen twee systemen die je programma zelf bouwt'],
+          answer: 'De stroomaansluiting die de netbeheerder komt aanleggen',
           why: 'Een netbeheerder of leverancier luistert niet naar jouw programma, dus je kunt hem niet harder laten werken. Vraag wel vaak hoe het gaat, en houd tijd over in je planning. Werk binnen je eigen programma kun je zelf verschuiven of extra mensen geven.',
         },
         {
@@ -535,7 +535,7 @@ export default {
           hint: 'Kijk wat er in de vraag beperkt is, en wie dat merkt.',
           options: ['Meer verandering op één groep dan die naast de productie kan opnemen', 'Meer projecten in het portfolio dan het capexbudget van dit jaar kan betalen', 'Het punt waarop een project zijn baten volledig heeft gerealiseerd', 'Medewerkers die uit principe tegen verandering zijn'],
           answer: 'Meer verandering op één groep dan die naast de productie kan opnemen',
-          why: 'Verzadiging gaat over wat één groep kan opnemen, niet over budget of houding.',
+          why: 'Ieder project apart is misschien prima, maar de ploegleiders krijgen ze alle vier tegelijk, naast hun gewone werk. Dan blijft er niets hangen. Dat ligt niet aan hun houding: ook wie graag verandert, kan maar een paar dingen tegelijk leren. Spreid de projecten dus.',
         },
         {
           q: 'Een groot programma is in blokken geknipt. Het eerste blok is klaar en de gebruikers werken er een maand mee. Nu kijkt de directie ernaar. Wat beslist ze dan vooral?',
@@ -568,7 +568,7 @@ export default {
           q: 'Een groot programma verandert het werk in de fabriek in blokken, tranches genoemd. Zet de stappen van zo’n blok in volgorde, tot het besluit over het vervolg.',
           kind: 'order',
           items: ['Kijk hoeveel verandering de zwaarst getroffen groep aankan', 'Ontwerp de tranche zo dat hij daarbinnen blijft en een nieuw vermogen levert', 'Zet de transitie op, met ondersteuning op de vloer en oud en nieuw naast elkaar', 'Laat de raad bij de tranche-review beslissen: doorgaan, aanpassen, pauzeren of stoppen'],
-          why: 'Eerst de grens van de groep, dan een tranche daarbinnen, dan de overstap met steun, en pas na het gebruik beslist de raad over het vervolg.',
+          why: 'Je begint bij de mensen die het meeste moeten veranderen, want als zij het niet redden, mislukt het blok. Pas als er op de vloer echt mee gewerkt is, weet de raad of het loont. Beslist hij eerder, dan is dat op een plan en niet op wat er gebeurde.',
         },
       ],
       situation: {
@@ -689,7 +689,7 @@ export default {
           q: 'De CEO wil dat er nu een nieuw project start. Hoe zeg je nee op portfolioniveau?',
           options: ['“Nee, daar hebben we dit jaar helaas geen capaciteit voor.”', '“We proberen het tussen de andere projecten door te proppen.”', '“Ja, als het team bereid is er een paar weekenden aan te werken.”', '“Dat kan; dan schuift project B drie maanden op. Wat kies je?”'],
           answer: '“Dat kan; dan schuift project B drie maanden op. Wat kies je?”',
-          why: 'Het maakt de afweging zichtbaar en legt de keuze bij degene die over allebei gaat.',
+          why: 'De CEO ziet nu wat zijn nieuwe project kost: iets anders wordt later klaar. Dat mag hij kiezen. Zeg je alleen dat er geen plek is, dan zoekt hij een omweg. Zeg je ja en prop je het ertussen, dan loopt alles uit en heeft niemand daarvoor gekozen.',
         },
         {
           lintOk: 'Versnipperd budget is wat een collega eerst noemt; volgens de les zijn schaarse mensen de grens en kost schakelen en wachten de tijd.',
@@ -711,7 +711,7 @@ export default {
           q: 'Er zijn meer projecten dan je twee procesengineers aankunnen. Zet de stappen om te bepalen welke er nog bij passen in volgorde.',
           kind: 'order',
           items: ['Tel eerst hoeveel projectdagen zij samen hebben', 'Bereken wat elk project per zo’n dag oplevert', 'Rangschik de lijst van hoog naar laag', 'Trek de streep waar het lopende totaal de capaciteit bereikt'],
-          why: 'Eerst weet je hoeveel dagen er zijn en wat elk project per dag oplevert, dan rangschik je, en pas dan kun je de streep trekken waar de dagen op zijn.',
+          why: 'De dagen van de engineers zijn schaars, dus je kijkt wat ieder project per dag oplevert. Een groot project kan veel opleveren en toch slecht scoren, omdat het zo veel dagen kost. Trek je de streep voordat je hebt gerekend, dan kies je op gevoel of voor wie het hardst roept.',
         },
       ],
       situation: {
@@ -866,7 +866,7 @@ export default {
           q: 'Een projectleider vraagt je wat de begrippen betekenen die je in de capaciteitsmatrix gebruikt. Koppel elk begrip aan zijn omschrijving.',
           kind: 'match',
           pairs: [['Capaciteitsmatrix', 'Namen onder elkaar, projecten naast elkaar, dagen in elk vakje'], ['Capaciteitsconflict', 'Iemand heeft meer dagen beloofd dan hij heeft'], ['Contextswitch', 'Tijd verliezen door van het ene project naar het andere te springen'], ['Doorlooptijd', 'De kalendertijd van start tot klaar']],
-          why: 'De matrix toont wie hoeveel aan welk project besteedt, een conflict is een overboekte rij, een contextswitch kost tijd bij het wisselen, en doorlooptijd is de kalendertijd van start tot klaar.',
+          why: 'Zet je alle namen en projecten in één tabel, dan zie je meteen wie te veel heeft beloofd. Dat zie je niet als iedere projectleider alleen naar zijn eigen planning kijkt. En iemand die tussen vijf projecten springt, is overal later klaar, ook al werkt hij even hard.',
         },
       ],
       situation: {
@@ -996,7 +996,7 @@ export default {
           q: 'Je team gaat werken met CD3, de kosten van wachten gedeeld door de duur van het werk. Waar is dat getal niet voor bedoeld?',
           options: ['Beslissen of een project het doen waard is', 'Een wachtrij met klaar werk voor één team ordenen', 'Projecten met besparingen in euro’s vergelijken', 'De prijs van wachten zichtbaar maken in een overleg'],
           answer: 'Beslissen of een project het doen waard is',
-          why: 'CD3 ordent werk dat al de moeite waard is; óf je het doet is een vraag voor de businesscase.',
+          why: 'Het getal zegt welk project eerst mag, niet of je eraan moet beginnen. Een project dat geld verliest, kan ook een hoog getal krijgen als het kort duurt. Kijk dus eerst in de businesscase of het project genoeg oplevert, en bepaal daarna pas de volgorde.',
         },
       ],
       practice: [
@@ -1011,7 +1011,7 @@ export default {
           q: 'Eén team heeft twee projecten en jij bepaalt de volgorde. Zet de stappen in volgorde.',
           kind: 'order',
           items: ['Bepaal per project de kosten van vertraging per maand', 'Deel die kosten door de duur, voor een eerste volgorde (CD3)', 'Reken die volgorde na tegen de omgekeerde, in totale wachtkosten', 'Kies de volgorde met het laagste totaal'],
-          why: 'Eerst de kosten per maand, dan CD3 om een volgorde voor te stellen, dan reken je de totalen per volgorde na en kies je de laagste.',
+          why: 'Terwijl het team aan het ene project werkt, kost het andere geld omdat het wacht. Een kort project met hoge wachtkosten gaat daarom meestal voor. Reken je beide volgordes uit, dan weet je het zeker en kun je het ook laten zien aan wie moet wachten.',
         },
       ],
       situation: {
@@ -1141,7 +1141,7 @@ export default {
           q: 'Je zit bij een portfolioreview en een project sleept al jaren voort. Welke vraag ontmaskert een zombieproject het best?',
           options: ['Hoeveel hebben we er tot nu toe in totaal aan uitgegeven?', 'Wie sponsort het nu, en hoe vaak komt de stuurgroep nog bijeen?', 'Staat het dit jaar nog op de slide met de strategie?', 'Waren we nog niet begonnen, zouden we het vandaag starten?'],
           answer: 'Waren we nog niet begonnen, zouden we het vandaag starten?',
-          why: 'Die vraag negeert geld dat al weg is en toetst of het project nu zijn plek verdient.',
+          why: 'Wat er al is uitgegeven, krijg je niet terug, ook niet als je doorgaat. Toch houden mensen zo’n project daarom in leven. Doe je alsof je nog moet beginnen, dan kijk je alleen naar wat het vanaf nu kost en oplevert. Is het antwoord nee, stop er dan mee.',
         },
       ],
       practice: [
@@ -1310,7 +1310,7 @@ export default {
           q: 'Een nieuwe projectleider vraagt je wat de belangrijkste woorden in governance betekenen. Koppel elk begrip aan zijn omschrijving.',
           kind: 'match',
           pairs: [['Beslisbevoegdheid', 'Vooraf afgesproken wie wat mag beslissen'], ['Tolerantie', 'De marge waarbinnen de projectleider zelf beslist'], ['Escalatie', 'Een probleem doorgeven aan het niveau dat erover mag beslissen'], ['Mandaat', 'De bevoegdheid van je eigen baas om je afdeling ergens aan te binden']],
-          why: 'Beslisbevoegdheden en toleranties leggen vast wie waarover gaat en tot welke marge. Escalatie is het doorgeven aan een hoger niveau, en mandaat de ruimte die iemand van zijn eigen baas krijgt.',
+          why: 'Zonder deze afspraken gaat alles naar de baas, of beslist iedereen maar wat. Met een marge weet een projectleider wat hij zelf mag oplossen. Gaat het daarbuiten, dan geeft hij het door. En iemand die in een overleg ja zegt, moet dat van zijn eigen baas ook mogen.',
         },
       ],
       situation: {
@@ -1352,8 +1352,8 @@ export default {
       pre: [
         {
           q: 'Een capexproject komt bij zijn goedkeuringsgate. De businesscase klopt, maar één offerte van een leverancier ontbreekt nog. Wat past het best?',
-          options: ['Stoppen, omdat een gatecriterium nog niet helemaal is gehaald', 'Doorgaan, want die offerte komt er toch wel', 'Het project terugsturen naar de ontwerpfase voor een nieuwe businesscase', 'Voorwaardelijke go: verder zodra de offerte er vóór een vaste datum is'],
-          answer: 'Voorwaardelijke go: verder zodra de offerte er vóór een vaste datum is',
+          options: ['Stoppen, omdat een gatecriterium nog niet helemaal is gehaald', 'Doorgaan, want die offerte komt er toch wel', 'Het project terugsturen naar de ontwerpfase voor een nieuwe businesscase', 'Voorwaardelijke go: het mag verder als de offerte er vóór een vaste datum is'],
+          answer: 'Voorwaardelijke go: het mag verder als de offerte er vóór een vaste datum is',
           why: 'De case is gezond en één punt staat open, dus je keurt goed met een voorwaarde en een datum, in plaats van te stoppen of het te negeren.',
         },
       ],
@@ -1463,10 +1463,10 @@ export default {
           why: 'Een onveilig of verboden project mag niet, ook niet als het veel oplevert. Een project buiten de koers wil de directie niet. Van terugverdientijd en waarde kun je meer of minder hebben: die geef je punten, om projecten te vergelijken.',
         },
         {
-          q: 'Zet de gates van een capexproject in de volgorde waarin ze voorkomen.',
+          q: 'Een fabriek wil een nieuwe verpakkingslijn kopen. Zo’n grote investering (capex) gaat langs vaste beslismomenten, gates genoemd. Daar besluit de directie of het project verder mag. Zet ze in volgorde.',
           kind: 'order',
           items: ['Idee', 'Haalbaarheid', 'Businesscase en goedkeuring', 'Uitvoering', 'Review na de opstart'],
-          why: 'Een idee wordt eerst op haalbaarheid getoetst, dan volgt de businesscase met goedkeuring, dan de uitvoering, en na de opstart kijk je of het opleverde wat beloofd was.',
+          why: 'Iedere stap kost meer dan de vorige, dus je wilt vroeg kunnen stoppen. Eerst kijk je of het kan, dan of het genoeg oplevert, en dan pas geef je het grote geld uit. Na de opstart kijk je of de lijn doet wat beloofd was. Dat vergeten veel bedrijven, en dan leren ze er niets van.',
         },
       ],
       situation: {
@@ -1585,16 +1585,16 @@ export default {
           why: 'De directie beslist in de discussie, dus vroege vragen horen bij het werk. Ze uitstellen of sneller praten redt de slides en kost de discussie, en met pauzes tussen dezelfde slides blijft het verhaal te lang.',
         },
         {
-          q: 'Je loopt een directiestuk langs enkele directieleden voordat het op de agenda staat. Waarom doe je dat?',
-          options: ['Zodat je het in het overleg niet hoeft te presenteren', 'Om hun handtekening te verzamelen, zodat het stuk formeel is goedgekeurd', 'Zodat het directiestuk zelf korter en veel minder gedetailleerd kan zijn', 'Besluiten vallen grotendeels vóór het overleg; voorkom verrassingen'],
-          answer: 'Besluiten vallen grotendeels vóór het overleg; voorkom verrassingen',
+          q: 'Volgende week beslist de directie over jouw voorstel. Je bespreekt het deze week al met twee directieleden, ieder apart. Waarom doe je dat?',
+          options: ['Dan hoef je het in het overleg zelf niet meer te presenteren', 'Dan heb je hun handtekening al en is het voorstel goedgekeurd', 'Dan kan je stuk veel korter worden en hoeft er minder in te staan', 'Dan hoor je hun bezwaren nu, en niet pas in het overleg'],
+          answer: 'Dan hoor je hun bezwaren nu, en niet pas in het overleg',
           why: 'Hoort een directielid in de vergadering voor het eerst iets vervelends, dan gaat hij zich verdedigen. Vooraf durft hij zijn bezwaar gewoon te zeggen en kun je je voorstel nog aanpassen. Je vraagt dus niet om een handtekening, maar om een eerlijk gesprek.',
         },
         {
-          q: 'Een directielid vraagt: “Is dit nu echt de prioriteit?” Wat is de beste reactie?',
-          options: ['De verborgen vergelijking benoemen: “Je vraagt of dit beter is dan X. Zo zit het.”', 'De belangrijkste voordelen van je project nog een keer herhalen, maar dan stelliger', 'Zeggen dat de sponsor al akkoord is met het voorstel', 'Beloven volgend kwartaal terug te komen met een vollere analyse'],
-          answer: 'De verborgen vergelijking benoemen: “Je vraagt of dit beter is dan X. Zo zit het.”',
-          why: 'Achter zijn vraag zit een ander plan dat hij misschien belangrijker vindt. Leg je die twee naast elkaar, dan kan hij kiezen. Herhaal je alleen je voordelen, dan blijft zijn twijfel, en uitstel tot volgend kwartaal is ook geen antwoord.',
+          q: 'Je vraagt de directie om geld voor je project. Een directielid zegt: “Is dit nu echt de prioriteit?” Je weet dat hij liever een nieuw ERP-systeem wil. Wat zeg je?',
+          options: ['“Je vraagt of dit beter is dan het ERP. Ik zet de twee naast elkaar.”', '“Ja, dit project heeft prioriteit. Ik noem de voordelen nog een keer.”', '“De sponsor van dit project heeft het vorige week al goedgekeurd.”', '“Goed punt. Ik kom volgend kwartaal terug met meer analyse.”'],
+          answer: '“Je vraagt of dit beter is dan het ERP. Ik zet de twee naast elkaar.”',
+          why: 'Hij vraagt niet of je project goed is, maar of het beter is dan het zijne. Leg je die twee naast elkaar, dan kan hij kiezen. Herhaal je alleen je voordelen, dan blijft zijn twijfel. En met meer analyse over jouw project weet hij nog steeds niet welke van de twee.',
         },
       ],
       practice: [
@@ -1603,7 +1603,7 @@ export default {
           kind: 'all',
           options: ['De hele projectgeschiedenis in chronologische volgorde', 'Bovenaan het besluit dat je nodig hebt', 'Twee of drie opties met kosten, baten en risico', 'De details van de uitvoering, tot en met het testplan', 'Wat er gebeurt als ze niet beslissen'],
           answers: ['Bovenaan het besluit dat je nodig hebt', 'Twee of drie opties met kosten, baten en risico', 'Wat er gebeurt als ze niet beslissen'],
-          why: 'Een directiestuk opent met het besluit en geeft opties, jouw advies en de gevolgen van niet beslissen. Geschiedenis en uitvoeringsdetails horen in een bijlage.',
+          why: 'De directie moet kiezen, dus ze wil weten waarover, waaruit en wat er gebeurt als ze wacht. Dat past op één A4. Begin je met de geschiedenis, dan is de tijd om voordat ze weten wat je vraagt. Wie toch het testplan wil zien, vindt dat in een bijlage.',
         },
         {
           q: 'Volgende week moet het MT een besluit nemen over jouw voorstel. Zet de stappen in een verstandige volgorde.',
@@ -1735,7 +1735,7 @@ export default {
           q: 'Waarom is de eigen groene status van een programmamanager niet genoeg zekerheid?',
           options: ['Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst', 'Programmamanagers mogen zelf niet over de status rapporteren', 'Programmamanagers kennen de details niet goed genoeg om het programma te beoordelen', 'De directie wil de status in een vast format van het financeteam'],
           answer: 'Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst',
-          why: 'Daar gaat onafhankelijkheid om: wie rapporteert, hoort niet de enige rechter te zijn.',
+          why: 'Zegt hij dat het slecht gaat, dan krijgt hij lastige vragen, dus hij hoopt nog even dat het goedkomt. Dat is menselijk en geen kwade wil. Laat daarom ook iemand kijken die er niets bij te winnen heeft. Zelf rapporteren mag hij gewoon blijven doen.',
         },
         {
           q: 'Een test van de datamigratie controleert 8.000 klantrecords en er vallen er 1.100 door. Het criterium voor de livegang is hooguit 3% fout. Hoeveel records moeten er minimaal hersteld worden?',
@@ -1867,9 +1867,9 @@ export default {
       recall: [
         {
           lintOk: 'De consultant die het bedacht als eigenaar zien is een echte vergissing, zeker voor een consultant; de les legt het bij de lijn.',
-          q: 'Wie hoort eigenaar te zijn van de baten van een project?',
-          options: ['De projectleider die de verandering opleverde', 'De consultant die de oplossing ontwierp', 'De lijnmanager op wiens KPI of budget het landt', 'De afdeling finance die het resultaat maandelijks boekt'],
-          answer: 'De lijnmanager op wiens KPI of budget het landt',
+          q: 'Door een nieuwe planningstool moet een fabriek minder overwerk krijgen. Iemand moet er ook na het project op letten dat dat echt gebeurt. Wie kan dat het best doen?',
+          options: ['De projectleider die de tool heeft ingevoerd', 'De consultant die de oplossing heeft bedacht', 'De manager die het overwerk uit zijn budget betaalt', 'De afdeling finance, die de kosten iedere maand boekt'],
+          answer: 'De manager die het overwerk uit zijn budget betaalt',
           why: 'De projectleider vertrekt als het project klaar is, en de besparing moet dan nog komen. De lijnmanager is er nog wel en kan ervoor zorgen dat mensen anders blijven werken. Finance kan het geld tellen, maar kan het werk niet veranderen.',
         },
         {
@@ -1893,17 +1893,17 @@ export default {
       ],
       practice: [
         {
-          q: 'Een project voor een nieuwe planningstool start volgende maand. Wat hoort vóór de start vastgelegd te zijn? Kies alle juiste antwoorden.',
+          q: 'Volgende maand begint een project voor een nieuwe planningstool, die overwerk moet besparen. Wat leg je nu al vast, zodat je later kunt zien of dat gelukt is? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een bonus voor de projectleider als het project op tijd klaar is', 'Een batenhouder op wiens budget of KPI de baat landt', 'Het uiteindelijke getal van de baten, dat na de livegang bekend wordt', 'De nulmeting, met hoe je de startwaarde meet', 'Een check-in na 3 en na 6 maanden'],
-          answers: ['Een batenhouder op wiens budget of KPI de baat landt', 'De nulmeting, met hoe je de startwaarde meet', 'Een check-in na 3 en na 6 maanden'],
-          why: 'Batenhouder, nulmeting en volgmomenten leg je vooraf vast. De bonus voor de projectleider zegt niets over baten, en het eindgetal kun je pas na de livegang meten.',
+          options: ['Een bonus voor de projectleider als hij op tijd klaar is', 'Welke manager ervoor zorgt dat het overwerk echt daalt', 'Hoeveel overwerk de tool uiteindelijk heeft bespaard', 'Hoeveel overwerk er nu is, en hoe je dat meet', 'Dat je na 3 en na 6 maanden gaat kijken hoe het staat'],
+          answers: ['Welke manager ervoor zorgt dat het overwerk echt daalt', 'Hoeveel overwerk er nu is, en hoe je dat meet', 'Dat je na 3 en na 6 maanden gaat kijken hoe het staat'],
+          why: 'Meet je nu niet hoeveel overwerk er is, dan kun je straks niets vergelijken. Zonder manager die erop let, zakt het gebruik van de tool weg. Hoeveel er echt bespaard is, weet je pas later. En een bonus voor op tijd klaar zegt niets over minder overwerk.',
         },
         {
           q: 'Een manager vat samen wat een gereedheidscheck oplevert. Koppel elk voorbeeld aan het juiste begrip.',
           kind: 'match',
           pairs: [['De gereedheidscheck gaat live', 'Output'], ['Afzeggingen dalen van 14% naar 8%', 'Uitkomst'], ['800 verspilde ploegdagen per jaar minder, € 400k waard', 'Baten'], ['Het aantal afzeggingen per maand vóór de start', 'Nulmeting']],
-          why: 'Het live gaan is wat het project oplevert, de daling van afzeggingen is de verandering in prestatie, de ploegdagen in geld zijn de baat, en het aantal vooraf is de nulmeting.',
+          why: 'Dat de check er is, levert nog niets op. Eerst moeten er minder afzeggingen komen, en pas dan houd je ploegdagen over die geld waard zijn. Weet je niet hoeveel afzeggingen er eerst waren, dan kun je niet laten zien dat het door de check komt.',
         },
       ],
       situation: {
@@ -1947,7 +1947,7 @@ export default {
           q: 'Een ERP-systeem met een planningsmodule gaat live. Waarom daalt de voorraad daar niet vanzelf door?',
           options: ['Omdat ERP-systemen de voorraad pas na twee jaar beïnvloeden', 'Omdat finance de winst pas na een heel jaar boekt', 'Omdat voorraad afhangt van leveranciers, niet van de fabriek', 'Omdat planners ook anders moeten gaan plannen en bestellen'],
           answer: 'Omdat planners ook anders moeten gaan plannen en bestellen',
-          why: 'Een systeem is een middel; de baten komen pas als mensen er anders mee gaan werken.',
+          why: 'Het systeem rekent uit hoeveel er nodig is, maar een planner die het niet vertrouwt, bestelt voor de zekerheid nog steeds te veel. Dan blijft het magazijn vol. Neem dus tijd om de planners te helpen met de nieuwe manier van werken, en niet alleen met de knoppen.',
         },
       ],
       parts: [
@@ -2025,7 +2025,7 @@ export default {
           q: 'Een batenkaart is een schema dat laat zien hoe projecten tot baten leiden. Wat is daarop een bedrijfsverandering?',
           options: ['Iets wat een project oplevert, zoals een nieuwe systeemmodule', 'Een nieuwe werkwijze die mensen moeten oppakken om de baat te krijgen', 'Een meetbare winst voor de organisatie, zoals een lagere voorraad', 'Een formeel wijzigingsverzoek dat de scope van een van de projecten aanpast'],
           answer: 'Een nieuwe werkwijze die mensen moeten oppakken om de baat te krijgen',
-          why: 'Bedrijfsveranderingen zitten tussen middelen en baten in: mensen die anders werken.',
+          why: 'Een nieuw systeem doet niets als iedereen op de oude manier blijft werken. Daarom staat op de kaart tussen project en baat wat mensen anders moeten doen, bijvoorbeeld bestellen op wat het systeem zegt. Vergeet je die stap, dan heb je straks een systeem en geen besparing.',
         },
         {
           q: 'De voorraad daalt van € 8,5 naar € 7,1 miljoen. De controller zet de jaarlijkse kosten van voorraad aanhouden op 20% van de waarde. Wat is de jaarlijkse besparing op die kosten?',
@@ -2102,7 +2102,7 @@ export default {
           q: 'Drie projecten in één fabriek claimen elk dezelfde besparing van € 200k op overwerk. Wat is het meest waarschijnlijke probleem?',
           options: ['Dubbeltelling: dezelfde besparing wordt vaker geclaimd', 'De besparing is te klein om überhaupt te volgen', 'De projecten hadden samen één project moeten zijn', 'Overwerk is in een fabriek niet betrouwbaar te meten'],
           answer: 'Dubbeltelling: dezelfde besparing wordt vaker geclaimd',
-          why: 'Meerdere projecten die aan dezelfde kostenpost werken, claimen vaak dezelfde euro.',
+          why: 'Het overwerk kan maar één keer dalen. Zeggen drie projecten elk dat zij het deden, dan lijkt het € 600k, terwijl er € 200k is bespaard. Rekent de directie op dat hogere bedrag, dan komt ze geld tekort. Spreek dus af welk project welk deel mag tellen.',
         },
       ],
       parts: [
@@ -2179,9 +2179,9 @@ export default {
           why: 'Dat aandeel beweegt vroeg en laat zien of mensen echt anders werken. Voorraad en leverbetrouwbaarheid zijn eindresultaten, ook als je ze vaak meet.',
         },
         {
-          q: 'Alle projecten samen claimen € 2 miljoen aan besparingen; de kostenregels in de P&L bewogen € 0,8 miljoen. Wat check je eerst?',
-          options: ['Of de P&L niet klopt, want de projecten hebben zorgvuldig gemeten', 'Of besparingen dubbel geteld zijn of nooit geld zijn geworden', 'Of de projecten gewoon meer tijd nodig hebben voor de rest', 'Of de controller dit jaar de juiste wisselkoersen gebruikte'],
-          answer: 'Of besparingen dubbel geteld zijn of nooit geld zijn geworden',
+          q: 'Je projecten zeggen samen € 2 miljoen te besparen. In de winst-en-verliesrekening (P&L) zijn de kosten maar € 0,8 miljoen gedaald. Wat ga je als eerste na?',
+          options: ['Of de boekhouding klopt, want de projecten hebben goed gemeten', 'Of besparingen dubbel geteld zijn, of nooit geld zijn geworden', 'Of de projecten gewoon wat meer tijd nodig hebben voor de rest', 'Of de controller dit jaar de juiste wisselkoersen heeft gebruikt'],
+          answer: 'Of besparingen dubbel geteld zijn, of nooit geld zijn geworden',
           why: 'Vaak claimen twee projecten dezelfde besparing. Of een klus kost minder uren, maar de mensen staan nog op de loonlijst, en dan is er geen geld bespaard. Kijk daar eerst naar, voordat je zegt dat de boekhouding fout zit of dat het nog komt.',
         },
         {
@@ -2203,7 +2203,7 @@ export default {
           q: 'Je houdt voor je projecten bij of de beloofde baten ook echt binnenkomen. Welk voorbeeld hoort bij welk begrip?',
           kind: 'match',
           pairs: [['Meerdere projecten claimen dezelfde euro', 'Dubbeltelling'], ['Baten groeien aan: een kwart van het totaal in het eerste kwartaal', 'Aanloopcurve'], ['Het aandeel orders dat in het systeem wordt gepland', 'Voorlopende indicator'], ['De leverbetrouwbaarheid over het hele jaar', 'Achterlopende indicator']],
-          why: 'Dezelfde euro twee keer claimen is dubbeltelling, groeiende baten volg je tegen de aanloopcurve, wat eerst beweegt is voorlopend, en wat het eindresultaat toont is achterlopend.',
+          why: 'Je wilt vroeg weten of het geld er komt. Plannen mensen in het nieuwe systeem, dan volgt een betere levering meestal later. Verwacht in het eerste kwartaal nog niet het hele bedrag. En tel je dezelfde euro bij drie projecten, dan lijkt het meer dan er echt is.',
         },
       ],
       situation: {
@@ -2243,10 +2243,10 @@ export default {
       title: 'Realistische businesscases',
       pre: [
         {
-          q: 'Twee onderzoekers, Flyvbjerg en Gardner, bekeken zo’n 16.000 projecten. Hoeveel daarvan bleven ongeveer binnen budget, waren op tijd klaar én leverden op wat beloofd was?',
-          options: ['Zo’n 33%: één op de drie projecten', 'Zo’n 0,5%: één op de 200 projecten', 'Zo’n 50%: één op de twee projecten', 'Zo’n 10%: één op de tien projecten'],
-          answer: 'Zo’n 0,5%: één op de 200 projecten',
-          why: 'Van de projecten bleef zo’n 8,5% binnen budget en tijd. Tel je de beloofde baten mee, dan bleef er zo’n 0,5% over: één op de 200. Vertrouw dus niet alleen op je eigen plan, maar kijk ook hoe vergelijkbare projecten zijn gelopen.',
+          q: 'Onderzoekers bekeken zo’n 16.000 projecten. Van iedere 200 bleven er zo’n 17 binnen budget en tijd. Bij maar één van die 200 kwam er ook uit wat beloofd was. Wat leer je daarvan voor je eigen project?',
+          options: ['Budget en tijd halen is genoeg, want dan komt de rest vanzelf', 'Ook als je budget en tijd haalt, moet je op de baten blijven letten', 'Budget en tijd halen lukt bijna niemand, dus daar hoef je niet op te letten', 'Met meer budget en tijd komt er meestal wel uit wat beloofd was'],
+          answer: 'Ook als je budget en tijd haalt, moet je op de baten blijven letten',
+          why: 'Van die 17 projecten die netjes binnen budget en tijd bleven, haalden er 16 niet wat beloofd was. Klaar zijn is dus iets anders dan er iets aan hebben. Blijf na de oplevering meten en spreek af wie dat doet. De cijfers komen van Flyvbjerg en Gardner (2023).',
         },
       ],
       parts: [
@@ -2350,7 +2350,7 @@ export default {
           q: 'Je wilt de belofte van een nieuwe businesscase bijstellen met ervaring van buiten het project. Zet de stappen in volgorde.',
           kind: 'order',
           items: ['Zoek vergelijkbare eerdere projecten, de referentieklasse', 'Bepaal hoeveel van de belofte ze gemiddeld haalden', 'Corrigeer de nieuwe case met dat percentage', 'Houd na de opstart een evaluatie en voed het resultaat terug'],
-          why: 'Je begint bij vergelijkbare projecten, bepaalt het gemiddelde dat zij haalden, corrigeert de nieuwe case daarmee, en voedt na de evaluatie het resultaat terug in de referentieklasse.',
+          why: 'Je eigen belofte is meestal te mooi, en dat zie je zelf niet. Haalden vergelijkbare projecten gemiddeld 60% van wat ze beloofden, dan reken jij daar ook mee. Kijk je na de opstart hoeveel jouw project haalde, dan wordt de volgende schatting weer beter.',
         },
       ],
       situation: {

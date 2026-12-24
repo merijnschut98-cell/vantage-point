@@ -158,7 +158,7 @@ export default {
           hint: 'Ask for each role what you could blame that person for if the benefits never came.',
           options: ['The Senior Responsible Owner, a senior manager from the business', 'The programme manager, who runs the day-to-day work and the plan', 'The project managers jointly, per project for their own share of it', 'The programme office, which collects the reports and figures'],
           answer: 'The Senior Responsible Owner, a senior manager from the business',
-          why: 'MSP puts accountability with one senior person from the business, because benefits only appear when the business changes how it works.',
+          why: 'The benefits only come when people in the factory start working differently, often after the programme has finished. A manager from the business itself is in charge of that. The programme manager makes sure everything is finished on time, but is gone afterwards. And if four people share this, nobody feels responsible.',
         },
       ],
       parts: [
@@ -258,10 +258,10 @@ export default {
           why: 'After each block the company can use something it did not have before, even if the programme then stops. If you cut just the budget or the team into pieces, stopping may leave you with three half systems and nothing that works.',
         },
         {
-          q: 'What does the target operating model (earlier called the blueprint) describe?',
-          hint: 'The older name is blueprint. Ask what a builder could do with each option.',
-          options: ['How the business will work afterwards: processes, people, systems, data', 'The order, dates and milestones of the projects, tranche by tranche', 'The budget per tranche and the managers who approve the parts', 'The risks of the programme, with an owner and a response per risk'],
-          answer: 'How the business will work afterwards: processes, people, systems, data',
+          q: 'A factory starts a large programme with ten projects. Beforehand, the management has a target operating model made. What does it say?',
+          hint: 'Think of the drawing of a house: what do you see on it?',
+          options: ['How people will work later: who does it, with which steps and systems', 'When the projects start and have to be finished, with milestones', 'How much money there is per stage and which managers approve it', 'Which risks the programme has, with an owner and a response'],
+          answer: 'How people will work later: who does it, with which steps and systems',
           why: 'This used to be called the blueprint: as with a house, you see beforehand what it will look like. If you compare that with how the company works now, you know which projects you need. The planning, the risks and the budget come after that.',
         },
       ],
@@ -274,10 +274,10 @@ export default {
           why: 'If the first factory has really switched after block one, you have something that works and can calmly decide about the second. If you put everything in one block or the benefits come only at the end, there is nothing to choose along the way.',
         },
         {
-          q: 'A director asks you what the parts of an MSP programme are. Match each term to its description.',
+          q: 'A factory runs a large programme by MSP, a British method for programmes. A director asks you what four words from it mean. Which description goes with which word?',
           kind: 'match',
-          pairs: [['Vision', 'Short picture of the future, written for the people on the shop floor'], ['Target operating model', 'Detailed description of how the business will work'], ['SRO', 'Senior business manager, accountable for the benefits'], ['Tranche', 'Block of projects ending in a usable step and a review']],
-          why: 'The vision says where you want to go and the target operating model what it looks like then. The SRO is the accountable business owner, and a tranche is a block with a usable end point.',
+          pairs: [['Vision', 'Short picture of the future, written for the people on the shop floor'], ['Target operating model', 'Detailed description of how the business will work'], ['SRO (Senior Responsible Owner)', 'Senior manager who has to make sure the programme delivers something'], ['Tranche', 'Block of projects ending in a usable step and a review']],
+          why: 'You need all four. Without a vision people don’t know why it is needed, and without a target operating model they don’t know how their work changes. Without an SRO, nobody watches the benefits afterwards. And by working in blocks you can stop or adjust before all the money is gone.',
         },
       ],
       situation: {
@@ -386,9 +386,9 @@ export default {
       said: 'What you hear in programmes: “Our part was on time. We were waiting for them.”',
       recall: [
         {
-          q: 'Which type of dependency can you not steer, only watch early and buffer?',
-          options: ['A deliverable from another project in your own programme', 'A shared planner who works for two of your own projects', 'An external one, such as a grid connection or a supplier delivery', 'A data interface between two systems your own programme builds itself'],
-          answer: 'An external one, such as a grid connection or a supplier delivery',
+          q: 'Four things have to be ready in time, or your programme overruns. With three you can step in yourself. With which one can you only ask often how it is going and plan extra time?',
+          options: ['The design that another project in your programme makes', 'The work of a planner who works for two of your projects', 'The power connection that the grid operator comes to install', 'The link between two systems that your programme builds itself'],
+          answer: 'The power connection that the grid operator comes to install',
           why: 'A grid operator or supplier does not take orders from your programme, so you cannot make him work faster. Do ask often how it is going, and keep spare time in your planning. Work inside your own programme you can move or give extra people.',
         },
         {
@@ -534,7 +534,7 @@ export default {
           hint: 'Look at what is limited in the question, and who feels that.',
           options: ['More change hitting one group than it can absorb while running production', 'More projects in the portfolio than this year’s capex budget can pay for', 'The point at which a project has fully realised its benefits', 'A workforce that resists change on principle'],
           answer: 'More change hitting one group than it can absorb while running production',
-          why: 'Saturation is about one group’s absorption limit, not about budget or attitude.',
+          why: 'Each project may be fine on its own, but the shift leads get all four at once, on top of their normal work. Then nothing sticks. It isn’t their attitude: even people who like change can only learn a few things at a time. So spread the projects out.',
         },
         {
           q: 'A large programme has been cut into blocks. The first block is finished and users have worked with it for a month. Now management looks at it. What does it mainly decide?',
@@ -567,7 +567,7 @@ export default {
           q: 'A large programme changes the work in the plant in blocks, called tranches. Put the steps of such a block in order, up to the decision on what follows.',
           kind: 'order',
           items: ['Check how much change the hardest-hit group can handle', 'Design the tranche to stay within that and deliver a new capability', 'Set up the transition, with support on the floor and old and new side by side', 'Let the board decide at the end-of-tranche review: continue, adjust, pause or stop'],
-          why: 'First the group’s limit, then a tranche within it, then the move over with support, and only after use does the board decide on what follows.',
+          why: 'You start with the people who have to change most, because if they can’t cope, the block fails. Only when people on the floor have really worked with it does the board know whether it pays off. If it decides earlier, it does so on a plan and not on what happened.',
         },
       ],
       situation: {
@@ -688,7 +688,7 @@ export default {
           q: 'The CEO wants a new project started now. How do you say no at portfolio level?',
           options: ['“No, we don’t have the capacity for it this year, sorry about that.”', '“We’ll try to squeeze it in next to the other projects.”', '“Yes, if the team is willing to work some weekends for it.”', '“We can start it; then project B slips three months. Your choice?”'],
           answer: '“We can start it; then project B slips three months. Your choice?”',
-          why: 'It makes the trade-off visible and gives the choice to the person who owns both.',
+          why: 'The CEO now sees what his new project costs: something else finishes later. That is his choice to make. If you just say there is no room, he looks for a way round. If you say yes and squeeze it in, everything overruns and nobody chose that.',
         },
         {
           lintOk: 'Budgets spread too thin is what a colleague would say first; the lesson says scarce people are the limit and switching eats time.',
@@ -710,7 +710,7 @@ export default {
           q: 'There are more projects than your two process engineers can handle. Put the steps for deciding which ones still fit in order.',
           kind: 'order',
           items: ['First count how many project days they have together', 'Work out what each project yields per such day', 'Rank the list from high to low', 'Draw the line where the running total reaches the capacity'],
-          why: 'First you know how many days there are and what each project yields per day, then you rank, and only then can you draw the line where the days run out.',
+          why: 'The engineers’ days are scarce, so you look at what each project brings in per day. A big project can bring in a lot and still score badly, because it takes so many days. If you draw the line before you have done the sums, you go by feel or by who shouts loudest.',
         },
       ],
       situation: {
@@ -865,7 +865,7 @@ export default {
           q: 'A project lead asks what the terms you use around the capacity matrix mean. Match each term to its description.',
           kind: 'match',
           pairs: [['Capacity matrix', 'Names down the side, projects across, days in each cell'], ['Resource conflict', 'Someone has promised more days than they have'], ['Context switching', 'Losing time by jumping from one project to another'], ['Lead time', 'The calendar time from start to finish']],
-          why: 'The matrix shows who spends how much on which project, a conflict is an overbooked row, a context switch costs time when changing, and lead time is the calendar time from start to finish.',
+          why: 'If you put all names and projects in one table, you see at once who has promised too much. You don’t see that if each project leader only looks at his own plan. And someone who jumps between five projects finishes later everywhere, even if he works just as hard.',
         },
       ],
       situation: {
@@ -994,7 +994,7 @@ export default {
           q: 'Your team is going to use CD3, the cost of waiting divided by how long the work takes. What is that number not meant for?',
           options: ['Deciding whether a project is worth doing at all', 'Ordering a queue of ready work for one team', 'Comparing projects whose savings are in euros', 'Making the price of waiting visible in a meeting'],
           answer: 'Deciding whether a project is worth doing at all',
-          why: 'CD3 orders work that is already worth doing; whether to do it is a business-case question.',
+          why: 'The number says which project goes first, not whether you should start it. A project that loses money can also get a high number if it is short. So first see in the business case whether the project brings in enough, and set the order after that.',
         },
       ],
       practice: [
@@ -1009,7 +1009,7 @@ export default {
           q: 'One team has two projects and you decide the order. Put the steps in order.',
           kind: 'order',
           items: ['Work out the cost of delay per month for each project', 'Divide that cost by the duration, for a first order (CD3)', 'Check that order against the reverse, in total waiting cost', 'Choose the order with the lowest total'],
-          why: 'First the cost per month, then CD3 to suggest an order, then you check the totals for each order and choose the lowest.',
+          why: 'While the team works on one project, the other costs money because it is waiting. A short project with high waiting costs therefore usually goes first. If you work out both orders, you are sure, and you can also show it to whoever has to wait.',
         },
       ],
       situation: {
@@ -1139,7 +1139,7 @@ export default {
           q: 'You are at a portfolio review and one project has been dragging on for years. Which question best exposes a zombie project?',
           options: ['How much have we spent on it so far?', 'Who sponsors it now, and how often does the steering group still meet?', 'Is it still on the strategy slide the board saw this year?', 'If we hadn’t started this, would we start it today?'],
           answer: 'If we hadn’t started this, would we start it today?',
-          why: 'It ignores money already spent and asks whether the project earns its place now.',
+          why: 'What has already been spent you don’t get back, not even if you go on. Still, that is why people keep such a project alive. If you pretend you have yet to start, you only look at what it costs and brings in from now on. If the answer is no, stop it.',
         },
       ],
       practice: [
@@ -1307,7 +1307,7 @@ export default {
           q: 'A new project lead asks what the key words in governance mean. Match each term to its description.',
           kind: 'match',
           pairs: [['Decision rights', 'Agreed in advance who may decide what'], ['Tolerance', 'The margin within which the project lead decides alone'], ['Escalation', 'Passing a problem on to the level that may decide on it'], ['Mandate', 'Your own boss’s authority to commit your department']],
-          why: 'Decision rights and tolerances set down who is in charge of what and up to which margin. Escalation is passing it up, and a mandate is the room someone gets from their own boss.',
+          why: 'Without these agreements, everything goes to the boss, or people just decide whatever they like. With a margin, a project lead knows what he may solve himself. If it goes beyond that, he passes it on. And someone who says yes in a meeting must be allowed to by his own boss.',
         },
       ],
       situation: {
@@ -1460,10 +1460,10 @@ export default {
           why: 'An unsafe or illegal project is not allowed, even if it yields a lot. Management does not want a project outside its direction. You can have more or less of payback and value: you give those points, to compare projects.',
         },
         {
-          q: 'Put the gates of a capex project in the order in which they occur.',
+          q: 'A factory wants to buy a new packaging line. Such a large investment (capex) passes fixed decision points, called gates. There the management decides whether the project may go on. Put them in order.',
           kind: 'order',
           items: ['Idea', 'Feasibility', 'Business case and approval', 'Execution', 'Review after start-up'],
-          why: 'An idea is first tested for feasibility, then comes the business case with approval, then execution, and after start-up you check whether it delivered what was promised.',
+          why: 'Each step costs more than the one before, so you want to be able to stop early. First you see whether it can be done, then whether it brings in enough, and only then do you spend the big money. After start-up you check whether the line does what was promised. Many companies forget that, and then they learn nothing.',
         },
       ],
       situation: {
@@ -1582,16 +1582,16 @@ export default {
           why: 'The board decides in the discussion, so early questions are part of the work. Holding them back or talking faster saves the slides and loses the discussion, and pausing between the same slides still leaves too much talk.',
         },
         {
-          q: 'You walk a board paper past a few board members before it reaches the agenda. Why do you do that?',
-          options: ['So you don’t have to present it in the meeting', 'To collect their signatures, so the paper counts as formally approved', 'So that the paper itself can be shorter and a lot less detailed', 'Decisions are largely made before the meeting; avoid surprises'],
-          answer: 'Decisions are largely made before the meeting; avoid surprises',
+          q: 'Next week the board decides on your proposal. This week you already discuss it with two board members, each separately. Why do you do that?',
+          options: ['Then you no longer have to present it in the meeting itself', 'Then you have their signature and the proposal is approved', 'Then your paper can be much shorter and needs to say less', 'Then you hear their objections now, and not in the meeting'],
+          answer: 'Then you hear their objections now, and not in the meeting',
           why: 'If a board member hears something unpleasant for the first time in the meeting, he starts defending himself. Beforehand he dares to voice his objection and you can still adapt your proposal. So you do not ask for a signature, but for an honest conversation.',
         },
         {
-          q: 'A board member asks: “Is this really the priority right now?” What is the best response?',
-          options: ['Name the hidden comparison: “You’re asking if this beats X. Here’s how.”', 'Repeat the main benefits of your project once more, and say them more firmly', 'Say that the sponsor has already agreed to the proposal', 'Promise to come back next quarter with a fuller analysis'],
-          answer: 'Name the hidden comparison: “You’re asking if this beats X. Here’s how.”',
-          why: 'Behind his question is another plan that he may find more important. If you put the two side by side, he can choose. If you just repeat your advantages, his doubt remains, and delay until next quarter is no answer either.',
+          q: 'You ask the board for money for your project. A board member says: “Is this really the priority right now?” You know he would rather have a new ERP system. What do you say?',
+          options: ['“You’re asking if this beats the ERP. Let me put the two side by side.”', '“Yes, this project is the priority. Let me repeat the main benefits.”', '“The sponsor of this project already approved it last week.”', '“Good point. I’ll come back next quarter with more analysis.”'],
+          answer: '“You’re asking if this beats the ERP. Let me put the two side by side.”',
+          why: 'He isn’t asking whether your project is good, but whether it is better than his. If you put the two side by side, he can choose. If you only repeat your advantages, his doubt remains. And more analysis of your project still doesn’t tell him which of the two.',
         },
       ],
       practice: [
@@ -1600,7 +1600,7 @@ export default {
           kind: 'all',
           options: ['The full project history in chronological order', 'At the top, the decision you need', 'Two or three options with cost, benefit and risk', 'The details of execution, down to the test plan', 'What happens if they do not decide'],
           answers: ['At the top, the decision you need', 'Two or three options with cost, benefit and risk', 'What happens if they do not decide'],
-          why: 'A board paper opens with the decision and gives options, your recommendation and the consequences of not deciding. History and execution details belong in an appendix.',
+          why: 'The board has to choose, so it wants to know about what, from which options and what happens if it waits. That fits on one A4. If you start with the history, time is up before they know what you are asking. Anyone who does want to see the test plan finds it in an appendix.',
         },
         {
           q: 'Next week the MT has to decide on your proposal. Put the steps in a sensible order.',
@@ -1732,7 +1732,7 @@ export default {
           q: 'Why is a programme manager’s own green status not enough assurance?',
           options: ['Whoever does the work and reports on it has a stake in the outcome', 'Programme managers are not allowed to report on status themselves', 'Programme managers do not know the details well enough to judge the programme', 'The board wants the status in a fixed format from the finance team'],
           answer: 'Whoever does the work and reports on it has a stake in the outcome',
-          why: 'Independence is the point: the reporter should not be the only judge.',
+          why: 'If he says it is going badly, he gets awkward questions, so he hopes a little longer that it will be fine. That is human and not bad intent. So also have someone look who has nothing to gain from it. He can simply keep reporting himself.',
         },
         {
           q: 'A data-migration test checks 8,000 customer records and 1,100 of them fail. The go-live criterion is at most 3% failing. How many records, at minimum, must be fixed?',
@@ -1863,9 +1863,9 @@ export default {
       recall: [
         {
           lintOk: 'Seeing the consultant who designed it as owner is a real mistake, especially for a consultant; the lesson puts it in the line.',
-          q: 'Who should own the benefit of a project?',
-          options: ['The project lead who delivered the change', 'The consultant who designed the solution', 'The line manager whose KPI or budget carries it', 'The finance department that books the result monthly'],
-          answer: 'The line manager whose KPI or budget carries it',
+          q: 'A new planning tool should give a factory less overtime. Someone has to keep an eye on whether that really happens, also after the project. Who can do that best?',
+          options: ['The project leader who introduced the tool', 'The consultant who came up with the solution', 'The manager who pays the overtime from his budget', 'The finance department, which books the costs monthly'],
+          answer: 'The manager who pays the overtime from his budget',
           why: 'The project leader leaves when the project is finished, and the saving still has to come. The line manager is still there and can make sure people keep working differently. Finance can count the money, but cannot change the work.',
         },
         {
@@ -1889,17 +1889,17 @@ export default {
       ],
       practice: [
         {
-          q: 'A project for a new planning tool starts next month. What belongs to be fixed before the start? Select all that apply.',
+          q: 'Next month a project starts for a new planning tool, which should save overtime. What do you fix now, so you can see later whether it worked? Select all that apply.',
           kind: 'all',
-          options: ['A bonus for the project lead if the project finishes on time', 'A benefit owner whose budget or KPI carries the benefit', 'The final figure of the benefits, which becomes known after go-live', 'The baseline, with how you measure the starting value', 'A check-in after 3 and after 6 months'],
-          answers: ['A benefit owner whose budget or KPI carries the benefit', 'The baseline, with how you measure the starting value', 'A check-in after 3 and after 6 months'],
-          why: 'Benefit owner, baseline and follow-up moments are fixed in advance. The project lead’s bonus says nothing about benefits, and the final figure can only be measured after go-live.',
+          options: ['A bonus for the project leader if he finishes on time', 'Which manager makes sure that the overtime really falls', 'How much overtime the tool has saved in the end', 'How much overtime there is now, and how you measure it', 'That you will check after 3 and after 6 months how it stands'],
+          answers: ['Which manager makes sure that the overtime really falls', 'How much overtime there is now, and how you measure it', 'That you will check after 3 and after 6 months how it stands'],
+          why: 'If you don’t measure now how much overtime there is, you have nothing to compare later. Without a manager who watches it, people stop using the tool. How much was really saved, you only know later. And a bonus for finishing on time says nothing about less overtime.',
         },
         {
           q: 'A manager sums up what a readiness check delivers. Match each example to the right term.',
           kind: 'match',
           pairs: [['The readiness check goes live', 'Output'], ['Cancellations drop from 14% to 8%', 'Outcome'], ['800 fewer wasted crew-days a year, worth €400k', 'Benefit'], ['The number of cancellations per month before the start', 'Baseline']],
-          why: 'Going live is what the project delivers, the drop in cancellations is the change in performance, the crew-days in money are the benefit, and the figure beforehand is the baseline.',
+          why: 'That the check exists doesn’t bring in anything yet. First there have to be fewer cancellations, and only then do you have crew days left that are worth money. If you don’t know how many cancellations there were before, you can’t show that the check made the difference.',
         },
       ],
       situation: {
@@ -1943,7 +1943,7 @@ export default {
           q: 'An ERP system with a planning module goes live. Why does that alone not cut stock?',
           options: ['Because ERP systems affect stock after two years at the earliest', 'Because finance books the gain after a full year', 'Because stock depends on suppliers, not on the plant', 'Because planners must also change how they plan and order'],
           answer: 'Because planners must also change how they plan and order',
-          why: 'A system is an enabler; the benefit only appears when people work differently with it.',
+          why: 'The system works out how much is needed, but a planner who doesn’t trust it still orders too much to be safe. Then the warehouse stays full. So take time to help the planners with the new way of working, and not just with the buttons.',
         },
       ],
       parts: [
@@ -2021,7 +2021,7 @@ export default {
           q: 'A benefits map is a diagram of how projects lead to benefits. What on it is a business change?',
           options: ['A deliverable from a project, such as a new system module', 'A new way of working people must adopt for the benefit to appear', 'A measurable gain for the organisation, such as lower stock', 'A formal change request that alters the scope of one of the projects'],
           answer: 'A new way of working people must adopt for the benefit to appear',
-          why: 'Business changes sit between enablers and benefits: people working differently.',
+          why: 'A new system does nothing if everyone keeps working in the old way. That is why the map shows, between project and benefit, what people have to do differently, such as ordering what the system says. If you forget that step, you end up with a system and no saving.',
         },
         {
           q: 'Stock falls from €8.5M to €7.1M. The controller puts the yearly cost of holding stock at 20% of its value. What is the yearly saving in holding costs?',
@@ -2098,7 +2098,7 @@ export default {
           q: 'Three projects at one plant each claim the same €200k saving in overtime. What is the most likely problem?',
           options: ['Double counting: the same saving is claimed more than once', 'The saving is too small to be worth tracking', 'The projects should have been merged into one project', 'Overtime cannot be measured reliably enough in a plant like this'],
           answer: 'Double counting: the same saving is claimed more than once',
-          why: 'Several projects working on the same cost line tend to claim the same euro.',
+          why: 'The overtime can only fall once. If three projects each say they did it, it looks like €600k, while €200k was saved. If the management counts on that higher amount, it runs short of money. So agree which project may count which part.',
         },
       ],
       parts: [
@@ -2175,9 +2175,9 @@ export default {
           why: 'That share moves early and shows whether people really work differently. Stock and on-time delivery are end results, even when you measure them often.',
         },
         {
-          q: 'All projects together claim €2M in savings; the cost lines in the P&L moved €0.8M. What do you check first?',
-          options: ['Whether the P&L is wrong, since the projects measured carefully', 'Whether savings were double counted or never turned into money', 'Whether the projects simply need more time to deliver the rest', 'Whether the controller used the right exchange rates this year'],
-          answer: 'Whether savings were double counted or never turned into money',
+          q: 'Your projects say they save €2 million together. In the profit and loss account (P&L), costs fell by only €0.8 million. What do you check first?',
+          options: ['Whether the accounts are right, as the projects measured well', 'Whether savings were counted twice, or never turned into money', 'Whether the projects simply need a bit more time for the rest', 'Whether the controller used the right exchange rates this year'],
+          answer: 'Whether savings were counted twice, or never turned into money',
           why: 'Often two projects claim the same saving. Or a job takes fewer hours, but the people are still on the payroll, and then no money has been saved. Look at that first, before you say the accounts are wrong or that it will still come.',
         },
         {
@@ -2199,7 +2199,7 @@ export default {
           q: 'You track for your projects whether the promised benefits really arrive. Which example goes with which term?',
           kind: 'match',
           pairs: [['Several projects claim the same euro', 'Double counting'], ['Benefits build up: a quarter of the full amount in the first quarter', 'Ramp-up'], ['The share of orders planned in the system', 'Leading indicator'], ['Delivery reliability over the whole year', 'Lagging indicator']],
-          why: 'Claiming the same euro twice is double counting, growing benefits are tracked against the ramp-up, what moves first is leading, and what shows the end result is lagging.',
+          why: 'You want to know early whether the money will come. If people plan in the new system, better delivery usually follows later. Don’t expect the full amount in the first quarter yet. And if you count the same euro in three projects, it looks like more than there really is.',
         },
       ],
       situation: {
@@ -2239,10 +2239,10 @@ export default {
       title: 'Realistic business cases',
       pre: [
         {
-          q: 'Two researchers, Flyvbjerg and Gardner, looked at about 16,000 projects. How many of them stayed roughly within budget, finished on time and delivered what was promised?',
-          options: ['About 33%: one in three projects', 'About 0.5%: one in 200 projects', 'About 50%: one in two projects', 'About 10%: one in ten projects'],
-          answer: 'About 0.5%: one in 200 projects',
-          why: 'About 8.5% of the projects stayed within budget and time. If you include the promised benefits, about 0.5% was left: one in 200. So do not trust just your own plan, but also look at how similar projects went.',
+          q: 'Researchers looked at about 16,000 projects. Out of every 200, about 17 stayed within budget and time. With only one of those 200, what was promised also came out. What do you learn from that for your own project?',
+          options: ['Meeting budget and time is enough, as the rest then follows by itself', 'Even if you meet budget and time, you have to keep watching the benefits', 'Hardly anyone meets budget and time, so you don’t need to watch them', 'With more budget and time, what was promised usually does come out'],
+          answer: 'Even if you meet budget and time, you have to keep watching the benefits',
+          why: 'Of those 17 projects that stayed neatly within budget and time, 16 did not deliver what was promised. So being finished is not the same as getting something out of it. Keep measuring after delivery and agree who does that. The figures come from Flyvbjerg and Gardner (2023).',
         },
       ],
       parts: [
@@ -2344,7 +2344,7 @@ export default {
           q: 'You want to correct the promise in a new business case with experience from outside the project. Put the steps in order.',
           kind: 'order',
           items: ['Find comparable earlier projects, the reference class', 'Work out how much of the promise they delivered on average', 'Correct the new case with that percentage', 'Hold a review after start-up and feed the result back'],
-          why: 'You start with comparable projects, work out the average they delivered, correct the new case with it, and after the review feed the result back into the reference class.',
+          why: 'Your own promise is usually too rosy, and you don’t see that yourself. If similar projects reached 60% of what they promised on average, you count on that too. If you check after start-up how much your project reached, the next estimate gets better again.',
         },
       ],
       situation: {
