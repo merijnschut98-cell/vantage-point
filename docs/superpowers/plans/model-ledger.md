@@ -1192,3 +1192,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Structuren" blind check of sharpened questions | sonnet | - | - | - | 97 of 102; five with a second right answer repaired |
 | 2026-12-24 | "Structuren" practice test, blind review | opus | - | - | - | 22 of 40 needed no lesson; 15 replaced, 19 sharpened |
 | 2026-12-24 | Compact card layout, two variants | opus | 61 | 48 min | 298k | read cards that fit at 412 px: 69 to 97 percent; waits for the choice |
+| 2026-12-24 | "Structuren" practice test, second blind check | sonnet | - | - | - | common sense 21, about 11 after repair; accepted |
