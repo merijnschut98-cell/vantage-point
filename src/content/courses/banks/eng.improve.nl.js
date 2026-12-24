@@ -254,7 +254,7 @@ export default {
       ],
       answer: "De cijfers per product splitsen en hetzelfde product vóór en na de nieuwe instelling vergelijken",
       close: "De oude instelling een paar dagen terugzetten en kijken of de herbewerking dan toch weer oploopt",
-      why: "De gegevens per product liggen er al, dus splitsen haalt de mix eruit zonder iets te verstoren. Terugzetten is ook sterk bewijs en wint als de cijfers per product niet uit elkaar te halen zijn, maar kost een paar dagen oud resultaat.",
+      why: "De gegevens per product liggen er al, dus splitsen haalt de mix eruit zonder iets te verstoren. Terugzetten is ook sterk bewijs en wint als je de cijfers niet per product kunt splitsen, maar dan draai je een paar dagen op de oude instelling.",
     },
     {
       id: "b18",
@@ -417,7 +417,7 @@ export default {
       ],
       answer: "Indamresultaten en bewijs sturen, de oorzaak onbewezen noemen en de testdatum erbij geven",
       close: "Vandaag bellen, uitleggen dat de oorzaak niet bewezen is en uitstel vragen tot na de test",
-      why: "Morgen moet de klant kiezen, en daarvoor heeft hij bewijs nodig dat hij kan delen: wat is ingedamd, wat bekend is en wanneer de test klaar is. Bellen om uitstel is eerlijk en genoeg als hij geen besluit neemt, maar laat hem met lege handen.",
+      why: "De klant kiest morgen en heeft daarvoor feiten nodig: wat is ingedamd, wat weet je al en wanneer is de test klaar. Bellen om uitstel is ook eerlijk, en is genoeg als hij nog niets hoeft te besluiten. Hier zou hij met lege handen staan.",
     },
     {
       id: "b29",

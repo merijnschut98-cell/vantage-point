@@ -145,14 +145,14 @@ export default {
       "kind": "best",
       "q": "A plant introduces about four new products a month, variants of existing ones. A planner enters routing and cycle time in the MES only after the first run, when the figures look odd. What is the best change?",
       "options": [
-        "Run the first run with a provisional value and then confirm it against the best machine speed",
+        "Do the first run with a provisional value and then confirm it with the measured speed",
         "Let operators change the cycle time on the terminal whenever they think it is wrong",
         "Require routing and ideal cycle time, with an owner, before the first order is released",
         "Hide the OEE of new products from the reports for the first month until figures settle"
       ],
       "answer": "Require routing and ideal cycle time, with an owner, before the first order is released",
-      "close": "Run the first run with a provisional value and then confirm it against the best machine speed",
-      "why": "For variants, routing and times can be set in advance, so every report is right from the first order. Confirming after the first run wins with a new process of unknown speed, provided someone really does it."
+      "close": "Do the first run with a provisional value and then confirm it with the measured speed",
+      "why": "A variant is much like what you already make, so routing and cycle time can be set in advance. Every report is then right from the first order. Confirming after the first run wins with a truly new process of unknown speed, if someone does it every time."
     },
     {
       "id": "b8",
@@ -351,16 +351,16 @@ export default {
         "quote": "A screen can show andon calls, but should not replace the call itself."
       },
       "kind": "best",
-      "q": "On line 6 a new screen shows andon calls in red. Operators press the button and carry on, assuming the supervisor sees it; he is usually on the floor without a screen. Time until help arrives has doubled. What is the best fix?",
+      "q": "On line 6 a new screen shows andon calls in red. Operators press the button and carry on, assuming the supervisor sees it; he is usually on the floor without a screen. Since then, the time until help arrives has doubled. What is the best fix?",
       "options": [
-        "Keep the screen and, with no response after a few minutes, send an alert to the next person",
+        "Keep the screen and, after a few minutes without a response, alert the department manager",
         "Make the screen bigger and hang it higher, so the supervisor can see it from anywhere",
         "Switch off the andon calls and go back to the whiteboard on the line",
-        "Keep a light or sound at the line as the call and let the screen show and record the calls"
+        "Use a light or sound at the line as the call and let the screen show and record the calls"
       ],
-      "answer": "Keep a light or sound at the line as the call and let the screen show and record the calls",
-      "close": "Keep the screen and, with no response after a few minutes, send an alert to the next person",
-      "why": "A screen shows and records but does not call anyone; a light or sound does that at once. Escalation after a few minutes is a good safety net when the first call works, but does not replace that call."
+      "answer": "Use a light or sound at the line as the call and let the screen show and record the calls",
+      "close": "Keep the screen and, after a few minutes without a response, alert the department manager",
+      "why": "The supervisor is on the floor and does not see the screen; a light or sound reaches him at once. An alert to the manager comes only after minutes of waiting. It is the best step when the call does arrive, but sometimes nobody responds."
     },
     {
       "id": "b18",
@@ -540,7 +540,7 @@ export default {
       ],
       "answer": "Have the owner decide every change, with a steward who prepares it and informs users",
       "close": "Draw up a data contract with the report owners, with a notice before anything changes",
-      "why": "The gap is that nobody decides; first a real owner, and every user then knows whom to ask. A data contract is strong when decisions are made but users do not hear of them."
+      "why": "What is missing is someone who decides. Once the owner really does, everyone knows who a change must go through. A data contract is the best first step when someone already decides, but the users hear of it too late."
     },
     {
       "id": "b27",

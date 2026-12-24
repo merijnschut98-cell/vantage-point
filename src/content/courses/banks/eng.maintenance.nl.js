@@ -71,11 +71,11 @@ export default {
       level: 3,
       source: { lesson: "eng.maintenance.condition", quote: "Het P-F-interval is het kernidee van conditiemonitoring (condition monitoring)." },
       kind: "best",
-      q: "Een fabriek meet een ventilator maandelijks met trilling; die fout wordt zo ongeveer drie weken voor uitval zichtbaar. De monteur heeft tijd over, maar niemand kan ultrasoon beoordelen. Wat is het beste?",
+      q: "Een fabriek meet een ventilator maandelijks met trilling; beginnende lagerschade is zo ongeveer drie weken voor uitval te zien. De monteur heeft tijd over, maar ultrasoon beoordelen moet hij nog leren. Wat is nu het beste?",
       options: ["Ultrasoon toevoegen, dat de fout eerder kan zien, en de maandronde zo houden","De maandronde houden, met meer meetpunten op de ventilator om meer fouten te vinden","De ronde vervangen door dagelijks een hand op het lagerhuis, zodat er geen gat is","Trilling meten ongeveer elke tien dagen, zodat een fout binnen het venster valt"],
       answer: "Trilling meten ongeveer elke tien dagen, zodat een fout binnen het venster valt",
       close: "Ultrasoon toevoegen, dat de fout eerder kan zien, en de maandronde zo houden",
-      why: "Meet ongeveer op de helft van het waarschuwingsvenster; dat kan nu met wat er al is. Ultrasoon toevoegen is goed als iemand de metingen kan lezen, want dan is het venster breder. Meer meetpunten verbreden het venster niet.",
+      why: "Meet ongeveer op de helft van het waarschuwingsvenster; dat kan nu met wat er al is. Ultrasoon toevoegen wordt de betere keuze zodra de monteur de metingen kan lezen, want dan heb je eerder een waarschuwing. Meer meetpunten geven geen eerdere waarschuwing.",
     },
     {
       id: "b8",

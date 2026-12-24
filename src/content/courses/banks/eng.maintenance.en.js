@@ -71,11 +71,11 @@ export default {
       level: 3,
       source: { lesson: "eng.maintenance.condition", quote: "The P-F interval is the key idea of condition monitoring." },
       kind: "best",
-      q: "A plant checks a fan by vibration once a month; this fault shows that way about three weeks before failure. The technician has time to spare, but nobody can read ultrasound results. What is best?",
+      q: "A plant checks a fan by vibration once a month; early bearing damage shows that way about three weeks before failure. The technician has time to spare, but still has to learn to read ultrasound. What is best now?",
       options: ["Add ultrasound, which can see the fault earlier, and keep the monthly round as is","Keep the monthly round, with more measuring points on the fan to find more faults","Replace the round with a daily hand on the bearing housing, so there is no gap","Measure vibration about every ten days, so that a fault falls inside the window"],
       answer: "Measure vibration about every ten days, so that a fault falls inside the window",
       close: "Add ultrasound, which can see the fault earlier, and keep the monthly round as is",
-      why: "Measure at about half the warning window; you can do that now with what you have. Adding ultrasound is good when someone can read the results, because the window then widens. More measuring points do not widen it.",
+      why: "Measure at about half the warning window; you can do that now with what you have. Adding ultrasound becomes the better choice once the technician can read the results, because you are then warned earlier. More measuring points do not warn you earlier.",
     },
     {
       id: "b8",

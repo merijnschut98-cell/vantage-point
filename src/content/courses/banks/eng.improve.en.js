@@ -249,12 +249,12 @@ export default {
       options: [
         "Put the old setting back for a few days and watch whether the rework then goes up again",
         "Roll the setting out at once, because nine points on one side is a real shift",
-        "Split the figures by product and compare each product before and after the change",
+        "Split the figures by product and compare the same product before and after the change",
         "Scrap the setting, because the changed product mix already explains the lower rework",
       ],
-      answer: "Split the figures by product and compare each product before and after the change",
+      answer: "Split the figures by product and compare the same product before and after the change",
       close: "Put the old setting back for a few days and watch whether the rework then goes up again",
-      why: "The data per product already exist, so splitting takes out the mix without disturbing production. Switching back is strong evidence too, and wins when the figures cannot be split, but it costs a few days of the old result.",
+      why: "The data per product already exist, so splitting takes out the mix without disturbing production. Switching back is strong evidence too, and wins when the figures cannot be split by product, but then you run on the old setting for a few days.",
     },
     {
       id: "b18",
@@ -417,7 +417,7 @@ export default {
       ],
       answer: "Send the containment results and evidence, say the cause is unproven and give a test date",
       close: "Phone today, explain that the cause is unproven and ask for more time until after the test",
-      why: "The customer has to choose tomorrow and needs evidence he can share: what is contained, what is known and when the test is done. Phoning for more time is honest, and enough if he has no decision to take, but leaves him empty-handed.",
+      why: "The customer chooses tomorrow and needs facts for that: what is contained, what you know already and when the test is done. Phoning for more time is honest too, and is enough when he has nothing to decide yet. Here it would leave him empty-handed.",
     },
     {
       id: "b29",

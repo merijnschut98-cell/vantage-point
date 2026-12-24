@@ -145,14 +145,14 @@ export default {
       "kind": "best",
       "q": "Een fabriek introduceert zo’n vier nieuwe producten per maand, varianten van bestaande. Een planner voert routing en cyclustijd in het MES pas in na de eerste run, als de cijfers vreemd lijken. Wat is de beste verandering?",
       "options": [
-        "De eerste run draaien met een voorlopige waarde en die daarna bevestigen tegen de beste machinesnelheid",
+        "De eerste run draaien met een voorlopige waarde en die daarna bevestigen met de gemeten snelheid",
         "Operators de cyclustijd op de terminal laten aanpassen als ze denken dat hij niet klopt",
         "Routing en ideale cyclustijd met eigenaar eisen voordat de eerste order wordt vrijgegeven",
         "De OEE van nieuwe producten de eerste maand uit de rapporten weglaten tot de cijfers stabiel zijn"
       ],
       "answer": "Routing en ideale cyclustijd met eigenaar eisen voordat de eerste order wordt vrijgegeven",
-      "close": "De eerste run draaien met een voorlopige waarde en die daarna bevestigen tegen de beste machinesnelheid",
-      "why": "Bij varianten zijn routing en tijden vooraf goed te bepalen, en dan klopt elk rapport vanaf de eerste order. Na de eerste run bevestigen wint bij een nieuw proces met onbekende snelheid, mits iemand dat echt doet."
+      "close": "De eerste run draaien met een voorlopige waarde en die daarna bevestigen met de gemeten snelheid",
+      "why": "Een variant lijkt op wat je al maakt, dus routing en cyclustijd zijn vooraf te bepalen. Dan klopt elk rapport vanaf de eerste order. Na de eerste run bevestigen wint bij een echt nieuw proces met onbekende snelheid, als iemand dat ook elke keer doet."
     },
     {
       "id": "b8",
@@ -351,16 +351,16 @@ export default {
         "quote": "Een scherm kan andon-oproepen tonen, maar vervangt de oproep zelf niet."
       },
       "kind": "best",
-      "q": "Op lijn 6 toont een nieuw scherm andon-oproepen in rood. Operators drukken op de knop en gaan door, denkend dat de supervisor het ziet; die loopt meestal op de vloer zonder scherm. De tijd tot hulp is verdubbeld. Wat is de beste oplossing?",
+      "q": "Op lijn 6 toont een nieuw scherm andon-oproepen in rood. Operators drukken op de knop en gaan door, denkend dat de supervisor het ziet; die loopt meestal op de vloer zonder scherm. De tijd tot hulp is sindsdien verdubbeld. Wat is de beste oplossing?",
       "options": [
-        "Het scherm houden en bij geen reactie na enkele minuten een melding naar de volgende sturen",
+        "Het scherm houden en na enkele minuten zonder reactie een melding naar de afdelingschef sturen",
         "Het scherm groter maken en hoger hangen, zodat de supervisor het vanaf de vloer kan zien",
         "De andon-oproepen uitzetten en op de lijn weer naar het whiteboard gaan",
-        "Licht of geluid bij de lijn als oproep houden en het scherm de oproepen laten tonen en vastleggen"
+        "Licht of geluid bij de lijn als oproep gebruiken en het scherm de oproepen laten tonen en vastleggen"
       ],
-      "answer": "Licht of geluid bij de lijn als oproep houden en het scherm de oproepen laten tonen en vastleggen",
-      "close": "Het scherm houden en bij geen reactie na enkele minuten een melding naar de volgende sturen",
-      "why": "Een scherm toont en legt vast, maar roept niemand; licht of geluid doet dat meteen. Escalatie na een paar minuten is een goed vangnet als de eerste oproep werkt, maar vervangt die oproep niet."
+      "answer": "Licht of geluid bij de lijn als oproep gebruiken en het scherm de oproepen laten tonen en vastleggen",
+      "close": "Het scherm houden en na enkele minuten zonder reactie een melding naar de afdelingschef sturen",
+      "why": "De supervisor loopt op de vloer en ziet het scherm niet; licht of geluid bereikt hem meteen. Een melding naar de chef komt pas na minuten wachten. Die is de beste stap als de oproep wel aankomt, maar er soms toch niemand reageert."
     },
     {
       "id": "b18",
@@ -540,7 +540,7 @@ export default {
       ],
       "answer": "De eigenaar elke wijziging laten beslissen, met een steward die voorbereidt en gebruikers inlicht",
       "close": "Een datacontract opstellen met de rapporteigenaren, met een melding voordat er iets verandert",
-      "why": "Het gat is dat niemand beslist; eerst een echte eigenaar, dan weet ook elke gebruiker wie hij moet vragen. Een datacontract is sterk als er al wordt beslist maar de gebruikers het niet horen."
+      "why": "Wat ontbreekt is iemand die beslist. Doet de eigenaar dat echt, dan weet iedereen bij wie een wijziging langs moet. Een datacontract is de beste eerste stap als er al iemand beslist, maar de gebruikers het te laat horen."
     },
     {
       "id": "b27",
