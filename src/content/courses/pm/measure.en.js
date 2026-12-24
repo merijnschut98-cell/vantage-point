@@ -143,10 +143,10 @@ export default {
       title: 'A process map with times',
       pre: [
         {
-          q: 'In a seven-step process every step takes under an hour of work, yet a request needs nine working days from start to end. What does a map with times per step show you first?',
+          q: 'In a seven-step process every step takes under two hours of work, yet a request needs nine working days from start to end. What does a map with times per step show you first?',
           options: ['Which employee is the slowest at their step, so that the team can talk to them', 'That the steps should be done in parallel', 'That most of the nine days is waiting between steps', 'Which step needs the most people'],
           answer: 'That most of the nine days is waiting between steps',
-          why: 'If each step takes under an hour, seven steps cannot make nine days of work. The rest is waiting between steps. Who is slow or which step has most people says nothing about that.',
+          why: 'If each step takes under two hours, seven steps cannot make nine days of work. The rest is waiting between steps. Who is slow or which step has most people says nothing about that.',
         },
       ],
       parts: [

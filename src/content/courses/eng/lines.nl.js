@@ -2218,7 +2218,7 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'Een lijn monteert koffiemachines in vier kleuren. Ga uit van een dienst met 7 uur werktijd (420 minuten) en een cyclustijd van 60 seconden op de bottleneck, dus de lijn maakt één machine per minuut als hij draait.\n\nNu wisselt hij 4 keer per dienst van kleur, en elke keer omstellen duurt 20 minuten, dus 80 minuten zonder output. De lijn maakt 340 machines in plaats van 420, ruim een vijfde minder.\n\nMet 2 keer omstellen per dienst (grotere series) is het verlies 40 minuten en de output 380. De prijs: elke kleur wacht langer, dus er staat meer voorraad klaar.',
+          text: 'Een lijn monteert koffiemachines in vier kleuren. Ga uit van een dienst met 7 uur werktijd (420 minuten) en een cyclustijd van 60 seconden op de bottleneck, dus de lijn maakt één machine per minuut als hij draait.\n\nNu wisselt hij 4 keer per dienst van kleur, en elke keer omstellen duurt 20 minuten, dus 80 minuten zonder output. De lijn maakt 340 machines in plaats van 420, bijna een vijfde minder.\n\nMet 2 keer omstellen per dienst (grotere series) is het verlies 40 minuten en de output 380. De prijs: elke kleur wacht langer, dus er staat meer voorraad klaar.',
         },
         ask: ['r5'],
       },
@@ -4140,7 +4140,7 @@ export default {
           why: 'Je verandert één aanname tegelijk en ziet zo op welke aanname de case echt rust. Laat je er meer tegelijk tegenvallen, dan zie je dat niet, en hoe groot de kans is, zegt de analyse niet.',
         },
         {
-          lintOk: 'The robot arm and its warranty look like the big items of the case, but they are fixed in the quote.', q: 'Welke twee aannames kunnen een automatiseringscase in een echt project het sterkst verschuiven?',
+          lintOk: 'The robot arm and its warranty look like the big items of the case, but they are fixed in the quote.', q: 'Welk van deze paren aannames kan een automatiseringscase in een echt project het sterkst verschuiven?',
           options: ['De prijs van de robotarm en de garantie', 'De energieprijs en de onderhoudskosten van de robot', 'Het aantal robotassen en de grootte van de kast', 'Het opstartverlies en de restwaarde'],
           answer: 'Het opstartverlies en de restwaarde',
           why: 'Opstartverlies en restwaarde bepalen vaak of de case standhoudt. De prijs van de arm staat gewoon in de offerte, en energie en onderhoud zijn kleinere posten.',

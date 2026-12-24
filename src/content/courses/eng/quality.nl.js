@@ -321,7 +321,7 @@ export default {
           title: "Voorbeeld: de bus op Ø30",
           example: {
             kind: "worked",
-            text: "Een bus (een kort metalen buisje) heeft een buitendiameter van Ø30 ±0,015 mm: een tolerantieveld van 0,030 mm. Vuistregel van tien: je hebt een resolutie van 0,003 mm of fijner nodig. De schuifmaat (0,01 mm) valt af; een micrometer van 25 tot 50 mm (0,001 mm) past.\n\nDe operator meet direct uit de machine, terwijl het deel zo’n 8 graden warmer is dan 20 °C. Het deel meet daardoor ruim 0,0028 mm te groot: bijna een tiende van het tolerantieveld. Afspraak: het deel eerst laten afkoelen tot werkplaatstemperatuur, bijvoorbeeld tien minuten op een stalen plaat in de meetkamer, en dan meten.",
+            text: "Een bus (een kort metalen buisje) heeft een buitendiameter van Ø30 ±0,015 mm: een tolerantieveld van 0,030 mm. Vuistregel van tien: je hebt een resolutie van 0,003 mm of fijner nodig. De schuifmaat (0,01 mm) valt af; een micrometer van 25 tot 50 mm (0,001 mm) past.\n\nDe operator meet direct uit de machine, terwijl het deel zo’n 8 graden warmer is dan 20 °C. Het deel meet daardoor bijna 0,0028 mm te groot: bijna een tiende van het tolerantieveld. Afspraak: het deel eerst laten afkoelen tot werkplaatstemperatuur, bijvoorbeeld tien minuten op een stalen plaat in de meetkamer, en dan meten.",
           },
           ask: ["r5"],
         },
@@ -765,7 +765,7 @@ export default {
           title: "Voorbeeld: het motorhuis",
           example: {
             kind: "faded",
-            text: "Een elektromotor: in een huis van 60,0 ±0,10 mm diep zitten een lager van 20,0 ±0,05, een afstandsbus van 25,0 ±0,05 en een tweede lager van 14,5 ±0,05 mm. De sluitmaat is de axiale speling, ruim 0,5 mm nominaal. De ontwerper eist minstens 0,2 mm speling, anders loopt het lager warm.\n\nMet deze toleranties geeft worst case een speling tussen 0,25 en 0,75 mm: altijd minstens 0,2, dus veilig.",
+            text: "Een elektromotor: in een huis van 60,0 ±0,10 mm diep zitten een lager van 20,0 ±0,05, een afstandsbus van 25,0 ±0,05 en een tweede lager van 14,5 ±0,05 mm. De sluitmaat is de axiale speling, 0,5 mm nominaal. De ontwerper eist minstens 0,2 mm speling, anders loopt het lager warm.\n\nMet deze toleranties geeft worst case een speling tussen 0,25 en 0,75 mm: altijd minstens 0,2, dus veilig.",
             ask: "De inkoper wil het huis ruimer maken, ±0,20 mm, want dat scheelt €1,10 per stuk. De ontwerper rekent: worst case geeft minimaal 0,15 mm speling, RSS zo’n 0,28 mm en RSS met factor 1,5 zo’n 0,17 mm. Welke methode haalt de eis van 0,2 mm, en wat vraag je dan?",
             reveal: "Alleen zuivere RSS haalt de 0,2 mm; worst case en RSS met factor 1,5 zijn te krap. Dat klopt alleen met een bewezen gecentreerd huis. Vraag de huisleverancier dus eerst om een Cpk van minstens 1,33 op die diepte, en weeg €1,10 af tegen het risico van warmlopers.",
           },
