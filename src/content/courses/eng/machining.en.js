@@ -8,7 +8,7 @@ export default {
       title: 'Turning, milling, drilling, grinding',
       pre: [
         {
-          q: 'You need a round steel shaft with two shoulders (places where the diameter steps up or down) and a groove around it. Which machine makes it?',
+          lintOk: 'A surface grinder is one of the four machines of the lesson; the why says what it makes instead.', q: 'You need a round steel shaft with two shoulders (places where the diameter steps up or down) and a groove around it. Which machine makes it?',
           options: ['A milling machine', 'A drill press', 'A lathe', 'A surface grinder'],
           answer: 'A lathe',
           why: 'Round parts come from turning on a lathe: the part spins and a fixed cutting tool shapes it. A milling machine spins the tool instead, a drill press only makes holes, and a surface grinder makes flat faces very accurately.',
@@ -270,7 +270,7 @@ export default {
           why: 'Speed drives the heat at the edge, and heat drives wear.',
         },
         {
-          q: 'What happens to the surface finish when you raise the feed?',
+          lintOk: '"It gets smoother" is the direct opposite intuition about feed and surface finish.', q: 'What happens to the surface finish when you raise the feed?',
           options: ['It gets smoother', 'The chip shape changes, the finish stays', 'It gets rougher', 'It depends on the speed'],
           answer: 'It gets rougher',
           why: 'A bigger feed leaves wider, deeper tool marks.',
@@ -335,7 +335,7 @@ export default {
       title: 'Finish turning: roughness, chips and slender parts',
       pre: [
         {
-          q: 'You are finish turning a shaft: the last, fine cut. What mainly decides how rough the surface gets?',
+          lintOk: 'Cutting speed is what most people expect to decide surface finish; the why points to feed and tip radius.', q: 'You are finish turning a shaft: the last, fine cut. What mainly decides how rough the surface gets?',
           options: ['The cutting speed', 'The feed and the rounding of the insert’s tip', 'The depth of cut', 'The hardness of the workpiece'],
           answer: 'The feed and the rounding of the insert’s tip',
           why: 'In finish turning the tip of the insert leaves a fine spiral track. The distance between the tracks is the feed; the rounding of the tip decides how deep the grooves are.',
@@ -409,7 +409,7 @@ export default {
           why: 'Less feed puts the grooves closer together and a bigger corner radius makes them shallower. Both give a smoother surface.',
         },
         {
-          q: 'You halve the feed when finish turning. What happens to the theoretical Ra?',
+          lintOk: '"Ra stays the same" is the null answer beside half, quarter and double: what someone says who thinks only the tip radius sets the finish.', q: 'You halve the feed when finish turning. What happens to the theoretical Ra?',
           options: ['It halves with the feed', 'It drops to a quarter', 'It stays the same', 'It doubles'],
           answer: 'It drops to a quarter',
           why: 'The feed is squared: (1/2)² = 1/4.',
@@ -427,7 +427,7 @@ export default {
           why: 'Long chips mean you are below the working window of the chip breaker. A larger nose radius makes it worse.',
         },
         {
-          q: 'A shop calculates a theoretical Ra of 1.0 µm for a finishing cut, then measures 1.8 µm on the part. What is the most sensible reaction?',
+          lintOk: 'Blaming the formula when the measured Ra is higher is the realistic reaction this question tests.', q: 'A shop calculates a theoretical Ra of 1.0 µm for a finishing cut, then measures 1.8 µm on the part. What is the most sensible reaction?',
           options: ['The formula does not suit this cut and should be replaced', 'Normal: the formula assumes a sharp insert and a rigid setup', 'The measuring device must be wrong, because real Ra cannot be above the theory', 'The feed must have been set at double the programmed value'],
           answer: 'Normal: the formula assumes a sharp insert and a rigid setup',
           why: 'The formula gives the best case: a sharp insert in a rigid setup. Wear and vibration push the real value up, in practice to about twice the theory.',
@@ -1013,7 +1013,7 @@ export default {
         },
         {
           q: 'You mill a deep slot in steel with a trochoidal path. Why does that path use a small width of cut?',
-          options: ['To keep the program shorter and the machine simpler', 'Because the machine cannot handle a larger width of cut in steel', 'To save coolant and make the chips easier to collect', 'Heat and force stay low, so the edge can cut at high feed'],
+          options: ['To keep the program shorter and the machine simpler', 'Because the machine cannot handle a larger width of cut in steel', 'Because the chip gets thicker, so the cutter is less likely to rub', 'Heat and force stay low, so the edge can cut at high feed'],
           answer: 'Heat and force stay low, so the edge can cut at high feed',
           why: 'Each tooth cuts only briefly, so it cools between bites. That lets you cut deep and fast.',
         },
@@ -1159,7 +1159,7 @@ export default {
           why: 'Two rotary axes set the angle, three linear axes mill. The rotary axes stay locked while milling.',
         },
         {
-          q: 'A shop with a five-axis machine looks at four parts. Which part really needs simultaneous five-axis milling?',
+          lintOk: 'A flat plate is one of the four parts the shop looks at, and a believable "simple but large" candidate for the new machine.', q: 'A shop with a five-axis machine looks at four parts. Which part really needs simultaneous five-axis milling?',
           options: ['The blades of a pump impeller', 'A rectangular block with four holes', 'A flat plate', 'A shaft with a keyway'],
           answer: 'The blades of a pump impeller',
           why: 'Curved free-form shapes need a cutter that keeps changing its angle; a block is fine with 3+2.',
@@ -1222,7 +1222,7 @@ export default {
       title: 'Drilling: the basics',
       pre: [
         {
-          q: 'A Ø6 drill and a Ø24 drill run at the same cutting speed. Which one spins faster?',
+          lintOk: '"Both equally fast" is the central mistake here: equal cutting speed taken for equal spindle speed.', q: 'A Ø6 drill and a Ø24 drill run at the same cutting speed. Which one spins faster?',
           options: ['The Ø24, four times as fast', 'Both equally fast', 'The Ø6, four times as fast', 'The Ø6, twice as fast'],
           answer: 'The Ø6, four times as fast',
           why: 'Spindle speed is inversely proportional to diameter: a drill four times thinner must spin four times as fast to reach the same cutting speed at its outside.',
@@ -1622,13 +1622,13 @@ export default {
         {
           q: 'What is the main job of through-spindle coolant in deep drilling?',
           hint: 'Think of the bottom of the hole. What makes drilling harder there than just below the surface?',
-          options: ['Keeping the machine table clean after the cut', 'Letting the drill run at a higher cutting speed', 'Cooling the tip and flushing the chips out', 'Lowering the load on the spindle bearings'],
+          options: ['Keeping the machine table clean after the cut', 'Letting the drill run at a higher cutting speed', 'Cooling the tip and flushing the chips out', 'Keeping the workpiece cool so it does not expand'],
           answer: 'Cooling the tip and flushing the chips out',
           why: 'The pressure pushes the fluid all the way to the tip and the chips out along the flutes.',
         },
         {
           q: 'A hole must be 40 × D deep and very straight. What do you think of?',
-          options: ['A much longer twist drill without pecking', 'A gun drill with high-pressure coolant', 'A carbide twist drill with extra feed', 'A centre drill followed by a reamer'],
+          options: ['A much longer twist drill without pecking', 'A gun drill with high-pressure coolant', 'A carbide twist drill with extra feed', 'Pre-drilling, then boring with a long bar'],
           answer: 'A gun drill with high-pressure coolant',
           why: '40 × D is beyond what most twist drills reach; a gun drill is made for very deep, straight holes.',
         },
@@ -1782,7 +1782,7 @@ export default {
         },
         {
           q: 'Holes on a machining centre slowly all shift the same way over the day. What is the most likely cause?',
-          options: ['The machine warming up', 'A worn drill', 'An error in the drawing', 'Too low a cutting speed'],
+          options: ['The machine warming up', 'A worn drill', 'An error in the drawing', 'A fixture set up crooked'],
           answer: 'The machine warming up',
           why: 'A slow, equal shift of all holes fits heat; a worn drill rather gives size and surface problems.',
         },
@@ -2741,7 +2741,7 @@ export default {
         },
         {
           q: 'Which signs point to a worn tool?',
-          options: ['Spindle load rising and sizes drifting', 'Spindle load dropping at the same cut and speed', 'Faster cycle times', 'Shinier chips'],
+          options: ['Spindle load rising and sizes drifting', 'Spindle load dropping at the same cut and speed', 'A quieter cut', 'Shinier chips'],
           answer: 'Spindle load rising and sizes drifting',
           why: 'A dull edge needs more force and cuts slightly differently as it wears.',
         },
@@ -2810,7 +2810,7 @@ export default {
       title: 'Tool life: Taylor, wear limits and tool management',
       pre: [
         {
-          q: 'A shop raises the cutting speed by 25 %. What happens to the tool life of a carbide insert, roughly?',
+          lintOk: '"Down by 25 %, in step" is the linear intuition that the Taylor lesson is meant to correct.', q: 'A shop raises the cutting speed by 25 %. What happens to the tool life of a carbide insert, roughly?',
           options: ['It drops in step, by about 25 %', 'It stays the same', 'It drops by more than half', 'It rises'],
           answer: 'It drops by more than half',
           why: 'With a typical Taylor exponent of 0.25: tool life × 0.8⁴ = 0.41, so about 59 % shorter.',
@@ -2969,7 +2969,7 @@ export default {
       title: 'Tool cost per part: the economic cutting speed',
       pre: [
         {
-          q: 'Cutting tools are often only about 3 % of a machined part’s cost. Does that mean tool choice hardly matters for cost?',
+          lintOk: '"3 % is too small to bother about" is exactly the reasoning the question puts to the test.', q: 'Cutting tools are often only about 3 % of a machined part’s cost. Does that mean tool choice hardly matters for cost?',
           options: ['Yes, 3 % is too small to bother about', 'No: tools set speed and stops, which drive machine time', 'Yes, unless a tool breaks during the job', 'No, because tools are really 30 % of the total cost here'],
           answer: 'No: tools set speed and stops, which drive machine time',
           why: 'Machine time is the large share of part cost, and the tool decides how fast and how long the machine can cut.',
@@ -3226,14 +3226,14 @@ export default {
           why: 'The clamping and aligning happen elsewhere, while the machine cuts. In the machine the pallet is only set down in a known place.',
         },
         {
-          q: 'A thin-walled part measures round in the machine but oval after unclamping. What is the likely cause?',
+          lintOk: 'Tool wear is a standard first suspect for an out-of-shape part, though it would also show before unclamping.', q: 'A thin-walled part measures round in the machine but oval after unclamping. What is the likely cause?',
           options: ['Tool wear', 'Clamping distortion', 'Wrong program', 'Coolant temperature'],
           answer: 'Clamping distortion',
           why: 'The clamp bends the part while it is cut; it springs back once released.',
         },
         {
           q: 'A pallet holds four parts in four fixture positions. Parts from one position are always worse. Where do you look first?',
-          options: ['The CAM program', 'The material certificate (the steel mill’s test report)', 'The operator’s training', 'The spot where the bad ones are clamped: locating points, jaws, chips'],
+          options: ['The CAM program', 'The wear on the cutting tool that machines the four', 'The operator’s training', 'The spot where the bad ones are clamped: locating points, jaws, chips'],
           answer: 'The spot where the bad ones are clamped: locating points, jaws, chips',
           why: 'A problem tied to one position points to the workholding there: its locating points, its jaws, or chips under the part.',
         },
@@ -3395,7 +3395,7 @@ export default {
         {
           q: 'A turned part shows a regular wavy pattern of chatter marks. What is the most likely cause?',
           hint: 'Note the word regular. Which of these causes could make such a rhythm while the tool cuts?',
-          options: ['Vibration from too much tool overhang or a thin wall', 'The wrong material grade was loaded into the machine', 'Too much coolant flowing over the tool', 'An old drawing revision in the program'],
+          options: ['Vibration from too much tool overhang or a thin wall', 'The wrong material grade was loaded into the machine', 'Too much coolant flowing over the tool', 'A feed set too high for a finishing cut'],
           answer: 'Vibration from too much tool overhang or a thin wall',
           why: 'Chatter is a vibration problem: stiffness of tool and part, and speed.',
         },
@@ -3474,7 +3474,7 @@ export default {
       pre: [
         {
           q: 'A tolerance is ±0.02 mm, a band of 0.04 mm. By the usual rule, which instrument reads fine enough?',
-          options: ['A caliper reading 0.01 mm', 'A micrometer reading 0.001 mm', 'A steel ruler with fine marks', 'A tape measure with a lock'],
+          options: ['A caliper reading 0.01 mm', 'A micrometer reading 0.001 mm', 'A steel ruler with fine marks', 'A dial gauge reading 0.01 mm'],
           answer: 'A micrometer reading 0.001 mm',
           why: 'The step it shows should be at most a tenth of the band: 0.004 mm. A caliper’s 0.01 is too coarse.',
         },
@@ -3718,7 +3718,7 @@ export default {
         },
         {
           q: 'Cpk falls from 1.6 in the morning to 1.0 in the afternoon, while the spread stays the same. What changed?',
-          options: ['The measuring system', 'The process average drifted, from heat or wear', 'The tolerance on the drawing', 'The number of operators on the shift'],
+          options: ['The measuring system', 'The process average drifted, from heat or wear', 'The tolerance on the drawing', 'The operator, after the change of shift'],
           answer: 'The process average drifted, from heat or wear',
           why: 'Same spread, lower Cpk: the average has moved towards a limit.',
         },
