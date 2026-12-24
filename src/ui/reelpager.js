@@ -249,6 +249,8 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
     if (dy > 0 ? s.edgeDown : s.edgeUp) page(dy > 0 ? 1 : -1);
   };
   const pt = (p) => [p.clientX || 0, p.clientY || 0];
+  // A swipe may start at the very side. Where the phone's back gesture owns the side it takes the touch over and the
+  // page gets a touchcancel, so one swipe never does both.
   // One finger swipes. A second finger (a pinch) ends the drag, and what is left of it starts none.
   const onTouchStart = (e) => { if (e.touches && e.touches.length > 1) { cancel(); return; } if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
   const onTouchMove = (e) => { const p = e.touches && e.touches[0]; if (p) follow(...pt(p)); };

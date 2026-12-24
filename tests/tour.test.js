@@ -98,3 +98,14 @@ test('tour: Engineering, Projecten and Prestaties list the map zones in the map 
   }
   assert.equal(root.querySelectorAll('.tour-speak .tour-zone').length, mapFor('speak').zones.length);
 });
+
+test('a level check alone counts as having started: the tour is no longer offered', async () => {
+  const { neverWorked } = await import('../src/core/today.js');
+  const { defaultState } = await import('../src/core/storage.js');
+  const s = defaultState();
+  assert.equal(neverWorked(s), true);
+  s.courses.eng = { ...(s.courses.eng || {}), lessons: {}, levelChecks: { 'eng.gridbasics/1': { day: '2026-12-23', n: 1, items: [] } } };
+  assert.equal(neverWorked(s), false);
+  s.courses.eng.levelChecks = { junk: {} };
+  assert.equal(neverWorked(s), true, 'a damaged record is no start');
+});

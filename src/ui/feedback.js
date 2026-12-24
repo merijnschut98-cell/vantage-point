@@ -65,7 +65,7 @@ export function renderFeedback(app, params, root) {
     add(
       h('section', { class: `card center${params.micClash ? ' mic-clash' : ''}` }, h('p', {}, params.micClash ? t(clashNotice(params.micClash)) : t('tooShort'))),
       h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('round', { prompt, modifier }) }, t('retry')),
-      h('button', { class: 'btn btn-ghost', onclick: () => app.nextAfterRound() }, t(toLesson ? 'drillBack' : 'skip')),
+      h('button', { class: 'btn btn-ghost', 'data-back': '', onclick: () => app.nextAfterRound() }, t(toLesson ? 'drillBack' : 'skip')),
     );
     return undefined;
   }
@@ -186,7 +186,8 @@ export function renderFeedback(app, params, root) {
     leaning.length ? h('p', { class: 'small leaning' }, t('leaningOn', leaning.map(([w, n]) => `${w} ×${n}`).join(', '))) : null) : null;
 
   // Self rating
-  const nextBtn = h('button', { class: 'btn btn-primary btn-big', onclick: onNext },
+  // No cross here: the phone's back presses this button too (ui/backnav.js), so the round is saved and a session goes on.
+  const nextBtn = h('button', { class: 'btn btn-primary btn-big', 'data-back': '', onclick: onNext },
     toLesson ? t('drillBack') : app.session && app.session.index + 1 >= app.session.prompts.length ? t('finish') : t('next'));
   const rateButtons = t('rate').map((label, i) => h('button', {
     class: 'rate-btn',
