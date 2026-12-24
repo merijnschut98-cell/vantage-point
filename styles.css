@@ -843,7 +843,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 .known-on, .run-on { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: auto; }
 .run-on:last-child { margin-bottom: 12px; }
 .card-run .run-on + .reel-row { margin-top: 0; }
-.card-run .due-done { text-align: center; }
+.card-run .due-done, .card-run .apply-done { text-align: center; }
 /* a practice test: the hand-in card, the result, and the answer cards that turn on a tap */
 .card-run .hand-in { text-align: center; }
 .card-run .run-on .btn-primary { margin: 8px 0; }
