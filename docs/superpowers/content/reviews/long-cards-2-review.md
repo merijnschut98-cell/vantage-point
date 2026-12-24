@@ -25,3 +25,6 @@
 Second cards that now say what they are about: roles (the OEE dashboard), data (what the manager agrees to), close acceptance and runchart, power (Erik's role, which figures), persuade, kata, stages ("afvalteam" read as a waste collection team), requirements, mvp, negotiate batna. Wording: facts/floor ("Gemba, voor het omstelproject"), traps, tollgate, defects, outside, plan, run.scope, agile ("It" had lost its referent), devops, formats ("advice process fits better" was cut), realism ("8" without "years").
 
 Numbers and calculations: rechecked, none changed or wrong.
+
+## Look (eight split examples, nl)
+No card sticks out sideways. Without scrolling, of 16 cards: 12 at 412 x 892 (over: cutover card 1 by 102 px, gates card 2 by 105, trust 31, roles 9) and 6 at 360 x 740. A first card ends on its sentence; a second card also carries the question or the closing line of the lesson, and that is what scrolls. Measured with today's look, without card-room.
