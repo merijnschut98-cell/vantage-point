@@ -146,11 +146,11 @@ export default {
           q: 'Een team kiest een nieuw systeem. Voordat het opschrijft wat dat systeem moet kunnen, beschrijft het hoe het werk straks loopt. Waarom in die volgorde?',
           options: [
             'Zo hoeft het team het nieuwe systeem straks niet te testen',
-            'Zo kan de leverancier de prijs van het nieuwe systeem berekenen',
+            'Zo passen de eisen bij het nieuwe werk, en niet bij de oude schermen',
             'Zo voldoet het team aan de norm voor systemen in fabrieken',
-            'Zo passen de eisen bij het nieuwe werk, niet bij de oude schermen',
+            'Zo kan de leverancier uitrekenen wat het nieuwe systeem gaat kosten',
           ],
-          answer: 'Zo kan de leverancier de prijs van het nieuwe systeem berekenen',
+          answer: 'Zo passen de eisen bij het nieuwe werk, en niet bij de oude schermen',
           why: 'Vraag je mensen direct wat ze willen, dan beschrijven ze het scherm van nu, met alle omwegen erbij. Weet je hoe het werk straks loopt, dan zie je per stap wat er echt nodig is. Dat nieuwe verloop heet het to-be-proces.',
         },
         {
@@ -978,15 +978,15 @@ export default {
       title: 'Bouwen, kopen of huren: SaaS en wie wat doet',
       pre: [
         {
-          q: 'Een bedrijf huurt een nieuw softwarepakket voor 137.000 euro per jaar. Een adviesbureau moet het nog inrichten: gegevens overzetten, koppelen, testen en mensen trainen. Een directeur verwacht dat dat een paar duizend euro kost. Wat zeg jij?',
+          q: 'Een bedrijf huurt een nieuw softwarepakket voor 137.000 euro per jaar. Een adviesbureau richt het nog in: gegevens overzetten, koppelen, testen en mensen trainen. Dat duurt maanden. Een directeur verwacht dat dat een paar duizend euro kost. Wat zeg jij?',
           options: [
-            '“Reken op ongeveer een paar jaar huur.”',
+            '“Reken op een paar keer de huur van een jaar.”',
             '“Dat klopt, want de software zelf is al af.”',
             '“Het kost niets extra, dat zit in de huur.”',
             '“Reken op ongeveer een maand huur.”',
           ],
-          answer: '“Reken op ongeveer een paar jaar huur.”',
-          why: 'Bij het inrichten zijn mensen maanden bezig, van het bureau en van je eigen bedrijf. In dit geval vroeg het bureau 350.000 euro. Vraag dus twee offertes voordat je kiest: voor de huur en voor het inrichten.',
+          answer: '“Reken op een paar keer de huur van een jaar.”',
+          why: 'Bij het inrichten zijn mensen maanden bezig, van het bureau en van je eigen bedrijf. Een bureau dat daar 350.000 euro voor vraagt, zit al op ruim tweeënhalf keer de jaarhuur. Vraag dus twee offertes voordat je kiest: voor de huur en voor het inrichten.',
         },
       ],
       parts: [
@@ -1609,7 +1609,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een bedrijf krijgt van een adviesbureau een offerte voor het inrichten van een nieuw pakket. Welke kosten vallen vaak tegen, omdat ze er niet in staan? Kies alle juiste antwoorden.',
+          q: 'Een bedrijf krijgt van een adviesbureau een offerte voor het inrichten van een nieuw pakket. Zo’n bureau rekent daarin meestal alleen de uren aan het pakket zelf. Welke kosten vallen daarom vaak tegen? Kies alle juiste antwoorden.',
           options: [
             'De uren van het bureau om het ontwerp te maken',
             'Het verbinden van het pakket met je andere systemen',
@@ -3260,7 +3260,7 @@ export default {
             'De tester schrijft op wat hij deed en wat er misging',
             'Het team bepaalt of het een fout is, en hoe ernstig',
             'De bouwer lost de fout op',
-            'De tester probeert het opnieuw',
+            'De tester doet de opgeschreven stappen opnieuw, en nu werkt het',
             'De melding gaat dicht',
           ],
           why: 'Zonder beschrijving kan niemand het probleem nadoen, en zonder oordeel lost iemand misschien iets op wat geen fout is. De melding gaat pas dicht als degene die hem vond heeft gezien dat het werkt. Zegt alleen de bouwer dat, dan komt hij vaak terug.',

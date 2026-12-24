@@ -146,11 +146,11 @@ export default {
           q: 'A team is choosing a new system. Before it writes down what that system must be able to do, it describes how the work will run. Why in that order?',
           options: [
             'This way the team need not test the new system later',
-            'This way the supplier can calculate the price of the new system',
+            'This way the requirements fit the new work, and not the old screens',
             'This way the team meets the standard for systems in factories',
-            'This way the requirements fit the new work, not the old screens',
+            'This way the supplier can work out what the new system will cost',
           ],
-          answer: 'This way the supplier can calculate the price of the new system',
+          answer: 'This way the requirements fit the new work, and not the old screens',
           why: 'If you ask people directly what they want, they describe today’s screen, with all its detours. If you know how the work will run, you see per step what is really needed. That new course is called the to-be process.',
         },
         {
@@ -161,12 +161,12 @@ export default {
             'The planner sees whether the material is in stock for the order',
             'We want a dashboard with red and green boxes for the orders',
             'The shift leader knows before the morning shift which line must change over',
-            'The system prepares a little mail for the planners on weekday mornings',
+            'The system prepares a short mail for the planners in the morning',
           ],
           answers: [
             'The system gets a button that lets the planner print the orders',
             'We want a dashboard with red and green boxes for the orders',
-            'The system prepares a little mail for the planners on weekday mornings',
+            'The system prepares a short mail for the planners in the morning',
           ],
           why: 'With a button, ask: what do you need it for? Perhaps the planner wants to know whether the material is there, and then an alert is better. If you write down the button, you get a button and keep the problem.',
         },
@@ -975,15 +975,15 @@ export default {
       title: 'Build, buy or rent: SaaS and who does what',
       pre: [
         {
-          q: 'A company rents a new software package for 137,000 euros a year. A consultancy still has to set it up: transfer data, connect, test and train people. A director expects that to cost a few thousand euros. What do you say?',
+          q: 'A company rents a new software package for 137,000 euros a year. A consultancy still has to set it up: transfer data, connect, test and train people. That takes months. A director expects it to cost a few thousand euros. What do you say?',
           options: [
-            '“Count on roughly a few years of rent.”',
+            '“Count on a few times the rent of one year.”',
             '“That is right, because the software itself is finished.”',
             '“It costs nothing extra, that is in the rent.”',
             '“Count on roughly a month of rent.”',
           ],
-          answer: '“Count on roughly a few years of rent.”',
-          why: 'Setting it up keeps people busy for months, from the consultancy and from your own company. In this case the consultancy asked for 350,000 euros. So ask for two quotes before you choose: for the rent and for the set-up.',
+          answer: '“Count on a few times the rent of one year.”',
+          why: 'Setting it up keeps people busy for months, from the consultancy and from your own company. A consultancy that asks 350,000 euros for it is already at more than two and a half times the yearly rent. So ask for two quotes before you choose: for the rent and for the set-up.',
         },
       ],
       parts: [
@@ -1606,7 +1606,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A company gets a quote from a consultancy for setting up a new package. Which costs often come as a surprise, because they are not in it? Select all that apply.',
+          q: 'A company gets a quote from a consultancy for setting up a new package. Such a quote usually covers only the hours spent on the package itself. Which costs therefore often come as a surprise? Select all that apply.',
           options: [
             'The consultancy’s hours to make the design',
             'Connecting the package with your other systems',
@@ -1833,7 +1833,7 @@ export default {
           options: [
             'For a package with a contract of more than a year',
             'For a package that holds employees’ names and absence',
-            'For a package that was made outside Europe',
+            'For a package from a supplier outside Europe',
             'For a package in which the company keeps its drawings',
           ],
           answer: 'For a package that holds employees’ names and absence',
@@ -3257,10 +3257,10 @@ export default {
             'The tester writes down what he did and what went wrong',
             'The team decides whether it is a fault, and how serious',
             'The builder solves the fault',
-            'The tester tries it again',
+            'The tester repeats the steps on paper, and now it works',
             'The report is closed',
           ],
-          why: 'Without a description nobody can repeat the problem, and without a judgement someone may solve something that is not a fault. The report is closed once the person who found it has seen that it works. If just the builder says so, it often comes back.',
+          why: 'Without a description nobody can repeat the problem, and without a judgement someone may solve something that is not a fault. The report is closed once the person who found it has seen that it works. If only the builder says so, it often comes back.',
         },
         {
           kind: 'match',
@@ -3698,7 +3698,7 @@ export default {
             'Whether the line did make its orders',
           ],
           answer: 'Whether the system knew in time what was finished',
-          why: 'The report counts just whether an order was reported. So in the evening the planner thinks that nothing is finished yet, while the pallets are already there. Look at the time of the report too, and you will see it.',
+          why: 'The report only counts whether an order was reported. So in the evening the planner thinks that nothing is finished yet, while the pallets are already there. Look at the time of the report too, and you will see it.',
           hint: 'What does the planner see at eight in the evening?',
         },
         {
