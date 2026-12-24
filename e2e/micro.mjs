@@ -209,7 +209,7 @@ const whySection = (width, { scheme = 'light', reduced = false } = {}) => async 
   await page.locator('.teach-card').waitFor();
   const why = page.locator('.teach-card .why');
   check(await why.count() === 1 && await why.isVisible(), 'the why fold is visible on the voltage band part');
-  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); const w = kids.indexOf('why'); return w > kids.indexOf('teach-text') && (kids.indexOf('help') < 0 || w < kids.indexOf('help')); });
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.querySelectorAll('.teach-text, .why, .help')].map((k) => k.className.split(' ')[0]); const w = kids.indexOf('why'); return w > kids.indexOf('teach-text') && (kids.indexOf('help') < 0 || w < kids.indexOf('help')); });
   check(order, 'the why fold stands after the explanation and before "Snap ik niet"');
   const btn = page.locator('.why-btn');
   check(await btn.count() === 1, 'the band part has a why button');
@@ -271,7 +271,7 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
   const btn = page.locator(`${CUR} .help-btn`);
   check(await btn.count() === 1, 'the teach screen has one "Snap ik niet" button');
   check((await btn.textContent()).trim() === 'Snap ik niet', 'the label says Snap ik niet');
-  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('help') > kids.indexOf('teach-text'); });
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.querySelectorAll('.teach-text, .why, .help')].map((k) => k.className.split(' ')[0]); return kids.indexOf('help') > kids.indexOf('teach-text'); });
   check(order, 'the help stands under the teach text');
   const box = await btn.boundingBox();
   check(box && box.height >= 44 && box.width >= 44, `the button is a 44 px target (${box && box.width}x${box && box.height})`);
