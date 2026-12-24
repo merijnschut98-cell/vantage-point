@@ -2061,7 +2061,7 @@ export default {
           "id": "manuf",
           "title": "Welke productie telt mee",
           "teach": [
-            "De maakindustrie in bijlage II gaat over het maken van: medische hulpmiddelen; computers, elektronische en optische producten; elektrische apparatuur; machines; motorvoertuigen en aanhangers; en andere transportmiddelen. Daarnaast zijn chemie en levensmiddelen (productie, verwerking en groothandel) aparte sectoren.\n\nKunststof, metaalproducten en papier staan daar niet bij. Toch vallen zulke makers er niet zeker buiten: onder chemie noemt de wet ook bedrijven die voorwerpen maken uit stoffen of mengsels. Hoe ver dat reikt, is niet altijd duidelijk. Begin bij je SBI-code (KvK) en de verwijsboom van het NCSC."
+            "De maakindustrie in bijlage II gaat over het maken van: medische hulpmiddelen; computers, elektronische en optische producten; elektrische apparatuur; machines; motorvoertuigen en aanhangers; en andere transportmiddelen. Daarnaast zijn chemie en levensmiddelen (industriële productie en verwerking, en groothandel) aparte sectoren.\n\nKunststof, metaalproducten en papier staan daar niet bij. Toch vallen zulke makers er niet zeker buiten: onder chemie noemt de wet ook bedrijven die voorwerpen maken uit stoffen of mengsels. Hoe ver dat reikt, is niet altijd duidelijk. Begin bij je SBI-code (KvK) en de verwijsboom van het NCSC."
           ],
           "why": [
             "De lijst volgt een vaste Europese indeling van activiteiten, dus wat telt hangt af van wat je maakt, niet van hoe je jezelf noemt. Een product op de lijst haalt je erbinnen."
@@ -2205,7 +2205,7 @@ export default {
               "Belangrijke entiteit, valt er zelf onder"
             ],
             [
-              "Onderhoudsbedrijf met 80 medewerkers dat bij autofabrikanten werkt",
+              "Bedrijf met 80 medewerkers dat bij autofabrikanten machines repareert",
               "Valt er zelf niet onder, maar krijgt leverancierseisen"
             ],
             [
@@ -2217,7 +2217,7 @@ export default {
               "Klein, dus in de regel buiten de wet"
             ]
           ],
-          "why": "Sector en omvang beslissen. Elektrische apparatuur staat in bijlage II en 140 medewerkers is middelgroot; een grote organisatie in bijlage I is essentieel; metaalproducten staan niet op de lijst; kleine bedrijven vallen er in de regel buiten."
+          "why": "Sector en omvang beslissen. Elektrische apparatuur staat in bijlage II en 140 medewerkers is middelgroot; een grote organisatie in bijlage I is essentieel; machines repareren staat niet in de bijlagen; kleine bedrijven vallen er in de regel buiten."
         }
       ],
       "situation": {
