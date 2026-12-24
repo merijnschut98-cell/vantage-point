@@ -1588,7 +1588,7 @@ export default {
             "In the ERP, the business system",
             "In the MES, the production system",
             "In the PLC, which carries out the orders",
-            "In the historian, the archive of readings"
+            "In the historian, with the order’s readings"
           ],
           "answer": "In the ERP, the business system",
           "why": "Purchasing, cost price and planning calculate with this data, and they live in the ERP. The MES gets a copy with the order. If you change only that copy, purchasing still buys from the old bill of materials and nobody knows which one is right."

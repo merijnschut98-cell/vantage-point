@@ -1590,7 +1590,7 @@ export default {
             "In het ERP, het bedrijfssysteem",
             "In het MES, het productiesysteem",
             "In de PLC, die de orders uitvoert",
-            "In de historian, het archief van meetwaarden"
+            "In de historian, met de waarden van de order"
           ],
           "answer": "In het ERP, het bedrijfssysteem",
           "why": "Inkoop, kostprijs en planning rekenen met deze gegevens, en die zitten in het ERP. Het MES krijgt een kopie bij de order. Wijzig je alleen die kopie, dan koopt inkoop nog in op de oude stuklijst en weet niemand meer welke klopt."
