@@ -135,14 +135,14 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'The chance of a risk times the extra days it would cost.' },
       kind: 'mc',
-      q: 'You are pricing two fixed bids. Job 1 has one risk: a 30% chance of 12 extra days. Job 2 has three: a 25% chance of 8 extra days, a 50% chance of 3 extra days and a 10% chance of 15 extra days. Which job gets the larger risk allowance, and by how much?',
+      q: 'You are writing two fixed-price bids and set aside extra days for risks. Job 1: a 30% chance of 12 extra days. Job 2: a 25% chance of 8, a 50% chance of 3 and a 10% chance of 15 extra days. For which job do you set aside more, and how many days more?',
       options: [
-        'Job 1, by 3.6 days',
-        'Job 2, by 14 days',
-        'Job 2, by 1.4 days',
-        'Job 1, by 1.4 days'
+        'Job 1, 3.6 days more',
+        'Job 2, 14 days more',
+        'Job 2, 1.4 days more',
+        'Job 1, 1.4 days more'
       ],
-      answer: 'Job 2, by 1.4 days',
+      answer: 'Job 2, 1.4 days more',
       why: 'The expected days of a risk are its chance times its extra days. Job 1: 0.3 × 12 = 3.6 days. Job 2: 0.25 × 8 + 0.5 × 3 + 0.1 × 15 = 2 + 1.5 + 1.5 = 5 days. So Job 2 is higher, by 1.4 days. Adding up the extra days without their chances (26 against 12) would suggest a gap of 14 days.'
     },
     {
@@ -150,15 +150,15 @@ export default {
       topic: 'offer',
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'The lowest bid you will accept; below it you decline.' },
-      q: 'It is the end of the year. A firm 16-day assignment at €1,300 a day is waiting for you in the same weeks, and a new client asks for a fixed bid on a job of about 16 days, with a visible risk of overrun. What is the best way to set your walk-away price for the new bid?',
+      q: 'You already have certain work for the last weeks of the year: 16 days at €1,300 a day. A new client wants a fixed price for about 16 days of work in the same weeks, which could easily overrun. How do you set the lowest price at which you take the new work?',
       options: [
         'At your usual day rate times 16 days, because a bid below your rate sets a precedent for later talks with this client',
         'At the budget that the new client mentions, minus a small discount to win the work',
         'At the price of your last fixed bid, because the market has already shown that it accepts that price',
-        'At what the firm assignment pays for those weeks, plus a premium for the risk in the new bid'
+        'At what the certain work pays for those weeks, plus a premium for the risk of overrun'
       ],
-      answer: 'At what the firm assignment pays for those weeks, plus a premium for the risk in the new bid',
-      why: 'Your walk-away price follows from your alternatives: here €20,800 for the same weeks, without overrun risk. The new bid has to beat that after you have priced its risk, or you decline. Your usual rate, the client’s budget and your last bid say nothing about what you give up by saying yes.'
+      answer: 'At what the certain work pays for those weeks, plus a premium for the risk of overrun',
+      why: 'Your lowest price follows from what you give up: €20,800 of certain work in the same weeks. The new work has to beat that after you have priced its risk, or you decline. Your usual rate, the client’s budget and your last bid say nothing about that.'
     },
     {
       id: 'b10',
@@ -199,7 +199,7 @@ export default {
       source: { lesson: 'pm.consult.trust', quote: 'Trust is credibility plus reliability plus intimacy, divided by self-orientation' },
       kind: 'gap',
       q: 'Fill in the missing number.',
-      text: 'In the trust equation an adviser scores 5 on credibility, 4 on reliability and 3 on intimacy. When her self-orientation doubles from 2 to 4, her trust score drops from 6 to ___ .',
+      text: 'The trust equation estimates how much a client trusts a consultant. A consultant scores 5 on credibility, 4 on reliability, 3 on intimacy and 2 on self-orientation: her score is 6. If her self-orientation becomes 4, her score is ___ .',
       accept: [ '3' ],
       choices: [ '3', '4', '6', '8' ],
       why: '(5 + 4 + 3) / 2 = 6, and (5 + 4 + 3) / 4 = 3. Self-orientation is the divisor, so doubling it halves the trust, however strong the other three scores are. The scores are only guesses, but the arithmetic shows why self-orientation can cancel out the rest.'
@@ -213,7 +213,7 @@ export default {
         quote: 'You solve the problem together, client and consultant each bringing what they know (Block).'
       },
       kind: 'match',
-      q: 'Three clients each describe what they want from you. Match each request to the role it asks for, in Block’s terms.',
+      q: 'Three clients tell you what they want from you. Match each request to the role the client is asking you to take.',
       pairs: [
         [
           '“Our planner is on leave. Please build the schedule for the next four weeks; we will give you the rules.”',
@@ -303,7 +303,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'A changing problem with many causes and no single fix (Schein).' },
       kind: 'all',
-      q: 'Which of these client problems are more a mess than a puzzle, in Schein’s sense? Select all that apply.',
+      q: 'Some client problems are a puzzle: the question is fixed and research will find the answer. Others are a mess: things keep shifting and people see the problem differently. Which of these are a mess? Select all that apply.',
       lintOk: 'a hard question that data can settle, so a puzzle; the forecast model is a new case for the difference',
       options: [
         'Why one packaging machine on a single line overheats in the afternoons, when sensor logs exist and one fault is suspected',
@@ -326,15 +326,15 @@ export default {
         lesson: 'pm.consult.humble',
         quote: 'A small step taken together, after which you watch the effect and decide the next one.'
       },
-      q: 'The COO of a retail chain asks you for a plan to “fix morale and performance in the stores”. You suspect a mess: results vary by region, managers keep changing and nobody agrees on the cause. Which proposal fits Schein’s way best?',
+      q: 'The operations director of a retail chain asks you for a plan to “fix morale and performance in the stores”. Results vary by region, managers keep changing and nobody agrees what the problem actually is. Which proposal is best?',
       options: [
         'A programme of six months in four phases, with the plan fixed up front so that the COO can see the end state',
         'A survey of the 4,000 employees first, so that the diagnosis rests on complete, reliable data from the stores before anything is changed',
-        'Two weeks in three very different stores, then one small trial that the COO and you choose together, and a review of what it did',
+        'Two weeks in three very different stores, then one small trial that you choose together, and a review of what it did',
         'A leadership workshop to agree the target culture, followed by a rollout of the workshop results across the whole chain'
       ],
-      answer: 'Two weeks in three very different stores, then one small trial that the COO and you choose together, and a review of what it did',
-      why: 'In a mess you cannot predict the effect of a big plan, so you take a small step together, watch what it does and choose the next one; the step itself is part of the diagnosis. A fixed programme or a full survey assumes the problem holds still, and rolling out a workshop result skips the watching.'
+      answer: 'Two weeks in three very different stores, then one small trial that you choose together, and a review of what it did',
+      why: 'When nobody agrees and things keep shifting (Schein calls that a mess), you cannot predict what a big plan will do. You take a small step together, watch what it does and then choose the next one. A fixed plan or a large survey acts as if the problem holds still.'
     },
     {
       id: 'b20',
@@ -466,15 +466,15 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.dilemmas', quote: 'A choice where two legitimate values clash, so no option is clean.' },
       kind: 'all',
-      q: 'Which of these situations are real dilemmas, where two legitimate values clash, rather than plain wrongs? Select all that apply.',
+      q: 'Sometimes two things that are both good clash, and sometimes one choice is simply wrong. In which of these situations do two good values clash? Select all that apply.',
       options: [
         'The sponsor asks you to remove the three worst-scoring departments from a chart before it goes to the board, so that the message stays clear',
-        'A team lead tells you in confidence that she plans to leave, and the sponsor asks whether any key people might go',
+        'A team lead tells you in confidence that she wants to leave, and later the sponsor asks you whether any key people are about to go',
         'You are asked to invoice five days that were not worked, so that the work stays within the client’s budget line for this quarter',
         'The rota that saves the most clashes with school hours for 15 operators; a gentler one saves a third less. The sponsor asks which you recommend'
       ],
       answers: [
-        'A team lead tells you in confidence that she plans to leave, and the sponsor asks whether any key people might go',
+        'A team lead tells you in confidence that she wants to leave, and later the sponsor asks you whether any key people are about to go',
         'The rota that saves the most clashes with school hours for 15 operators; a gentler one saves a third less. The sponsor asks which you recommend'
       ],
       why: 'Removing departments from a chart and invoicing days not worked are plain wrongs: you simply do not do them. Keeping a confidence against being honest with the sponsor, and a savings target against the interests of staff, are two legitimate values in conflict, so no option is clean and you have to think it through.'
@@ -566,7 +566,7 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'The days a client pays for, usually 120–140 a year for an independent.' },
-      q: 'You aim for a yearly revenue of €175,000 at €1,400 a day. You have about 210 working days, and selling, admin and learning will take 40% of them. Which conclusion about the numbers is best?',
+      q: 'You are a self-employed consultant and want €175,000 in revenue this year, at €1,400 a day. You have about 210 working days, but selling, admin and learning take 40% of them. Can you reach that target?',
       options: [
         'It is easy: the 210 days available leave plenty of room for the 125 billable days that you need',
         'It is not possible: just 40% of the 210 days is left to bill, which is 84 days, far too few',
@@ -581,7 +581,7 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'A one-page story of a project with numbers before and after, used with permission.' },
-      q: 'You are collecting case histories for your practice. Which line, to be used with the client’s permission, is the best?',
+      q: 'You want to put a short case on your website about an earlier project in a warehouse, and the client agrees to it. Which text is the strongest?',
       options: [
         'Order picking at a 250-person warehouse: 4.8 to 3.1 minutes per order in five months by regrouping pick zones; “it stuck”, says the operations director',
         'Ran 14 workshops with 120 employees over a year, and handed the management team a 60-page report with 35 recommendations at the end',
@@ -596,7 +596,7 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'The share of your proposals that turn into work, such as one in three.' },
-      q: 'In March you have four proposals out and none in preparation. Your win rate is one in four, and to stay fully booked you need a new project to start every month. Which conclusion is best?',
+      q: 'It is March. You have four proposals out and are not writing new ones. On average you win one in four. To stay fully booked you need a new project to start every month. What is the best conclusion?',
       options: [
         'Four proposals cover the next four months, so there is no need to write more now',
         'Wait for the four answers before you decide whether to write more proposals, so that no time goes into proposals you may not need',
@@ -604,7 +604,7 @@ export default {
         'Raise your day rate on the open proposals, so that the one you win pays for the empty months as well'
       ],
       answer: 'Expect about one win, so a gap is likely around a quarter from now unless you write more proposals now',
-      why: 'With one win in four, four proposals give you about one project, not four. A dip in the pipeline shows as empty months about a quarter later, so the time to write proposals is now. Waiting costs weeks, and a higher rate lowers your win rate even further.'
+      why: 'If you win one in four, four proposals bring about one project, not four. Too few proposals now show up as empty months about a quarter later. So write now: waiting costs weeks, and at a higher rate you win even fewer.'
     },
     {
       id: 'b36',
@@ -672,10 +672,10 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.scale', quote: 'Known, repeatable problems where the client buys efficiency (Maister).' },
       kind: 'match',
-      q: 'Match each request to the kind of work it is, in Maister’s terms.',
+      q: 'Three clients are looking for a consultant. What kind of work is each client buying?',
       pairs: [
         [
-          'A utility must comply with a new regulation that nobody in the sector has handled yet, and wants fresh thinking',
+          'A utility must comply with new rules that nobody in the sector has applied yet, and wants someone to work out how',
           'Brains work'
         ],
         [ 'A manufacturer wants an adviser who has led three similar plant moves to guide its own', 'Grey-hair work' ],
@@ -688,7 +688,7 @@ export default {
       topic: 'grow',
       level: 4,
       source: { lesson: 'pm.consult.scale', quote: 'The share of your revenue that comes from your biggest client.' },
-      q: 'Your yearly revenue is €210,000. Your biggest client pays €84,000 and your second €60,000. Which conclusion is best?',
+      q: 'You are a self-employed consultant with a yearly revenue of €210,000. Your biggest client pays €84,000 of it and your second client €60,000. What is the best conclusion about how much you depend on clients?',
       options: [
         'It is fine: the usual warning level is half of your revenue, and at 40% you are comfortably below that level of concern',
         'The threshold is that two clients together pass half of your revenue, and here they do, at 69%, so you must cut back at once',

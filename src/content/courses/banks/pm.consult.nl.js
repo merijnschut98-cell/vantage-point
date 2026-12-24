@@ -130,14 +130,14 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'De kans op een risico maal de extra dagen die het zou kosten.' },
       kind: 'mc',
-      q: 'Je prijst twee offertes met een vaste prijs. Opdracht 1 heeft één risico: 30% kans op 12 extra dagen. Opdracht 2 heeft er drie: 25% kans op 8 extra dagen, 50% kans op 3 extra dagen en 10% kans op 15 extra dagen. Welke opdracht krijgt de grootste risicoreservering, en met hoeveel?',
+      q: 'Je maakt twee offertes met een vaste prijs en reserveert extra dagen voor risico’s. Opdracht 1: 30% kans op 12 extra dagen. Opdracht 2: 25% kans op 8, 50% kans op 3 en 10% kans op 15 extra dagen. Voor welke opdracht reserveer je meer, en hoeveel dagen meer?',
       options: [
-        'Opdracht 1, met 3,6 dagen',
-        'Opdracht 2, met 14 dagen',
-        'Opdracht 2, met 1,4 dagen',
-        'Opdracht 1, met 1,4 dagen'
+        'Opdracht 1, 3,6 dagen meer',
+        'Opdracht 2, 14 dagen meer',
+        'Opdracht 2, 1,4 dagen meer',
+        'Opdracht 1, 1,4 dagen meer'
       ],
-      answer: 'Opdracht 2, met 1,4 dagen',
+      answer: 'Opdracht 2, 1,4 dagen meer',
       why: 'De verwachte dagen van een risico zijn de kans maal de extra dagen. Opdracht 1: 0,3 × 12 = 3,6 dagen. Opdracht 2: 0,25 × 8 + 0,5 × 3 + 0,1 × 15 = 2 + 1,5 + 1,5 = 5 dagen. Opdracht 2 ligt dus 1,4 dagen hoger. Tel je de extra dagen op zonder de kansen (26 tegen 12), dan lijkt het verschil 14 dagen.'
     },
     {
@@ -145,15 +145,15 @@ export default {
       topic: 'offer',
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'De laagste prijs die je accepteert; daaronder zeg je nee.' },
-      q: 'Het is eind van het jaar. Voor dezelfde weken staat een vaste opdracht van 16 dagen tegen €1.300 per dag voor je klaar, en een nieuwe klant vraagt om een vaste prijs voor een klus van ongeveer 16 dagen, met een zichtbaar risico op uitloop. Wat is de beste manier om je ondergrens voor dit bod te bepalen?',
+      q: 'Voor de laatste weken van het jaar heb je al zeker werk: 16 dagen tegen €1.300 per dag. Een nieuwe klant vraagt voor dezelfde weken een vaste prijs voor ongeveer 16 dagen werk, dat makkelijk kan uitlopen. Hoe bepaal je de laagste prijs waarvoor je het nieuwe werk aanneemt?',
       options: [
         'Op je gewone dagtarief maal 16 dagen, want een bod eronder schept een precedent voor latere gesprekken met deze klant',
         'Op het budget dat de nieuwe klant noemt, min een klein beetje korting om het werk te winnen',
         'Op de prijs van je laatste offerte met vaste prijs, want de markt heeft al laten zien dat die prijs wordt geaccepteerd',
-        'Op wat de vaste opdracht voor die weken oplevert, plus een toeslag voor het risico in het nieuwe bod'
+        'Op wat het zekere werk in die weken oplevert, plus een toeslag voor het risico van uitloop'
       ],
-      answer: 'Op wat de vaste opdracht voor die weken oplevert, plus een toeslag voor het risico in het nieuwe bod',
-      why: 'Je ondergrens volgt uit je alternatieven: hier €20.800 voor dezelfde weken, zonder risico op uitloop. Het nieuwe bod moet dat verslaan nadat je het risico erin hebt geprijsd, anders zeg je nee. Je gebruikelijke tarief, het budget van de klant en je laatste offerte zeggen niets over wat je opgeeft door ja te zeggen.'
+      answer: 'Op wat het zekere werk in die weken oplevert, plus een toeslag voor het risico van uitloop',
+      why: 'Je ondergrens volgt uit wat je opgeeft: €20.800 zeker werk in dezelfde weken. Het nieuwe werk moet dat verslaan nadat je het risico erin hebt geprijsd, anders zeg je nee. Je gewone tarief, het budget van de klant en je laatste offerte zeggen daar niets over.'
     },
     {
       id: 'b10',
@@ -197,7 +197,7 @@ export default {
       },
       kind: 'gap',
       q: 'Vul het ontbrekende getal in.',
-      text: 'In de vertrouwensformule scoort een adviseur 5 op geloofwaardigheid, 4 op betrouwbaarheid en 3 op nabijheid. Als haar eigenbelang verdubbelt van 2 naar 4, zakt haar vertrouwensscore van 6 naar ___ .',
+      text: 'De vertrouwensformule schat hoeveel een klant een adviseur vertrouwt. Een adviseur scoort 5 op geloofwaardigheid, 4 op betrouwbaarheid, 3 op nabijheid en 2 op eigenbelang: haar score is 6. Als haar eigenbelang 4 wordt, is haar score ___ .',
       accept: [ '3' ],
       choices: [ '3', '4', '6', '8' ],
       why: '(5 + 4 + 3) / 2 = 6, en (5 + 4 + 3) / 4 = 3. Eigenbelang is de deler, dus verdubbelt het, dan halveert het vertrouwen, hoe sterk de andere drie scores ook zijn. De scores zijn slechts schattingen, maar de rekensom laat zien waarom eigenbelang de rest kan wegstrepen.'
@@ -208,7 +208,7 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.roles', quote: 'Je lost het probleem samen op, klant en adviseur brengen elk in wat ze weten (Block).' },
       kind: 'match',
-      q: 'Drie klanten omschrijven elk wat ze van je willen. Koppel elk verzoek aan de rol waar het om vraagt, in de termen van Block.',
+      q: 'Drie klanten zeggen wat ze van je willen. Koppel elk verzoek aan de rol die de klant daarmee van je vraagt.',
       pairs: [
         [
           '“Onze planner is met verlof. Bouw jij het rooster voor de komende vier weken, de regels geven wij je wel.”',
@@ -295,7 +295,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'Een veranderend probleem met veel oorzaken en geen pasklare oplossing (Schein).' },
       kind: 'all',
-      q: 'Welke van deze klantproblemen zijn eerder een warboel dan een puzzel, in de zin van Schein? Selecteer alles wat past.',
+      q: 'Sommige klantproblemen zijn een puzzel: de vraag ligt vast en met onderzoek vind je het antwoord. Andere zijn een warboel: alles blijft schuiven en mensen zien het probleem verschillend. Welke van deze zijn een warboel? Selecteer alles wat past.',
       options: [
         'Waarom één verpakkingsmachine op één lijn in de middaguren oververhit raakt, terwijl er sensorlogs zijn en één storing wordt vermoed',
         'De klantenservices van twee nutsbedrijven samenvoegen, terwijl systemen, doelen en managers veranderen en niemand weet wat succes is',
@@ -314,15 +314,15 @@ export default {
       topic: 'advisor',
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'Een kleine stap die je samen zet, waarna je het effect bekijkt en de volgende kiest.' },
-      q: 'De COO van een winkelketen vraagt je om een plan om “het moreel en de prestaties in de winkels te herstellen”. Jij vermoedt een warboel: de resultaten verschillen per regio, managers wisselen steeds en niemand is het eens over de oorzaak. Welk voorstel is het beste, in de lijn van Schein?',
+      q: 'De operationeel directeur van een winkelketen vraagt je om een plan om “het moreel en de prestaties in de winkels te herstellen”. De resultaten verschillen per regio, managers wisselen steeds en niemand is het eens over wat het probleem eigenlijk is. Welk voorstel is het beste?',
       options: [
         'Een programma van zes maanden in vier fasen, met het plan vooraf vastgelegd zodat de COO het eindbeeld kan zien',
         'Eerst een enquête onder de 4.000 medewerkers, zodat de diagnose rust op volledige en betrouwbare data uit de winkels voordat er iets verandert',
-        'Twee weken in drie heel verschillende winkels, daarna één kleine proef die de COO en jij samen kiezen, en een evaluatie van wat die deed',
+        'Twee weken in drie heel verschillende winkels, daarna één kleine proef die jullie samen kiezen, en een evaluatie van wat die deed',
         'Een leiderschapsworkshop om de gewenste cultuur af te spreken, gevolgd door een uitrol van de workshopresultaten in de hele keten'
       ],
-      answer: 'Twee weken in drie heel verschillende winkels, daarna één kleine proef die de COO en jij samen kiezen, en een evaluatie van wat die deed',
-      why: 'In een warboel kun je het effect van een groot plan niet voorspellen, dus zet je samen een kleine stap, kijk je wat die doet en kies je de volgende; de stap zelf is deel van de diagnose. Een vast programma of een volledige enquête gaat ervan uit dat het probleem stilstaat, en een workshopresultaat uitrollen slaat het kijken over.'
+      answer: 'Twee weken in drie heel verschillende winkels, daarna één kleine proef die jullie samen kiezen, en een evaluatie van wat die deed',
+      why: 'Als niemand het eens is en alles blijft schuiven (Schein noemt dat een warboel), kun je niet voorspellen wat een groot plan doet. Je zet samen een kleine stap, kijkt wat die doet en kiest dan de volgende. Een vast plan of een grote enquête doet alsof het probleem stilstaat.'
     },
     {
       id: 'b20',
@@ -454,15 +454,15 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.dilemmas', quote: 'Een keuze waarin twee legitieme waarden botsen, zodat geen optie schoon is.' },
       kind: 'all',
-      q: 'Welke van deze situaties zijn echte dilemma’s, waarin twee legitieme waarden botsen, en geen duidelijk fout? Selecteer alles wat past.',
+      q: 'Soms botsen twee dingen die allebei goed zijn, soms is één keuze gewoon fout. In welke van deze situaties botsen twee goede waarden? Selecteer alles wat past.',
       options: [
         'De sponsor vraagt je de drie slechtst scorende afdelingen uit een grafiek te halen voordat die naar de raad van bestuur gaat, zodat de boodschap helder blijft',
-        'Een teamleider vertelt je in vertrouwen dat ze van plan is te vertrekken, en de sponsor vraagt of er sleutelpersonen weg kunnen gaan',
+        'Een teamleider vertelt je in vertrouwen dat ze wil vertrekken, en later vraagt de sponsor je of er belangrijke mensen op het punt staan weg te gaan',
         'Je wordt gevraagd vijf dagen te factureren die niet gewerkt zijn, zodat het werk binnen de budgetpost van de klant voor dit kwartaal blijft',
         'Het rooster dat het meest bespaart botst met schooltijden voor 15 operators; een mildere variant bespaart een derde minder. De sponsor vraagt wat je aanraadt'
       ],
       answers: [
-        'Een teamleider vertelt je in vertrouwen dat ze van plan is te vertrekken, en de sponsor vraagt of er sleutelpersonen weg kunnen gaan',
+        'Een teamleider vertelt je in vertrouwen dat ze wil vertrekken, en later vraagt de sponsor je of er belangrijke mensen op het punt staan weg te gaan',
         'Het rooster dat het meest bespaart botst met schooltijden voor 15 operators; een mildere variant bespaart een derde minder. De sponsor vraagt wat je aanraadt'
       ],
       why: 'Afdelingen uit een grafiek halen en niet gewerkte dagen factureren zijn gewoon fout: dat doe je niet. Een vertrouwen bewaren tegenover eerlijk zijn naar de sponsor, en een besparingsdoel tegenover de belangen van medewerkers, zijn twee legitieme waarden die botsen, dus geen optie is schoon en je moet het zorgvuldig afwegen.'
@@ -554,7 +554,7 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'De dagen die een klant betaalt, voor een zelfstandige meestal 120 tot 140 per jaar.' },
-      q: 'Je mikt op een jaaromzet van €175.000 tegen €1.400 per dag. Je hebt ongeveer 210 werkdagen, en acquisitie, administratie en leren nemen daar 40% van in beslag. Welke conclusie over de getallen is de beste?',
+      q: 'Je bent zelfstandig adviseur en wilt dit jaar €175.000 omzet, tegen €1.400 per dag. Je hebt ongeveer 210 werkdagen, maar 40% daarvan gaat op aan acquisitie, administratie en leren. Kun je dat doel halen?',
       options: [
         'Het is makkelijk: de 210 beschikbare dagen laten ruim plaats voor de 125 declarabele dagen die je nodig hebt',
         'Het kan niet: er blijft maar 40% van de 210 dagen over om te declareren, en dat zijn 84 dagen, veel te weinig',
@@ -569,7 +569,7 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'Een verhaal van één A4 over een project, met getallen ervoor en erna, gebruikt met toestemming.' },
-      q: 'Je verzamelt cases voor je praktijk. Welke regel, te gebruiken met toestemming van de klant, is de beste?',
+      q: 'Op je website wil je een korte case zetten over een eerder project in een magazijn, en de klant vindt dat goed. Welke tekst is het sterkst?',
       options: [
         'Orderpicken in een magazijn met 250 mensen: van 4,8 naar 3,1 minuten per order in vijf maanden door andere pickzones; “het is blijven hangen”, zegt de directeur',
         '14 workshops gegeven aan 120 medewerkers in een jaar en het managementteam een rapport van 60 pagina’s met 35 aanbevelingen overhandigd',
@@ -584,7 +584,7 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'Het deel van je offertes dat werk oplevert, zoals één op de drie.' },
-      q: 'In maart heb je vier offertes uitstaan en geen enkele in voorbereiding. Je hitrate is één op de vier, en om vol geboekt te blijven moet er elke maand een nieuw project starten. Welke conclusie is de beste?',
+      q: 'Het is maart. Je hebt vier offertes uitstaan en schrijft nu geen nieuwe. Gemiddeld win je één op de vier. Om vol geboekt te blijven moet er elke maand een nieuw project starten. Wat is de beste conclusie?',
       options: [
         'Vier offertes dekken de komende vier maanden, dus je hoeft nu geen nieuwe te schrijven',
         'Wacht op de vier antwoorden voordat je beslist of je meer offertes schrijft, zodat er geen tijd gaat zitten in offertes die je misschien niet nodig hebt',
@@ -592,7 +592,7 @@ export default {
         'Het tarief in de openstaande offertes verhogen, zodat de ene die je wint ook de lege maanden betaalt'
       ],
       answer: 'Verwacht ongeveer één gewonnen offerte, dus een gat over ongeveer een kwartaal is waarschijnlijk tenzij je nu meer offertes schrijft',
-      why: 'Bij één winst op de vier leveren vier offertes ongeveer één project op, geen vier. Een dip in de pijplijn zie je ongeveer een kwartaal later terug als lege maanden, dus nu is het moment om offertes te schrijven. Wachten kost weken, en een hoger tarief verlaagt je hitrate nog verder.'
+      why: 'Als je er één op de vier wint, leveren vier offertes ongeveer één project op, geen vier. Te weinig offertes nu merk je ongeveer een kwartaal later als lege maanden. Schrijf dus nu: wachten kost weken, en met een hoger tarief win je nog minder.'
     },
     {
       id: 'b36',
@@ -660,10 +660,10 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.scale', quote: 'Bekende, herhaalbare problemen waarbij de klant efficiëntie koopt (Maister).' },
       kind: 'match',
-      q: 'Koppel elk verzoek aan de soort werk die het is, in de termen van Maister.',
+      q: 'Drie klanten zoeken een adviseur. Wat voor soort werk koopt elke klant?',
       pairs: [
         [
-          'Een nutsbedrijf moet voldoen aan een nieuwe regelgeving die nog niemand in de sector heeft aangepakt, en wil vers denkwerk',
+          'Een nutsbedrijf moet voldoen aan nieuwe regels die nog niemand in de sector heeft toegepast, en wil dat iemand uitvindt hoe',
           'Denkwerk'
         ],
         [
@@ -679,7 +679,7 @@ export default {
       topic: 'grow',
       level: 4,
       source: { lesson: 'pm.consult.scale', quote: 'Het deel van je omzet dat van je grootste klant komt.' },
-      q: 'Je jaaromzet is €210.000. Je grootste klant betaalt €84.000 en je tweede €60.000. Welke conclusie is de beste?',
+      q: 'Je bent zelfstandig adviseur en hebt een jaaromzet van €210.000. Je grootste klant betaalt daarvan €84.000 en je tweede klant €60.000. Wat is de beste conclusie over je afhankelijkheid van klanten?',
       options: [
         'Het is prima: het gebruikelijke waarschuwingsniveau is de helft van je omzet, en met 40% zit je daar ruim onder en hoef je niets te doen',
         'De norm is dat twee klanten samen boven de helft van je omzet uitkomen, en hier doen ze dat, met 69%, dus je moet meteen bijsturen',
