@@ -103,7 +103,7 @@ export default {
         {
           q: 'An improvement project runs in five phases. The first is called Define. What must be ready at the end of that phase?',
           options: [
-            'A measurement of how things go in the project now, which everyone accepts',
+            'A measurement of how the project’s process runs now, which everyone accepts',
             'A proven result and a plan to hold on to it',
             'An agreed problem, written down in a project charter',
             'A tested solution, brought in on a plan',
@@ -1214,7 +1214,7 @@ export default {
         {
           q: 'A team wants to send quotes faster. The Measure phase is almost done, and then the sponsor decides whether the team may go on. What must the team show?',
           options: [
-            'A list of causes why quotes take so long, the largest at the top',
+            'A list of causes why quotes take so long',
             'A goal in numbers, and what does and does not belong to the project',
             'A small trial which shows that quotes can go faster',
             'How long a quote takes now, with a fixed definition, source and period',
@@ -2695,10 +2695,10 @@ export default {
           options: [
             'The ITSM system, where incidents and changes sit',
             'The PLM system, where drawings and parts are managed',
-            'The ERP system, where hours and costs sit',
+            'The ERP system, with hours and costs per project number',
             'The PPM system, where projects and capacity are shown',
           ],
-          answer: 'The ERP system, where hours and costs sit',
+          answer: 'The ERP system, with hours and costs per project number',
           why: 'Booked hours and costs belong in the ERP, under a project number. ITSM, PLM and PPM keep other facts: changes, drawings and the portfolio list.',
         },
       ],
@@ -3459,7 +3459,7 @@ export default {
             'Wait for the supplier’s announcement about the successor',
             'Write down the function you need and plan a date to move',
             'Move the data to a spreadsheet already now',
-            'Ask the sponsor to lobby the supplier for an extension',
+            'Ask the sponsor to lobby the supplier for one more year of support',
           ],
           answer: 'Write down the function you need and plan a date to move',
           why: 'A planned move is cheaper than an emergency move; fix the function you need and the moving date. Waiting or lobbying leaves your plan hanging on one product.',

@@ -1087,7 +1087,7 @@ export default {
           options: [
             'The director of the department that pays for the project',
             'The planner whom colleagues often ask for advice',
-            'The intern of the planning team',
+            'The intern who joins the project for a month',
             'The union representative of the shift',
           ],
           answers: ['The planner whom colleagues often ask for advice', 'The union representative of the shift'],
@@ -1506,7 +1506,7 @@ export default {
           options: [
             'Do the analysis yourself, without operators, and say nothing',
             'Wait for next month’s steering group and raise it there as an agenda item',
-            'Keep the end date and point out it was his agreement',
+            'Keep the end date and point out the promise of operators was his',
             'Recontract: discuss what zero operators means for goal and date',
           ],
           answer: 'Recontract: discuss what zero operators means for goal and date',
@@ -1969,7 +1969,7 @@ export default {
           q: 'The client says: “Just put in the goal that it has to go from 14 to 8 hours, I am estimating that 14 off the cuff.” There is no measurement. What do you do?',
           options: [
             'Use his estimate as the baseline, since he knows the line best',
-            'Skip the baseline and focus on the target and the deadline',
+            'Skip the baseline and focus on the target',
             'Take a benchmark from a comparable factory elsewhere and use it as the baseline',
             'Measure for two weeks as the first deliverable, before you promise a goal',
           ],
@@ -2282,7 +2282,7 @@ export default {
           q: 'A team has been arguing for an hour about where “the order process” starts. What helps most?',
           options: [
             'Agree the start and end, with who supplies into it and who receives the result',
-            'First map the processes of the whole company in detail, before you continue with anything else',
+            'First map the processes of the whole company in detail',
             'Let the sponsor decide where it starts without consultation',
             'Park the topic until the pilot shows where it really sits',
           ],
@@ -3340,7 +3340,7 @@ export default {
           options: [
             'All lines in three months without a planner is not feasible. Let us talk about it again later on.',
             '“Our method needs a planner. Without a planner we do not start, that is simply how we work here.”',
-            'We will do our best, but we cannot promise it. We will see after three months how far we are.',
+            '“We will do our best, but we cannot promise it. We will see after three months how far we are.”',
             'You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?',
           ],
           answer: 'You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?',
@@ -3570,7 +3570,7 @@ export default {
         {
           q: 'Your sponsor estimates the benefits at €40,000 a year. Two earlier projects in the plant achieved only 70% of their estimated benefits. What do you do with his estimate?',
           options: [
-            'Choose a higher interest rate to cover the uncertainty and make the case more certain',
+            'Choose a higher discount rate, so that the estimated benefits weigh less',
             'Follow his estimate, because he knows the process and the market best',
             'Extend the term so the benefits keep growing and the payback period falls',
             'Correct it to what comparable projects really achieved, and show a range',

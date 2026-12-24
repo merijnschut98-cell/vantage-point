@@ -443,7 +443,7 @@ export default {
       level: 2,
       source: { lesson: 'pm.intake.proposal', quote: 'Make the approach concrete: “weeks 1 to 3: baseline and diagnosis on lines 2 and 3”, not “a thorough analysis”' },
       q: 'In your proposal you describe how you will run the project. Which line tells the client concretely what they will get?',
-      options: ['“A thorough analysis of the current process and its bottlenecks.”', '“Weeks 1 to 3: baseline and diagnosis on lines 2 and 3.”', '“A tailor-made approach with a keen eye for detail.”', '“A structured approach in close consultation with you.”'],
+      options: ['“A thorough analysis of the current process.”', '“Weeks 1 to 3: baseline and diagnosis on lines 2 and 3.”', '“A tailor-made approach with a keen eye for detail.”', '“A structured approach in close consultation with you.”'],
       answer: '“Weeks 1 to 3: baseline and diagnosis on lines 2 and 3.”',
       why: 'A concrete line names in which weeks you do what, and where. The other lines sound good, but the client still does not know what they get and cannot hold you to it.',
     },

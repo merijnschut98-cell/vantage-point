@@ -144,7 +144,7 @@ export default {
       pre: [
         {
           q: 'In a seven-step process every step takes under two hours of work, yet a request needs nine working days from start to end. What does a map with times per step show you first?',
-          options: ['Which employee is the slowest at their step, so that the team can talk to them', 'That the steps should be done in parallel', 'That most of the nine days is waiting between steps', 'Which step needs the most people'],
+          options: ['Which employee is the slowest at their step', 'That the steps should be done in parallel to cut the waiting', 'That most of the nine days is waiting between steps', 'Which step needs the most people'],
           answer: 'That most of the nine days is waiting between steps',
           why: 'If each step takes under two hours, seven steps cannot make nine days of work. The rest is waiting between steps. Who is slow or which step has most people says nothing about that.',
         },
@@ -570,7 +570,7 @@ export default {
         {
           q: 'A colleague wants to take the baseline after the first quick fixes, “because the numbers are cleaner then”. What is wrong with that?',
           hint: 'Picture the comparison at the end of the project. What is the baseline for then?',
-          options: ['Nothing, as long as the quick fixes are listed with the baseline', 'You would measure a process that has already changed, so the starting line is better than the real one', 'The baseline would be measured by someone else than the people who do the work, so nobody in the team would trust it', 'Quick fixes are not allowed while you are still measuring, so the numbers would be rejected'],
+          options: ['Nothing, as long as the quick fixes are listed with the baseline', 'You would measure a process that has already changed, so the starting line is better than the real one', 'The baseline would be measured by someone else than the people who do the work', 'Quick fixes are not allowed while you are still measuring, so the numbers would be rejected'],
           answer: 'You would measure a process that has already changed, so the starting line is better than the real one',
           why: 'A baseline describes the process before any change. Listing the fixes does not undo them, and they are not forbidden, they only come after the baseline.',
         },
@@ -698,7 +698,7 @@ export default {
         },
         {
           q: 'You want to know how long requests take and have colleagues collect figures. Your plan only says: “Source: the system.” A colleague sees several dates per request and asks which to take. What is missing from your plan?',
-          options: ['The name of the person who checks the collector', 'An agreement on which date is the start and which date is the end', 'A longer measuring period, so that the differences between the dates average out', 'A second source, so the numbers are measured twice'],
+          options: ['The name of the person who checks the collector', 'An agreement on which date is the start and which date is the end', 'A longer measuring period, so that the differences between the dates average out', 'A second source, so you can compare the two sets of numbers'],
           answer: 'An agreement on which date is the start and which date is the end',
           why: 'Without that agreement each collector chooses, and the figures cannot be compared. A checker, a longer period or a second source do not remove that choice.',
         },
@@ -1201,7 +1201,7 @@ export default {
         },
         {
           q: 'Many requests are always lying half done, so each request takes long. The sponsor wants it to go faster, without extra people. What can you best do?',
-          options: ['Take on less at once: start something new only when the pile is smaller', 'Raise the work in progress, so that nobody waits for work', 'Speed up the steps by 10%, since the lead time follows the speed', 'Add buffers between the steps, so that waiting is absorbed'],
+          options: ['Take on less at once: start something new only when the pile is smaller', 'Raise the work in progress, so that nobody waits for work and the planners stay busy', 'Speed up the steps by 10%, since the lead time follows the speed', 'Add buffers between the steps, so that waiting is absorbed'],
           answer: 'Take on less at once: start something new only when the pile is smaller',
           why: 'If the same number gets finished each week, things take less time when fewer lie around at once. This is Little’s law. It works beside your bed too: with ten unread books, one added and one finished a month, a book waits ten months on average.',
         },
