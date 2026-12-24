@@ -347,7 +347,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each knob to what it does.',
+          q: 'In MAG welding the welder controls these four things. What goes with each?',
           kind: 'match',
           pairs: [
             ['Wire speed', 'Sets the current'],
@@ -502,12 +502,12 @@ export default {
         {
           q: 'A weld has to stay tough in the cold. The welding procedure was therefore tested for toughness, at a certain amount of heat per millimetre. How much heat may you put in during production?',
           options: [
-            'At most a quarter more than in the test',
-            'Freely much more, because heat makes the weld stronger',
-            'The same amount as in the test',
+            'At most a quarter more than the heat in the test',
+            'Much more is fine, because heat makes the weld stronger',
+            'As much as in the test, because no more is allowed',
             'Your own choice, because the test is not about that',
           ],
-          answer: 'At most a quarter more than in the test',
+          answer: 'At most a quarter more than the heat in the test',
           why: 'More heat makes the weld and HAZ coarser and less tough. With impact requirements ISO 15614-1 therefore allows at most about 25% above the test value.',
         },
         {
@@ -757,7 +757,7 @@ export default {
             'You can skip preheating, however thick the plate is',
           ],
           answer: 'Less preheating is needed, sometimes none at all',
-          why: 'The CEV says how quickly a steel hardens. A lower CEV gives a softer HAZ, so EN 1011-2 then asks for a lower preheat temperature or none.',
+          why: 'The CEV says how quickly a steel hardens. A lower CEV gives a softer zone next to the weld, so EN 1011-2 then asks for a lower preheat temperature or none.',
         },
       ],
       practice: [
@@ -903,7 +903,7 @@ export default {
             'Not yet: raise the current first, so the welds have some size to spare',
           ],
           answer: 'Not yet: that customer may require a bigger weld, so check that first',
-          why: '4√t is a common rule of thumb and carmakers differ: some ask for 5√t. Nuggets that passed your limit can be too small under theirs, so check their requirement first. Turning up the current blindly risks expulsion.',
+          why: 'The common rule of thumb is a weld at least 4√t wide (t is the sheet thickness), but carmakers differ: some ask for 5√t. Welds that passed your limit can be too small for theirs, so check their requirement first. Turning up the current blindly risks spatter.',
         },
         {
           q: 'A spot welder raises the weld current by 10%; resistance and weld time stay the same. What happens to the heat in the spot?',
@@ -2364,11 +2364,11 @@ export default {
           q: 'A welder makes a fillet weld a bit thicker than the drawing asks: the throat (the thickness of the weld) is larger. What happens to the amount of weld metal?',
           options: [
             'It grows by the same percentage as the throat',
-            'It grows much more, in proportion, than the throat',
+            'It grows much more, in percent, than the throat',
             'It stays the same, but welding takes longer',
             'It falls, because the weld penetrates deeper',
           ],
-          answer: 'It grows much more, in proportion, than the throat',
+          answer: 'It grows much more, in percent, than the throat',
           why: 'The cross-section of a fillet weld is a triangle and grows in two directions. A slightly larger throat therefore costs much more weld metal, even if the difference seems small.',
         },
         {
@@ -3667,10 +3667,10 @@ export default {
           options: [
             'It stays the same, but the line gets wider',
             'It grows by the same percentage as the thickness',
-            'It grows more, in proportion, than the thickness',
+            'It grows by a larger percentage than the thickness',
             'It falls, because the line gets shorter',
           ],
-          answer: 'It grows more, in proportion, than the thickness',
+          answer: 'It grows by a larger percentage than the thickness',
           why: 'The cross-section of a round bead grows with the square of the diameter. A slightly thicker bead therefore holds much more adhesive, and a slightly thinner one much less.',
         },
         {
@@ -3749,7 +3749,7 @@ export default {
             ['Cohesive failure', 'Adhesive on both parts: the bond was good'],
             ['Adhesive failure', 'A bare side: preparation or dirt'],
             ['Open time', 'The time within which the parts must be joined'],
-            ['Purge', 'Shooting a piece of adhesive away before dosing'],
+            ['Purge', 'Squirting some adhesive to waste before dosing'],
           ],
           why: 'Cohesive failure means good adhesion, adhesive failure a poor preparation. The open time is the time to join and purging shoots mixed adhesive away first.',
         },
@@ -5030,7 +5030,7 @@ export default {
       ],
       practice: [
         {
-          q: 'ISO 3834 is about welding quality in a company. What goes with each execution class, and what with CE marking?',
+          q: 'EN 1090 sorts steel structures into execution classes, with EXC1 the lightest. Which part of ISO 3834, the standard for welding quality in a company, goes with each class? And what does CE marking need?',
           kind: 'match',
           pairs: [
             ['EXC1', 'Part 4: elementary'],

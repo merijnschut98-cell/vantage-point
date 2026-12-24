@@ -357,7 +357,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke knop aan wat hij doet.',
+          q: 'Bij MAG-lassen regelt de lasser deze vier dingen. Wat hoort bij elk?',
           kind: 'match',
           pairs: [
             ['Draadsnelheid', 'Bepaalt de stroom'],
@@ -514,7 +514,7 @@ export default {
           options: [
             'Hooguit een kwart meer dan bij de test',
             'Gerust veel meer, want warmte maakt de las sterker',
-            'Dezelfde hoeveelheid als bij de test',
+            'Evenveel als bij de test, want meer mag niet',
             'Dat mag je zelf kiezen, want de test gaat daar niet over',
           ],
           answer: 'Hooguit een kwart meer dan bij de test',
@@ -768,7 +768,7 @@ export default {
             'Voorwarmen kun je overslaan, hoe dik de plaat ook is',
           ],
           answer: 'Er is minder voorwarmen nodig, soms zelfs geen',
-          why: 'De CEV zegt hoe snel een staal hard wordt. Een lagere CEV geeft een zachtere WBZ, dus EN 1011-2 vraagt dan een lagere voorwarmtemperatuur of helemaal geen.',
+          why: 'De CEV zegt hoe snel een staal hard wordt. Een lagere CEV geeft een zachtere zone naast de las, dus EN 1011-2 vraagt dan een lagere voorwarmtemperatuur of helemaal geen.',
         },
       ],
       practice: [
@@ -914,7 +914,7 @@ export default {
             'Nog niet: verhoog eerst de stroom, zodat de lassen wat maat over hebben',
           ],
           answer: 'Nog niet: die klant kan een grotere las eisen, dus kijk dat eerst na',
-          why: '4√t is een gangbare vuistregel en autobouwers verschillen: sommige eisen 5√t. Lenzen die jouw grens haalden, kunnen voor hen te klein zijn, dus kijk eerst wat zij eisen. Zomaar de stroom verhogen geeft kans op uitspatten.',
+          why: 'De gangbare vuistregel is een las van minstens 4√t breed (t is de plaatdikte), maar autobouwers verschillen: sommige eisen 5√t. Lassen die jouw grens haalden, kunnen voor hen te klein zijn, dus kijk eerst wat zij eisen. Zomaar de stroom verhogen geeft kans op spatten.',
         },
         {
           q: 'Een puntlasser verhoogt de lasstroom met 10%; weerstand en lastijd blijven gelijk. Wat gebeurt er met de warmte in het punt?',
@@ -5042,7 +5042,7 @@ export default {
       ],
       practice: [
         {
-          q: 'ISO 3834 gaat over laskwaliteit in een bedrijf. Wat hoort bij elke uitvoeringsklasse, en wat bij CE-markering?',
+          q: 'EN 1090 deelt staalconstructies in uitvoeringsklassen in, met EXC1 als lichtste. Welk deel van ISO 3834, de norm voor laskwaliteit in een bedrijf, hoort bij elke klasse? En wat vraagt de CE-markering?',
           kind: 'match',
           pairs: [
             ['EXC1', 'Deel 4: elementair'],
