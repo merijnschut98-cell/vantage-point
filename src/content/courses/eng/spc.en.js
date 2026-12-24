@@ -158,7 +158,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each error to what it describes.",
+          "q": "A gauge, such as a caliper or a dial indicator, can be wrong in more than one way. What does each kind of error describe?",
           "kind": "match",
           "pairs": [
             [
@@ -325,7 +325,7 @@ export default {
           "why": "Repeatability is the spread when the same person measures the same part again: equipment, fixturing and method, not people."
         },
         {
-          "q": "Why can a gauge score poorly on % of study variation but well on % of tolerance?",
+          "q": "A gauge study can set the noise of a gauge against two things: the tolerance, or the differences between the parts tested (the study variation). Why can the gauge score poorly on the second and fine on the first?",
           "options": [
             "The study parts are almost all alike",
             "The tolerance was typed in wrongly",
@@ -347,7 +347,7 @@ export default {
           "why": "Identical repeat readings can come from steps too coarse to show any scatter, so the 3% is flattered. Steps of a quarter of the band are far above the rule of ten, a tenth. Averaging adds no resolution the readout lacks, and a wider tolerance changes the spec, not the gauge."
         },
         {
-          "q": "A gauge passes its R&R at 6% of tolerance. What can still be wrong with it?",
+          "q": "A gauge R&R study tests how much a gauge and the people using it vary. The result is good: 6% of the tolerance. What can still be wrong with the gauge?",
           "options": [
             "Nothing: 6% proves that the readings are right",
             "It can read steadily off the true value (bias)",
@@ -358,7 +358,7 @@ export default {
           "why": "R&R measures spread only; an offset from the true value needs a bias check against a reference."
         },
         {
-          "q": "Match each figure or limit from a gauge R&R study to what it says.",
+          "q": "A gauge R&R study tests how much a gauge and the people using it vary. What does each figure or limit tell you?",
           "kind": "match",
           "pairs": [
             [
@@ -578,20 +578,20 @@ export default {
           "why": "Poor agreement usually means the standard is unclear; make it judgeable, then measure again."
         },
         {
-          "q": "Put the steps of an attribute agreement study in order.",
+          "q": "You want to know whether inspectors who pass or fail parts agree with each other and with an expert. In what order do you run that agreement study?",
           "kind": "order",
           "items": [
-            "An expert settles the status of every part",
-            "Each inspector judges every part, blind and in random order",
-            "Each inspector judges every part again",
-            "Agreement is compared with themselves, each other and the expert"
+            "An expert records for every test part whether it is good or bad",
+            "Each inspector judges those parts without seeing the expert’s call",
+            "Each inspector judges them once more, in a new order",
+            "The judgements are compared: between rounds, with each other and with the expert"
           ],
           "why": "The expert status comes first, then the blind judgements and their repeat, and only then can agreement be compared three ways."
         }
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "These terms come up when parts are inspected. What does each one mean?",
           "kind": "match",
           "pairs": [
             [
@@ -761,7 +761,7 @@ export default {
       "said": "What engineers say: “Cg is fine, Cgk isn’t. It repeats beautifully, it’s just reading high. Re-zero it before anyone runs an R&R.”",
       "recall": [
         {
-          "q": "A type-1 study gives a Cg well above 1.33 but a Cgk clearly below it. What does that say about the gauge?",
+          "q": "You test a gauge on a reference piece of known size (a type-1 study). Cg comes well above the norm of 1.33, but Cgk stays clearly below it. What does that say about the gauge?",
           "options": [
             "It scatters too much to be used",
             "The operators measure differently",
@@ -772,7 +772,7 @@ export default {
           "why": "Cg looks at scatter and passes; Cgk also counts the offset from the master and fails. So the gauge is steady but off."
         },
         {
-          "q": "A gauge R&R study reports 30% GRR, a ratio of standard deviations. What does that say about the variance?",
+          "q": "A gauge study reports 30% GRR: that is the share of measuring in the total spread, counted in standard deviations. What does that say about the variance?",
           "options": [
             "The gauge holds 30% of the variance and the parts hold 70%",
             "The parts hold 30% of the variance and the gauge holds 70%",
@@ -805,7 +805,7 @@ export default {
           "why": "Proof of conformity is the spec narrowed by U at both ends: 9.960 + 0.005 and 10.040 − 0.005."
         },
         {
-          "q": "A part reads just inside the limit, within the guard band. Which options are legitimate? Select all that apply.",
+          "q": "Because every reading is uncertain, you keep a strip free just inside the tolerance limit: the guard band. A part reads right in that strip. Which options are legitimate? Select all that apply.",
           "kind": "all",
           "options": [
             "Re-measure it on a better gauge",
@@ -824,7 +824,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each method or tool to what it is about.",
+          "q": "When judging gauges and measurement uncertainty you meet these methods and tools. What is each one about?",
           "kind": "match",
           "pairs": [
             [
@@ -833,7 +833,7 @@ export default {
             ],
             [
               "Nested study",
-              "Each operator tests own, near-identical samples"
+              "Each operator tests their own, near-identical samples"
             ],
             [
               "Guard band",
@@ -991,7 +991,7 @@ export default {
           "why": "Control limits show what the process does by itself, whatever the spec says; a point outside them is a signal worth a search for the cause."
         },
         {
-          "q": "The moving range chart has its own upper limit. How is it set?",
+          "q": "A chart of single readings comes with a second chart: the moving range, the jump between two readings in a row. That chart has its own upper limit. Where is it?",
           "options": [
             "About 2.66 times the average moving range",
             "About 3.27 times the average moving range",
@@ -1013,7 +1013,7 @@ export default {
           "why": "Shifts and drift inflate the overall standard deviation, which widens the limits and hides those same changes."
         },
         {
-          "q": "What is Deming’s Mistake 1?",
+          "q": "Deming described two mistakes you can make when you react to readings from a process. What is his Mistake 1?",
           "options": [
             "Reacting to routine noise as if something changed",
             "Missing a real change because the limits are wide",
@@ -1042,7 +1042,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it is.",
+          "q": "Control charts watch a process, using these terms. What is each of them?",
           "kind": "match",
           "pairs": [
             [
@@ -1434,14 +1434,14 @@ export default {
       "said": "What engineers say: “The Shewhart chart is fine for the big stuff. For a one-sigma drift on the filler, put a CUSUM next to it.”",
       "recall": [
         {
-          "q": "An upper CUSUM has a sum of 1.2. The next reading lies below target plus slack. What happens to the sum?",
+          "q": "A CUSUM chart adds up deviations from the target, taking off a small slack each time. The upper sum stands at 1.2 and the next reading lies below target plus slack. What happens to that sum?",
           "options": [
             "It drops below zero, showing the process is under target",
             "It resets to the slack value",
-            "It drops, but never below zero",
+            "It drops, but never goes below zero",
             "It stays where it was until a signal"
           ],
-          "answer": "It drops, but never below zero",
+          "answer": "It drops, but never goes below zero",
           "why": "A reading below target plus slack pulls the upper sum down, but the sum is never allowed below zero."
         },
         {
@@ -1496,7 +1496,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it is.",
+          "q": "For small shifts there are other charts than the ordinary control chart. What is each of these terms?",
           "kind": "match",
           "pairs": [
             [
@@ -1647,7 +1647,7 @@ export default {
       "said": "What engineers say: “We don’t chart the part, we chart the machine. Thirty part numbers, one DNOM chart.”",
       "recall": [
         {
-          "q": "A part is 35.000 +0.030/0 mm. Why is the middle of the tolerance used as the target on a DNOM chart, and not 35.000?",
+          "q": "A DNOM chart plots how far each reading is from a target, so several part numbers fit on one chart. A size is 35.000 +0.030/0 mm. Why take the middle of the tolerance as the target and not 35.000?",
           "options": [
             "With 35.000 as target, nearly all deviations look high",
             "It makes the spread of the process look smaller than it is",
@@ -1669,7 +1669,7 @@ export default {
           "why": "A standardised chart plots the deviation divided by that part number’s sigma, so three sigma above target is z = +3, which is where the limit sits."
         },
         {
-          "q": "A plant puts several part numbers on one DNOM chart. When is that chart across part numbers not fair?",
+          "q": "A plant puts several part numbers on one DNOM chart, which plots only the deviation from each target. When is that one chart not fair to all the part numbers?",
           "hint": "All part numbers share the same limits on this chart. What then has to be about the same for those part numbers?",
           "options": [
             "When the part numbers have clearly different spreads",
@@ -1692,7 +1692,7 @@ export default {
           "why": "Both remove the dependence between points that makes normal limits too narrow."
         },
         {
-          "q": "Which part numbers can share one DNOM chart? Select all that apply.",
+          "q": "On a DNOM chart part numbers share one chart: for each you plot the deviation from its own target. Which part numbers may share such a chart? Select all that apply.",
           "kind": "all",
           "options": [
             "Made for the same customer",
@@ -1710,7 +1710,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "A workshop makes many part numbers in small quantities and still wants control charts. What does each term mean?",
           "kind": "match",
           "pairs": [
             [
@@ -1849,11 +1849,11 @@ export default {
           "q": "Two capability reports on the same process both show 0 parts out of spec: one on 60 parts, one on 600. What can you claim?",
           "options": [
             "Zero in the sample means zero in production, so both reports show a perfect process",
-            "Neither shows zero; the 600 gives a lower ceiling on the true rate than the 60 does",
+            "Neither proves zero, but the 600 leaves less room for defects than the 60",
             "The 600 proves the process is capable, and the 60 adds nothing to it",
             "Both say the same: the defect rate belongs to the process, so 60 or 600 parts changes nothing"
           ],
-          "answer": "Neither shows zero; the 600 gives a lower ceiling on the true rate than the 60 does",
+          "answer": "Neither proves zero, but the 600 leaves less room for defects than the 60",
           "why": "Zero found is not zero true. By the rule of three the true rate stays, with 95% confidence, below about 3 divided by the number of parts: about 5% for 60 parts but 0.5% for 600. A larger sample lowers that ceiling; it never proves zero."
         },
         {
@@ -1881,7 +1881,7 @@ export default {
           "why": "Gaps at regular steps come from the resolution of the gauge, not from the process."
         },
         {
-          "q": "On a capability report the overall curve is much wider than the within curve. What do you look for?",
+          "q": "A capability report draws two curves: the within curve, for the short term, and the overall curve, for all the data. The overall one is much wider. What do you look for?",
           "options": [
             "What changes between subgroups: lots, setups, shifts",
             "A gauge that reads too high on average",
@@ -1911,7 +1911,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each part of the report to what it shows.",
+          "q": "A capability report shows two kinds of ppm (parts per million out of spec) and two curves. What does each part show?",
           "kind": "match",
           "pairs": [
             [
@@ -2088,7 +2088,7 @@ export default {
           "why": "Ppk reflects total performance, including variation between subgroups."
         },
         {
-          "q": "A diameter has USL 10.30 mm and LSL 9.70 mm. The process mean is 10.10 mm. Which distance does Cpk divide by three within-sigmas?",
+          "q": "A diameter has an upper limit of 10.30 mm and a lower limit of 9.70 mm. The process averages 10.10 mm. Cpk divides a certain distance by three times the short-term sigma. Which distance?",
           "hint": "Cpk looks at the side where things go wrong first. Which limit is that with this mean?",
           "options": [
             "0.60 mm, the whole spec width",
@@ -2135,7 +2135,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each situation to the usual target.",
+          "q": "Customers in the car industry set demands on process studies. What is the usual demand in each situation?",
           "kind": "match",
           "pairs": [
             [
@@ -2158,12 +2158,12 @@ export default {
           "why": "Typical automotive demands: Ppk 1.67 before launch and Cpk 1.33 in production. A machine study wants at least 50 parts, a process study about 100 readings in 25 subgroups."
         },
         {
-          "q": "Put the order for working on a process in the right sequence.",
+          "q": "A process makes parts and you are going to work on it. In what order do you tackle it?",
           "kind": "order",
           "items": [
-            "Make the process stable",
-            "Measure its capability",
-            "Improve centring and spread"
+            "Make the process stable, so it is predictable",
+            "Measure the capability of that stable process",
+            "Improve centring and spread where that capability falls short"
           ],
           "why": "First stability, then capability, then improvement; an index on an unstable process describes a process that no longer exists."
         }
@@ -2374,7 +2374,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "Not all measurement data have the shape of a bell curve. What goes with each term?",
           "kind": "match",
           "pairs": [
             [
@@ -2391,13 +2391,13 @@ export default {
             ],
             [
               "One-sided spec",
-              "An upper limit only"
+              "One limit, for example an upper limit only"
             ]
           ],
           "why": "Lognormal and Weibull have long tails, the percentile method measures the spread between two percentiles, a probability plot shows the fit and a one-sided spec has one limit."
         },
         {
-          "q": "Which of these can make data look non-normal even when the process is simple? Select all that apply.",
+          "q": "The variation of a process itself has the ordinary bell shape (normally distributed). What can still make the measured data look different? Select all that apply.",
           "kind": "all",
           "options": [
             "A tight tolerance on the process",
@@ -2454,7 +2454,7 @@ export default {
       "title": "Capability requirements: what to ask and what to believe",
       "pre": [
         {
-          "q": "A supplier advertises its process as “six sigma, 3.4 ppm”. Under the usual Six Sigma convention, how far is the nearest spec limit from the long-term process mean?",
+          "q": "A supplier advertises its process as “six sigma, 3.4 ppm”. Six Sigma assumes the process mean drifts somewhat in the long run. How far is the nearest spec limit then from that mean?",
           "options": [
             "4.5σ",
             "3σ",
@@ -2569,7 +2569,7 @@ export default {
           "why": "Cpm adds the distance to the target to the spread, so an off-centre mean lowers it even when every part is inside the spec."
         },
         {
-          "q": "A supplier quotes “five sigma” with the usual 1.5σ shift convention. Roughly what long-term Ppk is that?",
+          "q": "A supplier calls its process “five sigma”, with the usual assumption that the mean drifts 1.5σ in the long run. Roughly what long-term Ppk is that?",
           "options": [
             "About 0.8",
             "About 1.2",
@@ -2591,37 +2591,37 @@ export default {
           "why": "The drift through the tolerance happens over the whole tool life; 30 parts see almost none of it."
         },
         {
-          "q": "Besides the index value, what must a sound capability requirement state?",
+          "q": "A customer puts a capability requirement in the contract, such as “Cpk at least 1.33”. What must it state besides that number?",
           "options": [
             "The brand of capability software the supplier must use",
             "The price per part at which the requirement was agreed",
-            "The sample size, period and what happens if missed",
+            "The sample size, period and what happens if it is missed",
             "Whether the chart is kept on paper or in software"
           ],
-          "answer": "The sample size, period and what happens if missed",
+          "answer": "The sample size, period and what happens if it is missed",
           "why": "Without sample, period and consequence, any index can be met with a flattering short study."
         },
         {
-          "q": "A customer wants capability proof for parts made a few hundred times a year. Which responses make sense? Select all that apply.",
+          "q": "A customer wants proof that your process can stay within spec (capability) for parts you make only a few hundred times a year. Which responses make sense? Select all that apply.",
           "kind": "all",
           "options": [
-            "Agree a plan when the customer accepts 1.33 to 1.67",
+            "Agree a plan when the customer accepts a Cpk of 1.33 to 1.67",
             "Accept capability measured on sorted data",
             "Rely on a machine study and a strong control plan",
             "Demand Cpk from 30 parts on the dimension",
-            "Weigh the cost of reaching 1.67 against 100% inspection"
+            "Weigh the cost of reaching a Cpk of 1.67 against 100% inspection"
           ],
           "answers": [
-            "Agree a plan when the customer accepts 1.33 to 1.67",
+            "Agree a plan when the customer accepts a Cpk of 1.33 to 1.67",
             "Rely on a machine study and a strong control plan",
-            "Weigh the cost of reaching 1.67 against 100% inspection"
+            "Weigh the cost of reaching a Cpk of 1.67 against 100% inspection"
           ],
           "why": "For rare parts a machine study and control plan must do, and cost against inspection and a plan with the customer are the manager’s levers. Sorted data never proves capability."
         }
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You meet these terms in customer requirements about capability. What does each one mean?",
           "kind": "match",
           "pairs": [
             [
@@ -2782,16 +2782,16 @@ export default {
         {
           "q": "Which of these is a process parameter rather than a product characteristic?",
           "options": [
-            "The holding pressure of a moulding machine",
+            "The holding pressure after filling in injection moulding",
             "The wall thickness of the moulded plastic part",
             "The outside diameter of a shaft turned on a lathe",
             "The weight of a filled bag"
           ],
-          "answer": "The holding pressure of a moulding machine",
+          "answer": "The holding pressure after filling in injection moulding",
           "why": "Holding pressure is a machine setting that drives the part; the others are measured on the product."
         },
         {
-          "q": "When is an extra check most useful?",
+          "q": "A line is checked by sampling. When is an extra measurement most useful?",
           "options": [
             "At random moments spread over the shift",
             "Halfway through a long, stable run with no changes",
@@ -2994,12 +2994,12 @@ export default {
       "said": "What engineers say: “Stop touching it every part. You’re adding your own variation on top of the machine’s.”",
       "recall": [
         {
-          "q": "The funnel experiment moves the funnel after every drop to correct the last miss. How much larger does the spread of the marbles become?",
+          "q": "In the funnel experiment you drop marbles through a funnel and aim at a point. After every drop you move the funnel to make up for the last miss. How much larger does the spread of the marbles become?",
           "options": [
             "It stays the same",
             "About 20% larger",
             "About 41% larger",
-            "Twice the spread of marbles"
+            "A spread about twice as large"
           ],
           "answer": "About 41% larger",
           "why": "Correcting after every drop doubles the variance, which makes the standard deviation about 41% larger."
@@ -3056,7 +3056,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You meet these terms when a machine is adjusted. What does each one mean?",
           "kind": "match",
           "pairs": [
             [
@@ -3233,18 +3233,18 @@ export default {
           "why": "That is the mixture pattern: alternating subgroups from two machines or settings sit high and low."
         },
         {
-          "q": "The averages climb steadily for hours, then drop at each tool change. What is the most likely cause?",
+          "q": "On a chart of averages the line climbs steadily for hours, then drops at each tool change. What is the most likely cause?",
           "options": [
-            "Tool wear",
+            "Wear of the tool",
             "A gauge that drifts",
             "Two cavities mixed",
             "Operator fatigue"
           ],
-          "answer": "Tool wear",
+          "answer": "Wear of the tool",
           "why": "A rising sawtooth that resets at each tool change is the classic wear pattern."
         },
         {
-          "q": "After a few months of notes on every signal, what do those notes give you?",
+          "q": "A team writes down briefly what it found and did for every signal on the control chart. What do those notes give after a few months?",
           "options": [
             "New control limits for the chart",
             "A Pareto of the real causes",
@@ -3448,7 +3448,7 @@ export default {
       "said": "What engineers say: “A hundred and forty charts and nine percent reaction. Let’s run eighty charts that people actually react to.”",
       "recall": [
         {
-          "q": "A plant’s reaction rate is 95%. What does that suggest?",
+          "q": "A plant checks for how many control chart signals a reaction and cause were recorded: 95%. What does that suggest?",
           "hint": "Look at what is counted: for how many of the signals something is recorded. What does a high share then say about the charts?",
           "options": [
             "The software has too many alarms",
@@ -3460,7 +3460,7 @@ export default {
           "why": "Above 90% of signals with a recorded reaction and cause, the charts steer; a rate near 9% would mean decoration."
         },
         {
-          "q": "Which chart is the best candidate to retire to a periodic audit?",
+          "q": "A plant wants to replace a control chart with a check done only now and then (a periodic audit). For which characteristic is that best?",
           "hint": "A periodic audit looks far less often. For which characteristic is the risk of that smallest?",
           "options": [
             "A characteristic stable for a year with Ppk above 2",
@@ -3502,19 +3502,19 @@ export default {
             "Give time to investigate signals",
             "Fund system changes when a process is stable but not capable",
             "Tighten the limits until most points signal",
-            "Ask who stopped a machine because of a chart this month"
+            "Ask who dared to stop a machine because of a chart, and thank them"
           ],
           "answers": [
             "Give time to investigate signals",
             "Fund system changes when a process is stable but not capable",
-            "Ask who stopped a machine because of a chart this month"
+            "Ask who dared to stop a machine because of a chart, and thank them"
           ],
           "why": "SPC is a way of thinking: stop asking for explanations of noise, give time, fund system changes and check that people dare to stop machines."
         }
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "A plant wants its control charts to be really used. What does each of these terms mean?",
           "kind": "match",
           "pairs": [
             [

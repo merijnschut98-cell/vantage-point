@@ -272,8 +272,8 @@ export default {
         },
         {
           q: 'A plant asks for a quote on a bigger, efficient compressor. What do you want to know first?',
-          options: ['Whether the new compressor fits in the room', 'What can be switched off or leaks, before you pick the size', 'Which supplier offers the best service contracts', 'How long the warranty on the new machine runs'],
-          answer: 'What can be switched off or leaks, before you pick the size',
+          options: ['Whether the new compressor fits in the room', 'What leaks or can be switched off before you size it', 'Which supplier offers the best service contracts', 'How long the warranty on the new machine runs'],
+          answer: 'What leaks or can be switched off before you size it',
           why: 'What you switch off or seal does not have to be bought: shrinking the demand first makes the new installation smaller.',
         },
         {
@@ -286,9 +286,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of an energy investigation in order.',
+          q: 'A plant wants to use less energy and asks you to investigate. In what order do you go about it?',
           kind: 'order',
-          items: ['Collect the load profile of a few weeks', 'Name the base load and the peaks', 'Do a night walk-round and switch off what is not needed', 'Only then check whether an investment is still needed'],
+          items: ['Collect the use per quarter hour over a few weeks', 'Name the base load and the peaks in that data', 'Walk round at night and switch off what that base load does not need', 'Check whether any investment is still needed after that'],
           why: 'First measure and understand, then the cheap measures, and only then invest in new equipment.',
         },
       ],
@@ -411,7 +411,7 @@ export default {
           why: 'Cables and transformers carry apparent power in kVA. At a low power factor that is much higher than the kW on the meter, and that heats the transformer.',
         },
         {
-          q: 'A plant pays only a small reactive energy charge. Why can its low power factor still matter in a congested grid area?',
+          q: 'A plant has a low power factor, but the charge for it on the bill is small. Why can it still matter in an area where the grid is full?',
           options: ['It uses up kVA capacity in transformer and cables', 'It raises the price per kWh at the energy supplier', 'It makes induction motors turn more slowly', 'It stops the meter from recording the monthly peak'],
           answer: 'It uses up kVA capacity in transformer and cables',
           why: 'Cables and transformers carry kVA, not kW; reactive current takes headroom the grid may not be able to add.',
@@ -424,9 +424,9 @@ export default {
         },
         {
           q: 'A plant with many VFDs has a capacitor bank whose fuses keep blowing. What is the most likely cause?',
-          options: ['The bank is too small for the plant’s load', 'The starting current of the motors on the drives', 'The bank overcompensates and feeds back', 'Resonance with drive harmonics: no detuning'],
-          answer: 'Resonance with drive harmonics: no detuning',
-          why: 'Capacitors and the transformer resonate near the 5th or 7th harmonic; a detuned bank moves that resonance below them. Motors on a drive actually start gently, and overcompensation mainly raises the voltage.',
+          options: ['The bank is too small for the plant’s load', 'The starting current of the motors on the drives', 'The bank overcompensates and feeds back', 'The bank resonates with the harmonics of the drives'],
+          answer: 'The bank resonates with the harmonics of the drives',
+          why: 'Drives create harmonics: extra currents at multiples of 50 Hz. Capacitors and the transformer can resonate with them, near the 5th or 7th harmonic. A detuned bank (with reactors in series) moves that resonance below them. Motors on a drive actually start gently, and overcompensation mainly raises the voltage.',
         },
         {
           q: 'Which of these loads cause a low power factor? Choose all that apply.',
@@ -560,7 +560,7 @@ export default {
       said: 'What energy managers say: “kWh per tonne went up, so the board thinks we failed. Run it against the baseline and we saved eight percent.”',
       recall: [
         {
-          q: 'A plant wants to determine the energy saving of a month using a baseline. What does the baseline predict for that month?',
+          q: 'A plant wants to know how much energy it saved in a month. It compares the use with a baseline: a prediction based on an earlier period. How is that prediction built up?',
           options: ['A fixed part plus a slope times that month’s output', 'The use of the same month a year earlier', 'The average use per tonne of the reference year times the output', 'The kWh of the month before, corrected for outdoor temperature'],
           answer: 'A fixed part plus a slope times that month’s output',
           why: 'The model has a fixed part (the base load) and a part that grows with output. The saving is that predicted use minus the actual use.',
@@ -572,7 +572,7 @@ export default {
           why: 'The fixed part of the energy stays while the tonnes drop, so the ratio rises by itself.',
         },
         {
-          q: 'A single compressor upgrade gets its own submeter, which logs all its energy before and after. Which IPMVP option is that?',
+          q: 'IPMVP, a protocol for proving savings, has four options. A compressor project gets its own meter that logs all its energy before and after. Which option is that?',
           options: ['Option A: measure one key parameter, estimate the rest', 'Option B: measure everything at the project', 'Option C: use the whole-site main meter', 'Option D: calibrate a simulation model'],
           answer: 'Option B: measure everything at the project',
           why: 'Option B isolates the project and measures all its parameters; A estimates some, C uses the site meter, D a model.',
@@ -593,9 +593,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of proving a saving in order.',
+          q: 'A plant has carried out a savings project. In what order do you prove what it saved in a month?',
           kind: 'order',
-          items: ['Fit a baseline on a reference period', 'Let the baseline predict the use for the new month', 'Measure the actual use with the chosen meter', 'Work out the saving as predicted minus actual'],
+          items: ['Use a period before the project to record how energy use and output relate: the baseline', 'Measure energy use and output in the month after the project', 'Let the baseline predict from that output what would have been used without the project', 'Subtract the measured use from that prediction'],
           why: 'The baseline predicts what would have been used without the project; the difference with the measurement is the avoided energy.',
         },
       ],
@@ -871,9 +871,9 @@ export default {
       said: 'What engineers say: “It’s a fifty-five on a twenty-two kilowatt job. Next time it fails we put a thirty-seven in, IE4.”',
       recall: [
         {
-          q: 'Which motor is the strongest candidate for a smaller motor at its next replacement?',
-          options: ['A 30 kW motor measured at 9 kW', 'A 30 kW motor measured at 24 kW', 'A 30 kW motor measured at 30 kW', 'A 30 kW motor that runs 500 h a year'],
-          answer: 'A 30 kW motor measured at 9 kW',
+          q: 'A motor that is too big can be replaced by a smaller one. Which of these motors is the strongest candidate for that?',
+          options: ['A 30 kW motor measured delivering 9 kW at the shaft', 'A 30 kW motor measured delivering 24 kW at the shaft', 'A 30 kW motor measured delivering 30 kW at the shaft', 'A 30 kW motor that runs 500 h a year'],
+          answer: 'A 30 kW motor measured delivering 9 kW at the shaft',
           why: 'At 30% load it is far oversized; efficiency and power factor are poor below about 40% load.',
         },
         {
@@ -908,11 +908,11 @@ export default {
       ],
       practice: [
         {
-          q: 'After failures, several circulation pumps in a plant got a new motor one IE class higher. Some are fed by a drive, others sit straight on the grid. The loops need the same flow as before, yet the meter shows less saving than the supplier calculated. Which steps can win the saving back? Choose all that apply.',
+          q: 'Circulation pumps got a more efficient motor, one IE class higher. Some are fed by a drive, others sit straight on the grid. The plant needs the same water but saves less than calculated. Which steps win that saving back? Choose all that apply.',
           kind: 'all',
           options: ['With a drive: let it start the pump more gradually', 'With a drive: let it run the pump a little slower', 'With a drive: swap it for one a size larger', 'Without a drive: have the impeller machined down', 'Without a drive: have a slightly larger impeller fitted'],
           answers: ['With a drive: let it run the pump a little slower', 'Without a drive: have the impeller machined down'],
-          why: 'A higher-class motor slips less, so the pump turns a little faster and moves too much water, costing clearly more power. Slowing it through the drive, or without a drive trimming the impeller, brings the flow back. A gentler start changes only the first seconds, a larger drive keeps the same speed and a larger impeller moves even more.',
+          why: 'A more efficient motor slips less, so the pump turns a little faster and moves too much water, which costs clearly more power. Running slower, or trimming the impeller without a drive, brings the flow back. A gentler start saves only seconds, a larger drive keeps the same speed and a larger impeller moves even more.',
         },
       ],
       situation: {
@@ -1059,10 +1059,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps after a motor trip in order.',
+          q: 'The protection has tripped a motor. In what order do you go to work?',
           kind: 'order',
-          items: ['Establish what tripped and how often', 'Measure the voltages, currents and insulation', 'Find and remove the cause', 'Only then reset the relay'],
-          why: 'Resetting a trip again and again without finding the cause only hides the problem.',
+          items: ['Establish which protection tripped and how often', 'Measure voltages, currents and insulation where that trip points', 'Work out the cause from those readings and remove it', 'Reset the relay and start the motor again'],
+          why: 'Resetting a trip again and again without finding the cause only hides the problem. A skilled person does the measuring, and insulation is measured with the power off.',
         },
       ],
       situation: {
@@ -1184,9 +1184,9 @@ export default {
           why: 'Savings scale with kWh: high power and many hours. The standby motor is big but barely runs.',
         },
         {
-          q: 'A plant decides every motor failure only at the moment it happens. Why is an inventory with a policy in advance better?',
-          options: ['Because a burnt-out motor has to be rewound in most cases', 'Because the supplier gives a discount on a new motor at a failure', 'Because a rewound motor has a higher efficiency than a new one', 'Because a failure is otherwise decided in a hurry and what is on the shelf wins'],
-          answer: 'Because a failure is otherwise decided in a hurry and what is on the shelf wins',
+          q: 'A plant only decides whether to repair or replace when a motor fails. Why does a list of all motors with that choice made in advance work better?',
+          options: ['Because a burnt-out motor has to be rewound in most cases', 'Because the supplier gives a discount on a new motor at a failure', 'Because a rewound motor has a higher efficiency than a new one', 'Because otherwise haste decides, and what is on the shelf wins'],
+          answer: 'Because otherwise haste decides, and what is on the shelf wins',
           why: 'Without an inventory and policy every failure is decided in a hurry: the answer is what is on the shelf or quickest to repair, not what is cheapest over the life.',
         },
         {
@@ -1196,7 +1196,7 @@ export default {
           why: 'Overheating the steel core raises its losses; the motor then runs less efficiently for the rest of its life.',
         },
         {
-          q: 'A large fan motor with many running hours has burnt out and a rewind costs almost half of a new IE4 motor. What do you weigh according to a good policy?',
+          q: 'A large fan motor that runs many hours has burnt out. A rewind costs almost half of a new, efficient IE4 motor. What belongs in the decision under a good motor policy?',
           options: ['The repair price: it is below the new price, so rewinding wins', 'What the energy loss after a rewind costs at so many running hours', 'Which supplier can deliver the motor first, whatever the energy use', 'The brand of the old motor, because another brand does not fit the foundation'],
           answer: 'What the energy loss after a rewind costs at so many running hours',
           why: 'A rewind is only cheap when the repair stays well below the new price and the energy loss is small. At many running hours the more efficient motor often pays for itself.',
@@ -1341,7 +1341,7 @@ export default {
           why: 'A motor started direct on line puts its whole starting torque on the drivetrain at once, so each start is a blow. The motor does not overshoot: its rotor stays just below the speed of the field. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
         },
         {
-          q: 'Which device lets you run a motor at a different speed continuously?',
+          q: 'Which device do you use to keep a motor running for long periods at a different speed that you choose?',
           options: ['A contactor with an overload relay', 'A soft starter with a long ramp', 'A variable frequency drive (VFD)', 'A star-delta starter with a timer'],
           answer: 'A variable frequency drive (VFD)',
           why: 'Only a VFD changes the supply frequency, which sets the running speed.',
@@ -1491,7 +1491,7 @@ export default {
       said: 'What engineers say: “That fan’s on a damper half the day. Put a drive on it and take the damper out. On the conveyor a drive won’t save you a thing.”',
       recall: [
         {
-          q: 'A fan goes from full speed to 60% speed. Roughly what happens to its power, according to the affinity laws?',
+          q: 'A fan goes from full speed to 60% speed. According to the rules of thumb for fans (the affinity laws), roughly what happens to its power?',
           hint: 'Less speed means less flow and less pressure at the same time. What does that do to power, which needs both?',
           options: ['It falls to 60%, in proportion to the speed', 'It falls to about 36%, with the square of the speed', 'It falls to about 22%, with the cube of the speed', 'It stays the same, although the flow does fall'],
           answer: 'It falls to about 22%, with the cube of the speed',
@@ -1644,14 +1644,14 @@ export default {
       said: 'What electricians say: “We’re at seven percent THD on the main board already. Another line of six-pulse drives and we’re over. Those need an active front end.”',
       recall: [
         {
-          q: 'A six-pulse drive with a reactor has a current THD of about 40%. What does that mean for the current it draws from the grid?',
+          q: 'A common kind of drive (six-pulse, with a reactor) draws a distorted current. The measure for that is current THD, here about 40%. What does it mean for the current from the grid?',
           hint: 'A THD compares one part of the current with another. Which two parts, and what would a clean wave score?',
           options: ['The current is smooth and almost sinusoidal, because 40% is a low figure', 'The harmonic current is roughly 40% of the current at 50 Hz: a pulsed wave', 'The drive loses 40% of its input power as heat', 'The power factor of the drive is 0.40, so 40% of the current does useful work'],
           answer: 'The harmonic current is roughly 40% of the current at 50 Hz: a pulsed wave',
           why: 'THD is the harmonic part as a percentage of the current at 50 Hz. About 40% means a strongly distorted, pulsed current, as a six-pulse rectifier draws.',
         },
         {
-          q: 'A plant with many drives wants to know whether it meets IEEE 519. Where must the harmonic distortion then be judged?',
+          q: 'IEEE 519 sets limits on harmonics, the distortion of current and voltage. A plant with many drives wants to know whether it complies. Where must the distortion be judged?',
           options: ['At the input terminals of an individual variable speed drive', 'Where the plant connects to the grid operator’s network', 'At the terminals of an individual motor', 'Inside the DC link of a drive'],
           answer: 'Where the plant connects to the grid operator’s network',
           why: 'IEEE 519 sets limits at the point of common coupling, where other customers can be affected, not at a drive or a motor.',
@@ -1782,7 +1782,7 @@ export default {
           id: 'emc',
           title: 'EMC category and spares',
           teach: [
-            'The EMC category in IEC 61800-3 says where a drive may be used: C1 in homes, C2 in industry with professional installation, C3 on industrial networks, C4 for large special systems. A C3 drive on a supply shared with offices can cause trouble.\n\nFor the plant: standardise on a few drive models for spares and skills, and keep parameter backups. A sharp question: “When this drive dies at 3 a.m., who has the parameters and a spare?”',
+            'The EMC category in IEC 61800-3 says where a drive may be used: C1 in homes, C2 also near homes and offices, if a professional installs it, C3 on industrial networks, C4 for large special systems. A C3 drive on a supply shared with offices can cause trouble.\n\nFor the plant: standardise on a few drive models for spares and skills, and keep parameter backups. A sharp question: “When this drive dies at 3 a.m., who has the parameters and a spare?”',
           ],
           why: [
             'A drive switches fast and so sends out high-frequency interference through cables and air. An office or home with sensitive equipment tolerates less of it than a factory, so the allowed interference depends on where the drive stands.',
@@ -1802,7 +1802,7 @@ export default {
       said: 'What engineers say: “Heavy duty on a fan? That’s just a bigger drive for nothing. Put the money in a regen unit on the hoist and an output filter on that long run.”',
       recall: [
         {
-          q: 'A machine builder builds STO (safe torque off) into a safety function of the drive. What does STO do to the drive?',
+          q: 'STO (safe torque off) is a safety function inside a drive. What does the drive do when a machine builder’s circuit calls on STO?',
           hint: 'Ask what a drive can change with its own electronics, without any extra switch or brake.',
           options: ['It isolates the motor so that work can start', 'It brakes the motor with full torque', 'It discharges the capacitors in the DC link', 'It switches off the power that makes torque'],
           answer: 'It switches off the power that makes torque',
@@ -1815,23 +1815,23 @@ export default {
           why: 'Where braking is frequent and large, as with hoists and cranes, regeneration pays. A resistor is fine for a fan that coasts down once a day.',
         },
         {
-          q: 'A machine builder sizes every drive for heavy duty at 150%, the cooling water pumps included. What do you ask?',
+          q: 'A machine builder picks every drive as heavy duty, fit for 150% overload, including those on the cooling water pumps. What do you ask?',
           options: ['Whether the pumps could do with normal duty', 'Whether the drives can run at 60 Hz as well', 'Whether the pump motors could be IE5 instead', 'Whether the drive cables have enough copper'],
           answer: 'Whether the pumps could do with normal duty',
           why: 'Pumps start light and rarely overload, so normal duty is enough; heavy duty means a larger, dearer drive.',
         },
         {
-          q: 'A supplier quotes only the efficiency at full load for his drive. Why is that not enough according to the efficiency classes of IEC 61800-9-2?',
+          q: 'IEC 61800-9-2 is the standard with efficiency classes for drives. A supplier quotes only the efficiency at full load. Why is that not enough under that standard?',
           options: ['The machine rarely runs at full load; the losses at the real operating points count', 'The efficiency at full load is equal for drives of different brands, so it says nothing', 'A drive has no loss at full load, so the value is zero', 'IEC 61800-9-2 knows an efficiency for motor and drive together, not for the drive'],
           answer: 'The machine rarely runs at full load; the losses at the real operating points count',
           why: 'The standard asks for losses at the operating points the machine really sees. A drive that often runs at partial load has a very different efficiency there than at full load.',
         },
         {
-          q: 'Match each EMC category with where the drive may be used.',
+          q: 'A drive can cause electrical interference in other equipment (EMC). The standard therefore sorts drives into categories. Where may each category be used?',
           kind: 'match',
           pairs: [
             ['C1', 'In homes'],
-            ['C2', 'In industry with professional installation'],
+            ['C2', 'Also near homes and offices, if a professional installs it'],
             ['C3', 'On industrial networks'],
             ['C4', 'For large special systems'],
           ],
@@ -1840,7 +1840,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A fitter has to work on the motor after an STO stop. Which steps belong to that? Choose all that apply.',
+          q: 'A machine was stopped with STO (safe torque off), so the drive makes no more torque. Now a fitter has to work on the motor. Which steps belong to that? Choose all that apply.',
           kind: 'all',
           options: ['Lock out the drive and verify the absence of voltage', 'Treat the STO stop as isolation', 'Wait until the DC link has discharged, as the label says', 'Start as soon as the motor has stopped', 'Remember that the drive itself stays live'],
           answers: ['Lock out the drive and verify the absence of voltage', 'Wait until the DC link has discharged, as the label says', 'Remember that the drive itself stays live'],
@@ -1966,7 +1966,7 @@ export default {
           why: 'If nothing uses air, what the compressor still delivers equals what leaks away. The more often it runs loaded, the bigger the leak.',
         },
         {
-          q: 'The network pressure is lowered from 8 to 6 bar. What happens to the compressor energy, roughly?',
+          q: 'In a plant’s compressed air system the pressure is lowered from 8 to 6 bar. What happens, roughly, to the compressor’s energy use?',
           hint: 'Think about which way the compressor work goes, and what happens to a hole in a pipe at lower pressure.',
           options: ['It drops by about 14%, and the leaks get smaller too', 'It stays the same, because the compressor delivers the same volume', 'It rises, because the compressor has to run longer', 'It drops a few percent, but the leaks stay the same size'],
           answer: 'It drops by about 14%, and the leaks get smaller too',
@@ -1979,9 +1979,9 @@ export default {
           why: 'An ultrasonic detector hears the hiss of air escaping from a leak, even in a noisy hall. Then you tag each leak and repair it.',
         },
         {
-          q: 'One machine needs 7.5 bar; everything else works at 6 bar. The network runs at 8 bar. What is the best approach?',
-          options: ['Keep the whole network at 8 bar, to be safe', 'Boost that machine locally, lower the rest', 'Set the network to 7.5 bar, as that machine needs', 'Add a second compressor so 8 bar holds'],
-          answer: 'Boost that machine locally, lower the rest',
+          q: 'A compressed air system runs at 8 bar. One machine needs 7.5 bar, everything else 6 bar. What is the best approach?',
+          options: ['Keep the whole network at 8 bar, to be safe', 'Boost the pressure at that machine, lower the rest', 'Set the network to 7.5 bar, as that machine needs', 'Add a second compressor so 8 bar holds'],
+          answer: 'Boost the pressure at that machine, lower the rest',
           why: 'A booster or a bigger supply line for that one machine lets the network drop; one demanding user shouldn’t set the pressure, and the energy cost, for the whole plant.',
         },
         {
@@ -2009,9 +2009,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps to make compressed air more efficient in the right order.',
+          q: 'A plant wants to spend less electricity on compressed air. In what order do you tackle it?',
           kind: 'order',
-          items: ['Run a weekend test to measure the leakage', 'Find and repair the leaks', 'Lower the network pressure by a bar'],
+          items: ['Run a weekend test to measure the leakage', 'Repair the leaks that the test brought to light', 'Lower the network pressure by a bar, now the leaks are closed'],
           why: 'First measure what leaks away, repair it, then lower the pressure. Lower pressure on a leaking network gains less.',
         },
       ],
@@ -2288,25 +2288,25 @@ export default {
       said: 'What engineers say: “Ten kilowatts per cube. Half that room is running unloaded. Fix the leaks, then one VSD on trim and a controller.”',
       recall: [
         {
-          q: 'A compressor room measures 12 kW per m³/min as a whole, while a good screw compressor at 7 bar needs 6 to 7. What is the most likely cause of the gap?',
+          q: 'Specific power is the kW needed to make 1 m³ of compressed air per minute. A compressor room as a whole measures 12; a good screw compressor at 7 bar achieves 6 to 7. What most likely causes the gap?',
           options: ['Unloaded running, leaks and poor control cost a lot of power', 'As a whole room, screw compressors simply reach about 12', 'The electricity price in the compressor room is high', 'The kW per m³/min of a room cannot be compared with that of a compressor'],
           answer: 'Unloaded running, leaks and poor control cost a lot of power',
           why: 'A whole room is often well above the value of the compressor itself. The difference sits in unloaded running, leaks, pressure and control; the electricity price plays no part in kW per m³/min.',
         },
         {
-          q: 'A plant lets a fixed-speed compressor run unloaded overnight on a quiet site. What does it draw in that time?',
+          q: 'A fixed-speed compressor keeps running unloaded at night, when hardly any air is asked for. What does it draw in that time?',
           options: ['Almost nothing, since the compressor pumps no air', 'About its full-load power', 'About a quarter to a third of full load', 'About 5% of its full-load power'],
           answer: 'About a quarter to a third of full load',
           why: 'Unloaded, it still drives the motor and the air end: roughly 25 to 35% of full-load power.',
         },
         {
-          q: 'One packaging machine needs very dry air. An engineer proposes a desiccant dryer at −40 °C dew point for the whole plant. What do you ask first?',
+          q: 'One packaging machine needs very dry air. An engineer proposes a desiccant dryer for the whole plant, with a −40 °C dew point (the lower, the drier). What do you ask first?',
           options: ['How much air such a dryer uses for itself', 'Whether the dryer can be placed outside', 'Whether a refrigerant dryer also reaches −40 °C', 'Which users really need air that dry'],
           answer: 'Which users really need air that dry',
           why: 'A desiccant dryer uses part of the air to regenerate; drying everything for one user wastes energy. A local dryer may do. A refrigerant dryer gets no lower than about +3 °C.',
         },
         {
-          q: 'System A delivers air at 6 kW per m³/min, system B at 9. The electricity price is the same. What is right?',
+          q: 'System A needs 6 kW to make 1 m³ of compressed air per minute, system B 9 kW. The electricity price is the same. What is right?',
           options: ['System B costs about 9% more per m³ of air', 'System B costs about half as much again per m³ of air', 'Both cost the same, they deliver the same air', 'System A costs more, because it is built more efficiently'],
           answer: 'System B costs about half as much again per m³ of air',
           why: 'The cost per m³ follows the specific power: 9 / 6 = 1.5, so half as much again for the same air.',
@@ -2327,10 +2327,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps for a compressor room in the right order.',
+          q: 'A plant wants to renew its compressor room and make it more efficient. In what order do you tackle it?',
           kind: 'order',
-          items: ['Log demand and power over a few weeks', 'Fix the leaks', 'Size the VSD trim compressor on what is left', 'See whether the heat can be recovered'],
-          why: 'First measure what you have, then shrink the demand, then choose the machine. Heat recovery comes last, on the hours that remain.',
+          items: ['Measure air demand and power over a few weeks', 'Fix the leaks that show up in that measurement', 'Size the VSD trim compressor on the demand left without those leaks', 'Use the running hours of that new set-up to work out whether heat recovery pays'],
+          why: 'First measure what you have, then shrink the demand, and only then choose the machine. How much heat can be recovered depends on the hours the new set-up runs.',
         },
       ],
       situation: {
@@ -2479,10 +2479,10 @@ export default {
           why: 'ISO 4413 and 4414 give the rules for fluid power systems; machine builders use them for the EU machinery rules.',
         },
         {
-          q: 'Which statements about the dump valve and the soft-start valve are right? Choose all that apply.',
+          q: 'On the air supply of a pneumatic machine sit a dump valve and a soft-start valve. Which statements about them are right? Choose all that apply.',
           kind: 'all',
-          options: ['The soft-start valve builds the pressure up fully at once', 'The dump valve can be locked', 'It lets the air behind the valve escape', 'The soft-start valve protects the air dryer', 'The soft-start valve stops cylinders slamming to their end position on restart'],
-          answers: ['The dump valve can be locked', 'It lets the air behind the valve escape', 'The soft-start valve stops cylinders slamming to their end position on restart'],
+          options: ['The soft-start valve builds the pressure up fully at once', 'The dump valve can be locked', 'The dump valve lets the air behind it escape', 'The soft-start valve protects the air dryer', 'The soft-start valve stops cylinders slamming to their end position on restart'],
+          answers: ['The dump valve can be locked', 'The dump valve lets the air behind it escape', 'The soft-start valve stops cylinders slamming to their end position on restart'],
           why: 'The valve shuts the supply and lets the air behind it escape. After a stop the soft-start valve builds pressure slowly, so cylinders that moved do not slam.',
         },
       ],
