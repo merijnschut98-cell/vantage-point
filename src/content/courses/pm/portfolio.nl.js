@@ -2302,7 +2302,7 @@ export default {
           q: 'Je schat de doorlooptijd van een nieuw capexproject. Waar laat een referentieklasseprognose je dan naar kijken?',
           options: ['Het gedetailleerde plan van dit ene project, taak voor taak', 'Het oordeel van de meest ervaren engineer op locatie', 'Hoe een groep vergelijkbare eerdere projecten echt uitpakte', 'De referentieklanten die de leverancier aandraagt'],
           answer: 'Hoe een groep vergelijkbare eerdere projecten echt uitpakte',
-          why: 'Het vervangt de binnenblik op dit project door het trackrecord van vergelijkbare projecten. Ook Daniel Kahneman trapte erin. Zijn team verwachtte in 18 tot 30 maanden een eerste versie van een lespakket te hebben. Toen herinnerde een expert in het team zich dat zo’n 40% van vergelijkbare teams nooit klaar kwam en de rest 7 tot 10 jaar deed. Het werd ongeveer 8 jaar.',
+          why: 'Het vervangt de binnenblik op dit project door het trackrecord van vergelijkbare projecten. Ook Daniel Kahneman trapte erin. Zijn team dacht in 18 tot 30 maanden een compleet concept voor een lesboek te hebben. Toen vroeg hij een ervaren teamlid naar vergelijkbare teams: zo’n 40% was gestopt, de rest had nog 7 tot 10 jaar nodig. Het werd ongeveer 8 jaar.',
         },
         {
           q: 'Een case belooft € 640k per jaar uit verpakkingsautomatisering. Je laatste vergelijkbare projecten beloofden samen € 2,0 miljoen en leverden € 1,5 miljoen. Met welke jaarbaat moet de case rekenen?',

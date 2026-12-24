@@ -2302,7 +2302,7 @@ export default {
           q: 'You are estimating the duration of a new capex project. What does reference class forecasting then ask you to look at?',
           options: ['The detailed plan of this project, task by task', 'The judgement of the most experienced engineer on site', 'How a group of similar past projects actually turned out', 'The reference customers the supplier puts forward'],
           answer: 'How a group of similar past projects actually turned out',
-          why: 'It replaces the inside view of this project with the track record of similar ones. Daniel Kahneman fell for it too. His team expected to have a first draft of a school course in 18 to 30 months. Then an expert on the team recalled that about 40% of similar teams never finished and the rest took 7 to 10 years. It took about 8.',
+          why: 'It replaces the inside view of this project with the track record of similar ones. Daniel Kahneman fell for it too. His team expected a complete draft of a school textbook in 18 to 30 months. Then he asked an experienced member about similar teams: about 40% had given up, and the rest had needed another 7 to 10 years. It took about 8.',
         },
         {
           q: 'A case promises €640k a year from packing automation. Your last comparable projects promised €2.0M between them and delivered €1.5M. Which yearly benefit should the case use?',
