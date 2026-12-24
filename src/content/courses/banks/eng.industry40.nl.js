@@ -182,7 +182,7 @@ export default {
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
-      "text": "Elke nacht komen er zo’n 48.000 metingen in een database. Vannacht stopte het programma halverwege, en kwamen er 21.000 binnen. Ze zijn allemaal goed ingevuld en van vannacht. Je had dit gemerkt met een controle op het ___.",
+      "text": "Elke nacht zet een programma metingen in een database. Vannacht stopte het halverwege. De metingen die er staan, zijn goed ingevuld, niet dubbel en van vannacht, dus er ging geen alarm af. Je had dit wel gemerkt met een controle op het ___.",
       "accept": ["aantal"],
       "choices": [
         "aantal",
@@ -190,7 +190,7 @@ export default {
         "formaat",
         "bereik"
       ],
-      "why": "Elke meting op zich is goed; er zijn er alleen te weinig. Dat zie je pas als je telt en vergelijkt met een normale nacht. Dat heet een volumecontrole. Een controle op tijdstip vindt niets, want de metingen zijn van vannacht. Ook aan het formaat en het bereik van de waarden mankeert niets."
+      "why": "Elke meting op zich is goed; er zijn er alleen te weinig, bijvoorbeeld 21.000 in plaats van 48.000. Dat zie je pas als je telt en vergelijkt met een normale nacht. Dat heet een volumecontrole. Een controle op tijdstip vindt niets, want de metingen zijn van vannacht. Ook aan het formaat en het bereik van de waarden mankeert niets."
     },
     {
       "id": "b10",
@@ -354,9 +354,9 @@ export default {
         "Na vijf minuten zonder reactie een bericht naar het afdelingshoofd sturen",
         "Het scherm groter maken en hoger hangen, zodat meer mensen het zien",
         "De knop en het scherm weghalen, en problemen op een whiteboard schrijven",
-        "Een lamp en een geluid bij de lijn zetten, en het scherm laten bijhouden hoe vaak"
+        "Een lamp en een geluid bij de lijn zetten, en het scherm de oproepen laten tellen"
       ],
-      "answer": "Een lamp en een geluid bij de lijn zetten, en het scherm laten bijhouden hoe vaak",
+      "answer": "Een lamp en een geluid bij de lijn zetten, en het scherm de oproepen laten tellen",
       "close": "Na vijf minuten zonder reactie een bericht naar het afdelingshoofd sturen",
       "why": "De teamleider merkt een geluid ook als hij niet naar een scherm kijkt. Het scherm blijft handig om te zien hoe vaak er hulp nodig is. Een bericht na vijf minuten is de beste stap als de oproep wel aankomt, maar soms niemand reageert. Hier komt de oproep niet eens aan."
     },

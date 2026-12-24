@@ -182,7 +182,7 @@ export default {
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
-      "text": "Each night about 48,000 measurements come into a database. Last night the program stopped halfway, and 21,000 came in. They are all filled in correctly and from last night. You would have noticed this with a check on the ___.",
+      "text": "Each night a program puts measurements into a database. Last night it stopped halfway. The measurements that are there are filled in correctly, not double and from last night, so no alarm went off. You would have noticed this with a check on the ___.",
       "accept": ["number"],
       "choices": [
         "number",
@@ -190,7 +190,7 @@ export default {
         "format",
         "range"
       ],
-      "why": "Each measurement in itself is fine; there are just too few of them. You see that only when you count and compare with a normal night. That is called a volume check. A check on time finds nothing, because the measurements are from last night. Nothing is wrong with the format and the range of the values either."
+      "why": "Each measurement in itself is fine; there are just too few of them, say 21,000 instead of 48,000. You see that only when you count and compare with a normal night. That is called a volume check. A check on time finds nothing, because the measurements are from last night. The format and range of the values are fine too."
     },
     {
       "id": "b10",
@@ -354,9 +354,9 @@ export default {
         "Send a message to the department head after five minutes without a response",
         "Make the screen bigger and hang it higher, so that more people see it",
         "Remove the button and the screen, and write problems on a whiteboard",
-        "Put a lamp and a sound at the line, and let the screen record how often"
+        "Put a lamp and a sound at the line, and let the screen count the calls"
       ],
-      "answer": "Put a lamp and a sound at the line, and let the screen record how often",
+      "answer": "Put a lamp and a sound at the line, and let the screen count the calls",
       "close": "Send a message to the department head after five minutes without a response",
       "why": "The team leader notices a sound even without looking at a screen. The screen is still handy to see how often help is needed. A message after five minutes is the best step if the call does arrive, but sometimes nobody responds. Here the call does not even arrive."
     },
