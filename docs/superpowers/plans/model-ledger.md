@@ -1260,3 +1260,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Truly blind look at two cases (shuffled, no hints) | opus | - | 3 min | - | useful; repairs sent back |
 | 2026-12-24 | Review of 176 best-answer explanations and 108 removed labels | opus | 41 | 21 min | 343k | merge; 9 repairs, 2 labels back |
 | 2026-12-24 | 38 best-answer questions in eight Projects banks | sonnet | 30 | 24 min | 349k | blind review next |
+| 2026-12-24 | Hard cases lasstroom and aansluiting written | sonnet | 51 | 14 min | 241k | blind review next |
+| 2026-12-24 | Blind review of 38 Projects best-answer questions | opus | 25 | 10 min | 255k | 37 of 38 best equal; 21 repaired; second blind look by the integrator |
