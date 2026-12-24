@@ -565,7 +565,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `pm.close.report` | 2/4 pyramid | Pyramid principle | Answer on top, three reasons, facts below | Minto, 1985 | yes | picture | moves to the card |
 | `pm.devops.fourkeys` | 4/5 together | DORA four keys | Two dials speed, two dials calm; tree goes, table stays | Forsgren, Humble and Kim | first | picture | moves to the card |
 | `pm.formats.workshop` | 3/5 arc | Diverge and converge | Diamond: open, wide, narrow, close | Kaner | yes | picture | moves to the card |
-| `pm.intake.stakeholders` | 2/5 map | Stakeholder map | Influence against interest; the grid moves to the card | Mendelow, 1991 | yes | picture | moves to the card |
+| `pm.intake.stakeholders` | 2/5 map | Stakeholder map | Influence against interest; the grid moves to the card | Mendelow, 1981 (often cited as 1991) | yes | picture | moves to the card |
 | `pm.land.standardwork` | 1/4 what | Three parts of standard work | Takt, sequence, stock; the tree moves to the card | Ohno, Toyota | yes | picture | moves to the card |
 | `pm.land.skills` | 2/4 iluo | Skills matrix with ILUO | Names, jobs, four strokes; the flow becomes the back | Lean practice | first | picture | moves to the card |
 | `pm.land.change` | 3/4 adkar | ADKAR | Five doors; find the shut one | Hiatt, Prosci | yes | picture | moves to the card |
