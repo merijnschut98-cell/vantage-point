@@ -519,7 +519,7 @@ async function deckCheck(page, c, check, shot) {
   check(halves.length === 2, `${c.lessonId} has no split example any more: pick another lesson`);
   const plain = (s) => s.replace(/\s+/g, '');
   for (const [k, half] of halves.entries()) {
-    const text = await page.locator('.reel-card:not([aria-hidden]) .teach-text').evaluateAll((els) => els.map((e) => e.textContent).join(''));
+    const text = await page.locator('.reel-card:not([aria-hidden]) .teach-text').evaluateAll((els) => els.map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.term-en').forEach((x) => x.remove()); return c.textContent; }).join('')); // without the English word the app adds after a term
     check(plain(text) === plain(half), `card ${k + 1} of the example does not hold its half of the text: "${text.slice(0, 60)}"`);
     await cardCheck(page, (ok, msg) => check(ok, `card ${k + 1}: ${msg}`), k ? shot.replace('.png', '-2.png') : shot);
     if (k < halves.length - 1) await page.locator('.reel-card:not([aria-hidden]) .reel-next').click();
