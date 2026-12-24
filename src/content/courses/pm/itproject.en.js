@@ -1586,7 +1586,7 @@ export default {
           q: 'A company rents software for five years. The quote says that the price may go up yearly, but not by how much at most. Why is that a risk?',
           options: [
             'Small rises add up to a large amount',
-            'The supplier may then remove parts of the package',
+            'The supplier may then remove parts of the software',
             'A yearly rise is not allowed by Dutch law',
             'The number of users in the quote no longer counts',
           ],
