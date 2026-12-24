@@ -64,7 +64,7 @@ Kinds: 22 mc, 10 best, 6 select-all (b3, b8, b12, b28, b35, b40), 1 order (b16),
 
 ## Checks
 
-By script outside the repo, against the lessons on this branch and the reviewed lessons on `speak-talk` (97080c0d1), flattened with `flatLesson`: `checkBank` (with the copy check) and `lintBank`, nl and en: 0 errors, 0 lint findings, 2 warnings (no num and no gap item), no `lintOk`. No run of six words is shared with these lessons or with the drafts of the three other speaking modules. Right answer positions 1-4 (mc and best): 8, 8, 8, 8. No right answer is more than 12 percent longer than the longest other option or shorter than the shortest. Explanations at most 60 words. `validate.js` does not read drafts.
+By script outside the repo, against the lessons on this branch and the reviewed lessons on `speak-talk` (b00707f4c), flattened with `flatLesson`: `checkBank` (with the copy check) and `lintBank`, nl and en: 0 errors, 0 lint findings, 2 warnings (no num and no gap item), no `lintOk`. No run of six words is shared with these lessons or with the drafts of the three other speaking modules. Right answer positions 1-4 (mc and best): 8, 8, 8, 8. No right answer is more than 12 percent longer than the longest other option or shorter than the shortest. Explanations at most 60 words. `validate.js` does not read drafts.
 
 ## Choices
 
