@@ -31,3 +31,15 @@ The switch costs one class name and a few conditions; nothing is loaded for it. 
 ## Together with split-cards
 
 At its head f85daf31b the branch merges without a conflict (`git merge-tree`), and the unit tests for the cards, the reel, split examples and card length pass on the merged files. Both touch `teachNodes` / `exampleContent` in `lesson.js` and `reelCards` in `reel.js`, on different lines. If split-cards changes the import line of `reel.js` in `lesson.js` again, keep the names of both.
+
+## Checks
+
+- Unit tests, `validate.js` and `shellcheck.sh`: green. The card tests also pass with the constant on 'now' and 'B'.
+- A: `look`, `framed`, `back` and `smoke` (180 steps) green. `micro`: all green except our own new check of the tap area, which was wrong about the header's height; repaired, and the deck, why and hard case sections run again.
+- B: `micro` green after three expectations in the suite learned that the two questions may stand in the bottom row.
+- Looked at in A: every card kind at 360 x 740 and 320 x 640; a choice of them at 360 x 560, 740 x 360, 360 x 400 (the room a keyboard leaves), text at 130 percent, dark and English; "Wereld nu" with the sample pack; status and gesture bar insets of 32 and 24 px, also changing while a card is up.
+
+## Not checked
+
+- A real phone: the Samsung keyboard, the gesture bar and the installed app. The insets were simulated.
+- iPhone and Samsung Internet.

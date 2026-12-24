@@ -208,12 +208,13 @@ const whySection = (width, { scheme = 'light', reduced = false } = {}) => async 
   await page.locator('.part-bar').waitFor();
   await page.locator('.teach-card').waitFor();
   const why = page.locator('.teach-card .why');
-  check(await why.count() === 1 && await why.isVisible(), 'the why fold is visible on the voltage band part');
+  check(await why.count() === 1 && await page.locator('.why-btn').isVisible(), 'the why fold is visible on the voltage band part');
   const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.querySelectorAll('.teach-text, .why, .help')].map((k) => k.className.split(' ')[0]); const w = kids.indexOf('why'); return w > kids.indexOf('teach-text') && (kids.indexOf('help') < 0 || w < kids.indexOf('help')); });
   check(order, 'the why fold stands after the explanation and before "Snap ik niet"');
   const btn = page.locator('.why-btn');
   check(await btn.count() === 1, 'the band part has a why button');
-  check((await btn.textContent()).trim() === 'Waarom werkt het zo?', 'the button says "Waarom werkt het zo?"');
+  const says = await page.locator('.row-folds').count() ? 'Waarom?' : 'Waarom werkt het zo?'; // CARD_ROOM B: between the arrows
+  check((await btn.textContent()).trim() === says, `the button says "${says}"`);
   const panelId = await btn.getAttribute('aria-controls');
   const panel = page.locator(`[id="${panelId}"]`);
   const box = await btn.boundingBox();
@@ -566,7 +567,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
     const card = document.querySelector('.reel-card:not([aria-hidden])');
     const row = card.querySelector('.reel-row'); const b = card.querySelector('.reel-next');
     const cs = getComputedStyle(b); const rs = getComputedStyle(row); const r = b.getBoundingClientRect();
-    return { w: r.width, h: r.height, row: row.getBoundingClientRect().height, bg: cs.backgroundColor, border: cs.borderTopColor, line: rs.borderTopWidth, text: row.textContent.trim(), label: b.getAttribute('aria-label') };
+    return { w: r.width, h: r.height, row: row.getBoundingClientRect().height, bg: cs.backgroundColor, border: cs.borderTopColor, line: rs.borderTopWidth, text: [...row.children].filter((e) => !e.matches('.row-folds')).map((e) => e.textContent).join('').trim(), label: b.getAttribute('aria-label') };
   });
   check(quiet.w >= 44 && quiet.h >= 44 && quiet.row <= 40, `a 44 px tap area in a low row (${JSON.stringify(quiet)})`);
   check(quiet.bg === 'rgba(0, 0, 0, 0)' && quiet.border === 'rgba(0, 0, 0, 0)' && quiet.line === '0px' && quiet.text === '', `no block, border, line or word (${JSON.stringify(quiet)})`);
