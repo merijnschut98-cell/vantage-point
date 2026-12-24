@@ -37,7 +37,7 @@ Changed although both agreed:
 
 9. Oven s4: whoever ran on with a limit got no line about how the oven came to a stop. Flag `grensrit` gives a line only, no ending.
 10. Oven s2 and s3: the story went on to a decision on Wednesday although s1 c had put everything off. Henk does not trust it and brings it back.
-11. Endings that did not follow. Oven `stil`: a customer heard on the day itself, five days after the fan had seized. Oven `zelfde`: the seal was forgotten even when s5 put it in the round. Go-live `toch`: the repair slipped only for whoever had advised going. It now takes two weeks in every path, and the paper ending follows from the same fact.
+11. Endings that did not follow. Oven `stil`: a customer heard on the day itself, days after the fan had seized. Oven `zelfde`: the seal was forgotten even when s5 put it in the round. Go-live `toch`: the repair slipped only for whoever had advised going. It now takes two weeks in every path, and the paper ending follows from the same fact.
 12. Oven `jaarlijks`: "nothing was wrong with the old one" contradicted `zelfde`.
 13. Reasons that used facts the learner might not have asked for (go-live s3: the untested workaround, no way back after Sunday). Now only what is on the screen.
 14. Debrief lines about things the learner may not have done ("glad of a limit"). Rewritten.
