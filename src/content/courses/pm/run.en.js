@@ -125,7 +125,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Your project reports each milestone as green (on schedule), amber or red (cannot be saved without the steering group). Which of these situations are amber? Select all that apply.',
+          q: 'Your project reports each milestone as green, amber or red, with agreed meanings for each colour. Which of these situations are amber? Select all that apply.',
           kind: 'all',
           options: [
             'A milestone is two weeks behind and the team plans overtime to catch up',
@@ -285,8 +285,8 @@ export default {
         {
           kind: 'best',
           q: 'Your steering group paper showing amber (the team can fix it) has gone out. Today the milestone turns out to be red: it will not work without the steering group, which meets tomorrow. What is the best step today?',
-          options: ['Explain the colour in the steering group itself, where everyone can think along at once', 'Phone the sponsor in person today, before they hear it in the room for the first time', 'Ask the team for a catch-up plan today, so it can stay amber', 'Put the red as the first agenda item, so it is decided on straight away'],
-          answer: 'Phone the sponsor in person today, before they hear it in the room for the first time',
+          options: ['Explain the colour in the steering group itself, where everyone can think along at once', 'Phone the sponsor in person today, before she hears it in the room for the first time', 'Ask the team for a catch-up plan today, so it can stay amber', 'Put the red as the first agenda item, so it is decided on straight away'],
+          answer: 'Phone the sponsor in person today, before she hears it in the room for the first time',
           close: 'Put the red as the first agenda item, so it is decided on straight away',
           why: 'The sponsor has a pack that says amber. If she only hears tomorrow in the room that it is red, she is surprised in front of everyone. So call her today. Red as the first agenda item is a good step after that, and the best one if you really cannot reach her today.',
         },
@@ -720,7 +720,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You explain to a new colleague how tolerances run through a project. Match each role to what it does.',
+          q: 'You explain to a new colleague how tolerances run through a project. Match each role, and the progress report, with what belongs to it.',
           kind: 'match',
           pairs: [
             ['Management above the project', 'Sets the project tolerance'],
@@ -1076,7 +1076,7 @@ export default {
       said: 'What you hear in projects: “But that was agreed ages ago? I told you in the canteen.”',
       recall: [
         {
-          q: 'The project manager decides up to three days of extra work if the end date stays put. The sponsor decides up to 10% of the budget, above that the steering group. A one-day training fits the budget easily but can only happen a week after the end date. Who decides?',
+          q: 'The project manager decides up to three days of extra work if the end date stays put. Beyond that the sponsor decides; above 10% of the budget, the steering group. A one-day training fits the budget but can only happen a week after the end date. Who decides?',
           options: ['The project manager, because one day of work stays within the three days agreed', 'The steering group, because moving the end date is more than a sponsor may approve', 'The sponsor, because a training costs money and spending is for the sponsor to approve', 'The sponsor, because a later end date goes beyond what the project manager decides'],
           answer: 'The sponsor, because a later end date goes beyond what the project manager decides',
           hint: 'Check the request against each part of the mandate.',
@@ -1111,7 +1111,7 @@ export default {
             'Analyse the impact on plan, budget, quality, risk and benefits',
             'Let the person with the mandate decide',
             'Implement the approved change',
-            'Tell those involved what was decided and what it means',
+            'Tell those involved that the change has been made and what it means',
           ],
           why: 'First capture, then the impact, then the decision, then implement, and finally communicate.',
         },
@@ -1835,8 +1835,8 @@ export default {
       title: 'Conflict and the difficult conversation',
       pre: [
         {
-          q: 'Production says: “No maintenance stops on weekdays.” Maintenance says: “We need four hours per line per week.” What is the best first step?',
-          options: ['Split the difference and settle on two hours per line', 'Let the plant manager decide which of the two is right', 'Ask both sides separately what they need it for', 'Pick the side that can show the best data'],
+          q: 'Sales says: “Rush orders must be fitted in the same week.” Planning says: “The weekly schedule stays as it is.” What is the best first step?',
+          options: ['Split the difference and do half of the rush orders the same week', 'Let the plant manager decide which of the two is right', 'Ask both sides separately what they need it for', 'Pick the side that can show the best data'],
           answer: 'Ask both sides separately what they need it for',
           why: 'Behind positions there are interests, and interests can often both be met. Splitting the difference solves nothing and choosing sides checkmates the other.',
         },
@@ -1939,18 +1939,18 @@ export default {
       ],
       practice: [
         {
-          q: 'You help two team members who clash over a maintenance stop. Match each term to what it means in this conflict.',
+          q: 'You help two people, from maintenance and from production, who clash over a maintenance stop. Match each term to what it means in this conflict.',
           kind: 'match',
           pairs: [
             ['Position', '“No more stops during the week.”'],
             ['Interest', '“We can’t miss the Thursday delivery.”'],
             ['Objective criterion', 'Downtime hours and missed deliveries, agreed beforehand'],
-            ['BATNA', 'A breakdown for maintenance and a missed delivery for production'],
+            ['BATNA', 'With no agreement maintenance risks a breakdown and production a missed delivery'],
           ],
           why: 'The position says what, the interest says why; the criterion is a fact both accept, and the BATNA is what looms without an agreement.',
         },
         {
-          q: 'You are going to hold the difficult conversation about the late data. Put the steps in the right order.',
+          q: 'A colleague keeps delivering his data too late and you are going to raise it with him. Put the steps of that conversation in the right order.',
           kind: 'order',
           items: [
             'Say what you saw, factually',
@@ -2815,7 +2815,7 @@ export default {
           why: 'The matrix records who talks to whom at which level and when it goes up, so both sides escalate together and to their equals. A director calling a project manager throws the relationship off balance.',
         },
         {
-          q: 'A supplier delivers your production cell six weeks late. Your shared issue list shows that two weeks happened because your own plant sent drawings late. The production manager wants the full penalty. What do you advise?',
+          q: 'A supplier delivers your production cell six weeks late. Your shared issue list shows that two of those weeks are due to your own plant sending drawings late. The production manager wants the full penalty. What do you advise?',
           options: ['Let purchasing or a lawyer split the blame by week; the plant’s two weeks carry no penalty', 'Demand the full penalty and, if there is an objection, use the joint issue log as evidence', 'Demand the penalty for four weeks and send the notice of default yourself by email', 'Waive the penalty, to avoid damaging the relationship with the supplier on the next project'],
           answer: 'Let purchasing or a lawyer split the blame by week; the plant’s two weeks carry no penalty',
           why: 'For delay the supplier cannot be blamed for, no penalty is due; and a notice of default is legal work for which you bring in purchasing or lawyers. The log helps to separate the weeks, not to demand the full penalty.',

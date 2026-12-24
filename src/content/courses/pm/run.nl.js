@@ -125,7 +125,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je project meldt elke mijlpaal als groen (op schema), oranje of rood (niet te redden zonder de stuurgroep). Welke van deze situaties zijn oranje? Kies alle juiste antwoorden.',
+          q: 'Je project meldt elke mijlpaal als groen, oranje of rood, met vaste afspraken over wat elke kleur betekent. Welke van deze situaties zijn oranje? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Een mijlpaal is twee weken achter en het team plant overwerk om het in te halen',
@@ -720,7 +720,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je legt een nieuwe collega uit hoe toleranties in een project doorlopen. Koppel elke rol aan wat die doet.',
+          q: 'Je legt een nieuwe collega uit hoe toleranties in een project doorlopen. Koppel elke rol, en de voortgangsrapportage, aan wat erbij hoort.',
           kind: 'match',
           pairs: [
             ['Management boven het project', 'Stelt de projecttolerantie vast'],
@@ -1076,7 +1076,7 @@ export default {
       said: 'Wat je hoort in projecten: “Dat was toch allang afgesproken? Dat heb ik in de kantine al tegen je gezegd.”',
       recall: [
         {
-          q: 'De projectleider beslist zelf tot drie dagen extra werk, als de einddatum niet verschuift. De sponsor beslist tot 10% van het budget, daarboven de stuurgroep. Een training van één dag past ruim in het budget, maar kan pas een week na de einddatum. Wie beslist?',
+          q: 'De projectleider beslist zelf tot drie dagen extra werk, als de einddatum niet verschuift. Wat daarbuiten valt, gaat naar de sponsor, en boven 10% van het budget naar de stuurgroep. Een training van één dag past ruim in het budget, maar kan pas een week na de einddatum. Wie beslist?',
           options: ['De projectleider, want één dag werk blijft binnen de drie dagen die zijn afgesproken', 'De stuurgroep, want de einddatum verschuiven is meer dan een sponsor mag goedkeuren', 'De sponsor, want een training kost geld en uitgaven keurt de sponsor goed', 'De sponsor, want over een latere einddatum beslist de projectleider niet zelf'],
           answer: 'De sponsor, want over een latere einddatum beslist de projectleider niet zelf',
           hint: 'Leg het verzoek naast elk onderdeel van het mandaat.',
@@ -1111,7 +1111,7 @@ export default {
             'Analyseer de impact op planning, budget, kwaliteit, risico en baten',
             'Laat degene met het mandaat beslissen',
             'Voer de goedgekeurde wijziging uit',
-            'Vertel de betrokkenen wat er besloten is en wat het betekent',
+            'Meld de betrokkenen dat de wijziging is doorgevoerd en wat die betekent',
           ],
           why: 'Eerst vastleggen, dan de impact, dan het besluit, dan uitvoeren, en tot slot communiceren.',
         },
@@ -1835,8 +1835,8 @@ export default {
       title: 'Conflict en het lastige gesprek',
       pre: [
         {
-          q: 'Productie zegt: “Geen onderhoudsstops door de week.” Onderhoud zegt: “We hebben vier uur per lijn per week nodig.” Wat is de beste eerste stap?',
-          options: ['Het verschil delen en samen op twee uur per lijn uitkomen', 'De plantmanager laten beslissen wie van de twee gelijk heeft', 'Beide kanten apart vragen waar ze het voor nodig hebben', 'De kant kiezen die de beste data kan laten zien'],
+          q: 'Verkoop zegt: “Spoedorders moeten er dezelfde week tussen.” Planning zegt: “Het weekschema blijft zoals het is.” Wat is de beste eerste stap?',
+          options: ['Het verschil delen en de helft van de spoedorders dezelfde week doen', 'De plantmanager laten beslissen wie van de twee gelijk heeft', 'Beide kanten apart vragen waar ze het voor nodig hebben', 'De kant kiezen die de beste data kan laten zien'],
           answer: 'Beide kanten apart vragen waar ze het voor nodig hebben',
           why: 'Achter standpunten zitten belangen, en aan belangen kun je vaak allebei voldoen. Het verschil delen lost niets op en kiezen zet de ander schaakmat.',
         },
@@ -1939,18 +1939,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Je helpt twee teamleden die botsen over een onderhoudsstop. Koppel elk begrip aan wat het in dit conflict betekent.',
+          q: 'Je helpt twee mensen, van onderhoud en van productie, die botsen over een onderhoudsstop. Koppel elk begrip aan wat het in dit conflict betekent.',
           kind: 'match',
           pairs: [
             ['Standpunt', '“Geen stops meer door de week.”'],
             ['Belang', '“We mogen de donderdaglevering niet missen.”'],
             ['Objectief criterium', 'Stilstanduren en gemiste leveringen, vooraf afgesproken'],
-            ['BATNA', 'Een storing voor onderhoud en een gemiste levering voor productie'],
+            ['BATNA', 'Zonder akkoord riskeert onderhoud een storing en productie een gemiste levering'],
           ],
           why: 'Het standpunt zegt wat, het belang zegt waarom; het criterium is een feit dat beide accepteren, en de BATNA is wat er zonder afspraak dreigt.',
         },
         {
-          q: 'Je gaat het lastige gesprek over de te late data voeren. Zet de stappen in de goede volgorde.',
+          q: 'Een collega levert zijn gegevens steeds te laat en je gaat hem daarop aanspreken. Zet de stappen van dat gesprek in de goede volgorde.',
           kind: 'order',
           items: [
             'Benoem wat je zag, feitelijk',
