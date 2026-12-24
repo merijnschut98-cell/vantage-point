@@ -83,7 +83,7 @@ export function whyBlock(t, part, k) {
   const id = `why-more-${part.id}-${k}`;
   const panel = h('div', { class: 'why-more', id, hidden: true }, paraNodes(text), more ? paraNodes(more) : null);
   const [word, ...rest] = t('whyLabel').split(' '); // the bottom row of a card (CARD_ROOM B) shows the first word only
-  const btn = h('button', { type: 'button', class: 'why-btn', 'aria-expanded': 'false', 'aria-controls': id }, word, h('span', { class: 'why-rest' }, ` ${rest.join(' ')}`), ' ', ico('chevron-down'));
+  const btn = h('button', { type: 'button', class: 'why-btn', 'aria-expanded': 'false', 'aria-controls': id }, h('span', {}, word, h('span', { class: 'why-rest' }, ` ${rest.join(' ')}`)), ' ', ico('chevron-down'));
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -880,6 +880,7 @@ export function renderLesson(app, params, root) {
           body.unshift(sceneImg());
           const wolf = guide(app.state, { mood: 'peek', size: 72, motion: 'peek-up' }); // never with flip (guide.js)
           if (wolf) peek = h('div', { class: 'deck-peek' }, wolf);
+          if (peek && roomClass()) { body.splice(1, 0, peek); peek = null; } // over the painting's lower edge: he takes no height
         }
         // CARD_ROOM B: the folds' buttons go down to the bottom row, between the arrows; what they open stays in the text
         if (CARD_ROOM === 'B' && c.kind === 'teach' && row) {
