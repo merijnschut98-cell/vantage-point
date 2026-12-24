@@ -144,7 +144,7 @@ export default {
           ],
           answer: '“Neem me eens mee in een order van vorige week die vastliep.”',
           close: '“Wat hebben jullie al geprobeerd om dit op te lossen, en wat kostte dat?”',
-          why: 'Een concreet recent geval laat het echte mechanisme zien, niet de mening. “Wat is er al geprobeerd” is ook goed en wint als je het mechanisme al kent maar de geschiedenis niet; de twee vragen over het dashboard gaan al in op zijn gekozen oplossing.',
+          why: 'Aan één order die echt vastliep zie je waar het misgaat. Vraag je naar het dashboard, dan ga je al mee in zijn oplossing. Vragen wat ze al geprobeerd hebben is beter als je weet waar het vastloopt, maar niet wat er eerder mislukte.',
         },
         {
           q: 'De plantmanager houdt vol dat hij een planningstool wil. Je hebt nog geen data over waar de vertraging zit. Wat is de beste reactie?',
@@ -169,7 +169,7 @@ export default {
           why: 'Een probleem zonder omvang kun je niet prioriteren of afwegen tegen een project. Het gaat niet om je tarief, schuld of overtuigen: het is een som die laat zien of het de moeite waard is.',
         },
         {
-          q: 'Een plantmanager noemt de OEE van een lijn: 58%. Koppel elk verlies aan wat het betekent.',
+          q: 'De OEE van een productielijn is 58%. De lijn maakt dus maar 58% van de goede producten die ze zou kunnen maken. De rest gaat op vier manieren verloren. Koppel elk verlies aan wat er gebeurt.',
           kind: 'match',
           pairs: [
             ['Storing', 'De machine staat stil door een defect'],
@@ -177,10 +177,10 @@ export default {
             ['Langzaam draaien', 'De machine loopt onder haar volle snelheid'],
             ['Afkeur', 'Producten worden afgekeurd en tellen niet mee'],
           ],
-          why: 'Elk verlies haalt tijd of goede producten weg uit de OEE. Ze hebben ieder een andere oorzaak, dus je moet ze uit elkaar halen voor je een aanpak kiest.',
+          why: 'Elk verlies vraagt om een andere aanpak. Tegen storingen helpt beter onderhoud, tegen lang omstellen een betere voorbereiding. Daarom zoek je eerst uit welk verlies het grootst is, voor je iets kiest.',
         },
         {
-          q: 'Een manager zegt: “We hebben een nieuw dashboard nodig.” Welke reacties behandelen zijn idee als hypothese? Kies alle juiste antwoorden.',
+          q: 'Een manager zegt: “We hebben een nieuw dashboard nodig.” Jij weet nog niet of dat zijn probleem oplost. Met welke reacties neem je zijn idee serieus en zoek je ook uit of het klopt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             '“Een dashboard kan onderdeel zijn; mag ik eerst zien waar het vastloopt?”',
@@ -192,7 +192,7 @@ export default {
             '“Een dashboard kan onderdeel zijn; mag ik eerst zien waar het vastloopt?”',
             '“Laten we in een paar weken met data checken of het helpt.”',
           ],
-          why: 'Een hypothese neem je serieus en toets je met data. Een nee zet de manager op scherp, en meteen bouwen toetst niets.',
+          why: 'Je zegt geen ja en geen nee, maar gaat na of zijn idee werkt. Zo’n idee dat je nog moet toetsen heet een hypothese. Zeg je meteen nee, dan gaat hij zich verdedigen. Bouw je meteen, dan merk je pas achteraf of het hielp.',
         },
       ],
       situation: {
@@ -243,7 +243,7 @@ export default {
       title: 'Het eerste gesprek',
       pre: [
         {
-          q: 'Je spreekt een productiemanager een uur voor een eerste gesprek over een mogelijk project. Hoeveel van de tijd laat je hem praten?',
+          q: 'Je spreekt een productiemanager voor het eerst, een uur lang, over een mogelijk project. Je kent zijn situatie nog niet, en je wilt zeker weten dat je hem goed begrijpt. Hoeveel van de tijd laat je hem praten?',
           options: [
             'Ongeveer de helft, zodat het een gesprek blijft',
             'Ongeveer driekwart, met jouw samenvatting aan het eind',
@@ -251,7 +251,7 @@ export default {
             'Ongeveer een kwart, want jij moet de opbouw van het gesprek uitleggen',
           ],
           answer: 'Ongeveer driekwart, met jouw samenvatting aan het eind',
-          why: 'Je leert door te luisteren: mik op 70 tot 80% spreektijd voor de klant. Bij de helft hoor je te weinig; bij 90% krijgt hij geen samenvatting terug om te corrigeren.',
+          why: 'Je komt voor zijn verhaal, dus hij is het meest aan het woord: ongeveer 70 tot 80% van de tijd. De rest heb je nodig om door te vragen en samen te vatten. Heb je iets verkeerd begrepen, dan kan hij je verbeteren.',
         },
       ],
       parts: [
@@ -359,28 +359,28 @@ export default {
           why: 'Mensen corrigeren een verkeerde samenvatting veel makkelijker dan dat ze zelf het hele verhaal vertellen; in die correctie zit het echte punt. Vertrouwen en hypotheses komen daarna.',
         },
         {
-          q: 'Je praat voor het eerst met een assetmanager. Na een kwartier geeft hij nog steeds korte antwoorden en zegt hij: “Het staat allemaal in het rapport.” Wat doe je?',
+          q: 'Je praat voor het eerst met een assetmanager over een verbeterproject. Hij geeft steeds korte antwoorden. Na een kwartier zegt hij: “Vorig jaar was hier ook al een consultant. Het staat allemaal in zijn rapport.” Wat doe je?',
           options: [
             'Samen met hem het rapport doorlopen, pagina voor pagina',
             'Overstappen op ja/nee-vragen, zodat je snel de feiten hebt',
             'Het gesprek afronden en een nieuw moment met hem prikken',
-            'Zeggen dat je het merkt en vragen naar het vorige project',
+            'Zeggen dat je het merkt en vragen hoe dat vorig jaar ging',
           ],
-          answer: 'Zeggen dat je het merkt en vragen naar het vorige project',
-          why: 'Wie zo dichtklapt, heeft vaak een eerder project meegemaakt dat op niets uitliep. Vraag je daarnaar, dan kan hij dat verhaal kwijt. Met het rapport of met ja/nee-vragen voelt het gesprek nog meer als een verhoor.',
+          answer: 'Zeggen dat je het merkt en vragen hoe dat vorig jaar ging',
+          why: 'Hij heeft zijn verhaal al eens verteld, en misschien is er niets mee gedaan. Vraag je daarnaar, dan hoor je wat hem dwarszit. Met het rapport of met ja/nee-vragen wordt het nog meer een verhoor.',
         },
         {
           kind: 'best',
-          q: 'Je stelt een klant een open vraag. Hij geeft een kort antwoord en valt stil. De stilte duurt al een paar seconden. Wat is de beste reactie?',
+          q: 'Je stelt een klant een open vraag. Hij geeft een kort antwoord en valt stil. Je merkt dat je de stilte wilt opvullen. Wat is de beste reactie?',
           options: [
-            'Drie tellen wachten; vaak komt dan de belangrijkste zin',
+            'Nog even wachten; vaak komt dan de belangrijkste zin',
             'De stilte opvullen met een korte eigen ervaring',
             'Meteen een nieuwe open vraag stellen om de vaart te houden',
             'Zijn antwoord parafraseren zodat hij weet dat je het begrijpt',
           ],
-          answer: 'Drie tellen wachten; vaak komt dan de belangrijkste zin',
+          answer: 'Nog even wachten; vaak komt dan de belangrijkste zin',
           close: 'Zijn antwoord parafraseren zodat hij weet dat je het begrijpt',
-          why: 'Mensen vullen een stilte zelf op, vaak met het belangrijkste. Dat is de S van silence in MORE PIES, een rijtje luistertechnieken. Zijn antwoord samenvatten is ook sterk, en wint als het lang of ingewikkeld was en je wilt checken of je het goed hebt.',
+          why: 'Wie stil is, denkt vaak nog na. Wacht je even, dan praat hij meestal zelf verder, en vaak over wat er echt speelt. Zijn antwoord samenvatten is beter als het lang of ingewikkeld was en je wilt weten of je het goed begrijpt.',
         },
         {
           q: 'Je eerste gesprek met een klant is bijna voorbij. Hij heeft het probleem in zijn eigen woorden verteld. Wat heb je nu nog nodig om verder te kunnen?',
@@ -576,15 +576,15 @@ export default {
       said: 'Wat je hoort in projecten: “Het probleem is gewoon dat we geen goed systeem hebben.” Dat is geen probleem; dat is een oplossing in vermomming.',
       recall: [
         {
-          q: 'Een teamleider schrijft in het voorstel: “In mei haalde lijn 2 het dagplan 8 van de 20 werkdagen niet, door de slecht getrainde nachtdienst.” Wat doe je met die zin?',
+          q: 'Een teamleider beschrijft het probleem dat jullie gaan onderzoeken: “In mei haalde lijn 2 op 8 van de 20 werkdagen het dagplan niet, door de slecht getrainde nachtdienst.” Wat doe je met die zin?',
           options: [
             'Niets: hij noemt wat, waar, wanneer en hoeveel, dus hij is klaar',
-            'De oorzaak schrappen en de norm erbij zetten',
-            'De norm erbij zetten en de oorzaak laten staan als context',
+            'De oorzaak schrappen en erbij zetten hoeveel gemiste dagen normaal zijn',
+            'Erbij zetten hoeveel gemiste dagen normaal zijn, en de oorzaak laten staan',
             'De oorzaak laten staan als data hem bevestigt',
           ],
-          answer: 'De oorzaak schrappen en de norm erbij zetten',
-          why: 'Een oorzaak hoort niet in de probleemstelling, ook niet als ze waar lijkt: iedereen gaat die oorzaak bewijzen en het onderzoek is dicht voor het begint. Met de norm erbij wordt de zin controleerbaar.',
+          answer: 'De oorzaak schrappen en erbij zetten hoeveel gemiste dagen normaal zijn',
+          why: 'Het onderzoek moet nog beginnen. Staat er al een oorzaak, dan gaat iedereen die bewijzen en kijkt niemand verder. Ook een oorzaak die later klopt, hoort bij de uitkomst en niet bij het probleem. Met het normale aantal erbij zie je hoe erg 8 dagen is.',
         },
         {
           q: 'In april gingen 42 van de 150 orders te laat de deur uit, waarvan 12 doordat een vervoerder niet kwam opdagen. De norm is hoogstens 7% te laat, over alle orders. Hoeveel procentpunt zit de fabriek boven de norm?',
@@ -599,16 +599,16 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Op lijn 4 komt afkeur alleen voor in de nachtdienst en pas sinds mei. Wat is de beste eerste stap om het probleem kleiner te maken?',
+          q: 'Op lijn 4 komt afkeur alleen voor in de nachtdienst, en pas sinds mei. Je hebt de afkeurcijfers van alle lijnen, diensten en weken. Wat is de beste eerste stap om het probleem kleiner te maken?',
           options: [
-            '5 keer waarom beginnen bij de afkeur zelf',
+            'Vijf keer “waarom?” vragen, te beginnen bij de afkeur zelf',
             'Een vragenboom met afkeur, snelheid en storingen als takken',
-            'Een gemba-ronde in de nachtdienst om zelf te zien wat er anders gaat',
-            'Een is/is-niet-analyse op de afkeurdata per lijn, dienst en week',
+            'Een nacht meelopen op lijn 4 om zelf te zien wat er anders gaat',
+            'In die cijfers vergelijken waar het wel en waar het niet misgaat',
           ],
-          answer: 'Een is/is-niet-analyse op de afkeurdata per lijn, dienst en week',
-          close: 'Een gemba-ronde in de nachtdienst om zelf te zien wat er anders gaat',
-          why: 'Een is/is-niet-analyse zet naast elkaar waar het wel en niet speelt, met data die er al is; het verschil is je aanwijzing. Een gemba-ronde in de nacht is ook goed en wint als er geen data per dienst bestaat; 5 keer waarom zoekt al een oorzaak voordat het probleem klein is.',
+          answer: 'In die cijfers vergelijken waar het wel en waar het niet misgaat',
+          close: 'Een nacht meelopen op lijn 4 om zelf te zien wat er anders gaat',
+          why: 'Zo’n vergelijking heet is/is-niet. Wat anders is aan de plekken waar het misgaat, is je eerste aanwijzing. Een nacht meelopen is beter als je geen cijfers per dienst hebt. Naar het waarom vraag je pas als je weet waar je moet zoeken.',
         },
         {
           q: 'Een ploegleider doet 5 keer waarom op een afkeurprobleem en komt uit op “de operator volgde de instructie niet”. Hij wil dat in de probleemstelling zetten. Wat zeg je?',
@@ -619,7 +619,7 @@ export default {
             'De methode komt uit de auto-industrie en past daarom niet goed op een afkeurprobleem in jouw eigen fabriek',
           ],
           answer: 'Eén keten van mogelijke oorzaken: check de stappen met data en houd het buiten de probleemstelling',
-          why: 'De kritiek op 5 keer waarom is dat het vaak één oorzakenketen geeft terwijl er meer spelen. Gebruik het als gesprekstechniek, niet als bewijs, en houd een oorzaak buiten de probleemstelling.',
+          why: 'Met vijf keer waarom volg je één spoor, terwijl er vaak meer oorzaken tegelijk spelen. Kijk daarom in de data of elke stap klopt. In de probleemstelling staat alleen wat er misgaat, anders zoekt niemand verder dan de operator.',
         },
         {
           q: 'Welke van deze zinnen bevatten stiekem een oorzaak of oplossing in plaats van alleen het probleem? Kies alle juiste antwoorden.',
@@ -635,15 +635,15 @@ export default {
           why: 'Een ontbrekend dashboard en strengere controle zijn oplossingen, en “door de nachtdienst” is een oorzaak. De twee zinnen met tellen en een tijdstip beschrijven alleen wat er misgaat.',
         },
         {
-          q: 'Koppel elk hulpmiddel aan wat je ermee doet.',
+          q: 'Op een productielijn gaat iets mis en jij zoekt uit wat er aan de hand is. Koppel elk hulpmiddel aan wat je ermee doet.',
           kind: 'match',
           pairs: [
             ['Gemba', 'Kijken op de plek waar het gebeurt'],
             ['5 keer waarom', 'Bij elk antwoord opnieuw “waarom?” vragen'],
             ['Is/is-niet', 'Naast elkaar zetten waar het wel en niet optreedt'],
-            ['Probleemstelling', 'Wat, waar, wanneer en hoeveel, zonder oorzaak'],
+            ['Probleemstelling', 'Opschrijven wat, waar, wanneer en hoeveel, zonder oorzaak'],
           ],
-          why: 'Gemba geeft de feiten, de probleemstelling legt ze vast, is/is-niet maakt het probleem kleiner en 5 keer waarom zoekt de keten van mogelijke oorzaken.',
+          why: 'Op de plek zelf verzamel je feiten, en in de probleemstelling schrijf je ze op. Door te vergelijken waar het wel en niet misgaat, weet je waar je moet zoeken. Daarna vraag je door naar mogelijke oorzaken.',
         },
       ],
       situation: {
@@ -694,7 +694,7 @@ export default {
       title: 'Werken met hypotheses',
       pre: [
         {
-          q: 'Bij een stansbedrijf is de OEE 58%. Je hebt twee weken voor een diagnose en nog geen data. Wat is de slimste start?',
+          q: 'Een productielijn maakt maar 58% van wat hij zou kunnen maken. Je hebt twee weken om uit te zoeken hoe dat komt, en je hebt nog geen data. Wat is de slimste start?',
           options: [
             'Eerst de stopdata van het hele afgelopen jaar verzamelen en dan kijken wat opvalt',
             'De ploegleiders een voor een interviewen voordat je naar data kijkt',
@@ -702,7 +702,7 @@ export default {
             'Een paar vermoedens opschrijven en de data vragen die ze kan weerleggen',
           ],
           answer: 'Een paar vermoedens opschrijven en de data vragen die ze kan weerleggen',
-          why: 'Gericht zoeken past in twee weken: een vermoeden geeft richting aan je datavraag. Alles verzamelen of iedereen spreken kost maanden en levert een stapel data zonder conclusie.',
+          why: 'Met een vermoeden weet je welke data je nodig hebt, en welke niet. Dat past in twee weken. Blijkt het vermoeden niet te kloppen, dan weet je dat ook snel. Verzamel je eerst alles, dan is de tijd om voor je iets kunt zeggen.',
         },
       ],
       parts: [
@@ -798,7 +798,7 @@ export default {
       said: 'Wat je hoort in projecten: “We hebben data genoeg, we weten alleen niet wat het zegt.” Meestal betekent dat: niemand heeft eerst een vraag gesteld.',
       recall: [
         {
-          q: 'Een lijn maakt maar 58% van wat hij zou kunnen maken. Een collega verdeelt het verlies in drie groepen: storingen, machineproblemen en omstellen. Wat klopt er niet aan die verdeling?',
+          q: 'Een lijn maakt maar 58% van wat hij zou kunnen maken: hij staat vaak stil, draait te langzaam en maakt afkeur. Een collega verdeelt dat verlies in storingen, machineproblemen en omstellen. Wat klopt er niet aan die verdeling?',
           options: [
             'De groepen staan niet op volgorde van grootte, met het grootste verlies bovenaan',
             'Storingen en machineproblemen overlappen, en snelheid en kwaliteit ontbreken',
@@ -806,7 +806,7 @@ export default {
             'Omstellen hoort bij de groep storingen, want ook dan staat de machine stil',
           ],
           answer: 'Storingen en machineproblemen overlappen, en snelheid en kwaliteit ontbreken',
-          why: 'Een goede verdeling heeft geen overlap en dekt samen het hele verlies (MECE). Een storing ís vaak een machineprobleem, dus die tel je dubbel. En een lijn die langzaam draait of afkeur maakt, past nu nergens. Volgorde en namen komen later.',
+          why: 'Een storing is vaak ook een machineprobleem, dus die tel je dubbel. Voor te langzaam draaien en afkeur is juist geen groep. Zo weet je niet waar het meeste verlies zit. De volgorde en de namen komen later.',
         },
         {
           q: 'Lijn 5 haalt 62% OEE en verliest dus 38 punten: 14 door storingen, 10 door langzaam draaien, 9 door omstellen en 5 door afkeur. Je pakt de twee grootste aan. Hoeveel procent van het verlies is dat ongeveer?',
@@ -1052,10 +1052,10 @@ export default {
             'Zijn ploeg een extra uitnodiging sturen met de naam van de sponsor erop',
           ],
           answer: 'Hem vragen hoe het eruit moet zien om voor zijn ploeg te werken',
-          why: 'Escaleren is niet de eerste stap: ga eerst erheen en vraag wat nodig is om het voor zijn team te laten werken. Pas bij een echt vastgelopen besluit ga je naar de sponsor, en dan zeg je het hem vooraf.',
+          why: 'Vaak is er een reden: te weinig mensen, of net een drukke week. Vraag je daarnaar, dan kun je samen iets zoeken wat wel past. De sponsor komt pas in beeld als jullie er echt niet uitkomen, en dan vertel je de ploegleider dat eerst.',
         },
         {
-          q: 'Op je stakeholdermap staan na de intake alleen namen uit het organogram. Welke vraag levert de ontbrekende blokkeerders het snelst op?',
+          q: 'Je maakt een lijst van mensen met invloed op je project. Er staan nu alleen namen uit het organogram op. Je mist nog wie straks voor vertraging kan zorgen. Welke vraag aan je klant levert die namen het snelst op?',
           options: [
             '“Wie kan dit tegenhouden, ook zonder het hardop te zeggen?”',
             '“Wie heeft de hoogste functie in het organogram van deze klant?”',
@@ -1063,7 +1063,7 @@ export default {
             '“Wie wil dit project het liefst steunen?”',
           ],
           answer: '“Wie kan dit tegenhouden, ook zonder het hardop te zeggen?”',
-          why: 'De echte macht zit vaak niet op het organogram: de vraag naar wie het kan tegenhouden levert vaak een lachje en een naam op, die je deze week spreekt. De andere vragen leveren de bekende namen op.',
+          why: 'Wie iets kan tegenhouden, staat vaak niet hoog in het organogram. Het kan een planner zijn, of iemand naar wie de hele ploeg luistert. Je klant weet meestal meteen een naam. De andere vragen leveren namen op die je al hebt, of mensen die al vóór zijn.',
         },
         {
           q: 'Koppel elke rol in een project aan wat die rol betekent.',
@@ -1077,16 +1077,16 @@ export default {
           why: 'Elke rol heeft een eigen belang bij het project. De sponsor beslist, de proceseigenaar leeft ermee, gebruikers voelen het in hun werk en blokkeerders kunnen het stilleggen.',
         },
         {
-          q: 'Je maakt de stakeholdermap voor een project dat de planning verandert. Wie zet je er ook op, ook al staat hij niet hoog in het organogram? Kies alle juiste antwoorden.',
+          q: 'Je project verandert hoe een fabriek zijn werk plant. Je maakt een overzicht van de mensen met invloed op het project. Wie zet je er ook op, al staat hij niet hoog in het organogram? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De directeur van de afdeling die het project betaalt',
             'De planner die collega’s vaak om raad vragen',
-            'De stagiair van de planning',
+            'De stagiair die een maand meeloopt op het project',
             'De vakbondsvertegenwoordiger van de ploeg',
           ],
           answers: ['De planner die collega’s vaak om raad vragen', 'De vakbondsvertegenwoordiger van de ploeg'],
-          why: 'Echte invloed zit vaak bij wie anderen om raad vragen of namens hen spreken. De directeur staat al in het organogram en de stagiair heeft weinig invloed.',
+          why: 'Vraagt iedereen de planner om raad, dan luisteren ze ook naar hem als hij het project niets vindt. De vakbondsvertegenwoordiger spreekt namens de ploeg. De directeur staat al hoog in het organogram, en naar een stagiair luisteren weinig mensen.',
         },
       ],
       situation: {
@@ -1250,15 +1250,15 @@ export default {
       said: 'Wat je hoort in projecten: “Leuk dat je er bent. Eens kijken of je er over drie maanden nog bent.”',
       recall: [
         {
-          q: 'In week 4 heeft een consultant drie quick wins gescoord, maar nog geen dataplan, rollen of overlegritme. De sponsor is blij. Wat is het risico?',
+          q: 'Een consultant heeft in vier weken drie snelle verbeteringen doorgevoerd, en de sponsor is blij. Er is alleen nog niets gemeten, geen taakverdeling gemaakt en geen vast overleg. Wat is het risico?',
           options: [
-            'De quick wins worden duurder dan de sponsor verwacht omdat het fundament later dubbel werk kost',
-            'De operators haken af omdat ze zes weken niets zien gebeuren in het project',
+            'De verbeteringen worden duurder dan de sponsor verwacht, omdat er later dubbel werk nodig is',
+            'De operators haken af omdat ze wekenlang niets zien gebeuren in het project',
             'Het resultaat blijft niet staan en niemand kan later laten zien dat het werkte',
-            'De sponsor wil dan geen fundament meer, want hij ziet al resultaat',
+            'De sponsor wil dan geen metingen en afspraken meer, want hij ziet al resultaat',
           ],
           answer: 'Het resultaat blijft niet staan en niemand kan later laten zien dat het werkte',
-          why: 'Quick wins zonder fundament worden een show: er is geen meting om het effect te bewijzen en geen ritme om het vast te houden. Dat de operators afhaken is het risico van het omgekeerde, alleen fundament.',
+          why: 'Zonder meting kun je niet bewijzen dat het beter ging. En als niemand het bijhoudt, gaat iedereen na een paar weken weer op de oude manier werken. Operators haken juist af als je alleen meet en vergadert en zij niets zien verbeteren.',
         },
         {
           q: 'Een operator zegt: “Dit hebben we in 2019 ook geprobeerd en het mislukte.” Wat is het beste antwoord?',
@@ -1291,7 +1291,7 @@ export default {
             'Het overleg laten vervallen in weken zonder probleem, zodat het niet vervelend wordt',
           ],
           answer: 'Een vaste dag en tijd met een vaste agenda: voortgang, wat zit vast, welke besluiten nodig',
-          why: 'Vaste tijd en agenda maken problemen zichtbaar in week drie in plaats van maand vier. Meer mensen, slides of een probleemgestuurd overleg verwatert het ritme.',
+          why: 'Met een vaste tijd en agenda hoort hij elke week wat er vastzit, en kun je iets doen voor het groot wordt. Sla je rustige weken over, dan hoor je problemen pas laat. Meer mensen of slides maken het overleg langer, niet duidelijker.',
         },
         {
           q: 'Welke dingen helpen om in de eerste weken vertrouwen op te bouwen? Kies alle juiste antwoorden.',
@@ -1313,7 +1313,7 @@ export default {
             ['Stand-up', 'Een kwartier staand: wat is af, wat zit vast'],
             ['Stuurgroep', 'Maandelijks: de sponsor checkt voortgang en besluit'],
           ],
-          why: 'Elk overleg heeft een eigen kring en een eigen doel: de manager voor het proces, het team voor het dagelijkse werk en de sponsor voor besluiten.',
+          why: 'De proceseigenaar wil weten hoe het met zijn proces gaat, het team wat er vandaag in de weg zit en de sponsor wat hij moet besluiten. Doe je dat in één overleg, dan zit iedereen er een deel van de tijd voor niets bij.',
         },
       ],
       situation: {
@@ -1368,15 +1368,15 @@ export default {
       title: 'Afspraken met de sponsor',
       pre: [
         {
-          q: 'De productiemanager zegt: “Mijn mensen zitten vol, doe jij het voorwerk maar.” Wie is volgens Peter Block verantwoordelijk voor het slagen van de verandering?',
+          q: 'De productiemanager zegt: “Mijn mensen zitten vol, doe jij het werk maar.” Maar als jij straks weg bent, moeten zijn mensen er zelf mee verder. Hoe is de verantwoordelijkheid voor de verandering dan het best verdeeld?',
           options: [
-            'Klant en consultant elk voor de helft',
+            'Klant en consultant elk voor de helft, ieder met een eigen deel',
             'Vooral de klant, want het is zijn organisatie',
             'Vooral de consultant, want die wordt betaald om het op te lossen',
             'De stuurgroep, want die beslist over het project',
           ],
-          answer: 'Klant en consultant elk voor de helft',
-          why: 'Bij Block is de verantwoordelijkheid vijftig-vijftig: de klant is eigenaar van de verandering, de consultant van zijn deel van het werk. Neemt de consultant alles op zich, dan verandert er niets als hij weggaat.',
+          answer: 'Klant en consultant elk voor de helft, ieder met een eigen deel',
+          why: 'Jij bent verantwoordelijk voor goed advies en je eigen werk, hij voor wat er bij zijn mensen verandert. Adviseur Peter Block noemt dat vijftig-vijftig. Doet één kant alles, dan zakt het in zodra jij weg bent, of komt het nooit van de grond.',
         },
       ],
       parts: [
@@ -1516,7 +1516,7 @@ export default {
             'Het project duurt langer omdat de consultant alles zelf moet doen',
           ],
           answer: 'Wat alleen de consultant verandert, verdwijnt als hij weggaat',
-          why: 'De verantwoordelijkheid is vijftig-vijftig: de verandering moet door de mensen van de klant gedragen worden. Doet de consultant het alleen, dan verandert er niets als hij vertrekt.',
+          why: 'De mensen van de klant hebben het dan niet zelf gedaan. Ze weten niet goed waarom het anders moet en wie het bijhoudt. Is de consultant weg, dan gaan ze terug naar hoe het was. Daarom doet de klant altijd een deel van het werk zelf.',
         },
         {
           q: 'Bij de start van een project ga je met de sponsor “contracteren”, zoals adviseur Peter Block dat noemt. Wat doe je in dat gesprek? Kies alle juiste antwoorden.',
@@ -1531,32 +1531,32 @@ export default {
           why: 'Contracteren gaat over het werk én over de samenwerking, en je komt er later op terug als er iets verandert. Een offerte met een handtekening regelt de prijs, niet hoe jullie met elkaar omgaan.',
         },
         {
-          q: 'Je bent junior bij een groot adviesbureau. Een partner, een van de eigenaren, heeft een project verkocht dat jij gaat doen. Wie hoort met de klant af te spreken over jouw werk? Kies alle juiste antwoorden.',
+          q: 'Je bent junior bij een groot adviesbureau. Een partner, een van de eigenaren, heeft een project verkocht dat jij gaat doen. Hoe zorg je voor goede afspraken met de klant over jouw werk? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Volgens adviseur Peter Block doe je dat zelf, met je eigen contactpersoon',
-            'In een groot bureau regelt de junior het hele contract met de klant',
-            'Kun je dat niet zelf, dan bespreek je het met je manager én je contactpersoon',
-            'De partner spreekt het af; jij hoeft daar niets van te weten',
+            'Je maakt ze zelf met de persoon bij de klant met wie je gaat werken',
+            'Je regelt als junior het hele contract met de klant, ook de prijs',
+            'Kun je dat niet zelf, dan bespreek je ze met je manager én die persoon',
+            'Je laat het aan de partner over; jij hoeft er niets van te weten',
           ],
           answers: [
-            'Volgens adviseur Peter Block doe je dat zelf, met je eigen contactpersoon',
-            'Kun je dat niet zelf, dan bespreek je het met je manager én je contactpersoon',
+            'Je maakt ze zelf met de persoon bij de klant met wie je gaat werken',
+            'Kun je dat niet zelf, dan bespreek je ze met je manager én die persoon',
           ],
-          why: 'Volgens Block maak je afspraken met de persoon met wie je werkt. In een groot bureau lukt dat niet altijd, en dan bespreek je je wensen en aanbod met je manager en je contactpersoon. Weet je van niets, dan voel je je ook niet gebonden.',
+          why: 'Wie zelf zegt wat hij nodig heeft en wat hij levert, voelt zich ook aan die afspraak gebonden. Zo ziet adviseur Peter Block het. In een groot bureau kan dat niet altijd, en dan loopt het via je manager. De prijs en het contract zijn voor de partner.',
         },
       ],
       practice: [
         {
-          q: 'Je gaat met de sponsor afspreken hoe jullie samen een project doen. Je begint met je eigen kant van de afspraak. Zet de stappen van dat gesprek in de goede volgorde.',
+          q: 'Je spreekt met de sponsor af hoe jullie samen een project gaan doen. Je begint met wat jij van hem nodig hebt. Zet de stappen van dat gesprek in de goede volgorde.',
           kind: 'order',
           items: [
             'Zeg wat je van de klant nodig hebt',
-            'Zeg wat je zelf biedt',
-            'Vraag de sponsor wat hij van jou wil',
-            'Bespreek wat er gebeurt als een afspraak niet nagekomen wordt',
+            'Zeg wat jij daarvoor teruggeeft',
+            'Vraag wat de sponsor daarnaast nog van jou wil',
+            'Bespreek wat er gebeurt als iemand zich niet aan deze afspraken houdt',
           ],
-          why: 'Eerst leg je je wensen en aanbod neer, dan vraag je de sponsor hetzelfde, en daarna bespreek je de lastige dingen. Zo wordt het een afspraak in plaats van een bestelling.',
+          why: 'Leg je eerst je eigen vraag en aanbod neer, dan heeft de sponsor iets om op te reageren. Daarna is hij aan de beurt, want een afspraak komt van twee kanten. Pas als alles op tafel ligt, kun je bespreken wat er gebeurt als het misgaat.',
         },
       ],
       situation: {
@@ -1722,15 +1722,15 @@ export default {
           why: 'Kotter noemt dat een coalitie: een paar mensen die samen macht hebben, het werk kennen en vertrouwd worden. Denk aan het hoofd van de technische dienst en een ploegleider. Een grote groep is lastig te sturen, en de ondernemingsraad heeft een eigen rol.',
         },
         {
-          q: 'De plantmanager wil een besluit over een belangrijke organisatiewijziging over drie weken in het MT nemen. Wanneer vraag je volgens de WOR de OR om advies?',
+          q: 'De plantmanager wil over drie weken met het managementteam besluiten over een grote wijziging van de organisatie. Volgens de wet mag de ondernemingsraad (OR) daar advies over geven. Wanneer vraag je dat advies?',
           options: [
-            'Nu, als voorgenomen besluit, terwijl het advies nog wezenlijke invloed kan hebben',
+            'Nu het nog een plan is, zodat het advies het besluit nog kan veranderen',
             'Na het MT-besluit, zodat de OR het aan de achterban kan uitleggen',
             'Pas bij een wijziging van de werk- en rusttijden, want daar geldt instemmingsrecht',
             'Wanneer de OR er zelf om vraagt, want dan is hij gemotiveerd',
           ],
-          answer: 'Nu, als voorgenomen besluit, terwijl het advies nog wezenlijke invloed kan hebben',
-          why: 'Het advies moet gevraagd worden terwijl het nog wezenlijke invloed op het besluit kan hebben (art. 25 lid 2). Een MT-besluit als voorgenomen besluit laat die ruimte; achteraf vragen niet.',
+          answer: 'Nu het nog een plan is, zodat het advies het besluit nog kan veranderen',
+          why: 'De wet (WOR, artikel 25) zegt dat het advies nog echt invloed moet kunnen hebben op het besluit. Vraag je het achteraf, dan staat de uitkomst al vast. Bij werk- en rusttijden gaat het verder: daar moet de OR instemmen.',
         },
         {
           q: 'Je wilt weten naar wie mensen op de werkvloer echt luisteren. In het organogram, het schema van wie de baas is van wie, zie je dat niet. Hoe kom je erachter?',
@@ -1767,14 +1767,14 @@ export default {
           why: 'Een plan heeft mensen nodig die het overeind houden, ook als de sponsor er niet is. Kan hij niemand noemen, dan is dat het eerste werk. De stappen van Kotter lopen in de praktijk door elkaar.',
         },
         {
-          q: 'Koppel elk recht van de OR aan wanneer het speelt.',
+          q: 'De ondernemingsraad (OR) spreekt namens het personeel en heeft bij wijzigingen een aantal wettelijke rechten. Koppel elk recht, en de Ondernemingskamer, aan wanneer het speelt.',
           kind: 'match',
           pairs: [
             ['Adviesrecht', 'Bij een belangrijke organisatiewijziging'],
             ['Instemmingsrecht', 'Bij werk- en rusttijdenregelingen'],
             ['Ondernemingskamer', 'Beroep als de OR niet op tijd is gevraagd'],
           ],
-          why: 'Adviesrecht geldt voor een grote wijziging, instemming voor werk- en rusttijden. De Ondernemingskamer is waar de OR heen kan als hij te laat is gevraagd.',
+          why: 'Bij advies praat de OR mee, maar beslist de directie. Bij werk- en rusttijden heeft de directie een ja van de OR nodig. Vraagt ze te laat om advies, dan kan de OR naar de Ondernemingskamer, een rechter voor dit soort zaken.',
         },
       ],
       situation: {
@@ -1825,15 +1825,15 @@ export default {
       title: 'Wanneer is het af',
       pre: [
         {
-          q: 'Welke van deze projectdoelen is bruikbaar?',
+          q: 'Aan het eind van je project wil je kunnen nagaan of het gelukt is. Welk projectdoel is daarvoor bruikbaar?',
           options: [
             'De stilstand op lijn 3 flink terugbrengen en de ploegen tevreden houden, zodat de planning haalbaar blijft',
-            'Een nieuw MES invoeren dat de stilstand op lijn 3 vastlegt',
+            'Een nieuw productiesysteem invoeren dat de stilstand op lijn 3 vastlegt',
             'De ongeplande stilstand op lijn 3 voor 1 april terugbrengen van 14 naar 8 uur per week',
             'Het stoplog van lijn 3 in kaart brengen en de stilstand verbeteren',
           ],
           answer: 'De ongeplande stilstand op lijn 3 voor 1 april terugbrengen van 14 naar 8 uur per week',
-          why: 'Een bruikbaar doel gaat van X naar Y voor een datum. De andere zijn een wens (flink verkorten), een oplossing (een tool) of een activiteit (in kaart brengen), zonder meetbaar verschil.',
+          why: 'Met een getal van nu, een getal voor straks en een datum kan iedereen nagaan of het gelukt is. Bij “flink terugbrengen” denkt iedereen aan iets anders. En een systeem invoeren kan lukken terwijl de stilstand gelijk blijft.',
         },
       ],
       parts: [
@@ -1975,22 +1975,22 @@ export default {
           why: 'Zonder gemeten beginwaarde wordt elk resultaat betwist. Is de data er niet, dan is twee weken meten je eerste deliverable; een schatting of een benchmark van een andere fabriek is geen nulmeting.',
         },
         {
-          q: 'Een project moet de stilstand op lijn 3 verkorten. Welke dingen zet je in het lijstje van wat buiten scope valt? Kies alle juiste antwoorden.',
+          q: 'Je project moet de stilstand op lijn 3 verkorten. Wat daar niet voor nodig is, zet je op een lijstje “buiten scope”. Dan rekent niemand er later op. Wat hoort op dat lijstje? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De stilstandmeting op lijn 3', 'Lijn 1 en 2', 'Een nieuw ERP-systeem', 'De ploegendiensten'],
-          answers: ['Lijn 1 en 2', 'Een nieuw ERP-systeem', 'De ploegendiensten'],
-          why: 'Buiten scope staat wat mensen waarschijnlijk gaan inbrengen: andere lijnen, een nieuw systeem, de roosters. De stilstandmeting op lijn 3 is juist het werk zelf.',
+          options: ['De stilstand op lijn 3 meten', 'Lijn 1 en 2 verbeteren', 'Een nieuw ERP-systeem invoeren', 'De ploegendiensten veranderen'],
+          answers: ['Lijn 1 en 2 verbeteren', 'Een nieuw ERP-systeem invoeren', 'De ploegendiensten veranderen'],
+          why: 'Zonder meting op lijn 3 weet je niet of de stilstand korter wordt, dus dat hoort er wel bij. De andere drie zijn projecten op zich. Mensen gaan er waarschijnlijk naar vragen, en dan helpt het dat het al op papier staat.',
         },
         {
-          q: 'Bij de start leg je vast wanneer een project klaar is. Je maakt eerst het doel met zijn getallen compleet, daarna regel je de rest. Zet in de goede volgorde.',
+          q: 'Je spreekt met de sponsor af wanneer je project klaar is. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Het doel in één zin opschrijven: van X naar Y voor wanneer, gemeten hoe',
-            'Meten wat X nu is, zodat de zin een startgetal heeft',
-            'Opschrijven wat binnen en buiten scope valt',
-            'Afspreken wie het resultaat goed- of afkeurt, op welk bewijs',
+            'Schrijf het doel in één zin: wat moet er beter, hoeveel en voor wanneer',
+            'Meet hoe het nu is, zodat er ook een startgetal in die zin staat',
+            'Bepaal welk werk voor dat doel nodig is, en wat buiten scope valt',
+            'Spreek af wie het resultaat van dat werk goedkeurt, en op welk bewijs',
           ],
-          why: 'Eerst het doel, dan het startgetal waartegen je meet, dan de grenzen van het werk, en als laatste wie tekent en op welk bewijs. Dat is de volgorde waarin je ze samen bepaalt.',
+          why: 'Uit het doel volgt wat je moet meten. Pas als het doel compleet is, weet je welk werk erbij hoort en welk werk niet. En pas dan kun je afspreken wie dat werk goedkeurt.',
         },
       ],
       situation: {
@@ -2178,15 +2178,15 @@ export default {
           why: '10 weken × 1,5 dag = 15 dagen; 15 × €1.050 = €15.750. De reiskosten staan er niet in, want die worden apart gefactureerd.',
         },
         {
-          q: 'In week 3 blijken er geen operators vrij te komen, terwijl de projectopdracht dat als aanname noemt. Wat is het voordeel van die opgeschreven aanname?',
+          q: 'In de projectopdracht staat als aanname dat er operators worden vrijgemaakt. In week 3 is er nog niemand vrij. Wat is het voordeel van die opgeschreven aanname?',
           options: [
             'De consultant is niet aansprakelijk voor het uitlopen van het project, want het stond in de projectopdracht',
-            'De methode vereist het, dus de sponsor kan er niets van zeggen en de PMO ook niet',
+            'De methode vereist het, dus de sponsor kan er niets van zeggen en moet de operators vrijmaken',
             'De afspraak wordt herzien in plaats van dat het een discussie wordt over wie het beloofd had',
             'De sponsor ziet hoe onzeker het project is en kan het stoppen voordat het begint',
           ],
           answer: 'De afspraak wordt herzien in plaats van dat het een discussie wordt over wie het beloofd had',
-          why: 'Een aanname die niet klopt is geen falen maar een reden om de afspraak te herzien. Zonder opgeschreven aannames wordt het een discussie over wie wat beloofd had.',
+          why: 'Je kunt aanwijzen waar het plan op rekende. Dan gaat het gesprek over wat er nu moet veranderen, zoals de datum of het doel. Staat er niets op papier, dan gaat het over wie wat beloofd had.',
         },
         {
           kind: 'best',
@@ -2214,14 +2214,14 @@ export default {
           why: 'De projectopdracht start het project officieel en past op één A4 zodat iedereen hem kent. Tien pagina’s leest niemand, en zonder de sponsor is er geen start.',
         },
         {
-          q: 'Koppel elk onderdeel aan wat het is.',
+          q: 'Je begint een project en gebruikt drie dingen om het op koers te houden. Koppel elk ding aan wat het is.',
           kind: 'match',
           pairs: [
-            ['Projectopdracht', 'Legt de afspraak met de sponsor vast'],
-            ['A3', 'Eén vel dat meegroeit met wat je leert'],
+            ['Projectopdracht', 'Papier waarop staat wat je met de sponsor hebt afgesproken'],
+            ['A3', 'Eén vel dat je steeds aanvult met wat je over het probleem leert'],
             ['Mijlpaal', 'Moment in de planning waarop iets af moet zijn'],
           ],
-          why: 'De projectopdracht legt de afspraak vast, de A3 groeit mee met je kennis en een mijlpaal laat voortgang zien zonder elke taak te plannen.',
+          why: 'De projectopdracht verandert weinig, want daar houden jullie elkaar aan. De A3 verandert juist elke week, want je weet steeds meer. Aan de mijlpalen zie je of je op tijd bent, zonder dat je elke taak plant.',
         },
       ],
       situation: {
@@ -2448,7 +2448,7 @@ export default {
           why: 'Een SIPOC is grof met opzet: een paar grote stappen, zodat iedereen het eens wordt over begin en eind. Hoe lang elke stap duurt, zet je later op de gedetailleerde kaart.',
         },
         {
-          q: 'Koppel elke letter van SIPOC aan wat ze betekent.',
+          q: 'Een SIPOC zet een heel proces op één vel, zodat iedereen het over hetzelfde stuk werk heeft. Koppel deze vier letters aan wat ze betekenen.',
           kind: 'match',
           pairs: [
             ['Suppliers', 'Wie iets aan de eerste stap levert'],
@@ -2456,7 +2456,7 @@ export default {
             ['Outputs', 'Wat er aan het eind uit het proces komt'],
             ['Customers', 'Wie de output ontvangt'],
           ],
-          why: 'De S en de I staan aan het begin van het proces, de O en de C aan het eind. De P in het midden is het proces zelf, met vier tot zeven hoofdstappen.',
+          why: 'De S en de I laten zien waar het proces begint, de O en de C waar het eindigt. Daar ontstaan de meeste misverstanden over. De P in het midden is het proces zelf, in vier tot zeven grote stappen.',
         },
       ],
       situation: {
@@ -2507,15 +2507,15 @@ export default {
       title: 'Fasering en wijzigingen',
       pre: [
         {
-          q: 'De sponsor wil in één keer een volledig contract voor diagnose, pilot en uitrol. Wat is het voordeel van fasen met een go/no-go ertussen?',
+          q: 'De sponsor wil in één keer een contract voor diagnose, pilot en uitrol. Jij stelt drie losse fasen voor, met na elke fase een “go” of een “no-go”. Wat is daarvan het voordeel?',
           options: [
             'Het bureau kan per fase factureren en heeft minder risico',
             'Het is bij PRINCE2 verplicht, ook bij kleine verbeterprojecten',
             'Er is minder overleg nodig omdat fasen zelfstandig lopen',
-            'De sponsor kiest na elke fase op feiten opnieuw of doorgaan het waard is',
+            'De sponsor kiest na elke fase opnieuw of doorgaan het waard is',
           ],
-          answer: 'De sponsor kiest na elke fase op feiten opnieuw of doorgaan het waard is',
-          why: 'Het go/no-go-besluit is een moment waarop de sponsor opnieuw kiest of het geld en de tijd het waard zijn, op wat er dan bekend is. Facturering is een bijkomstigheid; minder overleg is eerder het omgekeerde.',
+          answer: 'De sponsor kiest na elke fase opnieuw of doorgaan het waard is',
+          why: 'Na de diagnose weet je veel meer dan bij de start. De sponsor kan dan kiezen of de volgende fase het geld waard is, en stoppen als het tegenvalt. Per fase factureren kan ook, maar dat is niet waar de sponsor iets aan heeft.',
         },
       ],
       parts: [
@@ -2642,16 +2642,16 @@ export default {
           why: 'Je mag tot €50.000 × 1,10 = €55.000. Je zit op €52.000, dus er is nog €3.000 ruimte. De goedgekeurde wijziging zit al in die €52.000, dus die tel je niet nog eens. De 10% reken je over het budget, niet over wat je nu verwacht.',
         },
         {
-          q: 'Midden in de diagnose vraagt de productiemanager of je ook de assemblage meeneemt: 5 dagen extra, €5.000, waarmee je boven de tolerantie van de fase komt. Wat doe je?',
+          q: 'Midden in de diagnose vraagt de productiemanager of je ook de assemblage meeneemt. Dat kost 5 dagen en €5.000 extra. Zoveel mag je van de sponsor niet zelf uitgeven. Wat doe je?',
           hint: 'Er is een grens afgesproken en die wordt overschreden. Wie mag daar dan over beslissen?',
           options: [
             'Een wijzigingsverzoek van een halve pagina schrijven en voorleggen met tijd, geld en opbrengst',
             'Het verzoek stilletjes meenemen en het bij de volgende check melden',
-            'Het weigeren, want de scope staat vast na de projectopdracht en de tolerantie is op',
-            'Het meenemen en de kosten uit de tolerantie van de volgende fase halen',
+            'Het weigeren, want de scope staat vast na de projectopdracht en het geld van deze fase is op',
+            'Het meenemen en de kosten uit het budget van de volgende fase halen',
           ],
           answer: 'Een wijzigingsverzoek van een halve pagina schrijven en voorleggen met tijd, geld en opbrengst',
-          why: 'Een wijzigingsverzoek maakt scope creep zichtbaar en tot een keuze van de sponsor: wat het is, wat het kost, wat het oplevert en wat het met de rest doet. Stilletjes meenemen komt later als verrassing.',
+          why: 'De sponsor gaat over dit geld, dus die moet kunnen kiezen. In het verzoek staat wat het kost, wat het oplevert en wat het met de rest van het project doet. Neem je het stilletjes mee, dan is het geld later op en weet niemand waarom.',
         },
         {
           q: 'In week 6 bouwt het team al aan de pilot, maar de diagnose is niet formeel afgesloten en de sponsor heeft nog niets besloten. Wat is het risico?',
@@ -2677,14 +2677,14 @@ export default {
           why: 'Een besluit per fase houdt een project eerlijk, maar het kost ook tijd en overleg. Zonder besluit loopt een project ongemerkt door. En de sponsor is juist degene die beslist.',
         },
         {
-          q: 'Koppel elke fase aan wat je erin doet.',
+          q: 'Een groot verbeterproject loopt in drie fasen, van het probleem naar een oplossing die overal werkt. Koppel elke fase aan wat je erin doet.',
           kind: 'match',
           pairs: [
             ['Diagnose', 'In kaart brengen waar het verlies zit'],
             ['Pilot', 'Een proef op kleine schaal'],
             ['Uitrol', 'Invoeren overal waar het hoort'],
           ],
-          why: 'Eerst weet je waar het probleem zit, dan test je een aanpak klein, en pas daarna voer je haar overal in. Na elke fase volgt een go/no-go.',
+          why: 'Eerst zoek je uit waar het misgaat. Dan probeer je een oplossing op één plek, zodat een fout weinig kost. Werkt het daar, dan voer je het overal in.',
         },
       ],
       situation: {
@@ -2862,7 +2862,7 @@ export default {
           why: 'Minder stilstand levert alleen geld op als je de vrijgekomen uren ook kunt verkopen; anders is het capaciteit, geen euro’s. Of de stilstand onder de vijf procent komt, het snel is terugverdiend of de controller de uren boekt, zegt daar niets over.',
         },
         {
-          q: 'Een project bespaart 3 uur stilstand per week. De fabriek kan de extra output verkopen. Een uur productie levert €450 dekkingsbijdrage op, bij een omzet van €1.200 per uur. Wat zijn de baten over 44 productieweken?',
+          q: 'Een project bespaart 3 uur stilstand per week. De fabriek kan de extra producten verkopen. Een uur productie geeft €1.200 omzet, en na aftrek van materiaal en andere extra kosten blijft daar €450 van over. Wat zijn de baten over 44 productieweken?',
           options: [
             '€70.200',
             '€158.400',
@@ -2870,7 +2870,7 @@ export default {
             '€99.000',
           ],
           answer: '€59.400',
-          why: 'Baten reken je met de dekkingsbijdrage (omzet min variabele kosten), niet met de omzet of de kosten: 3 × €450 = €1.350 per week; × 44 productieweken = €59.400.',
+          why: 'Extra producten maken kost ook extra materiaal. Daarom reken je met wat er overblijft, de dekkingsbijdrage, en niet met de omzet. Dat is 3 × €450 = €1.350 per week, en over 44 weken €59.400.',
         },
         {
           q: 'Een businesscase telt de consultant en het gereedschap. Het project vraagt ook twee operators vier uur per week gedurende acht weken, maar daar staat niets over. Welke post ontbreekt?',
@@ -3151,15 +3151,15 @@ export default {
           why: 'Na de eerste pagina weet de klant: ze snappen mijn probleem, dit gaan ze doen, dit levert het op en dit kost het. Hoe lang een bureau bestaat zegt hem nog niets over zijn eigen probleem.',
         },
         {
-          q: 'Zet de stappen voor het versturen van een voorstel in de juiste volgorde.',
+          q: 'Je maakt een voorstel voor een klant. Het moet over hem gaan en niet over jouw bureau, en je sponsor mag niet voor verrassingen staan. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Schrijf het voorstel uit',
-            'Tel hoe vaak “wij” en de naam van de klant voorkomt',
-            'Lees het voor aan je sponsor',
-            'Verstuur het voorstel officieel',
+            'Schrijf een eerste versie van het voorstel',
+            'Tel daarin hoe vaak “wij” en de naam van de klant voorkomen, en pas het aan',
+            'Lees de aangepaste versie voor aan je sponsor',
+            'Verwerk zijn opmerkingen en verstuur het voorstel officieel',
           ],
-          why: 'Eerst schrijf je, dan controleer je of het over de klant gaat, dan hoor je de sponsor, en pas daarna gaat het officieel weg, zodat er geen verrassing in zit.',
+          why: 'Staat er veel vaker “wij” dan de naam van de klant, dan gaat het voorstel te veel over jullie. Dat verbeter je voor de sponsor het hoort. Zijn opmerkingen kun je alleen nog verwerken zolang het niet verstuurd is.',
         },
       ],
       situation: {
@@ -3338,7 +3338,7 @@ export default {
           ],
           answer: 'Een kleinere, scherpere versie aanbieden met echte commitment',
           close: 'Eerst je eigen manager erbij halen voordat je iets toezegt',
-          why: 'Bouw om voordat je weigert: een kleinere scope met echte commitment geeft het project een kans. Je manager erbij halen is ook goed en wint als je junior bent en niet zeker weet of je zo’n tegenvoorstel mag doen.',
+          why: 'Weigeren kan altijd nog. Een kleiner project waar de klant echt mensen en tijd voor vrijmaakt, heeft wel een kans. Je manager erbij halen is beter als je junior bent en niet zeker weet of je zo’n ander voorstel mag doen.',
         },
         {
           q: 'De sponsor wil in drie maanden alle productielijnen verbeteren, maar heeft geen planner vrij. Jij denkt dat het zo niet lukt. Welk antwoord helpt hem het meest?',
@@ -3570,18 +3570,18 @@ export default {
             'Het trekt de kosten die blijven, zoals de licentie, van de baten af, zodat de netto baten overblijven',
           ],
           answer: 'Een euro over drie jaar is minder waard dan een euro nu, dus je rekent terug naar nu',
-          why: 'Netto contante waarde rekent toekomstige euro’s terug naar nu, omdat je een euro nu kunt beleggen of omdat lenen geld kost. Kosten die blijven trek je al af bij de netto baten, en optimisme corrigeer je met een referentieklasse van echte projecten.',
+          why: 'Een euro van nu kun je drie jaar laten renderen, en een euro van later niet. Daarom deel je door 1,08 voor elk jaar dat je moet wachten. De licentie trek je apart van de baten af, en een te mooie schatting verbeter je met cijfers van eerdere projecten.',
         },
         {
           q: 'Je sponsor schat de baten op €40.000 per jaar. Twee eerdere projecten in de fabriek haalden maar 70% van hun geschatte baten. Wat doe je met zijn schatting?',
           options: [
-            'Een hogere disconteringsvoet kiezen om de onzekerheid te dekken en de case zekerder te maken',
+            'Een hogere rekenrente kiezen, zodat de geschatte baten minder zwaar tellen',
             'Zijn schatting volgen, want hij kent het proces en de markt het best',
             'De looptijd verlengen zodat de baten verder oplopen en de terugverdientijd daalt',
             'Corrigeren naar wat vergelijkbare projecten echt haalden, en een bandbreedte laten zien',
           ],
           answer: 'Corrigeren naar wat vergelijkbare projecten echt haalden, en een bandbreedte laten zien',
-          why: 'Mensen schatten baten structureel te hoog (optimisme-bias). De remedie is referentieklasse-prognose: kijk hoe vergelijkbare projecten echt liepen en pas je getallen daarop aan, met een bandbreedte erbij.',
+          why: 'Mensen schatten baten vaak te hoog, ook als ze het proces goed kennen. Kijk daarom wat vergelijkbare projecten echt haalden: 70% van €40.000 is €28.000. Met een bandbreedte erbij ziet iedereen hoeveel het nog kan schelen.',
         },
         {
           q: 'Je toetst de businesscase van een project met een gevoeligheidsanalyse. Welke vragen horen daarbij? Kies alle juiste antwoorden.',
