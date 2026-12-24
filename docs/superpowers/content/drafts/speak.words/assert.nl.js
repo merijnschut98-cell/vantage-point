@@ -110,7 +110,7 @@ export default {
           why: 'De eerste zin klinkt aardig, maar niemand hoeft er iets mee. De tweede lokt een verdediging uit. De derde noemt iets wat je kunt nakijken en vraagt één ding.',
         },
         {
-          q: 'Je spreekt een logistiek medewerker aan: “De pallet stond om kwart over zes nog in het magazijn. (…) Zet jij hem morgen om zes uur bij de lijn?” Op de puntjes zeg je wat jij ervan denkt. Welke zin werkt daar het best?',
+          q: 'Een logistiek medewerker bracht een pallet te laat. Je wilt dat hij meewerkt en zegt: “De pallet stond om kwart over zes nog in het magazijn. … Zet je hem morgen om zes uur bij de lijn?” Welke zin past het best op de puntjes?',
           hint: 'Stel dat jij die medewerker bent. Bij welke zin wil je helpen, en bij welke wil je jezelf verdedigen?',
           options: [
             '“Jij vindt op tijd leveren niet zo belangrijk.”',
@@ -119,7 +119,7 @@ export default {
             '“Dan kan de lijn een kwartier lang niet starten.”',
           ],
           answer: '“Dan kan de lijn een kwartier lang niet starten.”',
-          why: 'Hier hoort hij wat het voor het werk betekent. “Jij vindt op tijd leveren niet zo belangrijk” denk je misschien ook, maar dat gaat over hem. Dan verdedigt hij zich, en komt de pallet niet meer ter sprake.',
+          why: 'Zo hoort hij waarom het uitmaakt: zonder die pallet staat de lijn stil. Zeg je dat hij op tijd leveren niet belangrijk vindt, dan gaat het over hem. Hij gaat zich verdedigen, en jullie praten niet meer over de pallet.',
         },
         {
           q: 'Je hebt voor je analyse de storingslijst van een operator nodig. Welke zin is de beste: helder én warm?',
@@ -333,7 +333,7 @@ export default {
           why: 'Hij was er vroeg bij, dus dat mag je zeggen. “Ik had het heel graag gedaan” klinkt warm, maar het is niet waar, en dan vraagt hij het je weer. Dat rondleidingen niets voor je zijn is eerlijk, maar het is een tweede reden en er zit niets vriendelijks bij.',
         },
         {
-          q: 'Een speler wil een maand niet trainen, maar wel elke wedstrijd spelen. Wat is het beste antwoord in één zin?',
+          q: 'Jij maakt als captain de opstelling. Een speler wil een maand niet trainen, maar wel elke wedstrijd spelen. Dat sta je niet toe, maar je wilt hem wel bij het team houden. Wat is het beste antwoord in één zin?',
           kind: 'best',
           hint: 'Stel dat hij jouw zin vanavond aan een teamgenoot navertelt. Wat zegt hij dan?',
           options: [
@@ -344,7 +344,7 @@ export default {
           ],
           answer: '“Ik wil je er graag bij hebben, maar wie een maand niet traint, stel ik niet op.”',
           close: '“Nee, dat gaat niet, want wie niet meetraint, speelt bij ons ook niet mee.”',
-          why: 'Beide zijn een duidelijk nee. In de beste zin hoort hij ook dat je hem erbij wilt. Het korte nee past als hij het al drie keer vroeg. “De anderen vinden” schuift jouw besluit naar het team.',
+          why: 'Twee antwoorden zijn een duidelijk nee. In het beste hoort hij ook dat je hem erbij wilt hebben, en dat was je doel. Het korte nee past als hij blijft aandringen. Met “de anderen vinden” schuif je jouw besluit af op het team.',
         },
       ],
       practice: [
@@ -505,19 +505,19 @@ export default {
           why: 'Hij hoort dat een feit je antwoord veranderde. Zeg je dat hij het vaak genoeg vroeg, dan leert hij dat aandringen bij jou werkt. En sorry hoeft niet: je eerste nee klopte met wat je toen wist.',
         },
         {
-          q: 'Je hebt nee gezegd tegen een extra klant, omdat je week vol zit. Je manager zegt daarop: “Ik heb al gezegd dat er maandag iemand langskomt.” Wat betekent dat voor jouw nee?',
+          q: 'Je manager wil dat je een extra klant aanneemt. Je zei nee, want je week zit vol. Hij zegt: “Maar ik heb die klant beloofd dat er maandag iemand langskomt.” Wat verandert dat aan je nee?',
           hint: 'Je reden was een volle week. Wat doet zijn zin met die reden?',
           options: [
-            'Veel: er ligt een belofte aan een klant, en die gaat voor',
+            'Veel: de klant heeft een belofte gekregen, en die gaat voor',
             'Veel: hij is mijn manager, dus het besluit is al genomen',
-            'Weinig: je week blijft even vol, maar je kunt meedenken',
-            'Weinig: mijn manager beloofde het, dus hij lost het op',
+            'Weinig: mijn week blijft vol, maar ik denk mee over wie kan',
+            'Weinig: hij heeft het zelf beloofd, dus hij lost het maar op',
           ],
-          answer: 'Weinig: je week blijft even vol, maar je kunt meedenken',
-          why: 'Zijn belofte maakt jouw week niet leger. Hij zit wel met een probleem, dus help hem zoeken: “Zullen we kijken wie er maandag kan gaan?” Zo blijf je staan en laat je hem niet alleen.',
+          answer: 'Weinig: mijn week blijft vol, maar ik denk mee over wie kan',
+          why: 'Hij beloofde dat er iemand komt, niet dat jij komt. Je week is nog even vol, dus je reden geldt nog. Hij zit wel met een probleem. Vraag dus: “Zullen we kijken wie er maandag kan gaan?” Zo help je hem en blijft je nee staan.',
         },
         {
-          q: 'Je manager wil dat je er een klant bij neemt, een bakkerij. Je hebt al twee keer nee gezegd. Hij begint er weer over: “Ik heb hier niemand anders voor.” Wat is het beste antwoord?',
+          q: 'Je hebt drie klanten en je week zit vol. Je manager, die je werk verdeelt, wil er een bakkerij bij. Je zei al twee keer vriendelijk nee. Nu zegt hij: “Ik heb hier niemand anders voor.” Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Bedenk bij elk antwoord wat jullie daarna tegen elkaar zouden zeggen.',
           options: [
@@ -528,12 +528,12 @@ export default {
           ],
           answer: '“Dan moet er iets van mijn lijst af. Wat mag er blijven liggen, zodat de bakkerij erin past?”',
           close: '“Ik hoor dat het je hoog zit. Mijn week is deze maand vol, dus de bakkerij neem ik er niet bij.”',
-          why: 'Hij gaat over je uren, dus geef hem de echte keuze. Erkennen en herhalen was goed bij de tweede keer; bij de derde keer draaien jullie rond. Met het weekend verstop je dat het niet past.',
+          why: 'Hij verdeelt je werk, dus laat hem kiezen wat er blijft liggen. Zo ziet hij wat de bakkerij kost. Vriendelijk nee zeggen was goed toen hij het de tweede keer vroeg, maar nu zeggen jullie steeds hetzelfde. Werk je het weekend door, dan ziet hij niet dat het niet past.',
         },
       ],
       practice: [
         {
-          q: 'Iemand blijft aandringen, zonder dat er iets nieuws bij komt. Zet jouw reacties in de goede volgorde.',
+          q: 'Een collega vraagt of je zijn klus overneemt. Dat doe je niet. Hij vraagt het nog twee keer, zonder dat er iets nieuws bij komt. In welke volgorde geef je deze antwoorden?',
           kind: 'order',
           hint: 'Hoor in elke zin hoe vaak hij het al gevraagd heeft.',
           items: [
@@ -541,7 +541,7 @@ export default {
             '“Ik snap dat het vervelend is. Ik neem het er niet bij.”',
             '“Je komt er steeds op terug. Wat gebeurt er als het niet lukt?”',
           ],
-          why: 'Eerst een gewoon nee. Dan erkennen en herhalen. Blijft hij vragen, dan zoek je uit wat erachter zit. Begin je daar meteen mee, dan lijkt je nee nog open.',
+          why: 'De eerste keer zeg je gewoon nee. De tweede keer laat je merken dat je hem begrijpt, en je antwoord blijft hetzelfde. Vraagt hij het weer, dan zoek je uit wat erachter zit. Begin je met die vraag, dan denkt hij dat je nog ja kunt zeggen.',
         },
       ],
       situation: {
@@ -696,9 +696,9 @@ export default {
           why: 'Misschien is dit zijn nee, misschien kijkt hij echt in zijn agenda. Je maakt het makkelijk om nee te zeggen, en dan hoor je het. “Wees gewoon direct” vraagt hem te praten zoals jij.',
         },
         {
-          q: 'Je bent captain van je team en hebt besloten dat je vriend Bas zondag op de bank begint. Hij zegt: “We zijn al tien jaar vrienden. Dan kun je mij toch wel laten beginnen?” Wat is het beste antwoord?',
+          q: 'Je bent captain en hebt besloten dat je vriend Bas zondag op de bank begint. Hij zegt: “We zijn al tien jaar vrienden. Dan kun je mij toch wel laten beginnen?” Wat is het beste antwoord op allebei: de wedstrijd én jullie vriendschap?',
           kind: 'best',
-          hint: 'Hij zegt twee dingen: iets over zondag en iets over jullie. Welk antwoord laat geen van beide liggen?',
+          hint: 'Lees elk antwoord alsof jij Bas bent. Wat hoor je over zondag, en wat over jullie twee?',
           options: [
             '“Dit heeft niets met vriendschap te maken. Ik ben nu de captain, en dit is het besluit.”',
             '“Je hebt gelijk, het voelt voor mij ook niet goed. Ik kijk nog even wat ik kan schuiven.”',
@@ -707,7 +707,7 @@ export default {
           ],
           answer: '“Juist daarom hoor je het van mij, en niet pas zondag. Je begint op de bank, en dat blijft zo.”',
           close: '“Ik snap dat je baalt, dat zou ik ook doen. Mijn besluit blijft staan: je begint op de bank.”',
-          why: 'Hij vraagt eigenlijk of jullie vriendschap nog telt. Het beste antwoord zegt ja daarop, en nee op zondag. Begrip voor het balen is ook goed, en bij een speler die je minder kent past dat beter.',
+          why: 'Bas vraagt ook of jullie vriendschap nog telt. Het beste antwoord zegt van wel: juist omdat hij je vriend is, vertel je het hem zelf en op tijd. Je besluit blijft staan. Zeggen dat je snapt dat hij baalt is ook goed, maar dat kun je tegen elke speler zeggen.',
         },
         {
           q: 'Misschien was je op het veld te hard tegen een teamgenoot, maar je weet het niet zeker. Zet de stappen in de goede volgorde.',

@@ -522,7 +522,7 @@ export default {
        "Problem, solution, benefit"
       ]
      ],
-     "why": "Would you: an opinion. Tell me about: something you’ve been through. What’s happening: news. An idea: a proposal."
+     "why": "With an opinion, people first want your point and then why. An experience you tell as a story, from start to outcome. With news they first hear what is going on and then what to do with it. An idea makes sense once they know the problem."
     },
     {
      "q": "The side entrance closes on Monday for three weeks. You are telling the head of reception. Which sentence says what she is going to notice of it?",
@@ -571,7 +571,7 @@ export default {
       "“The gate opens too late. I suggest that someone starts earlier.”"
      ],
      "answer": "“No, tomorrow. From then on someone starts at seven.”",
-     "why": "A short question gets a short answer. Lorries, run, tomorrow: that is a neat what, so what, now what, but his answer is somewhere at the back. And “as good as” isn’t true: today it is not sorted."
+     "why": "He asked if it is sorted today, so the first word is no, followed by when it will be. Start with the lorries and the late run, and he has to look for his answer. “As good as” isn’t true: today it is not sorted yet."
     },
     {
      "q": "You’re telling Ruud how you solved the queue at another client. Halfway he says: “Yes, but what do you want to do here?” What do you say?",
@@ -597,7 +597,7 @@ export default {
       "“The situation was that a client missed its delivery times, and my task was…”"
      ],
      "answer": "“I look at the work in factories and find handier ways with the people there.”",
-     "why": "She can pass this on. “Processes” sounds ordinary enough, but then the neighbour asks: what processes? And save STAR for a job interview, not for over the birthday cake."
+     "why": "She can picture this, and she can pass it on. “Processes” sounds ordinary enough, but then the neighbour asks: what processes? A story with a situation and a task suits a job interview, not the birthday cake."
     }
    ],
    "situation": {
@@ -745,7 +745,7 @@ export default {
    "said": "What you might hear a director say: “Good story. So what do you want from us now?”",
    "recall": [
     {
-     "q": "You’re updating the management team on the help desk. Put your sentences in the order situation, complication, question, answer.",
+     "q": "You’re updating the management team on the help desk. You give your advice once they see why there is something to choose. Put your sentences in an order they can follow.",
      "kind": "order",
      "hint": "Which sentence could they have told you themselves? Start there.",
      "items": [
@@ -754,7 +754,7 @@ export default {
       "“Do we wait for it to die down, or do we add someone?”",
       "“I advise one extra intern, until the end of February.”"
      ],
-     "why": "You begin with something familiar, then something changes, and the question follows from that. Your advice answers it, with a number and an end date."
+     "why": "First something they already know: the situation. Then what changed: the complication. That is why they understand your question, and your advice is the answer to it. Start with the intern, and they don’t know yet what the intern is for."
     },
     {
      "q": "You’re closing your update on the lab. To which sentence can the management team say yes or no today?",
@@ -783,7 +783,7 @@ export default {
      "why": "They have known for a month that there is something to choose, so the advice can go first. The sentence about last month is better when there are new people at the table: they would miss the reason. Cheaper and closer are your reasons, for afterwards."
     },
     {
-     "q": "Since September there has been a dedicated mechanic at night, as a trial. The management team approved it then, but has heard nothing about it since. You have two minutes and want the trial to go on. Which sentences do you keep? Pick every correct answer.",
+     "q": "In September the management team approved a trial: a dedicated mechanic at night. Since then they have heard nothing about it. You want them to extend the trial today, and you have two minutes. Which sentences do you keep? Select all that apply.",
      "kind": "all",
      "hint": "Cut a sentence and see if they can still choose.",
      "options": [
@@ -798,7 +798,7 @@ export default {
       "“The day shift now borrows him two nights a week.”",
       "“I’m asking you: keep him on nights until March.”"
      ],
-     "why": "One sentence on what they know, one on where it rubs, and your decision. Looking at three ways was solid work, but that choice has been made. The compliment is deserved, but give it to the shift leaders themselves."
+     "why": "They have heard nothing for months, so you first say again what this is about. Then they hear what goes wrong: the day shift borrows him. Now they can decide on your request. How the trial came about and who helped doesn’t change their decision."
     },
     {
      "q": "At your second sentence the finance director asks: “And what will that cost?” All you have is one quote of 8,000 euros. The second comes on Friday. What do you say?",
@@ -1002,21 +1002,21 @@ export default {
      "why": "Rejecting, searching and arriving on time are things anyone knows. ‘Lead time’ and ‘wastes’ sound like ordinary words, and that is exactly why you no longer notice them. On his first day he doesn’t know what you mean by them."
     },
     {
-     "q": "In your recording you hear that you explain the concept with two other technical words. What do you do the second time?",
+     "q": "You explain a technical word to a new colleague and record yourself. You hear that your explanation uses two other technical words. What do you do the second time?",
      "hint": "What does your colleague hear at the moment you say those words?",
      "options": [
       "Explain those two words as well, one after the other",
-      "Swap those two for something the other person knows",
+      "Say something in their place that he already knows",
       "Talk a bit more slowly, so he can think along with you",
       "Move the explanation of those two right to the front"
      ],
-     "answer": "Swap those two for something the other person knows",
-     "why": "Explaining two new words to explain a third costs time and makes it three times as hard. Slowing down doesn’t help if he doesn’t know the words."
+     "answer": "Say something in their place that he already knows",
+     "why": "He doesn’t know those two words either, so he still doesn’t follow you. With something he does know, one sentence is enough. If you explain the two words as well, he has to remember three new things at once."
     }
    ],
    "practice": [
     {
-     "q": "Match each concept to a picture that someone outside the trade already knows.",
+     "q": "A friend who never sets foot in a factory asks what three words from your work mean. You explain each word with something he knows from home. Which picture fits which word?",
      "kind": "match",
      "hint": "For each concept, think of what goes wrong or gets counted.",
      "pairs": [
@@ -1033,7 +1033,7 @@ export default {
        "A full freezer: paid for, not yet eaten"
       ]
      ],
-     "why": "Each picture shows the main thing: the agreed way, the double work and the money that is waiting."
+     "why": "Standard work is one agreed way of working that you keep improving together. Rework is doing something over that wasn’t right the first time. Inventory is paid for but doesn’t bring in anything yet."
     }
    ],
    "situation": {
@@ -1155,7 +1155,7 @@ export default {
      "why": "He has just had the problem himself, so he doesn’t have to take your word for anything. Showing him line 4 is a good idea for later, but he doesn’t work there. And “with 5S” starts from the very word he doesn’t know."
     },
     {
-     "q": "You told Wouter that you want to note the reason for every rejected bag. He asks: “And what am I supposed to do with that?” What is the best answer?",
+     "q": "For every rejected bag you want to know why it was rejected. You tell Wouter, who checks the bags on the line. He asks: “And what am I supposed to do with that?” What is the best answer?",
      "kind": "best",
      "hint": "What does he do differently tomorrow if he nods?",
      "options": [
@@ -1166,7 +1166,7 @@ export default {
      ],
      "answer": "“From now on, tick the reason on this sheet for each rejected bag.”",
      "close": "“It helps us get fewer rejected bags, and that is the aim.”",
-     "why": "His question is about his hands, so he gets an action. The aim is a good second sentence if he asks why he should do it. “Keep a close eye” sounds like a task too, but what does he do with the next bag?"
+     "why": "He wants to know what he has to do himself, and now he can start with the next bag. The aim comes when he asks why. “Keep a close eye” sounds like a task too, but then he doesn’t know what to write down."
     },
     {
      "q": "From Monday the orders come in a day earlier. Wouter works on the line and will not notice anything. What do you tell him?",
@@ -1181,9 +1181,9 @@ export default {
      "why": "Now he knows he can carry on as usual. Give him just the news about the orders, and he has to work out what it means for him. And with “not much for now” he is waiting for something that isn’t coming."
     },
     {
-     "q": "You explain quick changeover to an operator. Which sentences do you keep? Pick all the right ones.",
+     "q": "You want to film an operator while he switches his machine to another product. In one minute you explain what a changeover is and what is going to happen. Which sentences do you keep? Select all that apply.",
      "kind": "all",
-     "hint": "For each sentence, ask: is this what, where or today?",
+     "hint": "Picture him at his machine. At which sentences does he think: and what use is that to me?",
      "options": [
       "“The idea comes from car plants, where they switch within ten minutes.”",
       "“A changeover is the time from the last good part to the first new one.”",
@@ -1196,24 +1196,24 @@ export default {
       "“For you it is that half hour you spend lugging the mould around.”",
       "“Today I will film one changeover, and you work as you always do.”"
      ],
-     "why": "Those are what, where and today. The car plants and your report may well be true and interesting, but they don’t help him with his mould. If he wants to know, he will ask."
+     "why": "He hears what the word means, where he sees it in his own work and what he does today. The car plants and your report may be interesting, but they are no use to him now. If he wants to know, he will ask."
     },
     {
      "q": "You are explaining to a new colleague how to reorder material with a card. Put your three sentences in a good order.",
      "kind": "order",
      "hint": "Start with the sentence that says what the thing is.",
      "items": [
-      "“A card is an order for a new full bin.”",
-      "“A card like that sits at the bottom of the bin with the caps: look, the yellow one.”",
-      "“See it lying there? Then, from today, hang it on the board.”"
+      "“We use a card to order a new full bin.”",
+      "“Look, here is one: that yellow one, at the bottom of the bin with the caps.”",
+      "“When that yellow one shows up, you hang it on the board.”"
      ],
-     "why": "First what it is, then where he sees it, then what he does. Start with the action and he doesn’t know yet what you are talking about."
+     "why": "First he hears what a card is for, then he sees one, and then he knows what to do with it. Start with what he has to do, and he doesn’t know yet what you are talking about."
     }
    ],
    "practice": [
     {
      "q": "You tell an operator what quick changeover is, where the method comes from, how it went on line 4 and how long he spends with his own mould. The minute is up, and you haven’t said what he does today. What do you take out?",
-     "hint": "Go through the pieces: what, where, today. What is left over?",
+     "hint": "Which pieces are about his own machine, or does he need to understand it?",
      "options": [
       "What quick changeover is, and how it went on line 4",
       "Where the method comes from, and his time with the mould",
@@ -1221,7 +1221,7 @@ export default {
       "What quick changeover is, and his time with the mould"
      ],
      "answer": "Where the method comes from, and how it went on line 4",
-     "why": "What, where and today stay in. Line 4 looks like good proof, but he doesn’t work there. His own mould takes time as well, but that is exactly where he sees what it is about."
+     "why": "He needs to know what it is, what he notices of it himself and what he does today. Line 4 looks like good proof, but he doesn’t work there. The time with his own mould is what you keep: it shows him why this is about him."
     }
    ],
    "situation": {
@@ -1252,7 +1252,7 @@ export default {
    "title": "What do they know already?",
    "pre": [
     {
-     "q": "Fatma, an R&D engineer, points at your control chart: “What are those two lines? I really want to understand it.” You don’t know her yet. What do you say first?",
+     "q": "Fatma, an engineer you don’t know yet, points at a chart of measurements you made: “What are those two lines? I really want to understand it.” You don’t want to explain too much or too little. What do you say first?",
      "hint": "Suppose she knows all about it. Now suppose she knows nothing. Which sentence suits both?",
      "options": [
       "“Those lines sit three standard deviations either side of the mean.”",
@@ -1261,7 +1261,7 @@ export default {
       "“They are the limits that the process normally stays inside.”"
      ],
      "answer": "“Have you worked with a chart like this before, or is it your first?”",
-     "why": "Her answer decides where you begin. “They are the limits” is a good answer when one sentence will do, but she really wants to understand it. Start at the beginning, or at standard deviations, and you are guessing what she knows."
+     "why": "You don’t know what she already knows, and her answer decides where you begin. Saying they are limits is fine when she wants a short answer. With standard deviations, or by starting from zero, you are guessing how much she knows."
     }
    ],
    "parts": [
@@ -1431,16 +1431,16 @@ export default {
      "why": "A football corner can go straight in, this one can’t: that is where your picture stops. The other sentences are true too, but football is just the same. They make your explanation longer and don’t stop him getting it wrong."
     },
     {
-     "q": "You are going to explain something new to a colleague using a comparison. Put the steps in a good order.",
+     "q": "You are going to explain something new to a colleague. You use a comparison, such as “stock is a full freezer”. Put the steps in a good order.",
      "kind": "order",
      "hint": "What do you need to know before you choose a picture?",
      "items": [
-      "“Ask what she already knows about it.”",
-      "“Explain at the level that fits her answer.”",
-      "“Say where your picture stops working.”",
-      "“Let her use it on a new case.”"
+      "Ask what she already knows about it",
+      "Explain it at the level that fits her answer",
+      "Say what is not right about your comparison",
+      "Let her apply it to a new case"
      ],
-     "why": "First know where she stands, then explain, mark the edge of the picture and only then let her use it. The other way round she uses a picture that is not yet right."
+     "why": "What she already knows decides how you explain it. No comparison fits completely, so then you say where the difference is. If you only do that after she has applied it, she may already have learned something wrong."
     }
    ],
    "practice": [
@@ -1642,25 +1642,25 @@ export default {
      "why": "That is how he would explain his own proposal. “Cheaper” and “a fine choice” sound fair, but your objection is attached in the same sentence. And being used to it is not why he wants that crew."
     },
     {
-     "q": "You advise two crews. Which sentences name the price of your advice? Pick all the right ones.",
+     "q": "A grid operator is choosing between one crew of fitters for the whole country and two regional crews. You advise two crews and want to be honest about the downside. Which sentences do that? Select all that apply.",
      "kind": "all",
      "hint": "Which sentences are about what you have to give up?",
      "options": [
       "“This costs us two more fitters.”",
-      "“Each fitter does the special work less often.”",
+      "“Each fitter gets less experience with rare faults.”",
       "“Customers in the north wait less long.”",
       "“We have to make two rosters side by side.”",
       "“With one crew we spend half an hour more on the road.”"
      ],
      "answers": [
       "“This costs us two more fitters.”",
-      "“Each fitter does the special work less often.”",
+      "“Each fitter gets less experience with rare faults.”",
       "“We have to make two rosters side by side.”"
      ],
-     "why": "Money, experience and rostering work are what you give up. The extra half hour on the road is a price too, but it belongs to the other option. Mention just that one, and your advice seems to be free."
+     "why": "More fitters, less experience and double the rostering: that is what you give up for two crews. The extra half hour on the road is a downside too, but of the other choice. Mention just that one, and your advice seems to cost nothing."
     },
     {
-     "q": "The director has to choose between one and two crews of engineers. He knows that, he has two minutes, and money has not come up yet. What is the best first sentence?",
+     "q": "The director is about to choose between one and two crews of engineers. Two crews cost more, and he does not know that yet. He has two minutes and wants your advice. What is the best first sentence?",
      "kind": "best",
      "hint": "What does he want to hear before he looks at the clock?",
      "options": [
@@ -1674,7 +1674,7 @@ export default {
      "why": "He gets your advice with the price attached. Without the price it is a good start too, if he already knows the cost. Now he would hear it later anyway, and then it feels like selling. The other two leave him guessing what you want."
     },
     {
-     "q": "You listen back to your round. You named three upsides for your own option and two downsides for the other. What do you do the second time?",
+     "q": "You practise a piece of advice about two options and listen to your recording. For the option you want you name three upsides, for the other two downsides. What do you do the second time?",
      "hint": "How would the supporter of the other option hear this?",
      "options": [
       "Say for both options what they bring and what they cost",
@@ -1683,10 +1683,10 @@ export default {
       "Say up front that you have a preference for the first one"
      ],
      "answer": "Say for both options what they bring and what they cost",
-     "why": "Only then do you compare along the same points. Naming as many upsides looks fair, but he still doesn’t know what your option costs. Announcing a preference is polite, and changes nothing about that."
+     "why": "Now the listener can compare for himself: he hears the same about both. Name three upsides for each, and it looks fair, but he still doesn’t know what your option costs. Saying you have a preference is polite, but doesn’t fill that gap."
     },
     {
-     "q": "You are practising your advice to the director: two crews of engineers instead of one. In your recording you end like this: “So yeah, that’s more or less both sides.” How do you end the second time?",
+     "q": "The director has to choose today: one crew of engineers or two. You advise two and practise what you will say. In your recording you end like this: “So yeah, that’s more or less both sides.” How do you end the second time?",
      "hint": "What should the decision maker do after your last sentence?",
      "options": [
       "“So: two crews cost more, but customers get their power back sooner.”",
@@ -1700,7 +1700,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match each choice to the price that comes with it.",
+     "q": "You give three pieces of advice. With each one you name the downside yourself, so nobody has to ask. Which downside belongs to which advice?",
      "kind": "match",
      "hint": "What do you have to give up to get the choice?",
      "pairs": [
@@ -1717,7 +1717,7 @@ export default {
        "Know-how that leaves the company"
       ]
      ],
-     "why": "Every choice has something you give up for it. Say it yourself and nobody has to ask."
+     "why": "Someone has to make those weekly calls, and that takes hours. A spare machine is paid for, but does nothing until another one fails. If another company does the maintenance, your own people no longer get to know the machines."
     }
    ],
    "situation": {
@@ -1831,7 +1831,7 @@ export default {
      "kind": "all",
      "hint": "Where had the speaker expected something else?",
      "options": [
-      "“This morning I sat in traffic for an hour, a real disaster, and got in late.”",
+      "“I sat in traffic for an hour, a real disaster, and I was late, just as I’d feared.”",
       "“I went to complain about late material. It had been there since six.”",
       "“We had a great morning: three measurements done and time left for coffee.”",
       "“I went to report the printer, and the receptionist turned out to be fixing it herself.”"
@@ -1840,7 +1840,7 @@ export default {
       "“I went to complain about late material. It had been there since six.”",
       "“I went to report the printer, and the receptionist turned out to be fixing it herself.”"
      ],
-     "why": "In these two something went differently from what the speaker thought. “A real disaster” sounds exciting, but that jam does what you expect of a jam. And a great morning is nice for the speaker, only nothing turns."
+     "why": "In these two something went differently from what the speaker thought. “A real disaster” sounds exciting, but the man in the traffic jam saw it coming. And a great morning is nice for the speaker, only nothing in it is a surprise."
     },
     {
      "q": "Dennis waited an hour at a client’s gate because his name wasn’t on the visitor list. He’s telling the planner in his own team. Which sentence is his point?",
@@ -1934,8 +1934,8 @@ export default {
    "title": "Say what you did",
    "pre": [
     {
-     "q": "Your manager asks what you did at your last client. You say: “We tackled the planning and we talked to people a lot.” What does she still not know?",
-     "hint": "She wants to know what she can give you to do next time.",
+     "q": "Your manager wants to decide which work to give you next. She asks what you did at your last client. You say: “We tackled the planning and we talked to people a lot.” What does she miss most?",
+     "hint": "Which word do you use twice, and what does she not hear because of it?",
      "options": [
       "How the team went about it and why it did it that way",
       "Which part of that work was yours, and what came out of it",
@@ -2015,7 +2015,7 @@ export default {
    "said": "What you hear in a talk about your work: “Nice project. But what did you actually do?”",
    "recall": [
     {
-     "q": "Put this answer in the order situation, task, action, result.",
+     "q": "Your manager asks: “Tell me about a job you did well.” You answer in four sentences. Put them in an order she can follow at once.",
      "kind": "order",
      "hint": "First find the sentence that sets the place, then the one about what was asked of you.",
      "items": [
@@ -2024,7 +2024,7 @@ export default {
       "“I counted who came in for a week and put a bell at the second desk.”",
       "“Since then someone steps in, and the queue is shorter.”"
      ],
-     "why": "First the place, then what you had to do, then what you did, then what was different afterwards."
+     "why": "First the situation: she knows where it happened. Then your task: what was asked of you. That is why she understands what you did, the counting and the bell. The result comes last: the shorter queue shows that it helped."
     },
     {
      "q": "You are telling someone about moving the archive in four parts: the situation, your task, what you did and the result. Which sentence is your task?",
@@ -2081,16 +2081,16 @@ export default {
      "why": "She knows how far it is and what you’re still doing. “Most of them” is true, but next week she finds out for herself that one is missing. And whether it’s the person, or that he won’t, you don’t know yet: you’ll hear on Monday."
     },
     {
-     "q": "You are practising the story of a problem you solved for a client. In your one-minute recording you are still describing what state the client was in after forty seconds. What do you change?",
-     "hint": "Which of the four pieces was the question about?",
+     "q": "Someone asks which problem you solved for a client. You practise your one-minute answer. In the recording you are still describing how the client was doing after forty seconds. What do you change?",
+     "hint": "Read again what you were asked.",
      "options": [
-      "I split the minute fairly: four pieces of fifteen seconds",
-      "I cut into the action, because they can still ask about that",
-      "I talk a bit faster, so that the four pieces still fit inside it",
-      "I cut the situation to two sentences and give the action room"
+      "I give the situation, my task, my work and the result equal time",
+      "I shorten what I did, because the other person can still ask",
+      "I talk a bit faster, so that the rest also fits in the minute",
+      "I set the scene in two sentences and mostly tell what I did"
      ],
-     "answer": "I cut the situation to two sentences and give the action room",
-     "why": "The other person wants to know what you did, so that is where most of the time goes. Four equal pieces sounds tidy, but then the place gets as much time as your work. And what you drop from the action is what the question was about."
+     "answer": "I set the scene in two sentences and mostly tell what I did",
+     "why": "The question is about what you solved, so that gets most of the time. Equal parts sounds tidy, but then the situation gets as much time as your work. If your own work is what you cut, the answer to the question is missing."
     }
    ],
    "practice": [
@@ -2514,7 +2514,7 @@ export default {
      "why": "One thing, with a moment and a person. “Will be counted” does have a moment, but nobody knows by whom. Ask everyone, and they all look at someone else. “Pay more attention” will do if you want to set the mood."
     },
     {
-     "q": "An operator told you about a mistake she made herself. You want to use it at the team start. Which sentences really ask her permission? Choose all that apply.",
+     "q": "An operator told you that she had entered an order wrongly. You want to tell her team tomorrow, so they learn from it. Which sentences really ask for her permission? Select all that apply.",
      "kind": "all",
      "hint": "With which sentence can she say no, and does she know what she says yes to?",
      "options": [
@@ -2527,11 +2527,11 @@ export default {
       "“May I tell them tomorrow how that order went wrong, with your name?”",
       "“Shall I mention that wrong order tomorrow without your name? You can say no.”"
      ],
-     "why": "Beforehand, with what you’re going to say, and with room for no. With “something about that order” she doesn’t know what she says yes to. And “that’s okay, right?” sounds like a question, but the decision has been made."
+     "why": "In these two sentences she knows what the team will hear, also about her name, and she can say no. With “something about that order” she doesn’t know what you will tell. “That’s okay, right?” sounds like a question, but you have already decided."
     },
     {
      "q": "You’re telling new colleagues how a delivery went wrong. This is what you know: one order sat for a day, and the customer rang about it twice. Which sentence do you keep?",
-     "hint": "What can you still maintain with the planner in the room?",
+     "hint": "Suppose the customer is listening in. In which sentence would he correct nothing?",
      "options": [
       "“An order didn’t move for a day, and the customer rang at once, angry.”",
       "“An order didn’t move for a day, and the customer had to ring twice.”",
@@ -2539,7 +2539,7 @@ export default {
       "“An order didn’t move for a day, and it nearly cost us the customer.”"
      ],
      "answer": "“An order didn’t move for a day, and the customer had to ring twice.”",
-     "why": "A day and ringing twice: that much you know. “At once, angry” and “nearly cost us” are things you add, and in “for days” one day has grown. They are small steps, and those are the ones the planner hears if he’s in the room."
+     "why": "A day and two calls: that much you know. You don’t know whether the customer was angry or nearly left, and one day is not “days”. Small exaggerations like that make your story more exciting, but anyone who was there will stop believing the rest too."
     },
     {
      "q": "In the meeting you told them about a broken lamp: the box was too empty, so fill them better. Afterwards Hanneke says: “The carrier dropped that box.” What do you do?",
@@ -2742,16 +2742,16 @@ export default {
      "why": "First what they will get, then the point, then room for questions and last your request. That way the sentence that sticks is yours."
     },
     {
-     "q": "In your recording of the toolbox talk you hear, after point three: “Yeah, er, so that’s that. Questions?” What do you change the second time?",
+     "q": "You practise a talk for fitters. From Monday you want them to do something differently. In your recording you hear, after point three: “Yeah, er, so that’s that. Questions?” How do you end the second time?",
      "hint": "What will the fitters walk out with?",
      "options": [
-      "End on your request, with who does what and by when",
-      "End on your three points, summed up in one sentence",
-      "End on the questions, because then nothing is left open",
-      "End on a thank you, because after three points they want to go"
+      "On your request: who does what, and from when",
+      "On your three points, summed up in one line",
+      "On their questions, because then nothing is left open",
+      "On a thank you, because after three points they want to go"
      ],
-     "answer": "End on your request, with who does what and by when",
-     "why": "A summary helps people remember, but the crew still doesn’t know what changes today. Take questions before your close. Otherwise they walk out with the answer to the last question, and not with your request."
+     "answer": "On your request: who does what, and from when",
+     "why": "What they hear last is what they take with them. So that should be your request. A summary helps them remember, but doesn’t say what they do on Monday. Take questions just before your close, or they remember those questions and not your request."
     }
    ],
    "practice": [
@@ -2972,7 +2972,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Which bridge fits which step? Match them.",
+     "q": "In a presentation you want your audience to hear what is coming. So you say a short line between two parts. Which line fits which step?",
      "kind": "match",
      "hint": "Which sentence looks back at something you see, and which at something you know?",
      "pairs": [
@@ -2989,7 +2989,7 @@ export default {
        "“Those were the three. Now my request.”"
       ]
      ],
-     "why": "Each bridge names what is done and opens what comes: from seeing to explaining, from explaining to acting, from acting to asking."
+     "why": "Each line closes the last part and opens the next. After the problem you ask what causes it, after the cause what to do about it, and after your last point you say what you want from your audience."
     },
     {
      "q": "A friend is showing you round his new house. In the kitchen he says: “No cooking goes on here.” Then he wants to go upstairs. Which sentence connects the kitchen with upstairs?",
@@ -3179,16 +3179,16 @@ export default {
      "why": "You take her worry seriously, make the trial small and ask for your step. “It isn’t that bad” ends with the same question, but starts by telling her she’s wrong. Measuring first is fair if you have no answer, but here you have one."
     },
     {
-     "q": "Twenty seconds into your pitch you notice you are still telling him how you worked it all out. He looks at his watch. What do you do?",
+     "q": "You have one minute to win someone over to your idea. After twenty seconds you are still telling him how you worked it all out, and he looks at his watch. What do you do?",
      "hint": "What does he need in order to say yes or no in a moment?",
      "options": [
-      "Go to your solution, and then explain that step by step",
-      "First give the one figure in your pitch that was hard to find",
-      "Go to what he will notice, and then to what you ask of him",
-      "Ask whether he would rather carry on some other time"
+      "You go on to your solution and explain it step by step",
+      "You first give the figure behind your idea that took longest",
+      "You say what he will notice and then what you ask of him",
+      "You ask whether he would rather carry on some other time"
      ],
-     "answer": "Go to what he will notice, and then to what you ask of him",
-     "why": "How you worked it out can wait until he asks. Your solution step by step is the next long explanation, and he was looking at his watch already. Another time is polite, but then you haven’t made your request."
+     "answer": "You say what he will notice and then what you ask of him",
+     "why": "What he will notice gets his attention back, and with your request he can choose. Your solution step by step is another long explanation. Suggesting another time is polite, but then he still doesn’t know what you want from him."
     }
    ],
    "practice": [

@@ -135,16 +135,16 @@ export default {
           why: 'First what they will get, then the point, then room for questions and last your request. That way the sentence that sticks is yours.',
         },
         {
-          q: 'In your recording of the toolbox talk you hear, after point three: “Yeah, er, so that’s that. Questions?” What do you change the second time?',
+          q: 'You practise a talk for fitters. From Monday you want them to do something differently. In your recording you hear, after point three: “Yeah, er, so that’s that. Questions?” How do you end the second time?',
           hint: 'What will the fitters walk out with?',
           options: [
-            'End on your request, with who does what and by when',
-            'End on your three points, summed up in one sentence',
-            'End on the questions, because then nothing is left open',
-            'End on a thank you, because after three points they want to go',
+            'On your request: who does what, and from when',
+            'On your three points, summed up in one line',
+            'On their questions, because then nothing is left open',
+            'On a thank you, because after three points they want to go',
           ],
-          answer: 'End on your request, with who does what and by when',
-          why: 'A summary helps people remember, but the crew still doesn’t know what changes today. Take questions before your close. Otherwise they walk out with the answer to the last question, and not with your request.',
+          answer: 'On your request: who does what, and from when',
+          why: 'What they hear last is what they take with them. So that should be your request. A summary helps them remember, but doesn’t say what they do on Monday. Take questions just before your close, or they remember those questions and not your request.',
         },
       ],
       practice: [
@@ -325,7 +325,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which bridge fits which step? Match them.',
+          q: 'In a presentation you want your audience to hear what is coming. So you say a short line between two parts. Which line fits which step?',
           kind: 'match',
           hint: 'Which sentence looks back at something you see, and which at something you know?',
           pairs: [
@@ -333,7 +333,7 @@ export default {
             ['From the cause to your proposal', '“Now we know that. What do we do about it?”'],
             ['From your last point to your close', '“Those were the three. Now my request.”'],
           ],
-          why: 'Each bridge names what is done and opens what comes: from seeing to explaining, from explaining to acting, from acting to asking.',
+          why: 'Each line closes the last part and opens the next. After the problem you ask what causes it, after the cause what to do about it, and after your last point you say what you want from your audience.',
         },
         {
           q: 'A friend is showing you round his new house. In the kitchen he says: “No cooking goes on here.” Then he wants to go upstairs. Which sentence connects the kitchen with upstairs?',
@@ -501,16 +501,16 @@ export default {
           why: 'You take her worry seriously, make the trial small and ask for your step. “It isn’t that bad” ends with the same question, but starts by telling her she’s wrong. Measuring first is fair if you have no answer, but here you have one.',
         },
         {
-          q: 'Twenty seconds into your pitch you notice you are still telling him how you worked it all out. He looks at his watch. What do you do?',
+          q: 'You have one minute to win someone over to your idea. After twenty seconds you are still telling him how you worked it all out, and he looks at his watch. What do you do?',
           hint: 'What does he need in order to say yes or no in a moment?',
           options: [
-            'Go to your solution, and then explain that step by step',
-            'First give the one figure in your pitch that was hard to find',
-            'Go to what he will notice, and then to what you ask of him',
-            'Ask whether he would rather carry on some other time',
+            'You go on to your solution and explain it step by step',
+            'You first give the figure behind your idea that took longest',
+            'You say what he will notice and then what you ask of him',
+            'You ask whether he would rather carry on some other time',
           ],
-          answer: 'Go to what he will notice, and then to what you ask of him',
-          why: 'How you worked it out can wait until he asks. Your solution step by step is the next long explanation, and he was looking at his watch already. Another time is polite, but then you haven’t made your request.',
+          answer: 'You say what he will notice and then what you ask of him',
+          why: 'What he will notice gets his attention back, and with your request he can choose. Your solution step by step is another long explanation. Suggesting another time is polite, but then he still doesn’t know what you want from him.',
         },
       ],
       practice: [

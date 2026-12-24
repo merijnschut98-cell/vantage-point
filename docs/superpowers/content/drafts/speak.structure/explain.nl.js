@@ -127,21 +127,21 @@ export default {
           why: 'Afkeuren, zoeken en op tijd komen kent iedereen. ‘Doorlooptijd’ en ‘verspillingen’ klinken als gewone woorden, en juist daarom vallen ze jou niet meer op. Op zijn eerste dag weet hij nog niet wat jij ermee bedoelt.',
         },
         {
-          q: 'In je opname hoor je dat je het begrip uitlegt met twee andere vakwoorden. Wat doe je de tweede keer?',
+          q: 'Je legt een nieuwe collega een vakwoord uit en neemt jezelf op. Je hoort dat je in je uitleg twee andere vakwoorden gebruikt. Wat doe je de tweede keer?',
           hint: 'Wat hoort de collega op het moment dat jij die woorden zegt?',
           options: [
             'Je legt die twee termen er ook bij uit, een voor een',
-            'Je vervangt die twee door iets wat de ander al kent',
+            'Je zegt in plaats daarvan iets wat hij al kent',
             'Je zegt die vakwoorden langzamer, zodat hij kan meedenken',
             'Je zet de uitleg van die twee woorden helemaal vooraan',
           ],
-          answer: 'Je vervangt die twee door iets wat de ander al kent',
-          why: 'Twee nieuwe woorden uitleggen om een derde uit te leggen kost tijd en maakt het drie keer zo moeilijk. Langzamer helpt niet als hij de woorden niet kent.',
+          answer: 'Je zegt in plaats daarvan iets wat hij al kent',
+          why: 'Hij kent die twee woorden ook niet, dus hij snapt je uitleg nog steeds niet. Met iets wat hij wel kent, heeft hij genoeg aan één zin. Leg je de twee woorden er ook bij uit, dan moet hij drie nieuwe dingen tegelijk onthouden.',
         },
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan een beeld dat iemand van buiten het vak al kent.',
+          q: 'Een vriend die nooit in een fabriek komt, vraagt wat drie woorden uit jouw werk betekenen. Je legt elk woord uit met iets wat hij van thuis kent. Welk beeld past bij welk woord?',
           kind: 'match',
           hint: 'Bedenk bij elk begrip wat er misgaat of wordt geteld.',
           pairs: [
@@ -149,7 +149,7 @@ export default {
             ['Herstelwerk', 'Een mail die je nog een keer moet sturen'],
             ['Voorraad', 'Een volle vriezer: betaald, nog niet gegeten'],
           ],
-          why: 'Elk beeld laat het belangrijkste zien: de vaste manier, het dubbele werk en het geld dat wacht.',
+          why: 'Standaardwerk is een vaste manier van werken, die je samen steeds beter maakt. Herstelwerk is iets overdoen wat de eerste keer niet goed was. Voorraad is betaald, maar levert nog niets op.',
         },
       ],
       situation: {
@@ -252,7 +252,7 @@ export default {
           why: 'Hij heeft het probleem net zelf gehad, dus hij hoeft niets te geloven. Lijn 4 laten zien is een goed idee voor later, maar daar werkt hij niet. En “met 5S” begint bij het woord dat hij juist niet kent.',
         },
         {
-          q: 'Je hebt Wouter uitgelegd dat jullie per afgekeurde zak de reden willen noteren. Hij vraagt: “En wat moet ik daarmee?” Wat is het beste antwoord?',
+          q: 'Je wilt van elke afgekeurde zak weten waarom hij is afgekeurd. Je vertelt dat aan Wouter, die de zakken aan de lijn controleert. Hij vraagt: “En wat moet ik daarmee?” Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wat doet hij morgen anders als hij knikt?',
           options: [
@@ -263,7 +263,7 @@ export default {
           ],
           answer: '“Streep vanaf nu bij elke afgekeurde zak de reden op dit blad aan.”',
           close: '“Het helpt ons om minder zakken weg te gooien, dat is het doel.”',
-          why: 'Zijn vraag gaat over zijn handen, dus krijgt hij een handeling. Het doel is een goede tweede zin, als hij vraagt waarom hij het moet doen. “Let er goed op” klinkt ook als een taak, maar wat doet hij dan met de volgende zak?',
+          why: 'Hij wil weten wat hij zelf moet doen, en nu kan hij bij de volgende zak beginnen. Het doel vertel je als hij vraagt waarom. “Let er goed op” klinkt ook als een taak, maar dan weet hij niet wat hij moet opschrijven.',
         },
         {
           q: 'De planning verandert vanaf maandag: de orders komen een dag eerder binnen. Wouter staat aan de lijn en merkt er niets van. Wat zeg je tegen hem?',
@@ -278,39 +278,39 @@ export default {
           why: 'Nu weet hij dat hij gewoon kan doorwerken. Vertel je alleen het nieuws over de orders, dan moet hij zelf bedenken wat dat voor hem betekent. En met “voorlopig weinig” wacht hij op iets wat niet komt.',
         },
         {
-          q: 'Je legt kort omstellen uit aan een operator. Welke zinnen houd je? Kies alle juiste antwoorden.',
+          q: 'Je wilt een operator filmen terwijl hij zijn machine ombouwt voor een ander product. In een minuut leg je uit wat omstellen is en wat er gaat gebeuren. Welke zinnen houd je? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Zeg bij elke zin: is dit wat, waar of vandaag?',
+          hint: 'Stel je hem voor aan zijn machine. Bij welke zinnen denkt hij: en wat heb ik daaraan?',
           options: [
             '“Het idee komt uit autofabrieken, daar wisselen ze binnen tien minuten.”',
             '“Omstellen is de tijd tussen het laatste goede stuk en het eerste nieuwe.”',
             '“We filmen het omstellen op vier lijnen, voor mijn verslag in maart.”',
             '“Bij jou is dat het half uur dat je met de matrijs aan het sjouwen bent.”',
-            '“Vandaag film ik één wissel van jou, en je werkt gewoon zoals altijd.”',
+            '“Vandaag film ik jou één keer, en je werkt gewoon zoals altijd.”',
           ],
           answers: [
             '“Omstellen is de tijd tussen het laatste goede stuk en het eerste nieuwe.”',
             '“Bij jou is dat het half uur dat je met de matrijs aan het sjouwen bent.”',
-            '“Vandaag film ik één wissel van jou, en je werkt gewoon zoals altijd.”',
+            '“Vandaag film ik jou één keer, en je werkt gewoon zoals altijd.”',
           ],
-          why: 'Dat zijn wat, waar en vandaag. De autofabrieken en je verslag kunnen best waar en interessant zijn, maar ze helpen hem niet bij zijn matrijs. Wil hij het weten, dan vraagt hij het.',
+          why: 'Hij hoort wat het woord betekent, waar hij het in zijn eigen werk ziet en wat hij vandaag doet. De autofabrieken en je verslag zijn misschien interessant, maar daar kan hij nu niets mee. Als hij het wil weten, vraagt hij het wel.',
         },
         {
           q: 'Je legt een nieuwe collega uit hoe je met een kaartje materiaal bijbestelt. Zet je drie zinnen in een goede volgorde.',
           kind: 'order',
           hint: 'Begin met de zin die uitlegt wat het ding is.',
           items: [
-            '“Een kaartje is een bestelling voor een nieuwe volle bak.”',
-            '“Zo’n kaartje zit onder in de bak met de doppen: kijk, dat gele.”',
-            '“Zie je het daar liggen? Hang het dan vanaf vandaag op het bord.”',
+            '“Met een kaartje bestellen we een nieuwe volle bak.”',
+            '“Kijk, hier zit er zo een: dat gele, onder in de bak met de doppen.”',
+            '“Komt dat gele bij jou tevoorschijn? Hang het dan op het bord.”',
           ],
-          why: 'Eerst wat het is, dan waar hij het ziet, dan wat hij doet. Met de handeling voorop weet hij nog niet waarover je het hebt.',
+          why: 'Eerst hoort hij waar een kaartje voor is, dan ziet hij er een, en dan weet hij wat hij ermee doet. Begin je met wat hij moet doen, dan weet hij nog niet waar je het over hebt.',
         },
       ],
       practice: [
         {
           q: 'Je vertelt een operator wat snel omstellen is, waar de methode vandaan komt, hoe het op lijn 4 ging en hoe lang hij zelf met zijn matrijs bezig is. De minuut is om, en wat hij vandaag doet, heb je nog niet gezegd. Wat haal je eruit?',
-          hint: 'Loop de stukken langs: wat, waar, vandaag. Wat houd je over?',
+          hint: 'Welke stukken gaan over zijn eigen machine of heeft hij nodig om die te begrijpen?',
           options: [
             'Wat snel omstellen is, en hoe het op lijn 4 ging',
             'De herkomst van de methode, en zijn tijd met de matrijs',
@@ -318,7 +318,7 @@ export default {
             'Wat snel omstellen is, en zijn tijd met de matrijs',
           ],
           answer: 'De herkomst van de methode, en hoe het op lijn 4 ging',
-          why: 'Wat, waar en vandaag blijven staan. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. Zijn eigen matrijs kost ook tijd, alleen ziet hij daaraan juist waar het om gaat.',
+          why: 'Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. De tijd met zijn eigen matrijs houd je juist: daaraan ziet hij waarom het over hem gaat.',
         },
       ],
       situation: {
@@ -343,16 +343,16 @@ export default {
       title: 'Wat weet hij al?',
       pre: [
         {
-          q: 'Fatma, R&D-engineer, wijst naar jouw regelkaart: “Wat zijn die twee lijnen? Ik wil het echt snappen.” Jij kent haar nog niet. Wat zeg je het eerst?',
+          q: 'Fatma, een engineer die je nog niet kent, wijst naar een grafiek met metingen die jij hebt gemaakt: “Wat zijn die twee lijnen? Ik wil het echt snappen.” Je wilt haar niet te veel of te weinig uitleggen. Wat zeg je het eerst?',
           hint: 'Stel dat ze er alles van weet. En stel dat ze er niets van weet. Welke zin past bij allebei?',
           options: [
             '“Die lijnen liggen op drie standaardafwijkingen van het gemiddelde.”',
             '“Ik begin bij het begin: de ene meting is de andere niet.”',
-            '“Heb je vaker met zo’n kaart gewerkt, of is dit de eerste keer?”',
+            '“Heb je vaker met zo’n grafiek gewerkt, of is dit de eerste keer?”',
             '“Het zijn de grenzen waarbinnen het proces normaal gesproken blijft.”',
           ],
-          answer: '“Heb je vaker met zo’n kaart gewerkt, of is dit de eerste keer?”',
-          why: 'Haar antwoord bepaalt waar je begint. “Het zijn de grenzen” is een goed antwoord als één zin genoeg is, maar zij wil het echt snappen. Begin je bij het begin of bij standaardafwijkingen, dan gok je wat ze al weet.',
+          answer: '“Heb je vaker met zo’n grafiek gewerkt, of is dit de eerste keer?”',
+          why: 'Je weet niet wat ze al kent, en haar antwoord bepaalt waar je begint. Zeggen dat het grenzen zijn is goed als ze een kort antwoord wil. Met standaardafwijkingen of een begin bij nul gok je hoeveel ze al weet.',
         },
       ],
       parts: [
@@ -503,16 +503,16 @@ export default {
           why: 'Een voetbalcorner mag er direct in, deze niet: daar houdt je beeld op. De andere zinnen kloppen ook, maar zo gaat het bij voetbal net zo. Ze maken je uitleg langer en houden hem niet tegen bij wat hij verkeerd zou denken.',
         },
         {
-          q: 'Je gaat een collega iets nieuws uitleggen met een vergelijking. Zet de stappen in een goede volgorde.',
+          q: 'Je gaat een collega iets nieuws uitleggen. Dat doe je met een vergelijking, zoals “voorraad is een volle vriezer”. Zet de stappen in een goede volgorde.',
           kind: 'order',
           hint: 'Wat moet je weten voordat je een beeld kiest?',
           items: [
-            '“Vraag wat ze er al van weet.”',
-            '“Leg uit op het niveau dat bij haar antwoord past.”',
-            '“Zeg erbij waar je beeld ophoudt.”',
-            '“Laat haar het gebruiken op een nieuw geval.”',
+            'Vraag wat ze er al van weet',
+            'Leg het uit op het niveau dat bij haar antwoord past',
+            'Zeg erbij wat er aan je vergelijking niet klopt',
+            'Laat haar het toepassen op een nieuw geval',
           ],
-          why: 'Eerst weten waar ze staat, dan uitleggen, het beeld begrenzen en pas dan laten gebruiken. Andersom gebruikt ze een beeld dat nog niet klopt.',
+          why: 'Wat ze al weet, bepaalt hoe je het uitlegt. Geen vergelijking klopt helemaal, dus zeg je daarna waar het verschil zit. Doe je dat pas nadat ze het heeft toegepast, dan heeft ze misschien al iets verkeerds geleerd.',
         },
       ],
       practice: [
@@ -674,25 +674,25 @@ export default {
           why: 'Zo zou hij zijn eigen voorstel uitleggen. “Goedkoper” en “prima keuze” klinken eerlijk, maar in dezelfde zin zit jouw bezwaar er al aan vast. En gewenning is niet waarom hij die ploeg wil.',
         },
         {
-          q: 'Je adviseert twee ploegen. Welke zinnen noemen de prijs van jouw advies? Kies alle juiste antwoorden.',
+          q: 'Een netbeheerder kiest tussen één ploeg monteurs voor het hele land en twee ploegen met elk een eigen regio. Jij adviseert twee ploegen en wilt eerlijk zeggen wat daar het nadeel van is. Welke zinnen doen dat? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Welke zinnen gaan over wat je moet inleveren?',
           options: [
             '“Dit kost ons twee monteurs extra.”',
-            '“Elke monteur doet het bijzondere werk minder vaak.”',
+            '“Elke monteur krijgt minder ervaring met zeldzame storingen.”',
             '“Klanten in het noorden wachten korter.”',
             '“We moeten twee roosters naast elkaar gaan maken.”',
             '“Met één ploeg zijn we een half uur langer onderweg.”',
           ],
           answers: [
             '“Dit kost ons twee monteurs extra.”',
-            '“Elke monteur doet het bijzondere werk minder vaak.”',
+            '“Elke monteur krijgt minder ervaring met zeldzame storingen.”',
             '“We moeten twee roosters naast elkaar gaan maken.”',
           ],
-          why: 'Geld, ervaring en roosterwerk zijn wat je ervoor inlevert. Het half uur langer rijden is ook een prijs, maar die hoort bij de andere optie. Noem je alleen die, dan lijkt jouw advies gratis.',
+          why: 'Meer monteurs, minder ervaring en dubbel roosterwerk: dat lever je in voor twee ploegen. Het half uur langer rijden is ook een nadeel, maar van de andere keuze. Noem je alleen dat, dan lijkt het alsof jouw advies niets kost.',
         },
         {
-          q: 'De directeur moet kiezen tussen één en twee ploegen monteurs. Dat weet hij, hij heeft twee minuten, en over geld is nog niet gesproken. Wat is de beste eerste zin?',
+          q: 'De directeur kiest zo tussen één en twee ploegen monteurs. Twee ploegen kosten meer, en dat weet hij nog niet. Hij heeft twee minuten en wil jouw advies. Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Wat wil hij horen voordat hij op de klok kijkt?',
           options: [
@@ -706,7 +706,7 @@ export default {
           why: 'Hij krijgt je advies met de prijs erbij. Zonder die prijs is het ook een goed begin, als hij de kosten al kent. Nu hoort hij ze later alsnog, en dan voelt het als verkopen. De andere twee laten hem raden wat jij wilt.',
         },
         {
-          q: 'Je luistert je ronde terug. Voor je eigen optie noem je drie voordelen, voor de andere twee nadelen. Wat doe je de tweede keer?',
+          q: 'Je oefent een advies over twee opties en luistert je opname terug. Voor de optie die jij wilt noem je drie voordelen, voor de andere twee nadelen. Wat doe je de tweede keer?',
           hint: 'Hoe zou de voorstander van de andere optie dit horen?',
           options: [
             'Je noemt bij beide opties wat ze opleveren en wat ze kosten',
@@ -715,10 +715,10 @@ export default {
             'Je zegt vooraf dat je zelf een voorkeur hebt voor de eerste',
           ],
           answer: 'Je noemt bij beide opties wat ze opleveren en wat ze kosten',
-          why: 'Alleen dan vergelijk je langs dezelfde punten. Evenveel voordelen noemen lijkt eerlijk, maar dan weet hij nog steeds niet wat jouw optie kost. Een voorkeur melden is netjes, en verandert daar niets aan.',
+          why: 'Nu kan de luisteraar zelf vergelijken: hij hoort van beide hetzelfde. Noem je van beide drie voordelen, dan lijkt dat eerlijk, maar weet hij nog niet wat jouw optie kost. Zeggen dat je een voorkeur hebt is netjes, maar vult dat gat niet.',
         },
         {
-          q: 'Je oefent je advies aan de directeur: twee ploegen monteurs in plaats van één. In je opname eindig je zo: “Dus ja, dat zijn zo’n beetje de twee kanten.” Hoe eindig je de tweede keer?',
+          q: 'De directeur moet vandaag kiezen: één ploeg monteurs of twee. Jij adviseert er twee en oefent wat je gaat zeggen. In je opname eindig je zo: “Dus ja, dat zijn zo’n beetje de twee kanten.” Hoe eindig je de tweede keer?',
           hint: 'Wat moet de beslisser na je laatste zin doen?',
           options: [
             '“Dus: twee ploegen zijn duurder, maar klanten hebben eerder stroom.”',
@@ -732,7 +732,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke keuze aan de prijs die erbij hoort.',
+          q: 'Je geeft drie adviezen. Bij elk advies zeg je zelf wat het nadeel is, zodat niemand ernaar hoeft te vragen. Welk nadeel hoort bij welk advies?',
           kind: 'match',
           hint: 'Wat moet je inleveren om de keuze te krijgen?',
           pairs: [
@@ -740,7 +740,7 @@ export default {
             ['Een reservemachine kopen', 'Geld dat stilstaat tot de storing'],
             ['Onderhoud uitbesteden', 'Kennis die het bedrijf verlaat'],
           ],
-          why: 'Elke keuze heeft iets wat je ervoor opgeeft. Zeg het er zelf bij, dan hoeft niemand ernaar te vragen.',
+          why: 'Elke week bellen moet iemand doen, en dat kost uren. Een reservemachine is betaald, maar doet niets tot er een andere uitvalt. Doet een ander bedrijf het onderhoud, dan leren je eigen mensen de machines niet meer kennen.',
         },
       ],
       situation: {

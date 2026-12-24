@@ -49,6 +49,19 @@ export function guessSteps(t, q, value) {
     h('li', { class: 'guess-step answer' }, h('span', { class: 'muted' }, t('quizGuessRight')), ' ', h('b', {}, c.answer)));
 }
 
+// What the review adds per kind: the runner-up, how many ticks were right,
+// the typo, the wrong places and the wrong pairs.
+export function kindDetail(t, q, value, ok) {
+  const g = grade(q, value);
+  const note = (text) => h('p', { class: 'small review-detail' }, text);
+  if (g.kind === 'best') return note(t('reviewAlso', q.close));
+  if (g.kind === 'all' && !g.exact) return note(t('reviewAllScore', g.right, g.total, g.wrong));
+  if (g.kind === 'gap' && g.typo) return note(t('reviewTypo', g.spelled));
+  if (g.kind === 'order' && !ok) return note(t('reviewOrderWrong', g.wrongAt.length));
+  if (g.kind === 'match' && !ok) return note(t('reviewMatchWrong', g.wrongLeft.join(', ')));
+  return null;
+}
+
 // termsOf(question): the terms of the question's lesson, for the hint.
 // onePass (level and topic tests): one pass, no hint, no back, no retry
 // passes; the review ends the quiz.
@@ -181,19 +194,6 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
       hp.btn || backBtn || skip || flagBtn(q) ? h('div', { class: 'quiz-actions' }, quietRow(hp.btn, backBtn, skip, flagBtn(q))) : null);
   }
 
-  // What the review adds per kind: the runner-up, how many ticks were right,
-  // the typo, the wrong places and the wrong pairs.
-  function kindDetail(q, value, ok) {
-    const g = grade(q, value);
-    const note = (text) => h('p', { class: 'small review-detail' }, text);
-    if (g.kind === 'best') return note(t('reviewAlso', q.close));
-    if (g.kind === 'all' && !g.exact) return note(t('reviewAllScore', g.right, g.total, g.wrong));
-    if (g.kind === 'gap' && g.typo) return note(t('reviewTypo', g.spelled));
-    if (g.kind === 'order' && !ok) return note(t('reviewOrderWrong', g.wrongAt.length));
-    if (g.kind === 'match' && !ok) return note(t('reviewMatchWrong', g.wrongLeft.join(', ')));
-    return null;
-  }
-
   function reviewCard() {
     // a flagged question ("Klopt niet") is not a miss: it is left out of the score
     const misses = lastPass.filter((x) => !x.ok && !(flag && flag.isFlagged(x.q))).length;
@@ -215,7 +215,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
         hinted ? h('p', { class: 'hint-mark small' }, t('hintUsed')) : null,
         'guess' in q ? guessSteps(t, q, value) : [
           ok ? null : h('p', { class: 'small' }, t('quizYours', shown(q, value))),
-          kindDetail(q, value, ok),
+          kindDetail(t, q, value, ok),
           answerNode(q)],
         h('p', { class: 'muted small' }, q.why),
         flagBtn(q, true)))),

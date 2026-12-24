@@ -54,7 +54,8 @@ function typing(doc, e) {
 const placeNow = (c) => (typeof getComputedStyle !== 'function' || c.classList.contains('card-turn-out') || c.classList.contains('card-turn-in') ? '' : getComputedStyle(c).transform || '');
 const restart = (c, cls) => { c.classList.remove(cls); void c.offsetWidth; c.classList.add(cls); };
 
-export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis = 'y', skip, surface = null, tip = null } = {}) {
+// lockText(i): what the hint of a locked card says, when it is not an open question.
+export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis = 'y', skip, surface = null, tip = null, lockText = null } = {}) {
   const t = app.t;
   const reduced = reducedMotion();
   const sideways = axis === 'x';
@@ -157,7 +158,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis 
   function block() {
     unblock();
     cards[cur].classList.add('reel-blocked');
-    hint.textContent = t('reelAnswerFirst');
+    hint.textContent = (lockText && lockText(cur)) || t('reelAnswerFirst');
     blockTimer = setTimeout(unblock, BLOCK_MS);
   }
 

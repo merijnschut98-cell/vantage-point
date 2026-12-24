@@ -77,7 +77,7 @@ export default {
           kind: 'all',
           hint: 'Where had the speaker expected something else?',
           options: [
-            '“This morning I sat in traffic for an hour, a real disaster, and got in late.”',
+            '“I sat in traffic for an hour, a real disaster, and I was late, just as I’d feared.”',
             '“I went to complain about late material. It had been there since six.”',
             '“We had a great morning: three measurements done and time left for coffee.”',
             '“I went to report the printer, and the receptionist turned out to be fixing it herself.”',
@@ -86,7 +86,7 @@ export default {
             '“I went to complain about late material. It had been there since six.”',
             '“I went to report the printer, and the receptionist turned out to be fixing it herself.”',
           ],
-          why: 'In these two something went differently from what the speaker thought. “A real disaster” sounds exciting, but that jam does what you expect of a jam. And a great morning is nice for the speaker, only nothing turns.',
+          why: 'In these two something went differently from what the speaker thought. “A real disaster” sounds exciting, but the man in the traffic jam saw it coming. And a great morning is nice for the speaker, only nothing in it is a surprise.',
         },
         {
           q: 'Dennis waited an hour at a client’s gate because his name wasn’t on the visitor list. He’s telling the planner in his own team. Which sentence is his point?',
@@ -174,8 +174,8 @@ export default {
       title: 'Say what you did',
       pre: [
         {
-          q: 'Your manager asks what you did at your last client. You say: “We tackled the planning and we talked to people a lot.” What does she still not know?',
-          hint: 'She wants to know what she can give you to do next time.',
+          q: 'Your manager wants to decide which work to give you next. She asks what you did at your last client. You say: “We tackled the planning and we talked to people a lot.” What does she miss most?',
+          hint: 'Which word do you use twice, and what does she not hear because of it?',
           options: [
             'How the team went about it and why it did it that way',
             'Which part of that work was yours, and what came out of it',
@@ -240,7 +240,7 @@ export default {
       said: 'What you hear in a talk about your work: “Nice project. But what did you actually do?”',
       recall: [
         {
-          q: 'Put this answer in the order situation, task, action, result.',
+          q: 'Your manager asks: “Tell me about a job you did well.” You answer in four sentences. Put them in an order she can follow at once.',
           kind: 'order',
           hint: 'First find the sentence that sets the place, then the one about what was asked of you.',
           items: [
@@ -249,7 +249,7 @@ export default {
             '“I counted who came in for a week and put a bell at the second desk.”',
             '“Since then someone steps in, and the queue is shorter.”',
           ],
-          why: 'First the place, then what you had to do, then what you did, then what was different afterwards.',
+          why: 'First the situation: she knows where it happened. Then your task: what was asked of you. That is why she understands what you did, the counting and the bell. The result comes last: the shorter queue shows that it helped.',
         },
         {
           q: 'You are telling someone about moving the archive in four parts: the situation, your task, what you did and the result. Which sentence is your task?',
@@ -306,16 +306,16 @@ export default {
           why: 'She knows how far it is and what you’re still doing. “Most of them” is true, but next week she finds out for herself that one is missing. And whether it’s the person, or that he won’t, you don’t know yet: you’ll hear on Monday.',
         },
         {
-          q: 'You are practising the story of a problem you solved for a client. In your one-minute recording you are still describing what state the client was in after forty seconds. What do you change?',
-          hint: 'Which of the four pieces was the question about?',
+          q: 'Someone asks which problem you solved for a client. You practise your one-minute answer. In the recording you are still describing how the client was doing after forty seconds. What do you change?',
+          hint: 'Read again what you were asked.',
           options: [
-            'I split the minute fairly: four pieces of fifteen seconds',
-            'I cut into the action, because they can still ask about that',
-            'I talk a bit faster, so that the four pieces still fit inside it',
-            'I cut the situation to two sentences and give the action room',
+            'I give the situation, my task, my work and the result equal time',
+            'I shorten what I did, because the other person can still ask',
+            'I talk a bit faster, so that the rest also fits in the minute',
+            'I set the scene in two sentences and mostly tell what I did',
           ],
-          answer: 'I cut the situation to two sentences and give the action room',
-          why: 'The other person wants to know what you did, so that is where most of the time goes. Four equal pieces sounds tidy, but then the place gets as much time as your work. And what you drop from the action is what the question was about.',
+          answer: 'I set the scene in two sentences and mostly tell what I did',
+          why: 'The question is about what you solved, so that gets most of the time. Equal parts sounds tidy, but then the situation gets as much time as your work. If your own work is what you cut, the answer to the question is missing.',
         },
       ],
       practice: [
@@ -666,7 +666,7 @@ export default {
           why: 'One thing, with a moment and a person. “Will be counted” does have a moment, but nobody knows by whom. Ask everyone, and they all look at someone else. “Pay more attention” will do if you want to set the mood.',
         },
         {
-          q: 'An operator told you about a mistake she made herself. You want to use it at the team start. Which sentences really ask her permission? Choose all that apply.',
+          q: 'An operator told you that she had entered an order wrongly. You want to tell her team tomorrow, so they learn from it. Which sentences really ask for her permission? Select all that apply.',
           kind: 'all',
           hint: 'With which sentence can she say no, and does she know what she says yes to?',
           options: [
@@ -679,11 +679,11 @@ export default {
             '“May I tell them tomorrow how that order went wrong, with your name?”',
             '“Shall I mention that wrong order tomorrow without your name? You can say no.”',
           ],
-          why: 'Beforehand, with what you’re going to say, and with room for no. With “something about that order” she doesn’t know what she says yes to. And “that’s okay, right?” sounds like a question, but the decision has been made.',
+          why: 'In these two sentences she knows what the team will hear, also about her name, and she can say no. With “something about that order” she doesn’t know what you will tell. “That’s okay, right?” sounds like a question, but you have already decided.',
         },
         {
           q: 'You’re telling new colleagues how a delivery went wrong. This is what you know: one order sat for a day, and the customer rang about it twice. Which sentence do you keep?',
-          hint: 'What can you still maintain with the planner in the room?',
+          hint: 'Suppose the customer is listening in. In which sentence would he correct nothing?',
           options: [
             '“An order didn’t move for a day, and the customer rang at once, angry.”',
             '“An order didn’t move for a day, and the customer had to ring twice.”',
@@ -691,7 +691,7 @@ export default {
             '“An order didn’t move for a day, and it nearly cost us the customer.”',
           ],
           answer: '“An order didn’t move for a day, and the customer had to ring twice.”',
-          why: 'A day and ringing twice: that much you know. “At once, angry” and “nearly cost us” are things you add, and in “for days” one day has grown. They are small steps, and those are the ones the planner hears if he’s in the room.',
+          why: 'A day and two calls: that much you know. You don’t know whether the customer was angry or nearly left, and one day is not “days”. Small exaggerations like that make your story more exciting, but anyone who was there will stop believing the rest too.',
         },
         {
           q: 'In the meeting you told them about a broken lamp: the box was too empty, so fill them better. Afterwards Hanneke says: “The carrier dropped that box.” What do you do?',

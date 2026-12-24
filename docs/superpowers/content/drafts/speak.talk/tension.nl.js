@@ -16,7 +16,7 @@ export default {
             '“Goed idee. Zet het maar even op de lijst.”',
           ],
           answer: '“Ja, en dan beginnen we bij de ingang, met een paar.”',
-          why: 'Het water is een echte vraag, en die komt nog. Komt hij als eerste, dan is het idee al klein voordat je het kent. In deze les leer je hoe je eerst iets toevoegt, zonder te beloven dat het gebeurt.',
+          why: 'Met “ja, en” denk je mee, en praat hij verder over zijn planten. Wie ze water geeft is een goede vraag, maar stel je die als eerste, dan moet hij zijn idee meteen verdedigen. “Zet het op de lijst” sluit het gesprek af.',
         },
       ],
       parts: [
@@ -227,7 +227,7 @@ export default {
             'Met het deel van zijn idee waar je iets aan hebt',
           ],
           answer: 'Met het deel van zijn idee waar je iets aan hebt',
-          why: 'In een idee dat niet kan, zit vaak een wens die wel klopt. Begin je met de reden tegen, dan hoort hij alleen dat. In deze les leer je ook eerlijk nee zeggen als het echt niet kan.',
+          why: 'In een idee dat niet kan, zit vaak iets wat wel klopt. Noem je dat eerst, dan merkt hij dat meedenken zin heeft. Begin je met waarom het niet kan, dan onthoudt hij vooral dat. De reden vertel je daarna, eerlijk.',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
         },
       ],
@@ -395,16 +395,16 @@ export default {
           why: 'Eerst wat goed is, dan iets erbij, dan de veertien borden als vraag voor jullie allebei. Anders is het een lasagne van de supermarkt en een beledigde vader.',
         },
         {
-          q: 'Een collega heeft een idee om mensen minder te laten wachten bij de balie, en jij praat erover mee. Wat doe je met elk van deze zinnen?',
+          q: 'Een collega wil dat bezoekers zich voortaan met hun telefoon aanmelden, zodat ze minder lang wachten bij de balie. Jij praat erover mee. Wat doe je met elk van deze zinnen?',
           kind: 'match',
           hint: 'Zoek eerst de zin die iets bij het idee zet.',
           pairs: [
-            ['“Minder wachten bij de balie, daar ben ik voor.”', 'Het bruikbare deel noemen'],
-            ['“Ja, en we kunnen op de drukke dagen beginnen.”', 'Aanvullen'],
-            ['“Hoe doen we het met wie geen telefoon heeft?”', 'Het probleem als vraag'],
-            ['“Dit seizoen lukt het niet, het systeem ligt vast.”', 'Eerlijk zeggen dat het niet kan'],
+            ['“Minder wachten bij de balie, daar ben ik voor.”', 'Je noemt wat er goed is aan zijn idee'],
+            ['“Ja, en we kunnen op de drukke dagen beginnen.”', 'Je voegt iets toe aan zijn idee'],
+            ['“Hoe doen we het met wie geen telefoon heeft?”', 'Je noemt een probleem, als vraag'],
+            ['“Dit seizoen lukt het niet, het systeem ligt vast.”', 'Je zegt eerlijk dat het nu niet kan'],
           ],
-          why: 'Vier zinnen, vier klussen. De volgorde hangt van het geval af, behalve bij gevaar: dat komt eerst.',
+          why: 'Met “daar ben ik voor” steun je wat hij wil bereiken. “Ja, en” voegt iets toe. Stel je een probleem als vraag, dan kan hij meedenken over een oplossing. En als het echt niet kan, zeg je dat gewoon, met de reden erbij.',
         },
       ],
       situation: {
@@ -438,7 +438,7 @@ export default {
             'Je praat zelf langzamer en vraagt om de beurt',
           ],
           answer: 'Je praat zelf langzamer en vraagt om de beurt',
-          why: 'Jouw tempo is iets wat je kunt kiezen. “Rustig” roepen voegt een derde harde stem toe. In deze les leer je wat er na die eerste zin kan komen, en wanneer kalmeren niet meer de bedoeling is.',
+          why: 'Praat jij langzamer, dan gaan anderen vaak vanzelf mee. En om de beurt kunnen ze elkaar weer verstaan. “Rustig” roepen voegt een derde harde stem toe. Kies je een winnaar, dan luistert de ander niet meer.',
         },
       ],
       parts: [
@@ -613,19 +613,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk moment in een verhit overleg aan wat het nodig heeft.',
+          q: 'Je leidt een overleg waarin twee collega’s steeds feller worden. Wat doe je op elk van deze vier momenten?',
           kind: 'match',
           hint: 'Praten ze door elkaar, herhaalt het zich, of kan er iemand gewond raken?',
           pairs: [
-            ['Ze praten door elkaar en niemand maakt een zin af', 'Trager praten en de beurt geven'],
-            ['Een van de twee zegt: “Niemand hoort mij hier”', 'Teruggeven wat je hoort'],
-            ['Voor de derde keer dezelfde ronde, en het wordt persoonlijk', 'Schorsen met tijd en opdracht'],
+            ['Ze praten door elkaar en niemand maakt een zin af', 'Zelf trager praten en om de beurt laten praten'],
+            ['Een van de twee zegt: “Niemand luistert naar mij”', 'In je eigen woorden herhalen wat diegene zegt'],
+            ['Ze zeggen voor de derde keer hetzelfde, en het wordt persoonlijk', 'Een pauze geven, met een tijd en een opdracht'],
             ['Iemand tilt een stoel op en dreigt ermee', 'Stoppen en direct de leidinggevende halen'],
           ],
-          why: 'Kies per minuut. Bij de stoel is er niets meer te sussen.',
+          why: 'Praten ze door elkaar, dan helpt een beurt. Voelt iemand zich niet gehoord, dan laat je merken dat jij wel luistert. Draait het in een kring, dan helpt alleen afstand. En dreigt iemand met geweld, dan is het gesprek voorbij en gaat veiligheid voor.',
         },
         {
-          q: 'Op de achterbank ruziën twee kinderen over het raam. Na vijf minuten gaat het over wie vorig jaar begon. Wat doe je?',
+          q: 'Je rijdt naar je vakantie. Op de achterbank ruziën twee kinderen over het raam. Na vijf minuten gaat het over wie er vorig jaar begon. Wat zeg je?',
           hint: 'Komt er nog iets nieuws uit deze ronde?',
           options: [
             '“Wie begon er vorig jaar eigenlijk? Vertel eens.”',
@@ -634,7 +634,7 @@ export default {
             '“Jullie willen toch allebei lekker op vakantie?”',
           ],
           answer: '“Bij het volgende tankstation gaan we even stoppen.”',
-          why: 'Het gaat rond en niemand weet meer waarom. Een stop met ijs is schorsen voor gevorderden. Teruggaan meen je niet, en dat weten ze.',
+          why: 'De ruzie gaat allang niet meer over het raam, dus een antwoord lost niets op. Een korte stop haalt ze even uit elkaar, en daarna beginnen ze rustiger. Vragen wie er begon houdt de ruzie gaande. Dat je teruggaat, geloven ze toch niet.',
         },
       ],
       situation: {
@@ -669,7 +669,7 @@ export default {
           ],
           answer: 'Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
-          why: 'Wie weet dat zijn punt niet verdwijnt, kan het loslaten. In deze les leer je ook eerst wegen of het zijspoor misschien het echte onderwerp is.',
+          why: 'Weten ze wie het punt oppakt, dan kunnen ze het loslaten. Zeg je alleen dat het niet op de agenda staat, dan voelt iemand zich afgekapt. De kleding zelf gaan regelen klinkt aardig, maar dan beloof je misschien iets wat niet aan jou is.',
         },
       ],
       parts: [
@@ -775,7 +775,7 @@ export default {
           why: 'Dit is geen zijspoor: het kan de collectie beschadigen en kan niet wachten. Parkeren is prima voor een klemmende deur, niet voor water boven een schilderij.',
         },
         {
-          q: 'Een collega praat vijf minuten over de bordjes in de gang die steeds loslaten, terwijl jullie de zomer plannen. Welke zinnen erkennen het punt zelf? Kies alle juiste antwoorden.',
+          q: 'Jullie plannen de zomer. Een collega praat al vijf minuten over de bordjes in de gang, die steeds loslaten. Je wilt terug naar de planning, maar hij moet eerst merken dat je zijn probleem begrijpt. Welke zinnen doen dat? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'In welke zinnen herkent hij zijn eigen verhaal?',
           options: [
@@ -789,7 +789,7 @@ export default {
             '“Jij plakt die bordjes dus elke week opnieuw vast.”',
             '“Vervelend, een bordje dat er de volgende dag weer ligt.”',
           ],
-          why: 'Zijn eigen verhaal komt terug en de ernst klopt. Na “ik hoor je, maar” onthoudt hij de maar. De andere twee maken het klein.',
+          why: 'Hier hoort hij terug wat er misgaat en wat het hem kost. Na “ik hoor je, maar” onthoudt hij vooral dat hij moet ophouden. “Een heel verhaal” en “iedereen heeft wel eens een klacht” zeggen niets over de bordjes en laten hem zeuren lijken.',
         },
         {
           q: 'Je leidt een overleg en een collega begint steeds weer over de trage handscanner. Die repareer jij niet, maar dinsdag spreek je de systeembeheerder. Met welke zin zet je het punt netjes opzij?',
@@ -818,7 +818,7 @@ export default {
         },
         {
           q: 'Je leidt een overleg over de voorraadtelling. Een collega is afgedwaald naar het kerstpakket. Welke ene zin brengt jullie het best terug?',
-          hint: 'Leg elke zin naast de drie stappen. Wat mist er?',
+          hint: 'Wat wil hij horen voordat hij het kerstpakket loslaat?',
           options: [
             '“Dat pakket leeft, ik vraag het vrijdag na. Nu: wie telt hal twee?”',
             '“Dat pakket leeft echt, zeg. Maar nu even: wie telt hal twee?”',
@@ -845,16 +845,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet in de goede volgorde hoe je een zijspoor afhandelt.',
+          q: 'Je leidt een overleg en een collega begint over iets wat niet op de agenda staat. Zet in de goede volgorde wat je doet.',
           kind: 'order',
           hint: 'Wat moet je weten voordat je iemand onderbreekt?',
           items: [
-            'Je kijkt of het zijspoor misschien het echte onderwerp is',
-            'Je zegt zijn naam en erkent het punt zelf',
-            'Je zegt wie het oppakt en op welke dag',
-            'Je stelt de vraag van nu aan iemand',
+            'Je gaat na of dit misschien belangrijker is dan de agenda',
+            'Dat is het niet: je zegt zijn naam en dat je zijn punt snapt',
+            'Je zegt wie zijn punt oppakt en op welke dag',
+            'Je stelt iemand de vraag waar het overleg over ging',
           ],
-          why: 'Eerst wegen, anders parkeer je het belangrijkste punt van de ochtend. Daarna krediet, afspraak en vraag.',
+          why: 'Soms is het andere punt dringender, dus dat bekijk je eerst. Zo niet, dan wil hij weten dat je hem hoorde en wanneer zijn punt aan de beurt komt. Pas dan kan hij het loslaten en luistert hij mee naar de volgende vraag.',
         },
         {
           q: 'Aan tafel bij je ouders gaat het al een kwartier over ananas op pizza, terwijl de pizza besteld moet worden. Welke zin brengt jullie terug?',
