@@ -1299,6 +1299,7 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await btn('Volgende zin').focus();
       await page.keyboard.press('Enter');
       check(await page.evaluate(() => document.activeElement.classList.contains('reply-end')), 'the keyboard goes on to the button that is left');
+      await page.waitForTimeout(500); // sooner is the second tap of a double tap, which ends nothing
       await btn('Klaar').click();
       await page.locator('.take-strip').waitFor({ timeout: 10000 });
       check(await page.evaluate(() => window.__tracks.every((t) => t.readyState === 'ended')), 'the microphone is off');
