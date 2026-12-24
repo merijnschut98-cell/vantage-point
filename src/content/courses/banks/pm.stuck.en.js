@@ -91,11 +91,11 @@ export default {
       level: 4,
       source: { lesson: 'pm.stuck.healthcheck', quote: 'Without that agreement a review feels like a reckoning, and you will not get honest answers.' },
       kind: 'best',
-      q: 'A sponsor asks you to find out why a project is stuck, without the project lead knowing. She already thinks he is looking for a scapegoat, while you need her honest story. What is the best answer to the sponsor?',
+      q: 'A sponsor asks you to find out why a project is stuck, without the project lead knowing. She is afraid that such a report will be used against her, and you need her honest story. What is the best answer to the sponsor?',
       options: ['“Gladly, if you tell her beforehand what I will study and how long it takes.”', '“Agreed, but I will speak to her last, so that she cannot influence anyone.”', '“Gladly, if she hears of it beforehand and may read my report first.”', '“No, because a review behind her back does not give an honest picture.”'],
       answer: '“Gladly, if she hears of it beforehand and may read my report first.”',
       close: '“Gladly, if you tell her beforehand what I will study and how long it takes.”',
-      why: 'She fears that the report will be used against her. If she may read it first and respond, she will sooner dare to tell what went wrong. Announcing it alone does not take away that fear; it wins when she and the sponsor trust each other. Refusing is not needed as long as the sponsor accepts openness.',
+      why: 'If she may read the report first and respond, she is less afraid that it will be used against her and will sooner tell what went wrong. Announcing it alone does not take away that fear; it wins when she and the sponsor trust each other. Refusing is not needed as long as the sponsor accepts openness.',
     },
     {
       id: 'b10',

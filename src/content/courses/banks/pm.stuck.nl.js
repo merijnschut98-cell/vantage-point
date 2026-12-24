@@ -91,11 +91,11 @@ export default {
       level: 4,
       source: { lesson: 'pm.stuck.healthcheck', quote: 'Zonder die afspraak voelt een review als een afrekening, en krijg je geen eerlijke antwoorden.' },
       kind: 'best',
-      q: 'Een sponsor vraagt je uit te zoeken waarom een project vastzit, zonder dat de projectleider het weet. Zij denkt al dat hij een zondebok zoekt, terwijl je haar eerlijke verhaal nodig hebt. Wat is het beste antwoord aan de sponsor?',
+      q: 'Een sponsor vraagt je uit te zoeken waarom een project vastzit, zonder dat de projectleider het weet. Zij is bang dat zo’n rapport tegen haar wordt gebruikt, en jij hebt haar eerlijke verhaal nodig. Wat is het beste antwoord aan de sponsor?',
       options: ['“Graag, als jij haar vooraf vertelt wat ik onderzoek en hoelang dat duurt.”', '“Akkoord, maar ik spreek haar als laatste, zodat ze niemand kan beïnvloeden.”', '“Graag, als zij het vooraf hoort en mijn rapport als eerste mag lezen.”', '“Nee, want een onderzoek achter haar rug om geeft geen eerlijk beeld.”'],
       answer: '“Graag, als zij het vooraf hoort en mijn rapport als eerste mag lezen.”',
       close: '“Graag, als jij haar vooraf vertelt wat ik onderzoek en hoelang dat duurt.”',
-      why: 'Ze is bang dat het rapport tegen haar wordt gebruikt. Mag ze het als eerste lezen en erop reageren, dan durft ze eerder te vertellen wat er misging. Alleen aankondigen neemt die angst niet weg; dat wint als zij en de sponsor elkaar vertrouwen. Weigeren is niet nodig zolang de sponsor openheid accepteert.',
+      why: 'Mag ze het rapport als eerste lezen en erop reageren, dan is ze minder bang dat het tegen haar wordt gebruikt en vertelt ze eerder wat er misging. Alleen aankondigen neemt die angst niet weg; dat wint als zij en de sponsor elkaar vertrouwen. Weigeren is niet nodig zolang de sponsor openheid accepteert.',
     },
     {
       id: 'b10',
