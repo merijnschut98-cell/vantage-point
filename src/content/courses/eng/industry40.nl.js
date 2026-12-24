@@ -175,7 +175,7 @@ export default {
           "q": "Een collega zegt over het log met machinestops: “die data zijn slecht”. Wat is de nuttigste vervolgstap?",
           "options": [
             "De stopdata vervangen door een nieuwe export en doorgaan",
-            "De records die vreemd lijken verwijderen en doorgaan als eerst",
+            "De records die vreemd lijken verwijderen en verder werken",
             "Per dimensie meten welk deel van de records een controle doorstaat",
             "Wachten tot de juistheid van de stops één voor één is gecontroleerd"
           ],
@@ -581,7 +581,7 @@ export default {
       "said": "Wat engineers zeggen: “De helft van onze stilstand staat op ‘overig’. Het MES weet dát de lijn stilstond, alleen niet waarom.”",
       "recall": [
         {
-          "q": "Een MES toont de performance van lijn 3 als onderdeel van het OEE-getal. Welke twee dingen zet die performance tegenover elkaar?",
+          "q": "Het productiesysteem (MES) toont de performance van lijn 3 als onderdeel van het OEE-getal. Welke twee dingen zet die performance tegenover elkaar?",
           "why": "Performance gaat over snelheid: werkelijke output tegenover de ideale. Draaitijd tegenover geplande tijd is beschikbaarheid, en goede tegenover alle stuks is kwaliteit.",
           "options": [
             "De uren dat de lijn draaide met de uren dat hij gepland stond",
@@ -1313,7 +1313,7 @@ export default {
           "options": [
             "Het is live, want Power BI streamt de data",
             "Het toont gisteren, want een vernieuwing loopt een dag achter",
-            "Het is live voor de lijnen die rechtstreeks gekoppeld zijn",
+            "Het is live voor de lijnen die via een gateway (doorgeefprogramma) verbonden zijn",
             "De stand van 06:00, de laatste vernieuwing"
           ],
           "answer": "De stand van 06:00, de laatste vernieuwing",
@@ -1792,11 +1792,11 @@ export default {
           "q": "Het team stelt de drempel voor een nieuwe alert in. Waar hoort die waarde meestal vandaan te komen?",
           "options": [
             "Het doel dat de directie voor de bewaakte KPI heeft vastgesteld",
-            "De normale variatie van het proces zelf",
+            "Uit de normale schommelingen van het proces zelf",
             "De beste waarde die ooit op de lijn is gehaald",
             "De waarde die de leverancier in de handleiding adviseert"
           ],
-          "answer": "De normale variatie van het proces zelf",
+          "answer": "Uit de normale schommelingen van het proces zelf",
           "why": "Normale variatie laat zien wanneer er echt iets veranderd is; een doel zegt alleen waar je wilt zijn."
         },
         {
@@ -3170,11 +3170,11 @@ export default {
           "q": "Waarom past anomaliedetectie bij fabrieken waar storingen zeldzaam zijn?",
           "options": [
             "Het heeft een grote set oude storingen nodig om van te kunnen leren",
-            "Het leert hoe normaal eruitziet, niet storingen",
+            "Het leert hoe normaal eruitziet, in plaats van storingen",
             "Het geeft de oorzaak van de storing erbij, zodat de monteur weet wat er moet gebeuren",
             "Het werkt pas als de machine een digitale tweeling heeft"
           ],
-          "answer": "Het leert hoe normaal eruitziet, niet storingen",
+          "answer": "Het leert hoe normaal eruitziet, in plaats van storingen",
           "why": "Normale data zijn er volop; storingsdata niet. Anomaliedetectie heeft alleen de eerste nodig."
         },
         {
@@ -3437,9 +3437,9 @@ export default {
         },
         {
           hint: 'Je wilt het op de echte lijn proberen, maar vertrouwt het nog niet. Wat vraagt elk van die twee van de opstelling?',
-          "q": "Een leverancier wil zijn camera-inspectie eerst in “shadow mode” op de lijn laten draaien. Wat gebeurt er dan met de oordelen van het systeem?",
+          "q": "Een leverancier wil zijn camera-inspectie eerst in “shadow mode” op de lijn laten draaien. Wat doet het systeem in die periode?",
           "options": [
-            "Het wordt ’s nachts getest, als de lijn langzaam loopt",
+            "Het draait ’s nachts als test, als de lijn langzaam loopt",
             "Het beoordeelt echte delen, maar niemand handelt erop",
             "Het beoordeelt foto’s van oude delen op een aparte testcomputer",
             "Het beoordeelt de delen die keurders al hebben afgekeurd"

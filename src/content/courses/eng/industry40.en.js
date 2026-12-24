@@ -581,7 +581,7 @@ export default {
       "said": "What engineers say: “Half our downtime is booked as ‘other’. The MES knows the line stopped; it just doesn’t know why.”",
       "recall": [
         {
-          "q": "An MES shows the performance rate of line 3 as part of its OEE figure. Which two things does that performance rate set against each other?",
+          "q": "The production system (MES) shows the performance rate of line 3 as part of its OEE figure. Which two things does that performance rate set against each other?",
           "why": "Performance is about speed: actual output against the ideal. Run time against planned time is availability, and good against total parts is quality.",
           "options": [
             "The hours the line ran against the hours it was planned",
@@ -1092,9 +1092,9 @@ export default {
             "Exploring data in depth to find new causes of losses",
             "Replacing the daily meeting on the shop floor",
             "Storing the plant’s KPIs so they can be found again later",
-            "Monitoring the key numbers at a glance"
+            "Monitoring the most important numbers at a glance"
           ],
-          "answer": "Monitoring the key numbers at a glance",
+          "answer": "Monitoring the most important numbers at a glance",
           "why": "Few separates monitoring, which is what a dashboard is for, from analysis, which belongs in reports."
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "options": [
             "It is live, because Power BI streams the data",
             "It shows yesterday, because a refresh runs one day behind",
-            "It is live for the lines that are connected directly",
+            "It is live for the lines connected through a gateway (a relay program)",
             "It shows the 06:00 state, the last refresh"
           ],
           "answer": "It shows the 06:00 state, the last refresh",
@@ -1568,10 +1568,10 @@ export default {
           "options": [
             "A performance board that shows the plan per shift",
             "A Pareto: the biggest causes of loss in a row",
-            "An andon: a signal to call for help",
+            "An andon: a signal with which you call for help",
             "A short meeting at the line when the shift starts"
           ],
-          "answer": "An andon: a signal to call for help",
+          "answer": "An andon: a signal with which you call for help",
           "why": "An andon, often a light or a sound, calls for help at once when there is a problem."
         },
         {
@@ -3437,9 +3437,9 @@ export default {
         },
         {
           hint: 'You want it on the real line but do not trust it yet. What do those two wishes ask of the setup?',
-          "q": "A supplier wants to run its camera inspection in “shadow mode” on the line first. What happens to the verdicts of the system?",
+          "q": "A supplier wants to run its camera inspection in “shadow mode” on the line first. What does the system do in that period?",
           "options": [
-            "It is tested at night, when the line runs slowly",
+            "It runs as a test at night, when the line runs slowly",
             "It judges real parts, but nobody acts on the result",
             "It judges photos of old parts on a separate test computer",
             "It judges the parts that inspectors have already rejected"
