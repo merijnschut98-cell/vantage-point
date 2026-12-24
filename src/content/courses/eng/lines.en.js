@@ -624,9 +624,9 @@ export default {
         },
         {
           lintOk: 'A takt sum is the neighbouring calculation a learner may confuse with a simulation; a spreadsheet is enough for it.', q: 'Which of these plans is worth a discrete-event simulation before the order goes out?',
-          options: ['One stand-alone machine with a steady flow of one kind of part', 'The cycle time of one manual workbench', 'A new coupled line with shared robots and mixed variants', 'A takt sum from the customer’s demand'],
+          options: ['A faster replacement for one stand-alone machine with one kind of work', 'An expensive robot cell that works apart from the other machines', 'A new coupled line with shared robots and mixed variants', 'A takt sum from the customer’s demand'],
           answer: 'A new coupled line with shared robots and mixed variants',
-          why: 'Simulation pays off where stops and stations influence each other, which averages cannot show.',
+          why: 'Simulation pays off where stops and stations influence each other, which averages cannot show. For a machine or cell that stands by itself, however expensive, a spreadsheet is enough.',
         },
         {
           q: 'Before you rely on a simulation model of a new line, what is the first test it has to pass?',
@@ -2321,11 +2321,11 @@ export default {
       title: 'Changeover on an automated line: recipes, change parts and SMED',
       pre: [
         {
-          hint: 'Swapping parts is often planned to go quickly. What still has to happen afterwards before production really runs?',
+          hint: 'Follow the standstill from the last good old product to the first good new one. Which part is hardest to plan beforehand?',
           q: 'On an automated line, which part of a changeover often takes the longest?',
-          options: ['Selecting the new variant on the screen and confirming the order', 'Walking to the line with the order list', 'Running the old variant off the line', 'Adjusting and running trial products until a good one'],
+          options: ['Selecting the new variant on the screen and confirming the order', 'Unscrewing and swapping the change parts', 'Running the old variant off the line', 'Adjusting and running trial products until a good one'],
           answer: 'Adjusting and running trial products until a good one',
-          why: 'Trial and tweak often takes a large share of a changeover, because the settings are not right first time.',
+          why: 'Trial and tweak often takes a large share of a changeover, because the settings are not right first time. In Shingo’s figures it was about half of the time; the removing and mounting itself only about 5%.',
         },
       ],
       parts: [
@@ -2961,9 +2961,9 @@ export default {
         {
           hint: 'HMI stands for human-machine interface. What can you do while you stand in front of the machine with the cabinet closed?',
           q: 'What does the HMI let an operator do?',
-          options: ['Rewire the sensors of the machine in the cabinet', 'Rewrite the program of the PLC', 'Measure the parts that pass', 'See the machine state and alarms and pick recipes'],
+          options: ['Rewire the sensors of the machine in the cabinet', 'Rewrite the program of the PLC', 'Measure whether a part sits properly in the clamp', 'See the machine state and alarms and pick recipes'],
           answer: 'See the machine state and alarms and pick recipes',
-          why: 'The HMI is the touch screen between the operator and the PLC.',
+          why: 'The HMI is the touch screen between the operator and the PLC. The sensors do the measuring, and the program is changed with the software of the PLC.',
         },
         {
           lintOk: 'Suspecting a broken PLC is a common first reaction to a machine that stops mid cycle.', q: 'A machine stops in the middle of its cycle. What is the most useful question to start with?',
@@ -3504,10 +3504,10 @@ export default {
           why: 'Micro-stops and breakdowns need different fixes, and each shows in a different chart.',
         },
         {
-          q: 'What happens when operators must enter a reason for every short stop?',
-          options: ['The OEE rises because stops are registered', 'You get a true picture of the causes of the stops', 'They pick any reason to get going, so the data is unreliable', 'The stops disappear once they are registered in the system'],
+          q: 'What usually happens when operators must enter a reason for every short stop?',
+          options: ['The OEE rises because stops are registered', 'You get a true picture of the causes of the stops', 'They pick any reason to get going, so the data is unreliable', 'After a few weeks the data gets better, because everyone knows the list'],
           answer: 'They pick any reason to get going, so the data is unreliable',
-          why: 'Short stops are better classified automatically from the alarm code.',
+          why: 'Operators want to get going, so even someone who knows the list well taps the first item. Short stops are better classified automatically from the alarm code.',
         },
         {
           q: 'Why does a raw alarm log of a line give a misleading picture of the real causes of the stops?',
@@ -3577,11 +3577,10 @@ export default {
       figure: 'eng.lines.case',
       title: 'Automate or not: labour, volume, variation and quality',
       pre: [
-        {
-          lintOk: 'One-off prototypes are the low-volume opposite of a good robot task, the contrast this pre-question is about.', q: 'Which task is the best first candidate for a robot?',
-          options: ['Assembling one-off prototypes', 'Loading the same metal blank into a press, all day', 'Checking cable harnesses by feel, for 40 variants in one shift', 'Repairing returned products'],
+        { q: 'Which task is the best first candidate for a robot?',
+          options: ['A heavy job that comes up once a week', 'Loading the same metal blank into a press, all day', 'Delicate assembly work with 40 variants in small batches', 'Judging scratches that operators often disagree about'],
           answer: 'Loading the same metal blank into a press, all day',
-          why: 'It is repetitive, high in volume and always the same product.',
+          why: 'It is repetitive, high in volume and always the same product. Heavy work that is rare, many variants or work that needs judgement make a first robot difficult.',
         },
       ],
       parts: [
@@ -3668,7 +3667,7 @@ export default {
         },
         {
           hint: 'A robot maker only delivers the arm. What still has to happen before a working cell stands there, and who does it?',
-          lintOk: 'Financing is a believable extra role for a company that delivers the complete cell.', q: 'What does an integrator do?',
+          lintOk: 'Finance is the one easy option beside two real mix-ups, the robot maker and the customer.', q: 'What does an integrator do?',
           options: ['Makes the robot arm', 'Designs, builds and programs the complete cell', 'Writes the requirements the cell must meet', 'Finances the investment'],
           answer: 'Designs, builds and programs the complete cell',
           why: 'The robot maker supplies the arm; the integrator turns it into a working cell.',
@@ -3966,9 +3965,9 @@ export default {
         },
         {
           q: 'A factory considers a new robot cell. Which situation argues most against automating now?',
-          options: ['High volume and few variants for a stable product', 'A tight labour market', 'A heavy, repetitive task', 'An unstable process with high scrap'],
+          options: ['Operators who fear that the robot will take over their work', 'A tight labour market', 'A cell that costs three times as much as the robot itself', 'An unstable process with high scrap'],
           answer: 'An unstable process with high scrap',
-          why: 'Automation multiplies the problems of an unstable process, and no one is there to react.',
+          why: 'Automation multiplies the problems of an unstable process, and no one is there to react. A cell that costs a few times as much as the robot is normal, and you discuss operators’ worries beforehand.',
         },
         {
           q: 'Why do new automated cells usually not deliver their full savings in the first months?',
@@ -4041,7 +4040,7 @@ export default {
           q: 'Why can a cell with a 3-year payback still be a bad investment?',
           options: ['Because the cell runs on three shifts', 'Because the cell costs a large sum in one go', 'Because the product ends before the cell has paid back', 'Because a cobot in the cell works more slowly than a normal robot'],
           answer: 'Because the product ends before the cell has paid back',
-          why: 'Payback says nothing about whether the savings last long enough.',
+          why: 'Payback says nothing about whether the savings last long enough. How fast the robot works and what the cell costs are already in those three years.',
         },
       ],
       parts: [
@@ -4129,17 +4128,16 @@ export default {
           why: 'Reusable robots keep value; product-specific tooling usually does not.',
         },
         {
-          hint: 'A case rests on guesses about price, volume and uptime. What would you want to know about those guesses before you sign?',
-          lintOk: 'Reading a sensitivity analysis as a measure of how reliable the quote is, is a real mix-up.', q: 'An analyst runs a sensitivity analysis on an automation case. What does that analysis show?',
-          options: ['The exact NPV of the cell', 'How sure the supplier is of its quote', 'How the NPV changes when one assumption changes', 'Which integrator quotes the lowest price for the cell'],
+          hint: 'A case rests on guesses about price, volume and uptime. What would you want to know about those guesses before you sign?', q: 'An analyst runs a sensitivity analysis on an automation case. What does that analysis show?',
+          options: ['The exact NPV of the cell', 'How likely it is that the cell reaches its savings', 'How the NPV changes when one assumption changes', 'What the NPV is when several assumptions go wrong together'],
           answer: 'How the NPV changes when one assumption changes',
-          why: 'It shows which assumption the case really rests on.',
+          why: 'You change one assumption at a time and so see which one the case really rests on. If several go wrong together you do not see that, and the analysis does not say how likely anything is.',
         },
         {
           q: 'Which two assumptions can move an automation case the most in a real project?',
-          options: ['The robot brand and its warranty period', 'The energy price and the maintenance cost of the robot', 'The number of robot axes and the size of the cabinet', 'The ramp-up loss and the residual value'],
+          options: ['The price of the robot arm and the warranty', 'The energy price and the maintenance cost of the robot', 'The number of robot axes and the size of the cabinet', 'The ramp-up loss and the residual value'],
           answer: 'The ramp-up loss and the residual value',
-          why: 'Ramp-up loss and residual value often decide whether the case holds.',
+          why: 'Ramp-up loss and residual value often decide whether the case holds. The price of the arm is simply in the quote, and energy and maintenance are smaller items.',
         },
         {
           q: 'The cycle time in a quote comes from a datasheet, not from a test. What is the risk?',
