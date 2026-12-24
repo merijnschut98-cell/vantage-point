@@ -3493,7 +3493,7 @@ export default {
           options: [
             'Operators on the floor',
             'A team lead and a manager',
-            'The sponsor’s list, exactly as you get it',
+            'The sponsor’s list, without adding to it',
             'Someone from the process before or after',
             'Twenty people from the same level, because that is faster',
           ],
