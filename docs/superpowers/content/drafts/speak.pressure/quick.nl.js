@@ -286,7 +286,7 @@ export default {
           why: 'Je geeft de kern terug in je eigen woorden en checkt het meteen. Zijn vraag terugkaatsen laat hem het werk doen. De andere twee zinnen gaan over iets anders dan hij vroeg.',
         },
         {
-          q: 'Je krijgt een lastige vraag en hebt een paar tellen nodig om na te denken. Je wilt iets zeggen wat echt over de vraag gaat, geen lege beleefdheid. Welke zinnen kunnen? Kies alle juiste antwoorden.',
+          q: 'Je krijgt een lastige vraag en hebt een paar tellen nodig om na te denken. Welke zinnen laten horen dat je echt met de vraag bezig bent? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Weet de ander na de zin iets over jou of over zijn vraag?',
           options: [

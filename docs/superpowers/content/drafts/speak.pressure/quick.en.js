@@ -286,7 +286,7 @@ export default {
           why: 'You hand back the core in your own words and check it at once. Bouncing her question back makes her do the work. The other two talk about something she didn’t ask.',
         },
         {
-          q: 'You get a tricky question and need a few seconds to think. You want to say something that is really about the question, not empty politeness. Which sentences work? Pick all that apply.',
+          q: 'You get a tricky question and need a few seconds to think. Which sentences show that you are really working on the question? Select all that apply.',
           kind: 'all',
           hint: 'Does the other person learn something about you or about their question?',
           options: [

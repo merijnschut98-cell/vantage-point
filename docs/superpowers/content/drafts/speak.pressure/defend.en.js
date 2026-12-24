@@ -16,7 +16,7 @@ export default {
             'Evidence, since you see those calls yourself',
           ],
           answer: 'Roughly the same thing twice: that you want it',
-          why: '“Better” only says once more that you like it. There is a “because” in front, but Arjan can do nothing with it. This lesson pulls apart what you think, why you think it, and what shows him it is so.',
+          why: '“Better” just says once more that you like it. There is a “because” in front, but Arjan still doesn’t know what will be better. A real reason is, for example: “Then someone gets to the customer sooner.”',
         },
       ],
       parts: [
@@ -193,7 +193,7 @@ export default {
             'When you put it shorter and sharper than he did',
           ],
           answer: 'When he says: “Yes, that’s what I mean.”',
-          why: 'It is his objection, so he passes it or not. You can repeat all his points and still miss the heart of it. This lesson practises that, also for the side you are not on.',
+          why: 'It is his objection, so he is the only one who knows whether you have understood it. You can repeat all his points and still miss what matters to him. “Good of you to think it through” is friendly, but doesn’t say whether you got it right.',
         },
       ],
       parts: [
@@ -300,22 +300,22 @@ export default {
           why: 'One packer in a quiet hour is little to change a whole hall on. Who chooses the places is in your proposal. And you can count searching perfectly well with tally marks.',
         },
         {
-          q: 'Your weak spot: you only counted in a quiet hour. The meeting is tomorrow. What can you do today? Choose all the correct answers.',
+          q: 'You counted how often packers search for tape, but only in a quiet hour. Tomorrow you use that to propose a fixed place for the tape. What can you do today to make a stronger case? Select all that apply.',
           kind: 'all',
-          hint: 'What makes the spot smaller or more honest, and what only covers it up?',
+          hint: 'What makes your count better or more honest, and what only hides that something is missing?',
           options: [
             'Count for an hour in the afternoon rush as well',
             'Drop the number and say the packers search a lot',
-            'Ask Ruben what goes differently when it is busy',
+            'Ask shift lead Ruben what goes differently when it is busy',
             'Stop mentioning that it was a quiet hour',
             'Work out what you say if someone asks about busy times',
           ],
           answers: [
             'Count for an hour in the afternoon rush as well',
-            'Ask Ruben what goes differently when it is busy',
+            'Ask shift lead Ruben what goes differently when it is busy',
             'Work out what you say if someone asks about busy times',
           ],
-          why: 'Measuring, asking and having an honest answer ready make your case stronger. Dropping the number or the word “quiet” hides the spot. Whoever digs will still find it, and believe the rest less.',
+          why: 'Counting in the rush, asking around and having an honest answer ready make your case stronger. If you leave out the number or the quiet hour, someone who keeps asking will find out anyway. And then they believe the rest less too.',
         },
         {
           q: 'You practise out loud for a meeting. First you say what speaks for your proposal, then what speaks against it. For the second you got no further than: “Some people don’t want that.” What do you do next time?',
@@ -375,7 +375,7 @@ export default {
             'You point out again how much food gets thrown away now',
           ],
           answer: 'You say “true” and tell her what you want to arrange for it',
-          why: 'What is true you grant, and then you show your plan can cope with it. Mentioning the waste again changes nothing about her morning. This lesson is about choosing what you concede and what you answer.',
+          why: 'She is right. If you say so, she will listen to your solution too. If you say it will turn out fine, she thinks you don’t see her problem. And how much food is thrown away changes nothing about her morning.',
         },
       ],
       parts: [
@@ -668,14 +668,14 @@ export default {
             'Ingrid makes it very clear that she does not like the idea',
             'The rejections turn out to be the haulier’s doing, not the visitors’',
             'Someone in the meeting comes up with a good story against it',
-            'A big sign alone brings rejections under 1 in 10',
+            'There is a big sign now, and hardly anything is rejected any more',
           ],
           answers: [
             'The other waste turns out to go in at night, when the gate is shut',
             'The rejections turn out to be the haulier’s doing, not the visitors’',
-            'A big sign alone brings rejections under 1 in 10',
+            'There is a big sign now, and hardly anything is rejected any more',
           ],
-          why: 'You can measure or check those three, and they take the ground from under your advice. That Ingrid dislikes it is not a fact about the container. A “good story” could be anything.',
+          why: 'You can check those three, and they change the reason for your advice: nobody is needed there, or it wasn’t the visitors. That Ingrid dislikes it says nothing about the bin. And a “good story” is not a fact yet.',
         },
         {
           q: 'On Saturdays a lot of waste cardboard is rejected. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” She brings up nothing new. What do you do?',

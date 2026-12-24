@@ -16,7 +16,7 @@ export default {
       "“Yes, and your hands shook from start to finish.”"
      ],
      "answer": "“I noticed a bit, but far less than you think I did.”",
-     "why": "On average it goes like this: the room sees less than the speaker thinks, but usually something. “Nothing to notice” is kindly meant, and often a little too good to be true. This lesson shows where the difference comes from."
+     "why": "It usually goes like this: others see less than you think, but they do see something. You feel your heart and your hands, they just see the outside. “Nothing to notice” is kindly meant, but often a little too good to be true."
     }
    ],
    "parts": [
@@ -593,7 +593,7 @@ export default {
      "why": "Now they can choose, even if they missed part of your story. “One moment, let me look up” is fine when there is time. Here your last minute goes on turning pages, and they still don’t know what you’re asking."
     },
     {
-     "q": "The finance director asks how many cupboards it is per week. This morning you knew. It’s in the folder in front of you. What do you say?",
+     "q": "In a furniture factory some of the cupboards go through the paint shop twice. The finance director asks how many that is per week. This morning you knew. It’s in the folder in front of you. What do you say?",
      "hint": "What does she write down, and will it still be right later?",
      "options": [
       "“About forty, I think. It might be a few more or fewer.”",
@@ -1313,7 +1313,7 @@ export default {
      "why": "You hand back the core in your own words and check it at once. Bouncing her question back makes her do the work. The other two talk about something she didn’t ask."
     },
     {
-     "q": "You get a tricky question and need a few seconds to think. You want to say something that is really about the question, not empty politeness. Which sentences work? Pick all that apply.",
+     "q": "You get a tricky question and need a few seconds to think. Which sentences show that you are really working on the question? Select all that apply.",
      "kind": "all",
      "hint": "Does the other person learn something about you or about their question?",
      "options": [
@@ -2064,7 +2064,7 @@ export default {
       "You wait until he is done and let your sentence drop"
      ],
      "answer": "You calmly say you will finish your sentence, and do",
-     "why": "One ordinary sentence, and everyone knows he is next. Talking louder works for a moment, but then two people are speaking and nobody hears a thing. This lesson also shows when you do stop."
+     "why": "One ordinary sentence, and everyone knows he is next. Talking louder works for a moment, but then nobody can follow either of you. Stopping is right when he knows something important, but this is small and your sentence is nearly done."
     }
    ],
    "parts": [
@@ -2222,7 +2222,7 @@ export default {
      "why": "His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away."
     },
     {
-     "q": "You are explaining something to the team and are in no hurry. Niels interrupts you for the third time, about the machine again. Twice you asked him to wait a moment. What is best now?",
+     "q": "You are explaining something to the team and are in no hurry. Niels interrupts you for the third time, about the machine again. Twice you have said: “You’re next.” It only makes him more heated. What is best now?",
      "kind": "best",
      "hint": "What have you already tried the last two times?",
      "options": [
@@ -2335,7 +2335,7 @@ export default {
       "He wants the whole complicated plan explained"
      ],
      "answer": "He already assumes it is more complicated",
-     "why": "Start with “because” and you have said yes to “more complicated”. You don’t know that he is against the scan; he may well have a point about it. This lesson teaches you to take both seriously."
+     "why": "Explain why at once, and you are really saying that it is more complicated. That is not settled yet. You don’t know either whether he is against the scan: he may well have a point. So first ask what became harder for him."
     }
    ],
    "parts": [
@@ -2720,16 +2720,16 @@ export default {
      "why": "You are honest, and people also hear what you do know. “About forty years” is a guess that they will remember as a fact. There is no need for sorry: not knowing three things yet doesn’t make your visit a failure."
     },
     {
-     "q": "Jaap comes back to the meter for the third time: “How do you know it’s right?” It is their meter; you read it and did not test it. What is the best answer?",
+     "q": "According to the water meter, the West district uses much more than before. Jaap now asks for the third time: “How do you know that meter is right?” The meter is his company’s. You read it, you did not test it. What is the best answer?",
      "hint": "Who in the room can really take the doubt away?",
      "options": [
       "“That meter showed the same three nights running, so I trust it.”",
-      "“Twelve percent is far more than you’d expect from a faulty meter.”",
+      "“The rise is far too big to come from a faulty meter.”",
       "“I have done this kind of measurement before, you can count on it.”",
       "“I don’t know that. I read your meter. Shall we test it together?”"
      ],
      "answer": "“I don’t know that. I read your meter. Shall we test it together?”",
-     "why": "His third time is about trust: you say how you know and let him look with you. Three equal nights say something, but a meter that reads wrong reads wrong three nights too."
+     "why": "He keeps asking, so he does not trust the meter. You say honestly that you don’t know, and in a test he sees it for himself. Three equal nights look like proof, but a meter that reads wrong reads wrong three nights too."
     },
     {
      "q": "Heleen asks for everyone: “When will we know how much water we’re losing?” Jaap can compare two meters on Monday. Another department plans the calculation. What do you promise?",
@@ -2826,7 +2826,7 @@ export default {
       "Evidence, since you see those calls yourself"
      ],
      "answer": "Roughly the same thing twice: that you want it",
-     "why": "“Better” only says once more that you like it. There is a “because” in front, but Arjan can do nothing with it. This lesson pulls apart what you think, why you think it, and what shows him it is so."
+     "why": "“Better” just says once more that you like it. There is a “because” in front, but Arjan still doesn’t know what will be better. A real reason is, for example: “Then someone gets to the customer sooner.”"
     }
    ],
    "parts": [
@@ -3035,7 +3035,7 @@ export default {
       "When you put it shorter and sharper than he did"
      ],
      "answer": "When he says: “Yes, that’s what I mean.”",
-     "why": "It is his objection, so he passes it or not. You can repeat all his points and still miss the heart of it. This lesson practises that, also for the side you are not on."
+     "why": "It is his objection, so he is the only one who knows whether you have understood it. You can repeat all his points and still miss what matters to him. “Good of you to think it through” is friendly, but doesn’t say whether you got it right."
     }
    ],
    "parts": [
@@ -3156,22 +3156,22 @@ export default {
      "why": "One packer in a quiet hour is little to change a whole hall on. Who chooses the places is in your proposal. And you can count searching perfectly well with tally marks."
     },
     {
-     "q": "Your weak spot: you only counted in a quiet hour. The meeting is tomorrow. What can you do today? Choose all the correct answers.",
+     "q": "You counted how often packers search for tape, but only in a quiet hour. Tomorrow you use that to propose a fixed place for the tape. What can you do today to make a stronger case? Select all that apply.",
      "kind": "all",
-     "hint": "What makes the spot smaller or more honest, and what only covers it up?",
+     "hint": "What makes your count better or more honest, and what only hides that something is missing?",
      "options": [
       "Count for an hour in the afternoon rush as well",
       "Drop the number and say the packers search a lot",
-      "Ask Ruben what goes differently when it is busy",
+      "Ask shift lead Ruben what goes differently when it is busy",
       "Stop mentioning that it was a quiet hour",
       "Work out what you say if someone asks about busy times"
      ],
      "answers": [
       "Count for an hour in the afternoon rush as well",
-      "Ask Ruben what goes differently when it is busy",
+      "Ask shift lead Ruben what goes differently when it is busy",
       "Work out what you say if someone asks about busy times"
      ],
-     "why": "Measuring, asking and having an honest answer ready make your case stronger. Dropping the number or the word “quiet” hides the spot. Whoever digs will still find it, and believe the rest less."
+     "why": "Counting in the rush, asking around and having an honest answer ready make your case stronger. If you leave out the number or the quiet hour, someone who keeps asking will find out anyway. And then they believe the rest less too."
     },
     {
      "q": "You practise out loud for a meeting. First you say what speaks for your proposal, then what speaks against it. For the second you got no further than: “Some people don’t want that.” What do you do next time?",
@@ -3237,7 +3237,7 @@ export default {
       "You point out again how much food gets thrown away now"
      ],
      "answer": "You say “true” and tell her what you want to arrange for it",
-     "why": "What is true you grant, and then you show your plan can cope with it. Mentioning the waste again changes nothing about her morning. This lesson is about choosing what you concede and what you answer."
+     "why": "She is right. If you say so, she will listen to your solution too. If you say it will turn out fine, she thinks you don’t see her problem. And how much food is thrown away changes nothing about her morning."
     }
    ],
    "parts": [
@@ -3587,14 +3587,14 @@ export default {
       "Ingrid makes it very clear that she does not like the idea",
       "The rejections turn out to be the haulier’s doing, not the visitors’",
       "Someone in the meeting comes up with a good story against it",
-      "A big sign alone brings rejections under 1 in 10"
+      "There is a big sign now, and hardly anything is rejected any more"
      ],
      "answers": [
       "The other waste turns out to go in at night, when the gate is shut",
       "The rejections turn out to be the haulier’s doing, not the visitors’",
-      "A big sign alone brings rejections under 1 in 10"
+      "There is a big sign now, and hardly anything is rejected any more"
      ],
-     "why": "You can measure or check those three, and they take the ground from under your advice. That Ingrid dislikes it is not a fact about the container. A “good story” could be anything."
+     "why": "You can check those three, and they change the reason for your advice: nobody is needed there, or it wasn’t the visitors. That Ingrid dislikes it says nothing about the bin. And a “good story” is not a fact yet."
     },
     {
      "q": "On Saturdays a lot of waste cardboard is rejected. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” She brings up nothing new. What do you do?",

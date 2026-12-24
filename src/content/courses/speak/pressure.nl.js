@@ -16,7 +16,7 @@ export default {
       "“Ja, en je handen trilden van begin tot eind.”"
      ],
      "answer": "“Ik zag wel iets, maar veel minder dan jij nu denkt.”",
-     "why": "Zo gaat het gemiddeld: de zaal ziet minder dan de spreker denkt, maar meestal wel iets. “Helemaal niets” is aardig bedoeld, en vaak net te mooi. In deze les lees je waar dat verschil vandaan komt."
+     "why": "Zo gaat het meestal: anderen zien minder dan jij denkt, maar wel iets. Jij voelt je hart en je handen, zij zien alleen de buitenkant. “Helemaal niets” is aardig bedoeld, maar vaak net te mooi."
     }
    ],
    "parts": [
@@ -593,7 +593,7 @@ export default {
      "why": "Nu kunnen ze kiezen, ook al misten ze een stuk van je verhaal. “Een moment, dan zoek ik op” is goed als er tijd is. Hier gaat je laatste minuut dan op aan bladeren, en weten ze nog niet wat je vraagt."
     },
     {
-     "q": "De financieel directeur vraagt hoeveel kasten het per week zijn. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Wat zeg je?",
+     "q": "In een meubelfabriek gaat een deel van de kasten twee keer door de lakspuiterij. De financieel directeur vraagt hoeveel dat er per week zijn. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Wat zeg je?",
      "hint": "Wat schrijft ze op, en klopt dat straks nog?",
      "options": [
       "“Ik dacht een stuk of veertig. Het kan er een paar schelen.”",
@@ -1313,7 +1313,7 @@ export default {
      "why": "Je geeft de kern terug in je eigen woorden en checkt het meteen. Zijn vraag terugkaatsen laat hem het werk doen. De andere twee zinnen gaan over iets anders dan hij vroeg."
     },
     {
-     "q": "Je krijgt een lastige vraag en hebt een paar tellen nodig om na te denken. Je wilt iets zeggen wat echt over de vraag gaat, geen lege beleefdheid. Welke zinnen kunnen? Kies alle juiste antwoorden.",
+     "q": "Je krijgt een lastige vraag en hebt een paar tellen nodig om na te denken. Welke zinnen laten horen dat je echt met de vraag bezig bent? Kies alle juiste antwoorden.",
      "kind": "all",
      "hint": "Weet de ander na de zin iets over jou of over zijn vraag?",
      "options": [
@@ -2064,7 +2064,7 @@ export default {
       "Je wacht tot hij klaar is en laat jouw zin zitten"
      ],
      "answer": "Je zegt rustig dat je je zin afmaakt, en doet dat",
-     "why": "Eén gewone zin, en iedereen weet dat hij zo aan de beurt is. Harder praten werkt even, maar dan praten er twee mensen en hoort niemand iets. In deze les lees je ook wanneer je wel stopt."
+     "why": "Eén gewone zin, en iedereen weet dat hij zo aan de beurt is. Harder praten werkt even, maar dan verstaat niemand nog iets. Stoppen is goed als hij iets belangrijks weet, maar dit is klein en je zin is bijna af."
     }
    ],
    "parts": [
@@ -2222,7 +2222,7 @@ export default {
      "why": "Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de pers te praten, geeft het hele verhaal weg."
     },
     {
-     "q": "Je legt de ploeg iets uit en hebt geen haast. Niels onderbreekt je voor de derde keer, weer over de machine. Twee keer vroeg je hem even te wachten. Wat is nu het beste?",
+     "q": "Je legt de ploeg iets uit en hebt geen haast. Niels onderbreekt je voor de derde keer, weer over de machine. Twee keer zei je al: “Straks ben jij.” Hij wordt er alleen maar feller van. Wat is nu het beste?",
      "kind": "best",
      "hint": "Wat heb je de vorige twee keer al geprobeerd?",
      "options": [
@@ -2335,7 +2335,7 @@ export default {
       "Hij vraagt om uitleg van het hele plan"
      ],
      "answer": "Hij neemt al aan dat het ingewikkelder is",
-     "why": "Wie begint met “omdat”, heeft ja gezegd tegen “ingewikkelder”. Dat hij tegen de scan is, weet je niet; hij kan best een punt hebben over die scan. In deze les leer je allebei serieus nemen."
+     "why": "Leg je meteen uit waarom, dan zeg je eigenlijk dat het ingewikkelder is. Dat staat nog niet vast. Of hij tegen de scan is, weet je ook niet: hij kan best een punt hebben. Vraag dus eerst wat er voor hem lastiger werd."
     }
    ],
    "parts": [
@@ -2494,7 +2494,7 @@ export default {
       "“Door de huur van extra karren. Die had ik niet meegerekend.”"
      ],
      "answer": "“Door de huur van extra karren. Die had ik niet meegerekend.”",
-     "why": "De toon is scherp, maar de vraag klopt: de proef was duurder en je weet waarom. Dus zeg je dat gewoon. Zeg je dat het nog maar een aanname is, dan ontken je iets wat waar is. En wat de proef gaat opleveren, vroeg ze niet."
+     "why": "De toon is scherp, maar de vraag klopt: de proef was duurder en je weet waarom. Dus zeg je dat gewoon. Zeg je dat het nog maar een aanname is, dan ontken je iets wat waar is. En wat de proef gaat opleveren, was de vraag niet."
     },
     {
      "q": "Een teamleider vraagt: “Jullie bord is toch al mislukt?” Twee van de drie ploegen gebruiken het, de nacht niet. Wat zeg je?",
@@ -2720,16 +2720,16 @@ export default {
      "why": "Je bent eerlijk, en de mensen horen ook wat je wel weet. “Een jaar of veertig” is een gok, die ze zullen onthouden als feit. Sorry zeggen hoeft niet: dat je drie dingen nog niet weet, maakt je bezoek niet mislukt."
     },
     {
-     "q": "Jaap komt voor de derde keer op de meter terug: “Hoe weet je dat die klopt?” De meter is van hen, jij hebt hem uitgelezen en niet getest. Wat is het beste antwoord?",
+     "q": "Volgens de watermeter verbruikt wijk West veel meer dan eerst. Jaap vraagt nu voor de derde keer: “Hoe weet je dat die meter klopt?” De meter is van zijn bedrijf. Jij hebt hem uitgelezen, niet getest. Wat is het beste antwoord?",
      "hint": "Wie in de zaal kan de twijfel echt wegnemen?",
      "options": [
       "“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”",
-      "“Twaalf procent is veel meer dan je van een foute meter verwacht.”",
+      "“De stijging is veel te groot om van een foute meter te komen.”",
       "“Ik heb dit soort metingen vaker gedaan, daar kun je op rekenen.”",
       "“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”"
      ],
      "answer": "“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”",
-     "why": "Zijn derde keer gaat om vertrouwen: je zegt hoe je het weet en laat hem meekijken. Drie gelijke nachten zegt iets, maar een meter die fout staat, staat ook drie nachten fout."
+     "why": "Hij vraagt het steeds weer, dus hij vertrouwt de meter niet. Jij zegt eerlijk dat je het niet weet, en bij een test ziet hij het zelf. Drie gelijke nachten lijken bewijs, maar een meter die fout staat, staat ook drie nachten fout."
     },
     {
      "q": "Heleen vraagt voor iedereen: “Wanneer weten we hoeveel water we kwijt zijn?” Jaap kan maandag twee meters vergelijken. Het rekenwerk plant een andere afdeling. Wat beloof je?",
@@ -2826,7 +2826,7 @@ export default {
       "Bewijs, want jij ziet die ritten zelf"
      ],
      "answer": "Twee keer ongeveer hetzelfde: dat jij het wilt",
-     "why": "“Beter” zegt alleen nog eens dat je het goed vindt. Er staat wel “omdat” voor, maar Arjan kan er niets mee. In deze les haal je uit elkaar wat je vindt, waarom, en waaraan hij dat kan zien."
+     "why": "“Beter” zegt alleen nog eens dat je het goed vindt. Er staat wel “omdat” voor, maar Arjan weet nog niet wat er dan beter wordt. Een echte reden is bijvoorbeeld: “Dan staat er sneller iemand bij de klant.”"
     }
    ],
    "parts": [
@@ -3035,7 +3035,7 @@ export default {
       "Als je het korter en scherper zegt dan hij zelf deed"
      ],
      "answer": "Als hij zelf zegt: “Ja, zo bedoel ik het ook.”",
-     "why": "Het is zijn bezwaar, dus hij keurt het goed of niet. Alle punten herhalen kan, en dan toch de kern missen. In deze les oefen je dat, ook voor de kant waar je zelf niet staat."
+     "why": "Het is zijn bezwaar, dus hij weet als enige of jij het goed begrijpt. Je kunt al zijn punten herhalen en toch missen waar het hem om gaat. “Fijn dat je meedenkt” is vriendelijk, maar zegt niet of het klopt."
     }
    ],
    "parts": [
@@ -3156,22 +3156,22 @@ export default {
      "why": "Eén inpakker in een rustig uur is weinig om een hele hal op te veranderen. Wie de plekken kiest, staat in je voorstel. En veertien keer zoeken kun je prima met streepjes tellen."
     },
     {
-     "q": "Je zwakke plek: je telde alleen in een rustig uur. Morgen is het overleg. Wat kun je vandaag doen? Kies alle juiste antwoorden.",
+     "q": "Je telde hoe vaak inpakkers naar tape zoeken, maar alleen in een rustig uur. Morgen stel je op grond daarvan een vaste plek voor de tape voor. Wat kun je vandaag doen om sterker te staan? Kies alle juiste antwoorden.",
      "kind": "all",
-     "hint": "Wat maakt de plek kleiner of eerlijker, en wat dekt hem alleen toe?",
+     "hint": "Wat maakt je telling beter of eerlijker, en wat verbergt alleen dat er iets ontbreekt?",
      "options": [
       "Vanmiddag in de drukte ook een uur meetellen",
       "Het getal weglaten en zeggen dat er veel gezocht wordt",
-      "Ruben vragen wat er anders gaat als het druk is",
+      "Ploegleider Ruben vragen wat er anders gaat als het druk is",
       "Niet meer vertellen dat het een rustig uur was",
       "Bedenken wat je zegt als iemand naar de drukte vraagt"
      ],
      "answers": [
       "Vanmiddag in de drukte ook een uur meetellen",
-      "Ruben vragen wat er anders gaat als het druk is",
+      "Ploegleider Ruben vragen wat er anders gaat als het druk is",
       "Bedenken wat je zegt als iemand naar de drukte vraagt"
      ],
-     "why": "Meten, navragen en een eerlijk antwoord klaar hebben maken je verhaal sterker. Het getal of het woord “rustig” weglaten verstopt de plek. Wie dan doorvraagt, vindt hem toch, en gelooft de rest minder."
+     "why": "Tellen in de drukte, navragen en een eerlijk antwoord klaar hebben maken je verhaal sterker. Laat je het getal of het rustige uur weg, dan komt iemand die doorvraagt daar toch achter. En dan gelooft hij de rest ook minder."
     },
     {
      "q": "Je oefent hardop voor een overleg. Eerst zeg je wat er vóór je voorstel pleit, dan wat ertegen is. Bij dat tweede kwam je niet verder dan: “Dat willen sommige mensen niet.” Wat doe je de volgende keer?",
@@ -3237,7 +3237,7 @@ export default {
       "Je noemt nog eens hoeveel patiënten hun lunch nu laten staan"
      ],
      "answer": "Je zegt “klopt” en vertelt wat je daarvoor wilt regelen",
-     "why": "Wat waar is, geef je toe, en daarna laat je zien dat je plan ertegen kan. Het afval nog eens noemen verandert niets aan haar ochtend. In deze les leer je kiezen wat je toegeeft en wat je beantwoordt."
+     "why": "Ze heeft gelijk. Als je dat zegt, luistert ze ook naar je oplossing. Zeg je dat het wel meevalt, dan denkt ze dat je haar probleem niet ziet. En hoeveel eten er blijft staan, verandert niets aan haar ochtend."
     }
    ],
    "parts": [
@@ -3587,14 +3587,14 @@ export default {
       "Ingrid laat duidelijk merken dat ze het niet ziet zitten",
       "De afkeur blijkt van de vervoerder te komen, niet van bezoekers",
       "Iemand in het overleg komt met een goed verhaal ertegen",
-      "Alleen een groot bord brengt de afkeur al onder 1 op de 10"
+      "Er hangt nu een groot bord, en er wordt bijna niets meer afgekeurd"
      ],
      "answers": [
       "Het andere afval komt er ’s nachts in, als de poort dicht is",
       "De afkeur blijkt van de vervoerder te komen, niet van bezoekers",
-      "Alleen een groot bord brengt de afkeur al onder 1 op de 10"
+      "Er hangt nu een groot bord, en er wordt bijna niets meer afgekeurd"
      ],
-     "why": "Die drie kun je meten of nagaan, en ze halen de grond onder je advies weg. Dat Ingrid het niet ziet zitten, is geen feit over de bak. Een “goed verhaal” kan van alles zijn."
+     "why": "Die drie kun je nakijken, en ze veranderen iets aan de reden voor je advies: er staat dan niemand voor nodig, of het lag niet aan bezoekers. Dat Ingrid het niet ziet zitten, zegt niets over de bak. En een “goed verhaal” is nog geen feit."
     },
     {
      "q": "Op zaterdag wordt veel oud karton afgekeurd. Jij adviseert om er dan iemand bij de bak te zetten. Regiomanager Ingrid zegt voor de derde keer: “Daar heb ik op zaterdag geen mensen voor.” Iets nieuws noemt ze niet. Wat doe je?",

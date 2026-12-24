@@ -186,7 +186,7 @@ export default {
             'You wait until he is done and let your sentence drop',
           ],
           answer: 'You calmly say you will finish your sentence, and do',
-          why: 'One ordinary sentence, and everyone knows he is next. Talking louder works for a moment, but then two people are speaking and nobody hears a thing. This lesson also shows when you do stop.',
+          why: 'One ordinary sentence, and everyone knows he is next. Talking louder works for a moment, but then nobody can follow either of you. Stopping is right when he knows something important, but this is small and your sentence is nearly done.',
         },
       ],
       parts: [
@@ -320,7 +320,7 @@ export default {
           why: 'His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away.',
         },
         {
-          q: 'You are explaining something to the team and are in no hurry. Niels interrupts you for the third time, about the machine again. Twice you asked him to wait a moment. What is best now?',
+          q: 'You are explaining something to the team and are in no hurry. Niels interrupts you for the third time, about the machine again. Twice you have said: “You’re next.” It only makes him more heated. What is best now?',
           kind: 'best',
           hint: 'What have you already tried the last two times?',
           options: [
@@ -415,7 +415,7 @@ export default {
             'He wants the whole complicated plan explained',
           ],
           answer: 'He already assumes it is more complicated',
-          why: 'Start with “because” and you have said yes to “more complicated”. You don’t know that he is against the scan; he may well have a point about it. This lesson teaches you to take both seriously.',
+          why: 'Explain why at once, and you are really saying that it is more complicated. That is not settled yet. You don’t know either whether he is against the scan: he may well have a point. So first ask what became harder for him.',
         },
       ],
       parts: [
@@ -744,16 +744,16 @@ export default {
           why: 'You are honest, and people also hear what you do know. “About forty years” is a guess that they will remember as a fact. There is no need for sorry: not knowing three things yet doesn’t make your visit a failure.',
         },
         {
-          q: 'Jaap comes back to the meter for the third time: “How do you know it’s right?” It is their meter; you read it and did not test it. What is the best answer?',
+          q: 'According to the water meter, the West district uses much more than before. Jaap now asks for the third time: “How do you know that meter is right?” The meter is his company’s. You read it, you did not test it. What is the best answer?',
           hint: 'Who in the room can really take the doubt away?',
           options: [
             '“That meter showed the same three nights running, so I trust it.”',
-            '“Twelve percent is far more than you’d expect from a faulty meter.”',
+            '“The rise is far too big to come from a faulty meter.”',
             '“I have done this kind of measurement before, you can count on it.”',
             '“I don’t know that. I read your meter. Shall we test it together?”',
           ],
           answer: '“I don’t know that. I read your meter. Shall we test it together?”',
-          why: 'His third time is about trust: you say how you know and let him look with you. Three equal nights say something, but a meter that reads wrong reads wrong three nights too.',
+          why: 'He keeps asking, so he does not trust the meter. You say honestly that you don’t know, and in a test he sees it for himself. Three equal nights look like proof, but a meter that reads wrong reads wrong three nights too.',
         },
         {
           q: 'Heleen asks for everyone: “When will we know how much water we’re losing?” Jaap can compare two meters on Monday. Another department plans the calculation. What do you promise?',

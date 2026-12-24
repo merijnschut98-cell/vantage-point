@@ -186,7 +186,7 @@ export default {
             'Je wacht tot hij klaar is en laat jouw zin zitten',
           ],
           answer: 'Je zegt rustig dat je je zin afmaakt, en doet dat',
-          why: 'Eén gewone zin, en iedereen weet dat hij zo aan de beurt is. Harder praten werkt even, maar dan praten er twee mensen en hoort niemand iets. In deze les lees je ook wanneer je wel stopt.',
+          why: 'Eén gewone zin, en iedereen weet dat hij zo aan de beurt is. Harder praten werkt even, maar dan verstaat niemand nog iets. Stoppen is goed als hij iets belangrijks weet, maar dit is klein en je zin is bijna af.',
         },
       ],
       parts: [
@@ -320,7 +320,7 @@ export default {
           why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de pers te praten, geeft het hele verhaal weg.',
         },
         {
-          q: 'Je legt de ploeg iets uit en hebt geen haast. Niels onderbreekt je voor de derde keer, weer over de machine. Twee keer vroeg je hem even te wachten. Wat is nu het beste?',
+          q: 'Je legt de ploeg iets uit en hebt geen haast. Niels onderbreekt je voor de derde keer, weer over de machine. Twee keer zei je al: “Straks ben jij.” Hij wordt er alleen maar feller van. Wat is nu het beste?',
           kind: 'best',
           hint: 'Wat heb je de vorige twee keer al geprobeerd?',
           options: [
@@ -415,7 +415,7 @@ export default {
             'Hij vraagt om uitleg van het hele plan',
           ],
           answer: 'Hij neemt al aan dat het ingewikkelder is',
-          why: 'Wie begint met “omdat”, heeft ja gezegd tegen “ingewikkelder”. Dat hij tegen de scan is, weet je niet; hij kan best een punt hebben over die scan. In deze les leer je allebei serieus nemen.',
+          why: 'Leg je meteen uit waarom, dan zeg je eigenlijk dat het ingewikkelder is. Dat staat nog niet vast. Of hij tegen de scan is, weet je ook niet: hij kan best een punt hebben. Vraag dus eerst wat er voor hem lastiger werd.',
         },
       ],
       parts: [
@@ -551,7 +551,7 @@ export default {
             '“Door de huur van extra karren. Die had ik niet meegerekend.”',
           ],
           answer: '“Door de huur van extra karren. Die had ik niet meegerekend.”',
-          why: 'De toon is scherp, maar de vraag klopt: de proef was duurder en je weet waarom. Dus zeg je dat gewoon. Zeg je dat het nog maar een aanname is, dan ontken je iets wat waar is. En wat de proef gaat opleveren, vroeg ze niet.',
+          why: 'De toon is scherp, maar de vraag klopt: de proef was duurder en je weet waarom. Dus zeg je dat gewoon. Zeg je dat het nog maar een aanname is, dan ontken je iets wat waar is. En wat de proef gaat opleveren, was de vraag niet.',
         },
         {
           q: 'Een teamleider vraagt: “Jullie bord is toch al mislukt?” Twee van de drie ploegen gebruiken het, de nacht niet. Wat zeg je?',
@@ -744,16 +744,16 @@ export default {
           why: 'Je bent eerlijk, en de mensen horen ook wat je wel weet. “Een jaar of veertig” is een gok, die ze zullen onthouden als feit. Sorry zeggen hoeft niet: dat je drie dingen nog niet weet, maakt je bezoek niet mislukt.',
         },
         {
-          q: 'Jaap komt voor de derde keer op de meter terug: “Hoe weet je dat die klopt?” De meter is van hen, jij hebt hem uitgelezen en niet getest. Wat is het beste antwoord?',
+          q: 'Volgens de watermeter verbruikt wijk West veel meer dan eerst. Jaap vraagt nu voor de derde keer: “Hoe weet je dat die meter klopt?” De meter is van zijn bedrijf. Jij hebt hem uitgelezen, niet getest. Wat is het beste antwoord?',
           hint: 'Wie in de zaal kan de twijfel echt wegnemen?',
           options: [
             '“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”',
-            '“Twaalf procent is veel meer dan je van een foute meter verwacht.”',
+            '“De stijging is veel te groot om van een foute meter te komen.”',
             '“Ik heb dit soort metingen vaker gedaan, daar kun je op rekenen.”',
             '“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”',
           ],
           answer: '“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”',
-          why: 'Zijn derde keer gaat om vertrouwen: je zegt hoe je het weet en laat hem meekijken. Drie gelijke nachten zegt iets, maar een meter die fout staat, staat ook drie nachten fout.',
+          why: 'Hij vraagt het steeds weer, dus hij vertrouwt de meter niet. Jij zegt eerlijk dat je het niet weet, en bij een test ziet hij het zelf. Drie gelijke nachten lijken bewijs, maar een meter die fout staat, staat ook drie nachten fout.',
         },
         {
           q: 'Heleen vraagt voor iedereen: “Wanneer weten we hoeveel water we kwijt zijn?” Jaap kan maandag twee meters vergelijken. Het rekenwerk plant een andere afdeling. Wat beloof je?',

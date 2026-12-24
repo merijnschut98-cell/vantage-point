@@ -16,7 +16,7 @@ export default {
             '“Yes, and your hands shook from start to finish.”',
           ],
           answer: '“I noticed a bit, but far less than you think I did.”',
-          why: 'On average it goes like this: the room sees less than the speaker thinks, but usually something. “Nothing to notice” is kindly meant, and often a little too good to be true. This lesson shows where the difference comes from.',
+          why: 'It usually goes like this: others see less than you think, but they do see something. You feel your heart and your hands, they just see the outside. “Nothing to notice” is kindly meant, but often a little too good to be true.',
         },
       ],
       parts: [
@@ -514,7 +514,7 @@ export default {
           why: 'Now they can choose, even if they missed part of your story. “One moment, let me look up” is fine when there is time. Here your last minute goes on turning pages, and they still don’t know what you’re asking.',
         },
         {
-          q: 'The finance director asks how many cupboards it is per week. This morning you knew. It’s in the folder in front of you. What do you say?',
+          q: 'In a furniture factory some of the cupboards go through the paint shop twice. The finance director asks how many that is per week. This morning you knew. It’s in the folder in front of you. What do you say?',
           hint: 'What does she write down, and will it still be right later?',
           options: [
             '“About forty, I think. It might be a few more or fewer.”',

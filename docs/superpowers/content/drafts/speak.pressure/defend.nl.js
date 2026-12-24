@@ -16,7 +16,7 @@ export default {
             'Bewijs, want jij ziet die ritten zelf',
           ],
           answer: 'Twee keer ongeveer hetzelfde: dat jij het wilt',
-          why: '“Beter” zegt alleen nog eens dat je het goed vindt. Er staat wel “omdat” voor, maar Arjan kan er niets mee. In deze les haal je uit elkaar wat je vindt, waarom, en waaraan hij dat kan zien.',
+          why: '“Beter” zegt alleen nog eens dat je het goed vindt. Er staat wel “omdat” voor, maar Arjan weet nog niet wat er dan beter wordt. Een echte reden is bijvoorbeeld: “Dan staat er sneller iemand bij de klant.”',
         },
       ],
       parts: [
@@ -193,7 +193,7 @@ export default {
             'Als je het korter en scherper zegt dan hij zelf deed',
           ],
           answer: 'Als hij zelf zegt: “Ja, zo bedoel ik het ook.”',
-          why: 'Het is zijn bezwaar, dus hij keurt het goed of niet. Alle punten herhalen kan, en dan toch de kern missen. In deze les oefen je dat, ook voor de kant waar je zelf niet staat.',
+          why: 'Het is zijn bezwaar, dus hij weet als enige of jij het goed begrijpt. Je kunt al zijn punten herhalen en toch missen waar het hem om gaat. “Fijn dat je meedenkt” is vriendelijk, maar zegt niet of het klopt.',
         },
       ],
       parts: [
@@ -300,22 +300,22 @@ export default {
           why: 'Eén inpakker in een rustig uur is weinig om een hele hal op te veranderen. Wie de plekken kiest, staat in je voorstel. En veertien keer zoeken kun je prima met streepjes tellen.',
         },
         {
-          q: 'Je zwakke plek: je telde alleen in een rustig uur. Morgen is het overleg. Wat kun je vandaag doen? Kies alle juiste antwoorden.',
+          q: 'Je telde hoe vaak inpakkers naar tape zoeken, maar alleen in een rustig uur. Morgen stel je op grond daarvan een vaste plek voor de tape voor. Wat kun je vandaag doen om sterker te staan? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Wat maakt de plek kleiner of eerlijker, en wat dekt hem alleen toe?',
+          hint: 'Wat maakt je telling beter of eerlijker, en wat verbergt alleen dat er iets ontbreekt?',
           options: [
             'Vanmiddag in de drukte ook een uur meetellen',
             'Het getal weglaten en zeggen dat er veel gezocht wordt',
-            'Ruben vragen wat er anders gaat als het druk is',
+            'Ploegleider Ruben vragen wat er anders gaat als het druk is',
             'Niet meer vertellen dat het een rustig uur was',
             'Bedenken wat je zegt als iemand naar de drukte vraagt',
           ],
           answers: [
             'Vanmiddag in de drukte ook een uur meetellen',
-            'Ruben vragen wat er anders gaat als het druk is',
+            'Ploegleider Ruben vragen wat er anders gaat als het druk is',
             'Bedenken wat je zegt als iemand naar de drukte vraagt',
           ],
-          why: 'Meten, navragen en een eerlijk antwoord klaar hebben maken je verhaal sterker. Het getal of het woord “rustig” weglaten verstopt de plek. Wie dan doorvraagt, vindt hem toch, en gelooft de rest minder.',
+          why: 'Tellen in de drukte, navragen en een eerlijk antwoord klaar hebben maken je verhaal sterker. Laat je het getal of het rustige uur weg, dan komt iemand die doorvraagt daar toch achter. En dan gelooft hij de rest ook minder.',
         },
         {
           q: 'Je oefent hardop voor een overleg. Eerst zeg je wat er vóór je voorstel pleit, dan wat ertegen is. Bij dat tweede kwam je niet verder dan: “Dat willen sommige mensen niet.” Wat doe je de volgende keer?',
@@ -375,7 +375,7 @@ export default {
             'Je noemt nog eens hoeveel patiënten hun lunch nu laten staan',
           ],
           answer: 'Je zegt “klopt” en vertelt wat je daarvoor wilt regelen',
-          why: 'Wat waar is, geef je toe, en daarna laat je zien dat je plan ertegen kan. Het afval nog eens noemen verandert niets aan haar ochtend. In deze les leer je kiezen wat je toegeeft en wat je beantwoordt.',
+          why: 'Ze heeft gelijk. Als je dat zegt, luistert ze ook naar je oplossing. Zeg je dat het wel meevalt, dan denkt ze dat je haar probleem niet ziet. En hoeveel eten er blijft staan, verandert niets aan haar ochtend.',
         },
       ],
       parts: [
@@ -668,14 +668,14 @@ export default {
             'Ingrid laat duidelijk merken dat ze het niet ziet zitten',
             'De afkeur blijkt van de vervoerder te komen, niet van bezoekers',
             'Iemand in het overleg komt met een goed verhaal ertegen',
-            'Alleen een groot bord brengt de afkeur al onder 1 op de 10',
+            'Er hangt nu een groot bord, en er wordt bijna niets meer afgekeurd',
           ],
           answers: [
             'Het andere afval komt er ’s nachts in, als de poort dicht is',
             'De afkeur blijkt van de vervoerder te komen, niet van bezoekers',
-            'Alleen een groot bord brengt de afkeur al onder 1 op de 10',
+            'Er hangt nu een groot bord, en er wordt bijna niets meer afgekeurd',
           ],
-          why: 'Die drie kun je meten of nagaan, en ze halen de grond onder je advies weg. Dat Ingrid het niet ziet zitten, is geen feit over de bak. Een “goed verhaal” kan van alles zijn.',
+          why: 'Die drie kun je nakijken, en ze veranderen iets aan de reden voor je advies: er staat dan niemand voor nodig, of het lag niet aan bezoekers. Dat Ingrid het niet ziet zitten, zegt niets over de bak. En een “goed verhaal” is nog geen feit.',
         },
         {
           q: 'Op zaterdag wordt veel oud karton afgekeurd. Jij adviseert om er dan iemand bij de bak te zetten. Regiomanager Ingrid zegt voor de derde keer: “Daar heb ik op zaterdag geen mensen voor.” Iets nieuws noemt ze niet. Wat doe je?',

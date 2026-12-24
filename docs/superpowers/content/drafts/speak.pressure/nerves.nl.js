@@ -16,7 +16,7 @@ export default {
             '“Ja, en je handen trilden van begin tot eind.”',
           ],
           answer: '“Ik zag wel iets, maar veel minder dan jij nu denkt.”',
-          why: 'Zo gaat het gemiddeld: de zaal ziet minder dan de spreker denkt, maar meestal wel iets. “Helemaal niets” is aardig bedoeld, en vaak net te mooi. In deze les lees je waar dat verschil vandaan komt.',
+          why: 'Zo gaat het meestal: anderen zien minder dan jij denkt, maar wel iets. Jij voelt je hart en je handen, zij zien alleen de buitenkant. “Helemaal niets” is aardig bedoeld, maar vaak net te mooi.',
         },
       ],
       parts: [
@@ -514,7 +514,7 @@ export default {
           why: 'Nu kunnen ze kiezen, ook al misten ze een stuk van je verhaal. “Een moment, dan zoek ik op” is goed als er tijd is. Hier gaat je laatste minuut dan op aan bladeren, en weten ze nog niet wat je vraagt.',
         },
         {
-          q: 'De financieel directeur vraagt hoeveel kasten het per week zijn. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Wat zeg je?',
+          q: 'In een meubelfabriek gaat een deel van de kasten twee keer door de lakspuiterij. De financieel directeur vraagt hoeveel dat er per week zijn. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Wat zeg je?',
           hint: 'Wat schrijft ze op, en klopt dat straks nog?',
           options: [
             '“Ik dacht een stuk of veertig. Het kan er een paar schelen.”',
