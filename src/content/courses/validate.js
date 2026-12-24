@@ -258,8 +258,10 @@ function checkKindMix(l, at, errs) {
 export const VOICE_KINDS = ['read', 'hold', 'glide', 'free', 'shadow', 'reply'];
 export const VOICE_LINES = [1, 3];
 export const VOICE_LINE_CHARS = 160;
+// reply and free: the few facts he needs while he talks stay on screen, also after his first answer.
+export const VOICE_TEXT_WORDS = 40;
 export const VOICE_MEASURES = ['pauses', 'pace', 'phrases', 'pitch', 'volume', 'endings', 'phonation'];
-export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack', 'steadyTone', 'keyWord', 'fallEnd', 'lowerSlower', 'moreMelody', 'easyBreath', 'breathAtPauses', 'calmStart', 'frontHum', 'clearWords', 'strongEnd', 'carries', 'fitsRoom', 'together', 'coreFirst', 'thenQuiet', 'noShrink', 'heldLine', 'oneRequest'];
+export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack', 'steadyTone', 'keyWord', 'fallEnd', 'lowerSlower', 'moreMelody', 'easyBreath', 'breathAtPauses', 'calmStart', 'frontHum', 'clearWords', 'strongEnd', 'carries', 'fitsRoom', 'together', 'coreFirst', 'thenQuiet', 'noShrink', 'heldLine', 'oneRequest', 'endPoint', 'decisionSaid'];
 export const VOICE_COMPARE = ['previous', 'baseline', 'none'];
 export const VOICE_SECONDS = [5, 120];
 
@@ -267,7 +269,9 @@ export function checkVoice(v, w, errs, { maxChecks = 3 } = {}) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) { errs.push(`${w}: voice must be an object`); return; }
   if (!VOICE_KINDS.includes(v.kind)) errs.push(`${w}: voice kind must be one of ${VOICE_KINDS.join(', ')}`);
   if ((v.kind === 'read' || v.kind === 'shadow') && !str(v.text)) errs.push(`${w}: a ${v.kind} voice part needs text`);
-  if (v.kind !== 'read' && v.kind !== 'shadow' && 'text' in v) errs.push(`${w}: only read and shadow take text`);
+  if ('text' in v && (v.kind === 'reply' || v.kind === 'free')) {
+    if (!str(v.text) || words(v.text) > VOICE_TEXT_WORDS || /[<>|\n]|\*\*/.test(v.text)) errs.push(`${w}: the text of a ${v.kind} voice part is plain text of at most ${VOICE_TEXT_WORDS} words`);
+  } else if ('text' in v && v.kind !== 'read' && v.kind !== 'shadow') errs.push(`${w}: only read, shadow, reply and free take text`);
   if (v.kind === 'reply') {
     const l = v.lines;
     if (!Array.isArray(l) || l.length < VOICE_LINES[0] || l.length > VOICE_LINES[1] || !l.every((x) => str(x) && x.length <= VOICE_LINE_CHARS && !/[<>|\n]|\*\*/.test(x))) errs.push(`${w}: a reply voice part needs ${VOICE_LINES[0]} to ${VOICE_LINES[1]} lines of plain text, at most ${VOICE_LINE_CHARS} characters each`);
@@ -301,10 +305,10 @@ export function checkVoiceModule(en, nl, meta) {
     const a = ((en && en.lessons) || []).find((l) => l && l.id === id);
     const b = ((nl && nl.lessons) || []).find((l) => l && l.id === id);
     if (!a || !b || !Array.isArray(a.parts) || !Array.isArray(b.parts)) continue;
-    const shape = (l) => JSON.stringify(l.parts.map((p) => (p.voice ? [p.voice.kind, p.voice.seconds, p.voice.measure, p.voice.check, p.voice.compare || null, !!p.voice.baseline] : null)));
-    if (shape(a) !== shape(b)) errs.push(`${id}: voice parts differ between en and nl (kind, seconds, measure, check, compare and baseline must match)`);
-    const drills = (l) => JSON.stringify(l.parts.map((p) => (p.drill ? [p.drill.id, p.drill.promptId] : null)));
-    if (drills(a) !== drills(b)) errs.push(`${id}: drill parts differ between en and nl (the part, the drill id and the promptId must match)`);
+    const shape = (l) => JSON.stringify(l.parts.map((p) => (p.voice ? [p.voice.kind, p.voice.seconds, p.voice.measure, p.voice.check, p.voice.compare || null, !!p.voice.baseline, 'text' in p.voice] : null)));
+    if (shape(a) !== shape(b)) errs.push(`${id}: voice parts differ between en and nl (kind, seconds, measure, check, compare, baseline and having a text must match)`);
+    const drills = (l) => JSON.stringify(l.parts.map((p) => (p.drill ? [p.drill.id, p.drill.promptId, p.drill.frameKnown === true] : null)));
+    if (drills(a) !== drills(b)) errs.push(`${id}: drill parts differ between en and nl (the part, the drill id, the promptId and frameKnown must match)`);
   }
   return errs;
 }
@@ -322,6 +326,7 @@ export function checkSetPiece(en, nl, meta) {
     checkVoice(p.voice, at, errs, { maxChecks: 4 });
     const v = p.voice || {};
     if (v.kind !== 'free' || (v.compare && v.compare !== 'none') || 'baseline' in v) errs.push(`${at}: the voice block is free, compares with nothing and is no baseline`);
+    if ('text' in v) errs.push(`${at}: the voice block has no text; the task says it`);
     if (Array.isArray(v.check) && v.check.length < 2) errs.push(`${at}: needs 2 to 4 self-check items`);
   }
   const a = en && en.setPiece;
@@ -337,8 +342,9 @@ export function checkDrill(p, w, errs) {
   if ('voice' in p) errs.push(`${w}: a part has a voice or a drill, not both`);
   if (p.film) errs.push(`${w}: a film part cannot start a drill`);
   if (!d || typeof d !== 'object' || Array.isArray(d)) { errs.push(`${w}: drill must be an object { id, promptId }`); return; }
-  for (const k of Object.keys(d)) if (k !== 'id' && k !== 'promptId') errs.push(`${w}: unknown drill field ${k}`);
+  for (const k of Object.keys(d)) if (k !== 'id' && k !== 'promptId' && k !== 'frameKnown') errs.push(`${w}: unknown drill field ${k}`);
   if (!DRILLS.includes(d.id)) { errs.push(`${w}: drill id must be one of ${DRILLS.join(', ')}`); return; }
+  if ('frameKnown' in d && (d.frameKnown !== true || d.id !== 'frame')) errs.push(`${w}: frameKnown is true, and only on the frame drill`);
   const missing = [['en', promptsEn], ['nl', promptsNl]].filter(([, content]) => !drillPrompt(d, content)).map(([lang]) => lang);
   if (missing.length) errs.push(`${w}: drill prompt ${JSON.stringify(d.promptId)} cannot be rebuilt in ${missing.join(', ')}`);
 }

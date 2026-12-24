@@ -317,7 +317,9 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     else root.removeAttribute('data-no-swipe');
     const kids = [];
     if (reply) kids.push(...talk());
-    if (v.text) kids.push(h('p', { class: 'voice-text', lang: app.lang }, ...voiceTextNodes(v.text)));
+    // read, shadow: the words to say. reply, free: the facts to look at while he finds his own words.
+    if (v.text && (reply || v.kind === 'free')) kids.push(h('div', { class: 'voice-notes' }, h('p', { class: 'reply-who' }, t('voiceNotes')), h('p', { lang: app.lang }, v.text)));
+    else if (v.text) kids.push(h('p', { class: 'voice-text', lang: app.lang }, ...voiceTextNodes(v.text)));
     kids.push(h('p', { class: 'muted small voice-privacy' }, t('voicePrivacy')));
     if (notice) kids.push(h('p', { class: 'notice', role: 'status' }, notice));
     if (reply) {

@@ -8,6 +8,7 @@ import { h, DRILL_ICON, fmtTime } from './dom.js';
 // 15 → "15s", 90 → "1:30".
 const secs = (s) => (s >= 60 ? fmtTime(s) : `${fmtTime(s)}s`);
 import { ico } from './icons.js';
+import { howKey } from '../core/lessondrill.js';
 import { drillTiming, twistEvery, debateSide, CUED_DRILLS } from '../core/progress.js';
 import { createRecognizer, speechSupported, joinText, probeTrackInput, refreshOnDevice, onAppHidden } from '../core/speech.js';
 import { say, hush, voiceSupported, speakCapMs } from '../core/voice.js';
@@ -176,7 +177,7 @@ function promptCard(app, prompt, state) {
       card.append(h('p', { class: 'prompt-main' }, prompt.body));
       const name = (f) => t(`frameName_${f}`);
       const level = app.state.drillLevels.frame || 1;
-      if (level >= 3 && !state.framePick) {
+      if (level >= 3 && !x.frameKnown && !state.framePick) {
         // He chooses the frame first; picking reveals the right one and its steps.
         card.append(h('p', { class: 'cue-hint' }, t('framePick')),
           h('div', { class: 'frame-pick' }, x.options.map((f) => h('button', {
@@ -376,7 +377,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
       h('section', { class: 'card intro-card' },
         h('div', { class: 'intro-icon' }, ico(DRILL_ICON[prompt.drill])),
         h('h1', {}, t(`drill_${prompt.drill}`)),
-        h('p', {}, t(`how_${prompt.drill}`)),
+        h('p', {}, t(howKey(prompt))),
         prompt.focus ? h('p', { class: 'focus' }, ico('crosshair'), ' ', prompt.focus) : null,
         tipBlock(),
         (app.state.ui || {}).nextFix ? h('p', { class: 'fix-chip' }, ico('wrench'), ` ${t('yourFix')}: ${app.state.ui.nextFix.text}`) : null,
@@ -409,8 +410,8 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
       await setUpMic({ wantRecord: !!settings.record && recorderSupported, wantMeter: !!settings.voiceStats });
       if (disposed) { if (recorder) recorder.stop(); stopMic(); return; }
     }
-    // Frames drill from level 3: he picks the frame first, off the clock.
-    if (prompt.drill === 'frame' && !(prompt.extra && prompt.extra.shadow) && (app.state.drillLevels.frame || 1) >= 3 && !st.framePick) {
+    // Frames drill from level 3: he picks the frame first, off the clock; not after a lesson that just taught it.
+    if (prompt.drill === 'frame' && !(prompt.extra && (prompt.extra.shadow || prompt.extra.frameKnown)) && (app.state.drillLevels.frame || 1) >= 3 && !st.framePick) {
       st.phase = 'pick';
       st.onFramePick = () => { st.onFramePick = null; startTimed(); };
       fill(promptCard(app, prompt, st));

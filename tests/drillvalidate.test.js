@@ -24,6 +24,15 @@ test('an unknown drill, a prompt that cannot be rebuilt, a wrong pool or a stray
   assert.match(errsOf(withPart({ drill: { id: 'real', promptId: 'work:w01', note: 'x' } })).join(), /unknown drill field note/);
 });
 
+test('frameKnown is true, only on the frame drill, and the same in nl and en', () => {
+  const known = { id: 'frame', promptId: 'frame:f02', frameKnown: true };
+  assert.deepEqual(errsOf(withPart({ drill: known })), []);
+  for (const v of [false, 1, 'true', null]) assert.match(errsOf(withPart({ drill: { ...known, frameKnown: v } })).join(), /frameKnown is true/);
+  assert.match(errsOf(withPart({ drill: { id: 'real', promptId: 'work:w01', frameKnown: true } })).join(), /only on the frame drill/);
+  const file = (drill) => ({ lessons: [drillLesson('nl', drill)] });
+  assert.match(checkVoiceModule(file(known), file({ id: 'frame', promptId: 'frame:f02' }), META).join(), /differ between en and nl/);
+});
+
 test('a part has a voice or a drill, not both, and a drill is not on a film part', () => {
   assert.match(errsOf(withPart({ voice })).join(), /a voice or a drill, not both/);
   assert.match(errsOf(withPart({ film: true })).join(), /film part cannot start a drill/);
