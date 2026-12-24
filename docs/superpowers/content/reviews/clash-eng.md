@@ -26,3 +26,6 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | cashflow, recall 5 | Options are shuffled on screen | Explanation: "The first and fourth options are good habits" | 3 | Done: names both by content |
 | **eng.safety** | nothing found | | | |
 | eng.power.fluidsafety, example | 50 mm bore, 200 mm stroke, 6 bar gauge, 2 cycles a minute, 4,000 hours | 26,000 m³ a year, 2,900 kWh, €430; 40 cylinders €17,000. Recalculated: 0.39 l × 2 strokes × 7 bar absolute = 5.5 l per cycle, so 2,640 m³ at 2 cycles and 26,400 m³ at 20 | 2 | Done, nl and en: 20 cycles a minute; all other numbers then fit |
+| **eng.process** | | | | |
+| scheduling, example | Alternating plain (2) and nut (1) four times: 12 changes, 4 of them allergen cleans | "4 allergen cleans and 7 rinses: 87.5 hours"; the campaign next to it does count the last clean of the week | 2 | Done, nl and en: 8 rinses, 88 hours (72 + 4 × 3 + 8 × 0.5) |
+| bank b15 | Option: "The time constant of the loop halves, so the controller reacts too slowly" | Explanation spoke of "a slower time constant" | 3 | Done, nl and en: a loop whose time constant halves reacts faster, not slower |
