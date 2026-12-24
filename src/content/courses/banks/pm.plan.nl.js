@@ -174,11 +174,9 @@ export default {
       topic: 'schedule',
       level: 2,
       source: { lesson: 'pm.plan.method', quote: 'Experts twijfelen of pilots veel bewijzen: een pilot met extra aandacht scoort vaak beter dan de uitrol straks.' },
-      kind: 'best',
       q: 'Een pilot met een nieuwe checklist in één regio scoorde goed, maar het pilotteam kreeg extra aandacht van het projectteam. Wat is de beste manier om met de uitkomst om te gaan?',
       options: ['Ze presenteren als bewijs dat de uitrol hetzelfde zal scoren, omdat een pilot een einddatum en een weg terug heeft', 'Zeggen dat de uitkomst waarschijnlijk te mooi is, of de pilot herhalen met dezelfde mensen en omstandigheden als later', 'Ze weggooien, want een pilot in één regio zegt niets over de uitrol naar de andere regio’s', 'De pilot een paar weken verlengen, zodat de extra aandacht wegebt en de uitkomst zich zet'],
       answer: 'Zeggen dat de uitkomst waarschijnlijk te mooi is, of de pilot herhalen met dezelfde mensen en omstandigheden als later',
-      close: 'De pilot een paar weken verlengen, zodat de extra aandacht wegebt en de uitkomst zich zet',
       why: 'Een pilot met extra aandacht scoort vaak beter dan de uitrol straks, dus de uitkomst is waarschijnlijk te mooi. Zeg dat erbij, of laat de pilot draaien met dezelfde mensen en omstandigheden als de uitrol. Een beetje verlengen haalt het effect van de extra aandacht niet weg, weggooien gooit een nuttige proef weg, en het bewijs noemen negeert het verschil tussen pilot en uitrol.',
     },
     {

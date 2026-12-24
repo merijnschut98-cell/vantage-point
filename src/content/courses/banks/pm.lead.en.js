@@ -259,11 +259,9 @@ export default {
       topic: 'coaching',
       level: 2,
       source: { lesson: 'pm.lead.kata', quote: 'A target condition describes how the process should work at a date not far off, between one week and three months away; beginners start with a week or two: “Changeover on press 4 in under 30 minutes, every time, by the 20th.”' },
-      kind: 'best',
       q: 'You are coaching Lotte, a team leader at a bakery, with Toyota Kata. Which target condition is the best one for the next two weeks?',
       options: ['Less waste and fewer delays when starting up the ovens in the morning', 'Start-up of oven 2 under 25 minutes on average, sometime this year', 'A calmer and better organised bakery with fewer last-minute fixes', 'Start-up of oven 2 in under 25 minutes, every time, on the 12th'],
       answer: 'Start-up of oven 2 in under 25 minutes, every time, on the 12th',
-      close: 'Start-up of oven 2 under 25 minutes on average, sometime this year',
       why: 'A target condition is concrete and measurable, with a date that is not far away. The second has a number but no date to experiment towards. “Less loss” and “calmer” are directions, not a condition.',
     },
     {

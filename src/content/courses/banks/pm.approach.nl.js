@@ -306,7 +306,7 @@ export default {
       options: ['Je eigen tool inrichten en de technici wekelijks op vrijdag een export van de taken mailen', 'Om leestoegang tot hun bord vragen en je taken in de tool van je bureau bijhouden', 'Bij hun IT een gastaccount vragen, je rechten nagaan en je taken op hun bord zetten', 'De technici vragen voor deze stop in de tool van je bureau te werken, omdat die meer kan'],
       answer: 'Bij hun IT een gastaccount vragen, je rechten nagaan en je taken op hun bord zetten',
       close: 'Om leestoegang tot hun bord vragen en je taken in de tool van je bureau bijhouden',
-      why: 'Werk in wat de klant al gebruikt, en regel eerst je gasttoegang en rechten. Met leestoegang en een eigen lijst staan de feiten op twee plekken en loopt de ene snel achter.',
+      why: 'Werk in wat de klant al gebruikt, en regel eerst je gasttoegang en rechten. Leestoegang met een eigen lijst wint alleen als hun IT geen gastaccounts geeft: de feiten staan dan op twee plekken en de ene loopt snel achter.',
     },
     {
       id: 'b27',

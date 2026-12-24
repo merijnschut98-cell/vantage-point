@@ -299,11 +299,9 @@ export default {
       topic: 'ideas',
       level: 3,
       source: { lesson: 'pm.formats.decide', quote: 'Hard to reverse and affecting many people: consent from those affected, or an advice process with real input.' },
-      kind: 'best',
       q: 'A new split of forty people into fixed teams is set for three years and decides whom they work with every day. As the manager you have the mandate. What is the best way to decide?',
       options: ['Let those affected raise objections and only fix it when no serious objection remains', 'Choose yourself after a quick question in the team app, since you hold the mandate', 'Vote with dots at the start of the day and bring in the split with the most dots', 'Hold off until the forty people agree on which split is best'],
       answer: 'Let those affected raise objections and only fix it when no serious objection remains',
-      close: 'Hold off until the forty people agree on which split is best',
       why: 'It is hard to reverse and affects many people, so it calls for consent from those affected or an advice process with real input. Waiting until everyone prefers the same one is the slowest route and not needed here.',
     },
     {

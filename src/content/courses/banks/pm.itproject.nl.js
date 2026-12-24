@@ -185,7 +185,6 @@ export default {
         lesson: 'pm.itproject.scopegov',
         quote: 'Welke requirements dienen helemaal geen uitkomst? Dat zijn kandidaten voor Won’t have.',
       },
-      kind: 'best',
       q: 'Acht weken voor de vaste go-live van een bemanningsplanningssysteem laat de traceability-matrix zien dat 14 requirements aan geen enkele uitkomst en geen enkele test gekoppeld zijn. De bouw loopt twee weken achter. Welke stap is de beste?',
       options: [
         'De 14 meteen uit het plan halen, want regels zonder uitkomst of test kunnen geen doel hebben',
@@ -194,7 +193,6 @@ export default {
         'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen als Won’t have of Could',
       ],
       answer: 'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen als Won’t have of Could',
-      close: 'De partner vragen de 14 als laatste te bouwen, zodat ze vanzelf afvallen als de tijd opraakt',
       why: 'Regels die geen uitkomst dienen en geen test hebben zijn de eerste kandidaten om te schrappen. Maar een controle op wettelijke of veiligheidsplichten gaat vooraf aan het besluit, en dat besluit neemt de stuurgroep, met een vervolgrelease als iemand ze toch wil. Ze als laatste bouwen laat het besluit bij toeval vallen, en laat mensen toevoegen brengt de tijd zelden terug.',
     },
     {
@@ -290,7 +288,6 @@ export default {
         lesson: 'pm.itproject.selection',
         quote: 'Door de gewichten eerst vast te leggen, kan niemand de uitkomst achteraf sturen.',
       },
-      kind: 'best',
       q: 'Na de scripted demo’s scoort de leverancier die de IT-directeur graag wil het laagst op het scenario dat het ziekenhuis het meest kritiek vindt: een tekort aan een geneesmiddel tijdens een nachtdienst. De IT-directeur vraagt het gewicht van dat scenario te verlagen, want “demo’s zijn toneel”. Welke reactie van de projectleider is de beste?',
       options: [
         'De wijziging toestaan, want de IT-directeur gaat het systeem beheren en weet het best wat voor de gebruikers het belangrijkst is',
@@ -299,7 +296,6 @@ export default {
         'De wijziging toestaan als de key users akkoord zijn en de wijziging in het selectierapport staat',
       ],
       answer: 'De vooraf afgesproken gewichten houden en dat scenario verder toetsen bij de referenties van de twee koplopers',
-      close: 'De wijziging toestaan als de key users akkoord zijn en de wijziging in het selectierapport staat',
       why: 'Gewichten die vóór de voorstellen zijn vastgezet voorkomen dat de uitkomst achteraf wordt bijgestuurd. Een zwak resultaat op een kritiek scenario is precies waarvoor de matrix er is, en de referenties laten zien hoe elke leverancier echt presteert. Een vastgelegde wijziging met instemming is eerlijker dan een verborgen wijziging, maar blijft een wijziging nadat de scores bekend zijn.',
     },
     {
@@ -556,7 +552,7 @@ export default {
       ],
       answer: 'Vóór het weekend een plaatsvervanger aan klantzijde aanwijzen met de criteria; de partner adviseert, maar beslist niet',
       close: 'De go/no-go uitstellen tot de sponsor geland is en het team zolang stand-by houden',
-      why: 'Het besluit blijft aan de klantkant, bij een met naam genoemde persoon en vooraf afgesproken criteria. Een plaatsvervanger die vóór het weekend is voorbereid lost een afwezige sponsor op. Wachten op de sponsor kan de tijd van het draaiboek opeten, en de partner heeft er belang bij door te gaan.',
+      why: 'Het besluit blijft aan de klantkant, bij een met naam genoemde persoon en vooraf afgesproken criteria. Een plaatsvervanger die vóór het weekend is voorbereid lost een afwezige sponsor op. Wachten op de sponsor werkt alleen als het draaiboek uren over heeft, en de partner heeft er belang bij door te gaan.',
     },
     {
       id: 'b28',
@@ -735,7 +731,7 @@ export default {
       ],
       answer: 'De rol splitsen zodat bankrekeningen wijzigen en betaalruns goedkeuren bij verschillende mensen liggen, en testen met echte accounts',
       close: 'De rol laten bestaan, maar de controller gewijzigde bankrekeningnummers vóór de run met de hand laten nakijken en vastleggen voor de volgende audit',
-      why: 'Functiescheiding bouw je in de rollen, zodat niemand beide stappen kan doen, en je controleert hem met de echte accounts. Een handmatige controle achteraf laat de zwakte bestaan, en een verklaring van goede wil is geen beheersmaatregel.',
+      why: 'Functiescheiding bouw je in de rollen, zodat niemand beide stappen kan doen, en je controleert hem met de echte accounts. Een vastgelegde handmatige controle is een noodoplossing als er te weinig mensen zijn om de stappen te splitsen, maar laat de zwakte bestaan. Een verklaring van goede wil is geen beheersmaatregel.',
     },
     {
       id: 'b37',
@@ -745,7 +741,6 @@ export default {
         lesson: 'pm.itproject.roles',
         quote: 'Train-the-trainer betekent dat de partner de key users traint, en de key users hun collega’s.',
       },
-      kind: 'best',
       q: 'Een key user in een magazijn zegt dat ze haar collega’s niet gaat trainen: “Ik ben geen docent.” Het plan voor de 180 gebruikers rekent op train-the-trainer. Welke reactie is de beste?',
       options: [
         'Haar het materiaal van de partner en een co-trainer voor de eerste sessies geven, en haar de taken laten leren die ze zelf doet',
@@ -754,7 +749,6 @@ export default {
         'De live sessies vervangen door een opgenomen videoles voor het hele magazijn, om tijd te besparen',
       ],
       answer: 'Haar het materiaal van de partner en een co-trainer voor de eerste sessies geven, en haar de taken laten leren die ze zelf doet',
-      close: 'De partner vragen haar collega’s in plaats daarvan te trainen en haar de eerste helper bij de lijn laten zijn',
       why: 'Een key user spreekt de taal van de vloer, en dat is de kracht van train-the-trainer. Ondersteuning met materiaal en een co-trainer neemt de angst voor lesgeven weg en behoudt die kracht. De training overnemen verliest hem, en een trainer die het werk niet kent kan de taken niet laten zien.',
     },
     {

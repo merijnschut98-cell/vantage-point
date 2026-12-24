@@ -57,7 +57,6 @@ export default {
       topic: 'programmes',
       level: 2,
       source: { lesson: 'pm.portfolio.msp', quote: 'It starts with a vision (vision statement): a short picture of the future, written for the people on the shop floor, not for the board.' },
-      kind: 'best',
       q: 'A distribution company starts a programme to put its three warehouses on one planning system. The programme manager drafts four vision statements. Which is the best?',
       options: [
         'By 2028 we cut stock holding costs by 12% and raise the pick rate by 8% across the three warehouses, as the board asked',
@@ -66,7 +65,6 @@ export default {
         'By 2028 a picker in our warehouses sees on the handheld where an article is, and nobody walks the aisles to ask',
       ],
       answer: 'By 2028 a picker in our warehouses sees on the handheld where an article is, and nobody walks the aisles to ask',
-      close: 'By 2028 we cut stock holding costs by 12% and raise the pick rate by 8% across the three warehouses, as the board asked',
       why: 'A vision is a short picture of the future, written for the people who will live with it. The first gives a picker something to recognise. The 12% and 8% are targets for the board, not a picture. The slogan could describe any company, and the migration order is a plan.',
     },
     {
@@ -90,7 +88,6 @@ export default {
       topic: 'programmes',
       level: 2,
       source: { lesson: 'pm.portfolio.msp', quote: 'A tranche is a block of projects that ends in a step the business can use.' },
-      kind: 'best',
       q: 'A telecom firm moves 600 call-centre agents in three cities to a new customer system. Which tranche plan is best?',
       options: [
         'Tranche 1: the three cities on the new system for the simplest call types. Tranche 2: the remaining call types in the three cities',
@@ -99,7 +96,6 @@ export default {
         'Tranche 1: train the 600 agents in the three cities. Tranche 2: go live in city 1. Tranche 3: go live in cities 2 and 3 a quarter later, with the old system switched off',
       ],
       answer: 'Tranche 1: city 1 on the new system for the simplest call types. Tranche 2: the other call types in city 1. Tranche 3: cities 2 and 3',
-      close: 'Tranche 1: the three cities on the new system for the simplest call types. Tranche 2: the remaining call types in the three cities',
       why: 'A tranche should end in something the business can use, stay within what the hardest-hit group can absorb and bring benefits early. One city with the simplest calls does all three. Splitting by technical layer brings nothing usable until the end, and training everyone months before go-live loses its effect. Switching three cities in each tranche spreads the change over three sites at once.',
     },
     {
@@ -144,7 +140,6 @@ export default {
       topic: 'programmes',
       level: 4,
       source: { lesson: 'pm.portfolio.tranches', quote: 'It stays within what the hardest-hit group can handle and delivers benefits early.' },
-      kind: 'best',
       q: 'At a bank the branch managers are to absorb a new core system in March (heatmap score 4), a new complaints process in April (2), a rebrand in May (2) and a mandatory compliance training (2), all in one quarter. The agreed limit for branch managers is 6 points, and the sponsor does not want to move the system date. Which proposal is best?',
       options: [
         'Keep the system and the compliance training, which is a legal duty, and move the rebrand and the complaints process to the next quarter',
@@ -153,7 +148,6 @@ export default {
         'Halve the training for the new system, so that the four changes fit within the quarter',
       ],
       answer: 'Keep the system and the compliance training, which is a legal duty, and move the rebrand and the complaints process to the next quarter',
-      close: 'Leave the four changes as planned and add support on the floor for the first two weeks of the changes, with a coordinator for the branch managers',
       why: 'Together the four score 10, well over the limit. Keeping the system and the legal training gives 6, which is within it, and the rebrand and the complaints process can wait. Floor support or a weekly call helps, but does not remove the load, and cutting the training puts the system go-live at risk.',
     },
     {
@@ -285,7 +279,6 @@ export default {
       topic: 'priorities',
       level: 3,
       source: { lesson: 'pm.portfolio.costofdelay', quote: 'A project with a fixed date needs a latest start date, not just a place in the queue.' },
-      kind: 'best',
       q: 'One team has two projects. L, a new labelling line, saves €45k a month and takes 3 months. S, software required by law from month 7, takes 4 months; waiting costs nothing until month 7 and €100k a month after it. Which plan is best?',
       options: [
         'Do L first, then S, and rank S by its CD3, which stays low until the deadline comes close, then start it',
@@ -294,7 +287,6 @@ export default {
         'Do L first, then S, and fix month 3 as the latest start of S, checking at the end of L that it holds',
       ],
       answer: 'Do L first, then S, and fix month 3 as the latest start of S, checking at the end of L that it holds',
-      close: 'Do L first, then S, and rank S by its CD3, which stays low until the deadline comes close, then start it',
       why: 'L first costs nothing extra: it is done in month 3 and S, started then, is live in month 7. But S has a fixed date, so it needs a latest start date, not just a rank. S first would delay L by 4 months for no gain, and splitting the team finishes both late: S would miss month 7.',
     },
     {
@@ -405,7 +397,6 @@ export default {
       topic: 'governance',
       level: 2,
       source: { lesson: 'pm.portfolio.gates', quote: 'Gates fail when they never stop anything.' },
-      kind: 'best',
       q: 'In its yearly review, a chemicals plant finds that all 22 projects that reached the first gate in the last two years got a go. Engineering’s pipeline is now full for two years. What is the best change?',
       options: [
         'Publish kill criteria for the first gate and have gatekeepers say what would make them stop a project',
@@ -414,7 +405,6 @@ export default {
         'Ask project leads to submit fewer ideas, so that fewer reach the first gate and the pipeline shrinks',
       ],
       answer: 'Publish kill criteria for the first gate and have gatekeepers say what would make them stop a project',
-      close: 'Give engineering more people so that the full pipeline can be worked off within about a year',
       why: 'A gate that never kills is a stamp. The funnel should narrow, which takes criteria that can say no and gatekeepers who will use them. More engineers feeds the clog, a second gate with the same people repeats the habit, and fewer ideas does not change what the gate does with the ones that arrive.',
     },
     {
@@ -422,7 +412,6 @@ export default {
       topic: 'governance',
       level: 3,
       source: { lesson: 'pm.portfolio.boardroom', quote: 'your recommendation, and what happens if they do not decide' },
-      kind: 'best',
       q: 'Your board paper asks for €850k to replace the two bottle washers of a beverage plant. The options and the recommendation are written. Which sentence best fills the part on what happens if the board does not decide?',
       options: [
         'There is a risk that the washers will fail at some point in the coming year, which could affect the production',
@@ -431,7 +420,6 @@ export default {
         'Management believes that postponing this decision would not be in the best interest of the company',
       ],
       answer: 'Without a decision by 30 June the supplier’s summer slot lapses and next year’s repair quote of €210k applies',
-      close: 'There is a risk that the washers will fail at some point in the coming year, which could affect the production',
       why: 'The part on not deciding should say what happens, by when and at what cost. The first sentence gives a date, a consequence and a euro figure. The other three are vague: a risk without a date or a number, a request to take note, and an opinion.',
     },
     {
@@ -455,7 +443,6 @@ export default {
       topic: 'governance',
       level: 3,
       source: { lesson: 'pm.portfolio.boardroom', quote: 'Do not walk through twenty slides; they will interrupt you at slide three anyway.' },
-      kind: 'best',
       q: 'Right before your slot, the chair announces that the item is cut from 20 to 10 minutes. You have 14 slides ready. What is the best thing to do?',
       options: [
         'Open with the decision and your recommendation, give the two numbers that carry the case, then take questions',
@@ -464,7 +451,6 @@ export default {
         'Spend 8 of the 10 minutes on the background so that the board understands, and use the rest for the ask',
       ],
       answer: 'Open with the decision and your recommendation, give the two numbers that carry the case, then take questions',
-      close: 'Skip the first slides and run through the others at the same depth, a bit faster, and take questions at the end',
       why: 'With less time the order matters more: the decision and recommendation first, then the few numbers that carry the case, then questions. Racing through the slides loses the board, moving the item to next month is the failure the chair would welcome, and a long background pushes the ask to the last minutes.',
     },
     {
@@ -486,7 +472,6 @@ export default {
       topic: 'governance',
       level: 4,
       source: { lesson: 'pm.portfolio.assurance', quote: 'A common rule is assurance in proportion to size and risk, planned in advance' },
-      kind: 'best',
       q: 'A group runs six programmes: one large and in trouble (€40M, rated amber-red), two mid-sized (€8M each, on plan) and three small (€1M each, on plan). Internal audit can do about nine reviews a year. Which plan fits best?',
       options: [
         'Spread the nine evenly, one or two per programme, all in the first quarter so the board can compare them side by side',
@@ -495,7 +480,6 @@ export default {
         'One review of each of the six programmes, and keep the other three in reserve for any programme that turns red',
       ],
       answer: 'Four reviews of the large programme and one of each of the others, with the dates fixed at the start of the year',
-      close: 'One review of each of the six programmes, and keep the other three in reserve for any programme that turns red',
       why: 'Assurance should follow size and risk and be planned ahead: the large programme in trouble gets the most, and fixed dates stop the reviews bunching up. Keeping reviews in reserve for red leaves the watermelons untouched, self-chosen reviews put the reporter in charge of the check, and an even spread in one quarter ignores where the risk is and piles the work up.',
     },
     {
@@ -551,7 +535,6 @@ export default {
       topic: 'benefits',
       level: 2,
       source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Follow the interim benefits to learn early whether the chain works.' },
-      kind: 'best',
       q: 'A programme to cut unplanned downtime installs condition sensors on 60 machines. Technicians are to act on the alerts. Four months after go-live the board asks whether the chain is working, long before downtime figures can show it. Which measure is best to track now?',
       options: [
         'The number of sensors installed and running on the 60 machines, per week',
@@ -560,7 +543,6 @@ export default {
         'The satisfaction of the maintenance department with the new sensors',
       ],
       answer: 'The share of alerts that lead to a planned repair order within 48 hours',
-      close: 'The number of sensors installed and running on the 60 machines, per week',
       why: 'An intermediate benefit shows early whether the chain works: alerts lead to action. Downtime hours are the end benefit and come later. Sensors installed is an output, and satisfaction says nothing about whether technicians act on the alerts.',
     },
     {
@@ -623,7 +605,6 @@ export default {
       topic: 'benefits',
       level: 3,
       source: { lesson: 'pm.portfolio.tracking', quote: 'Benefits wear off when volume shifts the baseline or people fall back.' },
-      kind: 'best',
       q: 'A project to cut machine downtime reports overtime down from 1,000 to 700 hours a quarter. In the same quarter the plant’s output fell by 25% because of weak demand. The controller hesitates to book the saving. What is the best next step?',
       options: [
         'Compare the 700 hours with the overtime expected at the lower volume without the project, and book the difference',
@@ -632,7 +613,6 @@ export default {
         'Book nothing until demand has returned to its old level and the comparison is clean again',
       ],
       answer: 'Compare the 700 hours with the overtime expected at the lower volume without the project, and book the difference',
-      close: 'Split the 300 hours equally between the project and the lower demand, and book the project’s half as its own saving',
       why: 'Volume changed the baseline, so the saving has to be separated from it: what would overtime have been at the lower output without the project? Booking all 300 hours overstates the saving, an equal split is arbitrary, and waiting for demand to return postpones a benefit that may be real.',
     },
     {
@@ -654,7 +634,6 @@ export default {
       topic: 'benefits',
       level: 4,
       source: { lesson: 'pm.portfolio.realism', quote: 'judges a case by how comparable earlier projects really did' },
-      kind: 'best',
       q: 'A retailer’s board reviews a case for an automated pallet shuttle at one warehouse, with savings of €300k a year. The controller wants a reference class to check the savings. Which set of past projects is best?',
       options: [
         'The retailer’s capex projects of the past ten years, from shops to IT, with their promised and actual savings',
@@ -663,7 +642,6 @@ export default {
         'The retailer’s most recent automation project, a single case that the whole team remembers well',
       ],
       answer: 'The retailer’s six warehouse automation projects of the past eight years, with promised and actual savings',
-      close: 'The retailer’s capex projects of the past ten years, from shops to IT, with their promised and actual savings',
       why: 'A reference class works when the past projects resemble the new one in what matters and their real results are known. Six similar projects of the same company fit. Capex of every kind is too mixed to say anything, brochure cases show promises, not results, and one project is an anecdote.',
     },
   ],

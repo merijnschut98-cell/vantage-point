@@ -182,7 +182,6 @@ export default {
         lesson: 'pm.itproject.scopegov',
         quote: 'Which requirements serve no outcome at all? Those are candidates for Won’t have.',
       },
-      kind: 'best',
       q: 'Eight weeks before the fixed go-live of a crew-planning system, the traceability matrix shows 14 requirements that are linked to no outcome and no test. The build is two weeks behind. Which step is best?',
       options: [
         'Remove the 14 from the plan at once, since lines without an outcome or a test cannot have a purpose',
@@ -191,7 +190,6 @@ export default {
         'Check that none of the 14 is a legal duty, then put them to the steering group as Won’t have or Could',
       ],
       answer: 'Check that none of the 14 is a legal duty, then put them to the steering group as Won’t have or Could',
-      close: 'Ask the partner to build the 14 last, so they drop out by themselves if the time runs out',
       why: 'Lines that serve no outcome and have no test are the first candidates to give up. But a check for legal or safety duties comes before the decision, and the steering group takes it, with a follow-up release if someone still wants them. Building them last lets the decision happen by accident, and adding people late rarely brings the time back.',
     },
     {
@@ -287,7 +285,6 @@ export default {
         lesson: 'pm.itproject.selection',
         quote: 'Fixing the weights first keeps people from steering the outcome afterwards.',
       },
-      kind: 'best',
       q: 'After the scripted demos, the vendor favoured by the IT director scores lowest on the scenario the hospital finds most critical: a medicine shortage during a night shift. The IT director asks to lower that scenario’s weight, because “demos are theatre”. Which response from the project lead is best?',
       options: [
         'Allow the change, because the IT director will maintain the system and knows best what matters most to the users',
@@ -296,7 +293,6 @@ export default {
         'Allow the change if the key users agree and the change is recorded in the selection report',
       ],
       answer: 'Keep the weights agreed in advance and check that scenario with the references of the two leaders',
-      close: 'Allow the change if the key users agree and the change is recorded in the selection report',
       why: 'Weights set before the proposals keep the outcome from being steered afterwards. A weak result on a critical scenario is exactly what the matrix is for, and the references can show how each vendor really performs. A recorded change with agreement is more honest than a hidden one, but it is still a change made after the scores are known.',
     },
     {
@@ -553,7 +549,7 @@ export default {
       ],
       answer: 'Name a client-side deputy before the weekend and hand them the criteria; the partner advises, not decides',
       close: 'Postpone the go/no-go until the sponsor lands, and keep the team on standby until then',
-      why: 'The decision stays on the client side, with a named person and criteria agreed in advance. A deputy prepared before the weekend solves an absent sponsor. Waiting for the sponsor can eat the time of the cutover plan, and the partner has an interest in going ahead.',
+      why: 'The decision stays on the client side, with a named person and criteria agreed in advance. A deputy prepared before the weekend solves an absent sponsor. Waiting for the sponsor works only if the cutover plan has hours to spare, and the partner has an interest in going ahead.',
     },
     {
       id: 'b28',
@@ -732,7 +728,7 @@ export default {
       ],
       answer: 'Split the role so that changing bank accounts and approving payment runs sit with different people, then test with real accounts',
       close: 'Keep the role, but have the finance controller check changed bank accounts by hand before the run and log the checks for the next audit',
-      why: 'Segregation of duties is built into the roles, so that no single person can do both steps, and it is verified with the real accounts. A manual check afterwards leaves the weakness in place, and a statement of good intent is not a control.',
+      why: 'Segregation of duties is built into the roles, so that no single person can do both steps, and it is verified with the real accounts. A logged manual check is a stopgap when there are too few people to split the steps, but it leaves the weakness in place. A statement of good intent is not a control.',
     },
     {
       id: 'b37',
@@ -742,7 +738,6 @@ export default {
         lesson: 'pm.itproject.roles',
         quote: 'Train-the-trainer means the partner trains the key users, and the key users train their colleagues.',
       },
-      kind: 'best',
       q: 'A key user at a warehouse says she will not train her colleagues: “I am not a teacher.” The plan for the 180 users relies on train-the-trainer. Which response is best?',
       options: [
         'Give her the partner’s material and a co-trainer for the first sessions, and let her teach the tasks she does herself',
@@ -751,7 +746,6 @@ export default {
         'Replace the live sessions by a recorded video lesson for the whole warehouse, to save time',
       ],
       answer: 'Give her the partner’s material and a co-trainer for the first sessions, and let her teach the tasks she does herself',
-      close: 'Ask the partner to train her colleagues instead, and keep her as the first helper at the line',
       why: 'A key user speaks the language of the floor, which is the strength of train-the-trainer. Support with material and a co-trainer takes away the fear of teaching and keeps that strength. Taking over the training loses it, and a trainer who does not know the work cannot show the tasks.',
     },
     {

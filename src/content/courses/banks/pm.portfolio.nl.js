@@ -57,7 +57,6 @@ export default {
       topic: 'programmes',
       level: 2,
       source: { lesson: 'pm.portfolio.msp', quote: 'Het begint met een visie (vision statement): een kort beeld van de toekomst, geschreven voor de mensen op de vloer, niet voor de directie.' },
-      kind: 'best',
       q: 'Een distributiebedrijf start een programma om zijn drie magazijnen op één planningssysteem te zetten. De programmamanager schrijft vier visieteksten. Welke is de beste?',
       options: [
         'In 2028 verlagen we de voorraadkosten met 12% en verhogen we de pickprestatie met 8% in de drie magazijnen, zoals de directie vraagt',
@@ -66,7 +65,6 @@ export default {
         'In 2028 ziet een orderpicker op zijn handheld waar een artikel ligt en loopt niemand meer door de gangen om het te vragen',
       ],
       answer: 'In 2028 ziet een orderpicker op zijn handheld waar een artikel ligt en loopt niemand meer door de gangen om het te vragen',
-      close: 'In 2028 verlagen we de voorraadkosten met 12% en verhogen we de pickprestatie met 8% in de drie magazijnen, zoals de directie vraagt',
       why: 'Een visie is een kort beeld van de toekomst, geschreven voor de mensen die ermee moeten leven. De eerste geeft een orderpicker iets om te herkennen. De 12% en 8% zijn doelen voor de directie, geen beeld. De slogan zou bij elk bedrijf passen en de migratievolgorde is een planning.',
     },
     {
@@ -90,7 +88,6 @@ export default {
       topic: 'programmes',
       level: 2,
       source: { lesson: 'pm.portfolio.msp', quote: 'Een tranche is een blok projecten dat eindigt in een stap die de business kan gebruiken' },
-      kind: 'best',
       q: 'Een telecombedrijf zet 600 callcenter-medewerkers in drie steden over op een nieuw klantsysteem. Welk tranche-plan is het beste?',
       options: [
         'Tranche 1: de drie steden op het nieuwe systeem voor de eenvoudigste gesprekstypen. Tranche 2: de overige gesprekstypen in de drie steden',
@@ -99,7 +96,6 @@ export default {
         'Tranche 1: de 600 medewerkers in de drie steden trainen. Tranche 2: live in stad 1. Tranche 3: een kwartaal later live in stad 2 en 3, met het oude systeem daarna uit',
       ],
       answer: 'Tranche 1: stad 1 op het nieuwe systeem voor de eenvoudigste gesprekstypen. Tranche 2: de overige gesprekstypen in stad 1. Tranche 3: stad 2 en 3',
-      close: 'Tranche 1: de drie steden op het nieuwe systeem voor de eenvoudigste gesprekstypen. Tranche 2: de overige gesprekstypen in de drie steden',
       why: 'Een tranche moet eindigen in iets wat de business kan gebruiken, binnen blijven wat de zwaarst getroffen groep aankan en vroeg baten opleveren. Eén stad met de eenvoudigste gesprekken doet alle drie. Opknippen naar technische laag levert pas aan het eind iets bruikbaars op, en iedereen maanden voor de livegang trainen verliest zijn effect. Drie steden per tranche omzetten spreidt de verandering over drie locaties tegelijk.',
     },
     {
@@ -144,7 +140,6 @@ export default {
       topic: 'programmes',
       level: 4,
       source: { lesson: 'pm.portfolio.tranches', quote: 'Hij blijft binnen wat de zwaarst getroffen groep aankan en levert vroeg baten op.' },
-      kind: 'best',
       q: 'Bij een bank moeten de filiaalmanagers in één kwartaal een nieuw kernsysteem opnemen in maart (heatmapscore 4), een nieuw klachtenproces in april (2), een rebranding in mei (2) en een verplichte compliancetraining (2). De afgesproken grens voor filiaalmanagers is 6 punten en de sponsor wil de datum van het systeem niet verschuiven. Welk voorstel is het beste?',
       options: [
         'Het systeem en de compliancetraining, een wettelijke plicht, houden en de rebranding en het klachtenproces naar het volgende kwartaal verschuiven',
@@ -153,7 +148,6 @@ export default {
         'De training voor het nieuwe systeem halveren, zodat de vier veranderingen in het kwartaal passen',
       ],
       answer: 'Het systeem en de compliancetraining, een wettelijke plicht, houden en de rebranding en het klachtenproces naar het volgende kwartaal verschuiven',
-      close: 'De vier veranderingen laten staan en bij de start ervan twee weken ondersteuning op de werkvloer organiseren, met een coördinator voor de filiaalmanagers',
       why: 'Samen scoren de vier 10, ruim boven de grens. Het systeem en de wettelijke training houden geeft 6, binnen de grens, en de rebranding en het klachtenproces kunnen wachten. Ondersteuning op de vloer of een wekelijks overleg helpt, maar haalt de last niet weg, en de training inkorten brengt de livegang van het systeem in gevaar.',
     },
     {
@@ -285,7 +279,6 @@ export default {
       topic: 'priorities',
       level: 3,
       source: { lesson: 'pm.portfolio.costofdelay', quote: 'Een project met een vaste datum heeft een uiterste startdatum nodig, niet alleen een plek in de rij.' },
-      kind: 'best',
       q: 'Eén team heeft twee projecten. L, een nieuwe etiketteerlijn, bespaart € 45k per maand en duurt 3 maanden. S, software die vanaf maand 7 wettelijk verplicht is, duurt 4 maanden; wachten kost niets tot maand 7 en daarna € 100k per maand. Welk plan is het beste?',
       options: [
         'Eerst L, dan S, en S rangschikken op zijn CD3, die laag blijft tot de deadline dichtbij komt, en dan starten',
@@ -294,7 +287,6 @@ export default {
         'Eerst L, dan S, en maand 3 als uiterste start van S vastleggen en aan het eind van L nagaan of die houdt',
       ],
       answer: 'Eerst L, dan S, en maand 3 als uiterste start van S vastleggen en aan het eind van L nagaan of die houdt',
-      close: 'Eerst L, dan S, en S rangschikken op zijn CD3, die laag blijft tot de deadline dichtbij komt, en dan starten',
       why: 'L eerst kost niets extra: L is klaar in maand 3 en S, dan gestart, is live in maand 7. Maar S heeft een vaste datum en heeft dus een uiterste startdatum nodig, niet alleen een plek in de rij. S eerst zou L 4 maanden vertragen zonder winst, en het team splitsen maakt beide laat: S haalt maand 7 dan niet.',
     },
     {
@@ -405,7 +397,6 @@ export default {
       topic: 'governance',
       level: 2,
       source: { lesson: 'pm.portfolio.gates', quote: 'Gates falen als ze nooit stoppen.' },
-      kind: 'best',
       q: 'In zijn jaarlijkse review ziet een chemische fabriek dat alle 22 projecten die de afgelopen twee jaar bij de eerste gate kwamen een go kregen. De pijplijn van engineering zit nu voor twee jaar vol. Wat is de beste verandering?',
       options: [
         'Knock-outcriteria voor de eerste gate publiceren en de poortwachters laten zeggen wat hen een project zou laten stoppen',
@@ -414,7 +405,6 @@ export default {
         'Projectleiders vragen minder ideeën in te dienen, zodat er minder bij de eerste gate komen en de pijplijn krimpt en de druk afneemt',
       ],
       answer: 'Knock-outcriteria voor de eerste gate publiceren en de poortwachters laten zeggen wat hen een project zou laten stoppen',
-      close: 'Engineering meer mensen geven, zodat de volle pijplijn binnen ongeveer een jaar kan worden weggewerkt',
       why: 'Een gate die nooit stopt is een stempel. De trechter moet smaller worden, en dat vraagt criteria die nee kunnen zeggen en poortwachters die ze gebruiken. Meer engineers voedt de opstopping, een tweede gate met dezelfde mensen herhaalt de gewoonte, en minder ideeën verandert niet wat de gate doet met wat er wel komt.',
     },
     {
@@ -422,7 +412,6 @@ export default {
       topic: 'governance',
       level: 3,
       source: { lesson: 'pm.portfolio.boardroom', quote: 'jouw advies, en wat er gebeurt als ze niet beslissen' },
-      kind: 'best',
       q: 'In je directiestuk vraag je € 850k om de twee flessenwasmachines van een drankenfabriek te vervangen. De opties en het advies staan er. Welke zin vult het onderdeel over wat er gebeurt als de directie niet beslist het beste in?',
       options: [
         'Er is een risico dat de machines in het komende jaar op enig moment uitvallen, wat de productie van de fabriek kan raken',
@@ -431,7 +420,6 @@ export default {
         'Het management is van mening dat uitstel van dit besluit niet in het belang van het bedrijf zou zijn',
       ],
       answer: 'Zonder besluit vóór 30 juni vervalt het zomerslot van de leverancier en geldt volgend jaar de reparatieofferte van € 210k',
-      close: 'Er is een risico dat de machines in het komende jaar op enig moment uitvallen, wat de productie van de fabriek kan raken',
       why: 'Het onderdeel over niet beslissen moet zeggen wat er gebeurt, wanneer en tegen welke kosten. De eerste zin geeft een datum, een gevolg en een bedrag. De andere drie zijn vaag: een risico zonder datum of getal, een verzoek om kennis te nemen en een mening.',
     },
     {
@@ -455,7 +443,6 @@ export default {
       topic: 'governance',
       level: 3,
       source: { lesson: 'pm.portfolio.boardroom', quote: 'Loop geen twintig slides door; ze onderbreken je toch bij slide drie.' },
-      kind: 'best',
       q: 'Vlak voor je slot kondigt de voorzitter aan dat het punt van 20 naar 10 minuten gaat. Je hebt 14 slides klaar. Wat doe je het beste?',
       options: [
         'Openen met het besluit en je advies, de twee getallen geven die de zaak dragen en de rest van de tijd voor vragen laten',
@@ -464,7 +451,6 @@ export default {
         'Acht van de tien minuten aan de achtergrond besteden zodat de directie het begrijpt, en de rest voor de vraag gebruiken',
       ],
       answer: 'Openen met het besluit en je advies, de twee getallen geven die de zaak dragen en de rest van de tijd voor vragen laten',
-      close: 'De eerste slides overslaan en de rest even diep doorlopen, maar sneller, en aan het eind vragen nemen',
       why: 'Met minder tijd telt de volgorde nog meer: eerst het besluit en het advies, dan de weinige getallen die de zaak dragen, dan vragen. Door de slides jagen verliest de directie, het punt naar volgende maand schuiven is het falen waar de voorzitter blij mee is, en een lange achtergrond duwt de vraag naar de laatste minuten.',
     },
     {
@@ -486,7 +472,6 @@ export default {
       topic: 'governance',
       level: 4,
       source: { lesson: 'pm.portfolio.assurance', quote: 'Een gangbare regel is assurance naar verhouding van omvang en risico, vooraf gepland' },
-      kind: 'best',
       q: 'Een groep voert zes programma’s uit: één groot en in zwaar weer (€ 40M, beoordeeld als oranje-rood), twee middelgrote (€ 8M elk, op schema) en drie kleine (€ 1M elk, op schema). Interne audit kan ongeveer negen reviews per jaar doen. Welk plan past het beste?',
       options: [
         'De negen gelijk verdelen, één of twee per programma, allemaal in het eerste kwartaal zodat de directie ze naast elkaar kan leggen',
@@ -495,7 +480,6 @@ export default {
         'Eén review per programma en de overige drie in reserve houden voor een programma dat rood wordt',
       ],
       answer: 'Vier reviews van het grote programma en één van elk van de andere, met de data aan het begin van het jaar vastgelegd',
-      close: 'Eén review per programma en de overige drie in reserve houden voor een programma dat rood wordt',
       why: 'Assurance hoort bij omvang en risico en wordt vooraf gepland: het grote programma in zwaar weer krijgt de meeste, en vaste data voorkomen dat de reviews zich opstapelen. Reviews in reserve houden voor rood laat de watermeloenen ongemoeid, zelfgekozen reviews zetten de rapporteur over de controle, en een gelijke spreiding in één kwartaal negeert waar het risico zit en stapelt het werk op.',
     },
     {
@@ -551,7 +535,6 @@ export default {
       topic: 'benefits',
       level: 2,
       source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Volg de tussenbaten om vroeg te leren of de keten werkt.' },
-      kind: 'best',
       q: 'Een programma om ongeplande stilstand te verminderen plaatst conditiesensoren op 60 machines. Technici moeten op de meldingen handelen. Vier maanden na de livegang vraagt de directie of de keten werkt, lang voordat stilstandcijfers dat kunnen tonen. Welke maat volg je nu het beste?',
       options: [
         'Het aantal sensoren dat op de 60 machines geplaatst is en werkt, per week',
@@ -560,7 +543,6 @@ export default {
         'De tevredenheid van de afdeling onderhoud met de nieuwe sensoren, per maand gemeten',
       ],
       answer: 'Het aandeel meldingen dat binnen 48 uur tot een geplande reparatieorder leidt',
-      close: 'Het aantal sensoren dat op de 60 machines geplaatst is en werkt, per week',
       why: 'Een tussenbaat laat vroeg zien of de keten werkt: meldingen leiden tot actie. Stilstandsuren zijn de eindbaat en komen later. Geplaatste sensoren zijn een output, en tevredenheid zegt niets over de vraag of technici op de meldingen handelen.',
     },
     {
@@ -623,7 +605,6 @@ export default {
       topic: 'benefits',
       level: 3,
       source: { lesson: 'pm.portfolio.tracking', quote: 'Baten slijten als volume de nulmeting verschuift of mensen terugvallen.' },
-      kind: 'best',
       q: 'Een project om machinestilstand te verminderen meldt dat de overuren dalen van 1.000 naar 700 uur per kwartaal. In hetzelfde kwartaal viel de productie van de fabriek met 25% terug door zwakke vraag. De controller aarzelt om de besparing te boeken. Wat is de beste volgende stap?',
       options: [
         'De 700 uur vergelijken met de overuren bij het lagere volume zonder het project, en het verschil boeken',
@@ -632,7 +613,6 @@ export default {
         'Niets boeken totdat de vraag weer op het oude niveau is en de vergelijking weer zuiver is',
       ],
       answer: 'De 700 uur vergelijken met de overuren bij het lagere volume zonder het project, en het verschil boeken',
-      close: 'De 300 uur gelijk verdelen over het project en de lagere vraag, en de helft als besparing van het project boeken',
       why: 'Het volume heeft de nulmeting verschoven, dus de besparing moet daarvan losgemaakt worden: wat zouden de overuren bij de lagere productie zonder het project zijn geweest? Alle 300 uur boeken overschat de besparing, een gelijke verdeling is willekeurig, en wachten tot de vraag terug is stelt een baat uit die echt kan zijn.',
     },
     {
@@ -654,7 +634,6 @@ export default {
       topic: 'benefits',
       level: 4,
       source: { lesson: 'pm.portfolio.realism', quote: 'beoordeelt een case op hoe vergelijkbare eerdere projecten het echt deden' },
-      kind: 'best',
       q: 'De directie van een retailer bekijkt een case voor een geautomatiseerde palletshuttle in één magazijn, met een besparing van € 300k per jaar. De controller wil een referentieklasse om de besparing te toetsen. Welke set eerdere projecten is het beste?',
       options: [
         'De capexprojecten van de retailer van de afgelopen tien jaar, van winkels tot IT, met hun beloofde en werkelijke besparingen',
@@ -663,7 +642,6 @@ export default {
         'Het meest recente automatiseringsproject van de retailer, één geval dat het hele team nog goed voor de geest staat',
       ],
       answer: 'De zes magazijnautomatiseringsprojecten van de retailer van de afgelopen acht jaar, met beloofde en werkelijke besparing',
-      close: 'De capexprojecten van de retailer van de afgelopen tien jaar, van winkels tot IT, met hun beloofde en werkelijke besparingen',
       why: 'Een referentieklasse werkt als de eerdere projecten lijken op het nieuwe in wat ertoe doet en hun echte resultaten bekend zijn. Zes vergelijkbare projecten van hetzelfde bedrijf passen. Capex van alle soorten is te gemengd om iets te zeggen, brochurecases tonen beloftes en geen resultaten, en één project is een anekdote.',
     },
   ],

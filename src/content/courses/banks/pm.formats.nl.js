@@ -299,11 +299,9 @@ export default {
       topic: 'ideas',
       level: 3,
       source: { lesson: 'pm.formats.decide', quote: 'Moeilijk terug te draaien en raakt veel mensen: consent van wie het raakt, of een adviesbesluit met echte inbreng.' },
-      kind: 'best',
       q: 'Een nieuwe indeling van veertig mensen in vaste teams ligt drie jaar vast en bepaalt met wie ze elke dag werken. Jij hebt als manager het mandaat. Wat is de beste manier om te besluiten?',
       options: ['De betrokkenen hun bezwaren laten geven en pas vaststellen als er geen zwaar bezwaar meer ligt', 'Zelf kiezen na een korte vraag in de teamapp, omdat jij het mandaat ervoor hebt', 'Bij de dagstart met stippen stemmen en de indeling met de meeste stippen invoeren', 'Wachten met vaststellen tot de veertig mensen het eens zijn over de beste indeling'],
       answer: 'De betrokkenen hun bezwaren laten geven en pas vaststellen als er geen zwaar bezwaar meer ligt',
-      close: 'Wachten met vaststellen tot de veertig mensen het eens zijn over de beste indeling',
       why: 'Het is moeilijk terug te draaien en raakt veel mensen, dus vraagt het consent van wie het raakt of een adviesbesluit met echte inbreng. Wachten tot iedereen hetzelfde het beste vindt is het traagst en hier niet nodig.',
     },
     {
