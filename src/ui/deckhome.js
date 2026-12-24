@@ -83,7 +83,7 @@ export function shelfItems(app, subject, due = dueCourseQuestions(app.state.cour
 const moduleIdOf = (lessonId) => String(lessonId || '').split('.').slice(0, 2).join('.');
 const seedOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 // The review session of one module: the subject's rules (ten at most, three lapsed, the daily limit) on its reviews.
-function moduleSession(app, subject, moduleId) {
+export function moduleSession(app, subject, moduleId) {
   const own = Object.fromEntries(Object.entries(app.state.courseReviews || {}).filter(([, r]) => r && moduleIdOf(r.lesson) === moduleId));
   return dueSession(own, app.today(), subject, app.lang, seededRng(seedOf(`${app.today()}|${moduleId}`)), { left: reviewsLeftToday(app.state, subject, app.today()) });
 }

@@ -172,7 +172,7 @@ for (const width of [320, 360, 390]) {
   // the quick round button is there
   check(await page.locator('.quick-btn').count() === 1, `${width}: quick round`);
   await page.locator('.speak-modules button.module-row', { hasText: 'Hoe je het zegt' }).click();
-  await page.locator('.screen').filter({ has: page.locator('.topic-title, .module-intro') }).first().waitFor();
+  await page.locator('.module-screen .chapters').waitFor();
   await noOverflow(page, `${width} voice module screen`);
   await page.screenshot({ path: `${out}/voice-${width}-module.png`, fullPage: true });
   // a coming module opened by id goes back to the Speaking home
@@ -212,7 +212,7 @@ for (const width of [320, 360, 390]) {
   await page.waitForFunction(() => window.__app);
   await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.voice' }));
   await page.locator('.screen').first().waitFor();
-  const topicTitles = await page.evaluate(() => [...document.querySelectorAll('.topic-title')].map((e) => e.textContent.trim()));
+  const topicTitles = await page.evaluate(() => [...document.querySelectorAll('.module-screen .ch-name')].map((e) => e.textContent.trim()));
   check(topicTitles.some((t) => /Toonhoogte en melodie/.test(t)), `module screen lists the pitch topic: ${JSON.stringify(topicTitles)}`);
   check(await page.locator('.topics-coming li').count() === 0, 'no topic is still coming');
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: id }), PITCH);

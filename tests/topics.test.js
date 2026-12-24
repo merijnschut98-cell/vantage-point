@@ -269,10 +269,8 @@ test('i18n: topic and level strings in both languages', () => {
   assert.equal(nl('moduleLevels', 5, 24), '5/24 niveaus');
   assert.equal(en('moduleLevels', 5, 24), '5/24 levels');
   assert.equal(nl('topicLevel', 'Draaien', 'Gevorderd'), 'Draaien · Gevorderd');
-  assert.equal(nl('moduleContinueAt', 'Draaien · Gevorderd'), 'Verder: Draaien · Gevorderd');
   assert.equal(nl('chipNext'), 'Volgende');
-  assert.equal(nl('topicCount', 2), '2/4');
-  for (const k of ['topicLevel', 'moduleLevels', 'chipNext', 'chipLabel', 'chipState_todo', 'chipState_passed', 'chipState_owned', 'moduleContinueAt', 'topicCount', 'nextLevel']) {
+  for (const k of ['topicLevel', 'moduleLevels', 'chipNext', 'chipState_todo', 'chipState_passed', 'chipState_owned', 'nextLevel']) {
     assert.ok(k in STRINGS.en && k in STRINGS.nl, k);
   }
 });

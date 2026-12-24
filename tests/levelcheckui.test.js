@@ -8,7 +8,6 @@ import { MODULES, topicsOf, loadModule } from '../src/content/courses/index.js';
 
 installFakeDom();
 const { knownSection, renderLevelCheck } = await import('../src/ui/levelcheck.js');
-const { pathModel, topicPath } = await import('../src/ui/pathmap.js');
 const meta = MODULES.find((m) => m.id === 'eng.flow');
 const full = await loadModule('eng', 'eng.flow', 'nl');
 // Choice questions only, so the test can tap its way through.
@@ -108,17 +107,6 @@ test('opened again on the same day: the line says tomorrow and there is no start
   assert.ok(el.textContent.includes(app.t('knownTomorrow', app.t('level_1'))));
 });
 
-test('on the path a level finished by the check looks and reads like one he did', () => {
-  const t = translator('nl');
-  const draw = (rec) => {
-    const s = defaultState();
-    s.courses.eng.lessons = { [level1[0]]: rec };
-    const el = topicPath(t, 'Onderwerp', pathModel(s, meta, 'nl').topics[0], () => {});
-    return [...el.querySelectorAll('.path-stop')].map((b) => [b.className, b.getAttribute('aria-label'), b.textContent]);
-  };
-  assert.deepEqual(draw({ known: 5 }), draw({ passed: 5 }));
-  assert.ok(draw({ known: 5 })[0][0].includes('s-passed'));
-});
 
 test('one answer counts: the card turns with his answer and the right one, no hint, no second try', () => still(async () => {
   const { app } = fakeApp();

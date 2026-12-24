@@ -16,7 +16,7 @@ import { mapSvg } from '../src/ui/subjectmap.js';
 
 installFakeDom();
 const { mapProgress, allModulesRow } = await import('../src/ui/coursehome.js');
-const { renderModule, introFold } = await import('../src/ui/modulescreen.js');
+const { renderModule } = await import('../src/ui/modulescreen.js');
 const { testRows } = await import('../src/ui/practicetest.js');
 const CSS = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 
@@ -138,41 +138,18 @@ test('the course home no longer builds the zone folds under the map', () => {
 });
 
 test('words for the map home exist in both languages', () => {
-  for (const lang of ['nl', 'en']) for (const k of ['allModules', 'mapPlaceProgress', 'introMore', 'testsLockedLine']) assert.ok(STRINGS[lang][k], `${lang}: ${k}`);
+  for (const lang of ['nl', 'en']) for (const k of ['allModules', 'mapPlaceProgress', 'testsLockedLine']) assert.ok(STRINGS[lang][k], `${lang}: ${k}`);
 });
 
 // ---- the module screen ----
-test('introFold: the first paragraph stays open, the rest and the start line sit behind "Lees meer"', () => {
-  const a = app();
-  const el = introFold(a, ['Eerste.', 'Tweede.', 'Derde.'], 'Begin met X.');
-  const open = [...el.children].filter((c) => c.tagName === 'P');
-  assert.equal(open.length, 1);
-  assert.equal(open[0].textContent, 'Eerste.');
-  const more = el.querySelector('details.intro-more');
-  assert.ok(more);
-  assert.match(more.querySelector('summary').textContent, /Lees meer/);
-  assert.deepEqual([...more.querySelectorAll('.module-intro-p')].map((p) => p.textContent), ['Tweede.', 'Derde.', 'Begin met X.']);
-  assert.equal(more.querySelectorAll('.module-intro-start').length, 1);
-  // one paragraph and no start line: no fold at all
-  assert.equal(introFold(a, ['Alleen.'], '').querySelector('details'), null);
-});
-
-test('the module screen: the continue button comes right after the intro, before the topics and the tests', () => {
-  const a = app();
+test('the module page: the head, the next lesson, then the chapters and the tests', () => {
   const root = document.createElement('div');
-  renderModule(a, { subject: 'eng', moduleId: 'eng.flow' }, root);
-  const main = root.querySelector('.module-screen');
-  const kids = [...main.children].map((c) => (c.classList.contains('module-intro') ? 'intro' : c.classList.contains('module-continue') ? 'continue' : c.classList.contains('topics') ? 'topics' : c.classList.contains('tests') || c.classList.contains('tests-locked') ? 'tests' : c.classList.contains('path-end') ? 'end' : ''));
-  assert.ok(kids.indexOf('intro') >= 0 && kids.indexOf('continue') === kids.indexOf('intro') + 1, kids.join());
-  assert.ok(kids.indexOf('continue') < kids.indexOf('topics'));
-  assert.equal(kids.filter((k) => k === 'continue').length, 1, 'once, not also at the bottom');
-});
-
-test('the module screen: with every lesson passed there is nothing to continue and no continue button', () => {
-  const meta = MODULES.find((m) => m.id === 'pm.intake');
-  const root = document.createElement('div');
-  renderModule(app(passedState(meta.lessons)), { subject: 'pm', moduleId: meta.id }, root);
-  assert.equal(root.querySelectorAll('.module-continue').length, 0);
+  renderModule(app(), { subject: 'eng', moduleId: 'eng.flow' }, root);
+  assert.deepEqual([...root.querySelector('.module-screen').children].map((c) => c.className), ['module-head', 'module-side', 'module-book']);
+  const kids = [...root.querySelector('.module-book').children].map((c) => c.className);
+  const at = (x) => kids.findIndex((c) => c.includes(x));
+  assert.ok(at('topics') >= 0 && at('topics') < at('tests'), kids.join());
+  assert.equal(root.querySelectorAll('.module-next').length, 1);
 });
 
 // ---- locked tests as one line ----
@@ -194,18 +171,4 @@ test('testRows: once one test is open the four rows show again (open as buttons,
   assert.ok(el.querySelectorAll('button').length >= 1);
 });
 
-// ---- the path ----
-test('"+N" says what it counts: "+3 niveaus" / "+3 levels"', () => {
-  assert.equal(STRINGS.nl.pathMoreShort(3), '+3 niveaus');
-  assert.equal(STRINGS.nl.pathMoreShort(1), '+1 niveau');
-  assert.equal(STRINGS.en.pathMoreShort(3), '+3 levels');
-  assert.equal(STRINGS.en.pathMoreShort(1), '+1 level');
-});
 
-test('the path labels never break inside a word (Werkkennis at 320), and a long stub stays on one line', () => {
-  const css = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
-  const rule = (sel) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => m[1].split(',').map((x) => x.trim()).includes(sel)).map((m) => m[2]).join(';');
-  const label = rule('.path-label');
-  assert.doesNotMatch(label, /overflow-wrap:\s*anywhere|word-break:\s*(break-all|break-word)|overflow-wrap:\s*break-word/);
-  assert.match(rule('.path-stub'), /white-space:\s*nowrap/);
-});
