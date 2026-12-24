@@ -553,8 +553,11 @@ await step('one filled button per screen: speaking home, course home, every less
   await page.locator('.screen.due .quiz-card').waitFor();
   await questionPrimary(page, 'due', '.screen.due .quiz-card');
   await answerQ(page, oee.recall[0], { wrong: true, scope: '.screen.due .quiz-card' });
-  await page.locator('.screen.due .quiz-review').waitFor();
-  await onePrimary(page, 'due review');
+  if (await page.locator('.screen.due .fc-back').count()) throw new Error('a wrong answer turned the card');
+  await answerQ(page, oee.recall[0], { scope: '.screen.due .quiz-card' });
+  await dueNext(page);
+  await page.locator('.due-done.deck-top').waitFor();
+  if (await page.locator('.btn-primary:visible').count()) throw new Error('due: a filled button where a swipe does it');
   await page.evaluate((v) => localStorage.setItem('spraakwater:v1', v), saved);
   await page.goto(BASE);
   await page.locator('.btn-hero').waitFor();
@@ -790,6 +793,11 @@ async function questionPrimary(pg, where, scope = '.quiz-card') {
   if (!plain) await onePrimary(pg, where);
   else if (await pg.locator('.btn-primary:visible').count()) throw new Error(`${where}: filled button next to the options`);
 }
+// Ophalen: the right answer turns the card; the small arrow goes on.
+async function dueNext(pg) {
+  await pg.locator('.screen.due .deck-top .fc-back').waitFor();
+  await pg.locator('.screen.due .deck-top .reel-next').click();
+}
 // The guess at the start: the first option, or 1. Returns the guesses as the app keeps them.
 async function playPre(pg, lesson, { onScreen = async () => {} } = {}) {
   const guesses = [];
@@ -1004,9 +1012,9 @@ await step('due session: 4 due questions, answered, XP and boxes move', async ()
     const q = lesson.recall.find((x) => x.q === text);
     if ('number' in q) { await page.locator('.quiz-card .quiz-num').fill(String(q.number)); await page.locator('.quiz-card .btn-primary').click(); }
     else await page.locator('.quiz-card .opt', { hasText: q.answer }).first().click();
+    await dueNext(page);
   }
-  await page.locator('.quiz-review .btn-primary').click();
-  await page.locator('.due-done').waitFor();
+  await page.locator('.due-done.deck-top').waitFor();
   await shot('62-due-done');
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   if (![0, 1, 2, 3].every((i) => st.courseReviews[`nl|eng.flow.takt#r${i}`].box === 3)) throw new Error('boxes did not move to 3');
@@ -3091,7 +3099,7 @@ await step('before the meeting: event with a topic offers a refresh', async () =
   await p.locator('.course-today .today-go').click();
   await p.locator('.screen.due .quiz-card').waitFor();
   // The prep set is up to five questions (every recall question of the lesson counts, not just the four seeded ones).
-  for (let i = 0; i < 5 && !(await p.locator('.screen.due .quiz-review').count()); i++) {
+  for (let i = 0; i < 5 && !(await p.locator('.due-done').count()); i++) {
     await p.locator('.screen.due .quiz-card').waitFor();
     // The prep set draws from every recall question of the lesson, so it holds the new kinds (select all,
     // match pairs, ...) too: those have options AND a Controleer button by design (v18 F1). Only a plain
@@ -3100,14 +3108,13 @@ await step('before the meeting: event with a topic offers a refresh', async () =
     if (!(await p.locator('.screen.due .opt').count()) || kind) await onePrimary(p, 'prep due screen');
     else if (await p.locator('.btn-primary:visible').count()) throw new Error('prep: filled button next to the options');
     await answerRight(p, lesson, '.screen.due .quiz-card');
+    await dueNext(p);
   }
-  await p.locator('.screen.due .quiz-review .btn-primary').click();
-  await p.locator('.due-done').waitFor();
-  await onePrimary(p, 'prep done');
+  await p.locator('.due-done.deck-top').waitFor();
   const st = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   if (JSON.stringify(st.courses.eng.prepped) !== JSON.stringify([st.events[0].id])) throw new Error(`prepped: ${JSON.stringify(st.courses.eng.prepped)}`);
   if (Object.values(st.days).reduce((a, b) => a + b, 0) !== 1) throw new Error('a prep session counts once');
-  await p.locator('.due-done ~ .btn-primary').click();
+  await p.locator('.due-done .due-back').click();
   await p.locator('.course-today').waitFor();
   if ((await p.locator('.course-today').innerText()).includes('Voor Netcongestie')) throw new Error('Today still offers the refresh');
   await c.close();
@@ -4496,7 +4503,7 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
   await p.evaluate(() => window.__app.go('check', {}));
   await p.locator('main').first().waitFor();
   if (await p.evaluate(() => document.getElementById('app').dataset.screen) !== 'home') throw new Error('an old check route without a module did not land on home');
-  // Andon in a review: a miss lights the middle ochre, with one line.
+  // Ken on the back of a card in a review.
   await p.evaluate(() => window.__app.go('due', { subject: 'eng', questionIds: ['eng.flow.takt#r0', 'eng.flow.takt#r1'] }));
   const dueQs = await p.evaluate(async () => {
     const mod = await window.__app.openModule('eng', 'eng.flow');
@@ -4504,12 +4511,12 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
     return [l.recall[0], l.recall[1]];
   });
   for (const [i, q] of dueQs.entries()) {
-    await p.locator('.quiz-card .quiz-progress', { hasText: `${i + 1}/2` }).waitFor();
-    if ('number' in q) { await p.locator('.quiz-card .quiz-num').fill(String(i === 0 ? q.number + 1000 : q.number).replace('.', ',')); await p.locator('.quiz-card .btn-primary').click(); }
-    else await optExact(p, '.quiz-card', i === 0 ? q.options.find((o) => o !== q.answer) : q.answer).click();
+    await p.locator('.quiz-card .fc-count', { hasText: `Vraag ${i + 1} van 2` }).waitFor();
+    if (i === 0) await answerQ(p, q, { wrong: true });
+    await answerQ(p, q);
+    if (i === 0) await dueNext(p);
   }
-  await p.locator('.quiz-review img.guide').waitFor();
-  if (await p.locator('.quiz-review .bubble').count() !== 1) throw new Error('Ken says one line on a miss');
+  await p.locator('.fc-back img.guide').waitFor();
   await shotP('flair-05-andon-review-390');
   await dark(true);
   await shotP('flair-05-andon-review-390-dark');
