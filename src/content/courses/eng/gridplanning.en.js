@@ -455,7 +455,7 @@ export default {
           why: 'A large request gives a jump, not gradual growth; as a percentage the bottleneck lands in the wrong year.',
         },
         {
-          q: 'Which statements about the scenarios for the forecast are correct? Select all that apply.',
+          q: 'A grid operator uses national scenarios to estimate how much power will be needed later. What is true about those scenarios? Select all that apply.',
           kind: 'all',
           options: ['Grid operators must use the same scenario by order of the ACM', 'Steady Middle Course is the expected course based on trends and policy', 'Planners spread the national figures over neighbourhoods and stations', 'A grid operator chooses for itself which scenario it uses in its plan'],
           answers: ['Steady Middle Course is the expected course based on trends and policy', 'Planners spread the national figures over neighbourhoods and stations', 'A grid operator chooses for itself which scenario it uses in its plan'],
@@ -1101,8 +1101,8 @@ export default {
         },
         {
           q: 'During digging work a cable in a medium-voltage ring has been damaged. How do the customers get power back before the repair?',
-          options: ['Switching over via the normally open point', 'A second cable that takes over without interruption', 'A battery that sits in an MV station', 'An emergency generator at the affected customers'],
-          answer: 'Switching over via the normally open point',
+          options: ['Switching over via the normally open point in the ring', 'A second cable that takes over without interruption', 'A battery that sits in an MV station', 'An emergency generator at the affected customers'],
+          answer: 'Switching over via the normally open point in the ring',
           why: 'MV rings are operated open; customers lose supply and are then restored by closing the open point.',
         },
         {
@@ -1131,11 +1131,11 @@ export default {
       ],
       practice: [
         {
-          q: 'A station must keep supplying under N-1. Which events does N-1 cover? Select all that apply.',
+          q: 'A station is designed to N-1: it must keep supplying, even when something fails. Which events can such a design cope with? Select all that apply.',
           kind: 'all',
           options: ['Two faults at the same time', 'Failure of one transformer', 'A fault while another part is in maintenance', 'Failure of one cable', 'Failure of one busbar in the station'],
           answers: ['Failure of one transformer', 'Failure of one cable', 'Failure of one busbar in the station'],
-          why: 'N-1 covers the failure of one component: a transformer, a cable or a busbar. Two faults at once, or a fault during maintenance, falls outside it.',
+          why: 'N-1 copes with the failure of one component: a transformer, a cable or a busbar. With two faults at once, more is missing than the design covers. The same holds during maintenance: the reserve is then already in use.',
         },
       ],
       situation: {
@@ -1445,8 +1445,8 @@ export default {
             'Make the forecast: how much demand is coming',
             'Find the bottlenecks: where will it get too full',
             'Think of solutions for each bottleneck',
-            'Prioritise: choose what goes first',
-            'Put together the work package',
+            'Prioritise: choose which solution goes first',
+            'Put together the work package from the chosen solutions',
           ],
           why: 'The plan is the public side of an internal cycle: first the forecast, then the bottlenecks and solutions, then prioritising and finally the work package.',
         },
