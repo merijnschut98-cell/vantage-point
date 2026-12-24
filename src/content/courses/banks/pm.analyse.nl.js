@@ -776,7 +776,7 @@ export default {
         "quote": "Werk de businesscase bij vóór Improve begint."
       },
       "kind": "best",
-      "q": "Analyse is klaar en de fasepoort is over twee weken. Het team wil direct een proef starten met een snellere overdracht. Wat is de beste volgende stap?",
+      "q": "Analyse is klaar en de fasepoort is over twee weken. Het team wil direct een proef starten met een snellere overdracht. De sponsor weet daar nog niets van. Wat is de beste volgende stap?",
       "options": [
         "De businesscase bijwerken met de pareto en de bottleneck, en de proef na de fasepoort starten",
         "De proef nu starten, want hij is goedkoop en omkeerbaar",
@@ -785,7 +785,7 @@ export default {
       ],
       "answer": "De businesscase bijwerken met de pareto en de bottleneck, en de proef na de fasepoort starten",
       "close": "De proef nu starten, want hij is goedkoop en omkeerbaar",
-      "why": "De case eerst bijwerken laat de fasepoort beslissen op de nieuwe feiten. De proef nu starten is het naaste alternatief en wint als hij echt goedkoop en omkeerbaar is en de sponsor akkoord is; twaalf ideeën of wachten helpt niet."
+      "why": "De sponsor weet nog niets van de proef, en de fasepoort is al over twee weken. Werk je eerst de case bij, dan beslist zij op de nieuwe feiten. De proef nu starten wint als de sponsor al akkoord is: hij is immers goedkoop en omkeerbaar. Twaalf ideeën tekenen of afwachten helpt niemand."
     },
     {
       "id": "b40",

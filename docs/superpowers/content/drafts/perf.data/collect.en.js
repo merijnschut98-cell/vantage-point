@@ -91,7 +91,7 @@ export default {
           options: ['Ask the warehouse chief on Friday which customers phoned him most often that week', 'From now on count per customer per week how many orders are late', 'Keep the daily total and add which customer missed the most that day', 'Record a line for each late order, with customer, date and order number'],
           answer: 'Record a line for each late order, with customer, date and order number',
           close: 'From now on count per customer per week how many orders are late',
-          why: 'From orders you can add up per customer, per week and per whatever you want to know later. A weekly count per customer only answers today’s question.',
+          why: 'From orders you can add up per customer, per week and per whatever you want to know later. A weekly count per customer answers today’s question, and is enough if you are sure no other question will follow. The next question, for example on which day it goes wrong, it cannot answer.',
         },
         {
           q: 'A workshop notes for each repair what was broken and whether it was ready on time (yes or no). What can you no longer see later?',
@@ -291,7 +291,7 @@ export default {
           options: ['Remind the crew at the start of the day for a few weeks that filling in is compulsory', 'Make filling in part of the yearly performance review of the operators', 'Show what happened with the earlier lines and tackle one reason together', 'Put the crews in a ranking by the number of lines filled in'],
           answer: 'Show what happened with the earlier lines and tackle one reason together',
           close: 'Remind the crew at the start of the day for a few weeks that filling in is compulsory',
-          why: 'A reminder works briefly. People keep filling in when they notice their lines change something; pressure or a ranking mostly gets boxes filled, not reliable lines.',
+          why: 'The sheet has been getting emptier for a month. People keep filling in when they notice their lines change something. A reminder works briefly, and is enough if the crew forgot once. Pressure or a ranking mostly gets boxes filled, not reliable lines.',
         },
       ],
       practice: [
@@ -623,11 +623,9 @@ export default {
           why: 'That is a concrete use with a moment. Importance, an old compliment and faithful filling in do not say anyone does something with it.',
         },
         {
-          kind: 'best',
           q: 'Technicians note their travel time per job. The figures are suspiciously alike. One says: “Before you know it we get blamed for it.” What is the best thing to do?',
           options: ['Find out who sees the times and why, and then discuss that with them', 'Promise that nobody will ever be taken to task over these figures', 'Explain that the times are for the company and that they need not worry', 'Take the travel time from the vans’ gps from now on, so nobody can steer it'],
           answer: 'Find out who sees the times and why, and then discuss that with them',
-          close: 'Promise that nobody will ever be taken to task over these figures',
           why: 'An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first.',
         },
         {

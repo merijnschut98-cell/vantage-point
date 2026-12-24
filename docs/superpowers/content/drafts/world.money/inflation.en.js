@@ -426,7 +426,7 @@ export default {
           options: ['It quickly makes oil and gas cheaper on the world market', 'It lowers the chance that costly energy gets stuck in wages and prices', 'People earn more on their savings and can pay their energy bill with it', 'The economy is still growing, so it can cope with a rise'],
           answer: 'It lowers the chance that costly energy gets stuck in wages and prices',
           close: 'The economy is still growing, so it can cope with a rise',
-          why: 'That the economy can cope makes a rise possible, but does not say what it is good for. The argument is that a one-off shock must not become lasting inflation. Whether that is worth the cost remains a judgement.',
+          why: 'The argument is that a one-off shock must not become lasting inflation. That the economy can cope does not say what a rise is good for; it is a good answer to someone who fears the rise will do too much damage. Whether it is worth the cost remains a judgement.',
         },
       ],
       practice: [
@@ -580,7 +580,7 @@ export default {
           options: ['Moving the target in the middle of the fight costs trust', 'At 3 percent savings lose their value faster', 'At 3 percent the central bank may not cut the rate', 'The European treaty literally fixes the target at 2 percent'],
           answer: 'Moving the target in the middle of the fight costs trust',
           close: 'At 3 percent savings lose their value faster',
-          why: 'The savings point is true, but for opponents the core is trust. Supporters find the extra room more important. The treaty names no number: the ECB chose it itself.',
+          why: 'The manager wants to move the target during the fight, and for opponents that harms trust. The savings point is true as well, and fits a talk about what inflation does to savings. Supporters find the extra room more important. The treaty names no number: the ECB chose it itself.',
         },
         {
           q: 'IMF researchers found that higher profits explained almost half of the price rise in the euro area since early 2022. What can you conclude?',

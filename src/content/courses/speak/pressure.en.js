@@ -412,7 +412,7 @@ export default {
      ],
      "answer": "“Until eleven. Grab a pen, we’ll start with your trips.”",
      "close": "“Until eleven. Does that suit you, or must you leave?”",
-     "why": "He gets his time and a pen, and you’re moving again. Asking if it suits him is polite, but the time was in the invitation. It opens a conversation about the length, with seven others waiting. “I’m going to keep it short” is not a time."
+     "why": "He gets his time and a pen, and you’re moving again. Asking if it suits him is polite, and right if the time was not known yet. Here it was in the invitation, and you open a conversation about the length. “I’m going to keep it short” is not a time."
     }
    ],
    "practice": [
@@ -1344,7 +1344,6 @@ export default {
     },
     {
      "q": "After your advice the client stays silent for five seconds. You feel turned down and want to water your advice down. What is best now?",
-     "kind": "best",
      "hint": "What do you know about their view right now?",
      "options": [
       "You say: “Of course we could make the advice smaller”",
@@ -1353,7 +1352,6 @@ export default {
       "You say nothing and wrap up the meeting quickly"
      ],
      "answer": "You say: “What do you see as the main risk?”",
-     "close": "You calmly explain your advice again, at length",
      "why": "You don’t know yet that they mean no. One open question finds out. Explaining again sounds careful, but it answers an objection nobody named. Making it smaller gives something away for no reason."
     }
    ],
@@ -1988,7 +1986,7 @@ export default {
      ],
      "answer": "“Right, three was a quiet week. The month is four. Does that help?”",
      "close": "“Right. That was a quiet week then, the month is at four.”",
-     "why": "She was right that you said three, so “Right” fits. Without “Does that help?” the answer is good, but you don’t know whether she trusts your figures now. She may still be on three while you move on."
+     "why": "She was right that you said three, so “Right” fits. Without “Does that help?” the answer is good, and enough if she is already nodding. But she has just questioned your figure. If you ask nothing, she may still be on three while you move on."
     },
     {
      "q": "Carla cuts in: “Isn’t a second table like that an expensive joke?” It costs two hours a day and saves two days of waiting. Put your reaction in the right order.",
@@ -2472,7 +2470,7 @@ export default {
      ],
      "answer": "“Tuesday was slow. Whether it was the route, I can’t say: the lift was out.”",
      "close": "“Tuesday was slow. I’ll measure again on Wednesday, then we know more.”",
-     "why": "He is told he is right about Tuesday, and hears that the cause is still open. Only measuring again is tidy, but then “it was the route” stays standing. That the lift caused it, you don’t know either."
+     "why": "He is told he is right about Tuesday, and hears that the cause is still open. Only measuring again is tidy, and enough if you know of no other cause. But you know about the lift, and without that line “it was the route” stays standing. That it was the lift, you don’t know either."
     },
     {
      "q": "Marit, head of logistics, asks in front of everyone: “How many jobs will this little joke cost?” No jobs are going; it is about trolleys that wait. What do you answer?",
@@ -2723,7 +2721,6 @@ export default {
     },
     {
      "q": "Jaap comes back to the meter for the third time: “How do you know it’s right?” It is their meter; you read it and did not test it. What is the best answer?",
-     "kind": "best",
      "hint": "Who in the room can really take the doubt away?",
      "options": [
       "“That meter showed the same three nights running, so I trust it.”",
@@ -2732,7 +2729,6 @@ export default {
       "“I don’t know that. I read your meter. Shall we test it together?”"
      ],
      "answer": "“I don’t know that. I read your meter. Shall we test it together?”",
-     "close": "“That meter showed the same three nights running, so I trust it.”",
      "why": "His third time is about trust: you say how you know and let him look with you. Three equal nights say something, but a meter that reads wrong reads wrong three nights too."
     },
     {
@@ -3145,7 +3141,7 @@ export default {
      ],
      "answer": "“Until eleven I need every single person at the packing tables.”",
      "close": "“In the morning the returns table sits in the draught by the door.”",
-     "why": "If it is true, nobody is free for your returns in the morning and the plan cannot work like this. The draught is a real nuisance, but you solve it by moving the table."
+     "why": "If it is true, nobody is free for your returns in the morning and the plan cannot work like this. The draught is a real nuisance, but you solve it by moving the table. If there are people to spare in the morning, the draught is the first thing to fix."
     },
     {
      "q": "You want a fixed place for tape and boxes; the packers choose it themselves. Your evidence: on Tuesday, in a quiet hour, you saw one packer search fourteen times. Where is your weak spot?",
@@ -3395,7 +3391,6 @@ export default {
     },
     {
      "q": "The board decides next week. You know people there think: “Choosing on the day is more expensive.” You have not looked into it yet. What is best?",
-     "kind": "best",
      "hint": "You have a week. What do you need before you bring it up yourself?",
      "options": [
       "Say yourself that it may cost a bit more, and carry on",
@@ -3404,7 +3399,6 @@ export default {
       "Say that in a hospital, money should not come first"
      ],
      "answer": "Look into the cost and raise the objection with your answer",
-     "close": "Wait to see if the board brings it up, and look into it then",
      "why": "You have the time, so you can bring the answer with you. Waiting may turn out fine, but if someone raises it, the decision may be made before you know anything. Naming it and moving on plants the doubt yourself."
     },
     {

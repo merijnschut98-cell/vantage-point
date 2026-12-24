@@ -46,7 +46,7 @@ export default {
       ],
       answer: 'Turn the document into a script that always runs the steps in the same order, and let the pipeline start it',
       close: 'Have a second administrator tick off the steps on the document while the first carries them out, so a skipped step stands out',
-      why: 'A manual step is a place where mistakes happen, and a script in the pipeline makes every change follow the same route. A second pair of eyes and better instructions reduce the risk, but the hand work stays. Releasing less often makes each release bigger and leaves the manual route as it is.',
+      why: 'A script never skips a step and does the same thing every two weeks. A second administrator who ticks off the steps spots a mistake sooner, but it stays manual work and takes two people every time; that is fine until the script is there. Releasing less often makes each release bigger and leaves the manual route as it is.',
     },
     {
       id: 'b4',
@@ -99,7 +99,7 @@ export default {
       ],
       answer: 'Cut the feature into small pieces that each reach the trunk in a day or two, with unfinished parts off',
       close: 'Merge the trunk into the feature branch each morning, and keep the branch alive until the feature is finished',
-      why: 'The way to a short-lived branch is to cut the work into pieces that can go into the trunk while the feature is not finished, and to hide the unfinished part behind a switch. Merging the trunk into the branch reduces drift, but the branch still hides faults and delivers nothing for weeks. A code freeze and more personal branches add waiting and more separate copies.',
+      why: 'As long as the branch stays open, nobody sees whether the work fits with the rest. Small pieces with the unfinished part switched off do get in every day. Pulling in the trunk daily is fine for a branch that is done within a few days; after five weeks it only postpones the big merge.',
     },
     {
       id: 'b7',

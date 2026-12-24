@@ -289,10 +289,8 @@ export default {
         },
         {
           q: 'A calculation gives 0.5 bar pressure drop for a line; a measurement at the same flow gives 0.9 bar. What is the best response?',
-          kind: 'best',
           options: ['Stay with the calculation: the Moody chart is accurate enough', 'Trust the measurement and find where the extra loss sits', 'Take the average of the two, 0.7 bar, as the pressure drop', 'Order a bigger pump to cover the difference'],
           answer: 'Trust the measurement and find where the extra loss sits',
-          close: 'Take the average of the two, 0.7 bar, as the pressure drop',
           why: 'A measured drop beats any calculation: friction factors are estimates and the real roughness after years is a guess. A gap of nearly double points to a loss you can find and fix before you spend money on a pump.',
         },
       ],
@@ -458,10 +456,8 @@ export default {
         },
         {
           q: 'A control valve sits at 20% open almost all year, while the pump runs at full speed. What is the best first question?',
-          kind: 'best',
           options: ['How much pressure does that valve burn, and could a lower pump speed do that work?', 'Could the valve close more slowly, so there is no pressure surge?', 'Could the pump go one size up, so the valve has more to control?', 'What Kv is on the nameplate, and would a larger valve fit?'],
           answer: 'How much pressure does that valve burn, and could a lower pump speed do that work?',
-          close: 'Could the valve close more slowly, so there is no pressure surge?',
           why: 'A valve that almost always sits nearly shut burns a lot of pump energy. A speed drive sets the pressure where it is needed and leaves the valve only to trim. A bigger pump or valve makes the loss larger, and how the valve closes is about surges, a different problem.',
         },
       ],
@@ -627,7 +623,7 @@ export default {
           options: ['What does each option cost over its lifetime, pumping energy included?', 'Which option is cheapest to buy?', 'Which option keeps the velocity between 1 and 3 m/s?', 'Which option needs the least support?'],
           answer: 'What does each option cost over its lifetime, pumping energy included?',
           close: 'Which option keeps the velocity between 1 and 3 m/s?',
-          why: 'The economic diameter is where purchase and pumping energy together are lowest. The design velocity is a rule of thumb for that sum, and the purchase price alone is the typical mistake: the project picks the cheapest pipe and hands operations a pumping bill.',
+          why: 'Here purchase price and pump energy pull in opposite directions, and only the lifetime cost adds them up. A velocity between 1 and 3 m/s is a rule of thumb: fine for a quick first size, but both lines may meet it. Whoever looks only at the purchase price leaves production with a pumping bill.',
         },
       ],
       practice: [
@@ -947,7 +943,7 @@ export default {
           options: ['Lower the speed: the power then falls far more than with throttling', 'Close the valve a bit: it is quick and cheap, and the pump draws less too', 'Add a second pump in parallel and run both at full speed', 'Fit a smaller motor and change nothing else'],
           answer: 'Lower the speed: the power then falls far more than with throttling',
           close: 'Close the valve a bit: it is quick and cheap, and the pump draws less too',
-          why: 'Throttling lowers the power only a little, because the valve burns the extra head. Speed control follows the cube law and saves far more in a friction loop.',
+          why: 'The pump has to deliver less from now on, so the saving counts for years. In a friction-only loop the power falls with the cube of the speed. Throttling saves only a little, because the valve burns the extra pressure. Closing the valve is fine when it is only for a few days.',
         },
         {
           q: 'Match each term with what it means.',
@@ -1114,10 +1110,8 @@ export default {
         },
         {
           q: 'A pump has an NPSHr of 4.0 m at the duty flow and an NPSHa of 4.3 m at design. What is the best conclusion?',
-          kind: 'best',
           options: ['The pump is safe, because NPSHa is above NPSHr', 'The pump needs a larger impeller right away', 'There is no risk as long as the pump does not crackle', 'The margin is thin: test at the lowest level and hottest day too'],
           answer: 'The margin is thin: test at the lowest level and hottest day too',
-          close: 'The pump is safe, because NPSHa is above NPSHr',
           why: 'NPSHr is measured where the head has already dropped 3%, so a margin of a few percent is too little. The Hydraulic Institute suggests roughly 1.1 to 2 times NPSHr, and NPSHa must hold for the worst case, not for design.',
         },
       ],
@@ -1282,7 +1276,7 @@ export default {
           options: ['Order a more efficient pump and remove the old one', 'Have the impeller trimmed, because pumps are often oversized', 'Order a speed drive based on the power on the nameplate', 'Measure flow, pressure and power, so you know the kWh per m³ and the real duty point'],
           answer: 'Measure flow, pressure and power, so you know the kWh per m³ and the real duty point',
           close: 'Have the impeller trimmed, because pumps are often oversized',
-          why: 'With a clamp-on flow meter, two pressure gauges and a power meter you know the real duty point and efficiency in a day. Only then can you tell whether trimming, speed control or nothing is the right choice.',
+          why: 'The plant only thinks the pump uses too much; nobody has measured it. With flow, pressure and power you know the real duty point. Trimming the impeller is right if the measurement shows that the pump always delivers too much, but it cannot be undone, so measure first.',
         },
       ],
       practice: [
@@ -1599,10 +1593,8 @@ export default {
         },
         {
           q: 'A heat exchanger no longer reaches its temperature. What is the best first question?',
-          kind: 'best',
           options: ['Can we order a larger exchanger right away?', 'How many plates or tubes does the drawing say it has?', 'Is the cooling medium colder than the exchanger was designed for?', 'What is U now, compared with U just after cleaning?'],
           answer: 'What is U now, compared with U just after cleaning?',
-          close: 'Can we order a larger exchanger right away?',
           why: 'U tells you whether the wall is fouled. If U has dropped, cleaning costs less than a new exchanger; if not, look at the flow, the cooling medium, or air or condensate blocking area.',
         },
       ],
@@ -1769,10 +1761,8 @@ export default {
         },
         {
           q: 'A rating calculation at a 2 °C approach gives a U that swings strongly from day to day. What is the best explanation?',
-          kind: 'best',
           options: ['Fouling varies strongly from day to day, so U swings with the product', 'A correction factor above 1 on the LMTD, which changes with the flow from day to day', 'Sensors that are 0.5 °C off: at such a tight approach that makes U swing strongly', 'The U of an exchanger is not constant by nature, so swinging is normal'],
           answer: 'Sensors that are 0.5 °C off: at such a tight approach that makes U swing strongly',
-          close: 'Fouling varies strongly from day to day, so U swings with the product',
           why: 'At a 2 °C approach an error of 0.5 °C is a quarter of the gap, and it feeds straight into the calculated U. Fouling changes slowly, over weeks, not from day to day.',
         },
       ],
@@ -1932,10 +1922,8 @@ export default {
         },
         {
           q: 'A plant has four heat recovery loops. What is the best first question on a walk?',
-          kind: 'best',
           options: ['How many plates does an exchanger have, according to the drawing?', 'Can the recovery loops get one more exchanger, so more comes back?', 'Which recovery loop has the lowest regeneration efficiency on paper?', 'Which recovery exchangers are actually in service, and what temperature do they reach today?'],
           answer: 'Which recovery exchangers are actually in service, and what temperature do they reach today?',
-          close: 'Which recovery loop has the lowest regeneration efficiency on paper?',
           why: 'A typical failure is a recovery exchanger that fouled years ago and is now bypassed, while everyone thinks it works. Today’s measurements tell more than drawings and design values.',
         },
       ],
@@ -2269,7 +2257,7 @@ export default {
           options: ['What do the tap water and discharge cost a year?', 'What temperature does the pump really need, and can cooling tower water supply it?', 'Could the tap water be colder, so the pump runs more efficiently?', 'Could the vacuum pump run without cooling?'],
           answer: 'What temperature does the pump really need, and can cooling tower water supply it?',
           close: 'What do the tap water and discharge cost a year?',
-          why: 'The sharp question is what temperature the user really needs and where its cold comes from. The yearly cost helps to back up the improvement, but comes after that question.',
+          why: 'Knowing the cost only helps once there is something to choose. First it must be clear how cold the pump really needs it, because then you know whether cooling tower water will do. The yearly cost is the best question when the alternative is already settled and you have to justify the investment.',
         },
       ],
       situation: {
@@ -2418,10 +2406,8 @@ export default {
         {
           q: 'A plant wants to know where its steam goes: far more is produced than arrives at the departments. What is the best way to go about it?',
           hint: 'Ask for each option what you would really know afterwards that you do not know now.',
-          kind: 'best',
           options: ['Assume the boiler efficiency from the nameplate and call the rest consumption', 'Measure steam per department and set it against the production: the unexplained gap is the loss', 'Fit a larger boiler so the gap is no longer noticed', 'Lower the steam pressure so less can be lost'],
           answer: 'Measure steam per department and set it against the production: the unexplained gap is the loss',
-          close: 'Assume the boiler efficiency from the nameplate and call the rest consumption',
           why: 'A steam balance sets the steam produced against the steam measured per area, and the unexplained gap is often larger than anyone expected. Assumptions about efficiency hide that gap instead of showing it.',
         },
       ],
@@ -2586,7 +2572,7 @@ export default {
           options: ['Should we start a new leak detection campaign?', 'Who looks at this number every week, and what do they do when it rises?', 'Which measure has the longest payback time?', 'What does the next compressor cost if consumption keeps rising?'],
           answer: 'Who looks at this number every week, and what do they do when it rises?',
           close: 'Should we start a new leak detection campaign?',
-          why: 'Savings fade: a fixed leak returns. They only stay with an owner, a number on the board and a check in the routine. A new campaign without that grip gives the same decay.',
+          why: 'The campaign worked, but the consumption creeps back: so the follow-up is missing. A saving only stays with an owner, a number on the board and a fixed check. A new campaign is right when those are in place and the number still rises; otherwise the same decay starts again.',
         },
       ],
       practice: [

@@ -72,7 +72,7 @@ export default {
       options: ['Een vermelding in het eindrapport beloven in ruil voor de lijst, met dank in de stuurgroep', 'Eerst laten zien welke leveranciers achterstanden veroorzaken en dan om de lijst vragen', 'Zeggen dat de directeur de lijst wil zien, zodat ze zich niet druk hoeft te maken over achterstanden', 'Haar vragen wat de lijst voor haar de moeite waard zou maken, en je hulp daarop afstemmen'],
       answer: 'Eerst laten zien welke leveranciers achterstanden veroorzaken en dan om de lijst vragen',
       close: 'Haar vragen wat de lijst voor haar de moeite waard zou maken, en je hulp daarop afstemmen',
-      why: 'Je kent haar belang al: achterstanden. Wie jouw verzoek aan haar eigen probleem koppelt en eerst iets nuttigs geeft, ruilt met valuta die ze waardeert. Haar vragen wat het haar zou opleveren is ook goed en wint als je haar belang niet kent. Het gezag van de directeur lenen slijt, en een vermelding is geen valuta voor iemand die op doorlooptijd wordt afgerekend.',
+      why: 'Je kent haar belang al: achterstanden. Wie jouw verzoek aan haar eigen probleem koppelt en eerst iets nuttigs geeft, ruilt met valuta die ze waardeert. Haar vragen wat het haar zou opleveren wint als je haar belang niet kent. Het gezag van de directeur lenen slijt, en een vermelding is geen valuta voor iemand die op doorlooptijd wordt afgerekend.',
     },
     {
       id: 'b8',
@@ -94,7 +94,7 @@ export default {
       options: ['De cijfers nog eens met hem doornemen, zodat hij ziet dat de pilot deugt', 'Zijn baas vragen het nee te overrulen, zodat de pilot toch op schema kan starten', 'Zijn team de auditstap in de pilot geven, met hun naam onder het resultaat', 'De coalitie achter de pilot zichtbaar maken, zodat nee zeggen hem meer kost'],
       answer: 'Zijn team de auditstap in de pilot geven, met hun naam onder het resultaat',
       close: 'De coalitie achter de pilot zichtbaar maken, zodat nee zeggen hem meer kost',
-      why: 'Zijn nee gaat over status en een oud zeer, niet over de pilot, dus meer cijfers beantwoorden een vraag die hij niet stelde. De eerste netwerkzet is zijn belang vinden en het plan zo aanpassen dat hij wint in plaats van verliest: hier eigenaarschap en eer voor zijn team. De coalitie zichtbaar maken kan helpen, maar is de tweede zet. Naar zijn baas stappen werkt meestal averechts.',
+      why: 'Zijn nee gaat over een oud zeer: iemand anders kreeg de eer. Eigenaarschap en de naam van zijn team op het resultaat lossen precies dat op. De coalitie laten zien is een goede tweede zet, als hij ook dan nee blijft zeggen. Meer cijfers beantwoorden een vraag die hij niet stelde, en zijn baas inschakelen werkt meestal averechts.',
     },
     {
       id: 'b10',

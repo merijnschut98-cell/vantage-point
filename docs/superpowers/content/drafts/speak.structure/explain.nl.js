@@ -444,7 +444,7 @@ export default {
           ],
           answer: '“Hoe regel je nu zelf dat er op tijd wordt bijbesteld?”',
           close: '“Heb je weleens van een kanbanbord gehoord of niet?”',
-          why: 'Zijn antwoord laat horen wat hij al doet en welke woorden hij gebruikt. Zegt hij ja op “heb je er weleens van gehoord”, dan weet je nog weinig. Wat hij ermee wil is ook een goede vraag, maar dan hoor je zijn doel, niet zijn kennis.',
+          why: 'Zijn antwoord laat horen wat hij al doet en welke woorden hij gebruikt. Zegt hij ja op “heb je er weleens van gehoord”, dan weet je nog weinig; die vraag is genoeg als je alleen wilt weten of het woord nieuw is. Wat hij ermee wil is ook een goede vraag, maar dan hoor je zijn doel, niet zijn kennis.',
         },
         {
           q: 'Wouter zegt: “Voorraad is mijn dagelijks werk, maar die kaartjes ken ik niet.” Waar begin je?',
@@ -487,7 +487,7 @@ export default {
           ],
           answer: '“Dan zei ik het niet goed: de lijn zegt dat er iets veranderde.”',
           close: '“Nee, dat klopt niet, de lijn en de eis zijn twee andere dingen.”',
-          why: 'Je houdt het bij jouw uitleg en geeft haar de goede gedachte. “Nee, dat klopt niet” is ook waar, maar dan hoort ze vooral dat ze het fout had. Leg je alles nog een keer uit, dan weet ze nog niet wat er misging.',
+          why: 'Je houdt het bij jouw uitleg en geeft haar de goede gedachte. “Nee, dat klopt niet” is ook waar, en past als ze zelf vraagt of het klopt. Nu hoort ze vooral dat ze het fout had. Leg je alles nog een keer uit, dan weet ze nog niet wat er misging.',
         },
         {
           q: 'Een vriend die alleen voetbal kent vraagt langs de lijn wat een strafcorner is. Je zegt: “Zoiets als een corner, vanaf de achterlijn.” Wat voeg je toe, omdat het anders is dan bij voetbal?',
@@ -659,7 +659,7 @@ export default {
           ],
           answer: '“Hoe vaak een storing langer dan vier uur duurt, per optie.”',
           close: '“De gemiddelde rijtijd van de ploeg naar een storing, per optie.”',
-          why: 'Zijn zorg is de lange storing. De gemiddelde rijtijd is een goede tweede, maar een gemiddelde verstopt juist de uitschieters waar hij van wakker ligt. Kosten horen er ook in, alleen begon hij daar niet over.',
+          why: 'Zijn zorg is de lange storing. De gemiddelde rijtijd is een goede tweede, en past als hij over de gewone storing was begonnen. Maar een gemiddelde verstopt juist de uitschieters waar hij van wakker ligt. Kosten horen er ook in, alleen begon hij daar niet over.',
         },
         {
           q: 'Jij wilt twee ploegen. Welke zin over de ene ploeg zou haar voorstander herkennen?',

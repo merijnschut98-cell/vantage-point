@@ -162,7 +162,7 @@ export default {
           answer: '“Ik zette een kast in elkaar en hield vier schroeven over. Jij nog geklust?”',
           close: '“Ik heb zaterdag een kast in elkaar gezet en ik hield vier schroeven over.”',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'De schroeven zijn iets om over te lachen, en de vraag geeft hem de beurt. Zonder vraag kan het ook goed gaan, maar dan moet hij zelf bedenken of hij mee mag doen.',
+          why: 'De schroeven zijn iets om over te lachen, en de vraag geeft hem de beurt. Zonder vraag gaat het ook goed als jullie elkaar al kennen. Bij iemand van de klant moet hij dan zelf bedenken of hij mee mag doen.',
         },
       ],
       practice: [
@@ -336,7 +336,7 @@ export default {
           answer: 'Je zegt: “Om twee uur begint mijn overleg. Succes met klussen.”',
           close: 'Je zegt “Ik moet ervandoor, sorry” en loopt de gang in',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'Ze hoort waarom je gaat en dat je luisterde. “Sorry, ervandoor” is eerlijk en beter dan te laat komen, maar dat je luisterde hoort ze er niet in. Achteruit knikken zegt hetzelfde, alleen vager.',
+          why: 'Ze hoort waarom je gaat en dat je luisterde, en die drie minuten heb je. “Sorry, ervandoor” is eerlijk, en genoeg als je al te laat bent. Maar dat je luisterde hoort ze er niet in. Achteruit knikken zegt hetzelfde, alleen vager.',
         },
         {
           q: 'Iemand vraagt: “Nog iets leuks gedaan?” Bij welke antwoorden krijgt de ander iets in handen om op door te gaan? Kies alle juiste antwoorden.',
@@ -557,7 +557,7 @@ export default {
           ],
           answer: 'Leuke mensen, en eerlijk gezegd een wat sombere kantine',
           close: 'Iets over de mensen; de kantine valt buiten je opdracht',
-          why: 'Het is jouw eigen indruk, dus die kun je op beide plekken geven. De kantine weglaten is netjes en mag, maar dan heb je twee verschillende antwoorden. En met “de operators vinden” leg je jouw woorden in hun mond.',
+          why: 'Het is jouw eigen indruk, dus die kun je op beide plekken geven. De kantine weglaten is netjes, en prima als je er nog tegen niemand over begon. Hier zijn er dan twee verschillende antwoorden. En met “de operators vinden” leg je jouw woorden in hun mond.',
         },
         {
           q: 'Een collega vloekt op de vloer mee en doet alsof hij fan is van de club van de ploeg. Hij houdt niet van voetbal. “Zo gaan ze praten,” zegt hij. Wat is het sterkste bezwaar?',

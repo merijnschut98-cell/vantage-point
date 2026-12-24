@@ -953,7 +953,6 @@ export default {
           "why": "Net per month: 5,500 − 1,000 = 4,500 euro. 36,000 / 4,500 = 8 months. 6.5 divides by the gross benefit, 5.5 adds the ongoing cost to it and 36 divides by the ongoing cost."
         },
         {
-          "kind": "best",
           "q": "After eight weeks the sponsor asks for a yearly amount. The plant runs 46 weeks a year and those eight weeks fell in a quiet summer. What is the best way to convert the effect?",
           "options": [
             "The median of the best four weeks times 46, because they show what the line can do",
@@ -962,7 +961,6 @@ export default {
             "The median of all eight weeks times 46, without saying anything about the season"
           ],
           "answer": "The median of all eight weeks times 46, with a correction for the quiet season",
-          "close": "The median of all eight weeks times 46, without saying anything about the season",
           "why": "The median of all weeks is honest, 46 is the real number of running weeks and the correction takes the summer season out of the amount. Saying nothing about the season stretches the quiet summer weeks without correction, so the yearly amount is off."
         },
         {
@@ -2971,7 +2969,6 @@ export default {
           "why": "A lesson has to come to the work, not the other way round. Building it into templates works better than looking it up, even with a better search function."
         },
         {
-          "kind": "best",
           "q": "After a construction project your team has eighteen lessons on post-its. The firm has a start template, a closing checklist and a monthly knowledge session. What is the best approach?",
           "options": [
             "Put all eighteen in the lessons report, with two sentences of explanation each",
@@ -2980,7 +2977,6 @@ export default {
             "Pick six and put the rest in the lessons report, without owners"
           ],
           "answer": "Pick three, each with an owner and a place in the template or the checklist",
-          "close": "Pick six and put the rest in the lessons report, without owners",
           "why": "Three lessons that land in the work change more than eighteen that stay in a report. Six lessons without an owner get no further than the report, and every lesson added makes follow-up heavier. Eighteen lessons on sticky notes are, a month later, mainly eighteen sticky notes."
         }
       ],

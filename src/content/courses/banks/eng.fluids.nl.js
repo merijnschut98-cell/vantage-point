@@ -192,7 +192,7 @@ export default {
       ],
       answer: 'Bouw de parallelle leiding: het debiet verdeelt zich over twee leidingen, dus de drukval zakt naar een fractie en er gaat geen productie verloren',
       close: 'Vervang de leiding door een grotere diameter: de drukval daalt het meest en de pomp heeft jaren lang de minste energie nodig',
-      why: 'Wrijving volgt het debiet in het kwadraat, dus zo’n kwart meer debiet geeft ruim anderhalf keer zoveel wrijving in de oude leiding, meer dan de pomp erbij kan leveren. Twee gelijke leidingen dragen elk de helft van het debiet, dus bij hetzelfde totale debiet zakt de drukval naar zo’n kwart, en zelfs met een kwart meer debiet blijft hij ruim onder de huidige waarde, zonder dat er iets stilstaat. Een grotere leiding lost de drukval ook op, maar kost tien dagen productie. Een sterkere pomp op de oude leiding draait voor de rest van de levensduur op een hoog wrijvingsverlies, en een drukval die meestijgt met het debiet is de bekende lineaire denkfout.'
+      why: 'Twee gelijke leidingen dragen elk de helft van het debiet. De drukval zakt dan tot onder de helft, ook bij het hogere debiet, en de fabriek blijft draaien. Een grotere leiding werkt ook, maar kost tien dagen productie; die wint als de fabriek toch stilligt. Een sterkere pomp blijft betalen voor de hoge wrijving.'
     },
     // ---- pumps: Pompen ----
     {
@@ -376,7 +376,7 @@ export default {
       ],
       answer: 'De waaier afdraaien op de behoefte: het vermogen daalt ongeveer evenveel als met een regelaar, voor een fractie van de kosten, en de vraag blijft gelijk',
       close: 'Een frequentieregelaar op het juiste toerental plaatsen: hetzelfde debiet bij ongeveer hetzelfde vermogen, en hij volgt een latere vraagverandering',
-      why: 'In een circuit met alleen wrijving geeft het afdraaien van de waaier of het even ver terugtoeren van de pomp ongeveer hetzelfde vermogen. De regelaar voegt zo’n 3% verlies toe en kost ongeveer tien keer zoveel; omdat de vraag niet verandert, is er geen deellastvariatie om voor te betalen. Varieerde de vraag door het jaar, dan won de regelaar. Smoren verstookt het overschot in de klep, en ver onder zo’n 70% van de diameter afdraaien kost rendement en geeft ook het debiet niet.'
+      why: 'Met alleen wrijving geeft het afdraaien van de waaier of het even ver terugtoeren van de pomp ongeveer hetzelfde vermogen. De regelaar voegt zo’n 3% verlies toe en kost ongeveer tien keer zoveel. De vraag verandert niet, dus dat verdient zich niet terug. Varieerde de vraag door het jaar, dan won de regelaar. Smoren verstookt het overschot in de klep.'
     },
     {
       id: 'b20',

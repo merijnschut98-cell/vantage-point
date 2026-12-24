@@ -126,7 +126,7 @@ export default {
           ],
           answer: '“Right, three was a quiet week. The month is four. Does that help?”',
           close: '“Right. That was a quiet week then, the month is at four.”',
-          why: 'She was right that you said three, so “Right” fits. Without “Does that help?” the answer is good, but you don’t know whether she trusts your figures now. She may still be on three while you move on.',
+          why: 'She was right that you said three, so “Right” fits. Without “Does that help?” the answer is good, and enough if she is already nodding. But she has just questioned your figure. If you ask nothing, she may still be on three while you move on.',
         },
         {
           q: 'Carla cuts in: “Isn’t a second table like that an expensive joke?” It costs two hours a day and saves two days of waiting. Put your reaction in the right order.',
@@ -527,7 +527,7 @@ export default {
           ],
           answer: '“Tuesday was slow. Whether it was the route, I can’t say: the lift was out.”',
           close: '“Tuesday was slow. I’ll measure again on Wednesday, then we know more.”',
-          why: 'He is told he is right about Tuesday, and hears that the cause is still open. Only measuring again is tidy, but then “it was the route” stays standing. That the lift caused it, you don’t know either.',
+          why: 'He is told he is right about Tuesday, and hears that the cause is still open. Only measuring again is tidy, and enough if you know of no other cause. But you know about the lift, and without that line “it was the route” stays standing. That it was the lift, you don’t know either.',
         },
         {
           q: 'Marit, head of logistics, asks in front of everyone: “How many jobs will this little joke cost?” No jobs are going; it is about trolleys that wait. What do you answer?',
@@ -745,7 +745,6 @@ export default {
         },
         {
           q: 'Jaap comes back to the meter for the third time: “How do you know it’s right?” It is their meter; you read it and did not test it. What is the best answer?',
-          kind: 'best',
           hint: 'Who in the room can really take the doubt away?',
           options: [
             '“That meter showed the same three nights running, so I trust it.”',
@@ -754,7 +753,6 @@ export default {
             '“I don’t know that. I read your meter. Shall we test it together?”',
           ],
           answer: '“I don’t know that. I read your meter. Shall we test it together?”',
-          close: '“That meter showed the same three nights running, so I trust it.”',
           why: 'His third time is about trust: you say how you know and let him look with you. Three equal nights say something, but a meter that reads wrong reads wrong three nights too.',
         },
         {

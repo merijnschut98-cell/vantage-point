@@ -451,7 +451,7 @@ export default {
       options: ['De einddatum laten schuiven naar na de zomerstop', 'De engineer overwerk laten maken in de piekweek', 'De scope verkleinen zodat de piek kleiner wordt', 'Een extra analist inhuren voor de piek'],
       answer: 'Een extra analist inhuren voor de piek',
       close: 'De scope verkleinen zodat de piek kleiner wordt',
-      why: 'Smoothing kan niet, en later klaar valt af door de vaste datum: dan blijft meer mensen of minder werk. Met budget en een piek op het kritieke pad is een extra analist de beste keuze. Scope verkleinen is ook verdedigbaar en wint als er geen analist te vinden is die snel genoeg is ingewerkt; het kost de sponsor inhoud. Overwerk staat niet bij de keuzes uit de les: het vreet de uren die de engineer naast zijn gewone werk niet heeft.',
+      why: 'De datum staat vast, dus kies je tussen meer mensen en minder werk. Met budget en een piek op het kritieke pad is een extra analist de beste keuze. Scope verkleinen wint als er geen analist te vinden is die op tijd is ingewerkt; het kost inhoud. Overwerk vreet de uren die de engineer naast zijn gewone werk niet heeft.',
     },
     {
       id: 'b40',

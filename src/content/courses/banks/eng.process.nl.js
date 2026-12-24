@@ -262,7 +262,7 @@ export default {
       options: ["De droger beter isoleren, zodat er minder warmte naar de omgeving in de hal verloren gaat","De drogerlucht heter maken, zodat het water in de koek sneller verdampt en de droger korter draait","De droger sneller laten draaien, zodat de energie over meer product wordt verdeeld","Meer water met een pers of centrifuge uit de koek halen, voordat de koek de droger ingaat"],
       answer: "Meer water met een pers of centrifuge uit de koek halen, voordat de koek de droger ingaat",
       close: "De droger beter isoleren, zodat er minder warmte naar de omgeving in de hal verloren gaat",
-      why: "Water verdampen vraagt veel latente warmte, zo’n 2.260 kJ per kg, terwijl persen of centrifugeren veel minder energie per kg water kost. Elke kilo water die vóór de droger weggaat, hoeft niet verdampt te worden. Isolatie bespaart maar een klein deel, en een hetere of snellere droger verandert niets aan de energie die het verdampen zelf kost.",
+      why: "Water verdampen vraagt veel warmte, zo’n 2.260 kJ per kg; persen of centrifugeren kost per kg water veel minder. Deze koek bevat nog 60 procent water, dus daar zit de grote winst. Beter isoleren is de goede volgende stap als er met persen niet meer water uit gaat. Een hetere of snellere droger verandert niets aan het verdampen zelf.",
     },
     {
       id: "b26",

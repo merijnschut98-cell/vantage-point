@@ -245,7 +245,7 @@ export default {
       ],
       answer: 'Expert: take the problem, find the cause and deliver the fix yourself, and explain it afterwards',
       close: 'Collaborative: set up a working group with store managers and the IT team and build the solution together over several weeks',
-      why: 'Block favours the collaborative role, but the expert role is fine when the client lacks both the knowledge and the time, as in a crisis. A working group or a joint search takes weeks, and acting only as a pair of hands leaves your own knowledge unused.'
+      why: 'It has to work before the weekend, and only you know how the integration works. Then you fix it yourself and explain it afterwards. Block prefers collaborating, and that is also the best role once there are weeks to do it in. As an extra pair of hands your knowledge stays unused.'
     },
     {
       id: 'b15',

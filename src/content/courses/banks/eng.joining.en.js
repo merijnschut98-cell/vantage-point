@@ -14,7 +14,7 @@ export default {
       options: ["MIG with pure argon: an inert gas gives the cleanest weld on steel as well, so no active gas is needed","Spot welding: it needs no filler and no gas, so closing a long seam costs the least","MAG: the continuous wire keeps the arc going along the whole seam, and the active gas suits steel","TIG: the cleanest weld is worth the lower speed, even on structural plate, says the welder"],
       answer: "MAG: the continuous wire keeps the arc going along the whole seam, and the active gas suits steel",
       close: "TIG: the cleanest weld is worth the lower speed, even on structural plate, says the welder",
-      why: "For long seams in steel the continuous wire of MAG is the practical answer: the welder does not stop to change rods, and the arc is much faster than TIG. The cleanliness of TIG is worth its slowness only where the finish or the material demands it. Pure argon is for aluminium, and spot welding joins overlapping sheet at points, not along seams.",
+      why: "For long seams in steel the continuous wire of MAG wins: the welder does not stop to change rods, and the arc is much faster than TIG. The cleanliness of TIG is worth its slowness only where the finish or the material demands it. Pure argon is for aluminium, and spot welding joins overlapping sheet at points, not along seams.",
     },
     {
       id: "b2",

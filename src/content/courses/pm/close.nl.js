@@ -953,7 +953,6 @@ export default {
           "why": "Netto per maand: 5.500 − 1.000 = 4.500 euro. 36.000 / 4.500 = 8 maanden. 6,5 deelt door de bruto opbrengst, 5,5 telt de blijvende kosten erbij op en 36 deelt door de blijvende kosten."
         },
         {
-          "kind": "best",
           "q": "Na acht weken vraagt de sponsor een jaarbedrag. De fabriek draait 46 weken per jaar en die acht weken vielen in een rustige zomer. Wat is de beste manier om het effect om te rekenen?",
           "options": [
             "De mediaan van de beste vier weken maal 46, want die tonen wat de lijn echt aankan als het goed loopt",
@@ -962,7 +961,6 @@ export default {
             "De mediaan van alle acht weken maal 46, zonder iets over het seizoen te zeggen"
           ],
           "answer": "De mediaan van alle acht weken maal 46, met een correctie voor het rustige seizoen",
-          "close": "De mediaan van alle acht weken maal 46, zonder iets over het seizoen te zeggen",
           "why": "De mediaan van alle weken is eerlijk, 46 is het echte aantal draaiweken en de correctie haalt het zomerseizoen uit het bedrag. Zwijgen over het seizoen rekent de rustige zomerweken ongecorrigeerd door, dus dan klopt het jaarbedrag niet."
         },
         {
@@ -2971,7 +2969,6 @@ export default {
           "why": "Een les moet naar het werk komen, niet andersom. Inbouwen in sjablonen werkt beter dan opzoeken, ook met een betere zoekfunctie."
         },
         {
-          "kind": "best",
           "q": "Na een bouwproject heeft je team achttien lessen op post-its. Het bureau heeft een startsjabloon, een afsluitchecklist en een maandelijkse kennissessie. Wat is de beste aanpak?",
           "options": [
             "Alle achttien in het lessenrapport zetten, met per les twee zinnen uitleg",
@@ -2980,7 +2977,6 @@ export default {
             "Er zes kiezen en de rest in het lessenrapport zetten, zonder eigenaren"
           ],
           "answer": "Er drie kiezen, elk met een eigenaar en een plek in het sjabloon of de checklist",
-          "close": "Er zes kiezen en de rest in het lessenrapport zetten, zonder eigenaren",
           "why": "Drie lessen die in het werk landen veranderen meer dan achttien die in een rapport blijven staan. Zes lessen zonder eigenaar komen niet verder dan het rapport, en elke les erbij maakt het opvolgen zwaarder. Achttien lessen op post-its zijn een maand later vooral achttien post-its."
         }
       ],

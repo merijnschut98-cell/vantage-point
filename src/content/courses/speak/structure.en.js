@@ -1372,7 +1372,7 @@ export default {
      ],
      "answer": "“How do you make sure things get reordered in time right now?”",
      "close": "“Have you ever heard of a kanban board before, or not yet?”",
-     "why": "His answer shows what he does already and which words he uses. If he says yes to “have you ever heard of it”, you still know little. What he wants from it is a good question too, but then you hear his goal, not his knowledge."
+     "why": "His answer shows what he does now and which words he uses. If he says yes to “have you ever heard of it”, you know little; that question is enough if you only want to know whether the word is new. What he wants from it is a good question too, but then you hear his goal, not his knowledge."
     },
     {
      "q": "Wouter says: “Stock is my daily work, but I don’t know those cards.” Where do you begin?",
@@ -1415,7 +1415,7 @@ export default {
      ],
      "answer": "“Then I put it badly: the line says that something changed.”",
      "close": "“No, that is not right, the line and the requirement differ.”",
-     "why": "You keep it about your explanation and give her the right idea. “No, that is not right” is also true, but what she mostly hears is that she was wrong. Explain it all again, and she still doesn’t know what went wrong."
+     "why": "You keep it about your explanation and give her the right idea. “No, that is not right” is also true, and fits if she asks whether it is right. Here what she mostly hears is that she was wrong. Explain it all again, and she still doesn’t know what went wrong."
     },
     {
      "q": "A friend who only knows football asks what a penalty corner is. You say: “Something like a corner, from the back line.” What do you add because it differs from football?",
@@ -1627,7 +1627,7 @@ export default {
      ],
      "answer": "“How often an outage lasts more than four hours, for each option.”",
      "close": "“The average drive of the crew to an outage, for each option.”",
-     "why": "His worry is the long outage. The average drive is a good second, but an average hides exactly those extremes that keep him awake. Cost belongs in there too, but it isn’t what he brought up."
+     "why": "His worry is the long outage. The average drive is a good second, and fits if he had brought up the ordinary outage. But an average hides exactly those extremes that keep him awake. Cost belongs in there too, but it isn’t what he brought up."
     },
     {
      "q": "You want two crews. Which sentence about the one crew would its supporter recognise?",

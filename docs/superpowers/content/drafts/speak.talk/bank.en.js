@@ -24,7 +24,7 @@ export default {
       options: ["“It would help you to have a bigger box, one that takes twelve. Is that it?”","“The tubes are nice, but you’re walking your legs off for boxes. Is that it?”","“The tubes close well and now there are eight of them in a box. Is that it?”","“You’re not very happy with the new tubes, if I hear you right. Is that it?”"],
       answer: "“The tubes are nice, but you’re walking your legs off for boxes. Is that it?”",
       close: "“The tubes close well and now there are eight of them in a box. Is that it?”",
-      why: "Her point is the walking, and here she hears it back. The line about eight in a box is right too, but it stops before her “so”. A bigger box is a kind idea, and it is yours: perhaps she would just like the stack nearer.",
+      why: "Her point is the walking, and here she hears it back. The line about eight in a box is right too, and fits if you only want to check the numbers. But it stops before her “so”. A bigger box is a kind idea, and it is yours: perhaps she would just like the stack nearer.",
       hint: "Which part of her story can’t be left out?",
     },
     {
@@ -182,7 +182,7 @@ export default {
       options: ["“Oh, good! Without you we’d really be in trouble.”","“Good. Would you actually rather play in the field?”","“Good! Then I needn’t look for anyone for now.”","“Good. For now, you said. What does it depend on?”"],
       answer: "“Good. For now, you said. What does it depend on?”",
       close: "“Good. Would you actually rather play in the field?”",
-      why: "There is something behind “for now”, and she gets to say what. Asking whether she’d rather play in the field shows interest too, but you are already filling it in: perhaps she is moving house. The compliment is sincere, and it makes it harder for her to say that she has doubts.",
+      why: "There is something behind “for now”, and she gets to say what. Asking whether she’d rather play in the field fits if she once brought that up herself. Here you are already filling it in: perhaps she is moving house. The compliment is sincere, and it makes it harder for her to say that she has doubts.",
       hint: "Which words could she have left out?",
     },
     {
@@ -243,7 +243,7 @@ export default {
       options: ["“So you’re in favour. Who else has to say yes?”","“That’s great! Then the team gets the good news today.”","“Okay. And when will you know for certain?”","“That sounds as if you don’t expect much of the course.”"],
       answer: "“So you’re in favour. Who else has to say yes?”",
       close: "“Okay. And when will you know for certain?”",
-      why: "She gave half an answer: she is fine with it. You hand that back and ask for what is missing. “That’s great!” is warm, and in a week you may have to take it back. Asking about the moment is sensible, but then you still don’t know who you are waiting for.",
+      why: "She gave half an answer: she is fine with it. You hand that back and ask for what is missing. Asking about the moment is sensible, and best if she alone decides. Here you still wouldn’t know who you are waiting for. “That’s great!” you may have to take back in a week.",
       hint: "What does her line give you, and what does it leave open?",
     },
     {
@@ -268,7 +268,7 @@ export default {
       options: ["Leave him in peace today, because he clearly isn’t in the mood","Tell him something small as well, so he has something to react to","Ask an open question, so that one word won’t do as an answer","Ask about something nice, like his weekend, to loosen him up"],
       answer: "Tell him something small as well, so he has something to react to",
       close: "Ask an open question, so that one word won’t do as an answer",
-      why: "He answered three times and still knows nothing about Imke. With “I came by bike too, into the wind” he can say something back. An open question helps as well, but it is still question four of an intake. Short answers are no sign that he isn’t in the mood.",
+      why: "He answered three times and still knows nothing about Imke. With “I came by bike too, into the wind” he can say something back. An open question fits at the start of a chat; here it is question four of an intake. Short answers are no sign that he isn’t in the mood.",
       hint: "Count what each of them now knows about the other.",
     },
     {

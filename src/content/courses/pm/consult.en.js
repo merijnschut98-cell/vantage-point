@@ -1052,7 +1052,7 @@ export default {
           ],
           answer: 'Say you can also make the report together, so they can run it when you are gone',
           close: 'First ask who will continue with the report afterwards',
-          why: 'You recognise the request for a pair of hands, say so aloud and offer to collaborate so they can run it themselves. Asking first who continues with the report helps, but does not yet name the role.',
+          why: 'They are asking for an extra pair of hands. If you say you can also make it together, your role is clear at once and they learn to do it themselves. Asking who will carry on with it is best when it is already settled that you do it together; now their expectations stay open.',
         },
         {
           q: 'Which statements about the dashboard request are right? Select all that apply.',
@@ -2487,7 +2487,6 @@ export default {
         },
         {
           q: 'Which sentence is the best positioning for a new practice?',
-          kind: 'best',
           options: [
             'I help grid operators bring down the cancellation rate of their jobs',
             'I help industrial companies become more efficient',
@@ -2495,7 +2494,6 @@ export default {
             'I am a consultant and can help many clients',
           ],
           answer: 'I help grid operators bring down the cancellation rate of their jobs',
-          close: 'I help industrial companies become more efficient',
           why: 'The sentence about grid operators is narrow and shows who you work for and which problem you solve, so it is easy to remember and pass on. A broad sentence stays vague.',
         },
         {
@@ -2654,7 +2652,7 @@ export default {
           options: ['Clients who bring up your articles of their own accord', 'How many new followers you gain in a month', 'How often you are asked to speak at industry meetings', 'How long clients stay on your website to read your articles'],
           answer: 'Clients who bring up your articles of their own accord',
           close: 'How often you are asked to speak at industry meetings',
-          why: 'Work comes from conversations, and a client who raises your article has started one. Invitations to speak are a good sign too, but they do not yet show that a buyer is interested.',
+          why: 'You want to know whether it helps your practice, and work comes from clients. Whoever brings up your article unprompted is already talking with you. Invitations to speak show that peers know you; that is the best measure when you mainly want to be known in your field.',
         },
         {
           q: 'With three cases behind you, what is a sound claim to write about?',

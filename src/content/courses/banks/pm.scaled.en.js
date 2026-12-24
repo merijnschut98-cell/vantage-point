@@ -65,7 +65,7 @@ export default {
       options: ['Let Fatima decide: Product Management decides the order of the features', 'Have the Business Owners give both features a value and pick the highest', 'First make visible what waits for what and what drops out if you reverse the order', 'Let Sanne as RTE choose, because she removes the blockages of the whole train'],
       answer: 'First make visible what waits for what and what drops out if you reverse the order',
       close: 'Let Fatima decide: Product Management decides the order of the features',
-      why: 'First you make the consequence visible; then Product Management decides, with the Business Owners when it is about value. Letting Fatima decide straight away is also good and wins when the consequence of the order is already on the table. A value score does not settle the question when the cause is a dependency, and the RTE does not decide on content.',
+      why: 'First you make the consequence visible; then Product Management decides, with the Business Owners when it is about value. Letting Fatima decide straight away wins when the consequence of the order is already on the table. A value score does not settle the question when the cause is a dependency, and the RTE does not decide on content.',
     },
     {
       id: 'b7',
@@ -277,7 +277,7 @@ export default {
       options: ['Put up a second pilot station, so there is an extra physical round in which the controller runs', 'Add a station simulator, so the controller runs against a simulated station every iteration', 'Bring the type test forward to week 8 and adjust the rest of the planning to it', 'Shorten the PI rhythm to four weeks, so there is a System Demo more often'],
       answer: 'Add a station simulator, so the controller runs against a simulated station every iteration',
       close: 'Put up a second pilot station, so there is an extra physical round in which the controller runs',
-      why: 'A station simulator lets the real controller run against a simulated station every iteration, so an order mistake like this shows up in weeks instead of at the type test. An extra physical round is also good and wins when the risk is heat, moisture or behaviour on the real grid, because a simulation does not show that. Bringing the type test forward or a PI of four weeks (shorter than the 8 to 12 weeks in the lesson) gives no extra integration points.',
+      why: 'In a station simulator the real controller runs every iteration, so an order mistake like this shows up in weeks. An extra physical round wins when the risk is heat, moisture or behaviour on the real grid, which a simulation does not show. Bringing the type test forward or a PI of four weeks gives no extra integration points.',
     },
     {
       id: 'b27',
@@ -310,7 +310,7 @@ export default {
       options: ['Release wave 1 on condition that the new firmware passes the SAT before wave 2', 'Hold the gate until the new firmware has passed the SAT', 'Release wave 1 without conditions, because the type test and the pilot have passed', 'Redo the pilot stage with a new specimen and the new firmware'],
       answer: 'Release wave 1 on condition that the new firmware passes the SAT before wave 2',
       close: 'Hold the gate until the new firmware has passed the SAT',
-      why: 'Besides go on, stop, hold and redo, Cooper describes for fast processes a conditional go: wave 1 goes ahead, on condition that the firmware passes the SAT before wave 2. That limits the risk and keeps the pace. Holding is also good and wins if a restart at low temperature in the first wave could not be repaired or would be unsafe. Releasing without condition ignores the open risk, and redoing the pilot is more than this one risk asks.',
+      why: 'For fast processes Cooper also describes a conditional go: wave 1 goes ahead, on condition that the firmware passes the SAT before wave 2. That limits the risk and keeps the pace. Holding wins if a restart at low temperature in the first wave could not be repaired or would be unsafe. Releasing without condition ignores the open risk.',
     },
     {
       id: 'b30',
@@ -385,7 +385,7 @@ export default {
       options: ['Keep the Interfaces team and coordinate the dependencies of the train better on the ART Planning Board', 'Set up a second team for links, so the queue for the first team gets shorter', 'Every team builds its own link, with a small community of specialists guarding the standards', 'Put the specialists under one department manager who decides the order of the links'],
       answer: 'Every team builds its own link, with a small community of specialists guarding the standards',
       close: 'Keep the Interfaces team and coordinate the dependencies of the train better on the ART Planning Board',
-      why: 'Less to coordinate is better than better coordination: every team builds its own link and a small community guards the standards. That costs something, because specialism scatters and double work lurks. Keeping the Interfaces team and coordinating better is also good and wins when the specialism cannot be spread or the links rarely change. A second component team or a department manager leaves the seam in place.',
+      why: 'Less to coordinate is better than better coordination: every team builds its own link and a small community guards the standards. That costs something: specialism scatters. Keeping the Interfaces team and coordinating better wins when the specialism cannot be spread or the links rarely change. A second component team or a department manager leaves the seam in place.',
     },
     {
       id: 'b37',
@@ -428,7 +428,7 @@ export default {
       options: ['Ask per part of SAFe which problem it solves that Maasveld really has, and drop the rest', 'Stop: if the evidence is thin and well-known critics are negative, going on cannot be justified', 'Go on: the criticism comes from people with an approach of their own, so it does not have to be weighed', 'Look at what you see: ask what the teams learned last PI that changed the plan, and keep what works'],
       answer: 'Look at what you see: ask what the teams learned last PI that changed the plan, and keep what works',
       close: 'Ask per part of SAFe which problem it solves that Maasveld really has, and drop the rest',
-      why: 'The evidence is thin and any framework can become a cargo cult, so you judge by what you see: do teams come to their plan themselves, is something working integrated and shown every iteration, does the plan change when something is learned? After four PIs there is something to look at. Asking per part which problem it solves is also good and wins before the introduction or when no PI has run yet. Thin evidence is no evidence against SAFe, and waving away criticism because critics have an interest does not help.',
+      why: 'The evidence is thin, so you judge by what you see: do teams come to their plan themselves, do they show something working every iteration, does the plan change when something is learned? After four PIs you can. Asking per part which problem it solves wins before the introduction or the first PI. Thin evidence is no evidence against SAFe.',
     },
   ],
 };

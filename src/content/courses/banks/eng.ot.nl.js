@@ -438,7 +438,7 @@ export default {
       options: ["Het aantal uitzonderingen in de firewall van het fabrieksnetwerk naast de goedgekeurde jumphost","Het aandeel remote-sessies van bouwers vorig kwartaal dat via de goedgekeurde jumphost ging","Het aantal getekende contracten met bouwers waarin de goedgekeurde jumphost wordt genoemd","Het aantal bouwers dat dit jaar een training over de goedgekeurde jumphost heeft gevolgd"],
       answer: "Het aandeel remote-sessies van bouwers vorig kwartaal dat via de goedgekeurde jumphost ging",
       close: "Het aantal uitzonderingen in de firewall van het fabrieksnetwerk naast de goedgekeurde jumphost",
-      why: "Een standaard is pas echt als je hem controleert, en de controle moet het gedrag meten waar de standaard om vraagt. Het aandeel bouwersessies via de jumphost doet precies dat. Het aantal uitzonderingen hangt ermee samen maar telt regels en geen gebruik, en contracten en training tellen voornemens.",
+      why: "De standaard vraagt gedrag: bouwers komen binnen via de jumphost. Het aandeel sessies laat precies dat zien. Uitzonderingen in de firewall tellen regels, geen gebruik; die maat is goed als sessies niet worden gelogd, want elke uitzondering is een mogelijke omweg. Contracten en training tellen voornemens.",
     },
   ],
 };

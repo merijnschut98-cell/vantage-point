@@ -412,7 +412,7 @@ export default {
      ],
      "answer": "“Tot elf uur. Pak een stift, we beginnen met jouw ritten.”",
      "close": "“Tot elf uur. Komt dat uit, of moet je eerder weg?”",
-     "why": "Hij krijgt zijn tijd en een stift, en jij bent weer op gang. Vragen of het uitkomt is beleefd, maar de tijd stond al in de uitnodiging. Je opent er een gesprek over de duur mee, terwijl er zeven anderen wachten. “Ik houd het kort” is geen tijd."
+     "why": "Hij krijgt zijn tijd en een stift, en jij bent weer op gang. Vragen of het uitkomt is beleefd, en goed als de tijd nog niet bekend was. Hier stond die in de uitnodiging, en je opent er een gesprek over de duur mee. “Ik houd het kort” is geen tijd."
     }
    ],
    "practice": [
@@ -1344,7 +1344,6 @@ export default {
     },
     {
      "q": "Na jouw advies blijft de klant vijf tellen stil. Je voelt je afgewezen en wilt je advies afzwakken. Wat is nu het beste?",
-     "kind": "best",
      "hint": "Wat weet je nu over zijn mening?",
      "options": [
       "Je zegt: “Of we kunnen het natuurlijk ook kleiner doen”",
@@ -1353,7 +1352,6 @@ export default {
       "Je zegt niets en sluit het overleg snel af"
      ],
      "answer": "Je zegt: “Wat zie jij als grootste bezwaar?”",
-     "close": "Je legt je advies nog eens rustig en uitgebreid uit",
      "why": "Je weet nog niet of hij nee denkt. Eén open vraag levert dat op. Nog eens uitleggen klinkt zorgvuldig, maar je antwoordt op een bezwaar dat niemand noemde. Kleiner maken geeft iets weg zonder reden."
     }
    ],
@@ -1988,7 +1986,7 @@ export default {
      ],
      "answer": "“Klopt, drie was een rustige week. De maand is vier. Helpt dat?”",
      "close": "“Klopt. Toen keek ik naar een stille week, de maand geeft vier.”",
-     "why": "Ze had gelijk dat je drie zei, dus “klopt” past. Zonder “Helpt dat?” is het antwoord goed, maar weet je niet of ze je cijfers nu vertrouwt. Dan zit ze misschien nog bij drie terwijl jij al verder bent."
+     "why": "Ze had gelijk dat je drie zei, dus “klopt” past. Zonder “Helpt dat?” is het antwoord goed, en genoeg als ze al knikt. Maar ze trok je cijfer net in twijfel. Vraag je niets, dan zit ze misschien nog bij drie terwijl jij al verder bent."
     },
     {
      "q": "Carla onderbreekt: “Is zo’n tweede tafel niet een dure grap?” Hij kost twee uur per dag en scheelt twee dagen wachten. Zet je reactie in de goede volgorde.",
@@ -2472,7 +2470,7 @@ export default {
      ],
      "answer": "“Dinsdag liep het traag. Of het de route was, weet ik niet: de lift stond stil.”",
      "close": "“Dinsdag liep het traag. Woensdag meet ik opnieuw, dan weten we meer.”",
-     "why": "Hij krijgt gelijk over dinsdag, en hoort dat de oorzaak nog open is. Alleen opnieuw meten is netjes, maar dan blijft “het was de route” staan. Dat de lift de oorzaak was, weet je ook niet."
+     "why": "Hij krijgt gelijk over dinsdag, en hoort dat de oorzaak nog open is. Alleen opnieuw meten is netjes, en genoeg als je niets van een andere oorzaak weet. Maar jij weet van de lift, en zonder die zin blijft “het was de route” staan. Dat het de lift was, weet je ook niet."
     },
     {
      "q": "Marit, hoofd logistiek, vraagt voor de hele groep: “Hoeveel banen kost dit grapje?” Er gaan geen banen weg; het gaat om karren die wachten. Wat antwoord je?",
@@ -2723,7 +2721,6 @@ export default {
     },
     {
      "q": "Jaap komt voor de derde keer op de meter terug: “Hoe weet je dat die klopt?” De meter is van hen, jij hebt hem uitgelezen en niet getest. Wat is het beste antwoord?",
-     "kind": "best",
      "hint": "Wie in de zaal kan de twijfel echt wegnemen?",
      "options": [
       "“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”",
@@ -2732,7 +2729,6 @@ export default {
       "“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”"
      ],
      "answer": "“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”",
-     "close": "“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”",
      "why": "Zijn derde keer gaat om vertrouwen: je zegt hoe je het weet en laat hem meekijken. Drie gelijke nachten zegt iets, maar een meter die fout staat, staat ook drie nachten fout."
     },
     {
@@ -3145,7 +3141,7 @@ export default {
      ],
      "answer": "“Tot elf uur heb ik iedereen nodig aan de inpaktafels.”",
      "close": "“De retourtafel staat ’s ochtends in de tocht van de deur.”",
-     "why": "Klopt het, dan is er ’s ochtends niemand voor je retouren en kan het plan zo niet. De tocht is echt vervelend, maar die los je op met een andere plek voor de tafel."
+     "why": "Klopt het, dan is er ’s ochtends niemand voor je retouren en kan het plan zo niet. De tocht is echt vervelend, maar die los je op met een andere plek voor de tafel. Zijn er ’s ochtends wel mensen over, dan is de tocht het eerste om op te lossen."
     },
     {
      "q": "Je wilt een vaste plek voor tape en dozen; de inpakkers kiezen die zelf. Je bewijs: dinsdag, in een rustig uur, zag je één inpakker veertien keer zoeken. Waar zit je zwakke plek?",
@@ -3395,7 +3391,6 @@ export default {
     },
     {
      "q": "Volgende week beslist de directie. Je weet dat daar leeft: “Kiezen op de dag zelf is duurder.” Je hebt dat nog niet uitgezocht. Wat is het beste?",
-     "kind": "best",
      "hint": "Je hebt een week. Wat heb je nodig voordat je het zelf noemt?",
      "options": [
       "Zelf zeggen dat het wat duurder kan zijn, en doorgaan",
@@ -3404,7 +3399,6 @@ export default {
       "Zeggen dat in een ziekenhuis het geld niet voorop hoort te staan"
      ],
      "answer": "De kosten uitzoeken en het bezwaar met je antwoord noemen",
-     "close": "Afwachten of de directie erover begint, en het dan uitzoeken",
      "why": "Je hebt de tijd, dus je kunt het antwoord meenemen. Afwachten kan goed aflopen, maar begint iemand erover, dan is het besluit misschien genomen voordat je iets weet. Noemen en doorgaan legt de twijfel er zelf in."
     },
     {

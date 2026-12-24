@@ -434,7 +434,7 @@ export default {
           options: ['Olie en gas worden er op de wereldmarkt snel goedkoper van', 'Het verkleint de kans dat dure energie in lonen en prijzen blijft hangen', 'Mensen krijgen meer spaarrente en betalen daar hun energierekening van', 'De economie groeit nog, dus die kan een verhoging wel dragen'],
           answer: 'Het verkleint de kans dat dure energie in lonen en prijzen blijft hangen',
           close: 'De economie groeit nog, dus die kan een verhoging wel dragen',
-          why: 'Dat de economie het kan dragen, maakt verhogen mogelijk, maar zegt niet waar het goed voor is. Het argument is dat een eenmalige schok geen blijvende inflatie mag worden. Of dat de kosten waard is, blijft een afweging.',
+          why: 'Het argument is dat een eenmalige schok geen blijvende inflatie mag worden. Dat de economie het kan dragen, zegt niet waar verhogen goed voor is; het is een goed antwoord aan wie vreest dat de verhoging te veel schade doet. Of het de kosten waard is, blijft een afweging.',
         },
       ],
       practice: [
@@ -589,7 +589,7 @@ export default {
           options: ['Wie het doel verschuift tijdens de strijd, verliest vertrouwen', 'Met 3 procent verliest spaargeld sneller zijn waarde', 'Met 3 procent mag de centrale bank de rente niet verlagen', 'Het Europese verdrag legt het doel letterlijk vast op 2 procent'],
           answer: 'Wie het doel verschuift tijdens de strijd, verliest vertrouwen',
           close: 'Met 3 procent verliest spaargeld sneller zijn waarde',
-          why: 'Het spaarargument klopt, maar voor tegenstanders is de kern het vertrouwen. Voorstanders vinden de extra ruimte belangrijker. Het verdrag noemt geen getal: dat koos de ECB zelf.',
+          why: 'De manager wil het doel tijdens de strijd verschuiven, en voor tegenstanders raakt dat het vertrouwen. Het spaarargument klopt ook, en past in een gesprek over wat inflatie met spaargeld doet. Voorstanders vinden de extra ruimte belangrijker. Het verdrag noemt geen getal: dat koos de ECB zelf.',
         },
         {
           q: 'IMF-onderzoekers vonden dat hogere winsten bijna de helft van de prijsstijging in de eurozone sinds begin 2022 verklaarden. Wat mag je daaruit afleiden?',
@@ -906,11 +906,9 @@ export default {
         },
         {
           q: 'Stel: in een jaar heeft de overheid een tekort van €20 miljard, maar de schuld stijgt maar met €14 miljard. Wat is de beste eerste vraag?',
-          kind: 'best',
           hint: 'Zoek geld dat binnenkwam zonder als inkomst voor het tekort te tellen.',
           options: ['Zijn de belastingen dit jaar verhoogd?', 'Heeft de Staat dit jaar opnieuw geld uitgeleend?', 'Is de rente op oude leningen dit jaar gedaald?', 'Heeft de Staat eerder uitgeleend geld teruggekregen?'],
           answer: 'Heeft de Staat eerder uitgeleend geld teruggekregen?',
-          close: 'Zijn de belastingen dit jaar verhoogd?',
           why: 'Hogere belastingen maken het tekort kleiner en tellen daar al in mee, dus ze verklaren het gat niet. Een terugbetaalde lening verlaagt wel de schuld en telt niet als inkomst.',
         },
         {
@@ -1229,11 +1227,9 @@ export default {
         },
         {
           q: 'Een manager zegt: “Met zo’n lage rente als in 2020 is schuld voor altijd gratis.” Wat is het beste weerwoord?',
-          kind: 'best',
           hint: 'Welke aanname zit er in zijn zin over de toekomst?',
           options: ['Schuld is nooit gratis, ook niet bij nul', 'Een staat mag nooit lenen voor lange tijd', 'De rente kan later stijgen, zoals na 2020', 'Rente speelt bij een staat geen enkele rol'],
           answer: 'De rente kan later stijgen, zoals na 2020',
-          close: 'Schuld is nooit gratis, ook niet bij nul',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
           why: 'Blanchard zelf noemde voorwaarden: rente onder groei. Die kan omslaan, en ook beleggers kunnen een toeslag eisen. Dat maakt “voor altijd” te stellig.',
         },
@@ -1276,11 +1272,9 @@ export default {
         },
         {
           q: 'Een collega van 50 zegt: “Die overstap raakt mij net zo als iemand van 25.” Wat is het beste antwoord?',
-          kind: 'best',
           hint: 'Denk aan hoe lang een premie nog kan renderen.',
           options: ['Je kunt zelf weigeren dat je oude pensioen meegaat', 'Vooral mensen onder de 30 gaan er waarschijnlijk op achteruit', 'Je oude opbouw valt weg, dus je begint opnieuw bij nul', 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie'],
           answer: 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie',
-          close: 'Je kunt zelf weigeren dat je oude pensioen meegaat',
           why: 'Tussen ongeveer 40 en 55 kan de overstap nadelig uitpakken, en soms is er compensatie. Bij een pensioenfonds kun je dat niet zelf weigeren: werkgevers en vakbonden beslissen over invaren.',
         },
       ],
@@ -1604,7 +1598,7 @@ export default {
           options: ['Hoeveel stuks maken we per week sinds de actie?', 'Wat kost een uur van deze ploeg nu aan loon?', 'Hoe tevreden is de ploeg met de nieuwe werkwijze?', 'Vallen die uren weg, of leveren ze ander werk op?'],
           answer: 'Vallen die uren weg, of leveren ze ander werk op?',
           close: 'Hoeveel stuks maken we per week sinds de actie?',
-          why: 'Productiviteit is productie gedeeld door gewerkte uren. Het aantal stuks hoort erbij, maar zonder te weten wat er met de 10 uur gebeurt, weet je de noemer niet.',
+          why: 'Productiviteit is productie gedeeld door gewerkte uren. Je weet nog niet wat er met de 10 uur gebeurt, dus je weet niet door hoeveel uren je deelt. Het aantal stuks is de beste vraag als je al weet dat die uren wegvallen.',
         },
       ],
       situation: {
@@ -1735,7 +1729,7 @@ export default {
           options: ['Neem voor het loon het gemiddelde van de twee', 'Kijk eerst welk loon en welke jaren elk meet', 'Kijk eerst wie voor elk onderzoek betaalde', 'Neem het nieuwste onderzoek, dat vervangt het oude'],
           answer: 'Kijk eerst welk loon en welke jaren elk meet',
           close: 'Kijk eerst wie voor elk onderzoek betaalde',
-          why: 'Meet de een loonkosten en de ander cao-lonen, over andere jaren, dan kunnen beide kloppen. De opdrachtgever is goed om te weten, maar verklaart het verschil niet.',
+          why: 'Meet de een loonkosten en de ander cao-lonen, over andere jaren, dan kunnen beide kloppen. Dat kijk je dus eerst na. Wie betaalde is een goede vraag als ze hetzelfde meten en toch verschillen.',
         },
         {
           q: 'Een vakbondslid zegt: “In Amerika is elk verband tussen productiviteit en loon weg.” Wat past bij wat Stansbury en Summers vonden?',
@@ -1905,7 +1899,7 @@ export default {
           options: ['Is de prijsstijging wel van dat cijfer afgetrokken?', 'Zijn er dat jaar veel meer toeristen gekomen?', 'Is er bezit van grote bedrijven heen verplaatst?', 'Zijn de mensen er meer uren gaan maken?'],
           answer: 'Is er bezit van grote bedrijven heen verplaatst?',
           close: 'Is de prijsstijging wel van dat cijfer afgetrokken?',
-          why: 'Meer toeristen of meer uren zie je terug in banen en lonen. Naar de prijzen vragen is nooit gek, maar bij een groeicijfer zijn die meestal al afgetrokken. Bezit op papier geeft een sprong die bijna niemand merkt.',
+          why: 'Lonen en banen bewogen nauwelijks, en bezit op papier geeft zo’n sprong die bijna niemand merkt. Meer toeristen of meer uren zou je daar wel zien. Bij een groeicijfer zijn de prijzen meestal al afgetrokken; ernaar vragen gaat voor als iemand een bedrag in euro’s noemt.',
         },
         {
           q: 'Een wethouder wil één welvaartscijfer voor zijn gemeente. Wat is het beste bezwaar van voorstanders van een dashboard?',
@@ -1914,7 +1908,7 @@ export default {
           options: ['De weging is een keuze die als feit kan overkomen', 'Sommige onderdelen van welvaart zijn nog slecht gemeten', 'Een samengesteld cijfer mag niet openbaar worden', 'Een gemeente heeft te weinig inwoners voor een cijfer'],
           answer: 'De weging is een keuze die als feit kan overkomen',
           close: 'Sommige onderdelen van welvaart zijn nog slecht gemeten',
-          why: 'Gebrekkige metingen raken een dashboard ook. Het verschil zit in de weging, die in één cijfer verstopt raakt.',
+          why: 'Hij wil één cijfer, en juist daarin raakt de weging verstopt. Gebrekkige metingen raken een dashboard ook, dus daarmee kies je niet tussen de twee. Dat bezwaar is goed als de vraag is of je welvaart al kunt meten.',
         },
         {
           q: 'De totaalscore van je klant stijgt, terwijl de klachten flink toenemen. Wat doe je?',
@@ -2426,7 +2420,7 @@ export default {
           options: ['Zelf maken is door de kortere weg meestal goedkoper', 'Bij schaarste kan een ander land de uitvoer stoppen', 'Eigen fabrieken vallen door brand of staking niet stil', 'Er komt werk bij in de streken waar die fabrieken staan'],
           answer: 'Bij schaarste kan een ander land de uitvoer stoppen',
           close: 'Er komt werk bij in de streken waar die fabrieken staan',
-          why: 'Extra werk kan kloppen, maar is geen reden om juist medicijnen te kiezen. Tegenstanders wijzen op de hogere kosten en op het risico van één plek. Goedkoper of nooit stil is niet te beloven.',
+          why: 'Schaarste is een reden om juist medicijnen te kiezen. Extra werk kan kloppen, en is een goed argument als het om banen in een streek gaat, maar dat geldt voor elke fabriek. Tegenstanders wijzen op de hogere kosten en op het risico van één plek. Goedkoper of nooit stil is niet te beloven.',
         },
       ],
       situation: {

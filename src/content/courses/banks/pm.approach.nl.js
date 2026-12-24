@@ -70,7 +70,7 @@ export default {
       options: ['De volle route voorstellen, met Measure en Analyse licht maar apart', 'De lichte route houden en besluitmomenten toevoegen vóór de onomkeerbare stappen', 'De lichte route accepteren, want de klant kent die en het scheelt papier', 'De volle route met Measure en Analyse op volle diepte, voor de zekerheid'],
       answer: 'De volle route voorstellen, met Measure en Analyse licht maar apart',
       close: 'De lichte route houden en besluitmomenten toevoegen vóór de onomkeerbare stappen',
-      why: 'De route groeit mee met omvang en risico: een opleverproject met leveranciers, werkgroep en bestuur krijgt elk faseproduct, een lichte maar aparte Measure en Analyse en een besluitmoment tussen de fasen. De lichte route met extra besluitmomenten is verdedigbaar en wint als het PMO de volle route niet toestaat, maar dan wordt de huidige situatie die je niet mag verliezen niet vastgelegd.',
+      why: 'De route groeit mee met omvang en risico: een opleverproject met leveranciers, werkgroep en bestuur krijgt elk faseproduct, een lichte maar aparte Measure en Analyse en een besluitmoment tussen de fasen. De lichte route met extra besluitmomenten wint als het PMO de volle route niet toestaat, maar dan wordt de huidige situatie die je niet mag verliezen niet vastgelegd.',
     },
     {
       id: 'b7',

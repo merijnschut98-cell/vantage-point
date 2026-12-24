@@ -132,7 +132,6 @@ export default {
           why: 'Dicht bijeen is voorspelbaar. Een lange staart vraagt om de uitschieters. Twee groepen vragen om de vraag wat hen onderscheidt.',
         },
         {
-          kind: 'best',
           q: 'Een manager vraagt je om “gemiddeld 20 dagen” in het verslag voor de directie te zetten. Wat is het beste eerste antwoord?',
           options: [
             '“Zeker, ik zet er 20 dagen in, want dat is het gemiddelde.”',
@@ -141,7 +140,6 @@ export default {
             '“Liever niet, een gemiddelde geeft een vals beeld.”',
           ],
           answer: '“Mag ik de losse gevallen zien, dan weet ik wat ik vertel.”',
-          close: '“Zeker, ik zet er 20 dagen in, want dat is het gemiddelde.”',
           why: 'De losse gevallen laten zien of het getal een eerlijk beeld geeft. Ongezien overnemen kan misleiden, en geen van beide samenvattingen is op zichzelf eerlijk of vals.',
         },
       ],
@@ -292,7 +290,7 @@ export default {
           ],
           answer: '“De mediaan; en ik zet de traagste gevallen ernaast.”',
           close: '“Het gemiddelde, want daarin telt de hele reeks mee.”',
-          why: 'Bij uitschieters zegt de mediaan beter wat normaal is, en de traagste gevallen laten zien wat er ook gebeurt. Het gemiddelde wordt meegetrokken.',
+          why: 'Een paar klanten wachtten extreem lang, en die trekken het gemiddelde mee. De mediaan zegt dan beter wat normaal is, en de traagste gevallen laten zien wat er ook gebeurt. Het gemiddelde is een goed antwoord als er geen uitschieters zijn.',
         },
         {
           q: 'Een teamleider zegt: “Laat de open orders weg, die zijn nog niet klaar.” Wat antwoord je?',
@@ -482,7 +480,7 @@ export default {
           ],
           answer: 'Het totaal met de groepen en de aantallen ernaast',
           close: 'Het totaal los, omdat de directie daar om vraagt',
-          why: 'Het totaal beantwoordt de vraag, de groepen en aantallen laten zien waarom het beweegt. Een gemiddelde van percentages is een verkeerd totaal.',
+          why: 'Het totaal beantwoordt de vraag, de groepen en aantallen laten zien waarom het beweegt. Het totaal alleen is genoeg als de mix gelijk blijft, maar die verschuift hier elke maand. Een gemiddelde van percentages is een verkeerd totaal.',
         },
         {
           q: 'De teamleider zegt: “Mijn twee soorten klussen gaan allebei beter.” Toch zakte het totaal. Wat zeg je?',
@@ -682,7 +680,7 @@ export default {
           ],
           answer: '“Zet drie maanden het oude ernaast, met de reden erbij.”',
           close: '“Goed, het nieuwe getal is duidelijk genoeg, meer is niet nodig.”',
-          why: 'Een tijdlang beide laat zien wat de wissel deed en waarom. Alleen het ene of het andere laat de vraag liggen.',
+          why: 'Een tijdlang beide laat zien wat de wissel deed en waarom. Alleen het nieuwe getal is genoeg als iedereen de wissel kent. Tot die tijd lijkt het mooiere getal een verbetering, terwijl er alleen anders geteld is.',
         },
       ],
       situation: {

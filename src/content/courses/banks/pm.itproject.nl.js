@@ -19,7 +19,7 @@ export default {
       ],
       answer: 'Vragen welke taak de scanner dient, die als requirement opschrijven en het apparaat aan de leverancier laten',
       close: 'Het als requirement vastleggen, met het hoofd uitleen als bron en een ID, zodat het later te herleiden is',
-      why: 'Een scanner is een oplossing. De behoefte erachter kan zijn dat een uitleen binnen seconden wordt geregistreerd, of dat retouren aan de balie worden ingeleverd. Staat de taak als requirement, dan kan de leverancier de beste manier voorstellen. Een ID en een bron zijn goede praktijk, maar laten op zichzelf een oplossing in de vermomming van een requirement staan.',
+      why: 'Een scanner met een rode laser is een oplossing. De taak erachter, zoals een uitleen snel registreren, is wat je echt nodig hebt, en daar kan de leverancier misschien iets beters voor. Vastleggen zoals het er staat, met bron en ID, is goed als het apparaat al vastligt, bijvoorbeeld omdat de scanners er al zijn.',
     },
     {
       id: 'b2',
@@ -131,7 +131,7 @@ export default {
       ],
       answer: 'De instelling gebruiken, de inkopers de rest via het proces laten oplossen en het besluit met de reden in het besluitenlogboek zetten',
       close: 'De instelling voorlopig gebruiken en de leverancier vragen de resterende 20% voor de go-live op zijn productroadmap te zetten',
-      why: 'Een instelling overleeft updates, en 80% is een goede pasvorm. Tenzij de ontbrekende 20% een onderscheidend punt is, een wettelijke eis of de eis van een grote klant, is het proces aanpassen over de levensduur goedkoper. De leverancier kun je er ook om vragen, maar dat bepaalt niet hoe je bij de go-live werkt. Eigen code maakt elke latere update duurder.',
+      why: 'De instelling dekt 80% en overleeft updates. Het proces voor de rest aanpassen is goedkoper dan eigen code, en je weet hoe je bij de go-live werkt. Vragen om de roadmap is goed als die 20% echt nodig is, zoals een wettelijke eis, en de leverancier een datum toezegt; nu blijft het afwachten.',
     },
     {
       id: 'b7',
@@ -355,7 +355,7 @@ export default {
       ],
       answer: 'Wat kost vertrek na jaar 3 en na jaar 5, en hoeveel mag de prijs elk jaar stijgen?',
       close: 'Kan het aantal gebruikers in die zeven jaar zowel omhoog als omlaag?',
-      why: 'Een langere looptijd ruilt flexibiliteit voor een lagere prijs. De kosten van eerder vertrekken en de jaarlijkse indexatie bepalen of die 20% echt is. Gebruikers kunnen verminderen is ook een goed contractpunt, maar exitkosten en indexatie wegen zwaarder in geld.',
+      why: 'Je ruilt vrijheid voor 20% korting. Of dat loont, hangt af van wat eerder vertrekken kost en hoeveel de prijs elk jaar stijgt: samen kunnen die de korting opeten. Het aantal gebruikers kunnen verlagen is de beste vraag als je verwacht dat het bedrijf kleiner wordt; daar zegt deze situatie niets over.',
     },
     {
       id: 'b18',
@@ -394,7 +394,7 @@ export default {
       ],
       answer: 'Pas wissen nadat het waterschap heeft bevestigd dat de teruggeleverde export compleet en leesbaar is, en het formaat en de bewaartermijn noemen',
       close: 'Een maandelijkse export van de data naar de eigen opslag van het waterschap eisen, vanaf de eerste maand van het contract',
-      why: 'De clausule wist op een vaste dag, of het waterschap zijn data nu terug heeft of niet. Een exitclausule moet het wissen koppelen aan de teruggave: een genoemd formaat, een bevestigde complete export en een bewaartermijn tot die tijd. Een maandelijkse export verkleint het risico maar laat de clausule zoals ze is, een auditrecht controleert het datacenter en niet de uitstap, en een kortere wistermijn maakt het probleem groter.',
+      why: 'De clausule wist na 30 dagen, ook als de export mislukt is. Koppel het wissen aan een export die is goedgekeurd, dan kan er niets verdwijnen. Een maandelijkse export is goed als extra zekerheid tijdens het contract, bijvoorbeeld als de leverancier failliet gaat, maar deze clausule blijft er even gevaarlijk door. Een kortere termijn maakt het erger.',
     },
     {
       id: 'b20',
@@ -588,7 +588,7 @@ export default {
       ],
       answer: 'Het contract aanhalen, met de met naam genoemde hypercarepersonen en de slotbetaling, en vragen dat de consultant blijft tot de afsluiting klaar is',
       close: 'De verplaatsing accepteren, maar de partner vragen om een schriftelijke overdracht van de kennis die de consultant over de klant en de open punten heeft',
-      why: 'Hypercare eindigt op exitcriteria, en de eerste maandafsluiting moet nog komen. Het contract is de hefboom: met naam genoemde mensen en een betaling die de exitcriteria volgt houden de beste consultants van de partner op locatie. Een overdracht helpt, maar vervangt de persoon niet. Een korting houdt het geld vast en laat de kennis gaan.',
+      why: 'De eerste maandafsluiting komt nog, en daar is de meest ervaren persoon het hardst nodig. Het contract noemt namen en een slotbetaling, dus je kunt erom vragen. Vertrek met een goede overdracht is prima ná de afsluiting, of als het contract geen namen noemt. Een korting bespaart geld en laat de kennis gaan.',
     },
     {
       id: 'b30',

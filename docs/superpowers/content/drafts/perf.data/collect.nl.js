@@ -91,7 +91,7 @@ export default {
           options: ['Vraag de magazijnchef op vrijdag welke klanten hij die week het vaakst aan de lijn had', 'Tel voortaan per klant per week hoeveel orders er te laat zijn', 'Houd het dagtotaal en zet erbij welke klant die dag het meest miste', 'Leg per te late order een regel vast, met klant, datum en ordernummer'],
           answer: 'Leg per te late order een regel vast, met klant, datum en ordernummer',
           close: 'Tel voortaan per klant per week hoeveel orders er te laat zijn',
-          why: 'Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt alleen de vraag van vandaag.',
+          why: 'Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt de vraag van vandaag, en is genoeg als je zeker weet dat er geen andere vraag bij komt. De volgende vraag, bijvoorbeeld welke dag het misgaat, kun je er niet mee beantwoorden.',
         },
         {
           q: 'Een werkplaats noteert per reparatie wat er stuk was en of het op tijd klaar was (ja of nee). Wat kun je daarmee later niet meer zien?',
@@ -291,7 +291,7 @@ export default {
           options: ['Herinner de ploeg een paar weken lang bij de dagstart dat invullen verplicht is', 'Maak het invullen onderdeel van de jaarlijkse beoordeling van de operators', 'Laat zien wat er met de vorige regels is gebeurd en pak samen één reden aan', 'Zet de ploegen op een ranglijst naar het aantal ingevulde regels'],
           answer: 'Laat zien wat er met de vorige regels is gebeurd en pak samen één reden aan',
           close: 'Herinner de ploeg een paar weken lang bij de dagstart dat invullen verplicht is',
-          why: 'Een herinnering werkt even. Mensen blijven invullen als ze merken dat hun regels iets veranderen; druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels.',
+          why: 'Het blad wordt al een maand leger. Mensen blijven invullen als ze merken dat hun regels iets veranderen. Een herinnering werkt even, en is genoeg als de ploeg het een keer vergat. Druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels.',
         },
       ],
       practice: [
@@ -623,11 +623,9 @@ export default {
           why: 'Dat is een concreet gebruik met een moment. Belang, een oud compliment en trouw invullen zeggen niet dat iemand er iets mee doet.',
         },
         {
-          kind: 'best',
           q: 'Monteurs noteren per klus hun reistijd. De cijfers zijn verdacht gelijk. Een monteur zegt: “Straks worden we hierop afgerekend.” Wat is het beste dat je kunt doen?',
           options: ['Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken', 'Beloven dat niemand ooit op deze cijfers zal worden aangesproken', 'Uitleggen dat de tijden voor het bedrijf zijn en dat ze zich geen zorgen hoeven te maken', 'De reistijd voortaan uit de gps van de busjes halen, dan kan niemand sturen'],
           answer: 'Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken',
-          close: 'Beloven dat niemand ooit op deze cijfers zal worden aangesproken',
           why: 'Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad.',
         },
         {

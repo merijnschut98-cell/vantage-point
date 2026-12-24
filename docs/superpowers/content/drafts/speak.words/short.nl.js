@@ -455,7 +455,7 @@ export default {
           ],
           answer: 'Hoeveel dozen fout waren, uit welke levering, en wat je van hem vraagt',
           close: 'De stappen achter je cijfers, zodat hij ze zelf kan narekenen',
-          why: 'Hij beslist over de leverancier: aantal, levering en je vraag geven hem dat. Je onderzoek kan hij opvragen; alleen “slecht” geeft hem niets om mee te bellen.',
+          why: 'Hij beslist over de leverancier: aantal, levering en je vraag geven hem dat. De stappen achter je cijfers zijn goed als hij aan de aantallen twijfelt; nu kosten ze je twee minuten. Alleen “slecht” geeft hem niets om mee te bellen.',
           hint: 'Wat heeft hij in zijn hand als hij de telefoon pakt?',
         },
         {
@@ -501,7 +501,6 @@ export default {
         },
         {
           q: 'Tijdens de rondgang zag je drie dingen: een rommelige werkplek, veel voorraad tussen twee machines en een losse kabel over het looppad. Je praat de plantmanager bij. Wat is je beste opbouw?',
-          kind: 'best',
           options: [
             'De drie in de volgorde van je route, zodat hij ze kan nalopen',
             'De voorraad eerst, omdat die het meeste geld kost',
@@ -509,7 +508,6 @@ export default {
             'De kabel eerst en los, daarna de andere twee met wat je ervan weet',
           ],
           answer: 'De kabel eerst en los, daarna de andere twee met wat je ervan weet',
-          close: 'De drie in de volgorde van je route, zodat hij ze kan nalopen',
           why: 'Aan een kabel over een looppad kan iemand zich verwonden, dus die staat alleen en vooraan, en de leidinggevende op de vloer hoort het meteen. De route helpt hem lopen, niet beslissen.',
           hint: 'Stel dat hij na je eerste zin wordt weggeroepen.',
         },

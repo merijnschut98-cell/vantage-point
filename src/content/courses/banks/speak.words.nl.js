@@ -328,7 +328,7 @@ export default {
       options: ["“Dat zou kunnen. Waaraan zie jij dat het aan het vocht ligt?”", "“De vochtwaarden waren deze week normaal, dus aan het vocht ligt het niet.”", "“Deze week waren de vochtwaarden normaal. Vorige maand zag ik niet. Wat zag jij?”", "“Dat kan natuurlijk, al denk ik zelf misschien eerder aan iets anders, maar goed.”"],
       answer: "“Deze week waren de vochtwaarden normaal. Vorige maand zag ik niet. Wat zag jij?”",
       close: "“Dat zou kunnen. Waaraan zie jij dat het aan het vocht ligt?”",
-      why: "Je zegt stevig wat je zag, zet de twijfel bij wat je niet zag en haalt zijn kennis op. “Dat zou kunnen, waaraan zie jij dat” vraagt ook open, en wint als je zelf nog geen metingen hebt gezien. “Aan het vocht ligt het niet” gaat verder dan jouw week, en “misschien iets anders, maar goed” geeft niets om na te gaan.",
+      why: "Je zegt stevig wat je zag, zet de twijfel bij wat je niet zag en haalt zijn kennis op. “Dat zou kunnen, waaraan zie jij dat” vraagt ook open, en wint als je zelf nog geen metingen hebt gezien. “Aan het vocht ligt het niet” gaat verder dan jouw week, en “misschien iets anders, maar goed” geeft geen houvast.",
       hint: "Kijk hoever jouw metingen reiken, en wat de ander kan weten.",
     },
     {

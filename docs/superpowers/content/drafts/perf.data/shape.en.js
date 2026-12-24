@@ -129,7 +129,6 @@ export default {
           why: 'Bunched is predictable. A long tail asks about the outliers. Two groups ask what sets them apart.',
         },
         {
-          kind: 'best',
           q: 'A manager asks you to put “20 days on average” in the report for senior management. What is the best first answer?',
           options: [
             '“Sure, I will simply put 20 days, because that is the average.”',
@@ -138,7 +137,6 @@ export default {
             '“Better not, an average gives a false picture.”',
           ],
           answer: '“May I see the single cases, so I know what I am saying?”',
-          close: '“Sure, I will simply put 20 days, because that is the average.”',
           why: 'The single cases show whether the number gives a fair picture. Copying it unseen can mislead, and neither summary is fair or false by itself.',
         },
       ],
@@ -292,7 +290,7 @@ export default {
           ],
           answer: '“The median; and I will put the slowest cases next to it.”',
           close: '“The average, because the whole set counts in it.”',
-          why: 'With outliers the median says better what is normal, and the slowest cases show what else happens. The average gets pulled along.',
+          why: 'A few customers waited extremely long, and they pull the average along. The median then says better what is normal, and the slowest cases show what else happens. The average is a good answer when there are no outliers.',
         },
         {
           q: 'A team leader says: “Leave the open orders out, they are not finished yet.” What do you answer?',
@@ -473,7 +471,7 @@ export default {
           ],
           answer: 'The total with the groups and the counts next to it',
           close: 'The total by itself, since that is what they ask for',
-          why: 'The total answers the question, the groups and counts show why it moves. An average of percentages is a wrong total.',
+          why: 'The total answers the question, the groups and counts show why it moves. The total by itself is enough when the mix stays the same, but here it shifts every month. An average of percentages is a wrong total.',
         },
         {
           q: 'The team leader says: “My two kinds of jobs are both doing better.” Yet the total fell. What do you say?',
@@ -676,7 +674,7 @@ export default {
           ],
           answer: '“Show the old one next to it for three months, with the reason.”',
           close: '“Fine, the new number is clear enough, nothing more is needed here.”',
-          why: 'Both for a while shows what the switch did and why. Only one or the other leaves the question open.',
+          why: 'Both for a while shows what the switch did and why. The new number alone is enough once everyone knows about the switch. Until then the nicer number looks like an improvement, while only the counting has changed.',
         },
       ],
       situation: {

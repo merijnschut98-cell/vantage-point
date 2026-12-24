@@ -43,7 +43,7 @@ export default {
       options: ["Put a second operator on the 61-second station, since moving tasks around costs a lot of engineering time","The line is fine: the four stations average 49 seconds, which is well under the takt of 60 seconds","Speed up the first station, because the stations behind it depend on what it delivers to them","The 61-second station sets the pace and misses demand; look at moving work to a station with room"],
       answer: "The 61-second station sets the pace and misses demand; look at moving work to a station with room",
       close: "Put a second operator on the 61-second station, since moving tasks around costs a lot of engineering time",
-      why: "The line runs at the pace of its slowest station, so the 61-second station pushes the line over takt however fast the others are. The average hides that. A second operator would work but costs money every shift, so moving work elements to stations with slack (checking precedence) is the better first move. Speeding up the first station only makes the others wait.",
+      why: "The line runs at the pace of its slowest station: 61 seconds, just above takt. The stations of 38 and 44 seconds have room, so move work there. A second operator works too, but costs money every shift; that is the best step when no station has room left. The average hides the problem.",
     },
     {
       id: "b5",
@@ -86,7 +86,7 @@ export default {
       options: ["A zone constraint: move a different task instead, or move or double the lift if the gain is worth it","A precedence limit: the task must follow earlier tasks at station 2, so nothing can be done about it","A zone constraint: put a second operator on station 2, since moving things takes engineering time","A balance loss: the idle time at station 1 is the price of the line, so leave the line as it is"],
       answer: "A zone constraint: move a different task instead, or move or double the lift if the gain is worth it",
       close: "A zone constraint: put a second operator on station 2, since moving things takes engineering time",
-      why: "The task is tied to a place by its tool, which is a zone constraint and not a precedence limit. The cheapest first move is to look for another task that can go to station 1, or to check whether the lift can be moved or doubled when the gain justifies it. A second operator works, but it costs labour every shift. Calling the idle time at station 1 the price of the line accepts that the line misses takt.",
+      why: "The lift ties the task to its place: a zoning constraint. Station 1 has slack, so first look for another task that can go there, or see whether the lift can move along. A second operator works, but costs labour every shift; that is the best response when there is nothing left to move.",
     },
     {
       id: "b9",
@@ -98,7 +98,7 @@ export default {
       options: ["Keep one extra operator per line on standby, so that an absence can be covered at once","Build a skills matrix and cross-train, so that more than one operator can run each station","Write the work instruction of each station in more detail, so that a temp can take over on the day","Plan holidays and training outside the busy season, so the line has fewer absences to cover"],
       answer: "Build a skills matrix and cross-train, so that more than one operator can run each station",
       close: "Keep one extra operator per line on standby, so that an absence can be covered at once",
-      why: "A skills matrix shows who has mastered which station; cross-training gives every station more than one person, so an absence becomes a planned switch and not a stop. A standby operator works but costs a salary every day. Better instructions help a temp but do not give the speed of a trained operator, and planning holidays does nothing about illness.",
+      why: "The line stops because each station has only one person who can run it. Broad training removes that, and an illness becomes a planned swap. An operator in reserve works too, but costs a salary every day and has to know all four stations; that is fine while the training is still under way.",
     },
     {
       id: "b10",
@@ -149,12 +149,10 @@ export default {
       topic: "bottleneck",
       level: 2,
       source: { lesson: "eng.flow.capacity", quote: "So plan the bottleneck at around 80 to 85% load after OEE, with room for breakdowns and rush orders." },
-      kind: "best",
       q: "A planner loads the bottleneck press to 98 percent after OEE, arguing that anything lower wastes paid hours. What is the best reply?",
       options: ["Accept 98 percent once the variation at the press has been brought down by maintenance","Plan the whole plant at 98 percent, so the plant is balanced and no machine stands out","Plan it around 80 to 85 percent, which leaves room for breakdowns and rush orders","Lower the load to 60 percent, since queues vanish at low utilisation and the press stays calm"],
       answer: "Plan it around 80 to 85 percent, which leaves room for breakdowns and rush orders",
-      close: "Accept 98 percent once the variation at the press has been brought down by maintenance",
-      why: "Queue time grows roughly with u / (1 − u): near full load the queues explode, and a bottleneck planned at 98 percent has no room for a breakdown or a rush order. Less variation does let you run higher, but not to 98, so it is the runner-up. Planning the whole plant at 98 percent is worse still, and 60 percent gives away capacity for little extra gain.",
+      why: "Close to full load the queues grow very fast, and at 98 percent there is no room for a breakdown or a rush order. With less variation you can run somewhat higher, but not up to 98. Planning the whole plant at 98 is even worse, and 60 percent gives away capacity for little gain.",
     },
     {
       id: "b15",
@@ -301,7 +299,7 @@ export default {
       options: ["Raise OEE towards the world-class 85 percent first, since that is the cheapest capacity","Check calendar utilisation (TEEP): nights and weekends may give the capacity without a new machine","Order the second line now, because 30 percent is clearly more than one shift can give","Ask the maker for the nameplate speed of the new line, to size it to the extra volume"],
       answer: "Check calendar utilisation (TEEP): nights and weekends may give the capacity without a new machine",
       close: "Raise OEE towards the world-class 85 percent first, since that is the cheapest capacity",
-      why: "TEEP is OEE times calendar utilisation, measured against all 168 hours of the week. A line on one shift leaves most of the week unused, so a second or third shift may give more than 30 percent without buying steel. Raising OEE also helps, but the 85 percent figure is a reference, not a target for every machine. Sizing a new line comes after you know the existing one is full.",
+      why: "The line runs one shift, five days: for most of the 168 hours in a week it stands still. Thirty percent fits in there easily, without a new machine. Raising the OEE is the best first step when the line already runs day and night; here the plant is happy with it.",
     },
     {
       id: "b29",

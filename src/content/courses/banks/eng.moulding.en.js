@@ -165,7 +165,7 @@ export default {
       options: ["With the other costs, since packaging is the line that is easiest to cut","With the faster cycle, since a second of cycle shows up in the price","With the mould, by asking for a longer amortisation, since it is then paid back over more parts and years","With the lighter wall: it acts on the line that is over twice as big, so the same percentage gives more"],
       answer: "With the lighter wall: it acts on the line that is over twice as big, so the same percentage gives more",
       close: "With the faster cycle, since a second of cycle shows up in the price",
-      why: "Three percent of the material line is about 1.9 percent of the price, three percent of the machine line only about 0.75. On a large, heavy part the material takes over from machine time; on a small part it is the other way round, so the line that is biggest is where a percentage is worth most. Amortisation only moves cost around.",
+      why: "Three percent of the material line is about 1.9 percent of the price, three percent of the machine line only about 0.75. On a large, heavy part material outweighs machine time; on a small part it is the other way round, so the line that is biggest is where a percentage is worth most. Amortisation only moves cost around.",
     },
     {
       id: "b16",
@@ -381,7 +381,7 @@ export default {
       options: ["Set the melt temperature at 230 °C and train the operators to correct a drift as soon as they see it on the screen","Look for what makes the process fragile, such as venting, cooling or the material, and widen the window first","Raise the melt temperature to 245 °C, where mould A also works well","Write the narrow window on the setting sheet and leave it at that, as the shift leads already know it"],
       answer: "Look for what makes the process fragile, such as venting, cooling or the material, and widen the window first",
       close: "Set the melt temperature at 230 °C and train the operators to correct a drift as soon as they see it on the screen",
-      why: "A narrow window means that small variations in material, hall temperature or wear already give scrap. Sitting in the middle helps a little, but constant watching is a symptom: something upstream, such as venting, cooling or the material, makes the process fragile. Widening the window is the lasting fix. Moving to the top of mould A's range does not apply to mould B.",
+      why: "A window of 4 °C means that a small swing in material, hall temperature or wear already gives scrap. Something makes the process fragile, such as venting, cooling or the material, and that is what you remove. Sitting in the middle and correcting quickly is fine while you are still searching, but does not make the window wider.",
     },
     {
       id: "b36",
@@ -447,7 +447,7 @@ export default {
       options: ["Weigh the plastic and cycle time saved over 800,000 pieces against the extra 15,000 euros","Choose the hot runner: it removes the runner waste of 30 percent, so it clearly suits this part better","Compare the prices of the two moulds: the runner waste can be reground, so it costs nothing extra to keep it","Choose the cold runner: the cheaper mould is the smaller risk"],
       answer: "Weigh the plastic and cycle time saved over 800,000 pieces against the extra 15,000 euros",
       close: "Choose the hot runner: it removes the runner waste of 30 percent, so it clearly suits this part better",
-      why: "A hot runner saves the runner plastic and often cycle time, but the mould costs more and has heater zones and a manifold that can fail. With an expensive plastic and 800,000 pieces the saving can be large, but the sum decides. Regrind is not free: customers limit it, and it weakens the plastic.",
+      why: "The plastic is expensive and it is 800,000 pieces, so the hot runner may save a lot. But it costs 15,000 euros more and has parts that can fail, so the sum decides. Choosing the hot runner at once is right once that sum turns out well. Regrind is not free: customers limit it, and it weakens the plastic.",
     },
     {
       id: "b42",

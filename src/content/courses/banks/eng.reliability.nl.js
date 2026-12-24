@@ -378,7 +378,7 @@ export default {
       options: ["De reserve houden: de motor van de zusterfabriek kan op hetzelfde moment daar nodig zijn, en dan heeft geen van beide fabrieken er een","De verwachte tekortkosten opnieuw berekenen met een levertijd van één dag, en nagaan of de leenmotor past en vervoerd kan worden","Verkopen: een gedeelde reserve maakt een eigen reserve overbodig, en het maakt €150.000 aan kapitaal vrij voor andere dingen","Verkopen en het budget voor de overige reservedelen halveren, want de levertijden zijn nu kort, voorraad is duur om te houden en lenen is snel geregeld"],
       answer: "De verwachte tekortkosten opnieuw berekenen met een levertijd van één dag, en nagaan of de leenmotor past en vervoerd kan worden",
       close: "De reserve houden: de motor van de zusterfabriek kan op hetzelfde moment daar nodig zijn, en dan heeft geen van beide fabrieken er een",
-      why: "De voorraadtoets vergelijkt wat het houden van een reserve kost met de verwachte kosten van het missen ervan, en de levertijd drijft dat tweede getal. Een lening binnen een dag verkleint het sterk, maar alleen als de leenmotor past, snel vervoerd kan worden en niet op twee plekken tegelijk nodig is. Dat is een berekening en een controle, geen reflex.",
+      why: "Een reserve houd je als het missen ervan duurder is dan het bewaren. Lenen binnen een dag verandert die som, dus reken opnieuw, en kijk of de motor echt past en vervoerd kan worden. De reserve houden is de goede uitkomst als zelfs één dag stilstand te duur is, maar dat weet je pas na de som.",
     },
     {
       id: "b37",

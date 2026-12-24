@@ -83,7 +83,7 @@ export default {
       options: ['Eens: leg de beste manier eerst vast en laat de retrospective die standaard verbeteren zodra het team er een tijdje mee gewerkt heeft', 'Deels: flow, pull en verbeteren nemen we mee, maar het werk is elke keer anders, dus verbeter samenwerking en afspraken', 'Oneens: agile heeft geen wortels in Lean, dus Lean-ideeën gelden niet voor het team', 'Eens: verklein de variatie in elke story, zodat opleveren net zo voorspelbaar wordt als op een lijn, met telkens dezelfde stappen'],
       answer: 'Deels: flow, pull en verbeteren nemen we mee, maar het werk is elke keer anders, dus verbeter samenwerking en afspraken',
       close: 'Eens: leg de beste manier eerst vast en laat de retrospective die standaard verbeteren zodra het team er een tijdje mee gewerkt heeft',
-      why: 'Flow, pull en continu verbeteren nemen we mee, maar een softwareteam doet elke keer ander werk en heeft minder standaard om op te bouwen, dus de retrospective verbetert vooral samenwerking en afspraken. Helemaal akkoord gaan komt in de buurt, maar negeert dat er minder standaard is. Agile heeft wel Lean-wortels, en te veel standaardiseren doodt de ontdekking waar productontwikkeling om draait.',
+      why: 'Flow, pull en verbeteren werken ook hier. Maar in de fabriek is het werk elke keer gelijk, en bij software is elke functie anders, dus er is geen ene beste manier om vast te leggen. Eerst vastleggen en dan verbeteren is goed voor stappen die wel steeds gelijk zijn, zoals testen en uitrollen. Agile heeft wel wortels in Lean.',
     },
     {
       id: 'b9',
@@ -262,7 +262,7 @@ export default {
       options: ['Meerdere meetsoorten voor één product vastleggen, de volgende sprint zichtbaar voor de leidinggevende', 'Het tabletscherm met de volledige set meetvelden bouwen, nog niet gekoppeld aan iets', 'Eén meetsoort, de dikte, voor één product op één tablet vastleggen, zichtbaar voor de leidinggevende', 'De database ontwerpen voor het complete aanbod aan meetsoorten en producten'],
       answer: 'Eén meetsoort, de dikte, voor één product op één tablet vastleggen, zichtbaar voor de leidinggevende',
       close: 'Meerdere meetsoorten voor één product vastleggen, de volgende sprint zichtbaar voor de leidinggevende',
-      why: 'Een goed plakje is verticaal: het gaat door alle lagen voor één stap, regel of product, zodat de gebruiker na één sprint iets heeft dat werkt. Meerdere meetsoorten voor één product vastleggen is ook verticaal, maar groter. Een scherm dat nergens aan gekoppeld is, of een databaseontwerp, zijn horizontale lagen die de inspecteur nog niets opleveren.',
+      why: 'Gevraagd is het kleinste plakje dat al werkt van tablet tot leidinggevende. Eén meetsoort voor één product is dat, en de leidinggevende ziet het meteen. Meerdere meetsoorten werkt ook van begin tot eind, maar is groter en komt later; dat is goed als één meetsoort de inspecteur niets oplevert. Een los scherm of een database werkt nog niet.',
     },
     {
       id: 'b26',
@@ -347,7 +347,7 @@ export default {
       options: ['Per persoon een eigen limiet van drie items geven', 'Eén limiet van ongeveer 8 voor het hele systeem instellen en nog geen limiet per kolom, zodat het team eerst ziet waar het werk zich ophoopt', 'Per stap een limiet instellen van ongeveer het aantal mensen erin of iets minder, afspreken wat je doet als hij vol zit, en later bijstellen', 'De limiet op 14 zetten, zodat niets geblokkeerd raakt, en hem later aanscherpen'],
       answer: 'Per stap een limiet instellen van ongeveer het aantal mensen erin of iets minder, afspreken wat je doet als hij vol zit, en later bijstellen',
       close: 'Eén limiet van ongeveer 8 voor het hele systeem instellen en nog geen limiet per kolom, zodat het team eerst ziet waar het werk zich ophoopt',
-      why: 'Een gangbare start is ongeveer het aantal mensen in de stap, of iets minder, met een afspraak wat je doet als de kolom vol zit, en dan bijstellen. Eén limiet voor het hele systeem is ook een manier om te beginnen, maar 8 is nog ruim voor 4 mensen. Limieten per persoon missen het punt en een limiet op het huidige aantal verandert niets.',
+      why: 'Een limiet per stap laat meteen zien wáár het werk vastloopt, en met ongeveer één item per persoon wordt hij ook echt voelbaar. Eén limiet voor het geheel is goed als het bord nog geen vaste stappen heeft, maar 8 is ruim voor 4 mensen. Een limiet op het huidige aantal verandert niets.',
     },
     {
       id: 'b34',

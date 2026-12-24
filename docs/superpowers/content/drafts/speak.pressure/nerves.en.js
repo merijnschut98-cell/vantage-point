@@ -359,7 +359,7 @@ export default {
           ],
           answer: '“Until eleven. Grab a pen, we’ll start with your trips.”',
           close: '“Until eleven. Does that suit you, or must you leave?”',
-          why: 'He gets his time and a pen, and you’re moving again. Asking if it suits him is polite, but the time was in the invitation. It opens a conversation about the length, with seven others waiting. “I’m going to keep it short” is not a time.',
+          why: 'He gets his time and a pen, and you’re moving again. Asking if it suits him is polite, and right if the time was not known yet. Here it was in the invitation, and you open a conversation about the length. “I’m going to keep it short” is not a time.',
         },
       ],
       practice: [

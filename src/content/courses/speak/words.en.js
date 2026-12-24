@@ -460,7 +460,7 @@ export default {
           ],
           answer: 'How many boxes were faulty, from which delivery, and what you need from him',
           close: 'The steps behind your figures, so that he can check them himself',
-          why: 'He is deciding about the supplier: the count, the delivery and your request give him that. He can ask for the investigation; “bad” alone gives him nothing to take to the supplier.',
+          why: 'He is deciding about the supplier: the count, the delivery and your request give him that. The steps behind your figures are right if he doubts the count; here they eat up your two minutes. “Bad” alone gives him nothing to take to the supplier.',
           hint: 'What does he have in hand when he picks up the phone?',
         },
         {
@@ -506,7 +506,6 @@ export default {
         },
         {
           q: 'On the walk you saw three things: a messy bench, a lot of stock between two machines and a loose cable across a walkway. You are briefing the plant manager. What is the best order?',
-          kind: 'best',
           options: [
             'The three in the order of your route, so that he can retrace it',
             'The stock first, because it costs the most money',
@@ -514,7 +513,6 @@ export default {
             'The cable first and by itself, then the other two with what you know',
           ],
           answer: 'The cable first and by itself, then the other two with what you know',
-          close: 'The three in the order of your route, so that he can retrace it',
           why: 'Someone can get hurt on a cable across a walkway, so it goes first and alone, and the floor supervisor hears of it at once. The route helps him walk, not decide.',
           hint: 'Suppose he is called away after your first sentence.',
         },

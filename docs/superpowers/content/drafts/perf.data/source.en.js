@@ -234,7 +234,7 @@ export default {
           options: ['All May appointments with every column the system has, and then I will work out myself what I need', 'All appointments planned in May, cancelled ones too: number, planned and actual date and status', 'An overview of May with the share of missed appointments per week', 'The list of missed appointments for May, the way you prepare it for the meeting every month'],
           answer: 'All appointments planned in May, cancelled ones too: number, planned and actual date and status',
           close: 'All May appointments with every column the system has, and then I will work out myself what I need',
-          why: 'Records, period, fields and filter are fixed. Asking for every column seems safe but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out.',
+          why: 'You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out.',
         },
         {
           q: 'An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?',
@@ -408,7 +408,7 @@ export default {
           options: ['Add the 30 jobs to the system, so totals match', 'Query a few of the 30 to see what they have in common', 'Get to the bottom of the 30 one by one before you report', 'Leave them out of the count, as your system is the official source'],
           answer: 'Query a few of the 30 to see what they have in common',
           close: 'Get to the bottom of the 30 one by one before you report',
-          why: 'A small handful from the pile often shows the cause. You can still work through the rest if needed.',
+          why: 'A small handful from the pile often shows the cause, and you can then fix it for all 30. Working through every one fits when there are only a few, or when the handful shows no shared cause.',
         },
         {
           q: 'The board asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?',
@@ -574,11 +574,9 @@ export default {
           why: 'If you cannot see why one number moved, you do not know which other numbers may move.',
         },
         {
-          kind: 'best',
           q: 'A regional manager is judged on repair time and wants to be the only one who can correct the times. What is the best proposal?',
           options: ['He proposes changes, and someone else checks and makes them', 'Agreed, he knows the faults and is held to account', 'No number is changed afterwards, so no argument can arise', 'IT makes the change he sends in, so he stays out of the system'],
           answer: 'He proposes changes, and someone else checks and makes them',
-          close: 'No number is changed afterwards, so no argument can arise',
           why: 'His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing.',
         },
         {

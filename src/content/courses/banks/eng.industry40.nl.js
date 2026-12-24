@@ -687,7 +687,7 @@ export default {
       ],
       "answer": "Voor een steekproef op de vloer nagaan hoe goed de geboekte afkeur klopt met wat er echt gebeurde",
       "close": "Een ongesuperviseerde methode de batches zelf laten groeperen en de groepen achteraf samen met de operators een naam geven",
-      "why": "Een gesuperviseerd model kopieert zijn labels, fouten inbegrepen, en een testset uit dezelfde boekingen laat ze niet zien. Betere labels komen eerst. Ongesuperviseerd groeperen kan later helpen maar zegt niet welke batches echt zijn afgekeurd, en de batches zonder afkeur weglaten gooit de goede voorbeelden weg."
+      "why": "Een model kopieert zijn labels, fouten inbegrepen, en een testset uit dezelfde boekingen laat dat niet zien. Dus eerst op de vloer kijken hoe erg het is. Het model zelf laten groeperen is goed als er helemaal geen labels zijn; hier zegt het niet welke batches echt zijn afgekeurd."
     },
     {
       "id": "b34",

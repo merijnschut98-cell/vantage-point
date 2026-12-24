@@ -112,7 +112,7 @@ export default {
       options: ["A personal account per person, and only the two who may change PLC programs get that role","A paper log next to the workstation in which everyone writes down when they make a change","A lock on the workstation room and a visitor log at the door, so that outsiders cannot get to the login","A rule that two people stand at the workstation together during changes"],
       answer: "A personal account per person, and only the two who may change PLC programs get that role",
       close: "A rule that two people stand at the workstation together during changes",
-      why: "Personal accounts make changes traceable, and with roles not everyone can change PLC programs. A paper log can be bypassed and leaves the rights equal, a lock keeps outsiders out of the room but not the nine users, and a second person only helps if they are really there.",
+      why: "There are two problems: nobody knows who did it, and all nine can do it. Personal accounts solve the first, roles the second. Changing things in pairs is a good measure until those accounts exist, but works only if the second person is really there. A logbook can be bypassed, and a lock does not stop the nine.",
     },
     {
       id: "b41",
@@ -369,7 +369,7 @@ export default {
       options: ["Reading the plan aloud together, so that everyone on the team knows what is in it and who is named","Restoring a sample of the backups to a test server and timing how long the systems take","Asking the IT supplier to run a penetration test on the plant network","Talking a realistic ransomware scenario through at a table, to see who decides what"],
       answer: "Talking a realistic ransomware scenario through at a table, to see who decides what",
       close: "Restoring a sample of the backups to a test server and timing how long the systems take",
-      why: "A plan nobody has tried is full of assumptions. Talking a scenario through with the whole crisis team brings out who decides, who calls whom and which choices are hard, within a half day and without risk to production. Reading it aloud tests nothing, and the other two are valuable but test technology, not the plan.",
+      why: "The plan has never been tried, so nobody knows whether it works. A scenario with the whole crisis team shows in half a day who decides and who calls whom. Restoring a backup is valuable too, and the best choice when the team has already practised; it tests the technology, not the decisions.",
     },
     {
       id: "b34",

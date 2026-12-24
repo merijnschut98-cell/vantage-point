@@ -188,7 +188,7 @@ export default {
       options: ['Verwelkomen, want een negatieve prijs betekent dat er ruimte is, dus laden helpt ook de kabels in de wijk', 'Laten gaan, want de batterij stuurt voor de landelijke balans en dat is een zaak van TenneT', 'Hem pas toelaten nadat de wijk meer netstations heeft gekregen, want nu is er geen ruimte voor hem', 'Afspraken maken dat de batterij op de avondpiek niet laadt, want zijn afname komt bovenop de wijk'],
       answer: 'Afspraken maken dat de batterij op de avondpiek niet laadt, want zijn afname komt bovenop de wijk',
       close: 'Hem pas toelaten nadat de wijk meer netstations heeft gekregen, want nu is er geen ruimte voor hem',
-      why: 'Op deze avond is afname de knel: laden komt bovenop de piek van de warmtepompen. Dat is goed voor de landelijke balans maar slecht voor de wijk, omdat balans landelijk is en congestie lokaal. Afspraken over de laadmomenten lossen dat op. Wachten op nieuwe netstations is ook verdedigbaar, maar duurt jaren en is niet nodig als de batterij op andere uren kan laden.',
+      why: 'Op deze avond is afname de knel: laden komt bovenop de piek van de warmtepompen. Dat is goed voor de landelijke balans maar slecht voor de wijk. Afspraken over de laadmomenten lossen dat op. Wachten op nieuwe netstations past als laden op andere uren niet kan, maar duurt jaren.',
     },
     {
       id: 'b18',

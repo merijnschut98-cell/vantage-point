@@ -426,7 +426,7 @@ export default {
           options: ['Olie en gas worden er op de wereldmarkt snel goedkoper van', 'Het verkleint de kans dat dure energie in lonen en prijzen blijft hangen', 'Mensen krijgen meer spaarrente en betalen daar hun energierekening van', 'De economie groeit nog, dus die kan een verhoging wel dragen'],
           answer: 'Het verkleint de kans dat dure energie in lonen en prijzen blijft hangen',
           close: 'De economie groeit nog, dus die kan een verhoging wel dragen',
-          why: 'Dat de economie het kan dragen, maakt verhogen mogelijk, maar zegt niet waar het goed voor is. Het argument is dat een eenmalige schok geen blijvende inflatie mag worden. Of dat de kosten waard is, blijft een afweging.',
+          why: 'Het argument is dat een eenmalige schok geen blijvende inflatie mag worden. Dat de economie het kan dragen, zegt niet waar verhogen goed voor is; het is een goed antwoord aan wie vreest dat de verhoging te veel schade doet. Of het de kosten waard is, blijft een afweging.',
         },
       ],
       practice: [
@@ -580,7 +580,7 @@ export default {
           options: ['Wie het doel verschuift tijdens de strijd, verliest vertrouwen', 'Met 3 procent verliest spaargeld sneller zijn waarde', 'Met 3 procent mag de centrale bank de rente niet verlagen', 'Het Europese verdrag legt het doel letterlijk vast op 2 procent'],
           answer: 'Wie het doel verschuift tijdens de strijd, verliest vertrouwen',
           close: 'Met 3 procent verliest spaargeld sneller zijn waarde',
-          why: 'Het spaarargument klopt, maar voor tegenstanders is de kern het vertrouwen. Voorstanders vinden de extra ruimte belangrijker. Het verdrag noemt geen getal: dat koos de ECB zelf.',
+          why: 'De manager wil het doel tijdens de strijd verschuiven, en voor tegenstanders raakt dat het vertrouwen. Het spaarargument klopt ook, en past in een gesprek over wat inflatie met spaargeld doet. Voorstanders vinden de extra ruimte belangrijker. Het verdrag noemt geen getal: dat koos de ECB zelf.',
         },
         {
           q: 'IMF-onderzoekers vonden dat hogere winsten bijna de helft van de prijsstijging in de eurozone sinds begin 2022 verklaarden. Wat mag je daaruit afleiden?',

@@ -408,7 +408,7 @@ export default {
           ],
           answer: 'How far does the rod stretch, now that aluminium is about three times as floppy?',
           close: 'Can the rod be thicker, so the stress gets even lower?',
-          why: 'The strength is already checked. What remains is the stiffness: with a third of the E, the rod stretches three times as far. A thicker rod can help, but you only know whether you need one once you know the stretch.',
+          why: 'The strength has been checked, so the stress need not go lower. The rod has to keep the machine aligned, and aluminium stretches three times as far under the same load. A thicker rod is the right next step if that stretch turns out too large.',
         },
       ],
       practice: [
@@ -1051,7 +1051,7 @@ export default {
           ],
           answer: 'First work out the new stress and see what margin this load needs',
           close: 'Switch straight to S355, because it has a higher yield strength',
-          why: 'The question is always what the stress is now and what margin this kind of load needs. Switching to S355 may be part of the answer, but without that question you do not know whether the margin is enough.',
+          why: 'You know the stress is too high, but not by how much, nor which margin this load needs. Without that you cannot choose a steel grade. Switching to S355 is right once you know both and the stress stays below that higher yield strength with enough margin.',
         },
       ],
       practice: [
@@ -1275,7 +1275,6 @@ export default {
       practice: [
         {
           q: 'A supplier gives a tensile strength that was converted from a hardness test. What is the best reaction when the strength matters?',
-          kind: 'best',
           options: [
             'Accept the figure, because hardness and strength are the same thing',
             'Ask whether the conversion is confirmed by a tensile test on this batch',
@@ -1283,7 +1282,6 @@ export default {
             'Ask which hardness tester was used',
           ],
           answer: 'Ask whether the conversion is confirmed by a tensile test on this batch',
-          close: 'Ask which hardness tester was used',
           why: 'A conversion is an estimate. When the strength matters, you ask for a measured tensile test. The make of the tester says little about that.',
         },
       ],
@@ -1720,7 +1718,6 @@ export default {
       practice: [
         {
           q: 'For a hook block that failed, nobody can find out which heat the steel came from. What is the best improvement of the process?',
-          kind: 'best',
           options: [
             'Add an extra inspector at the proof load',
             'Proof load the hooks more often',
@@ -1728,7 +1725,6 @@ export default {
             'Let the supplier keep the certificate',
           ],
           answer: 'Put the heat number on the pieces when sawing',
-          close: 'Add an extra inspector at the proof load',
           why: 'The number was lost at sawing. You fix it where it went wrong: a standard step that carries the number to each piece.',
         },
       ],
@@ -1946,7 +1942,7 @@ export default {
           ],
           answer: 'Ask for the number of cycles, the stress range and the notches',
           close: 'Make the bracket thicker, so the stress drops',
-          why: 'A static calculation says nothing about repeated loads. Ask about the cycles, the stress range and the notches. Making it thicker does help, but does not tackle the notch.',
+          why: 'The bracket vibrates, and a static calculation says nothing about a load that keeps coming back. So ask about the cycles, the stress range and the notches. Making it thicker is right if that shows the stress range is too large, but it does not remove a sharp notch.',
         },
       ],
       practice: [
@@ -2158,7 +2154,6 @@ export default {
         },
         {
           q: 'A supplier says: “That lab investigation costs thousands of euros, we will just replace the shaft.” What is the best reaction?',
-          kind: 'best',
           options: [
             'Agree, a new shaft is cheaper than investigating the fracture surface',
             'First ask where the crack began and why there, or the next shaft breaks too',
@@ -2166,7 +2161,6 @@ export default {
             'Mainly clean the broken shaft nicely and keep it',
           ],
           answer: 'First ask where the crack began and why there, or the next shaft breaks too',
-          close: 'Order a stronger shaft and leave the design as it is',
           why: 'Without knowing where the crack began and why there, the same fault can break the next shaft. A stronger shaft without a cause is a gamble.',
         },
       ],
@@ -2381,7 +2375,6 @@ export default {
         },
         {
           q: 'A colleague gives a fatigue life for a shaft, without saying where the loads come from. What is the best follow-up question?',
-          kind: 'best',
           options: [
             'How many decimals does the S-N curve give in the calculation?',
             'Which steel did you choose for the load cycles?',
@@ -2389,7 +2382,6 @@ export default {
             'Which calculator did you use for the cycles?',
           ],
           answer: 'Are the load data measured or estimated?',
-          close: 'Which steel did you choose for the load cycles?',
           why: 'The biggest uncertainty is in the load spectrum, not in the formula. So ask where the load data came from: measured or estimated.',
         },
       ],
@@ -2808,7 +2800,6 @@ export default {
         },
         {
           q: 'A pump on a new machine bed shakes the whole workshop. The bed must absorb that and not be too expensive. What is the best material?',
-          kind: 'best',
           options: [
             'PE-UHMW, because it is light and quiet',
             'Aluminium, because it is light',
@@ -2816,7 +2807,6 @@ export default {
             'Grey cast iron, because it damps vibration',
           ],
           answer: 'Grey cast iron, because it damps vibration',
-          close: 'Aluminium, because it is light',
           why: 'Grey cast iron is cheap, can be cast in complex shapes and damps vibration well, hence the machine beds. Aluminium is light but damps less.',
         },
       ],
@@ -3031,7 +3021,6 @@ export default {
         },
         {
           q: 'At incoming inspection a shaft that should be “hardened, 60 HRC” reads 120 HB. What is the best conclusion?',
-          kind: 'best',
           options: [
             'The shaft is probably not hardened: hold it and ask questions',
             'A Brinell tester is not suited for hardened steel',
@@ -3039,7 +3028,6 @@ export default {
             'The shaft is too hard and must be tempered again',
           ],
           answer: 'The shaft is probably not hardened: hold it and ask questions',
-          close: 'A Brinell tester is not suited for hardened steel',
           why: '120 HB belongs to plain structural steel, not to hardened steel of 60 HRC. So the shaft is probably not hardened. Holding it and asking questions is the logical step.',
         },
       ],
@@ -3465,7 +3453,6 @@ export default {
         },
         {
           q: 'A designer wants to make a steel tension bar in aluminium to save weight, at equal stiffness. What is the best reaction?',
-          kind: 'best',
           options: [
             'Take the same cross-section in aluminium, then it is three times lighter',
             'Take a thinner cross-section in aluminium, because it is stronger',
@@ -3473,7 +3460,6 @@ export default {
             'Expect little gain: the specific stiffness is almost equal',
           ],
           answer: 'Expect little gain: the specific stiffness is almost equal',
-          close: 'Keep the cross-section and check the stiffness afterwards',
           why: 'In tension E divided by density is almost equal for steel and aluminium. The same cross-section in aluminium is far less stiff, and for equal stiffness you need more cross-section.',
         },
       ],

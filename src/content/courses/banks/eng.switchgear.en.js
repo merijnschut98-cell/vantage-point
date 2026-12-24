@@ -320,12 +320,10 @@ export default {
       topic: 'protection',
       level: 4,
       source: { lesson: 'eng.switchgear.studies', quote: 'In practice a connection request for a park includes a protection study; settings change; relays get replaced by directional ones.' },
-      kind: 'best',
       q: 'A 30 MW wind park applies to connect to a 20 kV substation whose feeders have non-directional overcurrent relays from the 1990s. What is the best thing the grid operator can do before it signs the connection?',
       options: ['Rely on the park’s own protection, since an inverter feeds just 1 to 1.5 times its rated current into a fault', 'Redo the protection study for the substation and the neighbouring feeders, and plan directional relays where it shows a need', 'Replace the relays of the feeders by directional ones first, and study the effects after the park is running', 'Ask the park for a fault ride-through exemption, so that it disconnects at the first sign of a fault'],
       answer: 'Redo the protection study for the substation and the neighbouring feeders, and plan directional relays where it shows a need',
-      close: 'Replace the relays of the feeders by directional ones first, and study the effects after the park is running',
-      why: 'A park changes the direction and size of fault currents, so blinding and sympathetic tripping on the neighbouring feeders have to be studied before the connection, and relays are replaced where the study shows it. Replacing relays blindly is the runner-up: it may fix the problem but without knowing which relays and settings. Fault ride-through is a duty, not something to waive.',
+      why: 'A park changes the direction and size of fault currents. Relays can then miss a fault or trip when they should not, so you study that before the connection. Replacing relays first and studying once the park runs is too late: you do not know which relays and settings were needed. Fault ride-through is a duty, not something to waive.',
     },
 
     // ---- switching: Switching safely ----

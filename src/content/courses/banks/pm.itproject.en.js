@@ -19,7 +19,7 @@ export default {
       ],
       answer: 'Ask which task the scanner supports, write that task down as the requirement and leave the choice of device to the vendor',
       close: 'Record it as a requirement with the head of circulation as the source and an ID, so it can be traced later',
-      why: 'A scanner is a solution. The need behind it may be that a loan is registered within seconds, or that returns are checked in at the desk. With the task as the requirement, the vendor can propose the best way to meet it. An ID and a source are good practice, but on their own they leave a solution disguised as a requirement.',
+      why: 'A scanner with a red laser is a solution. The task behind it, such as registering a loan quickly, is what you really need, and the vendor may have something better for that. Recording it as it stands, with source and ID, is right when the device is already fixed, for instance because the scanners are already there.',
     },
     {
       id: 'b2',
@@ -127,7 +127,7 @@ export default {
       ],
       answer: 'Use the setting, let the buyers cope with the rest through the process and log the decision with its reason',
       close: 'Use the setting for now and ask the vendor to put the remaining 20% on its product roadmap before go-live',
-      why: 'A setting survives updates, and 80% is a good fit. Unless the missing 20% is a differentiator, a legal demand or a major customer’s requirement, adapting the process is cheaper over the life of the system. A request to the vendor can be made as well, but it does not decide how you work at go-live. Own code makes every later update cost more.',
+      why: 'The setting covers 80% and survives updates. Adapting the process for the rest is cheaper than own code, and you know how you will work at go-live. Asking for the roadmap is right when that 20% is really needed, such as a legal requirement, and the vendor commits to a date; now it means waiting and hoping.',
     },
     {
       id: 'b7',
@@ -352,7 +352,7 @@ export default {
       ],
       answer: 'What would leaving cost after year 3 and 5, and how far may the price rise per year?',
       close: 'Can the number of users go both up and down during the seven years?',
-      why: 'A longer term trades flexibility for a lower price. The cost of leaving early and the yearly indexation decide whether the 20% is real. Being able to reduce users is a good contract point too, but exit costs and indexation carry more money.',
+      why: 'You trade freedom for a 20% discount. Whether that pays depends on what leaving early costs and how much the price rises each year: together they can eat up the discount. Being able to lower the number of users is the best question when you expect the company to shrink; nothing here says so.',
     },
     {
       id: 'b18',
@@ -391,7 +391,7 @@ export default {
       ],
       answer: 'Delete only once the board has confirmed that the returned export is complete and readable, and name the format and the retention period',
       close: 'Require a monthly export of the data to the board’s own storage, starting in the first month of the contract',
-      why: 'The clause deletes on a fixed day, whether or not the board has its data back. An exit clause has to tie deletion to the return: a named format, a confirmed complete export and a retention period until then. A monthly export lowers the risk but leaves the clause as it is, an audit right checks the data centre and not the exit, and a shorter deletion period makes the problem bigger.',
+      why: 'The clause deletes after 30 days, even if the export failed. Tie the deletion to an export that has been approved, and nothing can disappear. A monthly export is good as extra certainty during the contract, for instance if the vendor goes bankrupt, but it leaves this clause just as dangerous. A shorter period makes it worse.',
     },
     {
       id: 'b20',
@@ -585,7 +585,7 @@ export default {
       ],
       answer: 'Use the contract, with its named hypercare people and final payment, to keep the consultant until the close is done',
       close: 'Accept the move, but ask the partner for a written handover of the knowledge the consultant has about the client and the open issues',
-      why: 'Hypercare ends on exit criteria, and the first month-end close is still ahead. The contract is the lever: named people and a payment that follows the exit criteria keep the partner’s best consultants on site. A handover helps, but it does not replace the person. A discount keeps the money and loses the expertise.',
+      why: 'The first month-end close is still to come, and that is when the most experienced person is needed most. The contract names people and a final payment, so you can ask for it. Leaving with a good handover is fine after the close, or when the contract names nobody. A discount saves money and lets the knowledge go.',
     },
     {
       id: 'b30',

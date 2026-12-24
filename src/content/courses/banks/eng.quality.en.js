@@ -23,7 +23,7 @@ export default {
       options: ["A fault found at the end makes every part since the last good check suspect, and each step further costs roughly ten times more","The operator loses the feel for the process, and a team that no longer measures soon cares less about quality","Final inspection would need a more accurate gauge than the lathe operator uses, which means a new purchase","A fault found at the end can no longer be reworked, so every defect would end up as scrap"],
       answer: "A fault found at the end makes every part since the last good check suspect, and each step further costs roughly ten times more",
       close: "The operator loses the feel for the process, and a team that no longer measures soon cares less about quality",
-      why: "Cost grows roughly tenfold at every step a defect travels. Without a check at the lathe, a drift runs unseen until final inspection, and every part made since the last good measurement is suspect instead of a few at the machine. Losing the operator’s feel for the process is a real side effect, but not the main argument. Inspectors use much the same gauges, and many defects can still be reworked.",
+      why: "Without the check at the lathe a deviation runs on to the end. Then all parts since the last good measurement are suspect, and every step further costs roughly ten times as much. That the operator loses the feel for the process is true too, and the best argument for the crew; here it is about time and money.",
     },
     {
       id: "b3",
@@ -55,7 +55,7 @@ export default {
       options: ["Agree: the more decimals a gauge shows, the closer its reading is to the true size, so the parts are judged more precisely","Resolution beyond a tenth of the tolerance adds little; accuracy, calibration and the way the gauge is used matter more","Try one on a gauge block first, and buy the rest if it reads right, since extra digits do no harm","Disagree: digital gauges are less accurate than mechanical ones, whatever the number of decimals they show"],
       answer: "Resolution beyond a tenth of the tolerance adds little; accuracy, calibration and the way the gauge is used matter more",
       close: "Try one on a gauge block first, and buy the rest if it reads right, since extra digits do no harm",
-      why: "Resolution is the smallest step a gauge shows; accuracy is how close the reading is to the true size. On ±0.01 mm (a band of 0.02) a resolution of 0.001 mm already meets the rule of ten, so 0.0001 adds nothing, and more digits are no guarantee of a better measurement. Trying one on a gauge block is sensible but does not answer the purchase question, and digital gauges are not worse by nature.",
+      why: "At ±0.01 mm (a band of 0.02) a resolution of 0.001 mm is already fine enough: ten times finer than the tolerance. An extra digit does not make the measurement truer. Trying one on a gauge block first is right when the old micrometers need replacing anyway; here that digit is the whole benefit.",
     },
     {
       id: "b6",
@@ -232,7 +232,7 @@ export default {
       options: ["Stay with short shots: the biggest bar is where the biggest gain lies, whatever the faults cost","Redraw the Pareto in euros: a few expensive faults can cost more than many cheap ones","Split the short-shot bar by shift first, so you know where to look before choosing","Stop here: three defect types are too few for a Pareto chart to say anything"],
       answer: "Redraw the Pareto in euros: a few expensive faults can cost more than many cheap ones",
       close: "Split the short-shot bar by shift first, so you know where to look before choosing",
-      why: "The 80/20 pattern is a pattern, not a law, and a Pareto by count can mislead; count by cost where you can. A few cracked housings with field returns and sorting can cost more than many short shots. Splitting the short-shot bar by shift is a good second step, but the cost view decides which bar to attack first. Three types are enough for a Pareto.",
+      why: "The manager already knows that each cracked housing becomes a return with a sorting action. Five expensive defects can cost more than 120 cheap ones, so first count in euros. Splitting the short shots by shift is the right step once they turn out to be on top in money too. Three types are enough for a Pareto.",
     },
     {
       id: "b23",

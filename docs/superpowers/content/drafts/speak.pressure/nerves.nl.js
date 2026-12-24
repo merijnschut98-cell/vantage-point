@@ -359,7 +359,7 @@ export default {
           ],
           answer: '“Tot elf uur. Pak een stift, we beginnen met jouw ritten.”',
           close: '“Tot elf uur. Komt dat uit, of moet je eerder weg?”',
-          why: 'Hij krijgt zijn tijd en een stift, en jij bent weer op gang. Vragen of het uitkomt is beleefd, maar de tijd stond al in de uitnodiging. Je opent er een gesprek over de duur mee, terwijl er zeven anderen wachten. “Ik houd het kort” is geen tijd.',
+          why: 'Hij krijgt zijn tijd en een stift, en jij bent weer op gang. Vragen of het uitkomt is beleefd, en goed als de tijd nog niet bekend was. Hier stond die in de uitnodiging, en je opent er een gesprek over de duur mee. “Ik houd het kort” is geen tijd.',
         },
       ],
       practice: [

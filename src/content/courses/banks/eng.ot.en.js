@@ -438,7 +438,7 @@ export default {
       options: ["The number of firewall exceptions in the plant network that exist besides the approved jump host","The share of builder remote sessions last quarter that went through the approved jump host","The number of signed contracts with builders that mention the approved jump host","The number of builders who completed a training on the approved jump host this year"],
       answer: "The share of builder remote sessions last quarter that went through the approved jump host",
       close: "The number of firewall exceptions in the plant network that exist besides the approved jump host",
-      why: "A standard is only real if you check it, and the check should measure the behaviour the standard asks for. The share of builder sessions that used the jump host does exactly that. The number of exceptions is related but counts rules, not use, and contracts and training count intentions.",
+      why: "The standard asks for behaviour: builders come in through the jump host. The share of sessions shows exactly that. Exceptions in the firewall count rules, not use; that measure is fine when sessions are not logged, because every exception is a possible way around. Contracts and training count intentions.",
     },
   ],
 };

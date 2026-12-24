@@ -174,7 +174,7 @@ export default {
           ],
           answer: '“The wood changed twice, and Friday stayed Friday. Is that it?”',
           close: '“The customer chose oak, then teak and now oak again. Is that it?”',
-          why: 'The pinch is between the changes and the Friday, and this sentence has both. Listing the kinds of wood is correct too, but the Friday is missing. That he will not make it is something he did not say.',
+          why: 'The pinch is between the changes and the Friday, and this sentence has both. Listing the kinds of wood is correct too, and best if you only want to check the order. But the Friday is missing, and that is what he ended on. That he will not make it is something he did not say.',
         },
       ],
       practice: [

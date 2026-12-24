@@ -69,7 +69,7 @@ export default {
       options: ['Kees trains one more operator for station 2 and one for station 3', 'The team leader keeps the best operator on station 5, so the gap is covered at once', 'Kees trains two more operators for station 4, so it reaches three people at L', 'The process engineer trains two operators for station 5, which nobody in the team can run'],
       answer: 'Kees trains two more operators for station 4, so it reaches three people at L',
       close: 'The process engineer trains two operators for station 5, which nobody in the team can run',
-      why: 'Station 4 hangs on one person and has a trainer at O ready: Kees. Station 5 is the bigger gap and wins when the cell cannot run without the leak tester and the engineer can teach it, but nothing in the case says either. Stations 2 and 3 are thin but less urgent, and putting the best operator on the hardest station teaches nobody else.',
+      why: 'Station 4 hangs on one person and has a trainer at O ready: Kees. Station 5 is the bigger gap and wins when the cell cannot run without the leak tester and the engineer can teach it, but nothing in the case says either. Putting the best operator on the hardest station teaches nobody else.',
     },
     {
       id: 'b7',
@@ -92,7 +92,7 @@ export default {
       options: ['Put everyone back on the sheet now and let Yusuf propose his sequence through the usual route', 'Let the shifts keep their own way until the next audit shows which one is better', 'Measure Yusuf’s three weeks, then let the process owner approve, update the sheet and train the shifts', 'Let the evening shift learn Yusuf’s way from him and leave the sheet as it is'],
       answer: 'Measure Yusuf’s three weeks, then let the process owner approve, update the sheet and train the shifts',
       close: 'Put everyone back on the sheet now and let Yusuf propose his sequence through the usual route',
-      why: 'A standard is the best known method of today, not a law, and Yusuf has already tried his way for three weeks. After measuring, the owner approves, the sheet is updated and the shifts are trained, so one version is left. Going back to the sheet is defensible and wins when the change touches quality, which goes through engineering, but then you stop a gain of 4 minutes.',
+      why: 'A standard is not a law, and Yusuf has already tried his way for three weeks. After measuring, the owner approves, the sheet is updated and the shifts are trained, so one version is left. Going back to the sheet wins when the change touches quality, which goes through engineering, but then you stop a gain of 4 minutes.',
     },
     {
       id: 'b9',
@@ -196,7 +196,7 @@ export default {
       options: ['Brief the team leaders first with talking points, then let them tell their teams', 'Hold one town hall next week for the three groups together, instead of an e-mail', 'Wait with the announcement until the check has been fully worked out and tested', 'Send the e-mail on Friday as planned, but call the five team leaders beforehand'],
       answer: 'Brief the team leaders first with talking points, then let them tell their teams',
       close: 'Send the e-mail on Friday as planned, but call the five team leaders beforehand',
-      why: 'Managers hear it before their teams, so they can answer questions instead of being surprised, and a per-group plan says what changes, when, why, what is expected and where to ask. The e-mail with a call first is defensible and wins when time is short, but then the planners and crew team leaders get a mail without talking points for their questions.',
+      why: 'Managers hear it before their teams, so they can answer questions, and a per-group plan says what changes, when, why, what is expected and where to ask. The e-mail with a call first wins when time is short, but then the planners and crew team leaders get a mail without talking points for their questions.',
     },
     {
       id: 'b18',
@@ -422,7 +422,7 @@ export default {
       options: ['Skip the review and use the hour to start the roll-out in the next region', 'Run a one-hour after-action review anyway, with the line and the sponsor', 'Ask the team to write down twenty learning points and send them to the sponsor', 'Run a fifteen-minute review at the board, led by the planning team leader'],
       answer: 'Run a one-hour after-action review anyway, with the line and the sponsor',
       close: 'Run a fifteen-minute review at the board, led by the planning team leader',
-      why: 'Hansei means looking at what you could have done better, also after a success, and the review is best done with the people who were there, the line included. A short review at the board with the line is defensible and wins when the sponsor and the others cannot be gathered, but then the sponsor does not hear the gap between what should and what did happen.',
+      why: 'Hansei means looking at what could have gone better, also after a success, with the people who were there, the line included. A short review at the board with the line wins when the sponsor and the others cannot be gathered, but then the sponsor does not hear the gap between what should and what did happen.',
     },
     {
       id: 'b38',

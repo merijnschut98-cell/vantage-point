@@ -288,7 +288,7 @@ export default {
           options: ['Explain the colour in the steering group itself, where everyone can think along at once', 'Phone the sponsor in person today, before they hear it in the room for the first time', 'Ask the team for a catch-up plan today, so it can stay amber', 'Put the red as the first agenda item, so it is decided on straight away'],
           answer: 'Phone the sponsor in person today, before they hear it in the room for the first time',
           close: 'Put the red as the first agenda item, so it is decided on straight away',
-          why: 'The no-surprises rule: the sponsor hears bad news in advance and in person. Red as the first agenda item is good for the decision, but they would still hear it for the first time in the room; do that after the call.',
+          why: 'The sponsor has a pack that says amber. If she only hears tomorrow in the room that it is red, she is surprised in front of everyone. So call her today. Red as the first agenda item is a good step after that, and the best one if you really cannot reach her today.',
         },
         {
           q: 'Your steering group has eight members and the pack only arrived that morning, so the first 15 minutes go on reading it. How many person-hours does that reading cost?',

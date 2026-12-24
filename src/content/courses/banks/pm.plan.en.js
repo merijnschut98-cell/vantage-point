@@ -451,7 +451,7 @@ export default {
       options: ['Let the end date slip to after the shutdown', 'Have the engineer work overtime in the peak week', 'Cut the scope so the peak gets smaller', 'Bring in an extra analyst for the peak'],
       answer: 'Bring in an extra analyst for the peak',
       close: 'Cut the scope so the peak gets smaller',
-      why: 'Smoothing is out, and finishing later is out because of the fixed date: that leaves more people or less work. With budget and a peak on the critical path an extra analyst is the best choice. Cutting scope is also defensible and wins when no analyst can be found who gets up to speed in time; it costs the sponsor content. Overtime is not among the choices in the lesson: it eats hours the engineer doesn’t have next to their normal work.',
+      why: 'The date is fixed, so you choose between more people and less work. With budget and a peak on the critical path an extra analyst is the best choice. Cutting scope wins when no analyst can be found who gets up to speed in time; it costs content. Overtime eats hours the engineer doesn’t have next to their normal work.',
     },
     {
       id: 'b40',
