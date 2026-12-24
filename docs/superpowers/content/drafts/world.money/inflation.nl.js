@@ -106,7 +106,7 @@ export default {
           why: 'Ook 3,8 procent is een stijging. Die komt bovenop de 10,0 procent van het jaar ervoor. De prijzen gingen dus niet terug.',
         },
         {
-          q: 'Welke uitspraken kloppen? Kies alle juiste.',
+          q: 'In het nieuws hoor je over inflatie, deflatie en desinflatie. Wat klopt over de prijzen? Kies alle juiste.',
           kind: 'all',
           hint: 'Ga per zin na of het over de hoogte van prijzen gaat of over hoe snel ze veranderen.',
           options: ['Bij deflatie dalen de prijzen gemiddeld', 'Bij een inflatie van 1 procent dalen de prijzen', 'Bij desinflatie stijgen de prijzen minder snel', 'Na een jaar met hoge inflatie gaan de prijzen vanzelf terug'],
@@ -243,11 +243,11 @@ export default {
           why: 'De CPI is een gemiddelde waarin een uitgave zwaarder telt als huishoudens er meer geld aan kwijt zijn. Bij dezelfde stijging trekt benzine het cijfer dus harder omhoog dan de kapper.',
         },
         {
-          q: 'Stel: de hypotheekrente stijgt fors, terwijl huren en huizenprijzen gelijk blijven. De CPI is het cijfer dat de inflatie meet. Wat gebeurt er door die hogere rente rechtstreeks met de CPI?',
+          q: 'De hypotheekrente stijgt fors, maar huren en huizenprijzen blijven gelijk. De CPI meet de inflatie. Voor een eigen huis telt daarin een huurbedrag mee, de toegerekende huur. Wat doet die hogere rente rechtstreeks met de CPI?',
           hint: 'Ga na wat het CBS voor een koophuis meetelt, en wat niet.',
           options: ['Niets rechtstreeks, want rente zit niet in de CPI', 'Die stijgt, want maandlasten tellen mee als woonkosten', 'Die stijgt, omdat de toegerekende huur de hypotheek volgt', 'Die daalt, omdat mensen dan minder huizen kopen'],
           answer: 'Niets rechtstreeks, want rente zit niet in de CPI',
-          why: 'De toegerekende huur volgt de huren van huurwoningen, niet de hypotheek. Indirect kan hogere rente wel prijzen drukken, door minder vraag.',
+          why: 'Voor een eigen huis kijkt het CBS naar de huur van huurwoningen, en die bleef gelijk. De hypotheek telt niet mee: rente is de prijs van een lening, niet van wonen. Later kan hogere rente de prijzen wel drukken, doordat mensen minder kopen.',
         },
         {
           q: 'Over 2022 had Nederland twee inflatiecijfers: 10,0 procent volgens de CPI van het CBS en 11,6 procent volgens de HICP, de Europese maat. Een collega zegt: “Dan is één van de twee dus fout.” Wat klopt?',
@@ -268,11 +268,11 @@ export default {
           why: 'Bij de e-bike drijven de kopers de prijs op. Bij het gas worden de kosten hoger en bij de cacao is er gewoon minder. Die laatste twee zijn allebei een schok in het aanbod.',
         },
         {
-          q: 'September 2022: inflatie 14,5 procent, zonder energie en motorbrandstoffen 6,5 procent. Wat kun je hieruit halen?',
+          q: 'In september 2022 was de inflatie 14,5 procent. Zonder energie en motorbrandstoffen was het 6,5 procent. Wat kun je daaruit halen?',
           hint: 'Trek het ene van het andere af en bedenk wat dat stuk voorstelt.',
           options: ['Veel kwam door energie, maar de rest steeg ook flink', 'De andere prijzen stonden in die maand stil', 'Energie was die maand 14,5 procent van ieders uitgaven', 'De inflatie zonder energie was het officiële cijfer'],
           answer: 'Veel kwam door energie, maar de rest steeg ook flink',
-          why: 'Zonder energie bleef 6,5 procent over, dat is veel. Het verschil komt van energie. Het officiële cijfer is de 14,5.',
+          why: 'Laat je energie weg, dan stegen de prijzen nog steeds met 6,5 procent, en dat is veel. Het stuk tussen 6,5 en 14,5 komt door energie. Het officiële cijfer is 14,5, want huishoudens betalen die energie ook echt.',
         },
         {
           q: 'In een contract staat: “prijs aanpassen met de CPI-inflatie van november”. De inkoper van je klant rekent met een ander inflatiecijfer, de Europese HICP, want dat is dit jaar lager. Wat doe je?',
@@ -287,9 +287,9 @@ export default {
           q: 'De CPI is het cijfer van het CBS dat de inflatie meet. Welke van deze posten tellen daarin mee? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per post of een huishouden iets verbruikt, of vermogen opbouwt of leent.',
-          options: ['De huur van een appartement', 'De aankoopprijs van een koophuis', 'De rente op een autolening', 'Een bezoek aan de kapper', 'De toegerekende huur van een eigen woning'],
-          answers: ['De huur van een appartement', 'Een bezoek aan de kapper', 'De toegerekende huur van een eigen woning'],
-          why: 'Verbruik telt: huur, kapper en toegerekende huur. Een huis kopen is vermogen en rente is de prijs van een lening.',
+          options: ['De huur van een appartement', 'De aankoopprijs van een koophuis', 'De rente op een autolening', 'Een bezoek aan de kapper', 'Wonen in een eigen huis, gerekend als huur'],
+          answers: ['De huur van een appartement', 'Een bezoek aan de kapper', 'Wonen in een eigen huis, gerekend als huur'],
+          why: 'Het CBS telt wat huishoudens verbruiken, zoals een knipbeurt of een maand wonen. Voor een eigen huis rekent het daarom een huurbedrag, de toegerekende huur. Een huis kopen is bezit opbouwen en rente is de prijs van een lening. Die twee tellen niet mee.',
         },
         {
           q: 'Volgens een contract gaat je prijs elk jaar mee omhoog met de inflatie. Je gaat de nieuwe prijs voor je klant bepalen. Zet de stappen in de goede volgorde.',
@@ -577,10 +577,10 @@ export default {
           q: 'De inflatie is hoog. Een manager zegt: “Laat de ECB haar inflatiedoel van 2 naar 3 procent verhogen, dan is het probleem opgelost.” Wat is volgens tegenstanders het beste argument daartegen?',
           kind: 'best',
           hint: 'Waarom werkt een doel eigenlijk?',
-          options: ['Wie het doel verschuift tijdens de strijd, verliest vertrouwen', 'Met 3 procent verliest spaargeld sneller zijn waarde', 'Met 3 procent mag de centrale bank de rente niet verlagen', 'Het Europese verdrag legt het doel letterlijk vast op 2 procent'],
-          answer: 'Wie het doel verschuift tijdens de strijd, verliest vertrouwen',
+          options: ['Wie het doel verschuift als het tegenzit, verliest vertrouwen', 'Met 3 procent verliest spaargeld sneller zijn waarde', 'Met 3 procent mag de centrale bank de rente niet verlagen', 'Het Europese verdrag legt het doel letterlijk vast op 2 procent'],
+          answer: 'Wie het doel verschuift als het tegenzit, verliest vertrouwen',
           close: 'Met 3 procent verliest spaargeld sneller zijn waarde',
-          why: 'De manager wil het doel tijdens de strijd verschuiven, en voor tegenstanders raakt dat het vertrouwen. Het spaarargument klopt ook, en past in een gesprek over wat inflatie met spaargeld doet. Voorstanders vinden de extra ruimte belangrijker. Het verdrag noemt geen getal: dat koos de ECB zelf.',
+          why: 'Verhoogt de ECB het doel zodra het moeilijk wordt, dan denken mensen dat het nog eens kan schuiven. Ze rekenen op hogere prijzen en vragen meer loon. Dat spaargeld sneller minder waard wordt, klopt ook, en telt als het gesprek over sparen gaat. Het Europese verdrag noemt geen getal: de ECB koos het zelf.',
         },
         {
           q: 'IMF-onderzoekers vonden dat hogere winsten bijna de helft van de prijsstijging in de eurozone sinds begin 2022 verklaarden. Wat mag je daaruit afleiden?',

@@ -115,16 +115,16 @@ export default {
           q: 'Which statements about gains and losses from trade are correct? Choose all that apply.',
           kind: 'all',
           hint: 'Keep the country as a whole and the individual people apart.',
-          options: ['A country can be better off as a whole and some people worse off', 'A trade surplus proves that everyone in the country gains', 'Loss of work can pile up in a few places', 'If the gain is larger than the loss, the losers get it back by themselves'],
+          options: ['A country can be better off as a whole and some people worse off', 'A trade surplus proves that everyone in the country gains', 'Loss of work can pile up in a few places', 'If the gain is larger than the loss, losers get their share by themselves'],
           answers: ['A country can be better off as a whole and some people worse off', 'Loss of work can pile up in a few places'],
-          why: 'Averages hide differences. A balance says nothing about who gains, and nobody gets something back automatically.',
+          why: 'Buyers pay less, but people who worked in a factory that is hit lose their jobs. Often that happens in a few regions at once. Losers get something back when politics arranges it. A surplus, selling more than you buy, does not say who gains.',
         },
         {
           q: 'A colleague says: “The Netherlands sells more goods than it buys, so trade is good for everyone here.” What is the best reply?',
-          hint: 'Ask yourself what a balance does and does not measure.',
-          options: ['Right, a surplus means that residents are better off', 'The balance itself does not say who gains or loses by trade', 'Wrong, as a surplus means that we buy too little', 'That depends on the euro’s rate, which decides the balance'],
-          answer: 'The balance itself does not say who gains or loses by trade',
-          why: 'The balance is the difference between two totals. You cannot read from it who gains or loses, and a surplus is not good or bad by itself.',
+          hint: 'Ask yourself what a surplus does and does not measure.',
+          options: ['Right, a surplus means that residents are better off', 'A surplus does not say who gains or loses by trade', 'Wrong, as a surplus means that we buy too little', 'That depends, as the exchange rate decides who gains by trade'],
+          answer: 'A surplus does not say who gains or loses by trade',
+          why: 'A surplus is the difference between two totals: sales minus purchases. It does not show who lost work to cheap imports, and who actually got a job. So a surplus is not good or bad by itself.',
         },
       ],
       practice: [
@@ -134,7 +134,7 @@ export default {
           text: 'Selling less than you buy gives a ___.',
           accept: ['deficit', 'shortfall'],
           hint: 'It is the opposite of a surplus.',
-          why: 'Imports larger than exports is called a deficit.',
+          why: 'The country pays more for goods from abroad than it earns from abroad. That difference is called a trade deficit. It is about buying and selling, so it is not the same as a government deficit.',
         },
         {
           q: 'Cheap imports hit a factory in a small village. Why do you often hear that loss louder than the gain?',
@@ -294,7 +294,7 @@ export default {
         {
           q: 'A part from India arrives in Antwerp and goes on to Italy. How often is EU import duty charged on it?',
           hint: 'Think about what members of a customs union do not do among themselves.',
-          options: ['Once, at the outer border of the EU', 'Twice, in Belgium and then in Italy', 'In Italy, as that is where the part gets used', 'It is not charged, as it moves on to another member state'],
+          options: ['Once, at the outer border of the EU', 'Twice, in Belgium and then in Italy', 'In Italy, as that is where the part gets used', 'Not once, as it stays within Europe'],
           answer: 'Once, at the outer border of the EU',
           why: 'After the outer border it moves freely through the customs union. Italy charges nothing extra.',
         },
@@ -429,9 +429,9 @@ export default {
         {
           q: 'Your client wants to replace its only faraway supplier with one supplier round the corner, to lower risk. What is missing from the plan?',
           hint: 'Picture a fire breaking out at the new place.',
-          options: ['A lower price, as nearby is cheaper', 'A ban on imports of other parts', 'A second address, as it stays one point', 'A longer contract with that one supplier'],
-          answer: 'A second address, as it stays one point',
-          why: 'Closer shortens the road, but one supplier is still one supplier. A fire there hits you just as hard.',
+          options: ['A lower price, as nearby is cheaper', 'A ban on imports of other parts', 'A second supplier, in case this one fails', 'A longer contract with that one supplier'],
+          answer: 'A second supplier, in case this one fails',
+          why: 'The road gets shorter, but you still depend on one supplier. If a fire breaks out there, your factory stops just the same. With a second supplier you can then keep going.',
         },
         {
           q: 'Sanctions, such as a trade ban, are meant to make a country act differently. A well-known study counted how often that worked. What is right about such studies? Choose all that apply.',
@@ -439,7 +439,7 @@ export default {
           hint: 'Keep two things apart: doing damage, and really making a country act differently.',
           options: ['The study counted success in about a third of the cases', 'Researchers agree on how much sanctions contribute', 'A critic finds the study too positive about sanctions', 'A sanction that does damage has thereby reached its goal'],
           answers: ['The study counted success in about a third of the cases', 'A critic finds the study too positive about sanctions'],
-          why: 'A sanction succeeds when the country changes its choice, not when it suffers damage. In about a third of the cases the study saw that sanctions contributed to that. According to the critic Pape they do not work. So researchers do not agree.',
+          why: 'A sanction succeeds when the country changes its choice, not when it suffers damage. The study saw that sanctions contributed to that in about one in three cases. The critic Pape found that far too rosy. One of the authors disputed that in turn, so they do not agree.',
         },
         {
           q: 'A year after sanctions the target country’s economy has shrunk, but government policy has not changed. What can you conclude from that?',
@@ -576,7 +576,7 @@ export default {
           kind: 'match',
           hint: 'Watch which word each one uses for why.',
           pairs: [
-            ['The US government, 2022', 'China uses such chips for weapons and against human rights'],
+            ['The US government, 2022', 'China uses such chips for weapons and to violate human rights'],
             ['The Dutch government, 2023', 'National security, and our rule names no country'],
             ['China’s commerce ministry, 2023', 'The US stretches security and puts pressure on allies'],
           ],
@@ -594,7 +594,7 @@ export default {
           hint: 'Test each option against both of the client’s wishes.',
           options: ['Stop trade with that country at once', 'Build a second source and stock and keep trading', 'Tackle the risk once deliveries from that country stall', 'Order the same amount from the same country at a fixed price'],
           answer: 'Build a second source and stock and keep trading',
-          why: 'De-risking lowers vulnerability without decoupling. A fixed price changes nothing about the lack of a way out.',
+          why: 'De-risking means: becoming less vulnerable and still trading. With a second source and stock you can carry on if that country stops delivering. A fixed price does not help then, because you still have no other address. Stopping the trade would break the relationship.',
         },
         {
           q: 'A study found that cheap imports cost one region many jobs. Count the whole country, with new jobs from exports added, and it is roughly in balance. What does that national figure not show you?',

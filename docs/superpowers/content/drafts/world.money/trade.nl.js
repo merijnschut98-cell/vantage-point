@@ -115,16 +115,16 @@ export default {
           q: 'Welke uitspraken over winst en verlies door handel kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Houd het land als geheel en de afzonderlijke mensen uit elkaar.',
-          options: ['Een land kan er als geheel op vooruitgaan en sommigen op achteruit', 'Een overschot op de handelsbalans bewijst dat iedereen in het land wint', 'Verlies van werk kan zich op een paar plekken ophopen', 'Als de winst groter is dan het verlies, krijgen verliezers die vanzelf'],
+          options: ['Een land kan er als geheel op vooruitgaan en sommigen op achteruit', 'Een overschot op de handelsbalans bewijst dat iedereen in het land wint', 'Verlies van werk kan zich op een paar plekken ophopen', 'Is de winst groter dan het verlies, dan krijgen verliezers vanzelf hun deel'],
           answers: ['Een land kan er als geheel op vooruitgaan en sommigen op achteruit', 'Verlies van werk kan zich op een paar plekken ophopen'],
-          why: 'Gemiddelden verbergen verschillen. Een saldo zegt niets over wie wint, en niemand krijgt automatisch iets terug.',
+          why: 'Kopers zijn goedkoper uit, maar wie in een getroffen fabriek werkte, raakt zijn baan kwijt. Vaak gebeurt dat in een paar streken tegelijk. Verliezers krijgen pas iets terug als de politiek dat regelt. Een overschot, meer verkoop dan inkoop, zegt niet wie er wint.',
         },
         {
           q: 'Een collega zegt: “Nederland verkoopt meer goederen dan het koopt, dus handel is voor iedereen hier goed.” Wat is de beste reactie?',
-          hint: 'Vraag je af wat een saldo wel en niet meet.',
-          options: ['Klopt, een overschot betekent dat de inwoners erop vooruitgaan', 'Het saldo zelf zegt niet wie er door de handel wint of verliest', 'Klopt niet, want een overschot betekent dat we te weinig kopen', 'Dat hangt af van de wisselkoers, en die bepaalt wie er wint'],
-          answer: 'Het saldo zelf zegt niet wie er door de handel wint of verliest',
-          why: 'Het saldo is het verschil tussen twee totalen. Winst en verlies voor mensen lees je er niet uit af, en een overschot is op zichzelf niet goed of fout.',
+          hint: 'Vraag je af wat een overschot wel en niet meet.',
+          options: ['Klopt, een overschot betekent dat de inwoners erop vooruitgaan', 'Een overschot zegt niet wie er door de handel wint of verliest', 'Klopt niet, want een overschot betekent dat we te weinig kopen', 'Dat hangt af van de wisselkoers, en die bepaalt wie er wint'],
+          answer: 'Een overschot zegt niet wie er door de handel wint of verliest',
+          why: 'Een overschot is het verschil tussen twee totalen: verkoop min inkoop. Daarin zie je niet wie zijn werk kwijtraakte door goedkope invoer, en wie juist een baan kreeg. Een overschot is op zichzelf dus niet goed of slecht.',
         },
       ],
       practice: [
@@ -134,7 +134,7 @@ export default {
           text: 'Minder verkopen dan kopen geeft een ___.',
           accept: ['tekort', 'handelstekort'],
           hint: 'Het is het tegenovergestelde van een overschot.',
-          why: 'Invoer groter dan uitvoer heet een tekort.',
+          why: 'Het land betaalt meer voor spullen uit het buitenland dan het aan het buitenland verdient. Dat verschil heet een tekort op de handelsbalans. Het gaat over kopen en verkopen, en is dus iets anders dan een tekort van de overheid.',
         },
         {
           q: 'Goedkope invoer treft een fabriek in een klein dorp. Waarom hoor je dat verlies vaak luider dan de winst?',
@@ -167,7 +167,7 @@ export default {
         {
           q: 'Raad eens: de Verenigde Staten zetten in 2018 een invoerrecht op wasmachines, niet op drogers. Wat deden de prijzen van drogers?',
           hint: 'Mensen kopen die twee vaak samen.',
-          options: ['Ze daalden, omdat winkels ergens iets goed wilden maken', 'Ze bleven gelijk, want er kwam geen invoerrecht op', 'Ze stegen ongeveer zoveel als die van wasmachines', 'Ze stegen veel harder dan die van wasmachines'],
+          options: ['Ze daalden, om de duurdere wasmachines goed te maken', 'Ze bleven gelijk, want er kwam geen invoerrecht op', 'Ze stegen ongeveer zoveel als die van wasmachines', 'Ze stegen veel harder dan die van wasmachines'],
           answer: 'Ze stegen ongeveer zoveel als die van wasmachines',
           why: 'Onderzoekers vonden dat wasmachines bijna 12 procent duurder werden, en drogers ongeveer evenveel. De twee worden vaak samen gekocht, en verkopers verhoogden ook de prijs van de droger.',
         },
@@ -429,9 +429,9 @@ export default {
         {
           q: 'Je klant wil zijn enige leverancier ver weg vervangen door één leverancier om de hoek, om het risico te beperken. Wat ontbreekt in dat plan?',
           hint: 'Stel je voor dat er op de nieuwe plek brand uitbreekt.',
-          options: ['Een lagere prijs, want dichtbij is goedkoper', 'Een verbod op import van andere onderdelen', 'Een tweede adres, want het blijft één punt', 'Een langer contract met die ene leverancier'],
-          answer: 'Een tweede adres, want het blijft één punt',
-          why: 'Dichterbij verkort de weg, maar één leverancier blijft één leverancier. Een brand daar raakt je even hard.',
+          options: ['Een lagere prijs, want dichtbij is goedkoper', 'Een verbod op import van andere onderdelen', 'Een tweede leverancier, voor als deze uitvalt', 'Een langer contract met die ene leverancier'],
+          answer: 'Een tweede leverancier, voor als deze uitvalt',
+          why: 'De weg wordt korter, maar je hangt nog steeds van één leverancier af. Breekt daar brand uit, dan ligt je fabriek net zo goed stil. Met een tweede leverancier kun je dan door.',
         },
         {
           q: 'Sancties, zoals een handelsverbod, moeten een land iets anders laten doen. Een bekende studie telde hoe vaak dat lukte. Wat klopt over zulke studies? Kies alle juiste.',
@@ -439,7 +439,7 @@ export default {
           hint: 'Houd uit elkaar: schade doen, en een land echt iets anders laten doen.',
           options: ['De studie telde succes in ongeveer een derde van de gevallen', 'Onderzoekers zijn het eens over hoeveel sancties bijdragen', 'Een criticus vindt dat de studie te positief is over sancties', 'Een sanctie die schade doet, heeft daarmee haar doel bereikt'],
           answers: ['De studie telde succes in ongeveer een derde van de gevallen', 'Een criticus vindt dat de studie te positief is over sancties'],
-          why: 'Een sanctie slaagt als het land zijn keuze verandert, niet als het schade heeft. De studie zag in ongeveer een derde van de gevallen dat sancties daaraan bijdroegen. Volgens criticus Pape werken ze niet. Onderzoekers zijn het er dus niet over eens.',
+          why: 'Een sanctie slaagt als het land zijn keuze verandert, niet als het schade heeft. De studie zag dat sancties daar in ongeveer een op de drie gevallen aan bijdroegen. Criticus Pape vond dat veel te rooskleurig. Een van de schrijvers sprak hem weer tegen, dus eens zijn ze het niet.',
         },
         {
           q: 'Een jaar na sancties is de economie van het doelland gekrompen, maar het regeringsbeleid is niet veranderd. Wat mag je daaruit opmaken?',
@@ -575,7 +575,7 @@ export default {
           kind: 'match',
           hint: 'Let op welk woord ieder zelf gebruikt voor waarom.',
           pairs: [
-            ['De Amerikaanse regering, 2022', 'China zet zulke chips in voor wapens en tegen mensenrechten'],
+            ['De Amerikaanse regering, 2022', 'China gebruikt zulke chips voor wapens en schendt er mensenrechten mee'],
             ['Het Nederlandse kabinet, 2023', 'Nationale veiligheid, en onze regeling noemt geen land'],
             ['Het Chinese handelsministerie, 2023', 'De VS rekken veiligheid op en zetten bondgenoten onder druk'],
           ],
@@ -593,7 +593,7 @@ export default {
           hint: 'Toets elke optie aan allebei de wensen van de klant.',
           options: ['De handel met dat land per direct stoppen', 'Een tweede bron en voorraad opbouwen en blijven handelen', 'Het risico aanpakken zodra de levering uit dat land stokt', 'Dezelfde hoeveelheid bij hetzelfde land tegen een vaste prijs bestellen'],
           answer: 'Een tweede bron en voorraad opbouwen en blijven handelen',
-          why: 'De-risking verkleint kwetsbaarheid zonder te ontkoppelen. Een vaste prijs verandert niets aan het ontbreken van een uitweg.',
+          why: 'De-risking betekent: minder kwetsbaar worden en toch blijven handelen. Met een tweede bron en voorraad kun je door als dat land stopt met leveren. Een vaste prijs helpt dan niet, want je hebt nog steeds geen ander adres. Stoppen met de handel zou juist de relatie breken.',
         },
         {
           q: 'Een studie vond dat goedkope invoer in één regio veel banen kostte. Tel je het hele land, met de nieuwe banen door uitvoer erbij, dan is het ongeveer in evenwicht. Wat zie je niet aan dat landelijke cijfer?',

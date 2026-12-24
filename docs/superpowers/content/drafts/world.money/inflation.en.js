@@ -106,7 +106,7 @@ export default {
           why: '3.8 percent is a rise too. It comes on top of the 10.0 percent of the year before. So prices did not go back.',
         },
         {
-          q: 'Which statements are correct? Choose all that apply.',
+          q: 'In the news you hear about inflation, deflation and disinflation. What is right about prices? Choose all that apply.',
           kind: 'all',
           hint: 'For each line, check whether it is about how high prices are or how fast they change.',
           options: ['With deflation prices fall on average', 'With inflation of 1 percent prices fall', 'With disinflation prices rise less quickly', 'After a year of high inflation prices return by themselves'],
@@ -243,11 +243,11 @@ export default {
           why: 'The CPI is an average in which an item weighs more if households spend more money on it. So at the same rise, petrol pulls the figure up harder than haircuts do.',
         },
         {
-          q: 'Say mortgage rates rise sharply while rents and house prices stay the same. The CPI is the figure that measures inflation. What happens to the CPI directly because of the higher rate?',
+          q: 'Mortgage rates rise sharply, but rents and house prices stay the same. The CPI measures inflation. For an owned home it counts an amount of rent, the imputed rent. What does the higher rate do to the CPI directly?',
           hint: 'Check what CBS counts for an owned home, and what it does not.',
           options: ['Nothing directly, since interest is not in the CPI', 'It rises, as monthly payments count as housing costs', 'It rises, because imputed rent follows the mortgage', 'It falls, because people then buy fewer houses'],
           answer: 'Nothing directly, since interest is not in the CPI',
-          why: 'Imputed rent follows the rents of rented homes, not the mortgage. Indirectly a higher rate can press prices down, through less demand.',
+          why: 'For an owned home CBS looks at the rents of rented homes, and those stayed the same. The mortgage does not count: interest is the price of a loan, not of living somewhere. Later a higher rate can hold prices down, because people buy less.',
         },
         {
           q: 'For 2022 the Netherlands had two inflation figures: 10.0 percent by the CPI of Statistics Netherlands and 11.6 percent by the HICP, the European measure. A colleague says: “So one of the two is wrong.” What is right?',
@@ -268,11 +268,11 @@ export default {
           why: 'With the e-bike the buyers push the price up. With gas the costs rise and with cocoa there is simply less of it. Those last two are both supply shocks.',
         },
         {
-          q: 'September 2022: inflation 14.5 percent, without energy and motor fuels 6.5 percent. What can you take from this?',
+          q: 'In September 2022 inflation was 14.5 percent. Without energy and motor fuels it was 6.5 percent. What can you take from this?',
           hint: 'Subtract one from the other and think about what that part stands for.',
           options: ['Much came from energy, but the rest rose a lot too', 'The other prices stood still in that month', 'Energy made up 14.5 percent of everyone’s spending', 'Inflation without energy was the official figure'],
           answer: 'Much came from energy, but the rest rose a lot too',
-          why: 'Without energy 6.5 percent remained, which is a lot. The gap comes from energy. The official figure is the 14.5.',
+          why: 'Leave energy out and prices still rose by 6.5 percent, which is a lot. The part between 6.5 and 14.5 comes from energy. The official figure is 14.5, because households really do pay for that energy.',
         },
         {
           q: 'A contract says: “adjust the price by the CPI inflation of November”. Your client’s buyer uses another inflation figure, the European HICP, because it is lower this year. What do you do?',
@@ -287,9 +287,9 @@ export default {
           q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Choose all that apply.',
           kind: 'all',
           hint: 'For each item ask whether a household consumes something, or builds wealth or borrows.',
-          options: ['The rent of a flat', 'The purchase price of a house', 'The interest on a car loan', 'A visit to the hairdresser', 'The imputed rent of an owned home'],
-          answers: ['The rent of a flat', 'A visit to the hairdresser', 'The imputed rent of an owned home'],
-          why: 'Consumption counts: rent, haircut and imputed rent. Buying a house is wealth and interest is the price of a loan.',
+          options: ['The rent of a flat', 'The purchase price of a house', 'The interest on a car loan', 'A visit to the hairdresser', 'Living in your own home, counted as rent'],
+          answers: ['The rent of a flat', 'A visit to the hairdresser', 'Living in your own home, counted as rent'],
+          why: 'CBS counts what households use up, such as a haircut or a month of living somewhere. For an owned home it therefore counts an amount of rent, the imputed rent. Buying a house is building up property and interest is the price of a loan. Those two do not count.',
         },
         {
           q: 'Under a contract your price goes up each year with inflation. You are going to set the new price for your client. Put the steps in the right order.',
@@ -577,10 +577,10 @@ export default {
           q: 'Inflation is high. A manager says: “Let the ECB raise its inflation target from 2 to 3 percent and the problem is solved.” What do opponents see as the best argument against it?',
           kind: 'best',
           hint: 'Why does a target work in the first place?',
-          options: ['Moving the target in the middle of the fight costs trust', 'At 3 percent savings lose their value faster', 'At 3 percent the central bank may not cut the rate', 'The European treaty literally fixes the target at 2 percent'],
-          answer: 'Moving the target in the middle of the fight costs trust',
+          options: ['Moving the target when things get hard costs trust', 'At 3 percent savings lose their value faster', 'At 3 percent the central bank may not cut the rate', 'The European treaty literally fixes the target at 2 percent'],
+          answer: 'Moving the target when things get hard costs trust',
           close: 'At 3 percent savings lose their value faster',
-          why: 'The manager wants to move the target during the fight, and for opponents that harms trust. The savings point is true as well, and fits a talk about what inflation does to savings. Supporters find the extra room more important. The treaty names no number: the ECB chose it itself.',
+          why: 'If the ECB raises the target as soon as things get difficult, people think it may move again. They expect higher prices and ask for more pay. That savings lose value faster is true as well, and counts when the talk is about saving. The European treaty names no number: the ECB chose it itself.',
         },
         {
           q: 'IMF researchers found that higher profits explained almost half of the price rise in the euro area since early 2022. What can you conclude?',

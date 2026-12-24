@@ -42,6 +42,7 @@ Files: `inflation.nl.js`, `inflation.en.js`, `openers.world.js` (levels 2 to 4).
 | Annual inflation 2022 10.0, 2023 3.8, 2025 3.3 | money, measure, tradeoffs | CBS StatLine 70936ned, https://opendata.cbs.nl/ODataApi/odata/70936ned |
 | Note: the new series 86141NED (2025 = 100) gives 3.2 for 2025, the published 2015 = 100 series 3.3. The lessons use the published 3.3 | money, tradeoffs | CBS StatLine 86141NED and 83131NED (final review, 23 December 2026) |
 | 2022: CPI 10.0, HICP 11.6; the HICP leaves out the owned home | measure | CBS, "Inflatie 10 procent in 2022", https://www.cbs.nl/item?amp=&sc_itemid=5f0fc8ae-c18a-4bbf-bfac-3f3a19250f93&sc_lang=nl-nl |
+| In the Dutch HICP energy weighs more than in the CPI; the CPI holds imputed rent | measure | IMF, Netherlands Selected Issues 2023/021, https://www.imf.org/-/media/files/publications/selected-issues-papers/2023/english/sipea2023021.pdf.md (opened 24 December 2026) |
 | Rents +3.0% in July 2022 (against energy) | measure (why) | CBS, https://www.cbs.nl/nl-nl/nieuws/2022/31/inflatie-stijgt-naar-10-3-procent-in-juli |
 | Sept 2022 14.5%, without energy and motor fuels 6.5% | measure | CBS, https://www.cbs.nl/nl-nl/nieuws/2022/40/inflatie-stijgt-naar-14-5-procent-in-september |
 | CPI method: shop files, web scrapers, no price collectors in shops since 2020, imputed rent, house purchase and loan interest excluded, yearly weights, indexation | measure | CBS, CPI long description 2026, https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving?onepage=true |

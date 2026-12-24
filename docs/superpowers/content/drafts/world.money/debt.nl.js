@@ -240,7 +240,7 @@ export default {
           hint: 'Stel je voor wat er uit de kraan komt en wat er wegloopt.',
           options: ['Het water stijgt, want er komt geld binnen', 'Het water blijft gelijk, want de schuld is van eerder', 'Het bad loopt in één jaar leeg', 'Het water zakt, want er wordt meer terugbetaald'],
           answer: 'Het water zakt, want er wordt meer terugbetaald',
-          why: 'Een overschot betekent dat er meer binnenkomt dan eruit gaat. Dat geld kan de overheid gebruiken om minder te lenen of af te lossen.',
+          why: 'Het water is de schuld, niet het geld dat binnenkomt. Lenen vult het bad, terugbetalen laat het zakken. Met een overschot hoeft de overheid niet bij te lenen en kan ze een stukje aflossen. Het overschot is klein, dus het bad is nog lang niet leeg.',
         },
         {
           q: 'De staatsschuld van een land stijgt in een jaar met 3 procent. Het bbp, alles wat het land in een jaar verdient, stijgt met 6 procent. Wat gebeurt er met de schuld als deel van het bbp?',
@@ -254,7 +254,7 @@ export default {
           hint: 'Vraag je af of het geld weg is of nog terugkomt.',
           options: ['Tekort en schuld gaan allebei even hard omhoog', 'Het tekort blijft gelijk, de schuld gaat omhoog', 'Het tekort gaat omhoog, de schuld blijft gelijk', 'Geen van beide, want leningen tellen niet mee'],
           answer: 'Het tekort blijft gelijk, de schuld gaat omhoog',
-          why: 'Een lening aan een ander is geen uitgave, maar de Staat moet het geld wel eerst zelf lenen.',
+          why: 'De €12 miljard komt terug, dus het is geen uitgave en het tekort verandert niet. Maar de Staat heeft dat geld nu niet liggen en moet het zelf lenen. Daardoor stijgt de schuld wel.',
         },
         {
           q: 'Stel: in een jaar heeft de overheid een tekort van €20 miljard, maar de schuld stijgt maar met €14 miljard. Wat is de beste eerste vraag?',
@@ -398,7 +398,7 @@ export default {
           hint: 'Bedenk wat een lening aan de staat afspreekt: per jaar en aan het einde.',
           options: ['Elk jaar een deel van de €100 en geen rente', 'Elk jaar rente en aan het einde €100 terug', 'Een aandeel in de winst van het land', 'Aan het einde een bedrag dat van de beurs afhangt'],
           answer: 'Elk jaar rente en aan het einde €100 terug',
-          why: 'Een obligatie is een lening: vaste coupon, vaste einddatum, inleg terug. Winstdeling hoort bij aandelen.',
+          why: 'Een staatslening, ook wel obligatie, is een lening met vaste afspraken: elk jaar dezelfde rente, en op de einddatum je geld terug. Delen in winst en meebewegen met de beurs hoort bij aandelen.',
         },
         {
           q: 'Een staatslening betaalt elk jaar €2 rente en aan het einde €100 terug. Een belegger koopt hem niet voor €100 maar voor €90, en de staat betaalt gewoon. Hoe hoog is zijn rendement, vergeleken met iemand die €100 betaalde?',
@@ -434,7 +434,7 @@ export default {
           hint: 'Kijk naar de grens bij 90 procent en naar wat het plan begrenst.',
           options: ['Niets, want het gaat om het tekort van dit jaar', 'Het land volgt een uitgavenplan en de schuld moet dalen', 'Het land moet de schuld boven 60 meteen aflossen', 'De ECB beslist welke uitgaven het land mag doen'],
           answer: 'Het land volgt een uitgavenplan en de schuld moet dalen',
-          why: 'De regels kijken naar de groei van de uitgaven en eisen bij een schuld boven 90 procent gemiddeld een punt daling per jaar, niet in één keer.',
+          why: 'De regels begrenzen hoe hard de uitgaven mogen groeien. Bij een schuld boven 90 procent van het bbp moet de schuld gemiddeld een procentpunt per jaar dalen, dus niet in één keer.',
         },
       ],
       practice: [
@@ -581,22 +581,22 @@ export default {
           options: ['Schuld is nooit gratis, ook niet bij nul', 'Een staat mag nooit lenen voor lange tijd', 'De rente kan later stijgen, zoals na 2020', 'Rente speelt bij een staat geen enkele rol'],
           answer: 'De rente kan later stijgen, zoals na 2020',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
-          why: 'Blanchard zelf noemde voorwaarden: rente onder groei. Die kan omslaan, en ook beleggers kunnen een toeslag eisen. Dat maakt “voor altijd” te stellig.',
+          why: 'De staat vervangt oude leningen steeds door nieuwe. Is de rente dan hoger, dan kost dezelfde schuld meer. Dat gebeurde na 2020. In 2020 hield Nederland aan lenen zelfs iets over, dus “nooit gratis” klopt niet. De fout zit in “voor altijd”.',
         },
         {
           q: 'In 2013 kregen economen ruzie over een studie die 90 procent schuld als grens voor de groei zag. Een land gaat van 89 naar 91 procent van het bbp en een collega zegt: “Nu zakt de groei in.” Wat klopt na die discussie?',
           hint: 'Kijk naar wat er bij de nameting veranderde en wat er bleef.',
-          options: ['Twee punten erbij geeft geen bewezen knik in de groei', 'Boven 90 procent krimpt de economie gemiddeld', 'Schuld en groei hebben niets met elkaar te maken', 'De grens ligt niet bij 90 maar precies bij 60'],
-          answer: 'Twee punten erbij geeft geen bewezen knik in de groei',
+          options: ['Dat de groei dan ineens inzakt, is niet bewezen', 'Boven 90 procent krimpt de economie gemiddeld', 'Schuld en groei hebben niets met elkaar te maken', 'De grens ligt niet bij 90 maar precies bij 60'],
+          answer: 'Dat de groei dan ineens inzakt, is niet bewezen',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
-          why: 'Na de rekenfout bleef er wat lagere groei bij hoge schuld, maar geen scherpe drempel. Wat oorzaak is en wat gevolg, is niet beslecht.',
+          why: 'Anderen rekenden de studie na en vonden een rekenfout, weggelaten jaren en een ongewone weging. Daarna bleef de groei bij hoge schuld wat lager, maar zonder scherpe grens bij 90 procent. Of schuld de groei remt, of lage groei juist schuld geeft, is nog niet beslist.',
         },
         {
           q: 'Een collega zegt: “De centrale bank heeft veel geld gemaakt, dus moest de inflatie wel hoog worden.” Wat is de eerlijkste reactie?',
           hint: 'Denk aan periodes met veel geld en toch lage inflatie.',
           options: ['Dat klopt, want geld en prijzen lopen altijd gelijk op', 'Dat kan niet, want de centrale bank maakt geen geld', 'Geldgroei kan helpen verklaren, maar niet in elke periode', 'Dat maakt niet uit, want prijzen hangen van olie af'],
           answer: 'Geldgroei kan helpen verklaren, maar niet in elke periode',
-          why: 'Bij de recente piek hielp geldgroei in een BIS-studie, maar bij lage inflatie is het verband vrijwel weg. Beide kanten horen erbij.',
+          why: 'In 2021 en 2022 stegen de prijzen harder in landen waar veel geld bij was gekomen, zag de BIS, de bank van de centrale banken. Maar in jaren met lage inflatie is dat verband bijna weg. Meer geld kan dus meespelen, maar “moest wel” is te sterk.',
         },
         {
           q: 'Een collega van 26 vraagt wat het nieuwe pensioenstelsel voor hem verandert. Wat klopt voor de meeste regelingen?',
@@ -609,9 +609,9 @@ export default {
           q: 'In 2025 stemde de Tweede Kamer over een voorstel: ieder mag zelf kiezen of zijn opgebouwde pensioen meegaat naar het nieuwe pensioenstelsel. Welke uitspraken over dat debat kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per zin welke kant zoiets zou zeggen, en of het bij het voorstel past.',
-          options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast', 'Wie niet wilde overstappen, zou zijn opgebouwde pensioen kwijtraken'],
-          answers: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast'],
-          why: 'Met het voorstel kon je meegaan of in het oude stelsel blijven, zonder je opbouw kwijt te raken. Meegaan heet invaren: oude aanspraken worden dan een persoonlijk vermogen.',
+          options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat zo’n keuze de solidariteit aantast', 'Wie niet wilde overstappen, zou zijn opgebouwde pensioen kwijtraken'],
+          answers: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat zo’n keuze de solidariteit aantast'],
+          why: 'Voorstanders vonden de overstap te onzeker, omdat je pensioen sterker met de beurs meebeweegt. Tegenstanders wilden risico’s samen blijven delen (solidariteit) en geen twee stelsels naast elkaar betalen. Niemand zou zijn opbouw kwijtraken: wie niet meeging, bleef onder de oude regels.',
         },
         {
           q: 'Een kennis stelt voor: “Laat de ECB de nieuwe uitgaven van de overheid gewoon zelf betalen.” Wat klopt voor de eurozone?',
@@ -630,15 +630,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Je leest drie bekende uitspraken uit de economie, waar nog steeds over getwist wordt. Koppel elke uitspraak aan de onderzoeker die erbij hoort.',
+          q: 'Drie bekende uitspraken uit de economie zijn nog steeds omstreden. Koppel elke uitspraak aan de onderzoeker die erbij hoort, en aan de zwakke plek ervan.',
           kind: 'match',
           hint: 'Vraag per zin of het over rente, een grens of geld gaat.',
           pairs: [
-            ['Schuld kan weinig kosten als de rente lager blijft dan de groei', 'Blanchard, die in 2019 keek wat staatsschuld kost als lenen goedkoop is'],
-            ['Een land met een schuld boven 90 procent van zijn economie groeit duidelijk trager', 'Reinhart en Rogoff, die landen met veel en weinig schuld vergeleken'],
-            ['Inflatie komt altijd door te veel geld', 'Friedman, die de hoeveelheid geld naast de prijzen legde'],
+            ['Schuld kan weinig kosten als de rente lager blijft dan de groei', 'Blanchard. Zwakke plek: beleggers kunnen later meer gaan vragen'],
+            ['Een land met een schuld boven 90 procent van zijn economie groeit duidelijk trager', 'Reinhart en Rogoff. Zwakke plek: na narekenen verdween de knik'],
+            ['Inflatie komt altijd door te veel geld', 'Friedman. Zwakke plek: in rustige jaren zie je er weinig van'],
           ],
-          why: 'Blanchard waarschuwde zelf dat de rente weer kan stijgen. Bij Reinhart en Rogoff bleek later een rekenfout: de scherpe grens van 90 procent verdween. En bij lage inflatie is het verband tussen geld en prijzen bijna weg. Neem zo’n uitspraak dus nooit over zonder de discussie erbij.',
+          why: 'Blanchard waarschuwde er zelf voor: lenen kan weer duur worden, en dan weegt de schuld zwaar. In het werk van Reinhart en Rogoff zaten een rekenfout en weggelaten jaren; wie het narekende, vond geen scherpe grens. En bij lage inflatie is het verband tussen geld en prijzen bijna weg.',
         },
         {
           q: 'Vul in: het omzetten van oude pensioenaanspraken naar het nieuwe stelsel heet ___.',

@@ -106,7 +106,7 @@ export default {
         {
           q: 'You borrow €5,000 and repay everything after a year. Offer A: 6 percent plus an €80 fee. Offer B: 8 percent with no fees. What do you choose, and why?',
           hint: 'Turn both offers into euros.',
-          options: ['B, because no fee comes on top there', 'A, because it costs less in total', 'B, because the fee of A counts twice', 'Neither, because fee and rate cancel out'],
+          options: ['B, because no fee comes on top there', 'A, because it costs less in total', 'B, because the fee of A counts twice', 'It makes no difference, both cost the same over a year'],
           answer: 'A, because it costs less in total',
           why: 'A costs €300 interest plus an €80 fee, €380 together. B costs €400 in interest. No fee does not automatically mean cheaper.',
         },
@@ -240,7 +240,7 @@ export default {
           hint: 'Picture what comes from the tap and what drains away.',
           options: ['The water rises, because money comes in', 'The water stays level, because debt is old', 'The bath empties within that one year', 'The water drops, because more is paid off'],
           answer: 'The water drops, because more is paid off',
-          why: 'A surplus means more comes in than goes out. The government can use it to borrow less or repay.',
+          why: 'The water is the debt, not the money coming in. Borrowing fills the bath, paying back makes it drop. With a surplus the government need not borrow more and can pay off a little. The surplus is small, so the bath is nowhere near empty.',
         },
         {
           q: 'A country’s government debt rises by 3 percent in a year. Its GDP, everything the country earns in a year, rises by 6 percent. What happens to the debt as a share of GDP?',
@@ -254,7 +254,7 @@ export default {
           hint: 'Ask yourself whether the money is gone or will return.',
           options: ['Deficit and debt both go up by the same', 'The deficit stays, the debt goes up', 'The deficit goes up, the debt stays', 'Neither, because loans do not count'],
           answer: 'The deficit stays, the debt goes up',
-          why: 'A loan to someone else is not spending, but the state does have to borrow the money first.',
+          why: 'The €12 billion will come back, so it is not spending and the deficit does not change. But the state does not have that money lying around and has to borrow it. That is why the debt does go up.',
         },
         {
           q: 'Say the government has a deficit of €20 billion in a year, yet the debt rises by only €14 billion. What is the best first question?',
@@ -398,7 +398,7 @@ export default {
           hint: 'Think of what a loan to the state agrees: each year and at the end.',
           options: ['Part of the €100 each year and no interest', 'Interest each year and €100 back at the end', 'A share in the country’s profits', 'A sum at the end that depends on the stock market'],
           answer: 'Interest each year and €100 back at the end',
-          why: 'A bond is a loan: fixed coupon, fixed end date, money back. Profit sharing belongs to shares.',
+          why: 'A government bond is a loan with fixed terms: the same interest every year, and your money back on the end date. Sharing in profits and moving with the stock market belong to shares.',
         },
         {
           q: 'A government bond pays €2 interest every year and €100 back at the end. An investor buys it for €90 instead of €100, and the state pays as agreed. How high is his return, compared with someone who paid €100?',
@@ -433,7 +433,7 @@ export default {
           hint: 'Look at the line at 90 percent and at what the plan limits.',
           options: ['Nothing, as it is about this year’s deficit', 'It follows a spending plan and debt must fall', 'It must pay off the debt above 60 at once', 'The ECB decides what the country may spend'],
           answer: 'It follows a spending plan and debt must fall',
-          why: 'The rules look at spending growth and require, above 90 percent debt, a fall of one point a year on average, not all at once.',
+          why: 'The rules limit how fast spending may grow. With a debt above 90 percent of GDP, the debt must fall by one percentage point a year on average, so not all at once.',
         },
       ],
       practice: [
@@ -580,22 +580,22 @@ export default {
           options: ['Debt is never free, not even at zero', 'A state should never borrow long term', 'Rates can rise later, as after 2020', 'Interest plays no part for a state'],
           answer: 'Rates can rise later, as after 2020',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
-          why: 'Blanchard himself named a condition: rate below growth. That can flip, and investors can ask a premium. So “forever” claims too much.',
+          why: 'The state keeps replacing old loans with new ones. If the rate is higher by then, the same debt costs more. That happened after 2020. In 2020 the Netherlands even gained a little by borrowing, so “never free” is not right. The mistake is in “forever”.',
         },
         {
           q: 'In 2013 economists argued over a study that saw 90 percent debt as a limit for growth. A country goes from 89 to 91 percent of GDP and a colleague says: “Now growth will collapse.” What holds after that debate?',
           hint: 'Look at what changed on rechecking and what remained.',
-          options: ['Two points more brings no proven kink in growth', 'Above 90 percent the economy shrinks on average', 'Debt and growth have nothing to do with each other', 'The line is not at 90 but exactly at 60 percent'],
-          answer: 'Two points more brings no proven kink in growth',
+          options: ['That growth then suddenly drops is not proven', 'Above 90 percent the economy shrinks on average', 'Debt and growth have nothing to do with each other', 'The line is not at 90 but exactly at 60 percent'],
+          answer: 'That growth then suddenly drops is not proven',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
-          why: 'After the calculation error some lower growth at high debt remained, but no sharp threshold. What is cause and what is effect is not settled.',
+          why: 'Others checked the study and found a calculation error, left-out years and an unusual weighting. After that, growth at high debt was still somewhat lower, but with no sharp line at 90 percent. Whether debt slows growth, or low growth leads to debt, is still not settled.',
         },
         {
           q: 'A colleague says: “The central bank made lots of money, so inflation had to be high.” What is the fairest reply?',
           hint: 'Think of periods with lots of money and still low inflation.',
           options: ['True, because money and prices always move together', 'Impossible, because the central bank makes no money', 'Money growth can help explain it, but not in every period', 'It does not matter, because prices depend on oil'],
           answer: 'Money growth can help explain it, but not in every period',
-          why: 'In the recent peak money growth helped in a BIS study, but at low inflation the link is nearly gone. Both sides belong to it.',
+          why: 'In 2021 and 2022 prices rose faster in countries where much money had been added, according to the BIS, the bank for central banks. But in years of low inflation that link is almost gone. So more money can play a part, but “had to be” is too strong.',
         },
         {
           q: 'A colleague of 26 asks what the new pension system changes for him. What is right for most schemes?',
@@ -608,9 +608,9 @@ export default {
           q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Pick all that apply.',
           kind: 'all',
           hint: 'For each line, ask which side would say it and whether it fits the proposal.',
-          options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity', 'Anyone who did not want to switch would lose their built-up pension'],
-          answers: ['Supporters of own choice pointed to more investment risk', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity'],
-          why: 'Under the proposal you could move across or stay in the old system, without losing what you had built up. Moving across is called converting: old entitlements then become a personal pot.',
+          options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that such a choice weakens solidarity', 'Anyone who did not want to switch would lose their built-up pension'],
+          answers: ['Supporters of own choice pointed to more investment risk', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that such a choice weakens solidarity'],
+          why: 'Supporters found the switch too uncertain, because your pension moves more with the stock market. Opponents wanted to keep sharing risks together (solidarity) and not pay for two systems side by side. Nobody would lose what they had built up: those who did not switch stayed under the old rules.',
         },
         {
           q: 'An acquaintance suggests: “Just let the ECB pay for the state’s new spending directly.” What holds in the euro area?',
@@ -629,15 +629,15 @@ export default {
       ],
       practice: [
         {
-          q: 'You read three well-known claims from economics that are still being argued about. Match each claim to the researcher it belongs to.',
+          q: 'Three well-known claims from economics are still being argued about. Match each claim to the researcher it belongs to, and to its weak spot.',
           kind: 'match',
           hint: 'For each sentence, ask whether it is about interest, a limit or money.',
           pairs: [
-            ['Debt may cost little if the interest rate stays below growth', 'Blanchard, who in 2019 asked what public debt costs when borrowing is cheap'],
-            ['A country with a debt above 90 percent of its economy grows clearly more slowly', 'Reinhart and Rogoff, who compared countries with much and little debt'],
-            ['Inflation always comes from too much money', 'Friedman, who set the amount of money next to prices'],
+            ['Debt may cost little if the interest rate stays below growth', 'Blanchard. Weak spot: investors may start asking for more later'],
+            ['A country with a debt above 90 percent of its economy grows clearly more slowly', 'Reinhart and Rogoff. Weak spot: on rechecking the kink was gone'],
+            ['Inflation always comes from too much money', 'Friedman. Weak spot: in calm years you see little of it'],
           ],
-          why: 'Blanchard himself warned that the rate can rise again. In Reinhart and Rogoff’s work a calculation error turned up later: the sharp limit of 90 percent disappeared. And at low inflation the link between money and prices is almost gone. So never repeat such a claim without the debate around it.',
+          why: 'Blanchard warned of it himself: borrowing can get expensive again, and then the debt weighs heavily. The work of Reinhart and Rogoff had a calculation error and left-out years; those who rechecked it found no sharp limit. And at low inflation the link between money and prices is almost gone.',
         },
         {
           q: 'Fill in: moving old pension entitlements into the new system is called ___.',
