@@ -540,7 +540,7 @@ export function renderLesson(app, params, root) {
     // part (the gist, a text-first film). last: its last read card (the film link, and on the last part the
     // said line, the figure and the explain box). tail: the block's picture, why and "Snap ik niet" (a block
     // split over several cards shows them under its last piece).
-    function teachNodes(i, it, { first = false, last = false, tail = true } = {}) {
+    function teachNodes(i, it, { first = false, last = false, tail = true, deck = false } = {}) {
       const part = parts[i];
       const level = place && place.level;
       const lastPart = i === parts.length - 1;
@@ -551,17 +551,17 @@ export function renderLesson(app, params, root) {
         first && filmHere && !filmAtEnd(lesson) ? filmButton(app, lesson.film, level, { video: true }) : null,
         prose('teach-text', it.text, terms),
         tail ? picturesOf(it.g) : null,
-        ...(tail ? foldsOf(whyBlock(t, part, it.k), helpBlock(app, lesson, part, it.k, { terms })) : []),
+        ...(tail ? foldsOf(deck, whyBlock(t, part, it.k), helpBlock(app, lesson, part, it.k, { terms })) : []),
         last && filmHere && filmAtEnd(lesson) ? filmLink(level) : null,
         ...(last && lastPart ? endExtras() : []),
       ];
     }
 
 
-    // The two folds under a block: under each other, or side by side in one row (CARD_ROOM).
-    const foldsOf = (...folds) => {
+    // The two folds under a block: under each other, or on the deck side by side in one row (CARD_ROOM).
+    const foldsOf = (deck, ...folds) => {
       const list = folds.filter(Boolean);
-      return roomClass() && list.length ? [h('div', { class: 'folds' }, list)] : list;
+      return deck && roomClass() && list.length ? [h('div', { class: 'folds' }, list)] : list;
     };
 
     // The lesson's painting (deck): its own, else the module's, else the mountain; when all fail the image goes,
@@ -786,7 +786,7 @@ export function renderLesson(app, params, root) {
           body.push(box);
         } else if (c.kind === 'teach') {
           el.classList.add('teach-card');
-          body.push(...teachNodes(c.part, { k: c.k, g: c.g, text: c.text }, { first: i === firstCardOf(cards, c.part), last: lastRead(i), tail: c.piece === c.pieces - 1 }));
+          body.push(...teachNodes(c.part, { k: c.k, g: c.g, text: c.text }, { first: i === firstCardOf(cards, c.part), last: lastRead(i), tail: c.piece === c.pieces - 1, deck: true }));
         } else if (c.kind === 'film') {
           el.classList.add('film-card');
           body.push(...filmNodes(c.part));
