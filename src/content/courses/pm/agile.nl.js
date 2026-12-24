@@ -7,16 +7,15 @@ export default {
       title: 'Wat agile is, en waarom het bestaat',
       pre: [
         {
-          lintOk: 'Een standaardpakket kopen is een echte en snelle route; maar ongewijzigd uitrollen laat de mismatch juist laat en duur zien.',
           q: 'Een afdeling laat een app bouwen waarmee monteurs storingen doorgeven. Bij welke aanpak merkt de afdeling het eerst als de app niet past bij hun werk?',
           options: [
-            'Een half jaar specificeren en bouwen, en dan alles in één keer opleveren',
-            'Wachten tot IT tijd heeft, en het dan in één lange ruk bouwen',
-            'Een standaardpakket kopen en dat ongewijzigd uitrollen',
+            'Eerst de wensen van alle monteurs uitvragen, en de app dan in één keer bouwen',
+            'Elke maand een voortgangsverslag van IT lezen en daarop bijsturen',
+            'De app af laten bouwen en hem vlak voor de livegang grondig laten testen',
             'Elke paar weken een klein werkend stuk, bijgestuurd op wat de gebruikers zeggen',
           ],
           answer: 'Elke paar weken een klein werkend stuk, bijgestuurd op wat de gebruikers zeggen',
-          why: 'Dat is het kernidee van agile: kort cyclisch werken, met na elke ronde iets wat gebruikers echt kunnen proberen.',
+          why: 'Dat is het kernidee van agile: kort cyclisch werken, met na elke ronde iets wat gebruikers echt kunnen proberen. Een wensenlijst of verslag laat niet zien hoe de app in het werk voldoet, en een test aan het eind komt laat.',
         },
       ],
       parts: [
@@ -143,16 +142,16 @@ export default {
           why: 'Gebruikers weten vaak pas wat ze willen als ze iets zien. In een waterval zien ze het pas aan het eind.',
         },
         {
-          lintOk: '5S, grote series en jaarbudgetten zijn echte Lean- of bedrijfsideeën die een Lean-consultant kent; geen ervan is een korte leerlus.',
+          lintOk: '5S is een echt Lean-idee dat elke Lean-consultant kent, ook met een vaste herhaling; een korte leerlus is het niet.',
           q: 'Welk Lean-idee lijkt het meest op een agile iteratie?',
           options: [
             'Een 5S-audit: de werkplek sorteren en opruimen',
-            'Een grote seriegrootte om omsteltijd te besparen',
+            'Takttijd: werken in het ritme van de vraag',
             'PDCA: klein proberen, kijken, bijsturen',
             'Een jaarbudget met een evaluatie per kwartaal',
           ],
           answer: 'PDCA: klein proberen, kijken, bijsturen',
-          why: 'Allebei zijn het korte leerlussen: je test een idee in het echt en past aan op wat je ziet.',
+          why: 'Allebei zijn het korte leerlussen: je test een idee in het echt en past aan op wat je ziet. Takttijd geeft ook een vast ritme, maar daar zit geen test in.',
         },
         {
           kind: 'all',
@@ -1755,7 +1754,7 @@ export default {
           why: 'Elk besluit wacht dan op iemand anders, en het team staat stil of gokt.',
         },
         {
-          lintOk: 'Hybride is een echte term uit de vorige les die hier verkeerd geplakt kan worden op fases in een sprint.',
+          lintOk: 'Hybride is een echte term uit een eerdere les die hier verkeerd geplakt kan worden op fases in een sprint.',
           q: 'Een team analyseert in week 1, bouwt in week 2 en test in de volgende sprint. Hoe heet dat?',
           options: [
             'Kanban',
@@ -2683,13 +2682,13 @@ export default {
         {
           q: 'Een manager beloont teams op hun velocity, de cijfers stijgen, maar het werk wordt er niet beter van. Wat zegt de wet van Goodhart daarover?',
           options: [
-            'Werk dijt uit tot de beschikbare tijd',
-            'Mensen toevoegen aan een softwareproject dat uitloopt, vertraagt het verder',
-            'Wat mis kan gaan, gaat ook mis',
+            'Een team dat sneller gaat werken, maakt vanzelf meer fouten',
+            'Met één maat mis je de kwaliteit, dus zet er een tweede naast',
+            'Een beloning werkt pas als het team de hoogte ervan mee bepaalt',
             'Zodra een maat een doel wordt, is het geen goede maat meer',
           ],
           answer: 'Zodra een maat een doel wordt, is het geen goede maat meer',
-          why: 'Mensen gaan de maat bedienen, zoals ruimer schatten om de velocity op te krikken. Het eerste antwoord is de wet van Parkinson, het tweede de wet van Brooks, het derde de wet van Murphy.',
+          why: 'Mensen gaan de maat bedienen, zoals ruimer schatten om de velocity op te krikken. Het team werkt dus niet echt sneller, en een tweede maat met een beloning eraan gaat dezelfde kant op.',
         },
         {
           lintOk: 'Budget delen door weekkosten is de gewone financiële rekensom; de simulatie gebruikt de eigen throughput van het team.',
@@ -2799,16 +2798,15 @@ export default {
       title: 'Kanban: het werk zichtbaar maken',
       pre: [
         {
-          lintOk: 'Push is het tegendeel van pull en de logische verwisseling bij deze term.',
           q: 'Een fabriek maakt een onderdeel pas als de volgende stap erom vraagt, niet op voorspelling. Hoe heet dat principe?',
           options: [
-            'Push: een plan bepaalt wat er gemaakt wordt',
+            'Push: werk gaat door zodra het af is',
             'Pull: de afname trekt de productie aan',
-            'Batchproductie: zoveel mogelijk in één keer maken',
-            'Buffering: een grote voorraad voor de zekerheid',
+            'Takt: werken in het tempo van de klant',
+            'Flow: werk loopt door zonder te wachten',
           ],
           answer: 'Pull: de afname trekt de productie aan',
-          why: 'Bij pull begint een stap pas als de volgende stap erom vraagt. Dat voorkomt overproductie en is de basis van Kanban.',
+          why: 'Bij pull begint een stap pas als de volgende stap erom vraagt. Dat voorkomt overproductie en is de basis van Kanban. Takt gaat over het tempo, flow over doorlopen zonder wachten.',
         },
       ],
       parts: [

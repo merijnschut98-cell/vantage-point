@@ -9,13 +9,13 @@ export default {
         {
           q: 'A department has an app built that lets technicians report breakdowns. With which approach does the department first find out whether the app fits their work?',
           options: [
-            'Six months of specifying and building, then delivering everything in one go',
-            'Waiting until IT has time, then building it in one long push',
-            'Buying a standard package and rolling it out unchanged',
+            'Collecting the wishes of all technicians first, then building the app in one go',
+            'Reading a monthly progress report from IT and adjusting on that',
+            'Having the app finished, then testing it thoroughly just before go-live',
             'A small working piece every few weeks, adjusted to what the users say',
           ],
           answer: 'A small working piece every few weeks, adjusted to what the users say',
-          why: 'That is the core idea of agile: short cycles, each ending with something users can actually try.',
+          why: 'That is the core idea of agile: short cycles, each ending with something users can actually try. A wish list or a report does not show how the app does in the work, and a test at the end comes late.',
         },
       ],
       parts: [
@@ -142,16 +142,16 @@ export default {
           why: 'Users often only know what they want when they see something. In a waterfall they see it at the end.',
         },
         {
-          lintOk: '5S, large batches and annual budgets are real Lean or business ideas a Lean consultant knows; none is a short learning loop.',
+          lintOk: '5S is a real Lean idea every Lean consultant knows, also repeated on a schedule; it is not a short learning loop.',
           q: 'Which Lean idea most resembles an agile iteration?',
           options: [
             'A 5S audit: sorting and tidying the workplace',
-            'A large batch size to cut changeover time',
+            'Takt time: producing at the pace of demand',
             'The PDCA cycle: try small, check, adjust',
             'An annual budget with quarterly reviews',
           ],
           answer: 'The PDCA cycle: try small, check, adjust',
-          why: 'Both are short learning loops: you test an idea for real and adjust to what you see.',
+          why: 'Both are short learning loops: you test an idea for real and adjust to what you see. Takt time also gives a fixed rhythm, but there is no test in it.',
         },
         {
           kind: 'all',
@@ -2678,16 +2678,15 @@ export default {
           why: 'The sponsor sees the uncertainty and chooses how much certainty is needed.',
         },
         {
-          lintOk: 'Murphy\'s law, one of the other well-known laws this question asks him to tell apart from Goodhart\'s.',
           q: 'A manager rewards teams on their velocity, the numbers rise, but the work does not get better. What does Goodhart’s law say about that?',
           options: [
-            'Work expands to fill the time available',
-            'Adding people to a late software project makes it later',
-            'Anything that can go wrong, will go wrong',
+            'A team that starts working faster makes more mistakes as a result',
+            'One measure misses the quality, so put a second one next to it',
+            'A reward works once the team has a say in how high it is',
             'When a measure becomes a target, it ceases to be a good measure',
           ],
           answer: 'When a measure becomes a target, it ceases to be a good measure',
-          why: 'People serve the measure, such as estimating more generously to push up velocity. The first option is Parkinson’s law, the second Brooks’s law, the third Murphy’s law.',
+          why: 'People serve the measure, such as estimating more generously to push up velocity. So the team is not really working faster, and a second measure with a reward attached goes the same way.',
         },
         {
           lintOk: 'Budget divided by weekly cost is the usual finance sum; the simulation uses the team\'s own throughput.',
@@ -2799,13 +2798,13 @@ export default {
         {
           q: 'A factory makes a part only when the next step asks for it, not on a forecast. What is that principle called?',
           options: [
-            'Push: a plan decides what gets made',
+            'Push: work moves on as soon as it is done',
             'Pull: consumption drives the production',
-            'Batch production: make as much as possible at once',
-            'Buffering: a large stock to be safe',
+            'Takt: working at the pace of the customer',
+            'Flow: work runs on without waiting',
           ],
           answer: 'Pull: consumption drives the production',
-          why: 'With pull a step starts only when the next step asks for it. That prevents overproduction and is the basis of Kanban.',
+          why: 'With pull a step starts only when the next step asks for it. That prevents overproduction and is the basis of Kanban. Takt is about the pace, flow about running on without waiting.',
         },
       ],
       parts: [
