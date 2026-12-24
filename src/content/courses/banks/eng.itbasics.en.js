@@ -259,7 +259,7 @@ export default {
       topic: "data",
       level: 2,
       source: { lesson: "eng.itbasics.sql", quote: "Whatever isn’t in the WHERE counts: forget a date filter and you get every changeover since the system existed." },
-      q: "A shift leader counted 40 stops on line 3 yesterday. The report shows 17. The query behind it is: SELECT COUNT(*) FROM stops WHERE line = 3 AND minutes >= 5. What is the best explanation?",
+      q: "A shift leader counted 40 stops on line 3 yesterday. The report shows 17. The query behind it is: SELECT COUNT(*) FROM stops WHERE line = 3 AND minutes BETWEEN 5 AND 1440. (A day has 1440 minutes.) What is the best explanation?",
       options: ["The query counts the minutes of the stops, and not how many there are","The query counts a stop if it lasted at least 5 minutes, and skips the rest","The query skips stops for which nobody has filled in the reason","The query adds stops of line 3 together with those of other lines"],
       answer: "The query counts a stop if it lasted at least 5 minutes, and skips the rest",
       why: "After WHERE it says which rows take part: here line 3, and at least 5 minutes. So the 23 stops that are missing were probably short. COUNT(*) counts rows, even if the reason is empty. So with a report about stops, always ask from how many minutes something counts.",

@@ -108,7 +108,7 @@ export default {
       level: 4,
       source: { lesson: "eng.cyber.leastpriv", quote: "Eén login die door meerdere mensen wordt gebruikt, zodat niet te zien is wie wat deed." },
       kind: "best",
-      q: "Negen mensen gebruiken dezelfde login op de pc van de spuiterij. Gisteren wijzigde iemand een recept, en een batch werd afgekeurd. Niemand weet wie het was. Twee van de negen mogen recepten wijzigen. Welke maatregel lost het meeste op?",
+      q: "Negen mensen gebruiken dezelfde login op de pc van de spuiterij. Gisteren wijzigde iemand een recept, en een batch werd afgekeurd. Niemand weet wie het was. Twee van de negen mogen recepten wijzigen. Wat is de beste maatregel?",
       options: ["Iedereen een eigen login geven, en alleen die twee recepten laten wijzigen","Een logboek naast de pc leggen, waarin je opschrijft welk recept je hebt gewijzigd","De ruimte van de pc op slot doen, zodat vreemden niet bij de login kunnen","Afspreken dat er bij het wijzigen van een recept een tweede persoon meekijkt"],
       answer: "Iedereen een eigen login geven, en alleen die twee recepten laten wijzigen",
       close: "Afspreken dat er bij het wijzigen van een recept een tweede persoon meekijkt",

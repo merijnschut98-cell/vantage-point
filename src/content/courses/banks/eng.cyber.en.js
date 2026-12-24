@@ -108,7 +108,7 @@ export default {
       level: 4,
       source: { lesson: "eng.cyber.leastpriv", quote: "One login used by several people, so you cannot see who did what." },
       kind: "best",
-      q: "Nine people use the same login on the PC of the paint shop. Yesterday someone changed a recipe, and a batch was rejected. Nobody knows who it was. Two of the nine may change recipes. Which measure solves the most?",
+      q: "Nine people use the same login on the PC of the paint shop. Yesterday someone changed a recipe, and a batch was rejected. Nobody knows who it was. Two of the nine may change recipes. What is the best measure?",
       options: ["Give everyone their own login, and let only those two change recipes","Put a logbook next to the PC, in which you write which recipe you have changed","Lock the room of the PC, so that strangers cannot get to the login","Agree that a second person watches when a recipe is changed"],
       answer: "Give everyone their own login, and let only those two change recipes",
       close: "Agree that a second person watches when a recipe is changed",

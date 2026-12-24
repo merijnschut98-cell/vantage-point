@@ -493,7 +493,7 @@ export default {
       level: 3,
       source: { lesson: "eng.moulding.mouldcare", quote: "Er zijn twee niveaus: korte controles in de pers elke dienst of dag, zoals de deellijn afnemen, de ontluchting schoonmaken en op waterlekken letten, en het volledige preventieve onderhoud in de gereedschapmakerij op het shotinterval." },
       kind: "all",
-      q: "Welke van deze horen bij de korte controles aan de pers, elke dienst of dag, en niet bij het volledige onderhoud in de gereedschapmakerij? Kies alles wat past.",
+      q: "Welke van deze horen bij de korte controles aan de pers, elke dienst of dag, en niet bij het volledige onderhoud in de gereedschapmakerij? Kies alle juiste antwoorden.",
       options: ["De deellijn afnemen", "De heetkanaalverwarmingen vervangen", "De ontluchting schoonmaken", "De schuiven strippen om hun slijtplaten te vervangen", "Rond de matrijs op waterlekken letten", "De koelkanalen droogblazen voor opslag"],
       answers: ["De deellijn afnemen", "De ontluchting schoonmaken", "Rond de matrijs op waterlekken letten"],
       why: "De korte controles in de pers zijn snel: de deellijn afnemen, de ontluchting schoonmaken en op waterlekken letten. Verwarmingen en slijtplaten vervangen vraagt dat de matrijs van de pers af is en hoort bij het volledige preventieve onderhoud in de gereedschapmakerij, en de koelkanalen droogblazen gebeurt voordat de matrijs in opslag gaat.",
