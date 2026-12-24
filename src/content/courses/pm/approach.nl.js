@@ -180,7 +180,7 @@ export default {
             ['Analyse', 'Oorzaken die met data zijn bevestigd'],
             ['Control', 'Een overdracht en een plan om het resultaat vast te houden'],
           ],
-          why: 'Eerst spreek je het probleem af, dan meet je hoe het nu gaat (de nulmeting), dan zoek je de oorzaken. Aan het eind draag je over en zorg je dat het resultaat blijft (borgen).',
+          why: 'Meet je voordat het probleem is afgesproken, dan meet je misschien het verkeerde. De cijfers wijzen aan waar je naar oorzaken moet zoeken. En je kunt pas iets overdragen als er een oplossing is die werkt.',
         },
       ],
       situation: {
@@ -819,7 +819,7 @@ export default {
             'Beslis samen opnieuw wat de moeite waard is',
             'Begin aan de rest, of stop hier',
           ],
-          why: 'Eerst koop je inzicht met een korte opdracht, dan laat je zien wat je vond, dan beslissen jullie opnieuw, en pas daarna start de rest of houdt het op. Zo belooft niemand een prijs voor iets wat hij niet kent.',
+          why: 'De klant kan pas kiezen of hij doorgaat als hij heeft gezien wat je vond. En jij kunt pas een eerlijke prijs voor de rest noemen als je het probleem kent. Zo belooft niemand een bedrag voor iets wat hij niet kent.',
         },
       ],
       situation: {

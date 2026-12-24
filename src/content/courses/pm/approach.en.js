@@ -180,7 +180,7 @@ export default {
             ['Analyse', 'Causes that data has confirmed'],
             ['Control', 'A handover and a plan to hold on to the result'],
           ],
-          why: 'First you agree on the problem, then you measure how things go now (the baseline), then you look for the causes. At the end you hand over and make sure the result stays (control).',
+          why: 'If you measure before the problem has been agreed, you may measure the wrong thing. The figures point to where you should look for causes. And you can hand something over once there is a solution that works.',
         },
       ],
       situation: {
@@ -815,7 +815,7 @@ export default {
             'Decide together again what is worth doing',
             'Start on the rest, or stop here',
           ],
-          why: 'First you buy insight with a short assignment, then you show what you found, then you decide again, and only after that the rest starts or it ends. That way nobody promises a price for something they do not know.',
+          why: 'The client can choose whether to go on once they have seen what you found. And you can name a fair price for the rest once you know the problem. That way nobody promises an amount for something they do not know.',
         },
       ],
       situation: {
