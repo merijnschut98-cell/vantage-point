@@ -27,8 +27,8 @@ export default {
       4: L(
         ['Een managementteam naar een besluit brengen en de opbouw loslaten als er iets groters speelt.'],
         ['Take a management team to a decision and drop the build-up when something bigger comes up.'],
-        ['Het besluit kan altijd voorop', 'Een lange aanloop helpt ze mee te komen', 'Elke opmerking beantwoord je en dan vraag je opnieuw'],
-        ['The decision can go first in any case', 'A long run-up helps them follow', 'Answer every remark and then ask again'],
+        ['Het besluit kan altijd voorop', 'Bij twijfel eerst iedereen bijpraten', 'Een lange aanloop helpt ze mee te komen', 'Elke opmerking beantwoord je en dan vraag je opnieuw'],
+        ['The decision can go first in any case', 'When in doubt, bring everyone up to date first', 'A long run-up helps them follow', 'Answer every remark and then ask again'],
       ),
     },
     explain: {
@@ -45,10 +45,10 @@ export default {
         ['An example from another line works as well', 'A goal for the quarter is what he has to do', 'The origin makes it credible'],
       ),
       3: L(
-        ['Weten of iemand een antwoord of uitleg wil, en laten gebruiken wat je uitlegde.'],
-        ['Know whether someone wants an answer or an explanation, and let them use what you explained.'],
-        ['Altijd eerst vragen wat ze weet', 'Herhalen bewijst dat het begrepen is', '“Is dat duidelijk?” is een controle'],
-        ['Always ask what she knows first', 'Repeating proves it was understood', '“Is that clear?” is a check'],
+        ['Zeggen waar je beeld ophoudt, en laten gebruiken wat je uitlegde.'],
+        ['Say where your picture stops, and let them use what you explained.'],
+        ['Elk verschil tussen beeld en werkelijkheid telt even zwaar', 'Herhalen bewijst dat het begrepen is', '“Is dat duidelijk?” is een controle'],
+        ['Every difference between picture and reality counts the same', 'Repeating proves it was understood', '“Is that clear?” is a check'],
       ),
       4: L(
         ['Opties eerlijk vergelijken en een advies geven met zijn prijs en zijn voorwaarde.'],
@@ -67,8 +67,8 @@ export default {
       2: L(
         ['Over eigen werk vertellen in vier stappen, met eerlijk “ik” en “wij”.'],
         ['Tell about your own work in four steps, with honest use of “I” and “we”.'],
-        ['De situatie zegt al wat je opdracht was', 'Zonder getal is er geen resultaat', '“Wij” is altijd bescheidener en dus beter'],
-        ['The situation already says what your task was', 'Without a number there is no result', '“We” is always more modest and so better'],
+        ['Elke zin met “ik” is een actie', 'De situatie zegt al wat je opdracht was', 'Zonder getal is er geen resultaat', '“Wij” is altijd bescheidener en dus beter'],
+        ['Every sentence with “I” is an action', 'The situation already says what your task was', 'Without a number there is no result', '“We” is always more modest and so better'],
       ),
       3: L(
         ['Per luisteraar het dragende detail houden en weten wanneer een cijfer nodig is.'],
@@ -99,8 +99,8 @@ export default {
       3: L(
         ['Pitchen met zijn probleem, wat hij merkt en één stap, en die stap na een tegenwerping opnieuw vragen.'],
         ['Pitch with his problem, what he notices and one step, and ask for that step again after an objection.'],
-        ['Je idee eerst laat zien dat je iets hebt', '“Kijk er eens naar” is een stap', 'Een schatting neemt de zorg weg'],
-        ['Your idea first shows you have something', '“Take a look” is a step', 'An estimate removes the worry'],
+        ['Je idee eerst laat zien dat je iets hebt', '“Kijk er eens naar” is een stap', 'Een schatting is beter dan “weet ik niet”'],
+        ['Your idea first shows you have something', '“Take a look” is a step', 'An estimate beats “I don’t know”'],
       ),
       4: L(
         ['Bij minder tijd de vraag, de sterkste reden en het getal houden en de rest apart meegeven.'],
