@@ -61,10 +61,10 @@ export default {
       topic: "load",
       level: 3,
       source: { lesson: "eng.mechanics.bending", quote: "Torsie is wringing: een as die een pomp aandrijft, draagt het koppel van de motor." },
-      q: "Een ontwerper vervangt een massieve stalen aandrijfas van 40 mm door een buis met hetzelfde gewicht per meter: een grotere buitendiameter met een matige wanddikte. Koppel en staalsoort blijven gelijk. Wat gebeurt er?",
-      options: ["Beide blijven gelijk, want dezelfde hoeveelheid staal draagt hetzelfde koppel","De spanning daalt, maar de as wringt meer, want er zit minder materiaal in het midden","Beide worden slechter, want een dunnere wand draagt de schuifspanning minder gelijkmatig","De schuifspanning daalt en de as wringt minder, omdat het staal verder van het hart zit"],
-      answer: "De schuifspanning daalt en de as wringt minder, omdat het staal verder van het hart zit",
-      why: "Bij wringing doet materiaal ver van het hart het meeste werk, net als bij buiging. Een buis zet dezelfde hoeveelheid staal verder naar buiten, dus de spanning is lager en de as wringt minder. Gewicht en materiaal veranderden niet; de vorm wel. Alleen bij een heel dunne wand loop je risico op knikken.",
+      q: "Een ontwerper vervangt een massieve stalen aandrijfas van 40 mm door een buis met hetzelfde gewicht per meter: een grotere buitendiameter met een matige wanddikte. De as brengt hetzelfde koppel over en de staalsoort blijft gelijk. Wat gebeurt er met de spanning in de as en met hoever hij verdraait?",
+      options: ["Beide blijven gelijk, want dezelfde hoeveelheid staal draagt hetzelfde koppel","De spanning daalt, maar de as verdraait verder, want er zit minder materiaal in het midden","De spanning stijgt en de as verdraait verder, want een dunnere wand kan minder dragen","De spanning daalt en de as verdraait minder, omdat het staal verder van het hart zit"],
+      answer: "De spanning daalt en de as verdraait minder, omdat het staal verder van het hart zit",
+      why: "Bij verdraaien doet het materiaal ver van het hart het meeste werk. Een buis zet dezelfde hoeveelheid staal verder naar buiten, dus de spanning is lager en de as verdraait minder. Gewicht en materiaal zijn gelijk; de vorm maakt het verschil. Alleen een heel dunne wand kan inknikken.",
     },
     {
       id: "b7",
@@ -108,7 +108,7 @@ export default {
       kind: "match",
       q: "Je bespreekt sterkteberekeningen die met een computermodel zijn gemaakt (FEM). Koppel elke waarneming aan de meest waarschijnlijke oorzaak.",
       pairs: [["De echte flensverbinding glijdt en gaat open onder last, maar in het model gedraagt hij zich als één massief stuk","De delen zijn in het model aan elkaar vast gerekend, alsof ze verlijmd zijn"],["Het model zakt maar een derde zo ver door als het gemeten prototype","Er is een stijver materiaal toegewezen, bijvoorbeeld staaleigenschappen aan een aluminium onderdeel"],["De plot toont 0,12 MPa waar de handberekening zo’n 120 MPa geeft","Een last of afmeting is met het verkeerde voorvoegsel ingevoerd, zoals N in plaats van kN"],["Het onderdeel komt ruim door de statische controle, maar scheurde na een jaar start-stop","Alleen de statische sterkte is gecontroleerd; er was geen vermoeiingscontrole voor de herhaalde last"]],
-      why: "Een flens die glijdt of opengaat, laat zich niet als verlijmd modelleren: het gekoppelde contact maakt hem te stijf. Een model dat een derde zo ver doorzakt als het prototype wijst op een materiaal dat drie keer zo stijf is als het echte, zoals staaleigenschappen op aluminium. Een resultaat dat een factor 1.000 afwijkt, wijst op een voorvoegsel, zoals newton ingevoerd waar kilonewton bedoeld was. Een onderdeel dat statisch slaagt maar na herhaald start-stop scheurt, heeft een vermoeiingscontrole nodig, en die geeft de statische run niet.",
+      why: "Een verbinding die in het echt schuift, is in het model te stijf als de delen verlijmd zijn. Zakt het model drie keer te weinig door, dan is het materiaal vaak drie keer te stijf, zoals staal in plaats van aluminium. Een factor 1.000 verschil wijst op een voorvoegsel. Scheuren na veel starts vragen een vermoeiingscontrole, en die zit niet in een statische berekening.",
     },
     // ---- strength ----
     {
@@ -142,7 +142,7 @@ export default {
       q: "Een monteur zegt dat de bouten 6.8 in een klem prima zijn: de werkspanning in elke bout is 450 MPa, “ruim onder de treksterkte van 600 MPa”. Wat is het beste antwoord?",
       options: ["Vraag welke piekbelasting de bouten krijgen: blijft die piek onder de 600 MPa, dan zijn de bouten goed","Het is goed: de treksterkte is de grens die telt, en 450 MPa zit ruim eronder","Deel 600 door 450: een factor 1,3 is genoeg voor een klem","Vergelijk met de vloeigrens: 6.8 vloeit bij zo’n 480 MPa, dus 450 MPa laat nauwelijks marge"],
       answer: "Vergelijk met de vloeigrens: 6.8 vloeit bij zo’n 480 MPa, dus 450 MPa laat nauwelijks marge",
-      why: "Het eerste getal van de klasse maal 100 geeft de treksterkte (6 × 100 = 600 MPa), en het tweede maal 10 de vloeigrens als percentage daarvan (8 × 10 = 80%, dus 480 MPa). Een bout die vloeit is blijvend uitgerekt en klemt niet meer, dus de marge die telt is die tegen 480 MPa: nog geen 1,1. Meten tegen de treksterkte maakt de bout mooier dan hij is.",
+      why: "In 6.8 staat de 6 voor een treksterkte van 600 MPa, en de 8 voor een vloeigrens van 80% daarvan: 480 MPa. Boven de vloeigrens rekt de bout blijvend uit en klemt hij niet meer. Die grens telt dus, en 450 MPa zit er vlak onder. De treksterkte is pas de grens waarbij de bout breekt.",
     },
     {
       id: "b14",
@@ -180,11 +180,11 @@ export default {
       level: 3,
       source: { lesson: "eng.mechanics.toughness", quote: "Breuktaaiheid (fracture toughness), een materiaaleigenschap die vaak als KIc wordt geschreven, zegt hoe grote scheur een onderdeel bij een gegeven spanning verdraagt." },
       kind: "best",
-      q: "Een inspecteur vindt een scheur van 4 mm in een dikke, hoog belaste gesmede kraanhaak die de hele winter buiten werkt. De eigenaar wil weten of de haak tot de volgende onderhoudsstop mag doorwerken. Wat kan de engineer het beste eerst opzoeken?",
-      options: ["De breuktaaiheid bij de laagste wintertemperatuur, en de spanning bij de scheur","De kerfslagenergie bij die temperatuur, als grove maat voor hoe taai het staal is","De treksterkte van de haak, want een scheur is veilig zolang de spanning eronder blijft","De hardheid van de haak, want harder staal houdt een scheur tegen in zijn groei"],
+      q: "Een inspecteur vindt een scheur van 4 mm in een dikke, hoog belaste gesmede trekstang van een machine die ’s winters buiten staat. De machine is stilgezet. De eigenaar wil weten of een stang met zo’n scheur bij vorst plotseling kan doorbreken. Wat kan de engineer het beste eerst opzoeken?",
+      options: ["De breuktaaiheid bij de laagste wintertemperatuur, en de spanning bij de scheur","De kerfslagenergie bij die temperatuur, als grove maat voor hoe taai het staal is","De treksterkte van de stang, want een scheur is veilig zolang de spanning eronder blijft","De hardheid van de stang, want harder staal houdt een scheur tegen in zijn groei"],
       answer: "De breuktaaiheid bij de laagste wintertemperatuur, en de spanning bij de scheur",
       close: "De kerfslagenergie bij die temperatuur, als grove maat voor hoe taai het staal is",
-      why: "Hoe grote scheur een onderdeel verdraagt, hangt af van de breuktaaiheid van het staal bij de laagste gebruikstemperatuur en van de spanning bij de scheur: dat bepaalt of hij doorloopt. De kerfslagenergie is een grove vervanger als er geen taaiheidswaarde is, maar geeft zelf geen scheurgrootte. Harder staal verdraagt een scheur meestal slechter, niet beter.",
+      why: "Breuktaaiheid zegt hoe goed staal een scheur tegenhoudt, en ze daalt vaak bij kou. Samen met de spanning bij de scheur zegt ze bij welke scheurgrootte de stang ineens breekt. De kerfslagenergie is een goede noodoplossing als er geen breuktaaiheid bekend is, maar geeft geen scheurgrootte. Harder staal verdraagt een scheur meestal slechter.",
     },
     {
       id: "b18",
@@ -255,9 +255,9 @@ export default {
       level: 2,
       source: { lesson: "eng.mechanics.fracture", quote: "De grootte van die restbreuk toont de last: klein betekent een lage nominale spanning en een lange levensduur; groot betekent een hoge spanning." },
       q: "Twee assen van hetzelfde ontwerp bezwijken door vermoeiing in hetzelfde soort machine. Bij as A beslaat de restbreuk, het ruwe stuk dat als laatste in één keer brak, zo’n 10% van de doorsnede, bij as B zo’n 60%. Wat concludeer je?",
-      options: ["As A kreeg de hogere spanning, want de scheur groeide bijna door de hele doorsnede heen voor de rest brak","Beide kregen dezelfde spanning: de grootte van de restbreuk laat slechts het materiaal zien","As B draaide langer, want een grotere restbreuk betekent meer lastwisselingen","As B kreeg een veel hogere nominale spanning: de scheur kon nauwelijks groeien voor de rest brak"],
-      answer: "As B kreeg een veel hogere nominale spanning: de scheur kon nauwelijks groeien voor de rest brak",
-      why: "De restbreuk is het deel dat in één keer brak toen het overgebleven metaal de last niet meer droeg. Bij een hoge nominale spanning is de overgebleven doorsnede na een korte scheur al te klein, dus de restbreuk is groot. Bij een lage spanning moet de scheur ver groeien voordat dat gebeurt, dus de restbreuk is klein en de levensduur was lang. As B werd veel zwaarder belast dan as A.",
+      options: ["As A kreeg de hogere spanning, want de scheur groeide bijna door de hele doorsnede heen voor de rest brak","Beide kregen dezelfde spanning: de grootte van de restbreuk laat slechts het materiaal zien","As B draaide langer, want een grotere restbreuk betekent meer lastwisselingen","As B kreeg een veel hogere spanning: de scheur kon nauwelijks groeien voor de rest brak"],
+      answer: "As B kreeg een veel hogere spanning: de scheur kon nauwelijks groeien voor de rest brak",
+      why: "Een scheur groeit langzaam, tot het overgebleven staal de last niet meer kan dragen; dat stuk breekt in één keer. Bij een hoge spanning gebeurt dat al na een korte scheur, dus de restbreuk is groot. Bij een lage spanning moet de scheur eerst ver groeien. As B was dus veel zwaarder belast.",
     },
     {
       id: "b25",
@@ -267,7 +267,7 @@ export default {
       q: "Het breukvlak van een gebroken bout toont twee zones: een donker, roestig, glad gebied dat zo’n derde van de doorsnede beslaat, en een helder, ruw gebied dat de rest beslaat. Wat is de beste lezing?",
       options: ["Corrosie heeft het roestige derde verzwakt, en de bout brak daarna in één overbelasting","Vanaf de roestige kant groeide lang een scheur, tot de heldere rest in één keer brak","De bout brak in één overbelasting en de breuk roestte daarna doordat hij vochtig bleef","De heldere zone is waar de scheur begon, en de roestige zone is de restbreuk"],
       answer: "Vanaf de roestige kant groeide lang een scheur, tot de heldere rest in één keer brak",
-      why: "Een scheur die maanden open staat, heeft de tijd gehad om te roesten en glad te worden gewreven: het donkere, gladde gebied is de oude scheur. Het heldere, ruwe gebied is het verse vlak van de restbreuk, waar de rest van de doorsnede in één keer bezweek. De volgorde is dus: scheurstart aan de roestige kant, langzame groei, plotselinge restbreuk. Een breuk die in één keer gebeurt, heeft geen tijd om te roesten voordat je hem ziet.",
+      why: "Een scheur die maanden open staat, roest en wordt gladgewreven: dat is het donkere deel. Het heldere, ruwe deel is vers: daar brak de rest ineens. De scheur begon dus aan de roestige kant, groeide langzaam en eindigde met een plotselinge breuk. Bij één overbelasting was er geen oud, glad deel geweest.",
     },
     {
       id: "b26",
@@ -406,7 +406,7 @@ export default {
       kind: "match",
       q: "Koppel elke staalnaam aan wat hij je vertelt.",
       pairs: [["S275J0+N","Constructiestaal, 275 MPa minimale vloeigrens, kerfslag beproefd bij 0 °C, normaalgegloeid"],["C60","Ongelegeerd staal met ongeveer 0,60% koolstof"],["34Cr4","Laaggelegeerd staal met 0,34% koolstof en ongeveer 1% chroom"],["X6Cr17","Hooggelegeerd staal met 0,06% koolstof en 17% chroom"]],
-      why: "De S noemt het gebruik en het getal de minimale vloeigrens, J0 is de kerfslagproef bij 0 °C en +N de leveringstoestand normaalgegloeid. C met een getal is een ongelegeerd staal met dat honderdste deel aan koolstof. In 34Cr4 is de 34 het koolstof en hoort de 4 bij chroom, gedeeld door zijn factor 4, dus zo’n 1%. X markeert een hooggelegeerd staal, met gewoon de percentages: 0,06% koolstof en 17% chroom.",
+      why: "De S staat voor constructiestaal en het getal erachter voor de vloeigrens. J0 is een kerfslagproef bij 0 °C, +N is normaalgegloeid. Bij C60 en 34Cr4 is het getal het koolstof in honderdsten van een procent. De 4 achter Cr deel je door 4: ongeveer 1% chroom. Een X betekent hooggelegeerd; daar staat het chroom gewoon in procenten.",
     },
     {
       id: "b39",
@@ -429,7 +429,7 @@ export default {
       q: "Een kostenbesparingsvoorstel vervangt S355 door S460 in een gelast trailerchassis, met 15% dunnere platen. Welke zorgen zijn terecht? Selecteer alles wat past.",
       options: ["Het dunnere chassis wordt minder stijf, omdat de twee staalsoorten bijna dezelfde elasticiteitsmodulus (E) hebben","De vermoeiingssterkte bij de lassen verbetert nauwelijks met de hogere vloeigrens","De lasprocedure voor het gelaste chassis moet mogelijk opnieuw worden gekwalificeerd","S460 is te hard om met gewone laser- of plasmasnijmachines te snijden","S460 roest merkbaar sneller dan S355 door het hogere gehalte aan legeringselementen","Dunnere platen laten minder marge voor verlies door corrosie"],
       answers: ["Het dunnere chassis wordt minder stijf, omdat de twee staalsoorten bijna dezelfde elasticiteitsmodulus (E) hebben","De vermoeiingssterkte bij de lassen verbetert nauwelijks met de hogere vloeigrens","De lasprocedure voor het gelaste chassis moet mogelijk opnieuw worden gekwalificeerd","Dunnere platen laten minder marge voor verlies door corrosie"],
-      why: "Een vervanging is een ontwerpwijziging, dus elke functie wordt gecontroleerd. Stijfheid hangt af van E en dikte, en E verandert nauwelijks, dus dunnere plaat buigt meer door. De vermoeiingssterkte van gelaste details wordt bepaald door het detail en niet door de staalsoort, dus de hogere vloeigrens levert weinig op. Een andere soort kan een nieuwe lasprocedure vragen, en dunnere plaat heeft minder marge voor corrosie. S460 snijdt met gewone thermische snijmachines, en zijn roestgedrag is ongeveer dat van S355.",
+      why: "Dunnere plaat buigt meer door, want S460 is sterker maar niet stijver. Bij lassen bepaalt de vorm van de las de vermoeiing, niet de staalsoort. Een andere staalsoort kan een nieuwe lasprocedure vragen, en van dunne plaat mag minder wegroesten. S460 laat zich gewoon met laser of plasma snijden en roest ongeveer even snel als S355.",
     },
   ],
 };
