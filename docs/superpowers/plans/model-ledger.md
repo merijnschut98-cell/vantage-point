@@ -1244,3 +1244,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Queue of nine small repairs | sonnet | - | - | - | 6 repaired, 3 reports; about 125 bank items call a rejected answer "also defensible"; follow-up on close-fix |
 | 2026-12-24 | Hard cases: plan for nine, first two written | sonnet | - | - | - | validator 0 errors; blind review started |
 | 2026-12-24 | Contradictions, 9 grid and IT modules | opus | - | - | - | 27 rows repaired; one safety sentence also stands in the switchgear lesson and film; review plus repair started |
+| 2026-12-24 | Merge and review of 43 Projecten repairs; lint byplace rewritten | opus | 71 | 28 min | 353k | merged into dev; question lint total 0 |
