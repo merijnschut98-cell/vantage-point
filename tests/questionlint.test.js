@@ -228,3 +228,10 @@ test('order: the same step twice is found with another end mark or spacing', () 
   assert.deepEqual(rules(qn(['Meet het verschil', 'Kies de oorzaak', 'Meet  het verschil.'])), ['duplicate']);
   assert.deepEqual(rules(qn(['Meet het verschil', 'Kies de oorzaak', 'Meet het verschil opnieuw'])), []);
 });
+
+test('duplicate: "vóór de ingreep" and "na de ingreep" (before and after) are two options, not one', () => {
+  const qn = (lang, a, b) => rules({ kind: 'mc', q: 'Wat meet je?', options: [a, b, 'De kosten', 'De planning'], answer: a, why: 'x' }, { lang });
+  assert.ok(!qn('nl', 'Het risico vóór de ingreep schatten', 'Het risico na de ingreep schatten').includes('duplicate'));
+  assert.ok(!qn('en', 'Estimate the risk before the intervention', 'Estimate the risk after the intervention').includes('duplicate'));
+  assert.ok(qn('nl', 'Het risico na de ingreep schatten', 'Het risico na een ingreep schatten').includes('duplicate'), 'the same moment is still one option');
+});
