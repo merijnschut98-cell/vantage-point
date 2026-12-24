@@ -228,8 +228,8 @@ export default {
         {
           q: 'Een aanvraag doet 9 werkdagen over het proces, terwijl er maar 3,5 uur echt aan gewerkt wordt. Bij de controle komt 70% compleet en juist door. Wat mag je hieruit concluderen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De mensen in de stappen werken te langzaam', 'Het werk zelf is minder dan 5% van de doorlooptijd', 'Het meeste van de tijd gaat naar wachten tussen de stappen', 'De controle is de langste stap, want daar gaat de minste compleet door', 'Een deel van de aanvragen komt bij de controle terug voor herstel'],
-          answers: ['Het werk zelf is minder dan 5% van de doorlooptijd', 'Het meeste van de tijd gaat naar wachten tussen de stappen', 'Een deel van de aanvragen komt bij de controle terug voor herstel'],
+          options: ['De mensen in de stappen werken te langzaam', 'Het werk zelf is minder dan 5% van de doorlooptijd', 'Het meeste van de tijd gaat naar wachten tussen de stappen', 'De controle is de langste stap, want daar gaat de minste compleet door', 'Een deel van de aanvragen moet bij de controle nog hersteld worden'],
+          answers: ['Het werk zelf is minder dan 5% van de doorlooptijd', 'Het meeste van de tijd gaat naar wachten tussen de stappen', 'Een deel van de aanvragen moet bij de controle nog hersteld worden'],
           why: '3,5 uur is minder dan 5% van 9 werkdagen, dus de rest is wachten. Dat 70% goed doorgaat, betekent dat 3 van de 10 hersteld moeten worden. Over trage mensen of de langste stap zeggen deze cijfers niets.',
         },
       ],
@@ -267,7 +267,7 @@ export default {
       pre: [
         {
           q: 'Je project gaat over alle aanvragen voor een nieuwe aansluiting. Er zijn een paar soorten, elk met eigen stappen. Over één soort klagen klanten het meest. Je wilt het proces gaan tekenen. Wat beslis je eerst?',
-          options: ['Welke soort aanvraag je tekent, zodat de tekening één proces laat zien', 'Welke afdeling de meeste stappen heeft, zodat je het grootste deel eerst in kaart brengt', 'Welke stap je als eerste verbetert, zodat de wandeling daarmee kan beginnen', 'Welke klachten je eerst beantwoordt, zodat klanten een snelle reactie zien'],
+          options: ['Welke soort aanvraag je tekent, zodat de tekening één proces laat zien', 'Welke afdeling de meeste stappen heeft, zodat je het grootste deel eerst in kaart brengt', 'Welke stap je als eerste verbetert, zodat je snel resultaat hebt', 'Welke klachten je eerst beantwoordt, zodat klanten een snelle reactie zien'],
           answer: 'Welke soort aanvraag je tekent, zodat de tekening één proces laat zien',
           why: 'Eén tekening laat één stroom van stappen zien, dus kies je eerst welk soort aanvraag je volgt. Verbeteren komt na de analyse, de grootte van een afdeling bepaalt niet wat je tekent, en klachten beantwoorden is nog geen tekenen.',
         },
@@ -343,7 +343,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Voor een proces kun je verschillende soorten overzichten tekenen. Een collega vraagt wat het verschil is. Koppel elk begrip aan zijn omschrijving.',
+          q: 'Je gaat een proces tekenen en een collega kent de woorden niet die je daarbij gebruikt. Koppel elk woord aan zijn omschrijving.',
           kind: 'match',
           pairs: [
             ['SIPOC', 'Het hele proces op één pagina'],
@@ -698,7 +698,7 @@ export default {
         },
         {
           q: 'Je wilt weten hoe lang aanvragen duren en laat collega’s cijfers verzamelen. In je plan staat alleen: “Bron: het systeem.” Een collega ziet per aanvraag meerdere datums en vraagt welke hij moet nemen. Wat ontbreekt in je plan?',
-          options: ['De naam van de persoon die de verzamelaar controleert', 'Een afspraak welke datum de start is en welke datum het einde', 'Een langere meetperiode, zodat de stempels uitmiddelen', 'Een tweede bron, zodat de getallen twee keer gemeten worden en je ze kunt vergelijken'],
+          options: ['De naam van de persoon die de verzamelaar controleert', 'Een afspraak welke datum de start is en welke datum het einde', 'Een langere meetperiode, zodat de verschillen tussen de datums uitmiddelen', 'Een tweede bron, zodat de getallen twee keer gemeten worden en je ze kunt vergelijken'],
           answer: 'Een afspraak welke datum de start is en welke datum het einde',
           why: 'Zonder die afspraak kiest elke verzamelaar zelf, en zijn de cijfers niet te vergelijken. Een controleur, een langere periode of een tweede bron nemen die keuze niet weg.',
         },
@@ -730,7 +730,7 @@ export default {
         {
           q: 'Je meet hoe goed het proces nu loopt, zodat je later kunt aantonen wat er verbeterd is. Je kiest over welke periode je meet. Welke keuzes zijn verstandig? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De eis van de klant verlagen tot wat je gegevens laten zien', 'Bij weinig gebeurtenissen de periode verlengen', 'Een stormweek markeren met de reden', 'De cijfers in tien groepen opdelen terwijl je er 200 hebt', 'Erbij zeggen welk seizoen niet in de periode zit'],
+          options: ['De eis van de klant verlagen tot wat je gegevens laten zien', 'Bij weinig gebeurtenissen de periode verlengen', 'Een stormweek markeren met de reden', '200 aanvragen over tien soorten verdelen en de soorten apart beoordelen', 'Erbij zeggen welk seizoen niet in de periode zit'],
           answers: ['Bij weinig gebeurtenissen de periode verlengen', 'Een stormweek markeren met de reden', 'Erbij zeggen welk seizoen niet in de periode zit'],
           why: 'Gebeurt iets weinig, dan meet je langer. Een ongewone week laat je staan met de reden erbij, en een gemist seizoen noem je. De eis verlagen verandert het probleem, en veel kleine groepen geven te weinig cijfers per groep.',
         },
@@ -768,8 +768,8 @@ export default {
       title: 'Meten bij een opleverproject',
       pre: [
         {
-          q: 'Je leidt de overgang van familie C, de warmtepompaanvragen, naar een nieuw aanvraagsysteem. De sponsor zegt dat dit geen verbeterproject is en Measure dus kan vervallen. Wat meet je toch, voordat het oude systeem uitgaat?',
-          options: ['De huidige doorlooptijd, het aandeel terugkomers en de rapporten waar planners op leunen', 'De verwachte winst van het nieuwe systeem, zodat de business case de fasepoort overleeft', 'De wensen van de gebruikers, zodat de eisen aan het nieuwe systeem vastliggen vóór het ontwerp', 'De oorzaken van de huidige vertragingen, zodat het nieuwe systeem ze niet overneemt'],
+          q: 'Je vervangt het systeem waarin aanvragen binnenkomen door een nieuw. De sponsor zegt dat dit geen verbeterproject is en dat je dus niet hoeft te meten. Wat meet je toch, voordat het oude systeem uitgaat?',
+          options: ['De huidige doorlooptijd, het aandeel terugkomers en de rapporten waar planners op leunen', 'De verwachte winst van het nieuwe systeem, zodat de business case wordt goedgekeurd', 'De wensen van de gebruikers, zodat de eisen aan het nieuwe systeem vastliggen vóór het ontwerp', 'De oorzaken van de huidige vertragingen, zodat het nieuwe systeem ze niet overneemt'],
           answer: 'De huidige doorlooptijd, het aandeel terugkomers en de rapporten waar planners op leunen',
           why: 'Zodra het oude systeem uitgaat, is de huidige stand niet meer te meten, en “minstens zo goed als eerst” heeft dan geen getal. De business case hoort bij Define, eisen bij het ontwerp en oorzaken bij Analyse.',
         },
@@ -970,7 +970,7 @@ export default {
           why: 'Meten aan mensen raakt hun privacy. Vraag instemming, verzamel niet meer dan nodig, tel liever per team en gooi persoonlijke gegevens na afloop weg.',
         },
         {
-          q: 'Volgende week ga je meekijken bij een team en je wilt weten hoeveel procent meer aanvragen ze dan afronden dan normaal. Wat normaal is, leg je vast voordat het meekijken begint. Zet de stappen in volgorde.',
+          q: 'Volgende week ga je meekijken bij een team. Je wilt weten hoeveel procent meer aanvragen ze tijdens het meekijken afronden dan normaal. Wat normaal is, leg je vooraf vast. Zet de stappen in volgorde.',
           kind: 'order',
           items: ['Neem het weekgemiddelde uit het systeem van eerdere weken', 'Tel het weekgemiddelde in de weken dat je meekijkt', 'Trek het systeemgemiddelde af van het geobserveerde gemiddelde', 'Deel het verschil door het systeemgemiddelde'],
           why: 'Eerst leg je het gewone niveau vast, dan tel je tijdens het meekijken, dan neem je het verschil en deel je dat door het gewone. Bij 40 normaal en 47 tijdens het meekijken is dat 7 van 40: 17,5%.',
@@ -1088,7 +1088,7 @@ export default {
           pairs: [
             ['Doorlooptijd', 'De verstreken tijd van binnenkomst tot vertrek'],
             ['Bewerkingstijd', 'De tijd dat iemand echt aan het item werkt'],
-            ['Wachttijd', 'Het verschil tussen die twee: de tijd dat het item stilligt'],
+            ['Wachttijd', 'Doorlooptijd min bewerkingstijd: de tijd dat het item stilligt'],
             ['Aanraaktijd', 'Een ander woord voor bewerkingstijd'],
           ],
           why: 'Doorlooptijd telt alles, bewerkingstijd (ook aanraaktijd genoemd) alleen het werk. Het verschil is wachttijd.',
@@ -1272,8 +1272,8 @@ export default {
       pre: [
         {
           q: 'Je project moet offertes sneller de deur uit krijgen. Het team vervangt de volledige controle door een snelle, en het gaat inderdaad sneller. Wat wil je naast de doorlooptijd nog meten?',
-          options: ['Een tweede hoofddoel, zoals het aantal aanvragen dat per week binnenkomt', 'Iets dat slechter kan worden, zoals het aandeel offertes dat herzien moet', 'Een grotere steekproef, omdat de doorlooptijd te gemakkelijk verbeterde', 'Een doel per stap, zodat de stappen verbeteren'],
-          answer: 'Iets dat slechter kan worden, zoals het aandeel offertes dat herzien moet',
+          options: ['Een tweede hoofddoel, zoals het aantal aanvragen dat per week binnenkomt', 'Iets dat slechter kan worden, zoals het aandeel offertes dat herzien moet worden', 'Een grotere steekproef, omdat de doorlooptijd te gemakkelijk verbeterde', 'Een doel per stap, zodat de stappen verbeteren'],
+          answer: 'Iets dat slechter kan worden, zoals het aandeel offertes dat herzien moet worden',
           why: 'Snelheid kan ten koste gaan van kwaliteit, dus meet je ook wat slechter kan worden. Zo’n maat heet een tegenmaat. Een tweede hoofddoel verwatert het project, een grotere steekproef zegt niets over kwaliteit en doelen per stap laten elke stap voor zichzelf werken.',
         },
       ],
@@ -1411,7 +1411,7 @@ export default {
       title: 'Van flow naar geld en klantbelofte',
       pre: [
         {
-          q: 'Een project wil producten sneller door een inpaklijn krijgen: in 2,5 dag in plaats van 4. Voordat je de beginsituatie vastlegt, moet worden afgesproken hoeveel geld die winst waard is. Wie spreken dat af?',
+          q: 'Een project wil producten sneller door een inpaklijn krijgen: in 2,5 dag in plaats van 4. Voordat je de beginsituatie vastlegt, moet worden afgesproken hoeveel geld die winst waard is. Wie spreekt dat af?',
           options: ['De controller van de klant en de sponsor samen', 'Het projectteam, want die kent de inpaklijn het best', 'De lijnmanager, die de voorraad beheert', 'De sponsor zelf, want die beheert het budget'],
           answer: 'De controller van de klant en de sponsor samen',
           why: 'De controller beheert de cijfers en tekent voor wat als besparing telt. Het team en de lijnmanager kennen het proces maar zijn niet neutraal over de waarde, en een sponsor alleen nodigt uit tot een geschil aan het eind.',
@@ -1843,7 +1843,7 @@ export default {
           why: 'Zes punten op rij aan één kant van de middelste waarde wijzen op een verschuiving: er zijn dan twee niveaus. Een gemiddelde beschrijft geen van beide, en zelf een helft kiezen verbergt de knik.',
         },
         {
-          q: 'Van 40 offertes waren er 30 binnen 10 dagen klaar, en dat niveau is stabiel. De sponsor vraagt een sigmaniveau, omdat de fabriek daarin rapporteert. Sigmaniveau is ongeveer 2,2. Wat is het beste antwoord?',
+          q: 'Van 40 offertes waren er 30 binnen 10 dagen klaar, en dat niveau is stabiel. De sponsor vraagt een sigmaniveau, omdat de fabriek daarin rapporteert. Het sigmaniveau is ongeveer 2,2. Wat is het beste antwoord?',
           kind: 'best',
           options: ['Het sigmaniveau geven en het percentage weglaten, daar vroeg hij om', 'Het percentage geven zonder sigmaniveau, want dat brengt mensen in de war', 'Een ander technisch getal erbij geven, zodat de fabriek kan vergelijken', 'Eerst 75% op tijd, dan het sigmaniveau, en zeggen dat 40 offertes weinig is'],
           answer: 'Eerst 75% op tijd, dan het sigmaniveau, en zeggen dat 40 offertes weinig is',
@@ -1859,8 +1859,8 @@ export default {
         },
         {
           q: 'De meeste offertes zijn snel klaar, maar een paar duren heel lang. De eis is: binnen 10 dagen. Je wilt vastleggen hoe goed het proces nu is. Welke maat past het best?',
-          options: ['Een maat voor klokvormige spreiding (Cpk), want tijd is een meetwaarde', 'Het percentage dat binnen 10 dagen klaar is, eventueel omgerekend', 'De gemiddelde tijd, want die paar lange offertes tellen weinig', 'Geen maat, want zo’n scheve verdeling is niet goed te meten'],
-          answer: 'Het percentage dat binnen 10 dagen klaar is, eventueel omgerekend',
+          options: ['Een maat voor klokvormige spreiding (Cpk), want tijd is een meetwaarde', 'Het percentage binnen 10 dagen, want dat werkt bij elke spreiding', 'De gemiddelde tijd, want die paar lange offertes tellen weinig', 'Geen maat, want zo’n scheve verdeling is niet goed te meten'],
+          answer: 'Het percentage binnen 10 dagen, want dat werkt bij elke spreiding',
           why: 'Een percentage binnen de eis werkt bij elke verdeling en iedereen snapt het. Je kunt het omrekenen naar een sigmaniveau. Cpk past bij een ongeveer klokvormige spreiding, en een gemiddelde verbergt juist de late offertes.',
         },
       ],
@@ -1871,16 +1871,16 @@ export default {
           pairs: [
             ['Geschiktheid', 'Hoe vaak het proces aan de klanteis voldoet'],
             ['DPMO', 'Defecten per miljoen kansen'],
-            ['Sigmaniveau', 'Hetzelfde aandeel defecten op een schaal'],
-            ['Cpk', 'Maat voor stabiele gemeten waarden tegen hun grens'],
+            ['Sigmaniveau', 'Het aandeel defecten, omgezet naar een schaal'],
+            ['Cpk', 'Hoe ruim stabiele meetwaarden binnen hun grens blijven'],
           ],
           why: 'Het zijn vier manieren om hetzelfde te zeggen: haalt het proces de eis? Kies de manier die je luisteraar begrijpt. Cpk gebruik je alleen voor stabiele meetwaarden.',
         },
         {
           q: 'Je drukt een nulmeting uit als percentage binnen de eis en als DPMO. Zet de stappen in de juiste volgorde.',
           kind: 'order',
-          items: ['Controleer op de run chart dat het proces stabiel is', 'Tel hoeveel offertes binnen de eis blijven', 'Reken het percentage binnen de eis uit', 'Reken het omgekeerde om naar defecten per miljoen'],
-          why: 'Eerst moet het proces stabiel zijn, dan tel je, dan reken je het aandeel uit en het omgekeerde daarvan geeft de defecten per miljoen.',
+          items: ['Controleer op de run chart dat het proces stabiel is', 'Tel hoeveel offertes binnen de eis blijven', 'Reken het percentage binnen de eis uit', 'Reken het deel dat de eis mist om naar defecten per miljoen'],
+          why: 'Eerst moet het proces stabiel zijn, dan tel je, dan reken je het aandeel binnen de eis uit. Wat overblijft mist de eis, en dat deel geeft de defecten per miljoen.',
         },
       ],
       situation: {
@@ -2000,7 +2000,7 @@ export default {
         {
           q: 'Een leverancier noemt een veel beter cijfer over zijn prestaties dan jij meet. Je wilt uitzoeken hoe dat komt. Zet de stappen in de juiste volgorde.',
           kind: 'order',
-          items: ['De leverancier vragen hoe hij telt en waar de gegevens vandaan komen', 'Een aantal gevallen nagaan: wat gebeurde er echt', 'Op dezelfde gevallen zien waar zijn manier van tellen en de jouwe verschillen', 'De sponsor de mogelijke keuzes met hun kosten voorleggen'],
+          items: ['De leverancier vragen hoe hij telt en waar de gegevens vandaan komen', 'Een aantal gevallen nagaan: wat gebeurde er echt', 'Voor die nagegane gevallen zien waar zijn telling en de jouwe uit elkaar lopen', 'De sponsor de mogelijke keuzes met hun kosten voorleggen'],
           why: 'Eerst moet je weten wat hij telt, dan wat er echt gebeurde, daarna waar de twee manieren van tellen uit elkaar lopen. Pas dan kan de sponsor kiezen wat ermee gebeurt.',
         },
         {

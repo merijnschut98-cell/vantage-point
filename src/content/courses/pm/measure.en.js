@@ -228,8 +228,8 @@ export default {
         {
           q: 'A request takes 9 working days to get through the process, while only 3.5 hours of work go into it. At the check, 70% passes complete and accurate. What can you conclude from this? Select all that apply.',
           kind: 'all',
-          options: ['The people in the steps work too slowly', 'The work itself is less than 5% of the lead time', 'Most of the time goes to waiting between the steps', 'The check is the longest step, because the fewest pass it complete', 'Part of the requests come back from the check for repair'],
-          answers: ['The work itself is less than 5% of the lead time', 'Most of the time goes to waiting between the steps', 'Part of the requests come back from the check for repair'],
+          options: ['The people in the steps work too slowly', 'The work itself is less than 5% of the lead time', 'Most of the time goes to waiting between the steps', 'The check is the longest step, because the fewest pass it complete', 'Some of the requests still need repair at the check'],
+          answers: ['The work itself is less than 5% of the lead time', 'Most of the time goes to waiting between the steps', 'Some of the requests still need repair at the check'],
           why: '3.5 hours is under 5% of 9 working days, so the rest is waiting. With 70% passing, 3 in 10 need repair. These figures say nothing about slow people or the longest step.',
         },
       ],
@@ -267,7 +267,7 @@ export default {
       pre: [
         {
           q: 'Your project covers all requests for a new connection. There are a few types, each with its own steps. Customers complain most about one type. You want to start drawing the process. What do you decide first?',
-          options: ['Which type of request you draw, so that the drawing shows one process', 'Which department has the most steps, so you map the biggest part first', 'Which step to improve first, so the walk can start with it', 'Which complaints to answer first, so that customers see a quick response'],
+          options: ['Which type of request you draw, so that the drawing shows one process', 'Which department has the most steps, so you map the biggest part first', 'Which step to improve first, so you have a quick result', 'Which complaints to answer first, so that customers see a quick response'],
           answer: 'Which type of request you draw, so that the drawing shows one process',
           why: 'One drawing shows one flow of steps, so you first choose which type of request you follow. Improving comes after the analysis, the size of a department does not decide what you draw, and answering complaints is not drawing yet.',
         },
@@ -343,7 +343,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You can draw different kinds of overview for a process. A colleague asks what the difference is. Match each term to its description.',
+          q: 'You are going to draw a process and a colleague does not know the words you use for it. Match each word to its description.',
           kind: 'match',
           pairs: [
             ['SIPOC', 'The whole process on one page'],
@@ -469,7 +469,7 @@ export default {
         {
           q: 'You have drawn how the process runs now, before anything is improved. The sponsor wants the drawing signed and asks: “What exactly are we saying with that signature?” Which answer is correct?',
           hint: 'Think about what the people who know the work can honestly put their name to.',
-          options: ['That the map is perfect and the process can no longer be questioned by anyone in the project', 'That the improvements on the map are approved for the project', 'That the map is the property of the sponsor and goes to the board', 'That the managers involved agree this is how it runs now, with what the drawing leaves out noted'],
+          options: ['That the map is perfect and the process is no longer open to discussion', 'That the improvements on the map are approved and the sponsor carries them out next phase', 'That the map is the property of the sponsor and goes to the board', 'That the managers involved agree this is how it runs now, with what the drawing leaves out noted'],
           answer: 'That the managers involved agree this is how it runs now, with what the drawing leaves out noted',
           why: 'The signature is agreement on the starting point, not on a solution and not on perfection. That is why you note what the map leaves out. Approving improvements belongs to Analyse and Improve.',
         },
@@ -698,7 +698,7 @@ export default {
         },
         {
           q: 'You want to know how long requests take and have colleagues collect figures. Your plan only says: “Source: the system.” A colleague sees several dates per request and asks which to take. What is missing from your plan?',
-          options: ['The name of the person who checks the collector', 'An agreement on which date is the start and which date is the end', 'A longer measuring period, so that the differences between the stamps average out', 'A second source, so the numbers are measured twice'],
+          options: ['The name of the person who checks the collector', 'An agreement on which date is the start and which date is the end', 'A longer measuring period, so that the differences between the dates average out', 'A second source, so the numbers are measured twice'],
           answer: 'An agreement on which date is the start and which date is the end',
           why: 'Without that agreement each collector chooses, and the figures cannot be compared. A checker, a longer period or a second source do not remove that choice.',
         },
@@ -730,7 +730,7 @@ export default {
         {
           q: 'You measure how well the process runs now, so that later you can show what has improved. You choose the period to measure. Which choices are sensible? Select all that apply.',
           kind: 'all',
-          options: ['Lower the customer requirement to what your data show', 'Extend the period when events are few', 'Mark a storm week with the reason', 'Split the figures into ten groups when you have 200', 'Say which season is not in the period'],
+          options: ['Lower the customer requirement to what your data show', 'Extend the period when events are few', 'Mark a storm week with the reason', 'Spread 200 requests over ten types and judge the types separately', 'Say which season is not in the period'],
           answers: ['Extend the period when events are few', 'Mark a storm week with the reason', 'Say which season is not in the period'],
           why: 'When something happens rarely, you measure longer. You keep an unusual week in, with the reason, and you name a missed season. Lowering the requirement changes the problem, and many small groups leave too few figures per group.',
         },
@@ -768,8 +768,8 @@ export default {
       title: 'Measuring in a delivery project',
       pre: [
         {
-          q: 'You lead the move of family C, the heat pump requests, to a new request system. The sponsor says this is not an improvement project, so Measure can go. What do you measure anyway, before the old system is switched off?',
-          options: ['The current lead time, the share of returned requests and the reports the planners rely on', 'The expected gain of the new system, so that the business case survives the tollgate', 'The wishes of the users, so that the requirements on the new system are fixed before the design', 'The causes of today’s delays, so that the new system does not take them over'],
+          q: 'You are replacing the system that requests come into with a new one. The sponsor says this is not an improvement project, so there is no need to measure. What do you measure anyway, before the old system is switched off?',
+          options: ['The current lead time, the share of returned requests and the reports the planners rely on', 'The expected gain of the new system, so that the business case is approved', 'The wishes of the users, so that the requirements on the new system are fixed before the design', 'The causes of today’s delays, so that the new system does not take them over'],
           answer: 'The current lead time, the share of returned requests and the reports the planners rely on',
           why: 'Once the old system is off, today’s level can no longer be measured, and “at least as good as before” has no number. The business case belongs to Define, requirements to the design and causes to Analyse.',
         },
@@ -815,7 +815,7 @@ export default {
           why: 'This fixes today’s level as a number, measured the same way. “Lower than now” has no limit, 15 days is an improvement goal nobody asked for, and a feeling cannot be tested.',
         },
         {
-          q: 'After a new system goes in, there are half as many more requests in progress, and the team also finishes half as many more a week. The agreement was: a request may not take longer. What do you report?',
+          q: 'After a new system goes in, there are 50% more requests in progress, and the team also finishes 50% more a week. The agreement was: a request may not take longer. What do you report?',
           options: ['Missed: more requests are waiting, so a request now waits longer', 'Met: the team finishes more, so a request is now done sooner', 'Missed: the queue of requests grew, and a longer queue means longer', 'Met: the queue grew as fast as the pace, so the duration stayed the same'],
           answer: 'Met: the queue grew as fast as the pace, so the duration stayed the same',
           why: 'The duration is about the number in progress divided by the number finished a week. When both grow by the same amount, the duration stays the same. A longer queue or a faster team on its own says nothing.',
@@ -952,8 +952,8 @@ export default {
         },
         {
           q: 'When you sit in to measure how a team works, people often start working differently. How do you make sure your figures still show the ordinary work?',
-          options: ['Observe the people who volunteer, so they feel at ease', 'Take the best week you saw as the starting point, because it shows what is possible', 'Tell people to act normally while you observe', 'Measure long enough to get used to, and compare with older system figures'],
-          answer: 'Measure long enough to get used to, and compare with older system figures',
+          options: ['Observe the people who volunteer, so they feel at ease', 'Take the best week you saw as the starting point, because it shows what is possible', 'Tell people to act normally while you observe', 'Measure long enough for people to get used to it, and compare with older system figures'],
+          answer: 'Measure long enough for people to get used to it, and compare with older system figures',
           why: 'Attention fades with time and system data from before give an unwatched reference. Volunteers are not typical, the best week overstates normal and telling people to act normally does not make them.',
         },
       ],
@@ -970,7 +970,7 @@ export default {
           why: 'Measuring people touches their privacy. Ask for consent, collect no more than needed, rather count per team and throw personal data away afterwards.',
         },
         {
-          q: 'Next week you will sit in with a team and want to know what percentage more requests they finish then than normally. You record what is normal before the sitting in starts. Put the steps in order.',
+          q: 'Next week you will sit in with a team. You want to know how many percent more requests they finish while you watch than normally. You record what is normal beforehand. Put the steps in order.',
           kind: 'order',
           items: ['Take the weekly average from the system for earlier weeks', 'Count the weekly average in the weeks you sit in', 'Subtract the system average from the observed average', 'Divide the difference by the system average'],
           why: 'First you record the normal level, then you count while sitting in, then you take the difference and divide it by the normal level. With 40 normally and 47 while you watch, that is 7 of 40: 17.5%.',
@@ -1088,7 +1088,7 @@ export default {
           pairs: [
             ['Lead time', 'The elapsed time from coming in to leaving'],
             ['Process time', 'The time someone really works on the item'],
-            ['Waiting time', 'The difference between those two: the time the item lies still'],
+            ['Waiting time', 'Lead time minus process time: the time the item lies still'],
             ['Touch time', 'Another word for process time'],
           ],
           why: 'Lead time counts everything, process time (also called touch time) only the work. The difference is waiting time.',
@@ -1468,7 +1468,7 @@ export default {
         },
         {
           q: 'A planning team is judged on how full its diaries are: the percentage of hours busy. Your improvement leaves less work waiting, so planners sometimes have nothing to do. What do you do before you start measuring?',
-          options: ['Ask the sponsor to set that assessment aside during the project', 'Leave the KPI out of the baseline, since the project is about flow', 'Add a utilisation target to the plan, so that the team keeps its score and has no reason to resist', 'Agree a fitting target with the team’s manager and the controller beforehand'],
+          options: ['Ask the sponsor to set that assessment aside during the project', 'Leave the KPI out of the baseline, since the project is about flow', 'Add a utilisation target to the plan, so that the team keeps its good score', 'Agree a fitting target with the team’s manager and the controller beforehand'],
           answer: 'Agree a fitting target with the team’s manager and the controller beforehand',
           why: 'A team defends the figure it is judged on. So agree a fitting measure with its manager and the controller in advance. Setting it aside causes resistance, ignoring it postpones the fight and a utilisation target works against your improvement.',
         },
@@ -1578,8 +1578,8 @@ export default {
         },
         {
           q: 'Before you trust figures from the system, you check for ten quotes whether the dates are right. Four are off by a few hours, some earlier and some later. A quote takes weeks. What do you do with the figures?',
-          options: ['Keep it and note the errors, since they barely move a figure counted in weeks', 'Keep them without a note, since ten quotes cannot show an error', 'Collect weeks of new data by hand, since four wrong records in ten is too many', 'Shift it by the average gap, since that takes the errors out of the figures'],
-          answer: 'Keep it and note the errors, since they barely move a figure counted in weeks',
+          options: ['Keep them and note the errors, since they barely move a figure counted in weeks', 'Keep them without a note, since ten quotes cannot show an error', 'Collect weeks of new data by hand, since four wrong records in ten is too many', 'Shift them by the average gap, since that takes the errors out of the figures'],
+          answer: 'Keep them and note the errors, since they barely move a figure counted in weeks',
           why: 'The errors are small and go both ways, so they hardly change the result. You still write them down. Shifting fits errors that lean one way, and new collection fits data that cannot be used.',
           hint: 'Think about what these errors do to the average of the ten.',
         },
@@ -1606,8 +1606,8 @@ export default {
         {
           q: 'You want to measure how long something takes now with dates from the system. First you check whether those dates match reality. What do you do then? Select all that apply.',
           kind: 'all',
-          options: ['Spend a week cleaning up the data in the system', 'Take ten cases from the data', 'Checking with the people or documents when the work was really done', 'Have the system calculate the average again', 'Counting how many records are wrong and in which direction'],
-          answers: ['Take ten cases from the data', 'Checking with the people or documents when the work was really done', 'Counting how many records are wrong and in which direction'],
+          options: ['Spend a week cleaning up the data in the system', 'Take ten cases from the data', 'Check with the people or documents when the work was really done', 'Have the system calculate the average again', 'Count how many records are wrong and in which direction'],
+          answers: ['Take ten cases from the data', 'Check with the people or documents when the work was really done', 'Count how many records are wrong and in which direction'],
           why: 'You pick a few cases, lay them next to what really happened and count the errors and whether they are too early or too late. Cleaning up or recalculating does not tell you whether the dates are right.',
         },
       ],
@@ -1859,8 +1859,8 @@ export default {
         },
         {
           q: 'Most quotes are ready quickly, but a few take very long. The requirement is: within 10 days. You want to record how good the process is now. Which measure fits best?',
-          options: ['A measure for bell-shaped spread (Cpk), because time is a measured value', 'The percentage ready within 10 days, converted if you wish', 'The average time, because those few long quotes count for little', 'No measure, because such a skewed spread cannot be measured well'],
-          answer: 'The percentage ready within 10 days, converted if you wish',
+          options: ['A measure for bell-shaped spread (Cpk), because time is a measured value', 'The percentage within 10 days, because that works for any spread', 'The average time, because those few long quotes count for little', 'No measure, because such a skewed spread cannot be measured well'],
+          answer: 'The percentage within 10 days, because that works for any spread',
           why: 'A percentage within the requirement works for any distribution and everyone understands it. You can convert it to a sigma level. Cpk fits a roughly bell-shaped spread, and an average hides exactly the late quotes.',
         },
       ],
@@ -1871,16 +1871,16 @@ export default {
           pairs: [
             ['Capability', 'How often the process meets the customer requirement'],
             ['DPMO', 'Defects per million opportunities'],
-            ['Sigma level', 'The same share of defects on a scale'],
-            ['Cpk', 'Measure for stable measured values against their limit'],
+            ['Sigma level', 'The share of defects, turned into a scale'],
+            ['Cpk', 'How comfortably stable measured values stay within their limit'],
           ],
           why: 'These are four ways of saying the same thing: does the process meet the requirement? Choose the way your listener understands. You use Cpk only for stable measured values.',
         },
         {
           q: 'You express a baseline as a percentage within the requirement and as DPMO. Put the steps in the right order.',
           kind: 'order',
-          items: ['Check on the run chart that the process is stable', 'Count how many quotes stay within the requirement', 'Work out the percentage within the requirement', 'Convert the opposite to defects per million'],
-          why: 'First the process must be stable, then you count, then you work out the share and its opposite gives the defects per million.',
+          items: ['Check on the run chart that the process is stable', 'Count how many quotes stay within the requirement', 'Work out the percentage within the requirement', 'Convert the share that misses the requirement to defects per million'],
+          why: 'First the process must be stable, then you count, then you work out the share within the requirement. The rest misses it, and that share gives the defects per million.',
         },
       ],
       situation: {
@@ -1991,8 +1991,8 @@ export default {
         },
         {
           q: 'When you recorded how things were before your project, you noted for each figure the source, who checked it and what you adjusted. Months later the controller doubts your result. What use are those notes?',
-          options: ['Proof that your figures are correct, which closes the discussion', 'The controller’s agreement in advance, so that nothing in the baseline can be disputed later', 'A reason to refuse changes to your figures, even honest corrections', 'A way to show how the numbers were made and corrected, so the claim can be checked'],
-          answer: 'A way to show how the numbers were made and corrected, so the claim can be checked',
+          options: ['Proof that your figures are correct, which closes the discussion', 'The controller’s agreement in advance, so that nothing can be disputed later', 'A reason to refuse changes to your figures, even honest corrections', 'A way to trace where the numbers came from and how they were corrected'],
+          answer: 'A way to trace where the numbers came from and how they were corrected',
           why: 'Someone who doubts can follow step by step how you arrived at your figures. That does not prove they are right and does not rule out honest corrections, and it is not the controller’s agreement either.',
         },
       ],
@@ -2000,7 +2000,7 @@ export default {
         {
           q: 'A supplier reports a much better figure about its performance than you measure. You want to find out why. Put the steps in the right order.',
           kind: 'order',
-          items: ['Ask the supplier how they count and where the data come from', 'Check a number of cases: what really happened', 'On the same cases, see where their way of counting and yours differ', 'Put the possible choices with their cost to the sponsor'],
+          items: ['Ask the supplier how they count and where the data come from', 'Check a number of cases: what really happened', 'For those checked cases, see where their count and yours part', 'Put the possible choices with their cost to the sponsor'],
           why: 'First you need to know what they count, then what really happened, then where the two ways of counting part. Only then can the sponsor choose what to do about it.',
         },
         {
