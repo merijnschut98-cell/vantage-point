@@ -30,6 +30,8 @@ export function depthOf(app, root, doc) {
   else if ((screen === 'round' || screen === 'feedback') && app.lessonRound && app.lessonRound.back) n = LESSON_ROUND;
   else n = Object.hasOwn(DEPTH, screen) ? DEPTH[screen] : 2;
   if (screen === 'lesson' && root.querySelector('.reel-on')) n += 1;
+  // A theme card left turned on a subject page: what is opened from there lies one deeper, so back comes through it.
+  if (screen !== 'home' && n >= 2 && app.subjectView && app.subjectView.theme && app.subjectView.subject === app.subject) n += 1;
   if (step) n += Math.max(0, Math.min(5, Math.trunc(Number(step.getAttribute('data-step'))) || 0));
   return n + overlays(doc).length + (fullFigure(doc) ? 1 : 0);
 }

@@ -144,7 +144,7 @@ export default {
           ],
           answer: '“Walk me through an order from last week that got stuck.”',
           close: '“What have you already tried to fix this, and what did it cost?”',
-          why: 'A concrete recent case shows the real mechanism, not the opinion. “What have you tried” is also good and wins when you already know the mechanism but not the history; the two dashboard questions already follow his chosen solution.',
+          why: 'One order that really got stuck shows where it goes wrong. If you ask about the dashboard, you already follow his solution. Asking what they have tried is better when you know where it gets stuck, but not what failed before.',
         },
         {
           q: 'The plant manager insists on a planning tool. You have no data yet on where the delay sits. What is the best reaction?',
@@ -169,7 +169,7 @@ export default {
           why: 'A problem without a size cannot be prioritised or weighed against a project. It is not about your rate, blame or persuading: it is a sum that shows whether it is worth it.',
         },
         {
-          q: 'A plant manager names the OEE of a line: 58%. Match each loss to what it means.',
+          q: 'The OEE of a production line is 58%. So the line makes just 58% of the good products it could make. The rest is lost in four ways. Match each loss to what happens.',
           kind: 'match',
           pairs: [
             ['Breakdown', 'The machine stands still because of a defect'],
@@ -177,10 +177,10 @@ export default {
             ['Running slowly', 'The machine runs below its full speed'],
             ['Scrap', 'Products are rejected and do not count'],
           ],
-          why: 'Each loss takes time or good products out of the OEE. They each have a different cause, so you separate them before you choose an approach.',
+          why: 'Each loss needs a different approach. Better maintenance helps against breakdowns, better preparation against long changeovers. That is why you first find out which loss is biggest, before you choose something.',
         },
         {
-          q: 'A manager says: “We need a new dashboard.” Which replies treat his idea as a hypothesis? Select all that apply.',
+          q: 'A manager says: “We need a new dashboard.” You do not know yet whether that solves his problem. Which replies take his idea seriously and also find out whether it is right? Select all that apply.',
           kind: 'all',
           options: [
             '“A dashboard may be part of it; may I first see where it gets stuck?”',
@@ -189,7 +189,7 @@ export default {
             '“Fine, build the dashboard and we will see later.”',
           ],
           answers: ['“A dashboard may be part of it; may I first see where it gets stuck?”', '“Let us check with data in a few weeks whether it helps.”'],
-          why: 'You take a hypothesis seriously and test it with data. A flat no puts the manager on the defensive, and building at once tests nothing.',
+          why: 'You say neither yes nor no, but check whether his idea works. An idea you still have to test is called a hypothesis. If you say no at once, he will defend himself. If you build at once, you find out afterwards whether it helped.',
         },
       ],
       situation: {
@@ -244,7 +244,7 @@ export default {
       title: 'The first conversation',
       pre: [
         {
-          q: 'You meet a production manager for an hour in a first talk about a possible project. How much of the time do you let him speak?',
+          q: 'You meet a production manager for the first time, for an hour, about a possible project. You do not know his situation yet, and you want to be sure you understand him well. How much of the time do you let him speak?',
           options: [
             'About half, so it stays a conversation',
             'About three quarters, with your summary at the end',
@@ -252,7 +252,7 @@ export default {
             'About a quarter, because you must explain the structure of the talk',
           ],
           answer: 'About three quarters, with your summary at the end',
-          why: 'You learn by listening: aim for 70 to 80% of the talking time for the client. At half you hear too little; at 90% he gets no summary back to correct.',
+          why: 'You come for his story, so he does most of the talking: about 70 to 80% of the time. You need the rest to ask further and to sum up. If you misunderstood something, he can correct you.',
         },
       ],
       parts: [
@@ -360,28 +360,28 @@ export default {
           why: 'People correct a wrong summary far more easily than they volunteer the whole story; the real point sits in that correction. Trust and hypotheses come afterwards.',
         },
         {
-          q: 'You talk to an asset manager for the first time. After fifteen minutes he still gives short answers and says: “It is all in the report.” What do you do?',
+          q: 'You talk to an asset manager for the first time about an improvement project. He keeps giving short answers. After fifteen minutes he says: “There was a consultant here last year too. It is all in his report.” What do you do?',
           options: [
             'Go through the report together with him, page by page',
             'Switch to yes/no questions, so that you have the facts fast',
             'Wrap up the talk and book a new moment with him',
-            'Say calmly that you notice it and ask how the last project went',
+            'Say calmly that you notice it and ask how it went last year',
           ],
-          answer: 'Say calmly that you notice it and ask how the last project went',
-          why: 'Someone who shuts down like this has often been through an earlier project that led nowhere. If you ask about it, he can tell that story. The report or yes/no questions make the talk feel even more like an interrogation.',
+          answer: 'Say calmly that you notice it and ask how it went last year',
+          why: 'He has told his story before, and perhaps nothing was done with it. If you ask about that, you hear what is bothering him. The report or yes/no questions make it feel even more like an interrogation.',
         },
         {
           kind: 'best',
-          q: 'You ask a client an open question. He gives a short answer and goes quiet. The silence has lasted a few seconds. What is the best reaction?',
+          q: 'You ask a client an open question. He gives a short answer and goes quiet. You notice that you want to fill the silence. What is the best reaction?',
           options: [
-            'Wait three beats; the key sentence often comes then',
+            'Wait a little longer; the key sentence often comes then',
             'Fill the silence with a short experience of your own',
             'Ask a new open question at once to keep the pace',
             'Paraphrase his answer so he knows you understood',
           ],
-          answer: 'Wait three beats; the key sentence often comes then',
+          answer: 'Wait a little longer; the key sentence often comes then',
           close: 'Paraphrase his answer so he knows you understood',
-          why: 'People fill a silence themselves, often with the most important thing. That is the S of silence in MORE PIES, a list of listening techniques. Summing up his answer is also strong, and wins when it was long or complicated and you want to check that you have it right.',
+          why: 'Someone who is quiet is often still thinking. If you wait a moment, he usually goes on by himself, and often about what really matters. Summing up his answer is better when it was long or complicated and you want to know whether you understand it.',
         },
         {
           q: 'Your first talk with a client is almost over. He has told you the problem in his own words. What do you still need now to be able to move on?',
@@ -577,15 +577,15 @@ export default {
       said: 'What you hear in projects: “The problem is simply that we don’t have a good system.” That isn’t a problem; it’s a solution in disguise.',
       recall: [
         {
-          q: 'A team lead writes in the proposal: “In May line 2 missed the daily plan on 8 of 20 working days, because of the poorly trained night shift.” What do you do with that sentence?',
+          q: 'A team lead describes the problem you are going to investigate: “In May line 2 missed the daily plan on 8 of 20 working days, because of the poorly trained night shift.” What do you do with that sentence?',
           options: [
             'Nothing: it says what, where, when and how much, so it is done',
-            'Delete the cause and add the standard',
-            'Add the standard and keep the cause as context',
+            'Delete the cause and add how many missed days are normal',
+            'Add how many missed days are normal, and keep the cause',
             'Keep the cause if data confirms it',
           ],
-          answer: 'Delete the cause and add the standard',
-          why: 'A cause does not belong in the problem statement, even if it looks true: everyone sets out to prove that cause and the investigation is closed before it starts. With the standard added the sentence can be checked.',
+          answer: 'Delete the cause and add how many missed days are normal',
+          why: 'The investigation has yet to start. If a cause is already there, everyone sets out to prove it and nobody looks further. Even a cause that proves right later belongs to the outcome, not to the problem. With the normal number added you see how bad 8 days is.',
         },
         {
           q: 'In April 42 of 150 orders left late, 12 of them because a carrier did not show up. The standard is at most 7% late, across the orders. By how many percentage points is the factory above the standard?',
@@ -600,16 +600,16 @@ export default {
         },
         {
           kind: 'best',
-          q: 'On line 4 scrap occurs only in the night shift and only since May. What is the best first step to make the problem smaller?',
+          q: 'On line 4 scrap occurs only in the night shift, and only since May. You have the scrap figures for all lines, shifts and weeks. What is the best first step to make the problem smaller?',
           options: [
-            'Start 5 Whys at the scrap itself',
+            'Ask “why?” five times, starting with the scrap itself',
             'An issue tree with scrap, speed and breakdowns as branches',
-            'A gemba walk in the night shift to see for yourself what is different',
-            'An is/is-not analysis of the scrap data per line, shift and week',
+            'Join line 4 for a night to see for yourself what is different',
+            'Compare in those figures where it does and does not go wrong',
           ],
-          answer: 'An is/is-not analysis of the scrap data per line, shift and week',
-          close: 'A gemba walk in the night shift to see for yourself what is different',
-          why: 'An is/is-not analysis sets side by side where it does and does not happen, using data that already exists; the difference is your clue. A night-shift gemba walk is also good and wins when no data per shift exists; 5 Whys already seeks a cause before the problem is small.',
+          answer: 'Compare in those figures where it does and does not go wrong',
+          close: 'Join line 4 for a night to see for yourself what is different',
+          why: 'Such a comparison is called is/is-not. What is different about the places where it goes wrong is your first clue. Joining a night shift is better when you have no figures per shift. You ask why once you know where to look.',
         },
         {
           q: 'A shift lead runs 5 Whys on a scrap problem and ends at “the operator did not follow the instruction”. He wants to put that in the problem statement. What do you say?',
@@ -620,7 +620,7 @@ export default {
             'The method comes from the car industry and so does not really fit a scrap problem in your own factory',
           ],
           answer: 'One chain of possible causes: check the steps with data and keep it out of the problem statement',
-          why: 'The critique of 5 Whys is that it often gives one cause chain while several are at play. Use it as a conversation technique, not as proof, and keep a cause out of the problem statement.',
+          why: 'With 5 Whys you follow one trail, while often several causes are at play. So check in the data whether each step is right. The problem statement just says what goes wrong, otherwise nobody looks further than the operator.',
         },
         {
           q: 'Which of these sentences quietly contain a cause or solution instead of only the problem? Select all that apply.',
@@ -640,15 +640,15 @@ export default {
           why: 'A missing dashboard and stricter checks are solutions, and “because of the night shift” is a cause. The two sentences with counts and a time only describe what goes wrong.',
         },
         {
-          q: 'Match each tool to what you do with it.',
+          q: 'Something goes wrong on a production line and you find out what is going on. Match each tool to what you do with it.',
           kind: 'match',
           pairs: [
             ['Gemba', 'Looking at the place where it happens'],
             ['5 Whys', 'Asking “why?” again at every answer'],
             ['Is/is-not', 'Setting side by side where it does and does not occur'],
-            ['Problem statement', 'What, where, when and how much, with no cause'],
+            ['Problem statement', 'Writing down what, where, when and how much, with no cause'],
           ],
-          why: 'Gemba gives the facts, the problem statement fixes them, is/is-not makes the problem smaller and 5 Whys looks for the chain of possible causes.',
+          why: 'On the spot you collect facts, and in the problem statement you write them down. By comparing where it does and does not go wrong, you know where to look. After that you keep asking about possible causes.',
         },
       ],
       situation: {
@@ -699,7 +699,7 @@ export default {
       title: 'Working with hypotheses',
       pre: [
         {
-          q: 'At a metal stamping company the OEE is 58%. You have two weeks for a diagnosis and no data yet. What is the smartest start?',
+          q: 'A production line makes just 58% of what it could make. You have two weeks to find out why, and you have no data yet. What is the smartest start?',
           options: [
             'First collect the stop data of the entire past year and then see what stands out',
             'Interview the shift leads one by one before you look at data',
@@ -707,7 +707,7 @@ export default {
             'Write down a few suspicions and ask for data that could disprove them',
           ],
           answer: 'Write down a few suspicions and ask for data that could disprove them',
-          why: 'Searching with a direction fits two weeks: a suspicion steers your data request. Collecting everything or talking to everyone takes months and gives a pile of data without a conclusion.',
+          why: 'With a suspicion you know which data you need, and which you do not. That fits in two weeks. If the suspicion turns out wrong, you know that quickly too. If you first collect everything, the time is up before you can say anything.',
         },
       ],
       parts: [
@@ -803,7 +803,7 @@ export default {
       said: 'What you hear in projects: “We have plenty of data, we just don’t know what it says.” Usually that means: nobody asked a question first.',
       recall: [
         {
-          q: 'A line makes just 58% of what it could make. A colleague divides the loss into three groups: breakdowns, machine problems and changeovers. What is wrong with that division?',
+          q: 'A line makes just 58% of what it could make: it often stands still, runs too slowly and makes scrap. A colleague divides that loss into breakdowns, machine problems and changeovers. What is wrong with that division?',
           options: [
             'The groups are not in order of size, with the largest loss at the top',
             'Breakdowns and machine problems overlap, and speed and quality are missing',
@@ -811,7 +811,7 @@ export default {
             'Changeovers belong in the group breakdowns, since the machine stops then too',
           ],
           answer: 'Breakdowns and machine problems overlap, and speed and quality are missing',
-          why: 'A good division has no overlap and together covers the whole loss (MECE). A breakdown often is a machine problem, so you count it twice. And a line that runs slowly or makes scrap fits nowhere now. Order and names come later.',
+          why: 'A breakdown is often a machine problem too, so you count it twice. For running too slowly and scrap there is no group at all. So you do not know where most of the loss sits. The order and the names come later.',
         },
         {
           q: 'Line 5 reaches 62% OEE and so loses 38 points: 14 through breakdowns, 10 through running slow, 9 through changeovers and 5 through scrap. You tackle the two biggest. About what percentage of the loss is that?',
@@ -863,7 +863,7 @@ export default {
           kind: 'order',
           items: [
             'Write down your hunch',
-            'Divide the loss into groups that do not overlap',
+            'Divide the loss you suspect into groups that do not overlap',
             'Choose the groups with the most loss',
             'Request data per group, with a name and a date',
           ],
@@ -1057,10 +1057,10 @@ export default {
             'Send his shift an extra invitation with the sponsor’s name on it',
           ],
           answer: 'Ask him what it would need to look like to work for his shift',
-          why: 'Escalating is not the first step: go and ask first what it would take to make it work for his team. Only for a truly blocked decision do you go to the sponsor, and then you tell him beforehand.',
+          why: 'There is often a reason: too few people, or a busy week. If you ask about it, you can look together for something that does fit. The sponsor comes in when you really cannot work it out, and then you tell the shift leader first.',
         },
         {
-          q: 'After the intake your stakeholder map holds only names from the org chart. Which question gets you the missing blockers fastest?',
+          q: 'You list the people who have influence on your project. It now holds only names from the org chart. You are still missing who may cause delay later. Which question to your client gets you those names fastest?',
           options: [
             '“Who can stop this, even without saying so out loud?”',
             '“Who holds the most senior position in the org chart?”',
@@ -1068,7 +1068,7 @@ export default {
             '“Who would most like to support this project?”',
           ],
           answer: '“Who can stop this, even without saying so out loud?”',
-          why: 'The real power often is not on the org chart: asking who can stop it often earns a smile and a name, which you speak to this week. The other questions return the names you already know.',
+          why: 'People who can stop something are often not high on the org chart. It may be a planner, or someone the whole shift listens to. Your client usually has a name straight away. The other questions give you names you already have, or people who are already in favour.',
         },
         {
           q: 'Match each role in a project to what that role means.',
@@ -1077,12 +1077,12 @@ export default {
             ['Sponsor', 'Owns the budget and the result, can decide'],
             ['Process owner', 'Runs the process and has to live with the change'],
             ['Users', 'People whose work changes'],
-            ['Blockers', 'People whose interest, power or time is affected'],
+            ['Blockers', 'People who lose something by it and can hold it back'],
           ],
           why: 'Each role has its own stake in the project. The sponsor decides, the process owner lives with it, users feel it in their work and blockers can stall it.',
         },
         {
-          q: 'You make the stakeholder map for a project that changes the planning. Whom do you also put on it, even though he is not high on the org chart? Select all that apply.',
+          q: 'Your project changes how a plant plans its work. You list the people who have influence on the project. Whom do you also put on it, even though they are not high on the org chart? Select all that apply.',
           kind: 'all',
           options: [
             'The director of the department that pays for the project',
@@ -1091,7 +1091,7 @@ export default {
             'The union representative of the shift',
           ],
           answers: ['The planner whom colleagues often ask for advice', 'The union representative of the shift'],
-          why: 'Real influence often sits with those whom others ask for advice or who speak for them. The director is already on the org chart and the intern has little influence.',
+          why: 'If everyone asks the planner for advice, they also listen when he dislikes the project. The union representative speaks for the shift. The director is already high on the org chart, and few people listen to an intern.',
         },
       ],
       situation: {
@@ -1255,15 +1255,15 @@ export default {
       said: 'What you hear in projects: “Nice that you’re here. Let’s see if you’re still here in three months.”',
       recall: [
         {
-          q: 'In week 4 a consultant has scored three quick wins, but no data plan, roles or meeting rhythm yet. The sponsor is happy. What is the risk?',
+          q: 'In four weeks a consultant has made three quick improvements, and the sponsor is happy. But nothing has been measured yet, no tasks have been divided and there is no regular meeting. What is the risk?',
           options: [
-            'The quick wins turn out more expensive than the sponsor expects because the foundations later cost double work',
-            'The operators lose interest because they see nothing happening for six weeks',
+            'The improvements turn out more expensive than the sponsor expects, because double work is needed later',
+            'The operators lose interest because they see nothing happening for weeks',
             'The result does not last and nobody can later show that it worked',
-            'The sponsor then no longer wants foundations, because he already sees results',
+            'The sponsor then no longer wants measurements and agreements, because he already sees results',
           ],
           answer: 'The result does not last and nobody can later show that it worked',
-          why: 'Quick wins without foundations turn into a show: there is no measurement to prove the effect and no rhythm to hold it. Operators losing interest is the risk of the opposite, foundations alone.',
+          why: 'Without a measurement you cannot prove that things got better. And if nobody keeps track, everyone is back to the old way of working after a few weeks. Operators lose interest when you do nothing but measure and meet, and they see nothing improve.',
         },
         {
           q: 'An operator says: “We tried this in 2019 too and it failed.” What is the best answer?',
@@ -1296,7 +1296,7 @@ export default {
             'Drop the meeting in weeks without a problem, so it does not become tedious',
           ],
           answer: 'A fixed day and time with a fixed agenda: progress, what is stuck, which decisions are needed',
-          why: 'Fixed time and agenda make problems visible in week three instead of month four. More people, slides or a problem-driven meeting dilutes the rhythm.',
+          why: 'With a fixed time and agenda he hears every week what is stuck, and you can act before it gets big. If you skip the quiet weeks, you hear about problems late. More people or slides make the meeting longer, not clearer.',
         },
         {
           q: 'Which things help build trust in the first weeks? Select all that apply.',
@@ -1318,7 +1318,7 @@ export default {
             ['Stand-up', 'A quarter of an hour standing: what is done, what is stuck'],
             ['Steering group', 'Monthly: the sponsor checks progress and decides'],
           ],
-          why: 'Each meeting has its own circle and its own purpose: the manager for the process, the team for the daily work and the sponsor for decisions.',
+          why: 'The process owner wants to know how his process is doing, the team what is in the way today and the sponsor what he has to decide. If you do that in one meeting, everyone sits there for nothing part of the time.',
         },
       ],
       situation: {
@@ -1373,15 +1373,15 @@ export default {
       title: 'Agreements with the sponsor',
       pre: [
         {
-          q: 'The production manager says: “My people are fully booked, you do the groundwork.” According to Peter Block, who is responsible for the change succeeding?',
+          q: '“My people are fully booked, you do the work,” says the production manager. You know how to handle a change like this. He is the boss of the people who will have to work differently. How is the responsibility for the change best divided?',
           options: [
-            'Client and consultant, half each',
+            'Client and consultant, half each, with their own part',
             'Mainly the client, because it is his organisation',
             'Mainly the consultant, because he is paid to solve it',
             'The steering group, because it decides on the project',
           ],
-          answer: 'Client and consultant, half each',
-          why: 'With Block responsibility is fifty-fifty: the client owns the change, the consultant owns his part of the work. If the consultant takes it all, nothing changes when he leaves.',
+          answer: 'Client and consultant, half each, with their own part',
+          why: 'You are responsible for good advice and your own work, he for what changes among his people. Consultant Peter Block calls that fifty-fifty. If one side does it all, it collapses once you have left, or never gets going.',
         },
       ],
       parts: [
@@ -1521,7 +1521,7 @@ export default {
             'The project takes longer because the consultant has to do everything himself',
           ],
           answer: 'What the consultant changes by himself disappears when he leaves',
-          why: 'Responsibility is fifty-fifty: the change has to be carried by the client’s own people. If the consultant does it alone, nothing changes when he leaves.',
+          why: 'The client’s people then have not done it themselves. They do not really know why it has to change and who keeps it up. Once the consultant has left, they go back to how it was. That is why the client always does part of the work.',
         },
         {
           q: 'At the start of a project you do “contracting” with the sponsor, as consultant Peter Block calls it. What do you do in that talk? Select all that apply.',
@@ -1536,32 +1536,32 @@ export default {
           why: 'Contracting is about the work and about the cooperation, and you come back to it later when something changes. A quote with a signature settles the price, not how you deal with each other.',
         },
         {
-          q: 'You are a junior at a large consultancy. A partner, one of the owners, has sold a project that you will do. Who should make the agreements with the client about your work? Select all that apply.',
+          q: 'You are a junior at a large consultancy. A partner, one of the owners, has sold a project that you will do. How do you make sure there are good agreements with the client about your work? Select all that apply.',
           kind: 'all',
           options: [
-            'According to consultant Peter Block you do that yourself, with your own contact',
-            'In a large firm the junior arranges the whole contract with the client',
-            'If you cannot do that yourself, you discuss it with your manager and your contact',
-            'The partner agrees it; you do not need to know about it',
+            'You make them yourself with the person at the client you will work with',
+            'As the junior you arrange the whole contract with the client, price included',
+            'If you cannot do that yourself, you discuss them with your manager and that person',
+            'You leave it to the partner; you do not need to know about it',
           ],
           answers: [
-            'According to consultant Peter Block you do that yourself, with your own contact',
-            'If you cannot do that yourself, you discuss it with your manager and your contact',
+            'You make them yourself with the person at the client you will work with',
+            'If you cannot do that yourself, you discuss them with your manager and that person',
           ],
-          why: 'According to Block you make agreements with the person you work with. In a large firm that is not always possible, and then you discuss your wishes and offer with your manager and your contact. If you know of nothing, you do not feel bound either.',
+          why: 'People who say themselves what they need and what they deliver also feel bound by that agreement. That is how consultant Peter Block sees it. In a large firm it is not always possible, and then it goes through your manager. The price and the contract are for the partner.',
         },
       ],
       practice: [
         {
-          q: 'You are going to agree with the sponsor how you will do a project together. You start with your own side of the agreement. Put the steps of that talk in the right order.',
+          q: 'You are going to agree with the sponsor how you will do a project together. You start with what you need from him. Put the steps of that talk in the right order.',
           kind: 'order',
           items: [
             'Say what you need from the client',
-            'Say what you offer yourself',
-            'Ask the sponsor what he wants from you',
-            'Discuss what happens if an agreement is not kept',
+            'Say what you give in return for that',
+            'Ask what else the sponsor wants from you',
+            'Discuss what happens if someone does not keep these agreements',
           ],
-          why: 'First you lay down your wants and offers, then you ask the sponsor the same, and after that you discuss the hard things. That makes it an agreement instead of an order.',
+          why: 'If you first put down your own request and offer, the sponsor has something to respond to. Then it is his turn, because an agreement comes from two sides. Once it is all on the table, you can discuss what happens if things go wrong.',
         },
       ],
       situation: {
@@ -1727,15 +1727,15 @@ export default {
           why: 'Kotter calls that a coalition: a few people who together have power, know the work and are trusted. Think of the head of maintenance and a shift leader. A large group is hard to steer, and the works council has a role of its own.',
         },
         {
-          q: 'The plant manager wants to take a decision on a major organisational change in the MT in three weeks. When do you ask the works council for advice under the WOR?',
+          q: 'In three weeks the plant manager wants to decide with the management team on a major change to the organisation. By Dutch law the works council may give advice on that. When do you ask for that advice?',
           options: [
-            'Now, as an intended decision, while the advice can still materially influence it',
-            'After the MT decision, so the council can explain it to its constituents',
+            'Now, while it is still a plan, so that the advice can still change the decision',
+            'After the management team’s decision, so the council can explain it to its constituents',
             'At a change of working and rest times, because that is where the right of consent applies',
             'When the council itself asks for it, because then it is motivated',
           ],
-          answer: 'Now, as an intended decision, while the advice can still materially influence it',
-          why: 'The advice must be asked while it can still have a material influence on the decision (art. 25 para 2). An MT decision as an intended decision leaves that room; asking afterwards does not.',
+          answer: 'Now, while it is still a plan, so that the advice can still change the decision',
+          why: 'The law (WOR, article 25) says the advice must still be able to really influence the decision. If you ask afterwards, the outcome is already fixed. On working and rest hours it goes further: there the council has to consent.',
         },
         {
           q: 'You want to know who people on the floor really listen to. The org chart, the drawing of who reports to whom, does not show that. How do you find out?',
@@ -1772,14 +1772,14 @@ export default {
           why: 'A plan needs people who keep it upright, also when the sponsor is not there. If he can name nobody, that is the first job. In practice Kotter’s steps run through each other.',
         },
         {
-          q: 'Match each right of the OR to when it applies.',
+          q: 'The Dutch works council (OR) speaks for the staff and has a number of legal rights when things change. Match each right, and the Enterprise Chamber, to when it applies.',
           kind: 'match',
           pairs: [
             ['Right of advice', 'On a major change to the organisation'],
             ['Right of consent', 'On working and rest hours'],
             ['Enterprise Chamber', 'Appeal if the OR was not asked in time'],
           ],
-          why: 'The right of advice applies to a big change, consent to working and rest hours. The Enterprise Chamber is where the OR can go if it was asked too late.',
+          why: 'With advice the OR has a say, but management decides. On working and rest hours management needs a yes from the OR. If it asks for advice too late, the OR can go to the Enterprise Chamber, a court for this kind of case.',
         },
       ],
       situation: {
@@ -1827,15 +1827,15 @@ export default {
       title: 'Defining done',
       pre: [
         {
-          q: 'Which of these project goals is usable?',
+          q: 'At the end of your project you want to be able to check whether it worked. Which project goal is usable for that?',
           options: [
             'Bring downtime on line 3 down considerably and keep the shifts happy, so the plan stays achievable',
-            'Introduce a new MES that records the downtime on line 3',
+            'Introduce a new production system that records the downtime on line 3',
             'Bring unplanned downtime on line 3 down from 14 to 8 hours a week by 1 April',
             'Map the stop log of line 3 and improve the downtime',
           ],
           answer: 'Bring unplanned downtime on line 3 down from 14 to 8 hours a week by 1 April',
-          why: 'A usable goal goes from X to Y by a date. The others are a wish (considerably), a solution (a tool) or an activity (mapping), with no measurable difference.',
+          why: 'With a number for now, a number for later and a date, anyone can check whether it worked. “Considerably” means something different to everyone. And introducing a system can succeed while the downtime stays the same.',
         },
       ],
       parts: [
@@ -1977,22 +1977,22 @@ export default {
           why: 'Without a measured starting value every result gets disputed. If the data does not exist, measuring for two weeks is your first deliverable; an estimate or a benchmark from another plant is not a baseline.',
         },
         {
-          q: 'A project must shorten the downtime on line 3. Which things go on the list of what is out of scope? Select all that apply.',
+          q: 'Your project must shorten the downtime on line 3. What is not needed for that goes on an “out of scope” list, so that nobody counts on it later. What belongs on that list? Select all that apply.',
           kind: 'all',
-          options: ['The line 3 stop log', 'Lines 1 and 2', 'A new ERP system', 'The shift patterns'],
-          answers: ['Lines 1 and 2', 'A new ERP system', 'The shift patterns'],
-          why: 'Out of scope go the things people will probably bring up: other lines, a new system, the rosters. The stop log of line 3 is the work itself.',
+          options: ['Measuring the downtime on line 3', 'Improving lines 1 and 2', 'Introducing a new ERP system', 'Changing the shift patterns'],
+          answers: ['Improving lines 1 and 2', 'Introducing a new ERP system', 'Changing the shift patterns'],
+          why: 'Without measuring line 3 you do not know whether downtime gets shorter, so that is part of the work. The other three are projects in themselves. People will probably ask about them, and then it helps that it is already on paper.',
         },
         {
-          q: 'At the start you fix when a project is done. You first complete the goal with its numbers, then you arrange the rest. Put these in the right order.',
+          q: 'You agree with the sponsor when your project is done. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Write the goal in one sentence: from X to Y by when, measured how',
-            'Measure what X is now, so that the sentence has a starting number',
-            'Write down what is in and out of scope',
-            'Agree who accepts or rejects the result, and on what evidence',
+            'Write the goal in one sentence: what must improve, how much and by when',
+            'Measure how it is now, so that the sentence has a starting number too',
+            'Decide which work that goal needs, and what is out of scope',
+            'Agree who approves the result of that work, and on what evidence',
           ],
-          why: 'First the goal, then the starting number you measure against, then the borders of the work, and last who signs and on what evidence. That is the order in which you decide them together.',
+          why: 'The goal tells you what to measure. Once the goal is complete, you know which work belongs to it and which does not. And then you can agree who approves that work.',
         },
       ],
       situation: {
@@ -2180,15 +2180,15 @@ export default {
           why: '10 weeks × 1.5 days = 15 days; 15 × €1,050 = €15,750. The travel costs are not included, because they are invoiced separately.',
         },
         {
-          q: 'In week 3 no operators are freed up, while the charter lists that as an assumption. What is the advantage of that written-down assumption?',
+          q: 'The project charter lists as an assumption that operators will be freed up. In week 3 nobody is free yet. What is the advantage of that written-down assumption?',
           options: [
             'The consultant is not liable for the project overrunning, since it was in the charter',
-            'The method requires it, so the sponsor cannot say anything about it and neither can the PMO',
+            'The method requires it, so the sponsor cannot object and has to free up the operators',
             'The agreement is revisited instead of turning into an argument about who promised what',
             'The sponsor sees how uncertain the project is and can stop it before it starts',
           ],
           answer: 'The agreement is revisited instead of turning into an argument about who promised what',
-          why: 'An assumption that does not hold is not a failure but a reason to revisit the agreement. Without written assumptions it turns into an argument about who promised what.',
+          why: 'You can point to what the plan counted on. Then the talk is about what has to change now, such as the date or the goal. If nothing is on paper, it is about who promised what.',
         },
         {
           kind: 'best',
@@ -2216,14 +2216,14 @@ export default {
           why: 'The charter officially starts the project and fits on one A4 so that everyone knows it. Nobody reads ten pages, and without the sponsor there is no start.',
         },
         {
-          q: 'Match each item to what it is.',
+          q: 'You start a project and use three things to keep it on track. Match each thing to what it is.',
           kind: 'match',
           pairs: [
-            ['Charter', 'Records the agreement with the sponsor'],
-            ['A3', 'One sheet that grows with what you learn'],
+            ['Charter', 'Paper that says what you agreed with the sponsor'],
+            ['A3', 'One sheet you keep adding to with what you learn about the problem'],
             ['Milestone', 'Moment in the plan when something must be done'],
           ],
-          why: 'The charter records the agreement, the A3 grows with your knowledge and a milestone shows progress without planning every task.',
+          why: 'The charter changes little, because you hold each other to it. The A3 changes week after week, because you know more and more. The milestones show whether you are on time, without planning every task.',
         },
       ],
       situation: {
@@ -2451,7 +2451,7 @@ export default {
           why: 'A SIPOC is rough on purpose: a few large steps, so that everyone agrees on the start and the end. How long each step takes, you put on the detailed map later.',
         },
         {
-          q: 'Match each letter of SIPOC to what it means.',
+          q: 'A SIPOC puts a whole process on one sheet, so that everyone is talking about the same piece of work. Match these four letters to what they mean.',
           kind: 'match',
           pairs: [
             ['Suppliers', 'Who supplies something to the first step'],
@@ -2459,7 +2459,7 @@ export default {
             ['Outputs', 'What comes out of the process at the end'],
             ['Customers', 'Who receives the output'],
           ],
-          why: 'The S and the I are at the start of the process, the O and the C at the end. The P in the middle is the process itself, with four to seven main steps.',
+          why: 'The S and the I show where the process begins, the O and the C where it ends. That is easily misunderstood. The P in the middle is the process itself, in four to seven big steps.',
         },
       ],
       situation: {
@@ -2510,7 +2510,7 @@ export default {
       title: 'Phasing and change control',
       pre: [
         {
-          q: 'The sponsor wants one full contract for diagnosis, pilot and roll-out in one go. What is the advantage of phases with a go/no-go in between?',
+          q: 'The sponsor wants one contract for diagnosis, pilot and roll-out in one go. You propose three separate phases, with a “go” or “no-go” after each phase. What is the advantage of that?',
           options: [
             'The firm can invoice per phase and carries less risk',
             'It is mandatory under PRINCE2, even for small improvement projects',
@@ -2518,7 +2518,7 @@ export default {
             'After each phase the sponsor chooses again on facts whether to continue',
           ],
           answer: 'After each phase the sponsor chooses again on facts whether to continue',
-          why: 'The go/no-go decision is a moment when the sponsor chooses again whether the money and time are worth it, on what is then known. Invoicing is incidental; less consultation is rather the opposite.',
+          why: 'After the diagnosis you know much more than at the start. The sponsor can then choose whether the next phase is worth the money, and stop if it disappoints. You can invoice per phase too, but that does not help the sponsor.',
         },
       ],
       parts: [
@@ -2645,16 +2645,16 @@ export default {
           why: 'You may go up to €50,000 × 1.10 = €55,000. You are at €52,000, so €3,000 of room is left. The approved change is already in that €52,000, so you do not count it again. The 10% is taken over the budget, not over what you expect now.',
         },
         {
-          q: 'Midway through the diagnosis the production manager asks you to include assembly: 5 extra days, €5,000, which takes you above the phase tolerance. What do you do?',
+          q: 'Midway through the diagnosis the production manager asks you to include assembly. That costs 5 extra days and €5,000. The sponsor does not let you spend that much yourself. What do you do?',
           hint: 'A limit was agreed and it is being passed. Who may decide about that?',
           options: [
             'Write a half-page change request and put it forward with time, cost and yield',
             'Take it on quietly and report it at the next check',
-            'Refuse, because the scope is fixed after the charter and the tolerance is used up',
-            'Take it on and take the cost out of the next phase’s tolerance',
+            'Refuse, because the scope is fixed after the charter and the money is used up',
+            'Take it on and take the cost out of the next phase’s budget',
           ],
           answer: 'Write a half-page change request and put it forward with time, cost and yield',
-          why: 'A change request makes scope creep visible and a choice for the sponsor: what it is, what it costs, what it yields and what it does to the rest. Taking it on quietly comes back later as a surprise.',
+          why: 'The sponsor is in charge of this money, so the sponsor must be able to choose. The request says what it costs, what it yields and what it does to the rest of the project. If you take it on quietly, the money runs out later and nobody knows why.',
         },
         {
           q: 'In week 6 the team is already building the pilot, but the diagnosis was not formally closed and the sponsor has decided nothing yet. What is the risk?',
@@ -2680,14 +2680,14 @@ export default {
           why: 'A decision per phase keeps a project honest, but it also costs time and discussion. Without a decision a project runs on unnoticed. And the sponsor is the very person who decides.',
         },
         {
-          q: 'Match each phase to what you do in it.',
+          q: 'A large improvement project runs in three phases, from the problem to a solution that works everywhere. Match each phase to what you do in it.',
           kind: 'match',
           pairs: [
             ['Diagnosis', 'Mapping where the loss sits'],
             ['Pilot', 'A trial on a small scale'],
             ['Roll-out', 'Introducing it wherever it belongs'],
           ],
-          why: 'First you know where the problem sits, then you test an approach small, and only after that do you introduce it everywhere. After each phase comes a go/no-go.',
+          why: 'First you find out where it goes wrong. Then you try a solution in one place, so that a mistake costs little. If it works there, you introduce it everywhere.',
         },
       ],
       situation: {
@@ -2862,7 +2862,7 @@ export default {
           why: 'Less downtime only earns money if you can sell the hours it frees up; otherwise it is capacity, not euros. Whether downtime ends below five percent, whether it pays back fast or whether the controller books the hours says nothing about that.',
         },
         {
-          q: 'A project saves 3 hours of downtime a week. The factory can sell the extra output. An hour of production yields €450 contribution margin, at revenue of €1,200 an hour. What are the benefits over 44 production weeks?',
+          q: 'A project saves 3 hours of downtime a week. The factory can sell the extra products. An hour of production brings in €1,200 of revenue, and after material and other extra costs €450 of that is left. What are the benefits over 44 production weeks?',
           options: [
             '€70,200',
             '€158,400',
@@ -2870,7 +2870,7 @@ export default {
             '€99,000',
           ],
           answer: '€59,400',
-          why: 'You count benefits with the contribution margin (revenue minus variable costs), not the revenue or the costs: 3 × €450 = €1,350 a week; × 44 production weeks = €59,400.',
+          why: 'Making extra products also costs extra material. That is why you count what is left, the contribution margin, and not the revenue. That is 3 × €450 = €1,350 a week, and €59,400 over 44 weeks.',
         },
         {
           q: 'A business case counts the consultant and the tooling. The project also needs two operators four hours a week for eight weeks, but that is not mentioned. Which item is missing?',
@@ -3151,10 +3151,10 @@ export default {
           why: 'After the first page the client knows: they understand my problem, this is what they will do, this is what it yields and this is what it costs. How long a firm has existed tells him nothing yet about his own problem.',
         },
         {
-          q: 'Put the steps before sending a proposal in the right order.',
+          q: 'You are making a proposal for a client. It must be about them and not about your firm, and your sponsor must not be surprised by it. Put the steps in the right order.',
           kind: 'order',
-          items: ['Write the proposal', 'Count how often “we” and the client’s name appear', 'Read it to your sponsor', 'Send the proposal officially'],
-          why: 'First you write, then you check whether it is about the client, then you hear the sponsor, and only then does it go out officially, so that there is no surprise in it.',
+          items: ['Write a first version of the proposal', 'Count in it how often “we” and the client’s name appear, and adjust it', 'Read the adjusted version to your sponsor', 'Work in his remarks and send the proposal officially'],
+          why: 'If “we” appears much more often than the client’s name, the proposal is too much about you. You improve that before the sponsor hears it. And you can work in his remarks as long as it has not been sent.',
         },
       ],
       situation: {
@@ -3333,7 +3333,7 @@ export default {
           ],
           answer: 'Offer a smaller, sharper version with real commitment',
           close: 'First bring in your own manager before you commit to anything',
-          why: 'Rebuild before you refuse: a smaller scope with real commitment gives the project a chance. Bringing in your manager is also good and wins when you are junior and unsure whether you may make such a counter-offer.',
+          why: 'You can still refuse later. A smaller project for which the client really frees up people and time does have a chance. Bringing in your manager is better when you are junior and unsure whether you may make such a counter-offer.',
         },
         {
           q: 'The sponsor wants to improve all production lines in three months, but has no planner free. You think it will not work like this. Which answer helps him most?',
@@ -3565,18 +3565,18 @@ export default {
             'It deducts the costs that stay, such as the licence, from the benefits so that the net benefits remain',
           ],
           answer: 'A euro in three years is worth less than a euro now, so you convert back to now',
-          why: 'Net present value converts future euros back to today, because you can invest a euro now or because borrowing costs money. Costs that stay are already deducted in the net benefits, and you correct optimism with a reference class of real projects.',
+          why: 'A euro now can earn a return for three years, and a euro later cannot. That is why you divide by 1.08 for each year you have to wait. The licence is deducted from the benefits separately, and an estimate that is too rosy is corrected with figures from earlier projects.',
         },
         {
           q: 'Your sponsor estimates the benefits at €40,000 a year. Two earlier projects in the plant achieved only 70% of their estimated benefits. What do you do with his estimate?',
           options: [
-            'Choose a higher discount rate to cover the uncertainty and make the case more certain',
+            'Choose a higher interest rate to cover the uncertainty and make the case more certain',
             'Follow his estimate, because he knows the process and the market best',
             'Extend the term so the benefits keep growing and the payback period falls',
             'Correct it to what comparable projects really achieved, and show a range',
           ],
           answer: 'Correct it to what comparable projects really achieved, and show a range',
-          why: 'People systematically estimate benefits too high (optimism bias). The remedy is reference class forecasting: look at how comparable projects really went and adjust your numbers, with a range alongside.',
+          why: 'People often estimate benefits too high, even when they know the process well. So look at what comparable projects really achieved: 70% of €40,000 is €28,000. With a range alongside, everyone sees how much it may still differ.',
         },
         {
           q: 'You test the business case of a project with a sensitivity analysis. Which questions belong to it? Select all that apply.',

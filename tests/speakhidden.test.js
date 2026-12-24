@@ -19,7 +19,8 @@ const { setSpoken } = await import('../src/core/spoken.js');
 const { setVisit, resumeTarget, lessonTarget } = await import('../src/core/lessondrill.js');
 const { mapSvg } = await import('../src/ui/subjectmap.js');
 const { mapFor } = await import('../src/content/courses/maps/index.js');
-const { mapProgress, courseHome } = await import('../src/ui/coursehome.js');
+const { courseHome } = await import('../src/ui/subjectpage.js');
+const { mapProgress } = await import('./fixtures/mapprogress.js');
 const { renderModule } = await import('../src/ui/modulescreen.js');
 const { renderPiece, spokenRow } = await import('../src/ui/spokencheck.js');
 const { renderLesson } = await import('../src/ui/lesson.js');
@@ -100,7 +101,7 @@ test('hidden: tour, real week and the word list do not name it', { skip }, async
 test('hidden: the Speaking map and home show the place as still to come, nothing to tap', { skip }, () => {
   for (const s of Object.values(STATES)) {
     for (const layout of [null, 'phone']) {
-      const svg = mapSvg(mapFor('speak'), { lang: 'nl', layout, interactive: true, progress: mapProgress(s, 'speak', mapFor('speak'), translator('nl')) });
+      const svg = mapSvg(mapFor('speak'), { lang: 'nl', layout, interactive: true, progress: mapProgress(s, 'speak', mapFor('speak'), 'nl') });
       const place = svg.match(new RegExp(`<g class="map-place[^"]*"[^>]*data-module="${ID}"[^>]*>`))[0];
       assert.match(place, /map-place coming/);
       assert.doesNotMatch(place, /tabindex|role="button"/);
