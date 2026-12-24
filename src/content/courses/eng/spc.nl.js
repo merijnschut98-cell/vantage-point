@@ -158,7 +158,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke fout aan wat ze beschrijft.",
+          "q": "Een meetmiddel, zoals een schuifmaat of meetklok, kan op meer manieren fout zitten. Wat beschrijft elke soort fout?",
           "kind": "match",
           "pairs": [
             [
@@ -325,7 +325,7 @@ export default {
           "why": "Herhaalbaarheid is de spreiding als dezelfde persoon hetzelfde onderdeel opnieuw meet: apparatuur, opspanning en methode, niet de mensen."
         },
         {
-          "q": "Waarom kan een meetmiddel slecht scoren op % van de studievariatie terwijl het op % van de tolerantie prima is?",
+          "q": "Een meetstudie kan de ruis van een meetmiddel naast twee dingen leggen: de tolerantie, of het verschil tussen de geteste onderdelen (de studievariatie). Waarom kan het meetmiddel op het tweede slecht scoren en op het eerste prima?",
           "options": [
             "De studieonderdelen zijn bijna allemaal gelijk",
             "De tolerantie is verkeerd in de software ingevoerd",
@@ -347,7 +347,7 @@ export default {
           "why": "Identieke herhaalmetingen kunnen komen doordat de stappen te grof zijn om spreiding te tonen, dus die 3% is te mooi. Stappen van een kwart van de band zitten ver boven de regel van tien, een tiende. Middelen voegt geen resolutie toe die het display mist, en een ruimere tolerantie verandert de spec, niet het meetmiddel."
         },
         {
-          "q": "Een meetmiddel komt door de R&R met 6% van de tolerantie. Wat kan er dan nog mis zijn?",
+          "q": "In een gauge R&R-studie test je hoeveel een meetmiddel en de mensen die ermee meten variëren. De uitkomst is goed: 6% van de tolerantie. Wat kan er dan nog mis zijn met het meetmiddel?",
           "options": [
             "Niks: 6% bewijst dat de uitlezingen kloppen",
             "Het kan steeds naast de echte waarde zitten (bias)",
@@ -358,7 +358,7 @@ export default {
           "why": "R&R meet alleen spreiding; een afwijking van de echte waarde vraagt een biascontrole tegen een referentie."
         },
         {
-          "q": "Koppel elke uitkomst of grens van een gauge R&R-studie aan wat ze zegt.",
+          "q": "Een gauge R&R-studie test hoeveel een meetmiddel en de mensen die ermee meten variëren. Wat vertelt elke uitkomst of grens?",
           "kind": "match",
           "pairs": [
             [
@@ -578,20 +578,20 @@ export default {
           "why": "Slechte overeenstemming betekent meestal dat de standaard onduidelijk is; maak hem beoordeelbaar en meet dan opnieuw."
         },
         {
-          "q": "Zet de stappen van een overeenstemmingsstudie op volgorde.",
+          "q": "Je wilt weten of inspecteurs die onderdelen goed- of afkeuren het met elkaar en met een expert eens zijn. In welke volgorde doe je die overeenstemmingsstudie?",
           "kind": "order",
           "items": [
-            "Een expert stelt de status van elk onderdeel vast",
-            "Elke inspecteur beoordeelt elk onderdeel, blind en in willekeurige volgorde",
-            "Elke inspecteur beoordeelt elk onderdeel opnieuw",
-            "De overeenstemming wordt vergeleken met zichzelf, met elkaar en met de expert"
+            "Een expert legt van elk testonderdeel vast of het goed of fout is",
+            "Elke inspecteur beoordeelt die onderdelen, zonder het oordeel van de expert te zien",
+            "Elke inspecteur beoordeelt ze nog een keer, in een nieuwe volgorde",
+            "De oordelen worden vergeleken: tussen de rondes, onderling en met de expert"
           ],
           "why": "Eerst de expertstatus, dan de blinde oordelen en de herhaling, en pas daarna kun je de overeenstemming op drie manieren vergelijken."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat de term betekent.",
+          "q": "Bij het keuren van onderdelen gebruik je deze begrippen. Wat betekent elk?",
           "kind": "match",
           "pairs": [
             [
@@ -761,18 +761,18 @@ export default {
       "said": "Wat engineers zeggen: “Cg is prima, Cgk niet. Hij herhaalt prachtig, hij leest alleen te hoog. Eerst opnieuw nullen, dan pas een R&R.”",
       "recall": [
         {
-          "q": "Een type-1-studie geeft een Cg ruim boven 1,33 maar een Cgk duidelijk eronder. Wat zegt dat over het meetmiddel?",
+          "q": "Je test een meetmiddel op een referentiestuk met bekende maat (een type-1-studie). Cg komt ruim boven de norm van 1,33, maar Cgk blijft er duidelijk onder. Wat zegt dat over het meetmiddel?",
           "options": [
             "Het spreidt te veel om te gebruiken",
             "De operators meten verschillend",
-            "Het herhaalt goed maar leest naast de master",
+            "Het herhaalt, maar leest naast de master",
             "De tolerantie is te krap om te meten"
           ],
-          "answer": "Het herhaalt goed maar leest naast de master",
+          "answer": "Het herhaalt, maar leest naast de master",
           "why": "Cg kijkt naar spreiding en komt erdoor; Cgk telt ook de afwijking van de master mee en zakt. Het meetmiddel is dus stabiel maar zit ernaast."
         },
         {
-          "q": "Een gauge R&R-studie geeft 30% GRR, een verhouding van standaardafwijkingen. Wat zegt dat over de variantie?",
+          "q": "Een meetstudie geeft 30% GRR: zo groot is het aandeel van het meten in de totale spreiding, gerekend in standaardafwijkingen. Wat zegt dat over de variantie?",
           "options": [
             "Het meetmiddel heeft 30% van de variantie en de onderdelen hebben 70%",
             "De onderdelen hebben 30% van de variantie en het meetmiddel heeft 70%",
@@ -805,7 +805,7 @@ export default {
           "why": "Bewijs van conformiteit is de spec aan beide kanten versmald met U: 9,960 + 0,005 en 10,040 − 0,005."
         },
         {
-          "q": "Een onderdeel meet net binnen de grens, binnen de veiligheidsband. Welke opties zijn legitiem? Selecteer alles wat past.",
+          "q": "Omdat elke meting onzeker is, houd je net binnen de tolerantiegrens een strook vrij: de veiligheidsband. Een onderdeel meet precies in die strook. Welke opties zijn legitiem? Selecteer alles wat past.",
           "kind": "all",
           "options": [
             "Opnieuw meten op een beter meetmiddel",
@@ -824,7 +824,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke methode of elk hulpmiddel aan waar het over gaat.",
+          "q": "Bij het beoordelen van meetmiddelen en meetonzekerheid kom je deze methoden en hulpmiddelen tegen. Waar gaat elk over?",
           "kind": "match",
           "pairs": [
             [
@@ -991,7 +991,7 @@ export default {
           "why": "Regelgrenzen laten zien wat het proces uit zichzelf doet, wat de spec ook zegt; een punt erbuiten is een signaal dat om een zoektocht naar de oorzaak vraagt."
         },
         {
-          "q": "De kaart van het bewegend bereik heeft een eigen bovengrens. Hoe ligt die?",
+          "q": "Bij een kaart van losse metingen hoort een tweede kaart: het bewegend bereik, de sprong tussen twee metingen na elkaar. Die kaart heeft een eigen bovengrens. Waar ligt die?",
           "options": [
             "Op ongeveer 2,66 keer het gemiddelde bewegend bereik",
             "Op ongeveer 3,27 keer het gemiddelde bewegend bereik",
@@ -1013,7 +1013,7 @@ export default {
           "why": "Verschuivingen en verloop blazen de totale standaardafwijking op, waardoor de grenzen breder worden en juist die veranderingen verbergen."
         },
         {
-          "q": "Wat is Demings fout 1?",
+          "q": "Deming beschreef twee fouten die je kunt maken als je op de metingen van een proces reageert. Wat is zijn fout 1?",
           "options": [
             "Reageren op gewone ruis alsof er iets veranderd is",
             "Een echte verandering missen omdat de grenzen te breed zijn",
@@ -1042,7 +1042,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat het is.",
+          "q": "Regelkaarten houden een proces in de gaten, met deze begrippen. Wat is elk ervan?",
           "kind": "match",
           "pairs": [
             [
@@ -1434,14 +1434,14 @@ export default {
       "said": "Wat engineers zeggen: “De Shewhart-kaart is prima voor het grove werk. Voor een verloop van één sigma op de vuller zet je er een CUSUM naast.”",
       "recall": [
         {
-          "q": "Een bovenste CUSUM heeft een som van 1,2. De volgende meting ligt onder doel plus speling. Wat gebeurt er met de som?",
+          "q": "Een CUSUM-kaart telt afwijkingen van het doel op, met telkens een kleine speling eraf. De bovenste som staat op 1,2 en de volgende meting ligt onder doel plus speling. Wat gebeurt er met die som?",
           "options": [
             "Ze zakt onder nul, wat toont dat het proces onder het doel zit",
             "Ze springt terug naar de waarde van de speling",
-            "Ze daalt, maar nooit onder nul",
+            "Ze daalt, maar komt nooit onder nul",
             "Ze blijft staan tot er een signaal komt"
           ],
-          "answer": "Ze daalt, maar nooit onder nul",
+          "answer": "Ze daalt, maar komt nooit onder nul",
           "why": "Een meting onder doel plus speling trekt de bovenste som omlaag, maar de som mag nooit onder nul komen."
         },
         {
@@ -1496,7 +1496,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat het is.",
+          "q": "Voor kleine verschuivingen bestaan andere kaarten dan de gewone regelkaart. Wat is elk van deze begrippen daarbij?",
           "kind": "match",
           "pairs": [
             [
@@ -1647,7 +1647,7 @@ export default {
       "said": "Wat engineers zeggen: “We volgen niet het artikel, we volgen de machine. Dertig artikelnummers, één DNOM-kaart.”",
       "recall": [
         {
-          "q": "Een onderdeel is 35,000 +0,030/0 mm. Waarom gebruik je op een DNOM-kaart het midden van de tolerantie als doel en niet 35,000?",
+          "q": "Op een DNOM-kaart zet je van elke meting de afwijking van een doel uit, zodat meer artikelen op één kaart passen. Een maat is 35,000 +0,030/0 mm. Waarom neem je als doel het midden van de tolerantie en niet 35,000?",
           "options": [
             "Met 35,000 als doel lijken bijna alle afwijkingen te hoog",
             "Zo lijkt de spreiding van het proces kleiner dan ze is",
@@ -1669,7 +1669,7 @@ export default {
           "why": "Een gestandaardiseerde kaart zet de afwijking gedeeld door de sigma van dat artikel uit, dus drie sigma boven het doel is z = +3, en daar liggen de grenzen."
         },
         {
-          "q": "Een fabriek zet verschillende artikelen op één DNOM-kaart. Wanneer is die kaart over artikelen heen niet eerlijk?",
+          "q": "Een fabriek zet verschillende artikelen op één DNOM-kaart, die alleen de afwijking van elk doel uitzet. Wanneer is die ene kaart niet eerlijk voor alle artikelen?",
           "hint": "Alle artikelen delen op deze kaart dezelfde grenzen. Wat moet dan bij die artikelen ongeveer gelijk zijn?",
           "options": [
             "Als de artikelen duidelijk verschillende spreidingen hebben",
@@ -1692,7 +1692,7 @@ export default {
           "why": "Beide halen de samenhang tussen de punten weg die gewone grenzen te smal maakt."
         },
         {
-          "q": "Welke artikelen mogen één DNOM-kaart delen? Selecteer alles wat past.",
+          "q": "Op een DNOM-kaart delen artikelen een kaart: je zet van elk de afwijking van zijn eigen doel uit. Welke artikelen mogen zo’n kaart delen? Selecteer alles wat past.",
           "kind": "all",
           "options": [
             "Gemaakt voor dezelfde klant",
@@ -1710,7 +1710,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat het betekent.",
+          "q": "Een werkplaats maakt veel artikelen in kleine aantallen en wil toch regelkaarten gebruiken. Wat betekent elk begrip daarbij?",
           "kind": "match",
           "pairs": [
             [
@@ -1846,14 +1846,14 @@ export default {
       "said": "Wat engineers zeggen: “Nul afkeur op 125 stuks, prima. Maar verwacht totaal zegt zo’n 1.700 ppm, en dat gaat de klant zien.”",
       "recall": [
         {
-          "q": "Twee capabilityrapporten van hetzelfde proces laten allebei 0 onderdelen buiten spec zien: een op 60 onderdelen, een op 600. Wat kun je beweren?",
+          "q": "Twee capabilityrapporten van hetzelfde proces tonen allebei 0 onderdelen buiten spec: een op 60 onderdelen, een op 600. Wat kun je beweren?",
           "options": [
             "Nul in de steekproef is nul in productie, dus beide rapporten tonen een perfect proces",
-            "Geen van beide toont nul; de 600 geeft een lager plafond voor het echte percentage dan de 60",
+            "Geen van beide bewijst nul, maar de 600 laat minder ruimte voor fouten dan de 60",
             "De 600 bewijst dat het proces capabel is en de 60 voegt daar niets aan toe",
             "Beide zeggen hetzelfde: het foutpercentage hoort bij het proces, dus 60 of 600 onderdelen maakt niets uit"
           ],
-          "answer": "Geen van beide toont nul; de 600 geeft een lager plafond voor het echte percentage dan de 60",
+          "answer": "Geen van beide bewijst nul, maar de 600 laat minder ruimte voor fouten dan de 60",
           "why": "Nul gevonden is niet nul in werkelijkheid. Volgens de regel van drie ligt het echte percentage met 95% zekerheid onder ongeveer 3 gedeeld door het aantal onderdelen: zo’n 5% bij 60 onderdelen, maar 0,5% bij 600. Een grotere steekproef verlaagt dat plafond, maar nul bewijst een steekproef nooit."
         },
         {
@@ -1881,7 +1881,7 @@ export default {
           "why": "Gaten op regelmatige stappen komen van de resolutie van het meetmiddel, niet van het proces."
         },
         {
-          "q": "Op een capability-rapport is de totale kromme veel breder dan de kromme binnen. Waar zoek je naar?",
+          "q": "Een capability-rapport tekent twee krommes: de kromme binnen, voor de korte termijn, en de kromme totaal, voor alle data. De totale is veel breder. Waar zoek je naar?",
           "options": [
             "Wat er tussen subgroepen verandert: partijen, omstellingen, ploegen",
             "Een meetmiddel dat gemiddeld te hoog leest",
@@ -1911,7 +1911,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk onderdeel van het rapport aan wat het toont.",
+          "q": "Een capability-rapport toont twee soorten ppm (delen per miljoen buiten spec) en twee krommes. Wat laat elk onderdeel zien?",
           "kind": "match",
           "pairs": [
             [
@@ -2088,7 +2088,7 @@ export default {
           "why": "Ppk geeft de totale prestatie weer, inclusief variatie tussen subgroepen."
         },
         {
-          "q": "Een diameter heeft USL 10,30 mm en LSL 9,70 mm. Het procesgemiddelde is 10,10 mm. Welke afstand deelt Cpk door drie keer de kortetermijnsigma?",
+          "q": "Een diameter heeft een bovengrens van 10,30 mm en een ondergrens van 9,70 mm. Het proces zit gemiddeld op 10,10 mm. Cpk deelt een bepaalde afstand door drie keer de kortetermijnsigma. Welke afstand?",
           "hint": "Cpk kijkt naar de kant waar het het eerst misgaat. Welke grens is dat bij dit gemiddelde?",
           "options": [
             "0,60 mm, de afstand van specgrens tot specgrens",
@@ -2135,7 +2135,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke situatie aan het gangbare doel.",
+          "q": "Klanten in de autobranche stellen eisen aan processtudies. Wat is in elke situatie de gebruikelijke eis?",
           "kind": "match",
           "pairs": [
             [
@@ -2158,12 +2158,12 @@ export default {
           "why": "Gangbare eisen in automotive: Ppk 1,67 vóór de start en Cpk 1,33 in productie. Een machinestudie vraagt minstens 50 onderdelen, een processtudie zo’n 100 metingen in 25 subgroepen."
         },
         {
-          "q": "Zet de volgorde van werken aan een proces op de juiste volgorde.",
+          "q": "Een proces maakt onderdelen en jij gaat ermee aan de slag. In welke volgorde pak je het aan?",
           "kind": "order",
           "items": [
-            "Het proces stabiel maken",
-            "De geschiktheid meten",
-            "Centrering en spreiding verbeteren"
+            "Maak het proces stabiel, zodat het voorspelbaar is",
+            "Meet de geschiktheid van dat stabiele proces",
+            "Verbeter centrering en spreiding waar die geschiktheid tekortschiet"
           ],
           "why": "Eerst stabiliteit, dan geschiktheid, dan verbetering; een index op een instabiel proces beschrijft een proces dat al niet meer bestaat."
         }
@@ -2374,7 +2374,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat het betekent.",
+          "q": "Niet alle meetdata hebben de vorm van een klokkromme. Wat hoort bij elk begrip?",
           "kind": "match",
           "pairs": [
             [
@@ -2454,7 +2454,7 @@ export default {
       "title": "Capability-eisen: wat vraag je en wat geloof je",
       "pre": [
         {
-          "q": "Een leverancier prijst zijn proces aan als “six sigma, 3,4 ppm”. Hoe ver ligt de dichtstbijzijnde specgrens volgens de gangbare Six Sigma-afspraak van het procesgemiddelde op lange termijn?",
+          "q": "Een leverancier prijst zijn proces aan als “six sigma, 3,4 ppm”. Six Sigma neemt aan dat het procesgemiddelde op lange termijn iets verschuift. Hoe ver ligt de dichtstbijzijnde specgrens dan van dat gemiddelde?",
           "options": [
             "4,5σ",
             "3σ",
@@ -2569,7 +2569,7 @@ export default {
           "why": "Cpm telt de afstand tot het doel bij de spreiding op, dus een gemiddelde naast het midden verlaagt hem ook als elk onderdeel binnen spec is."
         },
         {
-          "q": "Een leverancier noemt “five sigma” met de gebruikelijke afspraak van 1,5σ verschuiving. Wat is dat grofweg als Ppk op lange termijn?",
+          "q": "Een leverancier noemt zijn proces “five sigma”, met de gebruikelijke aanname dat het gemiddelde op lange termijn 1,5σ verschuift. Wat is dat grofweg als Ppk op lange termijn?",
           "options": [
             "Zo’n 0,8",
             "Zo’n 1,2",
@@ -2591,18 +2591,18 @@ export default {
           "why": "Het verloop door de tolerantie gebeurt over de hele standtijd; 30 onderdelen zien daar bijna niks van."
         },
         {
-          "q": "Wat moet een degelijke capability-eis naast de waarde van de index noemen?",
+          "q": "Een klant zet in het contract een capability-eis, bijvoorbeeld “Cpk minstens 1,33”. Wat moet er naast dat getal nog in staan?",
           "options": [
             "Het merk capability-software dat de leverancier moet gebruiken",
             "De prijs per onderdeel waarop de capability-eis is afgesproken",
-            "De steekproef, de periode en wat er gebeurt bij missen",
+            "De steekproef, de periode en wat er gebeurt als het niet lukt",
             "Of de capability-kaart op papier of in software wordt bijgehouden"
           ],
-          "answer": "De steekproef, de periode en wat er gebeurt bij missen",
+          "answer": "De steekproef, de periode en wat er gebeurt als het niet lukt",
           "why": "Zonder steekproef, periode en gevolg haal je elke index met een korte, flatteuze studie."
         },
         {
-          "q": "Een klant wil capability-bewijs voor onderdelen die een paar honderd keer per jaar worden gemaakt. Welke reacties zijn zinvol? Selecteer alles wat past.",
+          "q": "Een klant wil bewijs dat je proces binnen de spec kan blijven (capability) voor onderdelen die je maar een paar honderd keer per jaar maakt. Welke reacties zijn zinvol? Selecteer alles wat past.",
           "kind": "all",
           "options": [
             "Een plan afspreken als de klant 1,33 tot 1,67 accepteert",
@@ -2621,7 +2621,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat het betekent.",
+          "q": "In de eisen van klanten over capability kom je deze begrippen tegen. Wat betekent elk?",
           "kind": "match",
           "pairs": [
             [
@@ -2782,16 +2782,16 @@ export default {
         {
           "q": "Welke hiervan is een procesparameter en geen productkenmerk?",
           "options": [
-            "De nadruk van een spuitgietmachine",
+            "De nadruk, de druk na het vullen, bij spuitgieten",
             "De wanddikte van het gespoten kunststof onderdeel",
             "De buitendiameter van een gedraaid onderdeel",
             "Het gewicht van een gevulde zak, gemeten aan het product"
           ],
-          "answer": "De nadruk van een spuitgietmachine",
+          "answer": "De nadruk, de druk na het vullen, bij spuitgieten",
           "why": "Nadruk (holding pressure) is een machine-instelling die het onderdeel bepaalt; de andere meet je aan het product."
         },
         {
-          "q": "Wanneer is een extra meting het nuttigst?",
+          "q": "Een lijn wordt met steekproeven gecontroleerd. Wanneer is een extra meting het nuttigst?",
           "options": [
             "Op willekeurige momenten in de dienst",
             "Halverwege een lange, stabiele run zonder enige wijziging erin",
@@ -2994,7 +2994,7 @@ export default {
       "said": "Wat engineers zeggen: “Blijf er nou eens van af na elk stuk. Je zet je eigen variatie boven op die van de machine.”",
       "recall": [
         {
-          "q": "Bij het trechterexperiment verzet je de trechter na elke worp om de laatste misser te corrigeren. Hoeveel groter wordt de spreiding van de knikkers?",
+          "q": "In het trechterexperiment laat je knikkers door een trechter vallen en mik je op een punt. Na elke worp verzet je de trechter om de laatste misser goed te maken. Hoeveel groter wordt de spreiding van de knikkers?",
           "options": [
             "De knikkers blijven even verspreid",
             "Ongeveer 20% groter",
@@ -3056,7 +3056,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat het betekent.",
+          "q": "Bij het bijstellen van een machine kom je deze begrippen tegen. Wat betekent elk?",
           "kind": "match",
           "pairs": [
             [
@@ -3233,7 +3233,7 @@ export default {
           "why": "Dat is het mengpatroon: afwisselende subgroepen van twee machines of instellingen zitten hoog en laag."
         },
         {
-          "q": "De gemiddelden stijgen urenlang gestaag en vallen terug bij elke gereedschapswissel. Wat is de meest waarschijnlijke oorzaak?",
+          "q": "Op een kaart van gemiddelden stijgt de lijn urenlang gestaag en valt ze terug bij elke gereedschapswissel. Wat is de meest waarschijnlijke oorzaak?",
           "options": [
             "Gereedschapsslijtage",
             "Een verlopend meetmiddel",
@@ -3244,7 +3244,7 @@ export default {
           "why": "Een stijgende zaagtand die bij elke wissel terugvalt, is het klassieke slijtagepatroon."
         },
         {
-          "q": "Wat geven de notities bij elk signaal je na een paar maanden?",
+          "q": "Een team schrijft bij elk signaal op de regelkaart kort op wat het vond en deed. Wat leveren die notities na een paar maanden op?",
           "options": [
             "Nieuwe regelgrenzen voor de kaart",
             "Een pareto van de echte oorzaken",
@@ -3448,7 +3448,7 @@ export default {
       "said": "Wat engineers zeggen: “Honderdveertig kaarten en negen procent reactie. Laten we tachtig kaarten draaien waar mensen echt op reageren.”",
       "recall": [
         {
-          "q": "De reactiegraad van een fabriek is 95%. Wat wijst dat aan?",
+          "q": "Een fabriek kijkt bij hoeveel signalen op de regelkaarten een reactie en oorzaak zijn vastgelegd: bij 95%. Wat wijst dat aan?",
           "hint": "Kijk wat er geteld wordt: bij hoeveel van de signalen er iets vastgelegd wordt. Wat zegt een hoog aandeel dan over de kaarten?",
           "options": [
             "De software geeft te veel alarmen",
@@ -3460,7 +3460,7 @@ export default {
           "why": "Boven 90% signalen met een vastgelegde reactie en oorzaak sturen de kaarten; een graad rond 9% zou decoratie betekenen."
         },
         {
-          "q": "Welke kaart is de beste kandidaat om om te zetten naar een periodieke audit?",
+          "q": "Een fabriek wil een regelkaart vervangen door een controle die maar af en toe gebeurt (een periodieke audit). Bij welk kenmerk kan dat het beste?",
           "hint": "Een periodieke audit kijkt veel minder vaak. Bij welk kenmerk is het risico daarvan het kleinst?",
           "options": [
             "Een kenmerk dat een jaar stabiel is met Ppk boven 2",
@@ -3514,7 +3514,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan wat het betekent.",
+          "q": "Een fabriek wil dat haar regelkaarten echt gebruikt worden. Wat betekent elk begrip daarbij?",
           "kind": "match",
           "pairs": [
             [
