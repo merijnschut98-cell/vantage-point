@@ -29,3 +29,4 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | demand, situation | "Three extra distribution substations" | 6.8 MVA extra with stations of 630 kVA | 2 | Done, nl and en: eleven |
 | riskdesign, example | Not building is weighed as a normal option | n1 and bank: the law requires N-1 here | 1, 4 | Done, nl and en: not building needs an exemption from the ACM |
 | bank b17, b33, b39 (nl) | firm, clipping, versterking, disconteringsvoet, break-evenjaar | Lesson: vast, aftoppen, verzwaring, discontovoet, omslagjaar | 1 | Done |
+| **eng.ot** | no contradiction; three language slips in patching (nl) | | | Done |
