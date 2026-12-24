@@ -467,10 +467,13 @@ const filmScrubSection = (width) => async ({ browser, server }) => {
   await page.waitForTimeout(500);
   check(!followed, 'a finger drag on the video does not move the card');
   check(await reelIndex(page) === at0, 'and does not page');
-  // measured again: on a busy machine the poster can arrive late and move the video (this failed twice on 23 Dec)
+  // the once-only swipe hint moves the whole card to and fro (deck-nudge): a press then can land beside the video, on
+  // the card below, and rightly turns the card. So wait until the card lies still, and measure again
+  await page.waitForFunction(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); return c && c.getAnimations().every((x) => x.playState === 'finished'); }, null, { timeout: 10000 });
   const now = await video.boundingBox();
   const y2 = Math.round(now.y + now.height / 2);
   const under = await page.evaluate(([px, py]) => { const e = document.elementFromPoint(px, py); return e ? `${e.tagName}.${e.className}` : 'nothing'; }, [a, y2]);
+  check(under.startsWith('VIDEO'), `the press lands on the video (${under})`);
   await page.mouse.move(a, y2);
   await page.mouse.down();
   await page.mouse.move((a + b) / 2, y2, { steps: 4 });
