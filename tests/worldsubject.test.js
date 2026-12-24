@@ -129,6 +129,14 @@ test('the welcome and tour lines count as many subjects as the bar has', () => {
   for (const lang of ['nl', 'en']) for (const k of ['welcome1Title', 'tourIntro']) assert.ok(STRINGS[lang][k].startsWith(`${word[lang][SUBJECT_BAR.length - 4]} `), `${lang} ${k}`);
 });
 
+test('every zone of the World map has a colour, on the map and on the tour', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  for (const z of ['works', 'society']) {
+    assert.match(css, new RegExp(`\\.course-world \\.z-${z} \\{ --zone:`), `map ${z}`);
+    assert.match(css, new RegExp(`\\.zd-${z}\\b[^{]*\\{ --zone:`), `tour ${z}`);
+  }
+});
+
 // While modules are still to come, the line under the name promises only what is open and says that more follows.
 test('the line of World knowledge on the welcome and the tour names Money only and says more is coming', () => {
   if (!world.some(isComing)) return;
