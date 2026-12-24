@@ -61,7 +61,7 @@ export default {
           id: 'round',
           title: 'Een ronde met een onderbreking',
           teach: [
-            'Nu een ronde Onder druk. De app stelt je een vraag over een proef, je begint te antwoorden, en onderweg komt iemand ertussen.\n\nDe app geeft geen cijfers, dus verzin vooraf één getal en één zin over wat jij wilt. Komt de onderbreking, maak dan je verhaal niet af. Ga eerst naar hem: je woord, je antwoord, je vraag.',
+            'Nu een ronde Onder druk. De app stelt je een vraag over een proef, je begint te antwoorden, en onderweg komt iemand ertussen.\n\nOnthoud deze feiten, want de app geeft er geen: omstellen duurde 40 minuten en in de proef 28. Jij wilt door met een tweede machine. Komt de onderbreking, maak dan je verhaal niet af. Ga eerst naar hem: je woord, je antwoord, je vraag.',
           ],
           why: [
             'Op papier lijken drie stappen makkelijk. Met iemand die door je zin heen praat, moet je ze een paar keer gedaan hebben.',
@@ -85,7 +85,7 @@ export default {
           why: '“De mensen, ja” laat horen wat je hoorde, zonder te zeggen dat hij gelijk heeft. Met “Klopt” zeg je eerst ja en daarna het tegendeel. Het rooster is een antwoord, maar hij merkt niet dat zijn zorg is aangekomen.',
         },
         {
-          q: 'Carla vraagt midden in je verhaal: “Geldt dit ook voor de dozen uit de koeling?” Die zaten niet in de proef; je wilt ze in maart testen. Welke reacties geven haar meteen antwoord? Kies alle juiste antwoorden.',
+          q: 'Carla vraagt midden in je verhaal: “Geldt dit ook voor de dozen uit de koeling?” Die zaten niet in de proef, en je weet niet hoe het daar uitpakt. In maart wil je ze testen. Welke reacties geven haar meteen antwoord? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Weet ze na de tweede zin waar ze aan toe is?',
           options: [
@@ -93,12 +93,12 @@ export default {
             '“De koeling, ja. Daar zitten weer heel eigen regels aan.”',
             '“De koeling, ja. Nog niet, die testen we in maart apart.”',
             '“Snap ik. Eerst even hoe we die proef hebben opgezet.”',
-            '“Koel, ja. Dat weet ik niet, ze zaten niet in de proef.”',
+            '“De koeling, ja. Dat weet ik niet, die zat niet in de proef.”',
           ],
           answers: [
             '“Snap ik. Nee, deze proef ging om de gewone dozen.”',
             '“De koeling, ja. Nog niet, die testen we in maart apart.”',
-            '“Koel, ja. Dat weet ik niet, ze zaten niet in de proef.”',
+            '“De koeling, ja. Dat weet ik niet, die zat niet in de proef.”',
           ],
           why: 'Nee, nog niet en weet ik niet zijn alle drie een antwoord. “Daar zitten eigen regels aan” klinkt deskundig, maar ze weet nog niet of het nu geldt. Hoe de proef was opgezet, komt pas als ze ernaar vraagt.',
         },
@@ -108,10 +108,10 @@ export default {
           options: [
             '“Duidelijk zo? Mooi, dan ga ik door met de retouren.”',
             '“Snap je wat ik bedoel met die twee uur per middag?”',
-            '“Heb je zo je antwoord, of zit er nog iets achter?”',
+            '“Heb je zo je antwoord, of zit je nog ergens mee?”',
             '“Ik leg die twee uur per middag nog eens uitgebreider uit.”',
           ],
-          answer: '“Heb je zo je antwoord, of zit er nog iets achter?”',
+          answer: '“Heb je zo je antwoord, of zit je nog ergens mee?”',
           why: 'Hij mag zeggen wat er nog zit. “Duidelijk zo? Mooi” beantwoordt zichzelf, en “Snap je” legt het bij hem. Nog meer uitleg kan verkeerd gokken: je weet niet wat hem dwarszit.',
         },
         {
@@ -194,7 +194,7 @@ export default {
           id: 'finish',
           title: 'Eén rustige zin',
           teach: [
-            'Je legt Carla, de directeur van een drukkerij, uit waarom orders vrijdag te laat weggaan. Gijs, de planner, praat erdoorheen.\n\nZeg, op dezelfde toon en niet harder: “Ik maak mijn zin even af, dan hoor ik je.” Maak daarna die ene zin af, niet je hele verhaal. Kijk dan naar Gijs: nu is hij.\n\nDat heet het woord houden. Het past als zijn punt kan wachten.',
+            'Je legt Petra, de directeur van een drukkerij, uit waarom orders vrijdag te laat weggaan. Niels, de planner, praat erdoorheen.\n\nZeg, op dezelfde toon en niet harder: “Ik maak mijn zin even af, dan hoor ik je.” Maak daarna die ene zin af, niet je hele verhaal. Kijk dan naar Niels: nu is hij.\n\nDat heet het woord houden. Het past als zijn punt kan wachten.',
           ],
           why: [
             'Je vraagt weinig: een paar tellen. Juist omdat het zo weinig is, gunnen mensen het je. Houd je daarna toch door, dan geloven ze de zin de volgende keer niet.',
@@ -216,7 +216,7 @@ export default {
           id: 'back',
           title: 'Neem het daarna terug',
           teach: [
-            'Gijs is klaar. Wacht je nu, dan gaat het gesprek zijn kant op.\n\nZeg zijn punt in een paar woorden terug, en dan waar je was: “De inkt neem ik mee. Ik was bij de tweede oorzaak.” Dat heet het woord terugnemen.\n\nGeen “zoals ik al zei” en geen “mag ik nu”. Het eerste klinkt als een verwijt, het tweede als een leerling.',
+            'Niels is klaar. Wacht je nu, dan gaat het gesprek zijn kant op.\n\nZeg zijn punt in een paar woorden terug, en dan waar je was: “De inkt neem ik mee. Ik was bij de tweede oorzaak.” Dat heet het woord terugnemen.\n\nGeen “zoals ik al zei” en geen “mag ik nu”. Het eerste klinkt als een verwijt, het tweede als een leerling.',
           ],
           why: [
             'Zijn punt terugzeggen kost vier woorden. Hij weet dat het niet verdwijnt, en hoeft het niet te blijven herhalen.',
@@ -231,7 +231,7 @@ export default {
           id: 'third',
           title: 'De derde keer',
           teach: [
-            'Gijs komt voor de derde keer. Nog een keer dezelfde zin, of harder praten, helpt nu weinig.\n\nZeg hardop dat je merkt dat het hem hoog zit, zonder verwijt. Stel voor dat hij eerst alles vertelt en dat jij daarna je verhaal afmaakt. Is er een voorzitter, dan kun je haar ook vragen om jou twee minuten te geven.\n\nEn zoek hem na afloop even op.',
+            'Niels komt voor de derde keer. Nog een keer dezelfde zin, of harder praten, helpt nu weinig.\n\nZeg hardop dat je merkt dat het hem hoog zit, zonder verwijt. Stel voor dat hij eerst alles vertelt en dat jij daarna je verhaal afmaakt. Is er een voorzitter, dan kun je haar ook vragen om jou twee minuten te geven.\n\nEn zoek hem na afloop even op.',
           ],
           why: [
             'Drie keer hetzelfde punt betekent meestal dat hij denkt dat niemand het meeneemt. Dat los je niet op door je zin beter te verdedigen.',
@@ -254,7 +254,7 @@ export default {
           id: 'reply',
           title: 'Twee mensen, één verhaal',
           teach: [
-            'Nu hardop. Carla vraagt waarom de vrijdagorders te laat weggaan. De feiten blijven in beeld.\n\nTik halverwege je tweede zin door: dan komt Gijs ertussen. Kies zelf: je zin afmaken, of het woord geven en terugnemen. Eindig bij je voorstel.',
+            'Nu hardop. Petra vraagt waarom de vrijdagorders te laat weggaan. De feiten blijven in beeld.\n\nTik halverwege je tweede zin door: dan komt Niels ertussen. Kies zelf: je zin afmaken, of het woord geven en terugnemen. Eindig bij je voorstel.',
           ],
           why: [
             'Zelf tikken is milder dan echt onderbroken worden. Doe het daarom midden in een zin, niet netjes aan het eind.',
@@ -277,38 +277,38 @@ export default {
       said: 'Wat een collega in de gang kan zeggen: “Knap. Je liet hem uitpraten en toch kreeg je je voorstel erdoor.”',
       recall: [
         {
-          q: 'Je zegt net dat de platen te laat klaar zijn, en Gijs roept: “En de inkt dan!” Je zin is bijna af. Wat zeg je?',
+          q: 'Je zegt net dat de platen te laat klaar zijn, en Niels roept: “En de inkt dan!” Je zin is bijna af. Wat zeg je?',
           hint: 'Wat krijgt hij met jouw zin te horen over wat er zo gaat gebeuren?',
           options: [
-            '“Nog vijf woorden, Gijs, en dan de inkt.”',
-            '“Gijs, nu praat je door mij heen. Dat is lastig.”',
+            '“Nog vijf woorden, Niels, en dan de inkt.”',
+            '“Niels, nu praat je door mij heen. Dat is lastig.”',
             '“Ik vertel eerst mijn verhaal, daarna de vragen.”',
             '“Sorry, de inkt. Zeg maar, ik wacht wel even.”',
           ],
-          answer: '“Nog vijf woorden, Gijs, en dan de inkt.”',
+          answer: '“Nog vijf woorden, Niels, en dan de inkt.”',
           why: 'Hij weet dat jij nog even praat en dat de inkt daarna komt. Zeggen dat hij door je heen praat klopt, maar dan gaat het over hem. “Eerst mijn verhaal” vraagt veel meer dan een zin, en hij wacht dat niet af.',
         },
         {
-          q: 'Je legt Carla uit waarom vrijdagorders te laat weggaan, en er komt steeds iemand tussen. In welke gevallen geef je het woord bewust weg? Kies alle juiste antwoorden.',
+          q: 'Je legt Petra uit waarom vrijdagorders te laat weggaan, en er komt steeds iemand tussen. In welke gevallen geef je het woord bewust weg? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Stel bij elk geval: kan dit wachten tot je zin af is?',
           options: [
-            'Gijs zegt dat de nieuwe inkt sinds gisteren niet droogt, nieuw voor jou',
-            'Gijs wil even kwijt dat het dinsdag ook erg druk was',
-            'Carla vraagt of dit de klant van aanstaande vrijdag raakt',
+            'Niels zegt dat de nieuwe inkt sinds gisteren niet droogt, nieuw voor jou',
+            'Niels wil even kwijt dat het dinsdag ook erg druk was',
+            'Petra vraagt of dit de klant van aanstaande vrijdag raakt',
             'Een collega maakt een grapje over de koffie uit de automaat',
             'Een drukker zegt fel dat zijn ploeg de schuld krijgt',
           ],
           answers: [
-            'Gijs zegt dat de nieuwe inkt sinds gisteren niet droogt, nieuw voor jou',
-            'Carla vraagt of dit de klant van aanstaande vrijdag raakt',
+            'Niels zegt dat de nieuwe inkt sinds gisteren niet droogt, nieuw voor jou',
+            'Petra vraagt of dit de klant van aanstaande vrijdag raakt',
             'Een drukker zegt fel dat zijn ploeg de schuld krijgt',
           ],
           why: 'Een nieuw feit, een vraag van de directeur en iemand die boos is, gaan voor. De drukke dinsdag kan na je zin, en een grapje over de koffie vraagt hooguit een glimlach.',
         },
         {
-          q: 'Gijs is klaar over de pers die vlekken geeft. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin neem je het woord terug?',
-          hint: 'Wat hoort Gijs over zijn punt, en wat hoort de rest over waar je bent?',
+          q: 'Niels is klaar over de pers die vlekken geeft. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin neem je het woord terug?',
+          hint: 'Wat hoort Niels over zijn punt, en wat hoort de rest over waar je bent?',
           options: [
             '“Zoals ik al aan het zeggen was: de bestanden komen laat.”',
             '“De pers noteer ik. Terug naar oorzaak twee: de bestanden.”',
@@ -319,21 +319,21 @@ export default {
           why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de pers te praten, geeft het hele verhaal weg.',
         },
         {
-          q: 'Gijs onderbreekt je voor de derde keer, weer over de machine. Carla is net de gang op gelopen voor een telefoontje. Wat is het beste?',
+          q: 'Niels onderbreekt je voor de derde keer, weer over de machine. Petra is net de gang op gelopen voor een telefoontje. Wat is het beste?',
           kind: 'best',
           hint: 'Wat heb je de vorige twee keer al geprobeerd?',
           options: [
-            '“Ik maak mijn zin even af, Gijs. Daarna ben jij.”',
-            '“Gijs, dit is de derde keer. Zo werkt dit niet, hoor.”',
+            '“Ik maak mijn zin even af, Niels. Daarna ben jij.”',
+            '“Niels, dit is de derde keer. Zo werkt dit niet, hoor.”',
             '“Prima, vertel jij het verder maar, jij weet dit beter.”',
-            '“Gijs, dit zit je hoog. Vertel alles, dan rond ik af.”',
+            '“Niels, dit zit je hoog. Vertel alles, dan rond ik af.”',
           ],
-          answer: '“Gijs, dit zit je hoog. Vertel alles, dan rond ik af.”',
-          close: '“Ik maak mijn zin even af, Gijs. Daarna ben jij.”',
+          answer: '“Niels, dit zit je hoog. Vertel alles, dan rond ik af.”',
+          close: '“Ik maak mijn zin even af, Niels. Daarna ben jij.”',
           why: 'Bij de eerste keer is “Ik maak mijn zin even af” goed. Nu komt hij voor de derde keer terug: er wil iets uit. Geef dat ruimte, met de afspraak dat jij daarna afrondt. Tellen hoe vaak hij inviel, maakt er ruzie van.',
         },
         {
-          q: 'Gijs valt in met iets wat jij niet wist, over de nieuwe lijm. Jij zegt “Ga maar”. Zet het vervolg in de goede volgorde.',
+          q: 'Niels valt in met iets wat jij niet wist, over de nieuwe lijm. Jij zegt “Ga maar”. Zet het vervolg in de goede volgorde.',
           kind: 'order',
           hint: 'Wat kun je pas terugzeggen als je het helemaal gehoord hebt?',
           items: [
@@ -345,7 +345,7 @@ export default {
           why: 'Het woord op je blad zet je meteen, want na zijn verhaal ben je het kwijt. Dan luister je, zeg je zijn punt terug en pak je je eigen draad.',
         },
         {
-          q: 'Je bent net aan je voorstel begonnen en Gijs valt in: “Twee plaatrondes, dat trekt mijn ploeg niet!” Jij kent zijn rooster niet. Wat doe je?',
+          q: 'Je bent net aan je voorstel begonnen en Niels valt in: “Twee plaatrondes, dat trekt mijn ploeg niet!” Jij kent zijn rooster niet. Wat doe je?',
           hint: 'Wie van jullie weet hier het meest van?',
           options: [
             'Je geeft hem het woord, want hij weet iets wat jij niet weet',
@@ -422,7 +422,7 @@ export default {
           id: 'spot',
           title: 'Wat neemt de vraag aan?',
           teach: [
-            'Op de veiling vraagt Gijs, ploegleider: “Waarom duurt die nieuwe scan van jullie zo lang?” Wie begint met uitleggen, heeft al toegegeven dat hij lang duurt. Misschien is dat niet eens gemeten.\n\nWat een vraag stilletjes voor waar houdt, heet hier de aanname. Zit er iets in waar je last van krijgt, dan zit er een addertje onder.\n\nNiet elke scherpe vraag heeft er een. “Waar staat de scanner?” is gewoon een vraag.',
+            'Op de veiling vraagt Ronald, ploegleider: “Waarom duurt die nieuwe scan van jullie zo lang?” Wie begint met uitleggen, heeft al toegegeven dat hij lang duurt. Misschien is dat niet eens gemeten.\n\nWat een vraag stilletjes voor waar houdt, heet hier de aanname. Zit er iets in waar je last van krijgt, dan zit er een addertje onder.\n\nNiet elke scherpe vraag heeft er een. “Waar staat de scanner?” is gewoon een vraag.',
           ],
           why: [
             'Een aanname hoor je slecht, omdat ze niet als bewering klinkt. Zet er in je hoofd “is dat zo?” achter, en ze komt boven.',
@@ -433,7 +433,7 @@ export default {
           id: 'fair',
           title: 'Geef toe wat klopt',
           teach: [
-            'Drie stappen. Eerst wat terecht is: “Vanochtend was het druk bij de poort, dat klopt.” Dan de aanname, rustig en zonder zijn woord te herhalen: “Of dat door de scan komt, weet ik nog niet.” Dan antwoord: “Morgen klok ik met en zonder.”\n\nZeg niet “het is niet druk”. Dan hangt het woord ‘druk’ nog een keer in de zaal, nu met jouw stem.',
+            'Nog eens Ronald: “Waarom duurt die scan van jullie zo lang?” Drie stappen. Eerst wat terecht is: “Vanochtend stond er een rij bij de poort, dat klopt.” Dan de aanname, rustig en zonder zijn woord te herhalen: “Of dat door de scan komt, weet ik nog niet.” Dan antwoord: “Morgen klok ik met en zonder.”\n\nZeg niet “hij duurt niet lang”. Dan hangt het woord ‘lang’ nog een keer in de zaal, nu met jouw stem.',
           ],
           why: [
             'Een handleiding voor presentaties van Northern Illinois University raadt aan niet terug aan te vallen: haal de terechte kritiek uit de aanval en geef daar antwoord op. Dat is advies, geen proef.',
@@ -451,7 +451,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Dit voorbeeld is verzonnen. In de kantine van de veiling vraagt Gijs, met zijn ploeg erbij: “Jullie hebben zeker al besloten dat mijn nachtploeg te duur is?”\n\nJe weet: er is niets besloten. De nacht draait wel de meeste overuren, en die ga je volgende week meten.',
+            text: 'Dit voorbeeld is verzonnen. In de kantine van de veiling vraagt Ronald, met zijn ploeg erbij: “Jullie hebben zeker al besloten dat mijn nachtploeg te duur is?”\n\nJe weet: er is niets besloten. De nacht draait wel de meeste overuren, en die ga je volgende week meten.',
             ask: 'Wat is terecht, wat is de aanname, en wat antwoord je?',
             reveal: '“Ik kijk naar de nacht, dat klopt: daar zitten de meeste overuren. Besloten is er niets. Volgende week meet ik waar die uren aan opgaan, en ik wil dat jij meekijkt.”\n\nEr staat nergens “te duur”. Hij hoort wat waar is, wat niet, en wat er nu gebeurt.',
           },
@@ -473,7 +473,7 @@ export default {
           id: 'reply',
           title: '“Hoe oud ben jij eigenlijk?”',
           teach: [
-            'Nu hardop. Een man van de veiling twijfelt aan jou: je leeftijd, je ervaring. De feiten blijven in beeld.\n\nGeef toe wat klopt, zonder jezelf kleiner te maken. Zeg wat je wel komt doen. En stel niets voor dat je niet hebt gezien.',
+            'Nu hardop. Een man van de veiling twijfelt aan jou: je leeftijd, je ervaring. De feiten blijven in beeld.\n\nGeef toe wat klopt, zonder jezelf kleiner te maken. Zeg wat je wel komt doen. En beweer niets wat je niet hebt gezien.',
           ],
           why: [
             'Over je leeftijd win je geen discussie, en dat hoeft ook niet. Wel over wat je hebt gezien en wat je daarna doet.',
@@ -514,7 +514,7 @@ export default {
           why: 'Overhoop gooien, jullie fouten en weer halverwege stoppen staan al vast in de vraag. Hoeveel karren er gaan en wie er om zes uur is, vraagt gewoon om een antwoord.',
         },
         {
-          q: 'Gijs zegt: “Die route van jullie heeft dinsdag alles vertraagd.” Dinsdag liep het traag, maar er stond ook een lift stil. Wat is het beste antwoord?',
+          q: 'Ronald zegt: “Die route van jullie heeft dinsdag alles vertraagd.” Dinsdag liep het traag, maar er stond ook een lift stil. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Er zijn twee dingen in zijn zin. Welke daarvan staat vast?',
           options: [
@@ -528,7 +528,7 @@ export default {
           why: 'Hij krijgt gelijk over dinsdag, en hoort dat de oorzaak nog open is. Alleen opnieuw meten is netjes, maar dan blijft “het was de route” staan. Dat de lift de oorzaak was, weet je ook niet.',
         },
         {
-          q: 'Carla, hoofd logistiek, vraagt voor de hele groep: “Hoeveel banen kost dit grapje?” Er gaan geen banen weg; het gaat om karren die wachten. Wat antwoord je?',
+          q: 'Marit, hoofd logistiek, vraagt voor de hele groep: “Hoeveel banen kost dit grapje?” Er gaan geen banen weg; het gaat om karren die wachten. Wat antwoord je?',
           hint: 'Wat wil de groep na jouw zin weten?',
           options: [
             '“Geen. Het gaat om karren die wachten, de mensen blijven.”',
@@ -564,8 +564,8 @@ export default {
           why: 'Wat klopt, zeg je eerst, en daarna staat het beeld recht met een feit. “Mislukt is het niet” herhaalt zijn woord en geeft niets toe. “Nog wat tijd nodig” gaat om de nacht heen.',
         },
         {
-          q: 'Gijs vraagt voor zijn ploeg: “Jij bent toch 28? Wat weet jij nou van bloemen?” Je komt meten hoe lang de karren wachten. Wat antwoord je?',
-          hint: 'Waar heb je hem voor nodig, en wat komt jij brengen?',
+          q: 'Ronald vraagt voor zijn ploeg: “Jij bent toch 28? Wat weet jij nou van bloemen?” Je komt meten hoe lang de karren wachten. Wat antwoord je?',
+          hint: 'Waar heb je hem voor nodig, en wat kom jij brengen?',
           options: [
             '“Mijn leeftijd doet er niet toe, ik heb dit vaker gedaan dan je denkt.”',
             '“28, ja. Maar bloemen of niet, mijn bureau heeft dit vaker gedaan.”',
@@ -586,10 +586,10 @@ export default {
             ['“Waarom wil niemand meer in de nacht werken?”', 'De nacht is niet gewild'],
             ['“Hoe lossen jullie je eigen rommel op?”', 'De rommel komt van jullie'],
           ],
-          why: 'Elk van deze vragen begint bij een eind dat nog niet vaststaat. Ga je op het “wanneer”, “waarom” of “hoe” in, dan teken je ervoor.',
+          why: 'Elke vraag doet alsof er al iets vaststaat. Ga je op het “wanneer”, “waarom” of “hoe” in, dan teken je ervoor.',
         },
         {
-          q: 'Gijs zegt: “Door jullie staat mijn ploeg te wachten.” Ze wachtten dinsdag echt, bij de koeling. Zet je antwoord in de goede volgorde.',
+          q: 'Ronald zegt: “Door jullie staat mijn ploeg te wachten.” Ze wachtten dinsdag echt, bij de koeling. Zet je antwoord in de goede volgorde.',
           kind: 'order',
           hint: 'Wat mag hij eerst horen: waar je het mee eens bent, of waar niet?',
           items: [
@@ -639,7 +639,7 @@ export default {
           id: 'split',
           title: 'Weten, denken, niet weten',
           teach: [
-            'Gijs, de lekexpert van het waterbedrijf, vraagt wat er in West speelt. Zet voor elke zin het label: “We zien dat de meter drie nachten meer aangeeft. Ik denk aan een lek. Waar, weet ik niet.”\n\nWeten en denken zeg je met verschillende woorden, zodat niemand ze hoeft te raden. In “Professioneel tijd kopen”, bij Projecten, zag je dat voor één vraag. Hier zit een zaal mee te luisteren.',
+            'Jaap, de lekexpert van het waterbedrijf, vraagt wat er in West speelt. Zet voor elke zin het label: “We zien dat de meter drie nachten meer aangeeft. Ik denk aan een lek. Waar, weet ik niet.”\n\nWeten en denken zeg je met verschillende woorden, zodat niemand ze hoeft te raden. In “Professioneel tijd kopen”, bij Projecten, zag je dat voor één vraag. Hier zit een zaal mee te luisteren.',
           ],
           why: [
             'Klinkt alles even zeker, dan onthoudt de zaal je vermoeden als feit. Volgende week krijg je dat terug.',
@@ -664,7 +664,7 @@ export default {
             'Soms is de vraag geen vraag naar een feit: “Hebben jullie dit wel goed gemeten?” Of dezelfde twijfel komt terug in andere woorden. Dan is het een vertrouwensvraag.\n\nEen getal erbij helpt dan weinig. Laat zien hoe je weet wat je weet: wie mat, waarmee, wat er mis kan zijn. En vraag hun expert mee te kijken. Neemt de vraag iets aan wat niet klopt, zeg dat rustig.',
           ],
           why: [
-            'Gijs kent die leidingen al jaren. Zegt een buitenstaander dat de meting goed is, dan gelooft hij dat minder snel dan zijn eigen ogen.',
+            'Jaap kent die leidingen al jaren. Zegt een buitenstaander dat de meting goed is, dan gelooft hij dat minder snel dan zijn eigen ogen.',
           ],
           ask: ['r2'],
         },
@@ -679,9 +679,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Dit voorbeeld is verzonnen. Aan het eind vraagt Carla, directeur bij het waterbedrijf: “Dus wanneer is dat lek dicht?”\n\nJe hebt drie nachten meting. De meter is niet getest; dat kan Gijs donderdag doen. Zoeken en graven plant een andere afdeling, en die planning ken je niet.',
+            text: 'Dit voorbeeld is verzonnen. Aan het eind vraagt Heleen, directeur bij het waterbedrijf: “Dus wanneer is dat lek dicht?”\n\nJe hebt drie nachten meting. De meter is niet getest; dat kan Jaap donderdag doen. Zoeken en graven plant een andere afdeling, en die planning ken je niet.',
             ask: 'Wat weet je, wat beloof je, en wie noem je?',
-            reveal: '“Dat weet ik niet, want eerst moet vaststaan dat er een lek is en waar. Donderdag test Gijs de meter. Vrijdag hoor je van mij de uitkomst en wie dan gaat zoeken.”\n\nGeen datum voor het dichten. Wel een dag, een naam en een volgende stap die je zelf kunt halen.',
+            reveal: '“Dat weet ik niet, want eerst moet vaststaan dat er een lek is en waar. Donderdag test Jaap de meter. Vrijdag hoor je van mij de uitkomst en wie dan gaat zoeken.”\n\nGeen datum voor het dichten. Wel een dag, een naam en een volgende stap die je zelf kunt halen.',
           },
           ask: ['r3'],
         },
@@ -696,7 +696,7 @@ export default {
           ],
           voice: {
             kind: 'reply',
-            text: 'Drie nachten: wijk West 12 procent meer, andere wijken gelijk. Vermoeden: lek. Plek onbekend. Meter niet getest; hun expert Gijs kan dat donderdag doen.',
+            text: 'Drie nachten: wijk West 12 procent meer, andere wijken gelijk. Vermoeden: lek. Plek onbekend. Meter niet getest; hun expert Jaap kan dat donderdag doen.',
             lines: [
               'Oké, waar zit dat lek dan precies?',
               'En hoeveel water zijn we daar per dag aan kwijt?',
@@ -713,13 +713,13 @@ export default {
       said: 'Wat hun eigen expert na afloop kan zeggen: “Je zei drie keer dat je iets niet wist. Daarom geloof ik de rest.”',
       recall: [
         {
-          q: 'Je hebt drie nachten lang gezien dat de meter in West 12 procent meer aangaf. De andere wijken bleven gelijk. Welke zinnen mag je met “we zien” beginnen? Kies alle juiste antwoorden.',
+          q: 'Je las drie nachten lang de meters van alle wijken uit. Alleen die van West gaf steeds 12 procent meer aan. In West liggen ook de oudste leidingen. Welke zinnen mag je met “we zien” beginnen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat stond er echt op de meters, en wat heeft iemand erbij gedacht?',
           options: [
             '“…dat er die nachten in West een leiding heeft gelekt.”',
             '“…dat de meter van West drie nachten hoger stond.”',
-            '“…dat de stijging vooral bij de oude leidingen zit.”',
+            '“…dat de oude leidingen voor de stijging zorgen.”',
             '“…dat de andere wijken in die nachten gelijk bleven.”',
             '“…dat het volgende week weer zo zal zijn.”',
           ],
@@ -730,7 +730,7 @@ export default {
           why: 'Alleen de meterstanden zijn gezien. Een lek en de oude leidingen zijn verklaringen, en volgende week is een verwachting. Die kun je noemen, met “ik denk” ervoor.',
         },
         {
-          q: 'Gijs vraagt na elkaar: waar het lek zit, hoeveel water het is en hoe oud de leiding is. De eerste twee wist je niet, de derde ook niet. Wat zeg je?',
+          q: 'Jaap vraagt na elkaar: waar het lek zit, hoeveel water het is en hoe oud de leiding is. De eerste twee wist je niet, de derde ook niet. Wat zeg je?',
           hint: 'Waar moet de zaal na deze beurt aan kunnen vasthouden?',
           options: [
             '“Die leiding is een jaar of veertig, schat ik zo.”',
@@ -742,7 +742,7 @@ export default {
           why: 'Kort toegeven en dan het vaste punt terugzetten. Met “een jaar of veertig” geef je de zaal een getal dat je niet hebt. Sorry zeggen maakt van drie gewone gaten een mislukt bezoek.',
         },
         {
-          q: 'Gijs komt voor de derde keer op de meter terug: “Hoe weet je dat die klopt?” De meter is van hen, jij hebt hem uitgelezen en niet getest. Wat is het beste antwoord?',
+          q: 'Jaap komt voor de derde keer op de meter terug: “Hoe weet je dat die klopt?” De meter is van hen, jij hebt hem uitgelezen en niet getest. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wie in de zaal kan de twijfel echt wegnemen?',
           options: [
@@ -756,27 +756,27 @@ export default {
           why: 'Zijn derde keer gaat om vertrouwen: je zegt hoe je het weet en laat hem meekijken. Drie gelijke nachten zegt iets, maar een meter die fout staat, staat ook drie nachten fout.',
         },
         {
-          q: 'Carla vraagt voor iedereen: “Wanneer weten we hoeveel water we kwijt zijn?” Gijs kan maandag twee meters vergelijken. Het rekenwerk plant een andere afdeling. Wat beloof je?',
+          q: 'Heleen vraagt voor iedereen: “Wanneer weten we hoeveel water we kwijt zijn?” Jaap kan maandag twee meters vergelijken. Het rekenwerk plant een andere afdeling. Wat beloof je?',
           hint: 'Wat heb jij zelf in de hand, en wanneer?',
           options: [
             '“Dinsdag weten we hoeveel er weglekt. Daar zorg ik voor.”',
-            '“Dinsdag hoor je wat de twee meters zeggen. Gijs, doe jij mee?”',
+            '“Dinsdag hoor je wat de twee meters zeggen. Jaap, doe jij mee?”',
             '“Zo snel als het kan. We gaan er hard mee aan de slag.”',
-            '“Gijs kijkt maandag. Zodra er nieuws is, hoor je het.”',
+            '“Jaap kijkt maandag. Zodra er nieuws is, hoor je het.”',
           ],
-          answer: '“Dinsdag hoor je wat de twee meters zeggen. Gijs, doe jij mee?”',
+          answer: '“Dinsdag hoor je wat de twee meters zeggen. Jaap, doe jij mee?”',
           why: 'Een dag, iets wat je kunt leveren, en de naam van wie je nodig hebt. Het aantal liters heb je niet in de hand. “Zodra er nieuws is” heeft geen dag, dus niemand weet wanneer hij mag vragen.',
         },
         {
-          q: 'Na drie vragen zegt Carla: “Dus eigenlijk weten jullie niks.” Je hebt de meterstanden, een vermoeden en de test van donderdag. Wat zeg je?',
+          q: 'Na drie vragen zegt Heleen: “Dus eigenlijk weten jullie niks.” Je hebt de meterstanden, een vermoeden en de test van donderdag. Wat zeg je?',
           hint: 'Wat neemt haar zin aan, en wat daarvan is waar?',
           options: [
-            '“West gebruikt meer, dat staat. De plek weet ik nog niet.”',
+            '“West gebruikt meer, dat staat vast. De plek weet ik nog niet.”',
             '“Dat is te sterk. We weten intussen best veel van die wijk.”',
             '“Klopt, er is nu weinig zeker. Donderdag weten we meer.”',
             '“We weten dat West lekt. De plek zoeken we nog even op.”',
           ],
-          answer: '“West gebruikt meer, dat staat. De plek weet ik nog niet.”',
+          answer: '“West gebruikt meer, dat staat vast. De plek weet ik nog niet.”',
           why: 'Haar “niks” klopt niet, en je laat dat zien met het ene dat vaststaat. “Best veel” zegt niet wat. Meegaan in “weinig zeker” gooit je meting weg, en “West lekt” weet je niet.',
         },
       ],
@@ -798,7 +798,7 @@ export default {
           hint: 'Wat hoort eerst: het gat, het vaste punt of wat je gaat doen?',
           items: [
             '“Ook dat weet ik niet.”',
-            '“Wat wel staat: West gebruikt ’s nachts meer.”',
+            '“Wat wel vaststaat: West gebruikt ’s nachts meer.”',
             '“Dinsdag hoor je van mij wat de meting zegt.”',
           ],
           why: 'Eerst eerlijk over de vraag, dan wat overeind staat, dan wat jij doet. Eindig je met het gat, dan is dat wat de zaal mee naar huis neemt.',

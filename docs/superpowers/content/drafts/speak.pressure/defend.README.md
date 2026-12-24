@@ -1,6 +1,6 @@
 # speak.pressure, topic `defend` (Je standpunt verdedigen)
 
-Draft in `defend.nl.js` and `defend.en.js`, 24 December 2026. Not reviewed, not wired in. Pattern: `nerves`; shared rules: `docs/superpowers/content/briefs/speak-pressure-contract.md`.
+Draft in `defend.nl.js` and `defend.en.js`, 24 December 2026. Reviewed (`reviews/speak-pressure-review.md`), not wired in. Pattern: `nerves`; shared rules: `docs/superpowers/content/briefs/speak-pressure-contract.md`.
 
 ## For the integrator
 
@@ -13,7 +13,7 @@ Draft in `defend.nl.js` and `defend.en.js`, 24 December 2026. Not reviewed, not 
 
 - Needs from the app: `text` on the speaking screen (`claim`, `concede`, `yield`; branch `struct-app`). No new self-check item.
 - Links by title: "Dertig seconden met PREP" (`speak.structure.prep`, not live yet), "Eerst erkennen, dan jouw kijk" (`speak.words.differ`), "Het oneens zijn met iemand die hoger staat" (`pm.negotiate.senior`).
-- The speaker names are Arjan and Mirjam. Mirjam is a planner (`claim`), head of a hospital kitchen (`concede`) and regional manager (`yield`); Arjan is a foreman, shift lead or team lead. If one person per name is wanted, the roles need other names.
+- One name, one job: Arjan and Mirjam (`claim`), Ruben (`both`), Yvonne and Sander (`concede`), Ingrid (`yield`).
 - Check: `node docs/superpowers/content/validcheck/speakcheck.mjs . speak.pressure defend`.
 
 ## Sources opened on 24 December 2026

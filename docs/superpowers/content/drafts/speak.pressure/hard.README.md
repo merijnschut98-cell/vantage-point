@@ -1,6 +1,6 @@
 # speak.pressure, topic `hard` (Onderbrekingen en lastige vragen)
 
-Draft in `hard.nl.js` and `hard.en.js`, 24 December 2026. Not reviewed yet, not wired in. Follows `nerves` and `docs/superpowers/content/briefs/speak-pressure-contract.md`.
+Draft in `hard.nl.js` and `hard.en.js`, 24 December 2026. Reviewed (`reviews/speak-pressure-review.md`), not wired in. Follows `nerves` and `docs/superpowers/content/briefs/speak-pressure-contract.md`.
 
 ## For the integrator
 
@@ -14,6 +14,8 @@ Draft in `hard.nl.js` and `hard.en.js`, 24 December 2026. Not reviewed yet, not 
 - Needs from the app: the self-check items `cameBack` (`floor`), `namedAssumption` (`loaded`), `knowThink` (`dontknow`), and `decisionSaid`, `text` on a reply and `frameKnown` from the branch `struct-app`.
 - Wanted, not needed: `cutIn` on the reply of `floor` and `loaded`.
 - Model cards later: acknowledge, answer, check (`abc`, our own version, see the source below); the loaded question (`loaded`, fair, assumption, answer: our own frame, already in the app). None for `floor` and `dontknow`: a habit and a decision, not a model (`noModel`).
+- One name, one job: Carla and Gijs (`abc`), Petra and Niels (`floor`), Marit and Ronald (`loaded`), Heleen and Jaap (`dontknow`).
+- The card before the drill `pressure` gives two figures for the trial, so he invents none.
 - Links by title: "Je antwoord in de eerste zin" (Wat je zegt, Structuren) and "Professioneel tijd kopen" (Projects).
 - Check: `node docs/superpowers/content/validcheck/speakcheck.mjs . speak.pressure hard`.
 
@@ -41,6 +43,5 @@ Acknowledge in a word; answer in the next sentence; ask if it is enough; keep th
 ## Still unsure
 
 - The third card of `floor` comes before the drill `work:w21` (the contract's order), so the learner has the move, not the sentence, before he speaks.
-- In the drill `pressure` he has no facts for the pilot; the card tells him to invent one number.
 - In a reply he taps for the interruption himself, so it is milder than real life.
 - No fresh reader has answered the questions without the key. Not tried on a phone and not read out loud by a person.

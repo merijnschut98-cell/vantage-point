@@ -123,12 +123,12 @@ export default {
             '“Wat moeten zij weten voordat ze wegrijden?”',
             '“Als ik trager praat, kom ik dan zekerder over?”',
             '“Wie van hen rijdt vandaag langs het hotel?”',
-            '“Wat gaat de man vooraan me zo vragen?”',
+            '“Wat wil de man vooraan over zijn rit weten?”',
           ],
           answers: [
             '“Wat moeten zij weten voordat ze wegrijden?”',
             '“Wie van hen rijdt vandaag langs het hotel?”',
-            '“Wat gaat de man vooraan me zo vragen?”',
+            '“Wat wil de man vooraan over zijn rit weten?”',
           ],
           why: 'Op deze drie heb je een antwoord, en dat is meteen iets om te zeggen. “Kijkt er iemand alsof hij dit saai vindt?” lijkt ook over hen te gaan. Maar je zoekt dan nog steeds naar wat ze van jou vinden.',
         },
@@ -348,7 +348,7 @@ export default {
           why: 'Het gat tussen twee zinnen mag er gewoon zijn; het hoeft alleen geen geluid te maken. Alles uit je hoofd leren lijkt de veilige weg, maar dan heb je geen zin meer over als je er één vergeet.',
         },
         {
-          q: 'Vlak na je eerste zin vraagt een planner: “Hoe lang gaat dit duren?” Het duurt tot elf uur. Wat is het beste antwoord?',
+          q: 'Vlak na je eerste zin vraagt een planner: “Hoe lang gaat dit duren?” Het duurt tot elf uur, en dat stond ook in de uitnodiging. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Hij wil iets weten, en jij wilt verder. Waar eindigt jouw antwoord?',
           options: [
@@ -359,7 +359,7 @@ export default {
           ],
           answer: '“Tot elf uur. Pak een stift, we beginnen met jouw ritten.”',
           close: '“Tot elf uur. Komt dat uit, of moet je eerder weg?”',
-          why: 'Hij krijgt zijn tijd en een stift, en jij bent weer op gang. Vragen of het uitkomt is goed als je er iets aan kunt veranderen. Hier opent het een gesprek over de duur, terwijl er zeven anderen wachten. “Ik houd het kort” is geen tijd.',
+          why: 'Hij krijgt zijn tijd en een stift, en jij bent weer op gang. Vragen of het uitkomt is beleefd, maar de tijd stond al in de uitnodiging. Je opent er een gesprek over de duur mee, terwijl er zeven anderen wachten. “Ik houd het kort” is geen tijd.',
         },
       ],
       practice: [
@@ -429,7 +429,7 @@ export default {
             'Soms is ook je laatste punt weg. Dan heb je nog je kernzin, uit “Je kernzin” bij Wat je zegt: die ene zin die ze moeten onthouden.\n\n“Waar het om gaat: er moet een deur komen tussen de zagerij en de spuiterij.” Je hebt een stuk overgeslagen, en dat weet alleen jij.\n\nWas dat stuk belangrijk, zeg het dan zodra het terugkomt: “Eén ding sloeg ik over.” Risico’s en kosten horen daar altijd bij.',
           ],
           why: [
-            'Je kernzin heb je het vaakst geoefend, dus die raak je het laatst kwijt. En als je tijd nu op was, hadden ze het belangrijkste gehoord.',
+            'Je kernzin heb je het vaakst geoefend, dus de kans is groot dat je die nog weet. En als je tijd nu op was, hadden ze het belangrijkste gehoord.',
           ],
           ask: ['r1'],
         },
@@ -595,7 +595,7 @@ export default {
       situation: {
         scene: 'Stuurgroep van de meubelfabriek, vijf mensen. Je zei net: “Op donderdag wacht de vrachtwagen op de laatste kast.” Nu weet je niets meer. Wat je komt vragen, weet je wel: vanaf maart op donderdag een uur eerder stoppen met zagen. Er zijn nog vijf minuten, en niemand heeft iets gemerkt.',
         ask: 'Wat zeg je, in drie zinnen?',
-        model: '“Dus elke donderdag staat er een chauffeur te wachten tot wij klaar zijn. Daarom vraag ik jullie om op donderdag een uur eerder te stoppen met zagen. Dan kan dat vanaf maart.”',
+        model: '“Dus elke donderdag staat er een chauffeur te wachten tot wij klaar zijn. Daarom vraag ik jullie om op donderdag een uur eerder te stoppen met zagen. Dat kan vanaf maart.”',
         rubric: [
           'Je eerste zin herhaalt je laatste punt in andere woorden',
           'Je komt uit bij wat je vraagt, met de datum erbij',

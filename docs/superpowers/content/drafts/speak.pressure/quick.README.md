@@ -1,6 +1,6 @@
 # speak.pressure, topic `quick` (Snel denken)
 
-Draft in `quick.nl.js` and `quick.en.js`, 24 December 2026. Not reviewed yet, not wired in. Shared rules: `docs/superpowers/content/briefs/speak-pressure-contract.md`.
+Draft in `quick.nl.js` and `quick.en.js`, 24 December 2026. Reviewed (`reviews/speak-pressure-review.md`), not wired in. Shared rules: `docs/superpowers/content/briefs/speak-pressure-contract.md`.
 
 ## For the integrator
 
@@ -45,5 +45,4 @@ The bike colour (`choice`), the child and the blue sky (`holding`), the holiday 
 
 - In a Reply the learner taps for the next line, so the silence after "Hm." is as long as he makes it.
 - `hanger` recall 5 (the podcast, what so what now what) is an order question: check that no other order reads as well.
-- `impromptu` recall 0: "say thanks and good luck" is close to the lesson's short "cheers"; the stem and explanation rule it out, a fresh reader should judge.
 - No blind answering of the questions yet. Not read aloud by a person, not tried on a phone.

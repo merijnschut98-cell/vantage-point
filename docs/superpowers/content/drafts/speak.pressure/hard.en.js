@@ -61,7 +61,7 @@ export default {
           id: 'round',
           title: 'A round with an interruption',
           teach: [
-            'Now an Under pressure round. The app asks you about a trial, you start answering, and somewhere on the way someone cuts in.\n\nThe app gives no figures, so invent one number and one sentence about what you want beforehand. When the interruption comes, don’t finish your story. Go to him first: your word, your answer, your question.',
+            'Now an Under pressure round. The app asks you about a trial, you start answering, and somewhere on the way someone cuts in.\n\nRemember these facts, because the app gives none: a changeover took 40 minutes, and 28 in the trial. You want to go on with a second machine. When the interruption comes, don’t finish your story. Go to him first: your word, your answer, your question.',
           ],
           why: [
             'On paper three steps look easy. With someone talking through your sentence, you need to have done them a few times.',
@@ -85,7 +85,7 @@ export default {
           why: '“Staff, yes” shows what you heard without saying he is right. With “True” you say yes first and the opposite next. The rota is an answer, but he can’t tell that his worry arrived.',
         },
         {
-          q: 'Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial; you want to test them in March. Which replies give her an answer straight away? Pick every correct one.',
+          q: 'Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial, and you don’t know how they would do. You want to test them in March. Which replies give her an answer straight away? Pick every correct one.',
           kind: 'all',
           hint: 'After the second sentence, does she know where she stands?',
           options: [
@@ -93,12 +93,12 @@ export default {
             '“Chilled, yes. Those come with rules of their very own.”',
             '“Chilled, yes. Not yet, we test those separately in March.”',
             '“I see. First a bit about how we set up the trial.”',
-            '“Cold chain, yes. I don’t know, they weren’t in the trial.”',
+            '“Chilled, yes. I don’t know, they weren’t in the trial.”',
           ],
           answers: [
             '“I see. No, this trial was about the ordinary boxes.”',
             '“Chilled, yes. Not yet, we test those separately in March.”',
-            '“Cold chain, yes. I don’t know, they weren’t in the trial.”',
+            '“Chilled, yes. I don’t know, they weren’t in the trial.”',
           ],
           why: 'No, not yet and I don’t know are all three an answer. “Rules of their very own” sounds expert, but she still doesn’t know whether this applies now. How the trial was set up can wait until she asks.',
         },
@@ -108,10 +108,10 @@ export default {
           options: [
             '“Clear, then? Good, I’ll carry on with the returns.”',
             '“Do you see what I mean by those two hours of work?”',
-            '“Have you got your answer, or is there more behind it?”',
+            '“Is that your answer, or is something still bothering you?”',
             '“Let me go through those two hours in more detail.”',
           ],
-          answer: '“Have you got your answer, or is there more behind it?”',
+          answer: '“Is that your answer, or is something still bothering you?”',
           why: 'He can say what is still there. “Clear, then? Good” answers itself, and “Do you see what I mean” puts the problem with him. More explaining may miss: you don’t know what bothers him.',
         },
         {
@@ -194,7 +194,7 @@ export default {
           id: 'finish',
           title: 'One calm sentence',
           teach: [
-            'You are explaining to Carla, director of a print works, why Friday orders leave late. Gijs, the planner, talks over you.\n\nSay, in the same tone and no louder: “Let me just finish this sentence, then I’ll hear you.” Then finish that one sentence, not your whole story. Look at Gijs: now it is his turn.\n\nThat is holding the floor. It suits a point of his that can wait.',
+            'You are explaining to Petra, director of a print works, why Friday orders leave late. Niels, the planner, talks over you.\n\nSay, in the same tone and no louder: “Let me just finish this sentence, then I’ll hear you.” Then finish that one sentence, not your whole story. Look at Niels: now it is his turn.\n\nThat is holding the floor. It suits a point of his that can wait.',
           ],
           why: [
             'You ask for very little: a few seconds. Because it is so little, people grant it. Carry on talking afterwards and they won’t believe the sentence next time.',
@@ -216,14 +216,14 @@ export default {
           id: 'back',
           title: 'Then take it back',
           teach: [
-            'Gijs has finished. Wait now and the talk drifts his way.\n\nRepeat his point in a few words, then where you were: “The ink, I’ll take that along. I was on the second cause.” That is taking the floor back.\n\nNo “as I was saying” and no “may I now”. The first sounds like a telling-off, the second like a schoolboy.',
+            'Niels has finished. Wait now and the talk drifts his way.\n\nRepeat his point in a few words, then where you were: “The ink, I’ve noted that. I was on the second cause.” That is taking the floor back.\n\nNo “as I was saying” and no “may I now”. The first sounds like a telling-off, the second like a schoolboy.',
           ],
           why: [
             'Repeating his point costs four words. He knows it won’t vanish, so he needn’t keep saying it.',
           ],
           example: {
             kind: 'worked',
-            text: 'This example is made up. You say: “The first cause: the press plates are made at the end of the day, in…”\n\nGijs: “Yes, and that plate machine has been playing up since Monday too.”\n\nThat is news to you. “Go ahead,” you say, and you write: plates.\n\nGijs talks about the machine. When he draws breath you say: “That faulty machine, I’ll take that along. I was on the plates: they are all made in one go, at the end of the day.”',
+            text: 'This example is made up. You say: “The first cause: the press plates are made at the end of the day, in…”\n\nGijs: “Yes, and that plate machine has been playing up since Monday too.”\n\nThat is news to you. “Go ahead,” you say, and you write: plates.\n\nGijs talks about the machine. When he draws breath you say: “That faulty machine, I’ve noted it. I was on the plates: they are all made in one go, at the end of the day.”',
           },
           ask: ['r2'],
         },
@@ -231,7 +231,7 @@ export default {
           id: 'third',
           title: 'The third time',
           teach: [
-            'Gijs cuts in for the third time. The same sentence again, or talking louder, won’t do much now.\n\nSay out loud that you can tell this matters to him, without blame. Offer that he says all of it first and you finish your story after. With a chairperson, you can also ask her to give you two minutes.\n\nAnd find him afterwards.',
+            'Niels cuts in for the third time. The same sentence again, or talking louder, won’t do much now.\n\nSay out loud that you can tell this matters to him, without blame. Offer that he says all of it first and you finish your story after. With a chairperson, you can also ask her to give you two minutes.\n\nAnd find him afterwards.',
           ],
           why: [
             'The same point three times usually means he thinks nobody is taking it on. Defending your sentence better won’t fix that.',
@@ -254,7 +254,7 @@ export default {
           id: 'reply',
           title: 'Two people, one story',
           teach: [
-            'Now out loud. Carla asks why the Friday orders leave late. The facts stay on screen.\n\nTap on halfway through your second sentence: Gijs cuts in. Choose yourself: finish your sentence, or give the floor and take it back. End on your proposal.',
+            'Now out loud. Petra asks why the Friday orders leave late. The facts stay on screen.\n\nTap on halfway through your second sentence: Niels cuts in. Choose yourself: finish your sentence, or give the floor and take it back. End on your proposal.',
           ],
           why: [
             'Tapping yourself is gentler than a real interruption. So do it in the middle of a sentence, not neatly at the end.',
@@ -277,38 +277,38 @@ export default {
       said: 'What a colleague may say in the corridor: “Neat. You let him have his say and still got your proposal through.”',
       recall: [
         {
-          q: 'You are saying that the plates are ready too late when Gijs shouts: “And the ink!” Your sentence is nearly done. What do you say?',
+          q: 'You are saying that the plates are ready too late when Niels shouts: “And the ink!” Your sentence is nearly done. What do you say?',
           hint: 'What does your sentence tell him about what happens next?',
           options: [
-            '“Five more words, Gijs, and then the ink.”',
-            '“Gijs, you’re talking over me now. That’s hard.”',
+            '“Five more words, Niels, and then the ink.”',
+            '“Niels, you’re talking over me now. That’s hard.”',
             '“I’ll tell the whole story, then there are questions.”',
             '“Sorry, the ink. Go on, I can wait a moment.”',
           ],
-          answer: '“Five more words, Gijs, and then the ink.”',
+          answer: '“Five more words, Niels, and then the ink.”',
           why: 'He knows you have a little more and the ink comes next. That he is talking over you is true, but then it is about him. “The whole story” asks far more than a sentence, and he won’t wait it out.',
         },
         {
-          q: 'You are explaining to Carla why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.',
+          q: 'You are explaining to Petra why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.',
           kind: 'all',
           hint: 'Ask of each case: can this wait until your sentence is done?',
           options: [
-            'Gijs says the new ink hasn’t been drying since yesterday, news to you',
-            'Gijs just wants to add that Tuesday was very busy too',
-            'Carla asks whether this affects the customer of next Friday',
+            'Niels says the new ink hasn’t been drying since yesterday, news to you',
+            'Niels just wants to add that Tuesday was very busy too',
+            'Petra asks whether this affects the customer of next Friday',
             'A colleague cracks a joke about the coffee from the machine',
             'A printer says sharply that his team is getting the blame',
           ],
           answers: [
-            'Gijs says the new ink hasn’t been drying since yesterday, news to you',
-            'Carla asks whether this affects the customer of next Friday',
+            'Niels says the new ink hasn’t been drying since yesterday, news to you',
+            'Petra asks whether this affects the customer of next Friday',
             'A printer says sharply that his team is getting the blame',
           ],
           why: 'A new fact, a question from the director and someone who is angry come first. The busy Tuesday can follow your sentence, and a coffee joke asks for a smile at most.',
         },
         {
-          q: 'Gijs has finished about the press that leaves smudges. You were on the second cause: the files arrive late. Which sentence takes the floor back?',
-          hint: 'What does Gijs hear about his point, and the room about where you are?',
+          q: 'Niels has finished about the press that leaves smudges. You were on the second cause: the files arrive late. Which sentence takes the floor back?',
+          hint: 'What does Niels hear about his point, and the room about where you are?',
           options: [
             '“As I was in the middle of saying: the files come in late.”',
             '“Noted, the smudging press. Back to cause two: the files.”',
@@ -319,21 +319,21 @@ export default {
           why: 'His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away.',
         },
         {
-          q: 'Gijs cuts in for the third time, about the machine again. Carla has just stepped into the corridor to take a call. What is the best thing to say?',
+          q: 'Niels cuts in for the third time, about the machine again. Petra has just stepped into the corridor to take a call. What is the best thing to say?',
           kind: 'best',
           hint: 'What have you already tried the last two times?',
           options: [
-            '“Let me just finish this, Gijs. Then it’s your turn.”',
-            '“Gijs, that’s three times now. This isn’t working.”',
+            '“Let me just finish this, Niels. Then it’s your turn.”',
+            '“Niels, that’s three times now. This isn’t working.”',
             '“Fine, you tell it then, you clearly know this better.”',
-            '“Gijs, this is bugging you. Say it all, then I’ll wrap up.”',
+            '“Niels, this is bugging you. Say it all, then I’ll wrap up.”',
           ],
-          answer: '“Gijs, this is bugging you. Say it all, then I’ll wrap up.”',
-          close: '“Let me just finish this, Gijs. Then it’s your turn.”',
+          answer: '“Niels, this is bugging you. Say it all, then I’ll wrap up.”',
+          close: '“Let me just finish this, Niels. Then it’s your turn.”',
           why: 'The first time, “Let me just finish this” is right. Now he is back for the third time: something wants to get out. Give it room, with the deal that you wrap up afterwards. Counting his interruptions turns it into a row.',
         },
         {
-          q: 'Gijs cuts in with something you didn’t know, about the new glue. You say “Go ahead”. Put what follows in the right order.',
+          q: 'Niels cuts in with something you didn’t know, about the new glue. You say “Go ahead”. Put what follows in the right order.',
           kind: 'order',
           hint: 'What can you only repeat once you have heard all of it?',
           items: [
@@ -345,7 +345,7 @@ export default {
           why: 'Write the word at once, because after his story you will have lost it. Then listen, repeat his point and pick up your own thread.',
         },
         {
-          q: 'You have just started your proposal when Gijs cuts in: “Two plate rounds, my team can’t take that!” You don’t know his rota. What do you do?',
+          q: 'You have just started your proposal when Niels cuts in: “Two plate rounds, my team can’t take that!” You don’t know his rota. What do you do?',
           hint: 'Which of you two knows most about this?',
           options: [
             'You give him the floor, because he knows something you don’t',
@@ -422,7 +422,7 @@ export default {
           id: 'spot',
           title: 'What does the question assume?',
           teach: [
-            'At the auction Gijs, a shift lead, asks: “Why does that new scan of yours take so long?” Start explaining and you have admitted it takes long. Perhaps nobody has even measured it.\n\nWhat a question quietly treats as true is called here the assumption. If something in it will hurt you, there is a sting.\n\nNot every sharp question has one. “Where is the scanner?” is just a question.',
+            'At the auction Ronald, a shift lead, asks: “Why does that new scan of yours take so long?” Start explaining and you have admitted it takes long. Perhaps nobody has even measured it.\n\nWhat a question quietly treats as true is called here the assumption. If something in it will hurt you, there is a sting.\n\nNot every sharp question has one. “Where is the scanner?” is just a question.',
           ],
           why: [
             'An assumption is hard to hear because it doesn’t sound like a claim. Add “is that so?” in your head, and it surfaces.',
@@ -433,7 +433,7 @@ export default {
           id: 'fair',
           title: 'Grant what is true',
           teach: [
-            'Three steps. First what is fair: “It was busy at the gate this morning, true.” Then the assumption, calmly and without repeating his word: “Whether the scan caused it, I don’t know yet.” Then the answer: “Tomorrow I’ll time it with and without.”\n\nDon’t say “it isn’t busy”. Then the word ‘busy’ hangs in the room once more, now in your voice.',
+            'Ronald again: “Why does that scan of yours take so long?” Three steps. First what is fair: “There was a queue at the gate this morning, true.” Then the assumption, calmly and without repeating his word: “Whether the scan caused it, I don’t know yet.” Then the answer: “Tomorrow I’ll time it with and without.”\n\nDon’t say “it doesn’t take long”. Then the word ‘long’ hangs in the room once more, now in your voice.',
           ],
           why: [
             'A presentation guide from Northern Illinois University advises not to attack back: separate the valid criticism from the attack and respond to it. That is advice, not a test.',
@@ -451,7 +451,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'This example is made up. In the auction canteen Gijs asks, with his team there: “So you’ve already decided my night shift is too expensive?”\n\nYou know: nothing has been decided. The night shift does run the most overtime, and you will be measuring that next week.',
+            text: 'This example is made up. In the auction canteen Ronald asks, with his team there: “So you’ve already decided my night shift is too expensive?”\n\nYou know: nothing has been decided. The night shift does run the most overtime, and you will be measuring that next week.',
             ask: 'What is fair, what is the assumption, and what do you answer?',
             reveal: '“I am looking at the night, true: that is where most overtime sits. Nothing has been decided. Next week I’ll measure what those hours go on, and I’d like you to watch with me.”\n\nThe words “too expensive” are nowhere. He hears what is true, what isn’t, and what happens now.',
           },
@@ -514,7 +514,7 @@ export default {
           why: 'Wrecking, your mistakes and dropping it halfway again are already built into the question. How many trolleys pass and who is there at six simply ask for an answer.',
         },
         {
-          q: 'Gijs says: “That route of yours held everything up on Tuesday.” Tuesday was slow, but a lift was also out of order. What is the best answer?',
+          q: 'Ronald says: “That route of yours held everything up on Tuesday.” Tuesday was slow, but a lift was also out of order. What is the best answer?',
           kind: 'best',
           hint: 'There are two things in his sentence. Which one is settled?',
           options: [
@@ -528,7 +528,7 @@ export default {
           why: 'He is told he is right about Tuesday, and hears that the cause is still open. Only measuring again is tidy, but then “it was the route” stays standing. That the lift caused it, you don’t know either.',
         },
         {
-          q: 'Carla, head of logistics, asks in front of everyone: “How many jobs will this little joke cost?” No jobs are going; it is about trolleys that wait. What do you answer?',
+          q: 'Marit, head of logistics, asks in front of everyone: “How many jobs will this little joke cost?” No jobs are going; it is about trolleys that wait. What do you answer?',
           hint: 'What does the group want to know after your sentence?',
           options: [
             '“None. It’s about trolleys that wait, the people stay.”',
@@ -564,15 +564,15 @@ export default {
           why: 'First what is right, then a fact puts the picture straight. “It hasn’t flopped” repeats his word and grants nothing. “A bit more time” walks around the night shift.',
         },
         {
-          q: 'Gijs asks for his team: “You’re 28, aren’t you? What do you know about flowers?” You have come to measure how long the trolleys wait. What do you answer?',
+          q: 'Ronald asks for his team: “You’re 28, aren’t you? What do you know about flowers?” You have come to measure how long the trolleys wait. What do you answer?',
           hint: 'What do you need him for, and what do you bring?',
           options: [
             '“My age doesn’t matter, I’ve done this more often than you think.”',
             '“28, yes. But flowers or not, my firm has done this before.”',
-            '“About flowers little, true. I measure waiting time, and for that I need you.”',
+            '“Not much about flowers, true. I measure waiting time, and for that I need you.”',
             '“True, I know very little about it. I hope you’ll be a bit patient with me.”',
           ],
-          answer: '“About flowers little, true. I measure waiting time, and for that I need you.”',
+          answer: '“Not much about flowers, true. I measure waiting time, and for that I need you.”',
           why: 'You grant what is true and say what you have come to do. Defending your age or your firm is about you. Asking for patience makes you smaller and answers nothing.',
         },
       ],
@@ -586,10 +586,10 @@ export default {
             ['“Why won’t anyone work nights any more?”', 'The night shift is unwanted'],
             ['“How will you clear up your own mess?”', 'The mess is of your making'],
           ],
-          why: 'Each of these questions starts from an end point that isn’t settled. Go into the “when”, “why” or “how” and you sign up to it.',
+          why: 'Each question acts as if something is already settled. Go into the “when”, “why” or “how” and you sign up to it.',
         },
         {
-          q: 'Gijs says: “Because of you my team is left waiting.” They really did wait on Tuesday, at the cold store. Put your answer in the right order.',
+          q: 'Ronald says: “Because of you my team is left waiting.” They really did wait on Tuesday, at the cold store. Put your answer in the right order.',
           kind: 'order',
           hint: 'What should he hear first: what you agree with, or what you don’t?',
           items: [
@@ -639,7 +639,7 @@ export default {
           id: 'split',
           title: 'Know, think, don’t know',
           teach: [
-            'Gijs, the water company’s leak expert, asks what is going on in West. Put a label in front of each sentence: “We can see the meter reading higher three nights running. I think it’s a leak. Where, I don’t know.”\n\nKnowing and thinking get different words, so nobody has to guess which is which. In “Buying time professionally”, in Projects, you saw this for one question. Here a whole room is listening.',
+            'Jaap, the water company’s leak expert, asks what is going on in West. Put a label in front of each sentence: “We can see the meter reading higher three nights running. I think it’s a leak. Where, I don’t know.”\n\nKnowing and thinking get different words, so nobody has to guess which is which. In “Buying time professionally”, in Projects, you saw this for one question. Here a whole room is listening.',
           ],
           why: [
             'If everything sounds equally sure, the room remembers your suspicion as fact. You get it back next week.',
@@ -664,7 +664,7 @@ export default {
             'Sometimes a question isn’t asking for a fact: “Did you even measure this properly?” Or the same doubt returns in other words. Then it is a trust question.\n\nOne more figure does little. Show how you know what you know: who measured, with what, what could be wrong. And ask their expert to look with you. If the question assumes something untrue, say so calmly.',
           ],
           why: [
-            'Gijs has known those pipes for years. When an outsider says the measurement is good, he believes that less readily than his own eyes.',
+            'Jaap has known those pipes for years. When an outsider says the measurement is good, he believes that less readily than his own eyes.',
           ],
           ask: ['r2'],
         },
@@ -679,9 +679,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'This example is made up. At the end Carla, a director at the water company, asks: “So when will that leak be fixed?”\n\nYou have three nights of measurements. The meter hasn’t been tested; Gijs can do that on Thursday. Searching and digging are planned by another department, and you don’t know their schedule.',
+            text: 'This example is made up. At the end Heleen, a director at the water company, asks: “So when will that leak be fixed?”\n\nYou have three nights of measurements. The meter hasn’t been tested; Jaap can do that on Thursday. Searching and digging are planned by another department, and you don’t know their schedule.',
             ask: 'What do you know, what do you promise, and whom do you name?',
-            reveal: '“I don’t know that, because first we need to be sure there is a leak and where. Gijs tests the meter on Thursday. On Friday you’ll hear from me what came out and who goes looking.”\n\nNo date for the fix. But a day, a name and a next step you can meet yourself.',
+            reveal: '“I don’t know that, because first we need to be sure there is a leak and where. Jaap tests the meter on Thursday. On Friday you’ll hear from me what came out and who goes looking.”\n\nNo date for the fix. But a day, a name and a next step you can meet yourself.',
           },
           ask: ['r3'],
         },
@@ -696,7 +696,7 @@ export default {
           ],
           voice: {
             kind: 'reply',
-            text: 'Three nights: West district 12 percent higher, other districts unchanged. Suspicion: a leak. Place unknown. Meter not tested; their expert Gijs can do that Thursday.',
+            text: 'Three nights: West district 12 percent higher, other districts unchanged. Suspicion: a leak. Place unknown. Meter not tested; their expert Jaap can do that Thursday.',
             lines: [
               'Right, so where exactly is this leak?',
               'And how much water are we losing there per day?',
@@ -713,13 +713,13 @@ export default {
       said: 'What their own expert may say afterwards: “Three times you said you didn’t know something. That’s why I believe the rest.”',
       recall: [
         {
-          q: 'For three nights you saw the West meter read 12 percent higher. The other districts stayed level. Which endings may follow “we can see”? Pick every correct one.',
+          q: 'For three nights you read the meters of every district. Only the one in West was 12 percent higher each time. West also has the oldest pipes. Which endings may follow “we can see”? Pick every correct one.',
           kind: 'all',
           hint: 'What was really on the meters, and what has someone thought on top of it?',
           options: [
             '“…that a pipe was leaking in West on those nights.”',
             '“…that the West meter stood higher for three nights.”',
-            '“…that the higher reading comes from the old pipes.”',
+            '“…that the old pipes are causing the rise.”',
             '“…that the other districts stayed level on those nights.”',
             '“…that next week will be like this again.”',
           ],
@@ -730,19 +730,19 @@ export default {
           why: 'Only the readings were seen. A leak and the old pipes are explanations, and next week is an expectation. You can mention them, with “I think” in front.',
         },
         {
-          q: 'Gijs asks in turn: where the leak is, how much water it is and how old the pipe is. You didn’t know the first two, and you don’t know the third. What do you say?',
+          q: 'Jaap asks in turn: where the leak is, how much water it is and how old the pipe is. You didn’t know the first two, and you don’t know the third. What do you say?',
           hint: 'What should the room be able to hold on to after this turn?',
           options: [
             '“That pipe is about forty years old, I should think.”',
             '“Sorry, I know very little today. Perhaps I came too early.”',
-            '“Not that either. What stands: West draws more water at night.”',
+            '“Not that either. What is certain: West draws more water at night.”',
             '“Not that either. Shall we keep the questions until afterwards?”',
           ],
-          answer: '“Not that either. What stands: West draws more water at night.”',
+          answer: '“Not that either. What is certain: West draws more water at night.”',
           why: 'Admit briefly and then put the fixed point back. With “about forty years” you hand the room a figure you don’t have. Apologising turns three ordinary gaps into a failed visit.',
         },
         {
-          q: 'Gijs comes back to the meter for the third time: “How do you know it’s right?” It is their meter; you read it and did not test it. What is the best answer?',
+          q: 'Jaap comes back to the meter for the third time: “How do you know it’s right?” It is their meter; you read it and did not test it. What is the best answer?',
           kind: 'best',
           hint: 'Who in the room can really take the doubt away?',
           options: [
@@ -756,27 +756,27 @@ export default {
           why: 'His third time is about trust: you say how you know and let him look with you. Three equal nights say something, but a meter that reads wrong reads wrong three nights too.',
         },
         {
-          q: 'Carla asks for everyone: “When will we know how much water we’re losing?” Gijs can compare two meters on Monday. Another department plans the calculation. What do you promise?',
+          q: 'Heleen asks for everyone: “When will we know how much water we’re losing?” Jaap can compare two meters on Monday. Another department plans the calculation. What do you promise?',
           hint: 'What is in your own hands, and by when?',
           options: [
             '“On Tuesday we’ll know how much is leaking. I’ll see to it.”',
-            '“Tuesday you’ll hear what the two meters say. Gijs, will you join?”',
+            '“Tuesday you’ll hear what the two meters say. Jaap, will you join?”',
             '“As soon as we can. We are going to work hard on it.”',
-            '“Gijs looks on Monday. As soon as there is news, you’ll hear.”',
+            '“Jaap looks on Monday. As soon as there is news, you’ll hear.”',
           ],
-          answer: '“Tuesday you’ll hear what the two meters say. Gijs, will you join?”',
+          answer: '“Tuesday you’ll hear what the two meters say. Jaap, will you join?”',
           why: 'A day, something you can deliver, and the name of the person you need. The number of litres you don’t control. “As soon as there is news” has no day, so nobody knows when they may ask.',
         },
         {
-          q: 'After three questions Carla says: “So really you know nothing.” You have the readings, a suspicion and Thursday’s test. What do you say?',
+          q: 'After three questions Heleen says: “So really you know nothing.” You have the readings, a suspicion and Thursday’s test. What do you say?',
           hint: 'What does her sentence assume, and which part of it is true?',
           options: [
-            '“West is using more, that stands. The place I don’t know yet.”',
+            '“West is using more, that much is certain. Where, I don’t know yet.”',
             '“That’s too strong. We know quite a lot about that district.”',
             '“True, little is certain just now. On Thursday we’ll know more.”',
             '“We know West is leaking. We just have to find the spot.”',
           ],
-          answer: '“West is using more, that stands. The place I don’t know yet.”',
+          answer: '“West is using more, that much is certain. Where, I don’t know yet.”',
           why: 'Her “nothing” is wrong, and you show it with the one thing that is settled. “Quite a lot” doesn’t say what. Agreeing that little is certain throws away your reading, and “West is leaking” you don’t know.',
         },
       ],
@@ -798,7 +798,7 @@ export default {
           hint: 'What comes first: the gap, the fixed point or what you will do?',
           items: [
             '“I don’t know that one either.”',
-            '“What does stand: West uses more at night.”',
+            '“What is certain: West uses more at night.”',
             '“Tuesday you’ll hear from me what the reading says.”',
           ],
           why: 'First be honest about the question, then what stands, then what you will do. End on the gap and that is what the room takes home.',

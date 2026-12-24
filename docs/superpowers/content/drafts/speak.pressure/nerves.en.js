@@ -123,12 +123,12 @@ export default {
             '“What do they need to know before they leave?”',
             '“If I slow down, will I seem more confident?”',
             '“Which of them passes the hotel today?”',
-            '“What is the man in the front about to ask me?”',
+            '“What does the man in front want to know?”',
           ],
           answers: [
             '“What do they need to know before they leave?”',
             '“Which of them passes the hotel today?”',
-            '“What is the man in the front about to ask me?”',
+            '“What does the man in front want to know?”',
           ],
           why: 'You have an answer to these three, and that gives you something to say. “Is anyone looking bored by my story?” seems to be about them as well. But you’re still trying to find out what they think of you.',
         },
@@ -348,7 +348,7 @@ export default {
           why: 'The gap between two sentences is allowed to be there; it just doesn’t need a sound. Learning everything by heart looks like the safe way, but if you forget one sentence then, you have nothing left to go on with.',
         },
         {
-          q: 'Right after your first sentence a planner asks: “How long is this going to take?” It takes until eleven. What is the best answer?',
+          q: 'Right after your first sentence a planner asks: “How long is this going to take?” It takes until eleven, and the invitation said so too. What is the best answer?',
           kind: 'best',
           hint: 'He wants to know something, and you want to get on. Where does your answer end?',
           options: [
@@ -359,7 +359,7 @@ export default {
           ],
           answer: '“Until eleven. Grab a pen, we’ll start with your trips.”',
           close: '“Until eleven. Does that suit you, or must you leave?”',
-          why: 'He gets his time and a pen, and you’re moving again. Asking if it suits him is good when you can do something about it. Here it opens a conversation about the length, with seven others waiting. “I’m going to keep it short” is not a time.',
+          why: 'He gets his time and a pen, and you’re moving again. Asking if it suits him is polite, but the time was in the invitation. It opens a conversation about the length, with seven others waiting. “I’m going to keep it short” is not a time.',
         },
       ],
       practice: [
@@ -429,7 +429,7 @@ export default {
             'Sometimes your last point is gone too. Then you still have your core sentence, from “Your core sentence” in What you say: the one thing they have to remember.\n\n“What matters is this: we need a door between the saw room and the paint shop.” You skipped a bit, and only you know that.\n\nIf that bit was important, say so as soon as it comes back: “I left one thing out.” Risks and costs always belong there.',
           ],
           why: [
-            'You have practised your core sentence most, so it’s the last thing you lose. And if your time ran out now, they would have heard what matters most.',
+            'You have practised your core sentence most, so chances are you still know it. And if your time ran out now, they would have heard what matters most.',
           ],
           ask: ['r1'],
         },

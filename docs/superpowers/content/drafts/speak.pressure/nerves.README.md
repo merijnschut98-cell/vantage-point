@@ -1,6 +1,6 @@
 # speak.pressure, topic `nerves` (Zenuwen en kalmte)
 
-Draft in `nerves.nl.js` and `nerves.en.js`, 24 December 2026. Not reviewed yet, not wired in. It is the pattern for `quick`, `hard` and `defend`; the shared rules are in `docs/superpowers/content/briefs/speak-pressure-contract.md`.
+Draft in `nerves.nl.js` and `nerves.en.js`, 24 December 2026. Reviewed (`reviews/speak-pressure-review.md`), not wired in. It is the pattern for `quick`, `hard` and `defend`; the shared rules are in `docs/superpowers/content/briefs/speak-pressure-contract.md`.
 
 ## For the integrator
 
@@ -46,5 +46,4 @@ Start while your heart pounds; one person in the room; no confession as an openi
 - With a tap he chooses the moment of his own interruption in `blank`. That is milder than real life.
 - In `visible` he judges himself. That is not an audience; the card says so.
 - Two exercises in a row at the end of `longday` make it the longest lesson of the four.
-- The best option of `start` r5 has a close second. A fresh reader should answer all questions without the key; that has not been done.
 - Not tried on a phone and not read out loud by a person.
