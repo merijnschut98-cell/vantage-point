@@ -8,7 +8,7 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 |---|---|---|---|---|
 | **eng.mechanics** | nothing found | | | |
 | **eng.machining** | | | | |
-| fiveaxis, first question / example | Five sides on a three-axis machine: one setup plus four re-clamps, so 5 | The housing with features on five sides takes 4 setups | 1 | Done: the example says why 4 is enough (one side is milled along from above). The film uses 5 sides and 4 setups, so the numbers stay |
+| fiveaxis, first question / example | Five sides on a three-axis machine: one setup plus four re-clamps, so 5 | The housing with features on five sides takes 4 setups | 1 | Done in the explanation of the first question: a side that is simple enough to mill along from above saves a setup. The film uses the example, so the example stays as it was |
 | drill, recall 4 | Right answer: the hole comes out too rough | Explanation and lesson: the size is off | 3 | Done: "too imprecise" |
 | holequality, first practice question | Option: a position tolerance that is too tight | Explanation talks about the thickness of a line on the drawing | 3 | Done |
 | cutting / toolbasics, bank b33 | HSS about 30 m/min in steel, carbide 150 to 300 | Carbide cuts about three to four times faster | 1 | Done: "at least three to four times" in toolbasics and b33 |

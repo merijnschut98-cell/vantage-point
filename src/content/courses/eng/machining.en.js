@@ -1081,7 +1081,7 @@ export default {
           hint: 'Count the faces that need work, and think how many are already done in the first clamping.',
           options: ['Not even once', 'Once', 'Four times', 'Twice'],
           answer: 'Four times',
-          why: 'Five sides, and each setup reaches one of them: the first setup plus four re-clamps.',
+          why: 'Five sides, and each setup reaches one of them: the first setup plus four re-clamps. In practice a simple side can sometimes be milled along from above; the housing in the example needs 4 setups that way.',
         },
       ],
       parts: [
@@ -1135,7 +1135,7 @@ export default {
           title: 'A housing with five sides',
           example: {
             kind: 'faded',
-            text: 'An aluminium housing has features on five sides. On a three-axis machine it takes 4 setups (one side is simple enough to mill along from above), on a five-axis machine 1. Assumptions: batches of 50 parts, 40 batches a year. Each extra setup costs 30 minutes of changeover and measuring per batch, plus 3 minutes per part to re-clamp.\n\nPer batch that saves 3 × 30 = 90 minutes of changeover, and 3 × 3 × 50 = 450 minutes of re-clamping.',
+            text: 'An aluminium housing has features on five sides. On a three-axis machine it takes 4 setups, on a five-axis machine 1. Assumptions: batches of 50 parts, 40 batches a year. Each extra setup costs 30 minutes of changeover and measuring per batch, plus 3 minutes per part to re-clamp.\n\nPer batch that saves 3 × 30 = 90 minutes of changeover, and 3 × 3 × 50 = 450 minutes of re-clamping.',
             ask: 'How many hours a year does that save, and what else do you want to know before you back the investment?',
             reveal: '90 + 450 = 540 minutes = 9 hours per batch; × 40 batches = 360 hours a year. That is about a fifth of the hours of one 8-hour shift in a year of 220 working days (1,760 hours).\n\nAlso ask about scrap on dimensions between two sides, which largely disappears with one setup, and about utilisation: can the five-axis machine fill the freed-up hours? Put it next to the difference in machine price and hour rate.',
           },
@@ -2567,7 +2567,7 @@ export default {
           title: 'Rough-turning a steel shaft',
           example: {
             kind: 'worked',
-            text: 'A setter needs an insert for roughing a steel shaft. The box says CNMG 120408 with a P grade. Read it: 80° diamond, usable on both faces, 12.7 mm size, 4.76 mm thick, 0.8 mm nose radius, for steel. The right insert.\n\nThis shape has two usable 80° corners per face, and two faces: 4 edges. Assume €14 per insert (this shop’s price): €3.50 per edge. Each edge lasts 70 parts: €3.50 / 70 = €0.05 of insert per part.\n\nAn HSS tool would be cheaper to buy, but at a quarter of the cutting speed or less each pass takes at least four times as long. At €90 per machine hour, that costs far more than five cents a part.',
+            text: 'A setter needs an insert for roughing a steel shaft. The box says CNMG 120408 with a P grade. Read it: 80° diamond, usable on both faces, 12.7 mm size, 4.76 mm thick, 0.8 mm nose radius, for steel. The right insert.\n\nThis shape has two usable 80° corners per face, and two faces: 4 edges. Assume €14 per insert (this shop’s price): €3.50 per edge. Each edge lasts 70 parts: €3.50 / 70 = €0.05 of insert per part.\n\nAn HSS tool would be cheaper to buy, but at a quarter of the speed or less each pass takes at least four times as long. At €90 per machine hour, that costs far more than five cents a part.',
           },
           ask: ['r4'],
         },

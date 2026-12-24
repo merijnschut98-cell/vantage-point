@@ -1081,7 +1081,7 @@ export default {
           hint: 'Tel de vlakken die bewerkt moeten worden en bedenk hoeveel er in de eerste opspanning al klaar zijn.',
           options: ['Niet één keer', 'Eén keer', 'Vier keer', 'Twee keer'],
           answer: 'Vier keer',
-          why: 'Vijf kanten, en per opspanning is er één bereikbaar: de eerste opspanning plus vier keer omspannen.',
+          why: 'Vijf kanten, en per opspanning is er één bereikbaar: de eerste opspanning plus vier keer omspannen. In de praktijk kan een simpele kant soms van bovenaf mee; de behuizing in het voorbeeld kost zo 4 opspanningen.',
         },
       ],
       parts: [
@@ -1135,7 +1135,7 @@ export default {
           title: 'Een behuizing op vijf kanten',
           example: {
             kind: 'faded',
-            text: 'Een aluminium behuizing heeft kenmerken op vijf kanten. Op een drieassige machine kost hij 4 opspanningen (één kant is zo simpel dat je die van bovenaf meefreest), op een vijfassige 1. Aannames: series van 50 stuks, 40 series per jaar. Elke extra opspanning kost per serie 30 minuten ombouwen en inmeten, plus 3 minuten per stuk om om te spannen.\n\nPer serie scheelt dat 3 × 30 = 90 minuten ombouwen, en 3 × 3 × 50 = 450 minuten omspannen.',
+            text: 'Een aluminium behuizing heeft kenmerken op vijf kanten. Op een drieassige machine kost hij 4 opspanningen, op een vijfassige 1. Aannames: series van 50 stuks, 40 series per jaar. Elke extra opspanning kost per serie 30 minuten ombouwen en inmeten, plus 3 minuten per stuk om om te spannen.\n\nPer serie scheelt dat 3 × 30 = 90 minuten ombouwen, en 3 × 3 × 50 = 450 minuten omspannen.',
             ask: 'Hoeveel uur per jaar scheelt dat, en wat wil je nog meer weten voordat je de investering steunt?',
             reveal: '90 + 450 = 540 minuten = 9 uur per serie; × 40 series = 360 uur per jaar. Dat is ongeveer een vijfde van de uren van één ploeg van 8 uur in een jaar van 220 werkdagen (1.760 uur).\n\nVraag daarnaast naar de afkeur op maten tussen twee kanten, die bij één opspanning grotendeels verdwijnt, en naar de bezetting: kan de vijfassige machine de vrijgekomen uren vullen? Zet het naast het verschil in machineprijs en uurtarief.',
           },
@@ -2566,7 +2566,7 @@ export default {
           title: 'Een stalen as voordraaien',
           example: {
             kind: 'worked',
-            text: 'Een insteller zoekt een wisselplaat om een stalen as voor te draaien. De doos op de plank zegt CNMG 120408 met een P-soort. Lees het: ruit van 80°, beide kanten bruikbaar, maat 12,7 mm, 4,76 mm dik, hoekradius 0,8 mm, voor staal. De goede plaat.\n\nDeze vorm heeft twee bruikbare hoeken van 80° per kant, en twee kanten: 4 snijkanten. Reken €14 per plaat (prijs van dit bedrijf): €3,50 per snijkant. Elke kant doet 70 stuks: €3,50 / 70 = €0,05 aan wisselplaat per stuk.\n\nEen HSS-beitel is goedkoper in aanschaf, maar op een kwart van de snijsnelheid of minder duurt elke snede minstens vier keer zo lang. Bij €90 per uur machinetijd kost dat veel meer dan vijf cent per stuk.',
+            text: 'Een insteller zoekt een wisselplaat om een stalen as voor te draaien. De doos zegt CNMG 120408 met een P-soort. Lees het: ruit van 80°, beide kanten bruikbaar, maat 12,7 mm, 4,76 mm dik, hoekradius 0,8 mm, voor staal. De goede plaat.\n\nDeze vorm heeft twee bruikbare hoeken van 80° per kant, en twee kanten: 4 snijkanten. Reken €14 per plaat (prijs van dit bedrijf): €3,50 per snijkant. Elke kant doet 70 stuks: €3,50 / 70 = €0,05 aan wisselplaat per stuk.\n\nEen HSS-beitel is goedkoper in aanschaf, maar op een kwart van de snijsnelheid of minder duurt elke snede minstens vier keer zo lang. Bij €90 per uur machinetijd kost dat veel meer dan vijf cent per stuk.',
           },
           ask: ['r4'],
         },

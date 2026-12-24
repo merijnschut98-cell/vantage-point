@@ -3950,7 +3950,7 @@ export default {
             'Recording the force-displacement curve of the rivets',
             'Laying the curves over a window from the validation',
           ],
-          why: 'The tool records the rivet curve and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and an estimate by eye does not catch a bad rivet. Sawing them all open is like cutting every cake to see whether it is done: now you know, and there is nothing left to serve.',
+          why: 'The tool records the rivet curve and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and judging by eye proves nothing. Sawing them all open is like cutting every cake to see whether it is done: now you know, and there is nothing left to serve.',
         },
         {
           q: 'A cross-section of a self-piercing rivet shows a good interlock, but the head sits far above the sheet and little thickness is left under the rivet. What is the best description of your worry?',
