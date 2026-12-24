@@ -831,7 +831,8 @@ export default {
           title: 'Een relatie die wankelt',
           example: {
             kind: 'worked',
-            text: 'Zes weken in een project bij een netbeheerder. Je analyse is sterk. Maar de sponsor heeft twee van je tweewekelijkse overleggen afgezegd, en een teamleider vertelt je dat ze je laatste rapport “een hoop slides” noemde. Terugkijkend heb je presentaties van 25 pagina’s twee dagen te laat gestuurd, en in overleggen vooral gepresenteerd.\n\nWat je nu doet. Geloofwaardigheid is het probleem niet; betrouwbaarheid en intimiteit wel, en in die presentaties zit zelfgerichtheid.\n\nVerander het ritme: een update van één A4, dezelfde dag, elke keer. Vraag om 30 minuten, niet om te presenteren maar om te luisteren: “Ik heb het gevoel dat onze updates je niet helpen. Wat zou wel nuttig zijn?” Vraag dan wat haar bezighoudt buiten dit project. Houd de volgende drie beloftes klein en op tijd. Vraag het haar over een maand nog eens.',
+            text: 'Zes weken in een project bij een netbeheerder. Je analyse is sterk. Maar de sponsor heeft twee van je tweewekelijkse overleggen afgezegd, en een teamleider vertelt je dat ze je laatste rapport “een hoop slides” noemde. Terugkijkend heb je presentaties van 25 pagina’s twee dagen te laat gestuurd, en in overleggen vooral gepresenteerd.\n\nWat je nu doet, na de afgezegde overleggen en de opmerking van de teamleider. Geloofwaardigheid is het probleem niet; betrouwbaarheid en intimiteit wel, en in je lange presentaties zit zelfgerichtheid.\n\nVerander het ritme: een update van één A4, dezelfde dag, elke keer. Vraag om 30 minuten, niet om te presenteren maar om te luisteren: “Ik heb het gevoel dat onze updates je niet helpen. Wat zou wel nuttig zijn?” Vraag dan wat haar bezighoudt buiten dit project. Houd de volgende drie beloftes klein en op tijd. Vraag het haar over een maand nog eens.',
+            split: 'Wat je nu doet',
           },
           ask: ['r3'],
         },
@@ -1008,7 +1009,8 @@ export default {
           title: 'Een dashboard als verzoek',
           example: {
             kind: 'worked',
-            text: 'Een plantmanager bij een metaalbewerker vraagt Vantage: “Bouw voor ons gewoon een OEE-dashboard. Daarna nemen wij het over.” OEE (overall equipment effectiveness) is het deel van de geplande tijd dat een machine goede stuks maakt op volle snelheid. Bij je eerste rondgang zie je dat niemand de cijfers bespreekt die ze al hebben.\n\nDit is een vraag om extra handen, voor een probleem dat een dashboard alleen niet oplost. Je benoemt het: “Ik kan het dashboard bouwen. Mijn zorg is dat het eindigt als de huidige rapporten: ongelezen.”\n\nJe stelt de samenwerkingsrol voor: twee sessies waarin je de eerste versie bouwt met de teamleider van lijn 3, die er daarna een wekelijks overleg van 15 minuten mee leidt. De eerste drie ben je erbij. De prijs verandert nauwelijks. De plantmanager stemt in, omdat de teamleider het kan volhouden.',
+            text: 'Een plantmanager bij een metaalbewerker vraagt Vantage: “Bouw voor ons gewoon een OEE-dashboard. Daarna nemen wij het over.” OEE (overall equipment effectiveness) is het deel van de geplande tijd dat een machine goede stuks maakt op volle snelheid. Bij je eerste rondgang zie je dat niemand de cijfers bespreekt die ze al hebben.\n\nDe plantmanager vraagt om extra handen, voor een probleem dat een dashboard alleen niet oplost. Je benoemt het: “Ik kan het dashboard bouwen. Mijn zorg is dat het eindigt als de huidige rapporten: ongelezen.”\n\nJe stelt de samenwerkingsrol voor: twee sessies waarin je de eerste versie bouwt met de teamleider van lijn 3, die er daarna een wekelijks overleg van 15 minuten mee leidt. De eerste drie ben je erbij. De prijs verandert nauwelijks. De plantmanager stemt in, omdat de teamleider het kan volhouden.',
+            split: 'De plantmanager vraagt om extra',
           },
           ask: ['r6'],
         },
@@ -1758,7 +1760,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een levensmiddelenfabriek vraagt Vantage drie maanden stoplogboeken te analyseren “per operator, zodat we zien wie traag is”. Het bestand bevat namen, diensten en elke stop.\n\nDe namen maken dit persoonsgegevens, en een ranglijst per persoon lijkt op het volgen van prestaties. Je brengt het in voordat je begint: “Ik wil graag een verwerkersovereenkomst tekenen, en ik stel voor dat we eerst naar stops per dienst en per oorzaak kijken. Hebben we later toch individuele data nodig, dan pseudonimiseren we die en checken we met HR of de OR erbij moet.”\n\nDe plantmanager stemt in. Je werkt in de eigen omgeving van de klant. De analyse laat zien dat 70% van de stoptijd rond omstellingen valt, een procesprobleem, geen mensenprobleem. De vraag “wie is traag” verdwijnt, en daarmee ook de behoefte aan namen.',
+            text: 'Een levensmiddelenfabriek vraagt Vantage drie maanden stoplogboeken te analyseren “per operator, zodat we zien wie traag is”. Het bestand bevat namen, diensten en elke stop.\n\nDe namen maken dit persoonsgegevens, en een ranglijst per persoon lijkt op het volgen van prestaties. Je brengt het in voordat je begint: “Ik wil graag een verwerkersovereenkomst tekenen, en ik stel voor dat we eerst naar stops per dienst en per oorzaak kijken. Hebben we later toch individuele data nodig, dan pseudonimiseren we die en checken we met HR of de OR erbij moet.”\n\nDe plantmanager stemt in met je voorstel. Je werkt in de eigen omgeving van de klant. De analyse laat zien dat 70% van de stoptijd rond omstellingen valt, een procesprobleem, geen mensenprobleem. De vraag “wie is traag” verdwijnt, en daarmee ook de behoefte aan namen.',
+            split: 'De plantmanager stemt',
           },
           ask: ['r5'],
         },

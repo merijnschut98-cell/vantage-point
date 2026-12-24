@@ -309,7 +309,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "At a plastics processor, a factory that injection-moulds trays, you measure scrap for 12 weeks: 6.8 · 5.9 · 7.4 · 6.1 · 5.2 · 6.6 · 5.7 · 7.9 · 6.0 · 5.4 · 6.9 · 5.8%. Sorted, 6.0 and 6.1 sit in the middle, so the median is 6.05%.\n\nAfter the new set-up card for mould changes: 5.1 · 4.8 · 5.5 · 4.2 · 4.9 · 5.0 · 4.6%. Seven points in a row under the median: a shift. Not a trend, because the points go up and down.\n\nIn your closing report you write: “Since the set-up card, scrap has been under the old median of 6.05% in all seven weeks; median now 4.9%.” No claim on one week, but a pattern that rarely happens by chance."
+            "text": "At a plastics processor, a factory that injection-moulds trays, you measure scrap for 12 weeks: 6.8 · 5.9 · 7.4 · 6.1 · 5.2 · 6.6 · 5.7 · 7.9 · 6.0 · 5.4 · 6.9 · 5.8%. Sorted, 6.0 and 6.1 sit in the middle, so the median is 6.05%.\n\nAfter the new set-up card for mould changes: 5.1 · 4.8 · 5.5 · 4.2 · 4.9 · 5.0 · 4.6%. Seven points in a row under the median: a shift. Not a trend, because the points go up and down.\n\nIn your closing report you write: “Since the set-up card, scrap has been under the old median of 6.05% in all seven weeks; median now 4.9%.” No claim on one week, but a pattern that rarely happens by chance.",
+            "split": "After the new set-up card"
           },
           "ask": [
             "r1",
@@ -1192,7 +1193,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "At a cable manufacturer, the charter said: on-time delivery (the share of orders shipped on the promised date) at least 90% for eight weeks; a weekly planning meeting run by the planning manager; the capacity model, a spreadsheet of hours needed versus hours available, documented and explained to both planners.\n\nIn the closing meeting you show one page: on-time delivery 91 to 94% for nine weeks (met), planning manager chairs since week 7 (met), model documented but not yet explained to the second planner (partly met).\n\nThe sponsor asks about a link to the sales forecast, which was never in scope. You say: “Good idea; I’d put it on the open points list for IT.” Open points: train second planner (planning manager, 15 May), sales forecast link (IT lead, to assess by June). They sign."
+            "text": "At a cable manufacturer, the charter said: on-time delivery (the share of orders shipped on the promised date) at least 90% for eight weeks; a weekly planning meeting run by the planning manager; the capacity model, a spreadsheet of hours needed versus hours available, documented and explained to both planners.\n\nIn the closing meeting you show one page: on-time delivery 91 to 94% for nine weeks (met), planning manager chairs since week 7 (met), model documented but not yet explained to the second planner (partly met).\n\nAfter your one page, the sponsor asks about a link to the sales forecast, which was never in scope. You say: “Good idea; I’d put it on the open points list for IT.” Open points: train second planner (planning manager, 15 May), sales forecast link (IT lead, to assess by June). They sign.",
+            "split": "After your one page"
           },
           "pictures": [
             {
@@ -2168,7 +2170,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "At the end of a project at a grid operator, you run a 75-minute retro with six client people and your colleague. On the timeline, the low is clear: weeks 6 to 9, when system access was late.\n\nYou start: “One thing I’d do differently: I should have escalated the access issue, taken it to the sponsor, in week 3, not week 6.” Then everyone writes on sticky notes.\n\nThemes: the pilot, the small first trial, worked because two planners helped design it; the field crews heard about it too late. Actions: for the next rollout, field team leaders are in the design from week 1 (owner: head of execution); IT access is requested in the first week of any project (owner: the PMO lead, who runs the project office)."
+            "text": "At the end of a project at a grid operator, you run a 75-minute retro with six client people and your colleague. On the timeline, the low is clear: weeks 6 to 9, when system access was late.\n\nYou start: “One thing I’d do differently: I should have escalated the access issue, taken it to the sponsor, in week 3, not week 6.” Then everyone writes on sticky notes.\n\nThe themes from the retro: the pilot, the small first trial, worked because two planners helped design it; the field crews heard about it too late. Actions: for the next rollout, field team leaders are in the design from week 1 (owner: head of execution); IT access is requested in the first week of any project (owner: the PMO lead, who runs the project office).",
+            "split": "The themes from the retro"
           },
           "ask": [
             "r0",
@@ -3107,7 +3110,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Closing a downtime project at a dairy plant. Your A4: Goal: unplanned downtime, stops nobody had scheduled, on lines 1 to 3 from 15% to under 10% of planned hours. Result: 9% for ten weeks, about 160,000 euro a year in extra output, checked by the controller.\n\nWhat changed: a daily 15-minute stop review led by the shift leads; the top three causes fixed. Open: replace sensor on line 3 (maintenance manager, June). Next step: changeover, converting a line from one product to the next, is now the biggest loss; advice is a focused project, or the team starts itself with the approach they now know.\n\nIn the presentation the production manager tells the result and the daily review; you tell the next step."
+            "text": "Closing a downtime project at a dairy plant. Your A4: Goal: unplanned downtime, stops nobody had scheduled, on lines 1 to 3 from 15% to under 10% of planned hours. Result: 9% for ten weeks, about 160,000 euro a year in extra output, checked by the controller.\n\nWhat changed: a daily 15-minute stop review led by the shift leads; the top three causes fixed. Open: replace sensor on line 3 (maintenance manager, June). Next step: changeover, switching a line to another product, is now the biggest loss; advice is a focused project, or the team starts itself with the approach they now know.\n\nIn the presentation the production manager gives the result and daily review, you the next step."
           },
           "ask": [
             "r0",

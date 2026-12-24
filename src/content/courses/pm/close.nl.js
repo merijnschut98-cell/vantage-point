@@ -309,7 +309,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Bij een kunststofverwerker, een fabriek die bakjes spuitgiet, mat je 12 weken de afkeur: 6,8 · 5,9 · 7,4 · 6,1 · 5,2 · 6,6 · 5,7 · 7,9 · 6,0 · 5,4 · 6,9 · 5,8%. Op volgorde gezet liggen 6,0 en 6,1 in het midden, dus de mediaan is 6,05%.\n\nNa de nieuwe instelkaart voor de matrijswissel: 5,1 · 4,8 · 5,5 · 4,2 · 4,9 · 5,0 · 4,6%. Zeven punten op rij onder de mediaan: een verschuiving. Geen trend, want de punten gaan op en neer.\n\nIn je eindrapport schrijf je: “Afkeur sinds de instelkaart in alle zeven weken onder de oude mediaan van 6,05%; mediaan nu 4,9%.” Geen claim op één week, wel een patroon dat bij toeval zelden voorkomt."
+            "text": "Bij een kunststofverwerker, een fabriek die bakjes spuitgiet, mat je 12 weken de afkeur: 6,8 · 5,9 · 7,4 · 6,1 · 5,2 · 6,6 · 5,7 · 7,9 · 6,0 · 5,4 · 6,9 · 5,8%. Op volgorde gezet liggen 6,0 en 6,1 in het midden, dus de mediaan is 6,05%.\n\nNa de nieuwe instelkaart voor de matrijswissel: 5,1 · 4,8 · 5,5 · 4,2 · 4,9 · 5,0 · 4,6%. Zeven punten op rij onder de mediaan: een verschuiving. Geen trend, want de punten gaan op en neer.\n\nIn je eindrapport schrijf je: “Afkeur sinds de instelkaart in alle zeven weken onder de oude mediaan van 6,05%; mediaan nu 4,9%.” Geen claim op één week, wel een patroon dat bij toeval zelden voorkomt.",
+            "split": "Na de nieuwe instelkaart"
           },
           "ask": [
             "r1",
@@ -1192,7 +1193,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Bij een kabelfabrikant stond in de projectopdracht: leverbetrouwbaarheid (het deel van de orders dat op de beloofde datum de deur uit gaat) minstens 90% gedurende acht weken; een wekelijks planningsoverleg geleid door de planningsmanager; het capaciteitsmodel, een rekenblad met benodigde tegenover beschikbare uren, gedocumenteerd en uitgelegd aan beide planners.\n\nIn het afsluitende overleg laat je één A4 zien: leverbetrouwbaarheid 91 tot 94% gedurende negen weken (gehaald), planningsmanager zit voor sinds week 7 (gehaald), model gedocumenteerd maar nog niet uitgelegd aan de tweede planner (deels gehaald).\n\nDe sponsor vraagt naar een koppeling met de verkoopprognose, die nooit in scope was. Je zegt: “Goed idee; ik zou het op de openpuntenlijst voor IT zetten.” Open punten: tweede planner trainen (planningsmanager, 15 mei), koppeling verkoopprognose (IT-lead, beoordelen vóór juni). Hij tekent."
+            "text": "Bij een kabelfabrikant stond in de projectopdracht: leverbetrouwbaarheid (het deel van de orders dat op de beloofde datum de deur uit gaat) minstens 90% gedurende acht weken; een wekelijks planningsoverleg geleid door de planningsmanager; het capaciteitsmodel, een rekenblad met benodigde tegenover beschikbare uren, gedocumenteerd en uitgelegd aan beide planners.\n\nIn het afsluitende overleg laat je één A4 zien: leverbetrouwbaarheid 91 tot 94% gedurende negen weken (gehaald), planningsmanager zit voor sinds week 7 (gehaald), model gedocumenteerd maar nog niet uitgelegd aan de tweede planner (deels gehaald).\n\nNa je A4 vraagt de sponsor naar een koppeling met de verkoopprognose, die nooit in scope was. Je zegt: “Goed idee; ik zou het op de openpuntenlijst voor IT zetten.” Open punten: tweede planner trainen (planningsmanager, 15 mei), koppeling verkoopprognose (IT-lead, beoordelen vóór juni). Hij tekent.",
+            "split": "Na je A4 vraagt"
           },
           "pictures": [
             {
@@ -2168,7 +2170,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Aan het eind van een project bij een netbeheerder houd je een terugblik van 75 minuten met zes mensen van de klant en je collega. Op de tijdlijn is het dieptepunt duidelijk: week 6 tot 9, toen de systeemtoegang te laat was.\n\nJe begint: “Eén ding dat ik anders zou doen: ik had het toegangsprobleem in week 3 moeten escaleren, bij de sponsor neerleggen, niet in week 6.” Daarna schrijft iedereen op post-its.\n\nThema’s: de pilot, de kleine eerste proef, werkte omdat twee planners hem mee ontwierpen; de buitendienst hoorde het te laat. Acties: bij de volgende uitrol zitten de teamleiders van de buitendienst vanaf week 1 in het ontwerp (eigenaar: hoofd uitvoering); IT-toegang wordt in de eerste week van elk project aangevraagd (eigenaar: de PMO-lead, die het projectbureau leidt)."
+            "text": "Aan het eind van een project bij een netbeheerder houd je een terugblik van 75 minuten met zes mensen van de klant en je collega. Op de tijdlijn is het dieptepunt duidelijk: week 6 tot 9, toen de systeemtoegang te laat was.\n\nJe begint: “Eén ding dat ik anders zou doen: ik had het toegangsprobleem in week 3 moeten escaleren, bij de sponsor neerleggen, niet in week 6.” Daarna schrijft iedereen op post-its.\n\nDe thema’s uit de terugblik: de pilot, de kleine eerste proef, werkte omdat twee planners hem mee ontwierpen; de buitendienst hoorde het te laat. Acties: bij de volgende uitrol zitten de teamleiders van de buitendienst vanaf week 1 in het ontwerp (eigenaar: hoofd uitvoering); IT-toegang wordt in de eerste week van elk project aangevraagd (eigenaar: de PMO-lead, die het projectbureau leidt).",
+            "split": "De thema’s uit de terugblik"
           },
           "ask": [
             "r0",
@@ -3107,7 +3110,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Afsluiting van een stilstandproject bij een zuivelfabriek. Je A4: Doel: ongeplande stilstand, stops die niemand had ingepland, op lijn 1 tot 3 van 15% naar onder de 10% van de geplande uren. Resultaat: 9% gedurende tien weken, ongeveer 160.000 euro per jaar aan extra output, nagerekend door de controller.\n\nWat er veranderd is: dagelijkse stopreview van 15 minuten geleid door de ploegleiders; de top drie oorzaken opgelost. Open: sensor lijn 3 vervangen (onderhoudsmanager, juni). Volgende stap: omstellen (changeover), een lijn ombouwen van het ene product naar het volgende, is nu het grootste verlies; advies is een gericht project, of het team begint zelf met de aanpak die ze nu kennen.\n\nIn de presentatie vertelt de productiemanager het resultaat en de dagelijkse review; jij vertelt de volgende stap."
+            "text": "Afsluiting van een stilstandproject bij een zuivelfabriek. Je A4: Doel: ongeplande stilstand, stops die niemand had ingepland, op lijn 1 tot 3 van 15% naar onder de 10% van de geplande uren. Resultaat: 9% gedurende tien weken, ongeveer 160.000 euro per jaar aan extra output, nagerekend door de controller.\n\nVeranderd: dagelijkse stopreview van 15 minuten geleid door de ploegleiders; de top drie oorzaken opgelost. Open: sensor lijn 3 vervangen (onderhoudsmanager, juni). Volgende stap: omstellen (changeover), een lijn ombouwen naar een ander product, is nu het grootste verlies; advies is een gericht project, of het team begint zelf met de aanpak die ze nu kennen.\n\nIn de presentatie vertelt de productiemanager resultaat en dagelijkse review, jij de volgende stap."
           },
           "ask": [
             "r0",

@@ -319,7 +319,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a manufacturer you take over a project that prepares the move of a production line.\n\nDay 1: talk with the sponsor, who decides and confirms the budget. Day 2: you read the order, the plan and three status reports; all three say “green”. Day 3: four conversations of 20 minutes with team members. Two independently say that the machine supplier has not yet confirmed a date. Day 4: status check: 14 open actions, 9 older than four weeks (64%). The plan has no baseline schedule and the line’s current throughput is recorded nowhere: two phase products are missing. Day 5: you give the sponsor three findings and one proposal: first the supplier’s date, then a baseline of the line and a baseline schedule.',
+            text: 'At a manufacturer you take over a project preparing a production line move.\n\nDay 1: talk with the sponsor, who decides and confirms the budget. Day 2: you read the order, the plan and three status reports; all three say “green”. Day 3: four conversations of 20 minutes with team members. Two independently say that the machine supplier hasn’t confirmed a date. Day 4: status check: 14 open actions, 9 older than four weeks (64%). The plan has no baseline schedule and the line’s current throughput is recorded nowhere: two phase products are missing. Day 5: you give the sponsor three findings and one proposal: first the supplier’s date, then a baseline of the line and a baseline schedule.',
           },
           ask: ['r3'],
         },

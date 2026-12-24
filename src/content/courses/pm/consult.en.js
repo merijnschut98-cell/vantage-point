@@ -825,7 +825,8 @@ export default {
           title: 'A relationship that wobbles',
           example: {
             kind: 'worked',
-            text: 'Six weeks into a project at a grid operator. Your analysis is strong. But the sponsor has cancelled two of your fortnightly meetings, and a team leader tells you she called your last report “a lot of slides”. Looking back, you sent 25-page presentations two days late, and in meetings you mostly presented.\n\nWhat you do now. Credibility is not the problem; reliability and intimacy are, and in those presentations sits self-orientation.\n\nChange the rhythm: a one-page update, the same day, every time. Ask for 30 minutes, not to present but to listen: “I have the feeling our updates are not helping you. What would be useful?” Then ask what is on her mind outside this project. Keep the next three promises small and on time. Ask her again in a month.',
+            text: 'Six weeks into a project at a grid operator. Your analysis is strong. But the sponsor has cancelled two of your fortnightly meetings, and a team leader tells you she called your last report “a lot of slides”. Looking back, you sent 25-page presentations two days late, and in meetings you mostly presented.\n\nWhat you do now, after the cancelled meetings and the team leader’s remark. Credibility is not the problem; reliability and intimacy are, and in your long presentations sits self-orientation.\n\nChange the rhythm: a one-page update, the same day, every time. Ask for 30 minutes, not to present but to listen: “I have the feeling our updates are not helping you. What would be useful?” Then ask what is on her mind outside this project. Keep the next three promises small and on time. Ask her again in a month.',
+            split: 'What you do now',
           },
           ask: ['r3'],
         },
@@ -989,7 +990,8 @@ export default {
           title: 'A dashboard request',
           example: {
             kind: 'worked',
-            text: 'A plant manager at a metalworking company asks Vantage: “Just build us an OEE dashboard. Then we take over.” OEE (overall equipment effectiveness) is the share of planned time that a machine makes good pieces at full speed. On your first walk-round you see that nobody discusses the figures they already have.\n\nThis is a request for a pair of hands, for a problem a dashboard alone does not solve. You say so: “I can build the dashboard. My concern is that it ends up like the current reports: unread.”\n\nYou propose the collaborative role: two sessions in which you build the first version with the line 3 team leader, who then runs a weekly 15-minute meeting with it. You attend the first three. The price barely changes. The plant manager agrees, because the team leader can sustain it.',
+            text: 'A plant manager at a metalworking company asks Vantage: “Just build us an OEE dashboard. Then we take over.” OEE (overall equipment effectiveness) is the share of planned time that a machine makes good pieces at full speed. On your first walk-round you see that nobody discusses the figures they already have.\n\nThe manager is asking for a pair of hands, for a problem a dashboard alone does not solve. You say so: “I can build the dashboard. My concern is that it ends up like the current reports: unread.”\n\nYou propose the collaborative role: two sessions in which you build the first version with the line 3 team leader, who then runs a weekly 15-minute meeting with it. You attend the first three. The price barely changes. The plant manager agrees, because the team leader can sustain it.',
+            split: 'The manager is asking',
           },
           ask: ['r6'],
         },
@@ -1730,7 +1732,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A food factory asks Vantage to analyse three months of stop logs “per operator, so we see who is slow”. The file contains names, shifts and every stop.\n\nThe names make this personal data, and a ranking per person looks like tracking performance. You raise it before you start: “I would like to sign a processor agreement, and I suggest we first look at stops per shift and per cause. If we later do need individual data, we pseudonymise it and check with HR whether the works council has to be involved.”\n\nThe plant manager agrees. You work in the client’s own environment. The analysis shows that 70% of the stop time is around changeovers, a process problem, not a people problem. The question “who is slow” disappears, and with it the need for names.',
+            text: 'A food factory asks Vantage to analyse three months of stop logs “per operator, so we see who is slow”. The file contains names, shifts and every stop.\n\nThe names make this personal data, and a ranking per person looks like tracking performance. You raise it before you start: “I would like to sign a processor agreement, and I suggest we first look at stops per shift and per cause. If we later do need individual data, we pseudonymise it and check with HR whether the works council has to be involved.”\n\nThe plant manager agrees to your proposal. You work in the client’s own environment. The analysis shows that 70% of the stop time is around changeovers, a process problem, not a people problem. The question “who is slow” disappears, and with it the need for names.',
+            split: 'The plant manager agrees',
           },
           ask: ['r5'],
         },
