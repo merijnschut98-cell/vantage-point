@@ -1,4 +1,4 @@
-// Settings: sync this device's progress with the cloud. Sign-in is a 6-digit
+// Settings: sync this device's progress with the cloud. Sign-in is a numeric
 // code from the email, typed on this device; only a verified code confirms
 // the address (settings.syncEmail).
 import { h } from './dom.js';
@@ -23,7 +23,7 @@ function codeState(app, card, note, pending, now, tick) {
   let sentAt = pending.sentAt;
   let busy = false;
   const code = h('input', {
-    type: 'text', class: 'text-input', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9 ]*', maxlength: '7',
+    type: 'text', class: 'text-input', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9 ]*', maxlength: '20',
     'aria-label': t('syncCodeLabel'), 'data-role': 'code',
   });
   const go = h('button', { type: 'button', class: 'btn btn-ghost', 'data-role': 'verify', disabled: true }, t('syncCodeGo'));
