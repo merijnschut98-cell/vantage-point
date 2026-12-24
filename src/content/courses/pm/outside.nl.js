@@ -99,7 +99,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Je stapt in een project van een automatiseringsleverancier bij een voedingsmiddelenfabrikant: een robotcel die dozen op pallets stapelt. Jij kent Lean, geen robots.\n\nStap 1: schrijf met de klant het doel in één regel: “Lijn 3 palletiseert vanaf juni 12 dozen per minuut zonder operator.”\nStap 2: zet de opleveringen op een rij: de cel, de veiligheidshekken, het PLC-programma (de software in de industriële computer die de cel aanstuurt), de test, de training.\nStap 3: geef elke oplevering een eigenaar van de expertkant en een zichtbare controle: “veiligheidshekken: eigenaar de veiligheidskundige; controle: getekende risicobeoordeling.”\nStap 4: een wekelijks overleg van 30 minuten waarin elke eigenaar de controle laat zien, niet alleen vertelt.\n\nResultaat: je stuurt de hele cel zonder één regel code te beoordelen."
+            "text": "Je stapt in een project van een automatiseringsleverancier bij een voedingsmiddelenfabrikant: een robotcel die dozen palletiseert. Jij kent Lean, geen robots.\n\nStap 1: schrijf met de klant het doel in één regel: “Lijn 3 palletiseert vanaf juni 12 dozen per minuut zonder operator.”\nStap 2: zet de opleveringen op een rij: de cel, de veiligheidshekken, het PLC-programma (software op de industriële computer die de cel aanstuurt), de test, de training.\nStap 3: geef elk een expert als eigenaar en een zichtbare controle: “veiligheidshekken: eigenaar de veiligheidskundige; controle: getekende risicobeoordeling.”\nStap 4: een wekelijks overleg van 30 minuten waarin elke eigenaar de controle laat zien, niet alleen vertelt.\n\nResultaat: je stuurt de hele cel zonder één regel code te beoordelen."
           },
           "ask": [
             "r3"
@@ -1353,7 +1353,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Twee maanden voor een MES-livegang houd je een premortem van 30 minuten met acht mensen.\n\nStap 1: “Het is september. De livegang is mislukt. Schrijf alleen, 5 minuten, op waarom.”\nStap 2: lees ze een voor een voor. Antwoorden zijn onder meer: “De barcodescanners op lijn 2 maakten geen verbinding”, “Operators op de nachtdienst waren niet getraind”, “Alleen Ahmed kent de koppeling”.\nStap 3: groepeer ze en kies de drie ernstigste.\nStap 4: vraag bij elk “Hoe weten we dat het niet gebeurt?” Voor de scanners: “We hebben ze op kantoor getest, niet aan de lijn.” Dat is zwak bewijs.\nStap 5: een beheersmaatregel en eigenaar: volgende week een scannertest op lijn 2, eigenaar de IT-lead.\n\nDe single point of failure, Ahmed, krijgt een tweede persoon die wordt ingewerkt."
+            "text": "Twee maanden voor een MES-livegang houd je een premortem van 30 minuten met acht mensen.\n\nStap 1: “Het is september. De livegang is mislukt. Schrijf alleen, 5 minuten, op waarom.”\nStap 2: lees ze een voor een voor. Antwoorden zijn onder meer: “De barcodescanners op lijn 2 maakten geen verbinding”, “Operators op de nachtdienst waren niet getraind”, “Alleen Ahmed kent de koppeling”.\nStap 3: groepeer ze en kies de drie ernstigste.\nStap 4 van de premortem: vraag bij elk van de drie ernstigste risico’s “Hoe weten we dat het niet gebeurt?” Voor de scanners: “We hebben ze op kantoor getest, niet aan de lijn.” Dat is zwak bewijs.\nStap 5: een beheersmaatregel en eigenaar: volgende week een scannertest op lijn 2, eigenaar de IT-lead.\n\nDe single point of failure, Ahmed, die als enige de koppeling kent, krijgt een tweede persoon die wordt ingewerkt.",
+            "split": "Stap 4 van de premortem"
           },
           "ask": [
             "r1"
@@ -2106,7 +2107,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Robotcelproject. Veertig punten op de checklist van de leverancier. Geen ervan kun je zelf beoordelen.\n\nStap 1: sorteer op risico met de veiligheidskundige van de klant. Vijf punten zijn veiligheid (noodstoppen; het lichtscherm, een lichtstraal die de robot stopt als iemand erin grijpt; hekvergrendelingen die hem stoppen als een deur opengaat), drie zijn contractprestaties (snelheid, beschikbaarheid), tweeëndertig zijn routine.\nStap 2: veiligheid en prestaties krijgen een volledige controle: jij kijkt bij de test, en de veiligheidskundige tekent.\nStap 3: routine krijgt een steekproef: je kiest er willekeurig drie en vraagt ze te zien.\nStap 4: je spreekt dit bij de start af met de leverancier: “Zo controleer ik, in elk project.”\n\nResultaat: volledige grip op de acht punten die echt tellen, een lichte hand op de rest."
+            "text": "Robotcelproject. Veertig punten op de checklist van de leverancier. Geen ervan kun je zelf beoordelen.\n\nStap 1: sorteer op risico met de veiligheidskundige van de klant. Vijf punten zijn veiligheid (noodstoppen; het lichtscherm, een lichtstraal die de robot stopt als iemand erin grijpt; hekvergrendelingen die hem stoppen als een deur opengaat), drie zijn contractprestaties (snelheid, beschikbaarheid), tweeëndertig zijn routine.\nStap 2 voor de veertig punten: de vijf veiligheidspunten en drie prestatiepunten krijgen een volledige controle: jij kijkt bij de test, en de veiligheidskundige tekent.\nStap 3: routine krijgt een steekproef: je kiest er willekeurig drie en vraagt ze te zien.\nStap 4: je spreekt dit bij de start af met de leverancier: “Zo controleer ik, in elk project.”\n\nResultaat: volledige grip op de acht punten die echt tellen, een lichte hand op de rest.",
+            "split": "Stap 2 voor de veertig punten"
           },
           "ask": [
             "r4",

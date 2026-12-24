@@ -316,7 +316,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Week 6 bij een kabelfabrikant, in een project om de omsteltijd (changeover time) te verkorten. Het voelt traag. Je verzamelt eerst feiten.\n\nPapier: in drie weken zijn 30 acties toegezegd en 18 af, een PPC van 60%. Van de 12 open acties staan er 9 op naam van de twee ploegleiders van de nachtploeg. Op de besluitenlijst staat “extra wisselkar” al vier weken open.\n\nGemba: om 23:00 sta je bij lijn 4. De nachtploeg kent de nieuwe omstelvolgorde niet; het bord hangt bij de dagploeg.\n\nGesprekken: een ploegleider zegt: “Wij zijn nooit uitgenodigd.”\n\nConclusie: geen capaciteitsprobleem, maar een gat in de communicatie met de nachtploeg, plus één besluit dat bij de sponsor ligt. Je nodigt de nachtploeg uit en zet de wisselkar op de agenda van de stuurgroep."
+            "text": "Week 6 bij een kabelfabrikant, in een project om de omsteltijd (changeover time) te verkorten. Het voelt traag. Je verzamelt eerst feiten.\n\nPapier: in drie weken zijn 30 acties toegezegd en 18 af, een PPC van 60%. Van de 12 open acties staan er 9 op naam van de twee ploegleiders van de nachtploeg. Op de besluitenlijst staat “extra wisselkar” al vier weken open.\n\nGemba, voor het omstelproject: om 23:00 sta je bij lijn 4. De nachtploeg kent de nieuwe omstelvolgorde niet; het bord hangt bij de dagploeg.\n\nGesprekken: een ploegleider zegt: “Wij zijn nooit uitgenodigd.”\n\nConclusie: geen capaciteitsprobleem, maar een gat in de communicatie met de nachtploeg, plus één besluit dat bij de sponsor ligt. Je nodigt de nachtploeg uit en zet de extra wisselkar op de agenda van de stuurgroep.",
+            "split": "Gemba, voor het omstelproject"
           },
           "ask": [
             "r2",
@@ -2057,7 +2058,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Week 4 bij een netbeheerder. Je project moet de afzeggingen van geplande klussen verlagen. Het hoofd werkvoorbereiding, Ronald, zou twee werkvoorbereiders (work preparers, die klussen klaarzetten) een dag per week vrijmaken. Drie weken later: niks. In het overleg zegt hij steeds: “Komt goed.”\n\nJe vraagt hem mee voor koffie, onder vier ogen: “De twee werkvoorbereiders zijn nog niet vrijgemaakt. Wat maakt het lastig?” Hij aarzelt, dan: “Mijn mensen krijgen de schuld van elke afzegging. Jullie project gaat dat zwart op wit zetten.”\n\nDat is niveau 2: angst, geen onbegrip. Je vat samen en vraagt wat hij nodig heeft. Afspraak: de cijfers gaan over de keten, niet over personen, en hij ziet ze als eerste. De maandag erna zijn de twee vrijgemaakt."
+            "text": "Week 4 bij een netbeheerder. Je project moet de afzeggingen van geplande klussen verlagen. Het hoofd werkvoorbereiding, Ronald, zou twee werkvoorbereiders (work preparers, die klussen klaarzetten) een dag per week vrijmaken. Drie weken later: niks. In het overleg zegt hij steeds: “Komt goed.”\n\nJe vraagt Ronald mee voor koffie, onder vier ogen: “De twee werkvoorbereiders zijn nog niet vrijgemaakt. Wat maakt het lastig?” Hij aarzelt, dan: “Mijn mensen krijgen de schuld van elke afzegging. Jullie project gaat dat zwart op wit zetten.”\n\nDat is niveau 2: angst, geen onbegrip. Je vat samen en vraagt wat hij nodig heeft. Afspraak: de cijfers gaan over de keten, niet over personen, en hij ziet ze als eerste. De maandag erna zijn de twee vrijgemaakt.",
+            "split": "Je vraagt Ronald mee"
           },
           "ask": [
             "r2"
@@ -3063,7 +3065,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Week 5 bij een verpakkingsbedrijf. Je project moet de omsteltijd op de drukpersen verkorten. De sponsor is de operationeel directeur. Het hoofd techniek zou twee monteurs vier uur per week vrijmaken, maar storingen gaan steeds voor. De sponsor heb je sinds de kick-off niet gesproken.\n\nJe vraagt twintig minuten en stuurt de dag ervoor één alinea: “Besluit gevraagd: vier monteursuren per week, vast in de planning. Zonder dat halen we de 30% kortere omsteltijd niet voor de zomer.”\n\nIn het gesprek: wat goed gaat (de eerste omstelling van 90 naar 70 minuten), waar het vastzit, wat je vraagt. Hij belt het hoofd techniek terwijl je erbij zit, en zegt: “Laten we dit elke twee weken doen.” Je zet de afspraak dezelfde dag in een mail."
+            "text": "Week 5 bij een verpakkingsbedrijf. Je project moet de omsteltijd op de drukpersen verkorten. De sponsor is de operationeel directeur. Het hoofd techniek zou twee monteurs vier uur per week vrijmaken, maar storingen gaan steeds voor. De sponsor heb je sinds de kick-off niet gesproken.\n\nJe vraagt twintig minuten en stuurt de dag ervoor één alinea: “Besluit gevraagd: vier monteursuren per week, vast in de planning. Zonder dat halen we de 30% kortere omsteltijd niet voor de zomer.”\n\nIn het gesprek met de sponsor: wat goed gaat (de eerste omstelling van 90 naar 70 minuten), waar het vastzit, wat je vraagt. Hij belt het hoofd techniek terwijl je erbij zit, en zegt: “Laten we dit elke twee weken doen.” Je zet de afspraak dezelfde dag in een mail.",
+            "split": "In het gesprek met"
           },
           "ask": [
             "r0",
@@ -3296,7 +3299,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Week 9 bij een levensmiddelenfabriek. Je project om de verspilling van folie te verminderen ligt al vier weken stil na een conflict over de aanpak. Nog maar drie van de zeven teamleden komen naar het weekoverleg.\n\nJe kiest één kleine stap: de folierol op lijn 2 wisselen met een vaste instelkaart, twee weken lang, alleen in de dagploeg. De operators hadden zelf om zo’n kaart gevraagd. Je lost meteen één obstakel op: het meetlint dat steeds kwijt was, hangt nu aan de machine.\n\nNa twee weken: de verspilling bij een rolwissel is gedaald van 14 naar 9 meter. Je zet het op het bord bij de lijn, en de operator die de kaart maakte, vertelt het in het weekoverleg. De week erna zitten er zes mensen."
+            "text": "Week 9 bij een levensmiddelenfabriek. Je project om de verspilling van folie te verminderen ligt al vier weken stil na een conflict over de aanpak. Nog maar drie van de zeven teamleden komen naar het weekoverleg.\n\nJe kiest één kleine stap: de folierol op lijn 2 wisselen met een vaste instelkaart, twee weken lang, alleen in de dagploeg. De operators hadden zelf om zo’n kaart gevraagd. Je lost meteen één obstakel op: het meetlint dat steeds kwijt was, hangt nu aan de machine.\n\nNa twee weken met de instelkaart: de verspilling bij een rolwissel is gedaald van 14 naar 9 meter. Je zet het op het bord bij de lijn, en de operator die de kaart maakte, vertelt het in het weekoverleg. De week erna zitten er zes mensen.",
+            "split": "Na twee weken met"
           },
           "ask": [
             "r2",
@@ -3549,7 +3553,7 @@ export default {
             "kind": "faded",
             "text": "Week 14 van 20 bij een netbeheerder. Doel: de tijd van klusaanvraag tot vrijgave (release), het moment dat een klus aan een ploeg wordt overgedragen, halveren in drie regio’s.\n\nWerkelijkheid: de pilot draait in één regio; de vrijgavetijd is 10% korter; de sponsor was bij één van de vier stuurgroepen; twee belangrijke planners vertrokken in maand twee en zijn niet vervangen. Het team rapporteert nog steeds oranje: risico, maar niet mislukt.",
             "ask": "Wat zou jij nu doen?",
-            "reveal": 'Schrijf het eerlijke A4: plan tegenover werkelijkheid, en oorzaken. Vooral capaciteit (twee planners weg) en mensen (afwezige sponsor). Benoem je eigen aandeel: je had het vertrek van de planners in maand twee moeten aankaarten.\n\nPraat met je manager. Vraag dan de sponsor om 45 minuten: “Zoals het nu is opgezet, haalt dit project zijn doel niet.”\n\nDrie opties. A: nu stoppen en overdragen wat in de pilotregio werkt. B: terug naar de pilotregio, daar 40% korter als doel, in zes weken goed afronden. C: alle drie de regio’s met twee extra planners en de sponsor bij elke stuurgroep, einddatum tien weken later.\n\nAdviseer B, tenzij de sponsor zich echt aan C verbindt. Leg de nieuwe afspraak vast, met een ijkmoment.'
+            "reveal": "Schrijf het eerlijke A4: plan tegenover werkelijkheid, en oorzaken. Vooral capaciteit (twee planners weg) en mensen (afwezige sponsor). Benoem je eigen aandeel: je had het vertrek van de planners in maand twee moeten aankaarten.\n\nPraat met je manager. Vraag dan de sponsor om 45 minuten: “Zoals het nu is opgezet, haalt dit project zijn doel niet.”\n\nDrie opties. A: nu stoppen en overdragen wat in de pilotregio werkt. B: terug naar de pilotregio, daar 40% korter als doel, in zes weken goed afronden. C: alle drie de regio’s met twee extra planners en de sponsor bij elke stuurgroep, einddatum tien weken later.\n\nAdviseer B, tenzij de sponsor zich echt aan C verbindt. Leg de nieuwe afspraak vast, met een ijkmoment."
           },
           "ask": [
             "r1",
@@ -3787,7 +3791,7 @@ export default {
             "kind": "faded",
             "text": "Week 11 van 16 bij een levensmiddelenfabriek, net na een herstartgesprek. De sponsor koos: mikken op 68% OEE met het huidige team, einddatum gelijk. Er zijn nog zes weken; het team heeft samen ongeveer 50 werkdagen beschikbaar.\n\nOp de lijst staan twaalf acties, samen geschat op 70 dagen, onder meer: snel omstellen (SMED) op de twee drukste lijnen, een storingsanalyse, een nieuw dashboard, training voor alle ploegen en een app voor de stoplogs. De productiemanager wil ook een tweede pilot op lijn 5. Iedereen noemt alles “essentieel”.",
             "ask": "Wat zou jij nu doen?",
-            "reveal": 'Maak een herstelplan voor zes weken. Sorteer de twaalf acties met MoSCoW, samen met productiemanager en team. Must haves mogen ongeveer 60% van de 50 dagen vragen: zo’n 30. Waarschijnlijk SMED op de twee drukste lijnen en de storingsanalyse, omdat die het meest aan de OEE doen. Training voor de ploegen van die lijnen is should; dashboard en app zijn could; de pilot op lijn 5 is won’t, voor na het project.\n\nZet elke week een mijlpaal met bewijs, zoals “lijn 2: drie omstellingen onder 40 minuten”, en vrijdag een check van twintig minuten met de sponsor. Spreek een ijkmoment af: zit de OEE in week 14 niet boven 66%, dan bespreken we stoppen en overdragen.'
+            "reveal": "Maak een herstelplan voor zes weken. Sorteer de twaalf acties met MoSCoW, samen met productiemanager en team. Must haves mogen ongeveer 60% van de 50 dagen vragen: zo’n 30. Waarschijnlijk SMED op de twee drukste lijnen en de storingsanalyse, omdat die het meest aan de OEE doen. Training voor de ploegen van die lijnen is should; dashboard en app zijn could; de pilot op lijn 5 is won’t, voor na het project.\n\nZet elke week een mijlpaal met bewijs, zoals “lijn 2: drie omstellingen onder 40 minuten”, en vrijdag een check van twintig minuten met de sponsor. Spreek een ijkmoment af: zit de OEE in week 14 niet boven 66%, dan bespreken we stoppen en overdragen."
           },
           "ask": [
             "r2",
