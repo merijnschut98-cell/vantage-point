@@ -37,3 +37,15 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | **eng.industry40** | | | | |
 | dqrules, recall | The question gives no percentages | The explanation used "the 90% of the weakest check" as if given | 3 | Done, nl and en: introduced as an example |
 | bank b6 | Option: extend the list of reason codes | Explanation rejected "a faster counter", which is no option | 3 | Done, nl and en |
+| **eng.itbasics** | | | | |
+| vlan, rule request | Rule from 10.20.8.20 to 10.20.8.12, port 1433 | Example: one subnet per VLAN, and no rule needed inside a VLAN | 1, 4 | Done, nl and en: from the terminal 10.20.5.40. The intro film shows other addresses and stays |
+| integration, recall | 600 pieces are booked as 600 boxes | Explanation: "booking boxes as pieces gives too many" | 3 | Done, nl and en: pieces as boxes |
+| backup, text | "The answer is your real RTO" | RTO is the agreed maximum; the questions say real recovery time | 1 | Done, nl and en |
+| bank b17 | Tape from Friday, attack on Wednesday night | "The tape is a week old" | 2 | Done, nl and en: about five days |
+
+## Sources (opened 24 Dec 2026)
+
+- Five safety rules, order and testing: https://www.ifixit.com/Wiki/The_5_Safety_Rules_of_Electrical_Engineering
+- Ring main unit interlocks: https://www.manualslib.com/manual/3340919/Eaton-Rvac.html?page=23 and https://www.lucyelectric.com/app/uploads/2025/07/Operation-and-Maintenance-Manual-1.pdf
+- N-1 and exemption: https://www.acm.nl/nl/node/24620
+- CSP mandatory for redispatch: https://www.rvo.nl/onderwerpen/netcongestie/flexibel-contract

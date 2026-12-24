@@ -192,7 +192,7 @@ export default {
       q: "A plant keeps nightly backups of its file server on a network disk in the same server room. Every Friday the IT manager also puts a copy on a tape that they take to a bank safe. On a Wednesday night ransomware, running with the administrator account, encrypts the file server and the network disk. Which backup is still usable?",
       options: ["The tape in the safe, because the ransomware had no way to reach it from the network","The nightly copy on the network disk, because the disk is a different device from the file server","The newest nightly copy, since ransomware needs a day before it starts on backups","The tape as well: with administrator rights the ransomware also changes what is kept off site"],
       answer: "The tape in the safe, because the ransomware had no way to reach it from the network",
-      why: "Ransomware with administrator rights encrypts every backup it can reach, and the network disk is reachable with that account. A copy that sits out of reach, such as a tape in a safe, survives (as would a copy that cannot be changed for a set time). The cost is that the tape is a week old: up to a week of data is lost.",
+      why: "Ransomware with administrator rights encrypts every backup it can reach, and the network disk is reachable with that account. A copy that sits out of reach, such as a tape in a safe, survives (as would a copy that cannot be changed for a set time). The cost is that the tape is from Friday: everything since then, about five days, is lost.",
     },
     {
       id: "b18",
