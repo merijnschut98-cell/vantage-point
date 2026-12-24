@@ -618,7 +618,7 @@ export default {
           voice: {
             kind: 'reply',
             lines: [
-              'Jij had iets over de perslucht. Je hebt twee minuten.',
+              'Jij had iets over de perslucht. Het verbruik stijgt weer, hoor ik? Je hebt twee minuten.',
               'Wacht even. Die lekken waren toch gerepareerd? Waarom zitten we hier dan weer?',
             ],
             seconds: 120,

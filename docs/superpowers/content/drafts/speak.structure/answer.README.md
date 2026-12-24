@@ -45,5 +45,5 @@ One reason and stop; the question behind the question; the example must show the
 
 - The first two takes ask for something from his own work; the 15 seconds are tight if he still has to think of it.
 - `pick` asks him to choose between frames, but STAR is only practised in `story` `star`.
-- `mt` `reply` gives him the facts on a card. On a phone he has to remember them while he records; check whether the card stays on screen.
+- `mt` `reply` gives him the facts on a card. In the step view the exercise is a screen of its own, so he has to remember them. The first line repeats one fact to help; look at it on a phone.
 - `f03` offers what/so what/now what next to STAR and comparison. After the part `news` that choice is easy.

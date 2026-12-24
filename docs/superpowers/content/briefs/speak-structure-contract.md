@@ -144,4 +144,6 @@ Not needed: a new exercise, a new drill or new prompts. Gold uses what exists: `
 7. **Two right answers.** With frames this happens fast: news with a proposal in it fits two. Let the question say what the listener wants to know.
 8. **The frame as a goal.** Nobody at work says "now my reason". A frame is for the speaker; example sentences sound like talk.
 
+9. **Facts he cannot see while he talks.** A take or Reply is a screen of its own after the card. Give few facts, and let the first line of a Reply repeat the most important one.
+
 English is written from the situation, not from the Dutch. Links to other lessons are plain text with the exact title.

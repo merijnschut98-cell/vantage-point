@@ -618,7 +618,7 @@ export default {
           voice: {
             kind: 'reply',
             lines: [
-              'You had something on the compressed air. You’ve got two minutes.',
+              'You had something on the compressed air. I hear we’re using more again? You’ve got two minutes.',
               'Hang on. Those leaks were repaired, weren’t they? So why are we back here?',
             ],
             seconds: 120,
