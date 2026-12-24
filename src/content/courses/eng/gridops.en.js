@@ -556,7 +556,7 @@ export default {
             kind: 'faded',
             text: 'A Stedin region has 1,320 connection orders in its work stock and finishes 60 a week. 70 a week come in. The sales team promises new customers 18 weeks.\n\nDelivery reliability has dropped to 40%, and a quarter of the calls are about “where is my connection?”.',
             ask: 'What would you do next?',
-            reveal: 'The lead time is now 22 weeks, so promising 18 weeks is a promise you almost never keep. And the stock grows by 10 orders a week: over a quarter it reaches 1,450, and then the lead time is about 24 weeks.\n\nStep one: promise on measured lead time, and let the customer see the status. That removes failure demand and gives time back. Step two: raise throughput where the bottleneck is, whether that is work preparation or crews. Step three: do not start more orders than you finish.',
+            reveal: 'The lead time is now 22 weeks, so promising 18 weeks is a promise you usually do not keep. And the stock grows by 10 orders a week: over a quarter it reaches 1,450, and then the lead time is about 24 weeks.\n\nStep one: promise on measured lead time, and let the customer see the status. That removes failure demand and gives time back. Step two: raise throughput where the bottleneck is, whether that is work preparation or crews. Step three: do not start more orders than you finish.',
           },
           ask: ['r5'],
         },
@@ -1185,7 +1185,7 @@ export default {
           ask: ['r4'],
         },
       ],
-      said: 'What engineers say: “We were there at half seven, but the switching technician came at ten. Two hours of coffee for four men.”',
+      said: 'What engineers say: “We were there at half past seven, but the switching technician came at ten. Two hours of coffee for four men.”',
       recall: [
         {
           q: 'A crew raises its wrench time without any technicians being added. What is the best description of what that delivers for the grid operator?',
