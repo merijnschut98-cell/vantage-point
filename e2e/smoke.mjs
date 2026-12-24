@@ -285,7 +285,7 @@ const step = async (name, fn) => {
         const st = JSON.parse(localStorage.getItem(k) || '{}');
         const app = window.__app;
         return JSON.stringify({ url: location.pathname + location.search, ready: document.readyState, loaded: app ? undefined : performance.getEntriesByType('resource').filter((e) => /\.js/.test(e.name)).map((e) => `${e.name.split('/').pop()}:${e.responseStatus}:${e.decodedBodySize}`).filter((e) => !/:200:[1-9]/.test(e)).slice(0, 20), files: performance.getEntriesByType('resource').length, screen: (document.getElementById('app') || { dataset: {} }).dataset.screen,
-          weekly: st.weekly, weeklyInApp: app && app.state.weekly, updateReady: app && app.updateReady, controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
+          weekly: st.weekly, weeklyInApp: app && app.state.weekly, updateReady: app && app.update && app.update.state.ready, controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
           rounds: (st.history || []).slice(0, 12).map((r) => `${r.drill} ${new Date(r.ts).toISOString().slice(0, 16)}`), events: (st.events || []).length, text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) });
       }, KEY).catch((err) => err.message.split('\n')[0]);
       console.log('SEEN', await Promise.race([seenThere, new Promise((r) => { setTimeout(() => r('the page does not answer'), 5000); })]));

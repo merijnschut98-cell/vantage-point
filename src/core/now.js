@@ -67,8 +67,9 @@ export function applyNowItem(state, { packId, itemId, itemIds }, today, now) {
 
 // ---- Loading on demand ----
 // A module is loaded once per address for as long as the app stays open, and that can be days. The address changes
-// every hour, so a corrected or withdrawn item is gone at the next look (sw.js asks the network first for these
-// files). A failed import is cached as well, so a retry asks for a new address too (as loadModule does).
+// every hour, for a browser without the service worker. With it these files come from the checked version on the
+// phone: a news change is a release, and the open app takes it within the hour (src/core/swupdate.js, LOOK_MS).
+// A failed import is cached as well, so a retry asks for a new address too (as loadModule does).
 let failures = 0;
 const load = (path) => import(`../content/courses/world/now/${path}?v=${Math.floor(Date.now() / 36e5)}.${failures}`)
   .then((m) => m.default, (err) => { failures += 1; throw err; });
