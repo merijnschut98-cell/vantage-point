@@ -4,6 +4,7 @@
 //       prints the questions in a shuffled order, with shuffled options and nothing else: no lesson, no module, no
 //       answer. The key goes to a file (its place is printed to stderr). Do not open it before you have marked all.
 //       --ids: a JSON object or list with question ids; only those are printed.
+//       --bank: the practice-test items of the module(s) instead of its lesson questions; ids like pm.measure#b7.
 //   node scripts/cold-questions.mjs --score marks.json [--key file]
 //       marks.json: { "1": "C", "2": "S", "3": "V" }: C clear at once, S clear on a second reading, V vague.
 //       Counts per subject, module and level, and the ids to repair (S and V).
@@ -13,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { MODULES, loadModule, topicsOf } from '../src/content/courses/index.js';
+import { MODULES, loadModule, loadBank, topicsOf } from '../src/content/courses/index.js';
 import { kindOf } from '../src/core/questionkinds.js';
 import { seededRng } from '../src/core/lesson.js';
 
@@ -37,6 +38,9 @@ export function questionsOf(meta, mod) {
     id: `${l.id}#${letter}${i}`, slot, subject: meta.subject, module: meta.id, level: levelOf(l.id), q,
   }))));
 }
+
+// Every item of a module's test bank, in the same shape; the level is the item's own.
+export const bankQuestionsOf = (meta, bank) => bank.items.map((q) => ({ id: `${meta.id}#${q.id}`, slot: 'bank', subject: meta.subject, module: meta.id, level: q.level, q }));
 
 export function render(items, seed) {
   return items.map(({ id, q }, i) => {
@@ -65,9 +69,14 @@ export function score(key, marks) {
   return { rows, repair, missing };
 }
 
-async function load(id, lang) {
+async function load(id, lang, bank) {
   const meta = MODULES.find((m) => m.id === id);
   if (!meta) throw new Error(`no module ${id}`);
+  if (bank) {
+    const b = await loadBank(id, lang);
+    if (!b) throw new Error(`no bank for ${id}`);
+    return bankQuestionsOf(meta, b);
+  }
   return questionsOf(meta, await loadModule(meta.subject, meta.id, lang));
 }
 
@@ -77,6 +86,7 @@ export async function main(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (['--lang', '--seed', '--ids', '--out', '--sample', '--score', '--key'].includes(a) && argv[i + 1]) opt[a.slice(2)] = argv[++i];
+    else if (a === '--bank') opt.bank = true;
     else if (a.startsWith('--')) throw new Error(`unknown or empty option ${a}`);
     else names.push(a);
   }
@@ -97,8 +107,8 @@ export async function main(argv) {
       for (const m of MODULES.filter((x) => x.subject === subject && x.lessons.length)) pool.push(...await load(m.id, opt.lang));
       items.push(...shuffled(pool, `${opt.seed}|${subject}`).slice(0, Number(n)));
     }
-  } else if (names.length) for (const n of names) items.push(...await load(n, opt.lang));
-  else throw new Error('usage: node scripts/cold-questions.mjs <module> | --sample eng:50,pm:50 | --score marks.json');
+  } else if (names.length) for (const n of names) items.push(...await load(n, opt.lang, opt.bank));
+  else throw new Error('usage: node scripts/cold-questions.mjs <module> [--bank] | --sample eng:50,pm:50 | --score marks.json');
   if (opt.ids) {
     const v = JSON.parse(fs.readFileSync(opt.ids, 'utf8'));
     const ids = new Set(Array.isArray(v) ? v : Object.keys(v));
