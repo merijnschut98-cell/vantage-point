@@ -681,8 +681,8 @@ export default {
         },
         {
           q: 'Voor alle projecten heb je dezelfde paar engineers nodig. Waarom rangschik je dan op wat elke dag van die engineers oplevert, en niet op de totale waarde?',
-          options: ['Het laat zien wat elke dag van je bottleneckmensen oplevert', 'Het bevoordeelt de grootste projecten, die de strategie dragen', 'Het zet de kleinste projecten voorop, want die zijn het snelst af', 'Dan doet het risico van elk project er niet meer toe'],
-          answer: 'Het laat zien wat elke dag van je bottleneckmensen oplevert',
+          options: ['Die dagen zijn het eerst op, dus elke dag moet veel opleveren', 'Het bevoordeelt de grootste projecten, die de strategie dragen', 'Het zet de kleinste projecten voorop, want die zijn het snelst af', 'Dan doet het risico van elk project er niet meer toe'],
+          answer: 'Die dagen zijn het eerst op, dus elke dag moet veel opleveren',
           why: 'De schaarse mensen zijn de beperking, dus hun dagen zijn de munteenheid.',
         },
         {
@@ -2056,7 +2056,7 @@ export default {
           why: 'Een batenkaart laat zien hoe middelen via bedrijfsveranderingen tot baten en doelen leiden, en neemt de negatieve baten mee. Dagplanning hoort in het plan van de projecten, en kosten tegen baten in de businesscase.',
         },
         {
-          q: 'Voor een batenkaart begin je bij het einddoel en redeneer je terug naar wat de projecten moeten leveren. Zet de stappen in volgorde.',
+          q: 'Je bouwt met je team een batenkaart op, het schema dat projecten met het doel verbindt. Je werkt van achter naar voren. Zet de stappen in volgorde.',
           kind: 'order',
           items: ['Het doel', 'De baten die laten zien dat je er bent', 'De bedrijfsveranderingen die daarvoor nodig zijn', 'De middelen die dat mogelijk maken'],
           why: 'Je bouwt achterstevoren: eerst het doel, dan welke baat dat laat zien, welke verandering die baat nodig heeft, en pas dan welke middelen daarvoor nodig zijn.',

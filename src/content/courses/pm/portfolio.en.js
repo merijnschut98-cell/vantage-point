@@ -680,8 +680,8 @@ export default {
         },
         {
           q: 'All your projects need the same few engineers. Why then rank by what each day of those engineers yields, rather than by total value?',
-          options: ['It shows what each day of your bottleneck people buys', 'It favours the biggest projects, which carry the strategy', 'It puts the smallest projects first, as they finish soonest', 'It makes the risk of each project irrelevant'],
-          answer: 'It shows what each day of your bottleneck people buys',
+          options: ['Those days run out first, so each one has to yield a lot', 'It favours the biggest projects, which carry the strategy', 'It puts the smallest projects first, as they finish soonest', 'It makes the risk of each project irrelevant'],
+          answer: 'Those days run out first, so each one has to yield a lot',
           why: 'The scarce people are the constraint, so their days are the currency.',
         },
         {
@@ -2052,7 +2052,7 @@ export default {
           why: 'A benefits map shows how enablers lead through business changes to benefits and goals, and includes the dis-benefits. Day planning belongs in the projects’ plan, and costs against benefits in the business case.',
         },
         {
-          q: 'For a benefits map you start at the end goal and reason back to what the projects must deliver. Put the steps in order.',
+          q: 'You and your team build a benefits map, the diagram that links projects to the goal. You work backwards. Put the steps in order.',
           kind: 'order',
           items: ['The goal', 'The benefits that show you are there', 'The business changes needed for them', 'The enablers that make that possible'],
           why: 'You build it backwards: first the goal, then which benefit shows it, which change that benefit needs, and only then which enablers are needed for it.',
