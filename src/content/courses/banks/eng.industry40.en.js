@@ -142,15 +142,17 @@ export default {
         "lesson": "eng.industry40.mes",
         "quote": "Many MES projects stall because it is cleaned up too late, or because operators get extra typing and nothing back."
       },
-      "q": "A plant introduces about four new products a month. In its MES, a planner enters the routing and cycle time of a new product after the first run, once the figures look strange. Which change is best?",
+      "kind": "best",
+      "q": "A plant introduces about four new products a month, variants of existing ones. A planner enters routing and cycle time in the MES only after the first run, when the figures look odd. What is the best change?",
       "options": [
-        "Let operators change the cycle time on the terminal whenever they think it is wrong or too slow",
-        "Hire another analyst who corrects the cycle times of the new products at the end of the month",
-        "Require a complete routing and an agreed ideal cycle time, with an owner, before the first order is released",
-        "Hide the OEE of new products from the management reports during their first month, until the figures have settled"
+        "Do the first run with a provisional value and then confirm it with the measured speed",
+        "Let operators change the cycle time on the terminal whenever they think it is wrong",
+        "Require routing and ideal cycle time, with an owner, before the first order is released",
+        "Hide the OEE of new products from the reports for the first month until figures settle"
       ],
-      "answer": "Require a complete routing and an agreed ideal cycle time, with an owner, before the first order is released",
-      "why": "A wrong master-data value spreads into every report that uses it, so the check belongs before the first order, where the error is cheap, and with an owner who answers for it. Correcting at month-end is too late, free changes at the terminal create new unowned values, and hiding the figures hides the problem."
+      "answer": "Require routing and ideal cycle time, with an owner, before the first order is released",
+      "close": "Do the first run with a provisional value and then confirm it with the measured speed",
+      "why": "A variant is much like what you already make, so routing and cycle time can be set in advance. Every report is then right from the first order. Confirming after the first run wins with a truly new process of unknown speed, if someone does it every time."
     },
     {
       "id": "b8",
@@ -348,15 +350,17 @@ export default {
         "lesson": "eng.industry40.floor",
         "quote": "A screen can show andon calls, but should not replace the call itself."
       },
-      "q": "On line 6 a new screen shows andon calls in red. Since then operators press the button and carry on, trusting that the supervisor sees the screen, and the time before help arrives has doubled. What is the best way forward?",
+      "kind": "best",
+      "q": "On line 6 a new screen shows andon calls in red. Operators press the button and carry on, assuming the supervisor sees it; he is usually on the floor without a screen. Since then, the time until help arrives has doubled. What is the best fix?",
       "options": [
-        "Switch off the andon calls on the screen and go back to the whiteboard for the line, as before",
-        "Mount the screen on a larger display above the line, so that the supervisors on the shop floor cannot miss a call",
-        "Ask operators to press the button twice, so that the call stands out on the screen in red",
-        "Keep the light or sound at the line as the call itself, and let the screen show and log the calls"
+        "Keep the screen and, after a few minutes without a response, alert the department manager",
+        "Make the screen bigger and hang it higher, so the supervisor can see it from anywhere",
+        "Switch off the andon calls and go back to the whiteboard on the line",
+        "Use a light or sound at the line as the call and let the screen show and record the calls"
       ],
-      "answer": "Keep the light or sound at the line as the call itself, and let the screen show and log the calls",
-      "why": "A screen is a good display and record, but it does not replace the call itself: a light or sound at the line gets help moving. A larger screen still depends on someone looking at it, pressing twice is a workaround, and going back to the whiteboard throws away the record."
+      "answer": "Use a light or sound at the line as the call and let the screen show and record the calls",
+      "close": "Keep the screen and, after a few minutes without a response, alert the department manager",
+      "why": "The supervisor is on the floor and does not see the screen; a light or sound reaches him at once. An alert to the manager comes only after minutes of waiting. It is the best step when the call does arrive, but sometimes nobody responds."
     },
     {
       "id": "b18",
@@ -526,15 +530,17 @@ export default {
         "lesson": "eng.industry40.ownership",
         "quote": "Typical failure: a data owner named on paper who never decides anything."
       },
-      "q": "The plant manager is the data owner for downtime on paper. Over the past year, IT has changed the reason list three times at the request of whoever asked, and each time a report broke. What is the best fix?",
+      "kind": "best",
+      "q": "The plant manager is data owner for downtime on paper. IT changes the reason list at the request of whoever asks, and nobody decides; three times a report broke. What is the best first step?",
       "options": [
-        "Freeze the reason list for a year, so that nothing in the reports can break again",
-        "Move the ownership to IT, since IT already makes the changes and runs the reason list anyway",
-        "Let the owner decide on every change, with a steward preparing it and the report owners told in advance",
-        "Let each report owner keep a private copy of the list, so that changes made elsewhere do not reach the report"
+        "Draw up a data contract with the report owners, with a notice before anything changes",
+        "Move ownership to IT, because IT carries out the changes anyway",
+        "Have the owner decide every change, with a steward who prepares it and informs users",
+        "Freeze the reason list for a year, so that nothing can break in the reports"
       ],
-      "answer": "Let the owner decide on every change, with a steward preparing it and the report owners told in advance",
-      "why": "An owner who exists only on paper is a typical failure: someone has to decide on changes, and the people who use the data must hear about them before they go live. The steward does the daily work, the owner decides. IT keeps the systems running but cannot decide what a category means, a frozen list stops the plant from learning, and private copies split one meaning into several."
+      "answer": "Have the owner decide every change, with a steward who prepares it and informs users",
+      "close": "Draw up a data contract with the report owners, with a notice before anything changes",
+      "why": "What is missing is someone who decides. Once the owner really does, everyone knows who a change must go through. A data contract is the best first step when someone already decides, but the users hear of it too late."
     },
     {
       "id": "b27",

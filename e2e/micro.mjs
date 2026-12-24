@@ -1415,21 +1415,24 @@ const replyExtraSection = (which, { scheme = 'light', width = 412 } = {}) => asy
   return errors;
 };
 
-// "Dit ken ik al": from the module screen through the check, once failed and once passed. The check is played
-// with the module's choice questions only, so every answer is a tap. No horizontal scroll, tap targets of 44 px.
-const knownCheckSection = (width, { pass, scheme = 'light' }) => async ({ browser, server, out }) => {
+// "Dit ken ik al": from the module screen through the check as one stack of cards, once failed and once passed,
+// left halfway by a reload and gone on with. One answer per card. The check is played with the module's choice
+// questions only, so every answer is a tap. No horizontal scroll, tap targets of 44 px. `big`: text at 130 percent.
+export const knownCheckSection = (width, { pass, scheme = 'light', reduced = false, big = false, height = 760, scale = 1, dir = null }) => async ({ browser, server, out }) => {
   const errors = [];
   const where = `known ${pass ? 'pass' : 'fail'} ${width} ${scheme}`;
   const check = (ok, m) => { if (!ok) errors.push(`${where}: ${m}`); };
-  const ctx = await browser.newContext({ viewport: { width, height: 760 }, colorScheme: scheme });
+  const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference', deviceScaleFactor: scale, hasTouch: true });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(`${where}: ${e.message}`));
-  const shot = (name) => (out ? page.screenshot({ path: `${out}/known-${name}-${width}-${scheme}.png`, fullPage: true }) : null);
+  const shot = async (name) => { if (!out) return; await page.waitForTimeout(name === 'intro' ? 2500 : 450); await page.screenshot({ path: `${dir || out}/known-${name}-${width}-${scheme}.png`, fullPage: /module|button/.test(name) }); };
   const tall = async (sel) => { const b = await page.locator(sel).first().boundingBox(); check(!!b && b.height >= 44, `${sel} is lower than 44 px`); };
-  try {
-    await page.addInitScript(SKIP_WELCOME);
-    await page.goto(server.base);
+  const setUp = async () => {
     await page.waitForFunction(() => window.__app);
+    if (big) await page.evaluate(() => { // every text size token a third larger, as in the hard cases
+      const root = document.documentElement;
+      for (const k of ['2xs', 'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl']) { const v = parseFloat(getComputedStyle(root).getPropertyValue(`--text-${k}`)); if (v) root.style.setProperty(`--text-${k}`, `${v * 1.3}px`); }
+    });
     await page.evaluate(async () => {
       const { loadModule } = await import('/src/content/courses/index.js');
       const full = await loadModule('eng', 'eng.flow', 'nl');
@@ -1439,36 +1442,87 @@ const knownCheckSection = (width, { pass, scheme = 'light' }) => async ({ browse
       window.__app.go('module', { subject: 'eng', moduleId: 'eng.flow' });
     });
     await page.locator('.known-btn').waitFor();
+  };
+  const top = '.level-check .deck-top';
+  const swipe = async () => { // a real drag to the left on the top card
+    const b = await page.locator(top).boundingBox();
+    const y = b.y + Math.min(60, b.height / 2);
+    await page.mouse.move(b.x + b.width * 0.8, y);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width * 0.5, y, { steps: 4 });
+    await page.mouse.move(b.x + 10, y, { steps: 4 });
+    await page.mouse.up();
+  };
+  const answer = async (miss) => {
+    await page.locator(`${top} .fc-front .opt`).first().waitFor();
+    await page.waitForTimeout(80);
+    const at = await page.evaluate((wrong) => {
+      const front = document.querySelector('.level-check .deck-top .fc-front');
+      const right = window.__answers[front.querySelector('.quiz-q').textContent];
+      return [...front.querySelectorAll('.opt')].findIndex((o) => (o.childNodes[0].textContent === right) !== wrong);
+    }, miss);
+    await page.locator(`${top} .fc-front .opt`).nth(at).click();
+    await page.locator(`${top} .fc-back`).waitFor();
+    await page.waitForFunction((want) => { const f = document.querySelector('.level-check .deck-top .fc-back'); return f && f.getAttribute('data-result') === want && !f.inert; }, miss ? 'wrong' : 'first');
+  };
+  const count = () => page.locator(`${top} .fc-count`).first().textContent();
+  try {
+    await page.addInitScript(SKIP_WELCOME);
+    await page.goto(server.base);
+    await setUp();
     await tall('.known-btn');
     await noOverflow(page, where, check);
-    await shot(`button`);
+    await shot('button');
     await page.locator('.known-btn').click();
-    await page.locator('.known-start').click();
-    await page.locator('.quiz-card').waitFor();
-    check(await page.locator('.quiz-hint-btn, .quiz-back').count() === 0, 'a hint or back button during the check');
+    await page.locator(`${top} .reel-next`).waitFor();
+    check(await page.locator('.level-check .btn-primary').count() === 0, 'a filled button where a swipe does it');
+    await tall(`${top} .reel-next`);
     await noOverflow(page, where, check);
-    await shot('check');
-    // Leaving now would lose nothing: only the last answer records.
-    check(await page.evaluate(() => { const c = window.__app.state.courses.eng; return !c.levelChecks && !(c.sessions || []).length; }), 'something recorded before the last answer');
-    for (let i = 0; i < 8; i++) {
-      await page.evaluate((miss) => {
-        const right = window.__answers[document.querySelector('.quiz-card .quiz-q').textContent];
-        [...document.querySelectorAll('.quiz-card .opt')].find((b) => (b.textContent === right) !== miss).click();
-      }, !pass && i < 3);
+    await shot('intro');
+    await swipe();
+    await page.locator(`${top} .fc-front`).waitFor();
+    check(await page.locator('.quiz-hint-btn').count() === 0, 'a hint during the check');
+    await shot('question');
+    await answer(!pass);
+    await noOverflow(page, where, check);
+    check(await page.locator(`${top} .fc-back`).evaluate((f) => f.contains(document.activeElement) || f === document.activeElement), 'the turned card has no focus');
+    await shot(pass ? 'right' : 'wrong');
+    await page.locator(`${top} .reel-next`).click();
+    await answer(true);
+    if (pass) await shot('wrong');
+    // closed halfway: the module offers to go on, at the third question
+    await page.reload();
+    await setUp();
+    check((await page.locator('.known-btn').textContent()).includes('verder met vraag 3'), 'the module does not offer to go on');
+    await shot('module-halfway');
+    await page.locator('.known-btn').click();
+    await page.locator(`${top} .known-at`).waitFor();
+    await swipe();
+    await page.locator(`${top} .fc-front`).waitFor();
+    check(/3/.test(await count()), `it goes on at ${await count()}`);
+    for (let i = 2; i < 8; i++) {
+      await answer(!pass && i < 4);
+      if (i < 7) { if (i % 2) await swipe(); else await page.locator(`${top} .reel-next`).click(); }
     }
-    await page.locator('.known-done').waitFor();
-    check(await page.locator('.known-review .review-row').count() === 8, 'not all eight questions reviewed');
+    // recorded with the last answer; back shows the result first
+    check(await page.evaluate(() => window.__app.state.xp) === (pass ? 30 : 0), 'the XP');
+    if (pass) await page.goBack(); else await swipe();
+    await page.locator('.known-done.deck-top').waitFor();
     check(await page.locator(`.known-done.${pass ? 'passed' : 'missed'}`).count() === 1, 'wrong outcome');
-    check(await page.evaluate(() => document.activeElement && document.activeElement.matches('.known-done .card-title')), 'the result heading has no focus');
+    await page.waitForFunction(() => document.activeElement && document.activeElement.matches('.known-done .card-title'), null, { timeout: 3000 }).catch(() => check(false, 'the result heading has no focus'));
+    check(await page.evaluate(() => { const s = window.__app.state; return s.streak.count === 1 && Object.keys(s.days).length === 1 && !(s.ui || {}).knownRuns; }), 'the day is not counted, or the run is still there');
+    if (pass) check((await page.locator('.known-done').textContent()).includes('+30 XP'), 'the result does not show the XP');
     await noOverflow(page, where, check);
-    await shot(pass ? 'pass' : 'fail');
+    await shot(pass ? 'result-pass' : 'result-fail');
+    if (pass) { check((await page.locator('.known-done .known-btn').textContent()).includes('Werkkennis'), 'the next level is not offered on the result'); await tall('.known-done .known-btn'); }
     if (!pass) await tall('.known-lesson');
-    await page.locator('.level-check > .btn-primary').click();
+    await page.locator('.known-done .known-back').click();
+    if (pass) { await page.waitForTimeout(300); if (await page.locator('.level-up').count()) await page.locator('.level-up button').last().click(); }
     await page.locator('.module-screen').waitFor();
     if (pass) {
       await page.locator('.known-btn').waitFor();
       check((await page.locator('.known-btn').textContent()).includes('Werkkennis'), 'Werkkennis is not offered next');
-      check(await page.locator('.path-known').count() >= 4, 'the known levels carry no label');
+      check(await page.locator('.path-stop.s-passed').count() >= 4, 'the lessons do not look finished');
       await tall('.known-undo');
     } else {
       check(await page.locator('.known-tomorrow').count() === 1, 'no line about tomorrow');
@@ -1478,14 +1532,13 @@ const knownCheckSection = (width, { pass, scheme = 'light' }) => async ({ browse
     await shot(pass ? 'module-after-pass' : 'module-after-fail');
     if (pass) {
       await page.locator('.known-undo').click();
-      check(await page.locator('.path-known').count() >= 4, 'one tap already undid it');
+      check(await page.locator('.path-stop.s-passed').count() >= 4, 'one tap already undid it');
       await noOverflow(page, where, check);
       await page.locator('.known-undo').click();
       await page.locator('.known-tomorrow').waitFor();
-      check(await page.locator('.path-known').count() === 0, 'the label is still there after the undo');
-      await shot('module-after-undo');
+      check(await page.locator('.path-stop.s-passed').count() === 0, 'still finished after the undo');
     }
-  } catch (e) { check(false, e.message.split('\n')[0]); } finally { await ctx.close(); }
+  } catch (e) { check(false, e.message.split('\n')[0]); await shot('error').catch(() => {}); } finally { await ctx.close(); }
   return errors;
 };
 
@@ -1677,9 +1730,10 @@ export const microSections = [
   { name: 'reply at 320 px, dark: hear the line before you read it', run: replyExtraSection('ear', { width: 320, scheme: 'dark' }) },
   { name: 'reply without a microphone at 320 px', run: replySection(320, { denied: true }) },
   ...['light', 'dark'].flatMap((scheme) => [
-    { name: `Dit ken ik al at 360 px (${scheme}): passed, the lessons are marked, Werkkennis is offered, undone with two taps`, run: knownCheckSection(360, { pass: true, scheme }) },
+    { name: `Dit ken ik al at 360 px (${scheme}): played as cards, left halfway, passed, Werkkennis is offered, undone with two taps`, run: knownCheckSection(360, { pass: true, scheme }) },
     { name: `Dit ken ik al at 360 px (${scheme}): not passed, the lessons to open and tomorrow again`, run: knownCheckSection(360, { pass: false, scheme }) },
   ]),
+  { name: 'Dit ken ik al at 320 px with text at 130 percent and reduced motion', run: knownCheckSection(320, { pass: true, reduced: true, big: true, height: 640 }) },
   ...[360, 412].map((w) => ({ name: `hard cases at ${w} px: both pilots played to the end, reload half way, the review`, run: caseSection({ width: w }) })),
   { name: 'hard cases at 360 px, dark, English, reduced motion, offline after a reload', run: caseSection({ width: 360, scheme: 'dark', lang: 'en', offline: true, ids: ['pm.case.omstellen'] }) },
   { name: 'hard cases at 360 px with all text at 130 percent', run: caseSection({ width: 360, big: true, ids: ['eng.case.pomphuis'] }) },

@@ -38,6 +38,12 @@ export function noteLevelUp(before, after, { meta, moduleId, lessonId }) {
   return markLevelUpPending(after, moduleId);
 }
 
+// The same for a level check that finished the module's last open lessons.
+export function noteLevelReached(before, after, meta) {
+  if (!reelOn(meta.id) || isRetiring(meta) || levelUpSeen(after, meta.id) || levelUpPending(after, meta.id)) return after;
+  return nextLesson(before, meta) && !nextLesson(after, meta) ? markLevelUpPending(after, meta.id) : after;
+}
+
 // The first module whose level-up is still pending (and still in the reel), or null.
 export function pendingLevelUp(state) {
   const all = ((state || {}).ui || {}).levelUpPending || {};
@@ -75,8 +81,7 @@ export const moduleScene = (meta, lessonId) => sceneFor(meta.id, has(lessonId) ?
 // The moment for a module, built and marked seen (pending ends). onNext: where its Verder goes.
 function levelUpFor(app, { meta, subject, moduleId, lessonId = null, line = '', params = {}, onNext }) {
   const st = app.state;
-  const passed = ((((st.courses || {})[subject]) || {}).lessons) || {};
-  const n = meta.lessons.filter((id) => passed[id] && passed[id].passed).length;
+  const n = meta.lessons.filter((id) => isDone(recordOf(st, subject, id))).length;
   const testId = finalTestId(moduleId);
   const testOpen = hasBank(moduleId) && testStatus(st, meta, specOf(meta, testId)).open;
   const s = st.streak || {};

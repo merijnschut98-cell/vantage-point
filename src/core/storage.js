@@ -1,11 +1,11 @@
 // Versioned persistence on a localStorage-like backend ({getItem, setItem}).
-import { DRILLS } from './progress.js';
+import { DRILLS, dayKey } from './progress.js';
 import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { cleanVisit } from './lessondrill.js';
-import { cleanKnown, cleanLevelChecks } from './known.js';
+import { cleanKnown, cleanLevelChecks, cleanRuns } from './known.js';
 import { cleanCases } from './caserecord.js';
 import { MODULES, ALL_SUBJECTS } from '../content/courses/index.js';
 import { cleanSpoken } from './spoken.js';
@@ -217,6 +217,11 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   if ('drillVisit' in merged.ui) {
     const v = cleanVisit(merged.ui.drillVisit);
     if (v) merged.ui.drillVisit = v; else delete merged.ui.drillVisit;
+  }
+  // "Dit ken ik al", checks left halfway today (device only); those of an earlier day are void (known.js).
+  if ('knownRuns' in merged.ui) {
+    const runs = cleanRuns(merged.ui.knownRuns, dayKey(new Date()));
+    if (Object.keys(runs).length) merged.ui.knownRuns = runs; else delete merged.ui.knownRuns;
   }
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;

@@ -142,15 +142,17 @@ export default {
         "lesson": "eng.industry40.mes",
         "quote": "Veel MES-projecten lopen vast omdat die te laat worden opgeschoond, of omdat operators extra moeten typen en er niets voor terugkrijgen."
       },
-      "q": "Een fabriek introduceert zo’n vier nieuwe producten per maand. In het MES voert een planner de routing en cyclustijd van een nieuw product in na de eerste run, als de cijfers vreemd lijken. Welke verandering is het beste?",
+      "kind": "best",
+      "q": "Een fabriek introduceert zo’n vier nieuwe producten per maand, varianten van bestaande. Een planner voert routing en cyclustijd in het MES pas in na de eerste run, als de cijfers vreemd lijken. Wat is de beste verandering?",
       "options": [
-        "Operators de cyclustijd op de terminal laten aanpassen als ze denken dat hij niet klopt of te traag is",
-        "Nog een analist aannemen die de cyclustijden van de nieuwe producten aan het einde van de maand corrigeert",
-        "Een complete routing en een afgesproken ideale cyclustijd, met een eigenaar, eisen voordat de eerste order wordt vrijgegeven",
-        "De OEE van nieuwe producten de eerste maand uit de managementrapporten weglaten, totdat de cijfers zich hebben gestabiliseerd"
+        "De eerste run draaien met een voorlopige waarde en die daarna bevestigen met de gemeten snelheid",
+        "Operators de cyclustijd op de terminal laten aanpassen als ze denken dat hij niet klopt",
+        "Routing en ideale cyclustijd met eigenaar eisen voordat de eerste order wordt vrijgegeven",
+        "De OEE van nieuwe producten de eerste maand uit de rapporten weglaten tot de cijfers stabiel zijn"
       ],
-      "answer": "Een complete routing en een afgesproken ideale cyclustijd, met een eigenaar, eisen voordat de eerste order wordt vrijgegeven",
-      "why": "Een foute stamdatawaarde werkt door in elk rapport dat hem gebruikt, dus de controle hoort vóór de eerste order, waar de fout goedkoop is, en met een eigenaar die ervoor instaat. Corrigeren aan het einde van de maand is te laat, vrije wijzigingen op de terminal scheppen nieuwe waarden zonder eigenaar, en cijfers weglaten verbergt het probleem."
+      "answer": "Routing en ideale cyclustijd met eigenaar eisen voordat de eerste order wordt vrijgegeven",
+      "close": "De eerste run draaien met een voorlopige waarde en die daarna bevestigen met de gemeten snelheid",
+      "why": "Een variant lijkt op wat je al maakt, dus routing en cyclustijd zijn vooraf te bepalen. Dan klopt elk rapport vanaf de eerste order. Na de eerste run bevestigen wint bij een echt nieuw proces met onbekende snelheid, als iemand dat ook elke keer doet."
     },
     {
       "id": "b8",
@@ -348,15 +350,17 @@ export default {
         "lesson": "eng.industry40.floor",
         "quote": "Een scherm kan andon-oproepen tonen, maar vervangt de oproep zelf niet."
       },
-      "q": "Op lijn 6 toont een nieuw scherm andon-oproepen in rood. Sindsdien drukken operators op de knop en gaan ze door, in de veronderstelling dat de supervisor het scherm ziet, en de tijd tot er hulp komt is verdubbeld. Wat is de beste manier vooruit?",
+      "kind": "best",
+      "q": "Op lijn 6 toont een nieuw scherm andon-oproepen in rood. Operators drukken op de knop en gaan door, denkend dat de supervisor het ziet; die loopt meestal op de vloer zonder scherm. De tijd tot hulp is sindsdien verdubbeld. Wat is de beste oplossing?",
       "options": [
-        "De andon-oproepen op het scherm uitzetten en voor de hele lijn weer naar het whiteboard gaan",
-        "Het scherm op een groter display boven de lijn hangen, zodat de supervisors op de werkvloer geen oproep kunnen missen",
-        "Operators twee keer op de knop laten drukken, zodat de oproep in het rood op het scherm opvalt",
-        "Het licht of geluid bij de lijn als de oproep zelf houden en het scherm de oproepen alleen laten tonen en vastleggen"
+        "Het scherm houden en na enkele minuten zonder reactie een melding naar de afdelingschef sturen",
+        "Het scherm groter maken en hoger hangen, zodat de supervisor het vanaf de vloer kan zien",
+        "De andon-oproepen uitzetten en op de lijn weer naar het whiteboard gaan",
+        "Licht of geluid bij de lijn als oproep gebruiken en het scherm de oproepen laten tonen en vastleggen"
       ],
-      "answer": "Het licht of geluid bij de lijn als de oproep zelf houden en het scherm de oproepen alleen laten tonen en vastleggen",
-      "why": "Een scherm is een goede weergave en vastlegging, maar vervangt de oproep zelf niet: een licht of geluid bij de lijn brengt hulp op gang. Een groter scherm hangt nog steeds af van iemand die kijkt, twee keer drukken is een omweg, en terug naar het whiteboard gooit de vastlegging weg."
+      "answer": "Licht of geluid bij de lijn als oproep gebruiken en het scherm de oproepen laten tonen en vastleggen",
+      "close": "Het scherm houden en na enkele minuten zonder reactie een melding naar de afdelingschef sturen",
+      "why": "De supervisor loopt op de vloer en ziet het scherm niet; licht of geluid bereikt hem meteen. Een melding naar de chef komt pas na minuten wachten. Die is de beste stap als de oproep wel aankomt, maar er soms toch niemand reageert."
     },
     {
       "id": "b18",
@@ -526,15 +530,17 @@ export default {
         "lesson": "eng.industry40.ownership",
         "quote": "Typische fout: een data-eigenaar die op papier staat maar nooit iets beslist."
       },
-      "q": "De plantmanager is op papier de data-eigenaar voor stilstand. Het afgelopen jaar heeft IT de redenlijst drie keer aangepast op verzoek van wie er maar om vroeg, en elke keer ging er een rapport kapot. Wat is de beste oplossing?",
+      "kind": "best",
+      "q": "De plantmanager is op papier data-eigenaar voor stilstand. IT past de redenlijst aan op verzoek van wie er maar om vraagt, en niemand beslist; drie keer ging er een rapport kapot. Wat is de beste eerste stap?",
       "options": [
-        "De redenlijst een jaar bevriezen, zodat er in de rapporten niets meer kan kapotgaan",
-        "Het eigenaarschap naar IT verplaatsen, want IT voert de wijzigingen toch al door en beheert de lijst",
-        "De eigenaar elke wijziging laten beslissen, met een steward die haar voorbereidt en de rapporteigenaren vooraf informeren",
-        "Elke rapporteigenaar een privékopie van de lijst laten houden, zodat wijzigingen elders zijn rapport niet bereiken, ook niet bij een nieuwe versie"
+        "Een datacontract opstellen met de rapporteigenaren, met een melding voordat er iets verandert",
+        "Het eigenaarschap naar IT verplaatsen, omdat IT de wijzigingen toch al doorvoert",
+        "De eigenaar elke wijziging laten beslissen, met een steward die voorbereidt en gebruikers inlicht",
+        "De redenlijst een jaar bevriezen, zodat er in de rapporten niets meer kan kapotgaan"
       ],
-      "answer": "De eigenaar elke wijziging laten beslissen, met een steward die haar voorbereidt en de rapporteigenaren vooraf informeren",
-      "why": "Een eigenaar die alleen op papier bestaat is een typische fout: iemand moet over wijzigingen beslissen, en de gebruikers van de data moeten het horen voordat het live gaat. De steward doet het dagelijkse werk, de eigenaar beslist. IT houdt de systemen draaiend maar kan niet bepalen wat een categorie betekent, een bevroren lijst houdt de fabriek van leren af, en privékopieën splitsen één betekenis in meerdere."
+      "answer": "De eigenaar elke wijziging laten beslissen, met een steward die voorbereidt en gebruikers inlicht",
+      "close": "Een datacontract opstellen met de rapporteigenaren, met een melding voordat er iets verandert",
+      "why": "Wat ontbreekt is iemand die beslist. Doet de eigenaar dat echt, dan weet iedereen bij wie een wijziging langs moet. Een datacontract is de beste eerste stap als er al iemand beslist, maar de gebruikers het te laat horen."
     },
     {
       "id": "b27",

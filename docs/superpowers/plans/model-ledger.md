@@ -1263,3 +1263,14 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Hard cases lasstroom and aansluiting written | sonnet | 51 | 14 min | 241k | blind review next |
 | 2026-12-24 | Blind review of 38 Projects best-answer questions | opus | 25 | 10 min | 255k | 37 of 38 best equal; 21 repaired; second blind look by the integrator |
 | 2026-12-24 | Blind review of cases lasstroom and aansluiting | opus | 31 | 11 min | 195k | 12 of 12 best found; five options rewritten, looked at blind by the integrator |
+| 2026-12-24 | Second reader of 15 model cards, watermelon card added | opus | 48 | 58 min | 285k | 11 repaired; merged as drafts; building into lessons next |
+| 2026-12-24 | 30 best-answer questions in seven Engineering banks | sonnet | 40 | 24 min | 290k | blind review next |
+| 2026-12-24 | Review of "Dit ken ik al" as cards | opus | 62 | 62 min | 313k | ready; one screen reader gap repaired; 600 random histories sound |
+| 2026-12-24 | Hard cases modem, wiezei and aanvoerder written | sonnet | 38 | 15 min | 269k | blind review next |
+| 2026-12-24 | Blind review of 30 Engineering questions | opus | 40 | 21 min | 302k | 27/30 blind, 8 repaired, second look 8/8 |
+| 2026-12-24 | 25 best-answer questions in six more Engineering banks | sonnet | 35 | 40 min | 268k | reviewed |
+| 2026-12-24 | Blind review of those 25 | opus | 21 | 8 min | 264k | 24/25 blind, 9 repaired, second look 9/9 |
+| 2026-12-24 | Blind review of cases modem, wiezei, aanvoerder | opus | 30 | 19 min | 261k | 16/18 best found, texts repaired, second look all best answers |
+| 2026-12-24 | 23 best-answer questions in the last six Engineering banks | sonnet | 31 | 21 min | 287k | blind review next |
+| 2026-12-24 | Blind review of the last 23 Engineering questions | opus | 26 | 13 min | 297k | 23/23 blind, 16 repaired, second look 16/16 |
+| 2026-12-24 | Module page as contents page | opus | 93 | 145 min | 183k | built; review running |

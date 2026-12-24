@@ -15,7 +15,7 @@ import {
 } from '../core/cases.js';
 import { recordOf } from '../core/caserecord.js';
 import { saveRun, finishCase } from '../core/caseplay.js';
-import { isKnown } from '../core/known.js';
+import { isDone as lessonFinished } from '../core/known.js';
 import { badgeName } from '../core/badges.js';
 import { exitTarget } from '../core/moduleexit.js';
 import { caseState } from './caseblock.js';
@@ -28,7 +28,7 @@ const attempts = {};
 const lessonOpened = (app, lessonId) => {
   const meta = metaOf(moduleOf(lessonId));
   const rec = meta && ((app.state.courses || {})[meta.subject] || {}).lessons?.[lessonId];
-  return !!rec && !!(rec.opened || rec.read || rec.passed || rec.parts || isKnown(rec));
+  return !!rec && !!(rec.opened || rec.read || rec.parts || lessonFinished(rec));
 };
 
 export function renderCase(app, params, root) {
