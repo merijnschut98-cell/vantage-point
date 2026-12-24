@@ -24,3 +24,5 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | **eng.spc** | nothing found | | | |
 | **eng.cost** | | | | |
 | cashflow, recall 5 | Options are shuffled on screen | Explanation: "The first and fourth options are good habits" | 3 | Done: names both by content |
+| **eng.safety** | nothing found | | | |
+| eng.power.fluidsafety, example | 50 mm bore, 200 mm stroke, 6 bar gauge, 2 cycles a minute, 4,000 hours | 26,000 m³ a year, 2,900 kWh, €430; 40 cylinders €17,000. Recalculated: 0.39 l × 2 strokes × 7 bar absolute = 5.5 l per cycle, so 2,640 m³ at 2 cycles and 26,400 m³ at 20 | 2 | Done, nl and en: 20 cycles a minute; all other numbers then fit |
