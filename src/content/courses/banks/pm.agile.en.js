@@ -148,7 +148,7 @@ export default {
       kind: 'order',
       q: 'A beverage team works in a two-week sprint. Put these moments in the order in which they first take place.',
       items: ['Sprint Planning on the Monday of week 1', 'The first Daily Scrum', 'Sprint Review with the shift leaders', 'Sprint Retrospective'],
-      why: 'Sprint Planning opens the sprint, and the Daily Scrum starts the next working day. The Sprint Review shows what is done to the stakeholders, and the Sprint Retrospective is the last event of the sprint.',
+      why: 'Sprint Planning opens the sprint, and then there is a Daily Scrum every working day. The Sprint Review shows what is done to the stakeholders, and the Sprint Retrospective is the last event of the sprint.',
     },
     {
       id: 'b15',

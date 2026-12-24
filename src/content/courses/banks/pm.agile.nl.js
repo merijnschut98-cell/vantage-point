@@ -148,7 +148,7 @@ export default {
       kind: 'order',
       q: 'Een drankenteam werkt in een sprint van twee weken. Zet deze momenten in de volgorde waarin ze voor het eerst plaatsvinden.',
       items: ['Sprint Planning op maandag van week 1', 'De eerste Daily Scrum', 'Sprint Review met de ploegleiders', 'Sprint Retrospective'],
-      why: 'De Sprint Planning opent de sprint en de Daily Scrum begint de eerstvolgende werkdag. De Sprint Review laat de belanghebbenden zien wat af is en de Sprint Retrospective is het laatste event van de sprint.',
+      why: 'De Sprint Planning opent de sprint en daarna is er elke werkdag een Daily Scrum. De Sprint Review laat de belanghebbenden zien wat af is en de Sprint Retrospective is het laatste event van de sprint.',
     },
     {
       id: 'b15',

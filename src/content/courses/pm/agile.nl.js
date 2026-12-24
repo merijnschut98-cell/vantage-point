@@ -165,6 +165,7 @@ export default {
           ],
           answers: [
             'Agile teams plannen vaak, in kleine stukken',
+            'Een team dat gebruikers een half jaar niets laat zien, werkt in de praktijk als een waterval',
             'Het plan wordt aangepast als het team iets leert',
             'Een goede vraag is: wanneer ziet de eerste gebruiker iets werken?',
           ],
@@ -515,7 +516,7 @@ export default {
           id: 'waste',
           title: 'Verspilling in software',
           teach: [
-            'In hun boek uit 2003 vertaalden Mary en Tom Poppendieck de zeven verspillingen naar software. Voorraad wordt half werk: code die geschreven is maar nog niet getest of in gebruik. Het verliest waarde, net als voorraad die veroudert.\n\nOverproductie wordt extra functies die niemand vraagt. Wachten blijft wachten. Transport wordt overdrachten tussen mensen, waarbij kennis weglekt. Verder: taakwisselingen, opnieuw leren wat iemand al wist, en fouten.',
+            'In hun boeken (het eerste uit 2003) vertaalden Mary en Tom Poppendieck de zeven verspillingen naar software. Voorraad wordt half werk: code die geschreven is maar nog niet getest of in gebruik. Het verliest waarde, net als voorraad die veroudert.\n\nOverproductie wordt extra functies die niemand vraagt. Wachten blijft wachten. Transport wordt overdrachten tussen mensen, waarbij kennis weglekt. Verder: taakwisselingen, opnieuw leren wat iemand al wist, en fouten.',
           ],
           why: [
             'Wat is gemaakt maar nog niet gebruikt, levert niets op en veroudert. Dat geldt voor onderdelen in een magazijn en net zo voor code die op testen wacht, terwijl de eisen veranderen.',

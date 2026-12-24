@@ -165,6 +165,7 @@ export default {
           ],
           answers: [
             'Agile teams plan often, in small pieces',
+            'A team that lets users see nothing for six months works as a waterfall in practice',
             'The plan is adjusted when the team learns something',
             'A good question is: when does the first user see something working?',
           ],
@@ -515,7 +516,7 @@ export default {
           id: 'waste',
           title: 'Waste in software',
           teach: [
-            'In their 2003 book, Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
+            'In their books (the first from 2003), Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
           ],
           why: [
             'What has been made but not yet used earns nothing and ages. That holds for parts in a warehouse and just as much for code waiting to be tested while the requirements change.',
