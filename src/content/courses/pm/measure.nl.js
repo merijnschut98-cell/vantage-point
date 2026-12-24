@@ -7,10 +7,10 @@ export default {
       title: 'Het proces lopen',
       pre: [
         {
-          q: 'Define leverde je een getekende projectopdracht met doel, scope en SIPOC van een aansluitproces. Een manager vindt dat het team direct aan oplossingen kan beginnen. Wat voegt de fase Measure toe dat je nog niet hebt?',
-          options: ['Een beeld van hoe het proces nu loopt en een getal om later mee te vergelijken', 'Een lijst met grondoorzaken, getoetst aan data uit het proces', 'Een shortlist met oplossingen die het team kan gaan proberen', 'Een stakeholderlijst met de mensen die zich tegen de verandering gaan verzetten'],
-          answer: 'Een beeld van hoe het proces nu loopt en een getal om later mee te vergelijken',
-          why: 'Measure laat de huidige situatie zien: een beeld en een getal. Grondoorzaken horen bij Analyse en oplossingen bij Improve. De projectopdracht en de stakeholders kwamen uit Define, dus die ontbreken niet.',
+          q: 'Je wilt dat klanten sneller een aansluiting krijgen. Het probleem, het doel en de grenzen van je project staan op papier. Een manager zegt: “Begin maar meteen met oplossingen.” Jij wilt eerst meten. Wat levert dat op wat je nu nog niet hebt?',
+          options: ['Een beeld van hoe het nu loopt, en een getal om later mee te vergelijken', 'Een lijst met de diepere oorzaken, getoetst aan cijfers uit het proces', 'Een korte lijst met oplossingen die het team kan gaan proberen', 'Een lijst met mensen die zich waarschijnlijk tegen de verandering verzetten'],
+          answer: 'Een beeld van hoe het nu loopt, en een getal om later mee te vergelijken',
+          why: 'Zonder getal van nu kun je straks niet laten zien dat het beter gaat, en gis je waar je moet beginnen. Oorzaken zoek je daarna pas, en oplossingen nog later. Wie er tegen kan zijn, vraag je aan mensen. Dat meet je niet. In DMAIC heet deze fase Measure.',
         },
       ],
       parts: [
@@ -103,11 +103,11 @@ export default {
           why: 'Verplaatsen zonder winst is transport en stilliggen is wachten. Maken wat niemand gebruikt is overproductie, en ideeën waar niemand om vraagt zijn onbenut talent.',
         },
         {
-          q: 'Je volgt een aansluitaanvraag van het formulier tot de bevestiging. Wat van wat je ziet is verspilling? Kies alle juiste antwoorden.',
+          q: 'Je volgt een aanvraag voor een stroomaansluiting, van het formulier tot de bevestiging. Je let op verspilling: werk waar de klant niets aan heeft. Wat hoort daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een ontwerper rekent de aansluiting door', 'Dezelfde gegevens worden in twee systemen getypt', 'Een planner bevestigt de datum aan de klant', 'Het formulier gaat terug naar de klant voor een ontbrekend veld', 'De klant krijgt de bevestiging van de aansluitdatum'],
           answers: ['Dezelfde gegevens worden in twee systemen getypt', 'Het formulier gaat terug naar de klant voor een ontbrekend veld'],
-          why: 'Overtypen is overbewerking en een formulier terugsturen is een fout. Doorrekenen en de datum bevestigen is werk waarvoor de klant betaalt.',
+          why: 'Twee keer typen levert de klant niets extra’s op, en een formulier dat terug moet, had in één keer goed kunnen zijn. Zonder berekening is er geen veilige aansluiting, en de klant moet weten wanneer er iemand komt. Dat werk wil hij dus wel.',
         },
       ],
       situation: {
@@ -562,10 +562,10 @@ export default {
       said: 'Wat je hoort in projecten: “We weten allemaal dat het traag is. Laten we beginnen met veranderen en later naar het resultaat kijken.”',
       recall: [
         {
-          q: 'Welke van deze is een operationele definitie van de projectmaat “tijd tot offerte”?',
-          options: ['Hoe snel klanten vinden dat ze hun offerte krijgen nadat ze erom vragen', 'De uren die een planner nodig heeft om een offerte in het offertesysteem te schrijven, van de eerste toetsaanslag tot de laatste klik', 'De werkdagen van een complete aanvraag tot de verstuurde offerte, uit de tijdstempels van het planningssysteem', 'De maandelijkse schatting van de teamleiders voor de tijd tot offerte'],
-          answer: 'De werkdagen van een complete aanvraag tot de verstuurde offerte, uit de tijdstempels van het planningssysteem',
-          why: 'Een operationele definitie zegt wat meetelt, hoe, wanneer en uit welke bron. Een gevoel en een schatting zijn niet te herhalen, en de uren om een offerte te schrijven zijn bewerkingstijd, niet de tijd tot de offerte.',
+          q: 'Je meet hoe lang een klant op zijn offerte wacht. Twee collega’s moeten los van elkaar op hetzelfde getal uitkomen. Welke omschrijving is daarvoor geschikt?',
+          options: ['Hoe snel klanten vinden dat ze hun offerte krijgen nadat ze erom vragen', 'De uren die een planner aan een offerte schrijft, van de eerste letter tot de laatste', 'De werkdagen van een complete aanvraag tot de verstuurde offerte, volgens het planningssysteem', 'De tijd die teamleiders aan het eind van de maand voor een offerte schatten'],
+          answer: 'De werkdagen van een complete aanvraag tot de verstuurde offerte, volgens het planningssysteem',
+          why: 'Hier staat waar de tijd begint, waar hij eindigt en waar je hem opzoekt. Dat heet een operationele definitie. Een gevoel en een schatting verschillen per persoon. De schrijftijd kun je wel precies meten, maar de klant wacht veel langer dan die paar uur.',
         },
         {
           q: 'Een collega wil de nulmeting nemen na de eerste snelle verbeteringen, “want dan zijn de getallen schoner”. Wat is daar mis mee?',
@@ -575,17 +575,17 @@ export default {
           why: 'Een nulmeting beschrijft het proces voor elke verandering. De verbeteringen opsommen maakt ze niet ongedaan, en ze zijn niet verboden, ze komen alleen na de nulmeting.',
         },
         {
-          q: 'Zeven offertes hadden een doorlooptijd van 15, 4, 22, 16, 7, 14 en 6 werkdagen. Wat is de mediaan?',
+          q: 'Zeven offertes duurden 15, 4, 22, 16, 7, 14 en 6 werkdagen. Je wilt de mediaan weten: de middelste waarde. Welke is dat?',
           options: ['12 werkdagen', '13 werkdagen', '14 werkdagen', '16 werkdagen'],
           answer: '14 werkdagen',
-          why: 'Gesorteerd: 4, 6, 7, 14, 15, 16, 22, dus de vierde waarde is 14. 16 is de vierde zoals opgesomd, 12 het gemiddelde en 13 het midden tussen kortste en langste.',
+          why: 'Zet ze eerst van kort naar lang: 4, 6, 7, 14, 15, 16, 22. De vierde is de middelste: 14. In de rij zoals hij er stond, staat 16 in het midden, maar dat is toeval. 12 is het gemiddelde, en 13 ligt halverwege de kortste en de langste.',
           hint: 'Bedenk wat het midden is bij een rij waarden als deze.',
         },
         {
-          q: 'Twee analisten meten “doorlooptijd van een offerte” uit dezelfde data en krijgen 6 dagen en 11 dagen. Wat is de meest waarschijnlijke reden?',
-          options: ['Ze telden vanaf een ander beginmoment, omdat er geen operationele definitie is', 'De steekproef van offertes was te klein om voor een van beiden te kloppen', 'Een van hen gebruikte het verkeerde systeem voor de data', 'Doorlooptijd varieert te veel om te kunnen meten'],
-          answer: 'Ze telden vanaf een ander beginmoment, omdat er geen operationele definitie is',
-          why: 'Uit dezelfde data komt zo’n verschil van een ander begin- of eindpunt. Steekproefgrootte en een verkeerd systeem geven andere verschijnselen, en doorlooptijd is te meten als hij gedefinieerd is.',
+          q: 'Twee collega’s zoeken in dezelfde lijst op hoe lang offertes gemiddeld duren. De een komt op 6 dagen, de ander op 11. Hoe komt dat waarschijnlijk?',
+          options: ['Ze beginnen op een ander moment te tellen, want daarover is niets afgesproken', 'Er staan te weinig offertes in de lijst om een goed gemiddelde te krijgen', 'Een van de twee heeft de cijfers uit het verkeerde systeem gehaald', 'De duur van offertes schommelt te veel om er een gemiddelde van te maken'],
+          answer: 'Ze beginnen op een ander moment te tellen, want daarover is niets afgesproken',
+          why: 'De een telt misschien vanaf de eerste mail, de ander pas als de aanvraag compleet is. Dan kunnen ze allebei goed rekenen. Weinig offertes of grote schommelingen verklaren het niet: ze gebruiken dezelfde lijst, dus daar hebben ze allebei evenveel last van.',
         },
       ],
       practice: [
@@ -645,10 +645,10 @@ export default {
       title: 'Een dataverzamelplan maken',
       pre: [
         {
-          q: 'Je gaat nulmetingsdata verzamelen over de doorlooptijd van offertes. Analyse wil de data waarschijnlijk uitsplitsen naar aanvraagtype en regio. Wanneer leg je aanvraagtype en regio vast?',
-          options: ['In Improve, als je weet welke uitsplitsing telt', 'Alleen bij de traagste offertes, om verzamelwerk te besparen en de oorzaken te vinden', 'Nu, naast elke doorlooptijd, omdat je ze achteraf niet kunt toevoegen', 'Later, als Analyse erom vraagt, uit het systeem'],
-          answer: 'Nu, naast elke doorlooptijd, omdat je ze achteraf niet kunt toevoegen',
-          why: 'Een uitsplitsing die niet is vastgelegd krijg je niet terug, en dan moet de nulmeting opnieuw. Het systeem heeft ze misschien niet, en alleen bij de traagste offertes vastleggen vertekent de vergelijking.',
+          q: 'Vier weken lang noteer je hoe lang offertes duren. Later wil je vergelijken welk soort aanvraag en welke regio traag is. Wanneer schrijf je het soort en de regio op?',
+          options: ['Later, als je weet welke van de twee het meeste verschil maakt', 'Bij de traagste offertes, want daar zit het probleem', 'Nu meteen, naast de tijd die je voor een offerte opschrijft', 'Later, door ze aan het eind uit het systeem te halen'],
+          answer: 'Nu meteen, naast de tijd die je voor een offerte opschrijft',
+          why: 'Wat je nu niet opschrijft, ben je straks misschien kwijt, en dan kun je opnieuw beginnen. Het systeem kent de regio misschien niet. En schrijf je het alleen bij de trage offertes op, dan weet je niet of de snelle uit een andere regio kwamen.',
         },
       ],
       parts: [
@@ -690,10 +690,10 @@ export default {
       said: 'Wat je hoort in projecten: “We hebben het systeem. Haal gewoon alles eruit en zoek het achteraf uit.”',
       recall: [
         {
-          q: 'Een plan noteert 14 aanvragen per werkdag, vijf weken van vijf werkdagen lang. Een van die dagen is een feestdag zonder aanvragen. Hoeveel records krijgt de nulmeting?',
-          options: ['70 records', '336 records', '350 records', '476 records'],
-          answer: '336 records',
-          why: 'Er zijn 25 − 1 = 24 dagen met aanvragen, dus 14 × 24 = 336. 70 rekent met vijf dagen, 350 telt de feestdag mee en 476 ook de weekenden.',
+          q: 'Vijf weken lang noteer je iedere aanvraag die binnenkomt. Dat zijn er 14 per werkdag, en een week heeft vijf werkdagen. Eén van die dagen is een feestdag: dan komt er niets binnen. Hoeveel aanvragen heb je aan het eind genoteerd?',
+          options: ['70 aanvragen', '336 aanvragen', '350 aanvragen', '476 aanvragen'],
+          answer: '336 aanvragen',
+          why: 'Vijf weken van vijf dagen is 25 dagen, min de feestdag is 24. En 24 × 14 = 336. Zo weet je vooraf of je genoeg aanvragen krijgt om iets te kunnen zeggen. 70 is één week, 350 vergeet de feestdag en 476 telt ook de weekenden mee.',
           hint: 'Tel de dagen waarop er echt iets genoteerd wordt.',
         },
         {
@@ -1062,10 +1062,10 @@ export default {
           why: 'Throughput is wat er per periode klaar komt. 45 is het onderhanden werk, 5 weken is wat 45 ÷ 9 suggereert voor de doorlooptijd, en 9 van de 45 is helemaal geen maat.',
         },
         {
-          q: 'Een planner heeft 480 werkminuten per dag en klanten vragen 60 offertes per dag. Wat is de takttijd?',
-          options: ['0,125 minuten per offerte: 60 gedeeld door 480', '8 minuten per offerte: 480 gedeeld door 60', '420 minuten per offerte: 480 min 60', '60 offertes per dag: het tempo van de vraag'],
-          answer: '8 minuten per offerte: 480 gedeeld door 60',
-          why: 'Takt is de beschikbare tijd gedeeld door de vraag: 480 ÷ 60 = 8 minuten per offerte. De omgekeerde deling geeft offertes per minuut en de 60 per dag is de vraag zelf.',
+          q: 'Klanten vragen 60 offertes per dag. Een team werkt 480 minuten per dag. Om de hoeveel minuten moet er een offerte klaar zijn om de klanten bij te houden?',
+          options: ['Om de 0,125 minuut: 60 gedeeld door 480', 'Om de 8 minuten: 480 gedeeld door 60', 'Om de 7 minuten: 480 min 60, gedeeld door 60', 'Om de 60 minuten: dat is het aantal per dag'],
+          answer: 'Om de 8 minuten: 480 gedeeld door 60',
+          why: 'Je verdeelt de werktijd over wat klanten vragen: 480 ÷ 60 = 8 minuten. Dit ritme heet de takttijd. Doet het team er langer over, dan groeit de stapel elke dag. Bij 60 minuten per offerte zijn er aan het eind van de dag pas 8 klaar.',
         },
         {
           q: '80 aanvragen worden gecontroleerd of ze compleet zijn. 52 gaan meteen door, 12 herstelt een planner eerst, en 16 gaan terug naar de klant en komen later goed binnen. Welk deel ging in één keer goed?',
@@ -1075,10 +1075,10 @@ export default {
           hint: 'Bepaal eerst welke van de drie groepen geen extra werk vroeg.',
         },
         {
-          q: 'Een aanvraag wordt 8 uur bewerkt maar heeft 20 werkdagen nodig van begin tot eind. Een manager zegt: “Neem twee snellere planners aan.” Waarom verkort dat de doorlooptijd nauwelijks?',
-          options: ['Het grootste deel van de 20 dagen is wachten, en sneller werken verkleint alleen de 8 uur', 'Snellere planners maken meer fouten, dus de first pass yield daalt', 'De doorlooptijd wordt bepaald door de wensen van de klant, niet door het team zelf of door zijn werkwijze', 'Het onderhanden werk stijgt als de planners sneller werken'],
-          answer: 'Het grootste deel van de 20 dagen is wachten, en sneller werken verkleint alleen de 8 uur',
-          why: 'Van 160 uur zijn er maar 8 werk, dus een planner die 25% minder tijd nodig heeft, bespaart 2 uur. De wachttijd tussen de stappen is waar de dagen zitten.',
+          q: 'Een aanvraag is pas na 20 werkdagen klaar, terwijl er maar 8 uur aan wordt gewerkt. Een manager wil twee snellere planners aannemen. Waarom helpt dat de klant nauwelijks?',
+          options: ['De aanvraag ligt vooral te wachten, en daar verandert sneller werken niets aan', 'Snellere planners maken meer fouten, dus er moet meer worden overgedaan', 'Hoe lang het duurt hangt af van wat de klant wil, niet van het team', 'Als de planners sneller werken, komen er meer aanvragen tegelijk open te staan'],
+          answer: 'De aanvraag ligt vooral te wachten, en daar verandert sneller werken niets aan',
+          why: '20 werkdagen zijn 160 uur, en daarvan zijn er maar 8 werk. Ben je een kwart sneller, dan win je 2 uur. De andere 152 uur ligt de aanvraag ergens stil. Zoek dus uit waar hij op wacht: daar zitten de dagen.',
         },
       ],
       practice: [
@@ -1094,11 +1094,11 @@ export default {
           why: 'Doorlooptijd telt alles, bewerkingstijd (ook aanraaktijd genoemd) alleen het werk. Het verschil is wachttijd.',
         },
         {
-          q: 'Een team begint meer aanvragen aan en rondt per week evenveel af. Wat klopt? Kies alle juiste antwoorden.',
+          q: 'Een team begint voortaan aan meer aanvragen per week, maar krijgt er niet meer af dan eerst. Wat gebeurt er dan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het onderhanden werk stijgt', 'De throughput stijgt mee', 'De doorlooptijd stijgt', 'De throughput blijft gelijk', 'Een aanvraag wacht gemiddeld langer'],
-          answers: ['Het onderhanden werk stijgt', 'De doorlooptijd stijgt', 'De throughput blijft gelijk', 'Een aanvraag wacht gemiddeld langer'],
-          why: 'Meer gestarte aanvragen is meer onderhanden werk. Bij gelijke throughput betekent dat een langere doorlooptijd, dus een aanvraag wacht langer. De throughput stijgt niet mee.',
+          options: ['Er liggen steeds meer half afgemaakte aanvragen', 'Het team rondt na een tijdje meer aanvragen per week af', 'Een nieuwe aanvraag is later klaar dan eerst', 'De throughput, wat er per week af komt, blijft gelijk', 'Een aanvraag ligt gemiddeld langer te wachten'],
+          answers: ['Er liggen steeds meer half afgemaakte aanvragen', 'Een nieuwe aanvraag is later klaar dan eerst', 'De throughput, wat er per week af komt, blijft gelijk', 'Een aanvraag ligt gemiddeld langer te wachten'],
+          why: 'Er komt meer bij dan eraf gaat, dus de stapel groeit. Een nieuwe aanvraag moet achteraan aansluiten en is dus later klaar. Dat iedereen druk is, voelt als vooruitgang, maar de klant merkt er alleen langer wachten van.',
         },
       ],
       situation: {
@@ -1146,10 +1146,10 @@ export default {
       title: 'Rekenen met flow',
       pre: [
         {
-          q: 'Een team verdubbelt het aantal openstaande aanvragen dat het aanneemt en rondt dezelfde 30 aanvragen per week af. Wat gebeurt er met de doorlooptijd?',
-          options: ['Hij blijft gelijk, want het team werkt in hetzelfde tempo', 'Hij daalt, want het team is drukker en verspilt daardoor minder tijd aan wachten op nieuw werk', 'Hij stijgt een beetje, want er komen meer aanvragen binnen', 'Hij verdubbelt, want doorlooptijd is het onderhanden werk gedeeld door de throughput'],
-          answer: 'Hij verdubbelt, want doorlooptijd is het onderhanden werk gedeeld door de throughput',
-          why: 'Bij dezelfde throughput betekent een dubbele stapel dubbel zo lang wachten. Het tempo van het team is niet veranderd, dus een grotere stapel kan het niet korter maken.',
+          q: 'Een team maakt 30 aanvragen per week af. Er liggen er meestal 60 open. Voortaan neemt het zoveel aan dat er 120 open liggen, en het tempo blijft gelijk. Wat betekent dat voor hoe lang een aanvraag duurt?',
+          options: ['Die duur blijft gelijk, want het team werkt in hetzelfde tempo', 'Die duur wordt korter, want het team hoeft minder op nieuw werk te wachten', 'Die duur wordt iets langer, want er komt wat meer werk binnen', 'Die duur wordt twee keer zo lang, want de rij is twee keer zo lang'],
+          answer: 'Die duur wordt twee keer zo lang, want de rij is twee keer zo lang',
+          why: 'Eerst had een nieuwe aanvraag 60 stuks in de rij, dus 60 ÷ 30 = 2 weken. Nu is dat 120 ÷ 30 = 4 weken. Het team doet niets langzamer, en toch wacht de klant twee keer zo lang. Dit verband heet de wet van Little.',
         },
       ],
       parts: [
@@ -1193,11 +1193,11 @@ export default {
       said: 'Wat je hoort in projecten: “We zijn de hele dag druk, hoe kan de stapel dan het probleem zijn?”',
       recall: [
         {
-          q: 'Een team heeft 84 aanvragen van type A openstaan en rondt er per week 12 van type A af. Van type B staan er 36 open en rondt het er 3 per week af. Hoe lang duurt een aanvraag van type A gemiddeld volgens de wet van Little?',
+          q: 'Een team heeft 84 aanvragen van soort A open en maakt er daarvan 12 per week af. Van soort B staan er 36 open en gaan er 3 per week af. Hoe lang duurt een aanvraag van soort A gemiddeld als dit tempo zo blijft?',
           options: ['7 weken', '8 weken', '10 weken', '12 weken'],
           answer: '7 weken',
-          why: 'Openstaand en afgerond moeten dezelfde items tellen: 84 ÷ 12 = 7 weken. 8 weken mengt beide types, 10 deelt alles wat openstaat door het tempo van A en 12 is type B.',
-          hint: 'Kijk welke items elk getal telt.',
+          why: 'Voor soort A tel je alleen soort A: 84 ÷ 12 = 7 weken. Gooi je de twee soorten op één hoop, dan krijg je 120 ÷ 15 = 8 weken, en dat klopt voor geen van beide. Soort B duurt 36 ÷ 3 = 12 weken. Deze som heet de wet van Little.',
+          hint: 'Kijk van welk soort de aanvragen zijn die je bij elkaar zet.',
         },
         {
           q: 'Er liggen steeds veel aanvragen half af te wachten, en elke aanvraag duurt daardoor lang. De sponsor wil dat het sneller gaat, zonder extra mensen. Wat kun je het best doen?',
@@ -1206,10 +1206,10 @@ export default {
           why: 'Komt er per week evenveel af, dan duurt iets korter als er minder tegelijk ligt. Dat heet de wet van Little. Ze werkt ook naast je bed: tien ongelezen boeken, elke maand één erbij en één uit, dan wacht een boek gemiddeld tien maanden.',
         },
         {
-          q: 'Een aanvraag heeft 6 uur bewerkingstijd en een doorlooptijd van 15 werkdagen van 8 uur. Wat is de procesefficiëntie?',
-          options: ['Zo’n 20%: de bewerkingstijd gedeeld door 30 uur doorlooptijd', 'Zo’n 95%: de doorlooptijd min de bewerkingstijd, als aandeel', 'Zo’n 40%: de bewerkingstijd gedeeld door 15 dagen', 'Zo’n 5%: 6 uur werk gedeeld door 120 uur doorlooptijd'],
-          answer: 'Zo’n 5%: 6 uur werk gedeeld door 120 uur doorlooptijd',
-          why: 'PCE is bewerkingstijd gedeeld door doorlooptijd in dezelfde eenheid: 15 dagen van 8 uur is 120 uur, en 6 ÷ 120 = 0,05, dus 5%. De 95% is het aandeel wachten.',
+          q: 'Een aanvraag is na 15 werkdagen van 8 uur klaar. In die tijd is er 6 uur aan gewerkt. Welk deel van de tijd werd er echt aan de aanvraag gewerkt?',
+          options: ['Zo’n 20%: 6 uur werk van de 30 uur', 'Zo’n 95%: 114 van de 120 uur', 'Zo’n 40%: 6 uur werk gedeeld door 15 dagen', 'Zo’n 5%: 6 uur werk van de 120 uur'],
+          answer: 'Zo’n 5%: 6 uur werk van de 120 uur',
+          why: '15 dagen van 8 uur is 120 uur, en 6 ÷ 120 is 5%. De andere 95% lag de aanvraag te wachten. Bij 40% deel je uren door dagen, en dat kan niet. Dit deel heet de procesefficiëntie. In kantoorwerk is een laag percentage heel gewoon.',
         },
         {
           q: 'Een aanvraag gaat door vier stappen. Per stap gaat 98%, 95%, 90% en 99% in één keer goed, zonder herstel. Hoeveel aanvragen komen door alle vier de stappen in één keer goed?',
@@ -1332,11 +1332,11 @@ export default {
           why: 'De hoofdmaat volgt de klanteis, en dat is een grens. Een gemiddelde verbergt de late, volume zegt niets over het wachten, en bewerkingstijd is alleen het werk, niet de wachttijd die de klant voelt.',
         },
         {
-          q: 'Een nulmeting heeft 120 doorlooptijden, gesorteerd van laag naar hoog. Op welke positie lees je volgens de nearest-rank-methode het 85e percentiel af?',
-          options: ['Positie 18', 'Positie 60', 'Positie 85', 'Positie 102'],
-          answer: 'Positie 102',
-          why: '0,85 × 120 = 102. Positie 18 rekent met de 15% boven het percentiel, 60 is het midden van de lijst en 85 neemt het percentage als positie.',
-          hint: 'De positie hangt af van het aantal waarden in de lijst.',
+          q: 'Je hebt van 120 offertes gemeten hoe lang ze duurden, en zet die tijden van kort naar lang op een rij. Je zoekt de tijd waarbinnen 85% klaar was. Op welke plaats in de rij staat die?',
+          options: ['Plaats 18', 'Plaats 60', 'Plaats 85', 'Plaats 102'],
+          answer: 'Plaats 102',
+          why: '85% van 120 is 102, dus tel je tot de 102e tijd. Dat heet het 85e percentiel. Plaats 85 zou goed zijn bij honderd offertes. Op plaats 60 ben je pas op de helft, en 18 is het aantal dat juist langer duurde.',
+          hint: 'Het gaat om 85% van het aantal offertes in jouw rij.',
         },
         {
           q: 'Je project moet offertes sneller de deur uit krijgen. Je wilt ook in de gaten houden of dat niet ten koste gaat van iets anders, een zogenoemde tegenmaat. Welke maat kies je daarvoor?',
@@ -1367,11 +1367,11 @@ export default {
           why: 'De uitkomstmaat laat zien wat de klant merkt, de procesmaat of een stap loopt zoals bedoeld en de tegenmaat wat er slechter kan worden. De hoofdmaat leid je af uit wat de klant echt belangrijk vindt.',
         },
         {
-          q: 'Je rapporteert de nulmeting van 20 offertes aan de sponsor. Wat hoort erbij? Kies alle juiste antwoorden.',
+          q: 'Klanten is een offerte binnen 10 dagen beloofd. Van 20 offertes heb je gemeten hoe lang ze duurden. De sponsor moet zien wat klanten daarvan merken. Welke cijfers laat je zien? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het gemiddelde als enige getal, want dat is het eenvoudigst', 'Het aandeel offertes dat binnen de belofte valt', 'Het snelste item als bewijs dat het kan', 'Het 85e percentiel naast het gemiddelde'],
-          answers: ['Het aandeel offertes dat binnen de belofte valt', 'Het 85e percentiel naast het gemiddelde'],
-          why: 'Het aandeel binnen de belofte en het 85e percentiel naast het gemiddelde tonen de staart die de klant voelt. Een gemiddelde als enig getal of het snelste item verbergt die staart.',
+          options: ['Het gemiddelde als enige getal, want dat is het eenvoudigst', 'Welk deel van de offertes binnen de 10 dagen klaar was', 'De snelste offerte, als bewijs dat het kan', 'Het gemiddelde, met de tijd erbij waarbinnen 85% klaar was'],
+          answers: ['Welk deel van de offertes binnen de 10 dagen klaar was', 'Het gemiddelde, met de tijd erbij waarbinnen 85% klaar was'],
+          why: 'Een gemiddelde van 9 dagen klinkt goed, maar er kunnen klanten tussen zitten die drie weken wachtten. Het deel op tijd laat zien hoe vaak je de belofte haalt. De tijd waarbinnen 85% klaar is, het 85e percentiel, laat zien hoe lang de tragere duren.',
         },
       ],
       situation: {
@@ -1452,11 +1452,11 @@ export default {
       said: 'Wat je hoort in projecten: “Voorraad is geld. Verlaag het en het geld is van ons.”',
       recall: [
         {
-          q: 'Een lijn heeft 900 stuks onderhanden werk van elk 40 euro en rondt 180 stuks per dag af. Een project verkort de doorlooptijd met een derde bij dezelfde output. Hoeveel geld komt eenmalig vrij?',
+          q: 'Op een productielijn liggen 900 half afgemaakte stuks, elk 40 euro waard. Er komen er 180 per dag klaar. Door je project gaat een stuk een derde sneller door de lijn, bij evenveel stuks per dag. Hoeveel geld komt er eenmalig vrij?',
           options: ['7.200 euro', '12.000 euro', '24.000 euro', '36.000 euro'],
           answer: '12.000 euro',
-          why: 'Bij dezelfde output betekent een derde minder doorlooptijd ook een derde minder onderhanden werk: 300 stuks × 40 = 12.000 euro. 7.200 is één dag productie, 24.000 de voorraad die blijft en 36.000 de hele voorraad.',
-          hint: 'Alleen de stuks die er niet meer liggen, maken geld vrij.',
+          why: 'Komt er per dag evenveel klaar terwijl elk stuk korter onderweg is, dan ligt er minder tussen: een derde van 900 is 300 stuks. En 300 × 40 = 12.000 euro. 24.000 is wat er blijft liggen, 36.000 is alles, en 7.200 is wat er op één dag klaarkomt.',
+          hint: 'Is een stuk een derde korter onderweg, dan ligt er ook een derde minder op de lijn.',
         },
         {
           q: 'Door je project ligt er voor 19.125 euro minder voorraad in het magazijn. De sponsor meldt: “Dit bespaart 19.125 euro per jaar.” Dat klopt niet helemaal. Wat is de beste correctie?',
@@ -1473,10 +1473,10 @@ export default {
           why: 'Een team verdedigt het cijfer waarop het wordt afgerekend. Regel daarom vooraf een passende maat met de manager en de controller. Buiten werking stellen wekt verzet, negeren stelt de ruzie uit en een bezettingsdoel werkt tegen je verbetering in.',
         },
         {
-          q: 'De klantbelofte is “95% binnen 10 dagen”. Je nulmeting laat een gemiddelde van 9 dagen zien en een 85e percentiel van 14 dagen. Wat vertelt dat je?',
-          options: ['De belofte wordt gemist: 85% heeft tot 14 dagen nodig, dus hooguit 85% zit binnen 10', 'De belofte wordt gehaald, want het gemiddelde van 9 dagen ligt onder de grens van 10', 'Er blijft een klein gat, want 85% ligt dicht bij de beloofde 95%', 'Er valt niets te zeggen zonder het 95e percentiel van de doorlooptijden'],
-          answer: 'De belofte wordt gemist: 85% heeft tot 14 dagen nodig, dus hooguit 85% zit binnen 10',
-          why: 'Als 85% van de items binnen 14 dagen klaar is, is hooguit 85% binnen 10 dagen klaar. Het gemiddelde verbergt dit, en die 85% is een percentage items binnen 14 dagen, niet binnen de belofte.',
+          q: 'Klanten is beloofd dat 95% van de offertes binnen 10 dagen klaar is. Jij meet een gemiddelde van 9 dagen, en ziet dat het 14 dagen duurt voordat 85% klaar is. Wordt de belofte gehaald?',
+          options: ['Nee, want na 10 dagen is er hooguit 85% klaar, en dat moet 95% zijn', 'Ja, want het gemiddelde van 9 dagen ligt onder de grens van 10 dagen', 'Bijna, want 85% ligt dicht bij de beloofde 95% van de offertes', 'Dat weet je pas als je meet na hoeveel dagen 95% klaar is'],
+          answer: 'Nee, want na 10 dagen is er hooguit 85% klaar, en dat moet 95% zijn',
+          why: 'Is na 14 dagen pas 85% klaar, dan kan dat er na 10 dagen nooit meer zijn. Dat is al genoeg om nee te zeggen. “Bijna” klopt niet: die 85% hoort bij 14 dagen, niet bij 10. En een gemiddelde verbergt de offertes die heel lang duren.',
         },
       ],
       practice: [
@@ -1571,10 +1571,10 @@ export default {
       said: 'Wat je hoort in projecten: “Het systeem zegt het, en het systeem liegt niet.”',
       recall: [
         {
-          q: 'Je gaat de nulmeting bouwen op 18 maanden systeemdata. Wat is de eerste controle?',
-          options: ['Tien records terugvolgen naar wat echt gebeurde', 'De hoogste en laagste 5% van de records weghalen', 'IT vragen hoeveel records het systeem bevat', 'Het gemiddelde vergelijken met het rapport van vorig jaar'],
-          answer: 'Tien records terugvolgen naar wat echt gebeurde',
-          why: 'Alleen terugvolgen naar het echte werk laat zien of de data de waarheid vertellen. De uitersten weghalen haalt echte gevallen weg, een aantal records zegt niets over juistheid en het rapport van vorig jaar kan dezelfde fout hebben.',
+          q: 'In het systeem staat van anderhalf jaar wanneer elke offerte klaar was. Daarmee wil je laten zien hoe lang offertes nu duren. Wat controleer je als eerste?',
+          options: ['Of de datums bij tien offertes kloppen met wat er echt gebeurde', 'Of de 5% kortste en langste tijden uit de lijst weg kunnen', 'Hoeveel offertes er volgens de IT-afdeling in het systeem staan', 'Of het gemiddelde lijkt op dat in het rapport van vorig jaar'],
+          answer: 'Of de datums bij tien offertes kloppen met wat er echt gebeurde',
+          why: 'Misschien vult iemand de datum pas dagen later in. Dan is alles wat je ermee uitrekent verkeerd, hoeveel offertes je ook hebt. Het rapport van vorig jaar kan dezelfde fout bevatten. En de langste tijden zijn vaak echte klanten die lang moesten wachten.',
         },
         {
           q: 'Voordat je op cijfers uit het systeem vertrouwt, kijk je bij tien offertes na of de datums kloppen. Bij vier scheelt het een paar uur, soms eerder en soms later. Een offerte duurt weken. Wat doe je met de cijfers?',
@@ -1598,10 +1598,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Je volgt tien records terug om te zien of de data kloppen. Zet de stappen in de juiste volgorde.',
+          q: 'Je twijfelt of de datums in het systeem kloppen met wanneer werk echt klaar was. Je wilt dat met een kleine steekproef nagaan. Zet de stappen in de juiste volgorde.',
           kind: 'order',
-          items: ['Tien items uit de data nemen', 'Bij de mensen of documenten nagaan wanneer het werk echt gedaan werd', 'Tellen hoeveel records fout zijn, in welke richting en met hoeveel', 'Beslissen: noteren, corrigeren of nieuwe data verzamelen'],
-          why: 'Eerst kies je de records, dan zoek je de waarheid erbij, dan tel je de afwijking en pas daarna beslis je wat je ermee doet.',
+          items: ['Tien offertes uit het systeem kiezen', 'Bij de makers van die offertes navragen wanneer ze echt klaar waren', 'Tellen hoeveel datums afwijken, en of ze te vroeg of te laat staan', 'Besluiten of je de datums gebruikt, corrigeert of opnieuw verzamelt'],
+          why: 'Je moet weten om welke offertes het gaat voordat je iemand ernaar kunt vragen. Zonder die antwoorden heb je niets om de datums mee te vergelijken. En hoe groot de afwijking is, bepaalt of je de datums nog kunt gebruiken.',
         },
         {
           q: 'Je wilt meten hoe lang iets nu duurt met datums uit het systeem. Eerst controleer je of die datums kloppen met de werkelijkheid. Wat doe je dan? Kies alle juiste antwoorden.',
@@ -1843,12 +1843,12 @@ export default {
           why: 'Zes punten op rij aan één kant van de middelste waarde wijzen op een verschuiving: er zijn dan twee niveaus. Een gemiddelde beschrijft geen van beide, en zelf een helft kiezen verbergt de knik.',
         },
         {
-          q: 'Van 40 offertes waren er 30 binnen 10 dagen klaar, en dat niveau is stabiel. De sponsor vraagt een sigmaniveau, omdat de fabriek daarin rapporteert. Het sigmaniveau is ongeveer 2,2. Wat is het beste antwoord?',
+          q: '30 van de 40 offertes waren op tijd. De sponsor vraagt om een sigmaniveau: een cijfer waarmee zijn fabriek kwaliteit vergelijkt, hoe hoger hoe beter. Jij komt op ongeveer 2,2. Wat is het beste antwoord?',
           kind: 'best',
-          options: ['Het sigmaniveau geven en het percentage weglaten, daar vroeg hij om', 'Het percentage geven zonder sigmaniveau, want dat brengt mensen in de war', 'Een ander technisch getal erbij geven, zodat de fabriek kan vergelijken', 'Eerst 75% op tijd, dan het sigmaniveau, en zeggen dat 40 offertes weinig is'],
-          answer: 'Eerst 75% op tijd, dan het sigmaniveau, en zeggen dat 40 offertes weinig is',
-          close: 'Het sigmaniveau geven en het percentage weglaten, daar vroeg hij om',
-          why: 'Het percentage snapt iedereen, het sigmaniveau beantwoordt de vraag van de fabriek en de opmerking over 40 offertes zegt hoe hard het is. Alleen het sigmaniveau is de beste tweede: kies dat als een vast rapportformat niets anders toelaat.',
+          options: ['“2,2 sigma” noemen en verder niets, want daar vroeg de sponsor om', '“75% op tijd” noemen en sigma weglaten, want dat maakt het verwarrend', '“2,2 sigma” noemen, met nog een technisch kwaliteitscijfer erbij', '“75% op tijd, dus 2,2 sigma” zeggen, en dat 40 offertes weinig is'],
+          answer: '“75% op tijd, dus 2,2 sigma” zeggen, en dat 40 offertes weinig is',
+          close: '“2,2 sigma” noemen en verder niets, want daar vroeg de sponsor om',
+          why: '75% op tijd begrijpt iedereen, en met 2,2 sigma kan de fabriek vergelijken. Dat het om 40 offertes gaat, zegt hoe zeker het is: volgende maand kan het anders zijn. Kan er in een vast rapport maar één getal, dan geef je alleen het sigmaniveau.',
         },
         {
           q: 'Proces A maakt 6.210 fouten per miljoen, proces B 250.000. Fabrieken drukken dat ook uit als sigmaniveau. Wat weet je dan over de sigmaniveaus van A en B?',
@@ -1877,10 +1877,10 @@ export default {
           why: 'Het zijn vier manieren om hetzelfde te zeggen: haalt het proces de eis? Kies de manier die je luisteraar begrijpt. Cpk gebruik je alleen voor stabiele meetwaarden.',
         },
         {
-          q: 'Je drukt een nulmeting uit als percentage binnen de eis en als DPMO. Zet de stappen in de juiste volgorde.',
+          q: 'De sponsor wil weten hoeveel offertes er te laat zouden zijn als je er een miljoen maakte. Zo’n cijfer heet DPMO. Je hebt de tijden van 80 offertes. Zet de stappen in de juiste volgorde.',
           kind: 'order',
-          items: ['Controleer op de run chart dat het proces stabiel is', 'Tel hoeveel offertes binnen de eis blijven', 'Reken het percentage binnen de eis uit', 'Reken het deel dat de eis mist om naar defecten per miljoen'],
-          why: 'Eerst moet het proces stabiel zijn, dan tel je, dan reken je het aandeel binnen de eis uit. Wat overblijft mist de eis, en dat deel geeft de defecten per miljoen.',
+          items: ['Nagaan of de tijden van week tot week ongeveer gelijk blijven', 'In die gelijkmatige weken tellen hoeveel offertes op tijd zijn', 'Met die telling het percentage op tijd uitrekenen', 'Wat er aan de 100% ontbreekt, omrekenen naar een miljoen'],
+          why: 'Wordt het proces net beter of slechter, dan zegt een telling niets over volgende maand. Daarom kijk je eerst of het gelijk blijft. Het percentage kun je pas uitrekenen als je geteld hebt, en het deel te laat volgt weer uit dat percentage.',
         },
       ],
       situation: {
@@ -1998,10 +1998,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Een leverancier noemt een veel beter cijfer over zijn prestaties dan jij meet. Je wilt uitzoeken hoe dat komt. Zet de stappen in de juiste volgorde.',
+          q: 'Een leverancier zegt dat hij bijna altijd op tijd levert. Jij meet een veel lager cijfer en wilt weten hoe dat kan. Zet de stappen in de juiste volgorde.',
           kind: 'order',
-          items: ['De leverancier vragen hoe hij telt en waar de gegevens vandaan komen', 'Een aantal gevallen nagaan: wat gebeurde er echt', 'Voor die nagegane gevallen zien waar zijn telling en de jouwe uit elkaar lopen', 'De sponsor de mogelijke keuzes met hun kosten voorleggen'],
-          why: 'Eerst moet je weten wat hij telt, dan wat er echt gebeurde, daarna waar de twee manieren van tellen uit elkaar lopen. Pas dan kan de sponsor kiezen wat ermee gebeurt.',
+          items: ['De leverancier vragen wat hij als “op tijd” telt, en om zijn lijst', 'Van een aantal leveringen op die lijst uitzoeken wanneer ze echt kwamen', 'Bij die leveringen zien waar zijn telling van de jouwe afwijkt', 'De sponsor laten kiezen hoe jullie voortaan tellen, met de kosten erbij'],
+          why: 'Zonder zijn lijst weet je niet welke leveringen je moet nagaan. Zonder de echte datums zie je niet wie van jullie ernaast zit. En de sponsor kan pas kiezen als duidelijk is waar het verschil vandaan komt.',
         },
         {
           q: 'Twee mensen laten een ander cijfer zien over hetzelfde, bijvoorbeeld hoe vaak er op tijd geleverd is. Koppel elke oorzaak van zo’n verschil aan een voorbeeld.',
@@ -2010,7 +2010,7 @@ export default {
             ['Ze bedoelen iets anders', 'Op tijd tegen de bevestigde of de gevraagde datum'],
             ['Ze tellen niet dezelfde gevallen', 'Alleen afgeronde orders in de telling'],
             ['Ze kijken niet naar dezelfde tijd', 'Het ene cijfer over een jaar, het andere over een kwartaal'],
-            ['Niemand weet wat er gemeten wordt', 'Twee systemen verschillen 20 punten en niemand kan op tijd definiëren'],
+            ['Niemand weet wat er gemeten wordt', 'Vraag je wat “op tijd” betekent, dan heeft niemand een antwoord'],
           ],
           why: 'Vraag bij een verschil eerst wat er geteld is, welke gevallen en over welke tijd. Kan niemand dat zeggen, dan is dat zelf je bevinding: het meten moet eerst op orde.',
         },
