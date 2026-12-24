@@ -223,13 +223,20 @@ export function applyTopUp(state, { subject, lessonId, qid, ok }, today, now) {
   return { state: next, xp: ok ? CARD_HALF : 0, goalReached: goalJustReached(state, next, today) };
 }
 
-export function applyDue(state, { subject, results, sure = {}, lang, maintenance = false, prep = null }, today, now) {
+// A finished session is one call. done: false = he left halfway: the answers count for the boxes, the streak and the day's
+// limit, and each right one is 1 XP; the XP for a whole session and the round come only with a finished one, so stopping
+// and starting again never pays more. after: the `run` an earlier call of this same session returned (the app went to the
+// background, he came back and went on): pass only the new answers, and together the calls give what one call gives.
+export function applyDue(state, { subject, results, sure = {}, lang, maintenance = false, prep = null, done = true, after = null }, today, now) {
   const entries = Object.entries(results || {});
   const correct = entries.filter(([, ok]) => ok).length;
   // A repeat refresh for the same event is practice only: no XP, no round.
-  const repeat = !!prep && ((((state.courses || {})[subject] || {}).prepped) || []).includes(prep);
-  const xp = repeat ? 0 : Math.min(DUE_XP_MAX, DUE_XP + correct);
-  let next = repeat ? state : countRound(state, today, xp);
+  const repeat = after ? after.repeat : !!prep && ((((state.courses || {})[subject] || {}).prepped) || []).includes(prep);
+  const right = (after ? after.correct : 0) + correct;
+  // A refresh left halfway is still offered, from the start: its XP waits for the end.
+  const total = repeat || (prep && !done) ? 0 : Math.min(DUE_XP_MAX, (done ? DUE_XP : 0) + right);
+  const xp = total - (after ? after.xp : 0);
+  let next = repeat ? state : (done ? countRound : countPart)(state, today, xp);
   let reviews = next.courseReviews || {};
   for (const [questionId, ok] of entries) {
     // Spacing: a right answer before the question is due never climbs a box.
@@ -240,12 +247,13 @@ export function applyDue(state, { subject, results, sure = {}, lang, maintenance
   next = { ...next, courseReviews: reviews };
   const [y, m, d] = today.split('-').map(Number);
   // A refresh before a real event: remembered, so it is offered once.
-  const marked = (c) => (prep ? { ...c, prepped: [prep, ...(c.prepped || []).filter((x) => x !== prep)].slice(0, PREPPED_CAP) } : c);
-  next = withSubject(next, subject, (c) => logSession(
-    marked(maintenance ? { ...c, lastMaintenance: isoWeekKey(new Date(y, m - 1, d)) } : c),
-    { day: today, kind: 'due', correct, total: entries.length, ts: now, ...(maintenance || prep ? { extra: true } : {}) },
-  ));
-  return { state: next, xp, goalReached: goalJustReached(state, next, today) };
+  const marked = (c) => (prep && done ? { ...c, prepped: [prep, ...(c.prepped || []).filter((x) => x !== prep)].slice(0, PREPPED_CAP) } : c);
+  next = withSubject(next, subject, (c0) => {
+    const c = marked(maintenance ? { ...c0, lastMaintenance: isoWeekKey(new Date(y, m - 1, d)) } : c0);
+    if (after && !entries.length) return c; // nothing new to log
+    return logSession(c, { day: today, kind: 'due', correct, total: entries.length, ts: now, ...(maintenance || prep ? { extra: true } : {}) });
+  });
+  return { state: next, xp, goalReached: goalJustReached(state, next, today), run: { correct: right, xp: total, repeat } };
 }
 
 // A situation is practice on top of a lesson: XP the first time, no round.

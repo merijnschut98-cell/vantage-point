@@ -1,0 +1,73 @@
+// "De hele app moeten alle microlessen en vragen / antwoorden altijd in kaarten staan" (Merijn, 24 Dec). This guard keeps
+// it that way (design docs/superpowers/specs/2026-12-24-everything-in-cards-design.md). Every screen has a place in one of
+// three lists; TODO is what still asks its questions the old way, with the step of the build plan that converts it, and it
+// may only shrink. A new screen that asks something uses ui/cardrun.js (or the pager itself) and goes into CARDS.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const dir = new URL('../src/ui/', import.meta.url);
+const read = (f) => fs.readFileSync(new URL(f, dir), 'utf8').replace(/^\s*\/\/.*$/gm, '');
+const files = fs.readdirSync(dir).filter((f) => f.endsWith('.js'));
+
+// Screens and parts of screens that ask something outside a card that turns.
+const TODO = {
+  'practicetest.js': 3, // and the extra test, step 4
+  'apply.js': 5,
+  'round.js': 6,
+  'feedback.js': 7,
+  'done.js': 7,
+  'voicepart.js': 8,
+  'drillround.js': 8,
+  'situation.js': 9,
+  'spokencheck.js': 9,
+  'conversation.js': 10,
+  'casescreen.js': 11,
+  'nowpack.js': 11,
+  'opener.js': 12,
+  'weekly.js': 12,
+  'listenback.js': 12,
+  'realweek.js': 12,
+  'lesson.js': 13, // the micro lessons are cards; the old flow of the modules without them is not
+};
+const CARDS = ['levelcheck.js', 'due.js'];
+// Overviews, forms with his own data, a page for somebody else, moments after a deck (section 4 of the design).
+const NOT_QUESTIONS = ['home.js', 'progress.js', 'settings.js', 'welcome.js', 'tour.js', 'friendrate.js', 'glossary.js', 'modulescreen.js', 'badges.js', 'caseloader.js'];
+// What the questions themselves are drawn with. quiz.js holds the old list and goes in step 13.
+const PARTS = ['quiz.js', 'flashquiz.js', 'quizkinds.js', 'cardrun.js'];
+
+// The marks of a question on screen: the old quiz, the body of a question, answer buttons, the question's own text.
+const ASKS = /renderQuiz\(|kindBody\(|quiz-opts|quiz-q\b|class: ['`]opt\b/;
+const asks = (f) => ASKS.test(read(f));
+
+test('every screen of the app has its place: cards, still to do, or no questions', () => {
+  const app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+  const table = app.match(/const SCREENS = \{([\s\S]*?)\n\};/)[1];
+  const made = [...table.matchAll(/^\s+\w+: (\w+),/gm)].map((m) => m[1]);
+  assert.ok(made.length > 20, 'the table of screens was not read');
+  const placed = [...Object.keys(TODO), ...CARDS, ...NOT_QUESTIONS];
+  for (const fn of made) {
+    const from = app.match(new RegExp(`import \\{[^}]*\\b${fn}\\b[^}]*\\} from '\\./ui/([\\w-]+\\.js)'`));
+    assert.ok(from, `${fn}: not found among the imports`);
+    assert.ok(placed.includes(from[1]), `${from[1]}: a new screen. Does it ask something? Then in cards (ui/cardrun.js), and into CARDS here; else into NOT_QUESTIONS`);
+  }
+  assert.equal(new Set(placed).size, placed.length, 'a screen stands in two lists');
+});
+
+test('nothing outside the lists draws a question', () => {
+  const ok = [...Object.keys(TODO), ...CARDS, ...PARTS];
+  assert.deepEqual(files.filter((f) => asks(f) && !ok.includes(f)), [], 'questions go in cards: ui/cardrun.js');
+});
+
+test('a screen in cards uses the stack and draws no question of its own', () => {
+  for (const f of CARDS) {
+    assert.match(read(f), /from '\.\/(cardrun|reelpager)\.js'/, f);
+    assert.ok(!asks(f), `${f} draws a question outside the card run`);
+  }
+});
+
+test('the list only shrinks: the old quiz has no new user, and what is gone leaves the list', () => {
+  assert.deepEqual(files.filter((f) => f !== 'quiz.js' && /renderQuiz\(/.test(read(f))), ['apply.js', 'lesson.js', 'practicetest.js'], 'a converted screen goes out of this line, a new one never comes in');
+  assert.ok(Object.keys(TODO).length <= 17, 'TODO grew');
+  for (const f of [...Object.keys(TODO), ...CARDS, ...NOT_QUESTIONS, ...PARTS]) assert.ok(files.includes(f), `${f} is gone: take it out of the list`);
+});
