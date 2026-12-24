@@ -1780,7 +1780,7 @@ export default {
           id: 'rates',
           title: 'Fault rates and joint types',
           teach: [
-            'Measurements and outage records give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nFor an offline test, the person in control of the installation (IV) first gives permission. Once the cable is dead and earthed, the crew disconnects it from the RMU. Just before test voltage goes on, they call the control room.',
+            'Measurements and outage records give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nFor an offline test, the person in control of the installation (IV) first gives permission. Once the cable is dead and earthed, the crew disconnects it from the ring main unit. Just before testing, they call the control room.',
           ],
           why: [
             'Counting per 100 km per year makes cable types and networks of different length comparable. Splitting by joint type shows which type keeps failing. A recurring joint type points to a design or assembly flaw, fixable in all units together.',

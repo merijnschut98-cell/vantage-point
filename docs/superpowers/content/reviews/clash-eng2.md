@@ -73,6 +73,6 @@ Then, in the same commit: remove the id from `render-pending.json` and put the t
 - gridops bank b31: the explanation still suggested that some businesses can bid without a CSP.
 - gridplanning, riskdesign: "not building needs an exemption" clashed with the middle routes named just before it; now "leaving the shortfall in place".
 
-Sources: early warning within 24 hours after becoming aware, https://cms.law/en/nld/publication/meldplicht-onder-de-cyberbeveiligingswet; CSP mandatory for redispatch, the RVO page above; separate safety related assets (IEC 62443-3-2, ZCR 3.3), https://www.isa.org/getmedia/4cfc5f8a-1f19-4e97-9382-c7d46e3b04a5/isa-62443-3-2-toc.pdf. Tester before and after: the iFixit page above was not reopened; EN 50110 itself is behind a paywall.
+Sources: early warning within 24 hours after becoming aware, https://cms.law/en/nld/publication/meldplicht-onder-de-cyberbeveiligingswet; CSP mandatory for redispatch, the RVO page above; separate safety related assets (IEC 62443-3-2, ZCR 3.3), https://www.isa.org/getmedia/4cfc5f8a-1f19-4e97-9382-c7d46e3b04a5/isa-62443-3-2-toc.pdf. Tester before and after: the iFixit page above says so (reopened); EN 50110 itself is behind a paywall and was not read.
 
 Left: the film eng.switchgear.fiverules says the tester is proven just before, without "and after": true but incomplete, for its next render.
