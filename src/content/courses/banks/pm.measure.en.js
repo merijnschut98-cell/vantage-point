@@ -102,10 +102,10 @@ export default {
       "kind": "order",
       "q": "You want to map a process, with the times for each step. Put the steps in the right order.",
       "items": [
-        "Walk one real item from the first to the last step",
-        "Draw the map with the people who do the work, one lane per person or department",
-        "Put under each box the work time, waiting time and share right first time",
-        "Add up the total lead time and the total work time"
+        "Follow one real request yourself, from the first to the last step",
+        "Draw what you saw together with the people who do the work: one box per step",
+        "Put the work time and the waiting time under each box you drew",
+        "Add those times up to the total work time and the total lead time"
       ],
       "why": "You first follow the work yourself, then draw the map with the people who do it, then put the figures under each box. The totals come last, because they are sums of those figures."
     },
@@ -132,13 +132,13 @@ export default {
       "q": "In three days the steering group wants to see, for one kind of request, who does what, where the work passes from one to another and how long each step takes. Which map is the best choice?",
       "options": [
         "A SIPOC: the whole process from supplier to customer on one page",
-        "A swimlane map with measured times, drawn with the people who do the work",
-        "A value stream map, with the flow of information too, since it shows the most",
+        "A swimlane map: one lane per department with its steps, and the measured time per step",
+        "A value stream map: the steps, the times and also how information moves through systems",
         "A list of the steps from the procedure, with the target time per step"
       ],
-      "answer": "A swimlane map with measured times, drawn with the people who do the work",
-      "close": "A value stream map, with the flow of information too, since it shows the most",
-      "why": "A swimlane map has a lane per person or department, answers these questions and takes hours to make. A value stream map wins when the information between systems is part of the problem and you have days."
+      "answer": "A swimlane map: one lane per department with its steps, and the measured time per step",
+      "close": "A value stream map: the steps, the times and also how information moves through systems",
+      "why": "A swimlane map shows who does what and where the work changes lanes, and takes hours to make. A SIPOC shows no times, and a procedure says how it should go. A value stream map takes days; it wins when you have those and the information between systems is part of the problem."
     },
     {
       "id": "b8",
@@ -148,16 +148,16 @@ export default {
         "lesson": "pm.measure.vsm",
         "quote": "Take the family where customers wait the most: volume times lead time."
       },
-      "q": "Four request families share one team. In which family do customers wait the most in total?",
+      "q": "A team handles four types of request. The customer waits from making the request until the answer arrives. For which type do the customers together wait the most days per year?",
       "options": [
-        "Family E: 40 a year, 150 working days each",
-        "Family F: 1,500 a year, 4 working days each",
-        "Family G: 90 a year, 70 working days each",
-        "Family D: 520 a year, 14 working days each"
+        "Type E: 40 requests a year, which take 150 working days each",
+        "Type F: 1,500 requests a year, which take 4 working days each",
+        "Type G: 90 requests a year, which take 70 working days each",
+        "Type D: 520 requests a year, which take 14 working days each"
       ],
-      "answer": "Family D: 520 a year, 14 working days each",
-      "hint": "Total waiting is volume times lead time.",
-      "why": "D: 520 × 14 = 7,280 request-days. E: 40 × 150 = 6,000. F: 1,500 × 4 = 6,000. G: 90 × 70 = 6,300. Neither the longest lead time nor the largest volume decides it."
+      "answer": "Type D: 520 requests a year, which take 14 working days each",
+      "hint": "For each type, multiply the number of requests by the days per request.",
+      "why": "For each type, multiply the number of requests by the days. D: 520 × 14 = 7,280. G: 90 × 70 = 6,300. E: 40 × 150 = 6,000. F: 1,500 × 4 = 6,000. If you look only at the longest wait (E) or the largest number (F), you pick the wrong one."
     },
     {
       "id": "b9",
@@ -212,7 +212,7 @@ export default {
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
-      "text": "The ___ is the current value of the project metric, measured before you change anything.",
+      "text": "A quote now takes 12 working days on average. You measure that before you change anything, so you can compare with it later. Those 12 days are your ___.",
       "accept": [
         "baseline"
       ],
@@ -223,7 +223,7 @@ export default {
         "charter",
         "scope"
       ],
-      "why": "The baseline is the current value of the project metric, measured before any change. The target is where the charter wants it to go."
+      "why": "The baseline is the value from before the change. Without it you cannot show later what your project has delivered. The target is where you want to get to, for example 8 days."
     },
     {
       id: 'b12',
@@ -293,13 +293,13 @@ export default {
       },
       "q": "You record requests for 20 working days: 9 a day, spread evenly over 3 types. Afterwards you want to compare the types and also look at each type by 4 regions. What do you tell the sponsor?",
       "options": [
-        "180 records is enough to split by any number of factors at once",
+        "180 requests is enough to split by as many features as you like",
         "60 per type is too few to compare the three types with one another",
-        "Collect one type, so that the 180 records can be compared directly",
-        "About 60 per type is enough to compare; 15 per region is thin"
+        "Look at one type, so that the 180 requests can be compared properly",
+        "60 per type is enough to compare, but 15 per region is too few"
       ],
-      "answer": "About 60 per type is enough to compare; 15 per region is thin",
-      "why": "9 × 20 = 180 records, so about 60 per type: enough to compare the types. Split again by 4 regions, each group holds about 15, too few to read much from. Extend the period or split by fewer factors."
+      "answer": "60 per type is enough to compare, but 15 per region is too few",
+      "why": "9 × 20 = 180 requests, so 60 per type: enough to compare the types. Split each type by 4 regions as well, and each group holds 15. A few chance outliers then decide what you see. Measure for longer, or split by fewer things."
     },
     {
       "id": "b16",
@@ -408,7 +408,7 @@ export default {
         "quote": "Put the number, the source and who measures it next to each measure."
       },
       "kind": "all",
-      "q": "You are delivering a new system. Sponsor and process owner sign the acceptance criteria in advance: the measures they will check after the switch. What do you put next to each measure? Tick all that apply.",
+      "q": "You are switching to a new system that must work at least as well as the old one. Sponsor and process owner sign in advance which measures they will check. What do you put next to each measure, so they can repeat the measurement later? Select all that apply.",
       "options": [
         "The number of the current state",
         "The source and the definition it was measured with",
@@ -598,7 +598,7 @@ export default {
         "That 5% of the planners’ time is lost on rework"
       ],
       "answer": "That work happens in 5% of the time and the rest is waiting",
-      "why": "PCE is process time divided by lead time, so 5% means work happens in only 5% of the time. Items right the first time describe the rolled yield; requests finished per week and time lost on rework are not what PCE measures either."
+      "why": "Process cycle efficiency (PCE) is the time someone really works on a request, divided by the whole lead time. At 5%, a request that takes 20 days is worked on for just 1 day. So most of the gain lies in less waiting, not in working faster."
     },
     {
       "id": "b27",
@@ -615,7 +615,7 @@ export default {
         "The overtime hours of the service agents",
         "The share of customer complaints about the advice given",
         "The share of callbacks made within 4 working hours",
-        "The % of calls logged with a complete customer number",
+        "The share of customers who ask for a call through the website",
         "The number of callback requests received per day"
       ],
       "answers": [
@@ -623,7 +623,7 @@ export default {
         "The overtime hours of the service agents",
         "The share of customer complaints about the advice given"
       ],
-      "why": "Figures that watch what could get worse are called balancing measures: customers calling again, overtime and complaints about the advice. The share within 4 hours is the goal itself, a complete customer number is a process step and the number of requests is the workload."
+      "why": "People in a hurry may give poorer advice or have to work longer. You see that in customers calling again, complaints and overtime; such figures are called balancing measures. The share within 4 hours is the goal itself. How many customers ask for a call, and by which route, does not get worse because you call back sooner."
     },
     {
       "id": "b28",
@@ -674,9 +674,9 @@ export default {
         "How many extra planners the project may hire next quarter",
         "Whether the project may keep the savings in its own budget",
         "Whether the promise to the customer can be extended by one day",
-        "What counts as a saving, and at what rate is money in stock valued"
+        "What you count as a saving, and what less stock is worth per year"
       ],
-      "answer": "What counts as a saving, and at what rate is money in stock valued",
+      "answer": "What you count as a saving, and what less stock is worth per year",
       "why": "The controller decides what counts as a saving and what money tied up in stock is worth. Agree that before the baseline is fixed, or the amount gets disputed later. The other questions come later or are for others."
     },
     {
@@ -686,10 +686,10 @@ export default {
       source: { lesson: 'pm.measure.trust', quote: 'Data can lie because of how and when people book; before you build on data, follow ten records back to what really happened.' },
       kind: 'gap',
       q: 'Fill in the missing word.',
-      text: 'A manager wants to have the waiting times in the system cleaned for a week first. You suggest taking ten ___ out of it and asking the case handlers how it really went.',
+      text: 'The waiting times in the system do not seem right. A colleague wants to spend a week cleaning them up. You first take out ten ___: ten requests as they were recorded. You then ask how those really went.',
       accept: ['records', 'items'],
       choices: ['records', 'suppliers', 'planners', 'systems', 'averages'],
-      why: 'You take ten records from the data and trace them to the people or documents. That tells you more than a week of cleaning data.',
+      why: 'A record is everything a system has stored about one case. Ask the people who did the work about ten of them, and you see what goes wrong and how often. Only then do you know whether cleaning up helps, and what to repair.',
     },
     {
       "id": "b32",
@@ -700,26 +700,26 @@ export default {
         "quote": "Typical ways data go wrong: manual bookings made later or in bulk; a status set at the end of the day or week instead of when the work was done; a definition that changed with a new system or a new manager; missing records, such as work done outside the system; a reason code chosen because it is first in the list."
       },
       "kind": "match",
-      "q": "Match each way data go wrong to the sign you would see.",
+      "q": "You check whether the figures from a system are right. Each kind of careless recording leaves its own trace. Which trace belongs to which cause?",
       "pairs": [
         [
-          "Manual booking in bulk",
-          "Dozens of requests get “sent” at 17:00 on one Friday"
+          "Someone ticks everything off in one go at the end of the week",
+          "Dozens of requests are marked as sent on Friday at 17:00"
         ],
         [
-          "A definition that changed with a new system",
+          "The new system starts counting at a different moment from the old one",
           "The numbers jump on the day of the switch"
         ],
         [
-          "Work done outside the system",
-          "Finished items that have no record"
+          "Colleagues do work outside the system",
+          "Work is finished, but the system holds nothing about it"
         ],
         [
-          "A reason code that is first in the drop-down list",
-          "One code on far more records than a check by hand supports"
+          "People keep choosing the top reason in the list",
+          "One reason turns up far more often than in a check by hand"
         ]
       ],
-      "why": "Each way leaves its own trace: identical times, a jump at a switch, missing records and a code that dominates without a reason. A trace-back finds them."
+      "why": "Whoever ticks everything off together gives it all the same time. If a system counts differently, the figure jumps while the work stayed the same. What nobody enters is missing. And whoever keeps choosing the top reason makes it look too big. Ask about a few cases and you see which error it is."
     },
     {
       "id": "b33",
@@ -729,15 +729,15 @@ export default {
         "lesson": "pm.measure.trust",
         "quote": "If they all lean one way, such as a close date set too late, correct for it or take another field."
       },
-      "q": "You traced ten records and found that every error lies in the same direction: the close date is set too late. What do you do?",
+      "q": "You take ten requests from the system and ask when they were really finished. For all ten, the end date in the system is a few days too late. You want to use these figures to measure the lead time. What do you do?",
       "options": [
-        "Correct for the shift, or use a field that holds the real date",
-        "Note the errors as random and carry on with the system data as they are",
-        "Delete the ten records and use the rest of the data as it is",
-        "Report the system average and add a footnote about the dates"
+        "Take the shift out, or use a field that holds the real date",
+        "Note the errors as chance and keep using the dates in the system",
+        "Leave out the ten requests and use the rest as it is in the system",
+        "Report the average from the system, with a footnote about the dates"
       ],
-      "answer": "Correct for the shift, or use a field that holds the real date",
-      "why": "Errors that all lean one way are not random, so you correct for them or take another field. Noting them as random, deleting the sample or a footnote leaves the baseline too good."
+      "answer": "Take the shift out, or use a field that holds the real date",
+      "why": "All ten are off in the same direction, so the rest probably are too. That is not chance but a fixed error, and you can correct for it. If you leave out the ten or add a footnote, you still measure too long a lead time for the other requests."
     },
     {
       "id": "b34",
@@ -785,15 +785,15 @@ export default {
         "lesson": "pm.measure.agree",
         "quote": "If two people give different codes to the same item, the data say more about the people than about the process."
       },
-      "q": "Two planners give different delay codes to the same request in 8 of 20 cases. Why does that matter for the analysis?",
+      "q": "Two planners each choose a code for the reason why a request is late, without consulting each other. For 8 of the same 20 requests they choose a different code. You want to use those codes to find the biggest cause. What is the problem?",
       "options": [
-        "The codes say more about who chose them than about the process",
-        "The planners need more time per request to choose a code carefully",
-        "Twenty requests are too few to say anything about delays here",
-        "The codes are fine overall; the 8 differing requests just need a second look"
+        "The code depends on who chooses it, so it says little about the cause",
+        "The planners need more time per request to choose a code",
+        "Twenty requests are too few to say anything about delays",
+        "The 8 differences are single errors, so they should check those together"
       ],
-      "answer": "The codes say more about who chose them than about the process",
-      "why": "If two people code the same item differently, the data describe the people rather than the process. A pareto on those codes would send you after the wrong cause. Rechecking the 8 leaves the unclear codes in place for every next request."
+      "answer": "The code depends on who chooses it, so it says little about the cause",
+      "why": "If one person gives the same request a different code from the other, you are counting people’s choices, not causes. You may then tackle the wrong thing. Checking just those 8 does not help: the codes are just as unclear for the next request."
     },
     {
       "id": "b37",
@@ -823,7 +823,7 @@ export default {
         "lesson": "pm.measure.capability",
         "quote": "If 30 of 40 quotes are within, that is 75%, so 25% are defects: 250,000 per million."
       },
-      "q": "A baseline of 250 claim decisions shows 40,000 defects per million opportunities against the requirement of a decision within 5 working days. What does this baseline tell you?",
+      "q": "You look at 250 claim decisions. Each decision must be made within 5 working days. The report says 40,000 defects per million opportunities (DPMO). Each decision is one opportunity, and a late decision is a defect. What does that mean for these 250?",
       "options": [
         "40 of the 250 decisions were late, which is 16%",
         "4% of the decisions were late: 10 of the 250",
@@ -860,7 +860,7 @@ export default {
         "quote": "Keep an audit trail so that the final claim survives: where each number came from, who checked it, which version and what was corrected."
       },
       "kind": "all",
-      "q": "What goes into an audit trail for a baseline number? Tick all that apply.",
+      "q": "Someone may later doubt a number from your baseline. So you keep an audit trail for it: a trace that lets someone else check the number. What goes into it? Select all that apply.",
       "options": [
         "Where the number came from",
         "Who checked it",

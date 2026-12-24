@@ -1318,3 +1318,16 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Second stricter round: pm.run, intake, plan, stuck, lead | opus | - | - | - | 227 of 649 rewritten (35%), 45 feedback only; fresh reader runs |
 | 2026-12-24 | Strict reader: eight Engineering test banks | opus | - | - | - | 66 questions + 37 feedbacks repaired; crane-hook item replaced; merged in next-811 |
 | 2026-12-24 | Strict review of the subject page | opus | 71 | - | 362k | ready; own turn replaced by flipTo, scroll place, tests restored; merged in next-811 |
+| 2026-12-24 | Clear questions: eleven Projects test banks | sonnet | - | - | - | 233 of 444 changed; strict reader next |
+| 2026-12-24 | Strict reader: six Engineering test banks | opus | - | - | - | 175 of 244 changed (also feedback); safety checked with sources; cold second reading next |
+| 2026-12-24 | Fresh reader: lesson questions of run, intake, plan, stuck, lead | opus | 46 | 13m | 232k | 64 of 649 repaired, BATNA error found; merged in next-812 |
+| 2026-12-24 | Cold second reading: Speaking tests and 196 Engineering items | opus | 56 | 28m | 229k | 63 of 398 changed; merged in next-812 |
+| 2026-12-24 | Strict reader: eleven Projects test banks | opus | 47 | 30m | 241k | 181 of 444 changed (33 unclear), one wrong question (perform b15); cold second reading next |
+| 2026-12-24 | Second round: lesson questions of the five Speaking modules | opus | - | - | - | 119 of 621 changed (95 unclear); fresh reader next |
+| 2026-12-24 | Second round: lesson questions of consult, negotiate, outside, perform, portfolio | opus | - | - | - | 237 of 556 changed (146 unclear); fresh reader next |
+| 2026-12-24 | Second round: lesson questions of analyse, approach, measure, formats, land | opus | - | - | - | 143 of 600 rewritten, 20 feedback only; fresh reader next |
+| 2026-12-24 | Fresh reader: Speaking lesson questions | opus | - | - | - | 80 of 621 repaired; merged in next-812 |
+| 2026-12-24 | Strict review of practice tests in cards | opus | 60 | 100m | 304k | 8 faults repaired (lost offline file, empty hand-in card, lost test, double tap); merged in next-812 |
+| 2026-12-24 | Cold second reading: eleven Projects tests, strict first reading of run, plan, intake, analyse | opus | 63 | 39m | 304k | 94 changed; last reader does the 75 rewritten and five more banks |
+| 2026-12-24 | Fresh reader: lesson questions of analyse, approach, measure, formats, land | opus | - | - | - | 62 of 600 repaired; merged in next-812 |
+| 2026-12-24 | Fresh reader: lesson questions of consult, negotiate, outside, perform, portfolio | opus | 64 | 36m | 269k | 54 questions + 99 explanations repaired; two lesson errors found, fixed by integrator |
