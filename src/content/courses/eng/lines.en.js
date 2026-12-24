@@ -623,7 +623,7 @@ export default {
           why: 'OEE is the share of the ideal output really made. Weekly targets for it show whether the line is climbing towards its design speed.',
         },
         {
-          q: 'Which of these plans is worth a discrete-event simulation before the order goes out?',
+          lintOk: 'A takt sum is the neighbouring calculation a learner may confuse with a simulation; a spreadsheet is enough for it.', q: 'Which of these plans is worth a discrete-event simulation before the order goes out?',
           options: ['One stand-alone machine with a steady flow of one kind of part', 'The cycle time of one manual workbench', 'A new coupled line with shared robots and mixed variants', 'A takt sum from the customer’s demand'],
           answer: 'A new coupled line with shared robots and mixed variants',
           why: 'Simulation pays off where stops and stations influence each other, which averages cannot show.',
@@ -2072,8 +2072,8 @@ export default {
           why: 'Detection is scored backwards: 10 means nothing will find it, 1 a proven automatic check.',
         },
         {
-          q: 'Which failure modes need prevention or automatic detection even when they are rare?',
-          options: ['Those with a low occurrence score in the table', 'Those that cost little to inspect', 'Those that the supplier reports', 'Those with a safety or legal effect'],
+          lintOk: 'Delivery time is a real business priority, the near miss against "severity comes first".', q: 'Which failure modes need prevention or automatic detection even when they are rare?',
+          options: ['Those with a low occurrence score in the table', 'Those that cause much rework in the plant', 'Those that mainly hit delivery time', 'Those with a safety or legal effect'],
           answer: 'Those with a safety or legal effect',
           why: 'Severity comes first: a safety or legal failure needs prevention or automatic detection, however rare.',
         },
@@ -2323,7 +2323,7 @@ export default {
         {
           hint: 'Swapping parts is often planned to go quickly. What still has to happen afterwards before production really runs?',
           q: 'On an automated line, which part of a changeover often takes the longest?',
-          options: ['Selecting the new variant on the screen and confirming the order', 'Walking to the line with the order list', 'Printing new labels', 'Adjusting and running trial products until a good one'],
+          options: ['Selecting the new variant on the screen and confirming the order', 'Walking to the line with the order list', 'Running the old variant off the line', 'Adjusting and running trial products until a good one'],
           answer: 'Adjusting and running trial products until a good one',
           why: 'Trial and tweak often takes a large share of a changeover, because the settings are not right first time.',
         },
@@ -2875,7 +2875,7 @@ export default {
       pre: [
         {
           hint: 'The word has to do with action. Which of the four is at the receiving end of a command, not the sending end?',
-          q: 'On a machine, which of these is an actuator?',
+          lintOk: 'A push button is a part of the machine a person operates, so it is easily taken for something that acts.', q: 'On a machine, which of these is an actuator?',
           options: ['A pneumatic cylinder', 'A photoelectric sensor', 'A push button', 'A camera'],
           answer: 'A pneumatic cylinder',
           why: 'An actuator makes something move; the others detect or report something.',
@@ -2961,12 +2961,12 @@ export default {
         {
           hint: 'HMI stands for human-machine interface. What can you do while you stand in front of the machine with the cabinet closed?',
           q: 'What does the HMI let an operator do?',
-          options: ['Rewire the sensors of the machine in the cabinet', 'Replace the PLC when it fails', 'Measure the parts that pass', 'See the machine state and alarms and pick recipes'],
+          options: ['Rewire the sensors of the machine in the cabinet', 'Rewrite the program of the PLC', 'Measure the parts that pass', 'See the machine state and alarms and pick recipes'],
           answer: 'See the machine state and alarms and pick recipes',
           why: 'The HMI is the touch screen between the operator and the PLC.',
         },
         {
-          q: 'A machine stops in the middle of its cycle. What is the most useful question to start with?',
+          lintOk: 'Suspecting a broken PLC is a common first reaction to a machine that stops mid cycle.', q: 'A machine stops in the middle of its cycle. What is the most useful question to start with?',
           options: ['Which input was the PLC waiting for, and did it come?', 'Does the PLC have to be replaced?', 'Does the program of the PLC have to be rewritten?', 'Is the takt of the line right?'],
           answer: 'Which input was the PLC waiting for, and did it come?',
           why: 'A stopped machine is usually a PLC waiting for an input, so the first question is which input it waited for and whether it came.',
@@ -3127,13 +3127,13 @@ export default {
       recall: [
         {
           hint: 'PL stands for performance level. Which notation would carry that abbreviation, and is more reliability further along it or nearer the start?',
-          q: 'Which range describes the performance levels of ISO 13849-1?',
+          lintOk: 'Machine safety standards come in types A, B and C, so a range of classes A to C is a real mix-up with performance levels.', q: 'Which range describes the performance levels of ISO 13849-1?',
           options: ['PL 1 to PL 5, with 1 the highest', 'Class A to class C', 'Level 0 to level 10, with 10 the highest', 'PL a to PL e, with e the highest'],
           answer: 'PL a to PL e, with e the highest',
           why: 'PL a asks the least of a safety function, PL e the most.',
         },
         {
-          q: 'From when does the EU Machinery Regulation 2023/1230 apply in place of the Machinery Directive?',
+          lintOk: '2006 is the year of the old Machinery Directive, so it is the date a learner may confuse with the new one.', q: 'From when does the EU Machinery Regulation 2023/1230 apply in place of the Machinery Directive?',
           options: ['From 20 January 2027', 'It has applied since 2006', 'From 2030', 'For new robots'],
           answer: 'From 20 January 2027',
           why: 'It replaces Directive 2006/42/EC from that date.',
@@ -3218,7 +3218,7 @@ export default {
       title: 'OEE on automated lines',
       pre: [
         {
-          q: 'On automated lines, which loss of production time is most often underestimated?',
+          lintOk: 'Planned maintenance is a real loss of production time, only one that is visible in the plan and so not underestimated.', q: 'On automated lines, which loss of production time is most often underestimated?',
           options: ['Micro-stops of seconds up to a few minutes', 'Planned maintenance', 'Long breakdowns', 'Changeovers to another product on the same line'],
           answer: 'Micro-stops of seconds up to a few minutes',
           why: 'Short jams are reset quickly and rarely written down, but they add up to a large share of lost time.',
@@ -3326,7 +3326,7 @@ export default {
         },
         {
           hint: 'Watch one such stop from start to end in your head. Who notices it, and what happens next?',
-          q: 'An automated line shows few stops, but its output stays low. Why are micro-stops often missed?',
+          lintOk: 'Assuming short stops are booked under another heading, such as changeovers, is a believable data explanation.', q: 'An automated line shows few stops, but its output stays low. Why are micro-stops often missed?',
           options: [
             'Operators log them as long breakdowns in the stop book',
             'They are counted as changeovers',
@@ -3505,7 +3505,7 @@ export default {
         },
         {
           q: 'What happens when operators must enter a reason for every short stop?',
-          options: ['The OEE rises because stops are registered', 'The PLC slows down under the extra input', 'They pick any reason to get going, so the data is unreliable', 'The stops disappear once they are registered in the system'],
+          options: ['The OEE rises because stops are registered', 'You get a true picture of the causes of the stops', 'They pick any reason to get going, so the data is unreliable', 'The stops disappear once they are registered in the system'],
           answer: 'They pick any reason to get going, so the data is unreliable',
           why: 'Short stops are better classified automatically from the alarm code.',
         },
@@ -3578,7 +3578,7 @@ export default {
       title: 'Automate or not: labour, volume, variation and quality',
       pre: [
         {
-          q: 'Which task is the best first candidate for a robot?',
+          lintOk: 'One-off prototypes are the low-volume opposite of a good robot task, the contrast this pre-question is about.', q: 'Which task is the best first candidate for a robot?',
           options: ['Assembling one-off prototypes', 'Loading the same metal blank into a press, all day', 'Checking cable harnesses by feel, for 40 variants in one shift', 'Repairing returned products'],
           answer: 'Loading the same metal blank into a press, all day',
           why: 'It is repetitive, high in volume and always the same product.',
@@ -3668,8 +3668,8 @@ export default {
         },
         {
           hint: 'A robot maker only delivers the arm. What still has to happen before a working cell stands there, and who does it?',
-          q: 'What does an integrator do?',
-          options: ['Makes the robot arm', 'Designs, builds and programs the complete cell', 'Runs the cell on the night shift once it is finished', 'Finances the investment'],
+          lintOk: 'Financing is a believable extra role for a company that delivers the complete cell.', q: 'What does an integrator do?',
+          options: ['Makes the robot arm', 'Designs, builds and programs the complete cell', 'Writes the requirements the cell must meet', 'Finances the investment'],
           answer: 'Designs, builds and programs the complete cell',
           why: 'The robot maker supplies the arm; the integrator turns it into a working cell.',
         },
@@ -4039,7 +4039,7 @@ export default {
       pre: [
         {
           q: 'Why can a cell with a 3-year payback still be a bad investment?',
-          options: ['Because the cell runs on three shifts', 'Because its NPV comes out positive', 'Because the product ends before the cell has paid back', 'Because the robot in it is a cobot that works without a fence'],
+          options: ['Because the cell runs on three shifts', 'Because the cell costs a large sum in one go', 'Because the product ends before the cell has paid back', 'Because a cobot in the cell works more slowly than a normal robot'],
           answer: 'Because the product ends before the cell has paid back',
           why: 'Payback says nothing about whether the savings last long enough.',
         },
@@ -4130,14 +4130,14 @@ export default {
         },
         {
           hint: 'A case rests on guesses about price, volume and uptime. What would you want to know about those guesses before you sign?',
-          q: 'An analyst runs a sensitivity analysis on an automation case. What does that analysis show?',
+          lintOk: 'Reading a sensitivity analysis as a measure of how reliable the quote is, is a real mix-up.', q: 'An analyst runs a sensitivity analysis on an automation case. What does that analysis show?',
           options: ['The exact NPV of the cell', 'How sure the supplier is of its quote', 'How the NPV changes when one assumption changes', 'Which integrator quotes the lowest price for the cell'],
           answer: 'How the NPV changes when one assumption changes',
           why: 'It shows which assumption the case really rests on.',
         },
         {
           q: 'Which two assumptions can move an automation case the most in a real project?',
-          options: ['The robot brand and its warranty period', 'The cable length and the size of the cell', 'The number of robot axes and the size of the cabinet', 'The ramp-up loss and the residual value'],
+          options: ['The robot brand and its warranty period', 'The energy price and the maintenance cost of the robot', 'The number of robot axes and the size of the cabinet', 'The ramp-up loss and the residual value'],
           answer: 'The ramp-up loss and the residual value',
           why: 'Ramp-up loss and residual value often decide whether the case holds.',
         },
