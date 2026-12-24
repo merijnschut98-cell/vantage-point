@@ -888,16 +888,16 @@ export default {
           "why": "Eén A betekent dat duidelijk is wie voor het resultaat instaat."
         },
         {
-          "lintOk": "Verlies van garantie is een geloofwaardige zakelijke zorg bij risico's bij de leverancier; de les wijst op verschil in doelen.",
-          "q": "Een leverancier zegt dat hij de risico’s zelf regelt. Waarom is “de leverancier regelt de risico’s” gevaarlijk?",
+          "lintOk": "Verlies van garantie is een geloofwaardige zakelijke zorg bij risico’s bij de leverancier; de les wijst op verschil in doelen.",
+          "q": "Een leverancier zegt dat hij de risico’s zelf regelt. Wat is het grootste gevaar daarvan?",
           "options": [
-            "Leveranciers weten zelden genoeg van de risico’s van de klant",
+            "Dan ben jij niet langer eindverantwoordelijk als het misgaat",
             "De klant verliest daardoor het recht op garantie",
             "De leverancier brengt dat later als meerwerk in rekening",
             "Dan worden de risico’s beheerst tegen de doelen van de leverancier"
           ],
           "answer": "Dan worden de risico’s beheerst tegen de doelen van de leverancier",
-          "why": "Het doel van de leverancier, zoals binnen budget blijven, is niet altijd het doel van de klant."
+          "why": "Het doel van de leverancier, zoals binnen budget blijven, is niet altijd het doel van de klant. En jij blijft eindverantwoordelijk: je delegeert taken, niet het instaan voor het resultaat."
         },
         {
           "q": "Een expert zegt: “Die test slaan we over, dat is technisch.” Wat is de betere lezing?",
@@ -1628,15 +1628,16 @@ export default {
       "said": "Wat je hoort in projecten: “Drie weken, als er niks misgaat.” Er gaat altijd iets mis.",
       "recall": [
         {
+          "lintOk": "Verzonken kosten is een echte denkfout in projecten, over doorgaan en niet over schatten; de vraag test of je de namen uit elkaar houdt.",
           "q": "Een expert schat zijn eigen taak op vier weken, terwijl vergelijkbare taken steeds uitliepen. Welke denkfout is dit?",
           "options": [
-            "Budgetbias: eerst plannen en pas later het geld regelen",
+            "Het ankereffect: blijven hangen bij het eerste getal dat viel",
             "De planningsdrogreden: je eigen taak te rooskleurig inschatten",
-            "Horizonfout: zo ver vooruit plannen dat het plan veroudert",
-            "Voorzichtigheid: risico’s zo groot inschatten dat er te veel buffer komt"
+            "De bevestigingsfout: vooral zien wat je mening steunt",
+            "Verzonken kosten: doorgaan om wat er al in gestoken is"
           ],
           "answer": "De planningsdrogreden: je eigen taak te rooskleurig inschatten",
-          "why": "Benoemd door Kahneman en Tversky (1979); experts zijn er niet immuun voor."
+          "why": "Benoemd door Kahneman en Tversky (1979); experts zijn er niet immuun voor. Je herkent hem hieraan: vergelijkbare taken liepen uit, en toch valt de schatting voor de eigen taak laag uit."
         },
         {
           "q": "Een optimistische schatting van 4 weken, meest waarschijnlijk 6, pessimistisch 14. Wat is de gewogen driepuntsschatting (PERT)?",
@@ -2652,16 +2653,16 @@ export default {
           "why": "Blokken verminderen het wisselen en zijn makkelijker te beschermen dan een percentage."
         },
         {
-          "lintOk": "Geld, status, regels en bonussen zijn de klassieke ideeën over motivatie waar Pink zijn drie drijfveren tegenover zet.",
+          "lintOk": "Waardering, collega’s en doorgroeien zijn wat mensen zelf noemen als hun gevraagd wordt wat motiveert; Pink noemt drie andere.",
           "q": "Je wilt een team van kenniswerkers motiveren. Welke drie drijfveren noemt Daniel Pink voor kenniswerk?",
           "options": [
-            "Geld, status en zekerheid",
+            "Waardering, fijne collega’s en doorgroeikansen",
             "Regels, beloningen en strakke deadlines",
             "Feedback, doelen en bonussen",
             "Autonomie, meesterschap en zingeving"
           ],
           "answer": "Autonomie, meesterschap en zingeving",
-          "why": "Uit Drive (2009), voortbouwend op de zelfdeterminatietheorie van Deci en Ryan."
+          "why": "Uit Drive (2009), voortbouwend op de zelfdeterminatietheorie van Deci en Ryan. Waardering en doorgroeien zijn prettig, maar Pink zoekt de drijfveren in het werk zelf."
         },
         {
           "q": "Een expert wil weten waar hij vrij in is. Waarin geef je een expert autonomie?",
@@ -3133,17 +3134,17 @@ export default {
       "said": "Wat je hoort in projecten: “We zitten op 70%.” De betere vraag: “70% van wat, en wat kun je me laten zien?”",
       "recall": [
         {
-          "lintOk": "Te grof is een geloofwaardig bezwaar tegen een percentage; volgens de les is het probleem dat het een mening is.",
+          "lintOk": "Te grof is een geloofwaardig bezwaar tegen een percentage, maar een mijlpaal van ja of nee is nog grover; de les zegt dat het een mening is.",
           "q": "Waarom is percentage gereed buiten je vak een zwakke maat?",
           "hint": "Stel dat een leverancier zegt dat een onderdeel voor 70% klaar is. Wat zou je dan willen vragen?",
           "options": [
             "Het is te grof om er een besluit op te baseren",
             "Een percentage zegt niets over de kosten",
-            "Leveranciers rekenen het allemaal anders uit, dus je kunt niet vergelijken",
+            "Het valt meestal te laag uit, omdat experts zich indekken",
             "Het is een mening en blijft vaak rond de 90% hangen"
           ],
           "answer": "Het is een mening en blijft vaak rond de 90% hangen",
-          "why": "Je kunt het niet controleren, en het laatste deel van het werk duurt meestal het langst."
+          "why": "Je kunt het niet controleren, en het laatste deel van het werk duurt meestal het langst. Daardoor lijkt het werk juist verder dan het is."
         },
         {
           "q": "Wanneer telt een mijlpaal als af?",

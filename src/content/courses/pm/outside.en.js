@@ -885,15 +885,15 @@ export default {
           "why": "One A means it is clear who answers for the result."
         },
         {
-          "q": "A supplier says he will handle the risks himself. Why is “the supplier handles the risks” dangerous?",
+          "q": "A supplier says he will handle the risks himself. What is the biggest danger of that?",
           "options": [
-            "Suppliers rarely know enough about the risks of the client",
+            "You are then no longer accountable when things go wrong",
             "The client loses its right to a warranty that way",
             "The supplier will later charge for that as extra work",
             "The risks then get managed against the supplier’s goals"
           ],
           "answer": "The risks then get managed against the supplier’s goals",
-          "why": "The supplier’s goal, such as finishing on budget, isn’t always the client’s goal."
+          "why": "The supplier’s goal, such as finishing on budget, isn’t always the client’s goal. And you stay accountable: you delegate tasks, not answering for the result."
         },
         {
           "q": "An expert says: “We’ll skip that test, it’s technical.” What is the better reading?",
@@ -1622,16 +1622,16 @@ export default {
       "said": "What you hear in projects: “Three weeks, if nothing goes wrong.” Something always does.",
       "recall": [
         {
-          "lintOk": "Too much buffer is the opposite worry about estimates, one a colleague would recognise; the lesson's term is the planning fallacy.",
+          "lintOk": "Sunk costs is a real thinking error in projects, about carrying on and not about estimating; the question tests telling the names apart.",
           "q": "An expert estimates his own task at four weeks, while similar tasks kept running late. Which thinking error is this?",
           "options": [
-            "Budget bias: planning first and sorting out the money later",
+            "Anchoring: sticking to the first number that was mentioned",
             "The planning fallacy: judging your own task too rosily",
-            "Horizon error: planning so far ahead that the plan goes stale",
-            "Caution: sizing risks so big that plans carry too much buffer"
+            "Confirmation bias: mostly seeing what supports your view",
+            "Sunk costs: carrying on because of what was already put in"
           ],
           "answer": "The planning fallacy: judging your own task too rosily",
-          "why": "Named by Kahneman and Tversky (1979); experts are not immune."
+          "why": "Named by Kahneman and Tversky (1979); experts are not immune. You recognise it by this: similar tasks ran late, and still the estimate for one’s own task comes out low."
         },
         {
           "q": "An optimistic estimate of 4 weeks, most likely 6, pessimistic 14. What is the weighted three-point estimate (PERT)?",
@@ -2646,16 +2646,16 @@ export default {
           "why": "Blocks reduce switching and are easier to protect than a percentage."
         },
         {
-          "lintOk": "Money, status, rules and bonuses are the classic ideas on motivation that Pink sets his three drivers against.",
+          "lintOk": "Recognition, colleagues and prospects are what people name themselves when asked what motivates them; Pink names three others.",
           "q": "You want to motivate a team of knowledge workers. Which three drivers does Daniel Pink name for knowledge work?",
           "options": [
-            "Money, status and security",
+            "Recognition, good colleagues and career prospects",
             "Rules, rewards and deadlines",
             "Feedback, targets and bonuses",
             "Autonomy, mastery and purpose"
           ],
           "answer": "Autonomy, mastery and purpose",
-          "why": "From Drive (2009), building on Deci and Ryan’s self-determination theory."
+          "why": "From Drive (2009), building on Deci and Ryan’s self-determination theory. Recognition and prospects are pleasant, but Pink looks for the drivers in the work itself."
         },
         {
           "lintOk": "Giving autonomy over scope to create ownership sounds sensible; the lesson keeps scope with the project.",
@@ -3128,17 +3128,17 @@ export default {
       "said": "What you hear in projects: “We’re at 70%.” The better question: “70% of what, and what can you show me?”",
       "recall": [
         {
-          "lintOk": "Too coarse is a believable objection to a percentage; the lesson's problem is that it is an opinion.",
+          "lintOk": "Too coarse is a believable objection to a percentage, but a yes-or-no milestone is coarser still; the lesson says it is an opinion.",
           "q": "Why is percent complete a weak measure outside your field?",
           "hint": "Picture a supplier telling you a part is 70% done. What would you want to ask?",
           "options": [
             "It is too coarse to base a decision on",
             "A percentage says nothing about cost",
-            "Suppliers calculate it differently, so you can’t compare",
+            "It usually comes out too low, because experts play it safe",
             "It is an opinion and tends to stall near 90%"
           ],
           "answer": "It is an opinion and tends to stall near 90%",
-          "why": "You can’t check it, and the last part of the work usually takes longest."
+          "why": "You can’t check it, and the last part of the work usually takes longest. That makes the work look further along than it is."
         },
         {
           "q": "When does a milestone count as done?",
