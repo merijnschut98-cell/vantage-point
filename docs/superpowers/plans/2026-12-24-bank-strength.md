@@ -70,3 +70,16 @@ For behaviour subjects (Speaking, people skills) part of the common sense is rea
 - Dutch only. `all`, `match` and `order` count as right only when fully right.
 - The percentages in the pass table rest on the assumed hit rates above.
 - `pm.lead` was not sampled: its first items were seen while looking up the file format.
+
+## Pilot on pm.negotiate (24 Dec, 03:20 UTC)
+
+Branch `bank-sharp` (28e50adf1 tool, 21f809588 bank): 2 items kept, 26 sharpened, 12 replaced. Two readers on a small model, each with one version, told to use common sense only:
+
+| | Right | Basis | Werkkennis | Gevorderd | Expert | By common sense or a tell |
+|---|---|---|---|---|---|---|
+| Old | 35 of 40 | 12/12 | 11/12 | 5/8 | 7/8 | 27 |
+| New | 31 of 40 | 11/12 | 10/12 | 5/8 | 5/8 | 20 |
+
+One reader per version, so a difference of four can be chance. A language model knows negotiation theory even when told not to use it, so this method cannot tell how a person without the lessons scores. The measuring instrument has to be checked first.
+
+**Ruling:** no rewriting of other live banks now. First a person: Merijn does twenty items of a module he has not studied. New modules do get the blind round, because it also finds second right answers. The pilot stays on its branch.

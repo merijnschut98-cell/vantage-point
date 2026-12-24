@@ -1196,3 +1196,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Blind test of six live practice tests (120 items) | sonnet | - | - | - | 101 of 120 right on common sense or a tell |
 | 2026-12-24 | "Onder druk": contract and first topic | opus | - | - | - | pattern for three writers |
 | 2026-12-24 | Forty long examples split over two cards | sonnet | - | - | - | 3252 pass; opus review follows |
+| 2026-12-24 | Pilot: sharper practice test pm.negotiate, blind tool | opus | 27 | 20 min | 308k | 35 to 31 of 40 for a blind reader; small effect, on hold |
+| 2026-12-24 | Two blind readers | haiku | 2+2 | 2 min | 207k | - |
