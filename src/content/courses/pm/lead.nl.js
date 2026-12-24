@@ -2408,12 +2408,12 @@ export default {
           q: 'De leerling zegt dat het karretje 6 minuten scheelde, niet de 10 die ze verwachtte. Wat vraag je dan?',
           options: [
             'Wat heb je van het verschil geleerd?',
-            'Waarom had je de plek van het karretje niet beter gepland?',
+            'Hoe halen we die andere 4 minuten er alsnog uit?',
             'Zal ik zeggen wat ik zou doen?',
             'Zullen we het karretje laten vallen en iets anders proberen?',
           ],
           answer: 'Wat heb je van het verschil geleerd?',
-          why: 'Het verschil tussen verwacht en werkelijk is waar het leren zit.',
+          why: 'Het verschil tussen verwacht en werkelijk is waar het leren zit. De ontbrekende minuten zijn pas aan de beurt bij de volgende stap.',
         },
         {
           lintOk: 'Een coach die de obstakellijst beheert is een geloofwaardig misverstand: volgens de les is het proces van de leerling.',
@@ -2813,7 +2813,7 @@ export default {
       title: 'Coachen, instrueren of delegeren',
       pre: [
         {
-          lintOk: 'De vijf coachingsvragen komen uit de vorige les; ze op een beginner loslaten is de verleiding die deze vraag test.',
+          lintOk: 'De vijf coachingsvragen komen uit een eerdere les; ze op een beginner loslaten is de verleiding die deze vraag test.',
           q: 'Een nieuwe operator heeft nog nooit een omstelling gedaan. Is coachen met vragen nu de beste aanpak?',
           options: [
             'Ja: vragen stellen werkt beter dan vertellen',
@@ -3173,13 +3173,13 @@ export default {
         {
           q: 'Welke opening klinkt het zelfverzekerdst in een overleg met senioren?',
           options: [
-            '“Sorry, misschien een domme vraag, maar…”',
+            '“Mag ik misschien even iets vragen over de cijfers?”',
             '“Ik ben maar de consultant, maar…”',
             '“Ik heb één vraag over de cijfers:”',
-            '“Misschien zit ik ernaast, maar wellicht…”',
+            '“Ik wil jullie niet ophouden, maar nog één ding over de cijfers:”',
           ],
           answer: '“Ik heb één vraag over de cijfers:”',
-          why: 'Excuses en voorbehouden maken je kleiner voordat je iets gezegd hebt.',
+          why: 'Excuses en voorbehouden maken je kleiner voordat je iets gezegd hebt. Ook een beleefd “mag ik misschien” of “ik wil jullie niet ophouden” doet dat.',
         },
         {
           q: 'Een senior manager vraagt iets wat je niet weet. Wat is het beste antwoord?',
@@ -3204,16 +3204,15 @@ export default {
           why: 'Een lange uitademing kan het kalmerende deel van je zenuwstelsel aanzetten, en binnen een minuut of twee kan je hartslag dalen.',
         },
         {
-          lintOk: 'Je verdedigen na een slecht overleg is een echte eerste reactie; de les zegt eerst de feiten en je eigen aandeel.',
           q: 'Wat doe je als eerste na een overleg dat slecht ging?',
           options: [
             'De feiten opschrijven, jouw aandeel, en wat je anders zou doen',
-            'Meteen de ander bellen om het uit te praten, nog voordat je zelf rustig bent',
-            'Iedereen uitleggen waarom het eigenlijk niet aan jou lag',
+            'De ander meteen bellen om het uit te praten',
+            'Het laten rusten en er volgende week op terugkomen',
             'Een lange mail sturen waarin je het overleg samenvat en je punten herhaalt',
           ],
           answer: 'De feiten opschrijven, jouw aandeel, en wat je anders zou doen',
-          why: 'Feiten stoppen het malen in je hoofd en geven je een concrete volgende stap.',
+          why: 'Feiten stoppen het malen in je hoofd en geven je een concrete volgende stap, zoals een kort bericht. Bel je meteen, dan praat je vanuit de emotie; na een week ligt het verhaal al vast.',
         },
         {
           kind: 'all',
@@ -3335,9 +3334,9 @@ export default {
           q: 'Een nieuw projectteam is twee weken beleefd geweest; nu discussiëren mensen over hoe je stilstand meet. Wat betekent dit waarschijnlijk?',
           options: [
             'Misschien een overgang van forming naar storming, en dat is normaal',
-            'Het team faalt en heeft nieuwe leden nodig',
+            'Het team is te vroeg begonnen en moet elkaar eerst beter leren kennen',
             'De consultant heeft de grip op de overleggen verloren en moet ingrijpen',
-            'Het team presteert al en test elkaar voor de zekerheid',
+            'De groep past slecht bij elkaar en botst nu de beleefdheid eraf is',
           ],
           answer: 'Misschien een overgang van forming naar storming, en dat is normaal',
           why: 'Na een beleefde start is onenigheid over de aanpak een gewone volgende fase, en die kan gezond zijn.',
