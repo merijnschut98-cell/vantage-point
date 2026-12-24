@@ -1379,7 +1379,7 @@ export default {
             'It lets you skip the diagnosis phase altogether',
           ],
           answer: 'Clients then tell you sooner what is really going on',
-          why: 'In a personal, trusting relationship the real problem surfaces earlier.',
+          why: 'In a personal, trusting relationship the real problem surfaces earlier. Doctors call it the doorknob phenomenon: the real concern comes out with a hand already on the door.',
         },
         {
           q: 'A change is too messy to plan fully in advance. What is an adaptive move in that situation?',

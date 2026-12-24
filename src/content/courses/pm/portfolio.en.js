@@ -1573,7 +1573,7 @@ export default {
           q: 'You are writing a paper for the board that may only be one page. What goes at the top?',
           options: ['The background of the project', 'The decision you need', 'Your method and approach', 'A summary of the progress so far'],
           answer: 'The decision you need',
-          why: 'Readers stop after the first paragraph; it must contain the ask.',
+          why: 'Readers stop after the first paragraph; it must contain the ask. A question that waits until page three has not been asked yet.',
         },
         {
           q: 'A colleague is unhappy: the board started asking questions a few minutes in, and she never finished her slides. What do you advise for next time?',

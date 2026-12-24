@@ -1576,7 +1576,7 @@ export default {
           q: 'Je schrijft een stuk voor het MT dat maar één pagina mag zijn. Wat zet je bovenaan?',
           options: ['De achtergrond van het project', 'Het besluit dat je nodig hebt', 'Je methode en aanpak', 'Een samenvatting van de voortgang'],
           answer: 'Het besluit dat je nodig hebt',
-          why: 'Lezers haken af na de eerste alinea; daar moet de vraag in staan.',
+          why: 'Lezers haken af na de eerste alinea; daar moet de vraag in staan. Staat de vraag pas op pagina drie, dan is hij nog niet gesteld.',
         },
         {
           q: 'Een collega baalt: na een paar minuten begon de directie vragen te stellen en haar slides kreeg ze niet af. Wat raad je haar aan voor de volgende keer?',

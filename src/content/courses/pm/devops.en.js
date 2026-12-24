@@ -2273,7 +2273,7 @@ export default {
             'Not one of them, they should go within a week',
           ],
           answer: 'An ops flag, as an emergency button for problems',
-          why: 'Release flags are temporary and should go once the feature is on for everyone.',
+          why: 'Release flags are temporary and should go once the feature is on for everyone. A release flag still in the code a year later is Christmas lights in June.',
         },
         {
           kind: 'match',

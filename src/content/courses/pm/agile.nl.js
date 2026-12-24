@@ -3174,7 +3174,7 @@ export default {
             'Helpen met controle, zodat er een item afkomt',
           ],
           answer: 'Helpen met controle, zodat er een item afkomt',
-          why: 'Swarming: samen afmaken in plaats van nieuw beginnen. Zo komt er sneller iets af.',
+          why: 'Swarming: samen afmaken in plaats van nieuw beginnen. Zo komt er sneller iets af. In kanbanteams heet dat: stoppen met beginnen, beginnen met afmaken.',
         },
         {
           q: 'Waarom maakt een WIP-limiet de bottleneck zichtbaar?',

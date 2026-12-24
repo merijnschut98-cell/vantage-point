@@ -2981,7 +2981,7 @@ export default {
           ],
           "answer": "Er drie kiezen, elk met een eigenaar en een plek in het sjabloon of de checklist",
           "close": "Er zes kiezen en de rest in het lessenrapport zetten, zonder eigenaren",
-          "why": "Drie lessen die in het werk landen veranderen meer dan achttien die in een rapport blijven staan. Zes lessen zonder eigenaar komen niet verder dan het rapport, en elke les erbij maakt het opvolgen zwaarder."
+          "why": "Drie lessen die in het werk landen veranderen meer dan achttien die in een rapport blijven staan. Zes lessen zonder eigenaar komen niet verder dan het rapport, en elke les erbij maakt het opvolgen zwaarder. Achttien lessen op post-its zijn een maand later vooral achttien post-its."
         }
       ],
       "practice": [

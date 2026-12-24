@@ -1973,7 +1973,7 @@ export default {
             'You let the group vote and name your preference first, so it is open',
           ],
           answer: 'You say you have a preference, or hand the session over to someone else',
-          why: 'You break neutrality with a note of your own, a leading question or the order of speakers. If you have a stake, say so aloud or hand the session over.',
+          why: 'You break neutrality with a note of your own, a leading question or the order of speakers. If you have a stake, say so aloud or hand the session over. A facilitator’s sticky note soon gets read as the answer sheet.',
         },
         {
           kind: 'best',

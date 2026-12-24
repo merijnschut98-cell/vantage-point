@@ -1973,7 +1973,7 @@ export default {
             'Je laat de groep stemmen en noemt je voorkeur als eerste, zodat het open is',
           ],
           answer: 'Je zegt dat je een voorkeur hebt, of draagt de sessie over aan iemand anders',
-          why: 'Neutraliteit breek je met een eigen geeltje, een sturende vraag of de volgorde van sprekers. Heb je een belang, zeg het dan hardop of draag de sessie over.',
+          why: 'Neutraliteit breek je met een eigen geeltje, een sturende vraag of de volgorde van sprekers. Heb je een belang, zeg het dan hardop of draag de sessie over. Een geeltje van de facilitator leest de groep al snel als het antwoordblad.',
         },
         {
           kind: 'best',
