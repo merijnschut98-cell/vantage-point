@@ -113,7 +113,7 @@ export default {
           why: 'A winding gets a voltage from a magnetic field that changes. The grid’s alternating current keeps the field changing; a battery’s current settles to a fixed value, so the other winding gives nothing.',
         },
         {
-          q: 'What does ONAN mean?',
+          q: 'The nameplate of a transformer says its cooling is ONAN. What does that mean?',
           hint: 'Read it as two pairs of letters: the first pair is about what is inside the tank, the second about what is outside.',
           options: ['Oil pumped round, air blown over the fins by fans', 'Oil natural, air natural: no pumps or fans', 'No oil: a dry-type unit cooled by air', 'The code for a tap changer that works under load'],
           answer: 'Oil natural, air natural: no pumps or fans',
@@ -126,7 +126,7 @@ export default {
           why: 'Load losses scale with load squared: 0.5² = 0.25. The no-load losses stay the same.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'You are reading the data of a transformer in a distribution substation. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Dyn5', 'MV side in delta, LV side in star with a neutral'],
@@ -282,9 +282,9 @@ export default {
           why: 'The fault current is about the rated current divided by uk. At the same 4%, the 630 kVA unit has the higher rated current: about 23 kA at its terminals, and the LV rack must interrupt it.',
         },
         {
-          q: 'What does the “n” in vector group Dyn5 tell you?',
-          options: ['The MV winding is earthed through a resistor', 'The LV star point is brought out as neutral', 'The unit has no tap changer on its windings', 'The transformer is filled with natural ester'],
-          answer: 'The LV star point is brought out as neutral',
+          q: 'A transformer is marked Dyn5, the code for how its windings are connected. What does the letter “n” in it tell you?',
+          options: ['The MV winding is earthed through a resistor', 'There is a neutral on the low-voltage side', 'The unit has no tap changer on its windings', 'The transformer is filled with natural ester'],
+          answer: 'There is a neutral on the low-voltage side',
           why: 'D: MV in delta; y: LV in star; n: the star point is brought out as a neutral, so homes get 230 V; 5: phase shift of 150°.',
         },
         {
@@ -452,7 +452,7 @@ export default {
           why: 'No-load losses run all year whatever the load; load losses grow with the load squared, so at double the current they are four times as large.',
         },
         {
-          q: 'A buyer compares two tenders using loss capitalisation and sees an A value in the formula. What does that A value stand for?',
+          q: 'A buyer compares two transformers. He also turns the energy they lose into money, and his formula uses an A value for that. What does it stand for?',
           hint: 'The buyer wants one amount to compare two offers. Besides the purchase price, what will each transformer cost him?',
           options: ['The price of one kW of transformer capacity', 'The lifetime value, today, of one kW of no-load loss', 'The yearly maintenance cost of one kW of transformer capacity', 'The penalty a supplier pays per kW above the Ecodesign limit'],
           answer: 'The lifetime value, today, of one kW of no-load loss',
@@ -465,20 +465,20 @@ export default {
           why: 'Tier 2 of Regulation 548/2014 (amended by 2019/1783) applies from 1 July 2021: for 630 kVA at most 540 W no-load and 4,600 W load losses.',
         },
         {
-          q: 'Put the steps of comparing two transformer offers in order.',
+          q: 'Two suppliers each offer a transformer. You want the one that is cheapest over its whole life. Put the steps in order.',
           kind: 'order',
           items: [
-            'Check that both offers meet the Tier 2 limits',
-            'Price the no-load loss with A and the load loss with B',
-            'Add both to the purchase price to get the total cost',
+            'Check whether both meet the European loss limits (Tier 2)',
+            'For those that do, turn the losses into money, using A and B',
+            'Add that amount to the purchase price to get the total cost',
             'Award to the offer with the lowest total cost',
           ],
           why: 'Tier 2 is the floor. Then you price the losses with A and B, add them to the purchase price, and the lowest total cost wins.',
         },
         {
-          q: 'Which of these are typical mistakes when offers for transformers are compared? Tick all that apply.',
+          q: 'A colleague compares offers for transformers. He adds the losses to the price: with A those in the core (no-load), with B those from the load. Which things are then mistakes? Select all that apply.',
           kind: 'all',
-          options: ['Awarding on the purchase price alone', 'Pricing the no-load loss over the 8,760 hours of a year', 'Using an A value nobody has updated since energy was cheap', 'Testing the ranking at a second energy price', 'Setting B as high as A, so load losses count too much'],
+          options: ['Awarding on the purchase price alone', 'Pricing the no-load loss over the 8,760 hours of a year', 'Using an A value nobody has updated since energy was cheap', 'Checking whether the winner also wins at a higher or lower energy price', 'Setting B as high as A, so load losses count too much'],
           answers: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much'],
           why: 'A price-only award, an old A value and a B as high as A are the typical mistakes. Pricing the no-load loss over the whole year is correct, and testing the ranking at a second energy price is good practice.',
         },
@@ -627,7 +627,7 @@ export default {
           why: 'It moves the voltage of the whole station up or down; a difference between cables needs cable work or a new station.',
         },
         {
-          q: 'Match each remedy to what it does.',
+          q: 'Customers at the end of a long street cable get the wrong voltage. You put four remedies side by side. What does each remedy do?',
           kind: 'match',
           pairs: [
             ['Heavier or extra LV cable', 'Lowers the resistance of the route'],
@@ -653,7 +653,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A colleague proposes putting all inverters on a long LV cable full of solar panels on Q(U) control instead of reinforcing the cable. What is the best reply?',
+          q: 'On a long low-voltage cable full of solar panels the voltage gets too high. A colleague does not want to reinforce, but to have all inverters absorb reactive power as voltage rises (Q(U) control). What is the best reply?',
           kind: 'best',
           options: ['It damps part of the rise, but on LV cables reactive power helps little; check first', 'Do it now and see after one summer whether the voltage stayed in the band', 'Don’t: inverters are not allowed to absorb reactive power at low voltage', 'Set the station’s tap changer two steps lower instead'],
           answer: 'It damps part of the rise, but on LV cables reactive power helps little; check first',
@@ -783,7 +783,7 @@ export default {
           why: 'The dial shows the oil. The winding under load is hotter than the oil around it, and its hottest point sets how fast the paper ages.',
         },
         {
-          q: 'Which gas in DGA points to arcing?',
+          q: 'A sample of the oil in a transformer is tested for the gases dissolved in it. Which gas points to arcing?',
           options: ['Carbon dioxide', 'Oxygen', 'Nitrogen', 'Acetylene'],
           answer: 'Acetylene',
           why: 'Acetylene forms at the very high temperatures of an arc.',
@@ -808,7 +808,7 @@ export default {
           why: 'Heat pumps, solar panels and electric cars change the load profile, so stations run hotter for longer on winter evenings and sunny summer afternoons. The slow warming of the oil helps rather than hurts, and a larger transformer would run cooler, not hotter.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'An engineer explains how fast a transformer ages and uses four terms. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Insulation paper', 'Cellulose around the windings that heat slowly breaks down'],
@@ -854,7 +854,7 @@ export default {
       title: 'How far can you load a transformer?',
       pre: [
         {
-          q: 'A transformer runs at 120% of its rating for two hours on a cold evening and at 60% the rest of the day. What does the IEC loading guide say about that?',
+          q: 'A transformer runs at 120% of its rating for two hours on a cold evening and at 60% the rest of the day. What does the international loading guide from IEC say about that?',
           options: ['It can be fine if the hot spot stays within limits', 'No: 100% of the rating is a hard limit, even briefly', 'It is fine, as long as the oil is fresh', 'Units under ten years old may do that'],
           answer: 'It can be fine if the hot spot stays within limits',
           why: 'IEC 60076-7 allows loading above the rating as long as the hot spot, the top oil and the daily ageing stay within limits. A cold evening helps.',
@@ -939,14 +939,14 @@ export default {
       said: 'What engineers say: “It peaks at 115%, but only for three hours on cold evenings. On ageing it’s fine; watch it in a summer heatwave.”',
       recall: [
         {
-          q: 'A transformer runs a few hours a day at a hot spot well above 98 °C and the rest of the day well below it. How do you judge that day?',
+          q: 'The hottest point in a transformer (the hot spot) is well above 98 °C for a few hours a day and well below it for the rest. How do you work out how much the paper ages that day?',
           options: ['Read the top-oil temperature at noon and use that for the whole day', 'Take the highest hot spot of the day and use its ageing rate for the whole day', 'Average the two temperatures and ignore how long the hot period lasted', 'Add up the ageing rate times hours per period and compare with 24 normal hours'],
           answer: 'Add up the ageing rate times hours per period and compare with 24 normal hours',
           hint: 'A hot hour and a cool hour do not wear the paper equally. How could you still get one figure for the whole day?',
           why: 'The guide sums rate × hours per period. A short hot period can be paid for by a long cool one, so the day total can end below or above 24 normal hours.',
         },
         {
-          q: 'Besides the hot spot, what else does the loading guide limit for normal cyclic loading of a distribution transformer?',
+          q: 'A transformer in a neighbourhood is loaded heavily for a few hours every day, which is normal. The loading guide then limits the hottest point in the winding. What else does it limit?',
           options: ['Nothing else: current and oil temperature are free', 'The age of the unit and the number of tap changes a year', 'The load current, up to 1.5 times rated, and the top-oil temperature', 'The ambient temperature and the humidity in the kiosk'],
           answer: 'The load current, up to 1.5 times rated, and the top-oil temperature',
           hint: 'The guide sets limits on more than one value.',
@@ -965,7 +965,7 @@ export default {
           why: 'At these temperatures moisture in the paper can form gas bubbles, which weaken the insulation at once.',
         },
         {
-          q: 'Match each value of the loading guide to what it stands for.',
+          q: 'The guide for loading transformers gives four limit values; the hot spot is the hottest point of the winding. What does each value mean?',
           kind: 'match',
           pairs: [
             ['98 °C hot spot', 'Design value at rated load, ageing rate 1'],
@@ -1111,7 +1111,7 @@ export default {
       said: 'What engineers say: “It’s T3 in the triangle: hot metal, not an arc. Ethylene up seventy percent in six months, so we sample monthly now.”',
       recall: [
         {
-          q: 'A point in the Duval triangle has methane 85%, ethylene 13% and acetylene 2% of their sum. Which fault zone is that?',
+          q: 'There are gases in the oil of a transformer. Of methane, ethylene and acetylene together, 85% is methane, 13% ethylene and 2% acetylene. The Duval triangle reads the fault type from this. Which type is this?',
           options: ['Partial discharge, zone PD', 'High-energy arcing, zone D2', 'Overheating below 300 °C, zone T1', 'Overheating above 700 °C, zone T3'],
           answer: 'Overheating below 300 °C, zone T1',
           why: 'Mostly methane with little ethylene and almost no acetylene is the zone of low-temperature overheating, T1; arcing would show a large share of acetylene.',
@@ -1148,20 +1148,20 @@ export default {
           why: 'Each key gas points to one kind of fault, so the mix of gases tells you what is going on. Acetylene, for arcing, completes the set.',
         },
         {
-          q: 'Put the steps in order for a transformer whose gas level is rising.',
+          q: 'A gas in the oil of a transformer is rising. You find out what is going on and what to do. Put the steps in a sensible order.',
           kind: 'order',
           items: [
-            'Compare the levels with typical values and the trend between samples',
-            'Plot the gas shares in the Duval triangle to see the fault type',
-            'Check recent events, such as a nearby short circuit or tap-changer service',
-            'Decide on monthly sampling, an online monitor or an inspection',
+            'Compare the values with what is usual and with earlier samples',
+            'Use the Duval triangle to find which fault type fits those raised gases',
+            'Check whether something recent, such as a nearby short circuit, explains that fault type',
+            'With all this, decide on more sampling, continuous monitoring or inspection',
           ],
           why: 'One value says little: you read levels and trend first, then the type of fault, then the history that might explain it, and only then decide what to do.',
         },
       ],
       practice: [
         {
-          q: 'A 40-year-old transformer has clean gas values, but the furan analysis points to a DP of about 250. What is the best conclusion for the asset manager?',
+          q: 'A 40-year-old transformer has clean gas values in its oil. But another test (furans) points to a DP of about 250 for the paper; new paper is above 1,000. What do you conclude?',
           options: ['Keep sampling once a year: without rising gases nothing is wrong yet', 'The paper is nearly worn out: plan replacement and limit heavy loading', 'Dry the oil, and the paper will recover by itself over the years', 'Rely on the Duval triangle, because furans say little about remaining life'],
           answer: 'The paper is nearly worn out: plan replacement and limit heavy loading',
           why: 'A DP around 250 is close to the end, around 200, where paper turns brittle. Gases speak about active faults, not about how far the paper has broken down. Drying the oil slows ageing, but does not make the chains in the paper long again.',
@@ -1298,14 +1298,14 @@ export default {
           why: 'Only a comparison with real failures shows how often units with a given score actually fail.',
         },
         {
-          q: 'An old transformer is lightly loaded; a younger one in another station runs hot every evening. What is a swap?',
+          q: 'An old transformer runs hot every evening. A younger one, in another station, is lightly loaded. A colleague suggests a swap. What does that mean?',
           hint: 'The two differ in age and in how hard they work. How could that difference be put to use?',
-          options: ['Replacing both units with one larger unit', 'Selling the old unit back to its manufacturer', 'Switching both stations onto one shared ring', 'Exchanging them so the old one runs cooler'],
-          answer: 'Exchanging them so the old one runs cooler',
+          options: ['Replacing both units with one larger unit', 'Selling the old unit back to its manufacturer', 'Switching both stations onto one shared ring', 'Exchanging their places, so the old one runs cooler'],
+          answer: 'Exchanging their places, so the old one runs cooler',
           why: 'The old unit moves to the light load and ages slowly; the younger one takes the heavy load.',
         },
         {
-          q: 'Match each name to what it is.',
+          q: 'You read a plan for replacing transformers and come across four names. What is what?',
           kind: 'match',
           pairs: [
             ['Health index', 'Score that ranks which units are most likely to fail soon'],
@@ -1316,7 +1316,7 @@ export default {
           why: 'The index ranks units, CNAIM is the common British way to compute it, NTA 8120 frames asset management in the Netherlands, and Nestor gives the fleet-wide failure numbers to calibrate against.',
         },
         {
-          q: 'Which of these are ways to use the index beyond replace or keep? Tick all that apply.',
+          q: 'A grid operator gives each transformer a score for how likely it is to fail soon (health index). What can you do with it besides replacing or keeping? Select all that apply.',
           kind: 'all',
           options: ['Ordering a new unit for any transformer with a score above 5', 'Swapping a heavily loaded unit with a lightly loaded one', 'Dropping the load data from the index, because the index already has age', 'Replacing the oldest units first where a street needs reinforcement', 'Refurbishing a large substation transformer: dry the oil, renew gaskets'],
           answers: ['Swapping a heavily loaded unit with a lightly loaded one', 'Replacing the oldest units first where a street needs reinforcement', 'Refurbishing a large substation transformer: dry the oil, renew gaskets'],
@@ -1798,7 +1798,7 @@ export default {
       said: 'What engineers say: “The monitor puts the PD at 660 metres. There’s a 2008 joint at 650. That’s our candidate; we cut it out before it goes.”',
       recall: [
         {
-          q: 'On a cable with PD sensors at both ends, a discharge pulse reaches end A earlier than end B. What does that tell you?',
+          q: 'At both ends of a cable sits a sensor that picks up small discharges in the insulation. A pulse reaches end A earlier than end B. What does that tell you?',
           options: ['The source is nearer end B, the last end to hear it', 'The source is nearer end A, the more so the bigger the gap', 'The source is halfway and the gap is a measurement error', 'The pulse is a switching transient, not a discharge'],
           answer: 'The source is nearer end A, the more so the bigger the gap',
           why: 'A discharge sends a pulse both ways, and the end that hears it first is the nearest. A bigger time difference puts the source closer to end A.',
@@ -1824,7 +1824,7 @@ export default {
           why: 'The raised test voltage stresses the insulation; a joint near its end may break down during the test.',
         },
         {
-          q: 'Match each test to what it tells you.',
+          q: 'You want to know what state an old medium-voltage cable is still in. What does each test tell you or do?',
           kind: 'match',
           pairs: [
             ['Partial discharge test', 'Finds and locates single weak spots'],
@@ -1835,14 +1835,14 @@ export default {
           why: 'PD finds single weak spots and tan delta judges the whole insulation. VLF is the way to energise a long cable offline, and online monitoring listens during service.',
         },
         {
-          q: 'Put the steps of an offline cable test in order.',
+          q: 'A test crew is going to test a medium-voltage cable that has been taken out of service for it. Put the steps in order.',
           kind: 'order',
           items: [
             'Ask the person in control of the installation (IV) for permission',
-            'Disconnect the dead, earthed cable from the ring main unit',
+            'Disconnect the dead, earthed cable from the switchgear in the station (ring main unit)',
             'Tell the control room that the test voltage is about to go on',
             'Put the test voltage on from the test van',
-            'Read the PD and tan delta results from the test',
+            'Read off what the test says about discharges and the insulation',
           ],
           why: 'Nothing starts without permission from the IV. Then the cable is disconnected, the control room hears it just before the test voltage goes on, and the PD and tan delta results come out of the test itself.',
         },
@@ -1987,10 +1987,10 @@ export default {
           why: 'The temperature rise grows with the square of the current, and 0.7 squared is about 0.5, so 70% of the current gives about half the rise.',
         },
         {
-          q: 'A heavily loaded cable lies in sand. In a long dry summer drying out occurs around the cable. What is that?',
+          q: 'A heavily loaded cable lies in sand. After a long dry summer it is mainly the soil close around the cable that has dried out. Why is that?',
           hint: 'The word is the clue: what gets dry, and what in this spot could make it so?',
-          options: ['Moisture leaving the cable’s own insulation', 'Heat pushing moisture away from the cable', 'Water draining off after the trench is filled', 'Oil leaking out of an old PILC cable'],
-          answer: 'Heat pushing moisture away from the cable',
+          options: ['Moisture leaves the cable’s own insulation', 'The warm cable pushes the moisture away', 'Water drains off after the trench is filled', 'Oil from an old PILC cable drives out the water'],
+          answer: 'The warm cable pushes the moisture away',
           why: 'The dried soil conducts heat worse, so the cable gets hotter still.',
         },
         {
@@ -2001,7 +2001,7 @@ export default {
           why: 'An optical fibre along the cable measures temperature along its whole length, so the real hot spot is known.',
         },
         {
-          q: 'Match each factor to its effect on a cable’s rating.',
+          q: 'You want to know how much current a cable route may carry. What does each of these things mean for that?',
           kind: 'match',
           pairs: [
             ['Dry sandy soil', 'Conducts heat badly, so a lower rating'],
@@ -2014,7 +2014,7 @@ export default {
         {
           q: 'Complete the sentence.',
           kind: 'gap',
-          text: 'The ___ metre sets the rating of the whole route.',
+          text: 'The ___ metre of a cable sets how much current the whole route may carry.',
           accept: ['weakest'],
           choices: ['weakest', 'oldest', 'newest', 'longest'],
           why: 'The hottest stretch limits the route: one dry stretch, a crossing or a heat pipe lowers the rating of the whole route.',
@@ -2179,7 +2179,7 @@ export default {
           why: 'The customer requests, the operator checks capacity, designs the route, prepares the work with permits and materials, and then the crew executes it.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A customer is waiting for a large new connection and asks what the terms and numbers of weeks mean. What goes with what?',
           kind: 'match',
           pairs: [
             ['Connection term', 'The time the operator has to deliver'],
@@ -2334,7 +2334,7 @@ export default {
           why: 'Each exception brings back custom design and stock problems.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A grid operator is moving to standard distribution substations. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Prefab kiosk', 'Small concrete or steel housing built as a standard type'],
@@ -2516,7 +2516,7 @@ export default {
           why: 'The specification comes first and is aligned so suppliers can build in series. The tender awards on more than price, the framework agreement sets the orders, and the factory tests come before the unit leaves.',
         },
         {
-          q: 'Match each test to what it is.',
+          q: 'When buying transformers you hear these terms about testing. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Routine test', 'Done on each unit in the factory, such as losses and ratio'],
@@ -2676,7 +2676,7 @@ export default {
           why: 'Its fire point is above 300 °C and it breaks down in soil, which lowers fire and pollution risk.',
         },
         {
-          q: 'Match each measure to how it helps the build-out.',
+          q: 'A grid operator has to build many substations and connections in a short time. How does each measure help?',
           kind: 'match',
           pairs: [
             ['Standard stations and connections', 'Less engineering per job'],
@@ -2687,9 +2687,9 @@ export default {
           why: 'Capacity is the real limit, so each measure attacks one part of it: less engineering, steadier supply, less work on site and more crews.',
         },
         {
-          q: 'Which of these are real risks in the debate on speed against quality? Tick all that apply.',
+          q: 'A grid operator doubts whether to expand its grid faster or to wait for more certainty first. Which statements about the risks are true? Select all that apply.',
           kind: 'all',
-          options: ['Fast building with less experienced crews may create later failures', 'Bundling removes the need for permits and approvals', 'A replacement wave smooths itself out over the years', 'Waiting for firm requests can leave new congestion', 'Standard designs make training of technicians unnecessary'],
+          options: ['Fast building with less experienced crews may create later failures', 'Combining jobs removes the need for permits and approvals', 'A replacement wave smooths itself out over the years', 'Waiting for firm requests can leave new congestion', 'Standard designs make training of technicians unnecessary'],
           answers: ['Fast building with less experienced crews may create later failures', 'Waiting for firm requests can leave new congestion'],
           why: 'Building fast with less experienced crews can create tomorrow’s failures, and waiting for firm requests can cause new congestion. Bundling does not remove permits, the wave does not smooth itself, and standards do not replace training.',
         },
