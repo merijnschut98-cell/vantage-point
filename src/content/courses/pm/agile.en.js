@@ -131,7 +131,7 @@ export default {
         },
         {
           lintOk: 'Clashing with a fixed budget is a common mix-up between waterfall and agile; the lesson names learning too late.',
-          q: 'What is the biggest risk of the waterfall approach for software?',
+          q: 'A company has software made by the waterfall approach: fixed phases one after the other, from all requirements on paper to delivery. What is the biggest risk of that approach?',
           options: [
             'You learn late that it is the wrong thing, when change is costly',
             'Users see working pieces too early and their comments slow the team down',
@@ -139,11 +139,11 @@ export default {
             'It cannot be combined with a fixed budget or a fixed end date',
           ],
           answer: 'You learn late that it is the wrong thing, when change is costly',
-          why: 'Users often only know what they want when they see something. In a waterfall they see it at the end.',
+          why: 'Users often only know what they want when they see something. In a waterfall they see it at the end. By then everything has been built, and a different choice costs a lot of work.',
         },
         {
           lintOk: '5S is a real Lean idea every Lean consultant knows, also repeated on a schedule; it is not a short learning loop.',
-          q: 'Which Lean idea most resembles an agile iteration?',
+          q: 'An agile team builds software in short rounds, iterations. After each round it shows users something that works. Which idea from Lean does such a round resemble most?',
           options: [
             'A 5S audit: sorting and tidying the workplace',
             'Takt time: producing at the pace of demand',
@@ -338,7 +338,7 @@ export default {
           why: 'Principle 7. Something users can use now says more than any percentage on paper.',
         },
         {
-          q: 'A team wants to build an extra feature just to be safe, though nobody asked for it. Which principle argues against that?',
+          q: 'A software team wants to build an extra feature just to be safe, though nobody asked for it. A colleague points to the principles behind agile working. Which principle argues against that extra feature?',
           options: [
             'Simplicity: maximising the work not done',
             'Sustainable pace: no structural overtime',
@@ -362,7 +362,7 @@ export default {
           why: 'Like interest on a loan: the longer you leave it, the more every next change costs.',
         },
         {
-          q: 'A team only meets its sprints by working overtime on Friday evenings. What is the most sensible measure?',
+          q: 'A software team plans its work in two-week rounds, sprints. It only gets that work done with overtime on Friday evenings. What is the most sensible measure?',
           options: [
             'Plan less work per sprint, so the pace can be kept up',
             'Put the overtime evening in the roster so it becomes structural',
@@ -370,7 +370,7 @@ export default {
             'Add an extra meeting to follow the progress',
           ],
           answer: 'Plan less work per sprint, so the pace can be kept up',
-          why: 'Sustainable pace (principle 8) means planning on what the team can really do. Structural overtime points to too much work, not too little effort.',
+          why: 'If it keeps taking overtime, there is too much work in the round. Effort is not the problem. Agile working asks for a sustainable pace (principle 8): planning on what the team can really do.',
         },
         {
           kind: 'all',
@@ -604,7 +604,7 @@ export default {
           why: 'In kaizen you set down the best way of working and improve it. A software team makes something different each time, so there is less to set down. That is why its look back (retrospective) is more often about working together and agreements. The idea is the same: a little better each time.',
         },
         {
-          q: 'A software team only starts new work when there is room. Which Lean idea is that?',
+          q: 'A software team only takes a new job once another one is finished, even though a pile of wishes is waiting. Which idea from Lean is that?',
           options: [
             'Pull: the next step pulls work when there is room',
             'Push: pushing work into the chain as soon as it arrives',
@@ -833,20 +833,20 @@ export default {
           why: 'Agile working is about hearing early what users think and then adjusting. Here that does not happen for a year. The meetings and the board are there, but they change nothing about the product.',
         },
         {
-          q: 'A manufacturer develops products with a stage-gate process and wants to fit software iterations into it. Which description fits that process?',
+          q: 'A manufacturer develops new machines with a stage-gate process. Now they will contain software too, which a team builds in short rounds. Management keeps its own process. How does a stage-gate process work?',
           hint: 'The company ran this process before any software came into it. Which options would still make sense then?',
           options: [
-            'A four-week sprint with a fixed scope',
-            'A test approach that checks software in stages',
-            'Phases with a go/no-go decision at each gate',
-            'A contract type that pays the supplier per stage',
+            'In rounds of four weeks, with the contents fixed in advance',
+            'With tests that check the software step by step',
+            'In phases, with a go-or-stop decision after each phase',
+            'With a contract that pays the supplier per phase',
           ],
-          answer: 'Phases with a go/no-go decision at each gate',
+          answer: 'In phases, with a go-or-stop decision after each phase',
           why: 'At each gate someone checks whether the project still makes sense before more money goes in. That suits products with expensive moulds and machines. Within a phase the software team can simply work in short rounds.',
         },
         {
           lintOk: 'Asking about Scrum or Kanban and the tool is what many ask first; the lesson says to ask about the contract.',
-          q: 'A supplier wants to work agile for a fixed price and a fixed scope. What is the best question?',
+          q: 'A supplier wants to make software the agile way: in short rounds, with wishes changing along the way. Yet it offers a fixed price for a fixed scope, so a fixed list of what you get. What is the best question to ask?',
           options: [
             '“Can you do it cheaper if we drop the documentation from the scope?”',
             '“How many developers will you put on this scope, and how senior?”',
@@ -854,7 +854,7 @@ export default {
             '“What does the contract say when the scope changes?”',
           ],
           answer: '“What does the contract say when the scope changes?”',
-          why: 'Fixed scope and moving scope clash. The contract decides who then pays and decides.',
+          why: 'A fixed list and changing wishes will clash sooner or later. The contract then settles who decides and who pays for the extra work, so you want to know that beforehand. Asking about people or tools is useful, but does not solve that clash.',
         },
         {
           kind: 'order',
@@ -1278,7 +1278,7 @@ export default {
           why: '14 working days × 15 minutes = 210 minutes, or 3.5 hours per person. For six Developers that is 21 hours. The Daily Scrum is held on working days, so the holiday does not count.',
         },
         {
-          q: 'A Scrum Team plans at the start of each round. For a two-week round it sets aside at most 4 hours, in proportion to the limit in the Scrum Guide. What is that limit for a one-month round?',
+          q: 'A Scrum Team works in one-month rounds and plans the work together at the start of each round. Last time that planning ran well over. How long may it take at most, according to the Scrum Guide?',
           options: [
             '1 hour',
             '4 hours',
@@ -1286,10 +1286,10 @@ export default {
             '2 days',
           ],
           answer: '8 hours',
-          why: 'A month is about twice as long as two weeks, so planning may take twice as long too: 8 hours. It is a limit, not a target. Without one a team keeps talking about details it can only find out while doing the work.',
+          why: 'The Scrum Guide sets the limit at eight hours for a one-month round. If the round is shorter, the planning is usually shorter too. It is a limit, not a target. Without one a team keeps talking about details it can only find out while doing the work.',
         },
         {
-          q: 'What is the Sprint Review?',
+          q: 'A Scrum Team builds software in short rounds. At the end of each round it holds a Sprint Review. What happens there?',
           hint: 'Ask what is being looked at, and who can learn something from it.',
           options: [
             'An appraisal in which the manager reviews the Developers’ output for the sprint',
@@ -1298,7 +1298,7 @@ export default {
             'A slide presentation on progress, percentages and budget',
           ],
           answer: 'A working session with stakeholders on what is done and what comes next',
-          why: 'By the Guide a working session, and explicitly not a gate to releasing value.',
+          why: 'Users and the client see what works and join in deciding what brings the most now. That way the team adjusts in time. A slide show does not get you such reactions. It is not a gate either: by the Scrum Guide, something that is done may go live earlier.',
         },
         {
           q: 'A Scrum Team is planning the next two weeks. The Product Owner has said which wishes matter most. Who decides how many of them the team takes on this round?',
@@ -1556,7 +1556,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the artefacts in the order work moves through them.',
+          q: 'A Scrum Team builds an app in short rounds, sprints. A user’s wish ends up in three places one after the other, in Scrum the artefacts. Put them in the order in which the work moves through them.',
           items: [
             'Product Backlog: the ordered list of everything that could improve the product',
             'Sprint Backlog: the work chosen for this sprint',
@@ -1986,7 +1986,7 @@ export default {
           why: 'A card does not hold what someone really means. It reminds you to talk about it. In that conversation you hear the details, and you agree how you will be able to tell that it works. Here the colleague skips the last two.',
         },
         {
-          q: 'What are acceptance criteria?',
+          q: 'A team writes a user’s wish on a card: a user story. Before it starts building, it also agrees acceptance criteria. What are those?',
           options: [
             'The customer’s signature under the contract for the story',
             'The hours budget the team agreed for the story',
@@ -1994,7 +1994,7 @@ export default {
             'The place of the story in the backlog order',
           ],
           answer: 'Concrete, testable conditions a story must meet',
-          why: 'They make clear when the story is done, before the team starts.',
+          why: 'They make clear when the story is done, before the team starts. Without those conditions the builder thinks the job is finished while the user still misses something. How many hours it takes or what comes first is not in them.',
         },
         {
           q: 'What is an epic?',
@@ -2223,7 +2223,7 @@ export default {
         },
         {
           lintOk: 'Letting the budget holder size work is common in firms; the Guide puts it with the Developers.',
-          q: 'Who sizes backlog items according to the Scrum Guide?',
+          q: 'A Scrum Team has a list of wishes for its product. Each wish needs a note of how big the work is. Who estimates that according to the Scrum Guide?',
           options: [
             'The Product Owner, who knows the value',
             'The Scrum Master, who guards the process',
@@ -2315,7 +2315,7 @@ export default {
       title: 'Story points, planning poker and velocity',
       pre: [
         {
-          q: 'A team estimates stories in story points. What do the points measure?',
+          q: 'A software team gives the wishes on its list (stories) a number of story points: 1, 2, 3, 5, 8 and so on. What do those points measure?',
           hint: 'A team gives points before it knows the hours. What can it already judge then?',
           options: [
             'Hours of work per person, rounded up to whole days',
@@ -2419,7 +2419,7 @@ export default {
       said: 'What you hear from managers: “Team B does 40 points a sprint and team A only 25. What is team A doing wrong?”',
       recall: [
         {
-          q: 'A team finishes 35, 43, 19 and 39 points in four sprints. In the third sprint it also started a story of 8 points that was not finished. What is its average velocity, in points per sprint?',
+          q: 'A team finishes 35, 43, 19 and 39 points in four sprints (rounds). In the third sprint it also started a job of 8 points that was not finished. What is its average pace (velocity), in points per sprint?',
           options: [
             '36',
             '34',
@@ -2453,16 +2453,16 @@ export default {
           why: 'A gap that big means one of the two knows something or has forgotten something. One may know of a tricky link, the other of an existing solution. If you take the average, you never hear it. After the explanation everyone estimates with the same knowledge.',
         },
         {
-          q: 'Why can’t you compare the story points of two teams?',
+          q: 'Teams give their jobs points for how big they are (story points). Team A makes 30 points a round, team B 50. So a manager wants to know why A is lagging behind. What do you say?',
           hint: 'Compare it with hours or metres: what fixes how big one point is?',
           options: [
-            'Points are calibrated per team: one team’s 5 is not another’s',
-            'Story points are confidential and meant for the team itself',
-            'One team works longer hours, so the comparison is unfair',
-            'You can, as long as both teams have sprints of equal length',
+            '“You cannot tell from this: a 5 in A need not be a 5 in B.”',
+            '“Those points are confidential: they are meant for the team itself.”',
+            '“Team B works longer hours, so this comparison is unfair.”',
+            '“That is right, as long as both teams have rounds of equal length.”',
           ],
-          answer: 'Points are calibrated per team: one team’s 5 is not another’s',
-          why: 'Each team calibrates its points on its own work. Comparing mostly leads to more generous estimates.',
+          answer: '“You cannot tell from this: a 5 in A need not be a 5 in B.”',
+          why: 'Each team decides for itself how big a point is, based on its own work. So with 50 points B may do as much as A, or less. If you compare teams this way, they mostly start estimating more generously.',
         },
         {
           kind: 'match',
@@ -2703,7 +2703,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A steering committee wants a date from your team. Which questions make you credible? Select all that apply.',
+          q: 'A steering committee wants to hear from your team when the project will be done. Your team names a date. Which questions do you answer along with it, so that the date is credible? Select all that apply.',
           options: [
             'What data is this date based on?',
             'With what percentage of certainty is this date given?',
@@ -2716,7 +2716,7 @@ export default {
             'With what percentage of certainty is this date given?',
             'When do we update the forecast?',
           ],
-          why: 'Credible means asking for the source, the certainty and the update. Steering on points per person, or naming the date people hope to hear, gives false certainty.',
+          why: 'This way the committee sees where the date comes from, how certain it is and when it will get a better one. Points per person say nothing about when it is done. Naming what others hope to hear gives false certainty.',
         },
       ],
       practice: [
@@ -3164,15 +3164,15 @@ export default {
           why: 'When the step is full, you start nothing new. That makes the board a pull system. A limit can also be set on the whole system instead of per step.',
         },
         {
-          q: 'The review column is full and you have finished designing. What do you do?',
+          q: 'A team agrees how many cards may sit in each column of its board at once (a WIP limit). The “review” column is full. You have just finished a design. What do you do?',
           options: [
-            'Pick a new item from the backlog to keep busy',
+            'Take a new job from the list to keep busy',
             'Raise the WIP limit for design by one',
-            'Wait at your desk until review pulls your item',
-            'Help with review, so an item gets done',
+            'Wait at your desk until there is room in review again',
+            'Help with review, so a job gets finished there',
           ],
-          answer: 'Help with review, so an item gets done',
-          why: 'Swarming: finishing together instead of starting something new. That way something gets done sooner. Kanban teams have a line for it: stop starting, start finishing.',
+          answer: 'Help with review, so a job gets finished there',
+          why: 'If you start something new, the pile before review only grows. If you help, something gets done and there is room again. Finishing one job together is called swarming. Kanban teams say: stop starting, start finishing.',
         },
         {
           q: 'Work in a team goes through three steps: design, build, test. At most three jobs may sit in each step at once. How does that limit help you see which step is too slow?',
@@ -3522,7 +3522,7 @@ export default {
       pre: [
         {
           lintOk: 'Staying the same or rising in proportion are the two intuitions without queueing knowledge; the lesson shows the steep curve.',
-          q: 'A manager wants his PLC programmers 100% busy, so not a minute is lost. According to queueing theory, what happens to the waiting time for new work?',
+          q: 'A manager wants to book his programmers for 100%, so that not a minute is lost. New work comes in irregularly, and some jobs take longer than others. What happens to the waiting time for new work?',
           options: [
             'It gets shorter, because nobody is ever idle',
             'It rises sharply, faster the closer to 100%',
@@ -3530,7 +3530,7 @@ export default {
             'It rises in proportion: 10% busier is 10% longer',
           ],
           answer: 'It rises sharply, faster the closer to 100%',
-          why: 'With variation in arrivals and work, waiting time grows faster and faster as utilisation approaches 100%.',
+          why: 'If a job runs over or three come in at once, there is no room to absorb it, so the queue grows. The fuller the week, the faster that goes. This comes from queueing theory. You see the same on a full motorway.',
         },
       ],
       parts: [
@@ -3638,7 +3638,7 @@ export default {
           why: 'Utilisation is 35 / 40 = 0.875. The factor is 0.875 / (1 − 0.875) = 0.875 / 0.125 = 7.',
         },
         {
-          q: 'Your team draws up a service level expectation for the steering committee from its own data. Which description fits it?',
+          q: 'A steering committee wants to know how long a job takes in your team. From your own figures you make a “service level expectation” for that. Which description fits it?',
           hint: 'Read the name word by word: what is the committee told it may expect, and about what?',
           options: [
             'A contract with penalty clauses for a late item',

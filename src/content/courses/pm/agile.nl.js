@@ -131,7 +131,7 @@ export default {
         },
         {
           lintOk: 'Niet te combineren met een vast budget is een gangbare verwarring tussen waterval en agile; de les noemt het late ontdekken.',
-          q: 'Wat is het grootste risico van de watervalaanpak bij software?',
+          q: 'Een bedrijf laat software maken volgens de waterval: vaste fases na elkaar, van alle eisen op papier tot opleveren. Wat is het grootste risico van die aanpak?',
           options: [
             'Je merkt pas laat dat het het verkeerde is, als veranderen duur is',
             'Gebruikers zien te vroeg werkende stukken en hun commentaar remt het team af',
@@ -139,11 +139,11 @@ export default {
             'Het is niet te combineren met een vast budget of een vaste einddatum',
           ],
           answer: 'Je merkt pas laat dat het het verkeerde is, als veranderen duur is',
-          why: 'Gebruikers weten vaak pas wat ze willen als ze iets zien. In een waterval zien ze het pas aan het eind.',
+          why: 'Gebruikers weten vaak pas wat ze willen als ze iets zien. In een waterval zien ze het pas aan het eind. Dan is alles al gebouwd, en kost een andere keuze veel werk.',
         },
         {
           lintOk: '5S is een echt Lean-idee dat elke Lean-consultant kent, ook met een vaste herhaling; een korte leerlus is het niet.',
-          q: 'Welk Lean-idee lijkt het meest op een agile iteratie?',
+          q: 'Een agile team bouwt software in korte rondes, iteraties. Na elke ronde laat het gebruikers iets werkends zien. Op welk idee uit Lean lijkt zo’n ronde het meest?',
           options: [
             'Een 5S-audit: de werkplek sorteren en opruimen',
             'Takttijd: werken in het ritme van de vraag',
@@ -155,7 +155,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke uitspraken over agile en plannen kloppen? Vink alle juiste aan.',
+          q: 'Welke uitspraken over agile en plannen kloppen? Kies alle juiste antwoorden.',
           options: [
             'Agile betekent dat een plan niet meer nodig is',
             'Agile teams plannen vaak, in kleine stukken',
@@ -338,7 +338,7 @@ export default {
           why: 'Principe 7. Iets wat gebruikers nu kunnen gebruiken zegt meer dan elk percentage op papier.',
         },
         {
-          q: 'Een team wil voor de zekerheid een extra functie bouwen die niemand heeft gevraagd. Welk principe pleit daartegen?',
+          q: 'Een softwareteam wil voor de zekerheid een extra functie bouwen die niemand heeft gevraagd. Een collega wijst op de principes achter agile werken. Welk principe pleit tegen die extra functie?',
           options: [
             'Eenvoud: zo veel mogelijk werk níet doen',
             'Duurzaam tempo: geen structureel overwerk',
@@ -362,7 +362,7 @@ export default {
           why: 'Net als rente op een lening: hoe langer je het laat staan, hoe meer elke volgende aanpassing kost.',
         },
         {
-          q: 'Een team haalt zijn sprints alleen met overwerk op vrijdagavond. Wat is de logischste maatregel?',
+          q: 'Een softwareteam plant zijn werk in rondes van twee weken, sprints. Het krijgt dat werk alleen af met overwerk op vrijdagavond. Wat is de logischste maatregel?',
           options: [
             'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
             'De overwerkavond vast inroosteren zodat het structureel wordt',
@@ -370,7 +370,7 @@ export default {
             'Een extra overleg plannen om de voortgang te volgen',
           ],
           answer: 'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
-          why: 'Duurzaam tempo (principe 8) betekent plannen op wat het team echt kan. Structureel overwerk wijst op te veel werk, niet op te weinig inzet.',
+          why: 'Lukt het steeds alleen met overwerk, dan zit er te veel werk in de ronde. Aan inzet ligt het niet. Agile werken vraagt om een duurzaam tempo (principe 8): plannen op wat het team echt kan.',
         },
         {
           kind: 'all',
@@ -604,7 +604,7 @@ export default {
           why: 'Bij kaizen leg je de beste werkwijze vast en verbeter je die. Een softwareteam maakt elke keer iets anders, dus er valt minder vast te leggen. Daarom gaat zijn terugblik (retrospective) vaker over samenwerken en afspraken. Het idee is wel hetzelfde: steeds iets beter.',
         },
         {
-          q: 'Een softwareteam begint pas aan nieuw werk als er ruimte vrij is. Welk Lean-idee is dat?',
+          q: 'Een softwareteam pakt pas een nieuwe klus als er een andere af is, ook al ligt er een stapel wensen te wachten. Welk idee uit Lean is dat?',
           options: [
             'Pull: de volgende stap trekt werk aan als er ruimte is',
             'Push: werk de keten in duwen zodra het binnenkomt',
@@ -833,20 +833,20 @@ export default {
           why: 'Agile werken draait om vroeg horen wat gebruikers ervan vinden en dan bijsturen. Dat gebeurt hier een jaar lang niet. De vergaderingen en het bord zijn er wel, maar ze veranderen niets aan het product.',
         },
         {
-          q: 'Een maakbedrijf ontwikkelt producten volgens een stage-gate-proces en wil er software-iteraties in passen. Welke beschrijving past bij dat proces?',
+          q: 'Een fabrikant ontwikkelt nieuwe machines volgens een stage-gate-proces. Er komt nu ook software in, die een team in korte rondes bouwt. De directie houdt haar eigen proces. Hoe werkt een stage-gate-proces?',
           hint: 'Het bedrijf werkte al zo voordat er software aan te pas kwam. Welke opties zijn dan nog zinvol?',
           options: [
-            'Een sprint van vier weken met een vaste scope',
-            'Een testaanpak die software in fases controleert',
-            'Fases met bij elke poort een go/no-go-besluit',
-            'Een contractvorm die de leverancier per fase betaalt',
+            'In rondes van vier weken met een vaste inhoud',
+            'Met tests die de software stap voor stap controleren',
+            'In fases, met na elke fase een besluit: doorgaan of stoppen',
+            'Met een contract dat de leverancier per fase betaalt',
           ],
-          answer: 'Fases met bij elke poort een go/no-go-besluit',
+          answer: 'In fases, met na elke fase een besluit: doorgaan of stoppen',
           why: 'Bij elke poort (gate) kijkt iemand of het project nog zin heeft voordat er meer geld in gaat. Dat past bij producten met dure mallen en machines. Binnen een fase kan het softwareteam gewoon in korte rondes werken.',
         },
         {
           lintOk: 'Vragen naar Scrum of Kanban en de tool is wat veel mensen eerst doen; de les zegt naar het contract te vragen.',
-          q: 'Een leverancier wil agile werken tegen een vaste prijs voor een vaste scope. Wat is de beste vraag?',
+          q: 'Een leverancier wil software agile maken: in korte rondes, waarbij de wensen onderweg veranderen. Toch biedt hij een vaste prijs voor een vaste scope, dus voor een vaste lijst met wat er komt. Wat is de beste vraag aan hem?',
           options: [
             '“Kan het goedkoper als we de documentatie bij de scope laten vallen?”',
             '“Hoeveel ontwikkelaars zetten jullie in voor deze scope, en hoe ervaren?”',
@@ -854,7 +854,7 @@ export default {
             '“Wat staat er in het contract als de scope verandert?”',
           ],
           answer: '“Wat staat er in het contract als de scope verandert?”',
-          why: 'Vaste scope en beweeglijke scope botsen. Het contract bepaalt wie dan betaalt en beslist.',
+          why: 'Een vaste lijst en wensen die veranderen, botsen vroeg of laat. Dan bepaalt het contract wie beslist en wie het extra werk betaalt, dus dat wil je vooraf weten. Naar mensen of tools vragen is nuttig, maar lost die botsing niet op.',
         },
         {
           kind: 'order',
@@ -870,7 +870,7 @@ export default {
       practice: [
         {
           kind: 'all',
-          q: 'Een fabriek bekijkt vijf klussen. Welke wijzen op een vast plan in plaats van agile? Vink alle juiste aan.',
+          q: 'Een fabriek bekijkt vijf klussen. Welke wijzen op een vast plan in plaats van agile? Kies alle juiste antwoorden.',
           options: [
             'Hetzelfde type besturing wordt in 12 kasten vervangen, de ene na de andere',
             'Niemand weet nog wat de ploegleiders op het nieuwe scherm willen zien',
@@ -1279,7 +1279,7 @@ export default {
           why: '14 werkdagen × 15 minuten = 210 minuten, ofwel 3,5 uur per persoon. Voor zes Developers is dat 21 uur. De Daily Scrum is op werkdagen, dus de feestdag telt niet mee.',
         },
         {
-          q: 'Een Scrum Team plant aan het begin van elke ronde. Voor een ronde van twee weken trekt het hooguit 4 uur uit, naar verhouding van de grens in de Scrum Guide. Hoe hoog is die grens voor een ronde van een maand?',
+          q: 'Een Scrum Team werkt in rondes van een maand en plant aan het begin van elke ronde samen het werk. De vorige keer liep die planning flink uit. Hoelang mag ze volgens de Scrum Guide hooguit duren?',
           options: [
             '1 uur',
             '4 uur',
@@ -1287,10 +1287,10 @@ export default {
             '2 dagen',
           ],
           answer: '8 uur',
-          why: 'Een maand is ongeveer twee keer zo lang als twee weken, dus ook de planning mag twee keer zo lang duren: 8 uur. Het is een grens, geen doel. Zonder grens praat een team door over details die het pas tijdens het werk kan weten.',
+          why: 'De Scrum Guide zet de grens op acht uur bij een ronde van een maand. Is de ronde korter, dan is de planning meestal ook korter. Het is een grens, geen doel. Zonder grens praat een team door over details die het pas tijdens het werk kan weten.',
         },
         {
-          q: 'Wat is de Sprint Review?',
+          q: 'Een Scrum Team bouwt software in korte rondes. Aan het eind van elke ronde houdt het een Sprint Review. Wat gebeurt daar?',
           hint: 'Vraag je af wat er bekeken wordt, en wie daar iets aan heeft.',
           options: [
             'Een beoordeling waarin de manager de output van de Developers over de sprint bespreekt',
@@ -1299,7 +1299,7 @@ export default {
             'Een presentatie met slides over voortgang, percentages en budget',
           ],
           answer: 'Een werksessie met belanghebbenden over wat af is en wat nu komt',
-          why: 'Volgens de Guide een werksessie, en uitdrukkelijk geen poort om iets live te zetten.',
+          why: 'Gebruikers en opdrachtgever zien wat werkt en praten mee over wat nu het meeste oplevert. Zo stuurt het team op tijd bij. Een slideshow geeft zulke reacties niet. Het is ook geen poort: iets wat af is, mag volgens de Scrum Guide al eerder live.',
         },
         {
           q: 'Een Scrum Team plant de komende twee weken. De Product Owner heeft gezegd welke wensen het belangrijkst zijn. Wie bepaalt hoeveel daarvan het team deze ronde oppakt?',
@@ -1557,7 +1557,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet de artefacten in de volgorde waarin werk erdoorheen gaat.',
+          q: 'Een Scrum Team bouwt een app in korte rondes, sprints. Een wens van een gebruiker komt achtereenvolgens op drie plekken terecht, in Scrum de artefacten. Zet ze in de volgorde waarin het werk erdoorheen gaat.',
           items: [
             'Product Backlog: de geordende lijst van alles wat het product beter kan maken',
             'Sprint Backlog: het gekozen werk voor deze sprint',
@@ -1987,7 +1987,7 @@ export default {
           why: 'Op een kaartje past niet wat iemand echt bedoelt. Het herinnert je eraan dat je erover moet praten. In dat gesprek hoor je de details, en je spreekt af waaraan je straks ziet dat het werkt. Hier slaat de collega de laatste twee over.',
         },
         {
-          q: 'Wat zijn acceptatiecriteria?',
+          q: 'Een team schrijft de wens van een gebruiker op een kaartje: een user story. Voordat het gaat bouwen, spreekt het ook acceptatiecriteria af. Wat zijn dat?',
           options: [
             'De handtekening van de klant onder het contract voor de story',
             'Het urenbudget dat het team voor de story afsprak',
@@ -1995,7 +1995,7 @@ export default {
             'De plek van de story in de volgorde van de backlog',
           ],
           answer: 'Concrete, toetsbare voorwaarden waaraan een story moet voldoen',
-          why: 'Ze maken duidelijk wanneer de story af is, nog voordat het team begint.',
+          why: 'Ze maken duidelijk wanneer de story af is, nog voordat het team begint. Zonder die voorwaarden denkt de bouwer dat hij klaar is, terwijl de gebruiker nog iets mist. Hoeveel uren het kost of wat het eerst komt, staat er niet in.',
         },
         {
           q: 'Wat is een epic?',
@@ -2225,7 +2225,7 @@ export default {
         },
         {
           lintOk: 'De manager die het budget draagt laat schatten is in bedrijven gewoon; de Guide legt het bij de Developers.',
-          q: 'Wie schat de grootte van backlog-items volgens de Scrum Guide?',
+          q: 'Een Scrum Team heeft een lijst met wensen voor zijn product. Bij elke wens moet komen te staan hoe groot het werk is. Wie schat dat volgens de Scrum Guide?',
           options: [
             'De Product Owner, die de waarde kent',
             'De Scrum Master, die het proces bewaakt',
@@ -2317,7 +2317,7 @@ export default {
       title: 'Story points, planning poker en velocity',
       pre: [
         {
-          q: 'Een team schat stories in story points. Wat meten die punten?',
+          q: 'Een softwareteam geeft elke wens op zijn lijst (een story) een aantal story points: 1, 2, 3, 5, 8 en zo verder. Wat meten die punten?',
           hint: 'Een team geeft punten voordat het de uren kent. Wat kan het dan al wel inschatten?',
           options: [
             'Uren werk per persoon, afgerond op hele dagen',
@@ -2421,7 +2421,7 @@ export default {
       said: 'Wat je hoort van managers: “Team B haalt 40 punten per sprint en team A maar 25. Wat doet team A fout?”',
       recall: [
         {
-          q: 'Een team maakt in vier sprints 35, 43, 19 en 39 punten af. In de derde sprint begon het ook aan een story van 8 punten die niet afkwam. Wat is de gemiddelde velocity, in punten per sprint?',
+          q: 'Een team maakt in vier sprints (rondes) 35, 43, 19 en 39 punten af. In de derde sprint begon het ook aan een klus van 8 punten die niet afkwam. Wat is zijn gemiddelde tempo (velocity), in punten per sprint?',
           options: [
             '36',
             '34',
@@ -2455,16 +2455,16 @@ export default {
           why: 'Zo’n groot verschil betekent dat een van de twee iets weet of iets vergeet. De een kent misschien een lastige koppeling, de ander een bestaande oplossing. Wie het gemiddelde neemt, hoort dat nooit. Na de uitleg schat iedereen met dezelfde kennis.',
         },
         {
-          q: 'Waarom kun je de story points van twee teams niet vergelijken?',
+          q: 'Teams geven hun klussen punten voor hoe groot ze zijn (story points). Team A haalt 30 punten per ronde, team B 50. Een manager wil daarom weten waarom A zo achterblijft. Wat zeg je?',
           hint: 'Vergelijk met uren of meters: wat legt vast hoe groot één punt is?',
           options: [
-            'Punten zijn per team geijkt: de 5 van het ene team is niet die van het andere',
-            'Story points zijn vertrouwelijk en voor het team zelf bedoeld',
-            'Het ene team werkt langere uren, dus de vergelijking is oneerlijk',
-            'Dat kan wel, zolang beide teams even lange sprints hebben',
+            '“Dat zie je hier niet aan: een 5 bij A hoeft geen 5 bij B te zijn.”',
+            '“Die punten zijn vertrouwelijk: ze zijn voor het team zelf bedoeld.”',
+            '“Team B werkt langere uren, dus deze vergelijking is oneerlijk.”',
+            '“Dat klopt, zolang beide teams even lange rondes hebben.”',
           ],
-          answer: 'Punten zijn per team geijkt: de 5 van het ene team is niet die van het andere',
-          why: 'Elk team ijkt zijn punten op eigen werk. Vergelijken leidt vooral tot ruimer schatten.',
+          answer: '“Dat zie je hier niet aan: een 5 bij A hoeft geen 5 bij B te zijn.”',
+          why: 'Elk team bepaalt zelf hoe groot een punt is, op grond van zijn eigen werk. Met 50 punten kan B dus net zoveel doen als A, of minder. Ga je teams zo vergelijken, dan gaan ze vooral ruimer schatten.',
         },
         {
           kind: 'match',
@@ -2705,7 +2705,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een stuurgroep wil een datum van je team. Welke vragen maken je geloofwaardig? Vink alle juiste aan.',
+          q: 'Een stuurgroep wil van jouw team horen wanneer het project klaar is. Je team noemt een datum. Welke vragen beantwoord je er meteen bij, zodat die datum geloofwaardig is? Kies alle juiste antwoorden.',
           options: [
             'Op welke data is deze datum gebaseerd?',
             'Met hoeveel procent zekerheid is deze datum gegeven?',
@@ -2718,7 +2718,7 @@ export default {
             'Met hoeveel procent zekerheid is deze datum gegeven?',
             'Wanneer werken we de voorspelling bij?',
           ],
-          why: 'Geloofwaardig is vragen naar de bron, de zekerheid en het bijwerken. Sturen op punten per persoon, of de datum noemen die men hoopt te horen, geeft schijnzekerheid.',
+          why: 'Zo ziet de stuurgroep waar de datum vandaan komt, hoe zeker hij is en wanneer ze een betere krijgt. Punten per persoon zeggen niets over wanneer het af is. Wie noemt wat de ander hoopt te horen, geeft schijnzekerheid.',
         },
       ],
       practice: [
@@ -3167,15 +3167,15 @@ export default {
           why: 'Staat de stap vol, dan begin je niets nieuws. Dat maakt het bord een pullsysteem. Een limiet kan ook op het hele systeem staan in plaats van per stap.',
         },
         {
-          q: 'De kolom controle zit vol en jij bent klaar met ontwerpen. Wat doe je?',
+          q: 'Een team spreekt af hoeveel kaarten er tegelijk in elke kolom van zijn bord mogen liggen (een WIP-limiet). De kolom “controle” zit vol. Jij bent net klaar met een ontwerp. Wat doe je?',
           options: [
-            'Een nieuw item van de backlog pakken om bezig te blijven',
+            'Een nieuwe klus van de lijst pakken om bezig te blijven',
             'De WIP-limiet voor ontwerpen met één verhogen',
-            'Aan je bureau wachten tot controle jouw item trekt',
-            'Helpen met controle, zodat er een item afkomt',
+            'Aan je bureau wachten tot er weer plek is bij controle',
+            'Helpen met controle, zodat daar een klus afkomt',
           ],
-          answer: 'Helpen met controle, zodat er een item afkomt',
-          why: 'Swarming: samen afmaken in plaats van nieuw beginnen. Zo komt er sneller iets af. In kanbanteams heet dat: stoppen met beginnen, beginnen met afmaken.',
+          answer: 'Helpen met controle, zodat daar een klus afkomt',
+          why: 'Begin je iets nieuws, dan groeit de stapel voor controle alleen maar. Help je mee, dan komt er iets af en is er weer plek. Samen één klus afmaken heet swarming. Kanbanteams zeggen: stoppen met beginnen, beginnen met afmaken.',
         },
         {
           q: 'Werk gaat bij een team door drie stappen: ontwerpen, bouwen, testen. Per stap mogen er hooguit drie klussen tegelijk liggen. Hoe helpt die grens om te zien welke stap te traag is?',
@@ -3525,7 +3525,7 @@ export default {
       pre: [
         {
           lintOk: 'Gelijk blijven of evenredig meestijgen zijn de twee intuïties van wie wachtrijen niet kent; de les laat de steile curve zien.',
-          q: 'Een manager wil zijn PLC-programmeurs 100% bezet hebben, zodat er geen minuut verloren gaat. Wat gebeurt er volgens de wachtrijtheorie met de wachttijd voor nieuw werk?',
+          q: 'Een manager wil zijn programmeurs voor 100% volplannen, zodat er geen minuut verloren gaat. Nieuw werk komt onregelmatig binnen, en de ene klus duurt langer dan de andere. Wat gebeurt er met de wachttijd voor nieuw werk?',
           options: [
             'Die wordt korter, want niemand staat ooit stil',
             'Die stijgt sterk, harder naarmate je dichter bij 100% komt',
@@ -3533,7 +3533,7 @@ export default {
             'Die stijgt evenredig: 10% drukker is 10% langer wachten',
           ],
           answer: 'Die stijgt sterk, harder naarmate je dichter bij 100% komt',
-          why: 'Bij variatie in aankomst en werk groeit de wachttijd steeds sneller naarmate de bezetting richting 100% gaat.',
+          why: 'Loopt een klus uit of komen er drie tegelijk binnen, dan is er geen ruimte om dat op te vangen, dus groeit de rij. Hoe voller de week, hoe harder dat gaat. Dit komt uit de wachtrijtheorie. Op een volle snelweg zie je hetzelfde.',
         },
       ],
       parts: [
@@ -3641,7 +3641,7 @@ export default {
           why: 'De bezetting is 35 / 40 = 0,875. De factor is 0,875 / (1 − 0,875) = 0,875 / 0,125 = 7.',
         },
         {
-          q: 'Je team stelt uit zijn eigen data een service level expectation op voor de stuurgroep. Welke omschrijving past daarbij?',
+          q: 'Een stuurgroep wil weten hoelang een klus bij jouw team duurt. Uit je eigen cijfers maak je daarvoor een “service level expectation”. Welke omschrijving past daarbij?',
           hint: 'Lees de naam woord voor woord: wat mag de stuurgroep verwachten, en waarover?',
           options: [
             'Een contract met boeteclausules voor een te laat item',
