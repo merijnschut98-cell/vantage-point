@@ -1922,7 +1922,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een weekendtest: de productie ligt stil, niks zou lucht moeten gebruiken. De compressor van 75 kW levert in last 10 m³ lucht per minuut en draait 40% van de tijd in last. De lekkage is dus zo’n 4 m³ per minuut, en de lekken lopen het hele jaar door, 8.760 uur: 75 kW × 40% × 8.760 uur is zo’n 263.000 kWh, ruwweg €39.000 per jaar bij €0,15 per kWh, en het vermogen in nullast tellen we nog niet eens mee. Een ronde lekken zoeken en repareren kost meestal een paar duizend euro.\n\nDe lekken eerst. Ze kosten zo’n €39.000 per jaar en de reparatie een paar duizend euro, dus dat verdient zich snel terug.\n\nZet daarna de druk 1 bar lager en bespaar nog eens ruwweg 7%.',
+            text: 'Een weekendtest: productie stil, niets zou lucht moeten gebruiken. De compressor van 75 kW levert in last 10 m³ lucht per minuut en draait 40% van de tijd in last. De lekkage is dus zo’n 4 m³ per minuut, en de lekken lopen het hele jaar door, 8.760 uur: 75 kW × 40% × 8.760 uur is zo’n 263.000 kWh, ruwweg €39.000 per jaar bij €0,15 per kWh, nog zonder het nullastvermogen. Een ronde lekken zoeken en repareren kost meestal een paar duizend euro.\n\nDe lekken eerst. Ze kosten zo’n €39.000 per jaar en de reparatie een paar duizend euro, dus dat verdient zich snel terug.\n\nZet daarna de druk 1 bar lager en bespaar nog eens ruwweg 7%.',
           },
           ask: ['r1', 'r3', 'c0'],
         },

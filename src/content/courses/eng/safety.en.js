@@ -707,7 +707,8 @@ export default {
           title: 'A die change on a press',
           example: {
             kind: 'worked',
-            text: 'A die change on a hydraulic press at a parts manufacturer: swapping the tool that shapes the parts. The technician tells the operators and stops the press with the ram, the heavy part that moves down, at the top of its stroke.\n\nHe switches off the main switch and closes the compressed-air valve, and hangs his own lock and tag on both. He puts a mechanical safety block under the raised ram so it cannot come down, and only then bleeds the hydraulic accumulator, a tank that stores oil under pressure, until the gauge reads 0 bar.\n\nHe presses the start button: nothing happens. He sets the controls back to off. Only then does he reach in. Afterwards: tools out, guards closed, everyone clear, and he removes his own locks.',
+            text: 'A die change on a hydraulic press at a parts manufacturer: swapping the tool that shapes the parts. The technician tells the operators and stops the press with the ram, the heavy part that moves down, at the top of its stroke.\n\nHe switches off the main switch and closes the compressed-air valve, and hangs his own lock and tag on both. With the press off and locked for the die change, the technician puts a mechanical safety block under the raised ram so it cannot come down, and only then bleeds the hydraulic accumulator, a tank that stores oil under pressure, until the gauge reads 0 bar.\n\nHe presses the start button: nothing happens. He sets the controls back to off. Only then does he reach in. Afterwards: tools out, guards closed, everyone clear, and he removes his own locks.',
+            split: 'With the press off and locked for the die change, the technician puts a mechanical safety block under',
           },
           ask: ['r5'],
         },
@@ -872,7 +873,8 @@ export default {
           title: 'Shadowing a cable repair',
           example: {
             kind: 'worked',
-            text: 'A consultant at a grid operator wants to time a cable repair at a substation, a small building where the medium-voltage grid is switched and transformed down. Before the day, she asks the planner who the WV for the job is and calls him: may she observe, and what does she need?\n\nOn site, the WV briefs her: she stays outside the marked area, wears the helmet and arc-rated clothing he gives her, and touches nothing. The crew disconnects the cable, locks it, tests that it is dead and earths it (connects it to earth, so that if voltage comes back by mistake it flows to earth, not through a person) under a switching programme approved by the IV. She writes down times and asks her questions during the breaks, not while they are switching.',
+            text: 'A consultant at a grid operator wants to time a cable repair at a substation, a small building where the medium-voltage grid is switched and transformed down. Before the day, she asks the planner who the WV for the job is and calls him: may she observe, and what does she need?\n\nOn the day, at the substation, the WV briefs the consultant: she stays outside the marked area, wears the helmet and arc-rated clothing he gives her, and touches nothing. The crew disconnects the cable, locks it, tests that it is dead and earths it (connects it to earth, so that if voltage comes back by mistake it flows to earth, not through a person) under a switching programme approved by the IV. She writes down times and asks her questions during the breaks, not while they are switching.',
+            split: 'On the day, at the substation, the WV briefs the consultant:',
           },
           ask: ['r5'],
         },
@@ -1526,7 +1528,7 @@ export default {
           title: 'Light curtain, worn brake',
           example: {
             kind: 'worked',
-            text: 'A light curtain with a 14 mm resolution (it detects a finger, so C = 0) guards a small press. At installation the curtain responded in 0.02 s and the press stopped in 0.15 s: together 0.17 s. That needs a distance of 340 mm, and that is where the curtain was set.\n\nAt the yearly check maintenance measures a press stop of 0.22 s: the brake has worn. The total stopping time is now 0.24 s, and that needs 480 mm. That is still below 500 mm, so the approach speed stays the same.\n\nThe curtain is now 140 mm too close. The fix is the brake, not a quick move of the curtain: repair it, measure again, and only then run.',
+            text: 'A light curtain with a 14 mm resolution (it detects a finger, so C = 0) guards a small press. At installation the curtain responded in 0.02 s and the press stopped in 0.15 s: together 0.17 s. That needs 340 mm, and that is where it was set.\n\nAt the yearly check maintenance measures a press stop of 0.22 s: the brake has worn. The total stopping time is now 0.24 s, and that needs 480 mm. That is still below 500 mm, so the approach speed stays the same.\n\nThe curtain is now 140 mm too close. The fix is the brake, not a quick move of the curtain: repair it, measure again, and only then run.',
           },
           ask: ['r5'],
         },
@@ -2179,7 +2181,7 @@ export default {
           title: 'Changing the blade',
           example: {
             kind: 'worked',
-            text: 'At a parts manufacturer a technician cuts his hand on a blade while changing it on a slitting machine, which cuts wide coils into strips. First draft of the report: “Did not wear cut-resistant gloves. Action: retrain.”\n\nThe investigator builds a timeline with him. It was the third changeover that shift; the gloves in the cabinet were the wrong size; changing the blade needs two hands and a hook, and the hook had been missing for weeks; the night shift does it the same way.\n\nContributing factors: a missing tool, wrong gloves, time pressure from three changeovers. Actions: a sheath that keeps the blade covered while changing, the hook on a shadow board, gloves in all sizes, a look at why there are three changeovers. Retraining drops off the list.',
+            text: 'At a parts manufacturer a technician cuts his hand changing a blade on a slitting machine, which cuts wide coils into strips. First draft report: “Did not wear cut-resistant gloves. Action: retrain.”\n\nThe investigator builds a timeline with him. It was the third changeover that shift; the gloves in the cabinet were the wrong size; changing the blade needs two hands and a hook, missing for weeks; the night shift does it the same way.\n\nContributing factors: a missing tool, wrong gloves, time pressure from three changeovers. Actions: a sheath covering the blade during changes, the hook on a shadow board, gloves in all sizes, a look at why there are three changeovers. Retraining drops off the list.',
           },
           ask: ['r5'],
         },

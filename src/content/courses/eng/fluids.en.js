@@ -746,7 +746,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A cooling pump was chosen with its best efficiency point (BEP) at 100 m³ per hour, but the plant only needs 60, so a valve is half closed. At 60 m³ per hour the pump makes 45 m of head, while the pipework needs only 25 m: the other 20 m burn in the valve.\n\nThe hydraulic power at the pump is then about 7.4 kW, while only 4.1 kW is needed. About 3.3 kW is wasted in the valve: over 26,000 kWh a year at 8,000 hours, before motor and pump losses.\n\nAnd at 60% of its BEP flow the pump vibrates: seals last four months. Trimming the impeller (machining it to a smaller diameter) or a speed drive fixes both.',
+            text: 'A cooling pump was chosen with its best efficiency point (BEP) at 100 m³ per hour, but the plant only needs 60, so a valve is half closed. At 60 m³ per hour the pump makes 45 m of head, while the pipework needs only 25 m: 20 m burns in the valve.\n\nThe hydraulic power at the pump is then about 7.4 kW, while only 4.1 kW is needed. About 3.3 kW is wasted in the valve: over 26,000 kWh a year at 8,000 hours, before motor and pump losses.\n\nAnd at 60% of its BEP flow the pump vibrates: seals last four months. Trimming the impeller (machining it smaller) or a speed drive fixes both.',
           },
           ask: ['r2'],
         },

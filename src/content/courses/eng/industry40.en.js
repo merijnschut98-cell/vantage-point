@@ -343,7 +343,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A client retrofitted stack-light sensors on twelve old presses. After two weeks the data show 61% availability; the manual logs for the same period say 84%. The production manager says the sensors are wrong.\n\nStep 1: stand at one press for a shift with a stopwatch and compare your log with the data, stop by stop. Step 2: you find that yellow counts as “stopped”, while on these presses yellow means waiting for material or for the operator. That is still lost time, but a different loss from a breakdown, so it gets its own category. Step 3: add up the short stops the manual log missed. Step 4: share both numbers with the explanation, then a Pareto chart of stop lengths and causes, biggest first."
+            "text": "A client retrofitted stack-light sensors on twelve old presses. After two weeks the data show 61% availability; the manual logs for the same period say 84%. The production manager says the sensors are wrong.\n\nStep 1: time one press for a shift with a stopwatch and compare with the data, stop by stop. Step 2: yellow counts as “stopped”, but on these presses it means waiting for material or for the operator. That is still lost time, but a different loss from a breakdown, so it gets its own category. Step 3: add up the short stops the manual log missed. Step 4: share both numbers with the explanation, then a Pareto chart of stop lengths and causes, biggest first."
           },
           "ask": [
             "r3"
@@ -1242,7 +1242,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "You build a weekly OEE page for two lines. Line 1 had 100 planned hours and 70 hours of fully productive time; line 2 had 20 planned hours and 18 fully productive hours.\n\nStep 1, per line: line 1 = 70 ÷ 100 = 70%; line 2 = 18 ÷ 20 = 90%. Step 2, the wrong total: averaging the percentages gives (70 + 90) ÷ 2 = 80%. Step 3, the right total: divide the sums, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Step 4: write OEE as a DAX measure that divides summed fully productive time by summed planned time, so every filter, from one shift to the whole plant, gives the right number."
+            "text": "You build a weekly OEE page for two lines. Line 1 had 100 planned hours and 70 hours of fully productive time; line 2 had 20 planned hours and 18 fully productive hours.\n\nStep 1, per line: line 1 = 70 ÷ 100 = 70%; line 2 = 18 ÷ 20 = 90%. Step 2, the wrong total: averaging the percentages gives (70 + 90) ÷ 2 = 80%. Step 3, the right total: divide the sums, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Step 4: write OEE as a DAX measure that divides summed fully productive time by summed planned time, so every filter, from shift to plant, gives the right number."
           },
           "ask": [
             "r0",
@@ -1973,7 +1973,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A metal-products client wants a live OEE dashboard for its six press lines. IT proposes pulling production quantities from SAP every night, because “SAP is our single source of truth”.\n\nStep 1, where is the number born? Stroke counts and machine states live in the PLCs; SAP gets a quantity when an order closes, often two or three days later, and no stops at all. Step 2: so SAP cannot show availability within a shift. Step 3: read states and counts from the PLCs through SCADA or the historian if one exists, or through an edge gateway. Step 4: add order and product from MES or ERP as context. Step 5: involve the controls engineer and OT security before anything connects."
+            "text": "A metal-products client wants a live OEE dashboard for its six press lines. IT proposes pulling production quantities from SAP every night, because “SAP is our single source of truth”.\n\nStep 1, where is the number born? Stroke counts and machine states live in the PLCs; SAP gets a quantity when an order closes, often two or three days later, and no stops at all. Step 2: so SAP cannot show availability within a shift. Step 3: read states and counts from the PLCs through SCADA, the historian if any, or an edge gateway. Step 4: add order and product from MES or ERP as context. Step 5: involve the controls engineer and OT security before anything connects."
           },
           "ask": [
             "r3"

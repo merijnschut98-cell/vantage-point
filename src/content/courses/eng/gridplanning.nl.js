@@ -424,7 +424,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een onderstation heeft een vaste capaciteit van 40 MVA. De gemeten piek, gecorrigeerd voor temperatuur, is in 2026 31 MVA. Toegezegd aan klanten die nog bouwen: 8 MVA, met een realisatiefactor van 75%: dat telt voor 6 MVA mee, dus 37 MVA in 2026. Autonome groei: 0,5 MVA per jaar. Het hoge scenario voegt vanaf 2027 1,5 MVA per jaar toe voor warmtepompen, het lage scenario 0,5 MVA.\n\nIn het hoge scenario groeit het station met 2 MVA per jaar en staat het in 2028 op 41 MVA, boven de grens. In het lage scenario is dat 1 MVA per jaar en gebeurt het pas in 2030. Telt alles wat is toegezegd mee, dan is het al in 2027 zover.',
+            text: 'Een onderstation heeft een vaste capaciteit van 40 MVA. De temperatuurgecorrigeerde piek is 31 MVA in 2026. Toegezegd aan bouwende klanten: 8 MVA, met een realisatiefactor van 75%: dat telt voor 6 MVA mee, dus 37 MVA in 2026. Autonome groei: 0,5 MVA per jaar. Het hoge scenario voegt vanaf 2027 1,5 MVA per jaar toe voor warmtepompen, het lage scenario 0,5 MVA.\n\nIn het hoge scenario groeit het station met 2 MVA per jaar en staat het in 2028 op 41 MVA, boven de grens. In het lage scenario is dat 1 MVA per jaar en gebeurt het pas in 2030. Telt alles wat is toegezegd mee, dan is het al in 2027 zover.',
             ask: 'Wat zou jij nu doen?',
             reveal: 'Het jaar van overschrijding hangt even sterk af van de aanname over de toezeggingen als van het scenario: 2028 of 2030, en 2027 als alles komt. Laat beide gevoeligheden zien en vraag accountmanagement welke toezeggingen echt gaan bouwen. Pas daarna is het jaar scherp genoeg om te beslissen wanneer de uitbreiding moet starten.',
           },
@@ -920,7 +920,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Strengen A en B vormen een ring en kunnen elk 300 A dragen. A piekt op 190 A, B op 150 A. Een storing vlak bij het onderstation zet heel streng A zonder voeding.\n\nAlles van A naar B komt op 340 A, 113% van 300 A: te veel. De helft van A naar B, zo’n 95 A, geeft B 245 A, 82%: dat kan. De andere helft wacht op de reparatie, of gaat via een derde verbinding. De reserve is dus maar gedeeltelijk.\n\nVoor volledige reserve moet de som onder 300 A blijven: er is 40 A te veel. Het openpunt verleggen helpt niet, want de som blijft gelijk. Opties: een koppeling met een streng van een buurstation, of een nieuwe streng die een deel van A overneemt.',
+            text: 'Strengen A en B vormen een ring en kunnen elk 300 A dragen. A piekt op 190 A, B op 150 A. Een storing vlak bij het onderstation zet heel streng A zonder voeding.\n\nAlles van A naar B komt op 340 A, 113% van 300 A: te veel. De helft van A naar B, zo’n 95 A, geeft B 245 A, 82%: dat kan. De andere helft wacht op de reparatie, of gaat via een derde verbinding. De reserve is dus maar gedeeltelijk.\n\nVoor volledige reserve van streng A via streng B moet de som onder 300 A blijven: er is 40 A te veel. Het openpunt verleggen helpt niet, want de som blijft gelijk. Opties: een koppeling met een streng van een buurstation, of een nieuwe streng die een deel van A overneemt.',
+            split: 'Voor volledige reserve van streng A via streng B moet de som',
           },
           ask: ['r5'],
         },
@@ -1580,7 +1581,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een regio heeft één team stationsengineers vrij om dit jaar één nieuw HS/MS-onderstation te starten. Station A gaat in 2029 in elk scenario over zijn grens, en er wacht 15 MW aan aanvragen achter. Station B gaat alleen in het hoge scenario over zijn grens, rond 2030, maar de netbeheerder heeft daar al een locatie. Los daarvan zit streng C vandaag boven zijn grens; de oplossing is 2 km kabel, 18 maanden, door het kabelteam.\n\nC gebruikt een ander team, dus nu starten. A: de vraag is zeker, en met 5 tot 10 jaar doorlooptijd is hij al te laat, dus het stationsteam start A, met non-firm contracten voor de 15 MW in de tussentijd. B krijgt een no-regretstap: vergunningen starten op de eigen locatie, en besluiten over bouwen als de scenario’s duidelijker zijn.',
+            text: 'Een regio heeft één team stationsengineers vrij om dit jaar één nieuw HS/MS-onderstation te starten. Station A gaat in 2029 in elk scenario over zijn grens, en er wacht 15 MW aan aanvragen achter. Station B gaat alleen in het hoge scenario over zijn grens, rond 2030, maar de netbeheerder heeft daar al een locatie. Los daarvan zit streng C vandaag boven zijn grens; de oplossing is 2 km kabel, 18 maanden, door het kabelteam.\n\nStreng C gebruikt het kabelteam en niet de stationsengineers, dus nu starten. Station A: de vraag is zeker, en met 5 tot 10 jaar doorlooptijd is hij al te laat, dus het stationsteam start A, met non-firm contracten voor de 15 MW in de tussentijd. B krijgt een no-regretstap: vergunningen starten op de eigen locatie, en besluiten over bouwen als de scenario’s duidelijker zijn.',
+            split: 'Streng C gebruikt het kabelteam en niet de stationsengineers, dus nu starten. Station A:',
           },
           ask: ['r2', 'c0'],
         },

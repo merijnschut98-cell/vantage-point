@@ -1002,7 +1002,8 @@ export default {
           ],
           example: {
             kind: "worked",
-            text: "An injection-moulding plant, which shoots molten plastic into steel moulds, has two presses free on nights for the next two months. A customer offers a one-off order of 200,000 caps at €0.090 each. The full cost price is €0.110: material €0.045, energy and packaging €0.015, temporary night labour €0.010, and €0.040 of fixed overhead. The commercial director says no: “That’s below cost price.”\n\nSeparate variable from fixed. The variable cost, material, energy, packaging and night labour, is €0.070. That leaves a contribution of €0.020 per cap, €4,000 for the order.\n\nThe €0.040 of overhead stays whether you take the order or not. So accept, provided the night capacity really stays free for the order’s duration, the price doesn’t become a reference for existing customers, and €4,000 is worth the extra setups and attention.",
+            text: "An injection-moulding plant, which shoots molten plastic into steel moulds, has two presses free on nights for the next two months. A customer offers a one-off order of 200,000 caps at €0.090 each. The full cost price is €0.110: material €0.045, energy and packaging €0.015, temporary night labour €0.010, and €0.040 of fixed overhead. The commercial director says no: “That’s below cost price.”\n\nFor the order of 200,000 caps at €0.090, separate variable from fixed. The variable cost, material, energy, packaging and night labour, is €0.070. That leaves a contribution of €0.020 per cap, €4,000 for the order.\n\nThe €0.040 of overhead stays whether you take the order or not. So accept, provided the night capacity really stays free for the order’s duration, the price doesn’t become a reference for existing customers, and €4,000 is worth the extra setups and attention.",
+            split: "For the order of 200,000 caps at €0.090, separate variable from fixed.",
           },
           ask: [
             "r5",
@@ -2156,7 +2157,8 @@ export default {
           ],
           example: {
             kind: "worked",
-            text: "A camera inspection system costs €240,000 installed. The case claims it replaces 2 visual inspectors per shift on 2 shifts: 4 people at €55,000 = €220,000 a year, minus €20,000 a year for maintenance and software, so a payback of 1.2 years. Life 8 years, required rate 8%.\n\nTest the saving first. Will four people actually leave or fill vacancies, or be “redeployed” and stay on the payroll?\n\nIf only two leave, the saving is €90,000 a year after maintenance and software: payback 2.7 years. Discounted at 8% over 8 years, that is worth about €517,000 today against €240,000 paid, so the NPV is about €277,000: still clearly positive.\n\nAdd the ramp-up: camera systems rarely catch every defect type in the first months, so inspectors stay longer. Present the case at both levels, so the decision doesn’t hang on one optimistic line.",
+            text: "A camera inspection system costs €240,000 installed. The case claims it replaces 2 visual inspectors per shift on 2 shifts: 4 people at €55,000 = €220,000 a year, minus €20,000 a year for maintenance and software, so a payback of 1.2 years. Life 8 years, required rate 8%.\n\nTest the saving first. Will four people actually leave or fill vacancies, or be “redeployed” and stay on the payroll?\n\nSuppose only two of the four inspectors leave with the €240,000 camera system. Then the saving is €90,000 a year after maintenance and software: payback 2.7 years. Discounted at 8% over 8 years, that is worth about €517,000 today against €240,000 paid, so the NPV is about €277,000: still clearly positive.\n\nAdd the ramp-up: camera systems rarely catch every defect type in the first months, so inspectors stay longer. Present the case at both levels, so the decision doesn’t hang on one optimistic line.",
+            split: "Suppose only two of the four inspectors leave with the €240,000 camera system.",
           },
           ask: [
             "r4",
@@ -3062,7 +3064,7 @@ export default {
           ],
           example: {
             kind: "worked",
-            text: "An aluminium die-casting plant, which presses molten aluminium into a steel mould, scraps 4% of 250,000 castings a year at X-ray inspection: 10,000 castings. The full cost price is €12. The variable cost put in before the X-ray: aluminium €4.00 after the credit for remelting the scrap, energy €1.50, die wear and release agent €1.00, so €6.50. The casting cell has spare capacity.\n\nThe project slide says scrap costs about €120,000 a year, all 10,000 at the €12 cost price. The cash loss is about €65,000, the 10,000 castings at €6.50: that is the number the controller can find in the accounts.\n\nIf the cell were the bottleneck, each scrapped casting would also cost its lost throughput, and the figure would be higher.",
+            text: "An aluminium die-casting plant, which presses molten aluminium into a steel mould, scraps 4% of 250,000 castings a year at X-ray inspection: 10,000 castings. The full cost price is €12. The variable cost put in before the X-ray: aluminium €4.00 after the credit for remelting the scrap, energy €1.50, die wear and release agent €1.00, so €6.50. The casting cell has spare capacity.\n\nThe project slide says scrap costs about €120,000 a year, all 10,000 at the €12 cost price. The cash loss is about €65,000, the 10,000 castings at €6.50: the number the controller can find in the accounts.\n\nIf the cell were the bottleneck, each scrapped casting would also cost its lost throughput, making the figure higher.",
           },
           ask: [
             "r3",

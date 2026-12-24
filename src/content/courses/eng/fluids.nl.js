@@ -746,7 +746,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een koelwaterpomp is gekozen met zijn best efficiency point (BEP) bij 100 m³ per uur, maar de fabriek heeft er maar 60 nodig, dus een afsluiter staat half dicht. Bij 60 m³ per uur maakt de pomp 45 m opvoerhoogte, terwijl het leidingwerk maar 25 m nodig heeft: de andere 20 m gaan op in de afsluiter.\n\nHet hydraulisch vermogen van de pomp is dan zo’n 7,4 kW, terwijl er maar 4,1 kW nodig is. Zo’n 3,3 kW gaat verloren in de afsluiter: ruim 26.000 kWh per jaar bij 8.000 uur, nog vóór motor- en pompverliezen.\n\nEn op 60% van het BEP-debiet trilt de pomp: afdichtingen houden vier maanden. De waaier afdraaien (op de draaibank kleiner maken) of een toerenregeling lost allebei op.',
+            text: 'Een koelwaterpomp is gekozen met zijn best efficiency point (BEP) bij 100 m³ per uur, maar de fabriek heeft er maar 60 nodig, dus een afsluiter staat half dicht. Bij 60 m³ per uur maakt de pomp 45 m opvoerhoogte. Het leidingwerk heeft maar 25 m nodig: 20 m gaat op in de afsluiter.\n\nHet hydraulisch vermogen van de pomp is dan zo’n 7,4 kW, terwijl er maar 4,1 kW nodig is. Zo’n 3,3 kW gaat verloren in de afsluiter: ruim 26.000 kWh per jaar bij 8.000 uur, nog vóór motor- en pompverliezen.\n\nEn op 60% van het BEP-debiet trilt de pomp: afdichtingen houden vier maanden. De waaier afdraaien (op de draaibank verkleinen) of een toerenregeling lost allebei op.',
           },
           ask: ['r2'],
         },

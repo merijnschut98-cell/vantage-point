@@ -1976,7 +1976,7 @@ export default {
           ],
           answer: 'Afwijzen: een jaar aan bezoeken kost meer dan de riemstoringen die ze voorkomen',
           hint: 'Zet een jaar met de bezoeken naast een jaar zonder.',
-          why: 'Een taak moet technisch kunnen en lonen. Deze kan: om de twee weken meten is op tijd bij vier weken waarschuwing. Maar ze loont niet: een jaar betaalde bezoeken bespaart één goedkope riem en een paar minuten werk, en een geknapte riem kost geen output en raakt niemand. Een storing voorkomen loont pas als die meer kost dan de taak.',
+          why: 'Een taak moet technisch kunnen en lonen. Deze kan: om de twee weken meten is op tijd bij vier weken waarschuwing. Maar hij loont niet: een jaar betaalde bezoeken bespaart één goedkope riem en een paar minuten werk, en een geknapte riem kost geen output en raakt niemand. Een storing voorkomen loont pas als die meer kost dan de taak.',
         },
         {
           q: 'Een overdrukventiel heeft nog nooit hoeven openen. Welk soort taak past erbij in RCM?',

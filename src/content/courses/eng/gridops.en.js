@@ -241,7 +241,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'You followed ten reinforcement orders. Average lead time: 34 weeks. Of that, 8 weeks waiting for work preparation, 3 weeks of preparation, 9 weeks for the permit (applied for after the design is finished), 13 weeks for materials (ordered after the permit is granted) and 1 week of execution.\n\nPermit and materials run one after the other and together take 22 weeks. Apply for the permit and order long-lead materials as soon as the design is fixed, and they run in parallel. Lead time becomes 25 weeks, without anyone working faster.\n\nThe risk: material ordered for jobs that get cancelled; standard materials limit that, because they can go to another job. Next, the 8-week queue before preparation: are too many jobs started at once?',
+            text: 'You followed ten reinforcement orders. Average lead time: 34 weeks. Of that, 8 weeks waiting for work preparation, 3 weeks of preparation, 9 weeks for the permit (applied for after the design is finished), 13 weeks for materials (ordered after the permit is granted) and 1 week of execution.\n\nPermit and materials run in series: 22 weeks together. Apply for the permit and order long-lead materials as soon as the design is fixed, and they run in parallel. Lead time becomes 25 weeks, without anyone working faster.\n\nThe risk: material ordered for jobs that get cancelled; standard materials limit that, because they can go to another job. Next, the 8-week queue before preparation: are too many jobs started at once?',
           },
           ask: ['r2'],
         },
@@ -862,7 +862,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A region has 6 switching technicians. For planned work each does 2 switching jobs a day, 4 days a week; the fifth day is fault duty. Next quarter (12 weeks) the planning holds 700 jobs that need a section switched off. Each job needs 2 switching slots: one to switch off, one to switch back on.\n\nThe capacity is 576 switching slots. The demand is 1,400, more than twice as much (2.4 times). The quarter plan cannot happen as written, whatever the crews do.\n\nSo: make switching the constraint in the planning, so crews are scheduled to switching slots and not the other way round. Look for jobs on the same sections; each pair that shares one outage saves 2 slots. And decide openly which jobs move to next quarter.',
+            text: 'A region has 6 switching technicians. For planned work each does 2 switching jobs a day, 4 days a week; the fifth day is fault duty. Next quarter (12 weeks) the planning holds 700 jobs that need a section switched off. Each job needs 2 switching slots: one to switch off, one to switch back on.\n\nThe capacity is 576 switching slots. The demand is 1,400, more than twice as much (2.4 times). The quarter plan cannot happen as written, whatever the crews do.\n\nWith 1,400 switching slots demanded and 576 available, make switching the constraint in the planning, so crews are scheduled to switching slots and not the other way round. Look for jobs on the same sections; each pair that shares one outage saves 2 slots. And decide openly which jobs move to next quarter.',
+            split: 'With 1,400 switching slots demanded and 576 available, make switching the constraint',
           },
           ask: ['r2'],
         },
