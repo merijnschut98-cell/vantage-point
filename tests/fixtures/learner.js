@@ -105,6 +105,19 @@ export function learner({ seed = 1, from = null } = {}) {
       does[what](today, now);
       return s;
     },
+    // Every lesson of the shortest module, all right: a medal that does not hang on chance or on how much content there is.
+    finishModule(start) {
+      const m = usable.reduce((a, b) => (b.lessons.length < a.lessons.length ? b : a));
+      const today = dayKey(new Date(start));
+      m.lessons.forEach((lessonId, k) => {
+        const ids = partsOf(m, lessonId);
+        const right = Object.fromEntries([0, 1].map((i) => [`${lessonId}#r${i}`, true]));
+        const at = start + k * 60000;
+        if (!ids) s = applyLesson(s, { subject: m.subject, lessonId, firstTry: right, lang: 'nl' }, today, at).state;
+        else ids.forEach((partId, i) => { s = applyPart(s, { subject: m.subject, lessonId, partId, partIds: ids, firstTry: right, lang: 'nl', cards: Object.keys(right).map((id) => ({ id, xp: 2 })) }, today, at + i).state; });
+      });
+      return s;
+    },
     // A day of practice: a few things, from `start` on, some minutes apart.
     day(start, k = 3) {
       for (let i = 0; i < k; i += 1) this.do(i === 0 ? pick(['round', 'lesson', 'due']) : pick(Object.keys(does)), start + i * 7 * 60000);

@@ -25,6 +25,7 @@ const cases = NIGHTS.map((night, i) => {
   process.env.TZ = 'Europe/Amsterdam';
   const l = learner({ seed: i + 1 });
   for (let d = 30; d > 0; d -= 1) l.day(night - d * DAY);
+  l.finishModule(night - 2 * HOUR);
   for (const min of [0, 4, 6, 65, 125, 185, 245]) l.do(min % 2 ? 'round' : 'lesson', night + min * 60000);
   const start = plain(l.state);
   const phone = learner({ seed: 100 + i, from: plain(start) });
