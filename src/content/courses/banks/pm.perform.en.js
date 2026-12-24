@@ -239,7 +239,7 @@ export default {
       q: 'A project lead writes the goal “The team cuts order handling time by 15% before 1 October.” The sponsor asks who is assignable for it. The lead answers: “The whole team.” What is the right reply?',
       options: [
         'Name one person who answers for the result, and let the team share the work',
-        'Leave it with the whole team, because shared ownership gets everyone pushing',
+        'Leave it with the whole team, because shared ownership gets everyone pushing and working together',
         'Name the sponsor, since they have the authority to remove obstacles',
         'Split the target in five and give the team members a fifth of the 15% as a personal target',
       ],
@@ -533,7 +533,7 @@ export default {
         'Developers fix faults faster, and the customer reports lag a few months behind in the data of the support desk',
         'The number drives a review and moves without the work improving: bugs get closed without being solved',
         'The bug count is a leading indicator, so customer complaints will fall next quarter',
-        'Developers need more training in fixing faults, as the customer reports show',
+        'Developers need more training in fixing faults, as the customer reports show, because the same faults come back',
       ],
       answer: 'The number drives a review and moves without the work improving: bugs get closed without being solved',
       why: 'The number of open bugs halved, but customers see the same faults. So developers close them without solving them, because their review depends on it. This is called Campbell’s law: when a lot depends on a figure, people start improving the figure instead of the work.',
@@ -785,7 +785,7 @@ export default {
       kind: 'mc',
       q: 'A year ago a plant calculated from its figures the limits within which on-time delivery normally swings (natural process limits). Which event is a good reason to calculate those limits again?',
       options: [
-        'Two weeks in a row came close to the lower limit, after a long period near the average',
+        'Two weeks in a row came close to the lower limit',
         'The plant manager finds the limits too wide to be useful in the weekly discussion with the department heads',
         'One week came in 4 points below the average',
         'A material readiness check was introduced in March, and results settled at a clearly higher level',
