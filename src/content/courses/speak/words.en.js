@@ -479,14 +479,14 @@ export default {
           q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Choose all that apply.',
           kind: 'all',
           options: [
-            'That someone can get hurt: a safety interlock is bypassed',
+            'That someone can get hurt: a safety guard is switched off',
             'How long you searched before you had your figures',
             'That you need a choice from him today',
             'That your figure rests on a single shift',
             'Which colleagues helped you with the readings',
           ],
           answers: [
-            'That someone can get hurt: a safety interlock is bypassed',
+            'That someone can get hurt: a safety guard is switched off',
             'That you need a choice from him today',
             'That your figure rests on a single shift',
           ],
@@ -1726,15 +1726,15 @@ export default {
         },
         {
           q: 'You are practising to stop weakening your sentences. In your first recording you say “maybe” five times. In the second you say “maybe” once and “I guess” four times. What does that say about your progress?',
-          hint: 'Which of the four kinds does each word belong to?',
-          options: ['A clear gain, because “maybe” is almost gone', 'A failure, because “maybe” is still in there', 'Impossible to say without a colleague’s take', 'You have swapped one hedge for another one'],
-          answer: 'You have swapped one hedge for another one',
-          why: 'Count the kind and nothing has changed: “I guess” is a hedge too. One “maybe” is no failure. Now pick a real swap: silence or a plain verb.',
+          hint: 'What does your listener hear when you say “I guess”?',
+          options: ['A clear gain, because “maybe” is almost gone', 'A failure, because “maybe” is still in there', 'Impossible to say without a colleague’s take', 'Little, because you now hedge in other words'],
+          answer: 'Little, because you now hedge in other words',
+          why: 'With “I guess” you sound unsure too, so your sentences are still almost as weak. That one “maybe” is no problem. Next time, leave such words out: say “It takes three days” instead of “I guess it takes three days”.',
         },
       ],
       practice: [
         {
-          q: 'When does “sorry” belong? Pick all that apply.',
+          q: 'At which moments does “sorry” belong? Select all that apply.',
           kind: 'all',
           hint: 'Where did someone else suffer because of something you did?',
           options: ['You ask a question in a project meeting', 'You sent the client the wrong file', 'You want to show your own figures', 'A colleague waited an hour because of your mistake', 'You disagree with a colleague’s idea'],
@@ -1764,7 +1764,7 @@ export default {
           hint: 'What do you want to happen after your sentence?',
           options: ['I measured this myself. Is everyone okay with it?', 'Sorry, it’s probably nothing, but I had an idea.', 'I have a first idea. What am I missing?', 'You know the workstation. Tell me what to do.'],
           answer: 'I have a first idea. What am I missing?',
-          why: 'You say it is a first idea and ask directly for what they know. That is a hedge with a purpose. Leave your idea out and they have nothing to react to.',
+          why: 'You say it is a first idea and ask what they see. That makes it easy for them to point out a problem. With “it’s probably nothing” they won’t take your idea seriously. And if you mention no idea at all, they have nothing to react to.',
         },
       ],
       parts: [
@@ -1995,7 +1995,7 @@ export default {
           why: 'You will probably make six hours, so the roster holds even if it disappoints, and the date says when you update it. The midpoint can be defended if upsides and downsides weigh the same, but then say so.',
         },
         {
-          q: 'In your pilot a quote took four to seven days, and you told the client so. They ask: “So it will be four days?” Which replies stick to your range? Pick all that apply.',
+          q: 'In your pilot a quote took four to seven days, and you told the client so. They ask: “So it will be four days?” Which replies stick to your range? Select all that apply.',
           kind: 'all',
           hint: 'Which answers stick to what was measured?',
           options: ['“Four was the fastest in the pilot, it ran up to seven.”', '“Yes, you can count on that.”', '“Plan on seven for now; I’ll update it in two months.”', '“Let’s hope for four days, I’ll do my best.”', '“No idea yet, we’ll see next quarter.”'],
@@ -2360,7 +2360,7 @@ export default {
         },
         {
           q: 'You play yourself back: “This is about yesterday’s lorry. You signed the delivery note without counting. This morning we were six boxes short. It has been like this with you for months. Will you count this afternoon’s load before you sign?” Which sentence do you take out?',
-          hint: 'Give each sentence its place from the lesson. Which one is left over?',
+          hint: 'Which sentence is he likely to argue with you about?',
           options: [
             '“You signed the delivery note without counting.”',
             '“This morning we were six boxes short.”',
@@ -2368,7 +2368,7 @@ export default {
             '“Will you count this afternoon’s load before you sign?”',
           ],
           answer: '“It has been like this with you for months.”',
-          why: 'This sentence has no place. It turns one lorry into a case file, and the other person will talk about those months instead of about counting this afternoon.',
+          why: 'With this sentence it is suddenly about months, and he will start defending himself. The other sentences say what he did yesterday, what came of it this morning and what you ask of him. He can use those this afternoon.',
         },
         {
           q: 'A colleague shows you his improvement plan on one sheet (an A3). You say: “You drew a new tool cart, but it doesn’t say why fitters walk so much now. Because of that I couldn’t follow the step.” Which request do you end with?',

@@ -474,14 +474,14 @@ export default {
           q: 'Je houdt je verslag aan de teamleider zo kort mogelijk. Wat blijft er sowieso in staan? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Dat iemand gewond kan raken door een overbrugde beveiliging',
+            'Dat iemand gewond kan raken door een uitgeschakelde beveiliging',
             'Hoe lang je hebt gezocht voordat je het cijfer had',
             'Dat je van hem vandaag een keuze nodig hebt',
             'Dat je cijfer op één dienst berust',
             'Welke collega’s je hebben geholpen met de metingen',
           ],
           answers: [
-            'Dat iemand gewond kan raken door een overbrugde beveiliging',
+            'Dat iemand gewond kan raken door een uitgeschakelde beveiliging',
             'Dat je van hem vandaag een keuze nodig hebt',
             'Dat je cijfer op één dienst berust',
           ],

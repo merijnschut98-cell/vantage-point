@@ -235,15 +235,15 @@ export default {
         },
         {
           q: 'You are practising to stop weakening your sentences. In your first recording you say “maybe” five times. In the second you say “maybe” once and “I guess” four times. What does that say about your progress?',
-          hint: 'Which of the four kinds does each word belong to?',
-          options: ['A clear gain, because “maybe” is almost gone', 'A failure, because “maybe” is still in there', 'Impossible to say without a colleague’s take', 'You have swapped one hedge for another one'],
-          answer: 'You have swapped one hedge for another one',
-          why: 'Count the kind and nothing has changed: “I guess” is a hedge too. One “maybe” is no failure. Now pick a real swap: silence or a plain verb.',
+          hint: 'What does your listener hear when you say “I guess”?',
+          options: ['A clear gain, because “maybe” is almost gone', 'A failure, because “maybe” is still in there', 'Impossible to say without a colleague’s take', 'Little, because you now hedge in other words'],
+          answer: 'Little, because you now hedge in other words',
+          why: 'With “I guess” you sound unsure too, so your sentences are still almost as weak. That one “maybe” is no problem. Next time, leave such words out: say “It takes three days” instead of “I guess it takes three days”.',
         },
       ],
       practice: [
         {
-          q: 'When does “sorry” belong? Pick all that apply.',
+          q: 'At which moments does “sorry” belong? Select all that apply.',
           kind: 'all',
           hint: 'Where did someone else suffer because of something you did?',
           options: ['You ask a question in a project meeting', 'You sent the client the wrong file', 'You want to show your own figures', 'A colleague waited an hour because of your mistake', 'You disagree with a colleague’s idea'],
@@ -273,7 +273,7 @@ export default {
           hint: 'What do you want to happen after your sentence?',
           options: ['I measured this myself. Is everyone okay with it?', 'Sorry, it’s probably nothing, but I had an idea.', 'I have a first idea. What am I missing?', 'You know the workstation. Tell me what to do.'],
           answer: 'I have a first idea. What am I missing?',
-          why: 'You say it is a first idea and ask directly for what they know. That is a hedge with a purpose. Leave your idea out and they have nothing to react to.',
+          why: 'You say it is a first idea and ask what they see. That makes it easy for them to point out a problem. With “it’s probably nothing” they won’t take your idea seriously. And if you mention no idea at all, they have nothing to react to.',
         },
       ],
       parts: [
@@ -504,7 +504,7 @@ export default {
           why: 'You will probably make six hours, so the roster holds even if it disappoints, and the date says when you update it. The midpoint can be defended if upsides and downsides weigh the same, but then say so.',
         },
         {
-          q: 'In your pilot a quote took four to seven days, and you told the client so. They ask: “So it will be four days?” Which replies stick to your range? Pick all that apply.',
+          q: 'In your pilot a quote took four to seven days, and you told the client so. They ask: “So it will be four days?” Which replies stick to your range? Select all that apply.',
           kind: 'all',
           hint: 'Which answers stick to what was measured?',
           options: ['“Four was the fastest in the pilot, it ran up to seven.”', '“Yes, you can count on that.”', '“Plan on seven for now; I’ll update it in two months.”', '“Let’s hope for four days, I’ll do my best.”', '“No idea yet, we’ll see next quarter.”'],

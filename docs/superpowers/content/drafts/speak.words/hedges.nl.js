@@ -235,15 +235,15 @@ export default {
         },
         {
           q: 'Je oefent om je zinnen minder af te zwakken. In je eerste opname zeg je vijf keer “misschien”. In je tweede zeg je één keer “misschien” en vier keer “volgens mij”. Wat zegt dat over je vooruitgang?',
-          hint: 'Bij welke van de vier soorten hoort elk woord?',
-          options: ['Flinke winst, want “misschien” is bijna weg', 'Mislukt, want “misschien” zit er nog in', 'Niet te zeggen zonder de opname van een collega', 'Je ruilde het ene voorbehoud voor het andere'],
-          answer: 'Je ruilde het ene voorbehoud voor het andere',
-          why: 'Tel je de soort, dan is er niets veranderd: ook “volgens mij” is een voorbehoud. Eén “misschien” is geen mislukking. Kies nu een echte vervanging: stilte of een gewoon werkwoord.',
+          hint: 'Wat hoort je luisteraar als je “volgens mij” zegt?',
+          options: ['Flinke winst, want “misschien” is bijna weg', 'Mislukt, want “misschien” zit er nog in', 'Niet te zeggen zonder de opname van een collega', 'Weinig, want je twijfelt nu in andere woorden'],
+          answer: 'Weinig, want je twijfelt nu in andere woorden',
+          why: 'Ook met “volgens mij” klink je onzeker, dus je zinnen zijn nog bijna even zwak. Die ene “misschien” is geen probleem. Laat zo’n woord de volgende keer weg: zeg “Het duurt drie dagen” in plaats van “Volgens mij duurt het drie dagen”.',
         },
       ],
       practice: [
         {
-          q: 'Bij welke momenten is “sorry” op zijn plaats? Kies alle juiste.',
+          q: 'Bij welke momenten is “sorry” op zijn plaats? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Waar heeft iemand anders last gehad door iets dat jij deed?',
           options: ['Je stelt een vraag in een projectoverleg', 'Je hebt een fout bestand naar de klant gestuurd', 'Je wilt je eigen cijfers laten zien', 'Een collega moest door jouw fout een uur wachten', 'Je bent het niet eens met een voorstel'],
@@ -273,7 +273,7 @@ export default {
           hint: 'Wat wil je dat er na je zin gebeurt?',
           options: ['Ik heb het zelf gemeten. Iedereen akkoord?', 'Sorry, het is vast niks, maar ik had een idee.', 'Ik heb een eerste idee. Wat zie ik over het hoofd?', 'Jullie kennen de werkplek. Zeg maar hoe het moet.'],
           answer: 'Ik heb een eerste idee. Wat zie ik over het hoofd?',
-          why: 'Je zegt dat het een eerste idee is en vraagt gericht om wat zij weten. Dat is een voorbehoud met een doel. Laat je je idee weg, dan hebben ze niets om op te reageren.',
+          why: 'Je zegt dat het een eerste idee is en vraagt wat zij zien. Dan durven ze er iets op aan te merken. Met “het is vast niks” nemen ze je idee niet serieus. En noem je helemaal geen idee, dan hebben ze niets om op te reageren.',
         },
       ],
       parts: [
@@ -504,7 +504,7 @@ export default {
           why: 'Zes uur haal je waarschijnlijk wel, dus het rooster klopt ook als het tegenvalt, en de datum zegt wanneer je bijstelt. Het midden is te verdedigen als mee- en tegenvallers even zwaar wegen, maar zeg dat er dan bij.',
         },
         {
-          q: 'In je pilot duurde een offerte vier tot zeven dagen, en dat heb je de klant verteld. Hij vraagt: “Dus het wordt vier dagen?” Met welke reacties blijf je bij je bereik? Kies alle juiste.',
+          q: 'In je pilot duurde een offerte vier tot zeven dagen, en dat heb je de klant verteld. Hij vraagt: “Dus het wordt vier dagen?” Met welke reacties blijf je bij je bereik? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Welke antwoorden blijven bij wat er gemeten is?',
           options: ['“Vier was het snelst in de pilot, het liep op tot zeven.”', '“Ja, daar kunnen jullie op rekenen.”', '“Reken nu met zeven; over twee maanden stel ik bij.”', '“Laten we op vier dagen hopen, ik doe mijn best.”', '“Geen idee nog, dat zien we volgend kwartaal vanzelf.”'],

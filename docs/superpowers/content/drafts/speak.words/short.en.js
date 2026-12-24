@@ -477,14 +477,14 @@ export default {
           q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Choose all that apply.',
           kind: 'all',
           options: [
-            'That someone can get hurt: a safety interlock is bypassed',
+            'That someone can get hurt: a safety guard is switched off',
             'How long you searched before you had your figures',
             'That you need a choice from him today',
             'That your figure rests on a single shift',
             'Which colleagues helped you with the readings',
           ],
           answers: [
-            'That someone can get hurt: a safety interlock is bypassed',
+            'That someone can get hurt: a safety guard is switched off',
             'That you need a choice from him today',
             'That your figure rests on a single shift',
           ],
