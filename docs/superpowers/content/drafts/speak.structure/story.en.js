@@ -135,7 +135,7 @@ export default {
             '“I’m not sure where I was. Shall I start the story again?”',
           ],
           answer: '“Yes, that one. So these days I ring him a day ahead.”',
-          why: 'A short answer and on to your point. The yellow lorries are a new story, and starting again uses up the patience you still had.',
+          why: 'A short answer and on to your point. Another story about that supplier takes you further from your point, and starting again uses up the patience you still had.',
         },
       ],
       practice: [
@@ -228,7 +228,7 @@ export default {
           id: 'say',
           title: 'Tell it out loud',
           teach: [
-            'Now a round of Speaking frames, about something you’ve been through. Pick something that really happened, even if it’s small.\n\nThink of your last sentence first: what was different afterwards? Keep the beginning to two sentences.',
+            'Now a round of Structure frames, about a time you had to convince someone. Pick something that really happened, even if it’s small. If the app asks which order fits, you know it already: the four steps of this lesson.\n\nThink of your last sentence first: what was different afterwards? Keep the beginning to two sentences.',
           ],
           why: [
             'A small story that is real can be filled out whatever they ask next. With a polished one you have to remember, while talking, what you added.',
@@ -291,7 +291,7 @@ export default {
             '“Fitters can now see for themselves whether a part is in stock.”',
             '“Finding a part now takes five minutes; it used to take half an hour.”',
           ],
-          why: 'These two say what has changed, with or without a number. Sitting in is action, and “a difficult team” says how it felt.',
+          why: 'These two say what has changed, with or without a number. Watching is action, and “a difficult team” says how it felt.',
         },
         {
           q: 'Your manager asks whether your proposal for order intake works. Two of the three salespeople use it, the third doesn’t. What do you say?',
@@ -344,6 +344,7 @@ export default {
       },
       sayIt: 'What did you do this week that wouldn’t have happened without you? Say it in four sentences, one per step.',
       terms: [
+        { term: 'STAR', def: 'An order for something you’ve been through: situation, task, action, result.' },
         { term: 'task', def: 'What you had to do or get done in that situation.' },
         { term: 'result', def: 'What was different afterwards, even if only half.' },
       ],
@@ -446,15 +447,15 @@ export default {
       said: 'What you may hear after a story full of details: “And what are you trying to tell me?”',
       recall: [
         {
-          q: 'The same night, three listeners. Match each listener to the detail you keep for them.',
+          q: 'A fitter stood at an empty house: the customer had moved in April. Match each listener to the detail you keep for them.',
           kind: 'match',
           hint: 'What can each of them do after the story?',
           pairs: [
-            ['The planner', 'That night’s cheeses were not turned until after six'],
-            ['Maintenance', 'The signal is a lamp, far from where he works'],
-            ['The plant manager', 'For four hours nobody knew about the stoppage'],
+            ['The fitters’ planner', 'He drove an hour and a half for nothing'],
+            ['The person who runs the customer system', 'The system still had the old address'],
+            ['The head of customer service', 'The customer had taken a day off for it'],
           ],
-          why: 'The planner can reschedule, maintenance can change the signal, the plant manager weighs how bad four unwatched hours are.',
+          why: 'The planner has lost the trip, whoever runs the system can have the address updated, and customer service has something to put right with the customer.',
         },
         {
           q: 'The plant manager has one minute and wants to know why the morning ran late. What is the best sentence to start with?',
@@ -501,16 +502,16 @@ export default {
           why: 'He asks how often, so a count belongs there. A second story still leaves him guessing.',
         },
         {
-          q: 'In your first recording you mention the frost, the twenty years, the lamp and your bike ride. Your point was the lamp. What do you do in the second recording?',
+          q: 'You tell about a visitor who walked around in the rain, lost: there is no sign at the entrance. In your first recording you also mention his expensive car and your busy morning. What do you do in the second?',
           hint: 'What can you take out without anyone missing anything?',
           options: [
-            'Leave the story as it is and say at the end it was about the lamp',
-            'Keep the lamp and cut the rest to half a sentence or to nothing',
-            'Save the lamp for the end, as a surprise after the other three',
-            'Keep the bike ride, because it shows that you were really there',
+            'Leave the story as it is and say at the end it was about the sign',
+            'Keep the sign and cut the rest to half a sentence or to nothing',
+            'Save the sign for the end, as a surprise after everything else',
+            'Keep your busy morning, because it shows that you were there',
           ],
-          answer: 'Keep the lamp and cut the rest to half a sentence or to nothing',
-          why: 'The load-bearing detail gets the room. Saying at the end that it was about the lamp asks the other person to forget three things again.',
+          answer: 'Keep the sign and cut the rest to half a sentence or to nothing',
+          why: 'The load-bearing detail gets the room. If you only say at the end that it was about the sign, the other person has to forget the car and your morning again.',
         },
         {
           q: 'You play your two recordings one after the other. The second is twenty seconds shorter. How do you know whether it is also better?',
@@ -617,7 +618,7 @@ export default {
           id: 'say',
           title: 'Say it to the team',
           teach: [
-            'Now a round of Real life: a short talk to your team. The card asks for what, why, and one thing everyone does now.\n\nIf you want a little story in it, take one of your own. Don’t make it bigger than it was. End with your invitation and stop.',
+            'Now a round of Real life: a short talk to your team, with many new players. The card asks for what, why, and one thing everyone does now.\n\nYour why is a story of your own: your first training session here. One moment, no bigger than it was. Tell it first. End with your invitation and stop.',
           ],
           why: [
             'A group notices when you lay it on. An ordinary moment that is true, with a date and a place in it, is one you can also repeat later.',
@@ -629,10 +630,10 @@ export default {
           id: 'repair',
           title: 'When it turns out wrong',
           teach: [
-            'Afterwards you hear it was different: Dennis was alone for only one half. Correct it with the same people: “I said two halves. It was one. The question stands: cancel before Thursday evening.”\n\nNo long story about how it happened. Also tell Dennis that you’ve corrected it.',
+            'You tell stories like this at work too. At the morning meeting you said a fitter had to go back to the warehouse three times. Afterwards he tells you it was once.\n\nCorrect it with the same people: “I said three times. It was once. My request stands: check your bag before you drive off.”\n\nNo long story about how it happened.',
           ],
           why: [
-            'If someone else finds out first, the talk is about your story instead of about umpiring. Correct it yourself and your request can stand.',
+            'If someone else finds out first, the talk is about your story instead of your request. Correct it yourself and your request can stand.',
           ],
           ask: ['r4'],
         },
@@ -651,14 +652,14 @@ export default {
           why: 'Your own mistake is yours. The grumbling is his, so you ask. After a no, leaving out the name is no way out, because in a team they recognise him.',
         },
         {
-          q: 'You told the team how you yourself were late with the balls and bibs last week. What is the best last sentence?',
+          q: 'You told the team how two balls were left on the pitch last week because you hadn’t counted them. What is the best last sentence?',
           kind: 'best',
           hint: 'With which sentence does everyone know what they’ll do on Saturday?',
           options: [
             '“Whoever is last off the pitch on Saturday counts the balls.”',
             '“Let’s try to pay a bit more attention to it as a team this season.”',
             '“I think we really have to grow up as a team about this.”',
-            '“Next time I’ll just take the balls with me myself, no problem.”',
+            '“Next time I’ll count the balls properly myself, no problem.”',
           ],
           answer: '“Whoever is last off the pitch on Saturday counts the balls.”',
           close: '“Let’s try to pay a bit more attention to it as a team this season.”',
@@ -681,19 +682,19 @@ export default {
           why: 'Beforehand, with what you’re going to say, and with room for no. “I’m sure you won’t mind” fills in her answer, and afterwards it is no longer a question.',
         },
         {
-          q: 'You’re telling new colleagues how a delivery went wrong. One order was left lying for a day. Which sentence do you keep?',
+          q: 'You’re telling new colleagues how a delivery went wrong. This is what you know: one order sat for a day, and the customer rang about it twice. Which sentence do you keep?',
           hint: 'What can you still maintain with the planner in the room?',
           options: [
-            '“The whole warehouse was jammed and nobody could get at anything.”',
-            '“One order sat for a day, because the slip was missing.”',
+            '“Orders were left lying that week, and customers kept on ringing.”',
+            '“An order didn’t move for a day, and the customer had to ring twice.”',
             '“An order sat there for a day, and the customer was furious.”',
-            '“We very nearly lost that customer for good after that.”',
+            '“That one order very nearly cost us the customer for good.”',
           ],
-          answer: '“One order sat for a day, because the slip was missing.”',
-          why: 'This is what happened, with the reason. You don’t know that the customer was furious, and the jammed warehouse and the nearly lost customer make it bigger.',
+          answer: '“An order didn’t move for a day, and the customer had to ring twice.”',
+          why: 'Ringing twice is what happened. That the customer was furious or nearly left is something you add. And with “orders” and “customers”, one case becomes a whole week.',
         },
         {
-          q: 'After the meeting Hanneke says the box wasn’t underfilled: the carrier dropped it. You had told it differently. What do you do?',
+          q: 'In the meeting you told them about a broken lamp: the box was too empty, so fill them better. Afterwards Hanneke says: “The carrier dropped that box.” What do you do?',
           hint: 'Who still has the wrong picture now?',
           options: [
             'Admit it to Hanneke and leave it at that between you',

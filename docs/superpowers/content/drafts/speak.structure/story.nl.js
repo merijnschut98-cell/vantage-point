@@ -24,7 +24,7 @@ export default {
           id: 'turn',
           title: 'Er moet iets veranderen',
           teach: [
-            '“En hoe was je eerste dag daar?” Je kunt alles op volgorde vertellen. Dat is een agenda.\n\nEen verhaal heeft een draai (turn): een moment waarop iets anders loopt dan je dacht. “Ik dacht dat de rij voor de inpakmachine door de machine kwam. Toen zag ik de operator tien minuten zoeken naar de sleutel van de foliekast.”\n\nBij die tweede zin kijkt iemand op. Zoek dus eerst dat moment.',
+            '“En hoe was je eerste dag daar?” Je kunt alles op volgorde vertellen. Dat is een agenda.\n\nEen verhaal heeft een draai: een moment waarop iets anders loopt dan je dacht. “Ik dacht dat de rij voor de inpakmachine door de machine kwam. Toen zag ik de operator tien minuten zoeken naar de sleutel van de foliekast.”\n\nBij die tweede zin kijkt iemand op. Zoek dus eerst dat moment.',
           ],
           why: [
             'In onderzoeken begrepen en onthielden mensen een verhaal gemiddeld beter dan een uitleggende tekst (Mar en collega’s, 2021). Het ging om lezen en luisteren in een proef. Of dat na weken nog zo is, is nauwelijks onderzocht.',
@@ -135,7 +135,7 @@ export default {
             '“Ik weet niet meer waar ik was. Zal ik het verhaal overdoen?”',
           ],
           answer: '“Ja, die. En daarom bel ik hem nu de dag ervoor.”',
-          why: 'Kort antwoord en door naar je punt. De gele wagens zijn een nieuw verhaal, en opnieuw beginnen kost het geduld dat je nog had.',
+          why: 'Kort antwoord en door naar je punt. Nog een verhaal over die leverancier brengt je verder van je punt, en opnieuw beginnen kost het geduld dat je nog had.',
         },
       ],
       practice: [
@@ -191,7 +191,7 @@ export default {
           id: 'steps',
           title: 'Situatie, taak, actie, resultaat',
           teach: [
-            '“Wat heb jij daar gedaan?” Voor zo’n vraag is er STAR, vier stukken op een vaste volgorde.\n\nSituatie: waar en wat speelde er, in een of twee zinnen. Taak (task): wat jij moest doen. Actie: wat je deed, stap voor stap. Resultaat (result): wat er daarna anders was.\n\nDe meeste tijd gaat naar de actie. Daar hoort de ander hoe jij werkt.',
+            '“Wat heb jij daar gedaan?” Voor zo’n vraag is er STAR, vier stukken op een vaste volgorde.\n\nSituatie: waar en wat speelde er, in een of twee zinnen. Taak: wat jij moest doen. Actie: wat je deed, stap voor stap. Resultaat: wat er daarna anders was.\n\nDe meeste tijd gaat naar de actie. Daar hoort de ander hoe jij werkt.',
           ],
           why: [
             'Een lange situatie is makkelijk te vertellen, want die ken je goed. Alleen blijft er dan weinig tijd over voor het stuk waar de vraag over ging.',
@@ -228,7 +228,7 @@ export default {
           id: 'say',
           title: 'Vertel het hardop',
           teach: [
-            'Nu een ronde Spreekstructuren, over iets wat je hebt meegemaakt. Kies iets wat echt gebeurd is, ook als het klein is.\n\nBedenk eerst je laatste zin: wat was er daarna anders? Houd het begin op twee zinnen.',
+            'Nu een ronde Spreekstructuren, over een keer dat je iemand moest overtuigen. Kies iets wat echt gebeurd is, ook als het klein is. Vraagt de app welke volgorde past, dan weet je die al: de vier stappen van deze les.\n\nBedenk eerst je laatste zin: wat was er daarna anders? Houd het begin op twee zinnen.',
           ],
           why: [
             'Een klein verhaal dat echt is, kun je bij elke doorvraag aanvullen. Bij een opgepoetst verhaal moet je onder het praten onthouden wat je erbij deed.',
@@ -291,7 +291,7 @@ export default {
             '“Monteurs zien nu zelf of een onderdeel op voorraad is.”',
             '“Een onderdeel zoeken duurt nu vijf minuten; het was een half uur.”',
           ],
-          why: 'Deze twee zeggen wat er veranderd is, met of zonder getal. Bijwonen is actie, en “een lastig team” zegt hoe het voelde.',
+          why: 'Deze twee zeggen wat er veranderd is, met of zonder getal. Meekijken is actie, en “een lastig team” zegt hoe het voelde.',
         },
         {
           q: 'Je manager vraagt of je voorstel voor de orderintake werkt. Twee van de drie verkopers gebruiken het, de derde niet. Wat zeg je?',
@@ -344,6 +344,7 @@ export default {
       },
       sayIt: 'Wat heb jij deze week gedaan dat zonder jou niet was gebeurd? Zeg het in vier zinnen, een per stap.',
       terms: [
+        { term: 'STAR', def: 'Een volgorde voor iets wat je hebt meegemaakt: situatie, taak, actie, resultaat.' },
         { term: 'taak', def: 'Wat jij in die situatie moest doen of voor elkaar moest krijgen.' },
         { term: 'resultaat', def: 'Wat er daarna anders was, ook als dat maar half is.' },
       ],
@@ -371,7 +372,7 @@ export default {
           id: 'choose',
           title: 'Kies het detail per luisteraar',
           teach: [
-            'In Projecten, in “Lessen die reizen”, vertel je een les als verhaal. Hier kies je wat erin blijft.\n\nEén verhaal heeft tien details. Je houdt het dragende detail (load-bearing detail): haal je het weg, dan valt je punt om.\n\nDat hangt af van wie luistert. De technische dienst hoort waar de lamp hangt. De plantmanager hoort dat niemand het vier uur lang wist.',
+            'In Projecten, in “Lessen die reizen”, vertel je een les als verhaal. Hier kies je wat erin blijft.\n\nEén verhaal heeft tien details. Je houdt het dragende detail: haal je het weg, dan valt je punt om.\n\nDat hangt af van wie luistert. De technische dienst hoort waar de lamp hangt. De plantmanager hoort dat niemand het vier uur lang wist.',
           ],
           why: [
             'Een luisteraar onthoudt niet alles. Geef je vijf details, dan kiest hij zelf, en misschien kiest hij de vorst in plaats van de lamp.',
@@ -382,7 +383,7 @@ export default {
           id: 'cut',
           title: 'Wat kan eruit?',
           teach: [
-            'Doe de proef per detail: haal het weg en zeg je punt. Klopt het nog net zo goed, dan was het bijzaak (side detail).\n\nVaak sneuvelt juist wat jij het leukst vond, zoals wat jij zelf allemaal moest doen om het te ontdekken.',
+            'Doe de proef per detail: haal het weg en zeg je punt. Klopt het nog net zo goed, dan was het bijzaak.\n\nVaak sneuvelt juist wat jij het leukst vond, zoals wat jij zelf allemaal moest doen om het te ontdekken.',
           ],
           why: [
             'Wat jou de meeste moeite kostte, voelt belangrijk. De ander was er niet bij en heeft die moeite niet nodig om je punt te snappen.',
@@ -446,15 +447,15 @@ export default {
       said: 'Wat je kunt horen na een verhaal vol details: “En wat wil je daar nou mee zeggen?”',
       recall: [
         {
-          q: 'Dezelfde nacht, drie luisteraars. Koppel elke luisteraar aan het detail dat je voor hem houdt.',
+          q: 'Een monteur stond voor een leeg huis: de klant was in april verhuisd. Koppel elke luisteraar aan het detail dat je voor hem houdt.',
           kind: 'match',
           hint: 'Wat kan ieder na het verhaal zelf doen?',
           pairs: [
-            ['De planner', 'De kazen van die nacht zijn pas na zessen gekeerd'],
-            ['De technische dienst', 'De melding is een lamp, ver van waar hij werkt'],
-            ['De plantmanager', 'Vier uur lang wist niemand van de stilstand'],
+            ['De planner van de monteurs', 'Hij reed anderhalf uur voor niets'],
+            ['De beheerder van het klantsysteem', 'In het systeem stond nog het oude adres'],
+            ['Het hoofd van de klantenservice', 'De klant had er een vrije dag voor genomen'],
           ],
-          why: 'De planner kan schuiven, de technische dienst kan de melding veranderen, de plantmanager weegt hoe erg vier onbewaakte uren zijn.',
+          why: 'De planner is de rit kwijt, de beheerder kan het adres laten bijwerken, en de klantenservice heeft iets goed te maken met de klant.',
         },
         {
           q: 'De plantmanager heeft één minuut en wil weten waarom de ochtend uitliep. Wat is de beste zin om mee te beginnen?',
@@ -501,16 +502,16 @@ export default {
           why: 'Hij vraagt hoe vaak, dus daar hoort een telling. Een tweede verhaal laat hem nog steeds gissen.',
         },
         {
-          q: 'In je eerste opname noem je de vorst, de twintig jaar, de lamp en je fietstocht. Je punt was de lamp. Wat doe je in de tweede opname?',
+          q: 'Je vertelt over een bezoeker die in de regen liep te zoeken: er hangt geen bord bij de ingang. In je eerste opname noem je ook zijn dure auto en jouw drukke ochtend. Wat doe je in de tweede?',
           hint: 'Wat kun je weghalen zonder dat iemand iets mist?',
           options: [
-            'Het verhaal zo laten en aan het eind zeggen dat het om de lamp ging',
-            'De lamp houden en de rest tot een halve zin of niets terugbrengen',
-            'De lamp pas aan het eind noemen, als verrassing na de andere drie',
-            'De fietstocht houden, want die maakt dat jij er echt bij was',
+            'Het verhaal zo laten en aan het eind zeggen dat het om het bord ging',
+            'Het bord houden en de rest tot een halve zin of niets terugbrengen',
+            'Het bord pas aan het eind noemen, als verrassing na al het andere',
+            'Je drukke ochtend houden, want zo hoort hij dat jij erbij was',
           ],
-          answer: 'De lamp houden en de rest tot een halve zin of niets terugbrengen',
-          why: 'Het dragende detail krijgt de ruimte. Er aan het eind bij zeggen dat het om de lamp ging, vraagt de ander om drie dingen weer te vergeten.',
+          answer: 'Het bord houden en de rest tot een halve zin of niets terugbrengen',
+          why: 'Het dragende detail krijgt de ruimte. Zeg je pas aan het eind dat het om het bord ging, dan moet de ander de auto en jouw ochtend weer vergeten.',
         },
         {
           q: 'Je luistert je twee opnames na elkaar terug. De tweede is twintig seconden korter. Hoe weet je of hij ook beter is?',
@@ -589,7 +590,7 @@ export default {
           id: 'group',
           title: 'Wat moeten ze hierna doen?',
           teach: [
-            'Een verhaal voor een groep eindigt met een uitnodiging (invitation): één ding dat ze kunnen doen, wanneer, en waar.\n\n“Kun je niet fluiten? Zet het uiterlijk donderdagavond in de app, dan zoek ik een ander.”\n\n“We moeten er met z’n allen beter op letten” klinkt goed, en niemand weet wat hij zaterdag anders moet doen.',
+            'Een verhaal voor een groep eindigt met een uitnodiging: één ding dat ze kunnen doen, wanneer, en waar.\n\n“Kun je niet fluiten? Zet het uiterlijk donderdagavond in de app, dan zoek ik een ander.”\n\n“We moeten er met z’n allen beter op letten” klinkt goed, en niemand weet wat hij zaterdag anders moet doen.',
           ],
           why: [
             'Na het verhaal is er even aandacht. Geef je dan iets kleins en duidelijks, dan kan iemand meteen ja zeggen. Een les over verantwoordelijkheid roept eerder verdediging op.',
@@ -600,7 +601,7 @@ export default {
           id: 'ask',
           title: 'Vraag toestemming',
           teach: [
-            'Vraag het vooraf en onder vier ogen: “Donderdag wil ik vertellen over zaterdag. Mag dat, met je naam? Nee is ook goed.”\n\nZeg er ook bij wat je gaat zeggen. Toestemming (permission) voor “iets over zaterdag” is geen toestemming voor zijn gemopper over een ander.\n\nBij nee vertel je het niet, ook niet half.',
+            'Vraag het vooraf en onder vier ogen: “Donderdag wil ik vertellen over zaterdag. Mag dat, met je naam? Nee is ook goed.”\n\nZeg er ook bij wat je gaat zeggen. Toestemming voor “iets over zaterdag” is geen toestemming voor zijn gemopper over een ander.\n\nBij nee vertel je het niet, ook niet half.',
           ],
           why: [
             'Zonder “nee is ook goed” zegt iemand al snel ja omdat jij aanvoerder bent of de consultant. Dan heb je een ja die hij niet meende.',
@@ -617,7 +618,7 @@ export default {
           id: 'say',
           title: 'Zeg het tegen het team',
           teach: [
-            'Nu een ronde Echte situaties: een korte toespraak voor je team. De kaart vraagt: wat, waarom, en één ding dat iedereen nu doet.\n\nWil je er een verhaaltje in, neem dan een van jezelf. Maak het niet groter dan het was. Eindig met je uitnodiging en wees stil.',
+            'Nu een ronde Echte situaties: een korte toespraak voor je team, met veel nieuwe spelers. De kaart vraagt: wat, waarom, en één ding dat iedereen nu doet.\n\nJe waarom is een verhaal van jezelf: jouw eerste training hier. Eén moment, niet groter dan het was. Vertel het eerst. Eindig met je uitnodiging en wees stil.',
           ],
           why: [
             'Een groep merkt het als je er een schepje bovenop doet. Een gewoon moment dat klopt, met een datum en een plek erin, kun je later ook nog eens zeggen.',
@@ -629,10 +630,10 @@ export default {
           id: 'repair',
           title: 'Als het niet klopt',
           teach: [
-            'Na afloop hoor je dat het anders was: Dennis stond maar één helft alleen. Zet het recht bij dezelfde mensen: “Ik zei twee helften. Het was er één. De vraag blijft: meld je af vóór donderdagavond.”\n\nGeen lang verhaal over hoe het kwam. Zeg ook tegen Dennis dat je het hebt rechtgezet.',
+            'Ook op je werk vertel je zo’n verhaal. In de dagstart zei je dat een monteur drie keer terug moest naar het magazijn. Na afloop hoor je van hem dat het één keer was.\n\nZet het recht bij dezelfde mensen: “Ik zei drie keer. Het was er één. Mijn vraag blijft: kijk in je tas voor je wegrijdt.”\n\nGeen lang verhaal over hoe het kwam.',
           ],
           why: [
-            'Komt een ander er eerst achter, dan gaat het gesprek over jouw verhaal in plaats van over het fluiten. Zet je het zelf recht, dan kan je verzoek blijven staan.',
+            'Komt een ander er eerst achter, dan gaat het gesprek over jouw verhaal in plaats van over je vraag. Zet je het zelf recht, dan kan je verzoek blijven staan.',
           ],
           ask: ['r4'],
         },
@@ -651,14 +652,14 @@ export default {
           why: 'Je eigen fout is van jou. Het gemopper is van hem, dus je vraagt het. Na een nee is zonder naam geen uitweg, want in een team herkennen ze hem.',
         },
         {
-          q: 'Je vertelde het team hoe je vorige week zelf te laat was met de ballen en de hesjes. Wat is de beste laatste zin?',
+          q: 'Je vertelde het team hoe er vorige week twee ballen op het veld bleven liggen, omdat jij ze niet had geteld. Wat is de beste laatste zin?',
           kind: 'best',
           hint: 'Bij welke zin weet iedereen wat hij zaterdag doet?',
           options: [
             '“Wie zaterdag als laatste van het veld gaat, telt even de ballen.”',
             '“Laten we er met z’n allen wat beter op gaan letten dit seizoen.”',
             '“Ik vind dat we hier als team echt volwassen in moeten worden.”',
-            '“Volgende keer neem ik de ballen zelf wel mee, geen probleem.”',
+            '“Volgende keer tel ik de ballen zelf wel goed, geen probleem.”',
           ],
           answer: '“Wie zaterdag als laatste van het veld gaat, telt even de ballen.”',
           close: '“Laten we er met z’n allen wat beter op gaan letten dit seizoen.”',
@@ -681,19 +682,19 @@ export default {
           why: 'Vooraf, met wat je gaat zeggen, en met ruimte voor nee. “Vast niet erg” vult haar antwoord al in, en achteraf is het geen vraag meer.',
         },
         {
-          q: 'Je vertelt nieuwe collega’s hoe een levering misging. Eén bestelling bleef een dag liggen. Welke zin houd je?',
+          q: 'Je vertelt nieuwe collega’s hoe een levering misging. Dit weet je: één bestelling bleef een dag liggen, en de klant belde er twee keer over. Welke zin houd je?',
           hint: 'Wat kun je nog volhouden als de planner erbij zit?',
           options: [
-            '“Het hele magazijn lag vol en niemand kon er meer bij.”',
-            '“Eén bestelling bleef een dag liggen, omdat de bon ontbrak.”',
-            '“Er bleef een bestelling een dag liggen, en de klant was woest.”',
+            '“Er bleven die week bestellingen liggen, en klanten bleven bellen.”',
+            '“Een bestelling lag een dag stil, en de klant moest er twee keer over bellen.”',
+            '“Er bleef een bestelling een dag liggen, en de klant was echt woest.”',
             '“Die ene bestelling had ons bijna de klant gekost, dat scheelde weinig.”',
           ],
-          answer: '“Eén bestelling bleef een dag liggen, omdat de bon ontbrak.”',
-          why: 'Dit is wat er gebeurde, met de reden. Dat de klant woest was, weet je niet, en het volle magazijn en de bijna verloren klant maken het groter.',
+          answer: '“Een bestelling lag een dag stil, en de klant moest er twee keer over bellen.”',
+          why: 'Twee keer bellen is gebeurd. Dat de klant woest was of bijna wegging, maak jij ervan. En met “bestellingen” en “klanten” wordt één geval een hele week.',
         },
         {
-          q: 'Na het overleg zegt Hanneke dat de doos niet te leeg was, maar gevallen bij de vervoerder. Je had het anders verteld. Wat doe je?',
+          q: 'In het overleg vertelde je over een kapotte lamp: de doos was te leeg, dus vul ze beter. Na afloop zegt Hanneke: “Die doos is gevallen bij de vervoerder.” Wat doe je?',
           hint: 'Wie heeft nu nog het verkeerde beeld?',
           options: [
             'Het tegen Hanneke toegeven en het daar verder bij laten',
@@ -712,7 +713,7 @@ export default {
           options: [
             '“Ze weten dat jij floot. Zo nog goed, of laat ik het zitten?”',
             '“Prima, ik noem je niet, dan weet echt niemand dat jij het was.”',
-            '“Maak je geen zorgen, ze vinden het juist stoer dat je bleef.”',
+            '“Maak je geen zorgen, het team vindt het juist stoer dat je floot.”',
             '“Dan zeg ik dat het bij een ander team is gebeurd, goed zo?”',
           ],
           answer: '“Ze weten dat jij floot. Zo nog goed, of laat ik het zitten?”',
