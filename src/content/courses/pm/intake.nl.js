@@ -1995,7 +1995,7 @@ export default {
             'Wat binnen en buiten scope valt',
             'Wie het resultaat afkeurt of goedkeurt en op welk bewijs',
           ],
-          why: 'Eerst het doel, dan het startgetal waartegen je meet, dan de grenzen van het werk, en als laatste wie tekent en op welk bewijs. Dat is de volgorde waarin je ze samen bepaalt.',
+          why: 'Eerst wat beter moet en hoe je dat meet, dan het startgetal; pas daarna kun je het doel van X naar Y invullen. Dan de grenzen van het werk, en als laatste wie tekent en op welk bewijs.',
         },
       ],
       situation: {

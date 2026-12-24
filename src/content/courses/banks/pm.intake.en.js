@@ -249,10 +249,10 @@ export default {
       source: { lesson: 'pm.intake.coalition', quote: 'Three weeks to a management decision can work, but as a proposed decision' },
       kind: 'best',
       q: 'The plant manager wants the MT to decide on moving from three to two shifts in three weeks. The works council knows nothing yet. What is the best approach?',
-      options: ['Say three weeks works as an intended decision and brief the works council informally this week', 'Take the MT decision and inform the works council afterwards so it can explain it', 'Convince the shift leads first so there is support, and involve the works council after the roll-out', 'Postpone the MT decision until the works council has given formal advice, even if that takes months'],
+      options: ['Say three weeks works as an intended decision and brief the works council informally this week', 'Take the MT decision and inform the works council afterwards so it can explain it', 'Convince the shift leads first so there is support, and involve the works council after the roll-out', 'Postpone the MT decision until the works council has given formal consent, even if that takes months'],
       answer: 'Say three weeks works as an intended decision and brief the works council informally this week',
-      close: 'Postpone the MT decision until the works council has given formal advice, even if that takes months',
-      why: 'The MT takes an intended decision; the works council is briefed beforehand so it thinks along instead of blocking afterwards. Postponing until the formal advice is also defensible and wins when the council is already openly opposed and pushing on costs more than waiting; a few weeks now prevent months of delay later.',
+      close: 'Postpone the MT decision until the works council has given formal consent, even if that takes months',
+      why: 'The MT takes an intended decision; the works council is briefed beforehand so it thinks along instead of blocking afterwards. Postponing until the formal consent is also defensible and wins when the council is already openly opposed and pushing on costs more than waiting; a few weeks now prevent months of delay later.',
     },
     {
       id: 'b22',
