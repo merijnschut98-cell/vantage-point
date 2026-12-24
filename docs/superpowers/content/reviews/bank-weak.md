@@ -52,3 +52,19 @@ Left:
 
 - Bank explanations that point to an option by its place: eng.improve.breakdown#b14, eng.improve.whys#b2 (en), pm.analyse.tollgate#b30, pm.stuck.buytime#b11 (en), pm.stuck.sponsor#b32, pm.lead.feedback#b12, pm.portfolio.msp#b4. Lesson questions that do the same: pm.intake.problemstatement p0, pm.analyse.hypothesis r0, pm.negotiate.concede p0, pm.agile.flowmetrics r1.
 - Dutch and English differ slightly: the runner-up of pm.agile.principles#b4 and pm.outside.disagree#b23.
+
+## Review and option places (24 December)
+
+Every changed text was read again against its lesson, nl and en: sums right, one right answer each. Three wordings were made more natural (eng.quality.gauges example, pm.lead.kata#b25 why, pm.stuck.experiment#b15 why in Dutch).
+
+Lessons show multiple-choice options in file order the first time and reordered on a repeat, so an explanation that says "the first answer" can point at the wrong one. In pm.lead#b5 it was already wrong the first time. Explanations now name the option by its words:
+
+- Banks: eng.improve#b2 b4 b14, eng.transformers#b19, eng.lines#b40, pm.analyse#b30, pm.intake#b40 b44, pm.measure#b26, pm.plan#b19, pm.stuck#b11 b32, pm.lead#b5 b12 b18, pm.portfolio#b4 b26.
+- Lessons: pm.intake.problemstatement p0, pm.analyse.hypothesis r0, pm.negotiate.concede p0, pm.agile.flowmetrics r1, pm.land.sdca r1 r2, pm.close.claim r1, pm.close.stop r2.
+- Reworded so the new lint rule does not mistake them: pm.outside.fail#b13, speak.structure.shape r4.
+
+New lint rule `byplace` (src/core/questionlint.js): an ordinal right before "answer" or "option" in `why` or `hint`. It also runs beside `lintOk`. It does not see "the first and the third".
+
+Still to repair, in modules others are working on: eng.cost.cashflow r4, pm.agile.stories p0, pm.agile.flowmetrics r2 (these three are in the lint baseline), pm.negotiate.assert p0 r3, pm.consult.practice c1.
+
+The options that differed between nl and en are level: pm.agile.principles#b4 (en now names integration too), pm.outside.disagree#b23 (en "Own servers are safer").

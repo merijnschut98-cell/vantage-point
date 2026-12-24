@@ -14,7 +14,7 @@
     "duplicate": 0
   },
   "eng.lines": {},
-  "eng.cost": {},
+  "eng.cost": { "byplace": 2 },
   "eng.itbasics": {},
   "eng.ot": {},
   "eng.cyber": {},
@@ -32,7 +32,7 @@
   "pm.outside": {},
   "pm.portfolio": {},
   "pm.consult": {},
-  "pm.agile": {},
+  "pm.agile": { "byplace": 4 },
   "pm.devops": {},
   "pm.itproject": {
     "absolute": 0,
