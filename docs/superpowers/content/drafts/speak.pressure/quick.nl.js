@@ -7,7 +7,7 @@ export default {
       title: 'Begin met je keuze',
       pre: [
         {
-          q: 'Bij de koffie vraagt een collega: “Teams-gesprek of even langslopen, voor die vraag aan inkoop?” Het maakt je eigenlijk niet uit. Wat zeg je?',
+          q: 'Bij de koffie vraagt een collega: “Teams-gesprek of even langslopen, voor die vraag aan inkoop?” Het maakt je eigenlijk niet uit, en je collega wil nu door. Wat zeg je?',
           hint: 'Wat heeft je collega na jouw antwoord nog te doen?',
           options: [
             '“Daar moet ik even over nadenken, goed?”',
@@ -97,7 +97,7 @@ export default {
           why: 'Eén reden die de ander merkt, en dan klaar. “Warm, goedkoop en sneller” zijn drie redenen, en op de zwakste krijg je reactie. “Al kan broodjes ook” trekt je keuze weer in.',
         },
         {
-          q: 'Er komen wat vragen langs. Bij welke zeg je niet meteen je keuze? Kies alle juiste antwoorden.',
+          q: 'Er komt van alles langs. Waarover zeg je niet meteen je keuze? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat is morgen nog makkelijk terug te draaien, en wie betaalt als het fout gaat?',
           options: [
@@ -386,7 +386,7 @@ export default {
             'Een kapstok is een vaste volgorde om je woorden aan op te hangen. Je kent er al een paar van Structuren. Onder druk kies je er een aan één woord in de vraag.\n\n“Waarom” vraagt om een reden: punt, reden, voorbeeld. “Hoe is het gegaan” of “sinds” vraagt om tijd: toen, nu, straks. “Wat betekent dat voor ons” vraagt om wat, dus wat, wat nu. “Of” vraagt om twee opties naast elkaar.',
           ],
           why: [
-            'Toen, nu, straks is een vaste vorm in spreekclubs van Toastmasters (artikel van Peggy Beach, 2020). Wat, dus wat, wat nu raadt Matt Abrahams van Stanford aan (2017).',
+            'Toen, nu, straks staat als techniek in het blad van de spreekclubs van Toastmasters (Peggy Beach, 2020). Wat, dus wat, wat nu raadt Matt Abrahams van Stanford aan (2017).',
           ],
           ask: ['r0'],
         },
@@ -459,10 +459,10 @@ export default {
             'Toen, nu en straks',
             'Punt, reden en voorbeeld',
             'Twee opties naast elkaar',
-            'Actie en resultaat bij de tafels',
+            'Wat jij aan de tafels deed en bereikte',
           ],
           answer: 'Punt, reden en voorbeeld',
-          why: '“Waarom” vraagt om een reden, en een voorbeeld laat die reden zien. Toen, nu, straks past bij hoe iets verandert. De laatste vorm is voor wat je zelf deed, en dat vroeg ze niet.',
+          why: '“Waarom” vraagt om een reden, en een voorbeeld laat die reden zien. Toen, nu, straks past bij hoe iets verandert. “Wat jij deed en bereikte” is voor eigen werk, en dat vroeg ze niet.',
         },
         {
           q: 'Een collega zegt: “Ik twijfel: bestellen we nu of wachten we tot januari?” Welk antwoord gebruikt de juiste kapstok?',
@@ -661,19 +661,19 @@ export default {
           hint: 'Wie heeft hier iets te vertellen?',
           options: [
             'Je houdt toch een praatje over zijn jaren bij de klant',
-            'Je zegt: “Ik ken hem niet goed, maar van harte het beste”',
-            'Je zegt: “Zijn ploegchef was erbij, die moet dit doen”',
-            'Je vertelt een verhaal dat je van zijn ploegchef hoorde',
+            'Je zegt: “Bedankt voor je werk als monteur, en het beste”',
+            'Je zegt: “Zijn ploegchef kent hem veel langer, hij eerst”',
+            'Je vraagt zijn ploegchef om een moment en vertelt dat',
           ],
-          answer: 'Je zegt: “Zijn ploegchef was erbij, die moet dit doen”',
-          why: 'De ploegchef heeft de momenten die jij mist. Een praatje over jaren die je niet kent, is verzonnen of vlak. Een verhaal uit de tweede hand vertellen is niet jouw moment.',
+          answer: 'Je zegt: “Zijn ploegchef kent hem veel langer, hij eerst”',
+          why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Een praatje over jaren die je niet kent, is verzonnen of vlak. Met zijn moment uit jouw mond sla je hem over. Een algemene dank klinkt netjes, maar zegt niets over de monteur.',
         },
         {
           q: 'Welke zinnen zijn een moment dat je zelf zag? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Kun je er een plaatje van maken: wie, waar, wat deed hij?',
           options: [
-            '“Wim is op elk moment de rustigste.”',
+            '“Wim is een heel rustig persoon.”',
             '“Vorige dinsdag bleef Wim bij de machine staan tot ik het snapte.”',
             '“Wim heeft in zijn jaren heel veel kennis opgebouwd.”',
             '“Op vrijdag liet Wim mij de oven zelf opstarten.”',
@@ -727,7 +727,7 @@ export default {
           q: 'Op een trouwfeest vraagt iemand je iets te zeggen over de bruidegom. Welke opening is een moment?',
           hint: 'Waar is hij, en wat doet hij?',
           options: [
-            '“Als bruidegom is hij de trouwste die ik ken.”',
+            '“De bruidegom is de trouwste vriend die ik ken.”',
             '“Ik ken de bruidegom al sinds school.”',
             '“In de regen duwde hij mijn auto een kilometer.”',
             '“Ik ben niet zo’n spreker, dus dit wordt kort.”',

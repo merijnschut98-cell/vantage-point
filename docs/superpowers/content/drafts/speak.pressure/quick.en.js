@@ -7,7 +7,7 @@ export default {
       title: 'Lead with your choice',
       pre: [
         {
-          q: 'Over coffee a colleague asks: “Teams call or walk over, for that question to purchasing?” You honestly don’t mind. What do you say?',
+          q: 'Over coffee a colleague asks: “Teams call or walk over, for that question to purchasing?” You honestly don’t mind, and your colleague wants to get on. What do you say?',
           hint: 'What does your colleague still have to do after your answer?',
           options: [
             '“Let me think about that for a bit, okay?”',
@@ -97,7 +97,7 @@ export default {
           why: 'One reason the other person notices, then you’re done. “Warm, cheap and quicker” is three reasons, and the weakest one gets the reply. “Though sandwiches are fine” takes your choice back.',
         },
         {
-          q: 'Some questions come up. For which do you not give your choice straight away? Pick all that apply.',
+          q: 'All sorts of things come up. On which do you not give your choice straight away? Pick all that apply.',
           kind: 'all',
           hint: 'What can easily be undone tomorrow, and who pays if it goes wrong?',
           options: [
@@ -386,7 +386,7 @@ export default {
             'A peg is a fixed order to hang your words on. You know a few from Structures already. Under pressure you pick one from a single word in the question.\n\n“Why” asks for a reason: point, reason, example. “How did it go” or “since” asks for time: then, now, next. “What does it mean for us” asks for what, so what, now what. “Or” asks for two options side by side.',
           ],
           why: [
-            'Then, now, next is a standard shape in Toastmasters speaking clubs (article by Peggy Beach, 2020). What, so what, now what is recommended by Matt Abrahams of Stanford (2017).',
+            'Then, now, next is listed as a technique in the magazine of the Toastmasters speaking clubs (Peggy Beach, 2020). What, so what, now what is recommended by Matt Abrahams of Stanford (2017).',
           ],
           ask: ['r0'],
         },
@@ -459,10 +459,10 @@ export default {
             'Then, now and next',
             'Point, reason and example',
             'Two options side by side',
-            'Action and result at the tables',
+            'What you did at the tables, and the result',
           ],
           answer: 'Point, reason and example',
-          why: '“Why” asks for a reason, and an example shows that reason. Then, now, next suits how something changes. The last shape is for what you did yourself, and she didn’t ask that.',
+          why: '“Why” asks for a reason, and an example shows that reason. Then, now, next suits how something changes. “What you did, and the result” is for your own work, and she didn’t ask that.',
         },
         {
           q: 'A colleague says: “I’m in two minds: do we order now or wait until January?” Which answer uses the right peg?',
@@ -661,21 +661,21 @@ export default {
           hint: 'Who has something to tell here?',
           options: [
             'You give a speech anyway about his years at the client',
-            'You say: “I don’t know him well, but the very best”',
-            'You say: “His shift leader was there, this one is his”',
-            'You tell a story you heard from his shift leader',
+            'You say: “Thanks for your work as a fitter, good luck”',
+            'You say: “His shift leader knows him far longer, him first”',
+            'You ask his shift leader for a moment and tell that',
           ],
-          answer: 'You say: “His shift leader was there, this one is his”',
-          why: 'The shift leader has the moments you lack. A speech about years you don’t know is either invented or flat. Telling a second-hand story isn’t your moment.',
+          answer: 'You say: “His shift leader knows him far longer, him first”',
+          why: 'The shift leader has the moments you lack, and he is right there. A speech about years you don’t know is either invented or flat. Telling his moment yourself skips him. A general thank-you sounds neat, but says nothing about the fitter.',
         },
         {
           q: 'Which sentences are a moment you saw yourself? Pick all that apply.',
           kind: 'all',
           hint: 'Can you picture it: who, where, what did he do?',
           options: [
-            '“Wim is the calmest at any given moment.”',
+            '“Wim is a very calm person.”',
             '“Last Tuesday Wim stayed at the machine until I got it.”',
-            '“Wim knows a lot about the machine.”',
+            '“Wim is good at looking after people.”',
             '“On Friday Wim let me start the oven up myself.”',
             '“Wim is someone you can build on.”',
           ],
@@ -727,7 +727,7 @@ export default {
           q: 'At a wedding someone asks you to say something about the groom. Which opening is a moment?',
           hint: 'Where is he, and what is he doing?',
           options: [
-            '“As a groom he is the most loyal I know.”',
+            '“The groom is the most loyal friend I know.”',
             '“I have known him since secondary school.”',
             '“In the rain he pushed my car for a kilometre.”',
             '“I’m not much of a speaker, so this is short.”',
