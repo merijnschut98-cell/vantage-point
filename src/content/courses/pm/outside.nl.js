@@ -390,7 +390,7 @@ export default {
           "why": "“Ik vraag het om het risico te snappen” en “wat betekent dat voor de datum?” houden de vraag bij jouw rol."
         },
         {
-          "q": "Wat is valse bescheidenheid?",
+          "q": "Een projectleider die een vak niet kent, stelt de experts veel vragen. Wat maakt zulke bescheidenheid vals?",
           "options": [
             "Vragen blijven stellen zonder te leren, zodat experts zich herhalen",
             "Zo weinig vragen stellen dat de experts denken dat je het allang weet",
@@ -688,7 +688,7 @@ export default {
               "Najagen wat je beloofde en terugkoppelen"
             ]
           ],
-          "why": "De vier namen passen bij de vier delen van vertrouwen opbouwen: geloof, gehouden beloften, de deler en zichtbaar bewijs."
+          "why": "Geloofd worden en doen wat je zegt bouwen vertrouwen op, en opvolging maakt dat zichtbaar. Eigenbelang werkt andersom: hoe meer je op jezelf gericht lijkt, hoe minder de rest telt."
         },
         {
           "q": "Welke van deze dingen beschadigen het vertrouwen van experts? Kies alles wat past.",
@@ -1118,7 +1118,7 @@ export default {
       "recall": [
         {
           "lintOk": "Bekende reeksen uit projectwerk (de bouwfasen, doelen en stakeholders) als alternatief voor de vijf vraaggebieden.",
-          "q": "Voor je in een onbekend project iets belooft, stel je vragen over vijf onderwerpen. In welke volgorde kun je dat doen, zodat elk op het vorige bouwt?",
+          "q": "Voor je in een onbekend project een datum belooft, vraag je vijf dingen na. Welk rijtje is dat, in een volgorde waarin elk op het vorige bouwt?",
           "options": [
             "Budget, middelen, mijlpalen, kwaliteit, communicatie",
             "Doelen, stakeholders, randvoorwaarden, methodes, evaluaties",
@@ -1969,9 +1969,9 @@ export default {
           "kind": "order",
           "items": [
             "Herhaal het punt eerst in gewone woorden",
-            "Vraag meteen: “Klopt mijn samenvatting?”",
-            "Vraag dan wat het betekent voor datum, kosten en risico",
-            "Vertel punt en gevolgen terug zoals aan de sponsor"
+            "Laat de expert die gewone woorden bevestigen of verbeteren",
+            "Vraag daarna wat dat punt betekent voor datum, kosten en risico",
+            "Vertel tot slot punt en gevolgen terug, zoals aan de sponsor"
           ],
           "why": "Je herhaalt en checkt eerst, vraagt dan naar het gevolg en vertelt het resultaat terug zodat de expert het kan verbeteren."
         }
@@ -2393,12 +2393,12 @@ export default {
           "lintOk": "Planningscijfers en contracttekst zijn echte twistpunten in projecten; de les zegt dat het verschil meestal in oordelen zit.",
           "q": "Twee experts zijn het oneens over een technische keuze. Waar zit zo’n meningsverschil meestal in?",
           "options": [
-            "In oordelen en aannames",
+            "In hun oordelen en aannames",
             "In feiten die je kunt controleren",
             "In de cijfers van de planning",
             "In de tekst van het contract"
           ],
-          "answer": "In oordelen en aannames",
+          "answer": "In hun oordelen en aannames",
           "why": "Feiten kun je controleren; experts verschillen in wat ze betekenen en wat er gaat gebeuren."
         },
         {
@@ -2916,7 +2916,7 @@ export default {
             "Vage antwoorden op directe vragen"
           ],
           "answer": "Geen demo van iets werkends",
-          "why": "Werkende resultaten kun je in een live demo niet faken; dat ze na maanden ontbreken zegt veel."
+          "why": "Werkende resultaten kun je in een live demo niet faken, dus dat ze na maanden ontbreken zegt veel. “Bijna klaar” is ook een waarschuwing, maar dat zijn woorden; een demo laat zien wat er echt is."
         },
         {
           "q": "Je ziet in een project één rode vlag, bijvoorbeeld een demo die steeds wordt uitgesteld. Wat is de juiste reactie?",
@@ -3409,9 +3409,9 @@ export default {
             "Laat, als je zeker weet dat er een echt probleem is",
             "Met de expert erbij om het uit te leggen",
             "Per mail aan de betrokkenen, zodat niemand verrast is",
-            "Vroeg, met opties en een advies"
+            "Vroeg, met een paar opties en jouw advies erbij"
           ],
-          "answer": "Vroeg, met opties en een advies",
+          "answer": "Vroeg, met een paar opties en jouw advies erbij",
           "why": "Vroeg houdt opties open; een advies spaart de denktijd van de sponsor."
         },
         {

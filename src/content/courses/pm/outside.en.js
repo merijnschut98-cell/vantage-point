@@ -390,7 +390,7 @@ export default {
           "why": "“I’m asking to understand the risk” and “what does that mean for the date?” keep the question on your role."
         },
         {
-          "q": "What is fake humility?",
+          "q": "A project lead who does not know a field asks the experts many questions. What makes such humility fake?",
           "options": [
             "Asking but never learning, so experts keep repeating themselves",
             "Asking so few questions that experts assume you already know it",
@@ -687,7 +687,7 @@ export default {
               "Chasing what you promised and reporting back"
             ]
           ],
-          "why": "The four names fit the four parts of how trust is built: belief, kept promises, the divider and visible proof."
+          "why": "Being believed and doing what you say build trust, and follow-up makes that visible. Self-orientation works the other way: the more you seem focused on yourself, the less the rest counts."
         },
         {
           "q": "Which of these damage trust with experts? Select all that apply.",
@@ -1114,7 +1114,7 @@ export default {
       "recall": [
         {
           "lintOk": "A familiar project sequence (goals, stakeholders and reviews) as an alternative to the five question areas.",
-          "q": "Before you promise anything on an unfamiliar project, you ask questions about five subjects. In which order, so that each builds on the one before?",
+          "q": "Before you promise a date on an unfamiliar project, you check five things. Which list is that, in an order where each builds on the one before?",
           "options": [
             "Budget, resources, milestones, quality, communication",
             "Goals, stakeholders, constraints, methods, reviews",
@@ -1151,10 +1151,10 @@ export default {
           "options": [
             "Technology that turns out not to work",
             "Experts who underestimate their work",
-            "Dependencies nobody owned",
+            "Dependencies that nobody owned or chased",
             "Too many meetings and status reports eating up time"
           ],
-          "answer": "Dependencies nobody owned",
+          "answer": "Dependencies that nobody owned or chased",
           "why": "The work often waits on something from another party that nobody was chasing."
         },
         {
@@ -1962,9 +1962,9 @@ export default {
           "kind": "order",
           "items": [
             "First restate the point in plain words",
-            "Ask straight away: “Is my summary right?”",
-            "Then ask what it means for date, cost and risk",
-            "Explain point and consequences back as to the sponsor"
+            "Let the expert confirm or correct those plain words",
+            "After that, ask what the point means for date, cost and risk",
+            "Finally, explain point and consequences back, as to the sponsor"
           ],
           "why": "You restate and check first, then ask for the consequence, then explain the result back so the expert can fix it."
         }
@@ -2911,7 +2911,7 @@ export default {
             "Vague answers to direct questions"
           ],
           "answer": "No demo of anything working",
-          "why": "Working results can’t be faked in a live demo; their absence after months says a lot."
+          "why": "Working results can’t be faked in a live demo, so their absence after months says a lot. “Almost done” is a warning too, but those are words; a demo shows what is really there."
         },
         {
           "q": "You spot one red flag in a project, for example a demo that keeps being postponed. What is the right response?",
