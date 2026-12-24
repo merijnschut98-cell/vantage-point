@@ -137,7 +137,7 @@ export default {
             "Het kost vooral tijd, de beslissing blijft gelijk"
           ],
           "answer": "Foute stuks komen door op een gelukstreffer",
-          "why": "De uitlezing houden die je wilt zien, maakt van meetruis goedgekeurde foute stuks."
+          "why": "De uitlezing houden die je wilt zien, maakt van meetruis goedgekeurde foute stuks. Lang genoeg meten en elke twijfelaar slaagt."
         },
         {
           "q": "Metingen van dezelfde master spreiden meer dan verwacht. Welke fouten gaan over spreiding en niet over een afwijking? Selecteer alles wat past.",

@@ -2658,7 +2658,7 @@ export default {
             'About one in 100 cables fails per year',
           ],
           answer: 'About one in 100 cables fails per year',
-          why: 'The MTBF follows from the fleet’s failures and says nothing about wear-out. One divided by 100 years is a failure rate of 1% a year.',
+          why: 'The MTBF follows from the fleet’s failures and says nothing about wear-out. One divided by 100 years is a failure rate of 1% a year. So your one cable does not come with a hundred-year warranty.',
         },
       ],
       practice: [

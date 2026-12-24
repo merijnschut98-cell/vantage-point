@@ -795,7 +795,7 @@ export default {
           q: 'Je vermoedt dat een team een KPI aan het gamen is. Welke reactie pakt de oorzaak aan?',
           options: ['Het team schriftelijk waarschuwen dat gaming voortaan wordt bestraft', 'De maatstaf herontwerpen en koppelen aan een cijfer dat de bijwerking toont', 'Een tweede bonus invoeren die eerlijk rapporteren van het cijfer beloont', 'Helemaal stoppen met dit cijfer meten tot het team zich gedraagt'],
           answer: 'De maatstaf herontwerpen en koppelen aan een cijfer dat de bijwerking toont',
-          why: 'Gaming is meestal een redelijke reactie op een slecht ontworpen systeem. Verander je het systeem, dan verdwijnt de reden ervoor.',
+          why: 'Gaming is meestal een redelijke reactie op een slecht ontworpen systeem. Verander je het systeem, dan verdwijnt de reden ervoor. Hanoi betaalde in 1902 voor elke ingeleverde rattenstaart. Al snel liepen er ratten zonder staart rond.',
         },
         {
           q: 'Voordat er een bonus aan de hersteltijd hing, kwamen 6 van elke 100 verholpen storingen binnen 30 dagen op hetzelfde adres terug. Na de bonus waren dat er 14 van elke 100. Met hoeveel procentpunt steeg dit terugkeerpercentage?',

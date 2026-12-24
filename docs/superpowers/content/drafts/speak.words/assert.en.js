@@ -292,7 +292,7 @@ export default {
             '“Could one of you clock the changeover times on line 3 by ten o’clock on Friday?”',
           ],
           answer: '“Joost, will you have the changeovers on line 3 clocked and send them by ten on Friday?”',
-          why: 'Who, what and when are all in there. Each of the other sentences loses one: the time (“some time this week”), the what (“figures”) or the who (“one of you”).',
+          why: 'Who, what and when are all in there. Each of the other sentences loses one: the time (“some time this week”), the what (“figures”) or the who (“one of you”). “Someone” is the busiest colleague there is: they get everything and get round to nothing.',
         },
         {
           q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Pick every correct answer.',

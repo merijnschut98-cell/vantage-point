@@ -2405,7 +2405,7 @@ export default {
             'Drop the P and draw a value stream map straight away, with times per step',
           ],
           answer: 'Back to 4 to 7 main steps; the aim is to agree the boundaries, not to draw the process',
-          why: 'A SIPOC with far too many steps is a common mistake: the aim is to agree where the process starts and ends. The detailed map with times you make later, in Measure.',
+          why: 'A SIPOC with far too many steps is a common mistake: the aim is to agree where the process starts and ends. The detailed map with times you make later, in Measure. If it takes a roll of wallpaper, you are already in Measure.',
         },
         {
           q: 'At a grid operator work sits for days, but nobody knows where exactly. Which first measurement point does the SIPOC point to?',

@@ -1486,7 +1486,7 @@ export default {
           q: 'What is the difference between a mistake and a defect?',
           options: ['A mistake is the human action, a defect the faulty product', 'They mean the same thing in a factory', 'A defect is caused by a machine, a mistake by a person on the line', 'A mistake is found by the customer, a defect by the operator'],
           answer: 'A mistake is the human action, a defect the faulty product',
-          why: 'Shingo’s point: catch the mistake before it becomes a defect.',
+          why: 'Shingo’s point: catch the mistake before it becomes a defect. Shingo first said baka-yoke, something like idiot-proof. Until an employee burst into tears over it, as he tells it. It has been poka-yoke ever since.',
         },
         {
           q: 'Which of these is the strongest poka-yoke?',

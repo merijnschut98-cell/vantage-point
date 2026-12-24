@@ -137,7 +137,7 @@ export default {
             "It mostly costs time, the decision stays the same"
           ],
           "answer": "Bad parts get through on a lucky reading",
-          "why": "Keeping the reading you like turns measurement noise into accepted bad parts."
+          "why": "Keeping the reading you like turns measurement noise into accepted bad parts. Measure long enough and every borderline part passes."
         },
         {
           "q": "Readings of the same master scatter more than expected. Which errors are about scatter, not about an offset? Select all that apply.",

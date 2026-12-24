@@ -795,7 +795,7 @@ export default {
           q: 'You suspect a team is gaming a KPI. Which response addresses the cause?',
           options: ['Warn the team in writing that any gaming will be punished from now on', 'Redesign the measure and pair it with one that shows the side effect', 'Add a second bonus that rewards honest reporting of the number', 'Stop measuring this number altogether until the team behaves'],
           answer: 'Redesign the measure and pair it with one that shows the side effect',
-          why: 'Gaming is usually a reasonable response to a badly designed system. Changing the system removes the reason for it.',
+          why: 'Gaming is usually a reasonable response to a badly designed system. Changing the system removes the reason for it. In 1902 Hanoi paid for every rat tail handed in. Soon rats without tails were running around.',
         },
         {
           q: 'Before a bonus was linked to restoration time, 6 of every 100 restored outages came back at the same address within 30 days. After the bonus, 14 of every 100 did. By how many percentage points did this repeat rate rise?',
