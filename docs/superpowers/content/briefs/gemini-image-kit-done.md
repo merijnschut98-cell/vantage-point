@@ -168,3 +168,16 @@ Check: as above.
 | lcc (done) | A much-repaired old lathe with welded patches beside a new machine still strapped to its wooden transport pallet on a loading floor. |
 
 Check: as above.
+
+### perf.data (8 of 16)
+
+| Lesson | Request |
+|---|---|
+| record (done) | A sturdy tablet in a rubber case mounted beside a modern CNC machine, its screen a plain soft glow with one bright round button and no text, a work glove lying next to it. |
+| routine (done) | A handheld barcode scanner resting in its charging cradle at the end of a modern packing line, a few plain closed boxes waiting on the rollers, everything in its fixed place. |
+| method (done) | A water sampler: a sample bottle clamped to a long telescopic pole, filled with cloudy water, resting on the concrete edge of a canal beside a small open equipment case. |
+| burden (done) | An office desk almost hidden under two monitors showing only blank grey grids, a laptop, three phones and leaning piles of blank forms, one small clear spot left for a coffee mug. |
+| error (done) | A modern bathroom scale standing half on a tiled floor and half on the edge of a thick bath mat, clearly tilted, its small round display blank. |
+| twoway (done) | The entrance of a modern factory with a rack of safety shoes in neat pairs, one place empty and a single odd shoe lying apart on the floor. |
+| goodenough (done) | A dry-stone field wall built of rough, irregular stones, standing sound and level along the edge of a meadow. |
+| ratings (done) | Three nearly identical slices of cake on plain plates on a long table, an empty chair behind each plate, the forks beside them used to a very different degree. |
