@@ -6,7 +6,7 @@ import { guide } from './guide.js';
 import { reducedMotion } from './motion.js';
 
 export const CONFIRM_MS = 150;
-export const FLIP_MS = 225;
+export const FLIP_MS = 300; // half a turn: the front goes out, then the back comes in
 
 let titleSeq = 0;
 
@@ -40,9 +40,22 @@ export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
   };
   if (reducedMotion()) { finish('fc-fade'); return; }
   const front = host.children[0];
+  // In the deck the whole card turns, not only what is on it. Once it has left the top it turns no more.
+  const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
+  const mark = (cls) => {
+    if (!card) return;
+    card.classList.remove('card-turn-out');
+    card.classList.remove('card-turn-in');
+    if (cls && !card.classList.contains('card-off')) card.classList.add(cls);
+  };
   later(() => {
     if (front) front.classList.add('fc-out');
-    later(() => finish('fc-in'), FLIP_MS);
+    mark('card-turn-out');
+    later(() => {
+      finish('fc-in');
+      mark('card-turn-in');
+      if (card) later(() => { back.classList.remove('fc-in'); mark(''); }, FLIP_MS); // together, or the face would turn once more on its own
+    }, FLIP_MS);
   }, confirm ? CONFIRM_MS : 0);
 }
 

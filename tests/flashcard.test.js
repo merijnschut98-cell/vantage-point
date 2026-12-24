@@ -23,6 +23,22 @@ test('flipTo, normal motion: the front turns out, then the back replaces it and 
   assert.equal(host.children.length, 1); assert.equal(host.children[0], back);
   assert.ok(back.classList.contains('fc-in')); assert.equal(shown, 1);
 });
+test('flipTo in the deck: the whole card turns, and is unmarked at the end; a card that left the top turns no more', async () => {
+  setReduce(false);
+  const mk = () => { const host = h('div', { class: 'fc' }, h('div', { class: 'fc-face' })); return { host, card: h('div', { class: 'reel-card' }, host) }; };
+  const a = mk(); const b = mk();
+  flipTo(a.host, h('div', { class: 'fc-face' }), { confirm: false });
+  flipTo(b.host, h('div', { class: 'fc-face' }), { confirm: false });
+  await sleep(40);
+  assert.ok(a.card.classList.contains('card-turn-out'));
+  b.card.classList.add('card-off');
+  await sleep(FLIP_MS);
+  assert.ok(a.card.classList.contains('card-turn-in') && !a.card.classList.contains('card-turn-out'));
+  assert.ok(!b.card.classList.contains('card-turn-in') && !b.card.classList.contains('card-turn-out'));
+  await sleep(FLIP_MS + 40);
+  assert.ok(!a.card.classList.contains('card-turn-in'));
+  assert.ok(!a.host.children[0].classList.contains('fc-in'), 'the face does not turn once more on its own');
+});
 test('flipTo, reduced motion: the back is there at once with the fade, and no timer was set', () => {
   setReduce(true);
   const real = globalThis.setTimeout; let timers = 0; globalThis.setTimeout = (...a) => { timers += 1; return real(...a); };

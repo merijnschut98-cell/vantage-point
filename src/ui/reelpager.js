@@ -88,7 +88,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
     while (under < cards.length && skip && skip(under)) under += 1;
     cards.forEach((c, i) => {
       for (const k of ['deck-top', 'deck-under', 'deck-later', 'deck-gone']) c.classList.remove(k);
-      if (i !== cur) { c.classList.remove('card-rise'); c.classList.remove('deck-back'); }
+      if (i !== cur) for (const k of ['card-rise', 'deck-back', 'card-turn-out', 'card-turn-in']) c.classList.remove(k);
       if (i < cur) {
         c.classList.add('card-off');
         if (!move || i !== move.from) c.classList.add('deck-gone'); // only the card that just left is seen leaving
@@ -226,7 +226,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
     const stuck = dx < 0 ? (locked.has(cur) || cur >= cards.length - 1) : cur <= 0;
     const d = Math.round(stuck ? dx / 3 : dx);
     c.classList.add('deck-drag');
-    c.style.transform = d ? `translateX(${d}px) rotate(${Math.round(d / 2) / 10}deg)` : '';
+    c.style.transform = d ? `translateX(${d}px) rotate(${Math.round(d / 3) / 10}deg)` : '';
   };
   const finish = (x, y) => {
     const s = start;

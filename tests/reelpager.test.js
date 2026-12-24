@@ -393,7 +393,7 @@ test('axis x under reduced motion: no follow, no timers, the card still pages', 
   } finally { globalThis.setTimeout = set; globalThis.window.matchMedia = real; }
 });
 
-test('the Deck pager CSS block: before the flair marker, deck-pg-* keyframes, one easing, radius on a token', () => {
+test('the Deck pager CSS block: before the flair marker, deck-pg-* keyframes, the known easings, radius on a token', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const at = css.indexOf('/* Deck pager */');
   const flair = css.indexOf('/* ---- v16 flair');
@@ -402,7 +402,7 @@ test('the Deck pager CSS block: before the flair marker, deck-pg-* keyframes, on
   const block = css.slice(at, flair);
   for (const c of ['.reel-x', '.deck-top', '.deck-under', '.deck-sheet', '.deck-drag', '.deck-flung', '.deck-back']) assert.ok(block.includes(c), c);
   for (const m of block.matchAll(/@keyframes ([\w-]+)/g)) assert.match(m[1], /^deck-pg-/);
-  for (const m of block.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], 'cubic-bezier(.2,.8,.2,1)');
+  for (const line of block.split('\n')) for (const m of line.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], /\.deck-(flung|back) /.test(line) ? 'cubic-bezier(.25,.4,.3,1)' : 'cubic-bezier(.2,.8,.2,1)');
   assert.match(block, /rotate\(3deg\)/);
   assert.match(block, /touch-action: pan-y/);
   assert.doesNotMatch(block, /infinite|\b(forwards|both)\b|#[0-9a-f]{3,6}\b/i);

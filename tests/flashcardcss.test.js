@@ -11,10 +11,11 @@ const rule = (sel) => { const m = block.match(new RegExp(`\\n${sel.replace(/[.*+
 test('the block sits before the pager block and the flair marker', () => {
   assert.ok(at > 0 && at < css.indexOf('/* Deck pager */') && at < flair);
 });
-test('keyframes are deck-fc-* or deck-buzz; one easing; nothing loops or holds', () => {
+test('keyframes are deck-fc-*, deck-turn-* or deck-buzz; the turn is a slow start and a soft landing; nothing loops or holds', () => {
   const names = [...block.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]);
-  assert.deepEqual(names.sort(), ['deck-buzz', 'deck-fc-fade', 'deck-fc-in', 'deck-fc-out', 'deck-fc-xp']);
-  for (const m of block.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], 'cubic-bezier(.2,.8,.2,1)');
+  assert.deepEqual(names.sort(), ['deck-buzz', 'deck-fc-fade', 'deck-fc-in', 'deck-fc-out', 'deck-fc-xp', 'deck-turn-in', 'deck-turn-out']);
+  const turn = [[/(fc-out|card-turn-out) /, '.5,0,.9,.6'], [/(fc-in|card-turn-in) /, '.1,.4,.4,1']];
+  for (const line of block.split('\n')) for (const m of line.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], `cubic-bezier(${(turn.find(([re]) => re.test(line)) || [0, '.2,.8,.2,1'])[1]})`, line);
   assert.doesNotMatch(block, /infinite|\b(forwards|both)\b|#[0-9a-f]{3,6}\b|gradient\(/i);
   assert.doesNotMatch(block, /border-radius:[^;]*\b\d+px/, 'radii come from tokens');
   assert.doesNotMatch(css.slice(flair), /fc-|deck-buzz/, 'nothing of the flashcard lives after the flair marker');

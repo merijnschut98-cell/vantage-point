@@ -66,7 +66,7 @@ test('classes rest at their end state without any animation', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const rule = (sel) => css.match(new RegExp(`\\n${sel.replace(/\./g, '\\.')} \\{([^}]*)\\}`))[1];
   assert.match(rule('.card-off'), /opacity: 0/);
-  assert.match(rule('.card-off'), /translateX\(-440px\)/);
+  assert.match(rule('.card-off'), /translateX\(-125%\)/);
   assert.match(rule('.flame-grow'), /scale\(1\.15\)/);
   assert.doesNotMatch(css.slice(css.indexOf('/* Deck motion */'), css.indexOf('/* ---- v16 flair')), /\b(forwards|both)\b/);
 });
@@ -95,7 +95,7 @@ test('flame: count shown, grow class only when it grew', () => {
   assert.ok(!flame(12).classList.contains('flame-grow'));
 });
 
-test('the Deck motion CSS block has the classes, one easing and nothing that loops', () => {
+test('the Deck motion CSS block has the classes, the known easings and nothing that loops', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const at = css.indexOf('/* Deck motion */');
   assert.ok(at > 0, 'the block is headed /* Deck motion */');
@@ -106,5 +106,15 @@ test('the Deck motion CSS block has the classes, one easing and nothing that loo
   }
   assert.doesNotMatch(block, /\.flip/);
   assert.match(block, /calc\(100% \+ 120px\)/);
-  for (const m of block.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], 'cubic-bezier(.2,.8,.2,1)');
+  // the standard easing; the swipe and the turn of a whole card have softer ones (they must be seen going)
+  const soft = [[/^\.card-(off|rise) /, '.4,.1,.3,1'], [/\.deck-(flung|back) /, '.25,.4,.3,1'], [/(fc-out|card-turn-out) /, '.5,0,.9,.6'], [/(fc-in|card-turn-in) /, '.1,.4,.4,1']];
+  for (const line of block.split('\n')) for (const m of line.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], `cubic-bezier(${(soft.find(([re]) => re.test(line)) || [0, '.2,.8,.2,1'])[1]})`, line);
+});
+
+test('a swiped card is seen going: it stays solid for most of its way, and the next one comes up without fading in', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css, /@keyframes deck-card-off \{[^\n]*65% \{ opacity: 1; \}/);
+  assert.doesNotMatch(css.match(/@keyframes deck-card-rise [^\n]*/)[0], /opacity/);
+  assert.doesNotMatch(css.match(/@keyframes deck-pg-back [^\n]*/)[0], /opacity/);
+  assert.match(css, /\.deck-flung \{[^}]*opacity 200ms linear 400ms/);
 });
