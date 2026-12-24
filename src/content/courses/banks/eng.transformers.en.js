@@ -206,7 +206,7 @@ export default {
       q: 'A health index has been used for five years. Last year the 1,000 units that scored above 7 had 12 failures (1.2%) and the other 11,000 units had 48 (0.44%). The 1,000 oldest units, by age alone, had 11 failures (1.1%). What is the best conclusion?',
       options: ['The index works: units above 7 fail clearly more often than the rest, so the replacements should be ranked on the index from now on', 'The index is wrong, because the 48 failures of the other group outnumber the 12 of the top group', 'The index separates risk about as well as age does, so ask what its other inputs add before the board relies on it', 'The index says nothing, because 12 failures among 1,000 units are too few to compare with anything'],
       answer: 'The index separates risk about as well as age does, so ask what its other inputs add before the board relies on it',
-      why: 'Compare rates, not counts: the top group fails at 1.2% a year, the rest at 0.44%, so the index does separate them. But the 1,000 oldest units fail at 1.1%, nearly as often as the top group: age alone does almost the same job. A calibrated index should beat age, so its extra inputs have not shown their worth yet. Comparing counts instead of rates is the mistake in the third option.',
+      why: 'Compare rates, not counts: the top group fails at 1.2% a year, the rest at 0.44%, so the index does separate them. But the 1,000 oldest units fail at 1.1%, nearly as often: age alone does almost the same job. A calibrated index should beat age, so its extra inputs have not shown their worth yet.',
     },
     {
       id: 'b20',

@@ -165,6 +165,7 @@ export default {
           ],
           answers: [
             'Agile teams plan often, in small pieces',
+            'A team that lets users see nothing for six months works as a waterfall in practice',
             'The plan is adjusted when the team learns something',
             'A good question is: when does the first user see something working?',
           ],
@@ -515,7 +516,7 @@ export default {
           id: 'waste',
           title: 'Waste in software',
           teach: [
-            'In their 2003 book, Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
+            'In their books (the first from 2003), Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
           ],
           why: [
             'What has been made but not yet used earns nothing and ages. That holds for parts in a warehouse and just as much for code waiting to be tested while the requirements change.',
@@ -1870,7 +1871,7 @@ export default {
             '“Improve the downtime reporting so that it is better and faster than now”',
           ],
           answer: '“As shift leader I want the top 3 stop causes, so that handovers stay short”',
-          why: 'It says who needs it, what they want and why. The last option has a “so that”, but “better and faster” is no reason anyone can check.',
+          why: 'It says who needs it, what they want and why. “Improve the downtime reporting” has a “so that”, but “better and faster” is no reason anyone can check.',
         },
       ],
       parts: [
@@ -3399,7 +3400,7 @@ export default {
             'The time from start to finish of one item',
           ],
           answer: 'The time from start to finish of one item',
-          why: 'The first option is Lean cycle time at a station, the third is lead time, which includes waiting before work starts. Agree the definition in every conversation.',
+          why: 'Time per unit at one station is Lean cycle time. Time from the customer’s request to delivery is lead time, which includes waiting before work starts. Agree the definition in every conversation.',
         },
         {
           q: 'An item on the board has been in progress for twelve days and is not done yet. Which description fits the work item age of that item?',
@@ -3411,7 +3412,7 @@ export default {
             'How old the request was when work started',
           ],
           answer: 'How long an open item has been under way',
-          why: 'The first option is cycle time, which you only know when something is done; age already shows which item is taking too long.',
+          why: 'How long a finished item took is cycle time, which you only know when something is done; age already shows which item is taking too long.',
         },
         {
           q: 'You use Little’s law to predict the lead time. When does it not hold well?',

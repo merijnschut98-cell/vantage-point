@@ -97,6 +97,7 @@ export default {
       },
       kind: 'all',
       q: 'Welke van deze kunnen als rekenboom worden getekend, waarbij de takken het getal bovenin exact narekenen? Kies alles wat klopt.',
+      lintOk: 'factors that influence a result look like branches, but there is no formula; the brand is a new case for the logic tree',
       options: [
         'Verzonden pakketten per dag = orders per dag × pakketten per order',
         'Medewerkerstevredenheid hangt af van salaris, de leidinggevende en ontwikkelkansen',
@@ -318,6 +319,7 @@ export default {
       },
       kind: 'all',
       q: 'Een logistiek bedrijf past hoshin kanri toe voor volgend jaar. Welke van deze horen bij zijn doorbraakdoelen? Kies alles wat klopt.',
+      lintOk: 'daily management written like an objective; the forklifts are a new case for keeping work at its standard',
       options: [
         'De tijd om een nieuwe klant aan te sluiten halveren, wat een nieuw intakeproces met sales vraagt',
         'De bezorging bij de eerste poging op de huidige 94% houden, met de bestaande routes en rittenplanning',
@@ -361,11 +363,12 @@ export default {
         quote: 'en een nieuw plan waar het afwijkt',
       },
       q: 'In mei laat de maandelijkse check zien dat het doel “verzendfouten halveren” ver achterloopt op het plan. De handscanners die als middel waren afgesproken, zijn niet aangekomen. Wat is de beste stap voor de plantmanager?',
+      lintOk: 'collecting more evidence first sounds careful, and the monthly check exists to act before the year is over',
       options: [
         'Het in het maandoverleg bespreken: uitzoeken wat de vertraging kost, het middel of de timing openlijk aanpassen en het plan vastleggen',
         'Wachten tot de jaarevaluatie, zodat er meer bewijs is voordat er iets verandert',
         'Het doel uit de X-matrix halen, zodat het plan er weer groen uitziet',
-        'Het plan laten zoals afgesproken en de afdeling in de tweede jaarhelft met extra handmatige controles laten inhalen, zodat het doel overeind blijft en niemand het plan hoeft aan te passen',
+        'Het plan laten zoals afgesproken en de afdeling in de tweede jaarhelft met extra handmatige controles laten inhalen, zodat het doel overeind blijft',
       ],
       answer: 'Het in het maandoverleg bespreken: uitzoeken wat de vertraging kost, het middel of de timing openlijk aanpassen en het plan vastleggen',
       why: 'De maandelijkse check is er om te laten zien waar werkelijk en plan verschillen en om dan een nieuw plan te maken. Inhalen met extra controles negeert dat het middel ontbreekt, het doel schrappen verbergt het probleem, en wachten laat zeven maanden van het jaar waarin het doel niet kan bewegen.',
@@ -402,6 +405,7 @@ export default {
       },
       kind: 'mc',
       q: 'Een manager wil volgend kwartaal een moeilijk, specifiek doel voor vier mensen. Wie is daar de beste kandidaat voor?',
+      lintOk: 'the buyer has a clear number too, but the market sets it; the commodity prices are a new case for a result set by the system',
       options: [
         'Een planner wiens leverbetrouwbaarheid vooral wordt bepaald door late leveringen van leveranciers en machinestoringen',
         'Een inkoper wiens prijsdoel afhangt van grondstofprijzen op de wereldmarkt',

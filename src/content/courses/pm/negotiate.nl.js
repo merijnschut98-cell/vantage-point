@@ -1166,7 +1166,7 @@ export default {
             "“Helaas verlagen wij onze tarieven niet, ook niet voor vaste klanten.”"
           ],
           "answer": "“Als je deze week de startdatum bevestigt, kan ik naar het tarief kijken.”",
-          "why": "Die koppelt jouw stap aan een stap van hen. De tweede geeft voor niets, de derde wordt als ja gehoord, en de vierde sluit het gesprek af."
+          "why": "De startdatum laten bevestigen koppelt jouw stap aan een stap van hen. 5% van het totaal afhalen geeft weg zonder iets terug te krijgen, “ik zal kijken wat ik kan doen” wordt als ja gehoord, en “helaas verlagen wij onze tarieven niet” sluit het gesprek af."
         }
       ],
       "parts": [
@@ -2955,7 +2955,7 @@ export default {
             "“Vrijdag lukt niet voor de hele analyse. Kernpunten vrijdag, de rest dinsdag.”"
           ],
           "answer": "“Vrijdag lukt niet voor de hele analyse. Kernpunten vrijdag, de rest dinsdag.”",
-          "why": "Die noemt het standpunt, geeft een optie en verontschuldigt noch valt aan. De eerste en de derde zwakken af; de tweede verwijt."
+          "why": "Die noemt het standpunt, geeft een optie en verontschuldigt noch valt aan. “Sorry dat ik stoor” en “even checken” zwakken af; “had je me eerder moeten zeggen” verwijt."
         }
       ],
       "parts": [
@@ -3092,7 +3092,7 @@ export default {
             "“Dank voor de data. Ik heb ook de laatste twee weken nodig, uiterlijk woensdag.”"
           ],
           "answer": "“Dank voor de data. Ik heb ook de laatste twee weken nodig, uiterlijk woensdag.”",
-          "why": "Die bedankt voor echt werk en vraagt dan helder, als gelijke. De eerste twee buigen; de derde houdt waardering achter."
+          "why": "Die bedankt voor echt werk en vraagt dan helder, als gelijke. “Sorry dat ik je tijd neem” en “jij weet het vast beter” buigen; “bedanken hoeft niet” houdt waardering achter."
         },
         {
           "q": "In een onderzoek in de rechtszaal vertellen twee getuigen hetzelfde verhaal: de een met “zeg maar” en “ik denk”, de ander zonder. Wie vonden proefpersonen geloofwaardiger?",

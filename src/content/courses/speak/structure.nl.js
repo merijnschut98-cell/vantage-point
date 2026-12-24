@@ -2751,7 +2751,7 @@ export default {
       "Eindigen met een bedankje, want na drie punten willen ze weg"
      ],
      "answer": "Eindigen op je vraag, met wie iets doet en wanneer",
-     "why": "Een samenvatting helpt onthouden, maar de ploeg weet dan nog niet wat er vandaag anders moet. Vragen haal je op vóór je slot. Anders gaat het laatste antwoord mee naar buiten, en niet jouw vraag."
+     "why": "Een samenvatting helpt onthouden, maar de ploeg weet dan nog niet wat er vandaag anders moet. Vragen haal je op vóór je slot. Anders nemen ze het antwoord op de laatste vraag mee naar buiten, en niet jouw vraag."
     }
    ],
    "practice": [

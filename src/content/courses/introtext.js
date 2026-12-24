@@ -284,6 +284,18 @@ export default {
     en: ['Often you know what you want to say, but not where to begin. In this module you learn a few fixed orders, and also when to leave them out. Each lesson explains one small idea and then has you do it aloud. What you record in a lesson stays on your phone. Some lessons start a drill with speech recognition; it says there what happens to your voice.', 'You begin with Answer first. Then Explaining, to someone who does not know your field. Next Stories with a point. Last A short talk, also for when your time suddenly shrinks.'],
   },
   // end of speak.structure
+  // speak.pressure: scripts/speakwire.mjs
+  'speak.pressure': {
+    nl: ['Je hart bonst, iemand praat door je zin heen, of je weet het antwoord niet. Deze module gaat over wat je op zo’n moment doet. Elke les legt een klein stuk uit en laat het je daarna hardop doen. Wat je in een les opneemt, blijft op je telefoon. Een deel van de lessen start een oefening met spraakherkenning; daar staat bij wat er met je stem gebeurt.', 'Je begint met Zenuwen en kalmte. Dan Snel denken, voor als je nog geen antwoord hebt. Daarna Onderbrekingen en lastige vragen. Tot slot Je standpunt verdedigen, en weten wanneer je beter kunt buigen.'],
+    en: ['Your heart is pounding, someone talks through your sentence, or you don’t know the answer. This module is about what you do at such a moment. Each lesson explains one small idea and then has you do it aloud. What you record in a lesson stays on your phone. Some lessons start a drill with speech recognition; it says there what happens to your voice.', 'You begin with Nerves and calm. Then Thinking fast, for when you have no answer yet. Next Interruptions and hard questions. Last Defending your point, and knowing when it is better to give way.'],
+  },
+  // end of speak.pressure
+  // speak.talk: scripts/speakwire.mjs
+  'speak.talk': {
+    nl: ['In de andere modules gaat het over wat jij zegt. Hier gaat het over wat de ander zegt, en over de ene zin waarmee je antwoordt. Elke les legt een klein stuk uit en laat het je daarna doen, meestal hardop. Vaak hoor je iemand eerst en zie je de tekst pas na je antwoord; met “Lees mee” zie je hem meteen. Wat je in een les opneemt, blijft op je telefoon. Bij een oefening met spraakherkenning staat wat er met je stem gebeurt.', 'Je begint met Actief luisteren. Dan Doorvragen op wat je hoorde. Daarna Contact maken, van het koffieapparaat tot een klant. Tot slot Spanning in een gesprek, ook als twee anderen ruzie hebben.'],
+    en: ['The other modules are about what you say. This one is about what the other person says, and about the one sentence you answer with. Each lesson explains one small idea and then has you do it, usually aloud. Often you hear someone first and see the text only after your answer; with “Read along” you see it at once. What you record in a lesson stays on your phone. A drill with speech recognition says what happens to your voice.', 'You begin with Active listening. Then Asking on about what you heard. Next Making contact, from the coffee machine to a client. Last Tension in a conversation, also when it is two others who are arguing.'],
+  },
+  // end of speak.talk
   'speak.voice': {
     nl: ['Hoe je iets zegt bepaalt mee of mensen je volgen en geloven. Je stem kun je trainen als een instrument: in deze module neem je jezelf op, kijkt en luistert terug en probeert het opnieuw. Je opnames blijven op je telefoon.',
       'Je begint met Tempo en de pauze: rustiger praten, pauzes op de goede plek en stilte durven laten vallen. Daarna volgen Toonhoogte en melodie, Adem, steun en warming-up, en Volume, klank en articulatie.'],

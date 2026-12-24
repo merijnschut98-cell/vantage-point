@@ -3134,7 +3134,7 @@ export default {
       title: 'A risk register that gets used',
       pre: [
         {
-          q: 'You are starting a project and want to find risks early. A colleague proposes a pre-mortem. What do you do in such a session?',
+          q: 'You are starting a project and want to find risks early. A colleague proposes a premortem. What do you do in such a session?',
           hint: 'Compare it with a post-mortem and ask what has to change when you hold it at the start.',
           options: [
             'You look back with the team at what went wrong in the previous project',
@@ -3143,7 +3143,7 @@ export default {
             'You let the team vote on which risks are the biggest',
           ],
           answer: 'You imagine the project has failed and write down why',
-          why: 'In a pre-mortem you assume the project has already failed and write down why; that makes it safe to name things people would not otherwise say. Looking back at a previous project is an evaluation.',
+          why: 'In a premortem you assume the project has already failed and write down why; that makes it safe to name things people would not otherwise say. Looking back at a previous project is an evaluation.',
         },
       ],
       parts: [
@@ -3202,9 +3202,9 @@ export default {
         },
         {
           id: 'premortem',
-          title: 'The pre-mortem',
+          title: 'The premortem',
           teach: [
-            'The pre-mortem, described by Gary Klein in 2007: “Imagine it’s six months from now and this project has failed. Write down, alone, why.” Then collect one reason per person per round.',
+            'The premortem, described by Gary Klein in 2007: “Imagine it’s six months from now and this project has failed. Write down, alone, why.” Then collect one reason per person per round.',
             'Because the failure is imagined as fact, people name things they would not say otherwise: the sponsor might leave, the night shift won’t accept it, the IT change isn’t budgeted. Klein cites Mitchell, Russo and Pennington (1989): by Klein’s account, this “prospective hindsight” (looking back from an imagined future) increases the ability to identify the right reasons by 30%.',
           ],
           why: [
@@ -3217,7 +3217,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At the kick-off of a downtime project at a bakery, you run a 20-minute pre-mortem with six people. Reasons that come up: “maintenance never had time because of the summer peak” (three people), “operators stopped logging stops after two weeks”, “the new manager cancelled it”. You turn the top ones into register lines.\n\nSummer peak: likelihood high, impact high, owner the maintenance manager, action: plan the analysis before June and reserve 4 hours a week per technician. Logging: owner the shift lead, action: one-tap logging on the line terminal (the screen at the line) by week 3. Each steering group starts with the top five of the register.',
+            text: 'At the kick-off of a downtime project at a bakery, you run a 20-minute premortem with six people. Reasons that come up: “maintenance never had time because of the summer peak” (three people), “operators stopped logging stops after two weeks”, “the new manager cancelled it”. You turn the top ones into register lines.\n\nSummer peak: likelihood high, impact high, owner the maintenance manager, action: plan the analysis before June and reserve 4 hours a week per technician. Logging: owner the shift lead, action: one-tap logging on the line terminal (the screen at the line) by week 3. Each steering group starts with the top five of the register.',
           },
           ask: [
             'r3',
@@ -3279,7 +3279,7 @@ export default {
           why: 'Word it as a theme (“sponsorship and visible support”) and discuss the real point one-on-one with whoever can act. Writing it literally costs you their support; leaving it out makes the risk invisible. Having the sponsor persuade them can be part of that conversation, but then the risk is recorded nowhere.',
         },
         {
-          q: 'In a pre-mortem you say: “Imagine it’s six months from now and this project has failed. Write down why.” Why does that yield more than asking what could go wrong?',
+          q: 'In a premortem you say: “Imagine it’s six months from now and this project has failed. Write down why.” Why does that yield more than asking what could go wrong?',
           options: [
             'Once failure is a fact, people name what they would otherwise keep quiet',
             'Looking back is quicker, so the whole list is done in twenty minutes',
@@ -3287,7 +3287,7 @@ export default {
             'People then mostly name the risks that came true in the previous project',
           ],
           answer: 'Once failure is a fact, people name what they would otherwise keep quiet',
-          why: 'Because the failure is imagined as fact, people name things they would not say otherwise, such as a sponsor who might leave; by Klein’s account they name 30% more of the right reasons. Speed is a side issue, likelihood and impact are scored afterwards, and a pre-mortem looks ahead at this project, not back at the previous one.',
+          why: 'Because the failure is imagined as fact, people name things they would not say otherwise, such as a sponsor who might leave; by Klein’s account they name 30% more of the right reasons. Speed is a side issue, likelihood and impact are scored afterwards, and a premortem looks ahead at this project, not back at the previous one.',
         },
         {
           q: 'The risk: the machine data from before 2023 may be unusable. Which actions are good mitigations? Select all that apply.',
@@ -3323,11 +3323,11 @@ export default {
               'A risk that has come true and is happening now',
             ],
             [
-              'Pre-mortem',
+              'Premortem',
               'You imagine the project has failed and write down why',
             ],
           ],
-          why: 'The owner is a person, the mitigation an action now, an issue is a risk that came true and the pre-mortem is a session of looking back from an imagined failure.',
+          why: 'The owner is a person, the mitigation an action now, an issue is a risk that came true and the premortem is a session of looking back from an imagined failure.',
         },
         {
           q: 'Risk A scores 12 (likelihood 3, impact 4), risk B scores 10 (likelihood 2, impact 5). How do you handle that difference?',
@@ -3344,9 +3344,9 @@ export default {
       situation: {
         scene: 'You’re at the kick-off of a project at a grid operator to speed up work preparation (getting permits, materials and crews ready before a job). The atmosphere is polite. Nobody raises any concerns, but you heard from a planner last week that “this has been tried twice before”.',
         ask: 'How do you surface the real risks?',
-        model: 'I’d run a short pre-mortem: “Imagine it’s a year from now and this project failed, just like the earlier two. Write down alone why.” Then collect one reason per person per round. I’d also ask openly: “What happened with the earlier attempts?” and turn the top reasons into risks with an owner and an action.',
+        model: 'I’d run a short premortem: “Imagine it’s a year from now and this project failed, just like the earlier two. Write down alone why.” Then collect one reason per person per round. I’d also ask openly: “What happened with the earlier attempts?” and turn the top reasons into risks with an owner and an action.',
         rubric: [
-          'Uses a pre-mortem or similar to make it safe to name risks',
+          'Uses a premortem or similar to make it safe to name risks',
           'Asks about the earlier attempts openly',
           'Turns reasons into risks with an owner and an action',
         ],
@@ -3363,7 +3363,7 @@ export default {
           ],
         },
       },
-      sayIt: 'Explain to a client team lead in 60 seconds how a pre-mortem works and why it helps.',
+      sayIt: 'Explain to a client team lead in 60 seconds how a premortem works and why it helps.',
       terms: [
         {
           term: 'Risk register',
@@ -3378,7 +3378,7 @@ export default {
           def: 'An action taken now to make a risk less likely or less harmful.',
         },
         {
-          term: 'Pre-mortem',
+          term: 'Premortem',
           def: 'Imagining the project has failed and writing down why, to find risks early.',
         },
         {

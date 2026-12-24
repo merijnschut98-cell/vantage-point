@@ -4,7 +4,9 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 
 ## Where you are (update after every batch)
 
-**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send the five eng.reliability scenes marked (next): **assetmgmt, mtbf, availability, spares, lcc**. After that, continue with perf.data, because Prestaties goes live from January.
+**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send the 16 perf.data scenes one by one.
+
+**Modern where it fits (Merijn, 24 Dec):** "right now we mostly use paintings of 'old' things. We can move to more modern things on the paintings if that's relevant for the lesson." New prompts show today's workplaces, tools and vehicles when the lesson is about them; an old or natural thing stays when it shows the idea better.
 
 | Batch | Status |
 |---|---|
@@ -15,9 +17,8 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 | Scenes eng.process: 16 of 16 | done 23 Dec |
 | Scenes eng.spc: 14 of 16 | done 23 Dec |
 | Scenes eng.spc.patterns, eng.spc.programme | done 23 Dec |
-| Scenes eng.reliability: 11 of 16 | done 23 Dec |
-| Scenes eng.reliability assetmgmt, mtbf, availability, spares, lcc | **next** |
-| Scenes perf.data (16) | prompts ready, not started |
+| Scenes eng.reliability: 16 of 16 | done 24 Dec |
+| Scenes perf.data (16) | **next** (modern scenes since 24 Dec) |
 | Scenes perf.kpis (16) | prompts ready, not started |
 | Scenes perf.goals (20) | prompts ready, not started |
 | Scenes perf.variation (12) | prompts ready, not started |
@@ -194,11 +195,11 @@ Check: as above.
 | functions (done) | A bucket elevator and tall grain silos at a farm cooperative, grain pouring from a spout into a waiting trailer. |
 | rcm (done) | A red fire extinguisher and a hose reel on a plant wall, dusty and untouched, in a quiet corridor with a closed door. |
 | program (done) | A wooden waterwheel turning beside a millstream, the water falling from the race and returning along the channel. |
-| **assetmgmt (next)** | An old brick factory hall with a newer steel extension built onto it, a rail-mounted crane standing in the yard. |
-| **mtbf (next)** | A string of old light bulbs hung along a barn beam, most glowing warmly, a few dark, in dim evening light. |
-| **availability (next)** | A tractor stopped in the middle of a field, engine cover open, a lone toolbox on the ground and a farm lane stretching to a distant barn. |
-| **spares (next)** | A caged stores area with large electric motors and gearboxes on pallets under plastic covers, a pallet truck parked at the side. |
-| **lcc (next)** | A much-repaired old lathe with welded patches beside a new machine still strapped to its wooden transport pallet on a loading floor. |
+| assetmgmt (done) | An old brick factory hall with a newer steel extension built onto it, a rail-mounted crane standing in the yard. |
+| mtbf (done) | A string of old light bulbs hung along a barn beam, most glowing warmly, a few dark, in dim evening light. |
+| availability (done) | A tractor stopped in the middle of a field, engine cover open, a lone toolbox on the ground and a farm lane stretching to a distant barn. |
+| spares (done) | A caged stores area with large electric motors and gearboxes on pallets under plastic covers, a pallet truck parked at the side. |
+| lcc (done) | A much-repaired old lathe with welded patches beside a new machine still strapped to its wooden transport pallet on a loading floor. |
 
 Check: as above.
 
@@ -206,22 +207,22 @@ Check: as above.
 
 | Lesson | Request |
 |---|---|
-| record | A spike on a workshop counter holding a thick pile of small blank job slips, one fresh slip lying beside it with a stub of pencil. |
-| routine | A simple clipboard hanging from a hook beside a machine, a short pencil tied to it on a string, the blank sheet smudged and curled from daily use. |
-| method | A sample bottle clamped to a long pole, filled with cloudy water, resting on the stone edge of a canal. |
-| burden | A wooden wheelbarrow piled so high with ring binders and loose blank papers that some have slid off onto a workshop floor. |
-| error | A stone sundial in a garden standing on a pedestal that has sunk crooked, its plain dial tilted to one side, no markings. |
-| twoway | A farm porch with rubber boots standing in pairs on a low rack, one place empty and a single odd boot lying apart on the floor. |
+| record | A sturdy tablet in a rubber case mounted beside a modern CNC machine, its screen a plain soft glow with one bright round button and no text, a work glove lying next to it. |
+| routine | A handheld barcode scanner resting in its charging cradle at the end of a modern packing line, a few plain closed boxes waiting on the rollers, everything in its fixed place. |
+| method | A water sampler: a sample bottle clamped to a long telescopic pole, filled with cloudy water, resting on the concrete edge of a canal beside a small open equipment case. |
+| burden | An office desk almost hidden under two monitors showing only blank grey grids, a laptop, three phones and leaning piles of blank forms, one small clear spot left for a coffee mug. |
+| error | A modern bathroom scale standing half on a tiled floor and half on the edge of a thick bath mat, clearly tilted, its small round display blank. |
+| twoway | The entrance of a modern factory with a rack of safety shoes in neat pairs, one place empty and a single odd shoe lying apart on the floor. |
 | goodenough | A dry-stone field wall built of rough, irregular stones, standing sound and level along the edge of a meadow. |
-| ratings | Three large pumpkins on a trestle table at a village show, a plain ribbon rosette pinned beside one of them. |
-| path | A run of old wooden troughs passing water from one to the next down a slope, a little spilling at every joint into a half-filled tub at the end. |
-| extract | A wooden card catalogue cabinet with one long drawer pulled out and a handful of blank cards lifted from it onto the top. |
+| ratings | Three nearly identical slices of cake on plain plates on a long table, an empty chair behind each plate, the forks beside them used to a very different degree. |
+| path | A parcel sorting hall seen from above, one plain parcel travelling along a chain of conveyor belts that hand it over from one to the next, a few parcels fallen beside one of the joints. |
+| extract | A tall automated warehouse rack full of identical plain grey bins, one bin pulled out on the arm of a small crane robot. |
 | reconcile | A workbench with bolts and nuts paired off in a neat line, three bolts without nuts left over at one end. |
-| corrections | A broken pottery bowl mended with a bright golden seam, standing on a potter's bench so the repair shows clearly. |
-| average | A greenhouse bench with a row of identical pots, the young plants in them of very different heights. |
-| summary | Freshly caught fish laid out from smallest to largest on a wet quay board, a net with a few more still in it beside them. |
-| mix | A chopping block with a small heap of thin split kindling on one side and several huge knotted stumps waiting on the other. |
-| blindspot | A wide, calm river with one jagged rock lying just below the surface, a small empty boat moored upstream of it. |
+| corrections | A modern car door in a body shop, freshly repaired, the sanded patch and the masking tape around it still clearly visible against the finished paint. |
+| average | A modern greenhouse with a long row of identical pots under LED lamps, the young plants in them of very different heights. |
+| summary | A row of electric bicycles lined up at a charging rack from the smallest frame to the largest, the last one much larger than all the others. |
+| mix | A recycling yard with a large heap of small crushed cans on one side and three huge scrapped boilers waiting on the other. |
+| blindspot | A large modern lorry at a street corner seen from behind and above, a lone bicycle standing close beside the cab where the driver could not see it. |
 
 Check: as above.
 

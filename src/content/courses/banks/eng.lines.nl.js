@@ -433,7 +433,7 @@ export default {
       q: "Een team wil zijn verbeterwerk baseren op de stopdata van een verpakkingslijn. Welke van deze dingen maken die data misleidend? Kies alles wat van toepassing is.",
       options: ["De alarmteksten worden in twee talen opgeslagen","De klokken van de machine-PLC’s lopen minuten uiteen, dus alarmen van verschillende machines zijn niet in volgorde te zetten","Korte stops worden automatisch ingedeeld op alarmcode","Een stop wordt getimed vanaf het moment dat de operator op reset drukt, niet vanaf het moment dat de storing optrad","Operators kiezen een reden uit een korte, vaste lijst per machine"],
       answers: ["De klokken van de machine-PLC’s lopen minuten uiteen, dus alarmen van verschillende machines zijn niet in volgorde te zetten","Een stop wordt getimed vanaf het moment dat de operator op reset drukt, niet vanaf het moment dat de storing optrad"],
-      why: "Zonder gezamenlijke klok is een keten van alarmen over machines heen niet in volgorde te zetten, dus het first-out alarm is niet te vinden. Timen vanaf de reset verbergt hoe lang de lijn echt stilstond. De taal van de teksten, een automatische indeling op code en een korte vaste lijst met redenen vertekenen de data niet; de laatste twee zijn juist hoe je goede stopdata verzamelt.",
+      why: "Zonder gezamenlijke klok kun je alarmen van verschillende machines niet in volgorde zetten, dus is het first-out alarm niet te vinden. Timen vanaf de reset verbergt hoe lang de lijn echt stilstond. Twee talen vertekenen niets, en automatisch indelen op code en een korte vaste redenenlijst zijn juist hoe je goede stopdata verzamelt.",
     },
     // ---- business ----
     {

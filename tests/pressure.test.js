@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { pressureChecks } from '../src/core/pressure.js';
 import { makePrompt, seededRng } from '../src/core/lesson.js';
 import { drillTiming, CUED_DRILLS, DRILLS } from '../src/core/progress.js';
@@ -56,4 +57,16 @@ test('the reply after an interruption survives edits to the earlier text', async
   assert.equal(replyAfter('my openin', 'my opening, fixed. fair point'), 'g, fixed. fair point');
   assert.equal(replyAfter('', 'just the reply'), 'just the reply');
   assert.equal(replyAfter('abc', 'abc'), '');
+});
+
+test('praise for the question is no acknowledgement (speak.pressure.holding advises against it); saying what is true is', () => {
+  for (const [lang, praise] of [['nl', 'goede vraag we gaan volgende week meten'], ['en', 'good question we will measure next week']]) assert.equal(pressureChecks(praise, lang).acknowledged, false, praise);
+  for (const [lang, said] of [['nl', 'klopt we zijn laat'], ['nl', 'snap ik we zijn laat'], ['nl', 'goed punt we zijn laat'], ['nl', 'goede vraag dat klopt we zijn laat'], ['en', 'fair point we are late'], ['en', 'i hear you we are late']]) assert.equal(pressureChecks(said, lang).acknowledged, true, said);
+});
+
+test('the checklist after an interruption is only shown: no score, medal or stored round reads it', () => {
+  const src = new URL('../src/', import.meta.url);
+  const users = fs.readdirSync(src, { recursive: true }).filter((f) => f.endsWith('.js') && /pressureChecks/.test(fs.readFileSync(new URL(f, src), 'utf8')));
+  assert.deepEqual(users.map((f) => f.replaceAll('\\', '/')).sort(), ['core/pressure.js', 'ui/feedback.js']);
+  assert.doesNotMatch(fs.readFileSync(new URL('ui/feedback.js', src), 'utf8').split('pressureChecks(')[1].split('})() : null')[0], /setState|xp|history/);
 });

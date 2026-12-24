@@ -112,7 +112,7 @@ export default {
       kind: 'match',
       q: 'A buyer opens a negotiation about a study with: “We think this is worth 5 days.” Your last three similar studies took 14 to 16 days. Match each possible reply to what it does.',
       pairs: [['“Then let’s settle in the middle, at 10 days.”', 'Splits the difference'], ['“Then 5 is the starting point; could we say 7?”', 'Accepts their anchor'], ['“5 days is simply too low, and here is why it can’t be right.”', 'Keeps their number central'], ['“How did you get to 5? Our last three similar studies took 14 to 16, so we propose 15.”', 'Resets with a basis']],
-      why: 'Only the last reply asks for their basis and puts your own number, with its reason, on the table. A counter close to their number accepts the anchor, arguing about it keeps it at the centre, and meeting in the middle rewards whoever opened furthest away.',
+      why: 'Only “How did you get to 5?” asks for their basis and puts your own number, with its reason, on the table. A counter close to their number accepts the anchor, arguing about it keeps it at the centre, and meeting in the middle rewards whoever opened furthest away.',
     },
     {
       id: 'b12',

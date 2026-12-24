@@ -963,7 +963,7 @@ export default {
           ],
           "answer": "De mediaan van alle acht weken maal 46, met een correctie voor het rustige seizoen",
           "close": "De mediaan van alle acht weken maal 46, zonder iets over het seizoen te zeggen",
-          "why": "De mediaan van alle weken is eerlijk, 46 is het echte aantal draaiweken en de correctie haalt het zomerseizoen uit het bedrag. De laatste optie rekent de rustige zomerweken ongecorrigeerd door, dus het jaarbedrag klopt niet."
+          "why": "De mediaan van alle weken is eerlijk, 46 is het echte aantal draaiweken en de correctie haalt het zomerseizoen uit het bedrag. Zwijgen over het seizoen rekent de rustige zomerweken ongecorrigeerd door, dus dan klopt het jaarbedrag niet."
         },
         {
           "q": "De controller vraagt hoe zeker je jaarbedrag is. Het effect is gemeten op ongeveer 60.000 euro, maar het hangt af van het drukke najaar en de aanloop. Hoe presenteer je het?",
@@ -1746,7 +1746,7 @@ export default {
             "“We rekenen uit wat afmaken kost ten opzichte van wat het al heeft gekost en kiezen de goedkoopste route.”"
           ],
           "answer": "“Afmaken is alleen verstandig als wat het nog kost vanaf nu waard is; wat al is uitgegeven telt niet mee.”",
-          "why": "Het geld dat al op is, komt hoe dan ook niet terug. Alleen wat afmaken nog kost en nog oplevert hoort in de keuze; de laatste optie rekent het uitgegeven geld nog steeds mee."
+          "why": "Het geld dat al op is, komt hoe dan ook niet terug. Alleen wat afmaken nog kost en nog oplevert hoort in de keuze; vergelijken met wat de cel al heeft gekost rekent het uitgegeven geld nog steeds mee."
         },
         {
           "q": "De klant stopt na vier maanden een project dat voor negen maanden was afgesproken. Jij moet de eindfactuur opstellen. Welk deel van het contract zegt wat de klant nu betaalt?",

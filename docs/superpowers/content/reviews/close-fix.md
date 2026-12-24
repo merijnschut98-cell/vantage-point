@@ -153,3 +153,7 @@ Proposal: a required field instead of a word list. `closeWhen: 'als ...'` on eve
 | scripts/anatomy-skill.mjs | good: finds the synced folder here |
 | Counters of one | repaired: "1 seconds" still showed in two voice facts, because the app passes a number and the test passed a text |
 | Model cards notes | good |
+
+## After the merge with the development branch
+
+The repaired texts of the development branch were kept. The 16 reviewed items whose text had changed there were decided again: eng.improve b4, eng.transformers b19, pm.agile b4, pm.consult b16, pm.intake b21 b40 b44, pm.lead b18 b25 b37, pm.outside b13, pm.perform b18, pm.portfolio b4 b26, pm.stuck b11 b32. No decision changed. The 22 `best` items of the two new banks, speak.pressure and speak.talk, were read as well: every explanation grants the runner-up something, so all keep `close`.

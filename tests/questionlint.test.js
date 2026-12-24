@@ -235,3 +235,32 @@ test('duplicate: "vóór de ingreep" and "na de ingreep" (before and after) are 
   assert.ok(!qn('en', 'Estimate the risk before the intervention', 'Estimate the risk after the intervention').includes('duplicate'));
   assert.ok(qn('nl', 'Het risico na de ingreep schatten', 'Het risico na een ingreep schatten').includes('duplicate'), 'the same moment is still one option');
 });
+
+test('byplace: an explanation that names an option by its place, also beside a lintOk', () => {
+  const qn = (why, extra = {}) => mc('Wat doe je nu?', ['Je belt', 'Je wacht', 'Je meet', 'Je stopt'], 'Je meet', { why, ...extra });
+  assert.ok(rules(qn('Het derde antwoord meet niets.')).includes('byplace'));
+  assert.ok(rules(qn('De eerste en vierde optie zijn goed.', { lintOk: 'om een andere reden' })).includes('byplace'));
+  assert.ok(rules(qn('Meten komt eerst.', { hint: 'Kijk naar de laatste optie.' })).includes('byplace'));
+  assert.ok(lintQuestion(qn('The last option only waits.'), { lang: 'en' }).some((f) => f.rule === 'byplace'));
+  const hit = (lang, why, extra = {}) => lintQuestion(qn(why, extra), { lang }).some((f) => f.rule === 'byplace');
+  const wrong = {
+    nl: ['Het derde antwoord meet niets.', 'De eerste, tweede en vierde optie stellen uit.', 'De laatste twee opties stellen uit.', 'De eerste twee foute antwoorden wachten.',
+      'De onderste optie wacht.', 'De 2e optie wacht.', 'Antwoord C is juist.', 'Bij optie 2 wacht je.', 'Het goede antwoord is de laatste optie.', 'De tweede optie van de lijst wacht.'],
+    en: ['The last option only waits.', 'The second and third options wait.', 'The first two options wait.', 'The first, second and the fourth answers wait.',
+      'The bottom option waits.', 'The 2nd option waits.', 'Answer C is right.', 'Option 2 defers the choice.', 'The third option in the list waits.', 'The last of these is right: the fourth option.'],
+  };
+  const fine = {
+    nl: ['De eerste stap is meten. Een derde optie maakt het niet eerlijker.', 'Zijn eerste antwoord was vaag, dus vraag door.', 'Bel de directeur pas als laatste optie.', 'Neem niet de eerste optie die opkomt.',
+      'Het eerste antwoord van de klant is zelden zijn echte zorg.', 'Meten is de tweede keuze.', 'De optie 2 weken later te beginnen kost niets.', 'Het antwoord 1,5 uur is te kort.', 'De derde verwijt.'],
+    en: ['Waiting is the first choice of many.', 'A second option would not be fairer.', 'Her first answer was vague, so ask on.', 'Use it only as a last option.', 'Do not take the first option that comes up.',
+      'The first answer of the client is seldom the real worry.', 'The option 2 weeks later costs nothing.', 'You answer a question with a question.', 'They have an option as well.'],
+  };
+  for (const lang of ['nl', 'en']) {
+    for (const why of wrong[lang]) assert.ok(hit(lang, why), why);
+    for (const why of fine[lang]) assert.ok(!hit(lang, why), why);
+  }
+  assert.ok(!hit('nl', 'De tweede optie haalt de grens niet.', { q: 'In het stuk staan drie opties. De tweede optie kost € 40k. Wat zeg je?' }), 'the question itself calls it that');
+  assert.ok(!hit('en', 'Option B isolates the project.', { options: ['Option A', 'Option B', 'Option C', 'Option D'], answer: 'Option B' }), 'a name in the options');
+  assert.ok(!hit('nl', 'Het antwoord 6 volgt uit 2 maal 3.', { options: ['4', '5', '6', '8'], answer: '6' }), 'the value itself');
+  assert.ok(!lintQuestion({ q: 'Hoeveel?', number: 6, tolerance: 0, why: 'Het eerste antwoord is te hoog.' }, { lang: 'nl' }).length, 'no options, no place');
+});

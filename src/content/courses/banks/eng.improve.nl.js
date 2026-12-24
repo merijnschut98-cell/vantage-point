@@ -26,7 +26,7 @@ export default {
         "Een sterkere kartonsoort, zoals dubbelgolf, zou de schade en de klachten meteen stoppen en het probleem voorgoed oplossen",
       ],
       answer: "Op de pallets van vandaag zijn de onderste lagen geplet en de bovenste heel, dus de onderste dozen dragen het gewicht",
-      why: "Een goed antwoord op een waarom is iets wat je gezien en gecheckt hebt en wat informatie toevoegt. Het eerste herhaalt alleen het probleem, het tweede is een gok die niemand checkte, en het vierde is een oplossing en geen oorzaak. De palletwaarneming laat zien waar de kracht werkt, dus het volgende waarom kan vragen waarom die lagen zoveel dragen.",
+      why: "Een goed antwoord op een waarom is iets wat je gezien en gecheckt hebt en wat informatie toevoegt. Beschadiging ergens onderweg herhaalt alleen het probleem, hard remmen is een ongecheckte gok en sterker karton is een oplossing, geen oorzaak. De palletwaarneming laat zien waar de kracht werkt, dus je kunt verder vragen waarom die lagen zoveel dragen.",
     },
     {
       id: "b3",
@@ -56,7 +56,7 @@ export default {
         "Er worden te veel verpakkingen afgekeurd om rimpels, en dat probleem is dit jaar de grootste kwaliteitsklacht van de klant",
       ],
       answer: "Rimpels langer dan 10 mm op zo’n 5 procent van de verpakkingen van wikkelaar 3 sinds week 21, daarvoor onder 1 procent",
-      why: "Een scherpe probleemstelling zegt wat, waar, hoeveel en sinds wanneer, zodat elk waarom begint bij hetzelfde, gecheckte feit. De eerste en de laatste zijn vaag, en de derde bevat al een oplossing voordat er één waarom gesteld is.",
+      why: "Een scherpe probleemstelling zegt wat, waar, hoeveel en sinds wanneer, zodat elk waarom begint bij hetzelfde, gecheckte feit. “Een terugkerend probleem” en “te veel verpakkingen” zijn vaag, en de nieuwe afdichtbek is al een oplossing voordat er één waarom gesteld is.",
     },
     {
       id: "b5",
@@ -205,7 +205,7 @@ export default {
         "Ovenlijn 2 op het niveau van de beste lijn van de bakkerij brengen, zodra dat mogelijk is",
       ],
       answer: "Ongeplande stops van ovenlijn 2 van 12 naar onder 4 per week vóór 1 juni, geteld op het dienstbord",
-      why: "Een doel zegt wat, hoeveel en wanneer, als resultaat. De tweede zin is een actie die gekozen is vóór enige analyse, en de derde heeft geen getal of datum. De laatste heeft een vage maatstaf en geen moment om te checken.",
+      why: "Een doel zegt wat, hoeveel en wanneer, als resultaat. Een tweede rijskast plaatsen is een actie die gekozen is vóór enige analyse, “een flinke marge” heeft geen getal of datum, en “het niveau van de beste lijn” is een vage maatstaf zonder moment om te checken.",
     },
     {
       id: "b15",

@@ -45,7 +45,7 @@ export default {
       q: 'At the monthly report of a bank’s mortgage programme, all three projects show green. The one figure the programme exists for, the share of applications processed within 5 days, has stayed at 61% for four months. What do you change first?',
       options: [
         'Ask the project leads for a more detailed status, with a list of milestones',
-        'Replace the project leads whose projects have not moved the figure in four months',
+        'Replace the project leads whose projects have not moved the figure',
         'Put the 61% on the first line of the report, next to the three project statuses',
         'Switch the project statuses from colours to percentages complete',
       ],
@@ -65,7 +65,7 @@ export default {
         'By 2028 a picker in our warehouses sees on the handheld where an article is, and nobody walks the aisles to ask',
       ],
       answer: 'By 2028 a picker in our warehouses sees on the handheld where an article is, and nobody walks the aisles to ask',
-      why: 'A vision is a short picture of the future, written for the people who will live with it. The first gives a picker something to recognise. The 12% and 8% are targets for the board, not a picture. The slogan could describe any company, and the migration order is a plan.',
+      why: 'A vision is a short picture of the future, written for the people who will live with it. The sentence about the handheld gives a picker something to recognise. The 12% and 8% are targets for the board, not a picture. The slogan could describe any company, and the migration order is a plan.',
     },
     {
       id: 'b5',
@@ -420,7 +420,7 @@ export default {
         'Management believes that postponing this decision would not be in the best interest of the company',
       ],
       answer: 'Without a decision by 30 June the supplier’s summer slot lapses and next year’s repair quote of €210k applies',
-      why: 'The part on not deciding should say what happens, by when and at what cost. The first sentence gives a date, a consequence and a euro figure. The other three are vague: a risk without a date or a number, a request to take note, and an opinion.',
+      why: 'The part on not deciding should say what happens, by when and at what cost. The sentence about 30 June gives a date, a consequence and a euro figure. The other three are vague: a risk without a date or a number, a request to take note, and an opinion.',
     },
     {
       id: 'b27',

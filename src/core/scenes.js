@@ -94,6 +94,11 @@ export const SCENES = Object.freeze({
   'eng.reliability.functions': 'brand/scenes/eng.reliability.functions.webp',
   'eng.reliability.rcm': 'brand/scenes/eng.reliability.rcm.webp',
   'eng.reliability.program': 'brand/scenes/eng.reliability.program.webp',
+  'eng.reliability.assetmgmt': 'brand/scenes/eng.reliability.assetmgmt.webp',
+  'eng.reliability.mtbf': 'brand/scenes/eng.reliability.mtbf.webp',
+  'eng.reliability.availability': 'brand/scenes/eng.reliability.availability.webp',
+  'eng.reliability.spares': 'brand/scenes/eng.reliability.spares.webp',
+  'eng.reliability.lcc': 'brand/scenes/eng.reliability.lcc.webp',
 });
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';

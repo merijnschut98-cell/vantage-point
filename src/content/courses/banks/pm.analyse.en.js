@@ -599,7 +599,7 @@ export default {
         "“In one region the returns fell in all six weeks; the other regions we have not tested yet.”"
       ],
       "answer": "“In one region the returns fell in all six weeks; the other regions we have not tested yet.”",
-      "why": "A count with its limit and what you did not test is honest and usable. The first two claim more than one region can show, and the third says too little for the sponsor to decide."
+      "why": "A count with its limit and what you did not test is honest and usable. “In the whole department” and “proven to work” claim more than one region can show, and “a small indication” says too little for the sponsor to decide."
     },
     {
       "id": "b31",
