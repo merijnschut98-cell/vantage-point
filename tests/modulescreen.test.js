@@ -197,6 +197,7 @@ test('page: "About this module" fills at the first opening with the phase, the t
   await tick(50);
   for (const sel of ['.module-phase', '.module-intro-start', '.module-field', '.field-film .film-btn']) assert.ok(body.querySelector(sel), sel);
   assert.equal(body.querySelectorAll('.module-intro-p').length, 3);
+  assert.ok([...body.children].at(-1).className.includes('module-intro-text'), 'the text comes in later, so it stands under what he can tap');
   assert.equal(introSeen(app.state, 'pm.plan'), true, 'a text is seen once opened');
   assert.equal(root.querySelectorAll('.btn-primary').length, 0);
   head.click();
