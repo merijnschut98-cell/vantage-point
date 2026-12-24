@@ -1694,6 +1694,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* The module page (24 Dec, design D): the next lesson as one large card, the module as a book under it. */
 /* An empty mark: the sand of the tracks, darker, so it also shows on the dark page. */
 .module-screen { --mark-off: color-mix(in srgb, var(--line) 60%, var(--muted)); }
+.module-screen .seal-none { stroke: var(--mark-off); }
 .module-head { display: flex; align-items: flex-start; gap: 4px; }
 .module-head .lesson-back { flex: none; margin-left: -12px; }
 .module-names { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
