@@ -144,7 +144,7 @@ export default {
             'Merge it with the package “Discuss causes”',
           ],
           answer: 'Split it into at least three smaller packages',
-          why: 'Above roughly 80 hours a package hides surprises and you can’t track progress; 200 hours therefore becomes at least three packages (200 / 80 = 2.5), each with its own “done when”. A second analyst doesn’t change that: it stays one package of 200 hours of work. Merging makes it even bigger.',
+          why: 'With 200 hours you only hear after five weeks that it is going badly. If you cut it up, you see something finished every week or two: 200 divided by 80 is 2.5, so at least three pieces. With a second analyst it stays one big block.',
         },
         {
           kind: 'best',
@@ -157,7 +157,7 @@ export default {
           ],
           answer: 'People feel committed to it and spot work that you would have forgotten',
           close: 'The team estimates the hours itself, so the estimates become more realistic',
-          why: 'Commitment and completeness: people carry out what they helped break down, and they spot packages such as data access or training the night shift. More realistic estimates is also true, but it belongs to estimating itself; it would be the best reason if the breakdown already existed and you asked the team for hours.',
+          why: 'Whoever thought along feels responsible. And a mechanic knows that the night shift needs training too, something you may have forgotten. Better estimates are a gain too. That is the best reason when the breakdown is already done and you only ask for hours.',
         },
         {
           kind: 'best',
@@ -170,7 +170,7 @@ export default {
           ],
           answer: '“Agreed, we start this week. First one hour to see what we’re signing up for.”',
           close: '“Fine, start with what you’re surest about; we’ll do the breakdown later.”',
-          why: 'You go with their drive to do and still get the overview, for one hour. Starting with what they are surest about is also defensible and wins when the work is small and reversible, but then you postpone seeing what the team is signing up for.',
+          why: 'He wants to get going, and he may. That one hour prevents you from running into something big next month. Starting at once with what he is sure of is better for small work you can easily undo. With a whole project you first want to see all of it.',
         },
         {
           kind: 'all',
@@ -390,7 +390,7 @@ export default {
             '“The weekly plan is fixed Friday 12:00, used three weeks in a row”',
           ],
           answer: '“The weekly plan is fixed Friday 12:00, used three weeks in a row”',
-          why: 'An acceptance criterion must be checkable: a time and a number of weeks. “Clear and workable” is an opinion, the Lean principles are a way of working, and “as soon as possible” is no criterion.',
+          why: 'On Friday at 12:00 you look whether the plan is fixed: yes or no. Do that for three weeks and it is done. Whether something is “clear” is different for everyone, and you can keep arguing about “as soon as possible”.',
         },
         {
           kind: 'best',
@@ -692,7 +692,7 @@ export default {
             'The first day your lab can manage, as an early report leaves us the most room',
           ],
           answer: 'The day the team starts on the machine, as that work cannot go ahead without it',
-          why: 'For something from outside you name the date by which you need it at the latest: when the first work that needs it starts. The pilot date is too late for setting up the machine, and the lab’s own date or “as early as you can” say nothing about when you need it.',
+          why: 'On that day your team is standing at the machine and can’t go on without the report. If it only comes at the start of the pilot, the machine isn’t set up yet. If you say “as early as possible”, the lab doesn’t know what is really needed.',
         },
         {
           q: 'Your team writes down what the project delivers. A product is something that will exist and that someone can judge. Which line is a product?',
@@ -721,7 +721,7 @@ export default {
             'Trained job preparers',
             'The project plan',
           ],
-          why: 'A measuring method and trained job preparers are products, the decision and the plan are management products: they also have to be made. Running the pilot is an activity, not a product.',
+          why: 'Ask for each line: can you show it later? A method, trained people, a decision and a plan, yes. “Running the pilot” is something you do. The product of that is, for example, a report with the outcome.',
         },
         {
           q: 'Your improvement project delivers four things. A full description with requirements per product takes time. For which product do you do that for sure?',
@@ -937,7 +937,7 @@ export default {
             'No: the content was already agreed, only the detail is added',
           ],
           answer: 'No: the content was already agreed, only the detail is added',
-          why: 'The goal, size and budget of the block were already approved; you only fill in the details. Changing it freely is not allowed either, because the block is part of the approved schedule.',
+          why: 'The steering group already said yes to the goal and the money for line 4. Now you only write down who does what. If it gets more expensive or bigger than agreed, you do go back. So you may not change everything yourself.',
         },
         {
           q: 'A task in your schedule has three weeks of float: that is how far it can slip before the project finishes later. A change adds two weeks of work to the task. It also starts a week late, because of a late supplier. What happens to the end date?',
@@ -1180,7 +1180,7 @@ export default {
             '“Analysis phase of the project”',
           ],
           answer: '“Go/no-go on the roll-out decided”',
-          why: 'A milestone is a moment with a decision or a visible result. A meeting, a running pilot and a phase last a while; you can’t tick them off on one day.',
+          why: 'On one day you can say: the decision has been taken, yes or no. “The pilot is running” can be true for weeks, and a meeting happens every week. They don’t show you whether you are on schedule.',
         },
         {
           q: 'Your project has to finish two weeks earlier. The schedule shows two chains of tasks side by side. One is the longest. The other can slip three weeks without moving the end. Where do you look for gains first?',
@@ -1202,7 +1202,7 @@ export default {
             '“Who on the team can take over your tasks?”',
           ],
           answer: '“What do you need from someone else before you can start?”',
-          why: 'A dependency is what you need from someone else to be able to start. The other questions are about duration, progress and staffing; they help with other parts of the schedule.',
+          why: 'Then someone says, for example: “I am waiting for the drawing from Design.” That is exactly the dependency that has to go in the plan. How long something takes or who can take it over, you ask after that.',
         },
         {
           q: 'You make a Gantt chart for the client. What goes on it? Select all that apply.',
@@ -1220,7 +1220,7 @@ export default {
             'The weeks as columns',
             'Bars for the work',
           ],
-          why: 'A Gantt chart shows time running left to right: rows with an owner, weeks, bars and diamonds for milestones. Budget and likelihood belong on other lists, otherwise the page fills up.',
+          why: 'The client wants to see at a glance what is finished when, and who does it. If you add money and risks too, he can’t see the plan for the numbers. Those belong in the budget and the risk list.',
         },
         {
           q: 'Tasks in a schedule sometimes slip. The critical path is the longest chain of tasks, float is how much a task can slip without consequence. Match each situation to the consequence.',
@@ -1435,7 +1435,7 @@ export default {
             'A signed-off phase with fixed requirements',
           ],
           answer: 'Something working that users react to',
-          why: 'A round ends with something working that users react to; that provides the feedback you steer by. Reports and signed-off phases belong to another way of working.',
+          why: 'A team leader who uses the dashboard himself sees at once that a figure is missing. You hear that after two weeks and not after half a year. He can’t try out a report or a schedule.',
         },
         {
           q: 'The management of a factory wants a full plan with dates for a four-month improvement project. You want to work in rounds because the solution is still open. What is the best response?',
@@ -1459,7 +1459,7 @@ export default {
           ],
           answer: '“How sure are we about what the solution looks like?”',
           close: '“What does the sponsor expect from the approach?”',
-          why: 'Certainty about the solution decides whether planning up front works or whether you must learn in rounds. The sponsor’s expectation decides how you report (milestones), but not whether phases or rounds work; that question wins once the choice is made and what remains is how to present the approach.',
+          why: 'If you already know what has to come, you can plan it beforehand. If you don’t, you learn it in rounds. What the sponsor expects is the better question when the approach is already fixed and you want to know how to keep him informed.',
         },
         {
           q: 'A colleague describes what a pilot is. Which statements are right? Select all that apply.',
@@ -1475,7 +1475,7 @@ export default {
             'It has an end date',
             'It has a way back if it does not work',
           ],
-          why: 'A pilot is small and bounded and has an end date and a way back. A rollout with no way back is no longer a trial.',
+          why: 'You want to learn without the whole company suffering. So you keep it small, agree when it stops and can go back. If that is no longer possible, you are already rolling out.',
         },
         {
           q: 'For each project you choose how to work. Match each project to the method that fits it best.',
@@ -2240,7 +2240,7 @@ export default {
             '“About six weeks, like the previous project”',
           ],
           answer: '“Four to eight weeks; after the data check in week 2 I’ll know more”',
-          why: 'A range plus the moment you narrow it is honest and usable. One number creates false certainty, “I don’t know” gives the sponsor nothing, and the previous project isn’t an estimate of this work.',
+          why: 'You are honest about what you don’t know yet, and he knows when he will hear more. If you say “four weeks”, he remembers it as a promise. And “I don’t know” doesn’t help him, because he has to plan too.',
         },
         {
           q: 'Students thought they would finish their thesis in 34 days; on average it took 56. What explains it best?',
@@ -2251,7 +2251,7 @@ export default {
             'Their supervisor gave them too little time and attention',
           ],
           answer: 'They assumed the best case and forgot the waiting and their ordinary work',
-          why: 'This is the planning fallacy: you picture the work running smoothly and forget waiting and other tasks. It applies to experienced people too; it is about how you estimate, not who does.',
+          why: 'Everyone pictures themselves working straight through. You don’t think of the week you wait for an answer or are ill. Experienced people do this too. It is called the planning fallacy. So look at how long it really took last time.',
         },
         {
           q: 'You turn hours of work into a schedule in weeks. Match each situation to what you do with it.',
@@ -2274,7 +2274,7 @@ export default {
               'You ask for the best case and what could lengthen it',
             ],
           ],
-          why: 'You divide effort by the hours per week to get the duration; holidays fall under the duration. And with “two weeks” you ask on for the range.',
+          why: 'Sixteen hours of work sounds like two days, but at 4 hours a week it takes four weeks. So calculate with the time someone really has. And “two weeks” can be work or waiting: always ask on.',
         },
         {
           q: 'In a schedule you put reserve time, a buffer. You can put it in the tasks themselves or visibly at the end. A team member asks you how that works. Which statements are right? Select all that apply.',
@@ -2767,7 +2767,7 @@ export default {
             'In about 80% of cases the project is still not finished after that date',
           ],
           answer: 'In about 80% of cases the project is finished by then at the latest',
-          why: 'P80 is the date you meet in about 80% of cases. A P50 date you miss as often as you meet it.',
+          why: 'If you do such a project five times, you are on time four times and late once. That one time is part of it, so tell the sponsor that too. It is about the chance of making that date, not about how much work is finished.',
         },
         {
           q: 'For a task you estimate the best and the worst case. You divide the difference by 6, and call that the spread. A colleague thinks that sounds very precise. Where does that 6 come from?',
@@ -2829,7 +2829,7 @@ export default {
             'Extend the date by two weeks without explanation',
           ],
           answer: 'Ask how sure they are and ask for a date with an 80% chance',
-          why: 'A date without a chance says little. On a small project the best, likely and worst case are enough to name a date with an 80% chance; a full simulation is too much.',
+          why: 'With 1 July one person thinks “certain” and another “if everything goes well”. If you ask for the best, the normal and the worst case, you hear that difference. For four months of work a simulation is too much trouble.',
         },
       ],
       situation: {
@@ -3143,7 +3143,7 @@ export default {
             'You let the team vote on which risks are the biggest',
           ],
           answer: 'You imagine the project has failed and write down why',
-          why: 'In a premortem you assume the project has already failed and write down why; that makes it safe to name things people would not otherwise say. Looking back at a previous project is an evaluation.',
+          why: 'If you ask “what can go wrong?”, it is often quiet. If you say “it has failed, how did that happen?”, people dare to name their doubts: that was the task. Looking back at a previous project is useful, but that is an evaluation.',
         },
       ],
       parts: [
@@ -3246,7 +3246,7 @@ export default {
       said: 'What you hear in projects: “The risk register? Somewhere in the project folder, I think.”',
       recall: [
         {
-          q: 'Which line in a risk register is useful?',
+          q: 'From a risk list you should be able to read what can go wrong, who watches it and what they do. Which line is usable in that way?',
           options: [
             '“Data quality may be a problem; owner: the team; action: keep monitoring the data”',
             '“Maintenance data from before 2023 may be unusable; owner: Pieter; test export in week 1”',
@@ -3254,7 +3254,7 @@ export default {
             '“IT risks: medium, impact 3, likelihood 4, score 12; owner to follow”',
           ],
           answer: '“Maintenance data from before 2023 may be unusable; owner: Pieter; test export in week 1”',
-          why: 'A useful line names a concrete event, an owner with a name and an action with a date. “The team” or “the department” is not an owner, “monitor” and “communicate” are not mitigations, and a score without an event says nothing.',
+          why: 'Pieter knows what to do in week 1, and after that you know whether the data is any good. With “the team” everyone thinks someone else is doing it. And “monitor” or “communicate” doesn’t say what happens tomorrow.',
         },
         {
           q: 'Nobody has looked at your risk register since the kick-off. What is the best way to keep it alive?',
@@ -3265,7 +3265,7 @@ export default {
             'Discuss the top five in the steering group, with the owners speaking',
           ],
           answer: 'Discuss the top five in the steering group, with the owners speaking',
-          why: 'A register stays alive when it has a fixed moment: the top five in the steering group, with the owner telling what has happened since. A quarterly round or an email is too far away, and a complete list at the start goes stale.',
+          why: 'If an owner has to tell every time what he did, he will do something. And with five risks that takes ten minutes. Hardly anyone reads a list in an email, and after three months a lot has already changed.',
         },
         {
           q: 'A risk on your list: the plant manager doesn’t really believe in the project. The plant manager reads the register. What do you do?',
@@ -3276,7 +3276,7 @@ export default {
             'You tell the sponsor, so they convince the plant manager themselves',
           ],
           answer: 'You word it neutrally in the register and discuss the real point one-on-one',
-          why: 'Word it as a theme (“sponsorship and visible support”) and discuss the real point one-on-one with whoever can act. Writing it literally costs you their support; leaving it out makes the risk invisible. Having the sponsor persuade them can be part of that conversation, but then the risk is recorded nowhere.',
+          why: 'If he reads “plant manager doesn’t believe in it”, you have lost him. Write, for example, “support from management”, and ask him yourself what holds him back. If you leave it out, nobody watches it.',
         },
         {
           q: 'In a premortem you say: “Imagine it’s six months from now and this project has failed. Write down why.” Why does that yield more than asking what could go wrong?',
@@ -3304,7 +3304,7 @@ export default {
             'Arrange a second source, such as the shift leads’ logbooks',
             'A fallback plan with manual logging for the first two weeks',
           ],
-          why: 'A mitigation does something now to make the risk smaller: testing, a second source, a fallback. “Monitoring” and “communicating” change nothing about the likelihood or the damage.',
+          why: 'After the test export you know whether the data is right, and with a second source or paper notes you can always go on. If you only keep watching or talking about it, the data is just as bad in week 5.',
         },
         {
           q: 'Every week your team talks about what can go wrong in the project. These four terms come up. Match each term to its explanation.',
@@ -3564,7 +3564,7 @@ export default {
             'Whoever is under C gives input beforehand in a conversation',
             'Whoever is under I hears about it afterwards',
           ],
-          why: 'A is exactly one owner, C thinks along beforehand and I hears about it afterwards. R does the work, but the decision on the result lies with A.',
+          why: 'One name under A means that there is always someone who chooses. So whoever does the work doesn’t automatically get to. If you ask someone for advice beforehand, he is under C. If you tell him afterwards, under I.',
         },
         {
           q: 'In the overview of roles of a project (RACI), each person gets a letter per result. Match each letter to what that person does.',
@@ -3665,7 +3665,7 @@ export default {
             'As many as the project needs that week',
           ],
           answer: 'What they really have free: often 4 to 8 hours',
-          why: 'Availability is rarely 40 hours: after meetings, breakdowns and normal work often 4 to 8 hours are left. Ask them and plan with that number.',
+          why: 'His crew goes first when there is a breakdown, whatever the agreement says. If you plan 40 hours, you are behind after a week. So ask him how many hours he really had left last week.',
         },
       ],
       parts: [
@@ -3815,7 +3815,7 @@ export default {
             'With their line manager, who decides what is left undone',
           ],
           answer: 'With their line manager, who decides what is left undone',
-          why: 'The employee says yes too easily; the line manager decides what is left undone in those weeks. Without their agreement the arrangement is worth nothing.',
+          why: 'He is happy to help, but his manager gives him other work too. If that manager says “this first” for six weeks, you are at a standstill. So agree with him what won’t get done in the meantime.',
         },
         {
           q: 'Someone has too many tasks in the same week. You can move tasks within their float (smoothing), or move them until nobody has too much (leveling). Which statements are right? Select all that apply.',
@@ -3929,7 +3929,7 @@ export default {
             '€25,000',
           ],
           answer: '€10,000',
-          why: 'Expected value is probability times impact: 0.25 × 40,000 = €10,000. You don’t really lose that amount; it is a measure to compare risks and to size a reserve.',
+          why: 'A quarter of €40,000 is €10,000. You never really pay that: it goes well, or it costs €40,000. But with such an amount you can compare risks and decide how much money to put aside.',
         },
       ],
       parts: [
@@ -4058,7 +4058,7 @@ export default {
             'The risk with the highest score on the list, whoever can act on it',
           ],
           answer: 'Access that only comes after a board decision of the client, which you can’t influence',
-          why: 'You escalate a risk outside your authority, where only the sponsor or the programme can act. You can manage the other risks yourself; a high score alone is no reason to escalate.',
+          why: 'Only the board can give that access, and the sponsor can call them. With the supplier and the team member you can arrange something yourself. If you bring him those too, he no longer sees what you really need him for.',
         },
         {
           q: 'You accept three risks: 30% chance of €20,000 extra cost, 10% chance of €25,000 and 50% chance of €5,000. For each risk you set aside the chance times the amount, the expected value. How large does your contingency reserve become?',
