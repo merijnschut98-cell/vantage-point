@@ -39,10 +39,12 @@ export function createRecorder() {
     stop() {
       if (stopping) return stopping;
       stopping = new Promise((resolve) => {
-        if (!media || media.state === 'inactive') { close(); return resolve(null); }
+        const take = () => (chunks.length ? new Blob(chunks, { type: media.mimeType }) : null);
+        // It stopped by itself when the microphone was taken away: what it had until then is his take.
+        if (!media || media.state === 'inactive') { close(); return resolve(take()); }
         media.onstop = () => {
           close();
-          resolve(chunks.length ? new Blob(chunks, { type: media.mimeType }) : null);
+          resolve(take());
         };
         media.stop();
       });
