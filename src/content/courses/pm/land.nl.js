@@ -39,6 +39,7 @@ export default {
         },
         {
           id: 'twi',
+          model: { id: 'pm.land.training.twi', after: 0 },
           title: 'Voordoen, samen doen, zelf doen',
           teach: [
             'De methode komt uit TWI, Training Within Industry, een Amerikaans programma uit 1940 dat tijdens de oorlog snel ervaren werkers moest opleveren. De methode Job Instruction leert een taak in vier stappen: bereid de leerling voor, doe voor en leg uit, laat hem zelf proberen terwijl jij corrigeert, en ga later na hoe het gaat.\n\nHet motto: heeft de medewerker het niet geleerd, dan heeft de instructeur het niet aangeleerd. Toyota nam de methode in de jaren 50 over.',
@@ -73,6 +74,7 @@ export default {
         },
         {
           id: 'check',
+          model: { id: 'pm.land.training.check', after: 1 },
           title: 'Check of het blijft hangen',
           teach: [
             'Een week na de training kijk je hoe mensen de taak zonder hulp doen. Niet om ze te beoordelen, maar om te zien of de instructie of de training beter moet. Slaan acht van de twaalf operators dezelfde stap over, dan ligt het aan de instructie of de training, niet aan de mensen.',
@@ -634,6 +636,7 @@ export default {
       parts: [
         {
           id: 'two',
+          model: { id: 'pm.land.sdca.two', after: 1 },
           title: 'Onderhouden en verbeteren',
           teach: [
             'Een project bracht met PDCA de omsteltijd van een kantbank van 40 naar 30 minuten. Drie maanden later is die weer 38 minuten, omdat ploegen terugvallen op hun eigen manier. Masaaki Imai, die kaizen in het Westen bekend maakte, verdeelt het werk van managers daarom in twee taken: onderhoud (zorgen dat de huidige standaard gevolgd wordt) en verbeteren (de standaard omhoog brengen).',
@@ -831,6 +834,7 @@ export default {
         },
         {
           id: 'models',
+          model: { id: 'pm.land.change.models', after: 0 },
           title: 'Twee blikken op verandering',
           teach: [
             'Twee modellen kom je steeds tegen. De acht stappen van Kotter (John Kotter, Leading Change, 1996) zijn voor de organisatie: urgentie creëren, een groep vormen die het trekt, het beeld helder maken, het communiceren, obstakels weghalen, snelle zichtbare successen boeken (quick wins), doorzetten, en het verankeren in hoe dingen werken. ADKAR, van het bureau Prosci (Jeff Hiatt), kijkt juist naar één persoon: wat die doorloopt om echt anders te gaan werken.',
@@ -1586,6 +1590,7 @@ export default {
       parts: [
         {
           id: 'dip',
+          model: { id: 'pm.land.sustain.dip', after: 1 },
           title: 'De dip na drie maanden',
           teach: [
             'Een project bracht de leverbetrouwbaarheid van 72% naar 90%. Bij de follow-up na drie maanden is het 81%. Reken op de dip na drie maanden: resultaten zakken vaak een paar maanden na het einde van het project weg. Dat is een vuistregel uit de praktijk, geen wet.',

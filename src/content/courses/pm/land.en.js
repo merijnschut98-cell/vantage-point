@@ -39,6 +39,7 @@ export default {
         },
         {
           id: 'twi',
+          model: { id: 'pm.land.training.twi', after: 0 },
           title: 'Learning a skill by doing',
           teach: [
             'The method comes from TWI, Training Within Industry, an American programme from 1940 that had to produce experienced workers fast during the war. Its Job Instruction method teaches a task in four steps: prepare the learner, show and explain, let them try while you correct, and check later how it goes.\n\nIts motto: if the worker has not learned, the instructor has not taught. Toyota adopted the method in the 1950s.',
@@ -73,6 +74,7 @@ export default {
         },
         {
           id: 'check',
+          model: { id: 'pm.land.training.check', after: 1 },
           title: 'Check that it sticks',
           teach: [
             'A week after the training you look at how people do the task without help. Not to judge them, but to see whether the instruction or the training needs to be better. If eight of twelve operators skip the same step, it is the instruction or the training, not the people.',
@@ -628,6 +630,7 @@ export default {
       parts: [
         {
           id: 'two',
+          model: { id: 'pm.land.sdca.two', after: 1 },
           title: 'Maintaining and improving',
           teach: [
             'A project used PDCA to bring a press brake’s changeover time from 40 to 30 minutes. Three months later it is back at 38 minutes, because shifts fall back on their own way. Masaaki Imai, who made kaizen known in the West, therefore splits a manager’s work into two tasks: maintenance (making sure the current standard is followed) and improvement (raising the standard).',
@@ -825,6 +828,7 @@ export default {
         },
         {
           id: 'models',
+          model: { id: 'pm.land.change.models', after: 0 },
           title: 'Two views of change',
           teach: [
             'Two models you will keep meeting. Kotter’s eight steps (John Kotter, Leading Change, 1996) are for the organisation: create urgency, form a group to pull it, make the picture clear, communicate it, remove obstacles, win quick visible successes (quick wins), keep going, and anchor it in how things work. ADKAR, from the firm Prosci (Jeff Hiatt), looks at one person instead: what they go through to really work differently.',
@@ -1580,6 +1584,7 @@ export default {
       parts: [
         {
           id: 'dip',
+          model: { id: 'pm.land.sustain.dip', after: 1 },
           title: 'The three-month dip',
           teach: [
             'A project brought on-time delivery from 72% to 90%. At the follow-up after three months it is 81%. Expect the three-month dip: results often slide a few months after the project ends. It is a practitioner rule of thumb, not a law.',
