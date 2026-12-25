@@ -451,9 +451,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in: bringing production back to your own country is called ___.',
+          q: 'A bicycle maker had its frames made in Asia for years. After a transport crisis it brings that work back to the Netherlands. What is that called?',
           kind: 'gap',
-          text: 'Back to your own country: ___.',
+          text: 'Bringing production back to your own country is called ___.',
           accept: ['reshoring', 're-shoring'],
           hint: 'A word that starts with the prefix for back.',
           why: 'Reshoring is back to your own country; nearshoring is close by, friendshoring is with allies.',
