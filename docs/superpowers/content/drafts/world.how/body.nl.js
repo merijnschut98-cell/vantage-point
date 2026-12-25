@@ -408,5 +408,237 @@ export default {
         { term: 'Cortisol', def: 'Stresshormoon dat bij langdurige spanning lang verhoogd blijft.' },
       ],
     },
+    {
+      id: 'world.how.germs',
+      gist: 'Antibiotica werken tegen bacteriën en niet tegen virussen, vaccins geven je afweer een oefenronde, en resistentie ontstaat door selectie.',
+      title: 'Virus, bacterie, vaccin en antibiotica',
+      pre: [
+        {
+          q: 'Raad eens: een griepvirus en een darmbacterie komen in een café. Wie van de twee kan zich daar zonder hulp van een levende cel vermenigvuldigen?',
+          hint: 'Een van de twee is zelf een cel.',
+          options: [
+            'Het griepvirus, want het is veel kleiner',
+            'De darmbacterie, mits er voeding is',
+            'Allebei, als het café warm genoeg is',
+            'Geen van beide kan zich daar vermenigvuldigen',
+          ],
+          answer: 'De darmbacterie, mits er voeding is',
+          why: 'Een bacterie is een eigen cel en kan zich met voeding zelf delen. Een virus heeft een gastcel nodig om nieuwe virussen te laten maken.',
+        },
+      ],
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Twee soorten indringers',
+          teach: [
+            'Een bacterie is een levend wezen van één cel, met een eigen wand en eigen machines om eiwit te maken. Veel bacteriën doen nuttig werk, bijvoorbeeld in je darm.\n\nEen virus is geen cel. Het is een pakketje erfelijk materiaal in een jasje, en het kan alleen in een cel van een ander nieuwe virussen laten maken.',
+          ],
+          why: ['Daarom is een bacterie een doelwit met eigen onderdelen, en zit een virus verstopt in jouw cellen.'],
+          simpler: [
+            'Een bacterie is een kleine werkplaats met eigen gereedschap. Een virus is een usb-stick met een slecht programma: zonder jouw computer gebeurt er niets.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'drugs',
+          title: 'Hoe antibiotica werken',
+          teach: [
+            'Antibiotica doden bacteriën of remmen hun groei. Ze mikken op onderdelen die bacteriën wel hebben en onze cellen niet, zoals de celwand.\n\nEen virus heeft die onderdelen niet. Tegen verkoudheid of griep doen antibiotica daarom niets. De meeste infecties komen door een virus.',
+            'Soms komt er na een virus toch een bacterie bij, bijvoorbeeld als koorts terugkomt. Dat beoordeelt de huisarts. Antibiotica kunnen ook bijwerkingen geven, zoals misselijkheid, diarree of uitslag, en ze doden goede bacteriën mee.',
+          ],
+          why: [
+            'Een sleutel past alleen op het slot dat er is. Het virus heeft dat slot niet.',
+            'Daarom is antibiotica niet "voor de zekerheid": het kost wel iets en levert bij een virus niets op.',
+          ],
+          simpler: [
+            'Het is als een reparatieset voor een bepaald type machine. Staat die machine niet in de hal, dan ligt de set in de weg en maak je er ook nog iets anders mee stuk.',
+            'Denk aan een klacht die eerst beter gaat en dan weer erger wordt. Dat is een reden om opnieuw te laten kijken, niet om zelf oude pillen te pakken.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'vaccine',
+          title: 'Hoe vaccins werken',
+          teach: [
+            'Een vaccin geeft je afweer een veilig voorbeeld: een verzwakte of onschadelijk gemaakte ziekteverwekker, een stukje ervan, of een bouwtekening waarmee je lichaam zo’n stukje maakt. Je wordt er niet ziek van als van de echte infectie.\n\nJe maakt antistoffen en houdt geheugencellen over. Komt de echte ziekteverwekker, dan is de reactie sneller. Sommige vaccins vragen meer prikken.',
+          ],
+          why: ['De oefenronde kost een dag ongemak, de echte ronde kan veel meer kosten.'],
+          simpler: ['Het is een brandoefening: je lichaam leert de weg zonder dat er echt brand is. Bij echte brand hoeft niemand nog na te denken waar de blusser hangt.'],
+          example: {
+            kind: 'faded',
+            text: 'Een kind krijgt een prik en heeft een week later nog geen ziekte gezien. Toch is er in zijn lichaam iets veranderd.',
+            ask: 'Wat is er veranderd?',
+            reveal: 'Het afweersysteem heeft de vorm van de ziekteverwekker leren kennen en houdt geheugencellen over. Komt die later echt, dan staat de reactie sneller klaar.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'safety',
+          title: 'Bijwerkingen eerlijk',
+          teach: [
+            'Na een prik komen milde klachten vaak voor: een pijnlijke arm of wat koorts, meestal binnen één of twee dagen over. Bij de BMR-prik kunnen ze 5 tot 12 dagen later komen. Dat komt doordat je afweer aan het werk is.\n\nErnstige bijwerkingen bestaan, maar zijn zeer zeldzaam. Je kunt ze melden bij Lareb.',
+            'Iets dat na een prik gebeurt, komt niet vanzelf dóór de prik. Volgens de WHO is uit uitgebreid onderzoek gebleken dat vaccins geen autisme veroorzaken.',
+          ],
+          why: [
+            'Eerlijk zijn over de gewone klachten maakt het verhaal geloofwaardiger dan doen alsof er niets gebeurt.',
+            'Na vaccinatie gebeurt van alles, ook dingen die toch al zouden gebeuren. Onderzoekers vergelijken daarom groepen met en zonder prik.',
+          ],
+          simpler: [
+            'De arm die zeurt is het geluid van de oefening. Een zeldzaam ernstig geval wordt gemeld en onderzocht, zodat een patroon zichtbaar kan worden.',
+            'Als je na een nieuwe lunch hoofdpijn krijgt, is de lunch niet vanzelf de oorzaak. Je moet kijken of het vaker gebeurt dan bij mensen die iets anders aten.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'herd',
+          title: 'Samen beschermd',
+          teach: [
+            'Sommige mensen kunnen niet gevaccineerd worden, bijvoorbeeld door een zwakke afweer. Zijn er genoeg anderen beschermd, dan krijgt de ziekteverwekker weinig kansen om door te geven. Dat beschermt ook hen.\n\nGeen vaccin werkt bij iedereen voor honderd procent. Hoeveel mensen nodig zijn, verschilt per ziekte.',
+          ],
+          why: ['Een besmetting die niet verder kan, houdt op. Daarom is de keuze van de een ook van belang voor de ander.'],
+          simpler: ['Zie het als een estafette op het veld: als de meeste lopers de stok niet willen aannemen, komt hij nooit bij de laatste loper aan.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'resist',
+          title: 'Waarom resistentie groeit',
+          teach: [
+            'In een groep bacteriën zitten er toevallig een paar die een antibioticum overleven. Het middel doodt de gevoelige, de overlevers delen zich en krijgen de ruimte. Zo worden ze de meerderheid. Bacteriën kunnen resistentie ook aan elkaar doorgeven.\n\nNiet jij wordt resistent, maar de bacterie. Te vaak en verkeerd gebruik versnellen dit.',
+            'Neem daarom het middel precies zoals de arts voorschrijft en stop niet zelf zonder overleg. Gebruik geen overgebleven pillen of die van een ander. Handen wassen helpt verspreiding tegengaan.',
+          ],
+          why: [
+            'Dit is selectie: het middel kiest de winnaars. Hoe vaker je kiest, hoe sneller de winnaars overheersen.',
+            'Een verkeerde dosis of een half afgemaakte kuur geeft bacteriën meer kans om te blijven.',
+          ],
+          simpler: [
+            'Stel dat je onkruid met één middel spuit. Het paar planten dat er tegen kan, zaait uit en volgend jaar staat de tuin vol met juist die soort.',
+            'Bij medicijnen werkt een strak protocol, net als op de werkvloer: het juiste middel, op de juiste tijd, de kuur zoals voorgeschreven en niets delen met anderen.',
+          ],
+          ask: ['r5', 'r6'],
+        },
+      ],
+      said: 'Wat je hoort: “Doe mij maar een kuurtje, dan ben ik er sneller vanaf.”',
+      recall: [
+        {
+          q: 'Een nieuwe collega vraagt of verkoudheid en een blaasontsteking hetzelfde soort ding zijn. Koppel elk kenmerk aan virus, bacterie of allebei.',
+          kind: 'match',
+          hint: 'Vraag bij elk kenmerk: is het een cel, of leeft het van een cel?',
+          pairs: [['Een eigen cel met een wand', 'Bacterie'], ['Kan zich alleen in een gastcel vermenigvuldigen', 'Virus'], ['Kan iemand ziek maken', 'Allebei']],
+          why: 'Een bacterie is zelf een cel, een virus niet. Beide kunnen ziek maken, maar ze vragen een andere aanpak.',
+        },
+        {
+          q: 'Een teamgenoot met een verkoudheid door een virus wil toch antibiotica. Waarom helpen die niet tegen zijn virus?',
+          hint: 'Waar mikken antibiotica op, en heeft een virus dat?',
+          options: [
+            'Het virus mist de onderdelen waarop ze mikken',
+            'Het virus is veel sneller resistent dan bacteriën',
+            'De antibiotica komen niet in de neus terecht',
+            'Het virus is al weg voordat het middel werkt',
+          ],
+          answer: 'Het virus mist de onderdelen waarop ze mikken',
+          why: 'Antibiotica vallen onderdelen aan die bacteriën hebben, zoals een celwand. Een virus zit in jouw cel en heeft die niet, dus er is niets om te raken.',
+        },
+        {
+          q: 'Een vriendin vraagt hoe een vaccin je beschermt. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          hint: 'Eerst het voorbeeld, daarna de opbouw, als laatste de echte ontmoeting.',
+          items: [
+            'Je krijgt een veilig voorbeeld van de ziekteverwekker',
+            'Je afweer maakt antistoffen tegen dat voorbeeld',
+            'Er blijven geheugencellen over',
+            'De echte ziekteverwekker komt en wordt sneller bestreden',
+          ],
+          why: 'Het voorbeeld zet de afweer aan het werk, het geheugen bewaart de les, en later gaat het daarom sneller.',
+        },
+        {
+          q: 'Een collega krijgt drie dagen na een prik een verkoudheid en zegt: die komt van het vaccin. Wat is de beste manier om dat te toetsen?',
+          hint: 'Verkoudheid krijg je ook zonder prik.',
+          options: [
+            'Groepen met en zonder prik vergelijken',
+            'Vragen hoe zeker hij het zelf weet',
+            'Aannemen dat het klopt, want het gebeurde erna',
+            'Wachten of hij na de volgende prik weer verkouden is',
+          ],
+          answer: 'Groepen met en zonder prik vergelijken',
+          why: 'Wat na iets gebeurt, is niet vanzelf erdoor veroorzaakt. Alleen een vergelijking tussen groepen laat zien of het vaker voorkomt. Zijn eigen zekerheid of één herhaling zegt weinig.',
+        },
+        {
+          q: 'Op een afdeling werkt een collega met een zwakke afweer die niet gevaccineerd kan worden. Waardoor is hij toch beschermd als veel anderen wel zijn ingeënt?',
+          hint: 'Kijk naar de weg die de ziekteverwekker moet afleggen.',
+          options: [
+            'Het vaccin van anderen gaat via de lucht op hem over',
+            'De ziekteverwekker vindt weinig mensen om door te geven',
+            'Zijn afweer leert van die van zijn collega’s',
+            'Het virus is dan zwakker geworden voor iedereen',
+          ],
+          answer: 'De ziekteverwekker vindt weinig mensen om door te geven',
+          why: 'Beschermde mensen geven de ziekte minder door, dus de ketting stopt vaker voor zij bij hem komt. Vaccin of geheugen gaat niet van mens op mens over.',
+        },
+        {
+          q: 'Een buurman nam vaak antibiotica en zegt dat zijn lichaam er nu aan gewend is geraakt. Wat klopt?',
+          hint: 'Wie verandert er eigenlijk bij resistentie?',
+          options: [
+            'Zijn lichaam breekt het middel nu sneller af',
+            'Zijn afweer is zwakker en helpt het middel niet',
+            'Bacteriën die het middel verdragen zijn overgebleven',
+            'De virussen in zijn lichaam zijn ongevoelig geworden',
+          ],
+          answer: 'Bacteriën die het middel verdragen zijn overgebleven',
+          why: 'Resistentie zit in de bacterie. Gebruik doodt de gevoelige bacteriën en laat de overlevers groeien. Zijn lichaam went er niet aan, en virussen doen hier niet mee.',
+        },
+        {
+          q: 'Vul het ontbrekende woord in.',
+          kind: 'gap',
+          text: 'Resistentie ontstaat door selectie: het middel doodt de gevoelige bacteriën en de overlevers ___ zich.',
+          hint: 'Wat doen de overlevers als er ruimte vrijkomt?',
+          accept: ['vermenigvuldigen', 'delen'],
+          choices: ['vermenigvuldigen', 'verstoppen', 'vervangen', 'verzwakken'],
+          why: 'De overlevers delen zich en nemen de plek over. Zo wordt een zeldzame eigenschap gewoon.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een collega is snotterig, heeft zin om door te werken en bewaart nog een half doosje antibiotica van vorig jaar. Hij wil niet ziek zijn voor een toernooi. Wat is het beste advies?',
+          kind: 'best',
+          hint: 'Denk aan wat hij wil en wat de pillen wel en niet kunnen.',
+          options: [
+            'Meteen met de pillen beginnen, dan is hij er sneller vanaf',
+            'Eén dag de pillen proberen en stoppen als het beter gaat',
+            'Niet nemen en het negeren tot na het toernooi',
+            'Niet nemen, rusten en bij koorts of verergering de huisarts bellen',
+          ],
+          answer: 'Niet nemen, rusten en bij koorts of verergering de huisarts bellen',
+          close: 'Niet nemen en het negeren tot na het toernooi',
+          why: 'Een snotneus is meestal een virus, dus oude pillen helpen niet en geven wel risico op bijwerkingen en resistentie. Niet nemen is goed, maar negeren mist een waarschuwing: komt er koorts of wordt het erger, dan moet de huisarts kijken.',
+        },
+        {
+          q: 'Een teamgenoot twijfelt over een prik en vraagt jou naar bijwerkingen. Ze wil een eerlijk antwoord zonder druk. Wat is het beste om te doen?',
+          kind: 'best',
+          hint: 'Eerlijk over wat vaak en wat zelden voorkomt, en waar ze het kan nakijken.',
+          options: [
+            'Zeggen dat ernstige klachten heel zelden voorkomen en ze gerust kan zijn',
+            'Zeggen wat vaak en zelden voorkomt en RIVM of arts aanraden',
+            'Haar naar de huisarts sturen en er zelf niet op ingaan',
+            'Vertellen dat jij nergens last van had, dus zij ook niet',
+          ],
+          answer: 'Zeggen wat vaak en zelden voorkomt en RIVM of arts aanraden',
+          close: 'Haar naar de huisarts sturen en er zelf niet op ingaan',
+          why: 'Zij krijgt eerlijke informatie over gewone en zeldzame klachten en kan het zelf nakijken. Alleen doorsturen is verdedigbaar, en juist goed als ze een eigen ziekte of medicijnen heeft, maar dan krijgt ze nu geen antwoord. Jouw ene ervaring zegt niets over haar.',
+        },
+      ],
+      situation: {
+        scene: 'Aan de keukentafel zegt een familielid dat antibiotica bij elke griep horen.',
+        ask: 'Hoe leg je in vier zinnen uit wat klopt?',
+        model: 'Griep komt door een virus. Antibiotica werken tegen onderdelen van bacteriën, en een virus heeft die niet. Wie ze toch neemt, loopt kans op bijwerkingen en helpt resistentie vooruit. Wordt je zieker of komt de koorts terug, bel dan de huisarts.',
+        rubric: ['Noemt virus en bacterie als verschillend', 'Noemt resistentie of bijwerkingen', 'Zegt wanneer je de huisarts belt'],
+      },
+      sayIt: 'Antibiotica voor bacteriën, vaccins voor de oefening.',
+      terms: [
+        { term: 'Bacterie', def: 'Levend wezen van één cel.' },
+        { term: 'Virus', def: 'Pakketje erfelijk materiaal dat alleen in een gastcel kan vermenigvuldigen.' },
+        { term: 'Resistentie', def: 'Een bacterie overleeft een middel dat haar zou moeten doden.' },
+        { term: 'Groepsimmuniteit', def: 'Bescherming van wie niet beschermd is doordat de meesten dat wel zijn.' },
+      ],
+    },
   ],
 };
