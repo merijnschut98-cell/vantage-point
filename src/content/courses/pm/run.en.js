@@ -2296,10 +2296,10 @@ export default {
       said: 'What you hear in projects: “We’ve known about that problem for months. It’s being worked on.”',
       recall: [
         {
-          q: 'What is the difference between a risk and an issue?',
-          options: ['A risk is a big problem, an issue is a small problem', 'A risk may still happen, an issue is happening now and needs action', 'A risk is in the issue log, an issue in the risk register', 'A risk is about money and schedule, an issue about people and behaviour'],
-          answer: 'A risk may still happen, an issue is happening now and needs action',
-          why: 'The difference is in time: maybe later against now. A risk that comes true moves from the risk register to the issue log, not the other way round.',
+          q: 'On Monday a supplier says: “I may not make Friday.” On Friday the delivery really isn’t there. Was this a risk or an issue?',
+          options: ['On Monday an issue, as it was still small; on Friday a risk', 'On Monday a risk, as it might still happen; on Friday an issue', 'On both days a risk, because it is about the schedule', 'On both days an issue, because the supplier causes it'],
+          answer: 'On Monday a risk, as it might still happen; on Friday an issue',
+          why: 'The difference is in time: a risk may still happen, an issue is happening now and needs action. So on Friday this point moves from the risk register to the issue log, with an owner. How big it is or who causes it makes no difference to that.',
         },
         {
           q: 'An issue about wrong readings from a filling machine needs an owner. Who becomes the owner?',

@@ -11,7 +11,7 @@ export default {
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
-      "text": "In Lean is ___ werk dat tijd of geld kost en niets toevoegt waarvoor de klant betaalt.",
+      "text": 'Een pallet rijdt naar het magazijn, terug naar de inpakhal en dan naar de vrachtwagen. De klant heeft niets aan die ritjes en zou er niet voor betalen. In Lean heet zulk werk ___.',
       "accept": [
         "verspilling",
         "muda"
@@ -23,7 +23,7 @@ export default {
         "scope",
         "nulmeting"
       ],
-      "why": "Verspilling, in Lean muda genoemd, is werk dat tijd of geld kost en niets toevoegt waarvoor de klant betaalt. Doorlooptijd en throughput zijn maten voor flow, geen vormen van verspilling."
+      "why": 'Het Japanse woord is muda. Vraag bij elke stap: zou de klant hier apart voor betalen? Zo vind je werk dat tijd of geld kost en hem niets oplevert. Doorlooptijd en throughput zijn maten, geen soort werk.'
     },
     {
       "id": "b2",
@@ -768,14 +768,14 @@ export default {
         "quote": "Scherp de definitie aan met een voorbeeld per code en een regel voor grensgevallen, laat codes weg die niemand gebruikt en voeg “overig” toe met een notitie."
       },
       "kind": "order",
-      "q": "Zet de stappen van het controleren of mensen dezelfde codes gebruiken in de goede volgorde.",
+      "q": 'Planners geven elke te late aanvraag een code voor de oorzaak. Je wilt weten of ze de codes op dezelfde manier gebruiken. Zet de stappen op volgorde.',
       "items": [
         "Laat twee of drie mensen dezelfde 20 items indelen zonder te overleggen",
         "Tel hoe vaak ze dezelfde code geven",
         "Kijk naar de items waar ze verschillen en scherp de definities aan",
         "Test opnieuw met nieuwe items"
       ],
-      "why": "Eerst de indeling, dan de telling, dan de items waar ze verschillen en de scherpere definities. De nieuwe test met nieuwe items laat zien of het geholpen heeft."
+      "why": 'Je kunt pas tellen als ieder los van elkaar codes heeft gegeven. De telling wijst de aanvragen aan waar ze verschillen, en daaraan zie je welke omschrijving vaag is. Of de scherpere omschrijving helpt, test je met nieuwe aanvragen, want de oude kennen ze al.'
     },
     {
       "id": "b36",

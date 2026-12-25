@@ -78,7 +78,7 @@ export default {
           why: 'Volg je één echt item, dan zie je waar het blijft liggen en waar het terugkomt. In het handboek staat hoe het hoort te gaan, en een gemiddelde laat niet zien bij welke stap het wacht. Een nieuw ontwerp komt later: eerst wil je weten wat er nu misgaat.',
         },
         {
-          q: 'Ohno noemde bij Toyota zeven verspillingen. Welke kwam er later als achtste bij?',
+          q: 'Je loopt door een fabriek en let op verspilling. Ohno van Toyota noemde zeven soorten, zoals wachten en voorraad. Later kwam er een achtste bij. Welke?',
           options: ['Ongelijkmatigheid: werk dat schommelt tussen piek en stilstand', 'Onbenut talent: ideeën en vaardigheden van mensen waar niemand om vraagt', 'Overbelasting: mensen of machines meer vragen dan ze kunnen volhouden', 'Overproductie: meer of eerder maken dan de volgende stap nodig heeft'],
           answer: 'Onbenut talent: ideeën en vaardigheden van mensen waar niemand om vraagt',
           why: 'Vraag je een operator nooit wat hij zou veranderen, dan blijft zijn beste idee in zijn hoofd. Dat is onbenut talent. Schommelend werk (mura) en overbelasting (muri) horen ook bij Lean, maar niet bij deze lijst. Overproductie stond er al op.',
@@ -1221,13 +1221,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Je legt de wet van Little uit aan een teamleider. Koppel elk begrip aan zijn omschrijving.',
+          q: 'Aanvragen zijn weken onderweg. Met de wet van Little laat je een teamleider zien hoe dat komt. Wat betekent elk begrip dat je daarbij gebruikt?',
           kind: 'match',
           pairs: [
             ['Wet van Little', 'Doorlooptijd is onderhanden werk gedeeld door throughput'],
-            ['Onderhanden werk', 'Items die zijn gestart en nog niet klaar zijn'],
-            ['Throughput', 'Items die per periode klaar komen'],
-            ['Stabiel proces', 'Voorwaarde: gemiddelden over dezelfde periode, dezelfde items'],
+            ['Onderhanden werk', 'Aanvragen waaraan is begonnen en die nog niet klaar zijn'],
+            ['Throughput', 'Hoeveel aanvragen er per week klaarkomen'],
+            ['Stabiel proces', 'Er komt ongeveer evenveel werk binnen als er klaarkomt'],
           ],
           why: 'Een voorbeeld: er lopen 40 aanvragen en er komen er 10 per week klaar. Dan is een aanvraag gemiddeld 4 weken onderweg. Laat je er minder tegelijk lopen, dan wordt dat korter. De som klopt als er ongeveer evenveel binnenkomt als er klaarkomt.',
         },
