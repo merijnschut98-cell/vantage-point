@@ -19,14 +19,14 @@ export default {
       level: 1,
       source: { lesson: 'pm.land.training', quote: 'Bij elke stap hoort een kernpunt (key point): het detail waardoor het goed of fout gaat, met erbij waarom dat ertoe doet.' },
       kind: 'match',
-      q: 'Koppel elke omschrijving aan de term.',
+      q: 'Je leert operators een nieuwe manier van werken aan. In de uitleg daarover kom je vier termen tegen. Welke term hoort bij welke omschrijving?',
       pairs: [
         ['Het detail in een stap waardoor het goed of fout gaat', 'Kernpunt'],
         ['Eén A4 per taak met stappen op volgorde, foto’s en kernpunten', 'Werkinstructie'],
         ['Voordoen, samen doen, zelf laten doen, later checken', 'Training op de werkplek'],
         ['Het Amerikaanse oorlogsprogramma met de methode Job Instruction in vier stappen', 'TWI'],
       ],
-      why: 'Het kernpunt is het detail dat de doorslag geeft, de werkinstructie is het blad met stappen, foto’s en kernpunten, training op de werkplek is leren op het echte werk en TWI is het oorlogsprogramma achter Job Instruction.',
+      why: 'Je schrijft de stappen met hun kernpunten in de werkinstructie, en daarmee train je op de werkplek. Het blad alleen is niet genoeg: iemand moet het voordoen en later nog eens kijken. Die manier van leren komt uit TWI.',
     },
     {
       id: 'b3',

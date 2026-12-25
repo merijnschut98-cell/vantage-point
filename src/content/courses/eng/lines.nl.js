@@ -2401,9 +2401,9 @@ export default {
         },
         {
           hint: 'Denk aan koken: wat moet elke keer hetzelfde zijn zodat een gerecht hetzelfde uitvalt? Vertaal dat naar een machine.',
-          q: 'Wat is een recept op een geautomatiseerde lijn?',
-          options: ['Een werkinstructie op papier bij de machine', 'Een opgeslagen set machine-instellingen per variant', 'De stuklijst met de onderdelen en hoeveelheden van de variant', 'De orderlijst van de dag voor de lijn'],
-          answer: 'Een opgeslagen set machine-instellingen per variant',
+          q: 'Een lijn vult kleine en grote flessen. De operator kiest op het scherm het recept “groot”. Wat krijgt de lijn dan binnen?',
+          options: ['De werkinstructie voor de operator bij de machine', 'De opgeslagen machine-instellingen voor die fles', 'De stuklijst met onderdelen van de grote fles', 'De orderlijst van de dag voor de lijn'],
+          answer: 'De opgeslagen machine-instellingen voor die fles',
           why: 'Bij een recept horen bijvoorbeeld de snelheid, de posities en de controles voor één productversie. De operator kiest de versie, en de besturing (PLC) laadt alles in één keer. Zo hoeft niemand instellingen over te tikken.',
         },
         {

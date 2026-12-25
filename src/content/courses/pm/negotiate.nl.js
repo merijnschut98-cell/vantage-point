@@ -1306,7 +1306,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Welke van deze uitspraken zijn voorwaardelijke concessies? Kies alle juiste antwoorden.",
+          "q": "Een klant wil dat je iets toegeeft. Dat wil je alleen doen als je er iets voor terugkrijgt. Welke zinnen passen daarbij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Ik haal 3% van het totaal af, dan komen we verder",
@@ -1320,7 +1320,7 @@ export default {
             "Als jullie de data op dag één leveren, werk ik een dag korter",
             "Als jullie vooraf betalen, laat ik het tarief staan"
           ],
-          "why": "Een voorwaardelijke concessie heeft de vorm “als jij…, dan ik…”. De korting in één keer en het vage “ik kijk wat ik kan doen” vragen niets terug."
+          "why": "Zo’n zin heet een voorwaardelijke concessie: “als jij…, dan ik…”. De korting in één keer en het vage “ik kijk wat ik kan doen” vragen niets terug. Dan leert de klant dat vragen genoeg is."
         },
         {
           "q": "In een prijsgesprek geef je stap voor stap iets toe. Welke uitleg hoort bij welk begrip?",

@@ -636,7 +636,7 @@ export default {
       title: 'Milling: the machining centre',
       pre: [
         {
-          q: 'What makes a machining centre different from a plain milling machine?',
+          q: 'A block of steel has to be milled, drilled and tapped. On the plain milling machine the operator changes the tool every time. A machining centre does it all in one go. How is that possible?',
           hint: 'A centre does in one clamping what otherwise takes more work by hand. What makes that possible?',
           options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and swaps its own tools from a magazine', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
           answer: 'It is CNC-controlled and swaps its own tools from a magazine',
@@ -2740,7 +2740,7 @@ export default {
           why: 'The limit is set on purpose a little before the moment the edge usually gives out. So you change in time, and not only when a part is scrapped or a tool has broken. If a spare tool is ready, the machine simply runs on.',
         },
         {
-          q: 'Which signs point to a worn tool?',
+          q: 'A milling machine has run the same program with the same cutter for hours. What tells you the cutter is getting dull?',
           options: ['Spindle load rising and sizes drifting', 'Spindle load dropping at the same cut and speed', 'A longer cycle time with the same program', 'Chips that become shinier'],
           answer: 'Spindle load rising and sizes drifting',
           why: 'A dull edge needs more force and cuts slightly differently as it wears. The cycle time does not change: the feed is fixed in the program.',

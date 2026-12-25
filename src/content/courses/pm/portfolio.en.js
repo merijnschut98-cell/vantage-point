@@ -95,7 +95,7 @@ export default {
           why: 'Multiply the three chances: 0.95 × 0.85 × 0.75 = 0.61. The weakest project alone (75%) or the average (85%) forgets that all three must make it, and subtracting the three risks from 100% is not how chances combine.',
         },
         {
-          q: 'What does each line of a dependency list need?',
+          q: 'Your project is waiting for work from another team, and that team for a third. You put such dependencies in a list. What does each line need?',
           hint: 'Think of the last time you waited on another team. What would you have liked to know beforehand?',
           options: ['An owner, a date, and what happens if it slips', 'Mainly the items on the critical path (the chain of tasks that sets the end date)', 'A risk score from the programme’s standard matrix', 'The names of both teams and their project leads'],
           answer: 'An owner, a date, and what happens if it slips',

@@ -19,14 +19,14 @@ export default {
       level: 1,
       source: { lesson: 'pm.land.training', quote: 'Every step gets a key point: the detail that makes it go right or wrong, with why it matters.' },
       kind: 'match',
-      q: 'Match each description to the term.',
+      q: 'You teach operators a new way of working. In the guide to that you come across four terms. Which term goes with which description?',
       pairs: [
         ['The detail in a step that makes it go right or wrong', 'Key point'],
         ['One page per task with the steps in order, photos and key points', 'Work instruction'],
         ['Show it, do it together, let them do it, check later', 'On-the-job training'],
         ['The US wartime programme whose Job Instruction method has four steps', 'TWI'],
       ],
-      why: 'The key point is the detail that decides, the work instruction is the page with steps, photos and key points, on-the-job training is learning on the real work, and TWI is the wartime programme behind Job Instruction.',
+      why: 'You write the steps with their key points in the work instruction, and with that you train on the job. The page alone is not enough: someone has to show it and look again later. That way of teaching comes from TWI.',
     },
     {
       id: 'b3',

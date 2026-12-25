@@ -1306,7 +1306,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which of these statements are conditional concessions? Select all that apply.",
+          "q": "A client wants you to give something up. You only want to do that if you get something in return. Which sentences fit that? Select all that apply.",
           "kind": "all",
           "options": [
             "I’ll take 3% off the total so we can move on",
@@ -1320,7 +1320,7 @@ export default {
             "If you deliver the data on day one, I’ll work a day less",
             "If you pay in advance, I’ll leave the rate where it is"
           ],
-          "why": "A conditional concession has the form “if you…, then I…”. The discount in one go and the vague “I’ll see what I can do” ask for nothing back."
+          "why": "Such a sentence is called a conditional concession: “if you…, then I…”. The discount in one go and the vague “I’ll see what I can do” ask for nothing back. Then the client learns that asking is enough."
         },
         {
           "q": "In a price talk you give ground step by step. Which explanation goes with which term?",

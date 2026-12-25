@@ -636,7 +636,7 @@ export default {
       title: 'Frezen: het bewerkingscentrum',
       pre: [
         {
-          q: 'Wat maakt een bewerkingscentrum anders dan een gewone freesmachine?',
+          q: 'Een blok staal moet gefreesd, geboord en getapt worden. Op de gewone freesmachine wisselt de operator telkens het gereedschap. Een bewerkingscentrum doet alles achter elkaar. Hoe kan dat?',
           hint: 'Een centrum doet in één opspanning wat anders meer handwerk vraagt. Wat maakt dat mogelijk?',
           options: ['Hij is kleiner en goedkoper, gemaakt voor licht werk', 'Hij is CNC-gestuurd en wisselt zelf van gereedschap', 'Het werkstuk draait terwijl het gereedschap blijft staan', 'Hij heeft geen spil, want de tafel doet het snijden'],
           answer: 'Hij is CNC-gestuurd en wisselt zelf van gereedschap',
@@ -2739,7 +2739,7 @@ export default {
           why: 'De grens ligt met opzet iets voor het moment waarop de snijkant meestal opraakt. Zo wissel je op tijd, en niet pas als er een stuk is afgekeurd of een gereedschap is gebroken. Staat er een reservegereedschap klaar, dan draait de machine gewoon door.',
         },
         {
-          lintOk: 'A worn tool taken for a slower cycle is a real mix-up; the why says that the feed is fixed in the program.', q: 'Welke signalen wijzen op versleten gereedschap?',
+          lintOk: 'A worn tool taken for a slower cycle is a real mix-up; the why says that the feed is fixed in the program.', q: 'Een freesmachine draait al uren hetzelfde programma met dezelfde frees. Wat verraadt dat de frees bot wordt?',
           options: ['Stijgende spilbelasting en verlopende maten', 'Een lagere spilbelasting bij dezelfde snede', 'Een langere cyclustijd bij hetzelfde programma', 'Spanen die glanzender worden'],
           answer: 'Stijgende spilbelasting en verlopende maten',
           why: 'Een botte snijkant heeft meer kracht nodig en snijdt iets anders naarmate hij slijt. De cyclustijd verandert niet: de voeding staat vast in het programma.',

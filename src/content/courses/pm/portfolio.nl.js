@@ -95,7 +95,7 @@ export default {
         },
         {
           lintOk: 'Alleen het kritieke pad volgen is een echte projectreflex; de les vraagt per afhankelijkheid een eigenaar, datum en gevolg.',
-          q: 'Wat moet er in elke regel van een afhankelijkhedenlijst staan?',
+          q: 'Jouw project wacht op werk van een ander team, en dat team weer op een derde. Je zet zulke afhankelijkheden in een lijst. Wat moet er in elke regel staan?',
           hint: 'Denk aan de laatste keer dat je op een ander team wachtte. Wat had je vooraf willen weten?',
           options: ['Een eigenaar, een datum, en wat er gebeurt als het uitloopt', 'Vooral de punten op het kritieke pad (de keten taken die de einddatum bepaalt)', 'Een risicoscore volgens de standaardmatrix van het programma', 'De namen van beide teams en hun projectleiders'],
           answer: 'Een eigenaar, een datum, en wat er gebeurt als het uitloopt',

@@ -2401,9 +2401,9 @@ export default {
         },
         {
           hint: 'Think of cooking: what has to be the same every time for a dish to come out the same? Translate that to a machine.',
-          q: 'What is a recipe on an automated line?',
-          options: ['A work instruction on paper', 'A stored set of machine settings per variant of the line', 'The bill of materials with the parts of the variant', 'The order list for the day'],
-          answer: 'A stored set of machine settings per variant of the line',
+          q: 'A line fills small and large bottles. On the screen the operator picks the recipe “large”. What does the line receive then?',
+          options: ['The work instruction for the operator at the machine', 'The stored machine settings for that bottle', 'The bill of materials for the large bottle', 'The order list of the day for the line'],
+          answer: 'The stored machine settings for that bottle',
           why: 'A recipe holds for example the speed, the positions and the checks for one product version. The operator picks the version, and the controller (PLC) loads everything at once. That way nobody has to type in settings.',
         },
         {
