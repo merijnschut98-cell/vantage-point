@@ -7,11 +7,11 @@ export default {
       title: 'Hazard, risk and the hierarchy of controls',
       pre: [
         {
-          q: 'Behind a closed cover there is 400 volts. During maintenance the cover comes off. What changes then: the hazard or the risk?',
+          q: 'Behind a closed cover there is 400 volts. Someone takes the cover off while the power is still on. What changes then: the hazard or the risk?',
           hint: 'What was already there, and what can suddenly happen now?',
           options: ['Neither, because the voltage does not change', 'The hazard gets bigger, the risk stays the same', 'Both get bigger, because they are two words for the same thing', 'The risk gets bigger, the hazard stays the same'],
           answer: 'The risk gets bigger, the hazard stays the same',
-          why: 'A hazard is something that can do harm: those 400 volts are there all the time. Risk is about how likely it is and how badly it ends. With the cover off someone can touch the voltage, so the chance rises.',
+          why: 'A hazard is something that can do harm: those 400 volts were already there. Risk is about how likely it is and how badly it ends. Without the cover someone can touch live parts, so the chance rises. That is why the power goes off first, with a lock on it, and only then the cover.',
         },
         {
           q: 'Operators get headaches from a solvent (a liquid that dissolves grease and gives off vapour) used to clean a machine. Which measure is strongest?',

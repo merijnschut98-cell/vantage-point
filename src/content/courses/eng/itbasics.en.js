@@ -362,7 +362,7 @@ export default {
           "why": "A VLAN draws a border, but the firewall decides who may cross it. If everything may, a virus on an office PC reaches the machines just as easily as without VLANs. The drawing shows two networks; in practice there is one."
         },
         {
-          "q": "A machine has to send data to the MES, but the firewall blocks it. You request a new rule. What do you put in the request? Select all that apply.",
+          "q": "A machine has to send data to the MES (the production system), but the firewall blocks it. You request a new rule. What do you put in the request? Select all that apply.",
           "kind": "all",
           "options": [
             "The make and type of the firewall",

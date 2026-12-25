@@ -7,11 +7,11 @@ export default {
       title: 'Gevaar, risico en de arbeidshygiënische strategie',
       pre: [
         {
-          q: 'Achter een gesloten kap staat 400 volt. Tijdens onderhoud gaat de kap eraf. Wat verandert er dan: het gevaar of het risico?',
+          q: 'Achter een gesloten kap staat 400 volt. Iemand haalt de kap eraf terwijl de spanning er nog op staat. Wat verandert er dan: het gevaar of het risico?',
           hint: 'Wat was er al, en wat kan er nu opeens gebeuren?',
           options: ['Geen van beide, want de spanning verandert niet', 'Het gevaar wordt groter, het risico blijft gelijk', 'Ze worden allebei groter, want het zijn twee woorden voor hetzelfde', 'Het risico wordt groter, het gevaar blijft gelijk'],
           answer: 'Het risico wordt groter, het gevaar blijft gelijk',
-          why: 'Een gevaar is iets wat schade kan doen: die 400 volt is er steeds. Risico gaat over hoe groot de kans is en hoe erg het afloopt. Met de kap eraf kan iemand de spanning aanraken, dus de kans stijgt.',
+          why: 'Een gevaar is iets wat schade kan doen: die 400 volt was er al. Risico gaat over hoe groot de kans is en hoe erg het afloopt. Zonder kap kan iemand de spanning aanraken, dus de kans stijgt. Daarom gaat de spanning er eerst af, met een slot erop, en dan pas de kap.',
         },
         {
           q: 'Operators krijgen hoofdpijn van een oplosmiddel (een vloeistof die vet oplost en dampen afgeeft) waarmee ze een machine schoonmaken. Welke maatregel is het sterkst?',

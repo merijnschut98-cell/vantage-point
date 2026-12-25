@@ -1203,8 +1203,8 @@ export default {
           "q": "A line makes an order of 5,000 parts. How do those parts get into the stock of the business system (ERP)? Put the steps in order.",
           "kind": "order",
           "items": [
-            "The PLC counts the parts",
-            "The MES collects counts, scrap and downtime",
+            "The machine’s controller (PLC) counts the parts",
+            "The production system (MES) collects counts, scrap and downtime",
             "The MES sends a confirmation to the ERP",
             "The ERP books the goods receipt"
           ],
@@ -1375,15 +1375,15 @@ export default {
           "why": "If counter 1 stood at 500 and two minutes later at 540, that is 40 parts, even if you miss the reading in between. Counter 2 has been reset by then, so the parts of the missed minute are gone. A running counter is called cumulative; it too starts from zero again some day."
         },
         {
-          "q": "The network is down for ten minutes. After that the MES still gets the reading of 10:00. At which time does it belong in the graph?",
+          "q": "The network is down for ten minutes. After that the production system (MES) still gets the reading of 10:00. At which time does it belong in the graph?",
           "options": [
             "The time at which the MES stored it",
             "The time at which an operator confirmed it",
-            "The time at which the sensor or PLC captured it",
+            "The time at which the sensor captured it",
             "The time at which the network worked again"
           ],
-          "answer": "The time at which the sensor or PLC captured it",
-          "why": "That time is called the source timestamp. If you take the arrival time, the machine seems to have stopped ten minutes later than it really did. The clocks of PLC and MES must then run in step, though."
+          "answer": "The time at which the sensor captured it",
+          "why": "That time is called the source timestamp. If you take the arrival time, the machine seems to have stopped ten minutes later than it really did. The clocks of the controller (PLC) and the MES must then run in step, though."
         },
         {
           "q": "A PLC reports a part to the MES and waits for confirmation. What does such a handshake between PLC and MES prevent?",

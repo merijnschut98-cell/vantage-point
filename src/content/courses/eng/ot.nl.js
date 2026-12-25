@@ -1205,8 +1205,8 @@ export default {
           "q": "Een lijn maakt een order van 5.000 stuks. Hoe komen die stuks in de voorraad van het bedrijfssysteem (ERP)? Zet de stappen op volgorde.",
           "kind": "order",
           "items": [
-            "De PLC telt de stuks",
-            "Het MES verzamelt tellingen, afkeur en stilstand",
+            "De besturing van de machine (PLC) telt de stuks",
+            "Het productiesysteem (MES) verzamelt tellingen, afkeur en stilstand",
             "Het MES stuurt een terugmelding naar het ERP",
             "Het ERP boekt de goederenontvangst"
           ],
@@ -1377,15 +1377,15 @@ export default {
           "why": "Stond teller 1 op 500 en twee minuten later op 540, dan zijn het 40 stuks, ook als je de stand ertussen mist. Teller 2 is dan al teruggezet, dus de stuks van de gemiste minuut zijn weg. Een doorlopende teller heet cumulatief; ook die begint ooit weer bij nul."
         },
         {
-          "q": "Het netwerk valt tien minuten uit. Daarna krijgt het MES alsnog de meting van 10.00 uur. Bij welke tijd hoort die in de grafiek?",
+          "q": "Het netwerk valt tien minuten uit. Daarna krijgt het productiesysteem (MES) alsnog de meting van 10.00 uur. Bij welke tijd hoort die in de grafiek?",
           "options": [
             "De tijd waarop het MES hem opsloeg",
             "De tijd waarop een operator hem bevestigde",
-            "De tijd waarop de sensor of PLC hem vastlegde",
+            "De tijd waarop de sensor hem vastlegde",
             "De tijd waarop het netwerk weer werkte"
           ],
-          "answer": "De tijd waarop de sensor of PLC hem vastlegde",
-          "why": "Die tijd heet de brontijdstempel. Neem je de aankomsttijd, dan lijkt de machine tien minuten later te hebben stilgestaan dan in het echt. De klokken van PLC en MES moeten dan wel gelijk lopen."
+          "answer": "De tijd waarop de sensor hem vastlegde",
+          "why": "Die tijd heet de brontijdstempel. Neem je de aankomsttijd, dan lijkt de machine tien minuten later te hebben stilgestaan dan in het echt. De klokken van de besturing (PLC) en het MES moeten dan wel gelijk lopen."
         },
         {
           "q": "Een PLC meldt een stuk aan het MES en wacht op bevestiging. Wat voorkomt zo’n handshake tussen PLC en MES?",

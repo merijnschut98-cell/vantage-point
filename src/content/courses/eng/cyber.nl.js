@@ -1939,11 +1939,11 @@ export default {
           "options": [
             "Incidenten binnen 24 uur in een eigen logboek zetten",
             "De medewerkers met toegang tot de machines aanmelden",
-            "Zich bij het NCSC aanmelden, met gegevens en sector",
+            "Zich aanmelden bij het nationale cybercentrum (NCSC)",
             "Een certificaat halen en dat aan de toezichthouder sturen"
           ],
-          "answer": "Zich bij het NCSC aanmelden, met gegevens en sector",
-          "why": "De overheid weet niet vanzelf welke bedrijven onder de wet vallen. Daarom meld je jezelf aan bij het NCSC, het nationale cybercentrum. Dan weet de toezichthouder dat je er bent en kan het NCSC je bereiken. Incidenten melden is een andere plicht, en een certificaat vraagt de wet hier niet."
+          "answer": "Zich aanmelden bij het nationale cybercentrum (NCSC)",
+          "why": "De overheid weet niet vanzelf welke bedrijven onder de wet vallen. Daarom meld je jezelf aan bij het NCSC, met je gegevens en je sector. Dan weet de toezichthouder dat je er bent en kan het NCSC je bereiken. Incidenten melden is een andere plicht, en een certificaat vraagt de wet hier niet."
         },
         {
           "q": "Een toeleverancier valt zelf niet onder de Cyberbeveiligingswet, maar zijn klant wel. Wat merkt de toeleverancier waarschijnlijk?",

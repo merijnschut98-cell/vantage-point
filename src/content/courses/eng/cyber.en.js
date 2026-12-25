@@ -1939,11 +1939,11 @@ export default {
           "options": [
             "Putting incidents in its own logbook within 24 hours",
             "Signing up the employees who have access to the machines",
-            "Signing up with the NCSC, with its details and sector",
+            "Signing up with the national cyber centre (NCSC)",
             "Getting a certificate and sending it to the regulator"
           ],
-          "answer": "Signing up with the NCSC, with its details and sector",
-          "why": "The government does not automatically know which companies fall under the act. So you sign up with the NCSC, the national cyber centre. The supervisor then knows you exist and the NCSC can reach you. Reporting incidents is a separate duty, and the act does not ask for a certificate here."
+          "answer": "Signing up with the national cyber centre (NCSC)",
+          "why": "The government does not automatically know which companies fall under the act. So you sign up with the NCSC, with your details and sector. The supervisor then knows you exist and the NCSC can reach you. Reporting incidents is a separate duty, and the act does not ask for a certificate here."
         },
         {
           "q": "A supplier is not covered by the Cybersecurity Act itself, but its customer is. What will the supplier probably notice?",

@@ -362,7 +362,7 @@ export default {
           "why": "Een VLAN trekt een grens, maar de firewall bepaalt wie eroverheen mag. Mag alles, dan komt een virus van een kantoor-pc net zo makkelijk bij de machines als zonder VLAN’s. Op de tekening zie je twee netwerken, in de praktijk is het er één."
         },
         {
-          "q": "Een machine moet gegevens naar het MES sturen, maar de firewall houdt dat tegen. Jij vraagt een nieuwe regel aan. Wat zet je in de aanvraag? Kies alle juiste antwoorden.",
+          "q": "Een machine moet gegevens naar het MES (het productiesysteem) sturen, maar de firewall houdt dat tegen. Jij vraagt een nieuwe regel aan. Wat zet je in de aanvraag? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Het merk en type van de firewall",
