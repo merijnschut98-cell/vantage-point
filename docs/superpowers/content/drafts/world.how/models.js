@@ -2,25 +2,25 @@
 const L = (nl, en) => ({ nl, en });
 
 export default {
+  // Three equal conditions without an order, so no steps shape. `blocks` with `under` is on branch next-814. A real triangle
+  // (three sides with their names, the fire in the middle) would be the known picture: see README-pattern.md.
   'world.how.burn.triangle': {
-    // There is no triangle shape yet: the steps shape shows the three sides with how you remove each. See README-fire.md.
-    shape: 'steps',
+    shape: 'blocks',
     name: L('Branddriehoek', 'Fire triangle'),
     own: true,
-    alt: L('Drie blokken onder elkaar: brandstof, zuurstof, warmte, elk met de manier om het weg te halen.', 'Three blocks: fuel, oxygen, heat, each with the way to take it away.'),
+    alt: L('Eén blok vuur, gedragen door drie gelijke blokken: brandstof, zuurstof en warmte, elk met een voorbeeld.', 'One block, fire, carried by three equal blocks: fuel, oxygen and heat, each with an example.'),
     draw: {
-      steps: [
-        { label: L('Brandstof', 'Fuel'), ask: L('gas dichtdraaien', 'turning off the gas') },
-        { label: L('Zuurstof', 'Oxygen'), ask: L('deksel op de pan', 'lid on the pan') },
-        { label: L('Warmte', 'Heat'), ask: L('koelen', 'cooling') },
-      ],
+      note: L('drie dingen tegelijk', 'three things at the same time'),
+      top: L('Vuur', 'Fire'),
+      points: [L('brandstof', 'fuel'), L('zuurstof', 'oxygen'), L('warmte', 'heat')],
+      under: [L('hout, gas, vet, papier', 'wood, gas, fat, paper'), L('uit de lucht', 'from the air'), L('genoeg om te branden', 'enough to burn')],
     },
     parts: [
-      [L('Brandstof', 'Fuel'), L('Wat brandt: hout, gas, vet, papier.', 'What burns: wood, gas, fat, paper.')],
-      [L('Zuurstof', 'Oxygen'), L('Zit in de lucht. Een deksel op de pan sluit haar af.', 'It is in the air. A lid on the pan shuts it out.')],
-      [L('Warmte', 'Heat'), L('Genoeg om het te laten blijven branden.', 'Enough to keep it burning.')],
+      [L('Brandstof', 'Fuel'), L('Wat er brandt: hout, gas, vet, papier. Is het op, dan stopt het vuur.', 'What burns: wood, gas, fat, paper. When it runs out, the fire stops.')],
+      [L('Zuurstof', 'Oxygen'), L('Komt uit de lucht. Een deksel op de pan houdt haar tegen.', 'Comes from the air. A lid on the pan keeps it out.')],
+      [L('Warmte', 'Heat'), L('Er moet genoeg om te branden zijn. Koelen haalt haar weg.', 'There must be enough to burn. Cooling takes it away.')],
     ],
-    work: L('Brandt er iets, vraag dan welke van de drie je veilig weg kunt halen. Bij vet nooit met water.', 'If something burns, ask which of the three you can safely take away. Never water on fat.'),
+    work: L('Een kampvuur wil niet branden. Je hebt droog hout en een lucifer, maar de blokken liggen strak op elkaar. Stapel ze losser: er moet lucht tussen.', 'A campfire will not burn. You have dry wood and a match, but the logs lie tightly together. Stack them more loosely: they need air in between.'),
   },
   'world.how.convert.chain': {
     shape: 'shrink',
@@ -40,11 +40,11 @@ export default {
       [L('Waterstof', 'Hydrogen'), L('Na de eerste omzetting zo’n 75 kWh over.', 'After the first conversion about 75 kWh left.')],
       [L('Verlies', 'Loss'), L('Maken: 25% weg. Terug: 40% weg. Vooral als warmte.', 'Making: 25% lost. Back: 40% lost. Mostly as heat.')],
     ],
-    work: L('Tel niet 25 en 40 op. De tweede stap werkt alleen op wat er na de eerste over is.', 'Do not add 25 and 40. The second step works only on what is left after the first.'),
+    work: L('Wil je in de winter 45 kWh stroom terug, dan stop je er in de zomer 100 kWh in. Wie stroom voor later bewaart, rekent dus vooraf met verlies.', 'If you want 45 kWh of electricity back in winter, you put in 100 kWh in summer. So whoever keeps electricity for later counts on loss beforehand.'),
   },
   'world.how.claim.ladder': {
     shape: 'steps',
-    name: L('Ladder van ordes van grootte', 'Ladder of orders of magnitude'),
+    name: L('Ladder van kWh tot TWh', 'Ladder from kWh to TWh'),
     own: true,
     alt: L('Vier treden, elk duizend keer de vorige: kWh, MWh, GWh, TWh, met een voorbeeld erbij.', 'Four rungs, each a thousand times the one before: kWh, MWh, GWh, TWh, with an example.'),
     draw: {
@@ -61,6 +61,6 @@ export default {
       [L('1 GWh', '1 GWh'), L('Duizend MWh: ongeveer 400 huishoudens per jaar.', 'A thousand MWh: about 400 households a year.')],
       [L('1 TWh', '1 TWh'), L('Duizend GWh. Nederland: 119 per jaar aan stroom (2024).', 'A thousand GWh. Netherlands: 119 a year of electricity (2024).')],
     ],
-    work: L('Hoor je een groot getal, zet het dan op een trede en vergelijk met het anker ernaast.', 'Hear a big number, put it on a rung and compare with the anchor beside it.'),
+    work: L('Een fabriek bespaart 2 GWh per jaar. Op de ladder is dat het verbruik van zo’n 800 huishoudens: veel voor een fabriek, weinig voor Nederland.', 'A factory saves 2 GWh a year. On the ladder that is what about 800 households use: a lot for a factory, little for the Netherlands.'),
   },
 };

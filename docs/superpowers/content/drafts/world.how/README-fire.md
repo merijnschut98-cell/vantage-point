@@ -1,6 +1,6 @@
 # world.how, topic "Vuur en energie" (draft)
 
-Status: draft for review. Not wired into the app, no question bank yet (comes after all four topics).
+Status: reviewed and repaired 2026-12-25; the checks are named under "Checks". Not wired into the app, no question bank yet (comes after all four topics).
 
 Files: `fire.nl.js`, `fire.en.js`, `fire.openers.js`, `models.js`.
 
@@ -28,7 +28,10 @@ Household use 2,430 kWh and 1,040 m3 gas (Milieucentraal, page read 2026-12-25; 
 | Stay low in smoke | burn | https://www.brandweer.nl/wp-content/uploads/2021/07/bw-ned-senioren-brochure-2020-los.pdf |
 | Barbecue only outside, never flammable liquid on a lit barbecue | burn | https://www.brandweer.nl/onderwerpen/barbecueen/ |
 | CO cannot be seen or smelled | burn | https://www.brandweer.nl/onderwerpen/koolmonoxide/ |
-| Cool a burn 10 to 20 minutes, lukewarm running water | burn | https://www.thuisarts.nl/brandwonden/ik-heb-me-verbrand |
+| Barbecue not on a balcony; coals glow up again with oxygen; no flammable liquid to light it | burn | https://www.brandweer.nl/onderwerpen/barbecueen/ |
+| Cannot get out: balcony or room on the street side, cloth against the gap under the door, call for help; the same booklet names the lid before the knob | burn | https://www.brandweer.nl/wp-content/uploads/2021/06/brandveilig-wonen-2020-los.pdf |
+| Fire in an electrical appliance: never water, better an extinguisher | burn | https://www.brandweer.nl/onderwerpen/het-juiste-blusmiddel/ |
+| Burn: cool 10 to 20 minutes with lukewarm running water, clothes and jewellery off, nothing on it, call after cooling; GP above half a hand or blisters on face, hands, feet; 112 above ten hands, short of breath, drowsy | burn | https://www.thuisarts.nl/brandwonden/ik-heb-me-verbrand |
 | Fire triangle: fuel, oxygen, temperature | burn | https://nipv.nl/wp-content/uploads/2023/03/20230123-NIPV-Handboek-Gebouwbrandbestrijding.pdf |
 | Swollen or smoking lithium-ion battery: leave, call 112, do not put out or move; toxic smoke; charging advice | density | https://www.brandweer.nl/onderwerpen/opladers-batterijen-en-accus/ |
 | Energy changes form, is not created; human body usually under 5% efficient | convert | https://www.eia.gov/energyexplained/what-is-energy/laws-of-energy.php |
@@ -39,16 +42,25 @@ Household use 2,430 kWh and 1,040 m3 gas (Milieucentraal, page read 2026-12-25; 
 | Petrol 43.3 MJ/kg, natural gas 31.65 MJ/Nm3, hydrogen 10.8 MJ/Nm3 | density | https://www.rvo.nl/sites/default/files/2025-02/Nederlandse-energiedragerlijst-januari-2025.pdf |
 | Hydrogen about 33 kWh/kg | density | https://afdc.energy.gov/fuels/properties |
 | Hydrogen needs pressure or liquefying (liquid at -252.8 C, low energy per volume) | density | https://www.energy.gov/eere/fuelcells/hydrogen-storage |
-| Lithium-ion about 300 Wh/kg achievable (2016) | density | https://publications.tno.nl/publication/34620311/goXxQB/TNO-2016-R10481.pdf |
+| Car battery packs: mostly 150 to 175 Wh/kg, the best about 260 (about 0.2 kWh per kilo in the lesson, so about sixty times less than petrol) | density | https://www.batterydesign.net/pack-gravimetric-energy-density/ (an engineer's site, tier C; no tier A page found) |
+| Deep-sea ships: batteries only support; liquid hydrogen needs large volumes; diesel-like fuels can be made sustainably | density | https://www.dnv.com/expert-story/maritime-impact/alternative-fuels/ |
+| Single lithium-ion cell about 300 Wh/kg (TNO forecast, 2016) | density | https://publications.tno.nl/publication/34620311/goXxQB/TNO-2016-R10481.pdf |
 | Electricity use 2024 about 119 TWh | claim | https://www.cbs.nl/nl-nl/longread/rapportages/2025/hernieuwbare-energie-in-nederland-2024/2-algemene-overzichten |
 | Wind capacity factor 2024: land 30%, sea 38% | claim | https://www.cbs.nl/nl-nl/longread/rapportages/2025/hernieuwbare-energie-in-nederland-2024/4-windenergie |
-| Nuclear: steady, no CO2 in operation, expensive, long build, waste | claim | https://www.milieucentraal.nl/klimaat-en-aarde/energiebronnen/kernenergie/ |
+| Wind: little CO2, weather, neighbours (noise, shadow), birds | claim | https://www.milieucentraal.nl/klimaat-en-aarde/energiebronnen/windenergie/ |
+| Heat pump: purchase, insulation, radiators | claim | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/volledige-warmtepomp/ |
+| Heat pump and the power grid | claim | https://zoek.officielebekendmakingen.nl/ah-1274311.pdf (answers of the cabinet to Parliament) |
+| Studies of nuclear costs differ through their assumptions; little CO2 over the whole chain; steady; expensive; long build; waste | claim | https://www.milieucentraal.nl/klimaat-en-aarde/energiebronnen/kernenergie/ |
 
 Not opened: brandwondenstichting.nl (HTTP 403) and iea.org (HTTP 403).
 
-Textbook ideas without their own source: water turning to steam expands and throws oil; units (kWh, MWh, GWh, TWh) and the sums; an electric resistance heater gives about 1 kWh heat per kWh; the fridge as a heat pump; no device gives energy without a source.
+Milieu Centraal is now called Kenniscentrum Duurzaam Leven; the web address is still milieucentraal.nl.
 
-Own reasoning, for the reviewer to check: the advice to leave and call 112 for a burning power strip without an extinguisher (stricter than the Brandweer pages, which allow extinguishing a starting fire); the "for and against" lines on wind and heat pumps (weather, landscape, purchase, insulation, grid); liquid fuel as the best choice for a two-week voyage; "roughly forty times" (12 against 0.3 kWh per kg, cell level; a whole pack is lower).
+Textbook ideas without their own source: units and sums; an electric heater gives about 1 kWh heat per kWh; brakes turn motion into heat; a gas power station (gas, steam, turbine, generator); a firebreak; wet cloth and water conduct electricity.
+
+Power strip on fire: the Brandweer allows putting out a starting fire if you can get away, says never water on an electrical appliance and names an extinguisher. Without one no safe means is left, so the lesson says leave, door closed, 112. This follows from those rules; no Brandweer page says it for a power strip in so many words. The lesson gives the reason.
+
+Swollen battery: the same Brandweer page also says to put a dropped or damaged device outside if that is safe. For swelling, smoke or a chemical smell it says call 112, leave, do not move it. The lesson keeps to that.
 
 ## Terms per level
 
@@ -56,7 +68,13 @@ Basis: branddriehoek, brandstof, koolstofmonoxide. Werkkennis: rendement, kilowa
 
 ## Model cards
 
-`world.how.burn.triangle` (shape `steps`), `world.how.convert.chain` (shape `shrink`), `world.how.claim.ladder` (shape `steps`), all `own: true`. There is no triangle shape in `src/ui/modelshapes.js`; the fire triangle deserves one. Adding it is shared code (opus review), so it waits for wiring.
+`world.how.burn.triangle` (shape `blocks` with `under`, which is on branch next-814), `world.how.convert.chain` (shape `shrink`), `world.how.claim.ladder` (shape `steps`), all `own: true`. A real triangle is better; until it exists `blocks` is right in meaning.
+
+Triangle shape to build (`shape: 'triangle'`, `draw: { inside, sides: [3 labels] }`): an equal-sided triangle, about 220 wide and 190 high, in the 300 wide drawing. Three thick sides of the same colour and weight, small gaps at the corners, so that each side reads as a part you can take away. No arrows and no numbers. `inside` in the middle ("Vuur"). The labels stand outside: the first left of the left side, the second right of the right side, both level with the middle and wrapped at 70 wide, the third centred under the base. Exactly three sides. The card changes to it by replacing `draw`; the back stays.
+
+## Checks
+
+There is no script for drafts. Used in the review, with a made-up index entry for one topic: `validateModule`, `selectAllOrderFindings`, `checkOpeners` (validate.js), `checkModuleModels` (validatemodels.js of next-814), `lintModule` (questionlint.js), `textsOf` with `LIMITS` (cardwords.mjs), key length and key position. Only expected finding: "needs 2-8 topics", because the other three topics are not written yet.
 
 ## Paintings (not sent yet; style "Lesson paintings" in briefs/gemini-image-kit.md)
 
