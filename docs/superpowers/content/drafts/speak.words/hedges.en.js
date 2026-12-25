@@ -350,7 +350,7 @@ export default {
           why: 'Those three say something true: you do not know, you want input, or you keep the talk open. So “I think” is not wrong in itself. You do know whether you measured it, and the sorry adds nothing.',
         },
         {
-          q: 'Your team lead asks whether the pilot works. Lead time fell, but you have only measured for four days. What do you say?',
+          q: 'Your team lead needs to know today whether the pilot works. Lead time fell, but you have only measured for four days. You don’t want to talk nonsense, or hold anything back. What do you say?',
           hint: 'Which parts of what you know are solid, and which are not?',
           options: ['I think it’s maybe sort of working a bit, right?', 'It works, lead time is down and it will stay down.', 'I can’t say anything until the pilot is finished.', 'The time fell; after four days I can’t tell if it holds.'],
           answer: 'The time fell; after four days I can’t tell if it holds.',
@@ -364,7 +364,7 @@ export default {
           why: 'You are allowed to decide and you know what it rests on. Believing in it is not a measurement, and if you expect criticism, that is a reason to ask first.',
         },
         {
-          q: 'You asked the operators what is wrong with your idea: the tool cart next to the machine. One says: “Then it blocks the hatch.” What do you say?',
+          q: 'You asked the operators what is wrong with your idea: the tool cart next to the machine. One says: “Then it blocks the hatch.” You want a place that works for everyone. What do you say?',
           hint: 'After each reply, what happens to your idea, and to what the operator just said?',
           options: ['We’ll work around it, the shorter walk matters more.', 'Then we leave the cart, you know best.', 'I hadn’t seen that. Where could the cart go instead?', 'Good point, let’s look at that again on Monday.'],
           answer: 'I hadn’t seen that. Where could the cart go instead?',
@@ -380,7 +380,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A seasoned operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply, which his fix does not touch. What is the best reply?',
+          q: 'A seasoned operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply, which his fix does not touch. You want to be honest, but he should also keep thinking along with you. What is the best reply?',
           kind: 'best',
           hint: 'You want your measurement to stand and also to hear what they know.',
           options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Sorry, maybe my data is wrong, I don’t want to be difficult.'],
@@ -407,7 +407,7 @@ export default {
       title: 'Uncertain and firm',
       pre: [
         {
-          q: 'The director asks what a new work sequence will save. You estimate 35 thousand euros a year if the night shift joins in, and 20 thousand if that fails. What do you say?',
+          q: 'The director asks what a new work sequence will save. You estimate 35 thousand euros a year if the night shift joins in, and 20 thousand if that fails. They will put this in the budget and should not get a surprise later. What do you say?',
           hint: 'What does the director need in order to decide well on it?',
           options: ['It could go up to 35 thousand euros a year', '20 to 35 thousand, it depends on the night shift', 'Hard to say, the number could still go either way', 'About 27,500 euros a year, on average'],
           answer: '20 to 35 thousand, it depends on the night shift',
@@ -495,7 +495,7 @@ export default {
           why: 'A measurement with a date gives them a moment to decide again. “Keeping an eye on it” promises nothing they can plan around.',
         },
         {
-          q: 'You estimate that a new walking route saves 6 to 10 hours a week. The team leader says: “I have to put one number in the roster today.” What is the best answer?',
+          q: 'You estimate that a new walking route saves 6 to 10 hours a week. The team leader says: “I have to put one number in the roster today.” If the saving is disappointing, they will be short of people. What is the best answer?',
           kind: 'best',
           hint: 'What will the team leader notice if it turns out differently?',
           options: ['I can’t give you one number, it stays a range.', 'Put in 8 hours, halfway between my two ends.', 'Put in 6 hours; I’ll measure and update it on the 14th.', 'Put in 10 hours, so the roster gets the most out of it.'],
@@ -512,7 +512,7 @@ export default {
           why: 'Both stick to the measurement and give something to plan on; for a lead time, seven is the careful end. A “yes” promises the best outcome, and hoping or waiting gives the client nothing to plan on.',
         },
         {
-          q: 'The director wants one figure for the budget. You say: “Count on 20 thousand until I have measured the night shift.” They lean back and say nothing. What do you do?',
+          q: 'The director wants one figure for the budget. You say: “Count on 20 thousand until I have measured the night shift.” They lean back and say nothing. You stand by that figure. What do you do?',
           hint: 'Is there anything your answer still lacks?',
           options: ['Wait for them to respond', 'Add one more condition', 'Offer a higher number anyway', 'Ask whether that number is okay'],
           answer: 'Wait for them to respond',

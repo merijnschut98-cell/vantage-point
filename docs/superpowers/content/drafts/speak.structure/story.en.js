@@ -101,7 +101,7 @@ export default {
           why: 'The planner can do something with this. That Dennis was an hour late is what it did to him, and the porter is a detail. Both belong in the story, but after them the planner still doesn’t know why he is hearing it.',
         },
         {
-          q: 'In a meeting you want to tell how a customer phoned about a parcel that was at the neighbours’. What is the best first sentence?',
+          q: 'In a meeting you want to tell how a customer phoned about a parcel that was at the neighbours’. You want everyone to listen at once and stay curious to the end. What is the best first sentence?',
           kind: 'best',
           hint: 'With which sentence is the listener somewhere straight away?',
           options: [
@@ -123,7 +123,7 @@ export default {
             '“Then it turned out the visitor next to me had been there since eight, for the same man.”',
             '“Since then I send a short message that morning to say I’m coming.”',
           ],
-          why: 'First where you are, then what went differently, then what you take from it.',
+          why: 'Your colleague first has to know where you were. Only then does the surprise work: someone else had been waiting much longer. And he only sees why you now send a message once he has heard that.',
         },
         {
           q: 'At work you’re telling about a missed delivery; your point is that you phone the supplier the day before. Halfway someone asks: “Was that the one with the blue lorry?” What do you do?',
@@ -264,7 +264,7 @@ export default {
           why: 'This is what was asked of you. That the archive had to be empty is the situation: it held for the whole company. That nobody went without files comes close, but by then you are at the result.',
         },
         {
-          q: 'In your appraisal you talk about a new cleaning schedule. You wrote the first version and the shift improved it. What is the best thing to say?',
+          q: 'In your appraisal you talk about a new cleaning schedule. You wrote the first version and the shift improved it. You want to show what you can do, and it has to be true. What is the best thing to say?',
           kind: 'best',
           hint: 'In which sentence can she tell your work and the shift’s apart?',
           options: [
@@ -294,7 +294,7 @@ export default {
           why: 'These two say what has changed, with or without a number. Less searching was the aim, and you don’t hear yet whether it worked. Arranging the racks is your action: useful, but not yet what came of it.',
         },
         {
-          q: 'Your manager asks whether your proposal for order intake works. Two of the three salespeople use it, the third doesn’t. What do you say?',
+          q: 'Your manager asks whether your proposal for order intake works. Two of the three salespeople use it, the third doesn’t. You don’t know yet why he isn’t using it. What do you say?',
           hint: 'She will run into that third salesperson herself next week.',
           options: [
             '“Yes, most of them use it already. It’s going well.”',
@@ -458,7 +458,7 @@ export default {
           why: 'The planner has lost the trip, whoever runs the system can have the address updated, and customer service has something to put right with the customer.',
         },
         {
-          q: 'The morning ran late in a cheese warehouse, and by now you know why. The plant manager has one minute. What is the best first sentence?',
+          q: 'In a cheese warehouse the work ran late this morning. You have found out why. The plant manager asks about it and has one minute. What is the best first sentence?',
           kind: 'best',
           hint: 'Which detail answers his question, and which one is about the fix?',
           options: [
@@ -502,7 +502,7 @@ export default {
           why: 'He asks how often, so a count belongs there. “More often” is an answer, but you know more than that. Add the story from November, and he has two stories and still can’t compare it.',
         },
         {
-          q: 'You tell about a visitor who walked around in the rain, lost: there is no sign at the entrance. In your first recording you also mention his expensive car and your busy morning. What do you do in the second?',
+          q: 'You want a sign put up at the entrance. So you tell about a visitor who walked around in the rain, lost. In your first recording you also mention his expensive car and your busy morning. What do you do in the second?',
           hint: 'What can you take out without anyone missing anything?',
           options: [
             'Keep the sign, and the car as well, because he can picture that',
@@ -511,7 +511,7 @@ export default {
             'Keep your busy morning, because it shows that you were there',
           ],
           answer: 'Keep the sign and cut the rest to half a sentence or to nothing',
-          why: 'The load-bearing detail gets the room. He can indeed picture the car, and that is why it sticks instead of the sign. Start with the sign and let the rest follow, and your story ends on your morning.',
+          why: 'The sign is the load-bearing detail: it is what you are after, so it gets the room. He can indeed picture the car, and that is why it sticks instead of the sign. Start with the sign and let the rest follow, and your story ends on your morning.',
         },
         {
           q: 'You play your two recordings one after the other. The second is twenty seconds shorter. How do you know whether it is also better?',

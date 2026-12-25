@@ -15,7 +15,7 @@ export default {
             'Het doel dat meetbaar anders moet worden',
           ],
           answer: 'Een oplossing die ze al gekozen hebben',
-          why: 'Een planningstool is een middel: een gekozen oplossing. Het probleem is de oorzaak eronder en het doel is het meetbare verschil; jij zoekt eerst waar de tool voor bedoeld is.',
+          why: 'Ze noemt meteen iets om te kopen, dus ze heeft al gekozen. Waarom de planning nu misgaat, weet je nog niet. Misschien komt het materiaal te laat, en dan helpt een nieuwe tool niet. Vraag dus eerst wat ze ermee wil oplossen.',
         },
       ],
       parts: [
@@ -166,7 +166,7 @@ export default {
             'Om de sponsor te overtuigen dat een project nodig is',
           ],
           answer: 'Om de omvang te kennen en het probleem tegen de inspanning af te wegen',
-          why: 'Een probleem zonder omvang kun je niet prioriteren of afwegen tegen een project. Het gaat niet om je tarief, schuld of overtuigen: het is een som die laat zien of het de moeite waard is.',
+          why: 'Kost het € 200.000 per jaar, dan mag een project best wat kosten. Is het € 5.000, dan kun je beter iets anders doen. Het kan dus ook blijken dat een project niet nodig is, en dat wil je eerlijk weten.',
         },
         {
           q: 'De OEE van een productielijn is 58%. De lijn maakt dus maar 58% van de goede producten die ze zou kunnen maken. De rest gaat op vier manieren verloren. Koppel elk verlies aan wat er gebeurt.',
@@ -414,7 +414,7 @@ export default {
             '“Dat klinkt behoorlijk frustrerend voor je team.”',
           ],
           answers: ['“Dus als ik het goed begrijp, wacht de lijn vooral op materiaal?”', '“Dat klinkt behoorlijk frustrerend voor je team.”'],
-          why: 'Parafraseren geeft de kern terug en reflecteren benoemt het gevoel. Je eigen ervaring delen is een andere stap en een vraag naar een rapport haalt hem uit zijn verhaal.',
+          why: 'Bij de ene zin herhaal je in je eigen woorden wat hij zei (parafraseren), bij de andere noem je het gevoel dat je hoort (reflecteren). Zo merkt hij dat je luistert. Begin je over je vorige klant, dan gaat het over jou.',
         },
       ],
       situation: {
@@ -477,7 +477,7 @@ export default {
             'Lijn 2 presteert dit jaar slecht en de directie vindt dat het dagplan echt beter moet worden',
           ],
           answer: 'Lijn 2 haalde in mei op 8 van de 20 werkdagen het dagplan niet; vorig jaar was dat 2 van de 20',
-          why: 'Alleen de zin over 8 van de 20 werkdagen zegt wat, waar, wanneer en hoeveel, met een vergelijking. De andere hebben een oorzaak (training), een oplossing (systeem) of een oordeel zonder getal.',
+          why: '8 van de 20 dagen kan iedereen natellen, en je ziet dat het vorig jaar beter ging. “Presteert slecht” kan voor ieder iets anders zijn. En noem je de nachtdienst of een systeem, dan zoekt niemand meer naar een andere oorzaak.',
         },
       ],
       parts: [
@@ -632,7 +632,7 @@ export default {
             '“In het eerste kwartaal moest 15% van de aansluitingen opnieuw bezocht worden.”',
           ],
           answers: ['“Er is geen dashboard voor de planners.”', '“De afkeur is hoog door de nachtdienst.”', '“We moeten de aannemers strenger controleren.”'],
-          why: 'Een ontbrekend dashboard en strengere controle zijn oplossingen, en “door de nachtdienst” is een oorzaak. De twee zinnen met tellen en een tijdstip beschrijven alleen wat er misgaat.',
+          why: '“Er is geen dashboard” klinkt als een probleem, maar eigenlijk zeg je: koop een dashboard. Zeg je “door de nachtdienst”, dan staat de schuldige al vast. Zinnen die alleen tellen wat er misging, laten open hoe dat komt.',
         },
         {
           q: 'Op een productielijn gaat iets mis en jij zoekt uit wat er aan de hand is. Koppel elk hulpmiddel aan wat je ermee doet.',
@@ -842,7 +842,7 @@ export default {
           why: 'Een goed verzoek zegt welke data, over welke periode en wanneer je hem nodig hebt. En je weet vooraf wat je vermoeden onderuithaalt: komt minder dan 15% door materiaal, dan zoek je verder. De andere verzoeken zijn te breed, te vaag of sturen het antwoord.',
         },
         {
-          q: 'Welke uitspraken over werken met een hypothese kloppen? Kies alle juiste antwoorden.',
+          q: 'Een hypothese is een vermoeden dat je nog moet controleren, bijvoorbeeld: “De lijn staat vooral stil door het omstellen.” Welke uitspraken over werken met een hypothese kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Je verzamelt data en kiest daarna een vermoeden',
@@ -851,7 +851,7 @@ export default {
             'Je toetst hem met data en laat die beslissen',
           ],
           answers: ['Je begint er al na de intake mee, nog voor de data binnen is', 'Je toetst hem met data en laat die beslissen'],
-          why: 'Een hypothese geeft vroeg richting en wordt door data bevestigd of weerlegd. Eerst alle data verzamelen kost maanden, en de klant hoeft hem niet te bevestigen.',
+          why: 'Heb je een vermoeden, dan weet je welke cijfers je moet vragen. Zonder vermoeden verzamel je maandenlang alles. Zegt de klant dat het klopt, dan is dat nog geen bewijs: ook hij kan zich vergissen. De cijfers beslissen.',
         },
         {
           q: 'Je hebt een vermoeden waarom een lijn zo vaak stilstaat, en je wilt dat met data controleren. In welke volgorde werk je?',
@@ -1030,7 +1030,7 @@ export default {
             'De directeur klantaansluitingen, die over budget en resultaat gaat en kan beslissen',
           ],
           answer: 'De directeur klantaansluitingen, die over budget en resultaat gaat en kan beslissen',
-          why: 'De sponsor is eigenaar van budget en resultaat en kan beslissen. Het hoofd werkvoorbereiding is de proceseigenaar; wie het idee aankaartte of de meeste last heeft, is daarmee nog geen sponsor.',
+          why: 'Alleen de directeur kan zeggen: hier is het geld, en we gaan het zo doen. Het hoofd werkvoorbereiding runt het proces elke dag en is de proceseigenaar. Wie er last van heeft of het idee had, heb je ook nodig, maar beslist niet.',
         },
         {
           q: 'Een IT’er beheert het planningssysteem. Hij kan je project flink vertragen, maar aan zijn eigen werk verandert bijna niets. Hoe betrek je hem?',
@@ -1153,7 +1153,7 @@ export default {
             'De nulmeting en de rollen presenteren aan de teamleiders',
           ],
           answer: 'Een ergernis oplossen die zij zelf noemden, zoals een ontbrekende sleutel',
-          why: 'Een quick win die van de mensen zelf komt, laat zien dat je doet wat je zegt. Plannen, kick-offs en benchmarks zijn nuttig, maar ze lossen niets op dat de operators dagelijks voelen.',
+          why: 'Een operator die al maanden naar een sleutel zoekt, merkt morgen dat er iets verandert. Dan gelooft hij je ook als je met iets groters komt. Een presentatie is nuttig, maar die heeft hij vaker gezien.',
         },
       ],
       parts: [
@@ -1269,7 +1269,7 @@ export default {
             '“Klopt, ik ken het niet zoals jij. Wat ging er in 2019 mis?”',
           ],
           answer: '“Klopt, ik ken het niet zoals jij. Wat ging er in 2019 mis?”',
-          why: 'Die geschiedenis vertelt je wat je moet vermijden, en je erkent dat hij het proces beter kent. De andere antwoorden wuiven zijn ervaring weg.',
+          why: 'Hij was erbij en jij niet, dus hij weet waarom het toen misging. Misschien kun je dezelfde fout voorkomen. Zeg je dat het nu anders is, dan denkt hij: dat zeiden ze in 2019 ook.',
         },
         {
           q: 'De labelprinter in de nachtdienst loopt vast en dat kost 18 minuten per dienst; de andere twee diensten hebben een goede. De lijn draait 5 dagen per week, 40 werkweken per jaar. Hoeveel uur per jaar gaat verloren?',
@@ -1303,7 +1303,7 @@ export default {
             'Binnen een week terugkomen op een toezegging, ook als het antwoord nee is',
           ],
           answers: ['Een toezegging opschrijven, hoe klein ook', 'Binnen een week terugkomen op een toezegging, ook als het antwoord nee is'],
-          why: 'Vertrouwen komt van nagekomen kleine afspraken, ook slecht nieuws. Een lange kick-off is niet nodig en wachten tot de sponsor vraagt, laat de ploeg in het ongewisse.',
+          why: 'Schrijf je iets op, dan vergeet je het niet. En kom je terug met “het lukt niet, want er is geen geld”, dan weet de ploeg dat je het echt hebt gevraagd. Hoort ze niets, dan vraagt niemand je nog iets.',
         },
         {
           q: 'Koppel elk overleg aan wat het is.',
@@ -1505,7 +1505,7 @@ export default {
             'Hercontracteren: bespreken wat nul operators voor doel en datum betekent',
           ],
           answer: 'Hercontracteren: bespreken wat nul operators voor doel en datum betekent',
-          why: 'Veranderen de omstandigheden, dan is hercontracteren normaal: de afspraken opnieuw maken met de gevolgen voor doel en datum. De einddatum vasthouden en schuld toewijzen lost het gat niet op.',
+          why: 'Zonder operators komt de diagnose niet op tijd af, dus de oude afspraak klopt niet meer. Laat de sponsor kiezen: weer mensen vrijmaken, minder uitzoeken of later klaar zijn. Wijs je hem alleen op zijn fout, dan heb je nog steeds niemand.',
         },
         {
           q: 'Een collega-consultant zegt: “Ik neem het gewoon helemaal op me, dan hoeft de klant niets te doen.” Welk risico noem je?',
@@ -1938,7 +1938,7 @@ export default {
             'Een dashboard bouwen dat de afkeur op de twee afvullijnen wekelijks zichtbaar maakt',
           ],
           answer: 'Afkeur op de twee afvullijnen terugbrengen van 3,2% naar 2,0% voor eind Q2, gemeten in de afkeurrapportage',
-          why: 'Een sterke doelzin heeft een nulmeting (3,2%), een target (2,0%), een datum en een meting. “Flink terugdringen” is een wens, een target van nul motiveert misschien maar is niet gedragen, en een dashboard is een oplossing.',
+          why: 'Aan het eind van Q2 kijk je in de rapportage: is het 2,0% of niet? Bij “flink terugdringen” kun je dat niet nagaan. Nul afkeur haalt bijna niemand, dus dat geeft het team snel op. En een dashboard maakt de afkeur nog niet lager.',
         },
         {
           q: 'Midden in het project vraagt de plantmanager: “Als je toch bezig bent, kijk je ook even naar lijn 2?” Waarom was het goed dat je had opgeschreven wat buiten scope valt?',
@@ -1972,7 +1972,7 @@ export default {
             'Twee weken meten als eerste deliverable, voordat je een doel belooft',
           ],
           answer: 'Twee weken meten als eerste deliverable, voordat je een doel belooft',
-          why: 'Zonder gemeten beginwaarde wordt elk resultaat betwist. Is de data er niet, dan is twee weken meten je eerste deliverable; een schatting of een benchmark van een andere fabriek is geen nulmeting.',
+          why: 'Is het in het echt 10 uur, dan lijkt jullie winst straks maar 2 uur, of er komt ruzie over het begin. Twee weken meten voorkomt dat. Een andere fabriek heeft andere machines, dus haar getal zegt niets over deze lijn.',
         },
         {
           q: 'Je project moet de stilstand op lijn 3 verkorten. Wat daar niet voor nodig is, zet je op een lijstje “buiten scope”. Dan rekent niemand er later op. Wat hoort op dat lijstje? Kies alle juiste antwoorden.',
@@ -2053,7 +2053,7 @@ export default {
             'Zodat vastligt wat het project oplevert, binnen welke grenzen en wie wat doet',
           ],
           answer: 'Zodat vastligt wat het project oplevert, binnen welke grenzen en wie wat doet',
-          why: 'De projectopdracht is de afspraak waar iedereen naar terug kan wijzen: doel, scope, deliverables, mijlpalen en rollen op één pagina. Indekken, jaarbudget en risicoregister zijn andere documenten met andere doelen.',
+          why: 'Vraagt iemand over twee maanden om iets extra’s, dan kijken jullie samen op dat ene blad: hoort dit erbij? Ook weet iedereen wie wat doet. Gebruik je het om je in te dekken, dan leest niemand het nog als een gezamenlijke afspraak.',
         },
       ],
       parts: [
@@ -2164,7 +2164,7 @@ export default {
             'De volledige taakplanning tot en met de uitrol, met een datum en eigenaar per taak',
           ],
           answer: 'Een korte planning: procesmap, dataplan en nulmeting, elk met datum en eigenaar',
-          why: 'Define bevat al een korte planning voor wat je in Measure oplevert. Oorzaken horen bij Analyse, oplossingen en het volledige plan bij Improve, zodra je weet welke kant het opgaat.',
+          why: 'Je weet al hoe je gaat meten, dus dat kun je plannen. Waardoor het misgaat, weet je pas na de analyse, en wat ertegen helpt nog later. Zet je dat er nu al in, dan schrijf je op wat je denkt en niet wat je weet.',
         },
         {
           q: 'Een consultant werkt 10 weken, 1,5 dag per week, tegen €1.050 per dag. Het bureau factureert daarnaast apart €800 reiskosten. Wat kost de tijd van de consultant?',
@@ -2211,7 +2211,7 @@ export default {
             'Hij past op één A4 en kan als afspraak aan de muur hangen',
           ],
           answers: ['Hij start het project officieel en geeft de projectleider bevoegdheid', 'Hij past op één A4 en kan als afspraak aan de muur hangen'],
-          why: 'De projectopdracht start het project officieel en past op één A4 zodat iedereen hem kent. Tien pagina’s leest niemand, en zonder de sponsor is er geen start.',
+          why: 'Met dit ene blad mag je beginnen en weet iedereen dat jij de projectleider bent. Hangt het aan de muur, dan kijkt men er nog eens naar. Tien pagina’s leest niemand, en schrijf je het alleen, dan is het niet zijn afspraak.',
         },
         {
           q: 'Je begint een project en gebruikt drie dingen om het op koers te houden. Koppel elk ding aan wat het is.',
@@ -2284,7 +2284,7 @@ export default {
             'Het onderwerp parkeren tot de pilot laat zien waar het ligt',
           ],
           answer: 'Begin en eind afspreken, met wie erin levert en wie het resultaat krijgt',
-          why: 'De winst van een SIPOC is dat iedereen over dezelfde grenzen praat: waar het proces begint en eindigt, wie levert en wie ontvangt. Alles in detail tekenen kost weken en lost de discussie niet op.',
+          why: 'De een begint bij de klant die belt, de ander bij de planning. Dan praten ze over twee verschillende dingen. Spreek je begin en eind af, dan weet je ook wie iets aanlevert en wie op het resultaat wacht. Een SIPOC is daar een handig blad voor.',
         },
       ],
       parts: [
@@ -2743,7 +2743,7 @@ export default {
             'Je moet de OEE erbij hebben om de terugverdientijd te berekenen',
           ],
           answer: 'Het verdient zichzelf in ongeveer een jaar terug',
-          why: 'Terugverdientijd is de eenmalige kosten gedeeld door de baten per maand: 30.000 / 2.500 = 12 maanden. Zes maanden of twee jaar is een ander getal; voor de som heb je de OEE niet nodig.',
+          why: 'Elke maand komt er € 2.500 terug. Na 12 maanden is dat € 30.000, en dan heb je het bedrag terug. Daarna verdien je er echt aan. De OEE zegt hoe goed een machine draait, maar heb je voor deze som niet nodig.',
         },
       ],
       parts: [
@@ -2859,7 +2859,7 @@ export default {
             'Als de controller de uren op de resultatenrekening zet',
           ],
           answer: 'Als de fabriek de extra uren productie ook kan verkopen',
-          why: 'Minder stilstand levert alleen geld op als je de vrijgekomen uren ook kunt verkopen; anders is het capaciteit, geen euro’s. Of de stilstand onder de vijf procent komt, het snel is terugverdiend of de controller de uren boekt, zegt daar niets over.',
+          why: 'Draait de machine vier uur langer maar koopt niemand de extra producten, dan staan ze in het magazijn. Dan heb je ruimte over, geen geld. Dat een controller het opschrijft, verandert daar niets aan.',
         },
         {
           q: 'Een project bespaart 3 uur stilstand per week. De fabriek kan de extra producten verkopen. Een uur productie geeft €1.200 omzet, en na aftrek van materiaal en andere extra kosten blijft daar €450 van over. Wat zijn de baten over 44 productieweken?',
@@ -2888,7 +2888,7 @@ export default {
           kind: 'all',
           options: ['Wat het project oplevert', 'Welke ploeg het project leuk vindt', 'Hoe zeker kosten en baten zijn', 'Wat het project kost'],
           answers: ['Wat het project oplevert', 'Hoe zeker kosten en baten zijn', 'Wat het project kost'],
-          why: 'Een businesscase zet kosten, baten en zekerheid naast elkaar. Wat een ploeg leuk vindt telt niet mee in de som.',
+          why: 'De sponsor wil weten of hij zijn geld terugkrijgt, en hoe zeker dat is. Zijn de baten een gok, dan moet hij dat zien. Of een ploeg het leuk vindt, is belangrijk voor de invoering, maar niet voor deze som.',
         },
         {
           q: 'Je telt op wat een project kost. Wat voor kosten zijn dit?',
@@ -2920,20 +2920,20 @@ export default {
             'De controller keurt baten uit één bron goed',
           ],
           answer: 'De twee baten komen van dezelfde uren, dus je telt ze dubbel',
-          why: 'Minder stilstand en meer output zijn twee kanten van hetzelfde uur. Optellen laat het project beter lijken dan het is.',
+          why: 'De machine draait een uur langer, en in dat uur maak je meer. Dat is één voordeel met twee namen. Tel je het twee keer, dan lijkt het project dubbel zo goed, en een controller ziet dat meteen.',
         },
       ],
       practice: [
         {
           q: 'Je sponsor vraagt: “Wat levert het project op?” Wat is het beste eerste antwoord?',
           options: [
-            'Een som in euro’s: wat het kost, wat het oplevert en hoe zeker dat is',
+            'Een som in euro’s: de kosten, de opbrengst en hoe zeker die is',
             'Dat weet ik na de pilot, dus ik noem nu nog geen getal',
             'Veel, want de ploegen draaien straks een stuk soepeler',
             'Een rapport van twintig pagina’s met de mogelijke effecten',
           ],
-          answer: 'Een som in euro’s: wat het kost, wat het oplevert en hoe zeker dat is',
-          why: 'De sponsor wil de businesscase zien: een korte som met kosten, baten en zekerheid. Een vaag antwoord of een dik rapport helpt hem niet beslissen.',
+          answer: 'Een som in euro’s: de kosten, de opbrengst en hoe zeker die is',
+          why: 'Zeg bijvoorbeeld: “Het kost € 30.000, levert ongeveer € 30.000 per jaar op, en van dat laatste ben ik redelijk zeker.” Dan kan hij kiezen. Wacht je tot na de pilot, dan moet hij beslissen zonder te weten waarover.',
         },
         {
           q: 'In een businesscase staat dat een project €50.000 per jaar oplevert. Je vraagt je af of het bedrijf dat geld echt gaat zien. Welke vraag helpt je het meest?',
@@ -3003,7 +3003,7 @@ export default {
             'Met de methode van het bureau en hoe die eerder heeft gewerkt',
           ],
           answer: 'Met de situatie en het probleem van de klant, in zijn eigen woorden',
-          why: 'De klant moet na de eerste pagina weten dat je zijn probleem snapt. Cv’s, prijs en methode gaan over jou; zij komen later, nadat zijn eigen verhaal is teruggegeven.',
+          why: 'Leest hij op de eerste regel zijn eigen probleem, dan leest hij door. Wie jullie zijn en hoe jullie werken, wil hij daarna pas weten. Begin je met de prijs, dan ziet hij een bedrag en weet hij nog niet waarvoor.',
         },
       ],
       parts: [
@@ -3141,7 +3141,7 @@ export default {
             'Een extra pagina met referenties van eerdere klanten',
           ],
           answer: 'Een kleine variant met alleen de diagnose, naast de grote',
-          why: 'Met een kleine en een grote variant wordt de vraag van de klant niet “ja of nee?” maar “welke?”. Korting, een concurrent of referenties verleggen de twijfel niet naar een keuze.',
+          why: 'Tegen iets kleins zegt hij makkelijker ja, en na de diagnose weet hij of hij jullie vertrouwt. Hij kiest nu tussen klein en groot, in plaats van tussen ja en nee. Met korting blijft het nog steeds een groot voorstel.',
         },
         {
           q: 'Wat moet een klant na de eerste pagina van je voorstel weten? Kies alle juiste antwoorden.',
@@ -3218,7 +3218,7 @@ export default {
             'Goede resultaten, omdat de sponsor mensen vrijmaakt zodra het loopt',
           ],
           answer: 'Een rapport dat goed leest, maar geen blijvende verandering',
-          why: 'Geen tijd van hun mensen is een rode vlag: het resultaat wordt een rapport zonder blijvende verandering, met jouw naam erop. Dat het sneller of goedkoper lijkt, is schijn; vrijmaken komt zelden achteraf.',
+          why: 'Niemand van de klant heeft meegedacht, dus niemand weet straks hoe hij het moet volhouden. Dat er later wel mensen vrijkomen, gebeurt zelden. Vraag er daarom vóór de start om, of begin niet.',
         },
       ],
       parts: [
@@ -3325,7 +3325,7 @@ export default {
             'De deadline ligt over zes maanden en is vastgesteld na een eerste blik op de data',
           ],
           answer: 'Niemand aan klantzijde kan beslissen of mensen worden vrijgemaakt',
-          why: 'Zonder iemand die kan beslissen over mensen en middelen strandt het project, hoe goed het plan ook is. Scepsis, Excel-data en een deadline zijn lastig maar te hanteren; een ontbrekende sponsor niet.',
+          why: 'Kan niemand mensen vrijmaken, dan sta je na een week alleen. Rommelige data kun je opschonen, en een klant die eerst een proef wil, kun je overtuigen met goed werk. Zoek dus eerst iemand die wel mag beslissen.',
         },
         {
           kind: 'best',
@@ -3376,7 +3376,7 @@ export default {
             'Sommige afdelingen worden niet geïnterviewd',
             'Mensen ontwijken de vraag wat ze met de uitkomst doen',
           ],
-          why: 'Een vaste conclusie, een gemeden afdeling en een ontweken vraag zijn de sporen van een andere reden dan de genoemde. Data op tijd sturen zegt hierover niets.',
+          why: 'Mag je één afdeling niet spreken, dan wil iemand misschien niet dat je iets hoort. Staat de uitkomst al vast, dan zoeken ze alleen een handtekening. Vraag er rustig naar. Eén signaal kan toeval zijn, drie niet snel.',
         },
         {
           q: 'Een teamleider wil een nieuw overdrachtsformulier maandag in alle ploegen invoeren, zonder proef. Jij vindt dat te riskant en zegt drie dingen. Zet ze in een goede volgorde.',
@@ -3597,7 +3597,7 @@ export default {
             'Wat als het project twee maanden later start?',
             'Bij welke tegenvaller wordt het project een slecht idee?',
           ],
-          why: 'Een gevoeligheidsanalyse verschuift aannames, zoals lagere baten of een latere start, en zoekt de tegenvaller waarbij het project omslaat. Het aantal consultantbezoeken is geen aanname van de som.',
+          why: 'Je draait steeds aan één ding: minder baten, een latere start. Zo zie je hoeveel er mis mag gaan voordat het project geld kost. Hoe vaak de consultant langskomt, verandert de som niet.',
         },
         {
           q: 'Je weet niet zeker hoeveel een project oplevert. Daarom maak je drie schattingen: laag, verwacht en hoog. Wat betekent elke schatting?',
@@ -3618,7 +3618,7 @@ export default {
             'Zeg dat de uitkomst dus vooral van die baten afhangt',
             'Stel voor klein te beginnen en te meten',
           ],
-          why: 'Eerst het getal voor het slechte geval, dan wat het betekent, dan wat bepalend is, en als laatste een kleine stap die de onzekerheid wegneemt.',
+          why: 'De directeur vroeg naar een getal, dus dat reken je eerst uit en noem je meteen. Dan snapt hij ook waarom de baten zo belangrijk zijn. Met een kleine proef kun je die daarna echt meten, voordat hij alles betaalt.',
         },
       ],
       situation: {

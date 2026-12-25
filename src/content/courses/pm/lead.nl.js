@@ -394,7 +394,7 @@ export default {
           why: 'Zeggen dat anderen akkoord zijn, mag als het klopt. Hier klopt het niet, en als hij dat wist, zou hij misschien anders kiezen. Praat hij straks met een van die twee, dan gelooft hij je ook de volgende keer niet meer.',
         },
         {
-          q: 'Welke toets scheidt overtuigen van manipulatie?',
+          q: 'Je wilt iemand overtuigen zonder hem te manipuleren. Welke vraag stel je jezelf om dat te controleren?',
           hint: 'Probeer elke toets op een boodschap die werkt maar mensen beetneemt. Welke vangt dat?',
           options: [
             'Is het waar, en zou hij instemmen als hij wist wat je deed?',
@@ -403,7 +403,7 @@ export default {
             'Gebruik je een van de zeven principes van Cialdini, in plaats van een eigen truc?',
           ],
           answer: 'Is het waar, en zou hij instemmen als hij wist wat je deed?',
-          why: 'Snelheid, eerder succes of een erkend principe maken een tactiek niet eerlijk; waarheid en openheid wel.',
+          why: 'Zou hij boos zijn als hij wist wat je deed, dan klopt er iets niet. Een truc kan snel een ja opleveren of vaker gewerkt hebben, en toch niet eerlijk zijn. Ook een principe van Cialdini kun je met een leugen gebruiken.',
         },
         {
           kind: 'match',
@@ -639,7 +639,7 @@ export default {
             'De mensen die al voor zijn, omdat dat de snelste winst is',
           ],
           answer: 'Degene met veel invloed die nog neutraal is en naar wie anderen luisteren',
-          why: 'Die is nog te bewegen en neemt anderen mee; voorstanders heb je al en luide critici draaien zelden als eerste.',
+          why: 'Hij heeft nog geen kant gekozen, dus een goed gesprek kan hem winnen. Daarna volgen de mensen die naar hem luisteren. Wie al voor is, heb je al, en de luidste criticus draait meestal niet als eerste.',
         },
         {
           q: 'Waarom praat je vóór een groepsoverleg één-op-één met de belangrijkste mensen?',
@@ -650,7 +650,7 @@ export default {
             'Mensen veranderen zelden in het openbaar van standpunt, en niemand wil voor collega’s overvallen worden',
           ],
           answer: 'Mensen veranderen zelden in het openbaar van standpunt, en niemand wil voor collega’s overvallen worden',
-          why: 'Eén-op-één kunnen ze vragen stellen en meedenken; in een groep gaan ze verdedigen.',
+          why: 'Zegt iemand in de groep dat hij tegen is, dan komt hij daar moeilijk van terug. Met z’n tweeën kan hij zijn twijfel noemen, en kun jij je plan nog aanpassen. Je doet het dus niet om iemand voor het blok te zetten.',
         },
         {
           q: 'Je bent de jongste in de kamer. Wat bouwt het snelst geloofwaardigheid op?',
@@ -662,7 +662,7 @@ export default {
             'Het eens zijn met de hoogste in rang, zodat hij je steunt',
           ],
           answer: 'Kloppende cijfers en doen wat je zei, wanneer je het zei',
-          why: 'Senioren beoordelen je op betrouwbaarheid en precisie, en dat krijg je niet door leeftijd maar door werk.',
+          why: 'Klopt je getal en ligt het er op de dag die je noemde, dan vertrouwen ze je de volgende keer ook. Moeilijke termen of bekende klanten zeggen nog niet dat ze op jou kunnen rekenen.',
         },
         {
           kind: 'all',
@@ -774,7 +774,7 @@ export default {
             'De mening van de grootste klant, omdat die de verandering uiteindelijk betaalt',
           ],
           answer: 'Het informele netwerk: bij wie mensen om advies gaan, en wie ze vertrouwen',
-          why: 'Formeel gezag keurt goed; het informele netwerk bepaalt of mensen echt meegaan.',
+          why: 'De plantmanager kan ja zeggen, terwijl iedereen eerst bij een ervaren monteur vraagt wat die ervan vindt. Weet je wie dat is, dan praat je ook met hem. Dat staat niet in een organogram.',
         },
       ],
       parts: [
@@ -1141,7 +1141,7 @@ export default {
             'De twee andere punten noemen die je opvielen, nu je toch bezig bent',
           ],
           answer: 'Vragen hoe hij het zag, en luisteren',
-          why: 'Zijn kant kan het beeld veranderen, en zo wordt een oordeel een gesprek.',
+          why: 'Misschien was er iets wat jij niet wist, zoals een telefoontje vlak ervoor. Dat hoor je alleen als je het vraagt. Geef je meteen een oplossing, dan los je misschien het verkeerde op.',
         },
         {
           q: 'Wat is de eerste stap als je feedback geeft aan een senior klant?',
@@ -1152,7 +1152,7 @@ export default {
             'Het op papier zetten, zodat het vastligt',
           ],
           answer: 'Toestemming vragen om een observatie te delen',
-          why: 'Door toestemming kiest de senior zelf om te luisteren, en dat haalt de verdediging eraf.',
+          why: 'Vraag bijvoorbeeld: “Mag ik iets delen wat me opviel?” Zegt hij ja, dan luistert hij ook. Drie complimenten vooraf maken hem juist wantrouwig, en een mail met je manager erbij voelt als een klacht.',
         },
         {
           q: 'Een senior manager gaat tegen je feedback in: “Zo ging het niet.” Wat doe je?',
@@ -1163,7 +1163,7 @@ export default {
             'Vragen wat hij zag, en naar zijn versie luisteren',
           ],
           answer: 'Vragen wat hij zag, en naar zijn versie luisteren',
-          why: 'De feiten opnieuw bevechten maakt er een wedstrijd van; zijn kijk kan je informatie geven die je miste.',
+          why: 'Herhaal je de feiten harder, dan wordt het een wedstrijd en die win je niet. Vraag je wat hij zag, dan hoor je misschien iets nieuws. Daarna kun je jouw waarneming er rustig naast leggen.',
         },
         {
           kind: 'match',
@@ -1675,7 +1675,7 @@ export default {
             'Door te benadrukken hoe waardevol het gesprek was en hem te bedanken',
           ],
           answer: 'Met een concrete afspraak die je hardop zegt: wie doet wat wanneer',
-          why: 'Zonder uitgesproken afspraak gaan jullie allebei weg met een andere versie van wat er besloten is.',
+          why: 'Zeg je niets hardop, dan denkt hij misschien dat jij het gesprek met de ploegleider voert, en jij dat hij het doet. “Jij praat donderdag met hem, ik bel je vrijdag” laat daar geen twijfel over.',
         },
         {
           kind: 'all',
@@ -2028,7 +2028,7 @@ export default {
             'Zeggen dat je zijn zorg begrijpt en meteen een oplossing voorstellen',
           ],
           answer: '“Uren die jullie niet hebben. Waar gaan ze nu in zitten?”',
-          why: 'Eerst terugspiegelen, dan vragen: dat haalt de hitte eraf en je hoort het echte probleem voordat je antwoordt.',
+          why: 'Je herhaalt zijn eigen woorden, dus hij merkt dat je luistert. Met je vraag hoor je waar het knelt. Leg je meteen uit dat de uren kloppen, of kom je met een oplossing, dan antwoord je op iets wat je nog niet kent.',
         },
       ],
       parts: [
@@ -2135,15 +2135,15 @@ export default {
           why: 'Dat hij het zat is, zei hij niet letterlijk; je hoort het aan hoe hij praat. Benoem je dat, dan voelt hij zich begrepen en wordt hij rustiger. Daarna kun je teruggeven wat hij zei, om te controleren of je het goed hebt.',
         },
         {
-          q: 'Waarom vermijd je “waarom”-vragen als de emoties hoog zitten?',
+          q: 'Een collega is boos en vertelt wat er misging. Je vraagt door, maar je vermijdt vragen die met “waarom” beginnen. Wat is er mis met zulke vragen?',
           options: [
             'Ze zijn te vaag; mensen weten niet wat je wilt horen',
-            'Ze klinken als een verwijt',
+            'Ze klinken als een verwijt, ook als je dat niet bedoelt',
             'Het zijn gesloten vragen met ja of nee als antwoord',
             'Ze leiden af van waar het gesprek over gaat',
           ],
-          answer: 'Ze klinken als een verwijt',
-          why: '“Waarom deed je…” lokt een verdediging uit; “wat maakte dat je…” lokt een uitleg uit.',
+          answer: 'Ze klinken als een verwijt, ook als je dat niet bedoelt',
+          why: '“Waarom deed je dat?” klinkt alsof hij fout zat, en dan gaat hij zich verdedigen. Vraag liever: “Wat maakte dat je dat deed?” Dat is dezelfde vraag, maar dan vertelt hij gewoon wat er speelde.',
         },
         {
           q: 'Je stelt in een overleg een moeilijke vraag en het blijft stil. Mensen denken nog na. Hoe lang wacht je voordat je zelf weer iets zegt?',
@@ -2548,7 +2548,7 @@ export default {
             'Vragen wat er geleerd is, want een onverwacht resultaat is informatie',
           ],
           answer: 'Vragen wat er geleerd is, want een onverwacht resultaat is informatie',
-          why: 'Een experiment dat je verrast, leert je meer dan een dat bevestigt wat je al dacht.',
+          why: 'Hij verwachtte dat het sneller zou gaan, en dat klopte niet. Daar zit de les: wat gebeurde er precies? Neem je het over of kies je iets makkelijkers, dan komt hij daar nooit achter.',
         },
       ],
       parts: [
@@ -2812,7 +2812,7 @@ export default {
             'Nee: zonder ervaring heeft hij eerst duidelijke instructie nodig',
           ],
           answer: 'Nee: zonder ervaring heeft hij eerst duidelijke instructie nodig',
-          why: 'Vragen helpen mensen denken met wat ze al weten. Zonder ervaring komt duidelijke instructie eerst.',
+          why: 'Op “wat zou jij nu doen?” heeft hij nog geen antwoord. Doe het voor en leg uit waarom. Kan hij het een keer zelf, dan worden vragen nuttig. Hem laten uitzoeken bij een machine kan ook gevaarlijk zijn.',
         },
       ],
       parts: [
@@ -2949,7 +2949,7 @@ export default {
             'Instrueren: hem nu stoppen, later coachen',
           ],
           answer: 'Instrueren: hem nu stoppen, later coachen',
-          why: 'Als veiligheid op het spel staat, stuur je eerst; het leergesprek komt erna.',
+          why: 'Met de kap open kan hij gewond raken, dus nu zeg je gewoon: stop. Vragen stellen kost tijd die er niet is. Staat de machine veilig, dan bespreek je samen hoe het kwam.',
         },
         {
           kind: 'match',
@@ -3057,7 +3057,7 @@ export default {
       title: 'Jezelf leiden',
       pre: [
         {
-          q: 'Vlak voor een grote presentatie bonkt je hart. Welke aanpak werkte beter in de eerste experimenten hierover?',
+          q: 'Vlak voor een grote presentatie bonkt je hart. In experimenten uit 2014 deden mensen het beter met een van deze aanpakken. Welke?',
           options: [
             'Tegen jezelf zeggen dat je rustig moet worden',
             'Minder voorbereiden zodat je niet gaat malen',
@@ -3180,7 +3180,7 @@ export default {
             'Hem doorverwijzen naar je manager, die meer weet',
           ],
           answer: '“Dat weet ik nog niet. Ik kom er donderdag bij je op terug.”',
-          why: 'Het is eerlijk en er zit een toezegging aan; bluffen valt vroeg of laat door de mand.',
+          why: 'Je geeft toe dat je het niet weet, en hij weet wanneer hij het wel hoort. Kom je donderdag echt terug, dan vertrouwt hij je juist meer. Een gok die fout blijkt, onthoudt hij veel langer.',
         },
         {
           q: 'Je moet zo presenteren en voelt je zenuwen opkomen. Welk ademritme kan je hartslag helpen kalmeren?',
@@ -3194,7 +3194,7 @@ export default {
           why: 'Een lange uitademing kan het kalmerende deel van je zenuwstelsel aanzetten, en binnen een minuut of twee kan je hartslag dalen.',
         },
         {
-          q: 'Wat doe je als eerste na een overleg dat slecht ging?',
+          q: 'Een overleg ging slecht en je blijft erover malen. Je wilt ervan leren. Wat doe je als eerste?',
           options: [
             'De feiten opschrijven, jouw aandeel, en wat je anders zou doen',
             'De ander meteen bellen om het uit te praten',
@@ -3700,7 +3700,7 @@ export default {
           why: 'Wie echt achter een besluit staat, neemt een actie op zich en begint er volgende week niet opnieuw over. Felle discussie en kritische vragen zijn juist nuttig: dan ligt het bezwaar op tafel voordat jullie kiezen.',
         },
         {
-          q: 'Hoe krijg je als buitenstaander de stille teamleden aan het praten?',
+          q: 'Je leidt als buitenstaander een overleg en twee mensen zeggen niets. Je wilt hun mening nog in dit overleg horen. Wat doe je?',
           options: [
             'Wachten tot ze zelf iets zeggen, zodat niemand zich gepusht voelt',
             'Hun manager vragen ze te zeggen dat ze moeten praten',
@@ -3708,7 +3708,7 @@ export default {
             'Een rondje doen en de stilsten eerst laten praten',
           ],
           answer: 'Een rondje doen en de stilsten eerst laten praten',
-          why: 'Als de senioren al gesproken hebben, gaan anderen meestal mee; eerst mogen geeft ze ruimte.',
+          why: 'Hebben de ervaren mensen al iets gezegd, dan knikt de rest vaak mee. Mag een stille collega als eerste, dan hoor je wat hij zelf vindt. Iedereen komt aan de beurt, dus niemand voelt zich aangewezen.',
         },
         {
           q: 'Voor de start van een groot verbeterproject wil je weten wat het team dwarszit. Wat doet een premortem?',
@@ -3719,7 +3719,7 @@ export default {
             'Vooraf de schuld verdelen, zodat niemand er later onderuit kan',
           ],
           answer: 'Twijfels boven tafel halen door je voor te stellen dat het plan al mislukt is',
-          why: 'Zorgen uitspreken wordt de opdracht, dus niemand lijkt negatief als hij ze noemt.',
+          why: 'Zegt iemand “dit gaat mis”, dan lijkt hij een zeurpiet. Vraag je iedereen waarom het project is mislukt, dan is dat juist de opdracht. Zo hoor je de zorgen nu je er nog iets aan kunt doen.',
         },
         {
           kind: 'match',
@@ -3974,7 +3974,7 @@ export default {
             '“Dat is een bekend probleem; het staat al op de lijst.”',
           ],
           answer: '“Dank dat je het zegt. Wat zie je?”',
-          why: 'Waardering plus een echte vraag leert het team dat je mond opendoen loont.',
+          why: 'Hij merkt dat het goed was om iets te zeggen, en de rest ziet dat ook. Vraag je waarom hij het nu pas zegt, dan houdt iedereen de volgende keer zijn mond. “Dat is al bekend” maakt de melding overbodig.',
         },
         {
           q: 'Een team heeft een prettige sfeer, maar niemand wordt echt uitgedaagd. Wat gebeurt er waarschijnlijk?',
@@ -3996,7 +3996,7 @@ export default {
             'Nee: eerlijke fouten zijn veilig, bewust een regel overtreden niet',
           ],
           answer: 'Nee: eerlijke fouten zijn veilig, bewust een regel overtreden niet',
-          why: 'Een duidelijke grens tussen eerlijke fouten en verwijtbaar gedrag maakt mensen veiliger, niet minder aanspreekbaar.',
+          why: 'Wie per ongeluk iets fout doet en dat meldt, krijgt geen straf. Wie expres zonder valbeveiliging werkt, spreek je daar wel op aan. Is dat verschil duidelijk, dan durven mensen hun fouten juist te noemen.',
         },
         {
           kind: 'match',

@@ -16,7 +16,7 @@ export default {
             'Dat die het vaakst 20 dagen in beslag heeft genomen',
           ],
           answer: 'Weinig: die kan veel korter of veel langer hebben geduurd',
-          why: 'Een gemiddelde zegt iets over de hele groep samen. Hoe de losse gevallen liggen, zie je er niet aan.',
+          why: 'Misschien duurde de ene reparatie 2 dagen en de andere 38: ook dan is het gemiddelde 20. Het getal vertelt je dus niet hoelang één reparatie duurt, en ook niet hoe vaak 20 dagen voorkomt.',
         },
       ],
       parts: [

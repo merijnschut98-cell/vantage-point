@@ -7,7 +7,7 @@ export default {
       title: 'Erken, antwoord, check',
       pre: [
         {
-          q: 'Je bent halverwege je verhaal en de directeur vraagt: “En wat kost dat?” Je weet het: ongeveer 6.000 euro. Wat doe je?',
+          q: 'Je bent halverwege je verhaal en de directeur vraagt: “En wat kost dat?” Je weet het: ongeveer 6.000 euro. Je wilt dat hij daarna weer meeluistert. Wat doe je?',
           hint: 'Waar zit hij met zijn hoofd op het moment dat hij het vraagt?',
           options: [
             'Je zegt dat je er op het eind op terugkomt, en gaat door',
@@ -103,7 +103,7 @@ export default {
           why: 'Niet bewezen, nog niet en weet ik niet zijn alle drie een antwoord. “Daar zitten eigen regels aan” klinkt deskundig, maar ze weet nog niet of het nu geldt. Hoe de proef was opgezet, komt pas als ze ernaar vraagt.',
         },
         {
-          q: 'Gijs vroeg wat de tweede tafel kost. Je zei: “Twee uur werk per middag.” Hij kijkt nog even bedenkelijk. Wat zeg je?',
+          q: 'Gijs vroeg wat de tweede tafel kost. Je zei: “Twee uur werk per middag.” Hij kijkt nog even bedenkelijk. Waarover hij twijfelt, weet je niet. Wat zeg je?',
           hint: 'Wie moet zeggen of het antwoord genoeg was?',
           options: [
             '“Duidelijk zo? Mooi, dan ga ik door met de retouren.”',
@@ -177,7 +177,7 @@ export default {
       title: 'Je zin afmaken',
       pre: [
         {
-          q: 'In een overleg bij een drukkerij praat de planner door je zin heen met een kleine aanvulling. Je zin is bijna af. Wat probeer je?',
+          q: 'In een overleg bij een drukkerij praat de planner door je zin heen met een kleine aanvulling. Je zin is bijna af. Je wilt je punt maken en hem niet voor het hoofd stoten. Wat probeer je?',
           hint: 'Hoeveel heb je nog nodig, en wat mag hij daarna?',
           options: [
             'Je praat wat harder door, tot hij vanzelf ophoudt',
@@ -278,7 +278,7 @@ export default {
       said: 'Wat een collega in de gang kan zeggen: “Knap. Je liet hem uitpraten en toch kreeg je je voorstel erdoor.”',
       recall: [
         {
-          q: 'Je zegt net dat de platen te laat klaar zijn, en Niels roept: “En de inkt dan!” Je zin is bijna af. Wat zeg je?',
+          q: 'Je zegt net dat de platen te laat klaar zijn, en Niels roept: “En de inkt dan!” Je zin is bijna af. Je wilt die zin afmaken en het rustig houden. Wat zeg je?',
           hint: 'Wat krijgt hij met jouw zin te horen over wat er zo gaat gebeuren?',
           options: [
             '“Nog vijf woorden, Niels, en dan de inkt.”',
@@ -308,7 +308,7 @@ export default {
           why: 'Een nieuw feit en een vraag van de directeur gaan voor. Wie fel zegt dat zijn ploeg de schuld krijgt, hoort je uitleg pas als hij zelf is gehoord. De drukke dinsdag kan na je zin, en een grapje over de koffie vraagt hooguit een glimlach.',
         },
         {
-          q: 'Niels is klaar over de pers die vlekken geeft. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin neem je het woord terug?',
+          q: 'Niels is klaar over de pers die vlekken geeft. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin ga je daar verder, zonder dat Niels zich weggezet voelt?',
           hint: 'Wat hoort Niels over zijn punt, en wat hoort de rest over waar je bent?',
           options: [
             '“Zoals ik al aan het zeggen was: de bestanden komen laat.”',
@@ -346,7 +346,7 @@ export default {
           why: 'Het woord op je blad zet je meteen, want na zijn verhaal ben je het kwijt. Dan luister je, zeg je zijn punt terug en pak je je eigen draad.',
         },
         {
-          q: 'Je bent net aan je voorstel begonnen en Niels valt in: “Twee plaatrondes, dat trekt mijn ploeg niet!” Jij kent zijn rooster niet. Wat doe je?',
+          q: 'Je bent net aan je voorstel begonnen en Niels valt in: “Twee plaatrondes, dat trekt mijn ploeg niet!” Jij kent zijn rooster niet. Zonder zijn ploeg kan je plan niet doorgaan. Wat doe je?',
           hint: 'Wie van jullie weet hier het meest van?',
           options: [
             'Je geeft hem het woord, want hij weet iets wat jij niet weet',
@@ -396,8 +396,8 @@ export default {
       },
       sayIt: 'Zeg hardop, staand: je zin om het woord te houden, en je zin om het terug te nemen. Drie keer, steeds even rustig.',
       terms: [
-        { term: 'het woord houden', def: 'Met één rustige zin zeggen dat je je zin afmaakt, en dat ook alleen doen.' },
-        { term: 'het woord terugnemen', def: 'Zijn punt kort terugzeggen en dan zeggen waar je was.' },
+        { term: 'het woord houden', def: 'Terwijl iemand je in de rede valt: met één rustige zin zeggen dat je je zin afmaakt, en alleen dat doen.' },
+        { term: 'het woord terugnemen', def: 'Nadat de ander is uitgepraat: zijn punt kort terugzeggen en dan zeggen waar je was.' },
       ],
     },
     {
@@ -516,7 +516,7 @@ export default {
           why: 'Overhoop gooien, jullie fouten en weer halverwege stoppen staan al vast in de vraag. Hoeveel karren er gaan en wie er om zes uur is, vraagt gewoon om een antwoord.',
         },
         {
-          q: 'Ronald zegt: “Die route van jullie heeft dinsdag alles vertraagd.” Dinsdag liep het traag, maar er stond ook een lift stil. Wat is het beste antwoord?',
+          q: 'Ronald zegt: “Die route van jullie heeft dinsdag alles vertraagd.” Dinsdag liep het traag, maar er stond ook een lift stil. Je wilt eerlijk zijn, zonder meer te beweren dan je weet. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Er zijn twee dingen in zijn zin. Welke daarvan staat vast?',
           options: [
@@ -554,7 +554,7 @@ export default {
           why: 'De toon is scherp, maar de vraag klopt: de proef was duurder en je weet waarom. Dus zeg je dat gewoon. Zeg je dat het nog maar een aanname is, dan ontken je iets wat waar is. En wat de proef gaat opleveren, was de vraag niet.',
         },
         {
-          q: 'Een teamleider vraagt: “Jullie bord is toch al mislukt?” Twee van de drie ploegen gebruiken het, de nacht niet. Wat zeg je?',
+          q: 'Een teamleider vraagt: “Jullie bord is toch al mislukt?” Twee van de drie ploegen gebruiken het, de nacht niet. Je wilt eerlijk zijn over wat er misgaat, en ook over wat wel lukt. Wat zeg je?',
           hint: 'Welk deel van “mislukt” kun je bevestigen?',
           options: [
             '“Mislukt is het niet. Ik begrijp niet waar je dat vandaan hebt.”',
@@ -566,7 +566,7 @@ export default {
           why: 'Wat klopt, zeg je eerst, en daarna staat het beeld recht met een feit. “Mislukt is het niet” herhaalt zijn woord en geeft niets toe. “Nog wat tijd nodig” gaat om de nacht heen.',
         },
         {
-          q: 'Ronald vraagt voor zijn ploeg: “Jij bent toch 28? Wat weet jij nou van bloemen?” Je komt meten hoe lang de karren wachten. Wat antwoord je?',
+          q: 'Ronald vraagt voor zijn ploeg: “Jij bent toch 28? Wat weet jij nou van bloemen?” Je komt meten hoe lang de karren wachten. Je wilt dat ze straks met je meewerken. Wat antwoord je?',
           hint: 'Waar heb je hem voor nodig, en wat kom jij brengen?',
           options: [
             '“Mijn leeftijd doet er niet toe, ik heb dit vaker gedaan dan je denkt.”',
@@ -624,7 +624,7 @@ export default {
       title: '“Dat weet ik niet” in een volle zaal',
       pre: [
         {
-          q: 'Volle zaal bij een waterbedrijf. De manager vraagt waarom het nachtverbruik in wijk West stijgt. Je vermoedt een lek. Wat zeg je?',
+          q: 'Volle zaal bij een waterbedrijf. De manager vraagt waarom het nachtverbruik in wijk West stijgt. Je vermoedt een lek. Onderzocht is dat nog niet. Wat zeg je?',
           hint: 'Wat heb je gemeten, en wat heb je erbij bedacht?',
           options: [
             '“Het is een lek, dat zie je aan het verbruik ’s nachts.”',
@@ -732,7 +732,7 @@ export default {
           why: 'Alleen de meterstanden zijn gezien. Een lek en de oude leidingen zijn verklaringen, en volgende week is een verwachting. Die kun je noemen, met “ik denk” ervoor.',
         },
         {
-          q: 'Je onderzoekt waarom wijk West zoveel water verbruikt. Jaap vraagt na elkaar: waar het lek zit, hoeveel water het is en hoe oud de leiding is. De eerste twee wist je niet, de derde ook niet. Wat zeg je?',
+          q: 'Je onderzoekt waarom wijk West zoveel water verbruikt. Jaap vraagt waar het lek zit, hoeveel water het is en hoe oud de leiding is. Je weet het alle drie niet. Hij moet je ook volgende week nog geloven. Wat zeg je op de derde vraag?',
           hint: 'Waar moet de zaal na deze beurt aan kunnen vasthouden?',
           options: [
             '“Die leiding is een jaar of veertig, schat ik zo.”',
@@ -768,7 +768,7 @@ export default {
           why: 'Een dag, iets wat je kunt leveren, en de naam van wie je nodig hebt. Het aantal liters heb je niet in de hand. “Zodra er nieuws is” heeft geen dag, dus niemand weet wanneer hij mag vragen.',
         },
         {
-          q: 'Je onderzoekt het waterverbruik in wijk West. Je hebt de meterstanden, een vermoeden van een lek en donderdag een test. Na drie vragen zegt Heleen: “Dus eigenlijk weten jullie niks.” Wat zeg je?',
+          q: 'Je onderzoekt het waterverbruik in wijk West. Je hebt de meterstanden, een vermoeden van een lek en donderdag een test. Na drie vragen zegt Heleen: “Dus eigenlijk weten jullie niks.” Je wilt dat ze een eerlijk beeld krijgt. Wat zeg je?',
           hint: 'Wat neemt haar zin aan, en wat daarvan is waar?',
           options: [
             '“West gebruikt meer, dat staat vast. De plek weet ik nog niet.”',

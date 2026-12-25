@@ -874,7 +874,7 @@ export default {
             'That the project is improved with DMAIC in five phases',
           ],
           answer: 'That there is a method, not how strictly it is followed',
-          why: 'PRINCE2 is a method; how strictly it is applied, you have to ask. Sprints belong to agile, a diploma proves knowledge and DMAIC is another family.',
+          why: 'At one client someone really decides after each stage, at another the manual sits in a cupboard. So ask what they did in their last project. Sprints belong to agile, and DMAIC is yet another approach.',
         },
       ],
       parts: [
@@ -1505,7 +1505,7 @@ export default {
             'A light approach fits a small team, even if the sponsor thinks otherwise',
           ],
           answer: 'A light approach people use works better than a heavy one they ignore',
-          why: 'The best method is the one that sponsor and team stick to. A heavy approach that nobody follows delivers less than a light one that is used.',
+          why: 'If the team has to fill in three forms every week, it stops doing so after a month. One page that everyone keeps up to date helps the sponsor more. Just “cheaper” doesn’t convince, because he wants to know whether the project will succeed.',
         },
         {
           kind: 'match',
@@ -2625,7 +2625,7 @@ export default {
             'The team, by voting on which tool works best',
           ],
           answer: 'The client’s security officer, and you write down the answer',
-          why: 'It concerns the client’s rules on its data. That is not legal advice from you and not a choice on convenience: you ask and record the answer.',
+          why: 'It is the client’s data, so the client decides where it may be kept. If you have the answer in writing, there is no discussion later. That your board is pleasant to use says nothing about whether it is safe enough.',
         },
         {
           kind: 'all',
@@ -3462,7 +3462,7 @@ export default {
             'Ask the sponsor to lobby the supplier for one more year of support',
           ],
           answer: 'Write down the function you need and plan a date to move',
-          why: 'A planned move is cheaper than an emergency move; fix the function you need and the moving date. Waiting or lobbying leaves your plan hanging on one product.',
+          why: 'Now you still have four months to choose something else calmly. If you know which function you really need, you can search with a purpose. A spreadsheet doesn’t work out what shifts, and waiting turns it into a rush job later.',
         },
         {
           q: 'In a factory, designers sometimes change the drawing of a part. Then it arrives later, and you find out when the fitter is already there. Which question helps your plan most?',

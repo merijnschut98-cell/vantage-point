@@ -526,7 +526,7 @@ export default {
       title: 'When recording becomes a burden',
       pre: [
         {
-          q: 'A workshop has eleven forms, and one rarely disappears. What is the most common explanation?',
+          q: 'A workshop uses eleven forms. Now and then a form is added, but an old one is hardly ever abolished. What is usually the reason?',
           options: ['Laws and customers simply make most of those forms compulsory', 'Technicians like to record at length what they have done that day', 'Adding is easy and nobody has been appointed to remove them', 'Paper is cheap, so a form costs the company nothing'],
           answer: 'Adding is easy and nobody has been appointed to remove them',
           why: 'A new field feels careful; removing one feels like a risk and is rarely anyone’s task. Some may be compulsory, but rarely all.',
@@ -641,7 +641,7 @@ export default {
           q: 'You estimate how much working time an inspection form costs. Which items do you count? Select all that apply.',
           options: ['How many minutes filling it in takes', 'How often it is filled in per week', 'How long the form has existed', 'How many people fill it in', 'How neat the layout of the form is'],
           answers: ['How many minutes filling it in takes', 'How often it is filled in per week', 'How many people fill it in'],
-          why: 'Time per go, how often and by how many people together give the burden. Age and layout say nothing about it.',
+          why: 'Four minutes, ten times a week, by five people: that is more than three hours. How old a form is, or how neat it looks, costs nobody any time.',
         },
         {
           kind: 'match',

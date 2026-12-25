@@ -141,7 +141,7 @@ export default {
             "Een teamlid is het niet eens met je aanpak"
           ],
           "answer": "Al twee weken “op het punt” staan het te doen",
-          "why": "Steeds uitstellen betekent meestal dat iets je tegenhoudt wat je nog niet benoemd hebt."
+          "why": "Zeg je al twee weken dat je het “bijna” gaat doen, dan houdt iets je tegen: misschien vind je het gesprek eng of weet je niet hoe je begint. Een volle agenda of een teamlid dat het niet met je eens is, hoort gewoon bij het werk."
         },
         {
           "q": "Je vraagt het team om het doel in één zin op te schrijven en iedereen schrijft hetzelfde. Daarna vraag je naar de volgende drie stappen en niemand kan ze noemen. Wat is je diagnose?",
@@ -400,7 +400,7 @@ export default {
             "Welke acties zijn het langst geleden toegezegd?"
           ],
           "answer": "Wie loopt uit, op welk soort werk en sinds wanneer?",
-          "why": "Wie, welk werk en sinds wanneer laat zien of het bij een persoon, een soort werk of het hele systeem zit."
+          "why": "Dan zie je bijvoorbeeld dat alleen bestellingen uitlopen, en pas sinds maart. Dat wijst je de weg naar de oorzaak. Hoeveel acties er zijn of wie de lijst maakte, zegt niets over waarom ze blijven liggen."
         }
       ],
       "practice": [
@@ -631,7 +631,7 @@ export default {
             "Als iemand zegt dat hij het niet weet"
           ],
           "answer": "Bij iets concreets wat iemand kan veranderen",
-          "why": "Een oorzaak waar niemand iets mee kan, brengt het project niet verder."
+          "why": "Bij “de manager tekent alleen op vrijdag” kun je stoppen: dat kan iemand morgen anders doen. “De cultuur” kan niemand volgende week veranderen, dus dan vraag je nog een keer waarom. Het getal vijf is maar een vuistregel."
         },
         {
           "q": "Deming schatte dat ongeveer 94% van de problemen komt door hoe het werk is ingericht, en niet door de mensen. Je sponsor noemt dat getal graag. Hoe gebruik je het het best?",
@@ -847,7 +847,7 @@ export default {
             "Een dertigtal, om het hele project te dekken"
           ],
           "answer": "Acht tot twaalf, verspreid over alle lagen",
-          "why": "Genoeg om patronen te zien, en van sponsor tot gebruiker, zodat je niet één laag hoort."
+          "why": "Zegt één persoon iets, dan is het een mening. Hoor je het van zes mensen op verschillende plekken, dan is het een patroon. Met alleen de sponsor en de projectleider mis je de vloer, en dertig gesprekken kosten weken."
         },
         {
           "q": "Je beoordeelt een project van iemand anders. De statuskleur is groen. Toch zet je in je reviewrapport ook een slagingskans: hoe groot de kans is dat het project zijn doel haalt. Waarom?",
@@ -880,7 +880,7 @@ export default {
             "De collega hoeft geen mensen te interviewen"
           ],
           "answer": "De collega kent de inhoud en de gangbare oplossingen",
-          "why": "Een collega uit het vak snapt de techniek en de keuzes, maar deelt ook de gewoontes van het vak en is minder vrij dan een buitenstaander."
+          "why": "Hij weet meteen of een technische keuze vreemd is; een buitenstaander moet dat eerst navragen. Er staat wel iets tegenover: hij vindt misschien dingen normaal die een buitenstaander juist opvallen."
         }
       ],
       "practice": [
@@ -980,7 +980,7 @@ export default {
             "“Mijn eerste beeld is X, maar ik wil het bevestigen.”"
           ],
           "answer": "Een zelfverzekerde gok die later fout blijkt",
-          "why": "Door de mand vallen kost veel meer vertrouwen dan een eerlijk “ik zoek het uit”."
+          "why": "Vertrouwt hij op je gok en blijkt die later fout, dan twijfelt hij ook aan je volgende antwoord. Zeg je dat je het nog niet weet en wanneer je het wel weet, dan is er niets aan de hand."
         }
       ],
       "parts": [
@@ -1097,7 +1097,7 @@ export default {
             "Een geruststelling dat het onder controle is"
           ],
           "answer": "Wat je weet, wat je nu doet en wanneer je meer hoort",
-          "why": "Het geeft feiten en een volgend moment, zonder te gokken naar oorzaken."
+          "why": "Morgen staat de klant anders voor niets te wachten, dus hij moet het nu weten. Zeg ook wanneer hij meer hoort, dan hoeft hij je niet te bellen. Een belofte dat het nooit meer gebeurt, kun je niet waarmaken: je weet nog niet eens waardoor het kwam."
         },
         {
           "q": "Een klant vraagt hoe lang een klus gaat duren. Je hebt alleen een schatting met een lage en een hoge waarde. Wat doe je?",
@@ -1236,7 +1236,7 @@ export default {
             "Als je het echt niet meer zelf kunt oplossen"
           ],
           "answer": "Vroeg, na een of twee eigen pogingen",
-          "why": "Hulp in week 2 is goedkoop; hulp in week 8 is een reddingsoperatie."
+          "why": "In week 2 is een vraag vaak in tien minuten beantwoord. Wacht je tot het project in de problemen zit, dan kost het iedereen dagen. Probeer het wel eerst zelf, want dan weet je precies wat je moet vragen."
         }
       ],
       "parts": [
@@ -1350,7 +1350,7 @@ export default {
             "De website van de klant, voor je eigen beste gok"
           ],
           "answer": "Iemand bij de klant die de organisatie kent",
-          "why": "Voor hoe hun organisatie werkt, is de klant de beste bron."
+          "why": "Op papier beslist misschien de directeur, maar in het echt vraagt die altijd eerst de fabrieksleider. Dat weet alleen iemand die er werkt. De website en een collega bij een andere klant kunnen je dat niet vertellen."
         },
         {
           "q": "Je project zit vast op iets waar jij weinig van weet. Je vraagt de klant: “Met wie zou jij hierover praten?” Waarom is dat een goede vraag?",
@@ -1486,7 +1486,7 @@ export default {
             "Klein uitproberen met een duidelijke meting, dan beslissen"
           ],
           "answer": "Klein uitproberen met een duidelijke meting, dan beslissen",
-          "why": "Een kleine test beantwoordt de vraag sneller en overtuigender dan nog meer discussie."
+          "why": "Laat twee planners de regel twee weken gebruiken en tel wat er verandert. Dat zegt meer dan nog een maand praten. Werkt hij niet, dan heb je maar bij twee mensen iets terug te draaien."
         }
       ],
       "parts": [
@@ -1592,7 +1592,7 @@ export default {
           ],
           "answer": "6 uur",
           "hint": "Houd na elke stap van je som de eenheid in de gaten.",
-          "why": "45 × 8 = 360 minuten; 360 / 60 = 6 uur."
+          "why": "45 belletjes van 8 minuten is 360 minuten, en dat is 6 uur. Zo’n sommetje laat zien of het de moeite waard is om er iets aan te doen."
         },
         {
           "q": "Je krijgt vier voorstellen voor verandering. Welk besluit verdient de traagste, meest zorgvuldige analyse?",
@@ -1615,7 +1615,7 @@ export default {
             "Aan het eind, samen met het team"
           ],
           "answer": "Voordat het experiment begint",
-          "why": "Achteraf beslissen nodigt iedereen uit om het resultaat op zijn eigen manier te lezen."
+          "why": "Weet je de uitslag al, dan vind je altijd wel een reden om hem goed te noemen. Spreek je vooraf af wat genoeg is, dan hoeft niemand er later over te discussiëren."
         },
         {
           "q": "Je team bij een netbeheerder probeert elke week een kleine verandering uit. Werkt het niet, dan draai je het terug. Waarmee doe je dat nooit?",
@@ -2121,7 +2121,7 @@ export default {
             "Omdat hij in een groep zijn gezicht moet redden"
           ],
           "answer": "Omdat hij in een groep zijn gezicht moet redden",
-          "why": "Alleen is hij eerlijker over wat hem tegenhoudt."
+          "why": "Waar anderen bij zijn, geeft hij niet graag toe dat hij ergens bang voor is. Met z’n tweeën vertelt hij eerder wat hem tegenhoudt. Daar kun je dan iets mee."
         },
         {
           "lintOk": "Het in het teamoverleg aankaarten is een gewone stap voor escaleren; de les zegt het hem eerst zelf te zeggen.",
@@ -2133,7 +2133,7 @@ export default {
             "Het in het teamoverleg aankaarten"
           ],
           "answer": "Hem zelf vertellen dat je dat gaat doen",
-          "why": "Escaleren zonder het hem te zeggen beschadigt het vertrouwen voorgoed."
+          "why": "Hij mag het van jou horen en niet van de sponsor. Misschien wil hij dan alsnog praten. Doe je het achter zijn rug om, dan werkt hij daarna nergens meer aan mee."
         },
         {
           "q": "Een planner zegt steeds “goed idee, maar nu even niet” en de nieuwe regel blijft liggen. Wat is dit meestal?",
@@ -2168,19 +2168,19 @@ export default {
           "why": "Wie het nut niet ziet, mist informatie. Wie bang is voor zijn naam, heeft niets aan cijfers: die maken hem juist zenuwachtig. En wie jou nog niet vertrouwt, verandert pas als hij een paar keer merkt dat je doet wat je zegt."
         },
         {
-          "q": "Welke reacties passen bij een blokkeerder die zich bedreigd voelt? Kies alle juiste antwoorden.",
+          "q": "Een afdelingshoofd houdt je project tegen. Hij is bang dat hij straks minder te zeggen heeft. Welke reacties helpen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Nog een presentatie met de voordelen",
-            "Luisteren naar wat de ander vreest",
-            "De ander in het overleg erop aanspreken",
-            "Vragen wat er moet veranderen om te steunen"
+            "Luisteren naar waar hij bang voor is",
+            "Hem in het overleg erop aanspreken",
+            "Vragen wat er moet veranderen, zodat hij mee kan doen"
           ],
           "answers": [
-            "Luisteren naar wat de ander vreest",
-            "Vragen wat er moet veranderen om te steunen"
+            "Luisteren naar waar hij bang voor is",
+            "Vragen wat er moet veranderen, zodat hij mee kan doen"
           ],
-          "why": "Wie zich bedreigd voelt, heeft meer aan gehoord worden dan aan meer uitleg, en een voorwaarde laat zien wat steun mogelijk maakt."
+          "why": "Hij kent de voordelen al, maar die nemen zijn angst niet weg. Luister je eerst, dan weet je waar het echt om gaat. Vraag je wat er nodig is, dan kan hij een voorwaarde noemen in plaats van nee zeggen."
         }
       ],
       "situation": {
@@ -2336,7 +2336,7 @@ export default {
       "recall": [
         {
           "lintOk": "Uitleggen hoe het kwam is de eerste reflex onder druk en voelt als verdedigen; de les vraagt tempo eruit, erkennen en terugbellen.",
-          "q": "Wat doe je als eerste als een klant flink druk zet?",
+          "q": "Een klant belt en eist dat je nu iets toezegt. Je kent de feiten nog niet. Wat doe je als eerste?",
           "options": [
             "Uitleggen waardoor de vertraging is ontstaan",
             "Beloven dat je je uiterste best doet om het te halen",
@@ -2356,7 +2356,7 @@ export default {
             "“Hoeveel mensen heb je hiervoor?”"
           ],
           "answer": "“Wat moet je maandag kunnen laten zien?”",
-          "why": "Achter een eis met een deadline zit vaak iets concreets dat iemand moet zien."
+          "why": "Misschien wil zijn baas maandag alleen een werkend voorbeeld zien. Dan hoeft de rest nog niet klaar te zijn. Vraag je waarom hij het niet eerder zei, dan gaat het gesprek over schuld."
         },
         {
           "lintOk": "Afwegingen binnen het team houden omdat daar de kennis zit is een geloofwaardige keuze; de les legt ze bij de stuurgroep.",
@@ -2379,7 +2379,7 @@ export default {
             "De klant vragen je partner niet te bellen"
           ],
           "answer": "Je partner eerst inlichten, met de feiten",
-          "why": "Je partner moet het van jou horen, met context, voordat de klant belt."
+          "why": "Hoort je partner het eerst van een boze klant, dan kent hij alleen dat verhaal. Weet hij wat er speelt, dan kan hij rustig antwoorden. De klant vragen om niet te bellen maakt het juist verdacht."
         },
         {
           "q": "Een klant wil maandag een volledige livegang. Welke aanpak past het best?",
@@ -2406,18 +2406,18 @@ export default {
       ],
       "practice": [
         {
-          "q": "Een klant belt boos en eist iets van je. Zet in volgorde wat je in het gesprek en daarna doet.",
+          "q": "Een klant belt boos en eist iets van je. Je weet nog niet of hij gelijk heeft. Zet in volgorde wat je in het gesprek en daarna doet.",
           "kind": "order",
           "items": [
             "De druk erkennen",
             "Zeggen wanneer je terugbelt en ophangen",
-            "De feiten opschrijven",
+            "Uitzoeken wat er klopt en de feiten opschrijven",
             "Opties met advies voorbereiden"
           ],
-          "why": "Eerst haal je het tempo eruit, dan gebruik je de tijd om feiten te ordenen, en pas daarna bouw je de opties waar je mee terugbelt."
+          "why": "Voelt de klant zich gehoord en weet hij wanneer je belt, dan kan hij ophangen. Daarna heb je rust om uit te zoeken wat er klopt. Pas met die feiten kun je opties bedenken die je ook kunt waarmaken."
         },
         {
-          "q": "Welke reacties passen bij klantdruk? Kies alle juiste antwoorden.",
+          "q": "Een klant zet je aan de telefoon onder druk: zijn bestuur wil dat alles volgende week klaar is. Welke reacties helpen je verder? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "“Ik hoor dat dit urgent is; ik bel je vanmiddag terug”",
@@ -2429,7 +2429,7 @@ export default {
             "“Ik hoor dat dit urgent is; ik bel je vanmiddag terug”",
             "“Wat heeft het bestuur nodig om door te gaan?”"
           ],
-          "why": "Erkennen met een terugbelmoment haalt de druk eruit, en vragen naar de behoefte laat zien wat er echt nodig is. Verdedigen of beloven niet."
+          "why": "Zeg je wanneer je terugbelt, dan weet hij dat je ermee bezig bent en heb jij tijd om na te denken. Vraag je wat het bestuur nodig heeft, dan blijkt soms dat een deel genoeg is. Jezelf verdedigen of alles beloven lost niets op."
         }
       ],
       "situation": {
@@ -2600,7 +2600,7 @@ export default {
             "Wie, wat, voor wanneer, en hoe je het ziet"
           ],
           "answer": "Wie, wat, voor wanneer, en hoe je het ziet",
-          "why": "Met naam, datum en een zichtbaar resultaat kan een vage ja zich niet meer verstoppen."
+          "why": "“Ja, dat regel ik” kan van alles betekenen. “Karin stuurt donderdag de lijst” kun je op donderdag nakijken. In de notulen zetten helpt pas als dat er allemaal bij staat."
         },
         {
           "lintOk": "Vragen of iemand het eens is levert het ja op dat later een stil veto wordt; dat onderscheid test de vraag.",
@@ -2881,7 +2881,7 @@ export default {
             "Bij de eerste persoon boven hen allebei"
           ],
           "answer": "Bij de eerste persoon boven hen allebei",
-          "why": "Alleen wie boven beide afdelingen staat, kan tussen hun doelen kiezen."
+          "why": "Die gaat over allebei de afdelingen en mag dus kiezen. De directeur met de meeste invloed gaat er misschien niet over, en dan voert een van de twee zijn besluit niet uit."
         },
         {
           "q": "De verkoop wordt beoordeeld op snelle levering, de fabriek op grote series. In je project botsen ze daardoor steeds opnieuw. Wat helpt het best om dat blijvend op te lossen?",
@@ -3118,7 +3118,7 @@ export default {
           "why": "16 / 2 = 8 gesprekken; 8 × 20 = 160 minuten, nog geen drie uur over het hele project."
         },
         {
-          "q": "Welke vraag aan de sponsor is het meest concreet?",
+          "q": "Je wilt dat je sponsor iets voor je project doet. Op welke vraag kan hij meteen ja of nee zeggen, zodat je weet waar je aan toe bent?",
           "options": [
             "“Kun je het project de komende weken wat meer steunen?”",
             "“Zeg je maandag in het overleg dat planners één dag per week vrij zijn?”",
@@ -3126,7 +3126,7 @@ export default {
             "“Wil je de voortgang van het team de komende tijd goed in de gaten houden?”"
           ],
           "answer": "“Zeg je maandag in het overleg dat planners één dag per week vrij zijn?”",
-          "why": "Wie, wat en wanneer zijn duidelijk; hij kan ja of nee zeggen."
+          "why": "Hier staat in wat hij zegt, waar en wanneer. Op maandag weet je of het gebeurd is. Op “kun je ons meer steunen?” zegt hij makkelijk ja, maar dan weet hij zelf niet wat hij moet doen."
         },
         {
           "q": "Wat is rugdekking door de sponsor?",
@@ -3263,7 +3263,7 @@ export default {
             "Een nieuwe, ervaren projectleider erbij halen"
           ],
           "answer": "Merken dat je vooruitgaat, ook in kleine stappen",
-          "why": "In haar dagboekonderzoek was vooruitgang in betekenisvol werk de sterkste factor voor een goede werkdag."
+          "why": "Zij liet mensen elke dag opschrijven hoe hun werk ging. Op goede dagen waren ze meestal een stukje verder gekomen met iets wat ze belangrijk vonden. Een uitje of bonus komt pas later, terwijl een kleine stap vandaag al kan."
         }
       ],
       "parts": [
@@ -3390,7 +3390,7 @@ export default {
             "Gekozen door de sponsor, niet door het team"
           ],
           "answer": "Klein, snel haalbaar, en voor het team belangrijk",
-          "why": "Het gaat om vooruitgang die de mensen zelf zien en belangrijk vinden."
+          "why": "Dan merkt het team binnen een paar dagen dat er iets beter gaat, en dat geeft zin in de volgende stap. Een stap die alleen de sponsor mooi vindt, doet dat niet. Is hij te makkelijk, dan voelt niemand vooruitgang."
         },
         {
           "q": "Een monteur moet drie keer per week wachten op gereedschap. Jij zorgt dat het voortaan klaarligt. Amabile en Kramer hebben een woord voor alles wat het werk zelf makkelijker maakt, zoals hulp, tijd en spullen. Welk woord is dat?",
@@ -3428,20 +3428,20 @@ export default {
       ],
       "practice": [
         {
-          "q": "Welke stappen zijn goede kleine successen voor een moe team? Kies alle juiste antwoorden.",
+          "q": "Een projectteam zit al weken vast en is moe. Het heeft kleine successen nodig: iets waaraan de mensen zelf merken dat hun werk vooruitgaat. Wat is zo’n succes? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een week zonder afzegging op het bord",
-            "Een obstakel dat mensen dagelijks hinderde, weg",
-            "Een mooie presentatie voor de stuurgroep",
+            "Een week waarin geen enkele klus werd afgezegd",
+            "Een obstakel weghalen waar mensen elke dag last van hadden",
+            "Een stuurgroep die tevreden is over je presentatie",
             "Een stap die het team zelf belangrijk vond"
           ],
           "answers": [
-            "Een week zonder afzegging op het bord",
-            "Een obstakel dat mensen dagelijks hinderde, weg",
+            "Een week waarin geen enkele klus werd afgezegd",
+            "Een obstakel weghalen waar mensen elke dag last van hadden",
             "Een stap die het team zelf belangrijk vond"
           ],
-          "why": "Een klein succes is zichtbaar, concreet en wordt door de mensen zelf als vooruitgang gezien, niet bedoeld om iemand te imponeren."
+          "why": "Hier merken de mensen zelf dat hun werk beter gaat. Een tevreden stuurgroep is prettig voor jou, maar maakt de dag van het team niet makkelijker."
         },
         {
           "q": "Je team is moe van een project dat niet opschiet. Elke ochtend sta je kort met het team bij het bord. Je wilt laten zien dat er iets verandert. Zet de stappen in volgorde.",
@@ -3620,7 +3620,7 @@ export default {
             "Het maakt het slechte nieuws voor de sponsor minder hard"
           ],
           "answer": "Het maakt de rest van de analyse geloofwaardig",
-          "why": "Als jij je eigen fouten noemt, vertrouwt de sponsor je kijk op de rest."
+          "why": "Zeg je bijvoorbeeld dat je zelf te laat aan de bel trok, dan ziet de sponsor dat je niet alleen naar anderen wijst. Dan gelooft hij ook de rest eerder. Het nieuws wordt er niet minder erg door."
         },
         {
           "q": "Je moet de sponsor vertellen dat het project niet te redden is zoals het loopt. Met wie praat je daarvóór?",
@@ -3888,7 +3888,7 @@ export default {
             "Een nieuwe einddatum met dezelfde aanpak als eerst"
           ],
           "answer": "Een paar weken werk met wekelijkse mijlpalen",
-          "why": "Kort en concreet: wat er in vier tot zes weken af moet, wie het doet en hoe je het elke week ziet."
+          "why": "Een vastgelopen team kan niet ver vooruitkijken. Met een paar weken en elke week iets wat af moet, zie je snel of het weer loopt. Alleen een nieuwe datum met dezelfde aanpak loopt opnieuw vast."
         },
         {
           "q": "Met MoSCoW sorteer je wensen in moet, zou moeten, zou kunnen en nu niet. Een sponsor zet bij elke wens “must have” (moet). Wat zegt dat over de planning?",

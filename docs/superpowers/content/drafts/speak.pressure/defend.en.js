@@ -366,7 +366,7 @@ export default {
       title: 'Give a point away',
       pre: [
         {
-          q: 'You propose that patients choose their lunch only that morning. Yvonne, head of the hospital kitchen: “Then I get the numbers later.” That is true, and you have a way to handle it. What do you do?',
+          q: 'You propose that patients choose their lunch only that morning. Yvonne, head of the hospital kitchen: “Then I get the numbers later.” That is true, and you have a way to handle it. You want her to keep thinking along with you. What do you do?',
           hint: 'She says something true. What happens to her trust if you talk around it?',
           options: [
             'You say “true” and tell her what you want to arrange for it',
@@ -468,7 +468,7 @@ export default {
           why: 'Ten minutes later is true but no problem, so you simply admit it. That everything gets eaten isn’t so: you saw the full trays. The medicine round can’t move, but your plan can. And about older patients you know nothing yet, so you find out.',
         },
         {
-          q: 'You counted on one hospital ward how many lunches come back. Now you want to try something new there for two weeks. Sander, the team lead, says: “You counted on one of the four wards.” That is so. What do you say?',
+          q: 'You counted on one hospital ward how many lunches come back. From Monday you want to try something new there for two weeks. Sander, the team lead, says: “You counted on one of the four wards.” That is so. What do you say?',
           hint: 'Does his point change anything about what you are asking for now?',
           options: [
             '“I’m sure a trial would show the same on the other wards.”',
@@ -477,7 +477,7 @@ export default {
             '“True. That’s why I’m starting small, two weeks on that one.”',
           ],
           answer: '“True. That’s why I’m starting small, two weeks on that one.”',
-          why: 'He is right, and you are also asking for just that one ward. You don’t know how things are on the other three, so don’t claim it. Counting there for a month first is needed once you want to bring it in everywhere.',
+          why: 'He is right, and you are also asking for just that one ward. You don’t know how things are on the other three, so don’t claim it. Counting there for a month first sounds careful, but it puts your trial on hold. It is needed once you want to bring it in everywhere.',
         },
         {
           q: 'Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Choose all the correct answers.',
@@ -509,7 +509,7 @@ export default {
           why: 'You have a week, so you can bring the answer with you. If you wait and someone raises it, they may decide before you know anything. If you only say that it may cost more, you make their doubt bigger without an answer.',
         },
         {
-          q: 'You propose that patients choose their lunch in the morning. Yvonne from the kitchen says she will then know the numbers later. You have just said: “That’s right, the kitchen hears the numbers later.” Which sentence do you best end with?',
+          q: 'You propose that patients choose their lunch in the morning. Yvonne from the kitchen says she will then know the numbers later. You have already said: “That’s right.” You want to give her something she can say yes to today. Which sentence do you best end with?',
           hint: 'What should she still have in mind afterwards: her point, or something else?',
           options: [
             '“So that’s certainly something we need to look at carefully.”',
@@ -518,7 +518,7 @@ export default {
             '“So I’d like to try two weeks, with your numbers in by ten.”',
           ],
           answer: '“So I’d like to try two weeks, with your numbers in by ten.”',
-          why: 'Your proposal is back, with her point built into it: she hears when she gets her numbers. “Look at carefully” ends on the objection. “Far too many lunches” repeats your reason and leaves her morning unsolved.',
+          why: 'Your proposal is back, with her point built in: she hears when she gets her numbers. “Look at carefully” ends on the objection, and “far too many lunches” doesn’t solve her morning. Asking how she would do it fits when you have no proposal yet. It is nothing she can say yes to today.',
         },
         {
           q: 'You want a trial in which patients choose their lunch on the day itself, not from a list a day earlier. Sander, the team lead, says: “That can’t be done for patients on a diet.” Put your answer in the right order.',
@@ -678,7 +678,7 @@ export default {
           why: 'You can check those three, and they change the reason for your advice: nobody is needed there, or it wasn’t the visitors. That Ingrid dislikes it says nothing about the bin. And a “good story” is not a fact yet.',
         },
         {
-          q: 'On Saturdays a lot of waste cardboard is rejected. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” She brings up nothing new. What do you do?',
+          q: 'You counted a lot of rejected waste cardboard on Saturdays. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” You want to move forward together. What do you do?',
           hint: 'Has anything changed about the problem, or about what is possible?',
           options: [
             'Give in: three times no from the regional manager is clear enough',

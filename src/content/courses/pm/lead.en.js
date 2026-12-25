@@ -394,7 +394,7 @@ export default {
           why: 'You may say that others agree if it is true. Here it is not, and if the manager knew that, they might choose differently. If they talk to one of those two later, they will not believe you next time either.',
         },
         {
-          q: 'Which check separates persuasion from manipulation?',
+          q: 'You want to persuade someone without manipulating them. Which question do you ask yourself to check that?',
           hint: 'Try each check on a message that works but tricks people. Which one would catch it?',
           options: [
             'Is it true, and would they agree if they knew what you were doing?',
@@ -403,7 +403,7 @@ export default {
             'Are you using one of Cialdini’s seven principles rather than a trick of your own?',
           ],
           answer: 'Is it true, and would they agree if they knew what you were doing?',
-          why: 'Speed, past success or using a named principle doesn’t make a tactic honest; truth and openness do.',
+          why: 'If they would be angry if they knew what you did, something is wrong. A trick can get a quick yes or have worked before, and still not be honest. You can use one of Cialdini’s principles with a lie too.',
         },
         {
           kind: 'match',
@@ -640,7 +640,7 @@ export default {
             'The people who are already in favour, because that is the quickest win',
           ],
           answer: 'The person with high influence who is still neutral and whom others listen to',
-          why: 'They are movable and they move others; supporters are already there and loud critics rarely turn first.',
+          why: 'He has not picked a side yet, so a good conversation can win him over. Then the people who listen to him follow. Those already in favour you have, and the loudest critic is usually not the first to turn.',
         },
         {
           q: 'Why do you talk to key people one-on-one before a group meeting?',
@@ -651,7 +651,7 @@ export default {
             'People rarely change position in public, and nobody likes surprises in front of peers',
           ],
           answer: 'People rarely change position in public, and nobody likes surprises in front of peers',
-          why: 'In a one-on-one they can ask questions and shape it; in a group they defend.',
+          why: 'If someone says in the group that he is against it, it is hard for him to go back on that. One on one he can name his doubts, and you can still adjust your plan. So you don’t do it to corner anyone.',
         },
         {
           q: 'You’re the youngest in the room. What builds credibility fastest?',
@@ -663,7 +663,7 @@ export default {
             'Agreeing with the most senior person so that they back you',
           ],
           answer: 'Precise numbers and doing what you said, when you said it',
-          why: 'Senior people judge on reliability and accuracy, which age doesn’t give you but work does.',
+          why: 'If your number is right and it is there on the day you named, they will trust you next time too. Difficult terms or well-known clients don’t yet show that they can count on you.',
         },
         {
           kind: 'all',
@@ -775,7 +775,7 @@ export default {
             'The view of the biggest customer, because it ultimately pays for the change',
           ],
           answer: 'The informal network: whom people go to for advice, and whom they trust',
-          why: 'Formal authority approves; the informal network decides whether people actually follow.',
+          why: 'The plant manager can say yes, while everyone first asks an experienced mechanic what he thinks. If you know who that is, you talk to him too. That is not in an organisation chart.',
         },
       ],
       parts: [
@@ -1141,7 +1141,7 @@ export default {
             'Add the two other points you noticed while you’re at it',
           ],
           answer: 'Ask a question about how they saw it, and listen',
-          why: 'Their view may change the picture, and it turns a verdict into a conversation.',
+          why: 'There may have been something you didn’t know, such as a phone call just before. You only hear that if you ask. If you give a solution at once, you may be solving the wrong thing.',
         },
         {
           q: 'What is the first step when giving feedback to a senior client?',
@@ -1152,7 +1152,7 @@ export default {
             'Put it in writing so there is a record',
           ],
           answer: 'Ask permission to share an observation',
-          why: 'Permission makes the senior person choose to listen, which lowers defensiveness.',
+          why: 'Ask, for example: “May I share something I noticed?” If he says yes, he will listen too. Three compliments first only make him suspicious, and an email with your manager in cc feels like a complaint.',
         },
         {
           q: 'A senior manager pushes back on your feedback: “That’s not how it went.” What do you do?',
@@ -1163,7 +1163,7 @@ export default {
             'Ask what they saw, and listen to their version',
           ],
           answer: 'Ask what they saw, and listen to their version',
-          why: 'Arguing the facts again makes it a contest; their view may give you information you missed.',
+          why: 'If you repeat the facts louder, it becomes a contest, and you won’t win it. If you ask what he saw, you may hear something new. Then you can calmly put your own observation next to it.',
         },
         {
           kind: 'match',
@@ -1675,7 +1675,7 @@ export default {
             'By stressing how valuable the conversation was and thanking them',
           ],
           answer: 'With a concrete agreement said out loud: who does what by when',
-          why: 'Without a spoken agreement both leave with a different version of what was decided.',
+          why: 'If you say nothing out loud, he may think you will talk to the shift lead, and you think he will. “You talk to him on Thursday, I will call you on Friday” leaves no doubt about that.',
         },
         {
           kind: 'all',
@@ -2028,7 +2028,7 @@ export default {
             'Say you understand their concern and propose a fix right away',
           ],
           answer: '“Hours you don’t have. What’s eating them right now?”',
-          why: 'Reflect, then ask: it lowers the heat and gets you the real problem before you answer.',
+          why: 'You repeat his own words, so he notices that you are listening. With your question you hear where it hurts. If you explain at once that the hours are right, or offer a solution, you answer something you don’t know yet.',
         },
       ],
       parts: [
@@ -2136,15 +2136,15 @@ export default {
         },
         {
           lintOk: 'A believable other reason against \'why\' questions; the lesson\'s reason is that they sound like blame.',
-          q: 'Why avoid “why” questions when emotions run high?',
+          q: 'A colleague is angry and tells you what went wrong. You ask on, but you avoid questions that start with “why”. What is wrong with such questions?',
           options: [
             'They are too vague; people don’t know what you want to hear',
-            'They sound like an accusation',
+            'They sound like an accusation, even if you don’t mean it',
             'They are closed questions with a yes or no answer',
             'They distract from what the conversation is about',
           ],
-          answer: 'They sound like an accusation',
-          why: '“Why did you…” invites a defence; “what made you…” invites an explanation.',
+          answer: 'They sound like an accusation, even if you don’t mean it',
+          why: '“Why did you do that?” sounds as if he was wrong, and then he starts defending himself. Better to ask: “What made you do that?” It is the same question, but then he simply tells you what was going on.',
         },
         {
           q: 'You ask a difficult question in a meeting and it stays quiet. People are still thinking. How long do you wait before you say something yourself again?',
@@ -2549,7 +2549,7 @@ export default {
             'Ask what was learned, because an unexpected result is information',
           ],
           answer: 'Ask what was learned, because an unexpected result is information',
-          why: 'An experiment that surprises you teaches more than one that confirms what you already thought.',
+          why: 'He expected it to go faster, and that was wrong. That is where the lesson is: what exactly happened? If you take over or choose something easier, he never finds out.',
         },
       ],
       parts: [
@@ -2812,7 +2812,7 @@ export default {
             'No: with no experience yet, they first need clear instruction',
           ],
           answer: 'No: with no experience yet, they first need clear instruction',
-          why: 'Questions help people think with what they know. With no experience yet, clear instruction comes first.',
+          why: 'To “what would you do now?” he has no answer yet. Show him and explain why. Once he has managed it himself, questions become useful. Letting him find out at a machine can be dangerous too.',
         },
       ],
       parts: [
@@ -2949,7 +2949,7 @@ export default {
             'Directing: stop them now, coach later',
           ],
           answer: 'Directing: stop them now, coach later',
-          why: 'When safety is at risk, you direct first; the learning conversation comes afterwards.',
+          why: 'With the guard open he can get hurt, so now you simply say: stop. Asking questions takes time you don’t have. Once the machine is safe, you discuss together how it happened.',
         },
         {
           kind: 'match',
@@ -3057,7 +3057,7 @@ export default {
       title: 'Leading yourself',
       pre: [
         {
-          q: 'Your heart is pounding just before a big presentation. Which approach worked better in the first experiments on this?',
+          q: 'Just before a big presentation your heart is pounding. In experiments from 2014 people did better with one of these approaches. Which one?',
           options: [
             'Telling yourself to calm down',
             'Skipping preparation so you don’t overthink',
@@ -3181,7 +3181,7 @@ export default {
             'Refer them to your manager, who knows more',
           ],
           answer: '“I don’t know yet. I’ll come back to you on Thursday.”',
-          why: 'It’s honest and comes with a commitment; bluffing gets found out.',
+          why: 'You admit that you don’t know, and he knows when he will hear it. If you really come back on Thursday, he trusts you more. He will remember a wrong guess much longer.',
         },
         {
           q: 'You have to present in a moment and feel your nerves rising. Which breathing pattern can help calm your heart rate?',
@@ -3195,7 +3195,7 @@ export default {
           why: 'A long exhale can engage the body’s calming system, and within a minute or two your heart rate may drop.',
         },
         {
-          q: 'What do you do first after a meeting that went badly?',
+          q: 'A meeting went badly and you keep going over it in your head. You want to learn from it. What do you do first?',
           options: [
             'Write down the facts, your part, and what you’d do differently',
             'Call the other person right away to talk it out',
@@ -3702,7 +3702,7 @@ export default {
           why: 'People who really stand behind a decision take on an action and do not start over next week. Heated discussion and critical questions are useful: they put the objection on the table before you choose.',
         },
         {
-          q: 'As an outsider, how do you get quiet team members to speak?',
+          q: 'You lead a meeting as an outsider and two people say nothing. You want to hear their opinion in this very meeting. What do you do?',
           options: [
             'Wait until they volunteer, so that nobody feels pushed',
             'Ask their manager to tell them to speak up',
@@ -3710,7 +3710,7 @@ export default {
             'Go round the table and let the quietest speak first',
           ],
           answer: 'Go round the table and let the quietest speak first',
-          why: 'Once senior people have spoken, others tend to agree; going first gives them room.',
+          why: 'Once the experienced people have spoken, the rest often just nod. If a quiet colleague goes first, you hear what he thinks himself. Everyone gets a turn, so nobody feels singled out.',
         },
         {
           q: 'Before a big improvement project starts you want to hear what is bothering the team. What does a premortem do?',
@@ -3721,7 +3721,7 @@ export default {
             'Assigns blame in advance, so nobody can dodge it later',
           ],
           answer: 'Brings doubts into the open by imagining the plan has already failed',
-          why: 'It makes voicing concerns the task, so nobody looks negative for raising them.',
+          why: 'If someone says “this will go wrong”, he seems a moaner. If you ask everyone why the project failed, that is exactly the task. So you hear the worries while you can still do something about them.',
         },
         {
           kind: 'match',
@@ -3977,7 +3977,7 @@ export default {
             '“That is a known issue; it’s already on the list.”',
           ],
           answer: '“Thanks for raising it. What do you see?”',
-          why: 'Appreciation plus a real question teaches the team that speaking up pays.',
+          why: 'He notices that it was good to speak up, and the others see that too. If you ask why he only says it now, everyone keeps quiet next time. “We already know that” makes the report pointless.',
         },
         {
           q: 'A team has a pleasant atmosphere, but nobody is really stretched. What is most likely to happen?',
@@ -3999,7 +3999,7 @@ export default {
             'No: honest mistakes are safe, knowingly breaking a rule is not',
           ],
           answer: 'No: honest mistakes are safe, knowingly breaking a rule is not',
-          why: 'A clear line between honest mistakes and blameworthy acts makes people safer, not less accountable.',
+          why: 'Someone who makes a mistake by accident and reports it is not punished. Someone who works without fall protection on purpose is held to account. If that difference is clear, people actually dare to name their mistakes.',
         },
         {
           kind: 'match',

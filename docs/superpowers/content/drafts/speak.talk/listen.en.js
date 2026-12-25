@@ -7,7 +7,7 @@ export default {
       title: 'Silence first, then sum up',
       pre: [
         {
-          q: 'A colleague tells you about an order that went wrong. After two sentences he goes quiet. You already have an idea how to solve it. What do you do?',
+          q: 'A colleague tells you in two sentences about an order that went wrong, and then goes quiet. You already have an idea, but you don’t know whether it fits. First you want to hear what matters to him in this. What do you do?',
           hint: 'How much of his story have you heard so far?',
           options: [
             'You give him your idea, so he is rid of it at once',
@@ -16,7 +16,7 @@ export default {
             'You wait a few counts, there may be something more to come',
           ],
           answer: 'You wait a few counts, there may be something more to come',
-          why: 'Two sentences are often just the beginning. Your idea may be good, but you don’t know yet whether it fits his problem. If you wait a moment, he will often go on by himself.',
+          why: 'Two sentences are often just the beginning. If you wait a moment, he will often go on by himself, and you hear what is bothering him. If you ask at once when the order came in, you choose what the talk is about. Your idea can still come after that.',
         },
       ],
       parts: [
@@ -139,7 +139,7 @@ export default {
           why: 'These three may well be true, but you added them yourself. Perhaps he does not want the old brushes at all, and finds the picking restful. If you want to know, ask him.',
         },
         {
-          q: 'You sum up: “You think the meeting is too long. Is that it?” Freek shakes his head. “The time is fine. I just never hear what happens with it.” What do you say?',
+          q: 'You sum up: “You think the meeting is too long. Is that it?” Freek shakes his head. “The time is fine. I just never hear what happens with it.” He didn’t say how he would like it. What do you say?',
           hint: 'He has just told you something new. What do you do with a piece like that?',
           options: [
             '“Sorry, I got that wrong. Tell me again right from the start.”',
@@ -151,7 +151,7 @@ export default {
           why: 'He corrected you, and you show that it has now arrived. A report may be a fine solution, but you do not know yet whether he wants paper or an answer. No need to start again: you have just heard the main thing.',
         },
         {
-          q: 'A colleague tells you about a customer. Halfway through you were thinking about your own schedule, so you did not hear the last part. He looks at you. What do you say?',
+          q: 'A colleague tells you about a customer. Halfway through you were thinking about your own schedule, so you did not hear the last part. He looks at you. You want to be able to help him with that customer later. What do you say?',
           hint: 'Which sentence can you say without guessing or pretending?',
           options: [
             '“I know the feeling. And how did it go on after that?”',
@@ -367,7 +367,7 @@ export default {
           why: 'Both sentences look from his seat, and you say nothing about the screen. “You’re right” you would not mean. That it is handy for new drivers is true, but then you defend the screen before he has finished.',
         },
         {
-          q: 'A colleague: “I asked for Friday off, for my daughter’s graduation. And there I am on the rota.” She throws her bag on the table. You have no say over the rota. What is the best first sentence?',
+          q: 'A colleague: “I asked for Friday off, for my daughter’s graduation. And there I am on the rota.” She throws her bag on the table. You have no say over the rota. You want her to notice that you take in what she says. What is the best first sentence?',
           kind: 'best',
           hint: 'One sentence says what happened. Which one also says why that bag landed so hard?',
           options: [
@@ -522,7 +522,7 @@ export default {
           why: 'His arms are always like that, so there is nothing to read there. The jokes are different. What it means, you do not know yet: angry with you is just one of the possibilities. That is why you ask.',
         },
         {
-          q: 'You tell a team leader about your plan for a shared schedule. He takes a pen. “Who is going to keep it up to date?” It is his first question. You know the answer. What do you say?',
+          q: 'You tell a team leader about your plan for a shared schedule. He takes a pen. “Who is going to keep it up to date?” It is his first question. You know the answer. Otherwise he just sounds curious. What do you say?',
           hint: 'What do you hear here, apart from a question?',
           options: [
             '“The planner. He goes through it every Friday.”',
@@ -560,7 +560,7 @@ export default {
           why: 'First the stand-in, then the silence, then “twenty years”. Getting used to it is a real worry with labels, but then he would not have gone quiet at that stand-in. It is still a hunch. So ask: “Does it play a part that soon everyone can do it?”',
         },
         {
-          q: 'A meeting with six people. You ask a colleague about her part of the plan. “I’ve got other things on my mind at home right now.” She looks at her hands. Her part can wait until tomorrow. What do you say?',
+          q: 'A meeting with six people. You ask a colleague about her part of the plan. “I’ve got other things on my mind at home right now.” She looks at her hands. Her part can wait until tomorrow. You don’t want to embarrass her. What do you say?',
           hint: 'Who is sitting at the table?',
           options: [
             '“That sounds tough. Do you want to tell us what’s going on at home?”',
@@ -572,7 +572,7 @@ export default {
           why: 'She can carry on without explaining anything, and later she chooses what she tells. “Do you want to tell us what’s going on?” is kindly meant, but now five others are waiting for the answer. Then it is quite hard to say no.',
         },
         {
-          q: 'You suggest that mechanics write their mistakes on a list, to learn from them. One mechanic says: “Then soon everyone will know it was me.” Who may read the list is not up to you. What can you say? Select all that apply.',
+          q: 'You suggest that mechanics write their mistakes on a list, to learn from them. One mechanic says: “Then soon everyone will know it was me.” Who may read the list is not up to you. Which sentences take his worry seriously and stay honest? Select all that apply.',
           kind: 'all',
           hint: 'First cross out what you cannot live up to.',
           options: [
@@ -580,14 +580,14 @@ export default {
             '“Nothing will be done with it. I promise you that.”',
             '“Who do you think should not read it?”',
             '“What happened the last time someone wrote something down?”',
-            '“Everyone writes down something wrong now and then, right?”',
+            '“Mistakes do get made now and then, don’t they?”',
           ],
           answers: [
             '“You don’t want it to be used against you later.”',
             '“Who do you think should not read it?”',
             '“What happened the last time someone wrote something down?”',
           ],
-          why: 'You show that you understand his worry, or you ask where it comes from. Promising that nothing will be done with it sounds nicest, but that is not up to you. That everyone gets something wrong now and then is true, but it doesn’t take his worry away.',
+          why: 'You show that you understand his worry, or you ask where it comes from. Promising that nothing will be done with it sounds nicest, but that is not up to you. “Mistakes do get made now and then” is true, but it doesn’t take his worry away.',
         },
       ],
       practice: [
@@ -604,7 +604,7 @@ export default {
           why: 'First see what it is, and then answer. Most misunderstandings here are the wrong way round: an explanation for someone who is angry, and a deep talk for someone who just wanted to know about spare engines.',
         },
         {
-          q: 'It is 28 degrees, and your friend won’t come to the beach. First it was too far, but you are driving. Then he had no towel, but you have two. “And where do we park?” What do you say?',
+          q: 'It is 28 degrees, and your friend won’t come to the beach. First it was too far, but you are driving. Then he had no towel, but you have two. “And where do we park?” You want to know what is really behind it. What do you say?',
           hint: 'How many more towels do you have to buy?',
           options: [
             '“I know a street there with plenty of space.”',
@@ -614,7 +614,7 @@ export default {
           ],
           answer: '“Suppose we’re lying there. What would spoil it?”',
           lintOk: 'a light case outside work; the train answers his next objection',
-          why: 'The car, the towel and the parking were not the point. Perhaps he burns within ten minutes. Perhaps his ex is lying there too. With the train you solve objection three and get objection four.',
+          why: 'He keeps coming up with a new objection, so you haven’t heard the real one yet. If you imagine the practical things away, he has to say what is left. Perhaps he burns within ten minutes. Perhaps his ex is lying there. With the train you solve objection three and get objection four.',
         },
       ],
       situation: {
@@ -731,7 +731,7 @@ export default {
       said: 'What you may hear afterwards, over coffee: “What I didn’t say just now…”',
       recall: [
         {
-          q: 'Loes asks whether people like the new trolleys. Five say yes. A picker who normally talks first rolls his trolley back and forth a little and says nothing. You have ten minutes on the floor later. What do you do?',
+          q: 'Loes asks whether people like the new trolleys. Five say yes. A picker who normally talks first rolls his trolley back and forth a little and says nothing. You have ten minutes on the floor later. You want to know what he thinks of the trolley. What do you do?',
           hint: 'What is different about him from other days?',
           options: [
             'You tell Loes that he doesn’t think much of the new trolleys',
@@ -755,7 +755,7 @@ export default {
           why: 'There is time, so he can hear it calmly and put it right himself. Saying it now is right if the decision is taken today. Asking the group looks proper, but everyone knows who chose the week, so you mostly hear “sure”. In the minutes he reads past it.',
         },
         {
-          q: 'A crew discusses why parcels leave too late. It keeps being about the lift. You saw that the four o’clock count costs an hour every day, and nobody mentions it. None of the people there came up with that count. What do you say?',
+          q: 'A crew discusses why parcels leave too late. It keeps being about the lift. You saw that the four o’clock count costs an hour every day, and nobody mentions it. You want them to look at it together, without blaming anyone. What do you say?',
           hint: 'With which sentence can someone simply pick it up?',
           options: [
             '“Why is it that nobody here brings up that four o’clock count?”',

@@ -16,7 +16,7 @@ export default {
             'That it most often took 20 days to finish',
           ],
           answer: 'Little: it may have taken far less or far more time',
-          why: 'An average says something about the whole group together. You cannot see from it how the single cases lie.',
+          why: 'Perhaps one repair took 2 days and another 38: the average is still 20. So the number doesn’t tell you how long one repair takes, nor how often 20 days occurs.',
         },
       ],
       parts: [

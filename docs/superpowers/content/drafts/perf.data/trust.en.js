@@ -415,10 +415,10 @@ export default {
           why: 'The number sets the order wrong and cannot be repaired. A footnote does not change what people do with it.',
         },
         {
-          q: 'Short stops are not entered and the number goes on the board anyway. Which caveat helps the reader most?',
+          q: 'The board will show how many hours the line stood still this week. Nobody enters the short stops. Which sentence do you put next to the number, so that the reader understands it correctly?',
           options: ['The data on downtime may be inaccurate in some respects', 'People are working hard at the moment on the entering of short stops', 'Short stops are missing, so the real downtime is higher than this', 'The number comes from the fault system, extract of Monday'],
           answer: 'Short stops are missing, so the real downtime is higher than this',
-          why: 'That sentence says what is missing and which way it leans. The other three do not say how to read the number.',
+          why: 'The reader now knows what is missing and that the real downtime is higher. That there are “inaccuracies”, or that people are working hard on it, doesn’t help: he still doesn’t know whether the number is too high or too low.',
         },
         {
           q: 'An engineer measures a part. One dimension is 0.1 millimetres inside the limit. If it is really bigger than that limit, the part has to be rejected. Which question do you ask the engineer?',
@@ -430,7 +430,7 @@ export default {
           q: 'A supplier shows 99 percent on time and you have to decide whether you can build on it. Which question gets you furthest?',
           options: ['How many deliveries is this year’s number based on?', 'Do you count in the same way from month to month?', 'Who on your side calculated and checked the percentage?', 'What is counted, and which deliveries are left out?'],
           answer: 'What is counted, and which deliveries are left out?',
-          why: 'What falls outside the count can explain a high percentage. The total, the months and who calculated say nothing about that.',
+          why: 'Perhaps deliveries that were moved on request don’t count, or only complete orders do. Then 99 percent says little about what you will get. The number of deliveries and who calculated it are good to know too, but they don’t reveal such an exception.',
         },
       ],
       practice: [

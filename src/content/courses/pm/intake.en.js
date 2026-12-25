@@ -15,7 +15,7 @@ export default {
             'The goal that has to become measurably different',
           ],
           answer: 'A solution they have already chosen',
-          why: 'A planning tool is a means: a solution already picked. The problem is the cause underneath and the goal is the measurable difference; you first look for what the tool is meant to fix.',
+          why: 'She names something to buy straight away, so she has already chosen. You don’t know yet why the planning goes wrong. Perhaps the material arrives late, and then a new tool won’t help. So first ask what she wants to solve with it.',
         },
       ],
       parts: [
@@ -166,7 +166,7 @@ export default {
             'To convince the sponsor that a project is needed',
           ],
           answer: 'To know the size and weigh the problem against the effort',
-          why: 'A problem without a size cannot be prioritised or weighed against a project. It is not about your rate, blame or persuading: it is a sum that shows whether it is worth it.',
+          why: 'If it costs €200,000 a year, a project may cost something. If it is €5,000, you had better do something else. So it may also turn out that no project is needed, and you honestly want to know that.',
         },
         {
           q: 'The OEE of a production line is 58%. So the line makes just 58% of the good products it could make. The rest is lost in four ways. Match each loss to what happens.',
@@ -415,7 +415,7 @@ export default {
             '“That sounds quite frustrating for your team.”',
           ],
           answers: ['“So if I understand correctly, the line mostly waits for material?”', '“That sounds quite frustrating for your team.”'],
-          why: 'Paraphrasing gives the core back and reflecting names the feeling. Sharing your own experience is another step, and asking for a report pulls him out of his story.',
+          why: 'In one sentence you repeat in your own words what he said (paraphrasing), in the other you name the feeling you hear (reflecting). That way he notices that you listen. If you start about your previous client, it is about you.',
         },
       ],
       situation: {
@@ -478,7 +478,7 @@ export default {
             'Line 2 is performing badly this year and management thinks the daily plan really has to improve',
           ],
           answer: 'In May line 2 missed the daily plan on 8 of 20 working days; last year it was 2 of 20',
-          why: 'Only the sentence with 8 of 20 working days says what, where, when and how much, with a comparison. The others hold a cause (training), a solution (system) or a judgement without a number.',
+          why: 'Everyone can check 8 out of 20 days, and you can see that it went better last year. “Performs badly” can mean something different to everyone. And if you name the night shift or a system, nobody looks for another cause any more.',
         },
       ],
       parts: [
@@ -637,7 +637,7 @@ export default {
             '“Scrap is high because of the night shift.”',
             '“We must check the contractors more strictly.”',
           ],
-          why: 'A missing dashboard and stricter checks are solutions, and “because of the night shift” is a cause. The two sentences with counts and a time only describe what goes wrong.',
+          why: '“There is no dashboard” sounds like a problem, but really you are saying: buy a dashboard. If you say “because of the night shift”, the culprit is already fixed. Sentences that only count what went wrong leave open why.',
         },
         {
           q: 'Something goes wrong on a production line and you find out what is going on. Match each tool to what you do with it.',
@@ -847,7 +847,7 @@ export default {
           why: 'A good request says which data, over which period and when you need it. And you know beforehand what would knock your hunch down: if less than 15% comes from material, you look elsewhere. The other requests are too broad, too vague or steer the answer.',
         },
         {
-          q: 'Which statements about working with a hypothesis are true? Select all that apply.',
+          q: 'A hypothesis is a hunch you still have to check, for example: “The line mostly stops because of changeovers.” Which statements about working with a hypothesis are right? Select all that apply.',
           kind: 'all',
           options: [
             'You collect data and pick a hunch afterwards',
@@ -856,7 +856,7 @@ export default {
             'You test it with data and let the data decide',
           ],
           answers: ['You start with it right after the intake, before the data is in', 'You test it with data and let the data decide'],
-          why: 'A hypothesis gives direction early and data confirms or disproves it. Collecting all data first takes months, and the client does not have to confirm it.',
+          why: 'With a hunch you know which figures to ask for. Without one you collect everything for months. If the client says it is right, that is no proof yet: he can be mistaken too. The figures decide.',
         },
         {
           q: 'You have a hunch why a line stops so often, and you want to check it with data. In which order do you work?',
@@ -1035,7 +1035,7 @@ export default {
             'The director of customer connections, who owns the budget and the result and can decide',
           ],
           answer: 'The director of customer connections, who owns the budget and the result and can decide',
-          why: 'The sponsor owns the budget and the result and can decide. The head of work preparation is the process owner; whoever raised the idea or feels most trouble is not the sponsor for that reason.',
+          why: 'Only the director can say: here is the money, and this is how we will do it. The head of work preparation runs the process every day and is the process owner. You also need those who suffer from it or had the idea, but they don’t decide.',
         },
         {
           q: 'An IT specialist manages the planning system. He can slow your project a lot, but almost nothing changes in his own work. How do you involve him?',
@@ -1158,7 +1158,7 @@ export default {
             'Presenting the baseline and the roles to the team leads',
           ],
           answer: 'Fixing a nuisance they named themselves, such as a missing wrench',
-          why: 'A quick win that comes from the people themselves shows you do what you say. Plans, kick-offs and benchmarks are useful, but they fix nothing the operators feel daily.',
+          why: 'An operator who has been looking for a wrench for months notices tomorrow that something is changing. Then he also believes you when you come with something bigger. A presentation is useful, but he has seen those before.',
         },
       ],
       parts: [
@@ -1274,7 +1274,7 @@ export default {
             '“Right, I don’t know it as you do. What went wrong in 2019?”',
           ],
           answer: '“Right, I don’t know it as you do. What went wrong in 2019?”',
-          why: 'That history tells you what to avoid, and you acknowledge that he knows the process better. The other answers wave his experience away.',
+          why: 'He was there and you weren’t, so he knows why it went wrong then. Perhaps you can avoid the same mistake. If you say it is different now, he thinks: that is what they said in 2019 too.',
         },
         {
           q: 'The label printer on the night shift jams and costs 18 minutes per shift; the other two shifts have a good one. The line runs 5 days a week, 40 working weeks a year. How many hours a year are lost?',
@@ -1308,7 +1308,7 @@ export default {
             'Come back to a commitment within a week, even if the answer is no',
           ],
           answers: ['Write down a commitment, however small', 'Come back to a commitment within a week, even if the answer is no'],
-          why: 'Trust comes from small promises that were kept, bad news included. A long kick-off is not needed and waiting until the sponsor asks leaves the team in the dark.',
+          why: 'If you write something down, you don’t forget it. And if you come back with “it won’t work, there is no money”, the crew knows you really asked. If they hear nothing, nobody will ask you anything again.',
         },
         {
           q: 'Match each meeting to what it is.',
@@ -1510,7 +1510,7 @@ export default {
             'Recontract: discuss what zero operators means for goal and date',
           ],
           answer: 'Recontract: discuss what zero operators means for goal and date',
-          why: 'When circumstances change, recontracting is normal: renew the agreement with the consequences for goal and date. Holding the end date and assigning blame does not close the gap.',
+          why: 'Without operators the diagnosis won’t be done in time, so the old agreement no longer holds. Let the sponsor choose: free up people again, look into less or finish later. If you only point out his mistake, you still have nobody.',
         },
         {
           q: 'A fellow consultant says: “I’ll just take it all on myself, then the client doesn’t need to do anything.” Which risk do you name?',
@@ -1940,7 +1940,7 @@ export default {
             'Build a dashboard that makes scrap on the two filling lines visible weekly',
           ],
           answer: 'Bring scrap on the two filling lines from 3.2% to 2.0% by the end of Q2, measured in the scrap report',
-          why: 'A strong goal sentence has a baseline (3.2%), a target (2.0%), a date and a measure. “Considerably” is a wish, a target of zero may motivate but is not believed, and a dashboard is a solution.',
+          why: 'At the end of Q2 you look in the report: is it 2.0% or not? With “reduce considerably” you can’t check that. Hardly anyone reaches zero scrap, so the team soon gives up. And a dashboard doesn’t make the scrap any lower.',
         },
         {
           q: 'Midway through the project the plant manager asks: “While you are at it, could you also look at line 2?” Why was it good that you had written down what is out of scope?',
@@ -1974,7 +1974,7 @@ export default {
             'Measure for two weeks as the first deliverable, before you promise a goal',
           ],
           answer: 'Measure for two weeks as the first deliverable, before you promise a goal',
-          why: 'Without a measured starting value every result gets disputed. If the data does not exist, measuring for two weeks is your first deliverable; an estimate or a benchmark from another plant is not a baseline.',
+          why: 'If it is really 10 hours, your gain will look like only 2 hours later, or there will be a fight about the start. Two weeks of measuring prevents that. Another factory has other machines, so its number says nothing about this line.',
         },
         {
           q: 'Your project must shorten the downtime on line 3. What is not needed for that goes on an “out of scope” list, so that nobody counts on it later. What belongs on that list? Select all that apply.',
@@ -2055,7 +2055,7 @@ export default {
             'So it is fixed what the project delivers, within which limits and who does what',
           ],
           answer: 'So it is fixed what the project delivers, within which limits and who does what',
-          why: 'The charter is the agreement everyone can point back to: goal, scope, deliverables, milestones and roles on one page. Covering yourself, an annual budget and a risk register are other documents with other aims.',
+          why: 'If someone asks for something extra in two months, you look at that one page together: is this part of it? Everyone also knows who does what. If you use it to cover yourself, nobody reads it as a shared agreement any more.',
         },
       ],
       parts: [
@@ -2166,7 +2166,7 @@ export default {
             'The full task plan through to the roll-out, with a date and owner per task',
           ],
           answer: 'A short plan: process map, data plan and baseline, each with a date and an owner',
-          why: 'Define already holds a short plan for what you deliver in Measure. Causes belong to Analyse, solutions and the full plan to Improve, once you know which way you are going.',
+          why: 'You already know how you are going to measure, so you can plan that. What causes the problem you only know after the analysis, and what helps against it later still. If you write that in now, you write down what you think and not what you know.',
         },
         {
           q: 'A consultant works 10 weeks, 1.5 days a week, at €1,050 a day. The agency also invoices €800 travel costs, separately. What does the consultant’s time cost?',
@@ -2213,7 +2213,7 @@ export default {
             'It fits on one A4 and can hang on the wall as an agreement',
           ],
           answers: ['It officially starts the project and gives the project manager authority', 'It fits on one A4 and can hang on the wall as an agreement'],
-          why: 'The charter officially starts the project and fits on one A4 so that everyone knows it. Nobody reads ten pages, and without the sponsor there is no start.',
+          why: 'With this one page you may start, and everyone knows that you are the project leader. If it hangs on the wall, people look at it again. Nobody reads ten pages, and if you write it alone, it isn’t the sponsor’s agreement.',
         },
         {
           q: 'You start a project and use three things to keep it on track. Match each thing to what it is.',
@@ -2281,13 +2281,13 @@ export default {
         {
           q: 'A team has been arguing for an hour about where “the order process” starts. What helps most?',
           options: [
-            'Agree the start and end, with who supplies into it and who receives the result',
+            'Agree the start and end, who supplies it and who gets the result',
             'First map the processes of the whole company in detail',
             'Let the sponsor decide where it starts without consultation',
             'Park the topic until the pilot shows where it really sits',
           ],
-          answer: 'Agree the start and end, with who supplies into it and who receives the result',
-          why: 'The gain of a SIPOC is that everyone talks about the same boundaries: where the process starts and ends, who supplies and who receives. Drawing everything in detail takes weeks and does not settle the argument.',
+          answer: 'Agree the start and end, who supplies it and who gets the result',
+          why: 'One starts at the client who calls, the other at the planning. Then they are talking about two different things. If you agree on start and end, you also know who supplies something and who waits for the result. A SIPOC is a handy sheet for that.',
         },
       ],
       parts: [
@@ -2743,7 +2743,7 @@ export default {
             'You need the OEE added before you can work out the payback period',
           ],
           answer: 'It pays for itself in about a year',
-          why: 'Payback period is the one-off cost divided by the benefits per month: 30,000 / 2,500 = 12 months. Six months or two years is another number; for the sum you do not need the OEE.',
+          why: 'Every month €2,500 comes back. After 12 months that is €30,000, and then you have your money back. After that you really earn from it. OEE says how well a machine runs, but you don’t need it for this sum.',
         },
       ],
       parts: [
@@ -2859,7 +2859,7 @@ export default {
             'When the controller puts the hours on the profit and loss account',
           ],
           answer: 'When the factory can also sell the extra production hours',
-          why: 'Less downtime only earns money if you can sell the hours it frees up; otherwise it is capacity, not euros. Whether downtime ends below five percent, whether it pays back fast or whether the controller books the hours says nothing about that.',
+          why: 'If the machine runs four hours longer but nobody buys the extra products, they sit in the warehouse. Then you have spare capacity, not money. That a controller writes it down doesn’t change that.',
         },
         {
           q: 'A project saves 3 hours of downtime a week. The factory can sell the extra products. An hour of production brings in €1,200 of revenue, and after material and other extra costs €450 of that is left. What are the benefits over 44 production weeks?',
@@ -2888,7 +2888,7 @@ export default {
           kind: 'all',
           options: ['What the project yields', 'Which shift likes the project', 'How certain costs and benefits are', 'What the project costs'],
           answers: ['What the project yields', 'How certain costs and benefits are', 'What the project costs'],
-          why: 'A business case puts costs, benefits and certainty side by side. What a shift likes does not count in the sum.',
+          why: 'The sponsor wants to know whether he gets his money back, and how sure that is. If the benefits are a guess, he has to see that. Whether a crew likes it matters for the introduction, but not for this sum.',
         },
         {
           q: 'You add up what a project costs. What kind of costs are these?',
@@ -2920,7 +2920,7 @@ export default {
             'The controller approves benefits from one source',
           ],
           answer: 'The two benefits come from the same hours, so you count them twice',
-          why: 'Less downtime and more output are two sides of the same hour. Adding them makes the project look better than it is.',
+          why: 'The machine runs an hour longer, and in that hour you make more. That is one benefit with two names. If you count it twice, the project looks twice as good, and a controller sees that at once.',
         },
       ],
       practice: [
@@ -2933,7 +2933,7 @@ export default {
             'A report of twenty pages with the possible effects',
           ],
           answer: 'A sum in euros: what it costs, what it yields and how certain that is',
-          why: 'The sponsor wants to see the business case: a short sum with costs, benefits and certainty. A vague answer or a thick report does not help him decide.',
+          why: 'Say, for example: “It costs €30,000, brings in about €30,000 a year, and I am fairly sure of the latter.” Then he can choose. If you wait until after the pilot, he has to decide without knowing what about.',
         },
         {
           q: 'A business case says a project brings in €50,000 a year. You wonder whether the company will really see that money. Which question helps you most?',
@@ -3003,7 +3003,7 @@ export default {
             'With the firm’s method and how it has worked before',
           ],
           answer: 'With the client’s situation and problem, in their own words',
-          why: 'After the first page the client must know you understand his problem. CVs, price and method are about you; they come later, after his own story is given back.',
+          why: 'If he reads his own problem in the first line, he reads on. Who you are and how you work he only wants to know after that. If you start with the price, he sees an amount and doesn’t know yet what for.',
         },
       ],
       parts: [
@@ -3135,13 +3135,13 @@ export default {
         {
           q: 'A client hesitates over a large proposal of 20 consulting days. What do you add?',
           options: [
-            'A small variant with just the diagnosis, next to the large one',
+            'A small version: just the diagnosis, next to the large one',
             'A 10% discount if he signs within a week',
             'A second proposal from a fellow firm for comparison',
             'An extra page with references from earlier clients',
           ],
-          answer: 'A small variant with just the diagnosis, next to the large one',
-          why: 'With a small and a large variant the client’s question becomes not “yes or no?” but “which?”. A discount, a competitor or references do not turn the hesitation into a choice.',
+          answer: 'A small version: just the diagnosis, next to the large one',
+          why: 'He says yes more easily to something small, and after the diagnosis he knows whether he trusts you. He now chooses between small and large, instead of between yes and no. With a discount it is still a large proposal.',
         },
         {
           q: 'What must a client know after the first page of your proposal? Select all that apply.',
@@ -3213,7 +3213,7 @@ export default {
             'Good results, because the sponsor frees people once it is running',
           ],
           answer: 'A report that reads well, but no lasting change',
-          why: 'No time from their people is a red flag: the result becomes a report without lasting change, with your name on it. Faster or cheaper is an illusion; freeing people up rarely comes afterwards.',
+          why: 'Nobody at the client thought along, so later nobody knows how to keep it going. People seldom become available later. So ask for them before the start, or don’t begin.',
         },
       ],
       parts: [
@@ -3320,7 +3320,7 @@ export default {
             'The deadline is six months away and was set after a first look at the data',
           ],
           answer: 'Nobody on the client side can decide whether people are freed up',
-          why: 'Without someone who can decide on people and resources the project stalls, however good the plan. Scepticism, Excel data and a deadline are awkward but workable; a missing sponsor is not.',
+          why: 'If nobody can free up people, you are alone after a week. You can clean up messy data, and you can convince a client who first wants a trial with good work. So first find someone who is allowed to decide.',
         },
         {
           kind: 'best',
@@ -3371,7 +3371,7 @@ export default {
             'Some departments are left out of the interviews',
             'People avoid the question of what they will do with the result',
           ],
-          why: 'A fixed conclusion, a skipped department and an avoided question are the traces of a reason other than the stated one. Sending data on time says nothing about this.',
+          why: 'If you may not talk to one department, perhaps someone doesn’t want you to hear something. If the outcome is already fixed, they only want a signature. Ask about it calmly. One signal can be chance, three hardly.',
         },
         {
           q: 'A team leader wants to bring in a new handover form on all shifts on Monday, without a trial. You find that too risky and say three things. Put them in a good order.',
@@ -3592,7 +3592,7 @@ export default {
             'What if the project starts two months later?',
             'At what setback does the project become a bad idea?',
           ],
-          why: 'A sensitivity analysis shifts assumptions, such as lower benefits or a later start, and looks for the setback at which the project tips. The number of consultant visits is not an assumption of the sum.',
+          why: 'You keep changing one thing: lower benefits, a later start. That way you see how much may go wrong before the project loses money. How often the consultant drops by doesn’t change the sum.',
         },
         {
           q: 'You are not sure how much a project will bring in. So you make three estimates: low, expected and high. What does each estimate mean?',
@@ -3613,7 +3613,7 @@ export default {
             'Say that the outcome therefore depends mainly on those benefits',
             'Propose to start small and measure',
           ],
-          why: 'First the number for the bad case, then what it means, then what is decisive, and last a small step that removes the uncertainty.',
+          why: 'The director asked for a number, so you work that out first and name it at once. Then he also understands why the benefits matter so much. With a small trial you can then really measure them, before he pays for everything.',
         },
       ],
       situation: {

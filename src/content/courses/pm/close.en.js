@@ -1250,14 +1250,14 @@ export default {
           "why": "Open items with an owner in the line organisation close the project without losing the loose ends. Waiting for perfect leaves the last 10% hanging for months."
         },
         {
-          "q": "Just before sign-off the client comes with a new wish. What do you say?",
+          "q": "Your project is finished. The client is about to sign that they accept the result, but just before that comes with a new wish. What do you say?",
           "options": [
             "“Fine, we’ll fit it in before sign-off, so you sign with everything in it, wish included.”",
             "“That wish is nice, but what gets signed is what we agreed up front, so we won’t take that on.”",
-            "“Let’s test it against the agreed criteria; this wish goes on the list for the line or a follow-on.”",
+            "“Let’s first test what we agreed. We’ll put this wish on the list for afterwards, with an owner.”",
             "“Then I suggest we postpone the sign-off by a month and go through the criteria again with you and your team.”"
           ],
-          "answer": "“Let’s test it against the agreed criteria; this wish goes on the list for the line or a follow-on.”",
+          "answer": "“Let’s first test what we agreed. We’ll put this wish on the list for afterwards, with an owner.”",
           "why": "You keep to the agreement and still take the wish seriously: it gets an owner on the list. Adding it moves the end date; rejecting it leaves the client with their wish."
         },
         {
@@ -1471,7 +1471,7 @@ export default {
             "Because the final report is ready when the team’s hours are fixed"
           ],
           "answer": "So nobody books hours on it for work the project no longer ordered",
-          "why": "An open time code attracts hours for work that is no longer a project, and then the final settlement no longer matches."
+          "why": "There is always someone who quickly answers one more question and books it on the old code. Then work was done that nobody pays for, and the final account is no longer right. If the code is closed, that shows at once."
         },
         {
           "q": "You are finishing a project and the line must be able to check in a year how things were measured. Where do you keep the project archive?",
@@ -2207,7 +2207,7 @@ export default {
             "“The planners should be involved earlier in the design next time.”"
           ],
           "answer": "“The test environment is booked in week 1 of the next rollout; owner: the test team leader.”",
-          "why": "It is concrete, has an owner and a moment when it is used. The other three are wishes without an owner or a moment."
+          "why": "Here someone knows what to do and when. With the other three everyone nods, but nobody feels addressed. In six months it will go the same way again."
         },
         {
           "q": "You lead a retrospective with the client’s team. You notice that nobody dares to say what they did wrong themselves. What is the best thing to do as leader of the conversation?",
@@ -2229,7 +2229,7 @@ export default {
             "People think better when they have been silent for a quarter of an hour first"
           ],
           "answer": "So the quiet voices count and not just the first one who speaks",
-          "why": "Writing first collects everyone’s view before the group pulls toward one story."
+          "why": "If the first speaker says it was all down to IT, the others soon carry on about that. If everyone has already written their own notes, the other stories come to the table too."
         },
         {
           "q": "The retro is turning into a blame session. What do you say?",
@@ -2240,7 +2240,7 @@ export default {
             "“Agreed, that was a failure, let’s write down honestly what went wrong.”"
           ],
           "answer": "“Let’s look at what made it hard, not at who did it.”",
-          "why": "It steers back to causes, and that is where the learning is. Naming someone makes the next speaker careful."
+          "why": "If the group points at someone, the next person will say nothing about his own mistake. If you ask what made it hard, you hear for example that the instruction came too late. You can do something about that next time."
         },
         {
           "q": "You organise the retrospective at the end of a project. Who do you invite?",
@@ -2343,7 +2343,7 @@ export default {
             "“What is one thing I should keep doing and one thing I should do differently?”"
           ],
           "answer": "“What is one thing I should keep doing and one thing I should do differently?”",
-          "why": "A concrete question gets a concrete answer; a general one gets “fine”."
+          "why": "The client only has to name two things, so he can do that on the spot. If you ask how it went in general, he says “fine” and you still know nothing."
         }
       ],
       "parts": [
@@ -2439,7 +2439,7 @@ export default {
             "Ask a colleague for a second opinion on the feedback to see whether it holds"
           ],
           "answer": "Listen, say thanks and, if needed, ask for an example: “When did you see that?”",
-          "why": "Defending stops the feedback; curiosity gets you more of it."
+          "why": "If you explain why it went that way, he thinks you don’t want to hear it, and next time he says nothing. With an example you know exactly which moment he means and what you can do differently."
         },
         {
           "q": "You want to be able to tell your boss or a new client about your project later, so you make one page about it. What goes on it?",
@@ -2462,7 +2462,7 @@ export default {
             "Because your manager asks for it as proof that you closed the project well"
           ],
           "answer": "Because over several projects patterns show up that you need to work on",
-          "why": "One project is an anecdote; recurring themes are your development points."
+          "why": "Reporting bad news late once may be chance. If it is in your notes for three projects, you know you have to work on it. Without notes you have long forgotten that first project by then."
         },
         {
           "q": "You want feedback from the client after the project. How do you best ask for it?",
@@ -3085,7 +3085,7 @@ export default {
             "The result against the agreed goal, in one sentence"
           ],
           "answer": "The result against the agreed goal, in one sentence",
-          "why": "Senior people want the answer first; the rest is support."
+          "why": "They want to know whether it worked. Once they have heard that, they listen calmly to how you did it. If you start with the background or a thank-you, they sit waiting for the answer."
         }
       ],
       "parts": [
@@ -3424,7 +3424,7 @@ export default {
             "Do the agreed follow-ups, plus now and then something useful for their problem"
           ],
           "answer": "Do the agreed follow-ups, plus now and then something useful for their problem",
-          "why": "Planned contact moments and relevant help keep the relationship warm. Sales e-mails and calls for work feel like pushing."
+          "why": "If you send, for example, an article about exactly the problem they mentioned, they are glad to hear from you. A sales mail or a monthly request for work soon gets annoying. And if you wait, they forget you."
         },
         {
           "q": "You close a project and want to know where the next project probably starts. Where do you look?",
@@ -3435,7 +3435,7 @@ export default {
             "At a tender from another region of the same client"
           ],
           "answer": "At the open items, the losses you saw and the people you worked with",
-          "why": "You already know the problems and the people; that is your head start."
+          "why": "You already know what doesn’t work yet and whom you can talk to about it. With a tender or a campaign you start with people who don’t know you yet."
         },
         {
           "q": "After closing you don’t know whether the client has a next challenge. What do you do?",

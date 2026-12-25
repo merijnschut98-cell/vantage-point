@@ -96,7 +96,7 @@ export default {
    "said": "What you hear managers say: “Yes or no? You can tell me the rest in a minute.”",
    "recall": [
     {
-     "q": "A colleague from sales asks: “Can my client come and see the line on Wednesday?” There is maintenance that day and no visitors are allowed. What do you say?",
+     "q": "A colleague from sales asks: “Can my client come and see the line on Wednesday?” There is maintenance that day and no visitors are allowed. He will pass on your answer straight away, and the client must not come for nothing. What do you say?",
      "hint": "He has the client on the other line. What can he pass on after your first words?",
      "options": [
       "“No, not Wednesday. The line runs again on Thursday.”",
@@ -122,7 +122,7 @@ export default {
      "why": "He gets his time, and he can say what is going on. Giving your readings as the reason is a good answer too, if all he wants is the time. But you don’t know that here. Ask first whether you’re in the way, and he is still waiting for his answer."
     },
     {
-     "q": "Your manager rings: “Do those new pallets fit in our rack?” You haven’t measured it yet. What do you say?",
+     "q": "Your manager rings: “Do those new pallets fit in our rack?” You haven’t measured it yet. She has to decide the day after tomorrow whether to order the pallets. What do you say?",
      "hint": "She has to tell the supplier something soon. What helps her with that?",
      "options": [
       "“Probably. The supplier says it’s a fairly common size.”",
@@ -588,7 +588,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "At her birthday your gran asks: “So what do you actually do all day?” Which answer do you give?",
+     "q": "At her birthday your gran asks: “So what do you actually do all day?” You want her to picture it, and to be able to tell her neighbour. Which answer do you give?",
      "hint": "Tomorrow she wants to be able to tell the neighbour.",
      "options": [
       "“I look at the work in factories and find handier ways with the people there.”",
@@ -801,7 +801,7 @@ export default {
      "why": "They have heard nothing for months, so you first say again what this is about. Then they hear what goes wrong: the day shift borrows him. Now they can decide on your request. How the trial came about and who helped doesn’t change their decision."
     },
     {
-     "q": "At your second sentence the finance director asks: “And what will that cost?” All you have is one quote of 8,000 euros. The second comes on Friday. What do you say?",
+     "q": "At your second sentence the finance director asks: “And what will that cost?” You have one quote, of 8,000 euros. The second comes on Friday, and you do not know how high it will be. You want to answer now without making anything up. What do you say?",
      "hint": "What does she write on her notepad after your answer?",
      "options": [
       "“Around 8,000 euros. I’ll have the second quote on Friday.”",
@@ -827,7 +827,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "You’re updating the management team on the workload in dispatch. The head of dispatch says quietly: “Two of my people are already off sick.” What is the best answer?",
+     "q": "You’re updating the management team on the workload in dispatch. The head of dispatch says quietly: “Two of my people are already off sick.” Your decision can also wait until next week. What is the best answer?",
      "kind": "best",
      "hint": "Look up from your notes for a moment, and look at her.",
      "options": [
@@ -869,7 +869,7 @@ export default {
    "title": "Picture first, then the term",
    "pre": [
     {
-     "q": "At the coffee table Fatma from admin asks: “What do you lot mean by ‘first time right’?” How do you start?",
+     "q": "At the coffee table Fatma from admin asks: “What do you lot mean by ‘first time right’?” You want her to picture it at once, with something from her own work. How do you start?",
      "hint": "What was she busy with at her own desk yesterday?",
      "options": [
       "“It’s the share of the work that goes well without anything being repaired.”",
@@ -960,7 +960,7 @@ export default {
      "why": "Paying up front and waiting for your money is her world. The mechanic is a picture too, but from the workshop, not from her desk. The forty orders are good to mention next: they don’t yet say why that is bad."
     },
     {
-     "q": "You used a pit stop to show why the line stands still between two products, and he nods. What do you do with the word “changeover”?",
+     "q": "You used a pit stop to show why the line stands still between two products, and he nods. From tomorrow he will be out on the floor himself. What do you do with the word “changeover”?",
      "hint": "Where will this colleague run into that word this week?",
      "options": [
       "Leave it out, because the pit stop was already enough for him",
@@ -1169,7 +1169,7 @@ export default {
      "why": "He wants to know what he has to do himself, and now he can start with the next bag. The aim comes when he asks why. “Keep a close eye” sounds like a task too, but then he doesn’t know what to write down."
     },
     {
-     "q": "From Monday the orders come in a day earlier. Wouter works on the line and will not notice anything. What do you tell him?",
+     "q": "From Monday the orders come in a day earlier. Wouter works on the line and will not notice anything. He has already heard that something is changing, and asks what he should do. What do you tell him?",
      "hint": "After your sentence, what does he want to know: do I have to do anything?",
      "options": [
       "“This will touch the whole chain, so keep a bit of an eye on the planning.”",
@@ -1404,7 +1404,7 @@ export default {
      "why": "These two can only be answered by using your explanation. “Could you explain this” looks like it, but a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it."
     },
     {
-     "q": "You explained a control chart to Fatma, a graph of measurements with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” What is the best answer?",
+     "q": "You explained a control chart to Fatma: a graph with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” You want her to get it and to keep thinking aloud. What is the best answer?",
      "kind": "best",
      "hint": "Whose slip is it that she thinks this now, and what does she need?",
      "options": [
@@ -1462,7 +1462,7 @@ export default {
        "“The bridge stays where it is, a bottleneck can move.”"
       ]
      ],
-     "why": "Each picture helps part of the way, and the extra sentence stops the other person stretching it."
+     "why": "A comparison helps up to a point. If you don’t say where it stops, someone may think he can change a work instruction to taste, just like a recipe."
     }
    ],
    "situation": {
@@ -1855,7 +1855,7 @@ export default {
      "why": "The planner can do something with this. That Dennis was an hour late is what it did to him, and the porter is a detail. Both belong in the story, but after them the planner still doesn’t know why he is hearing it."
     },
     {
-     "q": "In a meeting you want to tell how a customer phoned about a parcel that was at the neighbours’. What is the best first sentence?",
+     "q": "In a meeting you want to tell how a customer phoned about a parcel that was at the neighbours’. You want everyone to listen at once and stay curious to the end. What is the best first sentence?",
      "kind": "best",
      "hint": "With which sentence is the listener somewhere straight away?",
      "options": [
@@ -1877,7 +1877,7 @@ export default {
       "“Then it turned out the visitor next to me had been there since eight, for the same man.”",
       "“Since then I send a short message that morning to say I’m coming.”"
      ],
-     "why": "First where you are, then what went differently, then what you take from it."
+     "why": "Your colleague first has to know where you were. Only then does the surprise work: someone else had been waiting much longer. And he only sees why you now send a message once he has heard that."
     },
     {
      "q": "At work you’re telling about a missed delivery; your point is that you phone the supplier the day before. Halfway someone asks: “Was that the one with the blue lorry?” What do you do?",
@@ -2039,7 +2039,7 @@ export default {
      "why": "This is what was asked of you. That the archive had to be empty is the situation: it held for the whole company. That nobody went without files comes close, but by then you are at the result."
     },
     {
-     "q": "In your appraisal you talk about a new cleaning schedule. You wrote the first version and the shift improved it. What is the best thing to say?",
+     "q": "In your appraisal you talk about a new cleaning schedule. You wrote the first version and the shift improved it. You want to show what you can do, and it has to be true. What is the best thing to say?",
      "kind": "best",
      "hint": "In which sentence can she tell your work and the shift’s apart?",
      "options": [
@@ -2069,7 +2069,7 @@ export default {
      "why": "These two say what has changed, with or without a number. Less searching was the aim, and you don’t hear yet whether it worked. Arranging the racks is your action: useful, but not yet what came of it."
     },
     {
-     "q": "Your manager asks whether your proposal for order intake works. Two of the three salespeople use it, the third doesn’t. What do you say?",
+     "q": "Your manager asks whether your proposal for order intake works. Two of the three salespeople use it, the third doesn’t. You don’t know yet why he isn’t using it. What do you say?",
      "hint": "She will run into that third salesperson herself next week.",
      "options": [
       "“Yes, most of them use it already. It’s going well.”",
@@ -2277,7 +2277,7 @@ export default {
      "why": "The planner has lost the trip, whoever runs the system can have the address updated, and customer service has something to put right with the customer."
     },
     {
-     "q": "The morning ran late in a cheese warehouse, and by now you know why. The plant manager has one minute. What is the best first sentence?",
+     "q": "In a cheese warehouse the work ran late this morning. You have found out why. The plant manager asks about it and has one minute. What is the best first sentence?",
      "kind": "best",
      "hint": "Which detail answers his question, and which one is about the fix?",
      "options": [
@@ -2321,7 +2321,7 @@ export default {
      "why": "He asks how often, so a count belongs there. “More often” is an answer, but you know more than that. Add the story from November, and he has two stories and still can’t compare it."
     },
     {
-     "q": "You tell about a visitor who walked around in the rain, lost: there is no sign at the entrance. In your first recording you also mention his expensive car and your busy morning. What do you do in the second?",
+     "q": "You want a sign put up at the entrance. So you tell about a visitor who walked around in the rain, lost. In your first recording you also mention his expensive car and your busy morning. What do you do in the second?",
      "hint": "What can you take out without anyone missing anything?",
      "options": [
       "Keep the sign, and the car as well, because he can picture that",
@@ -2330,7 +2330,7 @@ export default {
       "Keep your busy morning, because it shows that you were there"
      ],
      "answer": "Keep the sign and cut the rest to half a sentence or to nothing",
-     "why": "The load-bearing detail gets the room. He can indeed picture the car, and that is why it sticks instead of the sign. Start with the sign and let the rest follow, and your story ends on your morning."
+     "why": "The sign is the load-bearing detail: it is what you are after, so it gets the room. He can indeed picture the car, and that is why it sticks instead of the sign. Start with the sign and let the rest follow, and your story ends on your morning."
     },
     {
      "q": "You play your two recordings one after the other. The second is twenty seconds shorter. How do you know whether it is also better?",
@@ -2596,7 +2596,7 @@ export default {
    "title": "Open, three points, close",
    "pre": [
     {
-     "q": "At the end of a workshop in the invoicing department you get three minutes. Which sentence do you open with?",
+     "q": "At the end of a workshop in the invoicing department you get three minutes to close. People are tired, and you want them to know what to listen for. Which sentence do you open with?",
      "hint": "They want to go home. What should they know after your first sentence?",
      "options": [
       "“Before I start: thank you for being here this whole afternoon.”",
@@ -2808,7 +2808,7 @@ export default {
    "title": "From point to point",
    "pre": [
     {
-     "q": "You are showing visitors round and have finished at the sorter. Now you are walking to the loading dock. What do you say on the way?",
+     "q": "You are showing visitors round and have finished at the sorter. Now you are walking to the loading dock. You want them to follow the tour as one story. What do you say on the way?",
      "hint": "Someone at the back stopped listening for a moment. What helps her most?",
      "options": [
       "“Right, now we’ll walk on to the loading dock, just follow me.”",

@@ -7,7 +7,7 @@ export default {
       title: 'Eerst het beeld, dan de term',
       pre: [
         {
-          q: 'Aan de koffietafel vraagt Fatma van de administratie: “Wat bedoelen jullie toch met ‘first time right’?” Waarmee begin je?',
+          q: 'Aan de koffietafel vraagt Fatma van de administratie: “Wat bedoelen jullie toch met ‘first time right’?” Je wilt dat ze het meteen voor zich ziet, met iets uit haar eigen werk. Waarmee begin je?',
           hint: 'Waar is ze gisteren op haar eigen werk mee bezig geweest?',
           options: [
             '“Dat is het deel van het werk dat goed gaat zonder dat er iets hersteld wordt.”',
@@ -85,7 +85,7 @@ export default {
           why: 'Voorschieten en wachten op je geld kent zij. De monteur is ook een beeld, maar uit de werkplaats, niet van haar bureau. De veertig orders zijn goed om daarna te noemen: ze zeggen nog niet waarom dat erg is.',
         },
         {
-          q: 'Je hebt met een pitstop uitgelegd waarom de lijn stilstaat tussen twee producten, en de ander knikt. Wat doe je nu met het woord “omstellen”?',
+          q: 'Je hebt met een pitstop uitgelegd waarom de lijn stilstaat tussen twee producten, en de ander knikt. Hij loopt vanaf morgen zelf mee op de vloer. Wat doe je nu met het woord “omstellen”?',
           hint: 'Waar komt deze collega dat woord deze week nog tegen?',
           options: [
             'Je laat het weg, want het beeld van de pitstop was al genoeg',
@@ -266,7 +266,7 @@ export default {
           why: 'Hij wil weten wat hij zelf moet doen, en nu kan hij bij de volgende zak beginnen. Het doel vertel je als hij vraagt waarom. “Let er goed op” klinkt ook als een taak, maar dan weet hij niet wat hij moet opschrijven.',
         },
         {
-          q: 'De planning verandert vanaf maandag: de orders komen een dag eerder binnen. Wouter staat aan de lijn en merkt er niets van. Wat zeg je tegen hem?',
+          q: 'De planning verandert vanaf maandag: de orders komen een dag eerder binnen. Wouter staat aan de lijn en merkt er niets van. Hij heeft al gehoord dat er iets verandert, en vraagt wat hij moet doen. Wat zeg je tegen hem?',
           hint: 'Wat wil hij na jouw zin weten: moet ik iets doen?',
           options: [
             '“Dit raakt straks de hele keten, dus houd de planning een beetje in de gaten.”',
@@ -476,7 +476,7 @@ export default {
           why: 'Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. “Zou jij deze uitleg kunnen geven” lijkt erop, maar een beleefd ja is genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan.',
         },
         {
-          q: 'Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Wat is het beste antwoord?',
+          q: 'Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Je wilt dat ze het snapt en ook de volgende keer hardop meedenkt. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wiens fout is het dat ze dit nu denkt, en wat heeft ze nodig?',
           options: [
@@ -525,7 +525,7 @@ export default {
             ['“Een dashboard is als in je auto.”', '“In de auto kijk je elke minuut, hier één keer per week.”'],
             ['“Een bottleneck is als een smalle brug.”', '“De brug blijft op zijn plek, een bottleneck kan verschuiven.”'],
           ],
-          why: 'Elk beeld helpt een stuk, en de zin erbij houdt tegen dat de ander het verder trekt.',
+          why: 'Een vergelijking helpt tot een bepaald punt. Zeg je niet waar ze ophoudt, dan denkt iemand misschien dat hij een werkinstructie naar smaak mag aanpassen, net als een recept.',
         },
       ],
       situation: {

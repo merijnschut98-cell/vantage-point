@@ -151,7 +151,7 @@ export default {
             ['Night shift training', 'Two people cannot start the machine yet, so put someone extra on'],
             ['New software', 'The link is not working yet, so you will get orders on paper too'],
           ],
-          why: 'Each core sentence says what is going on and, after “so”, what the listener should do about it.',
+          why: 'A topic alone leaves the listener guessing. Each sentence here says what is going on and, after “so”, what he should do about it: check the parts, plan in someone extra or watch the paper orders.',
           hint: 'For each sentence, first read just the part before the comma.',
         },
       ],
@@ -261,7 +261,7 @@ export default {
       said: 'What colleagues say after a tight update: “Now I know what you want from me.”',
       recall: [
         {
-          q: 'At the packing stand-up you have said: “The new labels are staying on at line 1.” You have time for one more sentence. Which sentence is the best?',
+          q: 'At the packing stand-up you have said: “The new labels are staying on at line 1.” You have time for one more sentence. You want your colleagues to do something with it today. Which sentence is the best?',
           kind: 'best',
           options: [
             '“The supplier had to come out three times for it.”',
@@ -307,7 +307,7 @@ export default {
             'Record what is left after all the cutting',
             'Listen back for anything the listener now misses',
           ],
-          why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording.',
+          why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording. Cutting takes time. More than 350 years ago Blaise Pascal wrote that he had only made a letter so long because he had no time to make it shorter. So cut before the stand-up, not during it.',
           hint: 'Which step has to wait until another is finished?',
         },
         {
@@ -646,7 +646,7 @@ export default {
           hint: 'After each answer, what does the sponsor believe about the whole?',
         },
         {
-          q: 'In the corridor the sponsor asks whether the new roster works. It does on days. About nights you heard one complaint, which you have not looked into yet. What is the best sentence?',
+          q: 'In the corridor the sponsor asks whether the new roster works. It does on days. About nights you heard one complaint, which you have not looked into yet. You want to be honest without causing alarm. What is the best sentence?',
           kind: 'best',
           options: [
             '“It is heading the right way; the day shift is really happy with it.”',
@@ -660,7 +660,7 @@ export default {
           hint: 'What do you know for certain, and what will the sponsor wonder after your sentence?',
         },
         {
-          q: 'A team leader asks how the trial is going. You say: “Well, though there is still an issue on the evening shift.” What do you add to be brief and still open? Choose all that apply.',
+          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Choose all that apply.',
           kind: 'all',
           options: [
             'Who on the evening shift brought it up',

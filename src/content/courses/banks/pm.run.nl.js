@@ -230,7 +230,7 @@ export default {
       source: { lesson: 'pm.run.rhythm', quote: 'De notulen zijn het schriftelijke verslag van een overleg' },
       kind: 'gap',
       q: 'Vul het ontbrekende woord in.',
-      text: 'Het schriftelijke verslag van een overleg, met besluiten en acties, heet de ___.',
+      text: 'Het schriftelijke verslag van een overleg, met besluiten en acties, noem je de ___.',
       accept: ['notulen'],
       choices: ['notulen', 'besluitnotitie', 'agenda', 'stuurgroepstuk'],
       why: 'De notulen zijn het verslag met besluiten en acties. De agenda komt vooraf, de besluitnotitie vraagt om een besluit en het stuurgroepstuk is wat de stuurgroep vooraf krijgt.',

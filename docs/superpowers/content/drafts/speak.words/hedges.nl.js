@@ -350,7 +350,7 @@ export default {
           why: 'Die drie zeggen iets waars: je weet het niet, je wilt aanvulling of je houdt het gesprek open. ‘Volgens mij’ is dus niet per se fout. Of je zelf hebt gemeten weet je wel, en de sorry voegt niets toe.',
         },
         {
-          q: 'Je teamlead vraagt of de pilot werkt. De doorlooptijd daalde, maar je hebt pas vier dagen gemeten. Wat zeg je?',
+          q: 'Je teamlead moet vandaag weten of de pilot werkt. De doorlooptijd daalde, maar je hebt pas vier dagen gemeten. Je wilt geen onzin vertellen en ook niets achterhouden. Wat zeg je?',
           hint: 'Welke delen van wat je weet staan vast, en welke niet?',
           options: ['Ik denk dat het misschien wel een beetje werkt, toch?', 'Het werkt, de doorlooptijd is omlaag en blijft zo.', 'Daar kan ik pas iets over zeggen als de pilot klaar is.', 'De tijd daalde; na vier dagen weet ik niet of dat blijft.'],
           answer: 'De tijd daalde; na vier dagen weet ik niet of dat blijft.',
@@ -364,7 +364,7 @@ export default {
           why: 'Je mag beslissen en je weet waarop. Erin geloven is nog geen meting, en verwacht je kritiek, dan is dat juist een reden om eerst te vragen.',
         },
         {
-          q: 'Je vroeg de operators wat er niet klopt aan je idee: de gereedschapskar naast de machine. Een operator zegt: “Dan staat hij voor het luik.” Wat zeg je?',
+          q: 'Je vroeg de operators wat er niet klopt aan je idee: de gereedschapskar naast de machine. Een operator zegt: “Dan staat hij voor het luik.” Je wilt een plek die voor iedereen werkt. Wat zeg je?',
           hint: 'Wat gebeurt er na elke zin met je idee, en met wat de operator net zei?',
           options: ['Daar vinden we wel iets op, de kortere afstand telt.', 'Dan laten we de kar staan, jullie weten het beter.', 'Dat had ik niet gezien. Waar kan de kar dan wel?', 'Goed punt, dat bekijken we maandag nog een keer.'],
           answer: 'Dat had ik niet gezien. Waar kan de kar dan wel?',
@@ -380,7 +380,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een ervaren operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt, en daar doet zijn idee niets aan. Wat is de beste reactie?',
+          q: 'Een ervaren operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt, en daar doet zijn idee niets aan. Je wilt eerlijk zijn, maar hij moet ook met je mee blijven denken. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Je wilt je meting overeind houden en ook horen wat hij weet.',
           options: ['Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.', 'We proberen het maandag, dan zien we vanzelf of het werkt.', 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?', 'Sorry, misschien klopt mijn meting niet, ik wil niet lastig zijn.'],
@@ -407,7 +407,7 @@ export default {
       title: 'Onzeker én stevig',
       pre: [
         {
-          q: 'De directeur vraagt wat een nieuwe werkvolgorde oplevert. Je schat 35 duizend euro per jaar als ook de nachtploeg meedoet, en 20 duizend als dat niet lukt. Wat zeg je?',
+          q: 'De directeur vraagt wat een nieuwe werkvolgorde oplevert. Je schat 35 duizend euro per jaar als ook de nachtploeg meedoet, en 20 duizend als dat niet lukt. Hij gaat dit in zijn begroting zetten en mag later niet verrast worden. Wat zeg je?',
           hint: 'Wat heeft de directeur nodig om er goed op te kunnen beslissen?',
           options: ['Dat kan oplopen tot 35 duizend euro per jaar', '20 tot 35 duizend, het hangt af van de nachtploeg', 'Moeilijk te zeggen, het kan nog beide kanten op', 'Ongeveer 27.500 euro per jaar, gemiddeld gezien'],
           answer: '20 tot 35 duizend, het hangt af van de nachtploeg',
@@ -495,7 +495,7 @@ export default {
           why: 'Een meting met een datum geeft hem een moment om opnieuw te beslissen. ‘In de gaten houden’ belooft niets dat hij kan plannen.',
         },
         {
-          q: 'Je schat dat een nieuwe looproute 6 tot 10 uur per week scheelt. De teamleider zegt: “Ik moet vandaag één getal in het rooster zetten.” Wat is het beste antwoord?',
+          q: 'Je schat dat een nieuwe looproute 6 tot 10 uur per week scheelt. De teamleider zegt: “Ik moet vandaag één getal in het rooster zetten.” Valt de besparing tegen, dan komt hij mensen tekort. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wat merkt de teamleider als het straks anders uitvalt?',
           options: ['Eén getal kan ik niet geven, het blijft een bereik.', 'Zet er 8 uur in, het midden tussen mijn twee grenzen.', 'Zet er 6 uur in. Op de 14e meet ik en stel ik bij.', 'Zet er 10 uur in, dan haalt het rooster er het meeste uit.'],
@@ -512,7 +512,7 @@ export default {
           why: 'Beide blijven bij de meting en geven houvast; bij een doorlooptijd is zeven de voorzichtige kant. Een ‘ja’ belooft de beste uitkomst, en hopen of afwachten geeft de klant niets om op te plannen.',
         },
         {
-          q: 'De directeur wil één getal voor zijn begroting. Je zegt: “Reken met 20 duizend tot ik de nachtploeg heb gemeten.” Hij leunt achterover en zegt niets. Wat doe je?',
+          q: 'De directeur wil één getal voor zijn begroting. Je zegt: “Reken met 20 duizend tot ik de nachtploeg heb gemeten.” Hij leunt achterover en zegt niets. Je staat achter dat getal. Wat doe je?',
           hint: 'Is er iets dat je antwoord nog mist?',
           options: ['Wachten tot hij reageert', 'Nog een voorwaarde toevoegen', 'Alsnog een hoger getal noemen', 'Vragen of dat getal zo goed is'],
           answer: 'Wachten tot hij reageert',

@@ -283,7 +283,7 @@ export default {
       said: 'Wat je hoort in projecten: “Zeg maar gewoon nee, dan weet ik dat ik verder moet zoeken.”',
       recall: [
         {
-          q: 'Je hebt voor vrijdag tien uur de omsteltijden van lijn 3 nodig. Joost is de teamleider. Wat zeg je?',
+          q: 'Joost is teamleider van lijn 3. Van zijn lijn heb je vrijdagochtend om tien uur de omsteltijden nodig, voor een presentatie. Je wilt er zeker van zijn dat ze er dan liggen. Wat zeg je?',
           hint: 'Stel dat je Joost bent. Weet je na deze zin wat je op je lijstje zet?',
           options: [
             '“Joost, lukt het om deze week de omsteltijden van lijn 3 eens te laten klokken?”',
@@ -299,7 +299,7 @@ export default {
           kind: 'all',
           hint: 'Stel dat hij heel graag een ja wil horen. Bij welke antwoorden kan hij dat nog?',
           options: [
-            '“Dat wordt lastig deze maand.”',
+            '“Die workshop wordt lastig deze maand.”',
             '“Leuk idee, maar deze workshop geef ik niet.”',
             '“Ik weet nog niet of dat gaat lukken.”',
             '“Die neem ik er niet bij. Vraag het Sanne eens.”',
@@ -309,7 +309,7 @@ export default {
           why: 'In deze twee zinnen staat wat je niet doet. “Lastig” en “behoorlijk vol” gaan over je agenda. Hij kan dan denken dat je het toch doet als hij het nog eens vraagt.',
         },
         {
-          q: 'Je vraagt een planner of ze de orderlijst voor morgen negen uur stuurt. Ze kijkt naar haar scherm en zegt drie tellen niets. Wat doe je?',
+          q: 'Je vraagt een planner of ze de orderlijst voor morgen negen uur stuurt. Ze kijkt naar haar scherm en zegt drie tellen niets. Je hebt die lijst echt om negen uur nodig. Wat doe je?',
           hint: 'Wat is zij in die drie tellen waarschijnlijk aan het doen?',
           options: [
             'Zeggen dat overmorgen ook nog kan, zodat ze ruimte heeft',
@@ -382,7 +382,7 @@ export default {
       title: 'Blijven staan',
       pre: [
         {
-          q: 'Je hebt vriendelijk nee gezegd tegen een collega. Even later vraagt hij het weer, en er is niets bij gekomen. Wat doe je?',
+          q: 'Een collega vroeg je om hulp en je hebt vriendelijk nee gezegd. Even later vraagt hij het weer, zonder iets nieuws. Je wilt bij je nee blijven en geen ruzie krijgen. Wat doe je?',
           hint: 'Bedenk bij elke optie wat hij daarna zou kunnen terugzeggen.',
           options: [
             'Een nieuwe reden geven, zodat hij ziet dat het echt niet kan',
@@ -468,7 +468,7 @@ export default {
       said: 'Wat managers zeggen: “Zeg liever nu dat het niet past dan over drie weken dat het niet af is.”',
       recall: [
         {
-          q: 'Een collega wil dat je woensdag aan zijn offerte meewerkt. Je zei al nee. Hij zegt: “Kom op, het is zo gedaan, en jij bent er zo goed in.” Wat is het beste antwoord?',
+          q: 'Een collega wil dat je woensdag aan zijn offerte meewerkt. Je zei al nee. Hij zegt: “Kom op, het is zo gedaan, en jij bent er zo goed in.” Je wilt bij je nee blijven en de sfeer goed houden. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Kijk bij elke zin wat hij nu nog kan voorstellen.',
           options: [
@@ -493,7 +493,7 @@ export default {
           why: 'Een compliment verandert niets aan april. Neemt Lisa werk over, dan schuift er iets en kun je praten. Schuift het rapport naar juni, dan is je reden weg.',
         },
         {
-          q: 'Je zei nee tegen een extra analyse, omdat het verzamelen van de data twee dagen kost. Nu blijkt dat de data er al is. Je wilt het alsnog doen. Wat zeg je?',
+          q: 'Een collega vroeg je een paar keer om een extra analyse. Je zei nee, omdat het verzamelen van de data twee dagen kost. Nu blijkt dat de data er al is, dus je wilt het toch doen. Hij mag alleen niet leren dat aandringen bij jou helpt. Wat zeg je?',
           hint: 'Wat leert hij van jouw zin voor de volgende keer dat jij nee zegt?',
           options: [
             '“De data is er al, dat wist ik niet. Dan doe ik de analyse, en heb je hem donderdag.”',
@@ -684,7 +684,7 @@ export default {
           why: 'Deze drie noemen iets wat hij echt deed. De andere twee gaan over jou, en maken je vraag alvast onbelangrijk. Beleefd klinkt dat wel, maar hij heeft er niets aan.',
         },
         {
-          q: 'Je vraagt een nieuwe teamgenoot of hij zaterdag bardienst doet. Hij kijkt weg en zegt: “Ik zal kijken wat ik kan doen.” Wat zeg je?',
+          q: 'Je vraagt een nieuwe teamgenoot of hij zaterdag bardienst doet. Hij kijkt weg en zegt: “Ik zal kijken wat ik kan doen.” Je hebt liever een eerlijk antwoord dan een halve toezegging. Wat zeg je?',
           hint: 'Er zijn twee dingen die hij kan bedoelen. Na welke zin weet je welk van de twee het is?',
           options: [
             '“Komt zaterdag slecht uit? Zeg het gerust, dan zoek ik een andere dag.”',
@@ -723,16 +723,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Je snauwde tegen een teamgenoot die de shirts was vergeten te wassen. Zondag moeten ze schoon zijn. Wat zeg je?',
+          q: 'Je snauwde tegen een teamgenoot die de shirts was vergeten te wassen. Je wilt dat goedmaken, maar de shirts moeten zondag wel schoon zijn en dat blijft zijn taak. Wat zeg je?',
           hint: 'Je hebt twee dingen te regelen: hoe je deed en wat er zondag nodig is. Kijk of ze allebei heel blijven.',
           options: [
             '“Sorry dat ik zo deed, maar je was ze wel vergeten. Zondag moeten ze schoon zijn.”',
             '“Sorry, laat die shirts maar zitten. Ik was ze zondagochtend zelf wel even snel.”',
             '“Vervelend als je dat zo hebt ervaren. Ik reken erop dat ze zondag schoon zijn.”',
-            '“Ik snauwde tegen je, en dat was niet oké. Zorg jij dat ze zondag schoon zijn?”',
+            '“Sorry, ik snauwde tegen je, en dat was niet oké. Zorg jij dat ze zondag schoon zijn?”',
           ],
-          answer: '“Ik snauwde tegen je, en dat was niet oké. Zorg jij dat ze zondag schoon zijn?”',
-          why: 'Je geeft toe wat je deed en je vraag blijft overeind. Met “maar je was ze vergeten” hoort hij je sorry niet meer. “Als je dat zo hebt ervaren” maakt het zijn probleem.',
+          answer: '“Sorry, ik snauwde tegen je, en dat was niet oké. Zorg jij dat ze zondag schoon zijn?”',
+          why: 'Je zegt sorry voor wat je deed, zonder ‘maar’, en je vraag blijft overeind. Met “maar je was ze vergeten” hoort hij je sorry niet meer. “Als je dat zo hebt ervaren” maakt het zijn probleem.',
         },
       ],
       situation: {

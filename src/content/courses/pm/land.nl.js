@@ -16,7 +16,7 @@ export default {
             'Aan het aantal mensen dat de sessie heeft bijgewoond',
           ],
           answer: 'Aan hoe mensen een week later de taak op de werkplek doen',
-          why: 'Wat mensen op de werkplek doen telt. Tevredenheid, een toets direct na afloop en opkomst zeggen daar weinig over.',
+          why: 'Een training is er om het werk anders te laten gaan. Dat zie je pas als mensen de taak weer zelf doen, zonder trainer ernaast. Een toets laat zien dat ze het weten, een smiley dat het een leuke dag was.',
         },
       ],
       parts: [
@@ -104,7 +104,7 @@ export default {
             'Op de werkplek: voordoen, samen doen, zelf laten doen, checken',
           ],
           answer: 'Op de werkplek: voordoen, samen doen, zelf laten doen, checken',
-          why: 'Een vaardigheid vraagt oefening op de echte apparatuur, met feedback. Het klaslokaal is goed voor het waarom, niet voor het kunnen.',
+          why: 'Omstellen leer je met je handen. De operator ziet het eerst, doet het dan zelf en jij verbetert hem meteen als het misgaat. Van slides of een mail weet hij hoe het moet, maar kan hij het nog niet.',
         },
         {
           q: 'Een week na de training kijk je bij de omstelling: acht van de twaalf operators slaan dezelfde stap over. Waar wijst dat het meest op?',
@@ -563,7 +563,7 @@ export default {
           why: 'Tussen L en U zit het tempo en het oplossen van problemen. Tussen U en O zit het uitleggen: iemand kan snel en goed werken en het toch nog niet aan een ander kunnen leren. Zo zie je op het bord wie een nieuwe collega kan inwerken.',
         },
         {
-          q: 'Een cel houdt op een bord bij wie welk station kan (de vaardigheidsmatrix). Station 4 kan alleen Kees zelfstandig, en hij is met vakantie. Je wilt dat dit niet meer kan gebeuren. Kies alle juiste antwoorden.',
+          q: 'Een cel houdt op een bord bij wie welk station kan (de vaardigheidsmatrix). Station 4 kan alleen Kees zelfstandig, en hij is met vakantie. Je wilt dat dit niet meer kan gebeuren. Wat helpt daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Kees leert twee andere operators het werk stap voor stap',
@@ -620,7 +620,7 @@ export default {
       title: 'De standaard levend houden',
       pre: [
         {
-          q: 'Een operator heeft een snellere manier gevonden om een mal in te stellen en doet het in zijn eigen ploeg al zo. Wat is de beste reactie?',
+          q: 'Op een instructieblad staat hoe alle ploegen een mal instellen. Een operator heeft een snellere manier gevonden en doet het in zijn eigen ploeg al zo. Wat is de beste reactie?',
           options: [
             'De ploegleider vraagt hem terug te gaan naar het blad tot het management beslist',
             'Testen met een meting, bij succes het blad aanpassen en de ploegen trainen',
@@ -1150,21 +1150,21 @@ export default {
           why: 'Met open weerstand kun je het snelst iets: je weet wat iemand denkt en kunt erover praten. Bij de andere twee lijkt het of mensen het eens zijn. Passief is niets doen, verborgen is stil de oude manier blijven gebruiken. Dat merk je pas als je bij het werk gaat kijken.',
         },
         {
-          q: 'Een insteller raakt door het nieuwe planbord echt zijn zaterdagse overwerkgeld kwijt en is boos. Kies alle goede reacties.',
+          q: 'Een insteller raakt door het nieuwe planbord echt zijn zaterdagse overwerkgeld kwijt en is boos. Je wilt zijn vertrouwen houden. Wat doe je? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Zeggen dat het klopt en waarom je het toch goed vindt',
             'Hem in het management omschrijven als dwarsligger',
-            'Hem koffie aanbieden, één op één, en vragen naar eerdere veranderingen',
+            'Hem onder vier ogen vragen hoe eerdere veranderingen voor hem uitpakten',
             'Beloven dat het overwerkgeld op termijn terugkomt',
             'Hem bij het ontwerp van de bordregels betrekken',
           ],
           answers: [
             'Zeggen dat het klopt en waarom je het toch goed vindt',
-            'Hem koffie aanbieden, één op één, en vragen naar eerdere veranderingen',
+            'Hem onder vier ogen vragen hoe eerdere veranderingen voor hem uitpakten',
             'Hem bij het ontwerp van de bordregels betrekken',
           ],
-          why: 'Eerlijk zijn, luisteren en hem laten meedenken houdt het vertrouwen heel. Een label blijft plakken en een belofte over later kun je niet waarmaken.',
+          why: 'Eerlijk zijn, luisteren en hem laten meedenken houdt het vertrouwen heel. Misschien raakte hij bij een vorige verandering ook al iets kwijt, en dat hoor je alleen als je ernaar vraagt. Een label blijft plakken en een belofte over later kun je niet waarmaken.',
         },
       ],
       situation: {
@@ -1305,7 +1305,7 @@ export default {
             'Ze zelf laten bepalen wat ze vertellen; zij kennen hun planners beter',
           ],
           answer: 'Hun eigen vragen beantwoorden en drie kernboodschappen plus verwachte vragen geven',
-          why: 'Ze kunnen alleen uitleggen wat ze zelf begrijpen en steunen. Een dik plan of een stuurgroepbezoek geeft achtergrond, maar geen woorden voor maandag.',
+          why: 'De planners vragen maandag niet naar het projectplan, maar of ze langer moeten werken. Weet de teamleider daar het antwoord op, dan staat hij stevig. Laat je hem zelf iets bedenken, dan hoort elke ploeg een ander verhaal.',
         },
         {
           q: 'Drie weken geleden hoorden planners via hun teamleiders over een nieuwe regel. Je wilt weten of de boodschap bij de planners is aangekomen. Hoe check je dat?',
@@ -1685,7 +1685,7 @@ export default {
             'Korte wekelijkse checks door de leidinggevende en een maandelijkse KPI-review',
           ],
           answer: 'Korte wekelijkse checks door de leidinggevende en een maandelijkse KPI-review',
-          why: 'Vaak een beetje aandacht vangt afglijden op voordat het een gewoonte wordt. Eén grote audit per jaar komt te laat; een rapport of poster houdt niets in beweging.',
+          why: 'Vraagt de leidinggevende er elke week naar, dan merkt hij het als iemand de oude manier weer oppakt, en dan is het nog klein. Een audit per jaar ziet het pas na maanden. Een rapport of poster vraagt niemand iets.',
         },
       ],
       practice: [
@@ -2593,7 +2593,7 @@ export default {
             'Zodat de controller de besparing in zijn eigen budget kan opnemen',
           ],
           answer: 'Zodat het getal geloofwaardig is als iemand in de stuurgroep doorvraagt',
-          why: 'Een getal dat de financiële kant heeft goedgekeurd overleeft kritische vragen; een getal uit je eigen spreadsheet wordt een discussie over aannames.',
+          why: 'Vraagt iemand hoe je aan het bedrag komt, dan kan de controller zeggen dat het klopt. Staat het alleen in jouw rekenblad, dan gaat het hele overleg over je aannames.',
         },
         {
           q: 'Door een verbetering (een kaizen) zijn op een lijn twee operators niet meer nodig. De controller wil dat de besparing echt geld wordt. Wat doe je met de twee als je volgens Lean werkt?',
