@@ -138,7 +138,7 @@ export default {
           why: 'Dit kan een hartinfarct zijn. Wachten laat meer hartspier beschadigen en fietsen vraagt juist meer van het hart. Zelf rijden is gevaarlijk: stopt zijn hart onderweg, dan kun jij niet helpen. De ambulance kan dat wel.',
         },
         {
-          q: 'Op een barbecue met een notenallergie wordt een vriend hees. Hij hoest, is duizelig en voelt druk op zijn borst. Hij zegt dat zijn adrenalinepen in zijn tas zit. Wat doe je?',
+          q: 'Op een barbecue wordt een vriend met een notenallergie hees. Hij hoest, is duizelig en voelt druk op zijn borst. Hij zegt dat zijn adrenalinepen in zijn tas zit. Wat doe je?',
           hint: 'Deze klachten samen zijn geen gewone verkoudheid.',
           options: ['Een uurtje aankijken of het vanzelf wegtrekt', 'Een pil tegen hooikoorts geven en hem thuisbrengen', '112 bellen en hem helpen met zijn eigen pen', 'De huisarts mailen voor een afspraak deze week'],
           answer: '112 bellen en hem helpen met zijn eigen pen',
@@ -272,8 +272,8 @@ export default {
           id: 'head',
           title: 'Klap op het hoofd',
           teach: [
-            'Een hersenschudding kan ook zonder bewusteloosheid. Signalen zijn onder meer verwardheid, hoofdpijn, duizelig, slecht zien, misselijk of trage antwoorden.\n\nDe richtlijn van onder meer KNHB en NOC*NSF: ook bij twijfel van het veld, en niet dezelfde dag terug. Meld het aan de staf. Een tweede klap kort daarna kan levensgevaarlijk zijn.',
-            'Bel 112 bij bewusteloosheid of een toeval (epileptische aanval). Ga direct naar huisarts of spoedpost bij kort buiten westen, herhaald braken, steeds ergere hoofdpijn, dubbelzien, moeite met praten of geheugengat. Iemand blijft de eerste 24 uur in de buurt. Sporten waarbij je je hoofd kunt raken doe je pas weer als alle klachten weg zijn.',
+            'Een hersenschudding kan ook zonder bewusteloosheid. Signalen zijn onder meer verwardheid, hoofdpijn, duizelig, slecht zien, misselijk of trage antwoorden.\n\nHet advies van VeiligheidNL, gemaakt met onder meer KNHB en NOC*NSF: van het veld. Sportzorg: ook bij twijfel wisselen of stoppen. Meld het aan de staf. Een tweede klap kort daarna kan levensgevaarlijk zijn.',
+            'Bel 112 bij bewusteloosheid of een toeval (epileptische aanval). Bel direct huisarts of spoedpost bij onder meer: iets hards met vaart op het hoofd (zoals een hockeybal), kort buiten westen, bloedverdunners, bloed of vocht uit het oor, herhaald braken, ergere hoofdpijn, dubbelzien, moeite met praten of een geheugengat. Iemand blijft 24 uur in de buurt. Niet sporten met kans op een klap tot de klachten weg zijn.',
           ],
           why: [
             'Je hersenen zijn dan kwetsbaar. Een speler voelt zich vaak al snel goed genoeg, maar dat zegt weinig.',
@@ -300,7 +300,7 @@ export default {
           why: 'Glycogeen is de snel bruikbare voorraad en die is klein. Vet ligt er nog genoeg, maar het levert trager. Eiwit is vooral bouwmateriaal, en zuurstof wordt met elke ademhaling ververst.',
         },
         {
-          q: 'Een collega die 17 uur wakker is, merkt dat hij steeds slaperiger wordt. Waardoor loopt die slaperigheid op naarmate je langer wakker bent?',
+          q: 'Een collega die 17 uur wakker is, merkt dat hij steeds slaperiger wordt. Waardoor word je slaperiger naarmate je langer wakker bent?',
           hint: 'Er hoopt zich iets op dat slaap weer weghaalt.',
           options: [
             'In je hersenen hoopt zich adenosine op',
@@ -324,18 +324,18 @@ export default {
           why: 'Raam en muziek stellen slaap hooguit even uit. Een korte wandeling lost de slaapschuld niet op en hard rijden maakt een fout gevaarlijker. Een dutje van zo’n 20 minuten of laten ophalen is veiliger.',
         },
         {
-          q: 'Om half drie ’s middags zakt iedereen in je team weg. Kies alle dingen die de middagdip kunnen verklaren of verergeren.',
+          q: 'Om half drie ’s middags worden veel mensen in je team slaperig. Kies alle dingen die de middagdip kunnen verklaren of verergeren.',
           kind: 'all',
           hint: 'Denk aan de klok, de lunch en de slaap van vannacht.',
           options: [
             'De inwendige klok heeft dan een dipje',
             'Een lunch met veel koolhydraten',
-            'De longen nemen dan geen zuurstof meer op',
+            'Je longen nemen ’s middags minder zuurstof op',
             'Te weinig geslapen de vorige nacht',
-            'Spierweefsel gaat na de lunch in de rust',
+            'Je hart pompt na de lunch veel minder bloed',
           ],
           answers: ['De inwendige klok heeft dan een dipje', 'Een lunch met veel koolhydraten', 'Te weinig geslapen de vorige nacht'],
-          why: 'De dip hangt samen met je klok, kan door een zware lunch sterker worden en is erger als je moe bent. Je longen en spieren schakelen niet uit op dit uur.',
+          why: 'De dip hangt samen met je klok, kan door een zware lunch sterker worden en is erger als je moe bent. Je longen en hart doen op dit uur gewoon hun werk.',
         },
         {
           q: 'Een teamleider draait al maanden in piekdrukte en slaapt slecht. Hij zegt: stress maakt me juist scherp. Wat klopt er aan lange stress?',
@@ -353,8 +353,8 @@ export default {
           q: 'Na een wedstrijd vraagt een speler wat waarvoor dient. Koppel elk stuk herstel aan wat het doet.',
           kind: 'match',
           hint: 'Vraag je af: vult het aan, bouwt het op of geeft het tijd?',
-          pairs: [['Brood, rijst of pasta', 'Vult de glycogeenvoorraad aan'], ['Eiwit uit je eten', 'Levert bouwstenen voor spieren'], ['Een goede nacht', 'Geeft tijd om te herstellen'], ['Water drinken', 'Vervangt vocht dat je zweette']],
-          why: 'Herstel is meer dan één ding: aanvullen, opbouwen, tijd en vocht. Ontbreekt er een, dan begin je de volgende training met een achterstand.',
+          pairs: [['Brood, rijst of pasta', 'Vult de glycogeenvoorraad aan'], ['Eiwit uit je eten', 'Levert bouwstenen voor spieren'], ['Een goede nacht', 'Geeft tijd om te herstellen']],
+          why: 'Herstel is meer dan één ding: aanvullen, opbouwen en tijd. Ontbreekt er een, dan begin je de volgende training met een achterstand.',
         },
         {
           q: 'Bij een hockeyduel krijgt een speelster een bal tegen haar hoofd. Ze zegt dat het wel gaat, maar kijkt wazig en antwoordt traag. Wat is juist?',
@@ -363,10 +363,10 @@ export default {
             'Vijf minuten aan de kant en daarna weer invallen',
             'Doorspelen, want ze is niet buiten westen geweest',
             'Na de rust kijken of de hoofdpijn gezakt is',
-            'Van het veld, staf waarschuwen en niet terug',
+            'Van het veld, staf waarschuwen en stoppen',
           ],
-          answer: 'Van het veld, staf waarschuwen en niet terug',
-          why: 'Bij een vermoedelijke hersenschudding gaat een speler van het veld en komt ze die dag niet terug. Bewusteloosheid is niet nodig. Een tweede klap kan levensgevaarlijk zijn, dus vijf minuten is te kort.',
+          answer: 'Van het veld, staf waarschuwen en stoppen',
+          why: 'Bij een vermoedelijke hersenschudding gaat een speelster van het veld en stopt ze met de wedstrijd, ook bij twijfel. Bewusteloosheid is niet nodig. Een tweede klap kan levensgevaarlijk zijn, dus vijf minuten is te kort. Een bal met vaart op het hoofd is volgens Thuisarts ook reden om direct de huisarts te bellen.',
         },
       ],
       practice: [
@@ -520,7 +520,7 @@ export default {
       said: 'Wat je hoort: “Doe mij maar een kuurtje, dan ben ik er sneller vanaf.”',
       recall: [
         {
-          q: 'Een nieuwe collega vraagt of verkoudheid en een blaasontsteking hetzelfde soort ding zijn. Koppel elk kenmerk aan virus, bacterie of allebei.',
+          q: 'Een nieuwe collega haalt virussen en bacteriën door elkaar. Koppel elk kenmerk aan virus, bacterie of allebei.',
           kind: 'match',
           hint: 'Vraag bij elk kenmerk: is het een cel, of leeft het van een cel?',
           pairs: [['Een eigen cel met een wand', 'Bacterie'], ['Kan zich alleen in een gastcel vermenigvuldigen', 'Virus'], ['Kan iemand ziek maken', 'Allebei']],
@@ -551,7 +551,7 @@ export default {
           why: 'Het voorbeeld zet de afweer aan het werk, het geheugen bewaart de les, en later gaat het daarom sneller.',
         },
         {
-          q: 'Een collega krijgt drie dagen na een prik een verkoudheid en zegt: die komt van het vaccin. Wat is de beste manier om dat te toetsen?',
+          q: 'Een collega krijgt drie dagen na een prik een verkoudheid en zegt: die komt van het vaccin. Hoe kun je dat goed nagaan?',
           hint: 'Verkoudheid krijg je ook zonder prik.',
           options: [
             'Groepen met en zonder prik vergelijken',
@@ -758,7 +758,7 @@ export default {
           why: 'Een verhaal heeft geen vergelijking. Bij zelfgekozen groepen kunnen andere verschillen meespelen. Loten voorkomt dat, en meerdere proeven samen zijn steviger dan één.',
         },
         {
-          q: 'Op een afdeling met veel koffie zijn de ziektemeldingen ook hoog. Een teamleider wil de koffie weghalen. Wat moet hij eerst uitzoeken?',
+          q: 'Op een afdeling wordt veel koffie gedronken en melden veel mensen zich ziek. Een teamleider wil de koffie weghalen. Wat moet hij eerst uitzoeken?',
           hint: 'Kan iets anders zowel de koffie als het ziekteverzuim verklaren?',
           options: [
             'Of de koffie duurder is geworden dan vorig jaar',
@@ -770,16 +770,16 @@ export default {
           why: 'Een samenhang is geen oorzaak. Nachtwerk kan zorgen voor meer koffie en ook voor meer verzuim. Haal je dan de koffie weg, dan blijft het verzuim.',
         },
         {
-          q: 'Een onderzoeker testte 40 voedingsstoffen tegen hoofdpijn en meldt dat één “significant” scoorde. Geen enkele werkt in het echt. Wat verwacht je?',
+          q: 'Een onderzoeker test 40 middelen tegen hoofdpijn en meldt er één die “significant” scoort. Dat betekent hier: bij puur toeval zie je zoiets in 5 van de 100 tests. Wat zegt die ene treffer?',
           hint: 'Vijf procent van 40 is te berekenen.',
           options: [
-            'Die ene treffer kan goed toeval zijn geweest',
-            'Die ene stof werkt vast, want ze is significant',
-            'Er moesten geen treffers zijn, dus het klopt',
-            'De andere 39 stoffen zijn ook bijna bewezen',
+            'Hij kan goed door toeval zijn ontstaan',
+            'Dat middel werkt, want het is significant',
+            'Het klopt vast, want er is maar één treffer',
+            'De andere 39 middelen zijn bijna bewezen',
           ],
-          answer: 'Die ene treffer kan goed toeval zijn geweest',
-          why: 'Bij 5 van de 100 kans op toeval verwacht je bij 40 loze tests ongeveer 2 treffers. Eén treffer is dus niets bijzonders. “Significant” is geen bewijs dat het werkt.',
+          answer: 'Hij kan goed door toeval zijn ontstaan',
+          why: 'Ook als geen van de 40 iets doet, verwacht je door toeval ongeveer 2 treffers, want 5 van de 100 is 2 van de 40. Eén treffer is dus niets bijzonders en geen bewijs dat het middel werkt.',
         },
         {
           q: 'Twee onderzoeken vonden beide gemiddeld 30 procent minder klachten. De ene had 40 mensen, de andere 4.000. Waarom vertrouw je de tweede meer?',

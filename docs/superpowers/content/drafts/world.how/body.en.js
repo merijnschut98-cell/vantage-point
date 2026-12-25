@@ -268,8 +268,8 @@ export default {
           id: 'head',
           title: 'A blow to the head',
           teach: [
-            'A concussion can happen without losing consciousness. Signs include confusion, headache, dizziness, poor vision, nausea or slow answers.\n\nThe guidance of among others the Dutch hockey federation and NOC*NSF: off the pitch even in doubt, and not back the same day. Tell the staff. A second blow soon after can be life-threatening.',
-            'Call 112 for unconsciousness or a seizure. Go straight to the GP or out-of-hours post for a brief blackout, repeated vomiting, worsening headache, double vision, trouble talking or a memory gap. Someone stays nearby for the first 24 hours. Sports where you can hit your head wait until all complaints are gone.',
+            'A concussion can happen without losing consciousness. Signs include confusion, headache, dizziness, poor vision, nausea or slow answers.\n\nThe advice of VeiligheidNL, made with among others the Dutch hockey federation and NOC*NSF: off the pitch. Sportzorg: substitute or stop even in doubt. Tell the staff. A second blow soon after can be life-threatening.',
+            'Call 112 for unconsciousness or a seizure. Ring the GP or out-of-hours post at once for among others: something hard at speed on the head (such as a hockey ball), a brief blackout, blood thinners, blood or fluid from the ear, repeated vomiting, worsening headache, double vision, trouble talking or a memory gap. Someone stays nearby for 24 hours. No sport with a risk of a knock until complaints are gone.',
           ],
           why: [
             'Your brain is then vulnerable. A player often feels good enough quite soon, but that says little.',
@@ -320,18 +320,18 @@ export default {
           why: 'A window and music only delay sleep briefly. A short walk does not pay off the sleep debt and speeding makes a mistake more dangerous. A nap of about 20 minutes or a lift is safer.',
         },
         {
-          q: 'At half past two in the afternoon everyone in your team is flagging. Select all the things that can explain or worsen the afternoon dip.',
+          q: 'At half past two in the afternoon many people in your team are getting sleepy. Select all the things that can explain or worsen the afternoon dip.',
           kind: 'all',
           hint: 'Think of the clock, lunch and last night’s sleep.',
           options: [
             'The internal clock has a small dip then',
             'A lunch heavy in carbohydrates',
-            'The lungs stop taking in oxygen then',
+            'Your lungs take in less oxygen in the afternoon',
             'Too little sleep the night before',
-            'Muscle tissue goes to rest after lunch',
+            'Your heart pumps far less blood after lunch',
           ],
           answers: ['The internal clock has a small dip then', 'A lunch heavy in carbohydrates', 'Too little sleep the night before'],
-          why: 'The dip goes with your clock, can get stronger after a heavy lunch and is worse when you are tired. Your lungs and muscles do not switch off at this hour.',
+          why: 'The dip goes with your clock, can get stronger after a heavy lunch and is worse when you are tired. Your lungs and heart simply do their job at this hour.',
         },
         {
           q: 'A team leader has been in peak load for months and sleeps badly. He says stress keeps him sharp. What is true about long-term stress?',
@@ -349,8 +349,8 @@ export default {
           q: 'After a match a player asks what serves what. Match each part of recovery to what it does.',
           kind: 'match',
           hint: 'Ask yourself: does it refill, build or give time?',
-          pairs: [['Bread, rice or pasta', 'Refills the glycogen store'], ['Protein from your food', 'Supplies building blocks for muscles'], ['A good night', 'Gives time to repair'], ['Drinking water', 'Replaces fluid you sweated out']],
-          why: 'Recovery is more than one thing: refilling, building, time and fluid. If one is missing, you start the next training behind.',
+          pairs: [['Bread, rice or pasta', 'Refills the glycogen store'], ['Protein from your food', 'Supplies building blocks for muscles'], ['A good night', 'Gives time to repair']],
+          why: 'Recovery is more than one thing: refilling, building and time. If one is missing, you start the next training behind.',
         },
         {
           q: 'In a hockey duel a player gets the ball against her head. She says she is fine, but looks vague and answers slowly. What is right?',
@@ -359,10 +359,10 @@ export default {
             'Five minutes on the bench and then back on',
             'Play on, as she did not black out',
             'Check after half time whether the headache has eased',
-            'Off the pitch, tell the staff and no return',
+            'Off the pitch, tell the staff and stop',
           ],
-          answer: 'Off the pitch, tell the staff and no return',
-          why: 'With a suspected concussion a player leaves the pitch and does not return that day. Losing consciousness is not required. A second blow can be life-threatening, so five minutes is too short.',
+          answer: 'Off the pitch, tell the staff and stop',
+          why: 'With a suspected concussion a player leaves the pitch and stops playing, even in doubt. Losing consciousness is not required. A second blow can be life-threatening, so five minutes is too short. A ball at speed to the head is also, according to Thuisarts, a reason to ring the GP at once.',
         },
       ],
       practice: [
@@ -509,7 +509,7 @@ export default {
       said: 'What you hear: “Just give me a course of pills, then I will be rid of it sooner.”',
       recall: [
         {
-          q: 'A new colleague asks whether a cold and a bladder infection are the same kind of thing. Match each feature to virus, bacterium or both.',
+          q: 'A new colleague mixes up viruses and bacteria. Match each feature to virus, bacterium or both.',
           kind: 'match',
           hint: 'Ask for each feature: is it a cell, or does it live off a cell?',
           pairs: [['A cell of its own with a wall', 'Bacterium'], ['Can only multiply inside a host cell', 'Virus'], ['Can make someone ill', 'Both']],
@@ -535,7 +535,7 @@ export default {
           why: 'The example puts the immune system to work, memory keeps the lesson, and so later it goes faster.',
         },
         {
-          q: 'A colleague gets a cold three days after a shot and says it came from the vaccine. What is the best way to test that?',
+          q: 'A colleague gets a cold three days after a shot and says it came from the vaccine. How can you check that properly?',
           hint: 'People get colds without a shot too.',
           options: [
             'Compare groups with and without the shot',
@@ -740,7 +740,7 @@ export default {
           why: 'A story has no comparison. In self-chosen groups other differences may play a part. Randomising prevents that, and several trials together are sturdier than one.',
         },
         {
-          q: 'On a department with lots of coffee the sick reports are also high. A team leader wants to remove the coffee. What should he find out first?',
+          q: 'In one department people drink a lot of coffee and many call in sick. A team leader wants to remove the coffee. What should he find out first?',
           hint: 'Could something else explain both the coffee and the absence?',
           options: [
             'Whether coffee has become dearer than last year',
@@ -752,16 +752,16 @@ export default {
           why: 'A link is not a cause. Night work can lead to more coffee and also to more absence. Take the coffee away and the absence stays.',
         },
         {
-          q: 'A researcher tested 40 nutrients against headaches and reports that one scored “significantly”. In reality none works. What do you expect?',
+          q: 'A researcher tests 40 remedies for headaches and reports one that scores “significant”. That means here: pure chance produces such a result in 5 of 100 tests. What does that one hit say?',
           hint: 'Five percent of 40 can be worked out.',
           options: [
-            'That one hit may well have been chance',
-            'That one nutrient surely works, as it is significant',
-            'There should be no hits, so it must be true',
-            'The other 39 nutrients are nearly proven too',
+            'It may very well have arisen by chance',
+            'That remedy works, as it is significant',
+            'It must be true, as there is just one hit',
+            'The other 39 remedies are nearly proven',
           ],
-          answer: 'That one hit may well have been chance',
-          why: 'With a 5 in 100 chance by luck you expect about 2 hits among 40 empty tests. One hit is nothing special. “Significant” is not proof that it works.',
+          answer: 'It may very well have arisen by chance',
+          why: 'Even if none of the 40 does anything, you expect about 2 hits by chance, because 5 in 100 is 2 in 40. So one hit is nothing special and no proof that the remedy works.',
         },
         {
           q: 'Two studies both found 30 percent fewer complaints on average. One had 40 people, the other 4,000. Why do you trust the second more?',
