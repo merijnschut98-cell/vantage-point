@@ -305,12 +305,12 @@ export default {
     draw: {
       from: L('lijn 1: het werkt', 'line 1: it works'),
       steps: [L('Zien', 'See'), L('Begrijpen', 'Understand'), L('Aanpassen', 'Adapt')],
-      to: L('lijn 2: eigen versie', 'line 2: its own version'),
+      to: L('lijn 2: eigen versie', 'line 2: own version'),
     },
     parts: [
       [L('Zien', 'See'), L('Lijn 1: het werkt. Het team van lijn 2 gaat daar kijken.', 'Line 1: it works. The team of line 2 goes there to look.')],
       [L('Begrijpen', 'Understand'), L('Neem het denken over, niet alleen de uitvoering: waarom het werkt.', 'Take over the thinking, not just the execution: why it works.')],
-      [L('Aanpassen', 'Adapt'), L('Lijn 2: eigen versie, voor de eigen machines, producten en mensen. Niet knippen en plakken.', 'Line 2: its own version, for its own machines, products and people. Not cut and paste.')],
+      [L('Aanpassen', 'Adapt'), L('Lijn 2: eigen versie, voor de eigen machines, producten en mensen. Niet knippen en plakken.', 'Line 2: own version, for its own machines, products and people. Not cut and paste.')],
     ],
     work: L('In een spuitgietfabriek kijkt lijn 2 bij lijn 1 hoe de omstelling in stappen is gesplitst. Hun matrijzen zijn zwaarder, dus ze nemen de volgorde over en kiezen een andere kar.', 'In a moulding plant line 2 watches how line 1 split its changeover into steps. Their moulds are heavier, so they take over the sequence and choose a different cart.'),
   },
