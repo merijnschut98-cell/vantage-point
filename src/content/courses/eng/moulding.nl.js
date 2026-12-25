@@ -103,7 +103,7 @@ export default {
         },
         {
           q: 'In een spuitgietpers smelt een draaiende schroef de kunststof voor het volgende product en meet hij de hoeveelheid af. Wanneer doet hij dat?',
-          options: ['Nadat de matrijs weer opengaat', 'Voordat de matrijs sluit', 'Tijdens het inspuiten', 'Terwijl het product afkoelt'],
+          options: ['Nadat het vorige product uit de matrijs is', 'Voordat de matrijs opnieuw sluit', 'Tijdens het inspuiten', 'Terwijl het product afkoelt'],
           answer: 'Terwijl het product afkoelt',
           why: 'Het product zit dan toch dicht in de matrijs af te koelen. In die tijd kan de schroef alvast de volgende portie klaarmaken. Zo kost het meestal geen extra tijd. Dit afmeten heet doseren.',
         },

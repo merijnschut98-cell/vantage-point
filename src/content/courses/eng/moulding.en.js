@@ -103,7 +103,7 @@ export default {
         },
         {
           q: 'In an injection moulding press a turning screw melts the plastic for the next part and measures out the amount. When does it do that?',
-          options: ['After the mould opens', 'Before the mould closes', 'During injection', 'While the part cools'],
+          options: ['After the last part is ejected', 'Before the mould closes again', 'During injection', 'While the part cools'],
           answer: 'While the part cools',
           why: 'The part is sitting in the closed mould to cool then anyway. In that time the screw can already prepare the next portion. So it usually costs no extra time. This measuring out is called dosing.',
         },

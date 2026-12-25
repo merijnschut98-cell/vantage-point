@@ -1685,7 +1685,7 @@ export default {
         },
         {
           q: 'Een camera op een lijn moet foute producten tegenhouden, maar keurt ook veel goede producten af. Wat doen de operators na een tijdje meestal?',
-          options: ['Ze maken de producten met meer zorg', 'Ze zoeken een manier om de camera te omzeilen', 'Ze laten de lijn sneller lopen', 'Ze controleren elk product zelf nog een keer'],
+          options: ['Ze maken de producten met meer zorg', 'Ze zoeken een manier om de camera te omzeilen', 'Ze laten de lijn sneller lopen', 'Ze controleren de producten zelf nog een keer'],
           answer: 'Ze zoeken een manier om de camera te omzeilen',
           why: 'Elke valse afkeur kost hun tijd en levert niets op, dus ze geloven de camera niet meer. Ze zetten hem uit of leggen een afgekeurd product er gewoon weer op. Dan glipt ook een echt fout product erdoor. Stel de camera dus eerst goed af.',
         },
@@ -2240,7 +2240,7 @@ export default {
         },
         {
           q: 'Een lijn bouwt om de beurt verschillende productversies. Vanaf nu maakt hij van elke versie meer stuks achter elkaar. Wat gebeurt er?',
-          options: ['De lijn moet vaker per week omstellen', 'Er ligt minder voorraad, want er wordt minder vaak omgesteld', 'De klant krijgt elke versie sneller', 'Er gaat minder tijd naar omstellen, maar er ligt meer voorraad'],
+          options: ['De lijn moet vaker per week omstellen', 'Er ligt minder voorraad, want er wordt minder vaak omgesteld', 'De klant krijgt de verschillende versies sneller', 'Er gaat minder tijd naar omstellen, maar er ligt meer voorraad'],
           answer: 'Er gaat minder tijd naar omstellen, maar er ligt meer voorraad',
           why: 'Je wisselt minder vaak, dus dat scheelt tijd. Maar van elke versie maak je nu genoeg tot de volgende beurt, en dat ligt zolang te wachten. Een klant die net een andere versie wil, wacht langer.',
         },
@@ -2953,7 +2953,7 @@ export default {
           why: 'De scan is snel; de machine wacht omdat de ingang van de stap niet komt.',
         },
         {
-          q: 'De PLC is de computer die een machine bestuurt. Sommige onderdelen geven hem informatie: dat zijn ingangen. Andere krijgen een opdracht: dat zijn uitgangen. Welk onderdeel is een ingang?',
+          q: 'De PLC is de computer die een machine bestuurt. Sommige delen van de machine geven hem informatie: dat zijn ingangen. Andere krijgen een opdracht: dat zijn uitgangen. Wat is een ingang?',
           options: ['Een ventiel dat opent of sluit', 'Een motor die een transportband aandrijft', 'Een sensor die het onderdeel ziet', 'Een lamp in de signaalzuil'],
           answer: 'Een sensor die het onderdeel ziet',
           why: 'De sensor vertelt de PLC dat er een onderdeel ligt. Daarna beslist de PLC en stuurt hij een opdracht naar het ventiel, de motor of de lamp. Doet een machine niets, dan is dit een goede eerste vraag: krijgt de PLC het signaal wel?',

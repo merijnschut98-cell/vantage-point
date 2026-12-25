@@ -1685,7 +1685,7 @@ export default {
         },
         {
           q: 'A camera on a line should stop faulty products, but it also rejects many good ones. What do the operators usually do after a while?',
-          options: ['They make the products with more care', 'They look for a way to get around the camera', 'They run the line faster', 'They check each product again themselves'],
+          options: ['They make the products with more care', 'They look for a way to get around the camera', 'They run the line faster', 'They check the products again themselves'],
           answer: 'They look for a way to get around the camera',
           why: 'Each false reject costs them time and brings nothing, so they stop believing the camera. They switch it off or simply put a rejected product back on. Then a really faulty product slips through too. So set the camera up properly first.',
         },
@@ -2227,7 +2227,7 @@ export default {
       recall: [
         {
           q: 'A line stands still for part of a shift because of changeovers. What does that mean for the output of the shift?',
-          options: ['It stays the same, because buffers cover the changeover minutes', 'It falls, because the line makes nothing during a changeover', 'It rises, because the stations rest', 'It falls only if there is more than one changeover per shift'],
+          options: ['It stays the same, because buffers cover the changeover minutes', 'It falls, because the line makes nothing during a changeover', 'It rises, because the stations rest', 'It falls once there is more than one changeover per shift'],
           answer: 'It falls, because the line makes nothing during a changeover',
           why: 'If the line stands still for 30 minutes, you miss all the products of those 30 minutes. That holds for a single changeover too. A buffer helps for a few minutes at most, because it runs empty.',
         },
@@ -2240,7 +2240,7 @@ export default {
         },
         {
           q: 'A line builds different product versions in turn. From now on it makes more pieces of each version in a row. What happens?',
-          options: ['The line has to change over more often per week', 'There is less stock, because there are fewer changeovers', 'The customer gets each version sooner', 'Less time goes to changeovers, but there is more stock'],
+          options: ['The line has to change over more often per week', 'There is less stock, because there are fewer changeovers', 'The customer gets the different versions sooner', 'Less time goes to changeovers, but there is more stock'],
           answer: 'Less time goes to changeovers, but there is more stock',
           why: 'You switch less often, so that saves time. But of each version you now make enough to last until its next turn, and that lies waiting. A customer who wants a different version just then waits longer.',
         },
