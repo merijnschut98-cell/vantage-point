@@ -239,8 +239,8 @@ export default {
         {
           q: 'You are driving a petrol car and brake hard for a traffic light. The car had a lot of motion energy and now stands still. Where did that energy go?',
           hint: 'What would you feel if you touched the brake disc now?',
-          options: ['It went back to the engine, for pulling away', 'It is used up, because the car stands still', 'It became heat, mostly in the brakes', 'It is still in the engine, which keeps running'],
-          answer: 'It became heat, mostly in the brakes',
+          options: ['It went back to the engine, for pulling away', 'It is used up, because the car stands still', 'It turned into heat, mostly in the brakes', 'It is still in the engine, as motion'],
+          answer: 'It turned into heat, mostly in the brakes',
           why: 'Energy does not vanish, it changes form. Friction turns the motion into heat, and that blows away. An electric car can send part of that energy back, to the battery.',
         },
         {

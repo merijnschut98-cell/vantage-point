@@ -239,7 +239,7 @@ export default {
         {
           q: 'Je rijdt in een benzineauto en remt hard voor een stoplicht. De auto had veel bewegingsenergie en staat nu stil. Waar is die energie gebleven?',
           hint: 'Wat zou je voelen als je nu aan de remschijf kwam?',
-          options: ['Ze is terug naar de motor, voor het optrekken', 'Ze is opgebruikt, want de auto staat stil', 'Ze is warmte geworden, vooral in de remmen', 'Ze zit nog in de motor, want die draait door'],
+          options: ['Ze is terug naar de motor, voor het optrekken', 'Ze is opgebruikt, want de auto staat stil', 'Ze is warmte geworden, vooral in de remmen', 'Ze zit nog in de motor, als beweging'],
           answer: 'Ze is warmte geworden, vooral in de remmen',
           why: 'Energie verdwijnt niet, ze verandert van vorm. Wrijving maakt van de beweging warmte, en die waait weg. Een elektrische auto kan een deel van die energie wel terugsturen, naar de accu.',
         },
