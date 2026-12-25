@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'Which device can safely interrupt a short-circuit current of thousands of amperes and then switch back on?',
-          options: ['A disconnector', 'A load-break switch', 'A circuit breaker', 'A fuse'],
+          options: ['A motorised disconnector', 'A load-break switch', 'A circuit breaker', 'A fuse'],
           answer: 'A circuit breaker',
           why: 'Only a circuit breaker can interrupt fault currents repeatedly; a fuse does it once and must be replaced.',
         },
@@ -1099,7 +1099,7 @@ export default {
         {
           q: 'A bay has a silent fault in its trip circuit. What does trip circuit supervision detect?',
           hint: 'Look at the name: a circuit is being watched. What can go wrong with a circuit without anyone noticing?',
-          options: ['A protection setting that no longer fits the network', 'A breaker that has done too many operations', 'A fault on the feeder before the relay sees it', 'A break in the wiring from relay to trip coil'],
+          options: ['A protection setting that no longer fits the new network', 'A breaker that has done too many operations', 'A fault on the feeder before the relay sees it', 'A break in the wiring from relay to trip coil'],
           answer: 'A break in the wiring from relay to trip coil',
           why: 'A broken trip circuit shows nothing in normal service; supervision makes it visible before a fault does.',
         },
@@ -1449,7 +1449,7 @@ export default {
         },
         {
           q: 'A new solar park is connected to a feeder. What should happen to the protection?',
-          options: ['The settings should be checked against the new fault currents', 'Nothing: protection works independently of what is on the network', 'The relay should be removed, because the park protects itself', 'The feeder breaker should be replaced by a much heavier one'],
+          options: ['The settings should be checked against the new fault currents', 'Nothing: protection works independently of what is on the network', 'The relay should be removed, because the park protects itself', 'The feeder breaker should be replaced by a heavier one'],
           answer: 'The settings should be checked against the new fault currents',
           why: 'New sources change fault currents and can make existing settings wrong.',
         },

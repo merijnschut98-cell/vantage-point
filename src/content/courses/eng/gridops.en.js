@@ -121,9 +121,9 @@ export default {
         {
           q: 'Which of these customers falls under small consumption, with the periods that go with it?',
           hint: 'Look at two things in each option: the size of the fuse and where the cable comes from.',
-          options: ['A factory with its own cable from the substation', 'A shop with 3 × 80 A on the LV cable in the street', 'A data centre with a 10 kV MV connection', 'An industrial estate with its own substation'],
+          options: ['A factory with its own cable from the secondary substation', 'A shop with 3 × 80 A on the LV cable in the street', 'A data centre with a 10 kV MV connection', 'An industrial estate with its own substation'],
           answer: 'A shop with 3 × 80 A on the LV cable in the street',
-          why: 'Small consumption goes up to and including 3 × 80 A and hangs on the LV cable in the street. A cable of its own from the substation or an MV connection is large consumption.',
+          why: 'Small consumption goes up to and including 3 × 80 A and hangs on the LV cable in the street. A cable of its own from the secondary substation or an MV connection is large consumption.',
         },
         {
           q: 'A customer wants a connection and reads the grid operator’s information. Which explanation goes with which term?',
@@ -446,8 +446,8 @@ export default {
         {
           q: 'What helps to keep the GIS in order after a job? Select all that apply.',
           kind: 'all',
-          options: ['Letting the drawings wait a quarter and processing them in one go', 'Making as-built records easy, with photos and an app', 'Crews keeping their own drawings outside the GIS', 'Closing a job once the drawings are processed'],
-          answers: ['Making as-built records easy, with photos and an app', 'Closing a job once the drawings are processed'],
+          options: ['Letting the drawings wait a quarter and processing them in one go', 'Making as-built records easy, with photos and an app', 'Crews keeping their own drawings outside the GIS', 'Closing a job only once the drawings are processed'],
+          answers: ['Making as-built records easy, with photos and an app', 'Closing a job only once the drawings are processed'],
           why: 'Make as-built records easy and close a job once the drawings are processed. Letting drawings wait or keeping them outside the GIS makes the registration worse with every job.',
         },
       ],
@@ -722,7 +722,7 @@ export default {
         },
         {
           q: 'What is the main cost of bundling work in one street?',
-          options: ['Higher material costs, because the material is bought at once', 'More coordination and a longer run-up', 'More interruptions for customers', 'It clashes with the safety rules'],
+          options: ['Higher costs for technicians, because the work happens at once', 'More coordination and a longer run-up', 'More interruptions for customers', 'More technicians are needed to keep it safe'],
           answer: 'More coordination and a longer run-up',
           why: 'Aligning several parties takes time, but saves digging, switching and disruption.',
         },
@@ -786,7 +786,7 @@ export default {
       pre: [
         {
           q: 'In planned work on the MV grid, what is often the scarcest resource?',
-          options: ['Crews of contractors for the digging work', 'Excavators and digging crews from contractors', 'Authorised switching staff and slots', 'Budget for the materials and contractors'],
+          options: ['Cable and joints from the central store in the region', 'Crews of contractors for the digging work', 'Authorised switching staff and slots', 'Budget for the materials and contractors'],
           answer: 'Authorised switching staff and slots',
           why: 'Crews and materials can be ready while the job waits weeks for a moment when someone authorised can switch that section off and on.',
         },
@@ -885,7 +885,7 @@ export default {
         },
         {
           q: 'A region has ten jobs on the same MV ring and switching technicians are scarce. Why bundle as many jobs as possible into one outage?',
-          options: ['Because the operator needs no switching plan for a bundle', 'Because customers need no advance notice for a single outage', 'Because it takes fewer switching actions and interruptions', 'Because the contractor then becomes cheaper per hour'],
+          options: ['Because the operator needs no switching plan for a bundle', 'Because customers need no advance notice for a single outage', 'Because it takes fewer switching actions and interruptions', 'Because the crew then becomes cheaper per hour'],
           answer: 'Because it takes fewer switching actions and interruptions',
           why: 'One switch-off serves several jobs, so the scarce switching capacity goes further and customers lose power once.',
         },
@@ -1195,7 +1195,7 @@ export default {
         },
         {
           q: 'Work sampling shows technicians lose a lot of time driving between jobs. What helps most?',
-          options: ['Longer shifts, so more hours are left over', 'Bundling jobs by area in the planning', 'A faster van with more space for tools', 'Dropping the daily start so crews leave earlier'],
+          options: ['Longer shifts, so more hours are left over', 'Bundling jobs by area in the planning', 'A faster van for the technicians to drive', 'Dropping the daily start so crews leave earlier'],
           answer: 'Bundling jobs by area in the planning',
           why: 'Travel time is solved in the planning, not in the technician’s pace.',
         },
@@ -2506,7 +2506,7 @@ export default {
         },
         {
           q: 'An operator wants to help an area through a cold January with flexibility, with hours of high load every evening. Why is that less certain than for a short summer peak?',
-          options: ['Batteries run empty and processes cannot shift for hours', 'Solar panels deliver nothing in winter, so the batteries stay empty', 'The spread on GOPACS is too high to bid in winter', 'Fewer customers are connected in winter'],
+          options: ['Batteries run empty and processes cannot shift for hours', 'Solar panels deliver nothing in winter, so the batteries stay empty', 'Flexibility is too costly to bid on GOPACS in winter', 'Fewer customers are connected in winter'],
           answer: 'Batteries run empty and processes cannot shift for hours',
           why: 'A battery delivers a few hours; a peak that lasts for hours every evening asks more than most flex can give.',
         },

@@ -1496,7 +1496,7 @@ export default {
         },
         {
           q: 'A joint failed a few years after it was made. Which question gets you furthest?',
-          options: ['Who made it, under what conditions, and do we record that?', 'Which supplier delivered the joint kit?', 'How many customers lost power when the joint failed?', 'How long did the cable lie in the ground before the joint failed?'],
+          options: ['Who made it, under what conditions, and do we record that?', 'Which supplier delivered the joint kit, and when?', 'How many customers lost power when the joint failed?', 'How long did the cable lie in the ground before the joint failed?'],
           answer: 'Who made it, under what conditions, and do we record that?',
           why: 'Joints are made by hand, often in the rain, so the useful question is who made the joints that failed and under what conditions, and whether that is recorded.',
         },
