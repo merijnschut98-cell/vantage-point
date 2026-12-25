@@ -10,3 +10,8 @@
 8. A number says what it is of (cell or pack, capacity or yield, which year, whose figure). A definition is read once more: "the loss is called efficiency" slipped through.
 9. A model card's shape must mean the right thing: arrows only for an order.
 10. Write Dutch aloud first ("doorgeefvertellen" is no word). Run the checks named in README-fire.md.
+11. Look in three sources for what a safety page leaves out (where to go if there is no building, how long to wait, what to do for a victim), and in the rules of the learner's own sport or work. Where sources differ, take the stricter one and say so.
+12. Check a comparison against its own rule: "yellow is a yellow traffic light, watch out" was wrong, because yellow means stop.
+13. A study result names what was measured: which weather, how long, where, compared with when. "The heatwave" was three days in June in De Bilt.
+14. In an attribution or cause question take a case from work (a machine that fails in the heat), never an official or a policy.
+15. Read what a shape's arrow points at before you write its note, and give a lesson one example only: the validator refuses a second.
