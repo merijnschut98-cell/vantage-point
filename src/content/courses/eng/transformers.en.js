@@ -754,7 +754,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A 150/10 kV transformer of 40 MVA shows a rising level of acetylene in its quarterly oil samples: from 0 to 3 to 9 ppm (parts per million) in a year. Acetylene means arcing inside.\n\nThe asset manager orders a monthly sample, an online monitor and an inspection of the on-load tap changer: it switches under load, and a leak from its own oil compartment into the main tank is a common source. The next outage window is planned within six weeks. Without DGA, the first sign might have been a failure taking out the whole substation.',
+            text: 'A 150/10 kV transformer of 40 MVA shows a rising level of acetylene in its quarterly oil samples: from 0 to 3 to 9 ppm (parts per million) in a year. Acetylene means arcing inside.\n\nThe asset manager orders a sample now and then every week, an online monitor and an inspection of the on-load tap changer: it switches under load, and a leak from its own oil compartment into the main tank is a common source. The outage is planned within six weeks, but if the gas keeps rising, the transformer is switched off at once. Without DGA, the first sign might have been a failure taking out the whole substation.',
           },
           ask: ['r1', 'r5'],
         },

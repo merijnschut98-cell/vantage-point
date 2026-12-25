@@ -755,7 +755,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een 150/10 kV-transformator van 40 MVA laat in de oliemonsters per kwartaal een stijgend acetyleengehalte zien: van 0 naar 3 naar 9 ppm (deeltjes per miljoen) in een jaar. Acetyleen betekent vlambogen binnenin.\n\nDe assetmanager laat maandelijks bemonsteren, plaatst een online monitor en laat de regelschakelaar inspecteren: die schakelt onder belasting, en een lek van zijn eigen oliecompartiment naar de hoofdtank is een bekende bron. Het eerstvolgende onderhoudsvenster wordt binnen zes weken gepland. Zonder DGA was het eerste signaal misschien een storing geweest die het hele onderstation platlegt.',
+            text: 'Een 150/10 kV-transformator van 40 MVA laat in de oliemonsters per kwartaal een stijgend acetyleengehalte zien: van 0 naar 3 naar 9 ppm (deeltjes per miljoen) in een jaar. Acetyleen betekent vlambogen binnenin.\n\nDe assetmanager laat meteen en daarna elke week bemonsteren, plaatst een online monitor en laat de regelschakelaar inspecteren: die schakelt onder belasting, en een lek van zijn eigen oliecompartiment naar de hoofdtank is een bekende bron. Het onderhoud komt binnen zes weken, maar stijgt het gas eerder door, dan gaat de transformator meteen uit. Zonder DGA was het eerste signaal misschien een storing geweest die het hele onderstation platlegt.',
           },
           ask: ['r1', 'r5'],
         },
