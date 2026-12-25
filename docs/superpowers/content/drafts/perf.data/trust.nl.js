@@ -415,10 +415,10 @@ export default {
           why: 'Het cijfer stuurt de volgorde verkeerd en is niet te herstellen. Een voetnoot verandert niet wat mensen ermee doen.',
         },
         {
-          q: 'Korte stops worden niet ingevoerd en het cijfer gaat toch op het bord. Welke kanttekening helpt de lezer het meest?',
+          q: 'Op het bord komt te staan hoeveel uur de lijn deze week stilstond. Korte stops voert niemand in. Welke zin zet je bij het cijfer, zodat de lezer het goed begrijpt?',
           options: ['De gegevens over stilstand kunnen op onderdelen onnauwkeurig zijn', 'Aan het invoeren van korte stops wordt op dit moment hard gewerkt', 'Korte stops ontbreken, de echte stilstand ligt dus hoger dan dit', 'Dit cijfer komt uit het storingssysteem, uitdraai van maandag'],
           answer: 'Korte stops ontbreken, de echte stilstand ligt dus hoger dan dit',
-          why: 'Die zin zegt wat mist en welke kant het op wijkt. De andere drie zeggen niet hoe je het cijfer moet lezen.',
+          why: 'De lezer weet nu wat er mist en dat de echte stilstand hoger is. Dat er “onnauwkeurigheden” zijn of dat er hard aan gewerkt wordt, helpt hem niet: hij weet dan nog niet of het cijfer te hoog of te laag is.',
         },
         {
           q: 'Een engineer meet een onderdeel op. Eén maat valt 0,1 millimeter binnen de grens. Is hij in werkelijkheid groter dan die grens, dan moet het onderdeel worden afgekeurd. Welke vraag stel je de engineer?',
@@ -430,7 +430,7 @@ export default {
           q: 'Een leverancier toont 99 procent op tijd en jij moet beslissen of je erop kunt bouwen. Welke vraag levert het meest op?',
           options: ['Op hoeveel leveringen van dit jaar is dit cijfer gebaseerd?', 'Tellen jullie per maand op dezelfde manier?', 'Wie bij jullie heeft dit cijfer berekend en nagekeken?', 'Wat telt er mee, en welke leveringen vallen erbuiten?'],
           answer: 'Wat telt er mee, en welke leveringen vallen erbuiten?',
-          why: 'Wat buiten de telling valt, kan een hoog percentage verklaren. Het aantal, de maanden en de rekenaar zeggen daar niets over.',
+          why: 'Misschien tellen leveringen die op verzoek zijn verschoven niet mee, of alleen de hele orders. Dan zegt 99 procent weinig over wat jij gaat krijgen. Het aantal en de rekenaar zijn ook goed om te weten, maar die laten zo’n uitzondering niet zien.',
         },
       ],
       practice: [

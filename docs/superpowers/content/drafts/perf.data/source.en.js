@@ -304,7 +304,7 @@ export default {
       title: 'Two systems, two numbers',
       pre: [
         {
-          q: 'The planning system counts 52 finished jobs, the team leader’s Excel list 47. What gets you furthest?',
+          q: 'The planning system counts 52 completed jobs, the team leader’s Excel list 47. You want to know where the difference comes from. What do you do?',
           options: ['Take the average of the two and put that number on the board', 'Agree that the planning system is right, since it is the official one', 'Find out which jobs are in the one list and missing from the other', 'Show both numbers, so the reader can choose which one is right'],
           answer: 'Find out which jobs are in the one list and missing from the other',
           why: 'The gap is five, but more jobs may be wrong. Perhaps the list lacks eight and the system lacks three. If you put the jobs side by side one by one, you see which they are and why. An average or an official system does not tell you that.',

@@ -304,7 +304,7 @@ export default {
       title: 'Twee systemen, twee cijfers',
       pre: [
         {
-          q: 'Het planningssysteem telt 52 afgeronde klussen, de Excellijst van de teamleider 47. Wat levert het meeste op?',
+          q: 'Het planningssysteem telt 52 afgeronde klussen, de Excellijst van de teamleider 47. Je wilt weten waar het verschil vandaan komt. Wat doe je?',
           options: ['Het gemiddelde van de twee nemen en dat getal op het bord zetten', 'Afspreken dat het planningssysteem gelijk heeft, want dat is officieel', 'Uitzoeken welke klussen in de ene lijst staan en niet in de andere', 'Beide getallen tonen, zodat de lezer zelf kan kiezen welke klopt'],
           answer: 'Uitzoeken welke klussen in de ene lijst staan en niet in de andere',
           why: 'Het verschil is vijf, maar er kunnen meer klussen niet kloppen. Misschien mist de lijst er acht en het systeem drie. Leg je de klussen één voor één naast elkaar, dan zie je welke het zijn en waarom. Een gemiddelde of een officieel systeem vertelt je dat niet.',

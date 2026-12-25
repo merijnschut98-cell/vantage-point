@@ -759,7 +759,7 @@ export default {
    "title": "When recording becomes a burden",
    "pre": [
     {
-     "q": "A workshop has eleven forms, and one rarely disappears. What is the most common explanation?",
+     "q": "A workshop uses eleven forms. Now and then a form is added, but an old one is hardly ever abolished. What is usually the reason?",
      "options": [
       "Laws and customers simply make most of those forms compulsory",
       "Technicians like to record at length what they have done that day",
@@ -920,7 +920,7 @@ export default {
       "How often it is filled in per week",
       "How many people fill it in"
      ],
-     "why": "Time per go, how often and by how many people together give the burden. Age and layout say nothing about it."
+     "why": "Four minutes, ten times a week, by five people: that is more than three hours. How old a form is, or how neat it looks, costs nobody any time."
     },
     {
      "kind": "match",
@@ -1586,7 +1586,7 @@ export default {
      "why": "The number sets the order wrong and cannot be repaired. A footnote does not change what people do with it."
     },
     {
-     "q": "Short stops are not entered and the number goes on the board anyway. Which caveat helps the reader most?",
+     "q": "The board will show how many hours the line stood still this week. Nobody enters the short stops. Which sentence do you put next to the number, so that the reader understands it correctly?",
      "options": [
       "The data on downtime may be inaccurate in some respects",
       "People are working hard at the moment on the entering of short stops",
@@ -1594,7 +1594,7 @@ export default {
       "The number comes from the fault system, extract of Monday"
      ],
      "answer": "Short stops are missing, so the real downtime is higher than this",
-     "why": "That sentence says what is missing and which way it leans. The other three do not say how to read the number."
+     "why": "The reader now knows what is missing and that the real downtime is higher. That there are “inaccuracies”, or that people are working hard on it, doesn’t help: he still doesn’t know whether the number is too high or too low."
     },
     {
      "q": "An engineer measures a part. One dimension is 0.1 millimetres inside the limit. If it is really bigger than that limit, the part has to be rejected. Which question do you ask the engineer?",
@@ -1616,7 +1616,7 @@ export default {
       "What is counted, and which deliveries are left out?"
      ],
      "answer": "What is counted, and which deliveries are left out?",
-     "why": "What falls outside the count can explain a high percentage. The total, the months and who calculated say nothing about that."
+     "why": "Perhaps deliveries that were moved on request don’t count, or only complete orders do. Then 99 percent says little about what you will get. The number of deliveries and who calculated it are good to know too, but they don’t reveal such an exception."
     }
    ],
    "practice": [
@@ -2394,7 +2394,7 @@ export default {
    "title": "Two systems, two numbers",
    "pre": [
     {
-     "q": "The planning system counts 52 finished jobs, the team leader’s Excel list 47. What gets you furthest?",
+     "q": "The planning system counts 52 completed jobs, the team leader’s Excel list 47. You want to know where the difference comes from. What do you do?",
      "options": [
       "Take the average of the two and put that number on the board",
       "Agree that the planning system is right, since it is the official one",
@@ -2879,7 +2879,7 @@ export default {
       "That it most often took 20 days to finish"
      ],
      "answer": "Little: it may have taken far less or far more time",
-     "why": "An average says something about the whole group together. You cannot see from it how the single cases lie."
+     "why": "Perhaps one repair took 2 days and another 38: the average is still 20. So the number doesn’t tell you how long one repair takes, nor how often 20 days occurs."
     }
    ],
    "parts": [
