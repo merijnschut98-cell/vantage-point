@@ -255,18 +255,18 @@ export default {
           why: 'Stappen die naast elkaar lopen kosten alleen de tijd van de langste. Pas als ze na elkaar komen, tellen ze op.',
         },
         {
-          q: 'Wat voorkomt een gereedheidscheck vóór de uitvoering?',
+          q: 'Een klus aan het net komt pas in de weekplanning als ontwerp, vergunning, materiaal en schakelplan klaar zijn: de gereedheidscheck. Wat voorkom je daarmee?',
           hint: 'De naam zegt dat wordt nagegaan of iets gereed is. Vraag je af wat, en wie er last van heeft als dat niet zo is.',
-          options: ['Dat ploegen komen bij klussen die nog niet kunnen', 'Dat klanten te vaak nieuwe aansluitingen aanvragen', 'Dat er vergunningen van de gemeente nodig zijn', 'Dat schakelplannen een tweede controle door een collega krijgen'],
-          answer: 'Dat ploegen komen bij klussen die nog niet kunnen',
-          why: 'Een klus komt pas in de weekplanning als ontwerp, vergunning, materiaal, schakelplan en ploeg klaar zijn.',
+          options: ['Dat ploegen bij een klus staan die nog niet kan', 'Dat klanten te vaak nieuwe aansluitingen aanvragen', 'Dat er een vergunning van de gemeente nodig is', 'Dat een collega het schakelplan nog eens controleert'],
+          answer: 'Dat ploegen bij een klus staan die nog niet kan',
+          why: 'Ontbreekt er één ding, dan rijdt de ploeg voor niets en gaat er een dag verloren. Ook een aangekondigde onderbreking gaat dan niet door. Wat nog niet klaar is, los je dus op voordat de ploeg op pad gaat.',
         },
         {
-          q: 'Waarom schaadt het overslaan van de revisie latere klussen?',
+          q: 'Na een klus tekent de ploeg in het kaartsysteem (GIS) in hoe de kabel echt ligt: de revisie. Een ploeg slaat dat over. Welk probleem geeft dat later?',
           hint: 'Revisie legt vast wat er echt is gebouwd. Wie vertrouwt daar later op?',
-          options: ['De klant krijgt geen rekening voor de aansluiting', 'De beveiligingsinstellingen raken kwijt uit het relais', 'De volgende klus begint op verkeerde netdata', 'De ploeg wordt niet betaald voor de gewerkte uren'],
-          answer: 'De volgende klus begint op verkeerde netdata',
-          why: 'Het GIS klopt dan niet meer met wat er in de grond ligt.',
+          options: ['De klant krijgt geen rekening voor de aansluiting', 'De beveiligingsinstellingen raken kwijt uit het relais', 'De volgende klus begint met een kaart die niet klopt', 'De ploeg krijgt de gewerkte uren niet betaald'],
+          answer: 'De volgende klus begint met een kaart die niet klopt',
+          why: 'De volgende ontwerper en grondwerker vertrouwen op die kaart. Ligt de kabel ergens anders dan getekend, dan klopt het ontwerp niet of raakt een graafmachine hem.',
         },
         {
           q: 'Je wilt weten waarom aansluitorders zo lang duren en volgt er tien door alle stappen. Wat noteer je bij elke stap?',
@@ -284,7 +284,7 @@ export default {
             'Uitvoering door de ploeg',
             'Inbedrijfname en revisie',
           ],
-          why: 'De keten loopt van offerte en contract via werkvoorbereiding, vergunning en materiaal naar de uitvoering, en sluit met inbedrijfname en revisie.',
+          why: 'Zonder contract maakt niemand kosten, en zonder ontwerp weet je niet welke vergunning en welk materiaal je nodig hebt. De ploeg komt pas als dat er is. De revisie sluit de klus af, want dan pas weet je hoe het echt ligt.',
         },
       ],
       practice: [
@@ -439,16 +439,16 @@ export default {
             ['Conditiedata', 'Voedt de keuze wat vervangen wordt'],
             ['Belasting', 'Voedt besluiten over capaciteit'],
           ],
-          why: 'Registratie voedt het ontwerp, conditiedata voedt vervanging en belasting voedt besluiten over capaciteit.',
+          why: 'Voor een ontwerp moet je weten waar wat ligt, voor vervanging hoe slecht het eraan toe is, en voor capaciteit hoeveel stroom er loopt. Ontbreekt één soort data, dan wordt vooral dat ene besluit gokwerk.',
         },
       ],
       practice: [
         {
-          q: 'Wat helpt om het GIS na een klus op orde te houden? Kies alles wat past.',
+          q: 'In het kaartsysteem van een netbeheerder (GIS) staat waar elke kabel ligt. Na elke klus moet dat worden bijgewerkt. Wat helpt om die kaart kloppend te houden? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De tekeningen een kwartaal laten liggen en dan in één keer verwerken', 'Revisie eenvoudig maken, met foto’s en een app', 'Ploegen hun eigen tekeningen laten bijhouden buiten het GIS', 'Een klus pas sluiten als de tekeningen verwerkt zijn'],
+          options: ['De tekeningen een kwartaal laten liggen en dan in één keer verwerken', 'Revisie eenvoudig maken, met foto’s en een app', 'Ploegen een eigen kaart laten bijhouden', 'Een klus pas sluiten als de tekeningen verwerkt zijn'],
           answers: ['Revisie eenvoudig maken, met foto’s en een app', 'Een klus pas sluiten als de tekeningen verwerkt zijn'],
-          why: 'Maak revisie makkelijk en sluit een klus pas als de tekeningen verwerkt zijn. Tekeningen laten liggen of buiten het GIS bijhouden maakt de registratie met elke klus slechter.',
+          why: 'Wat makkelijk is, gebeurt, en wat nodig is om de klus te sluiten, blijft niet liggen. Na een kwartaal weet niemand meer precies hoe het lag. Eigen kaarten van ploegen ziet de volgende ontwerper niet.',
         },
       ],
       situation: {
@@ -576,10 +576,10 @@ export default {
           why: 'Wie op capaciteit wacht, wacht op verzwaring of congestiemanagement; meer ploegen helpen hem niet direct.',
         },
         {
-          q: 'De instroom is al maanden 55 orders per week, de doorstroom 50. Wat gebeurt er met de doorlooptijd?',
+          q: 'Bij een netbeheerder komen al maanden 55 orders per week binnen, en er gaan er 50 per week klaar de deur uit. Wat gebeurt er met de doorlooptijd van een order?',
           options: ['Die blijft gelijk, de ploegen houden het bij', 'Die daalt langzaam doordat ploegen leren', 'Die groeit zolang dat zo blijft', 'Die hangt af van de capaciteitswachtrij, niet van de voorraad'],
           answer: 'Die groeit zolang dat zo blijft',
-          why: 'De voorraad groeit met 5 per week, en volgens Little groeit de doorlooptijd mee.',
+          why: 'Elke week liggen er vijf orders meer te wachten. Een nieuwe order sluit achteraan, dus hij wacht steeds langer. Dat stopt pas als er evenveel uitgaat als er binnenkomt.',
         },
         {
           q: 'Een accountmanager wil een klant een datum geven voor zijn aansluitorder. Waar baseer je een eerlijke datum op?',
@@ -721,10 +721,10 @@ export default {
           why: 'Starten is niet afmaken. Zijn er te weinig uren, dan blijft veel half liggen; kiezen welke projecten volgend jaar starten, met de prioriteitsregels, levert meer af.',
         },
         {
-          q: 'Wat is de belangrijkste prijs van bundelen in één straat?',
+          q: 'In één straat moeten de stroomkabel, de waterleiding en het riool worden vervangen. De partijen willen dat in één keer doen. Wat is daarvan het grootste nadeel?',
           options: ['Hogere kosten voor monteurs, omdat het werk tegelijk gebeurt', 'Meer afstemming en een langere aanloop', 'Meer onderbrekingen voor klanten', 'Er zijn meer monteurs nodig voor de veiligheid'],
           answer: 'Meer afstemming en een langere aanloop',
-          why: 'Meerdere partijen op één lijn krijgen kost tijd, maar scheelt graven, schakelen en overlast.',
+          why: 'Alle partijen moeten het eens worden over ontwerp, geld en datum, en de traagste bepaalt het begin. Daar staat veel tegenover: de straat gaat één keer open en bewoners hebben één keer last.',
         },
         {
           q: 'Engineers zeggen dat elke situatie anders is, dus standaardontwerpen werken niet. Wat is het beste antwoord?',
@@ -733,9 +733,9 @@ export default {
           why: 'De meeste klussen lijken op elkaar; uitzonderingen krijgen een eigen pad in plaats van de standaard te blokkeren.',
         },
         {
-          q: 'Waarom maak je prioriteitsregels expliciet als het werk de capaciteit overstijgt?',
-          options: ['Zodat keuzes niet naar wie het hardst duwt gaan', 'Omdat het de totale hoeveelheid werk in de regio verkleint', 'Zodat monteurs zelf hun klussen per week kiezen', 'Omdat klanten dan niet meer klagen bij de netbeheerder'],
-          answer: 'Zodat keuzes niet naar wie het hardst duwt gaan',
+          q: 'Een netbeheerder heeft meer werk dan zijn ploegen aankunnen. Waarom legt hij vooraf in regels vast welk werk voorgaat?',
+          options: ['Zodat niet de klant voorgaat die het hardst duwt', 'Omdat het de totale hoeveelheid werk in de regio verkleint', 'Zodat monteurs zelf hun klussen per week kiezen', 'Omdat klanten dan niet meer klagen bij de netbeheerder'],
+          answer: 'Zodat niet de klant voorgaat die het hardst duwt',
           why: 'Er wacht hoe dan ook iets; expliciete regels beslissen wat, op een manier die je kunt uitleggen.',
         },
         {
@@ -871,11 +871,11 @@ export default {
       said: 'Wat engineers zeggen: “De ploeg staat er, de trafo staat er, maar er is geen schakelmoment tot week 14.”',
       recall: [
         {
-          q: 'Wat zijn de eerste drie van de vijf veiligheidsregels, op volgorde?',
+          q: 'Een monteur gaat aan een kabel werken. Hij moet hem aan alle kanten vrijschakelen, beveiligen tegen weer inschakelen, en vaststellen dat er geen spanning op staat. In welke volgorde?',
           hint: 'Loop het door als degene die de kabel gaat aanraken. Welke stap heeft pas zin nadat een andere is gedaan?',
-          options: ['Eerst aarden en kortsluiten, dan vrijschakelen en spanningsloosheid vaststellen', 'Vrijschakelen, beveiligen tegen herinschakelen, spanningsloosheid vaststellen', 'Eerst spanningsloosheid vaststellen, dan vrijschakelen en beveiligen tegen inschakelen', 'Beveiligen tegen herinschakelen, aarden, vrijschakelen'],
-          answer: 'Vrijschakelen, beveiligen tegen herinschakelen, spanningsloosheid vaststellen',
-          why: 'Vrijschakelen, vergrendelen zodat niemand terugschakelt, dan bewijzen dat het spanningsloos is. Pas daarna aarden en kortsluiten (regel 4) en naastgelegen delen afschermen (regel 5).',
+          options: ['Eerst vaststellen, dan vrijschakelen, dan beveiligen', 'Eerst vrijschakelen, dan beveiligen, dan vaststellen', 'Eerst beveiligen, dan vaststellen, dan vrijschakelen', 'Eerst vrijschakelen, dan vaststellen, dan beveiligen'],
+          answer: 'Eerst vrijschakelen, dan beveiligen, dan vaststellen',
+          why: 'Meet je voordat de schakelaar op slot zit, dan kan iemand daarna nog inschakelen en klopt je meting niet meer. Test de spanningzoeker vlak voor én na het meten. Pas daarna aarden en kortsluiten, en delen ernaast afschermen.',
         },
         {
           q: 'Een schakelmonteur voert een stap uit het schakelplan uit, maar meldt die niet terug aan het bedrijfsvoeringscentrum. Wat is daarvan het gevolg?',
@@ -905,7 +905,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke stap in de goedkeuringsketen aan wie hem doet.',
+          q: 'Voordat een monteur in het net schakelt, gaat het schakelplan door een aantal handen. Wie doet welke stap?',
           kind: 'match',
           pairs: [
             ['Het plan schrijven', 'Een werkvoorbereider of schakelspecialist'],
@@ -913,7 +913,7 @@ export default {
             ['Het plan vrijgeven', 'Het bedrijfsvoeringscentrum'],
             ['De stappen uitvoeren en terugmelden', 'De schakelmonteur'],
           ],
-          why: 'Een werkvoorbereider of schakelspecialist schrijft het plan, een tweede bevoegde persoon controleert het en het bedrijfsvoeringscentrum geeft het vrij. De schakelmonteur voert de stappen uit en meldt ze terug.',
+          why: 'Wie een plan schrijft, ziet zijn eigen fout vaak niet, dus een ander controleert het. Het bedrijfsvoeringscentrum weet wat er verder in het net gebeurt en bepaalt of het nu kan. De monteur meldt terug, zodat het beeld blijft kloppen.',
         },
       ],
       situation: {
@@ -1194,10 +1194,10 @@ export default {
           why: 'Wrench time is het deel van de dienst dat een monteur echt handwerk doet. Wie dat deel laat stijgen, krijgt meer werk uit dezelfde mensen: winst die sneller komt dan werven.',
         },
         {
-          q: 'Uit een multimomentopname blijkt dat monteurs veel tijd kwijt zijn aan rijden tussen klussen. Wat helpt het meest?',
+          q: 'Een netbeheerder laat op willekeurige momenten noteren wat monteurs doen. Ze blijken veel tijd kwijt te zijn aan rijden tussen klussen. Wat helpt het meest?',
           options: ['Langere diensten, zodat er meer uren overblijven', 'Klussen per gebied bundelen in de planning', 'Een snellere bus voor de monteurs', 'De dagstart schrappen zodat ploegen eerder vertrekken'],
           answer: 'Klussen per gebied bundelen in de planning',
-          why: 'Reistijd los je op in de planning, niet in het tempo van de monteur.',
+          why: 'Liggen de klussen van een dag bij elkaar, dan verdwijnt het rijden zelf. Een snellere bus of een langere dienst laat de afstand zoals die is. De oplossing zit dus in de planning, niet bij de monteur.',
         },
         {
           q: 'De regio wil op willekeurige momenten noteren wat monteurs aan het doen zijn, een multimomentopname. Monteurs zien dat als controle. Hoe pak je het aan?',
@@ -1355,11 +1355,11 @@ export default {
           why: 'De vermogensschakelaar valt nog steeds uit en dezelfde klanten zitten zonder stroom, dus het aantal onderbrekingen per klant verandert niet. De meesten zijn sneller terug, dus de gemiddelde duur van een onderbreking daalt, en de SAIDI mee.',
         },
         {
-          q: 'Waarom worden MS-ringen open bedreven, met een normaal openpunt?',
+          q: 'Een ring van middenspanningskabels krijgt van twee kanten stroom, maar staat op een gewone dag op één punt open. Waarom laat de netbeheerder hem niet gewoon dicht?',
           hint: 'Stel je de ring gesloten voor: wat ziet een relais dan bij een fout? En waarom is het dan toch een ring?',
-          options: ['Eenvoudige kortsluitstromen en beveiliging, met een reserveroute', 'Omdat gesloten MS-ringen wettelijk en in de code niet zijn toegestaan', 'Om kabel te besparen ten opzichte van een gesloten ring', 'Zodat het bedrijfsvoeringscentrum per helft van de ring de belasting ziet'],
-          answer: 'Eenvoudige kortsluitstromen en beveiliging, met een reserveroute',
-          why: 'Open bedreven is elke helft een eenvoudige uitloper die makkelijk te beveiligen is; het openpunt is de reserve die je na een storing sluit.',
+          options: ['Open is een fout makkelijker te beveiligen, en je houdt een reserveroute', 'Een gesloten ring is volgens de wet en de code niet toegestaan', 'Een gesloten ring heeft veel meer kabel nodig dan een open ring', 'Dan ziet het bedrijfsvoeringscentrum niet hoe zwaar de ring is belast'],
+          answer: 'Open is een fout makkelijker te beveiligen, en je houdt een reserveroute',
+          why: 'In een gesloten ring komt foutstroom van twee kanten, en dan is lastig te zien waar de fout zit. Open komt hij van één kant, dus een eenvoudig relais is genoeg. Na een storing sluit je het open punt en gebruik je de reserveroute.',
         },
         {
           q: 'De CAIDI (gemiddelde minuten per onderbreking) gaat van 80 naar 100 minuten, terwijl de SAIFI (onderbrekingen per klant per jaar) gelijk blijft. Wat is er gebeurd?',
@@ -1372,7 +1372,7 @@ export default {
           q: 'Na een kabelfout is het kapotte stuk vrijgeschakeld en is de ring omgeschakeld. Welke klanten wachten nu nog op de reparatie?',
           options: ['Alle klanten op de streng, tot de reparatie klaar is', 'Klanten op de naburige ring waar het openpunt dichtging', 'Niemand meer, zodra het schakelen klaar is', 'Alleen klanten binnen het vrijgeschakelde deel'],
           answer: 'Alleen klanten binnen het vrijgeschakelde deel',
-          why: 'Alles buiten de twee open schakelaars kan van de ene of de andere kant gevoed worden.',
+          why: 'Het kapotte stuk zit tussen twee open schakelaars. De stations ervoor krijgen stroom van de ene kant van de ring, die erna van de andere kant. Wie aan het stuk zelf hangt, heeft geen van beide en wacht op de reparatie.',
         },
         {
           q: 'Zet de gebeurtenissen van een MS-kabelfout op volgorde, van eerst naar laatst.',
@@ -1383,7 +1383,7 @@ export default {
             'De vermogensschakelaar van het veld valt eruit',
             'Het bedrijfsvoeringscentrum ziet de uitschakeling in SCADA',
           ],
-          why: 'De fout laat de beveiliging aanspreken, de vermogensschakelaar van het veld valt uit en het bedrijfsvoeringscentrum ziet dat binnen seconden in SCADA.',
+          why: 'Het relais meet de grote stroom van de kortsluiting en geeft de schakelaar opdracht om te openen. Pas daarna is er in SCADA iets te zien. De bedrijfsvoerder schakelt de fout dus niet zelf af: hij ziet het resultaat.',
         },
         {
           q: 'Hoe hoort een netbeheerder meestal van een storing op het laagspanningsnet in een straat?',
@@ -1709,11 +1709,11 @@ export default {
           why: 'Het is een managementsysteem om waarde uit assets te halen, geen vervangingsregel.',
         },
         {
-          q: 'Welke bedrijfswaarden scoort het effect van falen bij assetmanagement? Kies alles wat past.',
+          q: 'Een netbeheerder bepaalt welke kabels en stations het eerst aandacht krijgen. Daarvoor geeft hij punten voor hoe erg het is als iets faalt. Waar let hij dan op? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Veiligheid van mensen en omgeving', 'Betrouwbaarheid, in klantminuten', 'Het aantal jaren dat de asset al in bedrijf is', 'Milieu en wet- en regelgeving'],
-          answers: ['Veiligheid van mensen en omgeving', 'Betrouwbaarheid, in klantminuten', 'Milieu en wet- en regelgeving'],
-          why: 'Het effect wordt gescoord op veiligheid, betrouwbaarheid, geld, milieu, wet- en regelgeving en reputatie. De leeftijd van een asset is een gegeven voor de faalkans, geen bedrijfswaarde.',
+          options: ['De veiligheid van mensen en omgeving', 'Hoeveel klanten hoe lang zonder stroom zitten', 'Hoeveel jaar het onderdeel al in bedrijf is', 'Schade aan het milieu en het overtreden van regels'],
+          answers: ['De veiligheid van mensen en omgeving', 'Hoeveel klanten hoe lang zonder stroom zitten', 'Schade aan het milieu en het overtreden van regels'],
+          why: 'Risico is kans maal gevolg. Leeftijd zegt iets over de kans dat iets faalt, niet over hoe erg het dan is: een oude kabel naar drie huizen heeft kleine gevolgen. Ook geld en reputatie tellen als gevolg.',
         },
         {
           q: 'De energietransitie maakt dat veel kabels en stations te klein worden in plaats van te oud. Wat verandert dat aan de vervangingsbeslissing?',
@@ -1859,10 +1859,10 @@ export default {
           why: 'Graafschade raakt meestal één LS-kabel en dus weinig klanten, terwijl een mof die faalt in een MS-ring veel meer klantminuten kost. Het aantal storingen alleen zegt niet waar de winst zit.',
         },
         {
-          q: 'Een regio heeft een goede SAIDI, maar één dorp valt vier keer per jaar uit. Hoe heet die groep?',
+          q: 'In een regio zitten klanten gemiddeld maar kort zonder stroom. Toch valt in één dorp vier keer per jaar de stroom uit. Hoe noemt een netbeheerder zo’n groep?',
           options: ['Klanten met een herhaalstoring', 'Klanten met graafschade', 'Klanten op een typeprobleem', 'Slechtst bediende klanten'],
           answer: 'Slechtst bediende klanten',
-          why: 'Gemiddelden verbergen klanten die vaak of lang zonder stroom zitten.',
+          why: 'In een gemiddelde over de hele regio verdwijnt één dorp. Daarom kijk je apart naar de klanten die het vaakst of langst zonder stroom zitten, vaak aan één lange kabelstreng. Een herhaalstoring gaat over dezelfde fout aan één onderdeel.',
         },
         {
           q: 'In 2025 zijn de geplande uitvalminuten per klant groter dan de ongeplande. Waarom stijgen ze de komende jaren waarschijnlijk verder?',
@@ -1879,7 +1879,7 @@ export default {
             'Zoek wat werkte en wat niet, zonder schuld te zoeken',
             'Vertaal de les naar planning of assets',
           ],
-          why: 'Je begint met de tijdlijn en wat mensen wisten, zoekt zonder schuld wat werkte en wat niet, en vertaalt de les naar planning of assets.',
+          why: 'Zoek je meteen naar fouten, dan oordeel je met kennis van achteraf. Weet je eerst wat er gebeurde en wat mensen toen konden weten, dan begrijp je hun keuzes. En zonder de laatste stap verandert er niets.',
         },
       ],
       practice: [
@@ -2018,18 +2018,18 @@ export default {
           why: 'Minder binnen en evenveel meer buiten het gebied: het knelpunt verdwijnt zonder het landelijke evenwicht te verstoren.',
         },
         {
-          q: 'Wat doet een CSP?',
+          q: 'Een koelhuis wil op drukke uren minder stroom gebruiken als de netbeheerder daarvoor betaalt. Het werkt daarvoor met een CSP, een dienstverlener voor congestie. Wat doet die CSP?',
           hint: 'CSP staat voor congestion service provider. Bedenk voor wie zo’n dienstverlener werkt, en wat hij op de markt doet.',
           options: ['Het bundelt het flexibele vermogen van klanten en biedt het aan', 'Het koppelt een order in het gebied aan een order erbuiten', 'Het keurt de biedingen goed namens de toezichthouder ACM', 'Het voorspelt voor de netbeheerder de belasting per station'],
           answer: 'Het bundelt het flexibele vermogen van klanten en biedt het aan',
-          why: 'Voor redispatch is een CSP verplicht: die zet de biedingen van klanten op GOPACS.',
+          why: 'Eén koelhuis is vaak te klein of te druk om zelf op de markt te handelen. De CSP voegt klanten samen en zet hun aanbod op het platform GOPACS. Voor redispatch is zo’n tussenpartij verplicht.',
         },
         {
-          q: 'Wat is het voordeel van een capaciteitsbeperkingscontract boven alleen redispatch?',
+          q: 'Een netbeheerder kan op drukke uren klanten zoeken die tegen betaling minder afnemen (redispatch). Hij kan ook vooraf een contract met een klant sluiten. Wat is het voordeel van zo’n contract?',
           hint: 'Het is een dag voor een koude piek. Waar is de regelkamer met alleen redispatch nog onzeker over?',
-          options: ['Het verschuift productie naar buiten het gebied', 'Er is geen prognose van de belasting voor nodig', 'De netbeheerder weet vooraf dat hij kan afroepen', 'Het geldt ook voor huishoudens met een warmtepomp'],
-          answer: 'De netbeheerder weet vooraf dat hij kan afroepen',
-          why: 'Met een CBC is de klant verplicht onder de grens te blijven als erom gevraagd wordt; bij redispatch hoop je op biedingen.',
+          options: ['Het verschuift het verbruik naar buiten het gebied', 'Er is geen prognose van de drukte meer voor nodig', 'De klant moet meedoen als erom gevraagd wordt', 'Het geldt ook voor huishoudens met een warmtepomp'],
+          answer: 'De klant moet meedoen als erom gevraagd wordt',
+          why: 'Bij redispatch hoop je dat er die dag genoeg klanten bieden. Met een capaciteitsbeperkingscontract (CBC) is de klant verplicht onder de afgesproken grens te blijven. Je weet dus vóór een koude dag al waar je op kunt rekenen.',
         },
         {
           q: 'Welke omschrijving past bij congestiemanagement?',
@@ -2048,7 +2048,7 @@ export default {
             'Op de dag zelf de belasting volgen: is de inkoop genoeg?',
             'Achteraf controleren of de klant leverde en afrekenen',
           ],
-          why: 'Het team begint met de prognose, beslist over een tekort, koopt flexibiliteit in of roept af, houdt de belasting in de gaten en controleert achteraf de levering.',
+          why: 'Zonder prognose weet je niet of er een tekort komt, en zonder tekort koop je niets in. Op de dag zelf kan het weer tegenvallen, dus blijf je kijken. Betalen doe je pas als de meting laat zien dat de klant leverde.',
         },
       ],
       practice: [
@@ -2187,10 +2187,10 @@ export default {
           why: 'Vanaf 60 MW is deelname altijd verplicht; bedrijven in de vitale infrastructuur zijn juist vrijgesteld.',
         },
         {
-          q: 'Wat gebeurt er als het congestieonderzoek uitwijst dat congestiemanagement niet mogelijk is?',
-          options: ['De klanten in het gebied krijgen een gereguleerde vergoeding', 'Nieuwe klanten wachten; het rapport zegt waarom en tot wanneer', 'De netbeheerder mag dan nieuwe aanvragen weigeren zonder enige uitleg', 'TenneT neemt het station en de wachtrij over'],
-          answer: 'Nieuwe klanten wachten; het rapport zegt waarom en tot wanneer',
-          why: 'Zonder oplossing via flexibiliteit blijft alleen verzwaren over, en het rapport moet dat onderbouwen.',
+          q: 'Een netbeheerder onderzoekt of klanten op een vol station op drukke uren minder kunnen gebruiken, zodat er nieuwe bij passen. Uit het onderzoek blijkt dat dat niet kan. Wat gebeurt er dan met nieuwe klanten?',
+          options: ['Ze krijgen een vaste vergoeding voor het wachten', 'Ze wachten; het rapport zegt waarom en tot wanneer', 'Nieuwe klanten worden afgewezen zonder uitleg', 'Ze gaan met hun aanvraag over naar TenneT'],
+          answer: 'Ze wachten; het rapport zegt waarom en tot wanneer',
+          why: 'Als schuiven met verbruik niet genoeg oplevert, helpt alleen een zwaarder net, en dat duurt jaren. De netbeheerder moet dat in het rapport onderbouwen, zodat klanten weten waar ze aan toe zijn.',
         },
         {
           q: 'Bij een congestieonderzoek vragen klanten zelf een prijs voor het vermogen dat ze kunnen verschuiven. Wanneer krijgen ze in plaats daarvan een vaste, wettelijk bepaalde vergoeding?',
@@ -2384,7 +2384,7 @@ export default {
             ['Afroep', 'Het verzoek om voor een periode onder de afgesproken grens te blijven'],
             ['Inc-dec', 'Betaald worden voor een knelpunt dat je zelf veroorzaakte'],
           ],
-          why: 'De baseline is de maat om levering te meten, de leveringsgraad deelt geleverd door besteld, een afroep is het verzoek zelf en inc-dec is betaald worden voor een knelpunt dat je zelf veroorzaakte.',
+          why: 'Of een klant leverde, zie je alleen door te vergelijken met wat hij anders zou hebben gebruikt. Daar zit ook het gevaar: wie eerst expres meer gebruikt en dan tegen betaling mindert, verdient aan zijn eigen knelpunt.',
         },
       ],
       situation: {
@@ -2541,7 +2541,7 @@ export default {
             ['Non-firm', 'Capaciteit die de netbeheerder mag terugregelen'],
             ['CSC', 'Contract dat ook kan vragen om méér gebruik, tegen de congestie in'],
           ],
-          why: 'De overbruggingsperiode loopt tot de verzwaring klaar is, de vrijgespeelde capaciteit gaat naar de wachtrij, non-firm mag worden teruggeregeld en het CSC kan ook om méér gebruik vragen.',
+          why: 'Tot de verzwaring er is, kan een netbeheerder toch klanten helpen. Gebruiken anderen op drukke uren minder, dan komt er vermogen vrij voor de wachtrij. Met non-firm sluit een klant eerder aan, in ruil voor soms minder. Een CSC kan juist ook om meer gebruik vragen.',
         },
       ],
       situation: {

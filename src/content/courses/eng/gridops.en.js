@@ -255,18 +255,18 @@ export default {
           why: 'Steps that run side by side cost only the time of the longest one. Only when they come one after the other do they add up.',
         },
         {
-          q: 'What does a readiness check before execution prevent?',
+          q: 'A job on the grid only enters the weekly schedule when design, permit, material and switching plan are ready: the readiness check. What do you prevent with that?',
           hint: 'The name says something is checked for being ready. Ask what, and who suffers if it is not.',
-          options: ['Crews arriving at jobs that cannot be done yet', 'Customers asking for new connections too often', 'The need for permits from the municipality before digging', 'Switching plans getting a second check by a colleague'],
-          answer: 'Crews arriving at jobs that cannot be done yet',
-          why: 'A job only enters the weekly schedule when design, permit, material, switching plan and crew are ready.',
+          options: ['Crews standing at a job that cannot be done yet', 'Customers asking for new connections too often', 'A permit from the municipality being needed', 'A colleague checking the switching plan once more'],
+          answer: 'Crews standing at a job that cannot be done yet',
+          why: 'If one thing is missing, the crew drives for nothing and a day is lost. An announced interruption is then called off too. So you solve what is not ready before the crew sets off.',
         },
         {
-          q: 'Why does skipping the as-built step hurt later jobs?',
+          q: 'After a job the crew draws in the map system (GIS) how the cable really lies: the as-built record. One crew skips that. Which problem does it cause later?',
           hint: 'As-built means recording what was really done. Who relies on that record later?',
-          options: ['The customer is not billed for the connection', 'The protection settings are lost from the relay', 'The next job starts on wrong network data', 'The crew is not paid for the hours it worked'],
-          answer: 'The next job starts on wrong network data',
-          why: 'The GIS no longer matches what is in the ground.',
+          options: ['The customer is not billed for the connection', 'The protection settings are lost from the relay', 'The next job starts with a map that is wrong', 'The crew is not paid for the hours worked'],
+          answer: 'The next job starts with a map that is wrong',
+          why: 'The next designer and digging crew trust that map. If the cable lies somewhere else than drawn, the design is wrong or an excavator hits it.',
         },
         {
           q: 'You want to know why connection orders take so long, and you follow ten of them through every step. What do you note at each step?',
@@ -284,7 +284,7 @@ export default {
             'Execution by the crew',
             'Commissioning and as-built records',
           ],
-          why: 'The chain runs from quote and contract through work preparation, permits and materials to execution, and closes with commissioning and as-built records.',
+          why: 'Without a contract nobody makes costs, and without a design you do not know which permit and material you need. The crew only comes when those are there. The as-built record closes the job, because only then do you know how it really lies.',
         },
       ],
       practice: [
@@ -439,16 +439,16 @@ export default {
             ['Condition data', 'Feeds the choice of what to replace'],
             ['Load', 'Feeds decisions on capacity'],
           ],
-          why: 'Registration feeds the design, condition data feeds replacement and load feeds decisions on capacity.',
+          why: 'For a design you must know where things lie, for replacement how bad their condition is, and for capacity how much current flows. If one kind of data is missing, that one decision above all becomes guesswork.',
         },
       ],
       practice: [
         {
-          q: 'What helps to keep the GIS in order after a job? Select all that apply.',
+          q: 'A grid operator’s map system (GIS) shows where each cable lies. After each job it has to be updated. What helps to keep that map correct? Select all that apply.',
           kind: 'all',
-          options: ['Letting the drawings wait a quarter and processing them in one go', 'Making as-built records easy, with photos and an app', 'Crews keeping their own drawings outside the GIS', 'Closing a job only once the drawings are processed'],
+          options: ['Letting the drawings wait a quarter and processing them in one go', 'Making as-built records easy, with photos and an app', 'Letting each crew keep a map of its own', 'Closing a job only once the drawings are processed'],
           answers: ['Making as-built records easy, with photos and an app', 'Closing a job only once the drawings are processed'],
-          why: 'Make as-built records easy and close a job once the drawings are processed. Letting drawings wait or keeping them outside the GIS makes the registration worse with every job.',
+          why: 'What is easy gets done, and what is needed to close the job does not stay lying around. After a quarter nobody remembers exactly how it lay. The next designer never sees a crew’s own maps.',
         },
       ],
       situation: {
@@ -576,10 +576,10 @@ export default {
           why: 'Whoever waits for capacity waits for reinforcement or congestion management; more crews do not help directly.',
         },
         {
-          q: 'Inflow has been 55 orders a week for months, throughput 50. What happens to the lead time?',
+          q: 'For months a grid operator has been getting 55 orders a week, while 50 a week are finished. What happens to the lead time of an order?',
           options: ['It stays the same, the crews keep pace', 'It slowly falls as crews learn', 'It grows as long as that lasts', 'It depends on the capacity queue, not on the stock'],
           answer: 'It grows as long as that lasts',
-          why: 'The stock grows by 5 a week, and by Little’s law the lead time grows with it.',
+          why: 'Every week five more orders are waiting. A new order joins at the back, so it waits longer and longer. That only stops when as many go out as come in.',
         },
         {
           q: 'An account manager wants to give a customer a date for the connection order. What do you base an honest date on?',
@@ -721,10 +721,10 @@ export default {
           why: 'Starting is not finishing. With too few hours, much stays half done; choosing which projects start next year, using the priority rules, delivers more.',
         },
         {
-          q: 'What is the main cost of bundling work in one street?',
+          q: 'In one street the power cable, the water pipe and the sewer have to be replaced. The parties want to do that in one go. What is the biggest drawback?',
           options: ['Higher costs for technicians, because the work happens at once', 'More coordination and a longer run-up', 'More interruptions for customers', 'More technicians are needed to keep it safe'],
           answer: 'More coordination and a longer run-up',
-          why: 'Aligning several parties takes time, but saves digging, switching and disruption.',
+          why: 'All parties must agree on design, money and date, and the slowest sets the start. A lot stands against that: the street is opened once and residents are bothered once.',
         },
         {
           q: 'Engineers say every situation is different, so standard designs won’t work. What is the best answer?',
@@ -733,9 +733,9 @@ export default {
           why: 'Most jobs are alike; exceptions get their own path instead of blocking the standard.',
         },
         {
-          q: 'Why make priority rules explicit when work exceeds capacity?',
-          options: ['So choices don’t go to whoever pushes hardest', 'Because it reduces the total amount of work in the region', 'So technicians choose their own jobs per week', 'Because customers then stop complaining to the operator'],
-          answer: 'So choices don’t go to whoever pushes hardest',
+          q: 'A grid operator has more work than its crews can handle. Why does it lay down rules in advance for which work goes first?',
+          options: ['So the customer who pushes hardest does not go first', 'Because it reduces the total amount of work in the region', 'So technicians choose their own jobs per week', 'Because customers then stop complaining to the operator'],
+          answer: 'So the customer who pushes hardest does not go first',
           why: 'Something waits anyway; explicit rules decide what, in a way you can explain.',
         },
         {
@@ -871,11 +871,11 @@ export default {
       said: 'What engineers say: “The crew’s there, the transformer’s there, but there’s no switching slot until week 14.”',
       recall: [
         {
-          q: 'Which are the first three of the five safety rules, in order?',
+          q: 'A technician is going to work on a cable. He has to isolate it on all sides, secure it against being switched back on, and verify that there is no voltage on it. In which order?',
           hint: 'Walk through it as the person who will touch the cable. Which step only makes sense after another one is done?',
-          options: ['Earth and short-circuit, then disconnect and verify absence of voltage', 'Disconnect, secure against reconnection, verify absence of voltage', 'Verify absence of voltage first, then disconnect and secure the switch', 'Secure against reconnection, earth, disconnect'],
-          answer: 'Disconnect, secure against reconnection, verify absence of voltage',
-          why: 'Disconnect, lock it so nobody switches it back on, then prove it is dead. Only then earth and short-circuit (rule 4) and cover adjacent live parts (rule 5).',
+          options: ['First verify, then isolate, then secure', 'First isolate, then secure, then verify', 'First secure, then verify, then isolate', 'First isolate, then verify, then secure'],
+          answer: 'First isolate, then secure, then verify',
+          why: 'If you measure before the switch is locked, someone can still switch on afterwards and your measurement no longer holds. Test the voltage detector right before and after measuring. Only then earth and short-circuit, and shield nearby parts.',
         },
         {
           q: 'A switching technician carries out a step of the switching plan but does not report it back to the control room. What is the consequence?',
@@ -905,7 +905,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each step of the approval chain to who does it.',
+          q: 'Before a technician switches in the grid, the switching plan passes through several hands. Who does which step?',
           kind: 'match',
           pairs: [
             ['Writing the plan', 'A work preparer or switching specialist'],
@@ -913,7 +913,7 @@ export default {
             ['Releasing the plan', 'The control room'],
             ['Carrying out and reporting the steps', 'The switching technician'],
           ],
-          why: 'A work preparer or switching specialist writes the plan, a second authorised person checks it and the control room releases it. The switching technician carries out the steps and reports them back.',
+          why: 'Whoever writes a plan often misses their own mistake, so someone else checks it. The control room knows what else is going on in the grid and decides whether it can be done now. The technician reports back, so the picture stays right.',
         },
       ],
       situation: {
@@ -1194,10 +1194,10 @@ export default {
           why: 'Wrench time is the share of the shift in which a technician does real hands-on work. Raising that share gets more work out of the same people: a gain that comes faster than recruiting.',
         },
         {
-          q: 'Work sampling shows technicians lose a lot of time driving between jobs. What helps most?',
+          q: 'A grid operator has someone note at random moments what technicians are doing. They turn out to lose a lot of time driving between jobs. What helps most?',
           options: ['Longer shifts, so more hours are left over', 'Bundling jobs by area in the planning', 'A faster van for the technicians to drive', 'Dropping the daily start so crews leave earlier'],
           answer: 'Bundling jobs by area in the planning',
-          why: 'Travel time is solved in the planning, not in the technician’s pace.',
+          why: 'If the jobs of one day lie close together, the driving itself disappears. A faster van or a longer shift leaves the distance as it is. So the solution is in the planning, not with the technician.',
         },
         {
           q: 'The region wants to note at random moments what technicians are doing, known as work sampling. Technicians see it as being checked up on. How do you go about it?',
@@ -1355,11 +1355,11 @@ export default {
           why: 'The breaker still trips and the same customers still lose power, so interruptions per customer do not change. Most are back sooner, so the average duration of an interruption falls, and SAIDI with it.',
         },
         {
-          q: 'Why are MV rings run open at a normally open point?',
+          q: 'A ring of medium-voltage cables can be fed from two sides, but on a normal day it stands open at one point. Why does the grid operator not just keep it closed?',
           hint: 'Picture the ring closed: what would a relay see during a fault? Then ask why it is still built as a ring.',
-          options: ['Simple fault currents and protection, with a backup route', 'Because closed MV rings are not allowed under Dutch law or the code', 'To save cable compared with a closed ring', 'So the control room can see the load per half of the ring'],
-          answer: 'Simple fault currents and protection, with a backup route',
-          why: 'Run open, each half is a simple radial line that is easy to protect; the open point is the backup you close after a fault.',
+          options: ['Open, a fault is easier to protect against, and you keep a backup route', 'A closed ring is not allowed under the law and the grid code', 'A closed ring needs far more cable than an open ring', 'Then the control room cannot see how heavily the ring is loaded'],
+          answer: 'Open, a fault is easier to protect against, and you keep a backup route',
+          why: 'In a closed ring fault current comes from two sides, and then it is hard to see where the fault is. Open, it comes from one side, so a simple relay is enough. After a fault you close the open point and use the backup route.',
         },
         {
           q: 'CAIDI (average minutes per interruption) goes from 80 to 100 minutes while SAIFI (interruptions per customer per year) stays the same. What happened?',
@@ -1372,7 +1372,7 @@ export default {
           q: 'After a cable fault the damaged section has been isolated and the ring has been switched over. Which customers are now still waiting for the repair?',
           options: ['All customers on the feeder, until the repair is done', 'Customers on the neighbouring ring where the open point was closed', 'Nobody, once the switching is done', 'Only those inside the isolated section'],
           answer: 'Only those inside the isolated section',
-          why: 'Everything outside the two open switches can be fed from one side or the other.',
+          why: 'The broken section lies between two open switches. The stations before it get power from one side of the ring, those after it from the other. Whoever hangs on the section itself has neither and waits for the repair.',
         },
         {
           q: 'Put the events of an MV cable fault in order, first to last.',
@@ -1383,7 +1383,7 @@ export default {
             'The circuit breaker of the feeder trips',
             'The control room sees the trip in SCADA',
           ],
-          why: 'The fault makes the protection operate, the feeder breaker trips and the control room sees it within seconds in SCADA.',
+          why: 'The relay measures the large current of the short circuit and tells the breaker to open. Only then is there something to see in SCADA. So the operator does not switch off the fault: he sees the result.',
         },
         {
           q: 'How does a grid operator usually hear about an outage on the low-voltage network in a street?',
@@ -1709,11 +1709,11 @@ export default {
           why: 'It is a management system for getting value from assets, not a replacement rule.',
         },
         {
-          q: 'Which business values does asset management score the effect of failure on? Select all that apply.',
+          q: 'A grid operator decides which cables and stations get attention first. To do so it gives points for how bad it is if something fails. What does it look at then? Select all that apply.',
           kind: 'all',
-          options: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'The number of years the asset has been in service', 'Environment, laws and regulations'],
-          answers: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'Environment, laws and regulations'],
-          why: 'The effect is scored on safety, reliability, money, environment, laws and regulations and reputation. The age of an asset is an input for the chance of failure, not a business value.',
+          options: ['The safety of people and surroundings', 'How many customers lose power for how long', 'How many years the part has been in service', 'Damage to the environment and breaking rules'],
+          answers: ['The safety of people and surroundings', 'How many customers lose power for how long', 'Damage to the environment and breaking rules'],
+          why: 'Risk is chance times consequence. Age says something about the chance of failure, not about how bad it is: an old cable to three homes has small consequences. Money and reputation also count as consequences.',
         },
         {
           q: 'The energy transition makes many cables and stations too small rather than too old. What does that change about the replacement decision?',
@@ -1859,10 +1859,10 @@ export default {
           why: 'Digging damage usually hits one LV cable and so few customers, while a joint that fails in an MV ring costs far more customer minutes. The count of outages alone does not say where the gain is.',
         },
         {
-          q: 'A region has a good SAIDI, but one village goes dark four times a year. What is that group called?',
+          q: 'In a region customers are without power only briefly on average. Yet in one village the power fails four times a year. What does a grid operator call such a group?',
           options: ['Customers with a repeat failure', 'Customers hit by digging damage', 'Customers on a type issue', 'Worst-served customers'],
           answer: 'Worst-served customers',
-          why: 'Averages hide customers who are often or long without power.',
+          why: 'In an average over the whole region one village disappears. So you look separately at the customers who are without power most often or longest, often on one long feeder. A repeat fault is about the same failure on one component.',
         },
         {
           q: 'In 2025 planned outage minutes per customer are larger than unplanned ones. Why are they likely to rise further in the coming years?',
@@ -1879,7 +1879,7 @@ export default {
             'Look for what worked and what did not, without seeking blame',
             'Translate the lesson into planning or assets',
           ],
-          why: 'You start with the timeline and what people knew, look without blame for what worked and what did not, and translate the lesson into planning or assets.',
+          why: 'If you look for mistakes right away, you judge with hindsight. If you first know what happened and what people could know then, you understand their choices. And without the last step nothing changes.',
         },
       ],
       practice: [
@@ -2018,18 +2018,18 @@ export default {
           why: 'Less inside and just as much more outside the area: the bottleneck disappears without upsetting the national balance.',
         },
         {
-          q: 'What does a CSP do?',
+          q: 'A cold store is willing to use less power at busy hours if the grid operator pays for it. It works with a CSP, a congestion service provider. What does that CSP do?',
           hint: 'CSP stands for congestion service provider. Think about who such a provider works for, and what it does in the market.',
           options: ['It pools customers’ flexible capacity and offers it', 'It matches an order inside the area with one outside', 'It approves the bids on behalf of the regulator ACM', 'It forecasts the load per substation for the operator'],
           answer: 'It pools customers’ flexible capacity and offers it',
-          why: 'For redispatch a CSP is required: it places customers’ bids on GOPACS.',
+          why: 'One cold store is often too small or too busy to trade on the market itself. The CSP combines customers and puts their offer on the GOPACS platform. For redispatch such a party in between is required.',
         },
         {
-          q: 'What is the advantage of a capacity-limiting contract over redispatch alone?',
+          q: 'At busy hours a grid operator can look for customers who use less in return for payment (redispatch). It can also sign a contract with a customer beforehand. What is the advantage of such a contract?',
           hint: 'It is the day before a cold peak. With redispatch alone, what is the control room still unsure of?',
-          options: ['It shifts production to outside the area', 'It needs no forecast of tomorrow’s load', 'The operator knows in advance it can call it off', 'It also applies to households with a heat pump'],
-          answer: 'The operator knows in advance it can call it off',
-          why: 'With a CBC the customer must stay below the level when asked; with redispatch you hope for bids.',
+          options: ['It shifts the use to outside the area', 'It needs no forecast of the busy hours', 'The customer must take part when asked', 'It also applies to homes with a heat pump'],
+          answer: 'The customer must take part when asked',
+          why: 'With redispatch you hope that enough customers bid that day. With a capacity-limiting contract (CBC) the customer is obliged to stay below the agreed level. So before a cold day you already know what you can count on.',
         },
         {
           q: 'Which description fits congestion management?',
@@ -2048,7 +2048,7 @@ export default {
             'On the day itself, watch the load: was enough bought?',
             'Afterwards check whether the customer delivered and settle',
           ],
-          why: 'The team starts with the forecast, decides on a shortfall, buys or calls off flexibility, watches the load and afterwards checks the delivery.',
+          why: 'Without a forecast you do not know whether there will be a shortfall, and without a shortfall you buy nothing. On the day itself the weather can disappoint, so you keep watching. You only pay when the measurement shows that the customer delivered.',
         },
       ],
       practice: [
@@ -2187,10 +2187,10 @@ export default {
           why: 'From 60 MW participation is always mandatory; businesses in vital infrastructure are in fact exempt.',
         },
         {
-          q: 'What happens if the congestion study shows congestion management is not possible?',
-          options: ['The customers in the area get a regulated fee', 'New customers wait; the report says why and until when', 'The operator may then refuse new requests without any explanation', 'TenneT takes over the station and the queue'],
-          answer: 'New customers wait; the report says why and until when',
-          why: 'Without a solution through flexibility only reinforcement is left, and the report must back that up.',
+          q: 'A grid operator studies whether customers on a full station can use less at busy hours, so that new ones fit in. The study shows that this is not possible. What happens to new customers then?',
+          options: ['They get a fixed fee for the time they wait', 'They wait; the report says why and until when', 'New customers are refused without explanation', 'They move to TenneT with their request'],
+          answer: 'They wait; the report says why and until when',
+          why: 'If shifting use does not yield enough, only a heavier grid helps, and that takes years. The grid operator must back that up in the report, so customers know where they stand.',
         },
         {
           q: 'In a congestion study customers name their own price for the capacity they can shift. When do they get a fixed fee set by law instead?',
@@ -2384,7 +2384,7 @@ export default {
             ['Call-off', 'The request to stay below the agreed limit for a period'],
             ['Inc-dec', 'Being paid for a bottleneck you caused yourself'],
           ],
-          why: 'The baseline is the yardstick for delivery, the delivery rate divides delivered by ordered, a call-off is the request itself and inc-dec is being paid for a bottleneck you caused yourself.',
+          why: 'You can only see whether a customer delivered by comparing with what they would otherwise have used. That is also where the danger lies: whoever first uses more on purpose and then cuts back for payment earns from their own bottleneck.',
         },
       ],
       situation: {
@@ -2541,7 +2541,7 @@ export default {
             ['Non-firm', 'Capacity the grid operator may curtail'],
             ['CSC', 'Contract that can also ask for more use, against the congestion'],
           ],
-          why: 'The bridging period runs until the reinforcement is ready, the released capacity goes to the queue, non-firm may be curtailed and the CSC can also ask for more use.',
+          why: 'Until the reinforcement is there, a grid operator can still help customers. If others use less at busy hours, power is freed for the queue. With non-firm a customer connects sooner, in return for sometimes less. A CSC can also ask for more use.',
         },
       ],
       situation: {
