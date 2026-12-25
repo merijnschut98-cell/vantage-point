@@ -283,7 +283,7 @@ export default {
       said: 'What you hear in projects: “Just say no, then I know I have to keep looking.”',
       recall: [
         {
-          q: 'You need the changeover times of line 3 by ten on Friday. Joost is the team leader. What do you say?',
+          q: 'Joost is the team leader of line 3. You need the changeover times of his line at ten on Friday morning, for a presentation. You want to be sure they are there by then. What do you say?',
           hint: 'Imagine you are Joost. After this sentence, do you know what to put on your list?',
           options: [
             '“Joost, could you have the changeover times on line 3 clocked some time this week?”',
@@ -299,7 +299,7 @@ export default {
           kind: 'all',
           hint: 'Suppose he would love to hear a yes. In which answers can he still hear one?',
           options: [
-            '“That’s going to be tricky this month.”',
+            '“That workshop will be tricky this month.”',
             '“Nice idea, but I won’t be running this workshop.”',
             '“I won’t know until I’ve looked at my week.”',
             '“I’m not taking this workshop on. Try Sanne.”',
@@ -309,7 +309,7 @@ export default {
           why: 'These two sentences say what you won’t do. “Tricky” and “pretty full” are about your diary. He may think you will do it after all if he asks again.',
         },
         {
-          q: 'You ask a planner to send the order list by nine tomorrow. She looks at her screen and says nothing for three counts. What do you do?',
+          q: 'You ask a planner to send the order list by nine tomorrow. She looks at her screen and says nothing for three counts. You really do need that list at nine. What do you do?',
           hint: 'What is she probably doing during those three counts?',
           options: [
             'Say the day after tomorrow is fine too, to give her room',
@@ -382,7 +382,7 @@ export default {
       title: 'Standing your ground',
       pre: [
         {
-          q: 'You have kindly said no to a colleague. A little later he asks again, and nothing has been added. What do you do?',
+          q: 'A colleague asked you for help and you kindly said no. A little later he asks again, with nothing new to add. You want to stay with your no and avoid a quarrel. What do you do?',
           hint: 'For each option, think what he could say back to you next.',
           options: [
             'Give a new reason, so he sees that it really can’t be done',
@@ -468,7 +468,7 @@ export default {
       said: 'What managers say: “I’d rather hear now that it doesn’t fit than in three weeks that it isn’t finished.”',
       recall: [
         {
-          q: 'A colleague wants you to help with his quotation on Wednesday. You have already said no. He says: “Come on, it’s done in no time, and you’re so good at it.” What is the best answer?',
+          q: 'A colleague wants you to help with his quotation on Wednesday. You have already said no. He says: “Come on, it’s done in no time, and you’re so good at it.” You want to stay with your no and keep things friendly. What is the best answer?',
           kind: 'best',
           hint: 'For each sentence, look at what he can still suggest.',
           options: [
@@ -493,7 +493,7 @@ export default {
           why: 'A compliment changes nothing about April. If Lisa takes over work, something moves and you can talk. If the report moves to June, your reason has gone.',
         },
         {
-          q: 'You said no to an extra analysis, because collecting the data takes two days. Now it turns out the data is already there. You want to do it after all. What do you say?',
+          q: 'A colleague asked you a few times for an extra analysis. You said no, because collecting the data takes two days. Now it turns out the data is already there, so you want to do it after all. But he should not learn that pushing works with you. What do you say?',
           hint: 'What does he learn from your sentence for the next time you say no?',
           options: [
             '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
@@ -684,7 +684,7 @@ export default {
           why: 'These three name something he really did. The other two are about you, and make your question unimportant in advance. It sounds polite, but it is no use to him.',
         },
         {
-          q: 'You ask a new teammate if he will do a bar shift at the club on Saturday. He looks away and says: “I’ll see what I can do.” What do you say?',
+          q: 'You ask a new teammate if he will do a bar shift at the club on Saturday. He looks away and says: “I’ll see what I can do.” You would rather have an honest answer than half a promise. What do you say?',
           hint: 'There are two things he could mean. After which sentence do you know which one it is?',
           options: [
             '“Is Saturday bad for you? Do say so, and I’ll look for another day.”',
@@ -723,16 +723,16 @@ export default {
       ],
       practice: [
         {
-          q: 'You snapped at a teammate who had forgotten to wash the shirts. They have to be clean on Sunday. What do you say?',
+          q: 'You snapped at a teammate who had forgotten to wash the shirts. You want to put that right, but the shirts do have to be clean on Sunday and that is still his job. What do you say?',
           hint: 'You have two things to sort out: how you acted and what is needed on Sunday. Check that both survive.',
           options: [
             '“Sorry for how I acted, but you did forget them. They need to be clean on Sunday.”',
             '“Sorry, just leave the shirts. I’ll quickly wash them myself on Sunday morning.”',
             '“I’m sorry you experienced it that way. I’m counting on clean shirts on Sunday.”',
-            '“I snapped at you, and that wasn’t okay. Will you make sure they’re clean on Sunday?”',
+            '“Sorry, I snapped at you, and that wasn’t okay. Will you make sure they’re clean on Sunday?”',
           ],
-          answer: '“I snapped at you, and that wasn’t okay. Will you make sure they’re clean on Sunday?”',
-          why: 'You admit what you did and your request still stands. With “but you did forget them” your sorry never reaches him. “You experienced it that way” makes it his problem.',
+          answer: '“Sorry, I snapped at you, and that wasn’t okay. Will you make sure they’re clean on Sunday?”',
+          why: 'You say sorry for what you did, without a “but”, and your request still stands. With “but you did forget them” your sorry never reaches him. “You experienced it that way” makes it his problem.',
         },
       ],
       situation: {

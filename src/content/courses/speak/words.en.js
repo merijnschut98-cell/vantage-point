@@ -153,7 +153,7 @@ export default {
             ['Night shift training', 'Two people cannot start the machine yet, so put someone extra on'],
             ['New software', 'The link is not working yet, so you will get orders on paper too'],
           ],
-          why: 'Each core sentence says what is going on and, after “so”, what the listener should do about it.',
+          why: 'A topic alone leaves the listener guessing. Each sentence here says what is going on and, after “so”, what he should do about it: check the parts, plan in someone extra or watch the paper orders.',
           hint: 'For each sentence, first read just the part before the comma.',
         },
       ],
@@ -263,7 +263,7 @@ export default {
       said: 'What colleagues say after a tight update: “Now I know what you want from me.”',
       recall: [
         {
-          q: 'At the packing stand-up you have said: “The new labels are staying on at line 1.” You have time for one more sentence. Which sentence is the best?',
+          q: 'At the packing stand-up you have said: “The new labels are staying on at line 1.” You have time for one more sentence. You want your colleagues to do something with it today. Which sentence is the best?',
           kind: 'best',
           options: [
             '“The supplier had to come out three times for it.”',
@@ -648,7 +648,7 @@ export default {
           hint: 'After each answer, what does the sponsor believe about the whole?',
         },
         {
-          q: 'In the corridor the sponsor asks whether the new roster works. It does on days. About nights you heard one complaint, which you have not looked into yet. What is the best sentence?',
+          q: 'In the corridor the sponsor asks whether the new roster works. It does on days. About nights you heard one complaint, which you have not looked into yet. You want to be honest without causing alarm. What is the best sentence?',
           kind: 'best',
           options: [
             '“It is heading the right way; the day shift is really happy with it.”',
@@ -1022,7 +1022,7 @@ export default {
       said: 'What you hear in projects: “Just say no, then I know I have to keep looking.”',
       recall: [
         {
-          q: 'You need the changeover times of line 3 by ten on Friday. Joost is the team leader. What do you say?',
+          q: 'Joost is the team leader of line 3. You need the changeover times of his line at ten on Friday morning, for a presentation. You want to be sure they are there by then. What do you say?',
           hint: 'Imagine you are Joost. After this sentence, do you know what to put on your list?',
           options: [
             '“Joost, could you have the changeover times on line 3 clocked some time this week?”',
@@ -1048,7 +1048,7 @@ export default {
           why: 'These two sentences say what you won’t do. “Tricky” and “pretty full” are about your diary. He may think you will do it after all if he asks again.',
         },
         {
-          q: 'You ask a planner to send the order list by nine tomorrow. She looks at her screen and says nothing for three counts. What do you do?',
+          q: 'You ask a planner to send the order list by nine tomorrow. She looks at her screen and says nothing for three counts. You really do need that list at nine. What do you do?',
           hint: 'What is she probably doing during those three counts?',
           options: [
             'Say the day after tomorrow is fine too, to give her room',
@@ -1121,7 +1121,7 @@ export default {
       title: 'Standing your ground',
       pre: [
         {
-          q: 'You have kindly said no to a colleague. A little later he asks again, and nothing has been added. What do you do?',
+          q: 'A colleague asked you for help and you kindly said no. A little later he asks again, with nothing new to add. You want to stay with your no and avoid a quarrel. What do you do?',
           hint: 'For each option, think what he could say back to you next.',
           options: [
             'Give a new reason, so he sees that it really can’t be done',
@@ -1207,7 +1207,7 @@ export default {
       said: 'What managers say: “I’d rather hear now that it doesn’t fit than in three weeks that it isn’t finished.”',
       recall: [
         {
-          q: 'A colleague wants you to help with his quotation on Wednesday. You have already said no. He says: “Come on, it’s done in no time, and you’re so good at it.” What is the best answer?',
+          q: 'A colleague wants you to help with his quotation on Wednesday. You have already said no. He says: “Come on, it’s done in no time, and you’re so good at it.” You want to stay with your no and keep things friendly. What is the best answer?',
           kind: 'best',
           hint: 'For each sentence, look at what he can still suggest.',
           options: [
@@ -1232,7 +1232,7 @@ export default {
           why: 'A compliment changes nothing about April. If Lisa takes over work, something moves and you can talk. If the report moves to June, your reason has gone.',
         },
         {
-          q: 'You said no to an extra analysis, because collecting the data takes two days. Now it turns out the data is already there. You want to do it after all. What do you say?',
+          q: 'A colleague asked you a few times for an extra analysis. You said no, because collecting the data takes two days. Now it turns out the data is already there, so you want to do it after all. But he should not learn that pushing works with you. What do you say?',
           hint: 'What does he learn from your sentence for the next time you say no?',
           options: [
             '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
@@ -1423,7 +1423,7 @@ export default {
           why: 'These three name something he really did. The other two are about you, and make your question unimportant in advance. It sounds polite, but it is no use to him.',
         },
         {
-          q: 'You ask a new teammate if he will do a bar shift at the club on Saturday. He looks away and says: “I’ll see what I can do.” What do you say?',
+          q: 'You ask a new teammate if he will do a bar shift at the club on Saturday. He looks away and says: “I’ll see what I can do.” You would rather have an honest answer than half a promise. What do you say?',
           hint: 'There are two things he could mean. After which sentence do you know which one it is?',
           options: [
             '“Is Saturday bad for you? Do say so, and I’ll look for another day.”',
@@ -1462,7 +1462,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You snapped at a teammate who had forgotten to wash the shirts. They have to be clean on Sunday. What do you say?',
+          q: 'You snapped at a teammate who had forgotten to wash the shirts. You want to put that right, but the shirts do have to be clean on Sunday and that is still his job. What do you say?',
           hint: 'You have two things to sort out: how you acted and what is needed on Sunday. Check that both survive.',
           options: [
             '“Sorry for how I acted, but you did forget them. They need to be clean on Sunday.”',
@@ -1841,7 +1841,7 @@ export default {
           why: 'Those three say something true: you do not know, you want input, or you keep the talk open. So “I think” is not wrong in itself. You do know whether you measured it, and the sorry adds nothing.',
         },
         {
-          q: 'Your team lead asks whether the pilot works. Lead time fell, but you have only measured for four days. What do you say?',
+          q: 'Your team lead needs to know today whether the pilot works. Lead time fell, but you have only measured for four days. You don’t want to talk nonsense, or hold anything back. What do you say?',
           hint: 'Which parts of what you know are solid, and which are not?',
           options: ['I think it’s maybe sort of working a bit, right?', 'It works, lead time is down and it will stay down.', 'I can’t say anything until the pilot is finished.', 'The time fell; after four days I can’t tell if it holds.'],
           answer: 'The time fell; after four days I can’t tell if it holds.',
@@ -1855,7 +1855,7 @@ export default {
           why: 'You are allowed to decide and you know what it rests on. Believing in it is not a measurement, and if you expect criticism, that is a reason to ask first.',
         },
         {
-          q: 'You asked the operators what is wrong with your idea: the tool cart next to the machine. One says: “Then it blocks the hatch.” What do you say?',
+          q: 'You asked the operators what is wrong with your idea: the tool cart next to the machine. One says: “Then it blocks the hatch.” You want a place that works for everyone. What do you say?',
           hint: 'After each reply, what happens to your idea, and to what the operator just said?',
           options: ['We’ll work around it, the shorter walk matters more.', 'Then we leave the cart, you know best.', 'I hadn’t seen that. Where could the cart go instead?', 'Good point, let’s look at that again on Monday.'],
           answer: 'I hadn’t seen that. Where could the cart go instead?',
@@ -1871,7 +1871,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A seasoned operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply, which his fix does not touch. What is the best reply?',
+          q: 'A seasoned operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply, which his fix does not touch. You want to be honest, but he should also keep thinking along with you. What is the best reply?',
           kind: 'best',
           hint: 'You want your measurement to stand and also to hear what they know.',
           options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Sorry, maybe my data is wrong, I don’t want to be difficult.'],
@@ -1898,7 +1898,7 @@ export default {
       title: 'Uncertain and firm',
       pre: [
         {
-          q: 'The director asks what a new work sequence will save. You estimate 35 thousand euros a year if the night shift joins in, and 20 thousand if that fails. What do you say?',
+          q: 'The director asks what a new work sequence will save. You estimate 35 thousand euros a year if the night shift joins in, and 20 thousand if that fails. They will put this in the budget and should not get a surprise later. What do you say?',
           hint: 'What does the director need in order to decide well on it?',
           options: ['It could go up to 35 thousand euros a year', '20 to 35 thousand, it depends on the night shift', 'Hard to say, the number could still go either way', 'About 27,500 euros a year, on average'],
           answer: '20 to 35 thousand, it depends on the night shift',
@@ -1986,7 +1986,7 @@ export default {
           why: 'A measurement with a date gives them a moment to decide again. “Keeping an eye on it” promises nothing they can plan around.',
         },
         {
-          q: 'You estimate that a new walking route saves 6 to 10 hours a week. The team leader says: “I have to put one number in the roster today.” What is the best answer?',
+          q: 'You estimate that a new walking route saves 6 to 10 hours a week. The team leader says: “I have to put one number in the roster today.” If the saving is disappointing, they will be short of people. What is the best answer?',
           kind: 'best',
           hint: 'What will the team leader notice if it turns out differently?',
           options: ['I can’t give you one number, it stays a range.', 'Put in 8 hours, halfway between my two ends.', 'Put in 6 hours; I’ll measure and update it on the 14th.', 'Put in 10 hours, so the roster gets the most out of it.'],
@@ -2003,7 +2003,7 @@ export default {
           why: 'Both stick to the measurement and give something to plan on; for a lead time, seven is the careful end. A “yes” promises the best outcome, and hoping or waiting gives the client nothing to plan on.',
         },
         {
-          q: 'The director wants one figure for the budget. You say: “Count on 20 thousand until I have measured the night shift.” They lean back and say nothing. What do you do?',
+          q: 'The director wants one figure for the budget. You say: “Count on 20 thousand until I have measured the night shift.” They lean back and say nothing. You stand by that figure. What do you do?',
           hint: 'Is there anything your answer still lacks?',
           options: ['Wait for them to respond', 'Add one more condition', 'Offer a higher number anyway', 'Ask whether that number is okay'],
           answer: 'Wait for them to respond',
@@ -2359,7 +2359,7 @@ export default {
           why: 'This happened and you were there. You can’t back up “everyone”, and he can argue with you about the mood or a client who might leave.',
         },
         {
-          q: 'You play yourself back: “This is about yesterday’s lorry. You signed the delivery note without counting. This morning we were six boxes short. It has been like this with you for months. Will you count this afternoon’s load before you sign?” Which sentence do you take out?',
+          q: 'You play yourself back: “You signed the delivery note without counting. This morning we were six boxes short. It has been like this with you for months. Will you count this afternoon’s load before you sign?” You want him to listen and not get defensive. Which sentence do you take out?',
           hint: 'Which sentence is he likely to argue with you about?',
           options: [
             '“You signed the delivery note without counting.”',
@@ -2420,7 +2420,7 @@ export default {
       title: 'Ask or tell',
       pre: [
         {
-          q: 'Your colleague Hidde plans a measurement on Friday afternoon. You know the line is down then. What do you say to him?',
+          q: 'Your colleague Hidde plans a measurement on Friday afternoon. You know the line is down then. He can still move it today. What do you say to him?',
           hint: 'Which of you has something the other one doesn’t?',
           options: [
             '“The line is down on Friday afternoon, so you’d measure nothing.”',
@@ -2506,7 +2506,7 @@ export default {
       said: 'What learners say: “I’d rather hear what you think than have to guess it from your questions.”',
       recall: [
         {
-          q: 'A new colleague shows you a quote and asks: “Shall I send this to the client like this?” You see that the total is wrong. What do you say?',
+          q: 'A new colleague shows you a quote and asks: “Shall I send this to the client like this?” You see that the total is wrong. The client is waiting for it, so he wants to send it now. What do you say?',
           hint: 'What do you already know, and what is he asking you for?',
           options: [
             '“What do you yourself think of the amounts that are in it?”',
@@ -2530,7 +2530,7 @@ export default {
           why: 'He has knowledge you lack and has to take it further himself. In the other three you know something that is needed now, or you are asked for your view.',
         },
         {
-          q: 'A colleague wants to bring in a new walking route tomorrow. You think the operators should look at it first, and that hasn’t happened. What do you say?',
+          q: 'A colleague wants to bring in a new walking route tomorrow. You think the operators should look at it first, and that hasn’t happened. You want him to know at once what you think. What do you say?',
           hint: 'Imagine you are that colleague. After which sentence don’t you have to guess what is meant?',
           options: [
             '“Don’t you think the operators will have views on this?”',
@@ -2542,7 +2542,7 @@ export default {
           why: 'You already have a view, so say it with your reason. The three questions tell him something is wrong and leave him guessing what you want.',
         },
         {
-          q: 'You told Wouter: “I think your schedule is too tight.” He has been explaining for two minutes why it all adds up, and you are getting nowhere. What do you say?',
+          q: 'You told Wouter: “I think your schedule is too tight.” He has been explaining for two minutes why it all adds up, and you are getting nowhere. You want him to look at the schedule again instead of at you. What do you say?',
           hint: 'Telling got you a defence. What haven’t you tried yet?',
           options: [
             '“Count the days yourself, then you will see it doesn’t fit.”',
@@ -2579,7 +2579,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You discuss a stop at station 3 with a colleague. Which sentences are real questions? Choose all that apply.',
+          q: 'You discuss a stop at station 3 with a colleague and want to know what happened. Some questions are really a judgement with a question mark behind it. Which sentences are real questions? Select all that apply.',
           kind: 'all',
           hint: 'Can you do something with any answer, or are you hoping for one?',
           options: [
@@ -2616,7 +2616,7 @@ export default {
       title: 'Bad news first',
       pre: [
         {
-          q: 'You have to tell team leader Ilse that her new lifting table arrives six weeks late. How do you open?',
+          q: 'You have to tell team leader Ilse that her new lifting table arrives six weeks late. She has to change her planning because of it. How do you open?',
           hint: 'After which sentence does she know what changes for her?',
           options: [
             '“We have been very busy with this over the past weeks.”',
@@ -2717,7 +2717,7 @@ export default {
           why: 'This is what changes for him. The sick trainer is the cause: true, and it comes after. With the suggestion and the working scanners he doesn’t even hear that something is off.',
         },
         {
-          q: 'With which bad news does one warning sentence in front fit? Choose all that apply.',
+          q: 'Sometimes you say before bad news: “I have some less pleasant news for you.” It gives the other person a moment to brace. With which news does that fit? Select all that apply.',
           kind: 'all',
           hint: 'For each case, ask: does it touch the person, and does something have to happen right now?',
           options: [
@@ -2731,7 +2731,7 @@ export default {
           why: 'A contract, an announced date and a rejected proposal touch the person. With the loose guard someone can get hurt: say it directly. A schedule that goes up a day late is a nuisance, but it isn’t about him.',
         },
         {
-          q: 'You have just told Ilse that her lifting table arrives six weeks late. There is still a lot to explain, about the cause and about her planning. First you were quiet for a moment. She looks at you and still says nothing. What do you say?',
+          q: 'You have just told Ilse that her lifting table arrives six weeks late. You could still explain a lot, about the cause and about her planning. You pause, and she says nothing either. You want her to hear now what matters most to her. What do you say?',
           hint: 'Who knows best at this moment what she needs?',
           options: [
             '“The maker of the table is still waiting for a part.”',

@@ -101,7 +101,7 @@ export default {
           why: 'Hier kan de planner iets mee. Dat Dennis een uur te laat was, is het gevolg voor hemzelf, en de portier is een detail. Ze horen allebei in het verhaal, maar de planner weet daarna nog niet waarom hij het hoort.',
         },
         {
-          q: 'Je wilt in een overleg vertellen hoe een klant belde over een pakket dat bij de buren lag. Wat is de beste eerste zin?',
+          q: 'Je wilt in een overleg vertellen hoe een klant belde over een pakket dat bij de buren lag. Je wilt dat iedereen meteen luistert en tot het eind benieuwd blijft. Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Met welke zin staat de ander meteen ergens?',
           options: [
@@ -123,7 +123,7 @@ export default {
             '“Toen bleek dat de bezoeker naast mij er al sinds acht uur zat, voor dezelfde man.”',
             '“Sindsdien stuur ik de ochtend zelf nog een berichtje dat ik kom.”',
           ],
-          why: 'Eerst waar je bent, dan wat er anders liep, dan wat jij ervan meeneemt.',
+          why: 'De collega moet eerst weten waar je was. Dan pas valt op dat het anders liep: een ander wachtte al veel langer. Dat je sindsdien een berichtje stuurt, begrijpt hij pas als hij dat heeft gehoord.',
         },
         {
           q: 'Je vertelt op het werk over een gemiste levering, met als punt dat je de leverancier de dag ervoor belt. Halverwege vraagt iemand: “Was dat die met de blauwe vrachtwagen?” Wat doe je?',
@@ -264,7 +264,7 @@ export default {
           why: 'Dit is wat van jou werd gevraagd. Dat het archief leeg moest, is de situatie: dat gold voor het hele bedrijf. Dat niemand zonder dossiers zat, lijkt er sterk op, maar dan ben je al bij het resultaat.',
         },
         {
-          q: 'In een beoordelingsgesprek vertel je over een nieuw schoonmaakschema. Jij schreef de eerste versie, de ploeg heeft hem verbeterd. Wat zeg je het beste?',
+          q: 'In een beoordelingsgesprek vertel je over een nieuw schoonmaakschema. Jij schreef de eerste versie, de ploeg heeft hem verbeterd. Je wilt laten zien wat jij kunt, en het moet kloppen. Wat zeg je het beste?',
           kind: 'best',
           hint: 'In welke zin kan ze jouw werk en dat van de ploeg uit elkaar houden?',
           options: [
@@ -294,7 +294,7 @@ export default {
           why: 'Deze twee zeggen wat er veranderd is, met of zonder getal. Minder zoeken was het doel, en of dat gelukt is, hoor je daar nog niet. De rekken indelen is jouw actie: nuttig, maar het is nog niet wat het opleverde.',
         },
         {
-          q: 'Je manager vraagt of je voorstel voor de orderintake werkt. Twee van de drie verkopers gebruiken het, de derde niet. Wat zeg je?',
+          q: 'Je manager vraagt of je voorstel voor de orderintake werkt. Twee van de drie verkopers gebruiken het, de derde niet. Waarom hij het niet gebruikt, weet je nog niet. Wat zeg je?',
           hint: 'Ze komt die derde verkoper volgende week zelf tegen.',
           options: [
             '“Ja, de meesten gebruiken het al. Het loopt goed.”',
@@ -458,7 +458,7 @@ export default {
           why: 'De planner is de rit kwijt, de beheerder kan het adres laten bijwerken, en de klantenservice heeft iets goed te maken met de klant.',
         },
         {
-          q: 'In een kaaspakhuis liep de ochtend uit, en jij weet inmiddels waarom. De plantmanager heeft één minuut. Wat is de beste eerste zin?',
+          q: 'In een kaaspakhuis liep het werk vanochtend uit. Jij hebt uitgezocht hoe dat kwam. De plantmanager vraagt ernaar en heeft één minuut. Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Welk detail raakt zijn vraag, en welk detail raakt de oplossing?',
           options: [
@@ -502,7 +502,7 @@ export default {
           why: 'Hij vraagt hoe vaak, dus daar hoort een telling. “Vaker” is een antwoord, maar je weet meer dan dat. Met het verhaal van november erbij heeft hij twee verhalen en kan hij het nog steeds niet vergelijken.',
         },
         {
-          q: 'Je vertelt over een bezoeker die in de regen liep te zoeken: er hangt geen bord bij de ingang. In je eerste opname noem je ook zijn dure auto en jouw drukke ochtend. Wat doe je in de tweede?',
+          q: 'Je wilt dat er een bord bij de ingang komt. Daarom vertel je over een bezoeker die in de regen liep te zoeken. In je eerste opname noem je ook zijn dure auto en jouw drukke ochtend. Wat doe je in de tweede?',
           hint: 'Wat kun je weghalen zonder dat iemand iets mist?',
           options: [
             'Het bord houden, en ook de auto, want die ziet hij voor zich',

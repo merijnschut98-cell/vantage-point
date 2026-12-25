@@ -79,7 +79,7 @@ export default {
       said: 'Wat je managers hoort zeggen: “Ja of nee? De rest hoor ik zo wel.”',
       recall: [
         {
-          q: 'Een collega van verkoop vraagt: “Kan mijn klant woensdag bij de lijn komen kijken?” Die dag is er onderhoud en mag er geen bezoek bij. Wat zeg je?',
+          q: 'Een collega van verkoop vraagt: “Kan mijn klant woensdag bij de lijn komen kijken?” Die dag is er onderhoud en mag er geen bezoek bij. Hij gaat het meteen doorgeven aan die klant. Wat zeg je?',
           hint: 'Hij heeft de klant aan de andere lijn. Wat kan hij na jouw eerste woorden doorgeven?',
           options: [
             '“Nee, woensdag niet. Donderdag draait de lijn weer.”',
@@ -105,7 +105,7 @@ export default {
           why: 'Hij krijgt zijn tijd, en hij kan zeggen wat er speelt. Met je metingen als reden is het ook goed, als hij alleen de tijd wil weten. Maar dat weet je hier niet. Vraag je eerst of je in de weg staat, dan wacht hij nog op zijn antwoord.',
         },
         {
-          q: 'Je manager belt: “Passen die nieuwe pallets in ons rek?” Je hebt het nog niet gemeten. Wat zeg je?',
+          q: 'Je manager belt: “Passen die nieuwe pallets in ons rek?” Je hebt het nog niet gemeten. Ze moet overmorgen beslissen of ze de pallets bestelt. Wat zeg je?',
           hint: 'Ze moet straks iets tegen de leverancier zeggen. Waar heeft ze dan iets aan?',
           options: [
             '“Waarschijnlijk wel. Volgens de leverancier is het een gewone maat.”',
@@ -503,7 +503,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je oma vraagt op haar verjaardag: “Wat doe jij nou eigenlijk de hele dag?” Welk antwoord geef je?',
+          q: 'Je oma vraagt op haar verjaardag: “Wat doe jij nou eigenlijk de hele dag?” Je wilt dat ze het voor zich ziet en het aan de buurvrouw kan vertellen. Welk antwoord geef je?',
           hint: 'Ze wil het morgen aan de buurvrouw kunnen vertellen.',
           options: [
             '“Ik kijk mee in fabrieken en zoek met de mensen daar wat handiger kan.”',
@@ -688,7 +688,7 @@ export default {
           why: 'Ze hebben er maanden niets over gehoord, dus je zegt eerst weer waar het over gaat. Daarna horen ze wat er misgaat: de dagploeg leent hem. Dan kunnen ze over je vraag beslissen. Hoe je tot de proef kwam en wie er hielp, verandert hun besluit niet.',
         },
         {
-          q: 'Bij je tweede zin vraagt de financieel directeur: “En wat gaat dat kosten?” Het enige wat je hebt is één offerte van 8.000 euro. De tweede komt vrijdag. Wat zeg je?',
+          q: 'Bij je tweede zin vraagt de financieel directeur: “En wat gaat dat kosten?” Je hebt één offerte, van 8.000 euro. De tweede komt vrijdag, en je weet niet hoe hoog die wordt. Je wilt nu een antwoord geven zonder iets te verzinnen. Wat zeg je?',
           hint: 'Wat schrijft ze na jouw antwoord op haar blaadje?',
           options: [
             '“Rond de 8.000 euro. Vrijdag heb ik de tweede offerte.”',
@@ -714,7 +714,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je praat het MT bij over de drukte in de expeditie. Het hoofd expeditie zegt zacht: “Er zitten al twee van mijn mensen ziek thuis.” Wat is het beste antwoord?',
+          q: 'Je praat het MT bij over de drukte in de expeditie. Het hoofd expeditie zegt zacht: “Er zitten al twee van mijn mensen ziek thuis.” Jouw besluit kan ook volgende week nog. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Kijk even niet naar je papier, maar naar haar.',
           options: [

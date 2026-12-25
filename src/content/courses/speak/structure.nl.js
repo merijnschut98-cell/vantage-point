@@ -96,7 +96,7 @@ export default {
    "said": "Wat je managers hoort zeggen: “Ja of nee? De rest hoor ik zo wel.”",
    "recall": [
     {
-     "q": "Een collega van verkoop vraagt: “Kan mijn klant woensdag bij de lijn komen kijken?” Die dag is er onderhoud en mag er geen bezoek bij. Wat zeg je?",
+     "q": "Een collega van verkoop vraagt: “Kan mijn klant woensdag bij de lijn komen kijken?” Die dag is er onderhoud en mag er geen bezoek bij. Hij gaat het meteen doorgeven aan die klant. Wat zeg je?",
      "hint": "Hij heeft de klant aan de andere lijn. Wat kan hij na jouw eerste woorden doorgeven?",
      "options": [
       "“Nee, woensdag niet. Donderdag draait de lijn weer.”",
@@ -122,7 +122,7 @@ export default {
      "why": "Hij krijgt zijn tijd, en hij kan zeggen wat er speelt. Met je metingen als reden is het ook goed, als hij alleen de tijd wil weten. Maar dat weet je hier niet. Vraag je eerst of je in de weg staat, dan wacht hij nog op zijn antwoord."
     },
     {
-     "q": "Je manager belt: “Passen die nieuwe pallets in ons rek?” Je hebt het nog niet gemeten. Wat zeg je?",
+     "q": "Je manager belt: “Passen die nieuwe pallets in ons rek?” Je hebt het nog niet gemeten. Ze moet overmorgen beslissen of ze de pallets bestelt. Wat zeg je?",
      "hint": "Ze moet straks iets tegen de leverancier zeggen. Waar heeft ze dan iets aan?",
      "options": [
       "“Waarschijnlijk wel. Volgens de leverancier is het een gewone maat.”",
@@ -588,7 +588,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je oma vraagt op haar verjaardag: “Wat doe jij nou eigenlijk de hele dag?” Welk antwoord geef je?",
+     "q": "Je oma vraagt op haar verjaardag: “Wat doe jij nou eigenlijk de hele dag?” Je wilt dat ze het voor zich ziet en het aan de buurvrouw kan vertellen. Welk antwoord geef je?",
      "hint": "Ze wil het morgen aan de buurvrouw kunnen vertellen.",
      "options": [
       "“Ik kijk mee in fabrieken en zoek met de mensen daar wat handiger kan.”",
@@ -801,7 +801,7 @@ export default {
      "why": "Ze hebben er maanden niets over gehoord, dus je zegt eerst weer waar het over gaat. Daarna horen ze wat er misgaat: de dagploeg leent hem. Dan kunnen ze over je vraag beslissen. Hoe je tot de proef kwam en wie er hielp, verandert hun besluit niet."
     },
     {
-     "q": "Bij je tweede zin vraagt de financieel directeur: “En wat gaat dat kosten?” Het enige wat je hebt is één offerte van 8.000 euro. De tweede komt vrijdag. Wat zeg je?",
+     "q": "Bij je tweede zin vraagt de financieel directeur: “En wat gaat dat kosten?” Je hebt één offerte, van 8.000 euro. De tweede komt vrijdag, en je weet niet hoe hoog die wordt. Je wilt nu een antwoord geven zonder iets te verzinnen. Wat zeg je?",
      "hint": "Wat schrijft ze na jouw antwoord op haar blaadje?",
      "options": [
       "“Rond de 8.000 euro. Vrijdag heb ik de tweede offerte.”",
@@ -827,7 +827,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je praat het MT bij over de drukte in de expeditie. Het hoofd expeditie zegt zacht: “Er zitten al twee van mijn mensen ziek thuis.” Wat is het beste antwoord?",
+     "q": "Je praat het MT bij over de drukte in de expeditie. Het hoofd expeditie zegt zacht: “Er zitten al twee van mijn mensen ziek thuis.” Jouw besluit kan ook volgende week nog. Wat is het beste antwoord?",
      "kind": "best",
      "hint": "Kijk even niet naar je papier, maar naar haar.",
      "options": [
@@ -869,7 +869,7 @@ export default {
    "title": "Eerst het beeld, dan de term",
    "pre": [
     {
-     "q": "Aan de koffietafel vraagt Fatma van de administratie: “Wat bedoelen jullie toch met ‘first time right’?” Waarmee begin je?",
+     "q": "Aan de koffietafel vraagt Fatma van de administratie: “Wat bedoelen jullie toch met ‘first time right’?” Je wilt dat ze het meteen voor zich ziet, met iets uit haar eigen werk. Waarmee begin je?",
      "hint": "Waar is ze gisteren op haar eigen werk mee bezig geweest?",
      "options": [
       "“Dat is het deel van het werk dat goed gaat zonder dat er iets hersteld wordt.”",
@@ -960,7 +960,7 @@ export default {
      "why": "Voorschieten en wachten op je geld kent zij. De monteur is ook een beeld, maar uit de werkplaats, niet van haar bureau. De veertig orders zijn goed om daarna te noemen: ze zeggen nog niet waarom dat erg is."
     },
     {
-     "q": "Je hebt met een pitstop uitgelegd waarom de lijn stilstaat tussen twee producten, en de ander knikt. Wat doe je nu met het woord “omstellen”?",
+     "q": "Je hebt met een pitstop uitgelegd waarom de lijn stilstaat tussen twee producten, en de ander knikt. Hij loopt vanaf morgen zelf mee op de vloer. Wat doe je nu met het woord “omstellen”?",
      "hint": "Waar komt deze collega dat woord deze week nog tegen?",
      "options": [
       "Je laat het weg, want het beeld van de pitstop was al genoeg",
@@ -1169,7 +1169,7 @@ export default {
      "why": "Hij wil weten wat hij zelf moet doen, en nu kan hij bij de volgende zak beginnen. Het doel vertel je als hij vraagt waarom. “Let er goed op” klinkt ook als een taak, maar dan weet hij niet wat hij moet opschrijven."
     },
     {
-     "q": "De planning verandert vanaf maandag: de orders komen een dag eerder binnen. Wouter staat aan de lijn en merkt er niets van. Wat zeg je tegen hem?",
+     "q": "De planning verandert vanaf maandag: de orders komen een dag eerder binnen. Wouter staat aan de lijn en merkt er niets van. Hij heeft al gehoord dat er iets verandert, en vraagt wat hij moet doen. Wat zeg je tegen hem?",
      "hint": "Wat wil hij na jouw zin weten: moet ik iets doen?",
      "options": [
       "“Dit raakt straks de hele keten, dus houd de planning een beetje in de gaten.”",
@@ -1404,7 +1404,7 @@ export default {
      "why": "Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. “Zou jij deze uitleg kunnen geven” lijkt erop, maar een beleefd ja is genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan."
     },
     {
-     "q": "Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Wat is het beste antwoord?",
+     "q": "Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Je wilt dat ze het snapt en ook de volgende keer hardop meedenkt. Wat is het beste antwoord?",
      "kind": "best",
      "hint": "Wiens fout is het dat ze dit nu denkt, en wat heeft ze nodig?",
      "options": [
@@ -1462,7 +1462,7 @@ export default {
        "“De brug blijft op zijn plek, een bottleneck kan verschuiven.”"
       ]
      ],
-     "why": "Elk beeld helpt een stuk, en de zin erbij houdt tegen dat de ander het verder trekt."
+     "why": "Een vergelijking helpt tot een bepaald punt. Zeg je niet waar ze ophoudt, dan denkt iemand misschien dat hij een werkinstructie naar smaak mag aanpassen, net als een recept."
     }
    ],
    "situation": {
@@ -1855,7 +1855,7 @@ export default {
      "why": "Hier kan de planner iets mee. Dat Dennis een uur te laat was, is het gevolg voor hemzelf, en de portier is een detail. Ze horen allebei in het verhaal, maar de planner weet daarna nog niet waarom hij het hoort."
     },
     {
-     "q": "Je wilt in een overleg vertellen hoe een klant belde over een pakket dat bij de buren lag. Wat is de beste eerste zin?",
+     "q": "Je wilt in een overleg vertellen hoe een klant belde over een pakket dat bij de buren lag. Je wilt dat iedereen meteen luistert en tot het eind benieuwd blijft. Wat is de beste eerste zin?",
      "kind": "best",
      "hint": "Met welke zin staat de ander meteen ergens?",
      "options": [
@@ -1877,7 +1877,7 @@ export default {
       "“Toen bleek dat de bezoeker naast mij er al sinds acht uur zat, voor dezelfde man.”",
       "“Sindsdien stuur ik de ochtend zelf nog een berichtje dat ik kom.”"
      ],
-     "why": "Eerst waar je bent, dan wat er anders liep, dan wat jij ervan meeneemt."
+     "why": "De collega moet eerst weten waar je was. Dan pas valt op dat het anders liep: een ander wachtte al veel langer. Dat je sindsdien een berichtje stuurt, begrijpt hij pas als hij dat heeft gehoord."
     },
     {
      "q": "Je vertelt op het werk over een gemiste levering, met als punt dat je de leverancier de dag ervoor belt. Halverwege vraagt iemand: “Was dat die met de blauwe vrachtwagen?” Wat doe je?",
@@ -2039,7 +2039,7 @@ export default {
      "why": "Dit is wat van jou werd gevraagd. Dat het archief leeg moest, is de situatie: dat gold voor het hele bedrijf. Dat niemand zonder dossiers zat, lijkt er sterk op, maar dan ben je al bij het resultaat."
     },
     {
-     "q": "In een beoordelingsgesprek vertel je over een nieuw schoonmaakschema. Jij schreef de eerste versie, de ploeg heeft hem verbeterd. Wat zeg je het beste?",
+     "q": "In een beoordelingsgesprek vertel je over een nieuw schoonmaakschema. Jij schreef de eerste versie, de ploeg heeft hem verbeterd. Je wilt laten zien wat jij kunt, en het moet kloppen. Wat zeg je het beste?",
      "kind": "best",
      "hint": "In welke zin kan ze jouw werk en dat van de ploeg uit elkaar houden?",
      "options": [
@@ -2069,7 +2069,7 @@ export default {
      "why": "Deze twee zeggen wat er veranderd is, met of zonder getal. Minder zoeken was het doel, en of dat gelukt is, hoor je daar nog niet. De rekken indelen is jouw actie: nuttig, maar het is nog niet wat het opleverde."
     },
     {
-     "q": "Je manager vraagt of je voorstel voor de orderintake werkt. Twee van de drie verkopers gebruiken het, de derde niet. Wat zeg je?",
+     "q": "Je manager vraagt of je voorstel voor de orderintake werkt. Twee van de drie verkopers gebruiken het, de derde niet. Waarom hij het niet gebruikt, weet je nog niet. Wat zeg je?",
      "hint": "Ze komt die derde verkoper volgende week zelf tegen.",
      "options": [
       "“Ja, de meesten gebruiken het al. Het loopt goed.”",
@@ -2277,7 +2277,7 @@ export default {
      "why": "De planner is de rit kwijt, de beheerder kan het adres laten bijwerken, en de klantenservice heeft iets goed te maken met de klant."
     },
     {
-     "q": "In een kaaspakhuis liep de ochtend uit, en jij weet inmiddels waarom. De plantmanager heeft één minuut. Wat is de beste eerste zin?",
+     "q": "In een kaaspakhuis liep het werk vanochtend uit. Jij hebt uitgezocht hoe dat kwam. De plantmanager vraagt ernaar en heeft één minuut. Wat is de beste eerste zin?",
      "kind": "best",
      "hint": "Welk detail raakt zijn vraag, en welk detail raakt de oplossing?",
      "options": [
@@ -2321,7 +2321,7 @@ export default {
      "why": "Hij vraagt hoe vaak, dus daar hoort een telling. “Vaker” is een antwoord, maar je weet meer dan dat. Met het verhaal van november erbij heeft hij twee verhalen en kan hij het nog steeds niet vergelijken."
     },
     {
-     "q": "Je vertelt over een bezoeker die in de regen liep te zoeken: er hangt geen bord bij de ingang. In je eerste opname noem je ook zijn dure auto en jouw drukke ochtend. Wat doe je in de tweede?",
+     "q": "Je wilt dat er een bord bij de ingang komt. Daarom vertel je over een bezoeker die in de regen liep te zoeken. In je eerste opname noem je ook zijn dure auto en jouw drukke ochtend. Wat doe je in de tweede?",
      "hint": "Wat kun je weghalen zonder dat iemand iets mist?",
      "options": [
       "Het bord houden, en ook de auto, want die ziet hij voor zich",
@@ -2596,7 +2596,7 @@ export default {
    "title": "Openen, drie punten, sluiten",
    "pre": [
     {
-     "q": "Aan het eind van een workshop op de facturatieafdeling krijg jij drie minuten. Met welke zin open je?",
+     "q": "Aan het eind van een workshop op de facturatieafdeling krijg jij drie minuten om af te sluiten. Mensen zijn moe, en je wilt dat ze weten waarvoor ze nog even opletten. Met welke zin open je?",
      "hint": "Ze willen naar huis. Wat moeten ze na je eerste zin weten?",
      "options": [
       "“Voor ik begin: fijn dat jullie er de hele middag bij waren.”",
@@ -2808,7 +2808,7 @@ export default {
    "title": "Van punt naar punt",
    "pre": [
     {
-     "q": "Je leidt bezoekers rond en bent klaar met het verhaal bij de sorteerband. Nu loop je naar het laadperron. Wat zeg je onderweg?",
+     "q": "Je leidt bezoekers rond en bent klaar met het verhaal bij de sorteerband. Nu loop je naar het laadperron. Je wilt dat ze de rondleiding als één verhaal volgen. Wat zeg je onderweg?",
      "hint": "Iemand loopt achteraan en heeft even niet geluisterd. Waaraan heeft hij het meest?",
      "options": [
       "“Goed, dan lopen we nu door naar het laadperron, volg mij maar.”",
