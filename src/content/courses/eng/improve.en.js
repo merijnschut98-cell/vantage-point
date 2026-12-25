@@ -1660,7 +1660,7 @@ export default {
           q: "A team wants to run a machine hotter to get less scrap, and does a trial first. What must it write down beforehand to learn something from it?",
           options: [
             "Who will be thanked after the trial",
-            "The final work instruction for the line",
+            "The final work instruction for the machine",
             "The date of the next check by the auditor",
             "What result it expects, with a number",
           ],

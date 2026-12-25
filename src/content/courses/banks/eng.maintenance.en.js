@@ -319,7 +319,7 @@ export default {
       level: 4,
       source: { lesson: "eng.maintenance.shutdown", quote: "Two kinds of growth. Emergent work: equipment that breaks between the freeze and the stop." },
       q: "A plant is down for five days of maintenance. Replacing the tubes of a heat exchanger has no spare time in the plan and slips by one day. A pump overhaul has two days of spare time and also slips by one day. What happens to the restart?",
-      options: ["It slips by two days, because the two delays add up in the plan","It slips by one day whichever job is late, since all the work in a shutdown is linked","It does not slip, because the spare time of the pump overhaul absorbs the delay of the exchanger","It slips by one day because of the exchanger; the pump overhaul alone would not have moved it"],
+      options: ["It slips by two days, because the two delays add up in the plan","It slips by one day whichever job is late, since the work in a shutdown is linked","It does not slip, because the spare time of the pump overhaul absorbs the delay of the exchanger","It slips by one day because of the exchanger; the pump overhaul alone would not have moved it"],
       answer: "It slips by one day because of the exchanger; the pump overhaul alone would not have moved it",
       why: "In a plan, the longest chain of jobs that wait for each other decides when you are done. The heat exchanger is in that chain: finished a day later means starting a day later. The pump has two days to spare and can absorb that one day. But that slack helps only the pump, not the exchanger.",
     },
