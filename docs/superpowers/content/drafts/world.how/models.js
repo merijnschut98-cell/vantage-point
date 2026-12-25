@@ -63,35 +63,15 @@ export default {
     ],
     work: L('Een fabriek bespaart 2 GWh per jaar. Op de ladder is dat het verbruik van zo’n 800 huishoudens: veel voor een fabriek, weinig voor Nederland.', 'A factory saves 2 GWh a year. On the ladder that is what about 800 households use: a lot for a factory, little for the Netherlands.'),
   },
-  // Weather. The known picture of a front is a cross-section (see README-weather.md); no shared shape draws it, so this card
-  // shows what a passing low brings, in its usual order: steps.
-  'world.how.sky.front': {
-    shape: 'steps',
-    name: L('Een depressie trekt voorbij', 'A low passes over'),
-    own: true,
-    alt: L('Vier stappen onder elkaar: sluierwolken, motregen, buien en opklaring, met bij elke stap het front.', 'Four steps one below the other: high cloud, drizzle, showers and clearing, each with its front.'),
-    draw: {
-      steps: [
-        { label: L('Sluierwolken', 'High, thin cloud'), ask: L('warmtefront', 'warm front') },
-        { label: L('Motregen', 'Drizzle'), ask: L('warmtefront', 'warm front') },
-        { label: L('Buien', 'Showers'), ask: L('koufront', 'cold front') },
-        { label: L('Opklaring', 'Clearing'), ask: L('koufront', 'cold front') },
-      ],
-    },
-    parts: [
-      [L('Warmtefront', 'Warm front'), L('Lichtere warme lucht schuift over koude lucht: wolken, dan vaak lichte regen.', 'Lighter warm air slides over cold air: cloud, then often light rain.')],
-      [L('Koufront', 'Cold front'), L('De koude lucht komt binnen, met fellere buien.', 'The cold air moves in, with heavier showers.')],
-      [L('Opklaring', 'Clearing'), L('Na het koufront klaart het meestal. Een front kan ook vertragen.', 'After the cold front there is usually clearing. A front can also slow down.')],
-    ],
-    work: L('Je ziet ’s morgens dunne sluiers en plant ’s avonds een terras. Kijk even op de verwachting: de motregen kan onderweg zijn.', 'You see thin high cloud in the morning and plan a terrace for the evening. Check the forecast: drizzle may be on its way.'),
-  },
+  // Weather. The cards for a front and for the plume wait for a drawing of their own: see README-weather.md.
+  // The arrow of `stairs` points at the lowest step, so the note names that step.
   'world.how.forecast.codes': {
     shape: 'stairs',
     name: L('De kleurcodes van het KNMI', 'The KNMI colour codes'),
     own: true,
     alt: L('Een trap van vier treden: groen, geel, oranje en rood, met bij elke kleur wat je doet.', 'A stair of four steps: green, yellow, orange and red, each with what you do.'),
     draw: {
-      note: L('ernstiger', 'more severe'),
+      note: L('minst ernstig', 'least severe'),
       steps: [
         { label: L('Groen: geen waarschuwing', 'Green: no warning') },
         { label: L('Geel: let extra op', 'Yellow: take care') },
@@ -100,49 +80,31 @@ export default {
       ],
     },
     parts: [
-      [L('Groen', 'Green'), L('Groen: geen waarschuwing. Elke trede hoger is ernstiger.', 'Green: no warning. Each step up is more severe.')],
+      [L('Groen', 'Green'), L('Groen: geen waarschuwing, het minst ernstig. Elke trede hoger heeft het weer grotere gevolgen.', 'Green: no warning, the least severe. With each step up the weather has bigger consequences.')],
       [L('Geel', 'Yellow'), L('Geel: let extra op, vooral onderweg. Kans op gevaarlijk weer.', 'Yellow: take care, above all on the road. Chance of dangerous weather.')],
       [L('Oranje', 'Orange'), L('Oranje: reis uitstellen als het kan. Grote kans, grote impact.', 'Orange: postpone travel if you can. High chance, large impact.')],
       [L('Rood', 'Red'), L('Rood: blijf binnen. Weeralarm; volg de hulpdiensten, bel 112 bij acuut gevaar.', 'Red: stay indoors. Weather alarm; follow emergency services, call 112 in acute danger.')],
     ],
     work: L('Vanmorgen oranje voor gladheid. Je belt dat je thuis werkt en later komt, in plaats van toch te rijden.', 'This morning orange for slippery roads. You ring to say you work from home and come later, instead of driving anyway.'),
   },
-  // The plume turned a quarter: time runs downwards and the width is the spread. funnel with up: true is narrow on top.
-  'world.how.chaos.plume': {
-    shape: 'funnel',
-    name: L('De pluim: spreiding groeit', 'The plume: the spread grows'),
-    own: true,
-    alt: L('Drie lagen die naar beneden breder worden: de eerste dagen, rond een week en twee weken vooruit.', 'Three layers getting wider downwards: the first days, around a week and two weeks ahead.'),
-    draw: {
-      up: true,
-      note: L('zekerder', 'more certain'),
-      layers: [L('eerste dagen', 'first days'), L('rond een week', 'about a week'), L('twee weken vooruit', 'two weeks ahead')],
-    },
-    parts: [
-      [L('Smal', 'Narrow'), L('De eerste dagen liggen de berekeningen dicht bij elkaar: zekerder.', 'In the first days the calculations lie close together: more certain.')],
-      [L('Breder', 'Wider'), L('Rond een week lopen ze meestal verder uit elkaar.', 'At about a week they are usually further apart.')],
-      [L('Breed', 'Wide'), L('Twee weken vooruit kan er nog veel. Kijk later opnieuw.', 'Two weeks ahead a lot can still happen. Look again later.')],
-    ],
-    work: L('Over twaalf dagen wil je de schutting verven: de band is breed. Koop de verf gerust, maar kies de dag pas later.', 'In twelve days you want to paint the fence: the band is wide. Buy the paint by all means, but pick the day later.'),
-  },
   'world.how.climate.worlds': {
     shape: 'stack',
     name: L('Attributie: twee werelden', 'Attribution: two worlds'),
     own: true,
-    alt: L('Twee kolommen naast elkaar, de wereld van nu en die zonder opwarming, en daaronder het verschil.', 'Two columns side by side, the world now and the one without warming, and below them the difference.'),
+    alt: L('Twee kolommen naast elkaar, de wereld van nu en die zonder opwarming, en daaronder het verschil: wat de opwarming doet.', 'Two columns side by side, the world now and the one without warming, and below them the difference: what the warming does.'),
     draw: {
       split: true,
       groups: [
         { head: L('Wereld van nu', 'World now'), items: [L('hoe vaak?', 'how often?'), L('hoe zwaar?', 'how severe?')] },
         { head: L('Zonder opwarming', 'Without warming'), items: [L('hoe vaak?', 'how often?'), L('hoe zwaar?', 'how severe?')] },
-        { head: L('Het verschil', 'The difference'), items: [L('de rol van het klimaat', 'the role of climate')] },
+        { head: L('Het verschil', 'The difference'), items: [L('wat de opwarming doet', 'what the warming does')] },
       ],
     },
     parts: [
       [L('Nu', 'Now'), L('Wereld van nu: hoe vaak? En hoe zwaar? Uit metingen en modellen.', 'World now: how often? And how severe? From measurements and models.')],
       [L('Zonder', 'Without'), L('Zonder opwarming: dezelfde vragen, in modellen zonder de invloed van de mens.', 'Without warming: the same questions, in models without human influence.')],
-      [L('Verschil', 'Difference'), L('Het verschil is de rol van het klimaat, met een marge.', 'The difference is the role of climate, with a margin.')],
+      [L('Verschil', 'Difference'), L('Het verschil laat zien wat de opwarming doet, met een marge.', 'The difference shows what the warming does, with a margin.')],
     ],
-    work: L('Een studie over hitte: nu eens in de 20 jaar, zonder opwarming bijna nooit. Dat verschil is de rol van het klimaat.', 'A study on heat: now once in 20 years, without warming almost never. That difference is the role of climate.'),
+    work: L('Stel: zulke regen valt nu eens in de 50 jaar, en zonder opwarming eens in de 100 jaar. Dan maakte de opwarming haar twee keer zo waarschijnlijk.', 'Suppose: such rain now falls once in 50 years, and without warming once in 100 years. Then the warming made it twice as likely.'),
   },
 };
