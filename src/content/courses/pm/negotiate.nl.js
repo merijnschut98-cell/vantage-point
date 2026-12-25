@@ -116,10 +116,10 @@ export default {
             "“Als ik naar zeven weken kom, ben je dan akkoord?”"
           ],
           "answer": "“Wat gebeurt er bij jullie als het geen zes weken wordt?”",
-          "why": "Die vraagt naar de reden achter de eis. De andere testen alleen het standpunt."
+          "why": "Zo vertelt hij misschien dat zijn eigen klant eerder wil starten. Dan kun je ook iets anders bedenken, zoals de helft alvast leveren. Met de andere reacties praat je alleen over het aantal weken, en weet je nog niet waarom hij het vraagt."
         },
         {
-          "q": "Waarom zijn verschillen in belangen nuttig bij een onderhandeling?",
+          "q": "Jij en een klant onderhandelen. Jij wilt vooral snel beginnen, hij wil vooral een lage prijs. Waarom zijn zulke verschillen nuttig?",
           "options": [
             "Ze laten zien welke kant gelijk heeft en welke kant moet toegeven",
             "Ze maken ruilen mogelijk: geef wat jou weinig kost en de ander veel waard is",
@@ -127,7 +127,7 @@ export default {
             "Ze bewijzen dat de ander onredelijk is in de eisen die hij aan jou blijft stellen"
           ],
           "answer": "Ze maken ruilen mogelijk: geef wat jou weinig kost en de ander veel waard is",
-          "why": "Als beide partijen dezelfde dingen even zwaar wegen, is elke winst het verlies van de ander. Verschillen maken ruimte voor deals."
+          "why": "Jij kunt iets van de prijs afhalen en hij kan de start vervroegen. Dan krijgt ieder wat voor hem het zwaarst telt. Willen jullie allebei precies hetzelfde, dan verliest de een wat de ander wint."
         },
         {
           "q": "Jij en een klant zijn het oneens over hoeveel dagen een locatieanalyse mag kosten. Welke eerlijke maatstaf beslecht dat?",
@@ -138,7 +138,7 @@ export default {
             "Het aantal dagen dat de klant er in zijn eigen budget voor heeft staan"
           ],
           "answer": "De werkelijke dagen van drie vergelijkbare analyses vorig jaar",
-          "why": "Data uit het verleden is een maatstaf die beide partijen kunnen checken, los van wie het hardst duwt."
+          "why": "Die dagen kunnen jullie allebei nakijken, dus het gaat niet meer om wie het hardst duwt. Beslist de hoogste baas of het budget van de klant, dan voelt een van de twee zich gepasseerd. Het midden is snel gekozen, maar zegt niets over hoeveel werk het is."
         }
       ],
       "practice": [
@@ -356,7 +356,7 @@ export default {
           "why": "Met verder alles gelijk sta je er met €1.040 slechter voor dan met je alternatief van €1.100. Je BATNA bepaalt je ondergrens."
         },
         {
-          "q": "Je alternatief is zwak. Wat doe je het best vóór de onderhandeling?",
+          "q": "Je gaat over een paar weken met een klant onderhandelen. Je alternatief is zwak: komen jullie er niet uit, dan heb je geen ander werk. Wat doe je tot die tijd het best?",
           "options": [
             "Je alternatief voor je houden en met een zeer hoog bod openen",
             "Bluffen over een beter aanbod dat je al zou hebben",
@@ -364,7 +364,7 @@ export default {
             "Het eerste bod accepteren dat ze doen, zodat je niet met lege handen staat"
           ],
           "answer": "Het verbeteren, bijvoorbeeld door een tweede echte optie te regelen",
-          "why": "Je kracht komt uit wat je echt kunt doen zonder deal. Een bluf kan doorzien worden; een echte optie niet."
+          "why": "Heb je echt een andere klus achter de hand, dan kun je rustig nee zeggen tegen een slecht bod. Bluf je, dan hoeft de klant maar één keer door te vragen en hij gelooft je niet meer."
         },
         {
           "q": "Een inkoper dreigt: “Dan stappen we gewoon over naar de concurrent.” Waar kijk je naar om te zien hoe sterk dat alternatief echt is?",
@@ -598,7 +598,7 @@ export default {
             "“Wat moet je na dit gesprek aan je manager melden?”"
           ],
           "answer": "“Wat moet je na dit gesprek aan je manager melden?”",
-          "why": "Die legt een beperking aan hun kant bloot die jij kunt helpen oplossen. De andere vragen testen hun standpunt."
+          "why": "Misschien moet hij kunnen laten zien dat hij iets bespaard heeft. Weet je dat, dan kun je hem daarbij helpen, bijvoorbeeld met een lager totaal voor minder werk. De andere vragen gaan alleen over de prijs, en daar zegt hij snel ja of nee op."
         }
       ],
       "practice": [
@@ -792,7 +792,7 @@ export default {
             "De korting die je helemaal aan het eind geeft om de deal rond te krijgen"
           ],
           "answer": "Wat jij biedt dat hij niet makkelijk elders krijgt, in zijn eigen termen",
-          "why": "Daarmee verschuift de vergelijking van alleen de prijs naar wat het hen kost om jou te vervangen."
+          "why": "De klant vergelijkt nu alleen de prijs. Laat je zien wat hij kwijt is als hij wisselt, bijvoorbeeld dat jij zijn lijn al kent, dan vergelijkt hij meer. Met een korting geef je toe dat je te duur was."
         },
         {
           "q": "Je weet dat de klant volgende week een voorstel aan zijn directie moet laten zien. Hoe gebruik je dat op een eerlijke manier om sterker te staan?",
@@ -1030,7 +1030,7 @@ export default {
           "why": "Zelfs een willekeurig eerste getal verschuift wat mensen redelijk vinden. Een rad van fortuin werkt al. Tversky en Kahneman lieten mensen kijken naar een rad dat op 10 of 65 stopte en daarna schatten welk deel van de VN-landen Afrikaans is. De middelste schatting was 25% na een 10 en 45% na een 65."
         },
         {
-          "q": "Wat maakt een goed eerste bod?",
+          "q": "Je gaat in een prijsgesprek als eerste een bedrag noemen. Hoe hoog zet je dat eerste bod het best in?",
           "options": [
             "Zo extreem mogelijk, zodat er genoeg ruimte is om toe te geven",
             "Ambitieus en onderbouwd met een reden die je kunt uitleggen",
@@ -1038,10 +1038,10 @@ export default {
             "Net onder wat je denkt dat het budget van de ander is"
           ],
           "answer": "Ambitieus en onderbouwd met een reden die je kunt uitleggen",
-          "why": "De ambitie geeft je ruimte; de reden houdt je geloofwaardig. Een extreem bod zonder basis kan het gesprek beëindigen."
+          "why": "Met een hoog bod houd je ruimte om iets toe te geven. Kun je uitleggen waar het vandaan komt, dan neemt de ander het serieus. Is het extreem en zonder reden, dan stopt het gesprek misschien meteen."
         },
         {
-          "q": "De andere partij opent met een getal dat jij onredelijk vindt. Wat doe je?",
+          "q": "De andere partij noemt als eerste een bedrag dat je veel te laag vindt. Je wilt doorpraten, maar er niet te goedkoop uitkomen. Wat doe je?",
           "options": [
             "Een tegenbod net boven het hunne, om goede wil te tonen",
             "Punt voor punt uitleggen waarom hun getal niet klopt en oneerlijk is",
@@ -1061,7 +1061,7 @@ export default {
           ],
           "answer": "€450 per week",
           "hint": "Gebruik de looptijd van dit contract, in de eenheid waar de vraag om gaat.",
-          "why": "€10.800 / 24 weken = €450 per week."
+          "why": "€10.800 gedeeld door 24 weken is €450 per week. Het blijft hetzelfde contract, maar per week ziet de klant makkelijker wat hij voor zijn geld krijgt."
         }
       ],
       "practice": [
@@ -1248,7 +1248,7 @@ export default {
       "said": "Wat je hoort in projecten: “Daar kan ik in meebewegen, als jij hierin meebeweegt.”",
       "recall": [
         {
-          "q": "Wat maakt een concessie voorwaardelijk?",
+          "q": "Een collega raadt je aan om in een prijsgesprek alleen voorwaardelijke concessies te doen. Waaraan herken je zo’n concessie?",
           "options": [
             "Hij geldt tot het eind van dit specifieke gesprek",
             "Hij blijft open als aanbod voor later, zolang de klant niet bezwaar maakt",
@@ -1256,7 +1256,7 @@ export default {
             "Hij luidt “als jij…, dan ik…”"
           ],
           "answer": "Hij luidt “als jij…, dan ik…”",
-          "why": "De voorwaarde koppelt jouw stap aan een stap van hen, zodat niets gratis weggaat."
+          "why": "Je zegt bijvoorbeeld: “Als jij deze week tekent, dan kan ik naar het tarief kijken.” Doet de ander niets, dan hoef jij ook niets te doen. Zo geef je niets gratis weg."
         },
         {
           "q": "Je biedt een klus aan voor 30 dagen werk. In het gesprek geef je drie keer toe: 4 dagen, dan 2 en dan nog 1. Hoeveel dagen blijven er over?",
@@ -1402,7 +1402,7 @@ export default {
             "De punten samen nemen, zodat je het ene tegen het andere kunt ruilen"
           ],
           "answer": "De punten samen nemen, zodat je het ene tegen het andere kunt ruilen",
-          "why": "Eén voor één wordt elk punt een gevecht om één getal. Samen kan wat je op het ene geeft, iets opleveren op het andere."
+          "why": "Praat je over één punt tegelijk, dan wordt het elke keer trekken aan één getal. Liggen ze samen op tafel, dan kun je bijvoorbeeld iets van het tarief afhalen als jij later mag beginnen."
         }
       ],
       "parts": [
@@ -1493,7 +1493,7 @@ export default {
             "Je spreekt het tarief nu af en laat de startdatum open voor later"
           ],
           "answer": "Je geeft iets op het tarief en vraagt in ruil een snellere start",
-          "why": "Omdat de kanten de punten verschillend waarderen, kunnen beide hun hoogste prioriteit krijgen."
+          "why": "Jij krijgt de snelle start en hij het lagere tarief: ieder wint op het punt dat het zwaarst telt. Geef je eerst alles toe en vraag je daarna pas iets, dan hoeft hij niets meer te doen."
         },
         {
           "q": "Je wilt weten wat de klant het belangrijkst vindt, zonder het hem rechtstreeks te vragen. Wat kun je dan het best doen?",
@@ -1520,7 +1520,7 @@ export default {
           "why": "A = 40 + 20 + 10 = 70 punten. B heeft 70 − 30 − 25 = 15 punten nodig van de startdatum."
         },
         {
-          "q": "Waarom kan het je schaden als je je prioriteiten te vrij deelt?",
+          "q": "Je vertelt een klant precies welk punt in de onderhandeling voor jou het zwaarst telt. Waarom kan dat je schaden?",
           "options": [
             "De klant ziet je als minder professioneel zodra je voorkeuren hardop noemt",
             "De deal duurt er een stuk langer door voordat hij rond is",
@@ -1528,7 +1528,7 @@ export default {
             "Je kunt daarna geen pakketten meer aanbieden aan de ander"
           ],
           "answer": "Een harde tegenpartij kan ze gebruiken om meer te claimen",
-          "why": "Als ze weten wat jij het belangrijkst vindt, kunnen ze je daarvoor laten betalen. Deel genoeg om te ruilen, niet alles."
+          "why": "Weet hij dat je heel graag snel wilt starten, dan kan hij daar een korting voor vragen. Vertel genoeg om te kunnen ruilen, maar niet hoe hard je iets nodig hebt."
         }
       ],
       "practice": [
@@ -1627,7 +1627,7 @@ export default {
             "Zelf weglopen om te laten zien dat je je zo niet laat opjagen"
           ],
           "answer": "De tactiek rustig benoemen en testen of de deadline echt is",
-          "why": "Veel tactieken verliezen hun kracht zodra je ze benoemt. Een echte deadline kun je uitleggen; een verzonnen deadline schuift vaak."
+          "why": "Zeg bijvoorbeeld: “Dat is een harde deadline. Wat gebeurt er om vijf uur?” Is hij echt, dan kan de ander dat uitleggen. Is hij verzonnen, dan is er vaak ineens meer tijd."
         }
       ],
       "parts": [
@@ -1962,7 +1962,7 @@ export default {
             "Om een dossier op te bouwen dat bewijst dat de klant lastig is"
           ],
           "answer": "Zodat het over feiten gaat: wat gevraagd is, hoeveel werk, wat besloten is",
-          "why": "Een log laat zien hoe kleine verzoeken optellen, zonder dat het persoonlijk wordt."
+          "why": "Een verzoek van een uur lijkt niets, maar tien ervan kosten meer dan een dag. In het log zie je dat samen staan. Dan praat je met de klant over wat er gevraagd is, en niet over wie er lastig doet."
         },
         {
           "q": "Een klant vraagt extra werk binnen dezelfde tijd en hetzelfde budget. Wat is de beste reactie?",
@@ -2188,7 +2188,7 @@ export default {
             "“Welk tarief zou je dan wel accepteren?”"
           ],
           "answer": "“Te hoog vergeleken met wat?”",
-          "why": "Die vertelt je wat de vergelijking is: een budget, een andere offerte, of een doelstelling. De andere geven al toe of zetten druk voordat je het weet."
+          "why": "Misschien is een ander bureau goedkoper, maar levert dat minder werk. Of zijn budget is gewoon op. Dat vraagt elk om een ander antwoord. Vraag je meteen naar een korting of een lager tarief, dan heb je al half toegegeven."
         },
         {
           "q": "Een klant wil een lager totaalbedrag. Je dagtarief wil je houden, en het totaal verlaag je alleen als er iets tegenover staat. Wat kun je daarvoor vragen?",
@@ -2645,7 +2645,7 @@ export default {
             "Als je er bij de volgende deal iets voor terugvraagt"
           ],
           "answer": "Als je het benoemt: “Deze twee dagen zijn voor ons”",
-          "why": "Een gebaar dat de klant niet ziet, kan hij niet waarderen. Door het te benoemen wordt het een zichtbare gunst."
+          "why": "Weet de klant niet dat je twee dagen extra hebt gewerkt, dan denkt hij dat alles volgens plan ging. Zeg je het kort, dan ziet hij dat je iets voor hem doet. Vraag je er later iets voor terug, dan was het geen goede wil maar een ruil."
         }
       ],
       "practice": [
@@ -2732,7 +2732,7 @@ export default {
       "title": "Nee zeggen en een ruil aanbieden",
       "pre": [
         {
-          "q": "Welk antwoord is het duidelijkste “nee” dat de relatie toch goed houdt?",
+          "q": "Een collega vraagt een analyse voor deze week, maar jouw week zit vol. Welk antwoord is een duidelijk nee en houdt de relatie toch goed?",
           "options": [
             "“Ik ga kijken wat ik deze week kan doen, en ik probeer het ergens tussen de andere dingen door te passen.”",
             "“Nee, dat is deze week onmogelijk. Iedereen weet dat de stuurgroeprapportage vrijdag af moet, dus echt niet.”",
@@ -2833,7 +2833,7 @@ export default {
           "why": "Ury bouwt het in drie delen op: ja tegen wat je beschermt (het rapport), een duidelijk nee, en ja tegen iets wat wel kan (maandag). Je collega snapt waarom en kan verder. Eerst ja zeggen en later afzeggen is erger: dan heeft hij op je gerekend."
         },
         {
-          "q": "Waarom geef je bij een nee één echte reden in plaats van meerdere?",
+          "q": "Je zegt nee tegen een verzoek en noemt één echte reden. Je hebt er nog drie. Waarom houd je het toch bij die ene?",
           "options": [
             "Meerdere redenen duren te lang om uit te leggen in een druk overleg",
             "Meer redenen geven de ander meer om over te discussiëren",
@@ -2841,7 +2841,7 @@ export default {
             "Het maakt niet uit hoeveel redenen je geeft, als ze maar waar zijn"
           ],
           "answer": "Meer redenen geven de ander meer om over te discussiëren",
-          "why": "Elke extra reden is een nieuw punt om aan te vechten, en zwakke redenen ondermijnen de sterke."
+          "why": "De ander pakt vaak je zwakste reden en gaat daarover in discussie. Weerlegt hij die, dan lijkt je hele nee niet meer te kloppen. Bij één goede reden valt er weinig te kiezen."
         },
         {
           "q": "Je week zit vol en je manager vraagt er een klus bij. Je zegt: “Dat kan, als er iets anders vervalt. Wat mag er weg?” Wat bereik je daarmee?",
@@ -3108,7 +3108,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Welke van deze zinnen zijn voorbeelden van verontschuldigend afzwakken? Kies alle juiste antwoorden.",
+          "q": "Soms haal je de kracht uit je eigen zin door je te verontschuldigen of te aarzelen. In welke zinnen gebeurt dat? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "“Sorry dat ik stoor, maar kan ik je even iets vragen?”",
@@ -3313,7 +3313,7 @@ export default {
             "Stilletjes doorgaan en het toch op jouw eigen manier doen"
           ],
           "answer": "Het besluit accepteren, ervoor gaan, en noteren wat je hebt geadviseerd",
-          "why": "Hij mag besluiten. Ervoor gaan houdt het vertrouwen; je advies opschrijven houdt je eerlijk."
+          "why": "Hij mag dit beslissen, ook als jij het anders ziet. Voer je het goed uit, dan luistert hij de volgende keer weer naar je. Heb je je advies opgeschreven, dan weet later iedereen wat je hebt gezegd."
         },
         {
           "q": "Iemand die hoger staat dan jij, neemt een besluit waar jij het niet mee eens bent. Meestal zeg je dat en leg je je erbij neer. Wanneer leg je het tóch voor aan iemand boven hem?",
@@ -3535,7 +3535,7 @@ export default {
             "Je herhaalt de visie van de ander woord voor woord uit respect"
           ],
           "answer": "Je herhaalt rustig dezelfde korte zin in plaats van nieuwe argumenten",
-          "why": "Nieuwe argumenten geven de ander meer om tegen te duwen. Eén rustige zin houdt stand."
+          "why": "Bijvoorbeeld: “Ik snap het, en de prijs blijft zoals hij is.” Kom je met een nieuw argument, dan heeft de klant weer iets om tegenin te gaan. Word je steeds harder, dan wordt het ruzie."
         },
         {
           "q": "Jij en de klantmanager komen er niet uit en het punt moet naar de sponsor. Hoe pak je een gezamenlijke escalatie aan?",
@@ -3543,11 +3543,11 @@ export default {
           "options": [
             "Jullie leggen het samen voor, met één gedeelde beschrijving van beide opties",
             "Je legt het eerst voor aan je eigen sponsor, de ander volgt dezelfde dag",
-            "Jullie zetten beide managers vanaf nu in de cc bij ieder mail over dit punt",
+            "Jullie zetten beide managers vanaf nu in de cc bij de mails over dit punt",
             "De sponsor en jij beslissen samen, zonder dat de andere kant erbij is"
           ],
           "answer": "Jullie leggen het samen voor, met één gedeelde beschrijving van beide opties",
-          "why": "Niemand verliest gezicht, en wie beslist ziet beide opties eerlijk."
+          "why": "De sponsor krijgt één eerlijk verhaal met allebei de opties. Ga je eerst alleen naar hem toe, dan voelt de ander zich gepasseerd, en moet de sponsor uitzoeken wie er gelijk heeft."
         },
         {
           "q": "Een manager bij de klant zei tegen zijn team dat jouw voorstel er niet komt. Nu vindt hij het toch goed, maar hij durft niet terug te krabbelen. Hoe bouw je een “gouden brug” voor hem?",

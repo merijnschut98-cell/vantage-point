@@ -663,7 +663,7 @@ export default {
             "Zeggen dat je teleurgesteld bent dat het slechte nieuws zo laat komt"
           ],
           "answer": "Bedanken voor het melden en vragen hoe je kunt helpen",
-          "why": "Slecht nieuws komt bij iemand die de boodschapper niet straft; bedanken houdt het nieuws komen."
+          "why": "Ze heeft iets vervelends verteld en er kwam geen straf, dus de volgende keer komt ze weer. Vraag je eerst naar de schuldige, of eis je meteen oplossingen, dan wacht ze een volgende keer tot het echt niet meer anders kan."
         }
       ],
       "practice": [
@@ -1015,7 +1015,7 @@ export default {
       "title": "Vragen per fase",
       "pre": [
         {
-          "q": "De installateur zegt dat de nieuwe kabel over 6 weken klaar is. Welke vraag levert het meeste op?",
+          "q": "De installateur zegt dat de nieuwe kabel over 6 weken klaar is. Je wilt weten waardoor dat nog kan uitlopen. Welke vraag stel je?",
           "options": [
             "“Weet je zeker dat je die zes weken haalt?”",
             "“Is dat zes weken in werkdagen of kalenderweken?”",
@@ -1023,7 +1023,7 @@ export default {
             "“Wat moet er kloppen om die zes weken te halen?”"
           ],
           "answer": "“Wat moet er kloppen om die zes weken te halen?”",
-          "why": "Die brengt de aannames achter de schatting boven, zoals vergunningen, materiaal en ploegen, en daar zit het risico."
+          "why": "Hij noemt dan bijvoorbeeld een vergunning, het materiaal of een ploeg die vrij moet zijn. Daar kun je achteraan. Op “weet je het zeker?” is ja het makkelijkste antwoord, en dan weet je nog niets."
         }
       ],
       "parts": [
@@ -1149,7 +1149,7 @@ export default {
             "Zo blijft het risicoregister vertrouwelijk"
           ],
           "answer": "In een groep zet de meest senior stem de toon",
-          "why": "Eén op één noemen mensen zorgen die ze bij een senior collega voor zich houden."
+          "why": "Heeft de meest ervaren collega gezegd dat het wel goed zit, dan spreekt een ander hem niet snel tegen. Onder vier ogen noemt hij zijn zorg vaak wel. Leg daarna alle zorgen naast elkaar."
         },
         {
           "q": "In een project buiten je vak ligt het werk vaak stil, terwijl de experts niets fout doen. Waardoor komt dat meestal?",
@@ -1532,7 +1532,7 @@ export default {
             "Er standaard 50% buffer bij doen, de gebruikelijke marge voor software"
           ],
           "answer": "Vragen om een bandbreedte en naar eerdere vergelijkbare koppelingen",
-          "why": "Een bandbreedte laat de onzekerheid zien, en eerdere klussen zijn de beste toets die je hebt zonder de code te kennen."
+          "why": "Vraag bijvoorbeeld: “Hoelang als het meezit, en hoelang als het tegenzit? En hoelang duurde de vorige koppeling?” Dan zie je hoe zeker die drie weken zijn. Zelf inkorten of er een vast percentage bij doen is gokken."
         }
       ],
       "parts": [
@@ -1663,7 +1663,7 @@ export default {
         },
         {
           "lintOk": "De kortste of langste schatting nemen doen projectleiders echt; de les vraagt eerst naar het verschil.",
-          "q": "Twee experts geven onafhankelijke schattingen: 4 weken en 10 weken. Wat doe je?",
+          "q": "Twee experts hebben los van elkaar hetzelfde werk geschat. De een zegt 4 weken, de ander 10 weken. Wat doe je als eerste?",
           "options": [
             "Vragen wat de een ziet dat de ander niet ziet",
             "De kortste nemen, om de druk op het team te houden",
@@ -1671,10 +1671,10 @@ export default {
             "Het gemiddelde nemen: 7 weken"
           ],
           "answer": "Vragen wat de een ziet dat de ander niet ziet",
-          "why": "Het verschil laat andere aannames zien; dat gesprek is meer waard dan elk van beide getallen."
+          "why": "Misschien rekent de een op een test die de ander vergeten is. Dat hoor je alleen als je ernaar vraagt. Kies je de kortste, de langste of het gemiddelde, dan weet je nog steeds niet wie iets over het hoofd ziet."
         },
         {
-          "q": "Een leverancier zegt dat de koppeling “vier weken kost als er niets misgaat”. Wat doe je?",
+          "q": "Een leverancier zegt dat de koppeling “vier weken kost als er niets misgaat”. Jij moet een datum in de planning zetten. Wat doe je?",
           "options": [
             "Het als beste geval zien en vragen wat het zou rekken",
             "Het accepteren, want de leverancier kent het werk",
@@ -1682,7 +1682,7 @@ export default {
             "De leverancier vragen het volgend overleg te herhalen"
           ],
           "answer": "Het als beste geval zien en vragen wat het zou rekken",
-          "why": "“Als er niets misgaat” is het beste geval, niet de schatting; vragen wat het zou rekken brengt de waarschijnlijke vertragingen in het plan."
+          "why": "Er gaat bijna altijd wel iets mis: iemand is ziek, of een test mislukt. Vraag dus wat het langer kan maken en hoeveel weken dat scheelt. Maak je er zelf vijf weken van, dan is dat ook maar een gok."
         }
       ],
       "practice": [
@@ -1915,7 +1915,7 @@ export default {
             "De expert de wijziging aan de operators laten uitleggen"
           ],
           "answer": "Zijn punt vertellen zoals aan de sponsor, zodat hij het kan verbeteren",
-          "why": "Zo krijg je een gewone zin waar de expert achter staat, zodat je hem hogerop niet verkeerd citeert."
+          "why": "Klopt er iets niet, dan verbetert hij het meteen, en niet pas als de sponsor het verkeerd heeft gehoord. En je hebt dan een gewone zin waar hij achter staat. Een verslag laten nakijken kan ook, maar dan test je niet of jij het snapt."
         },
         {
           "q": "Je vertaalt het jargon van een expert voor de sponsor. Wat is daarbij een klassieke fout?",
@@ -2173,7 +2173,7 @@ export default {
             "Bij livegang"
           ],
           "answer": "Bij de start, als routine",
-          "why": "Vooraf afgesproken is het normaal; na problemen ingevoerd voelt het als verdenking."
+          "why": "Weet iedereen vanaf dag één dat er iemand meekijkt, dan hoort het gewoon bij het werk. Begin je er pas mee nadat er iets misging, dan denkt de expert dat je hem niet meer vertrouwt."
         },
         {
           "q": "Een expert klaagt: “We hebben geen tijd voor papierwerk.” Welk antwoord houdt de nuttige controles over en toont respect?",
@@ -2184,7 +2184,7 @@ export default {
             "“Ik vraag de sponsor de controles verplicht te stellen.”"
           ],
           "answer": "“Welke controles vangen volgens jou echt problemen? Die houden we.”",
-          "why": "Sommige controles zijn alleen ritueel; vragen welke echt problemen vangen houdt die over en behandelt de ervaring van de expert als nuttig."
+          "why": "Hij heeft misschien gelijk dat een deel van de formulieren niets oplevert. Hij weet zelf het best welke controle echt fouten vindt. Laat je alles vallen, dan verdwijnt ook die ene nuttige."
         }
       ],
       "practice": [
@@ -2399,7 +2399,7 @@ export default {
             "In de tekst van het contract"
           ],
           "answer": "In hun oordelen en aannames",
-          "why": "Feiten kun je controleren; experts verschillen in wat ze betekenen en wat er gaat gebeuren."
+          "why": "Een meting kunnen ze allebei nakijken, dus daar zijn ze het snel over eens. Wat die meting betekent, en wat er volgend jaar gebeurt, schat ieder anders in. Vraag dus: waar ga jij van uit?"
         },
         {
           "lintOk": "Wie de spreadsheet bouwt bepaalt in de praktijk vaak stil de gewichten; de les legt die bij de sponsor.",
@@ -3189,7 +3189,7 @@ export default {
             "De installateur is positief over de voortgang van het project"
           ],
           "answer": "De kabel is getest en het getekende testrapport ligt er",
-          "why": "Een mijlpaal is een ja-of-nee-resultaat met bewijs dat je kunt zien; uren, percentages en gevoel zijn dat niet."
+          "why": "Is er een getekend rapport, dan is het klaar. Is het er niet, dan is het nog niet klaar. Bij “driekwart” of “het gaat goed” kun je blijven praten over hoever het echt is."
         }
       ],
       "practice": [
@@ -3668,7 +3668,7 @@ export default {
             "Bij beide, voor de zekerheid"
           ],
           "answer": "Bij de voorspelling, niet bij de feiten",
-          "why": "“De kabel is getest” is een feit; “we verwachten week 42” is een voorspelling met eerlijke onzekerheid."
+          "why": "“De kabel is getest” staat vast, dus dat zeg je zonder twijfel. “We verwachten week 42” kan nog veranderen, en dat mag de sponsor weten. Twijfel je hardop aan alles, dan weet hij niet meer waar hij op kan rekenen."
         },
         {
           "q": "Je geeft een uitleg van een expert door aan mensen buiten het vak. Wat is een klassieke communicatiefout?",
@@ -3690,7 +3690,7 @@ export default {
             "Elke groep de feiten waar ze toevallig naar vraagt"
           ],
           "answer": "Dezelfde feiten voor elke groep, in de eigen termen",
-          "why": "Elke groep beslist met andere informatie, dus dezelfde feiten moeten bij elke groep aankomen in een vorm die ze kan gebruiken."
+          "why": "De directeur wil de nieuwe datum en de kosten horen, een operator wat er op zijn dienst verandert. Het verhaal is hetzelfde, alleen de woorden zijn anders. In één technisch rapport moet ieder zelf zoeken wat voor hem telt."
         }
       ],
       "practice": [
