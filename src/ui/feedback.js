@@ -72,7 +72,7 @@ export function renderFeedback(app, params, root) {
   // append() would render null as the text "null"
   const add = (...nodes) => main.append(...nodes.filter(Boolean));
   // The header of the round without its cross: the empty place keeps the title and the card where they were.
-  root.append(h('header', { class: 'top feedback-top' }, h('span', { class: 'cross-gap', 'aria-hidden': 'true' }),
+  root.append(h('header', { class: 'top' }, h('span', { class: 'cross-gap', 'aria-hidden': 'true' }),
     h('div', { class: 'round-title' }, ico(DRILL_ICON[prompt.drill]), ' ', t(`drill_${prompt.drill}`)),
     h('div', { class: 'muted small' }, app.session ? t('roundOf', app.session.index + 1, app.session.prompts.length) : '')), main);
 
@@ -90,6 +90,7 @@ export function renderFeedback(app, params, root) {
       h('div', { class: 'sticky-cta' },
         h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('round', { prompt, modifier }) }, t('retry')),
         h('button', { class: 'btn btn-quiet', 'data-back': '', onclick: () => app.nextAfterRound() }, t(toLesson ? 'drillBack' : 'skip')))));
+    main.classList.add('is-short');
     if (from) { roundEl.scrollTop = 0; buzz(roundEl); focusSoon(says); }
     return undefined;
   }

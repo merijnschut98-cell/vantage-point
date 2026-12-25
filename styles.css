@@ -1413,6 +1413,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* The speaking round is one card (src/ui/round.js), and the end of the take turns it on the feedback screen
    (src/ui/feedback.js): .round-stack puts it there in the very place and size it had in the reel. */
 .screen.round.reel-on { padding-bottom: 16px; }
+.top:has(+ .round) .round-title, .top:has(+ .feedback) .round-title { overflow-wrap: anywhere; hyphens: auto; }
 .round-card > .fc, .round-card > .fc > .fc-face { flex: 1 0 auto; }
 .round-card .fc-face { gap: 12px; min-width: 0; }
 .round-card p.fc-q, .round-card .transcript { overflow-wrap: anywhere; }
@@ -1422,29 +1423,33 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .round-card .segmented { justify-content: center; gap: 0 12px; padding: 0; background: none; }
 .round-card .segmented button { flex: none; min-width: 44px; padding: 8px 12px; background: none; box-shadow: none; color: var(--muted); font-weight: 400; }
 .round-card .segmented button.on { color: var(--accent-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+.round-card .tip > summary { min-height: 44px; display: flex; align-items: center; gap: 4px; }
+.round-card .budget-chip { align-self: flex-start; margin: 0; }
+.round-card .live { min-height: 72px; } /* on a small phone the words stay above Done */
 .round-card .harder { color: var(--muted); }
 .round-card .harder.on { color: var(--accent-dark); }
 .round-short { text-align: center; outline: none; }
 /* the back: the numbers in a quiet row, no boxes */
-.round-card .stats { margin-top: auto; padding-top: 12px; gap: 4px 8px; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
+.round-card .stats { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: auto; padding-top: 12px; gap: 8px 4px; }
 .round-card .stat { padding: 0; border: 0; box-shadow: none; background: none; }
 .round-card .stat b { font-size: var(--text-md); }
 .round-card .round-more { align-self: center; margin-bottom: 4px; color: var(--muted); }
-.round-card .round-more:first-child:last-child { margin-top: auto; }
 .round-card .ken-hop { animation-delay: 420ms; } /* when the card lies still */
 .cross-gap { flex: none; width: 44px; height: 44px; }
 .round-stack { position: relative; overflow: hidden; flex: none; margin-bottom: -12px; }
 .round-stack .deck-sheet { bottom: auto; height: var(--front-h); box-sizing: border-box; }
-.reel-x.round-stack .reel-card { position: relative; inset: auto; margin: 12px 8px; min-height: var(--front-h, 0); overflow: visible; }
-.screen.feedback.from-round { animation: none; }
+.reel-x.round-stack .reel-card.round-card { position: relative; inset: auto; margin: 12px 8px; min-height: var(--front-h, 0); overflow: visible; }
+.round-stack .sticky-cta { position: static; background: none; }
+.screen.feedback.from-round, .from-round .fc-front * { animation: none; } /* the same card: nothing on it comes up again */
+.screen.feedback.is-short { padding-bottom: 16px; }
 .screen.feedback.from-round > .round-stack + * { scroll-margin-top: 72px; }
 .screen.feedback.turning > :not(.round-stack) { display: none; }
 .screen.feedback.turning .round-card { height: var(--front-h); overflow: hidden; }
 @media (max-width: 479px) {
   .screen.round.reel-on .reel-x, .round-stack { margin-left: -16px; margin-right: -16px; }
-  .reel-x.round-stack .reel-card { margin-left: 24px; margin-right: 24px; }
+  .reel-x.round-stack .reel-card.round-card { margin-left: 24px; margin-right: 24px; }
 }
-@media (max-width: 349px) { .reel-x.round-stack .reel-card { margin-left: 16px; margin-right: 16px; } }
+@media (max-width: 349px) { .reel-x.round-stack .reel-card.round-card { margin-left: 16px; margin-right: 16px; } }
 
 /* ---- "Wereld nu" (src/ui/nowpack.js) ---- */
 .now-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }

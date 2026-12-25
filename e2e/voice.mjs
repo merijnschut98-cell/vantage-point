@@ -384,7 +384,84 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   await ctx.close();
 }
 
+// 7. The end of the take turns the round's card: the same place and size, no back before it stands on its side, one
+// round counted, the recording kept once. A swipe during the take does nothing; too little said buzzes and does not turn.
+{
+  const ctx = await fakeMic.newContext({ viewport: { width: 360, height: 640 }, serviceWorkers: 'block', permissions: ['microphone'], hasTouch: true, isMobile: true });
+  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak', recordAsked: true }, settings: { lang: 'nl', mode: 'speak', record: true } })); } catch {}`);
+  await ctx.addInitScript(counting);
+  await ctx.addInitScript(() => {
+    window.SpeechRecognition = window.webkitSpeechRecognition = class {
+      start(track) { if (track && track.readyState === 'ended') throw new DOMException('ended', 'InvalidStateError'); window.__rec = this; }
+      stop() { setTimeout(() => this.onend && this.onend(), 0); }
+      abort() { this.stop(); }
+    };
+    window.__say = (x) => window.__rec.onresult({ results: [Object.assign([{ transcript: x }], { isFinal: true })] });
+  });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[turn] ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  const start = async () => {
+    await page.evaluate(async () => {
+      const { makePrompt } = await import('/src/core/lesson.js');
+      window.__rec = null;
+      window.__app.go('round', { prompt: makePrompt('minute', window.__app.content, () => 0.3, {}), modifier: null, timing: { prepS: 0, answerS: 60, questions: 1 } });
+    });
+    await page.locator('.round-card .sticky-cta .btn-primary').click();
+    await page.locator('.round-card .live').waitFor();
+    await page.waitForFunction(() => window.__rec);
+  };
+  const place = () => page.evaluate(() => { const r = document.querySelector('.round-card').getBoundingClientRect(); return [r.x, r.y, r.width, r.height, document.querySelector('header').offsetHeight].map((v) => Math.round(v * 2) / 2).join(); });
+  await start();
+  await page.evaluate(() => window.__say('ik zeg een rustige zin van meer dan vijf woorden'));
+  const was = await place();
+  const cdp = await ctx.newCDPSession(page);
+  for (const [a, b] of [[300, 60], [60, 300]]) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: a, y: 130 }] });
+    for (let k = 1; k <= 4; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: a + ((b - a) * k) / 4, y: 130 }] });
+    check(await place() === was, 'turn: a swipe moves the card of a running take');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+  check(await page.locator('.round-card .live').count() === 1, 'turn: the take still runs after a swipe');
+  await page.evaluate(() => {
+    window.__frames = [];
+    const t0 = performance.now();
+    const look = () => {
+      const c = document.querySelector('.round-card');
+      if (c) window.__frames.push({ back: !!c.querySelector('.fc-back'), out: c.classList.contains('card-turn-out'), in: c.classList.contains('card-turn-in'), h: c.offsetHeight, top: c.offsetTop, seen: getComputedStyle(document.querySelector('main')).opacity, under: [...document.querySelectorAll('.feedback > .card')].some((e) => e.offsetHeight) });
+      if (performance.now() - t0 < 1800) requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  });
+  await page.locator('.round-card .sticky-cta .btn-primary').click();
+  await page.locator('.round-card .fc-back .transcript').waitFor();
+  await page.waitForTimeout(1500);
+  const frames = await page.evaluate(() => window.__frames);
+  const first = frames.findIndex((f) => f.back);
+  check(first > 0 && frames[first - 1].out && frames[first].in, `turn: the back came without the turn (${JSON.stringify(frames.slice(Math.max(0, first - 1), first + 1))})`);
+  check(frames.slice(0, first).every((f) => !f.under), 'turn: something stood under the card before it had turned');
+  check(new Set(frames.map((f) => `${f.h} ${f.top} ${f.seen}`)).size === 1, `turn: the card jumped or blinked: ${JSON.stringify([...new Set(frames.map((f) => `${f.h} ${f.top} ${f.seen}`))])}`);
+  check(await place() === was, `turn: the card lies where it lay (${was} became ${await place()})`);
+  check(await page.evaluate(() => document.activeElement.classList.contains('fc-title')), 'turn: the focus is on the heading of the back');
+  check(await page.evaluate(() => window.__liveTracks) === 0, 'turn: the microphone is closed');
+  await noOverflow(page, 'the back of a round');
+  const kept = () => page.evaluate(async () => { const { recordings } = await import('/src/core/recordings.js'); return [window.__app.state.history.length, (await recordings().list()).length].join(); });
+  check(await kept() === '0,0', `turn: counted before he goes on (${await kept()})`);
+  await page.locator('.feedback > [data-back]').click();
+  await page.waitForTimeout(500);
+  check(await kept() === '1,1', `turn: one round and one recording (${await kept()})`);
+  await start();
+  await page.evaluate(() => window.__say('ja'));
+  await page.locator('.round-card .sticky-cta .btn-primary').click();
+  await page.locator('.round-card.fc-buzz .round-short').waitFor();
+  await page.waitForTimeout(900);
+  check(await page.locator('.round-card .fc-back').count() === 0 && await page.getByRole('button', { name: 'Opnieuw' }).count() === 1, 'turn: too short turns nothing and offers again');
+  check(await kept() === '1,1', 'turn: too short is not counted');
+  await ctx.close();
+}
+
 await fakeMic.close();
 server.stop();
 if (errors.length) { console.log('FAIL\n' + errors.join('\n')); process.exit(1); }
-console.log('ok   voice part: zero requests with a fake mic, numbers-only log, mic released, take revoked; mic refused falls back; Speaking home and module at 320, 360, 390 px; module piece; an ordinary round hidden while it listens');
+console.log('ok   voice part: zero requests with a fake mic, numbers-only log, mic released, take revoked; mic refused falls back; Speaking home and module at 320, 360, 390 px; module piece; an ordinary round hidden while it listens, and turned over at the end of its take');
