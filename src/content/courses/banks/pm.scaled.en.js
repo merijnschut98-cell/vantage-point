@@ -40,7 +40,7 @@ export default {
       source: { lesson: 'pm.scaled.piplanning', quote: 'It takes its average number of points per iteration (story points, the relative measure of size), multiplies that by the number of build iterations and keeps about 20% free for faults and unexpected work.' },
       kind: 'mc',
       q: 'In each of the last three planning periods (PIs) the Faults team lost about a third of its time to faults. While planning, a colleague says: keep 20% of the time free, that is the rule. What do you advise?',
-      options: ['Keep 20% free, so that the plans of the teams stay comparable', 'Keep about a third free, as 20% is a common choice and not a rule', 'Keep about a third free, and count the IP iteration to make up the points', 'Keep 20% free, and raise it only if faults cost that much again'],
+      options: ['Keep 20% free, so that the plans of the teams stay comparable', 'Keep about a third free, as 20% is a common choice and not a rule', 'Keep about a third free, and count the IP iteration to make up the points', 'Keep 20% free, and wait to raise it until faults cost that much again'],
       answer: 'Keep about a third free, as 20% is a common choice and not a rule',
       why: 'The 20% is a common choice for faults and unexpected work, not a rule. If faults have taken about a third three times running, a plan with 20% free promises more than the team can deliver. The IP iteration does not count as capacity. Each team works out its own capacity.',
     },
