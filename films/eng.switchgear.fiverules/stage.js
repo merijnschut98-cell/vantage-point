@@ -221,9 +221,14 @@ const STAGE = (() => {
   // ------------------------------------------------------------ s5: the voltage detector (a schema)
   set(E.tsBase, PANEL() + txt(620, 40, SCH, 20, 'end', 'mf-mute') + rect(222, 64, 150, 96, 'mf-tile', 6) + txt(297, 100, tr('bekende bron', 'known live'), 20, 'middle', 'mf-txt') + txt(297, 126, tr('onder spanning', 'source'), 20, 'middle', 'mf-mute')
     + txt(488, 84, 'st. 8', 20, 'middle', 'mf-mute') + txt(572, 84, 'st. 9', 20, 'middle', 'mf-mute') + ['L1', 'L2', 'L3'].map((l, i) => txt(410, 130 + i * 50, l, 20, 'start', 'mf-mono')).join(''));
-  function tsT(a, lit) {
-    return op(a, line(297, 160, 297, 206, 'mf-line') + rect(262, 206, 70, 120, 'mf-iron', 8) + `<circle class="${lit ? 'mf-acc' : 'mf-tile'}" cx="297" cy="240" r="13"/>` + rect(280, 276, 34, 34, 'mf-tile', 4)
-      + op(lit, txt(222, 360, tr('zoeker werkt', 'detector works'), 20, 'start', 'mf-on')));
+  // on the known source (joined to it, lamp lit) before the test, off it while the cores are tested
+  function tsT(a, lit, before) {
+    return op(a, (lit ? line(297, 160, 297, 206, 'mf-line') : '') + rect(262, 206, 70, 120, 'mf-iron', 8) + `<circle class="${lit ? 'mf-acc' : 'mf-tile'}" cx="297" cy="240" r="13"/>` + rect(280, 276, 34, 34, 'mf-tile', 4)
+      + op(before, tick(406, 280, 'mf-line') + txt(430, 288, tr('vooraf: werkt', 'before: works'), 20, 'start', 'mf-on')));
+  }
+  // the second proof, after the test: the same source, the lamp lit again
+  function tsA(a) {
+    return op(a, line(297, 160, 297, 206, 'mf-line') + `<circle class="mf-acc" cx="297" cy="240" r="13"/>` + tick(406, 316, 'mf-line') + txt(430, 324, tr('erna: werkt nog', 'after: still works'), 20, 'start', 'mf-on'));
   }
   function tsC(n) {
     let s = '';
@@ -234,7 +239,7 @@ const STAGE = (() => {
     }
     return s;
   }
-  const tsTxt = (a) => op(a, txt(612, 360, tr('meet altijd zelf', 'always test yourself'), 20, 'end', 'mf-on'));
+  const tsTxt = (a) => op(a, txt(612, 366, tr('meet altijd zelf', 'always test yourself'), 20, 'end', 'mf-on'));
 
   // ------------------------------------------------------------ s7: on site, and the typical failures
   set(E.siBase, PANEL());
@@ -338,9 +343,10 @@ const STAGE = (() => {
       if (si === 6 && b <= 1) vis.si = 0;
     } else if (si === 4) {
       vis.ts = span(u, 0, 0.04);
-      set(E.tsT, tsT(on(b, 1, p, 0.05, 0.3), b > 1 || (b === 1 && p > 0.55) ? 1 : 0));
+      set(E.tsT, tsT(on(b, 1, p, 0.05, 0.3), (b === 1 && p > 0.55) ? 1 : 0, on(b, 1, p, 0.55, 0.75)));
       set(E.tsC, tsC(b < 2 ? 0 : b === 2 ? span(p, 0.1, 0.85) * 6 : 6));
-      set(E.tsTxt, tsTxt(on(b, 3, p, 0.4, 0.65)));
+      set(E.tsA, tsA(on(b, 3, p, 0.1, 0.35)));
+      set(E.tsTxt, tsTxt(on(b, 4, p, 0.4, 0.65)));
     }
     if (si === 6 && b >= 2) {
       vis.si = b === 2 ? span(p, 0, 0.08) : 1;
