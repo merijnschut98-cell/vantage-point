@@ -1011,7 +1011,7 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 }
 .start-next { position: relative; margin-top: -76px; display: flex; flex-direction: column; gap: 4px; }
 /* The subject is the largest word on the card. */
-.start-subject { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.15; color: var(--heading); overflow-wrap: anywhere; }
+.start-subject { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.15; color: var(--heading); overflow-wrap: anywhere; hyphens: auto; }
 .start-subject .ico { width: 24px; height: 24px; color: var(--heading); }
 /* The title and the module line, with room for a two-line title: the twin in the same cell is unseen. */
 .start-text { display: grid; }
@@ -1097,7 +1097,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .welcome-skip { min-width: 44px; }
 .welcome-slide .welcome-count { margin: 16px 0 0; font-size: var(--text-xs); }
 .welcome-slide .welcome-count + h1 { margin-top: 8px; }
-.welcome-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.welcome-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; text-align: left; }
 .welcome-list li { display: flex; gap: 12px; align-items: flex-start; padding: 4px 0; } /* plain list: not tappable, so no card look */
 .welcome-list b { color: var(--heading); }
 .welcome-list .muted { font-size: var(--text-base); }
@@ -1736,7 +1736,8 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
    that turn over to their modules, and quiet under them the rest. Speaking: its modules are the cards. */
 .screen.subject-page { padding-top: 20px; }
 .subject-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.subject-head h1 { flex: 1; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: 1.2; }
+/* The count moves under a name that needs the whole line; a name longer than that (large text) breaks with a hyphen. */
+.subject-head h1 { flex: 1 1 auto; max-width: 100%; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
 .subject-head h1:focus, .theme-back h2:focus { outline: none; }
 /* These bars stand on their own, without a line of text at the same height: thicker, and an empty one can be seen, dark too. */
 .subject-page { --bar-track: color-mix(in srgb, var(--ink) 22%, var(--card)); }
