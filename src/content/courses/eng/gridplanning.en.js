@@ -282,11 +282,11 @@ export default {
           why: 'The station carries the sum of all feeders. Demand and generation are unevenly spread; one feeder can be full while the rest have plenty of room.',
         },
         {
-          q: 'A planner has the computer calculate how the power runs through the grid (a load flow). Which numbers does he get back per cable or transformer? Select all that apply.',
+          q: 'A planner has the computer calculate how the power runs through the grid (a load flow). Which numbers does he get back from it? Select all that apply.',
           kind: 'all',
-          options: ['The number of customers on the feeder', 'The loading: the current as % of what the cable or transformer may carry', 'The chance that the cable or transformer fails next year', 'The voltage as % of the nominal voltage'],
-          answers: ['The loading: the current as % of what the cable or transformer may carry', 'The voltage as % of the nominal voltage'],
-          why: 'A load flow works with current and voltage, so those are the two numbers per cable or transformer. They show the planner whether something gets too full and whether the voltage stays right. Customers and failure chances come from other data.',
+          options: ['The number of customers on the feeder', 'The loading of a cable or transformer, as % of what it may carry', 'The chance that the cable or transformer fails next year', 'The voltage at a point in the grid, as % of the nominal voltage'],
+          answers: ['The loading of a cable or transformer, as % of what it may carry', 'The voltage at a point in the grid, as % of the nominal voltage'],
+          why: 'A load flow works with current and voltage, so those two come back. They show the planner whether a cable or transformer gets too full and whether the voltage stays right everywhere. Customers and failure chances come from other data.',
         },
         {
           q: 'A planner looks at a neighbourhood grid at more than one bad moment. Which problem arises in each situation?',
@@ -464,10 +464,10 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator has promised customers 8 MVA in total on a station. Nobody knows how much they will really use. What is the best way to handle that in the forecast?',
+          q: 'A grid operator has promised customers 8 MVA in total on a station. Nobody knows how much they will really use. A planner forecasts in which year the station is full. What is the best way to count those 8 MVA?',
           kind: 'best',
-          options: ['Count the promises in full, so the bottleneck does not come too late', 'Leave the promises out until the customers are really connected, then adjust', 'Choose a share and show what another share does to the year', 'Take the average of what the neighbouring stations use of their promises'],
-          answer: 'Choose a share and show what another share does to the year',
+          options: ['Count the promises in full, so the bottleneck does not come too late', 'Leave the promises out until the customers are really connected, then adjust', 'Count a share and show how the year shifts if that share is different', 'Take the average of what the neighbouring stations use of their promises'],
+          answer: 'Count a share and show how the year shifts if that share is different',
           close: 'Count the promises in full, so the bottleneck does not come too late',
           why: 'Every number here is an assumption. Work with a share (the realisation factor) and also show another, and you see how strongly the year in which the station is full depends on it. Counting everything is right when the contracts are signed and building has started.',
         },
@@ -1287,9 +1287,9 @@ export default {
         {
           q: 'A grid operator calculates that reserve at a station costs more than the risk in euros, and wants to leave the reserve out. Which caveats do you raise about that calculation? Select all that apply.',
           kind: 'all',
-          options: ['A legal requirement lapses if the result in euros is favourable', 'The value per MWh can reverse the outcome', 'A chance nobody has measured gives false precision', 'A rare, long outage does not count in the risk', 'A hospital on the station weighs in beyond the euros'],
-          answers: ['The value per MWh can reverse the outcome', 'A chance nobody has measured gives false precision', 'A hospital on the station weighs in beyond the euros'],
-          why: 'The outcome depends on an assumed value per MWh and on chances that are often estimated. A hospital losing power does not fit in euros. A legal requirement simply still applies: that takes an exemption.',
+          options: ['A legal requirement lapses if the result in euros is favourable', 'The value per MWh can reverse the outcome', 'A chance nobody has measured gives false precision', 'An outage that rarely happens need not be counted', 'A hospital on the station weighs more than the euros show'],
+          answers: ['The value per MWh can reverse the outcome', 'A chance nobody has measured gives false precision', 'A hospital on the station weighs more than the euros show'],
+          why: 'The outcome depends on an assumed value per MWh and on chances that are often estimated. A hospital losing power does not fit in euros. A rare, long outage does count: risk is chance times consequence. And a legal requirement still applies; that takes an exemption.',
         },
       ],
       practice: [
@@ -1789,12 +1789,12 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator has substation engineers for one choice: project P, which helps 20 MW out of the queue, or Q and R together. Q helps 6 MW, R lowers the chance that an old station fails. What is the best first question?',
+          q: 'A grid operator has too few substation engineers. It can do project P, or Q and R together. P helps 20 MW out of the queue, Q helps 6 MW. R lowers the chance that an old station fails. What is the best first question?',
           kind: 'best',
-          options: ['Which of the three projects is the cheapest', 'Whether a contractor can prepare Q without substation engineers', 'Whether the risk with R is a safety risk', 'How many customers in the queue are behind Q'],
-          answer: 'Whether the risk with R is a safety risk',
+          options: ['Which of the three projects is the cheapest', 'Whether a contractor can prepare Q without substation engineers', 'Whether a failure at R also endangers people', 'How many customers in the queue are behind Q'],
+          answer: 'Whether a failure at R also endangers people',
           close: 'Whether a contractor can prepare Q without substation engineers',
-          why: 'If the risk of R is a safety risk, R goes first, however many MW P unlocks. That answer can turn the whole choice around, so you ask it first. If R is not about safety, then whether a contractor can prepare Q is the best next question.',
+          why: 'If a failure at R is dangerous for people, R goes first, however many MW P unlocks. That answer can turn the whole choice around, so you ask it first. If R is not about safety, then whether a contractor can prepare Q is the best next question.',
         },
         {
           q: 'A grid operator chooses which bottlenecks to tackle first. Which question does each criterion ask?',
@@ -1928,8 +1928,8 @@ export default {
         },
         {
           q: 'Why do standard designs speed up grid expansion for a grid operator?',
-          options: ['The ACM requires them under the Energy Act', 'Less design, bulk buying, faster crews', 'They make a digging permit unnecessary', 'Less design work, bulk buying and crews who know the job'],
-          answer: 'Less design, bulk buying, faster crews',
+          options: ['The ACM requires standard designs, so approval is dropped', 'Less design work, bulk buying and crews who know the job', 'They make a permit for the digging unnecessary', 'They make cables and transformers fit for a higher load'],
+          answer: 'Less design work, bulk buying and crews who know the job',
           why: 'If every station is the same, you draw it once, buy large numbers and a crew builds faster because it knows the design. Materials can also move from one job to another. Permits are still needed.',
         },
         {
@@ -2142,10 +2142,10 @@ export default {
           items: [
             'Add everything up: 20 MW, so it does not fit on the feeder like this',
             'Clip the solar farm to 70%, so 7 MW',
-            'Give the clipped solar farm and the wind farm one shared 8 MW connection',
-            'Make the new sum: 12 MW, exactly what the feeder can take',
+            'Let the clipped solar farm and the wind farm deliver 8 MW at most together',
+            'Add up again: 4 + 8 = 12 MW, exactly what the feeder can take',
           ],
-          why: 'First it turns out that simply connecting does not fit. Clipping costs the solar farm little, and solar and wind rarely peak together, so a shared 8 MW connection is enough. With the 4 MW already there, that makes 12 MW.',
+          why: 'First it turns out that simply connecting does not fit. Clipping costs the solar farm little. Solar and wind rarely peak together, so one shared 8 MW connection is nearly always enough for both. With the 4 MW already there, that makes 12 MW.',
         },
       ],
       situation: {

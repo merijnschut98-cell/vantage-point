@@ -284,11 +284,11 @@ export default {
           why: 'Het station draagt de som van alle strengen. Verbruik en opwek zijn ongelijk verdeeld; één streng kan vol zitten terwijl de rest veel ruimte heeft.',
         },
         {
-          q: 'Een planner laat de computer uitrekenen hoe de stroom door het net loopt (een loadflow). Welke getallen krijgt hij per kabel of trafo terug? Kies alle juiste antwoorden.',
+          q: 'Een planner laat de computer uitrekenen hoe de stroom door het net loopt (een loadflow). Welke getallen krijgt hij daarna terug? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het aantal klanten op de streng', 'De belasting: de stroom in % van wat de kabel of trafo mag dragen', 'De kans dat de kabel of trafo volgend jaar uitvalt', 'De spanning in % van de nominale spanning'],
-          answers: ['De belasting: de stroom in % van wat de kabel of trafo mag dragen', 'De spanning in % van de nominale spanning'],
-          why: 'Een loadflow rekent met stroom en spanning, dus dat zijn de twee getallen per kabel of trafo. Zo ziet de planner of iets te vol raakt en of de spanning goed blijft. Klanten en uitvalkansen komen uit andere gegevens.',
+          options: ['Het aantal klanten op de streng', 'De belasting van een kabel of trafo, in % van wat die mag dragen', 'De kans dat de kabel of trafo volgend jaar uitvalt', 'De spanning op een punt in het net, in % van de nominale spanning'],
+          answers: ['De belasting van een kabel of trafo, in % van wat die mag dragen', 'De spanning op een punt in het net, in % van de nominale spanning'],
+          why: 'Een loadflow rekent met stroom en spanning, dus die twee krijg je terug. Zo ziet de planner of een kabel of trafo te vol raakt en of de spanning overal goed blijft. Klanten en uitvalkansen komen uit andere gegevens.',
         },
         {
           q: 'Een planner kijkt op meer dan één slecht moment naar een wijknet. Welk probleem speelt in elke situatie?',
@@ -466,10 +466,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Een netbeheerder heeft klanten samen 8 MVA toegezegd op een station. Niemand weet hoeveel ze echt gaan gebruiken. Wat is de beste manier om daar in de prognose mee om te gaan?',
+          q: 'Een netbeheerder heeft klanten samen 8 MVA toegezegd op een station. Niemand weet hoeveel ze echt gaan gebruiken. Een planner voorspelt in welk jaar het station vol is. Hoe telt hij die 8 MVA het beste mee?',
           kind: 'best',
-          options: ['De toezeggingen volledig meetellen, zodat het knelpunt niet te laat komt', 'De toezeggingen weglaten tot de klanten echt zijn aangesloten, en dan bijstellen', 'Een aandeel kiezen en laten zien wat een ander aandeel met het jaar doet', 'Het gemiddelde nemen van wat de buurstations aan toezeggingen gebruiken'],
-          answer: 'Een aandeel kiezen en laten zien wat een ander aandeel met het jaar doet',
+          options: ['De toezeggingen volledig meetellen, zodat het knelpunt niet te laat komt', 'De toezeggingen weglaten tot de klanten echt zijn aangesloten, en dan bijstellen', 'Een deel meetellen en tonen hoe het jaar verschuift als dat deel anders is', 'Het gemiddelde nemen van wat de buurstations aan toezeggingen gebruiken'],
+          answer: 'Een deel meetellen en tonen hoe het jaar verschuift als dat deel anders is',
           close: 'De toezeggingen volledig meetellen, zodat het knelpunt niet te laat komt',
           why: 'Elk getal is hier een aanname. Reken je met een aandeel (de realisatiefactor) en laat je ook een ander zien, dan blijkt hoe sterk het jaar waarin het station vol is daarvan afhangt. Alles meetellen is goed als de contracten getekend zijn en de bouw al loopt.',
         },
@@ -1289,9 +1289,9 @@ export default {
         {
           q: 'Een netbeheerder berekent dat reserve op een station meer kost dan het risico in euro’s, en wil de reserve weglaten. Welke kanttekeningen maak je bij die berekening? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een wettelijke eis vervalt als de uitkomst in euro’s gunstig is', 'De waarde per MWh kan de uitkomst omdraaien', 'Een kans die niemand gemeten heeft, geeft schijnprecisie', 'Een zeldzame, lange storing telt in het risico niet mee', 'Een ziekenhuis aan het station weegt buiten de euro’s mee'],
-          answers: ['De waarde per MWh kan de uitkomst omdraaien', 'Een kans die niemand gemeten heeft, geeft schijnprecisie', 'Een ziekenhuis aan het station weegt buiten de euro’s mee'],
-          why: 'De uitkomst hangt af van een aangenomen waarde per MWh en van kansen die vaak geschat zijn. Uitval van een ziekenhuis past niet in euro’s. Een wettelijke eis blijft gewoon gelden: daarvoor is een ontheffing nodig.',
+          options: ['Een wettelijke eis vervalt als de uitkomst in euro’s gunstig is', 'De waarde per MWh kan de uitkomst omdraaien', 'Een kans die niemand gemeten heeft, geeft schijnprecisie', 'Een storing die zelden voorkomt, hoeft niet mee te tellen', 'Een ziekenhuis aan het station weegt zwaarder dan de euro’s laten zien'],
+          answers: ['De waarde per MWh kan de uitkomst omdraaien', 'Een kans die niemand gemeten heeft, geeft schijnprecisie', 'Een ziekenhuis aan het station weegt zwaarder dan de euro’s laten zien'],
+          why: 'De uitkomst hangt af van een aangenomen waarde per MWh en van kansen die vaak geschat zijn. Uitval van een ziekenhuis past niet in euro’s. Een zeldzame, lange storing telt wel mee: risico is kans maal gevolg. En een wettelijke eis blijft gelden; daarvoor is een ontheffing nodig.',
         },
       ],
       practice: [
@@ -1792,12 +1792,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Een netbeheerder heeft stationsengineers voor één keuze: project P, dat 20 MW uit de wachtrij helpt, of Q en R samen. Q helpt 6 MW, R verkleint de kans op uitval van een oud station. Wat is de beste eerste vraag?',
+          q: 'Een netbeheerder heeft te weinig stationsengineers. Hij kan project P doen, of Q en R samen. P helpt 20 MW uit de wachtrij, Q helpt 6 MW. R verkleint de kans dat een oud station uitvalt. Wat is de beste eerste vraag?',
           kind: 'best',
-          options: ['Welke van de drie projecten het goedkoopste is', 'Of een aannemer Q kan voorbereiden zonder stationsengineers', 'Of het risico van R een veiligheidsrisico is', 'Hoeveel klanten in de wachtrij achter Q zitten'],
-          answer: 'Of het risico van R een veiligheidsrisico is',
+          options: ['Welke van de drie projecten het goedkoopste is', 'Of een aannemer Q kan voorbereiden zonder stationsengineers', 'Of uitval bij R ook gevaar voor mensen geeft', 'Hoeveel klanten in de wachtrij achter Q zitten'],
+          answer: 'Of uitval bij R ook gevaar voor mensen geeft',
           close: 'Of een aannemer Q kan voorbereiden zonder stationsengineers',
-          why: 'Is het risico van R een veiligheidsrisico, dan gaat R voor, hoeveel MW P ook ontsluit. Dat antwoord kan de hele keuze omdraaien, dus dat vraag je eerst. Gaat het bij R niet om veiligheid, dan is de vraag of een aannemer Q kan voorbereiden de beste volgende.',
+          why: 'Is uitval bij R gevaarlijk voor mensen, dan gaat R voor, hoeveel MW P ook ontsluit. Dat antwoord kan de hele keuze omdraaien, dus dat vraag je eerst. Gaat het bij R niet om veiligheid, dan is de vraag of een aannemer Q kan voorbereiden de beste volgende.',
         },
         {
           q: 'Een netbeheerder kiest welke knelpunten het eerst worden aangepakt. Welke vraag stelt elk criterium?',
@@ -1932,8 +1932,8 @@ export default {
         {
           lintOk: 'Een wettelijke plicht is een geloofwaardige reden voor standaarden; hij verklaart alleen niet waarom het sneller gaat.',
           q: 'Waarom versnellen standaardontwerpen de uitbreiding van het net van een netbeheerder?',
-          options: ['De ACM verplicht ze sinds de Energiewet', 'Minder ontwerp, inkoop in bulk, snellere ploegen', 'Ze maken een graafvergunning overbodig', 'Minder tekenwerk, inkoop in bulk en ploegen die het werk kennen'],
-          answer: 'Minder ontwerp, inkoop in bulk, snellere ploegen',
+          options: ['De ACM verplicht ze, dus een aparte goedkeuring vervalt', 'Minder tekenwerk, inkoop in bulk en ploegen die het werk kennen', 'Ze maken een vergunning voor het graven overbodig', 'Ze maken kabels en trafo’s geschikt voor een hogere belasting'],
+          answer: 'Minder tekenwerk, inkoop in bulk en ploegen die het werk kennen',
           why: 'Is elk station hetzelfde, dan teken je het één keer, koop je grote aantallen in en bouwt een ploeg sneller omdat hij het kent. Materiaal kan ook van de ene klus naar de andere. Vergunningen blijven gewoon nodig.',
         },
         {
@@ -2146,10 +2146,10 @@ export default {
           items: [
             'Alles optellen: 20 MW, dus zo past het niet op de streng',
             'Het zonnepark aftoppen op 70%, dus 7 MW',
-            'Het afgetopte zonnepark en het windpark samen één aansluiting van 8 MW geven',
-            'De nieuwe optelsom maken: 12 MW, precies wat de streng aankan',
+            'Het afgetopte zonnepark en het windpark samen hooguit 8 MW laten leveren',
+            'Opnieuw optellen: 4 + 8 = 12 MW, precies wat de streng aankan',
           ],
-          why: 'Eerst blijkt dat gewoon aansluiten niet past. Aftoppen kost het zonnepark weinig, en zon en wind pieken zelden samen, dus een gedeelde aansluiting van 8 MW is genoeg. Met de 4 MW die er al was, wordt dat 12 MW.',
+          why: 'Eerst blijkt dat gewoon aansluiten niet past. Aftoppen kost het zonnepark weinig. Zon en wind pieken zelden samen, dus aan één gedeelde aansluiting van 8 MW hebben ze samen bijna altijd genoeg. Met de 4 MW die er al was, wordt dat 12 MW.',
         },
       ],
       situation: {
@@ -2179,7 +2179,7 @@ export default {
       pre: [
         {
           q: 'Op drukke momenten gaat er te veel stroom door een middenspanningskabel. Hoeveel uur per jaar komt zo’n overvolle kabel meestal echt boven zijn grens?',
-          options: ['Meestal een paar honderd uur of minder', 'Meestal zo’n 2.000 tot 3.000 uur', 'Meestal zo’n 4.000 tot 5.000 uur', 'Meestal zo’n 6.000 tot 7.000 uur'],
+          options: ['Meestal een paar honderd uur of minder', 'Meestal ongeveer 2.000 tot 3.000 uur', 'Meestal ongeveer 4.000 tot 5.000 uur', 'Meestal ongeveer 6.000 tot 7.000 uur'],
           answer: 'Meestal een paar honderd uur of minder',
           why: 'Een jaar heeft 8.760 uur, en pieken zijn kort. Daarom is flexibiliteit zoveel waard: wie in die paar uur minder stroom gebruikt, maakt de rest van het jaar ruimte op de kabel.',
         },
