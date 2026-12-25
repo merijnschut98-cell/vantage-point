@@ -2751,7 +2751,7 @@ export default {
           why: 'Zelfde afstand, halve snelheid, dus dubbele tijd. Dat is niet zonder gevaar: de kunststof koelt onderweg langer af en kan stollen voordat de matrijs vol is. Bijpersen begint pas als het vullen klaar is.',
         },
         {
-          q: 'Een pers vult een vorm eerst snel met kunststof en gaat daarna rustig nadrukken. Nu perst hij kunststof langs de rand naar buiten, omdat het snelle vullen te lang duurt. Wat stel je bij?',
+          q: 'Een pers vult een vorm eerst snel met kunststof en gaat daarna rustig nadrukken. Nu komt er kunststof langs de rand naar buiten: de vorm was al vol, maar de pers duwde nog op volle snelheid. Wat stel je bij?',
           options: ['Hoe lang het product mag afkoelen', 'Hoe warm de vorm is', 'Wanneer de pers van vullen naar nadrukken gaat', 'Hoe lang de pers blijft nadrukken na het vullen'],
           answer: 'Wanneer de pers van vullen naar nadrukken gaat',
           why: 'Dat moment heet het omschakelpunt. Komt het te laat, dan blijft de pers op volle snelheid duwen terwijl de vorm al vol is. De kunststof kan dan alleen nog naar buiten, tussen de twee helften door. Dat vliesje heet braam.',

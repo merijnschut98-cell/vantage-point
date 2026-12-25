@@ -421,10 +421,10 @@ export default {
           why: '160 / 20 = 8 keer de dikte, dus boven de 6. Zonder steun buigt de as weg voor de beitel, trilt hij en wordt hij in het midden dikker. Het eind steun je met de losse kop, het midden met een bril.',
         },
         {
-          q: 'Bij de laatste, fijne snede van een as breken de metaalkrullen niet af. Ze worden lange slierten die zich om de as wikkelen. Wat probeer je eerst?',
-          options: ['De as een stuk langzamer laten draaien, zodat de krullen korter worden', 'Veel meer koelvloeistof gebruiken om de slierten weg te spoelen', 'Een dikkere krul maken, of een snijplaatje nemen dat de krul laat breken', 'Een snijplaatje met een rondere punt nemen, zodat de krul meer draait'],
-          answer: 'Een dikkere krul maken, of een snijplaatje nemen dat de krul laat breken',
-          why: 'Een dunne, slappe krul buigt mee en breekt niet. Snijd je iets dieper of schuift het plaatje per rondje verder op, dan wordt hij dikker en knapt hij. Een plaatje met een spaanbreker doet dat ook bij dunne krullen. Een rondere punt maakt de krul juist dunner.',
+          q: 'Bij de laatste, fijne snede van een as breken de metaalkrullen niet af. Ze worden lange slierten die zich om de as wikkelen. Wat helpt?',
+          options: ['De as een stuk langzamer laten draaien, zodat de krullen korter worden', 'Veel meer koelvloeistof gebruiken om de slierten weg te spoelen', 'Het snijplaatje per rondje verder laten opschuiven voor een dikkere krul', 'Een snijplaatje met een rondere punt nemen, zodat de krul meer draait'],
+          answer: 'Het snijplaatje per rondje verder laten opschuiven voor een dikkere krul',
+          why: 'Een dunne, slappe krul buigt mee en breekt niet. Schuift het plaatje per rondje verder op, of snijd je iets dieper, dan wordt hij dikker en knapt hij. Een plaatje met een spaanbreker doet dat ook bij dunne krullen. Een rondere punt maakt de krul juist dunner.',
         },
         {
           q: 'Volgens de formule wordt een gedraaid oppervlak 1,0 µm ruw. Op het werkstuk meet je 1,8 µm. Wat is de verstandigste reactie?',
@@ -2740,9 +2740,9 @@ export default {
         },
         {
           lintOk: 'A worn tool taken for a slower cycle is a real mix-up; the why says that the feed is fixed in the program.', q: 'Een freesmachine draait al uren hetzelfde programma met dezelfde frees. Wat verraadt dat de frees bot wordt?',
-          options: ['Stijgende spilbelasting en verlopende maten', 'Een lagere spilbelasting bij dezelfde snede', 'Een langere cyclustijd bij hetzelfde programma', 'Spanen die glanzender worden'],
-          answer: 'Stijgende spilbelasting en verlopende maten',
-          why: 'Een botte snijkant heeft meer kracht nodig en snijdt iets anders naarmate hij slijt. De cyclustijd verandert niet: de voeding staat vast in het programma.',
+          options: ['De motor moet steeds harder werken en de maten verlopen', 'De motor hoeft minder hard te werken bij dezelfde snede', 'Het programma duurt langer dan in het begin', 'Spanen die glanzender worden'],
+          answer: 'De motor moet steeds harder werken en de maten verlopen',
+          why: 'Een botte snijkant heeft meer kracht nodig, dus de spilbelasting stijgt: zo heet hoe hard de motor moet werken. En hij snijdt iets anders naarmate hij slijt, dus de maten verlopen. Het programma duurt even lang, want daarin staat vast hoe snel de frees beweegt.',
         },
         {
           q: 'Veel bedrijven meten de lengte en straal van gereedschap vooraf op een apart apparaat (voorinstellen). Waarom?',

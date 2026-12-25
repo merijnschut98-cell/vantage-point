@@ -2608,11 +2608,11 @@ export default {
           options: [
             'Een verende ring onder de moer leggen',
             'Een tweede platte ring onder de moer leggen',
-            'Zo hard aandraaien dat de bout blijvend uitrekt',
+            'De moer regelmatig met een sleutel aandraaien',
             'De bout strak genoeg vastzetten, zo nodig met lijm',
           ],
           answer: 'De bout strak genoeg vastzetten, zo nodig met lijm',
-          why: 'Klemt de bout hard genoeg, dan kunnen de delen niet langs elkaar schuiven, en zonder schuiven draait de moer niet los. Lijm in de draad geeft extra zekerheid. Verende ringen lijken handig, maar in trillingsproeven doen ze niets.',
+          why: 'Klemt de bout hard genoeg, dan kunnen de delen niet langs elkaar schuiven, en zonder schuiven draait de moer niet los. Lijm in de draad geeft extra zekerheid. Regelmatig aandraaien helpt maar even: de oorzaak blijft. Verende ringen lijken handig, maar in trillingsproeven doen ze niets.',
         },
         {
           q: 'Om te berekenen wat een bout kan dragen gebruikt een engineer de spanningsdoorsnede. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',

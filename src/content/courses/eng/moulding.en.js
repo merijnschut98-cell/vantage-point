@@ -2749,7 +2749,7 @@ export default {
           why: 'Same distance, half the speed, so double the time. That is not without danger: the plastic cools for longer on the way and can set before the mould is full. Packing begins only when the filling is done.',
         },
         {
-          q: 'A press first fills a mould fast with plastic and then calmly holds the pressure. Now it pushes plastic out along the edge, because the fast filling goes on too long. What do you adjust?',
+          q: 'A press first fills a mould fast with plastic and then calmly holds the pressure. Now plastic comes out along the edge: the mould was already full, but the press was still pushing at full speed. What do you adjust?',
           options: ['How long the part may cool', 'How warm the mould is', 'When the press goes from filling to holding', 'How long the press keeps holding after filling'],
           answer: 'When the press goes from filling to holding',
           why: 'That moment is called the switchover point. If it comes too late, the press keeps pushing at full speed while the mould is already full. The plastic can then only go outwards, between the two halves. That thin film is called flash.',

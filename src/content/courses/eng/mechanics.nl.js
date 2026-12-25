@@ -1271,7 +1271,7 @@ export default {
           kind: 'match',
           pairs: [
             ['Brinell (HBW)', 'Een grote hardmetalen kogel; je meet de diameter van de indruk'],
-            ['Vickers (HV)', 'Een diamanten piramide; je meet de diagonalen, elke last'],
+            ['Vickers (HV)', 'Een diamanten piramide; je meet de diagonalen, bij lichte en zware druk'],
             ['Rockwell (HRC)', 'Een diamanten kegel; de diepte wordt automatisch gemeten'],
           ],
           why: 'Een grote kogel geeft een groot putje, dus Brinell is goed voor grof materiaal zoals gietijzer. Vickers kan ook in een dun laagje. Rockwell leest de diepte zelf af en is daardoor snel: handig in de werkplaats.',

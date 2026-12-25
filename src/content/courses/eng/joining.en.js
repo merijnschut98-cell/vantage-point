@@ -2597,11 +2597,11 @@ export default {
           options: [
             'Putting a spring washer under the nut',
             'Putting a second flat washer under the nut',
-            'Tightening so hard that the bolt stretches for good',
+            'Tightening the nut again with a spanner at fixed times',
             'Tightening the bolt firmly enough, maybe with glue',
           ],
           answer: 'Tightening the bolt firmly enough, maybe with glue',
-          why: 'If the bolt clamps hard enough, the parts cannot slide along each other, and without sliding the nut does not turn loose. Adhesive in the thread adds certainty. Spring washers look handy, but in vibration tests they do nothing.',
+          why: 'If the bolt clamps hard enough, the parts cannot slide along each other, and without sliding the nut does not turn loose. Adhesive in the thread adds certainty. Tightening it regularly helps only briefly: the cause remains. Spring washers look handy, but in vibration tests they do nothing.',
         },
         {
           q: 'To work out what a bolt can carry, an engineer uses the tensile stress area. Which statements about it are true? Select all that apply.',

@@ -421,10 +421,10 @@ export default {
           why: '160 / 20 = 8 times the thickness, so above 6. Without support the shaft bends away from the tool, vibrates and ends up thicker in the middle. You support the end with the tailstock and the middle with a steady rest.',
         },
         {
-          q: 'In the last, fine cut of a shaft the metal chips do not break off. They become long strings that wrap around the shaft. What do you try first?',
-          options: ['Let the shaft turn a lot slower, so the chips get shorter', 'Use much more coolant to wash the strings away', 'Make a thicker chip, or use an insert that makes the chip break', 'Use an insert with a rounder tip, so the chip curls more'],
-          answer: 'Make a thicker chip, or use an insert that makes the chip break',
-          why: 'A thin, limp chip bends along and does not break. If you cut a little deeper or let the insert move further per turn, it gets thicker and snaps. An insert with a chipbreaker does that for thin chips too. A rounder tip makes the chip thinner instead.',
+          q: 'In the last, fine cut of a shaft the metal chips do not break off. They become long strings that wrap around the shaft. What helps?',
+          options: ['Let the shaft turn a lot slower, so the chips get shorter', 'Use much more coolant to wash the strings away', 'Let the insert move further per turn, for a thicker chip', 'Use an insert with a rounder tip, so the chip curls more'],
+          answer: 'Let the insert move further per turn, for a thicker chip',
+          why: 'A thin, limp chip bends along and does not break. If the insert moves further per turn, or you cut a little deeper, the chip gets thicker and snaps. An insert with a chipbreaker does that for thin chips too. A rounder tip makes the chip thinner instead.',
         },
         {
           lintOk: 'Blaming the formula when the measured Ra is higher is the realistic reaction this question tests.', q: 'By the formula a turned surface should have a roughness of 1.0 µm. On the part you measure 1.8 µm. What is the most sensible reaction?',
@@ -638,8 +638,8 @@ export default {
         {
           q: 'A block of steel has to be milled, drilled and tapped. On the plain milling machine the operator changes the tool every time. A machining centre does it all in one go. How is that possible?',
           hint: 'A centre does in one clamping what otherwise takes more work by hand. What makes that possible?',
-          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and swaps its own tools from a magazine', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
-          answer: 'It is CNC-controlled and swaps its own tools from a magazine',
+          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and changes its own tools', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
+          answer: 'It is CNC-controlled and changes its own tools',
           why: 'A machining centre is a CNC milling machine with an automatic tool changer. So one program can face, mill pockets, drill and tap without anyone stepping in.',
         },
       ],
@@ -2741,9 +2741,9 @@ export default {
         },
         {
           q: 'A milling machine has run the same program with the same cutter for hours. What tells you the cutter is getting dull?',
-          options: ['Spindle load rising and sizes drifting', 'Spindle load dropping at the same cut and speed', 'A longer cycle time with the same program', 'Chips that become shinier'],
-          answer: 'Spindle load rising and sizes drifting',
-          why: 'A dull edge needs more force and cuts slightly differently as it wears. The cycle time does not change: the feed is fixed in the program.',
+          options: ['The motor has to work harder and the sizes drift', 'The motor has to work less hard at the same cut', 'The program takes longer than at the start', 'Chips that become shinier'],
+          answer: 'The motor has to work harder and the sizes drift',
+          why: 'A dull edge needs more force, so the spindle load rises: that is how hard the motor has to work. It also cuts slightly differently as it wears, so the sizes drift. The program takes just as long, because it fixes how fast the cutter moves.',
         },
         {
           q: 'Many companies measure the length and radius of tools beforehand on a separate device (presetting). Why?',

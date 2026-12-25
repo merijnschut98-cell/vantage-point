@@ -1266,7 +1266,7 @@ export default {
           kind: 'match',
           pairs: [
             ['Brinell (HBW)', 'A big carbide ball; you measure the diameter of the dent'],
-            ['Vickers (HV)', 'A diamond pyramid; you measure the diagonals, any load'],
+            ['Vickers (HV)', 'A diamond pyramid; you measure the diagonals, at light and heavy loads'],
             ['Rockwell (HRC)', 'A diamond cone; the depth is measured automatically'],
           ],
           why: 'A large ball gives a large dent, so Brinell is good for coarse material such as cast iron. Vickers also works in a thin layer. Rockwell reads the depth by itself and so is fast: handy in the workshop.',
