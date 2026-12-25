@@ -36,7 +36,8 @@ function speak(text, lang) {
 }
 
 function chip(value, label, tone = '') {
-  return h('div', { class: `stat ${tone}` }, h('b', {}, value), h('span', {}, label));
+  const [what, per] = String(label).split('/'); // a long Dutch label breaks after the slash
+  return h('div', { class: `stat ${tone}` }, h('b', {}, value), h('span', {}, what, per ? ['/', document.createElement('wbr'), per] : null));
 }
 
 // The round's card (ui/round.js hands it over as params.card: { el, host, top, height }) in the same place and size as on

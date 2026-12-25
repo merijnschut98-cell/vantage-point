@@ -1436,10 +1436,12 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .round-short { text-align: center; outline: none; }
 /* the back: the numbers in a quiet row, no boxes */
 .round-card .stats { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: auto; padding-top: 12px; gap: 8px 4px; }
-.round-card .stat { padding: 0; border: 0; box-shadow: none; background: none; }
+.round-card .stat { max-width: 4.9em; padding: 0; border: 0; box-shadow: none; background: none; }
 .round-card .stat b { font-size: var(--text-md); }
 .round-card .round-more { position: sticky; bottom: 0; flex: none; margin: 0 -16px; border-radius: 0; background: var(--card); color: var(--muted); }
 .round-card .ken-hop { animation-delay: 420ms; } /* when the card lies still */
+.feedback .rate-row { display: flex; flex-wrap: wrap; } /* five in a row, and more rows only with large text */
+.feedback .rate-btn { flex: 1 1 0; }
 .cross-gap { flex: none; width: 44px; height: 44px; }
 .round-stack { position: relative; overflow: hidden; flex: none; margin-bottom: -12px; }
 .round-stack .deck-sheet { bottom: auto; height: var(--front-h); box-sizing: border-box; }
