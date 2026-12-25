@@ -1025,7 +1025,7 @@ export default {
             "The mean shifts, the spread does not",
           ],
           answer: "The spread gets bigger",
-          why: "Those small differences are chance. Adjust the machine to them and you shift a process that was set right, and the next bit of chance comes on top. That is called tampering. Adjust when the readings show that something has really changed.",
+          why: "Those small differences are chance. Adjust the machine to them and you shift a process that was set right, and the next bit of chance comes on top. That is called tampering. Adjust only when the readings show that something has really changed.",
         },
         {
           q: "Every size coming out of a process varies a little. You separate common causes from special causes. Which of these is a special cause?",

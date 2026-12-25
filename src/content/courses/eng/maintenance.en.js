@@ -1698,7 +1698,7 @@ export default {
       pre: [
         {
           q: 'Why do shutdown planners freeze the scope (the list of jobs) weeks or months before the shutdown?',
-          options: ['So parts, permits and contractors suit a fixed job list', 'So no technician can take leave during the shutdown', 'So the maintenance budget for the year cannot be raised', 'So production knows when to restart the line'],
+          options: ['So parts, permits and contractors suit a fixed job list', 'So no technician can take leave during the shutdown', 'So the maintenance budget for the year cannot be raised', 'So production knows months ahead when the line restarts'],
           answer: 'So parts, permits and contractors suit a fixed job list',
           why: 'Long-lead parts, contractors and the detailed schedule all need a stable job list; late jobs go through a change procedure.',
         },

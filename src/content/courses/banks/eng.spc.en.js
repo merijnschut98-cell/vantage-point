@@ -63,7 +63,7 @@ export default {
       source: { lesson: "eng.spc.attribute", quote: "Typically 30 to 50 parts, a mix of good, bad and borderline whose status an expert has settled." },
       kind: "mc",
       q: "A plant sets up a study of a pass-fail check (attribute study) on cracked ceramic insulators: 30 parts, 27 clearly good and 3 obviously cracked. The senior inspector settled each part’s status and also takes part as one of four inspectors. What is the main weakness?",
-      options: ["Thirty parts is too many for four inspectors to judge blind and in random order twice over","A pass-fail check cannot be studied; it needs a gauge that gives a number","No borderline parts, and the reference comes from someone who is also being tested","Four inspectors is too many; two are enough to estimate agreement"],
+      options: ["Thirty parts is too many to judge blind and in a random order","A pass-fail check cannot be studied; it needs a gauge that gives a number","No borderline parts, and the reference comes from someone who is also being tested","Four inspectors is too many; two are enough to estimate agreement"],
       answer: "No borderline parts, and the reference comes from someone who is also being tested",
       why: "An attribute study needs a mix that includes borderline parts, because that is where inspectors disagree, and a reference status that was settled independently of the people being tested. Clear-cut parts make everyone look good.",
     },

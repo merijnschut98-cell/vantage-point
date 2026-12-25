@@ -1562,7 +1562,7 @@ export default {
         },
         {
           q: 'A light curtain on a press has to sit far enough away for the press to stop before a hand arrives. Why measure the stopping time of this press, rather than take it from the catalogue?',
-          options: ['The catalogue gives an average over the machine types of the maker', 'The law requires the supplier to measure it', 'Brakes wear, so the real time can grow', 'The catalogue lists the response time of the sensor, not the stopping time'],
+          options: ['The catalogue gives an average over the machine types of the maker', 'The law requires the supplier to measure it', 'Brakes wear, so the real time can grow', 'The catalogue lists the response time of the safeguard, not the stopping time'],
           answer: 'Brakes wear, so the real time can grow',
           why: 'A longer stopping time means the safety device may sit too close for the machine to stop in time.',
         },

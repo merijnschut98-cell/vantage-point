@@ -534,7 +534,7 @@ export default {
       source: { lesson: "eng.improve.facilitate", quote: "As a non-engineer you are the facilitator: you own the process, not the answer." },
       kind: "match",
       q: "In a root-cause session on a curing oven that drifts out of temperature, match each part of the session to who owns it.",
-      pairs: [["The order of the board, the timing and the questions that are asked", "The facilitator"], ["The technical explanation of why the oven drifts", "The team and its experts, checked against facts"], ["The decision whether a theory holds", "The test and its data, not the rank of the person"]],
+      pairs: [["The layout of the board, the timing and the questions that are asked", "The facilitator"], ["The technical explanation of why the oven drifts", "The team and its experts, checked against facts"], ["The decision whether a theory holds", "The test and its data, not the rank of the person"]],
       why: "The facilitator owns the process: the board, the time and the questions. The explanation belongs to the team and its experts, and has to be checked against facts. Whether a theory holds is decided by a test and its data, never by who says it.",
     },
     {

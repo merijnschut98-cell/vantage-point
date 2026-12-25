@@ -954,7 +954,7 @@ export default {
           options: [
             'How old is the compressor, and when was it bought and by whom?',
             'What happens if it fails tonight, and how soon does it hurt?',
-            'How much does a new compressor of this type cost?',
+            'What does a new one of this type cost, and how long is delivery?',
             'Which department asked for the compressor?',
           ],
           answer: 'What happens if it fails tonight, and how soon does it hurt?',
