@@ -148,7 +148,7 @@ export default {
       ],
     },
     parts: [
-      [L('Gewicht', 'Weight'), L('Belang voor de klant, van 1 tot 10.', 'Value to the customer, from 1 to 10.')],
+      [L('Gewicht', 'Weight'), L('Belang voor de klant, van 1 tot 10.', 'How important it is to the customer, 1 to 10.')],
       [L('Score', 'Score'), L('Hoe sterk de oorzaak de uitkomst kan bewegen: 0, 1, 3 of 9.', 'How strongly the cause can move the outcome: 0, 1, 3 or 9.')],
       [L('Totaal', 'Total'), L('Score keer gewicht, opgeteld per rij. Boven: 90 + 15 = 105.', 'Score times weight, added up per row. Top row: 90 + 15 = 105.')],
       [L('Kiezen', 'Choosing'), L('De hoogste totalen ga je toetsen. De matrix is een geordende mening.', 'You test the highest totals. The matrix is a structured opinion.')],
