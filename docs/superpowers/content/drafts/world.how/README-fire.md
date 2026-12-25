@@ -38,7 +38,7 @@ Household use 2,430 kWh and 1,040 m3 gas (Milieucentraal, page read 2026-12-25; 
 | Heat pump gives 3 to 5 kWh heat per kWh | convert | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/warmtepomp-duurzaam-elektrisch-verwarmen/ |
 | Petrol 43.3 MJ/kg, natural gas 31.65 MJ/Nm3, hydrogen 10.8 MJ/Nm3 | density | https://www.rvo.nl/sites/default/files/2025-02/Nederlandse-energiedragerlijst-januari-2025.pdf |
 | Hydrogen about 33 kWh/kg | density | https://afdc.energy.gov/fuels/properties |
-| Hydrogen needs pressure or liquefying | density | https://www.energy.gov/eere/fuelcells/hydrogen-storage |
+| Hydrogen needs pressure or liquefying (liquid at -252.8 C, low energy per volume) | density | https://www.energy.gov/eere/fuelcells/hydrogen-storage |
 | Lithium-ion about 300 Wh/kg achievable (2016) | density | https://publications.tno.nl/publication/34620311/goXxQB/TNO-2016-R10481.pdf |
 | Electricity use 2024 about 119 TWh | claim | https://www.cbs.nl/nl-nl/longread/rapportages/2025/hernieuwbare-energie-in-nederland-2024/2-algemene-overzichten |
 | Wind capacity factor 2024: land 30%, sea 38% | claim | https://www.cbs.nl/nl-nl/longread/rapportages/2025/hernieuwbare-energie-in-nederland-2024/4-windenergie |
