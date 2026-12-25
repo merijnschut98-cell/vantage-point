@@ -204,7 +204,7 @@ export default {
       title: 'Haak in op zijn woorden',
       pre: [
         {
-          q: 'Vera, van een naaiatelier, zegt: “Die nieuwe stof is een ramp onder de naald.” Jij hebt een lijst met vijf vragen. Wat vraag je?',
+          q: 'Vera, van een naaiatelier, zegt: “Die nieuwe stof is een ramp onder de naald.” Jij hebt een lijst met vijf vragen. Je wilt weten waar zij last van heeft. Wat vraag je?',
           hint: 'Welk woord van haar vraagt om uitleg?',
           options: [
             '“Wat maakt die nieuwe stof zo’n ramp voor je?”',
@@ -294,7 +294,7 @@ export default {
       said: 'Wat je na een goede haak kunt horen: “Ja, dat bedoel ik dus.”',
       recall: [
         {
-          q: 'Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Jij hebt op je lijst staan: “Wat gaat goed?” Wat vraag je?',
+          q: 'Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Jij hebt op je lijst staan: “Wat gaat goed?” Je wilt dat hij verder vertelt over wat hem nu bezighoudt. Wat vraag je?',
           hint: 'Waar zit zijn stem, en waar die van je lijst?',
           options: [
             '“Wat gaat er goed aan de nieuwe jassen?”',
@@ -363,7 +363,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Op een verjaardag zegt een oom: “Ik heb een caravan gekocht. Uit 1978.” Je hebt geen idee wat je met een caravan moet. Wat vraag je?',
+          q: 'Op een verjaardag zegt een oom: “Ik heb een caravan gekocht. Uit 1978.” Je hebt geen idee wat je met een caravan moet. Je wilt hem lekker laten vertellen. Wat vraag je?',
           hint: 'Welk deel van zijn zin klinkt het meest trots?',
           options: [
             '“Is zo’n oude caravan niet heel duur in onderhoud?”',
@@ -555,11 +555,11 @@ export default {
           why: 'Iemand kan gewond raken: plaats, mensen en melden. Een brede vraag, een samenvatting of een denkvraag kost tijd die er niet is.',
         },
         {
-          q: 'Stefan maakt in een dierentuin het voer klaar. Hij vertelt je: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Met welke zinnen ga je goed verder over de vogels? Kies alle juiste antwoorden.',
+          q: 'Stefan maakt in een dierentuin het voer klaar. Hij vertelt je: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt nu precies weten wat er bij de vogels misgaat. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat weet je nog niet precies over de vogels?',
           options: [
-            '“Wat speelt er verder nog allemaal in de keuken?”',
+            '“Wat speelt er naast de vogels nog in de keuken?”',
             '“Hoe laat kregen de vogels gisteren hun voer?”',
             '“Dus de koelcel moet terug naar zijn oude plek. Klopt dat?”',
             '“Welke kar komt als laatste bij de vogels aan?”',
@@ -609,7 +609,7 @@ export default {
       title: 'Een lastige vraag naar boven',
       pre: [
         {
-          q: 'De sponsor van jouw project heeft al drie weken niets gezegd over het budget. Het team vraagt het jou. Je hebt haar net alleen. Hoe begin je?',
+          q: 'De sponsor van jouw project heeft al drie weken niets gezegd over het budget. Het team vraagt jou er steeds naar. Je hebt haar net alleen. Je wilt een duidelijk antwoord en geen ruzie. Hoe begin je?',
           hint: 'Wat weet zij niet over waarom je dit vraagt?',
           options: [
             '“Is het budget nou geschrapt of niet?”',
@@ -701,7 +701,7 @@ export default {
       said: 'Wat je na een goede vraag naar boven kunt horen: “Daar had ik zelf nog niet over nagedacht.”',
       recall: [
         {
-          q: 'De directeur heeft een besluit genomen over de openingstijden en niet gezegd waarom. Jij moet het uitleggen aan bewoners. Welke zin past als eerste?',
+          q: 'De directeur heeft nieuwe openingstijden gekozen en niet gezegd waarom. Jij moet het uitleggen aan bewoners, dus je loopt bij haar binnen. Ze mag niet denken dat je kritiek hebt. Wat zeg je als eerste?',
           hint: 'Welke zin vertelt haar wat je met het antwoord doet?',
           options: [
             '“Ik moet het bewoners uitleggen. Wat is de reden?”',
@@ -731,7 +731,7 @@ export default {
           why: 'Wat in vertrouwen is verteld, breng je niet in de groep. Over een afgewezen voorstel praat ze liever niet waar iedereen bij is. De aannemer, de telefoon en de vrije dag zijn voor het hele team, en ze kan er gewoon antwoord op geven.',
         },
         {
-          q: 'Je vraagt je directeur: “Krijgen we de extra persoon in januari?” Ze kijkt uit het raam en zegt vijf tellen niets. Wat doe je?',
+          q: 'Je vraagt je directeur: “Krijgen we de extra persoon in januari?” Ze kijkt uit het raam en zegt vijf tellen niets. Die persoon heb je in januari echt nodig. Wat doe je?',
           hint: 'Wat gebeurt er met haar antwoord als jij nu praat?',
           options: [
             'Je voegt toe dat de persoon ook in februari kan komen',
@@ -743,7 +743,7 @@ export default {
           why: 'Waarschijnlijk denkt ze na over je vraag. Als je wacht, komt er een antwoord. Noem je zelf februari of zeg je dat je het snapt, dan geef je januari al weg voordat zij iets heeft gezegd. En met nog een uitleg stoor je haar bij het nadenken.',
         },
         {
-          q: 'Je vraagt de directeur naar het budget. Zij zegt: “Daar wil ik nu niet op vooruitlopen.” Wat is de beste volgende zin?',
+          q: 'Je vraagt de directeur naar het budget. Zij zegt: “Daar wil ik nu niet op vooruitlopen.” Je team wacht erop, dus je wilt niet met lege handen weggaan. Wat is de beste volgende zin?',
           kind: 'best',
           hint: 'Wat kun je wél van haar krijgen?',
           options: [
@@ -783,7 +783,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Met kerst komt je schoonmoeder eten. Vorig jaar vond ze de kalkoen droog. Morgen doe jij de boodschappen. Wat vraag je haar?',
+          q: 'Met kerst komt je schoonmoeder eten. Vorig jaar vond ze de kalkoen droog. Morgen doe jij de boodschappen. Je wilt dit jaar iets op tafel zetten wat ze lekker vindt. Wat vraag je haar?',
           hint: 'Na welke zin weet zij wat jij met haar antwoord doet?',
           options: [
             '“Ze zeggen dat kalkoen dit jaar nogal duur is.”',

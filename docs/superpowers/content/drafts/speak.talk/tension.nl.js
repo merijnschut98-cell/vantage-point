@@ -134,7 +134,7 @@ export default {
           why: 'Een stem, een proef en een kleur bouwen verder op de beker. De vraag wie betaalt is terecht, maar remt. Stickers zijn een ander idee, met “ja, en” ervoor.',
         },
         {
-          q: 'Na jouw “ja, en” zegt Corrie blij: “Mooi, dan vertel ik de ploeg dat het doorgaat.” Jij gaat daar niet over. Wat zeg je?',
+          q: 'Na jouw “ja, en” zegt Corrie blij: “Mooi, dan vertel ik de ploeg dat het doorgaat.” Jij gaat daar niet over. Je wilt eerlijk zijn, en ze mag haar plezier in het idee houden. Wat zeg je?',
           hint: 'Wat heb je wel gezegd, en wat niet?',
           options: [
             '“Ja, en zeg er vooral bij dat ze zelf mogen kiezen.”',
@@ -345,7 +345,7 @@ export default {
           why: 'Het probleem ligt op tafel en hij mag meedenken. “Weet je wel zeker” is een oordeel met een vraagteken. Zelf oplossen maakt van zijn idee jouw klus.',
         },
         {
-          q: 'Een medewerker wil bij elk veld een vuurplaats. De gemeente heeft open vuur op campings deze zomer verboden. Wat zeg je?',
+          q: 'Een medewerker wil bij elk veld een vuurplaats. De gemeente heeft open vuur op campings deze zomer verboden. Je wilt eerlijk zijn, en hij moet met ideeën blijven komen. Wat zeg je?',
           hint: 'Wat kan hij doen met elk van deze antwoorden?',
           options: [
             '“Mooi idee, ik leg het boven neer en dan zien we wel.”',
@@ -625,7 +625,7 @@ export default {
           why: 'Praten ze door elkaar, dan helpt een beurt. Voelt iemand zich niet gehoord, dan laat je merken dat jij wel luistert. Draait het in een kring, dan helpt alleen afstand. En dreigt iemand met geweld, dan is het gesprek voorbij en gaat veiligheid voor.',
         },
         {
-          q: 'Je rijdt naar je vakantie. Op de achterbank ruziën twee kinderen over het raam. Na vijf minuten gaat het over wie er vorig jaar begon. Wat zeg je?',
+          q: 'Je rijdt naar je vakantie. Op de achterbank ruziën twee kinderen over het raam. Na vijf minuten gaat het over wie er vorig jaar begon. Je wilt dat de ruzie echt stopt. Wat zeg je?',
           hint: 'Komt er nog iets nieuws uit deze ronde?',
           options: [
             '“Wie begon er vorig jaar eigenlijk? Vertel eens.”',
@@ -804,7 +804,7 @@ export default {
           why: 'Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien.',
         },
         {
-          q: 'Je overleg gaat over welke kisten het eerst het depot uit gaan. Iemand begon over iets anders, en je zei dat het telt en wanneer het aan de beurt komt. Nu is het stil. Wat zeg je?',
+          q: 'Je overleg gaat over welke kisten het eerst het depot uit gaan. Iemand begon over iets anders, en je zei dat het telt en wanneer het aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?',
           hint: 'Wie praat er als jij nu niets zegt?',
           options: [
             '“Goed, laten we dan maar weer verder gaan met zijn allen.”',
@@ -829,7 +829,7 @@ export default {
           why: 'Hij hoort dat het telt, wanneer jij het navraagt en waar het nu over gaat. Zonder dag is het punt kwijt, zonder erkenning voelt hij zich afgekapt, en “we gaan door” geeft niemand de beurt.',
         },
         {
-          q: 'Jullie overleg gaat over de sleutels. De kapotte printer heb je net geparkeerd: die bespreek je donderdag met facilitair. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Wat is de beste reactie?',
+          q: 'Jullie overleg gaat over de sleutels. De kapotte printer heb je net geparkeerd: die bespreek je donderdag met facilitair. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Hij moet merken dat je hem hoort, maar de sleutels moeten vandaag klaar. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Wat is er nieuw in zijn tweede zin?',
           options: [

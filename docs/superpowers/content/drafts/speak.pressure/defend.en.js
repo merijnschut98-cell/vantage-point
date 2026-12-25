@@ -366,7 +366,7 @@ export default {
       title: 'Give a point away',
       pre: [
         {
-          q: 'You propose that patients choose their lunch only that morning. Yvonne, head of the hospital kitchen: “Then I get the numbers later.” That is true, and you have a way to handle it. What do you do?',
+          q: 'You propose that patients choose their lunch only that morning. Yvonne, head of the hospital kitchen: “Then I get the numbers later.” That is true, and you have a way to handle it. You want her to keep thinking along with you. What do you do?',
           hint: 'She says something true. What happens to her trust if you talk around it?',
           options: [
             'You say “true” and tell her what you want to arrange for it',
@@ -509,7 +509,7 @@ export default {
           why: 'You have a week, so you can bring the answer with you. If you wait and someone raises it, they may decide before you know anything. If you only say that it may cost more, you make their doubt bigger without an answer.',
         },
         {
-          q: 'You propose that patients choose their lunch in the morning. Yvonne from the kitchen says she will then know the numbers later. You have just said: “That’s right, the kitchen hears the numbers later.” Which sentence do you best end with?',
+          q: 'You propose that patients choose their lunch in the morning. Yvonne from the kitchen says she will then know the numbers later. You have already said: “That’s right.” You want to give her something she can say yes to today. Which sentence do you best end with?',
           hint: 'What should she still have in mind afterwards: her point, or something else?',
           options: [
             '“So that’s certainly something we need to look at carefully.”',
@@ -678,7 +678,7 @@ export default {
           why: 'You can check those three, and they change the reason for your advice: nobody is needed there, or it wasn’t the visitors. That Ingrid dislikes it says nothing about the bin. And a “good story” is not a fact yet.',
         },
         {
-          q: 'On Saturdays a lot of waste cardboard is rejected. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” She brings up nothing new. What do you do?',
+          q: 'On Saturdays a lot of waste cardboard is still being rejected. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” She brings up nothing new. You want to move forward together. What do you do?',
           hint: 'Has anything changed about the problem, or about what is possible?',
           options: [
             'Give in: three times no from the regional manager is clear enough',

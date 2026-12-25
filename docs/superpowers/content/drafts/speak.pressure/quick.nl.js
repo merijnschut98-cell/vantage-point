@@ -73,7 +73,7 @@ export default {
       said: 'Wat een drukke manager je kan zeggen: “Fijn. Een antwoord. Nu kan ik verder.”',
       recall: [
         {
-          q: 'De locatiemanager vraagt in de gang: “Zet je de resultaten op het bord of in een mail?” Je hebt er niet over nagedacht. Je kunt het morgen nog veranderen. Wat zeg je?',
+          q: 'De locatiemanager vraagt in de gang: “Zet je de resultaten op het bord of in een mail?” Je hebt er niet over nagedacht. Je kunt het morgen nog veranderen. Hij heeft haast. Wat zeg je?',
           hint: 'Wat hoort hij in je eerste woorden?',
           options: [
             '“Dat hangt ervan af wie de resultaten leest.”',
@@ -97,7 +97,7 @@ export default {
           why: 'Eén reden die ze meteen herkent, en ze kan bestellen. Met drie redenen geef je haar drie dingen om over te praten: is soep wel goedkoper? Dat past als ze nog twijfelt. En met “broodjes kan ook” moet ze toch weer zelf kiezen.',
         },
         {
-          q: 'Sommige dingen kun je op het werk meteen kiezen, voor andere neem je eerst tijd. Waarover zeg je niet meteen je keuze? Kies alle juiste antwoorden.',
+          q: 'Sommige dingen kun je op het werk meteen kiezen, omdat je het morgen nog kunt veranderen. Voor andere neem je eerst tijd. Voor welke keuzes neem je eerst tijd? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat is morgen nog makkelijk terug te draaien, en wie betaalt als het fout gaat?',
           options: [
@@ -139,7 +139,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een vriend wil een nieuwe fiets en vraagt: “Zwart of groen?” Jij vindt ze allebei best. Wat zeg je?',
+          q: 'Een vriend wil een nieuwe fiets en vraagt: “Zwart of groen?” Jij vindt ze allebei best. Hij twijfelt al een half uur en wil weten wat jij zou doen. Wat zeg je?',
           hint: 'Waar heeft hij na je antwoord iets aan?',
           options: [
             '“Allebei mooi, wat staat jou beter?”',
@@ -316,7 +316,7 @@ export default {
           why: 'Eerst geef je haar ruimte, want ze kan aan het rekenen zijn. Pas als er niets komt, vraag je. Dan wacht je weer, zodat je geen antwoord invult dat ze niet gaf.',
         },
         {
-          q: 'Na jouw advies blijft de klant vijf tellen stil. Je voelt je afgewezen en wilt je advies afzwakken. Wat is nu het beste?',
+          q: 'Na jouw advies blijft de klant vijf tellen stil. Je voelt je afgewezen en wilt je advies afzwakken. Waarom hij stil is, weet je niet. Wat is nu het beste?',
           hint: 'Wat weet je nu over zijn mening?',
           options: [
             'Je zegt: “Of we kunnen het natuurlijk ook kleiner doen”',
@@ -364,7 +364,7 @@ export default {
       title: 'Een kapstok in vijf seconden',
       pre: [
         {
-          q: 'Iemand vraagt je onverwacht: “Hoe ging die proef met de nieuwe planning?” Je hebt vijf seconden. Wat doe je?',
+          q: 'Iemand vraagt je onverwacht: “Hoe ging die proef met de nieuwe planning?” Je hebt vijf seconden. Je wilt een kort antwoord dat de ander goed kan volgen. Wat doe je?',
           hint: 'Welk antwoord zegt je wat je na je eerste zin gaat vertellen?',
           options: [
             'Je noemt wat je nog weet, zoals het in je opkomt',
@@ -499,7 +499,7 @@ export default {
           why: 'Je sluit af met wat je zeker weet, en niemand merkt dat er nog een derde stap had moeten komen. Beloof je een plan dat er niet is, dan moet je dat volgende week waarmaken. En met sorry zeggen vestig je de aandacht op iets wat niemand zag.',
         },
         {
-          q: 'Je doet een spreekoefening: je wordt geïnterviewd als expert in het verzonnen vak ‘wachten in de rij’. De vraag is: “Welke regel volgt iedereen in jouw vak?” Wat doe je het eerst?',
+          q: 'Je doet een spreekoefening: je wordt geïnterviewd als expert in het verzonnen vak ‘wachten in de rij’. De vraag is: “Welke regel volgt iedereen in jouw vak?” Je oefent om meteen te beginnen met praten. Wat doe je het eerst?',
           hint: 'Wat heb je binnen twee tellen nodig om verder te kunnen?',
           options: [
             'Je zoekt eerst naar een regel die ook echt bestaat',
@@ -570,7 +570,7 @@ export default {
       title: '“Zeg jij ook even iets”',
       pre: [
         {
-          q: 'Op een afscheidsborrel roept iemand: “Zeg jij ook even iets!” Je kent de vertrekkende collega nog maar drie weken. Wat doe je?',
+          q: 'Op een afscheidsborrel roept iemand: “Zeg jij ook even iets!” Je kent de vertrekkende collega nog maar drie weken. Je wilt iets zeggen wat echt over hem gaat. Wat doe je?',
           hint: 'Wat heb je in die drie weken dat niemand anders heeft gezien?',
           options: [
             'Je noemt één ding dat jij zelf van hem zag, en wenst hem iets',
@@ -656,7 +656,7 @@ export default {
       said: 'Wat iemand na een toost kan zeggen: “Dat van die regen wist ik niet. Mooi dat je dat onthield.”',
       recall: [
         {
-          q: 'Op een borrel gaat het over een monteur die weggaat. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je en heeft nog niets gezegd. Wat zeg je?',
+          q: 'Op een borrel gaat het over een monteur die weggaat. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je en heeft nog niets gezegd. Je wilt dat de monteur iets hoort wat echt over hem gaat. Wat zeg je?',
           lintOk: 'absolute: spoken praise, the exaggeration is what people say at drinks',
           hint: 'Wie heeft hier iets te vertellen?',
           options: [
@@ -699,7 +699,7 @@ export default {
           why: 'Eerst wie, dan het moment, dan de wens. Na de wens hef je het glas: zo weet iedereen dat het klaar is.',
         },
         {
-          q: 'Je bent halverwege je toost. Twee mensen kijken op hun telefoon, en er komt een tweede verhaal op. Wat doe je?',
+          q: 'Je bent halverwege je toost. Twee mensen kijken op hun telefoon, en er komt een tweede verhaal op. Je wilt dat het goed afloopt. Wat doe je?',
           hint: 'Welke zin kan er nog komen voordat ze weg zijn?',
           options: [
             'Je vertelt het tweede verhaal, want dat is nog leuker',

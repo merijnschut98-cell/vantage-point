@@ -103,7 +103,7 @@ export default {
           why: 'Zo hoort hij wat er te zien was, en ook hoeveel er binnen bleef. “Niemand vindt dat erg” is vriendelijk, maar het bevestigt wat niet klopt: dat iedereen het zag. Water lost iets op waar hij niet naar vroeg.',
         },
         {
-          q: 'Jouw punt is aan de beurt: de lift voor de wagens hapert. Je hart bonst en je zin ligt klaar. De voorzitter kijkt rond en wil bijna door. Wat doe je?',
+          q: 'Jouw punt is aan de beurt: de lift voor de wagens hapert. Je hart bonst en je zin ligt klaar. De voorzitter kijkt rond en wil bijna door. Die lift moet deze week nog gemaakt worden. Wat doe je?',
           hint: 'Wat is er over een halve minuut nog mogelijk, en wat niet meer?',
           options: [
             'Je ademt een minuut lang rustig uit en steekt dan je hand op',
@@ -115,7 +115,7 @@ export default {
           why: 'Je zin ligt klaar, en je hart hoeft daar niet eerst voor te bedaren. Rustig uitademen is een goed idee vóór het overleg. Nu kost het je de beurt, en dan praat er deze week niemand meer over die lift.',
         },
         {
-          q: 'Je staat voor zes chauffeurs en denkt: ik praat vast te snel. Met welke gedachten verleg je je aandacht? Kies alle juiste antwoorden.',
+          q: 'Je staat voor zes chauffeurs en denkt: ik praat vast te snel. Je wilt met je aandacht bij hen zijn, en niet bij hoe jij overkomt. Welke gedachten helpen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Welke vragen kun je beantwoorden met iets wat je straks hardop zegt?',
           options: [
@@ -312,7 +312,7 @@ export default {
           why: 'Eerst je handen leeg en je voeten stil. Je ademt uit vóór je iemand aankijkt, want daarna volgt meteen je zin. Kijk je haar eerst aan en adem je dan nog rustig uit, dan vraagt ze zich af of er iets is.',
         },
         {
-          q: 'Je wilde zeggen: “Om vier uur hangt het nieuwe rooster er.” Het werd: “Om vier uur hebben we… hangen we…” Wat zeg je nu?',
+          q: 'Je wilde zeggen: “Om vier uur hangt het nieuwe rooster er.” Het werd: “Om vier uur hebben we… hangen we…” Je wilt dat iedereen het hoort en dat je gewoon verder kunt. Wat zeg je nu?',
           hint: 'Welke zin willen ze eigenlijk horen?',
           options: [
             '“Sorry, ik begin opnieuw. Even erin komen.”',
@@ -324,7 +324,7 @@ export default {
           why: 'Even stil, en dan de hele zin. Meer hebben ze niet nodig. “Sorry, ik begin opnieuw” is netjes, maar dan gaat je tweede begin over wat er misging. Met “het gaat over het rooster” maak je van je goede zin een onderwerp.',
         },
         {
-          q: 'Je bent net twee zinnen op weg in je opening. Er komt iemand binnen die zijn stoel over de vloer sleept. Niemand kan je nog verstaan. Wat doe je?',
+          q: 'Je bent net twee zinnen op weg in je opening. Er komt iemand binnen die zijn stoel over de vloer sleept. Niemand kan je nog verstaan. Je wilt dat de hele groep je begin hoort. Wat doe je?',
           hint: 'Wat hebben de anderen van je eerste zin meegekregen?',
           options: [
             'Je praat harder door, want de anderen waren wel op tijd',
@@ -514,7 +514,7 @@ export default {
           why: 'Nu kunnen ze kiezen, ook al misten ze een stuk van je verhaal. “Een moment, dan zoek ik op” is goed als er tijd is. Hier gaat je laatste minuut dan op aan bladeren, en weten ze nog niet wat je vraagt.',
         },
         {
-          q: 'In een meubelfabriek gaat een deel van de kasten twee keer door de lakspuiterij. De financieel directeur vraagt hoeveel dat er per week zijn. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Wat zeg je?',
+          q: 'In een meubelfabriek gaat een deel van de kasten twee keer door de lakspuiterij. De financieel directeur vraagt hoeveel dat er per week zijn. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Ze schrijft mee en heeft het nu nodig. Wat zeg je?',
           hint: 'Wat schrijft ze op, en klopt dat straks nog?',
           options: [
             '“Ik dacht een stuk of veertig. Het kan er een paar schelen.”',
@@ -537,7 +537,7 @@ export default {
           why: 'Heb je je laatste zin nog, dan is die de kortste weg. Is de tijd bijna op, dan gaat de kern voor. En als iedereen het al ziet, is een gewone zin rustiger dan doen alsof.',
         },
         {
-          q: 'Je was de draad kwijt en ging meteen naar je belangrijkste punt. De stuurgroep wil al ja zeggen. Dan weet je weer wat je oversloeg: door je plan ligt de spuiterij twee dagen stil. Wat zeg je?',
+          q: 'Je was de draad kwijt en ging meteen naar je belangrijkste punt. De stuurgroep wil al ja zeggen. Dan weet je weer wat je oversloeg: door je plan ligt de spuiterij twee dagen stil. Er is nog één minuut. Wat zeg je?',
           hint: 'Waar zeggen ze nu eigenlijk ja tegen?',
           options: [
             '“Fijn. Wat het voor de spuiterij betekent, mail ik jullie vandaag.”',
@@ -549,7 +549,7 @@ export default {
           why: 'Ze horen het voordat ze ja zeggen, in één zin. Mail je het achteraf, dan zeiden ze ja tegen iets wat ze niet wisten. “Een kleinigheid” zegt ook dat er iets is, maar laat hen raden wat.',
         },
         {
-          q: 'Er kwam koffie binnen, en je bent uit je verhaal. De voorzitter vraagt: “Waar was je?” Je weet nog dat je het over stof uit de zagerij had. Wat zeg je?',
+          q: 'Er kwam koffie binnen, en je bent uit je verhaal. De voorzitter vraagt: “Waar was je?” Je weet nog dat je het over stof uit de zagerij had. Je was nog niet klaar. Wat zeg je?',
           hint: 'Je hoeft niet het precieze woord te weten waar je stopte.',
           options: [
             '“Goeie vraag. Weet iemand van jullie dat misschien nog?”',
@@ -615,7 +615,7 @@ export default {
       title: 'Een dag met drie grote momenten',
       pre: [
         {
-          q: 'Je MT-update ging slecht. Over een kwartier zit je bij een nieuwe klant. In je hoofd speel je het MT nog eens af. Wat doe je met dat kwartier?',
+          q: 'Je MT-update ging slecht. Over een kwartier zit je bij een nieuwe klant. In je hoofd speel je het MT nog eens af. Je wilt daar straks met je hoofd bij kunnen zijn. Wat doe je met dat kwartier?',
           hint: 'Wat kun je in een kwartier afmaken, en wat niet?',
           options: [
             'Je gaat na waar het misging, zodat je er straks van leert',
@@ -755,7 +755,7 @@ export default {
           why: 'Je eerste zin en je vraag komen er zeker, en juist daar wil je niet zoeken. Of en hoe hij naar de prijs vraagt weet je niet, dus onthoud alleen het bedrag. Je uitleg hangt af van wat hij wil weten. En een grap die je opleest, is niet leuk meer.',
         },
         {
-          q: 'Het MT liep uit. Over acht minuten heb je de klant. Je moet de directeur nog een getal sturen vóór vijf uur, en uitzoeken kost een half uur. Je hoofd zit er vol mee. Wat doe je?',
+          q: 'Het MT liep uit. Over acht minuten heb je de klant. Je moet de directeur nog een getal sturen vóór vijf uur, en uitzoeken kost een half uur. Dat blijft maar door je hoofd gaan, en je wilt je aandacht straks bij de klant hebben. Wat doe je?',
           hint: 'Wat past er in acht minuten, en wat raakt je hoofd kwijt?',
           options: [
             'Je begint vast met uitzoeken, dan is het straks minder werk',

@@ -121,7 +121,7 @@ export default {
           why: 'A small story of your own and one question. “Fine” is polite and that ends it. Your career is a long story for a cup of tea. Three questions at once sound like a form.',
         },
         {
-          q: 'You tell Nel the soup looks good. She says “Mm” and looks at her phone again. What do you do?',
+          q: 'You tell Nel the soup looks good. She says “Mm” and looks at her phone again. You want to keep things pleasant between you. What do you do?',
           hint: 'What do you really know now about what she thinks of you?',
           options: [
             'You leave it, and greet her just as cheerfully tomorrow',
@@ -134,7 +134,7 @@ export default {
           why: 'One “mm” says little: she may be reading something annoying. Another question now costs her effort, and “am I bothering you?” forces her to reassure you. Silence for ever is a big result of one bowl of soup.',
         },
         {
-          q: 'By the lift you ask Nel how things are. “Busy,” she says, without looking up. Which reactions fit? Choose all the correct answers.',
+          q: 'By the lift you ask Nel how things are. “Busy,” she says, without looking up. You want to stay friendly and not hold her up. What do you do? Select all that apply.',
           kind: 'all',
           hint: 'Which reactions leave her nothing more to do?',
           options: [
@@ -199,7 +199,7 @@ export default {
       title: 'Keep talking, stop nicely',
       pre: [
         {
-          q: 'You have been talking to someone at a drinks do for ten minutes. Your train leaves in a quarter of an hour. What do you do?',
+          q: 'You have been talking to someone at a drinks do for ten minutes. Your train leaves in a quarter of an hour. You want to say goodbye properly. What do you do?',
           hint: 'After you have done it, what does he know about why you left?',
           options: [
             'You wait for a silence and then quietly drift away',
@@ -296,7 +296,7 @@ export default {
           why: 'One floating mattress makes you want to know more. “Nice and quiet” is kind and dead. The whole route is a travel report with no gap to jump into. “Back to work” closes it.',
         },
         {
-          q: 'Pieter says: “Quiet weekend. Just Saturday on a steam train with the kids.” What do you say?',
+          q: 'Pieter says: “Quiet weekend. Just Saturday on a steam train with the kids.” You want to turn it into a nice chat. What do you say?',
           hint: 'Which of his words is the liveliest?',
           options: [
             '“How nice. We went to the DIY store on Saturday.”',
@@ -308,7 +308,7 @@ export default {
           why: 'You stay with what he put on the table himself. The DIY store moves it to you, the readings move it to work. And “anything else” says the train was not enough.',
         },
         {
-          q: 'At a drinks do you have been talking to a man about his sailing boat for twenty minutes. Nobody is waiting for you, but you want to see the rest of the room. What do you say?',
+          q: 'At a drinks do you have been talking to a man about his sailing boat for twenty minutes. Nobody is waiting for you, but you want to see the rest of the room. You want to be honest and not offend him. What do you say?',
           hint: 'Which sentence will still stand up tomorrow?',
           options: [
             '“Lovely boat. I am going to do a round of the room. Fair winds!”',
@@ -321,7 +321,7 @@ export default {
           why: 'Doing a round of the room is allowed, that is what drinks are for. The drink and the waving colleague are made up, and he can see that. With “nearly six” he has to guess what you mean.',
         },
         {
-          q: 'In the corridor your client is telling you about her building work. Your meeting starts in three minutes, and she does not know that. What is best?',
+          q: 'In the corridor your client is telling you about her building work. Your meeting starts in three minutes, and she does not know that. You want to be on time, and she should not feel brushed off. What is best?',
           kind: 'best',
           hint: 'What does she know after your sentence, and what doesn’t she?',
           options: [
@@ -352,7 +352,7 @@ export default {
           why: 'The umpire and the soup raise a question by themselves. “And you?” hands back the turn with nothing attached, so the other person starts from scratch.',
         },
         {
-          q: 'Pieter has told you about the catfish in his aquarium. The repair shop with your bike closes at five. Which closing line fits?',
+          q: 'At work Pieter has told you about the catfish in his aquarium. You have to go: the repair shop with your bike closes at five. You want to leave in an honest and friendly way. What do you say?',
           hint: 'Hold each sentence against the two things you know.',
           options: [
             '“I have to go, I have still got loads to do. See you soon!”',
@@ -543,7 +543,7 @@ export default {
           why: 'These three are about his work and his skill. The other two ask for a verdict on people who are not there, from someone who does not know where it will end up.',
         },
         {
-          q: 'An operator asked how you like it here, and you said: nice people, gloomy canteen. In the afternoon the director asks the same. What is the best answer?',
+          q: 'An operator asked how you like it here, and you said: nice people, gloomy canteen. In the afternoon the director asks the same. She and the operators talk to each other regularly. What is the best answer?',
           kind: 'best',
           hint: 'What if she and the operator talk to each other later?',
           options: [
@@ -570,7 +570,7 @@ export default {
           why: 'One question about the line-up and he is stuck. Swearing and time can be discussed, but the real risk is that after that they also stop believing his interest in the work.',
         },
         {
-          q: 'An operator has just stopped her machine and is pulling off her gloves. She does not know you and looks at you. Which opening fits?',
+          q: 'An operator has just stopped her machine and is pulling off her gloves. She does not know you and looks at you. You want to ask her something about her work. Which opening fits?',
           hint: 'What does she want to know first about someone with a folder?',
           options: [
             '“Hi, I’m here this week with the consultancy. Is now all right?”',
@@ -630,7 +630,7 @@ export default {
       title: 'From small talk to business',
       pre: [
         {
-          q: 'At a reception someone from another company tells you about a problem you know a lot about. What do you want to do first?',
+          q: 'At a reception someone from another company tells you about a problem you know a lot about. You may want to help her, but it should not feel like selling. What do you do first?',
           hint: 'She is there with a glass in her hand. What do you not know yet?',
           options: [
             'Say that you do that, before the moment has passed',
@@ -734,7 +734,7 @@ export default {
           why: 'He asks nothing and is already looking elsewhere. Offering help at once turns a sigh into a sales talk. Changing the subject quickly is odd too: he is welcome to go on.',
         },
         {
-          q: 'At a reception a client tells you for the third time about her machine that keeps stopping. Now she takes you to a quiet corner and asks: “How do you people tackle something like that?” What fits?',
+          q: 'At a reception a client tells you for the third time about her machine that keeps stopping. Now she takes you to a quiet corner and asks: “How do you people tackle something like that?” What do you do?',
           hint: 'Count the signs she is giving.',
           options: [
             'You keep it light: a reception is not meant for work',

@@ -103,7 +103,7 @@ export default {
           why: 'Now he hears what there was to see, and how much stayed inside. “No one minds that sort of thing” is friendly, but it confirms what isn’t true: that everyone saw it. Water solves something he didn’t ask about.',
         },
         {
-          q: 'Your item is up: the lift for the trolleys keeps faltering. Your heart is pounding and your sentence is ready. The chair looks round and is about to move on. What do you do?',
+          q: 'Your item is up: the lift for the trolleys keeps faltering. Your heart is pounding and your sentence is ready. The chair looks round and is about to move on. That lift has to be repaired this week. What do you do?',
           hint: 'What will still be possible in half a minute, and what won’t?',
           options: [
             'You breathe out until your heart slows down, then raise your hand',
@@ -115,7 +115,7 @@ export default {
           why: 'Your sentence is ready, and your heart doesn’t have to settle first. Breathing out until your heart slows is a good idea before the meeting. Now it costs you your turn, and then no one will talk about that lift this week.',
         },
         {
-          q: 'You’re standing in front of six drivers and you think: I bet I’m talking too fast. Which thoughts move your attention to them? Pick every correct answer.',
+          q: 'You’re standing in front of six drivers and you think: I bet I’m talking too fast. You want your attention on them, not on how you come across. Which thoughts help with that? Select all that apply.',
           kind: 'all',
           hint: 'Which questions can you answer with something you’ll say out loud in a moment?',
           options: [
@@ -312,7 +312,7 @@ export default {
           why: 'First your hands empty and your feet still. You breathe out before you look at someone, because your sentence comes right after that. If you look at her first and then calmly breathe out, she’ll wonder if something is wrong.',
         },
         {
-          q: 'You meant to say: “By four o’clock the new roster is on the wall.” It came out as: “By four o’clock we have… it hangs…” What do you say now?',
+          q: 'You meant to say: “By four o’clock the new roster is on the wall.” It came out as: “By four o’clock we have… it hangs…” You want everyone to hear it, and to simply carry on. What do you say now?',
           hint: 'Which sentence are they actually waiting for?',
           options: [
             '“Sorry, let me start again. I’m still warming up.”',
@@ -324,7 +324,7 @@ export default {
           why: 'A short silence, and then the whole sentence. That’s all they need. “Sorry, let me start again” is polite, but then your second start is about what went wrong. And “today is about the new roster” turns your good sentence into a subject.',
         },
         {
-          q: 'You’re two sentences into your opening. Someone comes in and drags a chair across the floor. No one can hear you any more. What do you do?',
+          q: 'You’re two sentences into your opening. Someone comes in and drags a chair across the floor. No one can hear you any more. You want the whole group to hear your opening. What do you do?',
           hint: 'How much of your first sentence did the others catch?',
           options: [
             'You talk louder, because the others did arrive on time',
@@ -514,7 +514,7 @@ export default {
           why: 'Now they can choose, even if they missed part of your story. “One moment, let me look up” is fine when there is time. Here your last minute goes on turning pages, and they still don’t know what you’re asking.',
         },
         {
-          q: 'In a furniture factory some of the cupboards go through the paint shop twice. The finance director asks how many that is per week. This morning you knew. It’s in the folder in front of you. What do you say?',
+          q: 'In a furniture factory some of the cupboards go through the paint shop twice. The finance director asks how many that is per week. This morning you knew. It’s in the folder in front of you. She is taking notes and needs it now. What do you say?',
           hint: 'What does she write down, and will it still be right later?',
           options: [
             '“About forty, I think. It might be a few more or fewer.”',
@@ -537,7 +537,7 @@ export default {
           why: 'If you still have your last sentence, that’s the shortest way back. If time is nearly up, the core goes first. And once everyone can see it, one ordinary sentence is calmer than pretending.',
         },
         {
-          q: 'You lost your thread and went straight to your main point. The steering group is about to say yes. Then you remember what you skipped: your plan stops the paint shop for two days. What do you say?',
+          q: 'You lost your thread and went straight to your main point. The steering group is about to say yes. Then you remember what you skipped: your plan stops the paint shop for two days. There is one minute left. What do you say?',
           hint: 'What exactly are they saying yes to now?',
           options: [
             '“Great. What it means for the paint shop, I’ll email you today.”',
@@ -549,7 +549,7 @@ export default {
           why: 'They hear it before they say yes, in one sentence. Email it afterwards, and they said yes to something they didn’t know. “A small detail” also says there is something, but leaves them guessing what.',
         },
         {
-          q: 'Coffee came in, and you’ve lost your place. The chair asks: “Where were you?” You remember talking about dust from the saw room. What do you say?',
+          q: 'Coffee came in, and you’ve lost your place. The chair asks: “Where were you?” You remember talking about dust from the saw room. You had not finished yet. What do you say?',
           hint: 'You don’t need the exact word you stopped at.',
           options: [
             '“Good question. Does anyone here happen to remember?”',
@@ -615,7 +615,7 @@ export default {
       title: 'A day with three big moments',
       pre: [
         {
-          q: 'Your update to the management team went badly. In a quarter of an hour you’re with a new client. In your head you keep replaying the meeting. What do you do with that quarter of an hour?',
+          q: 'Your update to the management team went badly. In a quarter of an hour you’re with a new client. In your head you keep replaying the meeting. You want to have your mind on that meeting. What do you do with that quarter of an hour?',
           hint: 'What can you finish in a quarter of an hour, and what can’t you?',
           options: [
             'You work out where it went wrong, so you learn from it',
@@ -755,7 +755,7 @@ export default {
           why: 'Your first sentence and your request will certainly come, and there you don’t want to search. You don’t know if or how he will ask about the price, so just remember the figure. Your explanation depends on what he wants to know. And a joke read out isn’t funny.',
         },
         {
-          q: 'The management meeting ran over. In eight minutes you have the client. You still owe the director a figure before five, and it takes half an hour to work out. You can’t think of anything else. What do you do?',
+          q: 'The management meeting ran over. In eight minutes you have the client. You still owe the director a figure before five, and it takes half an hour to work out. It keeps going through your head, and you want your attention on the client. What do you do?',
           hint: 'What fits in eight minutes, and what gets it out of your head?',
           options: [
             'You start working it out, so there is less to do later on',

@@ -204,7 +204,7 @@ export default {
       title: 'Hook onto their words',
       pre: [
         {
-          q: 'Vera, from a sewing workshop, says: “That new fabric is a disaster under the needle.” You have a list of five questions. What do you ask?',
+          q: 'Vera, from a sewing workshop, says: “That new fabric is a disaster under the needle.” You have a list of five questions. You want to know what is bothering her. What do you ask?',
           hint: 'Which of her words asks to be unpacked?',
           options: [
             '“What makes that new fabric such a disaster for you?”',
@@ -294,7 +294,7 @@ export default {
       said: 'What you may hear after a good hook: “Yes, that’s exactly what I mean.”',
       recall: [
         {
-          q: 'A tailor says: “The new coats are fine. Just the buttons, I’ve had it with those.” Your list says: “What is going well?” What do you ask?',
+          q: 'A tailor says: “The new coats are fine. Just the buttons, I’ve had it with those.” Your list says: “What is going well?” You want him to go on about what is on his mind now. What do you ask?',
           hint: 'Where is his voice, and where is your list’s?',
           options: [
             '“What is going well about the new coats?”',
@@ -363,7 +363,7 @@ export default {
       ],
       practice: [
         {
-          q: 'At a birthday an uncle says: “I bought a caravan. From 1978.” You have no idea what to do with a caravan. What do you ask?',
+          q: 'At a birthday an uncle says: “I bought a caravan. From 1978.” You have no idea what to do with a caravan. You want to let him enjoy telling you about it. What do you ask?',
           hint: 'Which bit of his sentence sounds the proudest?',
           options: [
             '“Isn’t an old caravan like that expensive to keep up?”',
@@ -555,11 +555,11 @@ export default {
           why: 'Someone can get hurt: place, people and report. A wide question, a summary or a thinking question takes time that isn’t there.',
         },
         {
-          q: 'Stefan prepares the feed in a zoo. He tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Which sentences take you further on the birds? Select all that apply.',
+          q: 'Stefan prepares the feed in a zoo. He tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Now you want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.',
           kind: 'all',
           hint: 'What do you not know exactly yet about the birds?',
           options: [
-            '“What else is going on in the kitchen?”',
+            '“What else is going on in the kitchen, besides the birds?”',
             '“What time did the birds get their feed yesterday?”',
             '“So the cold room has to go back where it was. Is that right?”',
             '“Which cart gets to the birds last?”',
@@ -609,15 +609,15 @@ export default {
       title: 'A hard question upwards',
       pre: [
         {
-          q: 'The sponsor of your project has said nothing about the budget for three weeks. The team keeps asking you. You have just got her alone. How do you start?',
+          q: 'The sponsor of your project has said nothing about the budget for three weeks. The team keeps asking you about it. You have just got her alone. You want a clear answer and no quarrel. How do you start?',
           hint: 'What does she not know about why you are asking?',
           options: [
             '“Has the budget been scrapped or not?”',
             '“Some people are worried about money.”',
             '“Shall I just estimate the budget myself?”',
-            '“The team keeps asking: where’s the budget?”',
+            '“The team asks me: what about the budget?”',
           ],
-          answer: '“The team keeps asking: where’s the budget?”',
+          answer: '“The team asks me: what about the budget?”',
           why: 'She first hears why you are asking, and then the question itself. “Scrapped or not?” sounds like an attack. If you say that people are worried, you ask nothing, and you may get no answer either.',
         },
       ],
@@ -701,7 +701,7 @@ export default {
       said: 'What you may hear after a good question upwards: “I hadn’t thought about that one myself.”',
       recall: [
         {
-          q: 'The director has decided on new opening hours without saying why. You have to explain it to residents. Which sentence fits first?',
+          q: 'The director has chosen new opening hours without saying why. You have to explain it to residents, so you drop by her office. She should not think you are criticising. What do you say first?',
           hint: 'Which one tells her what you will do with the answer?',
           options: [
             '“I have to explain it to residents. What is the reason?”',
@@ -730,7 +730,7 @@ export default {
           why: 'What was told in confidence you don’t bring into the group. She would rather not discuss a rejected proposal with everyone there. The builder, the phone and the day off are for the whole team, and she can simply answer them.',
         },
         {
-          q: 'You ask your director: “Do we get the extra person in January?” She looks out of the window and says nothing for five seconds. What do you do?',
+          q: 'You ask your director: “Do we get the extra person in January?” She looks out of the window and says nothing for five seconds. You really need that person in January. What do you do?',
           hint: 'What happens to her answer if you talk now?',
           options: [
             'You add that the person could also start in February',
@@ -742,7 +742,7 @@ export default {
           why: 'She is probably thinking about your question. If you wait, an answer will come. Mention February yourself, or say you understand, and you give January away before she has said anything. And with more explaining you interrupt her thinking.',
         },
         {
-          q: 'You ask the director about the budget. She says: “I don’t want to get ahead of that now.” What is the best next sentence?',
+          q: 'You ask the director about the budget. She says: “I don’t want to get ahead of that now.” Your team is waiting for it, so you don’t want to leave empty-handed. What is the best next sentence?',
           kind: 'best',
           hint: 'What can you still get from her?',
           options: [
@@ -782,7 +782,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Your mother-in-law is coming for Christmas dinner. Last year she found the turkey dry. You are doing the shopping tomorrow. What do you ask her?',
+          q: 'Your mother-in-law is coming for Christmas dinner. Last year she found the turkey dry. You are doing the shopping tomorrow. This year you want to serve something she enjoys. What do you ask her?',
           hint: 'After which sentence does she know what you will do with her answer?',
           options: [
             '“They say turkey is rather expensive this year.”',

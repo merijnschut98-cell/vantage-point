@@ -7,7 +7,7 @@ export default {
       title: 'Acknowledge, answer, check',
       pre: [
         {
-          q: 'You are halfway through your story when the director asks: “And what does that cost?” You know: about 6,000 euros. What do you do?',
+          q: 'You are halfway through your story when the director asks: “And what does that cost?” You know: about 6,000 euros. You want him to listen again after that. What do you do?',
           hint: 'Where is his head at the moment he asks it?',
           options: [
             'You say you will come back to it at the end, and carry on',
@@ -103,7 +103,7 @@ export default {
           why: 'Not shown, not yet and I don’t know are all three an answer. “Rules of their very own” sounds expert, but she still doesn’t know whether this applies now. How the trial was set up can wait until she asks.',
         },
         {
-          q: 'Gijs asked what the second table costs. You said: “Two hours of work each afternoon.” He still looks doubtful. What do you say?',
+          q: 'Gijs asked what the second table costs. You said: “Two hours of work each afternoon.” He still looks doubtful. You don’t know what he doubts. What do you say?',
           hint: 'Who gets to say whether the answer was enough?',
           options: [
             '“Clear, then? Good, I’ll carry on with the returns.”',
@@ -177,7 +177,7 @@ export default {
       title: 'Finishing your sentence',
       pre: [
         {
-          q: 'In a meeting at a print works the planner talks over your sentence with a small addition. You are nearly at the end of it. What do you try?',
+          q: 'In a meeting at a print works the planner talks over your sentence with a small addition. You are nearly at the end of it. You want to make your point without offending him. What do you try?',
           hint: 'How much more do you need, and what does he get afterwards?',
           options: [
             'You talk a bit louder until he stops on his own',
@@ -278,7 +278,7 @@ export default {
       said: 'What a colleague may say in the corridor: “Neat. You let him have his say and still got your proposal through.”',
       recall: [
         {
-          q: 'You are saying that the plates are ready too late when Niels shouts: “And the ink!” Your sentence is nearly done. What do you say?',
+          q: 'You are saying that the plates are ready too late when Niels shouts: “And the ink!” Your sentence is nearly done. You want to finish it and keep things calm. What do you say?',
           hint: 'What does your sentence tell him about what happens next?',
           options: [
             '“Five more words, Niels, and then the ink.”',
@@ -308,7 +308,7 @@ export default {
           why: 'A new fact and a question from the director come first. Someone who says sharply that his team is getting the blame only hears you once he has been heard. The busy Tuesday can follow your sentence, and a coffee joke asks for a smile at most.',
         },
         {
-          q: 'Niels has finished about the press that leaves smudges. You were on the second cause: the files arrive late. Which sentence takes the floor back?',
+          q: 'Niels has finished about the press that leaves smudges. You were on the second cause: the files arrive late. Which sentence takes you back there, without making Niels feel dismissed?',
           hint: 'What does Niels hear about his point, and the room about where you are?',
           options: [
             '“As I was in the middle of saying: the files come in late.”',
@@ -346,7 +346,7 @@ export default {
           why: 'Write the word at once, because after his story you will have lost it. Then listen, repeat his point and pick up your own thread.',
         },
         {
-          q: 'You have just started your proposal when Niels cuts in: “Two plate rounds, my team can’t take that!” You don’t know his rota. What do you do?',
+          q: 'You have just started your proposal when Niels cuts in: “Two plate rounds, my team can’t take that!” You don’t know his rota. Your plan cannot go ahead without his team. What do you do?',
           hint: 'Which of you two knows most about this?',
           options: [
             'You give him the floor, because he knows something you don’t',
@@ -396,8 +396,8 @@ export default {
       },
       sayIt: 'Say out loud, standing: your sentence for holding the floor and your sentence for taking it back. Three times, equally calmly.',
       terms: [
-        { term: 'holding the floor', def: 'Saying in one calm sentence that you will finish your sentence, and doing only that.' },
-        { term: 'taking the floor back', def: 'Repeating his point briefly and then saying where you were.' },
+        { term: 'holding the floor', def: 'While someone cuts in: saying in one calm sentence that you will finish your sentence, and doing only that.' },
+        { term: 'taking the floor back', def: 'Once the other person has finished: repeating his point briefly and then saying where you were.' },
       ],
     },
     {
@@ -516,7 +516,7 @@ export default {
           why: 'Wrecking, your mistakes and dropping it halfway again are already built into the question. How many trolleys pass and who is there at six simply ask for an answer.',
         },
         {
-          q: 'Ronald says: “That route of yours held everything up on Tuesday.” Tuesday was slow, but a lift was also out of order. What is the best answer?',
+          q: 'Ronald says: “That route of yours held everything up on Tuesday.” Tuesday was slow, but a lift was also out of order. You want to be honest, without claiming more than you know. What is the best answer?',
           kind: 'best',
           hint: 'There are two things in his sentence. Which one is settled?',
           options: [
@@ -554,7 +554,7 @@ export default {
           why: 'The tone is sharp, but the question is right: the trial did cost more and you know why. So you just say it. Call it an assumption, and you deny something that is true. And nobody asked what the trial will bring.',
         },
         {
-          q: 'A team lead asks: “That board of yours has flopped already, hasn’t it?” Two of the three shifts use it, the night shift doesn’t. What do you say?',
+          q: 'A team lead asks: “That board of yours has flopped already, hasn’t it?” Two of the three shifts use it, the night shift doesn’t. You want to be honest about what goes wrong, and about what works. What do you say?',
           hint: 'Which part of “flopped” can you confirm?',
           options: [
             '“It hasn’t flopped. I don’t know where you got that from.”',
@@ -566,7 +566,7 @@ export default {
           why: 'First what is right, then a fact puts the picture straight. “It hasn’t flopped” repeats his word and grants nothing. “A bit more time” walks around the night shift.',
         },
         {
-          q: 'Ronald asks for his team: “You’re 28, aren’t you? What do you know about flowers?” You have come to measure how long the trolleys wait. What do you answer?',
+          q: 'Ronald asks for his team: “You’re 28, aren’t you? What do you know about flowers?” You have come to measure how long the trolleys wait. You want them to work with you later. What do you answer?',
           hint: 'What do you need him for, and what do you bring?',
           options: [
             '“My age doesn’t matter, I’ve done this more often than you think.”',
@@ -624,7 +624,7 @@ export default {
       title: '“I don’t know” in a full room',
       pre: [
         {
-          q: 'A full room at a water company. The manager asks why night use in West district is rising. You suspect a leak. What do you say?',
+          q: 'A full room at a water company. The manager asks why night use in West district is rising. You suspect a leak. That has not been investigated yet. What do you say?',
           hint: 'What did you measure, and what did you add to it yourself?',
           options: [
             '“It’s a leak, you can see that from the use at night.”',
@@ -732,7 +732,7 @@ export default {
           why: 'Only the readings were seen. A leak and the old pipes are explanations, and next week is an expectation. You can mention them, with “I think” in front.',
         },
         {
-          q: 'You are finding out why the West district uses so much water. Jaap asks in turn: where the leak is, how much water it is and how old the pipe is. You didn’t know the first two, and you don’t know the third. What do you say?',
+          q: 'You are finding out why the West district uses so much water. Jaap asks where the leak is, how much water it is and how old the pipe is. You don’t know any of the three. He should still believe you next week. What do you say to the third?',
           hint: 'What should the room be able to hold on to after this turn?',
           options: [
             '“That pipe is about forty years old, I should think.”',
@@ -768,7 +768,7 @@ export default {
           why: 'A day, something you can deliver, and the name of the person you need. The number of litres you don’t control. “As soon as there is news” has no day, so nobody knows when they may ask.',
         },
         {
-          q: 'You are looking into the water use in the West district. You have the meter readings, a suspicion of a leak and a test on Thursday. After three questions Heleen says: “So really you know nothing.” What do you say?',
+          q: 'You are looking into the water use in the West district. You have the meter readings, a suspicion of a leak and a test on Thursday. After three questions Heleen says: “So really you know nothing.” You want her to get a fair picture. What do you say?',
           hint: 'What does her sentence assume, and which part of it is true?',
           options: [
             '“West is using more, that much is certain. Where, I don’t know yet.”',

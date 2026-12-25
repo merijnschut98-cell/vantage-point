@@ -134,7 +134,7 @@ export default {
           why: 'A vote, a trial and a colour build on the cup. Asking who pays is fair, but it brakes. Stickers are a different idea with “yes, and” in front.',
         },
         {
-          q: 'After your “yes, and” Corrie says happily: “Great, I’ll tell my shift it’s on.” That isn’t yours to decide. What do you say?',
+          q: 'After your “yes, and” Corrie says happily: “Great, I’ll tell my shift it’s on.” That isn’t yours to decide. You want to be honest, and she should not lose her pleasure in the idea. What do you say?',
           hint: 'What did you say, and what did you not say?',
           options: [
             '“Yes, and do tell them that they get to choose.”',
@@ -345,7 +345,7 @@ export default {
           why: 'The problem is on the table and he gets to think along. “Are you quite sure” is a verdict with a question mark. Solving it yourself turns his idea into your job.',
         },
         {
-          q: 'A member of staff wants a fire pit at every field. The council has banned open fires on campsites this summer. What do you say?',
+          q: 'A member of staff wants a fire pit at every field. The council has banned open fires on campsites this summer. You want to be honest, and he should keep coming with ideas. What do you say?',
           hint: 'What can he do with each of these answers?',
           options: [
             '“Nice idea, I’ll put it to head office and we’ll see.”',
@@ -627,7 +627,7 @@ export default {
           why: 'If they talk over each other, taking turns helps. If someone doesn’t feel heard, you show that you are listening. If it goes round in circles, only some distance helps. And if someone threatens violence, the talk is over and safety comes first.',
         },
         {
-          q: 'You are driving to your holiday. On the back seat two children are fighting over the window. After five minutes it is about who started last year. What do you say?',
+          q: 'You are driving to your holiday. On the back seat two children are fighting over the window. After five minutes it is about who started last year. You want the quarrel to really stop. What do you say?',
           hint: 'Is anything new still coming out of this round?',
           options: [
             '“Who did start it last year, actually? Tell me.”',
@@ -805,7 +805,7 @@ export default {
           why: 'It has a day, an action of yours and when he gets an answer. You don’t promise a fast scanner, that is not yours. “One day” is throwing it out.',
         },
         {
-          q: 'Your meeting is about which crates leave the store first. Someone brought up something else, and you said it matters and when it will get its turn. Now it is quiet. What do you say?',
+          q: 'Your meeting is about which crates leave the store first. Someone brought up something else, and you said it matters and when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?',
           hint: 'Who speaks if you say nothing now?',
           options: [
             '“Right, then let’s just carry on with it again.”',
@@ -830,7 +830,7 @@ export default {
           why: 'He hears that it counts, when you will ask and what you are on now. Without a day the point is lost, without credit he feels cut off, and “let’s go on” gives nobody the turn.',
         },
         {
-          q: 'Your meeting is about the keys. You have just parked the broken printer: you will take it up with facilities on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” What is the best reaction?',
+          q: 'Your meeting is about the keys. You have just parked the broken printer: you will raise it with facilities on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard, but the keys must be settled today. What is the best reaction?',
           kind: 'best',
           hint: 'What is new in his second sentence?',
           options: [

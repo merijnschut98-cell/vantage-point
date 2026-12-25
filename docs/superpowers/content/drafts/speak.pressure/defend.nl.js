@@ -366,7 +366,7 @@ export default {
       title: 'Geef een punt toe',
       pre: [
         {
-          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Yvonne, hoofd van de ziekenhuiskeuken: “Dan weet ik de aantallen later.” Dat klopt, en je hebt er een oplossing voor. Wat doe je?',
+          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Yvonne, hoofd van de ziekenhuiskeuken: “Dan weet ik de aantallen later.” Dat klopt, en je hebt er een oplossing voor. Je wilt dat ze met je mee blijft denken. Wat doe je?',
           hint: 'Ze zegt iets waars. Wat gebeurt er met haar vertrouwen als je daaromheen praat?',
           options: [
             'Je zegt “klopt” en vertelt wat je daarvoor wilt regelen',
@@ -509,7 +509,7 @@ export default {
           why: 'Je hebt een week, dus je kunt het antwoord meenemen. Wacht je af en begint iemand erover, dan beslissen ze misschien voordat jij iets weet. Zeg je alleen dat het duurder kan zijn, dan maak je hun twijfel groter zonder antwoord.',
         },
         {
-          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Yvonne van de keuken zegt dat ze de aantallen dan later weet. Jij zei net: “Klopt, de keuken hoort de aantallen later.” Met welke zin eindig je het best?',
+          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Yvonne van de keuken zegt dat ze de aantallen dan later weet. Je zei al: “Dat klopt.” Je wilt dat ze vandaag ergens ja op kan zeggen. Met welke zin eindig je het best?',
           hint: 'Wat moet ze straks nog weten: haar punt, of iets anders?',
           options: [
             '“Die aantallen zijn dus iets waar we goed naar moeten kijken.”',
@@ -678,7 +678,7 @@ export default {
           why: 'Die drie kun je nakijken, en ze veranderen iets aan de reden voor je advies: er staat dan niemand voor nodig, of het lag niet aan bezoekers. Dat Ingrid het niet ziet zitten, zegt niets over de bak. En een “goed verhaal” is nog geen feit.',
         },
         {
-          q: 'Op zaterdag wordt veel oud karton afgekeurd. Jij adviseert om er dan iemand bij de bak te zetten. Regiomanager Ingrid zegt voor de derde keer: “Daar heb ik op zaterdag geen mensen voor.” Iets nieuws noemt ze niet. Wat doe je?',
+          q: 'Op zaterdag wordt veel oud karton afgekeurd, nog steeds. Jij adviseert om er dan iemand bij de bak te zetten. Regiomanager Ingrid zegt voor de derde keer: “Daar heb ik op zaterdag geen mensen voor.” Iets nieuws noemt ze niet. Je wilt samen verder komen. Wat doe je?',
           hint: 'Is er iets veranderd aan het probleem, of aan wat kan?',
           options: [
             'Toegeven: drie keer nee van de regiomanager is duidelijk genoeg',
