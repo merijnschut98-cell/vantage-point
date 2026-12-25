@@ -378,8 +378,8 @@ export default {
         {
           q: 'Een chipfabriek wil fijnere patronen op silicium zetten dan haar machine nu kan. Wat moet er vooral aan het licht veranderen?',
           hint: 'Wat bepaalt hoe dun een lijn kan zijn die je met licht tekent?',
-          options: ['Het licht op het silicium moet veel feller', 'De lichtgolven moeten korter worden', 'Het moet langer op het silicium schijnen', 'De golven van het licht moeten langer worden'],
-          answer: 'De lichtgolven moeten korter worden',
+          options: ['Het licht op het silicium moet veel feller', 'De golven van het licht moeten korter worden', 'Het moet langer op het silicium schijnen', 'De lichtgolven moeten langer worden'],
+          answer: 'De golven van het licht moeten korter worden',
           why: 'Een korte golf kan kleinere details tekenen. Feller of langer licht belicht sterker, maar maakt de lijnen niet fijner.',
         },
         {
@@ -575,11 +575,11 @@ export default {
           why: 'Alleen wie erbij was, ziet dat een punt ontbreekt of niet zo is afgesproken. Een tweede model was er niet bij, en bij veiligheid wil je niet wachten tot een ontvanger iets opvalt.',
         },
         {
-          q: 'In een overleg zegt iemand: “Een vraag aan AI kost precies 0,24 wattuur, wat je ook vraagt.” Wat klopt?',
-          hint: 'Wie mat het, en bij welk soort vraag?',
-          options: ['Het klopt, want de lengte van een opdracht maakt weinig uit voor de stroom', 'Het klopt niet, want dat is het jaarverbruik van de datacentra samen', 'Google mat dat voor eigen tekstvragen; zwaardere opdrachten kosten meer', 'Het klopt niet, want trainen kost stroom en een vraag stellen kost niets'],
-          answer: 'Google mat dat voor eigen tekstvragen; zwaardere opdrachten kosten meer',
-          why: 'Het getal is een middelste waarde van één bedrijf voor korte tekstvragen. Lange of ingewikkelde opdrachten vragen veel meer. Noem bij zo’n cijfer wie mat en wat.',
+          q: 'Google mat 0,24 wattuur voor een korte tekstvraag aan zijn chatbot. Je collega wil met dat getal uitrekenen hoeveel stroom het kost als jullie elke week lange rapporten door AI laten doorlichten. Wat klopt?',
+          hint: 'Vergelijk wat er gemeten is met wat jullie gaan doen.',
+          options: ['Die som klopt, want kort of lang, een opdracht kost evenveel', 'Die som valt te hoog uit, want een lang rapport is maar één vraag', 'Die som valt te laag uit, want lange opdrachten kosten veel meer', 'Die som slaat nergens op, want een vraag stellen kost geen stroom'],
+          answer: 'Die som valt te laag uit, want lange opdrachten kosten veel meer',
+          why: 'Het getal is een middelste waarde van één bedrijf voor korte tekstvragen. Lange of ingewikkelde opdrachten vragen veel meer. Kijk bij zo’n cijfer wie mat en wat.',
         },
       ],
       practice: [

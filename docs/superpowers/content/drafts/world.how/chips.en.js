@@ -378,8 +378,8 @@ export default {
         {
           q: 'A chip factory wants to put finer patterns on silicon than its machine can now. What mainly has to change about the light?',
           hint: 'What decides how thin a line drawn with light can be?',
-          options: ['The light on the silicon has to be much brighter', 'The light waves have to be shorter', 'It has to shine on the silicon for longer', 'The waves of the light have to be longer'],
-          answer: 'The light waves have to be shorter',
+          options: ['The light on the silicon has to be much brighter', 'The waves of the light have to be shorter', 'It has to shine on the silicon for longer', 'The light waves have to be longer'],
+          answer: 'The waves of the light have to be shorter',
           why: 'A short wave can draw smaller details. Brighter or longer light exposes more strongly, but does not make the lines finer.',
         },
         {
@@ -575,11 +575,11 @@ export default {
           why: 'Only someone who was there sees that a point is missing or was not agreed like that. A second model was not there, and with safety you do not want to wait until a recipient notices.',
         },
         {
-          q: 'In a meeting someone says: “A question to AI costs exactly 0.24 watt-hours, whatever you ask.” What is right?',
-          hint: 'Who measured it, and for what kind of question?',
-          options: ['It is right, because the length of a task hardly changes the power used', 'It is wrong, because that is the yearly use of data centres together', 'Google measured that for its own text questions; heavier tasks cost more', 'It is wrong, because training takes power and asking a question takes no power'],
-          answer: 'Google measured that for its own text questions; heavier tasks cost more',
-          why: 'The figure is one company’s middle value for short text questions. Long or complex tasks take far more. With a figure like this, say who measured it and what.',
+          q: 'Google measured 0.24 watt-hours for a short text question to its chatbot. Your colleague wants to use that figure to work out the power it takes if you have AI go through long reports every week. What is right?',
+          hint: 'Compare what was measured with what you are going to do.',
+          options: ['That sum is right, because short or long, a task costs the same', 'That sum comes out too high, because a long report is just one question', 'That sum comes out too low, because long tasks cost far more', 'That sum makes no sense, because asking a question takes no power'],
+          answer: 'That sum comes out too low, because long tasks cost far more',
+          why: 'The figure is one company’s middle value for short text questions. Long or complex tasks take far more. With a figure like this, check who measured it and what.',
         },
       ],
       practice: [
