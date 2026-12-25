@@ -177,6 +177,28 @@ Second round, with the four checks and a written proof per question (24 December
 | speak.talk | 136 | 13 | 13 | 1 |
 | speak.pressure | 128 | 30 | 30 | 7 |
 | speak.voice | 120 | 14 | 14 | 7 |
+| pm.close | 131 | 28 | 38 | 5 |
+| pm.agile | 112 | 59 | 75 | 21 |
+| pm.scaled | 119 | 109 | 114 | 6 |
+| pm.devops | 112 | 95 | 112 | 7 |
+| pm.itproject | 116 | 89 | 116 | 7 |
+| eng.safety | 138 | 60 | 64 | 21 |
+| eng.quality | 133 | 52 | 67 | 21 |
+| eng.flow | 133 | 65 | 74 | 10 |
+| eng.maintenance | 133 | 53 | 64 | 19 |
+| eng.improve | 116 | 72 | 80 | 16 |
+| eng.process | 117 | 34 | 43 | 36 |
+| eng.spc | 114 | 48 | 63 | 53 |
+| eng.reliability | 131 | 42 | 74 | 42 |
+| eng.machining | 202 | 61 | 91 | 52 |
+| eng.joining | 197 | 45 | 70 | 69 |
+| eng.moulding | 211 | 38 | 59 | 42 |
+| eng.lines | 201 | 27 | 51 | 40 |
+| eng.cost | 115 | 30 | 39 | 15 |
+| eng.drawings | 129 | 60 | 76 | 51 |
+| eng.mechanics | 126 | 48 | 59 | 38 |
+| perf.data | 128 | 24 | 41 | 18 |
+| world.money | 146 | 29 | 39 | 33 |
 
 After that a fresh reader read all of these again and repaired 64 (first five), 153 (consult to portfolio, of which 99 only the explanation), 62 (analyse to land) and 80 (Speaking). Weakest point in that reading: explanations that repeat the answer.
 
