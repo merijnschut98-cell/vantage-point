@@ -322,10 +322,10 @@ export default {
           why: 'Part of the heat is lost to the air. For MAG, the standard EN 1011-1 therefore uses 80 percent of the arc energy. With TIG even more is lost: there it is 60 percent.',
         },
         {
-          q: 'The welder slows from 400 to 200 mm per minute at the same volts and amps. What happens to the heat input?',
+          q: 'A welder moves along the seam half as fast: from 400 to 200 mm per minute. The current and the voltage stay the same. What happens to the heat each millimetre of weld gets?',
           options: ['It halves', 'It stays the same', 'It doubles', 'It goes up four times'],
           answer: 'It doubles',
-          why: 'Heat input is inversely proportional to travel speed: half as fast is twice the heat per mm.',
+          why: 'The arc gives as much heat per second, but stays twice as long at each millimetre. So the plate gets hotter and warps sooner. Welding slower looks careful, but is not better by itself.',
         },
         {
           q: 'A welder has to weld sheet just 1.5 mm thick, upright against a wall. The molten metal can sink through the sheet or run down. Which arc does he choose?',
@@ -977,7 +977,7 @@ export default {
             ['Stepper', 'Gives more current as the tip wears'],
             ['Tip dresser', 'Cuts the tip back into shape'],
           ],
-          why: 'Too little heat gives a small lens or stick weld, too much gives spatter and dents. The stepper compensates wear with more current and the dresser cuts the tip back into shape.',
+          why: 'Too little heat hardly melts the metal, too much makes it spurt out. Welding makes the copper tip flatter and flatter, and then the current spreads over a larger area. So the stepper gives more current, until the dresser shapes the tip again.',
         },
       ],
       situation: {
@@ -1376,7 +1376,7 @@ export default {
             'Which spots are critical, such as at belts and seats',
             'How often a gun is measured',
           ],
-          why: 'A plan decides which spots are critical, how often you measure per gun and what happens to a spot that is too small. You do not skip checks because the line is behind.',
+          why: 'You can break open only a small part, so you choose where to look: first the spots that have to protect someone. Each gun wears at its own pace, so you measure per gun. When the line is behind, people rush. That is when skipping a check is most dangerous.',
         },
       ],
       practice: [
@@ -1531,17 +1531,17 @@ export default {
           q: 'The weld window is the range of current in which a spot weld is big enough without spattering. A new coating makes it narrower. What does that mean? Select all that apply.',
           kind: 'all',
           options: [
-            'There is less margin against tip wear',
+            'There is less margin against wear of the copper welding tips',
             'There is more room to set the current high',
-            'There is less margin against poor fit-up',
+            'There is less margin against a gap between the sheets (poor fit-up)',
             'A small deviation reaches the edge of the window sooner',
           ],
           answers: [
-            'There is less margin against tip wear',
-            'There is less margin against poor fit-up',
+            'There is less margin against wear of the copper welding tips',
+            'There is less margin against a gap between the sheets (poor fit-up)',
             'A small deviation reaches the edge of the window sooner',
           ],
-          why: 'A narrow window means less margin against tip wear, poor fit-up and variation, so a deviation reaches the edge faster. You do not gain room to set the current high.',
+          why: 'With too little current the weld is too small, with too much it spatters. A narrow window means those two lie close together. A worn tip or a gap between the sheets is then enough to fall outside it. So check more often.',
         },
         {
           q: 'In spot welding the heat comes from the resistance between the two sheets. On zinc-coated steel a welder has to set more current than on bare steel. Why?',
@@ -1636,7 +1636,7 @@ export default {
             'Lack of fusion (weld not melted into the part)',
           ],
           answer: 'Lack of fusion (weld not melted into the part)',
-          why: 'The weld can look perfect while inside it never bonded to the base metal.',
+          why: 'With lack of fusion the weld metal lies on the plate as a smooth bead, but it is not attached to it. From outside all looks well, until a load comes on it. Spatter, discoloration and a groove you can at least see, so you can repair those.',
         },
       ],
       parts: [
@@ -1782,17 +1782,17 @@ export default {
           why: 'Only the designer knows how much force comes on the weld and what happens if it breaks. That is why the level is fixed beforehand. With a crane a break can cost lives, so B belongs there. The standard is ISO 5817.',
         },
         {
-          q: 'Lack of fusion mostly occurs on the night shift, since a new welding program started running. What is the best first proposal?',
+          q: 'In many welds of the night shift the weld metal is not properly attached to the plate. That began when the welding robots got a new program. What is the best first proposal?',
           kind: 'best',
           options: [
             'Send the night shift on a welding course',
-            'Compare the new program settings with the WPS',
+            'Compare the new settings with the tested welding recipe',
             'Lower the quality requirement for those night welds',
             'Add more welders to keep up with the repairs',
           ],
-          answer: 'Compare the new program settings with the WPS',
+          answer: 'Compare the new settings with the tested welding recipe',
           close: 'Send the night shift on a welding course',
-          why: 'The defects arrived together with the new program, so the settings are the first suspect. Comparing them with the WPS is quickly done. A course for the night shift is the best step only if the settings are right and the defects stay with a few welders.',
+          why: 'The defects arrived together with the new program, so you look there first. Comparing with the welding recipe (the WPS) is quickly done. A course for the night shift is the best step only if the settings are right and the defects stay with a few welders.',
         },
       ],
       practice: [
@@ -1949,15 +1949,15 @@ export default {
       said: 'What engineers say: “Is there a WPS, the welding recipe, for that joint, and is that welder qualified for vertical-up, welding upwards on an upright joint? Because the auditor will ask both.”',
       recall: [
         {
-          q: 'Why does destructive testing get much more expensive as there are more robots and shifts?',
+          q: 'A plant checks spot welds by pulling a part open now and then (a peel test). More robots and shifts are added. Why does that testing then get much more expensive?',
           options: [
-            'A peel test needs a more expensive probe than ultrasonic',
-            'Peel tests wear out the tips of the robot faster',
-            'A peel test has to be done by an outside lab',
-            'The tested part is destroyed and can no longer be sold',
+            'A peel test needs its own probe for a robot',
+            'The tips of the robot wear faster through a peel test',
+            'An outside lab has to carry out the peel test',
+            'The tested parts are broken and cannot be sold',
           ],
-          answer: 'The tested part is destroyed and can no longer be sold',
-          why: 'In a peel test the tested part is lost. The more robots and shifts there are, the more parts you sacrifice per day, and those costs add up.',
+          answer: 'The tested parts are broken and cannot be sold',
+          why: 'You test per robot and per shift. If more are added, you pull more good parts to pieces every day. That is why plants with large numbers often move to measuring with sound, because that leaves the part whole.',
         },
         {
           q: 'You are looking for a very fine crack that starts at the surface of a weld. The weld is in stainless steel that is not magnetic. Which method suits best?',
@@ -2267,15 +2267,15 @@ export default {
       title: 'Recurring weld defects, distortion and residual stress',
       pre: [
         {
-          q: 'Lack of fusion is spread over all welders, but almost only in vertical-up welds. Where do you look for the cause first?',
+          q: 'In many welds the weld metal is not properly attached to the plate. It happens with all welders, but almost only when they weld from bottom to top. Where do you look for the cause first?',
           options: [
-            'In the technique or WPS for that position',
-            'At one weak welder',
+            'In the technique or recipe for that position',
+            'At one weak welder in one of the shifts',
             'At the batch of wire from the wire supplier',
             'At the shielding gas supplier',
           ],
-          answer: 'In the technique or WPS for that position',
-          why: 'When the defect follows the position and not the person, the cause is in how that position is welded.',
+          answer: 'In the technique or recipe for that position',
+          why: 'If it were a welder, the wire or the gas, you would see the defect in other welds too. Now it follows the position. So look at how people weld upwards, and whether the recipe (the WPS) gives the right settings for that.',
         },
       ],
       parts: [
@@ -4127,7 +4127,7 @@ export default {
           why: 'A screw or bolt can be turned back out and leaves the parts whole. A bonded seam is one solid joint across the whole area and cannot be undone without damage.',
         },
         {
-          q: 'What helps against galvanic corrosion between aluminium and steel? Pick all correct answers.',
+          q: 'If aluminium touches steel and water gets to it, the aluminium soon corrodes (galvanic corrosion). What helps against that? Select all that apply.',
           kind: 'all',
           options: [
             'Pressing the metals directly against one another',
@@ -4139,7 +4139,7 @@ export default {
             'Putting an insulating adhesive layer between them',
             'Keeping the design dry and sealed',
           ],
-          why: 'An insulating layer and a dry, sealed design remove the moisture or the contact. A small aluminium rivet in a large steel sheet is precisely the worst case.',
+          why: 'Two things are needed: contact between the metals and moisture. Take one away and it stops. A small aluminium rivet in a large steel sheet is the worst case: all the attack then lands on that small piece.',
         },
         {
           q: 'A designer adds structural adhesive to a rivet joint for stiffness and sealing. Which costs does that bring besides the adhesive itself?',
@@ -4220,7 +4220,7 @@ export default {
       pre: [
         {
           lintOk: 'Much about robot cells is fixed by safety standards, so a rule sounds likely; the reason is time.',
-          q: 'Why do many robot welding cells have two stations?',
+          q: 'Many welding robots have a table with two places for a workpiece. Why are there two?',
           options: [
             'For two different welding processes at the same time',
             'Because the machinery standard requires two',
@@ -4228,7 +4228,7 @@ export default {
             'Loading one side while the robot welds the other',
           ],
           answer: 'Loading one side while the robot welds the other',
-          why: 'Then loading and welding happen at the same time, and the robot does not wait for the person.',
+          why: 'While the robot welds, the operator removes the finished part on the other side and puts the next one ready. Then the table turns. That way the robot does not wait for the person, and hardly the other way round either.',
         },
       ],
       parts: [
@@ -4302,7 +4302,7 @@ export default {
       said: 'What operators say: “I’m done loading before he’s done welding. In those minutes I do the finishing on the last frame.”',
       recall: [
         {
-          q: 'A cell with two stations welds longer per part than the operator needs to load. What sets the cycle time per part?',
+          q: 'A welding robot has two stations: the operator loads on one side while the robot welds on the other. Then the table turns. Welding takes longer than loading. How long does one part take?',
           options: [
             'The loading time minus the welding time of the cell',
             'The welding time plus the loading time of the operator',
@@ -4757,7 +4757,7 @@ export default {
             'Labour and machine time per metre',
           ],
           answer: 'Labour and machine time per metre',
-          why: 'Paid time per metre is arc time divided by the operating factor, and it weighs far more than wire or gas.',
+          why: 'A welder is paid by the hour, but the arc burns for only part of that hour. The rest is laying out, measuring and grinding. That is where most of the money goes. So cheaper wire saves little; keeping the arc burning more saves a lot.',
         },
         {
           q: 'A welding machine gets hot and has to cool now and then. Its plate says: 60% duty cycle at 300 amps. That percentage goes for a block of ten minutes. What does it mean?',
@@ -4946,15 +4946,15 @@ export default {
       said: 'What engineers say: “EXC3 isn’t just a stricter drawing. It’s 3834-2, an IWE behind the scenes and an auditor who goes through all your paperwork.”',
       recall: [
         {
-          q: 'A steel fabricator hires more welders. Why does the work of the welding coordinator grow with it?',
+          q: 'At a steel fabricator, the welding coordinator makes sure that welding follows the rules. More welders join. Why does that give him more work?',
           options: [
-            'Each welder certificate needs a regular confirmation',
-            'The coordinator has to carry out the welds',
-            'More welders require a higher execution class',
-            'The coordinator has to train the welders in the shift',
+            'He has to sign off their certificates regularly',
+            'He has to do the difficult welding himself',
+            'Stricter rules apply to more welders',
+            'He has to train the welders in the shift',
           ],
-          answer: 'Each welder certificate needs a regular confirmation',
-          why: 'The coordinator confirms the welders’ certificates at fixed intervals, so more welders means more signatures. Welding or training people is not part of that role.',
+          answer: 'He has to sign off their certificates regularly',
+          why: 'A welder may only make the welds his certificate covers. The coordinator confirms at fixed intervals that each welder still really does that work. Without that signature the certificate lapses. Welding or training people is not part of his role.',
         },
         {
           q: 'A fabricator wants to help build a stadium and picks a part of ISO 3834, the standard for welding quality. Which part sets the strictest requirements?',

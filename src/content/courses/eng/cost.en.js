@@ -235,7 +235,7 @@ export default {
             "Whether the machines were bought in the same year",
           ],
           answer: "What each rate includes, such as operator and tooling",
-          why: "A rate can include the operator, tooling or overhead, or leave them out, so equal numbers can mean different things.",
+          why: "If one plant’s €60 includes the operator and the other’s does not, the second is much more expensive than it looks. So first ask what is in it: people, tooling, energy, a share of the office. Only then does the number mean something.",
         },
       ],
       parts: [
@@ -411,7 +411,7 @@ export default {
               "The first months, when a new machine runs slower and stops more",
             ],
           ],
-          why: "Productive hours are the hours of real production, the residual value is what is left at the end, imputed interest is the return the tied-up money gives up, and the ramp-up is the slow start.",
+          why: "The price minus the residual value is what the machine really costs. Interest is added, because that money could have done something else. You divide the total by the productive hours. During ramp-up there are fewer, so an hour costs more then.",
         },
       ],
       situation: {
@@ -595,7 +595,7 @@ export default {
           why: "Busy-time surveys add up to 100%, so idle time gets loaded onto products. Practical capacity shows what is unused, and that cost is reported apart.",
         },
         {
-          q: "A plant spreads all overhead with one surcharge on labour hours. Which products typically look cheaper than they really are?",
+          q: "A plant spreads the cost of office, planning and setups (overhead) over its products. A product with many labour hours gets much overhead, a product with few hours gets little. Which products typically look cheaper than they really are?",
           options: [
             "High-volume standard products that run in very large batches",
             "Products with the most direct labour hours per part",
@@ -603,7 +603,7 @@ export default {
             "Low-volume specials with many setups, orders and changes",
           ],
           answer: "Low-volume specials with many setups, orders and changes",
-          why: "Specials cause much setup, purchasing and engineering work but get overhead only by their labour hours, so the high runners pay part of it.",
+          why: "A small batch needs its own order, its own setup and often a changed drawing. That work is as big for ten parts as for ten thousand. But ten parts have few labour hours, so they pay almost nothing of it. The large batches pay the rest.",
         },
         {
           q: "A factory spreads the costs of the office and changeovers over its products, by the work each product needs. This is called activity-based costing (ABC). Which signs show that the model is no longer any good? Select all that apply.",
@@ -781,7 +781,7 @@ export default {
       recall: [
         {
           hint: 'The percentage belongs to a fixed step in the number of units made. What is that step, and what is it a percentage of?',
-          q: "A product follows an 85% learning curve. What does the 85% tell you?",
+          q: "The more often a plant makes a product, the faster it gets. This product follows an 85% learning curve. What does the 85% tell you?",
           options: [
             "That 85% of the units come out without defects",
             "That the time per unit falls by 85% in the first year",
@@ -789,7 +789,7 @@ export default {
             "That the price falls to 85% when the volume doubles",
           ],
           answer: "That each doubling cuts the time per unit to 85%",
-          why: "The percentage is applied to the time per unit at each doubling of the total volume made so far.",
+          why: "If unit 100 still took 10 hours, unit 200 takes about 8.5 hours. For the next 15% you have to go to 400 units. So it goes fast at the start, and later you hardly notice it.",
         },
         {
           hint: 'Look at how you got from unit 100 to unit 200. Is the step from 200 to 400 the same kind of step?',
@@ -804,15 +804,15 @@ export default {
           why: "From 200 to 400 is another doubling, so you take 85% of the last time: 34 minutes. The gain in minutes gets smaller each time. This is called a learning curve, and you use it to discuss a lower price for large numbers.",
         },
         {
-          q: "Why ask a supplier to quote tooling separately from the piece price?",
+          q: "A supplier has to make special tooling for your part, such as a mould. Why do you ask for its price separately, and not in the piece price?",
           options: [
-            "So tool cost and ownership are clear, not hidden in the price",
+            "So that cost and ownership of the tooling are clear",
             "Because tooling becomes the customer’s property by itself after the first batch",
             "Because otherwise the supplier may not depreciate the tooling",
             "So the supplier can draw up the quote faster",
           ],
-          answer: "So tool cost and ownership are clear, not hidden in the price",
-          why: "Tool costs hidden in the piece price keep being paid after the tool is paid off, and ownership stays unclear.",
+          answer: "So that cost and ownership of the tooling are clear",
+          why: "If the mould is in the piece price, you go on paying after it has long been paid off. And if you want to move to another supplier, you get a row about who owns it. With a separate line you agree on that beforehand.",
         },
         {
           hint: 'The contract runs for years and the market price of steel or aluminium does not stand still. What must the clause take care of?',
@@ -1275,7 +1275,7 @@ export default {
             "The wear on the cutting tools used for that part",
           ],
           answer: "Allocated overhead for buildings and management",
-          why: "The building and management stay; their cost moves to the remaining products.",
+          why: "The building and the director do not get cheaper when one part leaves. Their cost is just spread over fewer products, which then look more expensive. So do not count it as a saving. Material, energy and tools you really stop using.",
         },
         {
           q: "A company keeps making a part in-house even though buying is somewhat cheaper. Which reason is a sound strategic one?",
@@ -1486,7 +1486,7 @@ export default {
             "It is a 25% margin on cost, so the margin on price is even higher",
           ],
           answer: "That is a mark-up on cost; the margin on the price comes out below 25%",
-          why: "A mark-up on cost and a margin on price are different numbers: the same profit is a smaller percentage of the price than of the cost.",
+          why: "Take a cost price of €100. With 25% added you ask €125, and the profit is €25. That is 25 out of 125, so 20% of the price. So always say what a percentage is of: of the cost or of the price.",
         },
         {
           q: "A new product may cost no more than the market price minus the margin wanted. The cost estimate is above that. What is that gap for the team?",
@@ -1512,7 +1512,7 @@ export default {
         },
         {
           hint: 'In this market you cannot ask more than others do. What does that mean for the order in which you work out price and cost?',
-          q: "A product team is going to design a new product for a market where the price is already roughly fixed. Where does target costing start?",
+          q: "A team is designing a new product for a market where the price is already roughly fixed. It uses target costing: designing towards a target for the cost. Where does that calculation start?",
           options: [
             "From the cost price, with the usual mark-up on top",
             "From the lowest quote a competitor has given",
@@ -1520,7 +1520,7 @@ export default {
             "From the variable cost, since fixed costs are there anyway",
           ],
           answer: "From the market price, minus the margin you need",
-          why: "Price minus required margin gives the allowable cost; design, process and suppliers then work to reach it.",
+          why: "Here the customer sets the price, so the cost has to adapt. What is left after the margin is what the product may cost. The team designs towards that. If you start from your own cost, you may end up at a price nobody pays.",
         },
         {
           q: "A factory sets the lowest price per order that still makes sense. What must the price cover at least in each of these situations?",
@@ -1548,7 +1548,7 @@ export default {
             "Using cost-plus on costs that include waste",
             "Starting from the market price and subtracting the margin",
             "Mixing up mark-up and margin in one spreadsheet",
-            "Asking which order and which capacity the floor is for",
+            "Asking which order and which capacity the lowest price is for",
             "Taking so many cheap orders that fixed costs are not covered",
           ],
           answers: [
@@ -1556,7 +1556,7 @@ export default {
             "Mixing up mark-up and margin in one spreadsheet",
             "Taking so many cheap orders that fixed costs are not covered",
           ],
-          why: "Cost-plus on waste, mixed-up percentages and pricing at contribution too often are the three mistakes. Starting from the market price and asking which floor applies are the right habits.",
+          why: "If you add profit on top of waste, you make the customer pay for the plant’s mistakes, and he goes elsewhere. A cheap order now and then is fine, but someone has to bring in the rent. Starting from the market and asking what the lowest price (the floor) is for are good habits.",
         },
       ],
       situation: {
@@ -1765,7 +1765,7 @@ export default {
               "A price per delivery",
             ],
           ],
-          why: "Each fix prices or reduces the thing that creates the cost: the order pattern, the rush, the deliveries.",
+          why: "That way the customer pays for the work he causes, or starts ordering differently. Both are fine. With one large order that he calls off in parts, you set up only once. A general price increase would hit the easy customers too.",
         },
         {
           q: "Which costs really disappear if you stop a product? Select all that apply.",
@@ -1928,15 +1928,15 @@ export default {
       said: "What a controller says: “Depreciation isn’t money going out. Show me the cash, year by year, and when it starts.”",
       recall: [
         {
-          q: "A new machine will be depreciated over ten years. In the investment case, how do you handle that depreciation?",
+          q: "A new machine will be depreciated over ten years. You work out whether it is worth its money. How do you handle that depreciation?",
           options: [
             "As cash going out yearly during the machine’s life",
             "As a saving the machine brings, next to the energy saved",
-            "As the machine’s price spread out, with cash in the later years",
+            "As spending in the later years, because the machine loses its value then",
             "Not as cash: it matters only through the tax it lowers",
           ],
           answer: "Not as cash: it matters only through the tax it lowers",
-          why: "Depreciation is a cost, not cash; the cash left when you paid. It touches the cash case only through the tax it lowers.",
+          why: "You pay for the machine once, when you buy it. The accountant spreads that amount over ten years, but no more money leaves. If you count depreciation as spending too, you pay twice. It does lower the profit on paper, and so the tax.",
         },
         {
           q: "In March a factory buys and pays for material for a product it sells in June. What do you see in March at the bank, and what in the profit and loss overview?",
@@ -2188,11 +2188,11 @@ export default {
             "The full amount, as you know it will arrive",
           ],
           answer: "About 83% of the amount, divided by 1.10 per year of waiting",
-          why: "Discounting divides by 1.10 for each year of waiting: two years out is about 83% of the amount today. The rate shrinks money received later; it does not grow it.",
+          why: "Check it: €8,300 that earns 10% a year from now is about €10,000 in two years. Taking 10% of the full amount off twice is slightly too strict, because the second year is about a smaller amount.",
         },
         {
           hint: 'Follow the money: what will the plant pay less next month than it does now?',
-          q: "A case claims “half a person freed per shift”. When is that a real cash saving?",
+          q: "An investment proposal says: “Half a job’s worth of work is freed per shift.” When does the plant really have money left over from that?",
           options: [
             "Always: freed time is worth its hourly rate in money",
             "Only if paid hours drop: someone leaves or overtime stops",
@@ -2200,7 +2200,7 @@ export default {
             "Only once the project has been approved by the board",
           ],
           answer: "Only if paid hours drop: someone leaves or overtime stops",
-          why: "Freed time costs the same until the payroll or the overtime bill changes, for example when someone leaves, fills a vacancy or stops working overtime.",
+          why: "If someone has a quieter day, they still get the same wage at the end of the month. Only when fewer hours are paid is money left over. That can also happen if they fill a vacancy, because then you need not hire anyone.",
         },
         {
           q: "A company wants a return of 8% a year. It uses that 8% to count all savings of a project back to today and takes off the investment. The result is above zero. What does the company know now?",
@@ -2214,14 +2214,14 @@ export default {
           why: "The required 8% is already in the counting back. What is still left is extra. The result is called the net present value (NPV). It does rest on estimates: if the saving disappoints, it can still fall below zero.",
         },
         {
-          q: "Which of these are failure modes in a capex request? Select all that apply.",
+          q: "A team asks for money for a new machine and shows what it will bring in. Which of these make the proposal look better than it is? Select all that apply.",
           kind: "all",
           options: [
             "Freed hours counted as a cash saving",
             "Listing maintenance and licences of the new equipment",
             "Using the best year’s volume for the whole life",
             "Starting at full savings, with no ramp-up",
-            "Showing a sensitivity table next to the NPV",
+            "Showing a table of what happens if things turn out worse",
             "Leaving new running costs out of the case",
           ],
           answers: [
@@ -2230,7 +2230,7 @@ export default {
             "Starting at full savings, with no ramp-up",
             "Leaving new running costs out of the case",
           ],
-          why: "Freed hours as cash, the best year’s volume, no ramp-up and missing running costs flatter the case. Listing running costs and showing a sensitivity table make it honest.",
+          why: "A new machine rarely runs well in the first months, and a top year does not come back each year. Freed hours are money only when less wage is paid. Including maintenance and showing what happens with setbacks makes a proposal more honest.",
         },
         {
           q: "An investment proposal for a machine names these three measures. What does each do or measure?",
@@ -2854,7 +2854,7 @@ export default {
             "€300,000 of cash comes free, once, as stock turns into money",
           ],
           answer: "€300,000 of cash comes free, once, as stock turns into money",
-          why: "The €300,000 drop in stock value is turned into cash once. It is not a lower cost, and it does not repeat in later years.",
+          why: "For a while you buy less than you use, and you keep that money. Next year you cannot shrink the same stock again, so it comes once. It is not profit: you have swapped a possession for cash.",
         },
         {
           q: "A factory has €1 million of stock, enough for 50 days of sales. Then it sells twice as much, and the stock stays at €1 million. How many days is that stock enough for now?",
@@ -2869,7 +2869,7 @@ export default {
         },
         {
           hint: 'Think what can happen to a part while it sits on the shelf year after year.',
-          q: "Which of these is part of the holding cost of a part in stock?",
+          q: "A part sits on the shelf for a long time. Leaving it there costs money each year: the holding cost. Which of these costs is part of that?",
           options: [
             "The purchase price paid to the supplier for the part",
             "Obsolescence, when the part becomes unsellable",
@@ -2877,10 +2877,10 @@ export default {
             "The profit margin on selling the part",
           ],
           answer: "Obsolescence, when the part becomes unsellable",
-          why: "Holding cost is what keeping the part costs per year: tied-up money, space, handling, damage and obsolescence. The purchase price, wages and margin are not costs of keeping it.",
+          why: "Ask which costs come because the part stays where it is. That is space, money tied up, damage, and the risk that nobody wants it any more. The purchase price and the wages you would have paid even if it had sold at once.",
         },
         {
-          q: "Stock halves. Which holding-cost item becomes a hard saving most directly?",
+          q: "A plant halves its stock. For which of these costs does that first mean that less money really goes out?",
           options: [
             "Floor space in the plant’s own hall, now standing empty",
             "The wage cost of the warehouse staff, who now have less stock to count",
@@ -2888,7 +2888,7 @@ export default {
             "The rent of an overflow warehouse that you give up",
           ],
           answer: "The rent of an overflow warehouse that you give up",
-          why: "Rent you stop paying is money no longer spent. Own floor space and freed staff time are capacity until you use or cut them.",
+          why: "If you give up the rent, there is one bill less. Empty space in your own hall and less counting are nice, but you pay for the hall and the people all the same. They bring something in only if you use them for something else.",
         },
         {
           q: "A team has reduced the stock and works out what that brings in. Which of these make the amount look too good? Select all that apply.",
@@ -2925,7 +2925,7 @@ export default {
               "Stock value divided by the cost of goods sold per day",
             ],
           ],
-          why: "Working capital is money tied up in running the business, holding cost is the yearly price of keeping stock, and days of inventory is how long the stock lasts.",
+          why: "All three say something different about the same pile. Working capital: how much money is tied up? Holding cost: what does it cost to leave the pile there? Days of stock: how long can you sell from it if nothing is added?",
         },
       ],
       situation: {
@@ -3137,7 +3137,7 @@ export default {
           why: "Express freight, overtime and scrapped material make money go out. Waiting, walking and searching mostly waste time, which is capacity until it is used or cut.",
         },
         {
-          q: "Match each cost of quality to an example.",
+          q: "A plant lists what it spends on quality: preventing errors, checking, and repairing errors. Which example goes with each kind of cost?",
           kind: "match",
           pairs: [
             [
@@ -3153,7 +3153,7 @@ export default {
               "Scrap, rework and sorting before shipping",
             ],
           ],
-          why: "Prevention and appraisal are the cost of good quality; internal failure is found before shipping and is part of the cost of poor quality.",
+          why: "The first two you pay to prevent or find errors, the third because it already went wrong. Internal means the customer notices nothing of it. A euro more on training often saves more than a euro of scrap.",
         },
         {
           q: "One machine decides how much the whole factory can make, and it does not stand still for a minute. A part is rejected there. The material and power are gone. What else does this reject cost?",
@@ -3549,7 +3549,7 @@ export default {
           why: "A euro of overtime can only be saved once. The shared €15,000 counts once, so claims of €40,000 and €25,000 give €50,000 combined.",
         },
         {
-          q: "During your scrap project the material price falls by 8%. How do you treat that in your saving?",
+          q: "Because of your project fewer parts are rejected, so you throw away less material. Meanwhile that material gets 8% cheaper. What do you do with that price drop in your saving?",
           options: [
             "Add it to your saving, since total costs fell",
             "Leave it out: it is a price variance for purchasing",
@@ -3557,7 +3557,7 @@ export default {
             "Split it between your project and purchasing",
           ],
           answer: "Leave it out: it is a price variance for purchasing",
-          why: "You value your rate change at today’s price; the price move itself is purchasing’s result.",
+          why: "Your project brings fewer kilos, not a lower price per kilo. So count the saved kilos at today’s price. If you count the drop too, it is in the books twice: with you and with purchasing.",
         },
         {
           q: "A project claims a saving on the plant’s costs. What convinces a controller most that such a saving is real?",

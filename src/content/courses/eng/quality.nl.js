@@ -346,7 +346,7 @@ export default {
           why: "Je kiest het middel bij de vraag. Voor een grove maat is een schuifmaat snel genoeg, voor een fijne maat heb je een micrometer nodig. Een kaliber is het snelst, maar je ziet niet of je langzaam wegdrijft. De meetmachine is voor vorm en plaats.",
         },
         {
-          q: "Een digitale meter toont vier cijfers achter de komma, maar zit er 0,02 mm naast. Wat is dat?",
+          q: "Een digitale meter toont vier cijfers achter de komma. Toch zit elke uitkomst er 0,02 mm naast. Hoe noem je zo’n meter?",
           options: [
             "Fijne resolutie, maar slechte nauwkeurigheid",
             "Grove resolutie, maar goede nauwkeurigheid",
@@ -354,7 +354,7 @@ export default {
             "Een meetfout van de vuistregel van tien",
           ],
           answer: "Fijne resolutie, maar slechte nauwkeurigheid",
-          why: "Resolutie is hoe fijn je afleest, nauwkeurigheid hoe dicht je bij de echte waarde zit. Veel cijfers garanderen het tweede niet.",
+          why: "Resolutie is hoe fijn je kunt aflezen, nauwkeurigheid hoe dicht je bij de echte waarde zit. Veel cijfers ogen betrouwbaar, maar de meter kan evengoed scheef staan. Dat merk je pas als je een blokje meet waarvan je de maat kent.",
         },
         {
           q: "Bij de jaarlijkse kalibratie blijkt een boringmeter 0,008 mm verkeerd te meten. Wat eist ISO 9001 dan, naast het afstellen?",
@@ -404,7 +404,7 @@ export default {
             "Vergelijken met een referentie, zoals een eindmaat",
             "Een keten die terug te voeren is tot een nationale of internationale standaard",
           ],
-          why: "Kalibratie vergelijkt met een bekende referentie, via een herleidbare keten. Naar eigen smaak bijstellen of nooit controleren is geen kalibratie.",
+          why: "Je meet iets waarvan je de maat zeker weet en kijkt hoeveel je meter ernaast zit. Die zekerheid komt van een keten: het blokje is zelf vergeleken met een beter exemplaar, tot aan de landelijke standaard. Bijstellen op gevoel maakt het alleen maar onzekerder.",
         },
       ],
       situation: {
@@ -580,7 +580,7 @@ export default {
             "Ze liggen tussen twee evenwijdige vlakken op 0,05 mm afstand",
           ],
           answer: "Ze liggen tussen twee evenwijdige vlakken op 0,05 mm afstand",
-          why: "Vlakheid is een vormtolerantie zonder referentie: hoeveel het vlak mag golven, niet hoe het staat.",
+          why: "Denk aan twee glasplaten, 0,05 mm uit elkaar. Alle bulten en kuilen moeten daartussen passen. Het hele vlak mag wel scheef staan: dat regel je met een andere eis, die een referentie nodig heeft.",
         },
         {
           q: "Een gat mag 12,0 tot 12,3 mm zijn. Op zijn kleinst mag het hart Ø0,1 afwijken. Is het gat groter, dan heeft de bout meer ruimte en komt dat verschil erbij. Dit gat is 12,2 mm. Hoeveel mag het hart afwijken?",
@@ -994,7 +994,7 @@ export default {
       said: "Wat engineers zeggen: “Dat is gewoon de normale spreiding, niet aankomen. Maar die sprong op maandagochtend, daar is iets. Wat is er veranderd?”",
       recall: [
         {
-          q: "Een operator zegt dat zijn proces gemiddeld 10,00 mm is met een σ van 0,01 mm. Wat zegt die σ over het proces?",
+          q: "Een operator zegt dat zijn delen gemiddeld 10,00 mm zijn, met een standaardafwijking (σ, sigma) van 0,01 mm. Wat zegt die σ over het proces?",
           options: [
             "De typische afstand van een deel tot het gemiddelde",
             "Het aantal delen dat buiten de specgrenzen valt",
@@ -1005,11 +1005,11 @@ export default {
           why: "σ zegt hoe breed het proces spreidt rond het gemiddelde. Het gemiddelde zelf zegt waar het proces zit; σ zegt niets over de grenzen op de tekening.",
         },
         {
-          q: "Een proces volgt een normale verdeling. Welk deel van de onderdelen valt dan ongeveer binnen ±3σ van het gemiddelde?",
+          q: "De maten van een onderdeel vormen een klokvorm (een normale verdeling). Hoeveel van de delen liggen dan hooguit drie standaardafwijkingen (3σ) van het gemiddelde?",
           hint: 'Teken de klokvorm en zet streepjes op 1, 2 en 3 sigma. Hoeveel van de staarten zie je nog voorbij de buitenste streep?',
           options: ["Zo’n 68%", "Zo’n 95%", "Zo’n 99,7%", "Zo’n 50%"],
           answer: "Zo’n 99,7%",
-          why: "68% valt binnen 1σ, 95% binnen 2σ en 99,7% binnen 3σ. Hoe breder de band, hoe meer delen erin vallen.",
+          why: "Binnen 1σ ligt 68%, binnen 2σ 95% en binnen 3σ 99,7%. Er vallen dus maar drie van de duizend delen buiten. Zie je toch zo’n deel, dan is er waarschijnlijk iets veranderd.",
         },
         {
           q: "Een proces draait stabiel, met kleine verschillen tussen de delen. Een operator stelt na elk onderdeel de machine bij op basis van de laatste meting. Wat gebeurt er?",
@@ -1721,7 +1721,7 @@ export default {
             ["Goed-in-één-keer", "Deel van de producten dat een stap zonder herstel doorloopt"],
             ["Verborgen fabriekje", "Herstelwerk dat in geen eindcijfer zichtbaar is"],
           ],
-          why: "Het sigma-niveau meet de ruimte, DPMO telt fouten per kans, FPY kijkt naar één stap en het verborgen fabriekje is het herstel dat het eindcijfer niet laat zien.",
+          why: "Goed-in-één-keer kijkt naar één stap: wat er direct goed uitkomt. Wat hersteld moest worden, telt daar niet mee. Aan het eind van de lijn lijkt alles goed, maar dat herstel kostte wel uren. Daarom heet het een verborgen fabriekje.",
         },
       ],
       situation: {
@@ -1918,7 +1918,7 @@ export default {
             "Het doel voor de hele fabriek aanscherpen",
           ],
           answer: "Vragen om de cijfers per dag of per ploeg",
-          why: "Een maandgemiddelde verbergt of het in het systeem zit of in een gebeurtenis. Per dag of ploeg zie je dat.",
+          why: "3% kan elke dag 3% zijn, of bijna niets met één heel slechte dag. Dat vraagt om een heel andere aanpak. Vergelijken met vorige maand is nuttig als je wilt weten of het beter gaat, maar het laat niet zien waar je moet zoeken.",
         },
         {
           q: "De afkeur per dag blijft dagenlang laag en springt halverwege de week omhoog en blijft daar. Waar zoek je de oorzaak?",
@@ -1929,7 +1929,7 @@ export default {
             "In de mediaan, die verkeerd is berekend in het systeem",
           ],
           answer: "In een gebeurtenis rond die sprong, zoals een wissel",
-          why: "Een sprong op een bepaald moment wijst op een gebeurtenis, niet op de gewone ruis van het systeem.",
+          why: "Gewone schommelingen gaan op en neer. Hier wordt het in één keer slechter en blijft het zo. Er is dus iets veranderd: een ander gereedschap, een nieuwe rol materiaal, een instelling. Vraag de ploeg wat er die dag gebeurde.",
         },
       ],
       practice: [
@@ -2187,7 +2187,7 @@ export default {
             ["Range (R)", "Grootste min kleinste in de steekproef"],
             ["Reactieplan", "Wat je doet en wie je belt bij een signaal"],
           ],
-          why: "Regelgrenzen komen uit het proces, specgrenzen uit de klant, R uit de steekproef en het reactieplan zegt wat er na een signaal gebeurt.",
+          why: "Haal de eerste twee niet door elkaar. Een proces kan rustig binnen zijn eigen grenzen draaien en toch delen maken die de klant niet wil. En andersom: een punt buiten de regelgrens kan nog een goed deel zijn, maar er is wel iets veranderd.",
         },
       ],
       situation: {
@@ -2577,7 +2577,7 @@ export default {
             "Extra regels alleen gebruiken waar een kleine verschuiving telt",
             "Minder kaarten, voor kenmerken die de klant raken",
           ],
-          why: "Extra regels alleen waar een kleine verschuiving telt en minder kaarten, gekozen op het belang, verminderen loos alarm. Strengere regels overal, verruimde grenzen en wekelijks herberekenen verhogen de kans op loos alarm of missen echte signalen.",
+          why: "Elke extra regel gaat ook weleens af door toeval. Heb je er veel, op veel kaarten, dan hoort niemand het echte alarm nog. Ruime grenzen geven ook rust, maar dan mis je wat er echt verandert. Grenzen die wekelijks meeschuiven, verbergen een langzame verslechtering.",
         },
         {
           q: "Bij het opstarten van een machine meet je een paar delen. Je werkt met kleuren: bij groen ga je door, bij geel let je op, bij rood stop je. Waar ligt groen?",
@@ -2774,7 +2774,7 @@ export default {
             "Apart zetten en duidelijk markeren",
           ],
           answer: "Apart zetten en duidelijk markeren",
-          why: "Het deel moet stoppen met bewegen: apart en duidelijk gemarkeerd, zodat niemand het verder stuurt.",
+          why: "Een fout deel ziet er vaak uit als een goed deel. Ligt het los bij de machine, dan pakt iemand het zo mee. Op een vaste plek met een label kan dat niet. Wat ermee gebeurt, beslis je daarna, met een rapport erbij.",
         },
         {
           q: "Een fout is ontdekt en niemand kent de oorzaak. Wat is het doel van de inperking die je meteen start?",
@@ -2786,7 +2786,7 @@ export default {
             "Het afwijkingsrapport netjes invullen",
           ],
           answer: "De klant beschermen zolang de oorzaak onbekend is",
-          why: "Inperking is snel en tijdelijk: verdachte delen veiligstellen en sorteren. De oorzaak zoek je daarna.",
+          why: "Een oorzaak zoeken kan weken duren, en al die tijd kunnen er foute delen naar de klant. Daarom houd je verdachte delen eerst vast en sorteer je ze. Dat lost niets op, maar het geeft je de tijd om goed te zoeken.",
         },
         {
           q: "Welke gegevens horen in een afwijkingsrapport? Kies alle juiste antwoorden.",
@@ -3062,7 +3062,7 @@ export default {
             "AP geeft de uitkomst hoog, midden of laag",
             "AP kijkt eerst naar de ernst",
           ],
-          why: "De RPN geeft verschillende risico’s hetzelfde getal. AP geeft hoog, midden of laag uit een tabel die eerst naar de ernst kijkt. AP is niet dezelfde berekening en een lage RPN maakt een ernstig risico niet veilig.",
+          why: "De RPN is ernst × kans × detectie. Iets dodelijks dat zelden gebeurt, kan zo hetzelfde getal krijgen als een krasje dat vaak voorkomt. AP leest de uitkomst af uit een tabel, en daarin weegt ernst het zwaarst. Een dodelijk risico verdwijnt dan niet onderaan de lijst.",
         },
         {
           q: "Een fout krijgt drie scores van 1 tot 10: ernst 9, kans 3 en detectie 8. Een hoge detectiescore betekent dat je de fout makkelijk mist. Nu kijkt alleen iemand met het oog. Wat is de beste volgende stap?",
@@ -3262,7 +3262,7 @@ export default {
             "De omzet en betaalafspraken van de leverancier",
           ],
           answer: "Het meetmiddel, de steekproef en het reactieplan",
-          why: "Een control plan zegt wat je controleert, met welk meetmiddel, hoe vaak, door wie, en wat je doet als het misgaat.",
+          why: "Een operator moet met die ene regel zelf verder kunnen: waarmee meet ik, hoeveel stuks en hoe vaak, en wat doe ik als het fout is? Prijzen en afspraken met de leverancier staan ergens anders, want daar kun je niet mee meten.",
         },
         {
           q: "Voordat een leverancier in serie mag leveren, dient hij een PPAP in: tekening, risicoanalyse (FMEA), controleplan en capability-studies. Wat moet dat pakket vooral aantonen?",
@@ -3299,7 +3299,7 @@ export default {
             "Het meetmiddel accepteren, het leest immers fijn af",
           ],
           answer: "Een fijner meetmiddel kiezen: resolutie te grof",
-          why: "Een tiende van 0,10 mm is 0,01 mm. Een meetmiddel van 0,05 mm is veel te grof; middelen maakt de afleesstap niet fijner.",
+          why: "De vuistregel: lees af op een tiende van de tolerantie, hier 0,01 mm. Met stappen van 0,05 mm zie je maar twee stapjes in het hele veld. Herhalen en middelen helpt als metingen toevallig schommelen, maar het maakt de stappen niet kleiner.",
         },
       ],
       practice: [
