@@ -1331,3 +1331,29 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Cold second reading: eleven Projects tests, strict first reading of run, plan, intake, analyse | opus | 63 | 39m | 304k | 94 changed; last reader does the 75 rewritten and five more banks |
 | 2026-12-24 | Fresh reader: lesson questions of analyse, approach, measure, formats, land | opus | - | - | - | 62 of 600 repaired; merged in next-812 |
 | 2026-12-24 | Fresh reader: lesson questions of consult, negotiate, outside, perform, portfolio | opus | 64 | 36m | 269k | 54 questions + 99 explanations repaired; two lesson errors found, fixed by integrator |
+| 2026-12-24 | Clear questions: seven Engineering test banks (moulding to industry40) | opus | - | - | - | 254 of 302 changed (130 unclear); fresh reader next |
+| 2026-12-24 | Last reading: Projects tests (measure, approach, formats, land, close strict; 72 rewritten items cold) | opus | - | - | - | 65 repaired, 72 of 72 rewritten items clear; merged in next-813 |
+| 2026-12-24 | Fresh reader: seven Engineering test banks (moulding to industry40) | opus | 55 | 28m | 242k | 27 of 302 repaired, two wrong keys from the rewrite found and fixed; merged in next-813 |
+| 2026-12-24 | Second round: lesson questions of close, agile, scaled, devops, itproject | opus | 81 | 54m | 233k | 450 of 590 rewritten (380 unclear); fresh reader next |
+| 2026-12-24 | Second round: lesson questions of moulding, lines, cost, drawings, mechanics | opus | - | - | - | 284 of 782 changed (203 unclear); fresh reader next |
+| 2026-12-24 | Second round: lesson questions of process, spc, reliability, machining, joining | opus | - | - | - | 341 of 761 changed (230 unclear); fresh reader next |
+| 2026-12-24 | Second round: lesson questions of safety, quality, flow, maintenance, improve | opus | 53 | 44m | 231k | 349 of 653 changed (302 unclear); fresh reader next |
+| 2026-12-24 | Fresh reader: devops, itproject, scaled, agile, close lesson questions | opus | - | - | - | 46 of 590 repaired, one wrong key found; merged in next-813 |
+| 2026-12-24 | Fresh reader: safety, improve, quality, flow, maintenance lesson questions | opus | 71 | 20m | 169k | 87 of 653 repaired; permit order corrected with HSE sources; merged in next-813 |
+| 2026-12-24 | Fresh reader: drawings, mechanics, cost, moulding, lines lesson questions | opus | - | - | - | 186 of 782 repaired; options that differed between Dutch and English found; merged in next-813 |
+| 2026-12-24 | Second round: lesson questions of Data and Money | opus | - | - | - | 80 of 274 changed (53 unclear); fresh reader next |
+| 2026-12-24 | Clear questions: last seven test banks (five grid banks, data, money) | opus | - | - | - | 219 of 287 changed; fresh reader next |
+| 2026-12-24 | Second round: lesson questions of itbasics, ot, cyber, industry40, fluids, power | opus | - | - | - | 263 of 716 changed (147 unclear); fresh reader next |
+| 2026-12-24 | Compare Dutch and English questions, Projects and Speaking | sonnet | - | - | - | 45 English texts repaired, no wrong key; only two modules read in full, rest screened by script |
+| 2026-12-24 | Build: 'Heb je het gebruikt?' in cards (step 5) | sonnet | - | - | - | built with 8 new tests; opus review next (stored data, shared card run) |
+| 2026-12-24 | Fresh reader: Data and Money lesson questions | opus | 60 | 15m | 169k | 51 of 274 repaired, facts checked with sources; merged in next-813 |
+| 2026-12-24 | Fresh reader: spc, reliability, machining, process, joining lesson questions | opus | - | - | - | 252 of 761 repaired, one wrong key, ISO 14253-1 card corrected; merged in next-813 |
+| 2026-12-25 | Source of the retired film on five safety rules corrected (tester before and after) | sonnet | - | - | - | film is not in the app since 6 Dec, nothing to upload |
+| 2026-12-25 | Read eleven modules (Speaking + six Projects) in Dutch beside English | sonnet | - | - | - | 2,082 read, 12 English texts repaired, no wrong key |
+| 2026-12-25 | Read twelve Projects modules in Dutch beside English | sonnet | - | - | - | 1,890 read, 17 repaired, no wrong key |
+| 2026-12-25 | Fresh reader: last seven test banks | opus | - | - | - | 38 of 287 repaired; proof of a dead cable and acetylene urgency corrected with sources; merged in next-813 |
+| 2026-12-25 | Read ten Engineering modules in Dutch beside English | sonnet | - | - | - | 1,836 read, 24 repaired, no wrong key |
+| 2026-12-25 | Read five grid modules in Dutch beside English | sonnet | - | - | - | 761 read, 11 English texts repaired, no wrong key |
+| 2026-12-25 | Cold sample of 200 questions (seed 20261225) on 813 | opus | - | - | - | 178 clear, 16 second reading, 7 vague; short questions without a scene are worst; repairs in clear3-* |
+| 2026-12-25 | Fresh reader: fluids, power, industry40, ot, cyber, itbasics lesson questions | opus | - | - | - | 204 of 716 repaired; NIS2 director fine, oil temperature, NPSH margin corrected |
+| 2026-12-25 | Review of 'Did you use it?' in cards | opus | - | - | - | nine points repaired, among them an answer and note from two devices; merged in next-813 |
