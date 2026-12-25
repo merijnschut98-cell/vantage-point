@@ -255,7 +255,7 @@ export default {
         },
         {
           q: 'Een fabriek heeft honderd dezelfde printplaten in haar machines. Nieuwe gaan even vaak stuk als oude: het is toeval. De chef wil ze voortaan elk jaar vervangen. Wat zeg je?',
-          options: ['Doe het nog vaker, dan gaat er minder stuk', 'Het helpt niet: een nieuwe gaat net zo makkelijk stuk', 'Het hoeft niet: een storing in een machine zie je ruim vooraf', 'Wacht tot de machine bijna versleten is, en vervang ze dan'],
+          options: ['Doe het nog vaker, dan gaat er minder stuk', 'Het helpt niet: een nieuwe gaat net zo makkelijk stuk', 'Het hoeft niet: een storing in een machine zie je ruim vooraf', 'Doe het pas vlak voor het einde van hun levensduur'],
           answer: 'Het helpt niet: een nieuwe gaat net zo makkelijk stuk',
           why: 'Je haalt een goede printplaat weg en zet er een terug met precies dezelfde kans. Dat kost geld en levert niets op. Vervangen op leeftijd werkt pas als een onderdeel slijt. Hier houd je beter een reserve op voorraad.',
         },
