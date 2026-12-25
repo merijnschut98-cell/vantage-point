@@ -1206,15 +1206,15 @@ export default {
       "said": "Wat engineers zeggen: “Je hebt vier holtes in één subgroep. Je R-kaart meet gewoon de matrijs.”",
       "recall": [
         {
-          "q": "Je neemt elke dag 200 onderdelen en telt hoeveel er fout zijn. Welke regelkaart past?",
+          "q": "Elke dag pak je 200 schroeven en tel je hoeveel er fout zijn. Op welke regelkaart zet je dat aantal?",
           "options": [
-            "np-kaart: het aantal foute stuks in een vaste steekproef",
-            "c-kaart: het aantal defecten op één onderdeel",
-            "I-MR-kaart: één gemeten waarde per keer",
-            "X-gemiddelde en S-kaart: het gemiddelde van een groepje metingen"
+            "De kaart voor foute stuks in een vaste steekproef (np)",
+            "De kaart voor het aantal fouten op één stuk (c)",
+            "De kaart voor één gemeten waarde per keer (I-MR)",
+            "De kaart voor het gemiddelde van een groepje metingen (X-bar en S)"
           ],
-          "answer": "np-kaart: het aantal foute stuks in een vaste steekproef",
-          "why": "Je telt foute stuks en de steekproef is altijd 200, dus de aantallen zijn direct te vergelijken. Zou de steekproef wisselen, dan heb je het percentage nodig: de p-kaart. Kaarten voor gemiddelden vragen een gemeten maat, en die heb je hier niet."
+          "answer": "De kaart voor foute stuks in een vaste steekproef (np)",
+          "why": "Je keurt een schroef goed of fout, en de steekproef is steeds 200. Dan kun je de aantallen direct vergelijken. Pak je de ene dag 150 en de andere 300, dan heb je het percentage nodig: de p-kaart. Tel je meerdere foutjes op één stuk, dan de c-kaart."
         },
         {
           "q": "Je telt hoeveel krassen er op elk gelakt paneel zitten. Alle panelen zijn even groot. Welke regelkaart past?",
@@ -1496,27 +1496,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "Voor kleine verschuivingen bestaan andere kaarten dan de gewone regelkaart. Wat is elk van deze begrippen daarbij?",
+          "q": "Een vulmachine gaat heel langzaam iets te veel vullen. Er zijn regelkaarten die zo’n kleine verandering sneller merken. Wat betekent elk woord daarbij?",
           "kind": "match",
           "pairs": [
             [
               "ARL",
-              "Hoeveel punten het gemiddeld duurt tot een signaal"
+              "Hoeveel punten het gemiddeld duurt tot het alarm afgaat"
             ],
             [
               "CUSUM",
-              "Een som van afwijkingen van het doel"
+              "Een kaart die de afwijkingen van het doel bij elkaar optelt"
             ],
             [
               "EWMA",
-              "Een gewogen gemiddelde waarin oude waarden vervagen"
+              "Een kaart waarin oude metingen steeds minder meetellen"
             ],
             [
               "Wegingsfactor",
-              "Hoeveel elke nieuwe waarde telt"
+              "Hoe zwaar de nieuwste meting meetelt"
             ]
           ],
-          "why": "CUSUM en EWMA onthouden eerdere punten en vinden daarom kleine verschuivingen eerder. Met de ARL vergelijk je kaarten: een lage ARL na een verandering betekent snel een signaal. Een kleine wegingsfactor geeft een lang geheugen."
+          "why": "CUSUM en EWMA onthouden eerdere punten. Veel kleine afwijkingen naar dezelfde kant tellen dan samen op, terwijl een gewone kaart elk punt los bekijkt. Met de ARL vergelijk je kaarten: hoe lager na een verandering, hoe sneller het alarm. Een kleine wegingsfactor geeft een lang geheugen."
         }
       ],
       "situation": {
@@ -2374,24 +2374,24 @@ export default {
       ],
       "practice": [
         {
-          "q": "Niet alle meetdata hebben de vorm van een klokkromme. Wat hoort bij elk begrip?",
+          "q": "Een reparatie duurt meestal een uur, maar soms een hele dag. Zulke cijfers vormen geen klokkromme. Wat betekent elk begrip dat je dan tegenkomt?",
           "kind": "match",
           "pairs": [
             [
               "Lognormaal of Weibull",
-              "Vormen met een lange staart"
+              "Vormen met een lange staart naar één kant"
             ],
             [
               "Percentielmethode",
-              "Spreiding tussen het 0,135%- en het 99,865%-punt"
+              "De spreiding nemen tussen het 0,135%-punt en het 99,865%-punt"
             ],
             [
               "Kansplot",
-              "Een rechte lijn betekent een goede fit"
+              "Een grafiek waarin een rechte lijn zegt dat de gekozen vorm past"
             ],
             [
               "Eenzijdige specificatie",
-              "Eén grens, bijvoorbeeld alleen een bovengrens"
+              "Er is één grens, bijvoorbeeld een maximum zonder minimum"
             ]
           ],
           "why": "Heeft je data een lange staart, dan voorspelt een klokkromme de afkeur verkeerd. Je kiest een vorm die wel past en controleert dat met een kansplot. Of je neemt de percentielen, want die werken bij elke vorm."
@@ -2621,24 +2621,24 @@ export default {
       ],
       "practice": [
         {
-          "q": "In de eisen van klanten over capability kom je deze begrippen tegen. Wat betekent elk?",
+          "q": "Een autofabrikant wil bewijs dat jouw proces binnen de grenzen blijft. Wat betekent elk begrip uit zijn eisen?",
           "kind": "match",
           "pairs": [
             [
               "Bijzonder kenmerk",
-              "Aangemerkt omdat het veiligheid, wetgeving of functie raakt"
+              "Een maat die de veiligheid, de wet of de werking raakt"
             ],
             [
               "1,5-sigmaverschuiving",
-              "De aangenomen verschuiving van het gemiddelde op lange termijn"
+              "De afspraak dat het gemiddelde op lange termijn wat wegschuift"
             ],
             [
               "Tijdsafhankelijk model",
-              "Voor een proces waarvan het gemiddelde bewust beweegt"
+              "Voor een proces waarvan het gemiddelde bewust meeloopt, zoals bij slijtage"
             ],
             [
               "Cpm",
-              "Een index die ook de afstand tot het doel bestraft"
+              "Een getal dat ook daalt als je naast het doel draait"
             ]
           ],
           "why": "Gaat het mis bij een bijzonder kenmerk, dan raakt dat de veiligheid of de wet, dus daar vraagt de klant het meeste bewijs. De 1,5 sigma is een afspraak en geen meting. Cpm daalt als je naast het doel draait, ook zonder afkeur."
@@ -3005,15 +3005,15 @@ export default {
           "why": "Een misser is toeval: de volgende knikker valt weer anders. Verzet je de trechter, dan komt het toeval van de vorige worp bovenop dat van de nieuwe. De standaardafwijking wordt zo’n 41% groter. Hetzelfde gebeurt als je een machine na elk stuk bijstelt."
         },
         {
-          "q": "Wanneer moet een operator een stabiel proces bijstellen?",
+          "q": "Een draaibank maakt assen en de regelkaart is rustig. Wanneer hoort de operator de machine bij te stellen?",
           "options": [
-            "Zodra een onderdeel van nominaal afwijkt, zodat de maat op doel blijft",
-            "Bij een signaal op de kaart, of via geplande slijtagecompensatie",
-            "Pas als de klant over het proces klaagt",
-            "Bij de ploegwissel, hoe de kaart er ook uitziet"
+            "Zodra één as een maat heeft die iets afwijkt van het gemiddelde",
+            "Bij een alarm, of volgens plan bij slijtage",
+            "Als de klant klaagt over afwijkende assen",
+            "Bij de ploegwissel, voor zekerheid over de assen"
           ],
-          "answer": "Bij een signaal op de kaart, of via geplande slijtagecompensatie",
-          "why": "Zonder signaal schommelt het proces alleen door toeval, en bijstellen maakt dat erger. Een signaal wijst op een echte verandering. Slijtage is geen toeval maar een bekend verloop: weet je dat de maat per honderd stuks iets oploopt, dan mag je dat volgens plan corrigeren."
+          "answer": "Bij een alarm, of volgens plan bij slijtage",
+          "why": "Op een rustige kaart is het verschil tussen assen toeval. Stel je na één as bij, dan jaag je het toeval na en wordt de spreiding groter. Een alarm wijst op een echte verandering. En weet je dat de beitel per honderd assen iets slijt, dan mag je dat volgens plan corrigeren."
         },
         {
           "q": "Een punt op de regelkaart valt buiten de grenzen. Je controleert elk uur, en het vorige punt was goed. Wat doe je met de onderdelen die sinds dat goede punt zijn gemaakt, en waarom?",
