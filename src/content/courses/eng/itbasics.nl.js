@@ -362,7 +362,7 @@ export default {
           "why": "Een VLAN trekt een grens, maar de firewall bepaalt wie eroverheen mag. Mag alles, dan komt een virus van een kantoor-pc net zo makkelijk bij de machines als zonder VLAN’s. Op de tekening zie je twee netwerken, in de praktijk is het er één."
         },
         {
-          "q": "Welke gegevens horen in een goede regelaanvraag voor de firewall? Selecteer alles wat klopt.",
+          "q": "Een machine moet gegevens naar het MES sturen, maar de firewall houdt dat tegen. Jij vraagt een nieuwe regel aan. Wat zet je in de aanvraag? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Het merk en type van de firewall",
@@ -1760,14 +1760,14 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet deze beschikbaarheidsniveaus op volgorde, van de meeste naar de minste uitval per jaar.",
+          "q": "Drie cloudaanbieders beloven hoeveel van het jaar hun systeem werkt. Zet ze op volgorde, van de meeste naar de minste uren uitval die je moet slikken.",
           "kind": "order",
           "items": [
-            "99% beschikbaar",
-            "99,9% beschikbaar",
-            "99,99% beschikbaar"
+            "99% van het jaar beschikbaar",
+            "99,9% van het jaar beschikbaar",
+            "99,99% van het jaar beschikbaar"
           ],
-          "why": "99% geeft tot zo’n 88 uur uitval per jaar, 99,9% tot zo’n 9 uur en 99,99% tot zo’n 53 minuten."
+          "why": "Het lijkt bijna hetzelfde, maar elke negen erbij maakt de uitval tien keer kleiner. Bij 99% mag het systeem zo’n 88 uur per jaar platliggen, bij 99,9% zo’n 9 uur en bij 99,99% zo’n 53 minuten."
         }
       ],
       "situation": {
@@ -2624,20 +2624,20 @@ export default {
           "why": "Productie weet wat er bij een stop gebeurt en stuurt op de cijfers, dus daar hoort de keuze. Wie die verantwoordelijkheid heeft, heet de data-eigenaar. IT kan de lijst technisch aanpassen, maar kan niet beoordelen of ‘storing’ en ‘defect’ op de vloer hetzelfde zijn."
         },
         {
-          "q": "Welke uitspraken over datakwaliteit in rapporten en bronsystemen kloppen? Selecteer alles wat klopt.",
+          "q": "Je maakt een rapport uit twee tabellen, en er zitten fouten in de gegevens. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Opschonen aan de bron is trager, maar daarna klopt het in de rapporten",
-            "Opschonen in het rapport lost het ook op voor nieuwe rapportages",
+            "Fouten herstellen in het bronsysteem duurt langer, maar helpt daarna elk rapport",
+            "Herstel je ze in jouw rapport, dan kloppen nieuwe rapporten ook",
             "Een mooi gemiddelde kan misleiden als de helft van de velden leeg is",
-            "Geeft een koppeling geen foutmelding, dan klopt het aantal rijen",
-            "De data-eigenaar hoeft niet te weten wat de gegevens betekenen"
+            "Krijg je bij het samenvoegen geen foutmelding, dan klopt het aantal rijen",
+            "De eigenaar van de data hoeft niet te weten wat ze betekenen"
           ],
           "answers": [
-            "Opschonen aan de bron is trager, maar daarna klopt het in de rapporten",
+            "Fouten herstellen in het bronsysteem duurt langer, maar helpt daarna elk rapport",
             "Een mooi gemiddelde kan misleiden als de helft van de velden leeg is"
           ],
-          "why": "Aan de bron opschonen is trager maar werkt overal. Een gemiddelde zegt weinig als veel velden leeg zijn. Een koppeling geeft geen foutmelding bij dubbeltelling, dus vergelijk het aantal rijen."
+          "why": "Wat je in één rapport rechtzet, staat in het volgende weer fout. Voeg je tabellen samen, dan kunnen rijen dubbel meetellen zonder dat er iets piept: vergelijk dus het aantal rijen. En de eigenaar beslist wat een veld betekent, dus die moet dat juist weten."
         }
       ],
       "practice": [
@@ -2857,19 +2857,19 @@ export default {
           "why": "Staat er een foute melding in het systeem, dan zie je alleen ‘lijn2’. Je kunt dan niemand vragen wat er gebeurde, en iemand die weggaat houdt toegang zolang het wachtwoord hetzelfde blijft. Met een eigen account per persoon weet je wie iets deed."
         },
         {
-          "q": "Welke uitspraken over webapplicaties en dikke clients kloppen? Selecteer alles wat klopt.",
+          "q": "Een programma kan in de browser draaien (webapplicatie) of als los programma op de pc staan (dikke client). Welke uitspraken kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een webapplicatie gebruik je via de browser zonder iets te installeren",
-            "Een dikke client open je via de browser, zonder installatie",
+            "Bij een dikke client is een update op de server genoeg",
             "Een update op de server komt bij een webapplicatie meteen bij de gebruikers",
             "Een webapplicatie werkt ook zonder verbinding met de server",
-            "Bij een dikke client installeer je een programma op de pc"
+            "Een dikke client moet je op de pc installeren"
           ],
           "answers": [
             "Een webapplicatie gebruik je via de browser zonder iets te installeren",
             "Een update op de server komt bij een webapplicatie meteen bij de gebruikers",
-            "Bij een dikke client installeer je een programma op de pc"
+            "Een dikke client moet je op de pc installeren"
           ],
           "why": "Bij een webapplicatie staat het programma op de server en is je browser alleen het raam ernaartoe. Eén update op de server is dus genoeg, maar valt de verbinding weg, dan zie je niets meer. Een dikke client staat op elke pc zelf: die moet je overal apart installeren en bijwerken."
         },

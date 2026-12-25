@@ -155,19 +155,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk ISA-95-niveau aan de tijdschaal waarop het werkt.",
+          "q": "In een fabriek beslissen drie soorten systemen, elk op een eigen tempo. Welke tijdschaal past bij welk systeem?",
           "kind": "match",
           "pairs": [
             [
-              "Niveau 4: het ERP",
+              "Het bedrijfssysteem (ERP), niveau 4",
               "Maanden, weken en dagen"
             ],
             [
-              "Niveau 3: het MES",
+              "Het productiesysteem (MES), niveau 3",
               "Dagen, diensten, uren, minuten en seconden"
             ],
             [
-              "Niveau 1 en 2: sensoren en PLC",
+              "Sensoren en besturing (PLC), niveau 1 en 2",
               "Seconden en fracties van seconden"
             ]
           ],
@@ -558,12 +558,12 @@ export default {
           "q": "Een leverancier zegt dat zijn productiesysteem (MES) “alles doet”. Welke vraag laat zien wat je echt krijgt?",
           "options": [
             "Hoeveel andere sites dit pakket nu al in de dagelijkse productie gebruiken",
-            "Welke werkgebieden, zoals kwaliteit en onderhoud, standaard zijn en welke maatwerk",
+            "Welke onderdelen, zoals kwaliteit, erin zitten en welke je apart laat bouwen",
             "Op welke database en welk besturingssysteem het pakket moet draaien",
             "Hoeveel merken PLC’s het pakket kan uitlezen op de fabrieksvloer"
           ],
-          "answer": "Welke werkgebieden, zoals kwaliteit en onderhoud, standaard zijn en welke maatwerk",
-          "why": "ISA-95 kent vier werkgebieden: productie, kwaliteit, onderhoud en voorraad. Pakketten zijn vaak sterk in productie en zwak in de rest, dus vraag je per gebied."
+          "answer": "Welke onderdelen, zoals kwaliteit, erin zitten en welke je apart laat bouwen",
+          "why": "Productiepakketten zijn vaak sterk in het volgen van orders en zwak in kwaliteit, onderhoud en voorraad. Vraag dus per gebied: zit het er al in, of moet het nog gebouwd worden? Maatwerk kost extra en moet bij elke update opnieuw worden getest. Hoeveel klanten het pakket hebben, zegt daar niets over."
         }
       ],
       "practice": [
@@ -737,15 +737,15 @@ export default {
         },
         {
           hint: 'De fabriek leunt nu voor veel werk op één cloud. Welk nieuw risico geeft dat, en hoe zou je daar een getal op zetten?',
-          "q": "Een groep verbindt alle fabrieken met één cloud. Wat betekent site-autonomie voor een fabriek in die groep?",
+          "q": "Een bedrijf laat al zijn fabrieken op één centrale cloud werken. Het wil per fabriek acht uur site-autonomie. Wat vraagt het daarmee?",
           "options": [
-            "Hoe lang een site zonder centrale systemen draait",
-            "Een site kiest zelf een eigen MES-leverancier",
-            "Een site heeft een eigen IT-afdeling en eigen budget",
-            "Een site mag zelf beslissen over beveiligingsregels"
+            "Dat een fabriek acht uur kan doorwerken zonder de cloud",
+            "Dat een fabriek acht uur per dag eigen mensen op IT heeft",
+            "Dat een storing in de cloud binnen acht uur is verholpen",
+            "Dat een fabriek acht uur aan gegevens zelf mag beheren"
           ],
-          "answer": "Hoe lang een site zonder centrale systemen draait",
-          "why": "Valt de verbinding met de cloud weg, dan wil je weten of de fabriek nog uren kan doorwerken of meteen stilstaat. Dat spreek je vooraf af, bijvoorbeeld acht uur, want het bepaalt welke systemen je ter plekke moet hebben. Met een eigen leverancier of eigen budget heeft het niets te maken."
+          "answer": "Dat een fabriek acht uur kan doorwerken zonder de cloud",
+          "why": "Valt de verbinding weg, dan mag de lijn niet meteen stilstaan. Die acht uur bepaalt welke systemen je in de fabriek zelf moet hebben, zoals een plek waar orders en recepten klaarstaan. Hoe snel de cloud wordt hersteld is een andere afspraak, met de aanbieder."
         },
         {
           "q": "Een fabriek zet haar productiesysteem in de cloud. In de fabriek zelf blijft één computer staan, tussen de machines en de cloud: de edge-laag. Waarvoor is die vooral?",
@@ -996,7 +996,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk systeem aan de taak bij een order.",
+          "q": "Een klant bestelt 5.000 doppen voor vrijdag. Vier systemen werken aan die order. Welke taak heeft elk?",
           "kind": "match",
           "pairs": [
             [
@@ -1005,18 +1005,18 @@ export default {
             ],
             [
               "Het MES",
-              "Verdeelt het werk over lijnen en diensten"
+              "Verdeelt de order over lijnen en diensten"
             ],
             [
               "SCADA",
-              "Bewaakt de installatie"
+              "Laat in de controlekamer zien of alles goed loopt"
             ],
             [
               "De PLC",
-              "Stuurt de machine"
+              "Laat de machine bewegen"
             ]
           ],
-          "why": "De taken lopen van klant naar machine. Het ERP weet dat een klant vrijdag 5.000 doppen wil. Het MES geeft die order aan een lijn en een dienst. De PLC laat de machine bewegen, en op SCADA ziet iemand in de controlekamer of alles goed loopt."
+          "why": "De order gaat van klant naar machine. Het ERP kent de afspraak met de klant. Het MES maakt er werk van voor een lijn en een dienst. De PLC stuurt de motoren en kleppen, honderden keren per minuut. En met SCADA kijkt een mens mee en grijpt in als het moet."
         }
       ],
       "situation": {
@@ -1202,7 +1202,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet deze stappen in de volgorde waarin ze gebeuren als een order omhoog wordt gemeld.",
+          "q": "Een lijn maakt een order van 5.000 stuks. Hoe komen die stuks in de voorraad van het bedrijfssysteem (ERP)? Zet de stappen op volgorde.",
           "kind": "order",
           "items": [
             "De PLC telt de stuks",
@@ -1377,15 +1377,15 @@ export default {
           "why": "Stond teller 1 op 500 en twee minuten later op 540, dan zijn het 40 stuks, ook als je de stand ertussen mist. Teller 2 is dan al teruggezet, dus de stuks van de gemiste minuut zijn weg. Een doorlopende teller heet cumulatief; ook die begint ooit weer bij nul."
         },
         {
-          "q": "Een MES ontvangt een waarde van een PLC. Welk tijdstip heet de brontijdstempel van die waarde?",
+          "q": "Het netwerk valt tien minuten uit. Daarna krijgt het MES alsnog de meting van 10.00 uur. Bij welke tijd hoort die in de grafiek?",
           "options": [
-            "Het moment waarop het MES de waarde in de database zet",
-            "Het moment waarop de operator de waarde op de HMI bevestigt",
-            "Het moment waarop PLC of sensor de waarde vastlegde",
-            "De tijd die op de klok in de controlekamer staat"
+            "De tijd waarop het MES hem opsloeg",
+            "De tijd waarop een operator hem bevestigde",
+            "De tijd waarop de sensor of PLC hem vastlegde",
+            "De tijd waarop het netwerk weer werkte"
           ],
-          "answer": "Het moment waarop PLC of sensor de waarde vastlegde",
-          "why": "Valt het netwerk tien minuten uit, dan komt de waarde pas later aan. Gebruik je de aankomsttijd, dan lijkt de machine op het verkeerde moment te hebben stilgestaan. Met de tijd van de bron klopt de grafiek ook na zo’n storing. De klokken moeten dan wel gelijk lopen."
+          "answer": "De tijd waarop de sensor of PLC hem vastlegde",
+          "why": "Die tijd heet de brontijdstempel. Neem je de aankomsttijd, dan lijkt de machine tien minuten later te hebben stilgestaan dan in het echt. De klokken van PLC en MES moeten dan wel gelijk lopen."
         },
         {
           "q": "Een PLC meldt een stuk aan het MES en wacht op bevestiging. Wat voorkomt zo’n handshake tussen PLC en MES?",
@@ -2730,7 +2730,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke partij aan de taak rond de lijn.",
+          "q": "Een lijn heeft een storing en jij zoekt wie je moet bellen. Waar zorgt elke partij voor?",
           "kind": "match",
           "pairs": [
             [

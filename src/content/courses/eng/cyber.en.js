@@ -164,7 +164,7 @@ export default {
           "why": "Start with the line, not with the technology. First you know which systems stop it, then what an hour costs, and then how big the chance is. Cost and chance together make the risk. Only then can you see whether a measure of €50,000 is a lot or a little for what it prevents."
         },
         {
-          "q": "Which of these are weak spots (vulnerabilities) rather than threats? Select all that apply.",
+          "q": "A threat comes at you, a weak spot (vulnerability) lets it in. Which of these are weak spots? Select all that apply.",
           "kind": "all",
           "options": [
             "A server that has not been updated",
@@ -176,7 +176,7 @@ export default {
             "A server that has not been updated",
             "A password the whole shift shares"
           ],
-          "why": "A weak spot sits in your own plant and lets a threat in, such as missing updates or a shared password. A criminal group and a power cut are threats."
+          "why": "A weak spot sits in your own plant, so you can do something about it yourself: update, and give each person their own password. That criminals exist or that the power fails, you cannot prevent. You can see to it that they do less harm."
         }
       ],
       "situation": {
@@ -325,14 +325,14 @@ export default {
       "recall": [
         {
           hint: 'Compare fishing with a wide net and fishing with a spear. What does the fisher do differently?',
-          "q": "What makes spear phishing different from ordinary phishing?",
+          "q": "A buyer gets a false email, a case of spear phishing. How can you tell it is not ordinary phishing?",
           "options": [
-            "It is sent in large numbers, with a generic greeting",
-            "It comes through a phone call instead of an email",
-            "It targets one person, with knowledge gathered first",
-            "It contains an attachment with malware instead of a link to a fake site"
+            "The email starts with “Dear customer” and went to thousands of people",
+            "The email asks her to call a phone number",
+            "The email names her supplier and yesterday’s order",
+            "The email has an attachment instead of a link"
           ],
-          "answer": "It targets one person, with knowledge gathered first",
+          "answer": "The email names her supplier and yesterday’s order",
           "why": "Ordinary phishing is a net: the same email to thousands of people. Spear phishing is a spear: one email for you. The attacker first found out what you do and who you work with, and names a supplier you really have, for example. So the familiar signs, such as an odd greeting, are often missing."
         },
         {
@@ -827,20 +827,20 @@ export default {
           "why": "Someone who is just looking cannot break anything and so need not log in each time. Whoever changes a setting must be traceable later, because that is how you find the cause of scrap. Making everyone an administrator does give names, but also far too many rights."
         },
         {
-          "q": "Which of these follow from the principle of least privilege? Select all that apply.",
+          "q": "A plant starts working with least privilege: you get what your task needs, for as long as it is needed. What fits that? Select all that apply.",
           "kind": "all",
           "options": [
             "An operator gets the rights for their own line, not for the whole plant",
             "Everyone in engineering gets the same broad rights, so nobody is blocked",
             "A supplier’s technician gets access for the time of the job, then it ends",
-            "If an account is taken over, the damage stays within what that person was allowed to do"
+            "With a stolen account the damage stays within what that person was allowed"
           ],
           "answers": [
             "An operator gets the rights for their own line, not for the whole plant",
             "A supplier’s technician gets access for the time of the job, then it ends",
-            "If an account is taken over, the damage stays within what that person was allowed to do"
+            "With a stolen account the damage stays within what that person was allowed"
           ],
-          "why": "Least privilege means only the rights the task needs, for as long as needed. Broad rights for all is the opposite: one taken-over account then reaches everything."
+          "why": "An intruder with a stolen account can do as much as its owner. The less the owner was allowed, the less can be broken. Broad rights for a whole department are handy, until one account falls into the wrong hands: then everything lies open."
         },
         {
           "q": "An account gives access to systems. People start, change departments and leave. What should happen to their access at each moment?",
@@ -1935,14 +1935,14 @@ export default {
         },
         {
           hint: 'Think of the NCSC on the day something goes wrong at your plant. What should it already have on file?',
-          "q": "What does the registration obligation in the Cybersecurity Act involve?",
+          "q": "A plant finds out that it falls under the Cybersecurity Act. It now has to register. What does that involve?",
           "options": [
-            "Logging incidents within 24 hours in your own logbook",
-            "Registering employees with OT access with the NCSC",
-            "Registering with the NCSC with your details and sector",
-            "Having a certificate registered with the regulator once a year"
+            "Putting incidents in its own logbook within 24 hours",
+            "Signing up the employees who have access to the machines",
+            "Signing up with the NCSC, with its details and sector",
+            "Getting a certificate and sending it to the regulator"
           ],
-          "answer": "Registering with the NCSC with your details and sector",
+          "answer": "Signing up with the NCSC, with its details and sector",
           "why": "The government does not automatically know which companies fall under the act. So you sign up with the NCSC, the national cyber centre. The supervisor then knows you exist and the NCSC can reach you. Reporting incidents is a separate duty, and the act does not ask for a certificate here."
         },
         {
@@ -2873,14 +2873,14 @@ export default {
           "why": "Every hour the malware spreads to more PCs, and each one needs recovery work. Early detection keeps the number of infected machines small."
         },
         {
-          "q": "Why don’t you just switch off an infected PC?",
+          "q": "A PC in the planning office turns out to have a virus. A colleague wants to switch it off at once. Why do you say: leave it on?",
           "options": [
             "Because the PC will not start again afterwards",
-            "Because the infected PC can then no longer be restored from backup",
-            "Because switching off takes down the plant network",
-            "Because the traces in memory are then lost"
+            "Because you can then no longer restore it from the backup",
+            "Because the virus then jumps to another PC",
+            "Because you then lose traces in the memory"
           ],
-          "answer": "Because the traces in memory are then lost",
+          "answer": "Because you then lose traces in the memory",
           "why": "The working memory holds what is running now: the malware too, and who it talks to. If the power goes off, that is gone, and you may never know how the attacker got in. Better to pull the network cable and switch off the wifi. Then it cannot spread and the traces stay."
         },
         {

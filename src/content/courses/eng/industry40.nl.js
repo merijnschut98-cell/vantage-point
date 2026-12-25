@@ -185,27 +185,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "Datakwaliteit kent meerdere dimensies. Welke vraag hoort bij elke?",
+          "q": "Je controleert of de stopregistratie van een lijn te vertrouwen is. Dat doe je op vier punten. Welke vraag hoort bij elk punt?",
           "kind": "match",
           "pairs": [
             [
               "Volledigheid",
-              "Zijn alle benodigde waarden er?"
+              "Is bij elke stop alles ingevuld?"
             ],
             [
               "Uniciteit",
-              "Staat elke echte gebeurtenis er maar één keer in?"
+              "Staat elke stop er maar één keer in?"
             ],
             [
               "Tijdigheid",
-              "Zijn de data er op het moment van beslissen?"
+              "Zijn de gegevens er op tijd voor het ochtendoverleg?"
             ],
             [
               "Consistentie",
-              "Zijn twee systemen het eens over hetzelfde feit?"
+              "Geven twee systemen voor dezelfde stop hetzelfde aan?"
             ]
           ],
-          "why": "Elke dimensie stelt zijn eigen vraag. Juistheid en validiteit zijn de andere twee: klopt de waarde met wat er gebeurde, en past hij in het afgesproken formaat?"
+          "why": "Gegevens kunnen op het ene punt goed zijn en op het andere niet. Een lijst zonder lege velden kan nog steeds dubbele stops bevatten, of pas na het overleg binnenkomen. Daarom stel je de vragen los van elkaar. Er zijn er nog twee: klopt de waarde, en staat hij in de goede vorm?"
         }
       ],
       "situation": {
@@ -418,23 +418,23 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk signaal aan de manier waarop je het het best vastlegt.",
+          "q": "Je sluit een machine aan om er gegevens uit te halen. Hoe vaak leg je elk signaal vast?",
           "kind": "match",
           "pairs": [
             [
-              "Machinestatus: draaien of stilstaan",
-              "Als event, op het moment dat hij verandert"
+              "Of de machine draait of stilstaat",
+              "Op het moment dat het verandert"
             ],
             [
-              "Temperatuur van een oven",
-              "Een waarde elke paar seconden"
+              "De temperatuur van een oven",
+              "Elke paar seconden één waarde"
             ],
             [
-              "Trillingen van een reductor",
-              "Duizenden samples per seconde"
+              "De trillingen van een tandwielkast",
+              "Duizenden keren per seconde"
             ]
           ],
-          "why": "Een status vang je het best op het moment dat hij verandert. Een trage temperatuur vraagt om een meting elke paar seconden. Trillingen bewegen zo snel dat je meer dan twee keer de hoogste frequentie nodig hebt."
+          "why": "Een oven warmt langzaam op, dus vaker meten levert vooral volle schijven op. Trillingen gaan honderden keren per seconde heen en weer; meet je te weinig, dan mis je ze. En draaien of stilstaan verandert maar af en toe: dan wil je juist het exacte moment."
         }
       ],
       "situation": {
@@ -3189,14 +3189,14 @@ export default {
           "why": "Het model kan best gelijk hebben, maar je hebt er weinig aan: over drie dagen is het nieuwe lager er nog lang niet. De waarschuwing moet eerder komen dan de levertijd plus de tijd om de klus te plannen. Lukt dat niet, leg dan een reservelager op voorraad. Dan is drie dagen wel genoeg."
         },
         {
-          "q": "Welke onderhoudsstrategie grijpt in als de trilling een ingestelde grens passeert?",
+          "q": "Een sensor meet de trilling van een lager. Komt die boven een ingestelde grens, dan plant de monteur een nieuw lager in. Welke soort onderhoud is dit?",
           "options": [
-            "Toestandsafhankelijk onderhoud",
-            "Preventief onderhoud op vaste intervallen",
-            "Correctief onderhoud na een storing",
-            "Doordraaien tot het faalt"
+            "Onderhoud op basis van de toestand",
+            "Onderhoud op vaste momenten",
+            "Onderhoud na een storing",
+            "Het lager laten draaien tot het stukgaat"
           ],
-          "answer": "Toestandsafhankelijk onderhoud",
+          "answer": "Onderhoud op basis van de toestand",
           "why": "Er is nog niets kapot, dus het is geen onderhoud na een storing. De kalender speelt ook geen rol: de meting zegt dat het tijd is. Zo vervang je een lager niet te vroeg en meestal ook niet te laat, zolang de grens goed gekozen is."
         },
         {

@@ -154,19 +154,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each ISA-95 level to the timescale it works on.",
+          "q": "In a plant three kinds of systems make decisions, each at its own pace. Which timescale fits which system?",
           "kind": "match",
           "pairs": [
             [
-              "Level 4: the ERP",
+              "The business system (ERP), level 4",
               "Months, weeks and days"
             ],
             [
-              "Level 3: the MES",
+              "The production system (MES), level 3",
               "Days, shifts, hours, minutes and seconds"
             ],
             [
-              "Levels 1 and 2: sensors and PLC",
+              "Sensors and controller (PLC), levels 1 and 2",
               "Seconds and fractions of a second"
             ]
           ],
@@ -557,12 +557,12 @@ export default {
           "q": "A supplier says its production system (MES) “does everything”. Which question shows what you really get?",
           "options": [
             "How many other sites already use this package in daily production",
-            "Which areas, like quality, are standard and which are custom",
+            "Which parts, such as quality, are included and which are custom-built",
             "Which database and operating system the package needs to run on",
             "How many PLC brands the package can read on the plant floor"
           ],
-          "answer": "Which areas, like quality, are standard and which are custom",
-          "why": "ISA-95 has four areas: production, quality, maintenance and inventory. Packages are often strong in production and weak in the others, so you ask per area."
+          "answer": "Which parts, such as quality, are included and which are custom-built",
+          "why": "Production packages are often strong in tracking orders and weak in quality, maintenance and inventory. So ask per area: is it already in there, or does it still have to be built? Custom work costs extra and must be tested again with each update. How many customers have the package says nothing about that."
         }
       ],
       "practice": [
@@ -736,15 +736,15 @@ export default {
         },
         {
           hint: 'The plant now leans on one cloud. What new risk does that bring, and how would you put a figure on it?',
-          "q": "A group connects its plants to one cloud. What does site autonomy mean for a plant in that group?",
+          "q": "A company runs all its plants on one central cloud. It wants eight hours of site autonomy per plant. What is it asking for?",
           "options": [
-            "How long a site runs without central systems",
-            "A site picks its own MES supplier",
-            "A site has its own IT department and its own budget",
-            "A site may decide on its own security rules"
+            "That a plant can work on for eight hours without the cloud",
+            "That a plant has its own IT staff eight hours a day",
+            "That a fault in the cloud is fixed within eight hours",
+            "That a plant may manage eight hours of data itself"
           ],
-          "answer": "How long a site runs without central systems",
-          "why": "If the connection to the cloud drops, you want to know whether the plant can work on for hours or stops at once. You agree that in advance, eight hours for example, because it decides which systems you need on site. It has nothing to do with having your own supplier or budget."
+          "answer": "That a plant can work on for eight hours without the cloud",
+          "why": "If the connection drops, the line must not stop at once. Those eight hours decide which systems you need in the plant itself, such as a place where orders and recipes are ready. How fast the cloud is repaired is another agreement, with the provider."
         },
         {
           "q": "A plant puts its production system in the cloud. In the plant itself one computer stays, between the machines and the cloud: the edge layer. What is it mainly for?",
@@ -994,7 +994,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each system to its job on one order.",
+          "q": "A customer orders 5,000 caps for Friday. Four systems work on that order. Which job does each have?",
           "kind": "match",
           "pairs": [
             [
@@ -1003,18 +1003,18 @@ export default {
             ],
             [
               "The MES",
-              "Spreads the work over lines and shifts"
+              "Spreads the order over lines and shifts"
             ],
             [
               "SCADA",
-              "Monitors the installation"
+              "Shows in the control room whether all is well"
             ],
             [
               "The PLC",
-              "Runs the machine"
+              "Makes the machine move"
             ]
           ],
-          "why": "The tasks run from customer to machine. The ERP knows a customer wants 5,000 caps on Friday. The MES gives that order to a line and a shift. The PLC makes the machine move, and on SCADA someone in the control room sees whether all is well."
+          "why": "The order goes from customer to machine. The ERP knows the agreement with the customer. The MES turns it into work for a line and a shift. The PLC drives the motors and valves, hundreds of times a minute. And with SCADA a person watches and steps in when needed."
         }
       ],
       "situation": {
@@ -1200,7 +1200,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put these steps in the order they happen when an order is reported up.",
+          "q": "A line makes an order of 5,000 parts. How do those parts get into the stock of the business system (ERP)? Put the steps in order.",
           "kind": "order",
           "items": [
             "The PLC counts the parts",
@@ -1375,15 +1375,15 @@ export default {
           "why": "If counter 1 stood at 500 and two minutes later at 540, that is 40 parts, even if you miss the reading in between. Counter 2 has been reset by then, so the parts of the missed minute are gone. A running counter is called cumulative; it too starts from zero again some day."
         },
         {
-          "q": "A MES receives a value from a PLC. Which moment is called the source timestamp of that value?",
+          "q": "The network is down for ten minutes. After that the MES still gets the reading of 10:00. At which time does it belong in the graph?",
           "options": [
-            "The moment the MES writes the value into its database",
-            "The moment the operator confirms the value on the HMI",
-            "The moment the PLC or sensor captured the value",
-            "The time shown on the clock in the control room"
+            "The time at which the MES stored it",
+            "The time at which an operator confirmed it",
+            "The time at which the sensor or PLC captured it",
+            "The time at which the network worked again"
           ],
-          "answer": "The moment the PLC or sensor captured the value",
-          "why": "If the network is down for ten minutes, the value arrives later. If you use the arrival time, the machine seems to have stopped at the wrong moment. With the source’s time the graph is right even after such an outage. The clocks must then run in step, though."
+          "answer": "The time at which the sensor or PLC captured it",
+          "why": "That time is called the source timestamp. If you take the arrival time, the machine seems to have stopped ten minutes later than it really did. The clocks of PLC and MES must then run in step, though."
         },
         {
           "q": "A PLC reports a part to the MES and waits for confirmation. What does such a handshake between PLC and MES prevent?",
@@ -2727,7 +2727,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each party to its job around the line.",
+          "q": "A line has a fault and you are looking for whom to call. What does each party take care of?",
           "kind": "match",
           "pairs": [
             [
