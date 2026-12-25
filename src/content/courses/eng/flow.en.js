@@ -1919,7 +1919,7 @@ export default {
         },
         {
           q: 'A plant gives each machine a score for how much good output it makes in its planned time: the OEE. The machines and products differ a lot. Which target for next year is the best?',
-          options: ['85% on the machines, because that counts as world class', 'As close to 100% as possible, because loss can be avoided', 'Better than now per machine, starting with the biggest loss', 'The average of machines in the sector, from a recent report'],
+          options: ['85% on the machines, because that counts as world class', 'As close to 100% as possible', 'Better than now per machine, starting with the biggest loss', 'The average of machines in the sector, from a recent report'],
           answer: 'Better than now per machine, starting with the biggest loss',
           why: 'A machine that is changed over often cannot reach the same as one that makes the same thing for weeks. So compare it with itself. The sector figure is nice to know, and usable if everyone measures the same way. That is hardly ever the case.',
         },
