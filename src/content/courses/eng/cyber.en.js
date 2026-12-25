@@ -2313,7 +2313,7 @@ export default {
           "id": "board",
           "title": "The board is answerable",
           "teach": [
-            "Management accountability is new and sharp. The board approves the measures, oversees the implementation and takes training itself so it can judge risks. Board members can be held to account: the Dutch act allows a personal fine of up to €25,000, and for essential entities the regulator can, as a last resort, ask a court to suspend a director.\n\nFor the consultant: this is a topic for the board meeting, not only for IT."
+            "Management accountability is new and sharp. The board approves the measures, oversees the implementation and takes training itself so it can judge risks. Board members can be held to account: the Dutch act allows a personal fine of up to €25,000, for example if they skip that training, and for essential entities the regulator can, as a last resort, ask a court to suspend a director.\n\nFor the consultant: this is a topic for the board meeting, not only for IT."
           ],
           "why": [
             "Measures cost money and touch every department, and only the board can allocate both. By making the board answerable, the law has security decided where the budget is."
