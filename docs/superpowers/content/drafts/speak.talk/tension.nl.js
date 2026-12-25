@@ -625,7 +625,7 @@ export default {
           why: 'Praten ze door elkaar, dan helpt een beurt. Voelt iemand zich niet gehoord, dan laat je merken dat jij wel luistert. Draait het in een kring, dan helpt alleen afstand. En dreigt iemand met geweld, dan is het gesprek voorbij en gaat veiligheid voor.',
         },
         {
-          q: 'Je rijdt naar je vakantie. Op de achterbank ruziën twee kinderen over het raam. Na vijf minuten gaat het over wie er vorig jaar begon. Je wilt dat de ruzie echt stopt. Wat zeg je?',
+          q: 'Je rijdt naar je vakantie. Op de achterbank ruziën twee kinderen over het raam. Na vijf minuten gaat het over wie er vorig jaar begon, en ze schreeuwen door jou heen. Je wilt dat de ruzie echt stopt. Wat zeg je?',
           hint: 'Komt er nog iets nieuws uit deze ronde?',
           options: [
             '“Wie begon er vorig jaar eigenlijk? Vertel eens.”',
@@ -634,7 +634,7 @@ export default {
             '“Jullie willen toch allebei lekker op vakantie?”',
           ],
           answer: '“Bij het volgende tankstation gaan we even stoppen.”',
-          why: 'De ruzie gaat allang niet meer over het raam, dus een antwoord lost niets op. Een korte stop haalt ze even uit elkaar, en daarna beginnen ze rustiger. Vragen wie er begon houdt de ruzie gaande. Dat je teruggaat, geloven ze toch niet.',
+          why: 'De ruzie gaat allang niet meer over het raam, dus een antwoord lost niets op. Een korte stop haalt ze even uit elkaar. “Lekker op vakantie” is een goede zin als ze weer kunnen luisteren; nu schreeuwen ze eroverheen. En dat je teruggaat, geloven ze toch niet.',
         },
       ],
       situation: {

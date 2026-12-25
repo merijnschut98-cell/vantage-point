@@ -7,7 +7,7 @@ export default {
    "title": "Eerst stil, dan samenvatten",
    "pre": [
     {
-     "q": "Een collega vertelt over een bestelling die misging. Na twee zinnen is hij stil. Jij hebt al een idee hoe het opgelost kan worden. Of het bij zijn probleem past, weet je niet zeker. Wat doe je?",
+     "q": "Een collega vertelt in twee zinnen over een bestelling die misging, en is dan stil. Jij hebt al een idee, maar je weet niet of het past. Je wilt eerst horen wat hij er zelf belangrijk aan vindt. Wat doe je?",
      "hint": "Hoeveel van zijn verhaal heb je nu gehoord?",
      "options": [
       "Je geeft je idee, dan is hij er meteen van af",
@@ -16,7 +16,7 @@ export default {
       "Je wacht een paar tellen, misschien komt er nog iets"
      ],
      "answer": "Je wacht een paar tellen, misschien komt er nog iets",
-     "why": "Twee zinnen zijn vaak nog maar het begin. Je idee kan goed zijn, maar je weet nog niet of het bij zijn probleem past. Wacht je even, dan vertelt hij vaak uit zichzelf verder."
+     "why": "Twee zinnen zijn vaak nog maar het begin. Wacht je even, dan vertelt hij vaak uit zichzelf verder, en hoor je wat hem dwarszit. Vraag je meteen naar het moment van de bestelling, dan kies jij waar het gesprek over gaat. Je idee kan daarna nog steeds."
     }
    ],
    "parts": [
@@ -709,7 +709,7 @@ export default {
      ],
      "answer": "“Stel, we liggen er al. Wat is er dan niet leuk?”",
      "lintOk": "een luchtig geval buiten het werk; de trein is zijn volgende bezwaar",
-     "why": "De auto, de handdoek en de parkeerplaats waren het punt niet. Misschien verbrandt hij binnen tien minuten. Misschien ligt zijn ex daar ook. Met de trein los je bezwaar drie op en krijg je bezwaar vier."
+     "why": "Hij noemt steeds een nieuw bezwaar, dus het echte heb je nog niet gehoord. Denk je alle praktische dingen even weg, dan moet hij wel zeggen wat er overblijft. Misschien verbrandt hij binnen tien minuten. Misschien ligt zijn ex daar. Met de trein los je bezwaar drie op en krijg je bezwaar vier."
     }
    ],
    "situation": {
@@ -2157,13 +2157,13 @@ export default {
      "hint": "Wat weet de ander na jouw actie over waarom je weggaat?",
      "options": [
       "Je wacht op een stilte en schuift dan ongemerkt op",
-      "Je zegt dat je even iets te drinken haalt en dan niet terugkomt",
+      "Je zegt dat je nog even een collega moet spreken",
       "Je zegt dat je de trein moet halen en dat je het leuk vond",
       "Je kijkt een paar keer op je telefoon, dan snapt hij het"
      ],
      "answer": "Je zegt dat je de trein moet halen en dat je het leuk vond",
      "lintOk": "de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen",
-     "why": "Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. Blijf je weg na een drankje, of kijk je steeds op je telefoon, dan moet hij raden wat er is."
+     "why": "Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. De collega klinkt ook netjes, maar dan ziet hij je even later met je jas aan naar buiten lopen. Kijk je steeds op je telefoon, dan moet hij raden wat er is."
     }
    ],
    "parts": [
@@ -2329,7 +2329,7 @@ export default {
      "why": "De scheidsrechter en de soep roepen vanzelf een vraag op. “En jij?” geeft de beurt terug zonder iets erbij, dus de ander begint weer van voren."
     },
     {
-     "q": "Pieter vertelde je op het werk over de meervallen in zijn aquarium. Jij moet weg: de fietsenmaker, waar jouw fiets staat, sluit om vijf uur. Je wilt eerlijk en vriendelijk afscheid nemen. Wat zeg je?",
+     "q": "Pieter vertelde je op het werk over de meervallen in zijn aquarium. Jij moet weg: de fietsenmaker, waar jouw fiets staat, sluit om vijf uur. Je wilt vriendelijk weggaan, en hij mag niet denken dat je een smoes verzint. Wat zeg je?",
      "hint": "Leg elke zin naast de twee dingen die je weet.",
      "options": [
       "“Ik moet gaan, ik heb nog een hoop te doen. Tot gauw weer!”",
@@ -3617,7 +3617,7 @@ export default {
      "why": "Praten ze door elkaar, dan helpt een beurt. Voelt iemand zich niet gehoord, dan laat je merken dat jij wel luistert. Draait het in een kring, dan helpt alleen afstand. En dreigt iemand met geweld, dan is het gesprek voorbij en gaat veiligheid voor."
     },
     {
-     "q": "Je rijdt naar je vakantie. Op de achterbank ruziën twee kinderen over het raam. Na vijf minuten gaat het over wie er vorig jaar begon. Je wilt dat de ruzie echt stopt. Wat zeg je?",
+     "q": "Je rijdt naar je vakantie. Op de achterbank ruziën twee kinderen over het raam. Na vijf minuten gaat het over wie er vorig jaar begon, en ze schreeuwen door jou heen. Je wilt dat de ruzie echt stopt. Wat zeg je?",
      "hint": "Komt er nog iets nieuws uit deze ronde?",
      "options": [
       "“Wie begon er vorig jaar eigenlijk? Vertel eens.”",
@@ -3626,7 +3626,7 @@ export default {
       "“Jullie willen toch allebei lekker op vakantie?”"
      ],
      "answer": "“Bij het volgende tankstation gaan we even stoppen.”",
-     "why": "De ruzie gaat allang niet meer over het raam, dus een antwoord lost niets op. Een korte stop haalt ze even uit elkaar, en daarna beginnen ze rustiger. Vragen wie er begon houdt de ruzie gaande. Dat je teruggaat, geloven ze toch niet."
+     "why": "De ruzie gaat allang niet meer over het raam, dus een antwoord lost niets op. Een korte stop haalt ze even uit elkaar. “Lekker op vakantie” is een goede zin als ze weer kunnen luisteren; nu schreeuwen ze eroverheen. En dat je teruggaat, geloven ze toch niet."
     }
    ],
    "situation": {

@@ -7,7 +7,7 @@ export default {
       title: 'Silence first, then sum up',
       pre: [
         {
-          q: 'A colleague tells you about an order that went wrong. After two sentences he goes quiet. You already have an idea how to solve it. You are not sure it fits his problem. What do you do?',
+          q: 'A colleague tells you in two sentences about an order that went wrong, and then goes quiet. You already have an idea, but you don’t know whether it fits. First you want to hear what matters to him in this. What do you do?',
           hint: 'How much of his story have you heard so far?',
           options: [
             'You give him your idea, so he is rid of it at once',
@@ -16,7 +16,7 @@ export default {
             'You wait a few counts, there may be something more to come',
           ],
           answer: 'You wait a few counts, there may be something more to come',
-          why: 'Two sentences are often just the beginning. Your idea may be good, but you don’t know yet whether it fits his problem. If you wait a moment, he will often go on by himself.',
+          why: 'Two sentences are often just the beginning. If you wait a moment, he will often go on by himself, and you hear what is bothering him. If you ask at once when the order came in, you choose what the talk is about. Your idea can still come after that.',
         },
       ],
       parts: [
@@ -580,14 +580,14 @@ export default {
             '“Nothing will be done with it. I promise you that.”',
             '“Who do you think should not read it?”',
             '“What happened the last time someone wrote something down?”',
-            '“Everyone writes down something wrong now and then, right?”',
+            '“Mistakes do get made now and then, don’t they?”',
           ],
           answers: [
             '“You don’t want it to be used against you later.”',
             '“Who do you think should not read it?”',
             '“What happened the last time someone wrote something down?”',
           ],
-          why: 'You show that you understand his worry, or you ask where it comes from. Promising that nothing will be done with it sounds nicest, but that is not up to you. That everyone gets something wrong now and then is true, but it doesn’t take his worry away.',
+          why: 'You show that you understand his worry, or you ask where it comes from. Promising that nothing will be done with it sounds nicest, but that is not up to you. “Mistakes do get made now and then” is true, but it doesn’t take his worry away.',
         },
       ],
       practice: [
@@ -614,7 +614,7 @@ export default {
           ],
           answer: '“Suppose we’re lying there. What would spoil it?”',
           lintOk: 'a light case outside work; the train answers his next objection',
-          why: 'The car, the towel and the parking were not the point. Perhaps he burns within ten minutes. Perhaps his ex is lying there too. With the train you solve objection three and get objection four.',
+          why: 'He keeps coming up with a new objection, so you haven’t heard the real one yet. If you imagine the practical things away, he has to say what is left. Perhaps he burns within ten minutes. Perhaps his ex is lying there. With the train you solve objection three and get objection four.',
         },
       ],
       situation: {

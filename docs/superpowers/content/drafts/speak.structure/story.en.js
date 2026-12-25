@@ -511,7 +511,7 @@ export default {
             'Keep your busy morning, because it shows that you were there',
           ],
           answer: 'Keep the sign and cut the rest to half a sentence or to nothing',
-          why: 'The load-bearing detail gets the room. He can indeed picture the car, and that is why it sticks instead of the sign. Start with the sign and let the rest follow, and your story ends on your morning.',
+          why: 'The sign is the load-bearing detail: it is what you are after, so it gets the room. He can indeed picture the car, and that is why it sticks instead of the sign. Start with the sign and let the rest follow, and your story ends on your morning.',
         },
         {
           q: 'You play your two recordings one after the other. The second is twenty seconds shorter. How do you know whether it is also better?',

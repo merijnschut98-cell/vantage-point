@@ -511,7 +511,7 @@ export default {
             'Je drukke ochtend houden, want zo hoort hij dat jij erbij was',
           ],
           answer: 'Het bord houden en de rest tot een halve zin of niets terugbrengen',
-          why: 'Het dragende detail krijgt de ruimte. De auto ziet hij inderdaad voor zich, en daarom blijft die hangen in plaats van het bord. Begin je met het bord en volgt de rest alsnog, dan eindigt je verhaal bij jouw ochtend.',
+          why: 'Het bord is het dragende detail: daar gaat het je om, dus dat krijgt de ruimte. De auto ziet hij inderdaad voor zich, en daarom blijft die hangen in plaats van het bord. Begin je met het bord en volgt de rest alsnog, dan eindigt je verhaal bij jouw ochtend.',
         },
         {
           q: 'Je luistert je twee opnames na elkaar terug. De tweede is twintig seconden korter. Hoe weet je of hij ook beter is?',

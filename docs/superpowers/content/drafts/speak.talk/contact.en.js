@@ -203,12 +203,12 @@ export default {
           hint: 'After you have done it, what does he know about why you left?',
           options: [
             'You wait for a silence and then quietly drift away',
-            'You say you are just getting a drink and then do not come back',
+            'You say you still need a quick word with a colleague',
             'You say you have a train to catch and that you enjoyed it',
             'You look at your phone a few times, so he gets the idea',
           ],
           answer: 'You say you have a train to catch and that you enjoyed it',
-          why: 'With one honest sentence he knows why you are leaving, and that it isn’t about him. If you don’t come back with your drink, or keep looking at your phone, he has to guess what is wrong.',
+          why: 'With one honest sentence he knows why you are leaving, and that it isn’t about him. The colleague sounds polite too, but then he sees you walk out with your coat on a moment later. If you keep looking at your phone, he has to guess what is wrong.',
         },
       ],
       parts: [
@@ -352,7 +352,7 @@ export default {
           why: 'The umpire and the soup raise a question by themselves. “And you?” hands back the turn with nothing attached, so the other person starts from scratch.',
         },
         {
-          q: 'At work Pieter has told you about the catfish in his aquarium. You have to go: the repair shop with your bike closes at five. You want to leave in an honest and friendly way. What do you say?',
+          q: 'At work Pieter has told you about the catfish in his aquarium. You have to go: the repair shop with your bike closes at five. You want to leave in a friendly way, and he shouldn’t think you are making up an excuse. What do you say?',
           hint: 'Hold each sentence against the two things you know.',
           options: [
             '“I have to go, I have still got loads to do. See you soon!”',

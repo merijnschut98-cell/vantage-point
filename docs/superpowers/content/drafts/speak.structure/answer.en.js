@@ -79,7 +79,7 @@ export default {
       said: 'What you hear managers say: “Yes or no? You can tell me the rest in a minute.”',
       recall: [
         {
-          q: 'A colleague from sales asks: “Can my client come and see the line on Wednesday?” There is maintenance that day and no visitors are allowed. He will pass it on to that client straight away. What do you say?',
+          q: 'A colleague from sales asks: “Can my client come and see the line on Wednesday?” There is maintenance that day and no visitors are allowed. He will pass on your answer straight away, and the client must not come for nothing. What do you say?',
           hint: 'He has the client on the other line. What can he pass on after your first words?',
           options: [
             '“No, not Wednesday. The line runs again on Thursday.”',

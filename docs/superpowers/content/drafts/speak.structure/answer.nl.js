@@ -79,7 +79,7 @@ export default {
       said: 'Wat je managers hoort zeggen: “Ja of nee? De rest hoor ik zo wel.”',
       recall: [
         {
-          q: 'Een collega van verkoop vraagt: “Kan mijn klant woensdag bij de lijn komen kijken?” Die dag is er onderhoud en mag er geen bezoek bij. Hij gaat het meteen doorgeven aan die klant. Wat zeg je?',
+          q: 'Een collega van verkoop vraagt: “Kan mijn klant woensdag bij de lijn komen kijken?” Die dag is er onderhoud en mag er geen bezoek bij. Hij geeft jouw antwoord meteen door, en de klant mag niet voor niets komen. Wat zeg je?',
           hint: 'Hij heeft de klant aan de andere lijn. Wat kan hij na jouw eerste woorden doorgeven?',
           options: [
             '“Nee, woensdag niet. Donderdag draait de lijn weer.”',

@@ -555,7 +555,7 @@ export default {
           why: 'Someone can get hurt: place, people and report. A wide question, a summary or a thinking question takes time that isn’t there.',
         },
         {
-          q: 'Stefan prepares the feed in a zoo. He tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Now you want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.',
+          q: 'Stefan prepares the feed in a zoo. He tells you: the cold room has moved, carts collide in the corridor and the birds are fed too late. You want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.',
           kind: 'all',
           hint: 'What do you not know exactly yet about the birds?',
           options: [

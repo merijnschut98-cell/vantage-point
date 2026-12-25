@@ -476,7 +476,7 @@ export default {
           why: 'These two can only be answered by using your explanation. “Could you explain this” looks like it, but a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it.',
         },
         {
-          q: 'You explained a control chart to Fatma, a graph of measurements with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” You want her to get it, and to think aloud next time too. What is the best answer?',
+          q: 'You explained a control chart to Fatma: a graph with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” You want her to get it and to keep thinking aloud. What is the best answer?',
           kind: 'best',
           hint: 'Whose slip is it that she thinks this now, and what does she need?',
           options: [

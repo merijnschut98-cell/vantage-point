@@ -7,7 +7,7 @@ export default {
       title: 'Eerst stil, dan samenvatten',
       pre: [
         {
-          q: 'Een collega vertelt over een bestelling die misging. Na twee zinnen is hij stil. Jij hebt al een idee hoe het opgelost kan worden. Of het bij zijn probleem past, weet je niet zeker. Wat doe je?',
+          q: 'Een collega vertelt in twee zinnen over een bestelling die misging, en is dan stil. Jij hebt al een idee, maar je weet niet of het past. Je wilt eerst horen wat hij er zelf belangrijk aan vindt. Wat doe je?',
           hint: 'Hoeveel van zijn verhaal heb je nu gehoord?',
           options: [
             'Je geeft je idee, dan is hij er meteen van af',
@@ -16,7 +16,7 @@ export default {
             'Je wacht een paar tellen, misschien komt er nog iets',
           ],
           answer: 'Je wacht een paar tellen, misschien komt er nog iets',
-          why: 'Twee zinnen zijn vaak nog maar het begin. Je idee kan goed zijn, maar je weet nog niet of het bij zijn probleem past. Wacht je even, dan vertelt hij vaak uit zichzelf verder.',
+          why: 'Twee zinnen zijn vaak nog maar het begin. Wacht je even, dan vertelt hij vaak uit zichzelf verder, en hoor je wat hem dwarszit. Vraag je meteen naar het moment van de bestelling, dan kies jij waar het gesprek over gaat. Je idee kan daarna nog steeds.',
         },
       ],
       parts: [
@@ -614,7 +614,7 @@ export default {
           ],
           answer: '“Stel, we liggen er al. Wat is er dan niet leuk?”',
           lintOk: 'een luchtig geval buiten het werk; de trein is zijn volgende bezwaar',
-          why: 'De auto, de handdoek en de parkeerplaats waren het punt niet. Misschien verbrandt hij binnen tien minuten. Misschien ligt zijn ex daar ook. Met de trein los je bezwaar drie op en krijg je bezwaar vier.',
+          why: 'Hij noemt steeds een nieuw bezwaar, dus het echte heb je nog niet gehoord. Denk je alle praktische dingen even weg, dan moet hij wel zeggen wat er overblijft. Misschien verbrandt hij binnen tien minuten. Misschien ligt zijn ex daar. Met de trein los je bezwaar drie op en krijg je bezwaar vier.',
         },
       ],
       situation: {

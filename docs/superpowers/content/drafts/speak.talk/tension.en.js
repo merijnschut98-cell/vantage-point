@@ -627,7 +627,7 @@ export default {
           why: 'If they talk over each other, taking turns helps. If someone doesn’t feel heard, you show that you are listening. If it goes round in circles, only some distance helps. And if someone threatens violence, the talk is over and safety comes first.',
         },
         {
-          q: 'You are driving to your holiday. On the back seat two children are fighting over the window. After five minutes it is about who started last year. You want the quarrel to really stop. What do you say?',
+          q: 'You are driving to your holiday. On the back seat two children are fighting over the window. After five minutes it is about who started last year, and they are shouting right through you. You want the quarrel to really stop. What do you say?',
           hint: 'Is anything new still coming out of this round?',
           options: [
             '“Who did start it last year, actually? Tell me.”',
@@ -636,7 +636,7 @@ export default {
             '“Surely you both want to have a nice holiday?”',
           ],
           answer: '“At the next petrol station we are going to stop.”',
-          why: 'The fight stopped being about the window long ago, so an answer solves nothing. A short stop separates them for a moment, and after that they start again more calmly. Asking who started keeps the fight going. And they won’t believe that you are going home.',
+          why: 'The fight stopped being about the window long ago, so an answer solves nothing. A short stop separates them for a moment. “A nice holiday” is a good line once they can listen again; now they shout right over it. And they won’t believe that you are going home.',
         },
       ],
       situation: {

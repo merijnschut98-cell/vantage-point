@@ -96,7 +96,7 @@ export default {
    "said": "Wat je managers hoort zeggen: “Ja of nee? De rest hoor ik zo wel.”",
    "recall": [
     {
-     "q": "Een collega van verkoop vraagt: “Kan mijn klant woensdag bij de lijn komen kijken?” Die dag is er onderhoud en mag er geen bezoek bij. Hij gaat het meteen doorgeven aan die klant. Wat zeg je?",
+     "q": "Een collega van verkoop vraagt: “Kan mijn klant woensdag bij de lijn komen kijken?” Die dag is er onderhoud en mag er geen bezoek bij. Hij geeft jouw antwoord meteen door, en de klant mag niet voor niets komen. Wat zeg je?",
      "hint": "Hij heeft de klant aan de andere lijn. Wat kan hij na jouw eerste woorden doorgeven?",
      "options": [
       "“Nee, woensdag niet. Donderdag draait de lijn weer.”",
@@ -2330,7 +2330,7 @@ export default {
       "Je drukke ochtend houden, want zo hoort hij dat jij erbij was"
      ],
      "answer": "Het bord houden en de rest tot een halve zin of niets terugbrengen",
-     "why": "Het dragende detail krijgt de ruimte. De auto ziet hij inderdaad voor zich, en daarom blijft die hangen in plaats van het bord. Begin je met het bord en volgt de rest alsnog, dan eindigt je verhaal bij jouw ochtend."
+     "why": "Het bord is het dragende detail: daar gaat het je om, dus dat krijgt de ruimte. De auto ziet hij inderdaad voor zich, en daarom blijft die hangen in plaats van het bord. Begin je met het bord en volgt de rest alsnog, dan eindigt je verhaal bij jouw ochtend."
     },
     {
      "q": "Je luistert je twee opnames na elkaar terug. De tweede is twintig seconden korter. Hoe weet je of hij ook beter is?",

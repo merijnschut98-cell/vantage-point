@@ -7,7 +7,7 @@ export default {
    "title": "Silence first, then sum up",
    "pre": [
     {
-     "q": "A colleague tells you about an order that went wrong. After two sentences he goes quiet. You already have an idea how to solve it. You are not sure it fits his problem. What do you do?",
+     "q": "A colleague tells you in two sentences about an order that went wrong, and then goes quiet. You already have an idea, but you don’t know whether it fits. First you want to hear what matters to him in this. What do you do?",
      "hint": "How much of his story have you heard so far?",
      "options": [
       "You give him your idea, so he is rid of it at once",
@@ -16,7 +16,7 @@ export default {
       "You wait a few counts, there may be something more to come"
      ],
      "answer": "You wait a few counts, there may be something more to come",
-     "why": "Two sentences are often just the beginning. Your idea may be good, but you don’t know yet whether it fits his problem. If you wait a moment, he will often go on by himself."
+     "why": "Two sentences are often just the beginning. If you wait a moment, he will often go on by himself, and you hear what is bothering him. If you ask at once when the order came in, you choose what the talk is about. Your idea can still come after that."
     }
    ],
    "parts": [
@@ -663,14 +663,14 @@ export default {
       "“Nothing will be done with it. I promise you that.”",
       "“Who do you think should not read it?”",
       "“What happened the last time someone wrote something down?”",
-      "“Everyone writes down something wrong now and then, right?”"
+      "“Mistakes do get made now and then, don’t they?”"
      ],
      "answers": [
       "“You don’t want it to be used against you later.”",
       "“Who do you think should not read it?”",
       "“What happened the last time someone wrote something down?”"
      ],
-     "why": "You show that you understand his worry, or you ask where it comes from. Promising that nothing will be done with it sounds nicest, but that is not up to you. That everyone gets something wrong now and then is true, but it doesn’t take his worry away."
+     "why": "You show that you understand his worry, or you ask where it comes from. Promising that nothing will be done with it sounds nicest, but that is not up to you. “Mistakes do get made now and then” is true, but it doesn’t take his worry away."
     }
    ],
    "practice": [
@@ -709,7 +709,7 @@ export default {
      ],
      "answer": "“Suppose we’re lying there. What would spoil it?”",
      "lintOk": "a light case outside work; the train answers his next objection",
-     "why": "The car, the towel and the parking were not the point. Perhaps he burns within ten minutes. Perhaps his ex is lying there too. With the train you solve objection three and get objection four."
+     "why": "He keeps coming up with a new objection, so you haven’t heard the real one yet. If you imagine the practical things away, he has to say what is left. Perhaps he burns within ten minutes. Perhaps his ex is lying there. With the train you solve objection three and get objection four."
     }
    ],
    "situation": {
@@ -1631,7 +1631,7 @@ export default {
      "why": "Someone can get hurt: place, people and report. A wide question, a summary or a thinking question takes time that isn’t there."
     },
     {
-     "q": "Stefan prepares the feed in a zoo. He tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Now you want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.",
+     "q": "Stefan prepares the feed in a zoo. He tells you: the cold room has moved, carts collide in the corridor and the birds are fed too late. You want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.",
      "kind": "all",
      "hint": "What do you not know exactly yet about the birds?",
      "options": [
@@ -2154,12 +2154,12 @@ export default {
      "hint": "After you have done it, what does he know about why you left?",
      "options": [
       "You wait for a silence and then quietly drift away",
-      "You say you are just getting a drink and then do not come back",
+      "You say you still need a quick word with a colleague",
       "You say you have a train to catch and that you enjoyed it",
       "You look at your phone a few times, so he gets the idea"
      ],
      "answer": "You say you have a train to catch and that you enjoyed it",
-     "why": "With one honest sentence he knows why you are leaving, and that it isn’t about him. If you don’t come back with your drink, or keep looking at your phone, he has to guess what is wrong."
+     "why": "With one honest sentence he knows why you are leaving, and that it isn’t about him. The colleague sounds polite too, but then he sees you walk out with your coat on a moment later. If you keep looking at your phone, he has to guess what is wrong."
     }
    ],
    "parts": [
@@ -2324,7 +2324,7 @@ export default {
      "why": "The umpire and the soup raise a question by themselves. “And you?” hands back the turn with nothing attached, so the other person starts from scratch."
     },
     {
-     "q": "At work Pieter has told you about the catfish in his aquarium. You have to go: the repair shop with your bike closes at five. You want to leave in an honest and friendly way. What do you say?",
+     "q": "At work Pieter has told you about the catfish in his aquarium. You have to go: the repair shop with your bike closes at five. You want to leave in a friendly way, and he shouldn’t think you are making up an excuse. What do you say?",
      "hint": "Hold each sentence against the two things you know.",
      "options": [
       "“I have to go, I have still got loads to do. See you soon!”",
@@ -3614,7 +3614,7 @@ export default {
      "why": "If they talk over each other, taking turns helps. If someone doesn’t feel heard, you show that you are listening. If it goes round in circles, only some distance helps. And if someone threatens violence, the talk is over and safety comes first."
     },
     {
-     "q": "You are driving to your holiday. On the back seat two children are fighting over the window. After five minutes it is about who started last year. You want the quarrel to really stop. What do you say?",
+     "q": "You are driving to your holiday. On the back seat two children are fighting over the window. After five minutes it is about who started last year, and they are shouting right through you. You want the quarrel to really stop. What do you say?",
      "hint": "Is anything new still coming out of this round?",
      "options": [
       "“Who did start it last year, actually? Tell me.”",
@@ -3623,7 +3623,7 @@ export default {
       "“Surely you both want to have a nice holiday?”"
      ],
      "answer": "“At the next petrol station we are going to stop.”",
-     "why": "The fight stopped being about the window long ago, so an answer solves nothing. A short stop separates them for a moment, and after that they start again more calmly. Asking who started keeps the fight going. And they won’t believe that you are going home."
+     "why": "The fight stopped being about the window long ago, so an answer solves nothing. A short stop separates them for a moment. “A nice holiday” is a good line once they can listen again; now they shout right over it. And they won’t believe that you are going home."
     }
    ],
    "situation": {

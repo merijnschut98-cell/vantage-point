@@ -96,7 +96,7 @@ export default {
    "said": "What you hear managers say: “Yes or no? You can tell me the rest in a minute.”",
    "recall": [
     {
-     "q": "A colleague from sales asks: “Can my client come and see the line on Wednesday?” There is maintenance that day and no visitors are allowed. He will pass it on to that client straight away. What do you say?",
+     "q": "A colleague from sales asks: “Can my client come and see the line on Wednesday?” There is maintenance that day and no visitors are allowed. He will pass on your answer straight away, and the client must not come for nothing. What do you say?",
      "hint": "He has the client on the other line. What can he pass on after your first words?",
      "options": [
       "“No, not Wednesday. The line runs again on Thursday.”",
@@ -1404,7 +1404,7 @@ export default {
      "why": "These two can only be answered by using your explanation. “Could you explain this” looks like it, but a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it."
     },
     {
-     "q": "You explained a control chart to Fatma, a graph of measurements with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” You want her to get it, and to think aloud next time too. What is the best answer?",
+     "q": "You explained a control chart to Fatma: a graph with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” You want her to get it and to keep thinking aloud. What is the best answer?",
      "kind": "best",
      "hint": "Whose slip is it that she thinks this now, and what does she need?",
      "options": [
@@ -2330,7 +2330,7 @@ export default {
       "Keep your busy morning, because it shows that you were there"
      ],
      "answer": "Keep the sign and cut the rest to half a sentence or to nothing",
-     "why": "The load-bearing detail gets the room. He can indeed picture the car, and that is why it sticks instead of the sign. Start with the sign and let the rest follow, and your story ends on your morning."
+     "why": "The sign is the load-bearing detail: it is what you are after, so it gets the room. He can indeed picture the car, and that is why it sticks instead of the sign. Start with the sign and let the rest follow, and your story ends on your morning."
     },
     {
      "q": "You play your two recordings one after the other. The second is twenty seconds shorter. How do you know whether it is also better?",

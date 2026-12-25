@@ -468,7 +468,7 @@ export default {
           why: 'Ten minutes later is true but no problem, so you simply admit it. That everything gets eaten isn’t so: you saw the full trays. The medicine round can’t move, but your plan can. And about older patients you know nothing yet, so you find out.',
         },
         {
-          q: 'You counted on one hospital ward how many lunches come back. Now you want to try something new there for two weeks. Sander, the team lead, says: “You counted on one of the four wards.” That is so. What do you say?',
+          q: 'You counted on one hospital ward how many lunches come back. From Monday you want to try something new there for two weeks. Sander, the team lead, says: “You counted on one of the four wards.” That is so. What do you say?',
           hint: 'Does his point change anything about what you are asking for now?',
           options: [
             '“I’m sure a trial would show the same on the other wards.”',
@@ -477,7 +477,7 @@ export default {
             '“True. That’s why I’m starting small, two weeks on that one.”',
           ],
           answer: '“True. That’s why I’m starting small, two weeks on that one.”',
-          why: 'He is right, and you are also asking for just that one ward. You don’t know how things are on the other three, so don’t claim it. Counting there for a month first is needed once you want to bring it in everywhere.',
+          why: 'He is right, and you are also asking for just that one ward. You don’t know how things are on the other three, so don’t claim it. Counting there for a month first sounds careful, but it puts your trial on hold. It is needed once you want to bring it in everywhere.',
         },
         {
           q: 'Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Choose all the correct answers.',
@@ -518,7 +518,7 @@ export default {
             '“So I’d like to try two weeks, with your numbers in by ten.”',
           ],
           answer: '“So I’d like to try two weeks, with your numbers in by ten.”',
-          why: 'Your proposal is back, with her point built into it: she hears when she gets her numbers. “Look at carefully” ends on the objection. “Far too many lunches” repeats your reason and leaves her morning unsolved.',
+          why: 'Your proposal is back, with her point built in: she hears when she gets her numbers. “Look at carefully” ends on the objection, and “far too many lunches” doesn’t solve her morning. Asking how she would do it fits when you have no proposal yet. It is nothing she can say yes to today.',
         },
         {
           q: 'You want a trial in which patients choose their lunch on the day itself, not from a list a day earlier. Sander, the team lead, says: “That can’t be done for patients on a diet.” Put your answer in the right order.',
@@ -678,7 +678,7 @@ export default {
           why: 'You can check those three, and they change the reason for your advice: nobody is needed there, or it wasn’t the visitors. That Ingrid dislikes it says nothing about the bin. And a “good story” is not a fact yet.',
         },
         {
-          q: 'On Saturdays a lot of waste cardboard is still being rejected. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” She brings up nothing new. You want to move forward together. What do you do?',
+          q: 'You counted a lot of rejected waste cardboard on Saturdays. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” You want to move forward together. What do you do?',
           hint: 'Has anything changed about the problem, or about what is possible?',
           options: [
             'Give in: three times no from the regional manager is clear enough',

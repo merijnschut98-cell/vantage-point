@@ -205,13 +205,13 @@ export default {
           hint: 'Wat weet de ander na jouw actie over waarom je weggaat?',
           options: [
             'Je wacht op een stilte en schuift dan ongemerkt op',
-            'Je zegt dat je even iets te drinken haalt en dan niet terugkomt',
+            'Je zegt dat je nog even een collega moet spreken',
             'Je zegt dat je de trein moet halen en dat je het leuk vond',
             'Je kijkt een paar keer op je telefoon, dan snapt hij het',
           ],
           answer: 'Je zegt dat je de trein moet halen en dat je het leuk vond',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. Blijf je weg na een drankje, of kijk je steeds op je telefoon, dan moet hij raden wat er is.',
+          why: 'Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. De collega klinkt ook netjes, maar dan ziet hij je even later met je jas aan naar buiten lopen. Kijk je steeds op je telefoon, dan moet hij raden wat er is.',
         },
       ],
       parts: [
@@ -356,7 +356,7 @@ export default {
           why: 'De scheidsrechter en de soep roepen vanzelf een vraag op. “En jij?” geeft de beurt terug zonder iets erbij, dus de ander begint weer van voren.',
         },
         {
-          q: 'Pieter vertelde je op het werk over de meervallen in zijn aquarium. Jij moet weg: de fietsenmaker, waar jouw fiets staat, sluit om vijf uur. Je wilt eerlijk en vriendelijk afscheid nemen. Wat zeg je?',
+          q: 'Pieter vertelde je op het werk over de meervallen in zijn aquarium. Jij moet weg: de fietsenmaker, waar jouw fiets staat, sluit om vijf uur. Je wilt vriendelijk weggaan, en hij mag niet denken dat je een smoes verzint. Wat zeg je?',
           hint: 'Leg elke zin naast de twee dingen die je weet.',
           options: [
             '“Ik moet gaan, ik heb nog een hoop te doen. Tot gauw weer!”',

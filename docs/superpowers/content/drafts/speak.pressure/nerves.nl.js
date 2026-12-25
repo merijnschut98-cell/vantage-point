@@ -106,7 +106,7 @@ export default {
           q: 'Jouw punt is aan de beurt: de lift voor de wagens hapert. Je hart bonst en je zin ligt klaar. De voorzitter kijkt rond en wil bijna door. Die lift moet deze week nog gemaakt worden. Wat doe je?',
           hint: 'Wat is er over een halve minuut nog mogelijk, en wat niet meer?',
           options: [
-            'Je ademt een minuut lang rustig uit en steekt dan je hand op',
+            'Je ademt uit tot je hart rustiger klopt, en steekt dan je hand op',
             'Je mailt je punt vanmiddag, want op papier zeg je het beter',
             'Je zegt je zin over de lift, met een hart dat nog bonst',
             'Je zegt dat je er volgende week graag op terugkomt',
@@ -520,7 +520,7 @@ export default {
             '“Ik dacht een stuk of veertig. Het kan er een paar schelen.”',
             '“Dat mail ik je vanmiddag. Dan weet je zeker dat het klopt.”',
             '“Dat zoek ik even op. Het staat hier in mijn map.”',
-            '“Het gaat me nu vooral om die ene kast op de zes.”',
+            '“Het gaat me nu vooral om de oorzaak, niet om het aantal.”',
           ],
           answer: '“Dat zoek ik even op. Het staat hier in mijn map.”',
           why: 'Tien tellen bladeren, en ze heeft het goede getal. Mailen is zorgvuldig, maar waarom wachten op iets wat voor je ligt? “Een stuk of veertig” klinkt voorzichtig, en toch schrijft ze 40 op.',
@@ -558,7 +558,7 @@ export default {
             '“Ik begin voor de zekerheid nog even bij de zagerij zelf.”',
           ],
           answer: '“Bij het stof uit de zagerij. Dat valt hier op de natte lak.”',
-          why: 'Je pakt je laatste punt op, en je loopt alweer. De zaal om hulp vragen kan prima met een paar collega’s. Maar hier wist je het nog. “Ik laat het hierbij” scheelt een lastige minuut, en je vraag blijft liggen.',
+          why: 'Je pakt je laatste punt op, en je loopt alweer. De zaal om hulp vragen kan prima met een paar collega’s. Maar hier wist je het nog. “Ik laat het hierbij” scheelt een lastige minuut, maar dan hoort niemand wat je nog wilde zeggen.',
         },
       ],
       practice: [
@@ -615,7 +615,7 @@ export default {
       title: 'Een dag met drie grote momenten',
       pre: [
         {
-          q: 'Je MT-update ging slecht. Over een kwartier zit je bij een nieuwe klant. In je hoofd speel je het MT nog eens af. Je wilt daar straks met je hoofd bij kunnen zijn. Wat doe je met dat kwartier?',
+          q: 'Je MT-update ging slecht. Over een kwartier zit je bij een nieuwe klant. In je hoofd speel je het MT nog eens af. Je wilt straks met je aandacht bij de klant zijn. Wat doe je met dat kwartier?',
           hint: 'Wat kun je in een kwartier afmaken, en wat niet?',
           options: [
             'Je gaat na waar het misging, zodat je er straks van leert',

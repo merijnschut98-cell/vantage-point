@@ -520,7 +520,7 @@ export default {
             '“About forty, I think. It might be a few more or fewer.”',
             '“I’ll email it this afternoon. Then you know it’s right.”',
             '“Let me look that up. It’s here in my folder.”',
-            '“What matters most to me now is that one in six.”',
+            '“What matters to me now is the cause, not the number.”',
           ],
           answer: '“Let me look that up. It’s here in my folder.”',
           why: 'Ten seconds of turning pages, and she has the right figure. Emailing it is careful, but why wait for something that is in front of you? “About forty” sounds cautious, and still she writes down 40.',
@@ -558,7 +558,7 @@ export default {
             '“To be safe, I’ll start again at the saw room itself.”',
           ],
           answer: '“At the dust from the saw room. It lands on the wet paint.”',
-          why: 'You pick up your last point, and you’re off again. Asking the room is fine with a few colleagues. But here you did remember. “I’ll leave it there” spares you an awkward minute, and leaves your request on the table.',
+          why: 'You pick up your last point, and you’re off again. Asking the room is fine with a few colleagues. But here you did remember. “I’ll leave it there” spares you an awkward minute, but then nobody hears what you still wanted to say.',
         },
       ],
       practice: [
@@ -615,7 +615,7 @@ export default {
       title: 'A day with three big moments',
       pre: [
         {
-          q: 'Your update to the management team went badly. In a quarter of an hour you’re with a new client. In your head you keep replaying the meeting. You want to have your mind on that meeting. What do you do with that quarter of an hour?',
+          q: 'Your update to the management team went badly. In a quarter of an hour you’re with a new client. In your head you keep replaying the update. You want your mind to be on the client then. What do you do with that quarter of an hour?',
           hint: 'What can you finish in a quarter of an hour, and what can’t you?',
           options: [
             'You work out where it went wrong, so you learn from it',
