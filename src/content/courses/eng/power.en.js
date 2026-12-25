@@ -277,7 +277,7 @@ export default {
           why: 'Part of the air leaks away or goes to machines that can be switched off. If you buy on today’s use, the compressor is too large as soon as that is solved. You may not even need a new one then. Warranty, space and service come after that.',
         },
         {
-          q: 'Which statements about peak power and kWh are right? Choose all that apply.',
+          q: 'Contracted transport capacity is the power a plant agrees with the grid operator in advance. Which statements about its peak power (kW) and its energy use (kWh) are right? Choose all that apply.',
           kind: 'all',
           options: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'Solar panels on the roof lower the contracted transport capacity by themselves', 'One careless quarter-hour with many machines at once can set the charge for the whole month', 'The grid operator bills kWh, and the power in kW plays no part in it', 'The contracted transport capacity adjusts itself to the month’s use'],
           answers: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'One careless quarter-hour with many machines at once can set the charge for the whole month'],
@@ -584,10 +584,10 @@ export default {
           why: 'Twelve percent less than what? If the plant in the brochure also made less at the time, its use fell by itself. Only when you know what it was compared with (the baseline) and how it was measured can you see whether it holds for you. On a bill a year later everything is mixed up.',
         },
         {
-          q: 'Which of these belong in an energy management system under ISO 50001? Choose all that apply.',
+          q: 'ISO 50001 is a standard for companies that want to work on their energy use in a planned way. What belongs to it? Choose all that apply.',
           kind: 'all',
-          options: ['An energy review that finds the significant energy uses', 'A guarantee that energy use falls once the certificate is on the wall', 'For the big users indicators, a baseline and targets', 'Action plans and a plan-do-check-act loop'],
-          answers: ['An energy review that finds the significant energy uses', 'For the big users indicators, a baseline and targets', 'Action plans and a plan-do-check-act loop'],
+          options: ['A study that finds the biggest energy users', 'A guarantee that energy use falls once the certificate is on the wall', 'For the big users a measure, a starting point and a target', 'Action plans, and checking again and again whether they helped'],
+          answers: ['A study that finds the biggest energy users', 'For the big users a measure, a starting point and a target', 'Action plans, and checking again and again whether they helped'],
           why: 'ISO 50001 is a way of working: find the large users, agree for each how you measure and what the target is, do something and see whether it helped. Then you start again. The certificate says that you work this way. Whether use really falls, you only see in the measurements.',
         },
       ],
@@ -786,7 +786,7 @@ export default {
       title: 'Motor load, sizing and when a better motor pays',
       pre: [
         {
-          q: 'A 55 kW motor is measured delivering 22 kW at its shaft. At what share of its rating, its load, is it running?',
+          q: 'A 55 kW motor delivers 22 kW at its shaft, according to the measurement. What percentage of its rated power is that?',
           options: ['22%', '55%', '33%', '40%'],
           answer: '40%',
           why: 'You compare what it does with what it can do: 22 out of 55 is 40%. So it uses less than half of its strength. When it is replaced you can then often choose a smaller one. Do first check whether it has to deliver more at other moments, for example when starting.',
@@ -939,7 +939,7 @@ export default {
       title: 'Motor protection and why motors fail',
       pre: [
         {
-          q: 'The overload relay of a motor is set to 30 A, but its nameplate rated current is 22 A. What is the risk?',
+          q: 'The overload relay must switch a motor off when too much current flows for too long. It is set to 30 A, but the nameplate of the motor says 22 A. What is the risk?',
           options: ['The motor will trip as soon as it starts', 'The relay contacts will burn out soon', 'It can overheat, and the relay won’t trip', 'The motor will run more slowly than rated'],
           answer: 'It can overheat, and the relay won’t trip',
           why: 'The relay watches the current, like a guard who only steps in at 30 A. But the motor already gets too hot if more than 22 A flows for long. The relay simply lets everything in between go on. The insulation of the winding then slowly burns. So set the relay to the current on the nameplate.',
@@ -1178,7 +1178,7 @@ export default {
       said: 'What engineers say: “Rewind’s half the price, but it’s a ninety running all year. The IE4 pays the difference back in under three years. Replace it, and write the rule down so we don’t argue next time.”',
       recall: [
         {
-          q: 'All four motors have just failed. Which one deserves an IE4 replacement first?',
+          q: 'Four motors have failed at the same time. For which one does an IE4 motor, an extra efficient type, pay off most?',
           options: ['A 4 kW motor running 1,000 hours a year', 'A 110 kW motor running 6,500 hours a year', 'A 90 kW standby motor that runs 200 hours a year', 'A 15 kW motor running 2,000 hours a year'],
           answer: 'A 110 kW motor running 6,500 hours a year',
           why: 'An efficient motor saves a few percent of what it uses. So that is most with the motor that uses most: large and almost always on. The spare motor is large too, but runs only 200 hours. With the small one of 4 kW there is little to save.',
@@ -2171,8 +2171,8 @@ export default {
         {
           q: 'Put the steps for safe maintenance on a hydraulic machine in the right order.',
           kind: 'order',
-          items: ['Switch off the pump and lock it out', 'Bleed off the accumulator and support raised loads', 'Verify that the pressure gauge reads zero', 'Start the work'],
-          why: 'With the pump off the machine is not yet safe. The accumulator, a vessel with oil under pressure, still holds energy, and a raised load can come down. You drain the vessel and support the load. Then you check the gauge: it must read zero before you loosen a line.',
+          items: ['Switch off the pump and lock it out', 'Support raised loads and bleed off the accumulator', 'Verify that the pressure gauge reads zero', 'Start the work'],
+          why: 'With the pump off the machine is not yet safe. A raised load can come down, so you support that first. Then you drain the accumulator, a vessel with oil under pressure. Next you check the gauge: it must read zero before you loosen a line.',
         },
       ],
       situation: {
@@ -2448,7 +2448,7 @@ export default {
           q: 'The ram of a hydraulic press is raised, and the pump is locked out. What makes it safe to reach under the ram?',
           options: ['Switching off the pump motor at the panel', 'Blocking the ram, proving zero pressure', 'Closing the directional valve by hand', 'Pressing and latching the emergency stop'],
           answer: 'Blocking the ram, proving zero pressure',
-          why: 'The ram hangs on oil. If a valve leaks or a hose bursts, it comes down, even with the pump off. A sturdy block or a pin holds it, whatever the oil does. And zero on the gauge proves there is no pressure left. An emergency stop does neither.',
+          why: 'The ram hangs on oil. If a valve leaks or a hose bursts, it comes down, even with the pump off. A sturdy block or a pin holds it, whatever the oil does. Then check that the pressure is at zero and try to start. An emergency stop does not hold the ram.',
         },
         {
           q: 'A packaging line does thousands of fast, precise strokes a day with pneumatic cylinders and small loads. What is most worth looking at?',
@@ -2463,9 +2463,9 @@ export default {
           why: 'The valve sits on the cylinder itself, so before the hose that bursts. Without a control signal it stays shut and the oil cannot get out. This is called a load-holding valve. A valve in the hose only slows things down. Even with such a valve, never go under a load that is not blocked.',
         },
         {
-          q: 'Only a little air fits in a pneumatic cylinder. Yet each stroke costs the compressor much more air than that. Why is that?',
-          options: ['The piston has to move the rod itself on each stroke too', 'The cylinder leaks more by nature than a hydraulic cylinder', 'Each filling is air at several bar, so a multiple of the volume', 'The air has to be dried again on every stroke'],
-          answer: 'Each filling is air at several bar, so a multiple of the volume',
+          q: 'A pneumatic cylinder at 6 bar holds 1 litre. Yet the compressor has to draw in about 7 litres of outside air for each filling. Why is that?',
+          options: ['The piston has to move the rod itself during the stroke too', 'The cylinder leaks more by nature than a hydraulic cylinder', 'The air in the cylinder is compressed, so much more of it fits in', 'The air has to be dried again before the next stroke'],
+          answer: 'The air in the cylinder is compressed, so much more of it fits in',
           why: 'The air in the cylinder is compressed. At 6 bar it holds about seven times as much ordinary outside air as would fit without pressure. The compressor first has to draw in and compress all that air, and after the stroke you simply blow it away. That is why a small cylinder that moves often is still a big user.',
         },
         {

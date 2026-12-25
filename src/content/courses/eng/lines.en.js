@@ -812,7 +812,7 @@ export default {
           why: 'The arm itself can just move. Fit a welding torch and it welds; with a gripper it picks up parts. That is why the question “what is on the wrist?” is more useful than “which brand of robot is it?”',
         },
         {
-          q: 'Where do the computer and the drives that move the arm sit?',
+          q: 'Where do the computer and the drives that move a robot arm sit?',
           options: ['In the gripper on the wrist', 'In the teach pendant on its long cable', 'In the fence around the cell and its door', 'In the controller cabinet next to the arm'],
           answer: 'In the controller cabinet next to the arm',
           why: 'The cabinet holds the computer, which runs the program, and the drives, which feed the motors in the arm. The tablet on the cable (teach pendant) is only there to operate the robot and teach it positions.',
@@ -1712,8 +1712,8 @@ export default {
         {
           q: 'A machine uses sensors to check whether each part is in place. You suspect that people get around that check so they can keep working. What shows you that? Select all that apply.',
           kind: 'all',
-          options: ['A screen that shows the screw order', 'A sensor holder bent away from the part', 'Tape over a sensor', 'A bypass key switch on the panel', 'A freshly cleaned sensor'],
-          answers: ['A sensor holder bent away from the part', 'Tape over a sensor', 'A bypass key switch on the panel'],
+          options: ['A screen that shows the screw order', 'A sensor holder bent away from the part', 'Tape over a sensor', 'A key switch that is set to ‘bypass’', 'A freshly cleaned sensor'],
+          answers: ['A sensor holder bent away from the part', 'Tape over a sensor', 'A key switch that is set to ‘bypass’'],
           why: 'With tape or a bent holder the sensor no longer really sees the part, and a bypass key switches the check off. Then ask why first: often the check rejects good products.',
         },
       ],
@@ -3655,7 +3655,7 @@ export default {
         },
         {
           q: 'You want to know how many products a line makes in a year. Which figures do you need for that?',
-          options: ['The operator’s wage, the capex and the shifts of the cell', 'The cycle time, the number of variants and the integrator’s scrap', 'The weight of the products and the size of the pallet', 'Products per shift, shifts per day and working days per year'],
+          options: ['The operator’s wage, the purchase price and the power use', 'The cycle time, the number of variants and the reject rate', 'The weight of the products and the size of the pallet', 'Products per shift, shifts per day and working days per year'],
           answer: 'Products per shift, shifts per day and working days per year',
           why: 'Multiply those three and you have the number per year. That number tells you whether there is enough work for a machine. The cycle time alone is not enough: you do not know yet how many hours the line runs.',
         },

@@ -734,7 +734,7 @@ export default {
           q: 'Je hebt de energie gescheiden, vergrendeld en gelabeld, en de opgeslagen energie ontladen. Wat is de volgende stap?',
           options: ['Beginnen met het werk, want de bronnen zitten op slot', 'Energieloos controleren: starten proberen en meters lezen', 'De sleutel van je slot aan de teamleider geven', 'Het logboek tekenen, zodat de volgende ploeg het ook weet'],
           answer: 'Energieloos controleren: starten proberen en meters lezen',
-          why: 'Misschien heb je de verkeerde schakelaar op slot gezet, of is er nog een tweede bron. Dat zie je niet aan de sloten. Probeer dus te starten en meet of alles op nul staat. Pas dan begin je. De sleutel van je slot houd je zelf.',
+          why: 'Misschien heb je de verkeerde schakelaar op slot gezet, of is er nog een tweede bron. Dat zie je niet aan de sloten. Probeer dus te starten, zet de bediening daarna weer op uit en meet of alles op nul staat. Pas dan begin je. De sleutel van je slot houd je zelf.',
         },
         {
           lintOk: '"The team leader is responsible, so he locks" is the real misconception that personal locks are meant to prevent.', q: 'Vier monteurs werken in een lijn. De stroom is met een slot uitgezet. De sleutel daarvan ligt in een kastje, waar mensen hun eigen slot op kunnen hangen. Wie hangt er een slot op dat kastje?',
@@ -1411,7 +1411,7 @@ export default {
           q: 'Operators hebben de afscherming van hun machine buiten werking gezet. Wat zegt dat je meestal?',
           options: ['De operators geven niks om veiligheid', 'De afscherming is te oud en moet worden vervangen', 'De afscherming zit het werk in de weg', 'De operators kennen de werking van de afscherming niet'],
           answer: 'De afscherming zit het werk in de weg',
-          why: 'Moet iemand tien keer per dag een kap losschroeven voor een vastloper, dan blijft die kap een keer open. Zet de afscherming meteen terug en zoek uit wat er in de weg zat. Boos worden alleen lost dat niet op.',
+          why: 'Moet iemand tien keer per dag een kap losschroeven voor een vastloper, dan blijft die kap een keer open. Laat de machine pas weer draaien als de afscherming terug zit, en zoek uit wat er in de weg zat. Boos worden alleen lost dat niet op.',
         },
         {
           q: 'Bij elke ombouw van een machine halen operators een afscherming weg, en iemand wil hen allemaal nog een keer waarschuwen. Welke vraag brengt je verder?',

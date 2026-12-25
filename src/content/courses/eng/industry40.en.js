@@ -1102,7 +1102,7 @@ export default {
           "kind": "all",
           "options": [
             "Who looks at it, and in which meeting?",
-            "Which data are easiest to pull from the MES?",
+            "Which data are easiest to pull from the machines?",
             "What will they decide with it?",
             "How many gauges can fit on one screen?",
             "Which numbers support that decision?"
@@ -1568,10 +1568,10 @@ export default {
           "options": [
             "A performance board that shows the plan per shift",
             "A Pareto: the biggest causes of loss in a row",
-            "An andon: a signal with which you call for help",
+            "An andon, with a cord or button at the workplace",
             "A short meeting at the line when the shift starts"
           ],
-          "answer": "An andon: a signal with which you call for help",
+          "answer": "An andon, with a cord or button at the workplace",
           "why": "Andon is Japanese for lantern. The operator pulls a cord or presses a button, the lamp comes on and someone comes to help. That way the operator does not have to leave the spot and a problem does not wait. A board or a Pareto only shows how things are going, it calls nobody."
         },
         {
@@ -1778,14 +1778,14 @@ export default {
           "answer": "Nobody can read that many per shift, so the important one drowns"
         },
         {
-          "q": "A system sends a message to the maintenance team. When is that an alert that really calls for action?",
+          "q": "A system can send the maintenance team an alert: a message that interrupts people in their work. When is that justified?",
           "options": [
-            "It goes to as many people on the list as possible at once",
-            "It is marked red and sounds loud on the line screen",
-            "It shows a KPI compared with its target",
-            "Someone can and must do something about it now"
+            "When as many people as possible get it at once",
+            "When the message is red and sounds loud",
+            "When it shows a KPI next to its target",
+            "When someone can and must act on it now"
           ],
-          "answer": "Someone can and must do something about it now",
+          "answer": "When someone can and must act on it now",
           "why": "Ask of each message: what does someone have to do now? If there is no answer, it is information and belongs on a dashboard, where you look when it suits you. Red or loud does not make a message more important, and more recipients makes everyone think someone else will pick it up."
         },
         {
@@ -3200,17 +3200,17 @@ export default {
           "why": "Nothing has broken yet, so it is not maintenance after a failure. The calendar plays no part either: the reading says it is time. That way you do not replace a bearing too early, and usually not too late, as long as the limit is well chosen."
         },
         {
-          "q": "Which statements about predicting remaining useful life are true? Select all that apply.",
+          "q": "A model predicts how long a machine will last before it fails. Which statements are true? Select all that apply.",
           "kind": "all",
           "options": [
-            "It is supervised: it needs many failures with the data leading up to them",
-            "It works from data of normal running alone, like anomaly detection",
+            "The model needs many failures, with the data leading up to them",
+            "Data of normal running are enough for the model to learn from",
             "Few plants have enough failure data for one type of asset",
             "It works well on assets that are repaired long before they fail",
             "Fleets of similar assets can give enough failure data"
           ],
           "answers": [
-            "It is supervised: it needs many failures with the data leading up to them",
+            "The model needs many failures, with the data leading up to them",
             "Few plants have enough failure data for one type of asset",
             "Fleets of similar assets can give enough failure data"
           ],

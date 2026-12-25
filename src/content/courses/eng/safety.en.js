@@ -733,7 +733,7 @@ export default {
         { q: 'You have isolated, locked and tagged the energy sources, and released the stored energy. What is the next step?',
           options: ['Start the work, because the sources are locked', 'Verify zero energy: try a start and read the gauges', 'Give the key of your lock to the team leader', 'Sign the logbook so the next shift knows'],
           answer: 'Verify zero energy: try a start and read the gauges',
-          why: 'Perhaps you locked the wrong switch, or there is a second source. You cannot see that from the locks. So try to start and measure whether all is at zero. Only then do you begin. You keep the key of your lock yourself.',
+          why: 'Perhaps you locked the wrong switch, or there is a second source. You cannot see that from the locks. So try to start, put the controls back to off and measure whether all is at zero. Only then do you begin. You keep the key of your lock yourself.',
         },
         {
           lintOk: '"The team leader is responsible, so he locks" is the real misconception that personal locks are meant to prevent.', q: 'Four mechanics are working in a line. The power is off and locked. The key to that lock is in a box, on which people can hang a lock of their own. Who puts a lock on that box?',
@@ -1398,7 +1398,7 @@ export default {
           q: 'Operators have put the guard of their machine out of action. What does that usually tell you?',
           options: ['The operators do not care about safety', 'The guard is too old and must be replaced', 'The guard gets in the way of the work', 'The operators do not know how the guard works'],
           answer: 'The guard gets in the way of the work',
-          why: 'If someone has to unscrew a cover ten times a day for a jam, one day that cover stays open. Put the guard back at once and find out what was in the way. Getting angry alone does not solve that.',
+          why: 'If someone has to unscrew a cover ten times a day for a jam, one day that cover stays open. Let the machine run again only when the guard is back, and find out what was in the way. Getting angry alone does not solve that.',
         },
         {
           q: 'At every changeover of a machine, operators take a guard off, and somebody wants to warn them all once more. Which question gets you further?',

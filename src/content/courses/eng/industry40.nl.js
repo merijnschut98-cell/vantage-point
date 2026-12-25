@@ -1102,7 +1102,7 @@ export default {
           "kind": "all",
           "options": [
             "Wie kijkt ernaar, en in welk overleg?",
-            "Welke data zijn het makkelijkst uit het MES te halen?",
+            "Welke data zijn het makkelijkst uit de machines te halen?",
             "Wat gaan ze ermee beslissen?",
             "Hoeveel metertjes passen er op één scherm?",
             "Welke getallen ondersteunen die beslissing?"
@@ -1568,10 +1568,10 @@ export default {
           "options": [
             "Een prestatiebord dat het plan per dienst toont",
             "Een pareto: de grootste verliesoorzaken op een rij",
-            "Een andon: een signaal om hulp te roepen",
+            "Een andon, met een koord of knop bij de werkplek",
             "Een kort overleg bij de lijn als de dienst begint"
           ],
-          "answer": "Een andon: een signaal om hulp te roepen",
+          "answer": "Een andon, met een koord of knop bij de werkplek",
           "why": "Andon is Japans voor lantaarn. De operator trekt aan een koord of drukt op een knop, de lamp gaat aan en iemand komt helpen. Zo hoeft hij zijn plek niet te verlaten en blijft een probleem niet liggen. Een bord of pareto laat alleen zien hoe het gaat, het roept niemand."
         },
         {
@@ -1778,14 +1778,14 @@ export default {
           "answer": "Niemand kan er zoveel per dienst lezen, dus de belangrijke verdrinkt"
         },
         {
-          "q": "Een systeem stuurt een melding naar het onderhoudsteam. Wanneer is dat een alert die echt om actie vraagt?",
+          "q": "Een systeem kan het onderhoudsteam een alert sturen: een melding die mensen in hun werk onderbreekt. Wanneer is dat terecht?",
           "options": [
-            "Hij gaat naar zo veel mogelijk mensen op de lijst tegelijk",
-            "Hij is rood gemarkeerd en klinkt luid op het scherm van de lijn",
-            "Hij toont een KPI vergeleken met het doel",
-            "Iemand kan en moet er nu iets mee doen"
+            "Als zo veel mogelijk mensen hem tegelijk krijgen",
+            "Als de melding rood is en hard klinkt",
+            "Als hij een KPI naast het doel laat zien",
+            "Als iemand er nu iets mee kan en moet doen"
           ],
-          "answer": "Iemand kan en moet er nu iets mee doen",
+          "answer": "Als iemand er nu iets mee kan en moet doen",
           "why": "Vraag bij elke melding: wat moet iemand nu doen? Is er geen antwoord, dan is het informatie en hoort het op een dashboard, waar je kijkt als het uitkomt. Rood of luid maakt een melding niet belangrijker, en meer ontvangers maakt dat iedereen denkt dat een ander het oppakt."
         },
         {
@@ -3200,17 +3200,17 @@ export default {
           "why": "Er is nog niets kapot, dus het is geen onderhoud na een storing. De kalender speelt ook geen rol: de meting zegt dat het tijd is. Zo vervang je een lager niet te vroeg en meestal ook niet te laat, zolang de grens goed gekozen is."
         },
         {
-          "q": "Welke beweringen over het voorspellen van de resterende levensduur kloppen? Kies alle juiste.",
+          "q": "Een model voorspelt hoe lang een machine nog meegaat voordat ze kapotgaat. Welke beweringen kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Het is gesuperviseerd: het heeft veel storingen nodig met de data die eraan voorafgingen",
-            "Het werkt op data van normaal draaien, zoals anomaliedetectie",
+            "Het model heeft veel storingen nodig, met de data die eraan voorafgingen",
+            "Data van normaal draaien zijn genoeg om het model te laten leren",
             "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
             "Het werkt goed op installaties die lang voor uitval worden gerepareerd",
             "Series van gelijke installaties kunnen genoeg storingsdata geven"
           ],
           "answers": [
-            "Het is gesuperviseerd: het heeft veel storingen nodig met de data die eraan voorafgingen",
+            "Het model heeft veel storingen nodig, met de data die eraan voorafgingen",
             "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
             "Series van gelijke installaties kunnen genoeg storingsdata geven"
           ],

@@ -279,7 +279,7 @@ export default {
           why: 'Een deel van de lucht lekt weg of gaat naar machines die uit kunnen. Koop je op het verbruik van nu, dan is de compressor te groot zodra dat is opgelost. Misschien heb je dan niet eens een nieuwe nodig. Garantie, plaats en service komen daarna.',
         },
         {
-          q: 'Welke uitspraken over piekvermogen en kWh kloppen? Kies alle juiste antwoorden.',
+          q: 'Gecontracteerd transportvermogen is het vermogen dat een fabriek vooraf met de netbeheerder afspreekt. Welke uitspraken over haar piekvermogen (kW) en verbruik (kWh) kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De piekkosten gaan over het hoogste kwartier van de maand, niet over het jaargemiddelde', 'Zonnepanelen op het dak verlagen het gecontracteerd transportvermogen vanzelf', 'Een onhandig kwartier met veel machines tegelijk kan de kosten van de hele maand bepalen', 'De netbeheerder rekent kWh af, het vermogen in kW speelt daarbij geen rol', 'Het gecontracteerd transportvermogen past zich aan het verbruik van de maand aan'],
           answers: ['De piekkosten gaan over het hoogste kwartier van de maand, niet over het jaargemiddelde', 'Een onhandig kwartier met veel machines tegelijk kan de kosten van de hele maand bepalen'],
@@ -586,10 +586,10 @@ export default {
           why: 'Twaalf procent minder dan wat? Maakte de fabriek uit de folder toen ook minder, dan zakte het verbruik vanzelf. Pas als je weet waarmee is vergeleken (de baseline) en hoe er is gemeten, kun je zien of het ook voor jou geldt. Na een jaar op de rekening loopt alles door elkaar.',
         },
         {
-          q: 'Wat hoort er bij een energiemanagementsysteem volgens ISO 50001 thuis? Kies alle juiste antwoorden.',
+          q: 'ISO 50001 is een norm voor bedrijven die planmatig aan hun energieverbruik willen werken. Wat hoort daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een energiebeoordeling die het significant energieverbruik vindt', 'Een garantie dat het verbruik daalt zodra het certificaat er hangt', 'Voor de grote gebruikers indicatoren, een baseline en doelen', 'Actieplannen en een plan-do-check-act-cirkel'],
-          answers: ['Een energiebeoordeling die het significant energieverbruik vindt', 'Voor de grote gebruikers indicatoren, een baseline en doelen', 'Actieplannen en een plan-do-check-act-cirkel'],
+          options: ['Een onderzoek dat de grootste energieverbruikers vindt', 'Een garantie dat het verbruik daalt zodra het certificaat er hangt', 'Voor de grote verbruikers een meetgetal, een beginpunt en een doel', 'Actieplannen, en steeds opnieuw kijken of ze hielpen'],
+          answers: ['Een onderzoek dat de grootste energieverbruikers vindt', 'Voor de grote verbruikers een meetgetal, een beginpunt en een doel', 'Actieplannen, en steeds opnieuw kijken of ze hielpen'],
           why: 'ISO 50001 is een manier van werken: zoek de grote verbruikers, spreek per verbruiker af hoe je meet en wat het doel is, doe iets en kijk of het hielp. Daarna begin je opnieuw. Het certificaat zegt dat je zo werkt. Of het verbruik echt daalt, zie je alleen aan de metingen.',
         },
       ],
@@ -788,7 +788,7 @@ export default {
       title: 'Motorbelasting, dimensionering en wanneer een betere motor loont',
       pre: [
         {
-          q: 'Een motor van 55 kW levert gemeten 22 kW aan de as. Op welk deel van zijn nominaal vermogen, zijn belasting, draait hij?',
+          q: 'Een motor van 55 kW levert volgens de meting 22 kW aan de as. Hoeveel procent van zijn nominale vermogen is dat?',
           options: ['22%', '55%', '33%', '40%'],
           answer: '40%',
           why: 'Je vergelijkt wat hij doet met wat hij kan: 22 van de 55 is 40%. Hij gebruikt dus nog niet de helft van zijn kracht. Bij vervanging kun je dan vaak een kleinere kiezen. Kijk wel eerst of hij op andere momenten meer moet leveren, bijvoorbeeld bij het aanlopen.',
@@ -886,8 +886,8 @@ export default {
         },
         {
           q: 'Een nieuwe premium motor op een ventilator bespaarde minder dan de rendementswinst beloofde. Wat is de waarschijnlijkste reden?',
-          options: ['Zijn hogere IE-klasse verlaagt de arbeidsfactor', 'Hij heeft een dikkere kabel en grotere zekering nodig', 'Hij loopt op een hoger toerental, dus de last trekt meer', 'Hij draait op een lagere voedingsspanning dan eerst'],
-          answer: 'Hij loopt op een hoger toerental, dus de last trekt meer',
+          options: ['Zijn hogere IE-klasse verlaagt de arbeidsfactor', 'Hij heeft een dikkere kabel en grotere zekering nodig', 'Hij draait sneller en moet daardoor meer vermogen leveren', 'Hij draait op een lagere voedingsspanning dan eerst'],
+          answer: 'Hij draait sneller en moet daardoor meer vermogen leveren',
           why: 'Een zuiniger motor blijft minder achter bij zijn magneetveld en draait daardoor vaak een paar toeren sneller. Een ventilator is daar gevoelig voor: iets sneller draaien kost meteen veel meer vermogen. De motor is dus zuiniger, maar de ventilator vraagt meer. Een andere riemschijf of een regelaar brengt het toerental weer terug.',
         },
         {
@@ -941,7 +941,7 @@ export default {
       title: 'Motorbeveiliging en waarom motoren falen',
       pre: [
         {
-          q: 'Het thermisch relais van een motor staat op 30 A, maar de nominale stroom op het typeplaatje is 22 A. Wat is het risico?',
+          q: 'Het thermisch relais moet een motor uitschakelen als er te lang te veel stroom loopt. Het staat op 30 A, maar op het typeplaatje van de motor staat 22 A. Wat is het risico?',
           options: ['De motor valt bij het starten meteen uit', 'De contacten van het relais branden snel op', 'Oververhitting zonder dat het relais afschakelt', 'De motor draait duidelijk langzamer dan nominaal'],
           answer: 'Oververhitting zonder dat het relais afschakelt',
           why: 'Het relais bewaakt de stroom, zoals een oppas die pas ingrijpt bij 30 A. Maar de motor wordt al te heet als er lang meer dan 22 A loopt. Alles daartussen laat het relais gewoon doorgaan. De isolatie van de wikkeling verbrandt dan langzaam. Zet het relais dus op de stroom van het typeplaatje.',
@@ -1180,7 +1180,7 @@ export default {
       said: 'Wat engineers zeggen: “Herwikkelen is de halve prijs, maar het is een negentig die het hele jaar draait. De IE4 verdient het verschil in minder dan drie jaar terug. Vervangen, en schrijf de regel op zodat we er volgende keer niet over discussiëren.”',
       recall: [
         {
-          q: 'Alle vier motoren zijn net kapotgegaan. Welke verdient als eerste een IE4-vervanger?',
+          q: 'Vier motoren zijn tegelijk kapotgegaan. Bij welke levert een IE4-motor, een extra zuinig type, het meeste op?',
           options: ['Een motor van 4 kW die 1.000 uur per jaar draait', 'Een motor van 110 kW die 6.500 uur per jaar draait', 'Een reservemotor van 90 kW die 200 uur per jaar draait', 'Een motor van 15 kW die 2.000 uur per jaar draait'],
           answer: 'Een motor van 110 kW die 6.500 uur per jaar draait',
           why: 'Een zuinige motor bespaart een paar procent van wat hij verbruikt. Dat is dus het meest bij de motor die het meest verbruikt: groot én bijna altijd aan. De reservemotor is ook groot, maar draait maar 200 uur. Bij de kleine van 4 kW valt er weinig te besparen.',
@@ -2173,8 +2173,8 @@ export default {
         {
           q: 'Zet de stappen voor veilig onderhoud aan een hydraulische machine in de goede volgorde.',
           kind: 'order',
-          items: ['Zet de pomp uit en vergrendel hem', 'Laat de accumulator leeglopen en ondersteun verhoogde lasten', 'Stel vast dat de manometer op nul staat', 'Begin met het werk'],
-          why: 'Met de pomp uit is de machine nog niet veilig. In de accumulator, een vat met olie onder druk, zit nog energie, en een opgetilde last kan zakken. Het vat laat je leeglopen en de last ondersteun je. Daarna kijk je naar de manometer: hij moet op nul staan voordat je een leiding losmaakt.',
+          items: ['Zet de pomp uit en vergrendel hem', 'Ondersteun verhoogde lasten en laat de accumulator leeglopen', 'Stel vast dat de manometer op nul staat', 'Begin met het werk'],
+          why: 'Met de pomp uit is de machine nog niet veilig. Een opgetilde last kan zakken, dus die ondersteun je eerst. Daarna laat je de accumulator leeglopen, een vat met olie onder druk. Kijk dan naar de manometer: hij moet op nul staan voordat je een leiding losmaakt.',
         },
       ],
       situation: {
@@ -2450,7 +2450,7 @@ export default {
           q: 'De stempel van een hydraulische pers staat omhoog en de pomp is vergrendeld. Wat maakt het veilig om onder de stempel te reiken?',
           options: ['De pompmotor uitschakelen in de kast', 'Mechanisch blokkeren en nul druk aantonen', 'Het stuurventiel met de hand dichtzetten', 'De noodstop indrukken en vergrendelen'],
           answer: 'Mechanisch blokkeren en nul druk aantonen',
-          why: 'De stempel hangt op olie. Lekt er een klep of knapt er een slang, dan komt hij omlaag, ook met de pomp uit. Een stevig blok of een pen houdt hem tegen, wat de olie ook doet. En nul op de manometer bewijst dat er geen druk meer is. Een noodstop doet geen van beide.',
+          why: 'De stempel hangt op olie. Lekt er een klep of knapt er een slang, dan komt hij omlaag, ook met de pomp uit. Een stevig blok of een pen houdt hem tegen, wat de olie ook doet. Kijk daarna of de druk op nul staat en probeer te starten. Een noodstop houdt de stempel niet tegen.',
         },
         {
           q: 'Een verpakkingslijn maakt duizenden snelle, precieze slagen per dag met pneumatische cilinders en kleine lasten. Wat is het meest de moeite van het bekijken waard?',
@@ -2465,9 +2465,9 @@ export default {
           why: 'De klep zit op de cilinder zelf, dus vóór de slang die knapt. Zonder stuursignaal blijft hij dicht en kan de olie er niet uit. Dit heet een lasthoudventiel. Een klep in de slang vertraagt alleen. Ga ook met zo’n ventiel nooit onder een last die niet geblokkeerd is.',
         },
         {
-          q: 'In een persluchtcilinder past maar een beetje lucht. Toch kost elke slag de compressor veel meer lucht dan dat. Hoe komt dat?',
-          options: ['De zuiger moet bij elke slag de stang zelf ook verplaatsen', 'De cilinder lekt van zichzelf meer dan een hydraulische cilinder', 'Elke vulling is lucht op meerdere bar, dus een veelvoud van het volume', 'De lucht moet bij elke slag eerst opnieuw worden gedroogd'],
-          answer: 'Elke vulling is lucht op meerdere bar, dus een veelvoud van het volume',
+          q: 'In een persluchtcilinder op 6 bar past 1 liter. Toch moet de compressor voor elke vulling zo’n 7 liter buitenlucht aanzuigen. Hoe komt dat?',
+          options: ['De zuiger moet tijdens de slag ook de stang zelf verplaatsen', 'De cilinder lekt van zichzelf meer dan een hydraulische cilinder', 'De lucht in de cilinder is samengeperst, dus er zit veel meer in', 'De lucht moet voor de volgende slag opnieuw worden gedroogd'],
+          answer: 'De lucht in de cilinder is samengeperst, dus er zit veel meer in',
           why: 'De lucht in de cilinder is samengeperst. Op 6 bar zit er zo’n zeven keer zoveel gewone buitenlucht in als er zonder druk in zou passen. Al die lucht moet de compressor eerst aanzuigen en samenpersen, en na de slag blaas je haar gewoon weg. Daarom is een kleine cilinder die vaak beweegt toch een grote verbruiker.',
         },
         {

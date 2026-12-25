@@ -812,7 +812,7 @@ export default {
           why: 'De arm zelf kan alleen bewegen. Zet je er een lastoorts op, dan last hij; met een grijper pakt hij onderdelen. Daarom is de vraag “wat zit er op de pols?” nuttiger dan “welk merk robot is het?”',
         },
         {
-          q: 'Waar zitten de computer en de aandrijvingen die de arm laten bewegen?',
+          q: 'Waar zitten de computer en de aandrijvingen die een robotarm laten bewegen?',
           options: ['In de grijper op de pols', 'In de teach pendant aan de lange kabel', 'In het hek rond de cel', 'In de besturingskast naast de arm'],
           answer: 'In de besturingskast naast de arm',
           why: 'In de kast zitten de computer, die het programma uitvoert, en de aandrijvingen, die de motoren in de arm stroom geven. De handtablet aan de kabel (teach pendant) is er alleen om de robot te bedienen en posities in te leren.',
@@ -974,7 +974,7 @@ export default {
         },
         {
           q: 'Een robot moet kleine onderdelen heel snel oppakken en even verderop neerzetten, op dezelfde hoogte. Welk type robot past daar het best bij?',
-          options: ['Een zware zesassige robot', 'Een bovenloopkraan', 'Een cobot op een mobiele kar', 'Een SCARA-robot'],
+          options: ['Een zware zesassige robot', 'Een portaalrobot boven de cel', 'Een cobot op een mobiele kar', 'Een SCARA-robot'],
           answer: 'Een SCARA-robot',
           why: 'Een SCARA-robot heeft vier assen en zwaait zijn arm plat heen en weer, een beetje zoals een deur. Daardoor is hij heel snel in het horizontale vlak. Een zware zesassige robot kan meer standen aan, maar dat is hier niet nodig.',
         },
@@ -1712,8 +1712,8 @@ export default {
         {
           q: 'Een machine controleert met sensoren of elk onderdeel goed ligt. Je vermoedt dat mensen die controle omzeilen om door te kunnen werken. Waaraan zie je dat? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een scherm dat de schroefvolgorde laat zien', 'Een sensorhouder die van het product af is gebogen', 'Tape over een sensor', 'Een sleutelschakelaar met bypass op het paneel', 'Een net schoongemaakte sensor'],
-          answers: ['Een sensorhouder die van het product af is gebogen', 'Tape over een sensor', 'Een sleutelschakelaar met bypass op het paneel'],
+          options: ['Een scherm dat de schroefvolgorde laat zien', 'Een sensorhouder die van het product af is gebogen', 'Tape over een sensor', 'Een sleutelschakelaar die op ‘bypass’ (overbruggen) staat', 'Een net schoongemaakte sensor'],
+          answers: ['Een sensorhouder die van het product af is gebogen', 'Tape over een sensor', 'Een sleutelschakelaar die op ‘bypass’ (overbruggen) staat'],
           why: 'Met tape of een weggebogen houder ziet de sensor het onderdeel niet meer echt, en met een bypass-sleutel schakel je de controle uit. Vraag dan eerst waarom: vaak keurt de controle goede producten af.',
         },
       ],
@@ -3654,7 +3654,7 @@ export default {
         },
         {
           q: 'Je wilt weten hoeveel producten een lijn in een jaar maakt. Welke gegevens heb je daarvoor nodig?',
-          options: ['Het loon van de operator, de capex en de diensten van de cel', 'De cyclustijd, het aantal varianten en de afkeur van de integrator', 'Het gewicht van de producten en de grootte van de pallet', 'Producten per dienst, diensten per dag en werkdagen per jaar'],
+          options: ['Het loon van de operator, de aanschafprijs en het stroomverbruik', 'De cyclustijd, het aantal varianten en het afkeurpercentage', 'Het gewicht van de producten en de grootte van de pallet', 'Producten per dienst, diensten per dag en werkdagen per jaar'],
           answer: 'Producten per dienst, diensten per dag en werkdagen per jaar',
           why: 'Vermenigvuldig die drie en je hebt het aantal per jaar. Dat getal zegt of er genoeg werk is voor een machine. De cyclustijd alleen is niet genoeg: dan weet je nog niet hoeveel uren de lijn draait.',
         },
