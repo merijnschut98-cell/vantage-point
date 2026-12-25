@@ -3086,11 +3086,11 @@ export default {
           why: 'The cutting takes less time, but the edge wears faster. So you pay for more edges and more standstill to change them. Add it all up and the total first falls and then rises. Somewhere in between lies the cheapest speed.',
         },
         {
-          q: 'Cutting faster wears tools faster, so you change them more often. What makes faster cutting still pay off sooner? Select all that apply.',
+          q: 'A turning shop wants to run faster. The cutting edges then go blunt sooner, so they need changing more often. What makes those extra changes cost little? Select all that apply.',
           kind: 'all',
-          options: ['A holder you can swap quickly', 'More expensive tooling', 'A spare tool ready in the machine', 'Running slowly out of habit', 'A longer change time'],
-          answers: ['A holder you can swap quickly', 'A spare tool ready in the machine'],
-          why: 'A holder you can swap quickly and a spare in the machine (a sister tool) shorten the change time, so a shorter tool life pays. Expensive tooling and long changes argue for running more calmly.',
+          options: ['A holder you can swap in seconds', 'More expensive cutting edges, so that you use them sparingly', 'A spare tool that is already waiting in the machine', 'A bigger stock of cutting edges in the warehouse', 'Having the machine set up again after a change'],
+          answers: ['A holder you can swap in seconds', 'A spare tool that is already waiting in the machine'],
+          why: 'Changing more often mostly costs time in which the machine stands still. A quick holder and a spare tool in the machine (a sister tool) keep that time short, and then running faster can pay. Dearer edges and setting up again make each change more expensive instead. With more stock in the warehouse the machine stands still just as long.',
         },
       ],
       situation: {

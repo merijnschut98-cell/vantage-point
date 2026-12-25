@@ -353,16 +353,16 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A plant records its stops automatically and asks the operator for a reason only above a set length. The weekly total shows far more stop time than the chart of stops by reason. A manager says the system is losing data. What is your reply?",
+          "q": "A system counts every stop of a machine. Only for stops longer than five minutes does it ask the operator for the reason. The weekly total is much higher than the stops with a reason together. A manager suspects a measuring error. What do you say?",
           "options": [
-            "Agreed: the sensors failed to pick up the stops with no reason",
-            "Agreed: a stop that gets no reason also loses its length",
-            "Not so: the short stops are counted but are not given a reason",
-            "Not so: the total counts a number of the longer stops a second time"
+            "You are right: the sensors missed the stops without a reason",
+            "You are right: a stop without a reason also loses its length",
+            "Not so: short stops do count, but they get no reason",
+            "Not so: the total counts some of the long stops twice"
           ],
-          "answer": "Not so: the short stops are counted but are not given a reason",
+          "answer": "Not so: short stops do count, but they get no reason",
           "hint": "Which stops can appear in one figure and not in the other?",
-          "why": "The machine records every stop and its length, so the total holds them all. The reason is a human field, asked here only above the set length. Shorter stops are in the total but have no reason, so the chart by reason shows less."
+          "why": "The machine records every stop and its length itself, so the total holds them all. A person fills in the reason, and is asked only after five minutes. Many short stops together are then hours without a reason. Nothing is lost, you just do not know yet why the machine stops briefly so often."
         },
         {
           hint: 'Bare numbers arrive from a machine you do not know. What would you want arranged before another system works with them?',

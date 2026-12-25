@@ -806,7 +806,7 @@ export default {
             'Omstellen hoort bij de groep storingen, want ook dan staat de machine stil',
           ],
           answer: 'Storingen en machineproblemen overlappen, en snelheid en kwaliteit ontbreken',
-          why: 'Een storing is vaak ook een machineprobleem, dus die tel je dubbel. Voor te langzaam draaien en afkeur is juist geen groep. Zo weet je niet waar het meeste verlies zit. De volgorde en de namen komen later.',
+          why: 'Een storing is vaak ook een machineprobleem, dus die tel je dubbel. Voor te langzaam draaien en afkeur is juist geen groep. Zo weet je niet waar het meeste verlies zit. De volgorde, en wie van de klant de data levert, bepaal je pas als de groepen kloppen.',
         },
         {
           q: 'Lijn 5 haalt 62% OEE en verliest dus 38 punten: 14 door storingen, 10 door langzaam draaien, 9 door omstellen en 5 door afkeur. Je pakt de twee grootste aan. Hoeveel procent van het verlies is dat ongeveer?',

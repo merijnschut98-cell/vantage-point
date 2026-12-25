@@ -320,9 +320,9 @@ export default {
       pre: [
         {
           q: 'Drie projecten moeten allemaal klaar zijn voordat een nieuwe lijn kan opstarten. Elk heeft 80% kans om op tijd te zijn, los van de andere. Hoe groot is de kans dat de opstartdatum gehaald wordt?',
-          options: ['80%, hetzelfde als een project op zich', 'Zo’n 65%, omdat een te laat project door de andere kan worden goedgemaakt', 'Zo’n 70%, iets minder dan één project', 'Zo’n 50%, omdat drie projecten op tijd moeten zijn'],
+          options: ['80%, hetzelfde als een project op zich', 'Zo’n 65%, omdat de andere twee één laat project kunnen goedmaken', 'Zo’n 70%, iets minder dan één project', 'Zo’n 50%, omdat drie projecten op tijd moeten zijn'],
           answer: 'Zo’n 50%, omdat drie projecten op tijd moeten zijn',
-          why: '0,8 × 0,8 × 0,8 = 0,51. Als paden samenkomen, maakt één laat pad het samenkomstpunt laat.',
+          why: '0,8 × 0,8 × 0,8 = 0,51. De lijn kan pas starten als de laatste klaar is. Is er één te laat, dan is de start te laat, ook als de andere twee keurig op tijd zijn. Vroeg klaar zijn helpt hier dus niet: dat project wacht gewoon op de rest.',
         },
       ],
       parts: [

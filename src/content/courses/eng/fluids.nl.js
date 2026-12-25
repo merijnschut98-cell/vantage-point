@@ -1475,10 +1475,10 @@ export default {
       title: 'Warmtewisselaars',
       pre: [
         {
-          q: 'In een tegenstroomwarmtewisselaar stromen de warme en de koude stroom in tegengestelde richting. Kan de koude stroom er warmer uitkomen dan de warme stroom eruit komt?',
-          options: ['Nee, warmte stroomt van warm naar koud, dus de koude uitlaat blijft onder de warme uitlaat', 'Nee, dat gebeurt bij meestroom, waar beide stromen aan hetzelfde einde binnenkomen', 'Nee, tenzij stoom het verwarmingsmedium is', 'Ja: bij tegenstroom verlaat de koude stroom de wisselaar aan het einde waar de warme stroom binnenkomt'],
-          answer: 'Ja: bij tegenstroom verlaat de koude stroom de wisselaar aan het einde waar de warme stroom binnenkomt',
-          why: 'De koude stroom gaat eruit aan de kant waar de warme stroom binnenkomt, dus hij kan de inlaattemperatuur van de warme kant benaderen.',
+          q: 'In een warmtewisselaar stromen heet en koud water in tegengestelde richting langs elkaar, met een metalen wand ertussen. Het hete water koelt af van 80 naar 40 graden. Kan het koude water er met 60 graden uitkomen?',
+          options: ['Nee, want het koude water blijft onder de 40 graden waarmee het hete water weggaat', 'Nee, want daarvoor moeten de twee juist dezelfde kant op stromen', 'Nee, want daarvoor moet je het koude water met stoom verwarmen', 'Ja, want het koude water gaat eruit waar het hete water van 80 graden binnenkomt'],
+          answer: 'Ja, want het koude water gaat eruit waar het hete water van 80 graden binnenkomt',
+          why: 'Op de laatste meters stroomt het koude water langs water van bijna 80 graden, dus daar kan het nog flink opwarmen. Stromen ze dezelfde kant op, dan lopen ze samen naar één temperatuur toe en blijft het koude water onder de 40 graden. Daarom kiezen fabrieken meestal voor tegenstroom.',
         },
       ],
       parts: [
@@ -2058,10 +2058,10 @@ export default {
           why: 'Het water bedekt steeds meer van de wand waar stoom hoort te condenseren, dus er gaat minder warmte over. Stoom kan het water ook meesleuren en met een klap door de leiding slaan: waterslag. Verse stoom die doorblaast hoort juist bij een pot die open blijft staan.',
         },
         {
-          q: 'Waarom sturen fabrieken het condensaat terug naar de ketel?',
+          q: 'Een fabriek verwarmt met stoom uit een ketel. De stoom geeft zijn warmte af en wordt weer water: condensaat. Waarom gaat dat water terug naar de ketel?',
           hint: 'Bedenk wat de ketel anders moet innemen: wat is er al met dit water gedaan, en wat neemt het mee?',
-          options: ['De wet verplicht fabrieken om hun condensaat terug te sturen', 'Heet, schoon water: scheelt brandstof, water en chemicaliën', 'Condensaat is te vuil om in de ketel te gebruiken, dus het wordt opgewerkt', 'Teruggestuurd condensaat verhoogt de stoomdruk in de ketel'],
-          answer: 'Heet, schoon water: scheelt brandstof, water en chemicaliën',
+          options: ['De wet verplicht fabrieken om dat water zelf opnieuw te gebruiken', 'Het is nog heet en schoon: dat scheelt brandstof en chemicaliën', 'Het is vuil geworden, en in de ketel wordt het weer schoongekookt', 'Het verhoogt de druk in de ketel, zodat er meer stoom uit komt'],
+          answer: 'Het is nog heet en schoon: dat scheelt brandstof en chemicaliën',
           why: 'Dat water is nog bijna zo heet als kokend, dus de ketel hoeft het minder op te warmen dan koud leidingwater. Het is ook al behandeld: er zit bijna geen kalk in. Wat je weggooit, betaal je dus opnieuw. De druk in de ketel verandert er niet door.',
         },
         {

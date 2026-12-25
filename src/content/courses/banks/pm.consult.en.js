@@ -596,15 +596,15 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'The share of your proposals that turn into work, such as one in three.' },
-      q: 'It is March. You have four proposals out and are not writing new ones. On average you win one in four. To stay fully booked you need a new project to start every month. What is the best conclusion?',
+      q: 'You are a consultant with four proposals out. On average you win one in four. From proposal to start takes about three months, and you need a new project every month. What do you do now?',
       options: [
-        'Four proposals cover the next four months, so there is no need to write more now',
-        'Wait for the four answers before you decide whether to write more proposals, so that no time goes into proposals you may not need',
-        'Expect about one win, so a gap is likely around a quarter from now unless you write more proposals now',
-        'Raise your day rate on the open proposals, so that the one you win pays for the empty months as well'
+        'Nothing extra: four proposals mean work for the next four months',
+        'Wait for the four answers first, and then decide whether to write more',
+        'Write more proposals, because these four together bring in about one project',
+        'Raise your rate in the four proposals, so that one project pays for the empty months'
       ],
-      answer: 'Expect about one win, so a gap is likely around a quarter from now unless you write more proposals now',
-      why: 'If you win one in four, four proposals bring about one project, not four. Too few proposals now show up as empty months about a quarter later. So write now: waiting costs weeks, and at a higher rate you win even fewer.'
+      answer: 'Write more proposals, because these four together bring in about one project',
+      why: 'If you win one in four, four proposals bring in about one project, not four. What you do not write now shows up in about three months as empty months. Waiting makes that gap bigger, and at a higher rate you win even fewer.'
     },
     {
       id: 'b36',
@@ -655,7 +655,7 @@ export default {
       id: 'b38',
       topic: 'grow',
       level: 3,
-      source: { lesson: 'pm.consult.thought', quote: 'Giving your ideas away freely, because clients hire you to apply them.' },
+      source: { lesson: 'pm.consult.thought', quote: 'Simply publishing all you know, because clients will still hire you to apply it.' },
       q: 'A prospect says: “Why would I pay you for the assessment template? You give it away in your article.” What is the best reply?',
       options: [
         'You are right, I will take the template out of the article and offer it to clients',

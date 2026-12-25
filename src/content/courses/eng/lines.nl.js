@@ -3045,7 +3045,7 @@ export default {
           q: 'Een operator drukt een noodstop in en trekt de knop daarna weer uit. Wat moet de machine doen?',
           options: ['Vanzelf verdergaan waar hij stopte', 'Na 10 seconden vanzelf weer starten zonder reset', 'Stil blijven tot iemand reset en start', 'Langzaam doordraaien'],
           answer: 'Stil blijven tot iemand reset en start',
-          why: 'Een noodstop loslaten of resetten mag de machine nooit vanzelf laten starten.',
+          why: 'Wie de knop uittrekt, ziet misschien niet dat er nog een collega in de machine staat. Daarom maakt uittrekken het starten alleen weer mogelijk. Iemand moet eerst kijken en dan bewust resetten en starten. Vanzelf verder of langzaam doordraaien kan die collega verwonden.',
         },
       ],
       parts: [

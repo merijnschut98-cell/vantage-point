@@ -1253,8 +1253,8 @@ export default {
         },
         {
           q: 'Op een schakelkast staat hoeveel hitte er vrijkomt bij een vlamboog, een soort elektrische explosie. Dat is vorig jaar berekend. Sindsdien is de tijd veranderd waarna de beveiliging de stroom uitschakelt. Wat moet er met het label gebeuren?',
-          options: ['Niets, want zo’n label hoort jaren mee te gaan', 'Niets, want aan de kast zelf is niets nieuws te zien', 'Opnieuw rekenen, want het klopt misschien niet meer', 'Niets, als de ploeg het dikste pak draagt en verder werkt'],
-          answer: 'Opnieuw rekenen, want het klopt misschien niet meer',
+          options: ['Laten hangen, want aan de kast zelf is niets veranderd', 'De datum vernieuwen, want het label is al een jaar oud', 'De hitte opnieuw berekenen, want de boog kan nu langer branden', 'Laten hangen, en voor de zekerheid dikkere kleding dragen'],
+          answer: 'De hitte opnieuw berekenen, want de boog kan nu langer branden',
           why: 'Hoe langer een vlamboog brandt, hoe meer hitte. Schakelt de beveiliging later uit, dan komt er meer hitte vrij dan op het label staat, en kiest een ploeg te lichte bescherming. Een dik pak op goed geluk helpt niet: je weet niet of het genoeg is.',
         },
         {

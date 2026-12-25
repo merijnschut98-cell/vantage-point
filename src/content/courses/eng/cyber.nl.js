@@ -116,7 +116,7 @@ export default {
             "De veiligheid van de operators aan de lijn"
           ],
           "answer": "De beschikbaarheid van gegevens en systemen",
-          "why": "Het systeem werkt niet als je het nodig hebt: dat is een beschikbaarheidsprobleem, het meest gevreesde gevolg in fabrieken."
+          "why": "De gegevens zijn er nog, maar niemand kan erbij, en daardoor stopt het werk. Dat is beschikbaarheid. Vertrouwelijkheid is geraakt als iemand de orders kan lezen, integriteit als iemand ze ongemerkt verandert. In een fabriek is stilstand vaak het duurst, dus daar begint het gesprek over beveiliging meestal."
         },
         {
           "q": "Een leverancier biedt een bewakingsdienst voor de fabriek aan, met een jaarprijs die ver onder de schade van één ransomwarestop ligt. Een collega zegt: “Dan verdient die zichzelf terug.” Wat is het juiste antwoord?",

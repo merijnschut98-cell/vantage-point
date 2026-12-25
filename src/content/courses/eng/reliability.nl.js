@@ -2218,16 +2218,16 @@ export default {
           why: 'De controle kost elke keer tijd en levert niets op. Ze kan zelfs schade geven: een deksel dat vaak opengaat, laat vuil binnen. Die uren kun je beter besteden aan een storing die wel voorkomt.',
         },
         {
-          q: 'Voor elke storing de diepere oorzaak uitzoeken kost te veel tijd. Een fabriek doet het daarom bij een herhaalstoring. Welke storing hoort daarbij?',
+          q: 'Een fabriek zoekt de diepere oorzaak pas uit bij een herhaalstoring, want elke storing uitzoeken kost te veel tijd. Bij welke pomp doet ze dat?',
           hint: 'Een analyse kost tijd. Denk aan wat er gelijk moet zijn, en aan hoe vaak het terug moet komen.',
           options: [
-            'Dezelfde storing aan dezelfde machine, drie keer in een jaar',
-            'De storing met de langste stilstand van het hele jaar',
-            'Een storing die een monteur zelf niet kon verhelpen',
-            'Een storing in de eerste maand na een grote revisie',
+            'In pomp A liep in één jaar drie keer hetzelfde lager vast',
+            'Pomp B stond één keer een hele week stil, de langste stop van het jaar',
+            'Pomp C kreeg een storing die de monteur niet zelf kon maken',
+            'Pomp D had drie storingen: een lager, een zekering en een lekke slang',
           ],
-          answer: 'Dezelfde storing aan dezelfde machine, drie keer in een jaar',
-          why: 'Gaat hetzelfde onderdeel op dezelfde manier weer stuk, dan nam de reparatie de oorzaak niet weg. De volgende komt dus ook. Drie keer per jaar is een gangbare grens. Een lange stop is ook een onderzoek waard, maar is nog geen herhaling.',
+          answer: 'In pomp A liep in één jaar drie keer hetzelfde lager vast',
+          why: 'Loopt hetzelfde lager steeds weer vast, dan nam de reparatie de oorzaak niet weg, en komt de volgende storing ook. Drie keer per jaar is een gangbare grens. Pomp D had er ook drie, maar telkens iets anders. Een lange stop is ook een onderzoek waard, maar is nog geen herhaling.',
         },
         {
           q: 'Een programma om machines minder te laten uitvallen draait als een kringloop. In welke volgorde begin je?',

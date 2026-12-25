@@ -362,9 +362,9 @@ export default {
       level: 4,
       source: {"lesson":"speak.talk.business","quote":"Not stepping over is a choice too."},
       kind: "match",
-      q: "A networking event, four conversations about problems your firm knows a lot about. You are a junior. Match each conversation with what you do.",
-      pairs: [["A head of engineering takes you over to the window: “How would you go about something like that?”","Say that this is now about work, and suggest a call yourself"],["A client whispers: “Our system is no good. My boss doesn’t know yet.”","Sympathise, and pass it on to nobody without asking"],["A planner sighs: “Always those rush orders.” He looks round for the waiter","Say one line back, and see whether anything else comes"],["A buyer takes out his diary: “What does that cost, and can it be done in May?”","Promise nothing, and have your project lead ring him"]],
-      why: "All four are about a problem your firm can do something with, but they don’t want the same thing. The head of engineering is really asking for help. The client confides in you. The buyer wants a price and a month, and as a junior you can’t commit to those. The planner just grumbles and wants a drink.",
+      q: 'You are a junior consultant at a networking event. Four people say something about their work. What do you do with whom?',
+      pairs: [['Head of engineering: “How would you go about something like that?”','Suggest a call about it this week yourself'],['Client, softly: “Our system is no good. My boss doesn’t know yet.”',"Sympathise, and pass it on to nobody without asking"],['Planner, sighing: “Always those rush orders.”','Say one line back, and see whether more comes'],['Buyer: “What does that cost, and can it be done in May?”','Promise nothing, and have your project lead ring']],
+      why: 'All four are about a problem at work, but they don’t want the same thing. The head of engineering is really asking for help. The client confides in you. The buyer wants a price and a month, and as a junior you can’t commit to those. The planner may just be grumbling.',
       hint: "The problem doesn’t decide. What does each of the four ask of you, and may anyone else know?",
     },
     {

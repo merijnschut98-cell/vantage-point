@@ -81,7 +81,7 @@ export default {
       options: [
         'Find out why a table turns only 1.4 times, for example how slowly tables are cleared and orders come out',
         'Raise the menu prices until the average spend reaches €15 per guest',
-        'Run a promotion that lifts the average spend by €1 per guest, as that branch is the quickest to move this quarter',
+        'Run a promotion that lifts the average spend by €1 per guest, as that is the quickest thing to change this quarter',
         'Open an hour longer for lunch, so that the seats get used more often',
       ],
       answer: 'Find out why a table turns only 1.4 times, for example how slowly tables are cleared and orders come out',

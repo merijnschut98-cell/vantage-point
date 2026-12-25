@@ -184,9 +184,9 @@ export default {
       pre: [
         {
           q: 'You often say “um” when you think. What does a listener hear when you simply stay quiet at that spot?',
-          options: ['Someone who sounds calm and sure', 'Someone who has lost the thread and is quiet', 'Someone who is quiet and getting bored', 'Someone who has nothing to say in that pause'],
-          answer: 'Someone who sounds calm and sure',
-          why: 'A short silence usually reads as calm and control. A filler sounds like searching.',
+          options: ['Someone who sounds calm and sure of themselves', 'Someone who has lost the thread and is quiet', 'Someone who is quiet and getting bored', 'Someone who has nothing to say in that pause'],
+          answer: 'Someone who sounds calm and sure of themselves',
+          why: 'To you such a silence feels long, but the listener gets a moment to let your sentence sink in. He thinks you are choosing your words. An “um” in the same spot sounds like searching, and with many of them he starts to notice those instead of your story.',
         },
       ],
       parts: [
@@ -671,10 +671,10 @@ export default {
       title: 'What pitch is',
       pre: [
         {
-          q: 'Two colleagues read out the same update. One stays on one note, the other moves up and down. Whose update do you think sticks best?',
-          options: ['The colleague who speaks the softest', 'The colleague who stays on one note, because that sounds calm', 'The colleague with the highest voice', 'The colleague whose voice moves'],
-          answer: 'The colleague whose voice moves',
-          why: 'Movement in your voice shows what matters. A voice on one note gives the listener nothing to hold on to.',
+          q: 'Two colleagues read out the same update. Anna keeps her voice at one height. Bram goes up at an important figure and down at the end of a sentence. Whom do you remember best?',
+          options: ['Both equally well: it is about the figure, not the voice', 'Anna: a voice at one height is calmer to hear', 'Both equally badly: what someone reads out does not stick', 'Bram: you hear from his voice what matters'],
+          answer: 'Bram: you hear from his voice what matters',
+          why: 'With Bram the important figure stands out, so that is what you hold on to. Anna sounds calm, but with her every word sounds equally important: you have to work out for yourself what counts, and then your mind wanders sooner.',
         },
       ],
       parts: [

@@ -248,7 +248,7 @@ export default {
       sayIt: 'Explain in 60 seconds why two people can measure the same KPI and get different numbers, and how a definition card prevents it.',
       terms: [
         { term: 'Operational definition', def: 'A definition precise enough that two people measuring the same thing get the same number: what counts, how, when and from which source.' },
-        { term: 'KPI definition card', def: 'One page per KPI with its purpose, formula, inclusions and exclusions, source, frequency, owner, target, trigger and direction.' },
+        { term: 'KPI definition card', def: 'One page that says why you measure a number, how you calculate it, what counts, where it comes from, who owns it and at which value you act.' },
         { term: 'Denominator', def: 'The base underneath a ratio, such as parts started or good parts; changing it moves the number without changing the work.' },
         { term: 'Percentile', def: 'The value a given share of cases stays under; the 90th percentile of lead time is the value 90% of orders stay under.' },
         { term: 'Break in the series', def: 'A note on a trend chart where a definition changed, so the jump is not read as a change in performance.' },
@@ -414,7 +414,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what SMART checks and what it doesn’t, with one goal from a production floor.',
       terms: [
-        { term: 'SMART', def: 'Doran’s 1981 criteria for writing a goal: specific, measurable, assignable, realistic and time-related.' },
+        { term: 'SMART', def: 'Doran’s five demands (1981) on a well-written goal: it is clear, you can measure it, someone owns it, it can be reached and it has a date.' },
         { term: 'Assignable', def: 'The A in Doran’s original SMART: a named person is responsible for the goal.' },
         { term: 'Goal', def: 'What you want to achieve and why, such as fewer customer complaints.' },
         { term: 'Target', def: 'The level of a KPI you aim for by a set date, often shown as the green line on a board.' },
@@ -665,7 +665,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds Deming’s objection to numerical targets, and when targets do help.',
       terms: [
-        { term: 'Management by objective', def: 'Managing by numerical goals set for each level or person; Deming’s point 11 called for eliminating it.' },
+        { term: 'Management by objective', def: 'Leading with a number that each department or person has to reach; Deming (point 11) wanted to get rid of it.' },
         { term: 'Stable process', def: 'A process whose results vary only around a steady average, so the system, not the week, sets the result.' },
         { term: 'Distorting the data', def: 'Meeting a target by changing how the number is counted or recorded, not by changing the work.' },
         { term: 'Stretch goal', def: 'A target far beyond anything achieved so far; it needs resources and room to learn.' },
@@ -830,7 +830,7 @@ export default {
       },
       sayIt: 'Explain Goodhart’s law to a plant manager in 60 seconds, with one example of how a KPI can be gamed.',
       terms: [
-        { term: 'Goodhart’s law', def: 'When a measure becomes a target, it ceases to be a good measure (Goodhart 1975, in Strathern’s 1997 phrasing).' },
+        { term: 'Goodhart’s law', def: 'Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer on the number.' },
         { term: 'Gaming', def: 'Moving a number in a way that doesn’t improve what it was meant to show.' },
         { term: 'Cherry-picking', def: 'Doing the easy cases to hit a count, and leaving the hard ones.' },
         { term: 'Perverse incentive', def: 'A reward that encourages behaviour opposite to what was intended.' },

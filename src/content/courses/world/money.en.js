@@ -2083,11 +2083,11 @@ export default {
           why: 'The country pays more for goods from abroad than it earns from abroad. That difference is called a trade deficit. It is about buying and selling, so it is not the same as a government deficit.',
         },
         {
-          q: 'Cheap imports hit a factory in a small village. Why do you often hear that loss louder than the gain?',
+          q: 'A village factory closes because its products are cheaper from abroad. Buyers all over the country now pay a little less. Yet you mostly hear about the closure. Why?',
           hint: 'Compare how much each person notices.',
-          options: ['The loss adds up to more than what buyers gain', 'The gain reaches buyers after many years', 'A few people lose a lot and many gain a little', 'The gain ends up with firms in other countries'],
-          answer: 'A few people lose a lot and many gain a little',
-          why: 'A few euros of benefit per buyer goes unnoticed, a lost job does not. That does not yet say which of the two adds up to more.',
+          options: ['The loss adds up to more than what buyers save', 'Buyers notice the lower price after decades', 'A few people lose a lot, and many people gain a little', 'The benefit ends up with firms in other countries'],
+          answer: 'A few people lose a lot, and many people gain a little',
+          why: 'A few euros of benefit per buyer goes unnoticed, and nobody rings a newspaper about it. Someone who loses their job notices every day, and the whole village sees it. That does not yet say which of the two adds up to more.',
         },
       ],
       situation: {
@@ -2363,15 +2363,15 @@ export default {
           why: 'Without a buffer and a second address the whole line waits for the smallest part. Approving a new supplier takes time.',
         },
         {
-          q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop one day. It looks at three measures. Match each measure to what it brings.',
+          q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop. It looks at three measures. Which danger remains with each measure?',
           kind: 'match',
-          hint: 'For each measure, ask which problem it makes smaller.',
+          hint: 'For each measure, imagine it has already been taken. What can still go wrong?',
           pairs: [
-            ['Four weeks of extra stock', 'Time to sit out a disruption'],
-            ['Approving a second supplier', 'Another address if the first one drops out'],
-            ['Having the part made in Poland', 'A shorter road and less time on the way'],
+            ['Four weeks of extra stock', 'A disruption of three months'],
+            ['A second supplier, also in Asia', 'A sea route that closes for both'],
+            ['Having it all made in one factory in Poland', 'A strike in that one factory'],
           ],
-          why: 'With extra stock you keep working for four weeks while delivery is at a standstill. A second supplier takes over if the first drops out. Poland shortens the trip, but with one factory there you are still vulnerable. None of the three helps against everything.',
+          why: 'With four weeks of stock you keep working for four weeks, but after that you stand still. A second supplier takes over if the first drops out, unless both deliver across the same sea. Poland shortens the trip, but you still depend on one factory. None of the three helps against everything.',
         },
         {
           q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Kraljic sorts purchasing into boxes, by weight for profit and supply risk. Which box is the screw in, and what do you do?',

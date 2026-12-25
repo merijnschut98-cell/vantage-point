@@ -487,15 +487,15 @@ export default {
         "lesson": "pm.measure.people",
         "quote": "Markeer eenmalige weken met hun reden en beslis met de proceseigenaar: weglaten met een notitie, tonen met en zonder, of langer meten."
       },
-      "q": "Je run chart van 20 weekpunten toont een gelijkmatig niveau, behalve week 7: een storm legde het buitenwerk vier dagen stil en de doorlooptijd was drie keer zo hoog. De proceseigenaar wil week 7 weglaten, de sponsor wil hem laten staan, en de nulmeting wordt volgende week getekend. Wat leg je vast?",
+      "q": 'Je meet 20 weken de doorlooptijd, als beginpunt voor je project. In week 7 was die drie keer zo hoog door een storm. De proceseigenaar wil die week weglaten, de sponsor niet. Wat leg je vast?',
       "options": [
-        "Week 7 weglaten, want de proceseigenaar kent het werk het best",
-        "Week 7 laten staan, want de sponsor betaalt voor de nulmeting en wil zijn data niet kwijt",
-        "Week 7 markeren als eenmalig met de reden en beide versies in de getekende notitie opnemen",
-        "Week 7 vervangen door het gemiddelde van week 6 en 8, zodat beiden een glad getal krijgen"
+        'De meting zonder week 7, want de proceseigenaar kent het werk het best',
+        'De meting met week 7, want de sponsor betaalt ervoor en wil hem zien',
+        'Beide versies, met uitleg waarom week 7 een uitzondering is',
+        'Week 7 als het gemiddelde van week 6 en 8, zodat beiden een glad getal krijgen'
       ],
-      "answer": "Week 7 markeren als eenmalig met de reden en beide versies in de getekende notitie opnemen",
-      "why": "Met beide versies in de getekende notitie kan niemand aan het eind zeggen dat de nulmeting is gladgestreken, en het besluit blijft zichtbaar. Weglaten of laten staan laat één partij winnen, en gladstrijken verbergt een feit."
+      "answer": 'Beide versies, met uitleg waarom week 7 een uitzondering is',
+      "why": 'Met beide versies kan iedereen zien wat de storm met het cijfer doet, en kan niemand later zeggen dat je het beginpunt mooier hebt gemaakt. Kies je één versie, dan wint één van de twee en blijft het twistpunt. Een gemiddelde invullen is een getal verzinnen.'
     },
     {
       id: 'b21',
@@ -804,16 +804,16 @@ export default {
         "quote": "Met 40 offertes en 75% binnen kan het echte aandeel overal tussen ongeveer 62% en 88% liggen."
       },
       "kind": "best",
-      "q": "Van 40 offertes waren er 34 binnen 10 werkdagen klaar. Het proces is stabiel en het doel is dat 95% binnen 10 dagen klaar is. Wat is de beste uitspraak voor de directie?",
+      "q": 'Van 40 offertes waren er 34 binnen 10 werkdagen klaar. Het doel is 95%. De directie wil weten hoe het ervoor staat, en hoe zeker dat cijfer is. Wat is de beste uitspraak?',
       "options": [
-        "De meeste offertes zijn op tijd, dus het proces kan de eis goed aan en er valt weinig te winnen",
-        "De procesgeschiktheid (Cpk) is 1,0, dus het proces voldoet aan de eis van 10 dagen",
-        "Ongeveer 85% haalt het, tegen een doel van 95%; bij 40 offertes kan dat enkele punten schelen",
-        "Ongeveer 85% haalt het, tegen een doel van 95%, met het sigmaniveau erbij als vertaling"
+        '“De meeste offertes zijn op tijd, dus er valt nog maar weinig te winnen”',
+        '“De procesgeschiktheid (Cpk) is 1,0, dus het proces voldoet aan de eis”',
+        '“Ongeveer 85% is op tijd, maar met 40 offertes kan dat ook 70% of 93% zijn”',
+        '“85% is op tijd, en omgerekend is dat een sigmaniveau van ruim 2,5”'
       ],
-      "answer": "Ongeveer 85% haalt het, tegen een doel van 95%; bij 40 offertes kan dat enkele punten schelen",
-      "close": "Ongeveer 85% haalt het, tegen een doel van 95%, met het sigmaniveau erbij als vertaling",
-      "why": "Een percentage begrijpt de directie meteen, en bij 40 offertes hoort erbij dat het echte aandeel hoger of lager kan liggen. Het sigmaniveau erbij wint als de directie alleen daarmee werkt, maar ook dan noem je die onzekerheid."
+      "answer": '“Ongeveer 85% is op tijd, maar met 40 offertes kan dat ook 70% of 93% zijn”',
+      "close": '“85% is op tijd, en omgerekend is dat een sigmaniveau van ruim 2,5”',
+      "why": 'De directie vroeg ook hoe zeker het is. Uit maar 40 offertes weet je het echte aandeel niet precies: het kan zo’n 15 punten lager of 8 punten hoger liggen. Zelfs dan is het doel van 95% niet gehaald. Het sigmaniveau is handig als ze met een fabriek willen vergelijken, maar het zegt niets over die zekerheid.'
     },
     {
       "id": "b38",

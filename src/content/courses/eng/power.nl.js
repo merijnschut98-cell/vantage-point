@@ -159,7 +159,7 @@ export default {
         { term: 'Rendement', def: 'Nuttige output gedeeld door input; verliezen in een keten vermenigvuldigen zich.' },
         { term: 'Draaistroom', def: 'De industriële voeding: drie wisselspanningen, in Europa 400 V tussen de fasen bij 50 Hz.' },
         { term: 'Arbeidsfactor', def: 'Cos φ: het deel van de stroom dat nuttig werk doet; laag bij licht belaste motoren.' },
-        { term: 'Typeplaatje', def: 'Het plaatje op een motor met nominaal asvermogen, spanning, stroom, toerental, arbeidsfactor en IE-klasse.' },
+        { term: 'Typeplaatje', def: 'Hierop lees je, op de motor zelf, voor welk vermogen, welke spanning, welke stroom en welk toerental hij is gemaakt, en hoe zuinig hij is (IE-klasse).' },
       ],
     },
     {
@@ -1864,7 +1864,7 @@ export default {
         { term: 'IES-klasse', def: 'Rendementsklasse van motor en regelaar samen (IES0 tot IES2), uit IEC 61800-9-2.' },
         { term: 'Remweerstand', def: 'Een weerstand die de energie die een last terugstuurt naar de regelaar omzet in warmte.' },
         { term: 'Terugleverende regelaar', def: 'Een regelaar die remenergie terugvoedt naar het fabrieksnet in plaats van haar te verstoken.' },
-        { term: 'Safe torque off', def: 'Een veiligheidsfunctie van een regelaar die het vermogen afschakelt dat koppel maakt; het is geen scheiding. Kort: STO.' },
+        { term: 'Safe torque off', def: 'Een functie in een motorregelaar waardoor de motor geen draaikracht meer kan maken. De spanning is er dan niet af, dus het is geen scheiding.' },
         { term: 'EMC-categorie', def: 'De klasse in IEC 61800-3, C1 tot C4, die zegt waar een regelaar mag worden gebruikt zonder andere apparatuur te storen.' },
       ],
     },

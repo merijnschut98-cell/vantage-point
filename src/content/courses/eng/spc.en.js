@@ -648,7 +648,7 @@ export default {
         },
         {
           "term": "Boundary sample",
-          "def": "An agreed physical example of the edge between acceptable and not acceptable; also limit sample."
+          "def": "A real product that all have agreed is only just good, or only just not; inspectors hold doubtful cases next to it."
         }
       ]
     },

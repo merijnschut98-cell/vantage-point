@@ -1240,8 +1240,8 @@ export default {
         },
         {
           q: 'A label on a switch cabinet shows how much heat an arc flash, a kind of electrical explosion, would release. It was calculated last year. Since then, the time after which the protection cuts the power has changed. What has to happen with the label?',
-          options: ['Nothing, because a label like this should last for years', 'Nothing, because the cabinet itself has not changed', 'It needs a new calculation, because it may no longer be right', 'Nothing, if the crew wears the thickest suit and carries on'],
-          answer: 'It needs a new calculation, because it may no longer be right',
+          options: ['Leave it, because the cabinet itself has not changed', 'Renew the date, because the label is already a year old', 'Calculate the heat again, because the arc can now burn longer', 'Leave it, and wear thicker clothing to be on the safe side'],
+          answer: 'Calculate the heat again, because the arc can now burn longer',
           why: 'The longer an arc burns, the more heat. If the protection cuts the power later, more heat is released than the label says, and a crew picks protection that is too light. A thick suit on the off chance does not help: you do not know whether it is enough.',
         },
         {

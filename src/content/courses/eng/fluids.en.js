@@ -1475,10 +1475,10 @@ export default {
       title: 'Heat exchangers',
       pre: [
         {
-          q: 'In a counterflow heat exchanger, hot and cold streams move in opposite directions. Can the cold stream leave hotter than the hot stream leaves?',
-          options: ['No, heat flows from hot to cold, so the cold outlet stays below the hot outlet', 'No, that happens in parallel flow, where both streams enter at the same end', 'No, unless steam is the heating medium', 'Yes: in counterflow the cold stream leaves at the end where the hot stream enters'],
-          answer: 'Yes: in counterflow the cold stream leaves at the end where the hot stream enters',
-          why: 'The cold stream leaves at the end where the hot stream enters, so it can approach the hot inlet temperature.',
+          q: 'In a heat exchanger hot and cold water flow past each other in opposite directions, with a metal wall between them. The hot water cools from 80 to 40 degrees. Can the cold water come out at 60 degrees?',
+          options: ['No, because the cold water stays below the 40 degrees at which the hot water leaves', 'No, because for that the two have to flow in the same direction', 'No, because for that you have to heat the cold water with steam', 'Yes, because the cold water leaves where the hot water of 80 degrees comes in'],
+          answer: 'Yes, because the cold water leaves where the hot water of 80 degrees comes in',
+          why: 'Over the last metres the cold water flows past water of almost 80 degrees, so there it can still warm up a lot. If they flow the same way, they move towards one temperature together and the cold water stays below 40 degrees. That is why plants usually choose counterflow.',
         },
       ],
       parts: [
@@ -2058,10 +2058,10 @@ export default {
           why: 'The water covers more and more of the wall where steam should condense, so less heat passes. Steam can also drag the water along and slam it through the pipe: water hammer. Live steam blowing through belongs to a trap that is stuck open instead.',
         },
         {
-          q: 'Why do plants return condensate to the boiler?',
+          q: 'A plant heats with steam from a boiler. The steam gives off its heat and turns back into water: condensate. Why does that water go back to the boiler?',
           hint: 'Think about what the boiler would otherwise have to take in: what was already done to this water, and what does it carry?',
-          options: ['Dutch law requires plants to return their condensate', 'It is hot, clean water: it saves fuel, water and chemicals', 'Condensate is too dirty to use in the boiler, so it is reprocessed', 'Returned condensate raises the steam pressure in the boiler'],
-          answer: 'It is hot, clean water: it saves fuel, water and chemicals',
+          options: ['The law requires plants to reuse that water themselves', 'It is still hot and clean: that saves fuel and chemicals', 'It has become dirty, and boiling in the boiler cleans it again', 'It raises the pressure in the boiler, so more steam comes out'],
+          answer: 'It is still hot and clean: that saves fuel and chemicals',
           why: 'That water is still almost as hot as boiling, so the boiler has less heating to do than with cold mains water. It has also been treated already: there is hardly any limescale in it. So whatever you throw away, you pay for again. The pressure in the boiler does not change because of it.',
         },
         {

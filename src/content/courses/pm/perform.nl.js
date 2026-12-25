@@ -248,7 +248,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit waarom twee mensen dezelfde KPI kunnen meten en toch verschillende cijfers krijgen, en hoe een KPI-kaart dat voorkomt.',
       terms: [
         { term: 'Operationele definitie', def: 'Een definitie die zo precies is dat twee mensen die hetzelfde meten op hetzelfde cijfer komen: wat telt, hoe, wanneer en uit welke bron.' },
-        { term: 'KPI-kaart', def: 'Eén pagina per KPI met doel, formule, wat wel en niet meetelt, bron, frequentie, eigenaar, doel, actiegrens en richting.' },
+        { term: 'KPI-kaart', def: 'Eén pagina waarop staat waarom je een cijfer meet, hoe je het berekent, wat meetelt, waar het vandaan komt, wie erover gaat en bij welke waarde je iets doet.' },
         { term: 'Noemer', def: 'De basis onder een verhouding, zoals gestarte of goede stuks; als je die verandert, beweegt het cijfer zonder dat het werk verandert.' },
         { term: 'Percentiel', def: 'De waarde waar een bepaald deel van de gevallen onder blijft; het 90e percentiel van de doorlooptijd is de waarde waar 90% van de orders onder blijft.' },
         { term: 'Breuk in de reeks', def: 'Een notitie op een trendgrafiek waar een definitie veranderde, zodat de sprong niet wordt gelezen als een verandering in prestatie.' },
@@ -414,7 +414,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat SMART toetst en wat niet, met één doel van een productievloer.',
       terms: [
-        { term: 'SMART', def: 'De criteria van Doran (1981) om een doel op te schrijven: specifiek, meetbaar, toewijsbaar, realistisch en tijdgebonden.' },
+        { term: 'SMART', def: 'Vijf eisen van Doran (1981) aan een goed opgeschreven doel: het is duidelijk, je kunt het meten, iemand is ervan, het is haalbaar en er hangt een datum aan.' },
         { term: 'Toewijsbaar', def: 'De A in Dorans oorspronkelijke SMART (assignable): er is een persoon verantwoordelijk voor het doel.' },
         { term: 'Doel', def: 'Wat je wilt bereiken en waarom, zoals minder klachten van klanten.' },
         { term: 'Streefwaarde', def: 'Het niveau van een KPI waar je op een bepaalde datum op mikt, vaak de groene lijn op een bord.' },
@@ -665,7 +665,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden het bezwaar van Deming tegen getalsdoelen uit, en wanneer doelen wel helpen.',
       terms: [
-        { term: 'Sturen op doelstellingen', def: 'Managen met getalsdoelen per niveau of persoon (management by objective); punt 11 van Deming vroeg om het af te schaffen.' },
+        { term: 'Sturen op doelstellingen', def: 'Leidinggeven met een getal dat elke afdeling of persoon moet halen; Deming (punt 11) wilde ervan af.' },
         { term: 'Stabiel proces', def: 'Een proces waarvan de resultaten alleen rond een vast gemiddelde schommelen, zodat het systeem, niet de week, het resultaat bepaalt.' },
         { term: 'Data vervormen', def: 'Een doel halen door te veranderen hoe het cijfer wordt geteld of geregistreerd, niet door het werk te veranderen.' },
         { term: 'Stretchdoel', def: 'Een doel ver voorbij alles wat tot nu toe gehaald is; het vraagt middelen en ruimte om te leren.' },
@@ -830,7 +830,7 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden de wet van Goodhart uit, met één voorbeeld van hoe een KPI gegamed kan worden.',
       terms: [
-        { term: 'Wet van Goodhart', def: 'Zodra een maatstaf een doel wordt, is het geen goede maatstaf meer (Goodhart 1975, in de formulering van Strathern uit 1997).' },
+        { term: 'Wet van Goodhart', def: 'Zodra je mensen afrekent op een cijfer, zegt dat cijfer steeds minder over hoe het echt gaat, want iedereen gaat op het cijfer sturen.' },
         { term: 'Gaming', def: 'Een cijfer laten bewegen op een manier die niet verbetert wat het moest laten zien.' },
         { term: 'Krenten uit de pap halen', def: 'De makkelijke gevallen doen om een aantal te halen, en de lastige laten liggen.' },
         { term: 'Verkeerde prikkel', def: 'Een beloning die gedrag uitlokt dat het tegenovergestelde is van wat bedoeld was.' },
@@ -1082,7 +1082,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat ervoor zorgt dat het prestatiebord van een team stuurt in plaats van versiert.',
       terms: [
-        { term: 'Dagelijkse sturing', def: 'Het gewone werk elke dag op standaard houden: plannen, checken, bijsturen, aan het bord van het team (daily management).' },
+        { term: 'Dagelijkse sturing', def: 'Het gewone werk elke dag op standaard houden: plannen, checken en bijsturen, aan het bord van het team.' },
         { term: 'Prestatiebord', def: 'Een bord bij de werkplek van het team met een paar cijfers, plan tegenover werkelijk, trends en acties.' },
         { term: 'SQDC', def: 'Safety, quality, delivery, cost (veiligheid, kwaliteit, levering, kosten): een gangbare indeling van de cijfers op een prestatiebord.' },
         { term: 'Uur-per-uurbord', def: 'Een bord dat per uur het geplande aantal, het werkelijke aantal en de reden van een eventueel gat laat zien.' },

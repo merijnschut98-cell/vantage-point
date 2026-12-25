@@ -2008,15 +2008,15 @@ export default {
           "why": "De basisstandaard regelt hoe gegevens reizen, maar niet hoe je de matrijstemperatuur noemt. Voor spuitgieten staat dat in EUROMAP 77. Houden twee bouwers zich daaraan, dan kun je hun machines op dezelfde manier uitlezen. Vraag er dus naar bij het kopen."
         },
         {
-          "q": "Een machine en het productiesysteem wisselen al maanden gegevens uit via OPC UA, een standaard voor machinedata. Ze bewijzen aan elkaar wie ze zijn met een digitaal certificaat. Vandaag stopt de verbinding, terwijl niemand iets wijzigde. Wat controleer je het eerst?",
+          "q": "Een machine en het productiesysteem wisselen al maanden beveiligd gegevens uit via OPC UA, een standaard voor machinedata. Vandaag weigeren ze de verbinding. Niemand heeft iets gewijzigd en het netwerk werkt. Wat controleer je het eerst?",
           "options": [
-            "Of de machine meer stuks maakte dan gepland",
-            "Of de machine een nieuwere kabel nodig heeft",
-            "Of de einddatum van het certificaat voorbij is",
-            "Of de standaard intussen een nieuwe versie kreeg"
+            "Of de machine te veel gegevens tegelijk verstuurt",
+            "Of het wachtwoord van het productiesysteem nog klopt",
+            "Of een digitaal certificaat intussen is verlopen",
+            "Of er intussen een nieuwere versie van OPC UA is"
           ],
-          "answer": "Of de einddatum van het certificaat voorbij is",
-          "why": "Een certificaat geldt tot een vaste datum, net als een paspoort. Daarna vertrouwen de twee elkaar niet meer en weigeren ze de verbinding, ook al is er niets veranderd. Zet die datum in de onderhoudsplanning. Een nieuwe versie van de standaard laat een bestaande verbinding gewoon werken."
+          "answer": "Of een digitaal certificaat intussen is verlopen",
+          "why": "Met een certificaat bewijzen de twee aan elkaar wie ze zijn. Het geldt tot een vaste datum, net als een paspoort. Daarna weigeren ze de verbinding, ook al is er niets veranderd. Zet die datum dus in de onderhoudsplanning. Een nieuwe versie van de standaard laat een bestaande verbinding gewoon werken."
         },
         {
           hint: 'Vergelijk elke minuut vragen of er post is met een bel aan de deur. Wat scheelt dat?',

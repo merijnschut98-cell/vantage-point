@@ -2006,15 +2006,15 @@ export default {
           "why": "The base standard settles how data travel, but not what you call the mould temperature. For injection moulding that is in EUROMAP 77. If two builders keep to it, you can read their machines in the same way. So ask for it when buying."
         },
         {
-          "q": "A machine and the production system have exchanged data for months through OPC UA, a standard for machine data. They prove to each other who they are with a digital certificate. Today the connection stops, although nobody changed anything. What do you check first?",
+          "q": "A machine and the production system have exchanged data securely for months through OPC UA, a standard for machine data. Today they refuse the connection. Nobody changed anything and the network works. What do you check first?",
           "options": [
-            "Whether the machine made more parts than planned",
-            "Whether the machine needs a newer cable",
-            "Whether the certificate’s end date has passed",
-            "Whether the standard has had a new version"
+            "Whether the machine sends too much data at once",
+            "Whether the password of the production system is still right",
+            "Whether a digital certificate has expired by now",
+            "Whether there is a newer version of OPC UA by now"
           ],
-          "answer": "Whether the certificate’s end date has passed",
-          "why": "A certificate is valid until a fixed date, like a passport. After that the two no longer trust each other and refuse the connection, even though nothing changed. Put that date in the maintenance plan. A new version of the standard leaves an existing connection working."
+          "answer": "Whether a digital certificate has expired by now",
+          "why": "With a certificate the two prove to each other who they are. It is valid until a fixed date, like a passport. After that they refuse the connection, even though nothing changed. So put that date in the maintenance plan. A new version of the standard leaves an existing connection working."
         },
         {
           hint: 'Compare asking every minute whether there is mail with having a doorbell. What difference does it make?',

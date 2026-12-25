@@ -2723,7 +2723,7 @@ export default {
         },
         {
           term: 'Generosity',
-          def: 'Giving your ideas away freely, because clients hire you to apply them.',
+          def: 'Simply publishing all you know, because clients will still hire you to apply it.',
         },
       ],
     },
