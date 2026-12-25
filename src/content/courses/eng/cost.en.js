@@ -1548,7 +1548,7 @@ export default {
             "Using cost-plus on costs that include waste",
             "Starting from the market price and subtracting the margin",
             "Mixing up mark-up and margin in one spreadsheet",
-            "Asking which order and which capacity the floor is for",
+            "Asking which order and which capacity the lowest price is for",
             "Taking so many cheap orders that fixed costs are not covered",
           ],
           answers: [
@@ -1556,7 +1556,7 @@ export default {
             "Mixing up mark-up and margin in one spreadsheet",
             "Taking so many cheap orders that fixed costs are not covered",
           ],
-          why: "If you add profit on top of waste, you make the customer pay for your mistakes, and he goes elsewhere. A cheap order now and then is fine, but someone has to bring in the rent. Starting from the market and asking about the floor are good habits.",
+          why: "If you add profit on top of waste, you make the customer pay for the plant’s mistakes, and he goes elsewhere. A cheap order now and then is fine, but someone has to bring in the rent. Starting from the market and asking what the lowest price (the floor) is for are good habits.",
         },
       ],
       situation: {
@@ -1928,11 +1928,11 @@ export default {
       said: "What a controller says: “Depreciation isn’t money going out. Show me the cash, year by year, and when it starts.”",
       recall: [
         {
-          q: "A new machine will be depreciated over ten years. In the investment case, how do you handle that depreciation?",
+          q: "A new machine will be depreciated over ten years. You work out whether it is worth its money. How do you handle that depreciation?",
           options: [
             "As cash going out yearly during the machine’s life",
             "As a saving the machine brings, next to the energy saved",
-            "As the machine’s price spread out, with cash in the later years",
+            "As spending in the later years, because the machine loses its value then",
             "Not as cash: it matters only through the tax it lowers",
           ],
           answer: "Not as cash: it matters only through the tax it lowers",
@@ -2221,7 +2221,7 @@ export default {
             "Listing maintenance and licences of the new equipment",
             "Using the best year’s volume for the whole life",
             "Starting at full savings, with no ramp-up",
-            "Showing a sensitivity table next to the NPV",
+            "Showing a table of what happens if things turn out worse",
             "Leaving new running costs out of the case",
           ],
           answers: [

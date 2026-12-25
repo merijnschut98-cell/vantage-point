@@ -99,11 +99,11 @@ export default {
           hint: 'What does plastic do as it cools in the mould, and what must the screw still do then?',
           options: ['The screw keeps pushing while the part shrinks', 'The mould opens a little to let air out', 'The screw turns back to dose the next shot', 'The ejector pins push the part out'],
           answer: 'The screw keeps pushing while the part shrinks',
-          why: 'Plastic shrinks as it cools; holding pressure pushes in extra melt until the gate freezes.',
+          why: 'Plastic shrinks as it cools. Without extra pressure you get dents and the part ends up too small. So the screw pushes in more melt, until the narrow entrance of the cavity (the gate) has frozen shut. After that nothing more can get in.',
         },
         {
           q: 'In an injection moulding press a turning screw melts the plastic for the next part and measures out the amount. When does it do that?',
-          options: ['After the last part is ejected', 'Before the mould closes again', 'During injection', 'While the part cools'],
+          options: ['After the last part is ejected', 'While the mould closes again', 'During injection', 'While the part cools'],
           answer: 'While the part cools',
           why: 'The part is sitting in the closed mould to cool then anyway. In that time the screw can already prepare the next portion. So it usually costs no extra time. This measuring out is called dosing.',
         },
@@ -1574,7 +1574,7 @@ export default {
           q: 'PP and nylon are semi-crystalline plastics. Why do you have to inject them fast into the mould?',
           options: ['They are cheaper than amorphous plastics', 'They are so runny they leak out of the mould', 'They absorb water while the cavity fills', 'They set quickly below their melting point'],
           answer: 'They set quickly below their melting point',
-          why: 'Such plastics have a sharp melting point: just above it they are liquid, just below it they are hard at once. So the cavity must be full before they cool that far. Other (amorphous) plastics slowly get tougher and give you more time.',
+          why: 'Such plastics have a sharp melting point: just above it they are liquid, just below it they soon turn hard. So the cavity must be full before they cool that far. Other (amorphous) plastics slowly get thicker, like syrup, and give you more time.',
         },
         {
           q: 'A semi-crystalline plastic forms crystals as it cools. What changes about that if you set the mould warmer?',

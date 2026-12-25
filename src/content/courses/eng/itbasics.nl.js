@@ -2642,7 +2642,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "In een database betekent NULL dat een veld niet is ingevuld. Wat doet elk van deze, of wat geldt ervoor?",
+          "q": "Een tabel met machinestops heeft de kolommen reden en minuten. Is een veld niet ingevuld, dan staat er NULL. COUNT telt, AVG geeft een gemiddelde. Koppel elk onderdeel aan wat ervoor geldt.",
           "kind": "match",
           "pairs": [
             [

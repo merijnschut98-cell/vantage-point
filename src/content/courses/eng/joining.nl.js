@@ -1544,14 +1544,14 @@ export default {
           q: 'Het lasvenster is het bereik van de stroom waarin een puntlas groot genoeg is zonder te spatten. Door een nieuwe coating wordt het smaller. Wat betekent dat? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Er is minder marge tegen kapslijtage',
+            'Er is minder marge tegen slijtage van de koperen laspunten (kappen)',
             'Er is meer ruimte om de stroom hoog te zetten',
-            'Er is minder marge tegen slechte pasvorm',
+            'Er is minder marge tegen een kier tussen de platen (slechte pasvorm)',
             'Een kleine afwijking raakt eerder de rand van het venster',
           ],
           answers: [
-            'Er is minder marge tegen kapslijtage',
-            'Er is minder marge tegen slechte pasvorm',
+            'Er is minder marge tegen slijtage van de koperen laspunten (kappen)',
+            'Er is minder marge tegen een kier tussen de platen (slechte pasvorm)',
             'Een kleine afwijking raakt eerder de rand van het venster',
           ],
           why: 'Bij te weinig stroom is de las te klein, bij te veel spat hij. Een smal venster betekent dat die twee dicht bij elkaar liggen. Een versleten kap of een kier tussen de platen is dan al genoeg om erbuiten te vallen. Controleer dus vaker.',
@@ -4140,7 +4140,7 @@ export default {
           why: 'Een schroef of bout kun je terugdraaien en laat de delen heel. Een gelijmde naad is één vast geheel over het hele vlak en gaat niet los zonder schade.',
         },
         {
-          q: 'Zit aluminium tegen staal en komt er water bij, dan gaat het aluminium snel roesten (galvanische corrosie). Wat helpt daartegen? Kies alle juiste antwoorden.',
+          q: 'Zit aluminium tegen staal en komt er water bij, dan wordt het aluminium snel aangevreten (galvanische corrosie). Wat helpt daartegen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De metalen zonder laag direct tegen elkaar drukken',

@@ -2473,7 +2473,7 @@ export default {
           why: 'De reparatie zelf is vaak het kleinste bedrag: stilstand en spoed kosten meer. Voor de financiële afdeling telt ook hoe je iets boekt. Een nieuwe machine betaal je over jaren, een reparatie meteen. En met de nieuwprijs vergelijk je fabrieken van verschillende grootte.',
         },
         {
-          q: 'Een financieel controller vraagt wat de kosten van onbetrouwbaarheid naast de reparatie omvatten. Wat noem je? Kies alle juiste antwoorden.',
+          q: 'Een machine die vaak stilvalt, kost meer dan de reparaties. Een financieel controller vraagt wat er nog bij komt. Wat noem je? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Gemiste marge als de bottleneck stilstaat', 'De prijs van nieuwe machines', 'Spoedonderdelen en overwerk', 'De jaarlijkse verzekering van de fabriek', 'De jaarlijkse licentie van het onderhoudssysteem'],
           answers: ['Gemiste marge als de bottleneck stilstaat', 'Spoedonderdelen en overwerk'],

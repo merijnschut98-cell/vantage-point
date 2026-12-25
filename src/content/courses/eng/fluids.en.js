@@ -1437,8 +1437,8 @@ export default {
         {
           q: 'Which statements about insulation are right? Choose all that apply.',
           kind: 'all',
-          options: ['The DOE advises insulating surfaces above about 50 °C', 'Insulation works by reflecting radiation, not by trapping air', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Insulation is meant to save heat, not to protect people from burns', 'Valves and flanges are often stripped in maintenance and not covered up again'],
-          answers: ['The DOE advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again'],
+          options: ['The US Department of Energy advises insulating surfaces above about 50 °C', 'Insulation works by reflecting radiation, not by trapping air', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Insulation is meant to save heat, not to protect people from burns', 'Valves and flanges are often stripped in maintenance and not covered up again'],
+          answers: ['The US Department of Energy advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again'],
           why: 'Insulation works like a thick jumper: it holds air that cannot move. If it gets wet, there is water instead of air and it stops working; the metal under it starts to rust. It also protects your hands. And valves often stay bare, because nobody wraps them again after a repair.',
         },
       ],

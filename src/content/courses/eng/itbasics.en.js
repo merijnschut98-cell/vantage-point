@@ -2642,7 +2642,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "In a database NULL means that a field has not been filled in. What does each of these do, or what holds for it?",
+          "q": "A table of machine stops has the columns reason and minutes. If a field has not been filled in, it says NULL. COUNT counts, AVG gives an average. Match each item with what holds for it.",
           "kind": "match",
           "pairs": [
             [

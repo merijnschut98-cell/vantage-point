@@ -1603,7 +1603,7 @@ export default {
             "Per stuk, direct na de cyclus",
             "Per order of per dienst van de lijn",
             "Per uur, voor het productieoverleg",
-            "Per kwartaal, bij de jaarafsluiting"
+            "Per kwartaal, bij de kwartaalafsluiting"
           ],
           "answer": "Per order of per dienst van de lijn",
           "why": "Het ERP werkt met voorraad, planning en geld. Daarvoor moet het weten wat er per order of dienst gemaakt is, niet elke seconde wat er van de band komt. Per stuk melden geeft duizenden boekingen waar niemand iets mee doet. Wacht je een kwartaal, dan plant het bedrijf met een voorraad die niet klopt."

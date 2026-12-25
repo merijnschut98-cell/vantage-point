@@ -2450,7 +2450,7 @@ export default {
           why: 'The repair itself is often the smallest amount: standstill and urgency cost more. For the finance department it also matters how you book something. You pay for a new machine over years, for a repair at once. And with the price as new you compare plants of different sizes.',
         },
         {
-          q: 'A finance controller asks what the cost of unreliability includes beyond the repair. What do you list? Select all that apply.',
+          q: 'A machine that often breaks down costs more than its repairs. A finance controller asks what else comes on top. What do you list? Select all that apply.',
           kind: 'all',
           options: ['Lost margin when the bottleneck stops', 'The price of new machines', 'Rush parts and overtime', 'The yearly insurance of the plant', 'The yearly licence of the maintenance system'],
           answers: ['Lost margin when the bottleneck stops', 'Rush parts and overtime'],

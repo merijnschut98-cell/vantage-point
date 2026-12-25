@@ -1531,14 +1531,14 @@ export default {
           q: 'The weld window is the range of current in which a spot weld is big enough without spattering. A new coating makes it narrower. What does that mean? Select all that apply.',
           kind: 'all',
           options: [
-            'There is less margin against tip wear',
+            'There is less margin against wear of the copper welding tips',
             'There is more room to set the current high',
-            'There is less margin against poor fit-up',
+            'There is less margin against a gap between the sheets (poor fit-up)',
             'A small deviation reaches the edge of the window sooner',
           ],
           answers: [
-            'There is less margin against tip wear',
-            'There is less margin against poor fit-up',
+            'There is less margin against wear of the copper welding tips',
+            'There is less margin against a gap between the sheets (poor fit-up)',
             'A small deviation reaches the edge of the window sooner',
           ],
           why: 'With too little current the weld is too small, with too much it spatters. A narrow window means those two lie close together. A worn tip or a gap between the sheets is then enough to fall outside it. So check more often.',

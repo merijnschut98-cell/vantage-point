@@ -1601,7 +1601,7 @@ export default {
             "Per part, straight after the cycle",
             "Per order or per shift of the line",
             "Per hour, for the production meeting",
-            "Per quarter, at the year-end close"
+            "Per quarter, at the quarter-end close"
           ],
           "answer": "Per order or per shift of the line",
           "why": "The ERP deals with stock, planning and money. For that it has to know what was made per order or shift, not every second what comes off the line. Reporting per piece gives thousands of bookings nobody uses. If you wait a quarter, the company plans with stock figures that are wrong."

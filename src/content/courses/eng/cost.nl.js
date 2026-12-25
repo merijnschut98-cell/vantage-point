@@ -1548,7 +1548,7 @@ export default {
             "Kostprijs-plus gebruiken op kosten waar verspilling in zit",
             "Beginnen bij de marktprijs en de marge eraf halen",
             "Opslag en marge door elkaar halen in één spreadsheet",
-            "Vragen voor welke order en welke capaciteit de ondergrens geldt",
+            "Vragen voor welke order en welke capaciteit de laagste prijs geldt",
             "Zo vaak goedkope orders aannemen dat de vaste kosten niet gedekt zijn",
           ],
           answers: [
@@ -1556,7 +1556,7 @@ export default {
             "Opslag en marge door elkaar halen in één spreadsheet",
             "Zo vaak goedkope orders aannemen dat de vaste kosten niet gedekt zijn",
           ],
-          why: "Wie winst optelt bij verspilling, laat de klant zijn eigen fouten betalen, en die gaat naar een ander. Een goedkope order af en toe kan, maar iemand moet de huur opbrengen. Beginnen bij de markt en naar de ondergrens vragen zijn juist goede gewoontes.",
+          why: "Wie winst optelt bij verspilling, laat de klant betalen voor fouten van de fabriek, en die gaat naar een ander. Een goedkope order af en toe kan, maar iemand moet de huur opbrengen. Beginnen bij de markt en vragen waarvoor de laagste prijs (ondergrens) geldt, zijn juist goede gewoontes.",
         },
       ],
       situation: {
@@ -1928,11 +1928,11 @@ export default {
       said: "Wat een controller zegt: “Afschrijving is geen geld dat de deur uit gaat. Laat me het kasgeld zien, jaar voor jaar, en wanneer het begint.”",
       recall: [
         {
-          q: "Een nieuwe machine wordt in tien jaar afgeschreven. Hoe ga je in de investeringscase met die afschrijving om?",
+          q: "Een nieuwe machine wordt in tien jaar afgeschreven. Je rekent uit of ze haar geld waard is. Hoe ga je dan met die afschrijving om?",
           options: [
             "Als geld dat jaarlijks uitgaat gedurende de levensduur van de machine",
             "Als een besparing die de machine oplevert, naast de bespaarde energie",
-            "Als de prijs van de machine verspreid, met kasgeld in de latere jaren",
+            "Als uitgave in de latere jaren, want dan verliest de machine haar waarde",
             "Niet als kasgeld: het telt alleen mee via de belasting die het verlaagt",
           ],
           answer: "Niet als kasgeld: het telt alleen mee via de belasting die het verlaagt",
@@ -2221,7 +2221,7 @@ export default {
             "Onderhoud en licenties van de nieuwe installatie opnemen",
             "Het volume van het beste jaar voor de hele levensduur gebruiken",
             "Meteen starten op volle besparing, zonder aanloop",
-            "Een gevoeligheidstabel naast de NCW laten zien",
+            "Een tabel laten zien met wat er gebeurt als het tegenvalt",
             "Nieuwe lopende kosten uit de case laten",
           ],
           answers: [

@@ -99,11 +99,11 @@ export default {
           hint: 'Wat doet kunststof als hij in de matrijs afkoelt, en wat moet de schroef dan nog doen?',
           options: ['De schroef blijft drukken terwijl het product krimpt', 'De matrijs gaat een stukje open om lucht eruit te laten', 'De schroef draait terug om het volgende shot te doseren', 'De uitwerppennen duwen het product eruit'],
           answer: 'De schroef blijft drukken terwijl het product krimpt',
-          why: 'Kunststof krimpt bij het afkoelen; de nadruk perst smelt na tot het aanspuitpunt bevroren is.',
+          why: 'Kunststof krimpt als hij afkoelt. Zonder extra druk krijg je deukjes en wordt het product te klein. De schroef perst daarom smelt na, tot de smalle ingang van de holte (het aanspuitpunt) is dichtgevroren. Daarna kan er niets meer bij.',
         },
         {
           q: 'In een spuitgietpers smelt een draaiende schroef de kunststof voor het volgende product en meet hij de hoeveelheid af. Wanneer doet hij dat?',
-          options: ['Nadat het vorige product uit de matrijs is', 'Voordat de matrijs opnieuw sluit', 'Tijdens het inspuiten', 'Terwijl het product afkoelt'],
+          options: ['Nadat het vorige product uit de matrijs is', 'Terwijl de matrijs opnieuw sluit', 'Tijdens het inspuiten', 'Terwijl het product afkoelt'],
           answer: 'Terwijl het product afkoelt',
           why: 'Het product zit dan toch dicht in de matrijs af te koelen. In die tijd kan de schroef alvast de volgende portie klaarmaken. Zo kost het meestal geen extra tijd. Dit afmeten heet doseren.',
         },
@@ -1575,7 +1575,7 @@ export default {
           q: 'PP en nylon zijn semi-kristallijne kunststoffen. Waarom moet je die snel in de matrijs spuiten?',
           options: ['Ze zijn goedkoper dan amorfe kunststoffen', 'Ze zijn zo vloeibaar dat ze uit de holte lopen', 'Ze nemen water op terwijl de holte vult', 'Onder hun smeltpunt worden ze snel weer vast'],
           answer: 'Onder hun smeltpunt worden ze snel weer vast',
-          why: 'Zulke kunststoffen hebben een scherp smeltpunt: net erboven zijn ze vloeibaar, net eronder meteen hard. De holte moet dus vol zijn voordat ze zover afkoelen. Andere (amorfe) kunststoffen worden langzaam taaier en geven je meer tijd.',
+          why: 'Zulke kunststoffen hebben een scherp smeltpunt: net erboven zijn ze vloeibaar, net eronder snel hard. De holte moet dus vol zijn voordat ze zover afkoelen. Andere (amorfe) kunststoffen worden langzaam stroperiger en geven je meer tijd.',
         },
         {
           q: 'Een semi-kristallijne kunststof vormt bij het afkoelen kristallen. Wat verandert daaraan als je de matrijs warmer zet?',
