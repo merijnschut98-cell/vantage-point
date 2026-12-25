@@ -81,13 +81,13 @@ export default {
           q: 'Ohno listed seven wastes at Toyota. Which one was added later as the eighth?',
           options: ['Unevenness: workload that swings between rush and idle time', 'Unused talent: ideas and skills of people that nobody asks for', 'Overburden: asking people or machines for more than they can sustain', 'Overproduction: making more or earlier than the next step needs'],
           answer: 'Unused talent: ideas and skills of people that nobody asks for',
-          why: 'Unevenness (mura) and overburden (muri) are two other Lean ideas, not wastes in the list of eight. Overproduction is one of Ohno’s original seven.',
+          why: 'If you never ask an operator what he would change, his best idea stays in his head. That is unused talent. Fluctuating work (mura) and overburden (muri) belong to Lean too, but not to this list. Overproduction was already on it.',
         },
         {
           q: 'At a factory you see a legal safety check that adds nothing to the product. A colleague wants to drop it, “because the customer does not pay for it”. What do you say?',
           options: ['Right: what the customer does not pay for goes', 'It stays if the team itself thinks it is good', 'It stays until the operator says it is unnecessary', 'It adds nothing for the customer, but it has to stay because the law requires it'],
           answer: 'It adds nothing for the customer, but it has to stay because the law requires it',
-          why: 'A legal requirement stays even when the customer does not pay for it. Not every step without customer value can go; first you look for what gets in the way.',
+          why: 'Without that check the factory may not deliver the product, and someone could get hurt. You can see whether it can be done faster or at a better moment. That way you save time without breaking the law.',
         },
       ],
       practice: [
@@ -204,7 +204,7 @@ export default {
           q: 'You are mapping a process and want to know how much time the work takes at each step. A manager offers to give you those times from memory this afternoon. What do you do?',
           options: ['Time a few real items, and note the source next to each number', 'Accept them, and ask the manager to sign the numbers off', 'Use the procedure’s target times, because they are agreed', 'Wait for the system average, and add a margin for waiting'],
           answer: 'Time a few real items, and note the source next to each number',
-          why: 'Times from memory are usually too good, and target times describe how it should run. A few real items with their source can be checked by anyone; a signed guess is still a guess.',
+          why: 'From memory a manager often names the time of a day when everything goes well. The procedure says how long it should take. If you have timed a few requests yourself, you can say exactly where your number comes from.',
         },
         {
           q: 'On your process map, step 2 takes half an hour of work per request. It also says that 70% of the requests arrive at step 3 complete and accurate. What does the 70% tell you that the half hour does not?',
@@ -480,7 +480,7 @@ export default {
           kind: 'all',
           options: ['Send the map to the steering group first and ask for comments', 'Show the manager of that department the figures and the source on their own', 'Accept that manager’s corrections if they can show them', 'Show the other department managers the map, so that nobody is surprised', 'Change the map so that this one department looks better'],
           answers: ['Show the manager of that department the figures and the source on their own', 'Accept that manager’s corrections if they can show them', 'Show the other department managers the map, so that nobody is surprised'],
-          why: 'Whoever is on the map sees it first, on their own, and may correct what they can show. The steering group comes after that. Making the map look nicer to spare someone makes it unreliable.',
+          why: 'If a manager only sees in the steering group that things get stuck in her department, she will defend herself. If you show her first, she can correct a mistake. If you make the map look better than reality, it is no longer right for anyone.',
         },
         {
           q: 'You have drawn how the process runs now, and all sorts of things come your way. Match each situation to what you do.',
@@ -572,7 +572,7 @@ export default {
           hint: 'Picture the comparison at the end of the project. What is the baseline for then?',
           options: ['Nothing, as long as the quick fixes are listed with the baseline', 'You would measure a process that has already changed, so the starting line is better than the real one', 'The baseline would be measured by someone else than the people who do the work', 'Quick fixes are not allowed while you are still measuring, so the numbers would be rejected'],
           answer: 'You would measure a process that has already changed, so the starting line is better than the real one',
-          why: 'A baseline describes the process before any change. Listing the fixes does not undo them, and they are not forbidden, they only come after the baseline.',
+          why: 'If the first improvement already brings it from 14 to 11 days, you start at 11. So later you show too little gain. Measure first, improve after that. Writing down what you already changed doesn’t give you that 14 back.',
         },
         {
           q: 'Seven quotes took 15, 4, 22, 16, 7, 14 and 6 working days. You want to know the median: the middle value. Which one is it?',
@@ -605,7 +605,7 @@ export default {
           kind: 'all',
           options: ['A measurement after the first quick improvements', 'A definition of start and end moment, so two people get the same number', 'A feeling about how fast customers get their quote', 'A period that shows the normal swing', 'One good week, because then the numbers are clean'],
           answers: ['A definition of start and end moment, so two people get the same number', 'A period that shows the normal swing'],
-          why: 'A definition of start and end and a period with the normal swing make the baseline repeatable. After quick improvements, on an estimate or in one good week you do not measure today’s process.',
+          why: 'If two people both measure from arrival to sending, they get the same number. With quiet and busy weeks in it, you see how it normally goes. One good week or a feeling is too rosy, and after an improvement you are too late.',
         },
       ],
       situation: {
@@ -706,13 +706,13 @@ export default {
           q: 'You plan four weeks of collection with one check sheet per planner. Before you start, what do you do?',
           options: ['Start with the whole team, and adjust the sheet after the first week', 'Send the plan to the sponsor for signature before anyone tries it', 'Ask the planners for their own suggestions and replace the plan with them', 'Run the plan for a day or two with one planner and fix what does not work'],
           answer: 'Run the plan for a day or two with one planner and fix what does not work',
-          why: 'A short pilot finds unclear definitions and sheets that do not fit before four weeks of data depend on them. Adjusting after a week mixes two ways of recording, and a signature does not test anything.',
+          why: 'After one day you already know that a box is too small or that nobody understands what “finished” means. You can still fix that now. If you change the sheet after a week, you can no longer compare week 1 with the rest.',
         },
         {
           q: 'After two weeks you have only 60 records instead of 100, because the team has been busy with another deadline. What do you do?',
           options: ['Lower the target to 60 records and start the analysis', 'Ask the planners to make the missing records from memory', 'Fill the missing records with the averages of the other weeks', 'Collect longer until you reach the planned number of records'],
           answer: 'Collect longer until you reach the planned number of records',
-          why: 'The number of records follows from what you need to see, so you extend the period. Averages and memory invent data, and 60 records may be too few to split by factor.',
+          why: 'You needed those 100 to be able to see differences. Measuring a week or two longer only costs time. If you fill in numbers yourself or the planners guess, you measure what you think and not what happened.',
         },
       ],
       practice: [
@@ -833,7 +833,7 @@ export default {
           q: 'A new system will replace the old one. You discover that next to the old system the planners keep a spreadsheet of their own with queues per type of request. Nobody had mentioned it. What do you do?',
           options: ['Send the spreadsheet to the supplier, so that they rebuild it in the new system', 'Let the spreadsheet lapse at the cut-over, so that the team works in the new system and there is one source of truth', 'Use the system numbers and leave the spreadsheet, because it was not approved by the process owner', 'Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery'],
           answer: 'Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery',
-          why: 'What people do next to the system is part of the current state you must not lose. First understand what it does, then decide. Letting it lapse or rebuilding it without that understanding loses or doubles the work.',
+          why: 'Perhaps that spreadsheet shows which request is urgent, and the new system can’t. Then the work gets stuck on the first day. If you know what they use it for, you can decide what really has to go in.',
         },
       ],
       practice: [
@@ -892,7 +892,7 @@ export default {
           q: 'Your plan logs, per planner, how long each request sits on their desk, for the baseline. The company has a works council. What do you do first?',
           options: ['Ask the sponsor and HR whether the works council has to consent before you collect anything', 'Start collecting without names, and tell the works council when you present the baseline', 'Collect per planner, because individual data are the most accurate', 'Ask the planners for permission, which settles the matter'],
           answer: 'Ask the sponsor and HR whether the works council has to consent before you collect anything',
-          why: 'A system that can check the performance of staff may need the works council’s consent, and that comes before collection. Permission from single planners does not replace it, and telling the council afterwards is too late.',
+          why: 'With this list the boss can see who is slow. The works council often has a say in that, and then before you record anything. If one planner says it is fine, that doesn’t count for all colleagues.',
         },
       ],
       parts: [
@@ -1059,7 +1059,7 @@ export default {
           q: 'A team has 45 requests started and not finished, and finishes 9 requests a week. Which number is the throughput?',
           options: ['45 requests', '5 weeks', '9 requests a week', '9 of 45 requests'],
           answer: '9 requests a week',
-          why: 'Throughput is what is finished per period. 45 is the work in progress, 5 weeks is what 45 ÷ 9 suggests for the lead time, and 9 of 45 is no measure at all.',
+          why: 'Throughput is what gets finished per week, and that is 9. The 45 that are still running are called work in progress. Divide 45 by 9 and you get 5 weeks: roughly how long it takes for a new request to be finished.',
         },
         {
           q: 'Customers ask for 60 quotes a day. A team works 480 minutes a day. Every how many minutes must a quote be finished to keep up with the customers?',
@@ -1329,7 +1329,7 @@ export default {
           q: 'You choose the primary metric for the quote project. The customer requirement is “a quote within 10 working days”. Which metric fits best?',
           options: ['The average lead time of the quotes', 'The number of quotes sent per week', 'The planners’ average process time per quote', 'The share of quotes sent within 10 working days'],
           answer: 'The share of quotes sent within 10 working days',
-          why: 'The primary metric follows the customer requirement, which is a limit. An average hides the late ones, volume says nothing about the wait, and process time is only the work, not the wait the customer feels.',
+          why: 'The client wants the quote within 10 days, so you count how often that works. If the average is 9 days, there can still be clients who wait 20 days. Numbers and working time say nothing about that waiting.',
         },
         {
           q: 'You measured how long 120 quotes took, and put those times in a row from short to long. You are looking for the time within which 85% was finished. At which place in the row is it?',
@@ -1470,7 +1470,7 @@ export default {
           q: 'A planning team is judged on how full its diaries are: the percentage of hours busy. Your improvement leaves less work waiting, so planners sometimes have nothing to do. What do you do before you start measuring?',
           options: ['Ask the sponsor to set that assessment aside during the project', 'Leave the KPI out of the baseline, since the project is about flow', 'Add a utilisation target to the plan, so that the team keeps its good score', 'Agree a fitting target with the team’s manager and the controller beforehand'],
           answer: 'Agree a fitting target with the team’s manager and the controller beforehand',
-          why: 'A team defends the figure it is judged on. So agree a fitting measure with its manager and the controller in advance. Setting it aside causes resistance, ignoring it postpones the fight and a utilisation target works against your improvement.',
+          why: 'If the team gets a bad mark because it follows your plan, it will stop doing so. So first agree what it will be judged on instead, for example how many quotes are on time. The sponsor alone can’t decide that for the manager.',
         },
         {
           q: 'Customers were promised that 95% of the quotes are finished within 10 days. You measure an average of 9 days, and see that it takes 14 days before 85% is finished. Is the promise kept?',
@@ -1580,7 +1580,7 @@ export default {
           q: 'Before you trust figures from the system, you check for ten quotes whether the dates are right. Four are off by a few hours, some earlier and some later. A quote takes weeks. What do you do with the figures?',
           options: ['Keep them and note the errors, since they barely move a figure counted in weeks', 'Keep them without a note, since ten quotes cannot show an error', 'Collect weeks of new data by hand, since four wrong records in ten is too many', 'Shift them by the average gap, since that takes the errors out of the figures'],
           answer: 'Keep them and note the errors, since they barely move a figure counted in weeks',
-          why: 'The errors are small and go both ways, so they hardly change the result. You still write them down. Shifting fits errors that lean one way, and new collection fits data that cannot be used.',
+          why: 'You don’t notice a few hours on a few weeks. Some are early and some late, so they largely cancel out. Do write it down, so someone else can check it. If all dates were late, you would shift them.',
           hint: 'Think about what these errors do to the average of the ten.',
         },
         {
@@ -1643,7 +1643,7 @@ export default {
           q: 'Three planners assign a delay reason to the same 20 requests. They agree on 12. What do you do?',
           options: ['Use the majority code for the requests and continue with the analysis on those codes', 'Replace the planners who disagree with the others', 'Add five more codes, so that everybody finds a fit', 'Sharpen the definitions of the reason codes where they differ, and test again'],
           answer: 'Sharpen the definitions of the reason codes where they differ, and test again',
-          why: 'Agreement of 12 in 20 is 60%, so the codes mean different things to different people. Majority votes hide that, replacing planners blames the people, and more codes add more overlap.',
+          why: 'For 8 of the 20 they choose something different, so “late because of the client” doesn’t mean the same to everyone. Work out together where you differ, and try again. More codes only make choosing harder.',
         },
       ],
       parts: [
@@ -1827,7 +1827,7 @@ export default {
           q: 'In a baseline 68 of 80 quotes went out within 10 working days. How many defects per million opportunities is that?',
           options: ['15,000 DPMO', '120,000 DPMO', '150,000 DPMO', '850,000 DPMO'],
           answer: '150,000 DPMO',
-          why: '12 of 80 were late: 15%, which is 150,000 per million. 15,000 scales to the wrong total, 120,000 reads 12 quotes as 12% and 850,000 is the share that was on time.',
+          why: 'Of the 80, 12 were late. That is 15 out of 100, so 150,000 out of a million. If you choose 850,000, you counted the quotes that were on time.',
           hint: 'A defect is a quote that missed the requirement.',
         },
         {
@@ -1840,7 +1840,7 @@ export default {
           q: 'You measure for twelve weeks how long quotes take. In a chart the last six weeks all lie below the middle. What do you do before you say how well the process performs now?',
           options: ['Find out what changed after week 6: there are probably two levels', 'Average the 12 weeks into one figure for the whole process', 'Use the first six weeks, because they came first', 'Report the last six weeks, because they are the most recent and the fairest'],
           answer: 'Find out what changed after week 6: there are probably two levels',
-          why: 'Six points in a row on one side of the middle value point to a shift: there are then two levels. An average describes neither, and choosing one half yourself hides the break.',
+          why: 'Six weeks in a row below the middle is hardly ever chance. Perhaps a colleague joined, or there was a new form. If you know that, you can say which number holds now. If you take everything together, it is right for neither half.',
         },
         {
           q: '30 of the 40 quotes were on time. The sponsor asks for a sigma level: a figure with which their plant compares quality, the higher the better. You arrive at about 2.2. What is the best answer?',
@@ -1923,7 +1923,7 @@ export default {
           q: 'A supplier’s dashboard says that it delivers 98% on time. You check 20 deliveries: 15 arrived on the day you had asked for. What do you do first?',
           options: ['Tell the sponsor that the supplier’s figure is not true', 'Use your 75%, because it is your own data', 'Ask how the supplier defines on time, and compare the definitions on the same 20 deliveries', 'Ask the supplier for a larger sample of deliveries, to settle the difference between the two figures'],
           answer: 'Ask how the supplier defines on time, and compare the definitions on the same 20 deliveries',
-          why: 'A gap of this size usually comes from a different definition, such as the requested date against a re-confirmed date. Calling the figure false or only trusting your own data ends the conversation, and a larger sample does not fix a definition.',
+          why: 'Perhaps he counts the date he later confirmed himself, and you the date you asked for. Then you both counted correctly. If you say at once that he is lying, he stops talking. Counting more deliveries doesn’t change that difference.',
         },
       ],
       parts: [

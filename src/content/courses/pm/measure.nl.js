@@ -81,13 +81,13 @@ export default {
           q: 'Ohno noemde bij Toyota zeven verspillingen. Welke kwam er later als achtste bij?',
           options: ['Ongelijkmatigheid: werk dat schommelt tussen piek en stilstand', 'Onbenut talent: ideeën en vaardigheden van mensen waar niemand om vraagt', 'Overbelasting: mensen of machines meer vragen dan ze kunnen volhouden', 'Overproductie: meer of eerder maken dan de volgende stap nodig heeft'],
           answer: 'Onbenut talent: ideeën en vaardigheden van mensen waar niemand om vraagt',
-          why: 'Ongelijkmatigheid (mura) en overbelasting (muri) zijn twee andere Lean-begrippen, geen verspillingen uit de lijst van acht. Overproductie is een van de oorspronkelijke zeven van Ohno.',
+          why: 'Vraag je een operator nooit wat hij zou veranderen, dan blijft zijn beste idee in zijn hoofd. Dat is onbenut talent. Schommelend werk (mura) en overbelasting (muri) horen ook bij Lean, maar niet bij deze lijst. Overproductie stond er al op.',
         },
         {
           q: 'Bij een fabriek zie je een wettelijke veiligheidscontrole die niets aan het product toevoegt. Een collega wil hem schrappen, “want de klant betaalt er niet voor”. Wat zeg je?',
           options: ['Dat klopt: wat de klant niet betaalt, gaat eruit', 'Hij blijft staan als het team hem zelf goed vindt', 'Hij blijft staan tot de operator zelf zegt dat hij overbodig is', 'Hij voegt voor de klant niets toe, maar hij moet blijven omdat de wet hem eist'],
           answer: 'Hij voegt voor de klant niets toe, maar hij moet blijven omdat de wet hem eist',
-          why: 'Een wettelijke eis blijft, ook als de klant er niet voor betaalt. Niet elke stap zonder klantwaarde is te schrappen; je zoekt eerst wat in de weg zit.',
+          why: 'Zonder die controle mag de fabriek het product niet leveren, en kan er iemand gewond raken. Wel kun je kijken of hij sneller of op een beter moment kan. Zo spaar je tijd zonder de wet te overtreden.',
         },
       ],
       practice: [
@@ -204,7 +204,7 @@ export default {
           q: 'Je maakt een kaart van een proces en wilt bij elke stap weten hoeveel tijd het werk kost. Een manager biedt aan die tijden vanmiddag uit zijn hoofd te noemen. Wat doe je?',
           options: ['Een paar echte items timen en bij elk getal de bron noteren', 'Ze overnemen en de manager er zijn handtekening onder laten zetten', 'De streeftijden uit de procedure gebruiken, want die zijn afgesproken', 'Wachten op het gemiddelde uit het systeem en er een marge voor wachten bij optellen'],
           answer: 'Een paar echte items timen en bij elk getal de bron noteren',
-          why: 'Tijden uit het hoofd zijn meestal te mooi, en streeftijden beschrijven hoe het hoort te lopen. Een paar echte items met bron kan iedereen controleren; een getekende gok blijft een gok.',
+          why: 'Uit het hoofd noemt een manager vaak de tijd van een dag waarop alles meezit. In de procedure staat hoe lang het zou moeten duren. Heb je een paar aanvragen zelf geklokt, dan kun je precies zeggen waar je getal vandaan komt.',
         },
         {
           q: 'Op je proceskaart kost stap 2 een half uur werk per aanvraag. Daarnaast staat dat 70% van de aanvragen compleet en juist bij stap 3 aankomt. Wat vertelt die 70% je dat het halve uur niet vertelt?',
@@ -480,7 +480,7 @@ export default {
           kind: 'all',
           options: ['De kaart eerst naar de stuurgroep sturen met de vraag om opmerkingen', 'De manager van die afdeling apart de cijfers en de bron laten zien', 'Correcties van die manager aannemen als die ze kan aantonen', 'De andere afdelingsmanagers de kaart laten zien, zodat niemand verrast wordt', 'De kaart aanpassen zodat die ene afdeling er beter op staat'],
           answers: ['De manager van die afdeling apart de cijfers en de bron laten zien', 'Correcties van die manager aannemen als die ze kan aantonen', 'De andere afdelingsmanagers de kaart laten zien, zodat niemand verrast wordt'],
-          why: 'Wie op de kaart staat, ziet hem eerder, apart, en mag corrigeren wat hij kan aantonen. De stuurgroep komt daarna. De kaart mooier maken om iemand te sparen maakt hem onbetrouwbaar.',
+          why: 'Ziet een manager pas in de stuurgroep dat het bij haar vastloopt, dan gaat ze zich verdedigen. Laat je het haar eerst zien, dan kan ze een fout verbeteren. Maak je de kaart mooier dan het is, dan klopt hij voor niemand meer.',
         },
         {
           q: 'Je hebt een tekening gemaakt van hoe het proces nu loopt, en er komt van alles op je af. Koppel elke situatie aan wat je doet.',
@@ -572,7 +572,7 @@ export default {
           hint: 'Stel je de vergelijking aan het eind van het project voor. Waar is de nulmeting dan voor?',
           options: ['Niets, zolang de snelle verbeteringen bij de nulmeting worden genoemd', 'Je meet een proces dat al veranderd is, dus de startlijn is beter dan de echte', 'De nulmeting zou gedaan worden door iemand anders dan de mensen die het werk doen', 'Snelle verbeteringen mogen niet zolang je nog meet, dus de getallen worden afgewezen'],
           answer: 'Je meet een proces dat al veranderd is, dus de startlijn is beter dan de echte',
-          why: 'Een nulmeting beschrijft het proces voor elke verandering. De verbeteringen opsommen maakt ze niet ongedaan, en ze zijn niet verboden, ze komen alleen na de nulmeting.',
+          why: 'Gaat het door de eerste verbetering al van 14 naar 11 dagen, dan begin je bij 11. Je laat later dus te weinig winst zien. Meet eerst, verbeter daarna. Opschrijven wat je al veranderd hebt, geeft je die 14 niet terug.',
         },
         {
           q: 'Zeven offertes duurden 15, 4, 22, 16, 7, 14 en 6 werkdagen. Je wilt de mediaan weten: de middelste waarde. Welke is dat?',
@@ -605,7 +605,7 @@ export default {
           kind: 'all',
           options: ['Een meting na de eerste snelle verbeteringen', 'Een definitie van begin- en eindmoment, zodat twee mensen hetzelfde getal krijgen', 'Een gevoel over hoe snel klanten hun offerte krijgen', 'Een periode die de normale schommeling laat zien', 'Eén goede week, want dan zijn de getallen schoon'],
           answers: ['Een definitie van begin- en eindmoment, zodat twee mensen hetzelfde getal krijgen', 'Een periode die de normale schommeling laat zien'],
-          why: 'Een definitie van begin en eind en een periode met de normale schommeling maken de nulmeting herhaalbaar. Na snelle verbeteringen, op een schatting of in één goede week meet je niet het proces van vandaag.',
+          why: 'Meten twee mensen allebei van binnenkomst tot verzending, dan krijgen ze hetzelfde getal. Met rustige én drukke weken erin zie je hoe het normaal gaat. Eén goede week of een gevoel is te mooi, en na een verbetering ben je te laat.',
         },
       ],
       situation: {
@@ -706,13 +706,13 @@ export default {
           q: 'Je plant vier weken verzamelen met één turflijst per planner. Wat doe je voordat je begint?',
           options: ['Beginnen met het hele team en de turflijst na de eerste week aanpassen', 'Het plan voor ondertekening naar de sponsor sturen voordat iemand het probeert', 'De planners om eigen suggesties vragen en het plan daarmee vervangen', 'Het plan een dag of twee met één planner draaien en repareren wat niet werkt'],
           answer: 'Het plan een dag of twee met één planner draaien en repareren wat niet werkt',
-          why: 'Een korte proef vindt onduidelijke definities en turflijsten die niet passen voordat vier weken data ervan afhangen. Na een week aanpassen mengt twee manieren van vastleggen, en een handtekening test niets.',
+          why: 'Na een dag weet je al dat een vakje te klein is of dat niemand snapt wat “af” betekent. Dat kun je nu nog verbeteren. Verander je de lijst na een week, dan kun je week 1 niet meer met de rest vergelijken.',
         },
         {
           q: 'Na twee weken heb je maar 60 records in plaats van 100, omdat het team het druk had met een andere deadline. Wat doe je?',
           options: ['De eis verlagen tot 60 records en met de analyse beginnen', 'De planners de ontbrekende records uit hun hoofd laten maken', 'De ontbrekende records vullen met de gemiddelden van de andere weken', 'Langer verzamelen tot je het geplande aantal records hebt'],
           answer: 'Langer verzamelen tot je het geplande aantal records hebt',
-          why: 'Het aantal records volgt uit wat je wilt kunnen zien, dus je verlengt de periode. Gemiddelden en geheugen verzinnen data, en 60 records zijn misschien te weinig om uit te splitsen.',
+          why: 'Je had die 100 nodig om verschillen te kunnen zien. Een week of twee langer meten kost alleen tijd. Vul je zelf getallen in of raden de planners, dan meet je wat jullie denken en niet wat er gebeurde.',
         },
       ],
       practice: [
@@ -833,7 +833,7 @@ export default {
           q: 'Een nieuw systeem gaat het oude vervangen. Je ontdekt dat de planners naast het oude systeem een eigen spreadsheet bijhouden met wachtrijen per soort aanvraag. Niemand had dat genoemd. Wat doe je?',
           options: ['De spreadsheet naar de leverancier sturen, zodat die hem in het nieuwe systeem nabouwt', 'De spreadsheet laten vervallen bij de overgang, zodat het team in het nieuwe systeem werkt en er één bron van waarheid is', 'De systeemgetallen gebruiken en de spreadsheet laten liggen, omdat die niet door de proceseigenaar is goedgekeurd', 'Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen'],
           answer: 'Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen',
-          why: 'Wat mensen naast het systeem doen is de huidige situatie die je niet mag verliezen. Eerst begrijpen wat hij doet, dan beslissen. Laten vervallen of nabouwen zonder dat begrip verliest of verdubbelt het werk.',
+          why: 'Misschien laat die spreadsheet zien welke aanvraag haast heeft, en kan het nieuwe systeem dat niet. Dan loopt het werk vast op de eerste dag. Weet je waarvoor ze hem gebruiken, dan kun je beslissen wat er echt in moet.',
         },
       ],
       practice: [
@@ -892,7 +892,7 @@ export default {
           q: 'Je plan registreert per planner hoe lang elke aanvraag op zijn bureau ligt, voor de nulmeting. Het bedrijf heeft een ondernemingsraad. Wat doe je als eerste?',
           options: ['De sponsor en HR vragen of de ondernemingsraad moet instemmen voordat je iets verzamelt', 'Zonder namen beginnen met verzamelen en de ondernemingsraad inlichten bij de presentatie van de nulmeting', 'Per planner verzamelen, want individuele data zijn het nauwkeurigst', 'De planners om toestemming vragen, waarmee de zaak geregeld is'],
           answer: 'De sponsor en HR vragen of de ondernemingsraad moet instemmen voordat je iets verzamelt',
-          why: 'Een systeem dat de prestaties van medewerkers kan controleren heeft mogelijk de instemming van de ondernemingsraad nodig, en die komt vóór het verzamelen. Toestemming van losse planners vervangt dat niet, en de raad achteraf inlichten is te laat.',
+          why: 'Met deze lijst kan de baas zien wie traag is. Daarover mag de ondernemingsraad vaak meebeslissen, en dan vóórdat je iets vastlegt. Zegt één planner dat het mag, dan telt dat niet voor alle collega’s.',
         },
       ],
       parts: [
@@ -1059,7 +1059,7 @@ export default {
           q: 'Een team heeft 45 aanvragen gestart en niet klaar, en rondt er 9 per week af. Welk getal is de throughput?',
           options: ['45 aanvragen', '5 weken', '9 aanvragen per week', '9 van de 45 aanvragen'],
           answer: '9 aanvragen per week',
-          why: 'Throughput is wat er per periode klaar komt. 45 is het onderhanden werk, 5 weken is wat 45 ÷ 9 suggereert voor de doorlooptijd, en 9 van de 45 is helemaal geen maat.',
+          why: 'Throughput is wat er per week klaar komt, en dat zijn er 9. De 45 die nog lopen, heten onderhanden werk. Deel je 45 door 9, dan krijg je 5 weken: zo lang duurt het ongeveer voor een nieuwe aanvraag klaar is.',
         },
         {
           q: 'Klanten vragen 60 offertes per dag. Een team werkt 480 minuten per dag. Om de hoeveel minuten moet er een offerte klaar zijn om de klanten bij te houden?',
@@ -1329,7 +1329,7 @@ export default {
           q: 'Je kiest de hoofdmaat voor het offerteproject. De klanteis is “een offerte binnen 10 werkdagen”. Welke maat past het best?',
           options: ['De gemiddelde doorlooptijd van de offertes', 'Het aantal offertes dat per week wordt verstuurd', 'De gemiddelde bewerkingstijd van de planners per offerte', 'Het aandeel offertes dat binnen 10 werkdagen is verstuurd'],
           answer: 'Het aandeel offertes dat binnen 10 werkdagen is verstuurd',
-          why: 'De hoofdmaat volgt de klanteis, en dat is een grens. Een gemiddelde verbergt de late, volume zegt niets over het wachten, en bewerkingstijd is alleen het werk, niet de wachttijd die de klant voelt.',
+          why: 'De klant wil zijn offerte binnen 10 dagen, dus je telt hoe vaak dat lukt. Is het gemiddelde 9 dagen, dan kunnen er nog steeds klanten zijn die 20 dagen wachten. Aantallen en werktijd zeggen niets over dat wachten.',
         },
         {
           q: 'Je hebt van 120 offertes gemeten hoe lang ze duurden, en zet die tijden van kort naar lang op een rij. Je zoekt de tijd waarbinnen 85% klaar was. Op welke plaats in de rij staat die?',
@@ -1470,7 +1470,7 @@ export default {
           q: 'Een planningsteam wordt beoordeeld op hoe vol de agenda’s zitten: het percentage bezette uren. Door jouw verbetering ligt er minder werk te wachten, dus planners hebben soms even niets. Wat doe je voordat je met meten begint?',
           options: ['De sponsor vragen die beoordeling tijdens het project buiten werking te stellen', 'De KPI buiten de nulmeting laten, want het project gaat over flow', 'Een bezettingsdoel aan het plan toevoegen, zodat het team zijn goede score houdt', 'Vooraf met de teammanager en de controller een passend doel afspreken'],
           answer: 'Vooraf met de teammanager en de controller een passend doel afspreken',
-          why: 'Een team verdedigt het cijfer waarop het wordt afgerekend. Regel daarom vooraf een passende maat met de manager en de controller. Buiten werking stellen wekt verzet, negeren stelt de ruzie uit en een bezettingsdoel werkt tegen je verbetering in.',
+          why: 'Krijgt het team straks een slecht cijfer omdat het jouw plan volgt, dan stopt het daarmee. Spreek dus eerst af waarop het wél wordt beoordeeld, bijvoorbeeld hoeveel offertes op tijd zijn. De sponsor alleen kan dat niet voor de manager beslissen.',
         },
         {
           q: 'Klanten is beloofd dat 95% van de offertes binnen 10 dagen klaar is. Jij meet een gemiddelde van 9 dagen, en ziet dat het 14 dagen duurt voordat 85% klaar is. Wordt de belofte gehaald?',
@@ -1580,7 +1580,7 @@ export default {
           q: 'Voordat je op cijfers uit het systeem vertrouwt, kijk je bij tien offertes na of de datums kloppen. Bij vier scheelt het een paar uur, soms eerder en soms later. Een offerte duurt weken. Wat doe je met de cijfers?',
           options: ['Houden en de fouten noteren, want op een cijfer in weken maken ze maar weinig uit', 'Houden zonder notitie, want met tien offertes toon je geen fout aan', 'Wekenlang opnieuw met de hand verzamelen, want vier fouten op tien is te veel', 'Verschuiven met het gemiddelde verschil, want zo haal je de fouten uit de cijfers'],
           answer: 'Houden en de fouten noteren, want op een cijfer in weken maken ze maar weinig uit',
-          why: 'De fouten zijn klein en gaan twee kanten op, dus ze veranderen de uitkomst nauwelijks. Je schrijft ze wel op. Verschuiven past bij fouten die één kant op gaan, opnieuw verzamelen bij onbruikbare data.',
+          why: 'Een paar uur op een paar weken merk je niet. Er zijn er ook te vroeg en te laat, dus ze heffen elkaar grotendeels op. Schrijf het wel op, want dan kan een ander het nagaan. Waren alle datums te laat, dan zou je ze wel verschuiven.',
           hint: 'Bedenk wat deze fouten met het gemiddelde van de tien doen.',
         },
         {
@@ -1643,7 +1643,7 @@ export default {
           q: 'Drie planners geven dezelfde 20 aanvragen een vertragingsreden. Ze zijn het eens over 12. Wat doe je?',
           options: ['De meerderheidscode per aanvraag gebruiken en doorgaan met de analyse op die codes', 'De planners die afwijken vervangen door anderen', 'Vijf codes toevoegen, zodat iedereen een passende vindt', 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen'],
           answer: 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen',
-          why: 'Overeenstemming over 12 van de 20 is 60%, dus de codes betekenen voor verschillende mensen iets anders. Een meerderheidsstem verbergt dat, planners vervangen geeft mensen de schuld, en meer codes voegen meer overlap toe.',
+          why: 'Bij 8 van de 20 kiezen ze iets anders, dus “te laat door de klant” betekent niet voor iedereen hetzelfde. Zoek samen uit waar jullie verschillen, en probeer het nog een keer. Met nog meer codes wordt kiezen alleen lastiger.',
         },
       ],
       parts: [
@@ -1827,7 +1827,7 @@ export default {
           q: 'In een nulmeting gingen 68 van de 80 offertes binnen 10 werkdagen de deur uit. Hoeveel defecten per miljoen kansen is dat?',
           options: ['15.000 DPMO', '120.000 DPMO', '150.000 DPMO', '850.000 DPMO'],
           answer: '150.000 DPMO',
-          why: '12 van de 80 waren te laat: 15%, en dat is 150.000 per miljoen. 15.000 rekent om naar het verkeerde totaal, 120.000 leest 12 offertes als 12% en 850.000 is het deel op tijd.',
+          why: 'Van de 80 waren er 12 te laat. Dat is 15 van de 100, dus 150.000 van een miljoen. Kies je 850.000, dan heb je de offertes geteld die wél op tijd waren.',
           hint: 'Een defect is een offerte die de eis miste.',
         },
         {
@@ -1840,7 +1840,7 @@ export default {
           q: 'Je meet twaalf weken hoe lang offertes duren. In een grafiek liggen de laatste zes weken allemaal onder het midden. Wat doe je voordat je zegt hoe goed het proces nu presteert?',
           options: ['Uitzoeken wat er na week 6 veranderde: er zijn waarschijnlijk twee niveaus', 'De 12 weken middelen tot één cijfer voor het hele proces', 'De eerste zes weken gebruiken, want die kwamen eerst', 'De laatste zes weken noemen, want die zijn het recentst en het eerlijkst'],
           answer: 'Uitzoeken wat er na week 6 veranderde: er zijn waarschijnlijk twee niveaus',
-          why: 'Zes punten op rij aan één kant van de middelste waarde wijzen op een verschuiving: er zijn dan twee niveaus. Een gemiddelde beschrijft geen van beide, en zelf een helft kiezen verbergt de knik.',
+          why: 'Zes weken op rij onder het midden is bijna nooit toeval. Misschien kwam er een collega bij of een nieuw formulier. Weet je dat, dan kun je zeggen welk getal nu geldt. Neem je alles bij elkaar, dan klopt het voor geen van beide helften.',
         },
         {
           q: '30 van de 40 offertes waren op tijd. De sponsor vraagt om een sigmaniveau: een cijfer waarmee zijn fabriek kwaliteit vergelijkt, hoe hoger hoe beter. Jij komt op ongeveer 2,2. Wat is het beste antwoord?',
@@ -1923,7 +1923,7 @@ export default {
           q: 'Een leverancier zegt op zijn dashboard dat hij 98% op tijd levert. Jij controleert 20 leveringen: 15 kwamen op de dag die jij had gevraagd. Wat doe je eerst?',
           options: ['De sponsor vertellen dat het cijfer van de leverancier niet waar is', 'Jouw 75% gebruiken, want het zijn je eigen data', 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen', 'De leverancier om een grotere steekproef leveringen vragen om het verschil tussen de twee cijfers te beslechten'],
           answer: 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen',
-          why: 'Zo’n verschil komt meestal van een andere definitie, zoals de gevraagde datum tegen een herbevestigde datum. Het cijfer onwaar noemen of alleen je eigen data vertrouwen beëindigt het gesprek, en een grotere steekproef repareert geen definitie.',
+          why: 'Misschien telt hij de datum die hij later zelf heeft bevestigd, en jij de datum die je vroeg. Dan hebben jullie allebei goed geteld. Zeg je meteen dat hij liegt, dan praat hij niet meer. Meer leveringen tellen verandert niets aan dat verschil.',
         },
       ],
       parts: [

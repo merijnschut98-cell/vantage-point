@@ -15,7 +15,7 @@ export default {
             "Use data to find out which few of the 30 reasons really cause the wait"
           ],
           "answer": "Use data to find out which few of the 30 reasons really cause the wait",
-          "why": "In the Analyse phase you use data to find out why something goes wrong. Thinking up solutions comes later, and popular is not the same as true. The measurement and the charter are already done."
+          "why": "You can’t tackle all 30 reasons. So check in the figures with which reasons requests really wait longer. If you choose what the team mentions most, you may solve something that costs only an hour. You have already measured the 3.6 days."
         }
       ],
       "parts": [
@@ -369,7 +369,7 @@ export default {
             "First give the possible causes points and test the best three"
           ],
           "answer": "Recall the 40 quotes, call the customers and then look for the cause",
-          "why": "The customer is hurt now, so contain first. Changing the table can follow as a quick fix, and a team session or scoring comes only once the customer is protected."
+          "why": "There are clients with a wrong price now, and every day that gets worse. So first recall the quotes. That is called containment. What caused it you work out calmly afterwards, or it happens again next month."
         },
         {
           "q": "You have three weeks to find the cause of a problem. Your team scored 12 possible causes: 105, 95, 60, 45, 30 and the rest below 20. Which ones will you test with data?",
@@ -1744,7 +1744,7 @@ export default {
             "We lower the goal to something feasible",
             "We make the project bigger, with more time and people"
           ],
-          "why": "Smaller, a lower goal, more risk or a bigger project: the sponsor may choose, because they decide on the money and the goal. Quietly doing less takes that choice away."
+          "why": "The sponsor can choose: do less, promise less, take more risk or put in more money. He pays, so he decides. If he only hears at the end that you did less, he can no longer choose anything and stops trusting you."
         },
         {
           "q": "You tell a new colleague how a Pareto chart helps you choose what your project tackles: bars of causes, from large to small. Match each term to what it means.",
@@ -3510,7 +3510,7 @@ export default {
             "Which steps can follow each other directly, without waiting in between?",
             "Where should a step start only when the next one asks for work?"
           ],
-          "why": "You start with how much the customer asks, let work flow where possible and otherwise let the next step ask for it. If you start with an eager department or an easy step, one piece improves and the customer notices little."
+          "why": "If 40 requests come in per week, every step has to be able to handle 40. If you make one step faster, the work waits at the next one. And that a department is keen doesn’t mean the waiting is there."
         },
         {
           "q": "The design department is too full, and so work lies waiting. You want to propose extra people to the sponsor, so that it is only 80% busy. How do you prepare that? Put the steps in the right order.",
