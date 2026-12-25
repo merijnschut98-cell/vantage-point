@@ -131,7 +131,7 @@ export default {
             'Het team deelt de voortgang van de week met de teamleider',
           ],
           answer: 'De groep maakt samen iets dat na afloop zichtbaar is',
-          why: 'Een werksessie levert iets op dat de groep zelf gemaakt heeft, zoals een lijst of een kaart. Besluiten nemen en voortgang delen is wat een overleg doet; de duur zegt niets.',
+          why: 'Na afloop hangt er iets wat er eerst niet was, bijvoorbeeld een nieuwe weekplanning die de planners samen maakten. Besluit alleen de sponsor of vertelt iedereen hoe het gaat, dan is het een overleg, hoe lang het ook duurt.',
         },
         {
           q: 'Het team heeft een werkend prototype van de nieuwe planningstool. Welke overlegvorm gebruik je om het te laten zien aan de planners die ermee gaan werken?',
@@ -153,7 +153,7 @@ export default {
             'Een tester in het team wacht tot een collega zijn deel af heeft',
           ],
           answer: 'Een tweede afdeling vraagt of haar eigen proces ook in de nieuwe tool mag',
-          why: 'Eigen problemen lost het team zelf op: een kleine uitloop, een technisch meningsverschil, werk dat op een collega wacht. Een afdeling erbij nemen verandert de scope, en dat besluit is van de sponsor.',
+          why: 'Doet er een afdeling bij mee, dan kost het project meer tijd en geld. Daar gaat de sponsor over, niet jij. De andere drie problemen kan het team zelf oplossen. Leg je die ook voor, dan komt de stuurgroep aan het echte besluit niet toe.',
         },
         {
           q: 'Na vier weken kun je bij het weekoverleg nog steeds geen besluit, lijst of afspraak aanwijzen die het heeft opgeleverd. Wat doe je?',
@@ -164,7 +164,7 @@ export default {
             'Het overleg laten staan omdat het al in de agenda’s van het team staat',
           ],
           answer: 'Het overleg schrappen of vervangen door een schriftelijke update',
-          why: 'Zonder aanwijsbare opbrengst is het overleg een kandidaat om te schrappen of door een bericht te vervangen. Inkorten houdt de kosten in stand zonder dat er iets bij komt.',
+          why: 'Levert het in vier weken niets op, dan mist waarschijnlijk niemand het. Willen mensen alleen weten hoe het gaat, dan is een bericht genoeg. Een half uur zonder opbrengst is nog steeds een half uur van iedereen.',
         },
         {
           q: 'Koppel elk overleg aan waar het voor dient.',
@@ -217,7 +217,7 @@ export default {
             'Een kick-off met het hele team',
           ],
           answer: 'Een stand-up bij het bord',
-          why: 'Dagelijks korte afstemming is de taak van de stand-up. Weekoverleg en stuurgroep zijn te zeldzaam en te zwaar voor dit doel.',
+          why: 'Je staat bij het bord, dus je ziet meteen wie wat doet en het blijft kort. Wie vandaag vastzit, wordt vandaag geholpen. Bij een weekoverleg moet hij daar dagen op wachten, en de sponsor hoeft er niet bij te zijn.',
         },
       ],
       situation: {
@@ -467,7 +467,7 @@ export default {
             'Twee dagen vooraf een voorleesstuk van één pagina sturen',
           ],
           answer: 'Twee dagen vooraf een voorleesstuk van één pagina sturen',
-          why: 'Een voorleesstuk neemt de uitleg over, zodat de zaal tijd heeft voor afspraken. Verlengen of herhalen kost juist meer zaaltijd.',
+          why: 'Lezen kan ieder vooraf alleen doen, afspraken maken niet. Heeft iedereen dat ene blad gelezen, dan kun je in de kick-off meteen beginnen met de vragen en de rolverdeling. Vraag wel aan het begin of iets op het blad onduidelijk was.',
         },
       ],
       situation: {
@@ -657,7 +657,7 @@ export default {
             'De collega op afstand krijgt achteraf de besluiten en kan dan reageren',
           ],
           answer: 'Ook de mensen in de zaal sluiten aan op een eigen scherm in het gesprek',
-          why: 'Als één persoon op afstand zit, doet iedereen op een eigen scherm mee. Dan is niemand tweederangs; een kamermicrofoon maakt dat verschil niet weg.',
+          why: 'Dan is iedereen even groot in beeld en even goed te verstaan. Met één camera ziet de collega een tafel met vijf ruggen en mist hij wat mensen zacht tegen elkaar zeggen. Hem eerst laten praten helpt, maar daarna valt hij weer weg.',
         },
         {
           q: 'Je zet op een rij wat vier overleggen opleveren. Na de statusronde weet ieder welke taak van hem is. Na het planningsoverleg staan er namen achter de klussen van deze week. De projectreview eindigt met een keuze van de sponsor tussen opties. De weekreview eindigt met een verandering in hoe het team werkt. Welke twee voeg je samen?',
@@ -730,7 +730,7 @@ export default {
             'Een plaatsvervanger laten besluiten, zonder de sponsor erbij te betrekken',
           ],
           answer: 'Een vast kwartier plus een schriftelijke update en een besluitenlijst',
-          why: 'Een korter vast moment met een update past bij zijn agenda en houdt besluiten vast. Afschaffen of uitstellen laat besluiten liggen, en een plaatsvervanger mist het mandaat.',
+          why: 'Een kwartier past vaak nog wel in een volle agenda. Leest hij vooraf hoe het gaat, dan hoeft hij alleen nog te kiezen. Stel je uit, dan wacht het team op zijn besluit. En een vervanger mag vaak niet beslissen over geld of planning.',
         },
         {
           q: 'Een projectteam wisselt elke dag van taken, maar bespreekt maar één keer per maand wie wat doet. Waarom gaat dat niet goed?',
@@ -742,12 +742,12 @@ export default {
             'Afstemming veroudert snel en past bij een dagelijks of wekelijks ritme',
           ],
           answer: 'Afstemming veroudert snel en past bij een dagelijks of wekelijks ritme',
-          why: 'Het werk verschuift elke dag, dus een maandelijkse afstemming loopt altijd achter. Besluiten en leren hebben een eigen, langzamer ritme.',
+          why: 'Wat je op de eerste van de maand afspreekt, klopt op de derde al niet meer. Dan doen twee mensen hetzelfde, of niemand doet het. Een kwartier per dag is dan genoeg. Over besluiten en verbeteringen kun je wel minder vaak praten.',
         },
       ],
       practice: [
         {
-          q: 'Een nachtploeg kan nooit bij het weekoverleg van de dagploeg zijn. Wat past het best?',
+          q: 'Een nachtploeg kan nooit bij het weekoverleg van de dagploeg zijn. Je wilt dat beide ploegen weten wat er speelt en erop kunnen reageren. Wat past het best?',
           options: [
             'Een korte stand-up bij de overdracht en een schriftelijke update',
             'Het weekoverleg naar de nacht verplaatsen, ook voor de dagploeg',
@@ -755,7 +755,7 @@ export default {
             'Besluiten pas na afloop aan de nachtploeg melden',
           ],
           answer: 'Een korte stand-up bij de overdracht en een schriftelijke update',
-          why: 'Het systeem past zich aan wie er niet kan: een korte afstemming bij de overdracht en iets op papier. De rest sluit de nachtploeg uit of belast de dagploeg.',
+          why: 'Bij de overdracht zijn beide ploegen er toch al, dus daar kunnen ze even met elkaar praten. De rest lezen ze na. Hoort de nachtploeg een besluit pas achteraf, dan kan ze er niets meer over zeggen.',
         },
       ],
       situation: {
@@ -1014,7 +1014,7 @@ export default {
             'Of de zaal groot genoeg is voor dit overleg',
           ],
           answer: 'Welk bestaand overleg dit vervangt',
-          why: 'Elk extra overleg kost schaarse tijd, dus de eerste vraag is wat eraf gaat. Dag, notulen en zaal zijn uitvoering.',
+          why: 'Een uur per week met zes mensen kost zes uur, elke week weer. Zegt de sponsor dat er niets af kan, dan vraag je wat dit overleg oplevert dat de andere niet geven. Dag, zaal en voorzitter regel je pas als dat duidelijk is.',
         },
       ],
       situation: {
@@ -1073,7 +1073,7 @@ export default {
             'Wie van de twaalf de sessie gaat voorzitten',
           ],
           answer: 'Wat er aan het eind moet liggen en wie dat kan maken',
-          why: 'Een sessie begint bij de uitkomst en de mensen die haar kunnen maken. Duur, werkvorm en voorzitter volgen daaruit; wie met de werkvorm begint, kiest zonder te weten waarvoor.',
+          why: 'Moet er een nieuwe weekplanning liggen, dan heb je de planners nodig. Moet er een lijst met oorzaken liggen, dan ook de mensen van de vloer. Pas als je dat weet, kun je een werkvorm, een voorzitter en een tijd kiezen.',
         },
       ],
       parts: [
@@ -1184,7 +1184,7 @@ export default {
             'Datum, zaal, deelnemers en agenda',
           ],
           answer: 'Doel, uitkomst, deelnemers en agenda',
-          why: 'Doel en uitkomst eerst: die bepalen wie er moet zijn en wat er op de agenda hoort. Dezelfde vier in een andere volgorde laten je werkvormen kiezen zonder te weten waarvoor.',
+          why: 'Je weet eerst waarom je bij elkaar komt en wat er aan het eind moet liggen. Dan zie je wie dat kan maken, en daarna pas hoe je de middag indeelt. Nodig je eerst mensen uit, dan zit misschien de verkeerde groep klaar.',
         },
         {
           q: 'In een werksessie over de weekroutine van planners is de teamleider degene die de uitkomst straks gebruikt en erover beslist. Welke rol heeft hij in de sessie?',
@@ -1270,7 +1270,7 @@ export default {
             'Begin bij de agenda, dat is het meest praktisch',
           ],
           answer: 'Begin bij het doel en de uitkomst; de agenda volgt daaruit',
-          why: 'Doel en uitkomst bepalen wie nodig is en wat er op de agenda hoort. Met de agenda beginnen kiest werkvormen zonder te weten waarvoor.',
+          why: 'Een leuke werkvorm levert niets op als je niet weet wat er aan het eind moet liggen. Weet je dat wel, dan volgt de rest vanzelf: wie erbij moet zijn, en in welke stappen je er komt.',
         },
       ],
       situation: {
@@ -1333,7 +1333,7 @@ export default {
             'De planners, want zij voeren het grootste deel van de stappen uit',
           ],
           answer: 'Eén persoon per rol die het werk in het proces doet, ook wie overdraagt',
-          why: 'Eén per rol dekt het hele proces, ook de overdrachten, zonder dat de groep te groot wordt. Managers en alleen de planners missen rollen; iedereen uitnodigen maakt de groep te groot voor één muur.',
+          why: 'Wie het werk doet, weet hoe het echt gaat. Met één persoon per rol mis je geen stap, en past de groep nog voor de muur. Managers kennen vaak alleen hoe het hoort. Laat je iedereen komen, dan staat de helft te kijken.',
         },
       ],
       parts: [
@@ -1457,7 +1457,7 @@ export default {
             'De kaart opgerold meegeven aan de teamleider als vaste eigenaar van het proces',
           ],
           answer: 'De kaart van links naar rechts samen nog eens doorlopen en daarna fotograferen',
-          why: 'Valideren met de groep voorkomt dat de kaart straks door één persoon bestreden wordt. Schoontekenen doe je de volgende dag, en de gewenste situatie volgt in een tweede sessie.',
+          why: 'Zolang iedereen er is, kan iemand zeggen: “Deze stap klopt niet.” Morgen moet je daarvoor weer iedereen bellen. Met de foto teken je de kaart later netjes over. Hoe het beter kan, bespreek je in een volgende sessie.',
         },
         {
           q: 'Een groep zet haar werkproces met briefjes op een groot vel papier aan de muur, een briefje per stap. Een monteur zegt: “Bij deze stap gaat het vaak mis, het formulier is onduidelijk.” Hoe zet je dat op het papier?',
@@ -1731,7 +1731,7 @@ export default {
             'Neem de meegebrachte briefjes als de volledige lijst en begin meteen met ordenen',
           ],
           answer: 'Houd een kort schrijfmoment, zodat wie zonder briefjes komt ook mee kan doen',
-          why: 'Voorwerk wordt niet door iedereen gedaan, dus je plan mag er niet op leunen. Een kort schrijfmoment geeft wie niets bij zich heeft een gelijke start en kost de rest weinig.',
+          why: 'Er is altijd iemand die er niet aan toe kwam. Schrijft iedereen eerst een paar minuten, dan heeft ook hij iets om op te plakken, en vullen de anderen hun briefjes aan. Begin je meteen, dan mis je zijn stappen.',
         },
         {
           q: 'In de brown-papersessie beschrijven een planner en een werkvoorbereider dezelfde stap verschillend en geen van beiden geeft toe. Wat doe je?',
@@ -1795,7 +1795,7 @@ export default {
             'Je knipt hem in blokken van hooguit 90 minuten met iemand voor de tool',
           ],
           answer: 'Je knipt hem in blokken van hooguit 90 minuten met iemand voor de tool',
-          why: 'Online werk je in blokken van hooguit 90 minuten, met iemand die de tool bedient. Eén lang blok of alles zelf doen laat aandacht wegvallen.',
+          why: 'Vier uur naar een scherm kijken houdt niemand vol. Hoort iemand anders waar de knoppen zitten, dan kun jij naar de groep luisteren. Doe je alles zelf, dan mis je wie er afhaakt.',
         },
       ],
       situation: {
@@ -1854,7 +1854,7 @@ export default {
             'Je vraagt eerst wat er echt open staat en wat de sessie moet opleveren',
           ],
           answer: 'Je vraagt eerst wat er echt open staat en wat de sessie moet opleveren',
-          why: 'Zonder te weten wat open is, weet je niet of er iets te faciliteren valt. Staat alles vast, dan noem je het een presentatie; nee zeggen kan, maar pas na die vraag.',
+          why: 'Misschien staat het plan vast, maar mag de groep nog kiezen hoe jullie het invoeren. Dan is een sessie nuttig. Staat echt alles vast, noem het dan een presentatie. Zeg je meteen ja, dan voelt de groep zich voor de gek gehouden.',
         },
       ],
       parts: [
@@ -2048,7 +2048,7 @@ export default {
             'Het gaat over het proces, niet over namen, en vooraf staat vast wie het papier ziet',
           ],
           answer: 'Het gaat over het proces, niet over namen, en vooraf staat vast wie het papier ziet',
-          why: 'Psychologische veiligheid bouw je met regels: proces in plaats van personen, geen namen in de uitkomst en vooraf afspraken over wie het papier ziet. De andere opties maken het juist onveiliger.',
+          why: 'Weten mensen dat er geen namen op komen en wie het papier ziet, dan durven ze te tekenen hoe het echt gaat. Hangt het open in de zaal of zoekt de manager later een schuldige, dan laten ze de fouten gewoon weg.',
         },
       ],
       practice: [
@@ -2061,7 +2061,7 @@ export default {
             'Je maakt de sessie langer dan de agenda toestaat',
           ],
           answer: 'Je stuurt het antwoord, want de groep volgt de leider in plaats van het eigen idee',
-          why: 'Een vraag met jouw voorkeur erin geeft het antwoord weg. Neutraal blijven betekent het proces leiden zonder het antwoord te sturen.',
+          why: 'Wie twijfelt aan B, houdt nu zijn mond: jij leidt de sessie en jij weet het blijkbaar al. Vraag liever: “Wat zien jullie bij A, B en C?” Heb je echt een sterke mening, laat dan iemand anders de sessie leiden.',
         },
       ],
       situation: {
@@ -2293,7 +2293,7 @@ export default {
             'Je bespreekt het idee eerst met de manager voor het volgende aan bod komt',
           ],
           answer: 'Je vraagt de manager het oordeel te bewaren tot het kiezen, en je verzamelt verder',
-          why: 'Oordelen tijdens het verzamelen snijdt ideeën af voordat ze zijn uitgewerkt. Het oordeel hoort bij het kiezen, dus verzamel je eerst verder.',
+          why: 'Na drie keer “dat werkt hier nooit” zegt niemand meer iets. Soms leidt een gek idee juist naar een goed idee. Zijn ervaring is wel nuttig, maar pas bij het kiezen. Beloof hem dus dat zijn beurt dan komt.',
         },
       ],
       situation: {
@@ -2356,7 +2356,7 @@ export default {
             'Een agenda van een uur, omdat een online sessie meestal uitloopt',
           ],
           answer: 'Eén vraag, een kader met vakken en de check dat iedereen kan bewerken',
-          why: 'Een voorbereid kader met één vraag houdt het tempo en laat de groep meteen werken; de dag van tevoren test je of iedereen kan bewerken. Eigen ideeën en een lange inleiding sturen de groep.',
+          why: 'Een half uur is kort. Staat de vraag er al en werkt het bord bij iedereen, dan kan de groep meteen schrijven. Ben je tien minuten aan het vertellen of laat je je eigen ideeën zien, dan blijft er minder over van henzelf.',
         },
       ],
       parts: [
@@ -2534,7 +2534,7 @@ export default {
             'Je laat zijn rechten aanpassen en test het opnieuw met hem',
           ],
           answer: 'Je laat zijn rechten aanpassen en test het opnieuw met hem',
-          why: 'Wie niet kan bewerken, merkt dat pas als de timer loopt en verliest dan zijn schrijftijd. Testen vooraf voorkomt dat.',
+          why: 'Nu heb je nog een dag om het op te lossen. Kijkt hij alleen mee, dan zien de anderen zijn ideeën niet en kunnen ze er niet op verdergaan. Je hebt hem uitgenodigd omdat je hem nodig hebt.',
         },
       ],
       situation: {
@@ -2597,7 +2597,7 @@ export default {
             'Het idee met de meeste stippen, anders was stemmen niet nodig geweest',
           ],
           answer: 'De besluiteigenaar, volgens de besluitvorm die vooraf is afgesproken',
-          why: 'Het besluitrecht ligt bij een eigenaar; de groep adviseert of besluit alleen als de eigenaar dat vooraf heeft gezegd. Stippen tonen een voorkeur, geen besluit, en de facilitator beslist niet over de inhoud.',
+          why: 'Stippen laten zien wat de groep leuk of goed vindt. Misschien weet de eigenaar dat er geen geld voor is, of dat het niet mag. Zeg daarom vóór het stemmen: “Dit is een advies, zij beslist.” Dan is achteraf niemand teleurgesteld.',
         },
       ],
       parts: [
@@ -2717,7 +2717,7 @@ export default {
             'Wat vaststaat, wat open is en wie over de invoering beslist',
           ],
           answer: 'Wat vaststaat, wat open is en wie over de invoering beslist',
-          why: 'Zo weet de groep waar haar inbreng telt, en dat bewaart het vertrouwen. Alles open noemen of zwijgen over het besluit levert schijninspraak op, notulen alleen geven geen invloed.',
+          why: 'Zegt iemand: “Kunnen we niet gewoon blijven?”, dan is het antwoord nee, en dat hoort hij liever nu. Over de invoering kan hij wel iets zeggen dat telt. Doe je alsof alles nog kan, dan gelooft hij je de volgende keer niet meer.',
         },
         {
           kind: 'best',
@@ -2756,7 +2756,7 @@ export default {
           why: 'Een klein besluit is geen lang overleg waard. Kun je na een proef terug, dan is het genoeg dat niemand een zwaar bezwaar heeft: consent. Kun je niet meer terug, dan wil je eerst horen wat je over het hoofd ziet: een adviesbesluit. Doorpraten tot iedereen het steunt, consensus, kost de meeste tijd.',
         },
         {
-          q: 'Welke maatregelen helpen als een dominante stem de zaal stuurt? Kies alle juiste antwoorden.',
+          q: 'In een overleg praat één collega veel en hard, en de rest praat hem na. Wat helpt om ook de anderen te horen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Laat eerst stil schrijven',
@@ -3100,7 +3100,7 @@ export default {
             'De afdelingsmanager in de vergaderzaal zijn knelpunten laten presenteren',
           ],
           answer: 'Meelopen op de vloer, goed kijken naar het werk en daar vragen stellen',
-          why: 'Rapporten en overleg laten zien wat mensen zeggen; de vloer laat zien wat er gebeurt. Een overleg met medewerkers geeft wel inzicht, maar uit de tweede hand.',
+          why: 'Mensen vertellen je niet dat ze elke ochtend tien minuten naar een kar zoeken, want dat vinden ze gewoon. Loop je mee, dan zie je het. Een overleg is een goed begin, maar daar hoor je alleen wat iemand zelf al opviel.',
         },
       ],
       parts: [
@@ -3211,7 +3211,7 @@ export default {
             'Aan het begin, om te leren wat er speelt',
           ],
           answer: 'Aan het begin, om te leren wat er speelt',
-          why: 'Een interviewronde hoort bij het begin: je leert wat er speelt, voordat je iets bouwt of verbetert. Reacties op een resultaat verzamel je met een demo.',
+          why: 'Hoor je pas aan het eind wat mensen dwarszit, dan heb je misschien het verkeerde opgelost. Wil je weten wat ze van een resultaat vinden, dan laat je het ze uitproberen: dat is een demo.',
         },
         {
           q: 'Een kaizen-event van vier dagen is afgelopen. Wat mag de sponsor verwachten dat er ligt?',
@@ -3222,10 +3222,10 @@ export default {
             'Een verbeterplan voor het volgende kwartaal, dat het team nog uitvoert',
           ],
           answer: 'Een veranderd gebied en een opvolglijst met acties',
-          why: 'Een event verandert een gebied en laat acties achter voor na het event. Een rapport of plan is het resultaat van een overleg, niet van een event.',
+          why: 'Het team zet dingen meteen anders neer en probeert dat uit. Na vier dagen kan de sponsor er dus naartoe lopen en het zien. Wat nog niet af is, staat op een lijst met een naam en een datum erbij.',
         },
         {
-          q: 'Het nieuwe planbord hangt klaar in een pilotcel. Waar laat je de operators het eerst zien?',
+          q: 'Een nieuw planbord voor de operators is klaar om te testen. Je wilt weten of het in hun werk past. Waar laat je het hun het eerst zien?',
           options: [
             'Op de plek waar de gebruikers het resultaat gebruiken',
             'In de vergaderzaal op kantoor, met beamer en dia’s',
@@ -3273,7 +3273,7 @@ export default {
             'Het levert een veranderd gebied op',
             'Het levert een opvolglijst op',
           ],
-          why: 'Een event is een team dat een paar dagen één gebied verbetert, met een veranderd gebied en een opvolglijst als opbrengst. Losse gesprekken zijn een interviewronde, een resultaat laten zien is een demo.',
+          why: 'Een team werkt een paar dagen aan één stuk van de werkvloer. Daarna ziet dat stuk er anders uit, en staat op een lijst wat er nog moet gebeuren. Losse gesprekken zijn een interviewronde. Laat je iets aan gebruikers zien, dan is dat een demo.',
         },
       ],
       practice: [
@@ -3346,7 +3346,7 @@ export default {
             'Mensen die zichzelf melden, want die praten het vrijst',
           ],
           answer: 'Een spreiding over lagen en rollen, met twee namen die je er zelf aan toevoegt',
-          why: 'Een spreiding over lagen en rollen voorkomt dat je één kant van het verhaal hoort; de lijst van de sponsor vul je zelf met twee namen aan.',
+          why: 'Een planner ziet andere problemen dan een teamleider, en een nieuweling andere dan iemand die er al twintig jaar werkt. De manager noemt misschien vooral mensen die het met hem eens zijn. Daarom kies je er zelf ook twee.',
         },
       ],
       parts: [
@@ -3463,7 +3463,7 @@ export default {
             'Je groepeert ze in ongeveer vijf thema’s, telt hoeveel mensen elk noemden en kiest een citaat',
           ],
           answer: 'Je groepeert ze in ongeveer vijf thema’s, telt hoeveel mensen elk noemden en kiest een citaat',
-          why: 'Thematiseren is groeperen, tellen en één citaat per thema kiezen: zo maak je van losse gesprekken een ordening met aantallen. Zelf kiezen of woorden tellen laat de aantallen weg of mist de thema’s.',
+          why: '“Zeven van de negen noemen de late wijzigingen” zegt een sponsor veel meer dan 54 losse briefjes. Met een citaat erbij hoort hij hoe het voelt. Kies je zelf wat belangrijk is, dan rapporteer je jouw mening.',
         },
         {
           q: 'Je beloofde citaten zonder namen. Een inkoper geeft je een sterk citaat; ze begint met: “Als enige inkoper op deze vestiging…”. Wat doe je ermee?',
@@ -3513,7 +3513,7 @@ export default {
             'Ben je tevreden over de planning?',
           ],
           answer: 'Waar loop je in je werk tegenaan?',
-          why: 'Een open vraag laat de ander vertellen. De andere drie sturen naar ja of nee, of naar jouw eigen oplossing.',
+          why: 'Hierop kan iemand niet met ja of nee antwoorden, dus hij gaat vertellen. Misschien noemt hij iets waar jij nooit aan dacht. In de andere drie vragen zit het onderwerp of jouw oplossing er al in.',
         },
         {
           q: 'Je hebt twaalf mensen gesproken over late orders en laat de groep zien wat je hoorde. Koppel elk onderdeel van je verhaal aan een voorbeeld.',
@@ -3545,7 +3545,7 @@ export default {
             'Je gaat door naar de volgende vraag uit de leidraad',
           ],
           answer: 'Je vraagt door waar de planner nu tegenaan loopt en wat die ervan merkt',
-          why: 'Je luistert en stelt vervolgvragen, zonder zelf oplossingen te bespreken. Het gaat om wat de planner ziet, niet om de oplossing.',
+          why: '“Vervangen” is zijn oplossing, en je weet nog niet waarvoor. Vraag bijvoorbeeld: “Wanneer had je er vorige week last van?” Val je hem bij of spreek je hem tegen, dan praten jullie over jouw mening en hoor je zijn probleem niet.',
         },
       ],
       situation: {
@@ -3721,7 +3721,7 @@ export default {
             'Je herhaalt de demo bij elke ploeg, bijvoorbeeld bij de ploegwissel',
           ],
           answer: 'Je herhaalt de demo bij elke ploeg, bijvoorbeeld bij de ploegwissel',
-          why: 'Elke ploeg gebruikt het resultaat, dus elke ploeg moet erop kunnen reageren; één keer is niet genoeg en de nachtploeg telt mee. Doorvertellen of een opname geeft geen reactie van de gebruiker zelf.',
+          why: '’s Nachts is er misschien minder licht of staat er niemand van de planning klaar. Dat merk je alleen als de nachtploeg het bord zelf uitprobeert. In een filmpje kan niemand iets aanraken, en wat de dagploeg doorvertelt is haar eigen mening.',
         },
         {
           q: 'Een manager wil dat de sponsor bij de demo aan het planbord het werk goedkeurt, “zoals bij de review in Scrum”. Wat zegt de officiële Scrum-gids over zo’n review?',
@@ -3777,7 +3777,7 @@ export default {
           why: 'Wat er gebeurt zie je met eigen ogen: een gembawalk. Wat iemand mist, moet hij je vertellen: een interview. Of iets werkt, merkt de gebruiker pas als hij het probeert: een demo. En samen verbeteren kost dagen: een kaizen-event.',
         },
         {
-          q: 'Welke stappen neem je vooraf voor een demo op de vloer? Kies alle juiste antwoorden.',
+          q: 'Je gaat gebruikers op de werkvloer iets nieuws laten uitproberen: een demo. Wat regel je vooraf? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Met de leidinggevende afspreken welke beschermingsmiddelen verplicht zijn',
@@ -3791,7 +3791,7 @@ export default {
             'De ondernemingsraad melden als de demo de meting van mensen verandert',
             'Bij een locatie op afstand een lokale leider laten helpen',
           ],
-          why: 'Veiligheid, de ondernemingsraad en een lokale leider horen bij de voorbereiding. Eén keer demonstreren laat een ploeg buiten, en ook een kort bezoek heeft veiligheidsafspraken nodig.',
+          why: 'Ook wie tien minuten op bezoek is, kan een ongeluk krijgen. De ondernemingsraad moet iets kunnen zeggen als mensen anders gemeten worden. En op een andere locatie helpt iemand die de mensen kent. De nachtploeg krijgt een eigen demo.',
         },
       ],
       practice: [
@@ -3804,7 +3804,7 @@ export default {
             'Een handtekening is niet nodig omdat een demo geen resultaat oplevert',
           ],
           answer: 'De demo vraagt om feedback; goedkeuring is een besluit dat elders valt',
-          why: 'Een demo levert een lijst met reacties op. Goedkeuring is een beslissing die bij de sponsor of een gate valt, niet in de demo.',
+          why: 'Moet iemand tekenen, dan noemt hij kleine problemen niet meer, terwijl je die juist wilt horen. De gebruikers zeggen wat er beter kan. Of het zo wordt ingevoerd, beslist daarna de sponsor.',
         },
       ],
       situation: {
@@ -3978,7 +3978,7 @@ export default {
             'Iedere ochtend een voortgangsrapport vragen, zodat de directie op de hoogte blijft',
           ],
           answer: 'Het event openen, de week beschermen en bij de afsluiting zo veel mogelijk meteen besluiten',
-          why: 'De sponsor geeft mandaat: hij opent, beschermt de week en besluit bij de afsluitpresentatie. Zonder die rol wordt de afsluiting een toelichting zonder gevolgen; zelf leiden of dagelijks controleren breekt de ruimte van het team.',
+          why: 'Opent hij de week, dan weet iedereen dat het belangrijk is en haalt niemand mensen weg. Zegt hij op de laatste dag ja of nee, dan kan het team meteen door. Leidt hij het event zelf, dan wacht het team op zijn ideeën.',
         },
         {
           q: 'Een manager wil dat een team een week lang zijn afdeling verbetert. Over twee maanden wordt de afdeling opgesplitst, en niemand wil na die week de open punten afmaken. Wat stel je voor?',
@@ -4036,7 +4036,7 @@ export default {
             'Eén persoon bezit de lijst na afloop',
             'De eerste 30 dagen komt het team wekelijks kort bij elkaar',
           ],
-          why: 'Eigenaar en datum per actie, één bezitter en een vast wekelijks moment houden de lijst levend. Een jaarlijkse evaluatie komt te laat.',
+          why: 'Na het event gaat ieder terug naar zijn gewone werk, en dan blijft de rest snel liggen. Vraagt één iemand elke week hoe het staat, dan gebeurt het wel. Aan het eind van het jaar weet niemand nog waar het over ging.',
         },
       ],
       practice: [
@@ -4049,7 +4049,7 @@ export default {
             'Een event past slecht: dit probleem heeft metingen over maanden nodig',
           ],
           answer: 'Een event past slecht: dit probleem heeft metingen over maanden nodig',
-          why: 'Een event ziet alleen wat in een paar dagen gebeurt. Een zeldzame storing heeft metingen over maanden nodig, dus kies je een andere aanpak.',
+          why: 'De kans is groot dat de storing die week niet optreedt, en dan valt er niets te zien. Noteer daarom een paar maanden lang wat er rond de machine gebeurt. Een kaizen-event past bij problemen die je elke dag ziet.',
         },
       ],
       situation: {

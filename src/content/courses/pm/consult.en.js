@@ -101,7 +101,7 @@ export default {
           why: 'If it is in the proposal, the client plans for it. If it is not, you are still waiting for data in week three and it looks as if you are slow. Legal cover is a side issue: you want the work to keep going on time.',
         },
         {
-          q: 'You offer a large project in phases. What do you usually make the first phase like?',
+          q: 'A client doesn’t know you well yet. You offer a large project in phases, so that he doesn’t have to buy everything at once. What do you make the first phase like?',
           options: [
             'Short and cheap, ending in a choice: go on or stop',
             'The whole project, at a discount to win the work',
@@ -120,7 +120,7 @@ export default {
             '“Our references are three grid operators and two manufacturers.”',
           ],
           answer: '“14% of your planned jobs are cancelled and every cancellation costs a crew day.”',
-          why: 'The opening shows you know the problem, in the client’s numbers. The other three are about you and your method, and a sponsor decides on that later.',
+          why: 'The client reads his own problem, with his own number, and wants to know how it goes on. The other three sentences are about you. Who you are and how you work only interests him once he sees that you understand his problem.',
         },
         {
           q: 'You write a proposal for a client whose deliveries are often late. In which order do you put the parts in it?',
@@ -301,7 +301,7 @@ export default {
           why: 'You do not refuse: you say what it costs and the client chooses. If you do it for free, the next request soon follows. If you quietly put the days on the invoice, the client is rightly surprised.',
         },
         {
-          q: 'If you give a discount, what should you get in return?',
+          q: 'A client asks for a discount, and you are willing to give one. Afterwards he must still believe that your first price was right. What do you ask in return?',
           options: [
             'Something of value, such as a reference or less scope',
             'Nothing; it is a goodwill gesture to the client, freely given',
@@ -336,7 +336,7 @@ export default {
             'Set a fixed price for phase 2 once you have seen the data, with a margin',
             'Offer a value option: lower fixed fee plus a bonus on the result',
           ],
-          why: 'You price the uncertainty (a short phase 1, then a price based on what you found) and leave the choice with the client. Dropping to the competitor’s amount without knowing their scope is blind.',
+          why: 'First look at his data for a small fixed price. After that you know how much work the rest is, and you can name that amount too. If you count on 30 days now or drop to €30,000, you pay for every setback yourself.',
         },
       ],
       situation: {
@@ -493,7 +493,7 @@ export default {
           q: 'Part of your fee depends on the savings measured at the client. Why can that strain your independence?',
           options: ['Your income then depends on a number you help measure', 'The client then may no longer check the result themselves', 'The client then pays far more than the work is really worth', 'It makes the proposal too long and complex for purchasing'],
           answer: 'Your income then depends on a number you help measure',
-          why: 'When you gain from a higher savings figure, your analysis of that figure is no longer neutral.',
+          why: 'If a higher saving comes out, you earn more. You then look less strictly at a number that suits you, even if you don’t notice it yourself. So let the client’s controller do the measuring.',
         },
         {
           q: 'You want to ask a price that fits what your work brings the client. So you have a value conversation before you name an amount. What do you agree with the client in it?',
@@ -848,7 +848,7 @@ export default {
           q: 'The manager who hired you tells you in confidence that she doubts her plant manager. What do you do, so that she dares to tell you things next time too?',
           options: ['Pass it on to her own manager, so they can step in', 'Mention it to the plant manager, so he can improve', 'Check with the plant manager whether she is right', 'Keep it to yourself and only use it in your own approach'],
           answer: 'Keep it to yourself and only use it in your own approach',
-          why: 'A confidence kept is what makes the next confidence possible. That is how intimacy grows: the client dares to tell you what is going on.',
+          why: 'If she hears that you passed it on, she will never again tell you what is really going on. Asking the plant manager gives her away too. If you keep it to yourself, you can still take it into account in your approach.',
         },
         {
           q: 'You want a client to trust you. What shows them most clearly that you are mainly busy with your own interest?',
@@ -879,11 +879,11 @@ export default {
           why: 'If a client holds something back, this shows you where the problem is. Showing more knowledge doesn’t help if you forget your agreements. And if he thinks you are there mainly for yourself, the other three make little difference: that weighs most in the formula.',
         },
         {
-          q: 'Which habits build reliability? Select all that apply.',
+          q: 'A client has to notice that he can count on you: you do what you say. Which habits show that? Select all that apply.',
           kind: 'all',
           options: ['Send the minutes the same day', 'Deliver a brilliant 25-page analysis', 'Call on Wednesday if you will miss the number on Thursday', 'Show your knowledge in the presentation', 'Come with the numbers you promised'],
           answers: ['Send the minutes the same day', 'Call on Wednesday if you will miss the number on Thursday', 'Come with the numbers you promised'],
-          why: 'Minutes the same day, the promised numbers and a call when you will miss a deadline are small promises kept. A brilliant analysis or showing your knowledge in every meeting builds credibility, not reliability.',
+          why: 'You promise something small and you do it, or you call in time if you can’t. That is how the client learns that your word is good (reliability). A brilliant analysis shows that you know a lot. That is credibility, and you need it too.',
         },
       ],
       situation: {
@@ -1067,7 +1067,7 @@ export default {
             'He is asking for a pair of hands: you build, he decides',
             'If you build it with a team leader, they can carry on with it alone',
           ],
-          why: 'The request is for a pair of hands, and a dashboard alone does not make anyone discuss the figures. Build it together and the team leader can run the meeting. The price barely changes.',
+          why: 'There are figures already and nobody talks about them, so a new screen won’t change that. If a team leader helps to build it, he understands the dashboard and can use it in his meeting. That doesn’t make it much more expensive.',
         },
       ],
       situation: {
@@ -1229,7 +1229,7 @@ export default {
           why: 'Everyone nods, so you think the decision has support. Only weeks later do you see that nothing has happened. Open criticism is less pleasant to hear, but you can discuss it at once. So when people agree quickly, ask who will do what, and when.',
         },
         {
-          q: 'Which form of resistance goes with which remark?',
+          q: 'A client dreads a change but doesn’t simply say so. You notice it in other things. Which form of resistance goes with what he says or does?',
           kind: 'match',
           pairs: [
             ['“Not right now”', 'Time'],
@@ -1379,14 +1379,14 @@ export default {
             'It lets you skip the diagnosis phase altogether',
           ],
           answer: 'Clients then tell you sooner what is really going on',
-          why: 'In a personal, trusting relationship the real problem surfaces earlier. Doctors call it the doorknob phenomenon: the real concern comes out with a hand already on the door.',
+          why: 'You tell someone you know more than a stranger. Doctors see this too: only with a hand on the doorknob does a patient name what is really bothering him. If you hear the real problem earlier, you don’t solve the wrong one.',
         },
         {
           q: 'At a client the problems are so tangled that you cannot make a full plan in advance. What is a good next move then?',
           hint: 'For each option, ask what happens if your first guess turns out wrong.',
           options: ['A full change plan adapted to the client’s budget', 'A sudden change of consultant halfway through the work', 'Adapting your slides to the client’s own house style', 'A small joint step whose effect you watch together'],
           answer: 'A small joint step whose effect you watch together',
-          why: 'In such a mess you cannot plan everything, so each step also teaches you what the next one should be. Schein calls this an adaptive move.',
+          why: 'If you change one thing, you see how the rest reacts, and only then do you know what is wise to do next. A full plan would be out of date within a month. Schein calls such a small step an adaptive move.',
         },
         {
           q: 'Some problems are puzzles, others are messes. Your client calls his “complicated”. How can you tell that it is a mess?',
@@ -1437,7 +1437,7 @@ export default {
             'Show something of yourself and show interest in him as a person',
             'Propose a small step, such as sitting in on two meetings',
           ],
-          why: 'Following Schein you ask out of curiosity, show something of yourself and propose a small step. Selling a system straight away takes the question literally and leaves the real problem untouched.',
+          why: 'You don’t know yet why it is going wrong now, so you ask on and show who you are. If you then sit in on two meetings, you see for yourself what happens. If you sell KPIs straight away, the real problem may stay where it is.',
         },
       ],
       situation: {
@@ -1560,7 +1560,7 @@ export default {
       said: 'What you hear in projects: “We just need you to confirm what we’ve already decided.”',
       recall: [
         {
-          q: 'When should you disclose a link with a vendor you might recommend?',
+          q: 'You may recommend a vendor to a client, and you have a link with that company yourself. When do you tell the client?',
           options: ['In writing, before you advise', 'Once the client asks', 'After the client accepts the recommendation', 'Skip it, if the advice is sound anyway'],
           answer: 'In writing, before you advise',
           why: 'If the client knows beforehand, he can weigh your advice or ask for a second opinion. If he finds out later, he wonders what else you kept quiet, even if your advice was good.',
@@ -1569,7 +1569,7 @@ export default {
           q: 'You have bad news about progress for the client’s sponsor. Where do you say it first?',
           options: ['In the steering group, so everyone hears it', 'In the final report, where the facts sit together neatly', 'In private, before any group', 'Through the client’s project manager, who can pass it on'],
           answer: 'In private, before any group',
-          why: 'It gives the sponsor room to react and to decide how to take it further, without losing face.',
+          why: 'If the sponsor only hears it in the group, he is caught by surprise in front of everyone and may start defending himself. In private he can calmly ask questions and work out how you will tell the others together.',
         },
         {
           q: 'Sometimes your own interest pulls at your advice, for example because one choice earns you more. Which question to yourself helps you most to notice that?',
@@ -1661,7 +1661,7 @@ export default {
       title: 'Client data and confidentiality',
       pre: [
         {
-          q: 'An operator’s stop times, linked to his name, are…',
+          q: 'A factory gives you a list of stop times. Next to each time is the operator’s name. What kind of data is this?',
           options: [
             'Machine data of the operator, so not sensitive under the GDPR',
             'Confidential once he asks for it',
@@ -1760,7 +1760,7 @@ export default {
           why: 'With such a dashboard the employer can monitor people. The works council represents the staff and often has to consent to that first. If you build it before then, the council can stop it and your work is wasted. Details and technology come later.',
         },
         {
-          q: 'Where do you keep a client’s data during the project?',
+          q: 'A client gives you files with confidential figures. Where do you keep them during the project?',
           options: ['On your own laptop, so you can keep working offline', 'In a free cloud tool that is easy to share with the client', 'In an e-mail folder, sorted per client', 'Where agreed, such as on the client’s own systems'],
           answer: 'Where agreed, such as on the client’s own systems',
           why: 'Your contract says where the data may be kept. On your own laptop, in your mail or in a free tool, a file can go missing without the client noticing. Watch your voice too: say the client’s name and figures aloud on the train and the whole carriage listens in.',
@@ -1942,7 +1942,7 @@ export default {
           kind: 'all',
           options: ['Loyalty to the sponsor against honesty towards the team', 'Falsifying data to keep the sponsor happy', 'Helping fast against staying independent', 'Hiding a mistake in your own calculations'],
           answers: ['Loyalty to the sponsor against honesty towards the team', 'Helping fast against staying independent'],
-          why: 'Loyalty against honesty and helping fast against staying independent are dilemmas. Falsifying data or hiding a mistake is simply wrong, so not a dilemma.',
+          why: 'In a real dilemma there is something to be said for both sides: being loyal and being honest, helping fast and staying independent. There is no good reason for falsified data or a hidden mistake. That is only hard because doing the right thing costs you something.',
         },
         {
           q: 'You face an ethical dilemma: two good things clash, and you want to reach a decision you can explain. Put the steps in the right order.',
@@ -2105,7 +2105,7 @@ export default {
           why: 'Without such a limit, one mistake can cost you more than you earn in years. The terms say, for example, that you pay back at most the amount of the assignment. With gross negligence that usually doesn’t protect you, so careful work is still needed.',
         },
         {
-          q: 'Which reasons are good grounds for withdrawing? Select all that apply.',
+          q: 'You are thinking about stopping in the middle of an assignment. Which reasons are good enough for that? Select all that apply.',
           kind: 'all',
           options: [
             'The client keeps demanding that you misrepresent data',
@@ -2179,7 +2179,7 @@ export default {
           q: 'Where does most of an established independent consultant’s new work come from?',
           options: ['Existing clients and people they refer you to', 'Cold outreach to companies they have not worked for', 'Your own website, where new clients find you themselves', 'LinkedIn posts and other social media content'],
           answer: 'Existing clients and people they refer you to',
-          why: 'People hire who they have seen work, or who someone they trust has seen work.',
+          why: 'You can’t try out a consultant beforehand, so a client prefers someone he has already seen at work. Or he asks a colleague he trusts. Your website or a post mainly helps if he has heard your name before.',
         },
       ],
       parts: [
@@ -2483,7 +2483,7 @@ export default {
             'His day rate is too low for 200 days',
           ],
           answer: 'Acquisition and administration cost days that are not billable',
-          why: 'Acquisition, administration, writing and learning take 30 to 40% of their working days, so part of those 200 days is not billable.',
+          why: 'A talk with a new client, a proposal, the bookkeeping and learning take working days too, but you can’t send a bill for them. Together that is easily 30 to 40%. If he counts on 200 paid days, he sets his rate too low.',
         },
         {
           q: 'You start as an independent consultant. You want people to remember, after a short talk, what they can call you for. Which sentence about yourself works best then?',
