@@ -3408,7 +3408,7 @@ export default {
           "options": [
             "Laat, als je zeker weet dat er een echt probleem is",
             "Met de expert erbij om het uit te leggen",
-            "Per mail aan de betrokkenen, zodat niemand verrast is",
+            "Per mail aan sponsor en betrokkenen, zodat niemand verrast is",
             "Vroeg, met een paar opties en jouw advies erbij"
           ],
           "answer": "Vroeg, met een paar opties en jouw advies erbij",
