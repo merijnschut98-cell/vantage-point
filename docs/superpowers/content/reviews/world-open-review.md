@@ -63,3 +63,13 @@ The five coming modules: no button, no lesson, no "Dit ken ik al", no place in M
 6. Way back: revert the merge commit (`git revert -m 1`), bump `CACHE` and `VERSION` again (never down) and push. That is v797 with a new number. Progress in Money stays stored and shows again when the subject reopens. To merge the branch again later, first revert the revert.
 7. Paintings: header first, then the round picture (`docs/superpowers/content/briefs/world-paintings.md`).
 8. When a second module opens, change `welcomeSubject_world` and its test in `tests/worldsubject.test.js`: both name Money only.
+
+## Again on the newest app (25 December, branch world-release)
+
+The branch is merged with the app of v813 and later (subject page with cards that turn, contents page per module, everything in cards). What changed against the text above:
+
+- The World home has two theme cards. "Hoe de wereld werkt" is muted and says "Komt nog"; "Geld, macht en bedrijven" turns to Geld en economie (open) and three modules to come. No date anywhere. Without a painting each card shows its icon on a tinted field.
+- The mountain panel, the drawn map and the module list are gone from the subject page; the zone colours are only on the tour now.
+- Repaired: at twice the text size "Wereldkennis" ran off the subject page and was cut without a hyphen on the start screen; with five subjects the first button of the welcome fell off a phone of 740 px high.
+- Going back is now tested against v792 and v812 (both frozen), with plans, practice tests, level checks, reviews skipped, a line half typed, a test not handed in and a backup file.
+- The way back is still the revert of the merge into the development branch with a higher version number, so the code is that of the release before it.

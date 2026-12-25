@@ -25,6 +25,7 @@ There are two primers. Use a separate Gemini chat for each.
 | eng.maintenance | 16 |
 | eng.safety | 16 |
 | world.money | 16 |
+| World knowledge: header and round picture ([prompts](world-paintings.md)) | 2 |
 | Read-card pictures | 4 |
 
 ## Primer 1: paintings without Ken
