@@ -3480,11 +3480,11 @@ export default {
           q: 'Je sprak twaalf collega’s over hun werk. Nu laat je de hele groep in een uur zien wat je hoorde. Een manager wil de drie grootste problemen meteen oplossen. Wat doe je?',
           options: [
             'Meegaan in het voorstel, want de groep is nu toch bij elkaar',
-            'Zijn idee opschrijven en eerst vragen wat de groep herkent',
+            'Zijn idee opschrijven en eerst vragen wat de groep herkent en mist',
             'De manager vragen zijn voorstel op papier naar de sponsor te sturen',
             'De groep laten stemmen over welk probleem als eerste aan de beurt is',
           ],
-          answer: 'Zijn idee opschrijven en eerst vragen wat de groep herkent',
+          answer: 'Zijn idee opschrijven en eerst vragen wat de groep herkent en mist',
           why: 'Twaalf gesprekken geven een beeld, maar misschien heb je iets verkeerd begrepen. Klopt het niet, dan los je iets op wat er niet is. Stemmen is ook al kiezen. Zo’n bijeenkomst heet een terugkoppelsessie. Met oplossingen begin je pas daarna.',
         },
         {
