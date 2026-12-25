@@ -192,7 +192,7 @@ export default {
       source: {"lesson":"speak.pressure.hanger","quote":"Under pressure you pick one from a single word in the question."},
       kind: "match",
       q: "Four people ask you something about the second shift at a bakery, and each kind of question calls for a differently built answer. Match each question with the answer that fits it.",
-      pairs: [["“Why is there a second shift?”", "“Or we miss Friday: most of the orders don’t come in until Thursday.”"], ["“How has it been going since there was a second shift?”", "“In March the handover went wrong. Now it works, and in June someone joins.”"], ["“The second shift is two people short. What does that mean for us?”", "“The bread is ready later. Ring the shops: six o’clock instead of five.”"], ["“Do we keep the second shift or not?”", "“With it there is some slack, without it things are cheaper. I’d keep it.”"]],
+      pairs: [["“Why is there a second shift?”", "“Otherwise we miss Friday: most of the orders don’t come in until Thursday.”"], ["“How has it been going since there was a second shift?”", "“In March the handover went wrong. Now it works, and in June someone joins.”"], ["“The second shift is two people short. What does that mean for us?”", "“The bread is ready later. Ring the shops: six o’clock instead of five.”"], ["“Do we keep the second shift or not?”", "“With it there is some slack, without it things are cheaper. I’d keep it.”"]],
       why: "“Why” asks for a reason, “since” asks for then, now and next, “what does that mean” asks for the consequence and the next step, and “or” asks for two sides plus your choice. Watching the topic doesn’t help: it is the same four times.",
       hint: "The topic is the same four times. What does differ?",
     },

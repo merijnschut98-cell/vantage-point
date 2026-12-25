@@ -1179,7 +1179,7 @@ export default {
       "“Did the customer find it a pleasant visit too?”",
       "“Where did the conversation stick the longest?”",
       "“Was anything else agreed about the schedule?”",
-      "“Did you have everything with you that you needed?”"
+      "“Did you have the schedule with you on paper too?”"
      ],
      "answer": "“Where did the conversation stick the longest?”",
      "why": "After two yeses a third check doesn’t help. “Where did the conversation stick” makes him tell you something, and you hear what was going on."
@@ -1354,13 +1354,13 @@ export default {
      "options": [
       "still",
       "yesterday",
-      "stopped saying anything",
+      "not saying anything about it anymore",
       "six",
       "the customer"
      ],
      "answers": [
       "still",
-      "stopped saying anything"
+      "not saying anything about it anymore"
      ],
      "why": "“Still” points to a history, and if she has stopped, she did say something before. “Yesterday”, “six” and “the customer” are facts you can ask later."
     },

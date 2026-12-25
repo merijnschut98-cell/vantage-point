@@ -95,7 +95,7 @@ export default {
           hint: 'What did you really see, and what is he filling in himself?',
           options: [
             '“I saw a patch on your neck. The rest only you could feel.”',
-            '“Not really, it was a presentation like any other.”',
+            '“Not at all, you looked as if you’d done this for years.”',
             '“We could, but no one minds that sort of thing.”',
             '“A bit. Have a drink of water before you start next time.”',
           ],
@@ -568,7 +568,7 @@ export default {
           options: [
             '“So there he is, this penguin, at the bar, with his little legs…”',
             '“Well, anyway, it was really funny, you’ll have to trust me.”',
-            '“Wait, I’ll start again. So a penguin walks into a pub…”',
+            '“Wait, I’ll start again. So a penguin walks into a café…”',
             '“Oh, but do you know the other one, with the two policemen?”',
           ],
           answer: '“So there he is, this penguin, at the bar, with his little legs…”',

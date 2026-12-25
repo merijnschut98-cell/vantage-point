@@ -112,7 +112,7 @@ export default {
      "hint": "What did you really see, and what is he filling in himself?",
      "options": [
       "“I saw a patch on your neck. The rest only you could feel.”",
-      "“Not really, it was a presentation like any other.”",
+      "“Not at all, you looked as if you’d done this for years.”",
       "“We could, but no one minds that sort of thing.”",
       "“A bit. Have a drink of water before you start next time.”"
      ],
@@ -656,7 +656,7 @@ export default {
      "options": [
       "“So there he is, this penguin, at the bar, with his little legs…”",
       "“Well, anyway, it was really funny, you’ll have to trust me.”",
-      "“Wait, I’ll start again. So a penguin walks into a pub…”",
+      "“Wait, I’ll start again. So a penguin walks into a café…”",
       "“Oh, but do you know the other one, with the two policemen?”"
      ],
      "answer": "“So there he is, this penguin, at the bar, with his little legs…”",
@@ -1347,12 +1347,12 @@ export default {
      "hint": "What do you know about their view right now?",
      "options": [
       "You say: “Of course we could make the advice smaller”",
-      "You say: “What do you see as the main risk?”",
+      "You say: “What do you see as the main objection?”",
       "You calmly explain your advice again, at length",
       "You say nothing and wrap up the meeting quickly"
      ],
-     "answer": "You say: “What do you see as the main risk?”",
-     "why": "You don’t know yet that they mean no. One open question finds out. Explaining again sounds careful, but it answers an objection nobody named. Making it smaller gives something away for no reason."
+     "answer": "You say: “What do you see as the main objection?”",
+     "why": "You don’t know yet whether they mean no. One open question finds out. Explaining again sounds careful, but it answers an objection nobody named. Making it smaller gives something away for no reason."
     }
    ],
    "practice": [
