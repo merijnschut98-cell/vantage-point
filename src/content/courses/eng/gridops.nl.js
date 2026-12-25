@@ -324,7 +324,7 @@ export default {
           q: 'Welk deel van het net van een netbeheerder wordt het minst gemeten?',
           options: ['De HS/MS-onderstations van het net', 'De MS-kabels die uit het onderstation vertrekken', 'De grootverbruikersaansluitingen op het MS-net', 'Het LS-net in de straat'],
           answer: 'Het LS-net in de straat',
-          why: 'Onderstations worden gemeten; de meeste laagspanningskabels (LS) en netstations hadden lang geen meting.',
+          why: 'In een onderstation zitten overal meters, want een storing daar raakt een hele stad. In de straat was meten lang niet nodig: het net had ruimte genoeg. Met warmtepompen en zonnepanelen is dat anders, en daar weet je dus het minst.',
         },
       ],
       parts: [
@@ -756,7 +756,7 @@ export default {
             ['Meer handwerktijd', 'Meer werk met dezelfde mensen'],
             ['Prioriteitsregels', 'Een uitlegbare keuze welk werk moet wachten'],
           ],
-          why: 'Elke hefboom pakt een ander stuk van het tekort aan: bundelen scheelt graven en schakelen, standaarden scheelt ontwerp, handwerktijd levert output, en prioriteitsregels leggen uit wat er wacht.',
+          why: 'Je kunt het tekort van twee kanten kleiner maken. Bundelen, een standaardontwerp en minder wachten zorgen dat hetzelfde werk minder uren kost. Wat dan nog overblijft, moet wachten, en met vaste regels kun je aan een klant uitleggen waarom.',
         },
       ],
       situation: {
@@ -1073,7 +1073,7 @@ export default {
             'Rollende planning van zo’n zes weken',
             'Weekplanning: welke ploeg welke dag welke klus doet',
           ],
-          why: 'Het jaarplan is het grofst, daarna volgen het kwartaalplan, de rollende planning van ongeveer zes weken en de weekplanning. Voor de weekplanning geldt de bevroren week.',
+          why: 'Ver vooruit weet je nog weinig, dus plan je alleen projecten en geld. Hoe dichterbij, hoe meer je zeker weet: eerst de schakelmomenten, dan het werk van zes weken, dan welke ploeg waar staat. De laatste week verandert alleen nog bij echte nood: de bevroren week.',
         },
       ],
       situation: {
@@ -1221,7 +1221,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke verspilling in het veld aan het tegenmiddel.',
+          q: 'Monteurs verliezen op een dag tijd aan dingen die geen werk aan het net zijn. Welk middel helpt tegen welk tijdverlies?',
           kind: 'match',
           pairs: [
             ['Reizen', 'Klussen per gebied bundelen'],
@@ -1229,7 +1229,7 @@ export default {
             ['Materiaal ontbreekt', 'Kitting: een kit per klus, vooraf klaargezet'],
             ['Tekeningen zoeken', 'Tekeningen en schakelplan digitaal op de tablet'],
           ],
-          why: 'Elke verspilling heeft een eigen tegenmiddel: reizen los je op in de planning, wachten met gereedheid en schakelmomenten, ontbrekend materiaal met kitting, en zoeken met digitale tekeningen.',
+          why: 'Bijna al deze oplossingen liggen op kantoor en niet bij de monteur. Wie de klus goed voorbereidt, zorgt dat de ploeg kan beginnen zodra ze er is: kort gereden, spullen compleet, schakelmoment geregeld en de tekening bij de hand.',
         },
       ],
       situation: {
@@ -1394,14 +1394,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke maat aan wat hij meet.',
+          q: 'Een netbeheerder meet met drie cijfers hoe betrouwbaar zijn net is. Wat meet elk cijfer?',
           kind: 'match',
           pairs: [
             ['SAIFI', 'Het aantal onderbrekingen per klant per jaar'],
             ['CAIDI', 'De gemiddelde duur van één onderbreking voor de getroffen klanten'],
             ['SAIDI', 'De gemiddelde uitvalminuten per klant per jaar'],
           ],
-          why: 'SAIFI telt hoe vaak, CAIDI meet hoe lang één onderbreking duurt en SAIDI zijn product: de gemiddelde uitvalminuten per klant per jaar.',
+          why: 'SAIDI is de andere twee keer elkaar: hoe vaak maal hoe lang. Zo zie je waar je iets kunt winnen. Is SAIFI hoog, dan moet je storingen voorkomen. Is CAIDI hoog, dan moet je klanten sneller weer stroom geven.',
         },
       ],
       situation: {
@@ -1558,7 +1558,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de fasen van een storing op volgorde, van eerst naar laatst.',
+          q: 'Een kabel in de wijk gaat kapot en klanten bellen dat ze geen stroom hebben. Zet op volgorde wat er daarna gebeurt.',
           kind: 'order',
           items: [
             'Melding',
@@ -1567,7 +1567,7 @@ export default {
             'Schakelen',
             'Repareren',
           ],
-          why: 'Een storing loopt van melding via opkomst, lokaliseren en schakelen naar repareren. De meeste klanten hebben na het schakelen weer stroom; een paar wachten op de reparatie.',
+          why: 'Je kunt pas om de fout heen schakelen als je weet waar hij zit. Repareren komt het laatst, want graven duurt uren. Door eerst te schakelen, hebben de meeste klanten al stroom terwijl de kabel nog kapot is.',
         },
       ],
       situation: {
@@ -1731,7 +1731,7 @@ export default {
             ['Typeprobleem', 'Een programma voor de hele populatie, met een tussenmaatregel'],
             ['Capaciteit', 'Vervangen door een zwaardere asset, samen met het verzwaringswerk'],
           ],
-          why: 'Bij conditie kijk je naar metingen en storingen, een typeprobleem krijgt een programma voor de hele populatie en bij capaciteit combineer je vervanging met verzwaring.',
+          why: 'Bij slijtage is elk onderdeel anders, dus je kijkt per stuk. Bij een typeprobleem zit de fout in het ontwerp, dus kunnen alle onderdelen van dat type falen. Bij capaciteit is het onderdeel nog goed maar te klein, en dan graaf je liever één keer.',
         },
       ],
       situation: {
@@ -2061,7 +2061,7 @@ export default {
             ['CSP', 'Bundelt flexibel vermogen van klanten en biedt het aan'],
             ['Gereguleerde vergoeding', 'Een vaste vergoeding in plaats van de marktprijs als de biedingen te duur zijn'],
           ],
-          why: 'Redispatch verschuift vermogen over de grens van het gebied, een contract verplicht de klant op afroep onder een grens te blijven, een CSP bundelt het aanbod en een gereguleerde vergoeding vervangt een te dure marktprijs.',
+          why: 'Bij redispatch zoek je op de dag zelf iemand die wil schuiven, en dat gaat via een CSP. Met een contract heb je die zekerheid vooraf. De vaste vergoeding is er voor als de biedingen te duur zijn. Zo hoeft de netbeheerder niet elke prijs te betalen.',
         },
       ],
       situation: {

@@ -324,7 +324,7 @@ export default {
           q: 'Which part of a grid operator’s network is least measured?',
           options: ['The HV/MV substations of the network', 'The MV cables leaving the substation', 'The large-consumer connections on the MV network', 'The LV network in the street'],
           answer: 'The LV network in the street',
-          why: 'Substations are measured; most low-voltage (LV) cables and secondary substations long had no measurement at all.',
+          why: 'A substation has meters everywhere, because a fault there hits a whole town. In the street, measuring was not needed for a long time: the grid had room enough. With heat pumps and solar panels that has changed, and that is where you know least.',
         },
       ],
       parts: [
@@ -756,7 +756,7 @@ export default {
             ['More hands-on time', 'More work with the same people'],
             ['Priority rules', 'A choice you can explain of which work has to wait'],
           ],
-          why: 'Each lever takes a different bite of the shortfall: bundling saves digging and switching, standards save design, hands-on time adds output, and priority rules explain what waits.',
+          why: 'You can shrink the shortfall from two sides. Bundling, a standard design and less waiting make the same work cost fewer hours. What is still left has to wait, and with fixed rules you can explain to a customer why.',
         },
       ],
       situation: {
@@ -1073,7 +1073,7 @@ export default {
             'Rolling plan of about six weeks',
             'Weekly plan: which crew does which job on which day',
           ],
-          why: 'The annual plan is the coarsest, followed by the quarterly plan, the rolling plan of about six weeks and the weekly plan. The frozen week applies to the weekly plan.',
+          why: 'Far ahead you know little, so you only plan projects and money. The closer it gets, the more you know for sure: first the switching slots, then six weeks of work, then which crew stands where. The last week only changes in a real emergency: the frozen week.',
         },
       ],
       situation: {
@@ -1221,7 +1221,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each kind of waste in the field to its remedy.',
+          q: 'In a day technicians lose time on things that are not work on the grid. Which remedy helps against which loss of time?',
           kind: 'match',
           pairs: [
             ['Travel', 'Bundle jobs by area'],
@@ -1229,7 +1229,7 @@ export default {
             ['Material missing', 'Kitting: a kit per job, prepared in advance'],
             ['Searching for drawings', 'Drawings and switching plan digital on the tablet'],
           ],
-          why: 'Each kind of waste has its own remedy: travel is solved in the planning, waiting with readiness and switching slots, missing material with kitting, and searching with digital drawings.',
+          why: 'Nearly all these solutions lie in the office and not with the technician. Whoever prepares the job well makes sure the crew can start as soon as it arrives: a short drive, parts complete, switching slot arranged and the drawing at hand.',
         },
       ],
       situation: {
@@ -1394,14 +1394,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each measure to what it measures.',
+          q: 'A grid operator uses three figures to measure how reliable its grid is. What does each figure measure?',
           kind: 'match',
           pairs: [
             ['SAIFI', 'The number of interruptions per customer per year'],
             ['CAIDI', 'The average duration of one interruption for the affected customers'],
             ['SAIDI', 'The average outage minutes per customer per year'],
           ],
-          why: 'SAIFI counts how often, CAIDI measures how long one interruption lasts and SAIDI is their product: the average outage minutes per customer per year.',
+          why: 'SAIDI is the other two multiplied: how often times how long. That shows where you can gain something. If SAIFI is high, you must prevent faults. If CAIDI is high, you must give customers their power back faster.',
         },
       ],
       situation: {
@@ -1558,7 +1558,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the phases of an outage in order, first to last.',
+          q: 'A cable in the neighbourhood fails and customers call to say they have no power. Put what happens next in order.',
           kind: 'order',
           items: [
             'Report',
@@ -1567,7 +1567,7 @@ export default {
             'Switching',
             'Repairing',
           ],
-          why: 'An outage runs from report through arrival, locating and switching to repair. Most customers have power again after switching; a few wait for the repair.',
+          why: 'You can only switch around the fault once you know where it is. Repairing comes last, because digging takes hours. By switching first, most customers have power again while the cable is still broken.',
         },
       ],
       situation: {
@@ -1731,7 +1731,7 @@ export default {
             ['Type problem', 'A programme for the whole population, with an interim measure'],
             ['Capacity', 'Replace with a heavier asset, together with the reinforcement work'],
           ],
-          why: 'With condition you look at measurements and outages, a type problem gets a programme for the whole population and with capacity you combine replacement with reinforcement.',
+          why: 'With wear every part is different, so you look at each one. With a type problem the fault is in the design, so all parts of that type can fail. With capacity the part is still good but too small, and then you would rather dig once.',
         },
       ],
       situation: {
@@ -2061,7 +2061,7 @@ export default {
             ['CSP', 'Pools customers’ flexible capacity and offers it'],
             ['Regulated payment', 'A fixed payment instead of the market price when the bids are too expensive'],
           ],
-          why: 'Redispatch shifts power across the border of the area, a contract obliges the customer to stay below a limit when called, a CSP pools the offer and a regulated payment replaces an overly expensive market price.',
+          why: 'With redispatch you look for someone willing to shift at that moment, and that goes through a CSP. With a contract you have that certainty beforehand. The fixed payment is there for when the bids are too expensive. That way the grid operator does not have to pay any price.',
         },
       ],
       situation: {
