@@ -292,7 +292,7 @@ export default {
             'De volgorde waarin operators elk apparaat starten en weer stoppen',
           ],
           answer: 'Het ontwerpdebiet, de temperatuur, druk en samenstelling van elke stroom',
-          why: 'De stroomtabel is de ontwerpbalans van de fabriek. De codes van afsluiters en instrumenten staan op de P&ID.',
+          why: 'Op de tekening staan alleen lijnen, met een nummer. Zoek dat nummer op in de tabel en je weet wat er door de leiding hoort te lopen, hoeveel en hoe warm. Codes van afsluiters en instrumenten vind je op een andere tekening: de P&ID.',
         },
         {
           q: 'Op een leiding in een voedingsfabriek zit een zijtak die nergens meer heen gaat, een dood leidingstuk. Waarom hebben hygiëne-engineers daar een hekel aan?',
@@ -528,7 +528,7 @@ export default {
             ['Minimumniveau', 'Daaronder zuigt de pomp lucht'],
             ['Maximumniveau', 'Laat ruimte over voor schuim'],
           ],
-          why: 'De schommeling is de beweging van het niveau, het bruikbare volume de ruimte tussen twee grenzen: onderaan voor de pomp, bovenaan voor schuim.',
+          why: 'Komt het niveau onder het minimum, dan loopt de pomp droog en gaat hij kapot. Komt het boven het maximum, dan loopt schuim over de rand. Alleen de ruimte daartussen kun je gebruiken. De schommeling moet daar dus in passen.',
         },
         {
           q: 'Een buffertank vangt batches op en voedt een vuller die doordraait. Jij bepaalt hoe groot die tank moet zijn. Zet de stappen op volgorde.',
@@ -700,7 +700,7 @@ export default {
             'Seizoenssauzen waarvan het recept na een paar weken verandert',
           ],
           answer: 'Eén melkpoeder van 30.000 ton per jaar, weinig receptwissels',
-          why: 'Groot volume en weinig wissels houden het opstart- en mengfaseverlies per ton klein, en daar verdient continu zich terug.',
+          why: 'Een continue lijn verliest product bij elke start en elke wissel. Maak je een heel jaar hetzelfde, dan gebeurt dat zelden en merk je er per ton weinig van. De andere drie wisselen steeds van recept of zijn te klein om een eigen lijn te betalen.',
         },
       ],
       practice: [
@@ -1805,7 +1805,7 @@ export default {
           why: 'Water verdampen kost heel veel warmte, ongeveer 2.260 kJ per kg (de latente warmte). Bij persen of centrifugeren blijft het water vloeibaar en hoef je het alleen te verplaatsen. Persen haalt niet alles weg, dus het laatste water verdamp je alsnog.',
         },
         {
-          q: 'Een fabriek wil de verwarmingsenergie van een continue pasteur omlaag brengen. Welke maatregel bespaart meestal het meest?',
+          q: 'Een zuivelfabriek verhit melk kort om haar langer houdbaar te maken (pasteuriseren). De melk stroomt daarbij de hele dag door. Welke maatregel bespaart meestal de meeste energie voor het verwarmen?',
           options: [
             'Het temperatuursetpoint verhogen zodat de melk sneller opwarmt',
             'Het hete uitgaande product het koude ingaande laten voorwarmen',
@@ -2207,7 +2207,7 @@ export default {
             'Hete en koude stromen zijn er vaak niet op hetzelfde moment',
           ],
           answer: 'Hete en koude stromen zijn er vaak niet op hetzelfde moment',
-          why: 'Warmte kan alleen overgaan tussen stromen die op hetzelfde moment lopen, tenzij je haar opslaat, bijvoorbeeld in een heetwatertank.',
+          why: '’s Ochtends loopt er een hete batch weg, en pas ’s middags moet er een koude worden opgewarmd. Dan is de warmte al verdwenen. Je kunt haar bewaren, bijvoorbeeld in een heetwatertank, maar dat kost geld en ruimte. In een continue fabriek stromen ze altijd naast elkaar.',
         },
       ],
       practice: [
@@ -2778,7 +2778,7 @@ export default {
             'Het maakt een batch mogelijk die groter is dan het werkvolume van het vat',
           ],
           answer: 'Het haalt de voorbereiding uit de cyclus van het vat, die korter wordt',
-          why: 'De grondstoffen staan klaar voordat het vat vrij is, dus het vullen duurt minuten en het vat besteedt minder tijd per batch.',
+          why: 'Voor wegen heb je het vat niet nodig. Doe je het terwijl de vorige batch nog loopt, dan kan het vullen meteen beginnen als het vat leeg is. Zo passen er meer batches in een week. Nauwkeuriger weeg je er niet door, en het vat wordt niet groter.',
         },
         {
           q: 'De planning van een mengvat is op papier net vol, maar loopt elke dag uit. De batches zelf duren zo lang als gepland. Wat is de meest waarschijnlijke oorzaak?',

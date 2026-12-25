@@ -235,7 +235,7 @@ export default {
             "Of de machines in hetzelfde jaar zijn gekocht",
           ],
           answer: "Wat elk tarief omvat, zoals operator en gereedschap",
-          why: "Een tarief kan operator, gereedschap of overhead bevatten of niet, dus gelijke getallen kunnen iets anders betekenen.",
+          why: "Zit bij de ene fabriek de operator in de €60 en bij de andere niet, dan is de tweede veel duurder dan het lijkt. Vraag dus eerst wat erin zit: mensen, gereedschap, energie, een deel van het kantoor. Pas daarna zegt het getal iets.",
         },
       ],
       parts: [
@@ -411,7 +411,7 @@ export default {
               "De eerste maanden, waarin een nieuwe machine trager loopt en vaker stilstaat",
             ],
           ],
-          why: "Productieve uren zijn de uren echte productie, de restwaarde is wat er aan het eind overblijft, calculatorische rente is het rendement dat vastgezet geld misloopt, en de aanloop is de trage start.",
+          why: "De prijs min de restwaarde is wat de machine echt kost. Daar komt rente bij, want dat geld kon ook iets anders doen. Het totaal deel je door de productieve uren. In de aanloop zijn dat er minder, dus is een uur dan duurder.",
         },
       ],
       situation: {
@@ -595,7 +595,7 @@ export default {
           why: "Enquêtes naar bezette tijd komen op 100% uit, dus leegloop belandt op de producten. Praktische capaciteit laat zien wat onbenut is, en die kosten rapporteer je apart.",
         },
         {
-          q: "Een fabriek verdeelt alle overhead met één opslag op arbeidsuren. Welke producten lijken dan meestal goedkoper dan ze echt zijn?",
+          q: "Een fabriek verdeelt de kosten van kantoor, planning en omstellen (overhead) over haar producten. Een product met veel arbeidsuren krijgt veel overhead, een product met weinig uren weinig. Welke producten lijken dan meestal goedkoper dan ze echt zijn?",
           options: [
             "Standaardproducten met hoog volume die in heel grote series lopen",
             "Producten met de meeste directe arbeidsuren per stuk",
@@ -603,7 +603,7 @@ export default {
             "Kleine specials met veel omstellingen, orders en wijzigingen",
           ],
           answer: "Kleine specials met veel omstellingen, orders en wijzigingen",
-          why: "Specials veroorzaken veel omstel-, inkoop- en engineeringwerk, maar krijgen overhead alleen naar hun arbeidsuren, dus de hardlopers betalen een deel.",
+          why: "Een kleine serie vraagt een eigen order, een eigen omstelling en vaak een aangepaste tekening. Dat werk is voor tien stuks even groot als voor tienduizend. Maar tien stuks hebben weinig arbeidsuren, dus betalen ze er bijna niets van. De grote series betalen de rest.",
         },
         {
           q: "Een fabriek verdeelt kosten van kantoor en omstellen over haar producten, naar het werk dat elk product vraagt. Dat heet activity-based costing (ABC). Aan welke signalen zie je dat het rekenmodel niet meer deugt? Kies alle juiste antwoorden.",
@@ -781,7 +781,7 @@ export default {
       recall: [
         {
           hint: 'Het percentage hoort bij een vaste stap in het aantal gemaakte stuks. Wat is die stap, en waar is het een percentage van?',
-          q: "Een product volgt een leercurve van 85%. Wat zegt die 85%?",
+          q: "Hoe vaker een fabriek een product maakt, hoe sneller het gaat. Voor dit product geldt een leercurve van 85%. Wat zegt die 85%?",
           options: [
             "Dat 85% van de stuks zonder enige fout uit het proces komt",
             "Dat de tijd per stuk in het eerste jaar met 85% daalt",
@@ -789,7 +789,7 @@ export default {
             "Dat de prijs naar 85% daalt als het volume verdubbelt",
           ],
           answer: "Dat de tijd per stuk bij elke verdubbeling naar 85% zakt",
-          why: "Het percentage wordt toegepast op de tijd per stuk bij elke verdubbeling van het totale volume dat tot nu toe is gemaakt.",
+          why: "Kostte stuk 100 nog 10 uur, dan kost stuk 200 zo’n 8,5 uur. Voor de volgende 15% moet je naar 400 stuks. In het begin gaat het dus hard, later merk je er weinig meer van.",
         },
         {
           hint: 'Kijk hoe je van stuk 100 naar stuk 200 ging. Is de stap van 200 naar 400 net zo’n stap of niet?',
@@ -804,7 +804,7 @@ export default {
           why: "Van 200 naar 400 is weer een verdubbeling, dus neem je 85% van de laatste tijd: 34 minuten. De winst in minuten wordt elke keer kleiner. Dit heet een leercurve, en je gebruikt hem om een lagere prijs bij grote aantallen te bespreken.",
         },
         {
-          q: "Waarom vraag je een leverancier om gereedschap los van de stukprijs te offreren?",
+          q: "Een leverancier moet voor jouw onderdeel speciaal gereedschap maken, zoals een mal. Waarom vraag je hem de prijs daarvan apart te noemen, en niet in de stukprijs?",
           options: [
             "Zodat kosten en eigendom van het gereedschap duidelijk zijn",
             "Omdat gereedschap na de eerste serie vanzelf van de klant is",
@@ -812,7 +812,7 @@ export default {
             "Zodat de leverancier de offerte sneller kan opstellen",
           ],
           answer: "Zodat kosten en eigendom van het gereedschap duidelijk zijn",
-          why: "Gereedschapskosten die in de stukprijs verstopt zitten, blijf je betalen als het gereedschap allang betaald is, en het eigendom blijft vaag.",
+          why: "Zit de mal in de stukprijs, dan betaal je door als hij allang is afbetaald. En wil je naar een andere leverancier, dan krijg je ruzie over van wie hij is. Met een aparte regel spreek je dat vooraf af.",
         },
         {
           hint: 'Een contract loopt jaren en de marktprijs van staal of aluminium niet stil. Waar moet de clausule dan voor zorgen?',
@@ -1275,7 +1275,7 @@ export default {
             "De slijtage van het snijgereedschap voor dat onderdeel",
           ],
           answer: "Toegerekende overhead voor gebouwen en management",
-          why: "Gebouw en management blijven; hun kosten schuiven door naar de overgebleven producten.",
+          why: "Het gebouw en de directeur worden niet goedkoper als er één onderdeel weggaat. Hun kosten worden alleen over minder producten verdeeld, die daardoor duurder lijken. Tel ze dus niet als besparing. Materiaal, energie en gereedschap gebruik je echt niet meer.",
         },
         {
           q: "Een bedrijf blijft een onderdeel zelf maken, ook al is kopen iets goedkoper. Welke reden is strategisch gezien goed?",
@@ -1486,7 +1486,7 @@ export default {
             "Het is 25% marge op de kostprijs, dus de marge op de prijs is nog hoger",
           ],
           answer: "Dat is een opslag op de kosten; de marge op de prijs komt lager uit dan 25%",
-          why: "Een opslag op de kosten en een marge op de prijs zijn verschillende getallen: dezelfde winst is een kleiner percentage van de prijs dan van de kosten.",
+          why: "Neem een kostprijs van €100. Met 25% erbij vraag je €125, en de winst is €25. Dat is 25 van de 125, dus 20% van de prijs. Zeg daarom altijd waarover je een percentage rekent: over de kosten of over de prijs.",
         },
         {
           q: "Een nieuw product mag niet meer kosten dan de marktprijs min de gewenste marge. De schatting van de kosten ligt daarboven. Wat is dat verschil voor het team?",
@@ -1512,7 +1512,7 @@ export default {
         },
         {
           hint: 'In deze markt kun je niet meer vragen dan anderen. Wat betekent dat voor de volgorde waarin je prijs en kosten uitrekent?',
-          q: "Een productteam gaat een nieuw product ontwerpen voor een markt waarin de prijs al ongeveer vastligt. Waar begint target costing?",
+          q: "Een team ontwerpt een nieuw product voor een markt waarin de prijs al ongeveer vastligt. Het gebruikt target costing: ontwerpen naar een doelbedrag voor de kosten. Waar begint die berekening?",
           options: [
             "Bij de kostprijs, met de gebruikelijke opslag erbovenop",
             "Bij de laagste offerte die een concurrent heeft gegeven",
@@ -1520,7 +1520,7 @@ export default {
             "Bij de variabele kosten, want vaste kosten zijn er toch al",
           ],
           answer: "Bij de marktprijs, min de marge die je nodig hebt",
-          why: "Prijs min vereiste marge geeft de toegestane kostprijs; ontwerp, proces en leveranciers werken daar dan naartoe.",
+          why: "De klant bepaalt hier de prijs, dus de kosten moeten zich aanpassen. Wat na de marge overblijft, mag het product kosten. Daar ontwerpt het team naartoe. Begin je bij je eigen kosten, dan kom je misschien uit op een prijs die niemand betaalt.",
         },
         {
           q: "Een fabriek bepaalt per order de laagste prijs die nog zin heeft. Wat moet de prijs in elk van deze situaties minstens dekken?",
@@ -1556,7 +1556,7 @@ export default {
             "Opslag en marge door elkaar halen in één spreadsheet",
             "Zo vaak goedkope orders aannemen dat de vaste kosten niet gedekt zijn",
           ],
-          why: "Kostprijs-plus op verspilling, door elkaar gehaalde percentages en te vaak op dekkingsbijdrage prijzen zijn de drie fouten. Beginnen bij de marktprijs en vragen welke ondergrens geldt, zijn juist goede gewoontes.",
+          why: "Wie winst optelt bij verspilling, laat de klant zijn eigen fouten betalen, en die gaat naar een ander. Een goedkope order af en toe kan, maar iemand moet de huur opbrengen. Beginnen bij de markt en naar de ondergrens vragen zijn juist goede gewoontes.",
         },
       ],
       situation: {
@@ -1765,7 +1765,7 @@ export default {
               "Een prijs per levering",
             ],
           ],
-          why: "Elke oplossing prijst of verkleint wat de kosten veroorzaakt: het bestelpatroon, de spoed, de leveringen.",
+          why: "Zo betaalt de klant voor het werk dat hij veroorzaakt, of hij gaat anders bestellen. Allebei is goed. Met één grote order die hij in delen afroept, stel je maar één keer om. Een algemene prijsverhoging zou ook de makkelijke klanten treffen.",
         },
         {
           q: "Welke kosten verdwijnen echt als je met een product stopt? Selecteer alles wat past.",
@@ -1936,7 +1936,7 @@ export default {
             "Niet als kasgeld: het telt alleen mee via de belasting die het verlaagt",
           ],
           answer: "Niet als kasgeld: het telt alleen mee via de belasting die het verlaagt",
-          why: "Afschrijving is een kostenpost, geen kasgeld; het geld ging weg toen je betaalde. Het raakt de kasgeldcase alleen via de belasting die het verlaagt.",
+          why: "Je betaalt de machine één keer, bij aankoop. De boekhouder verdeelt dat bedrag over tien jaar, maar er gaat geen geld meer weg. Tel je de afschrijving ook als uitgave, dan betaal je dubbel. Wel wordt de winst op papier lager, en dus de belasting.",
         },
         {
           q: "Een fabriek koopt en betaalt in maart materiaal voor een product dat ze in juni verkoopt. Wat zie je in maart op de bank, en wat in het overzicht van winst en verlies?",
@@ -2188,11 +2188,11 @@ export default {
             "Het volle bedrag, want je weet zeker dat het komt",
           ],
           answer: "Zo’n 83% van het bedrag, want je deelt door 1,10 voor elk jaar wachten",
-          why: "Disconteren deelt door 1,10 voor elk jaar wachten: over twee jaar is dat vandaag zo’n 83% van het bedrag. De rente laat later ontvangen geld krimpen; het laat het niet groeien.",
+          why: "Reken het na: €8.300 die nu 10% per jaar opbrengt, is over twee jaar ongeveer €10.000. Twee keer 10% van het hele bedrag aftrekken is iets te streng, want het tweede jaar gaat over een kleiner bedrag.",
         },
         {
           hint: 'Volg het geld: wat betaalt de fabriek volgende maand minder dan nu?',
-          q: "Een case claimt “een halve fte vrijgespeeld per ploeg”. Wanneer is dat een echte kasbesparing?",
+          q: "Een investeringsvoorstel zegt: “Per ploeg komt er een halve baan aan werk vrij.” Wanneer houdt de fabriek daar echt geld aan over?",
           options: [
             "Altijd: vrijgespeelde tijd is het uurtarief in geld waard",
             "Alleen als betaalde uren dalen: iemand vertrekt of overwerk stopt",
@@ -2200,7 +2200,7 @@ export default {
             "Pas als het project door de directie is goedgekeurd",
           ],
           answer: "Alleen als betaalde uren dalen: iemand vertrekt of overwerk stopt",
-          why: "Vrijgespeelde tijd kost precies hetzelfde zolang de loonlijst of de overwerkrekening niet verandert, bijvoorbeeld doordat iemand vertrekt, een vacature vult of stopt met overwerken.",
+          why: "Heeft iemand het rustiger, dan krijgt hij aan het eind van de maand hetzelfde loon. Pas als er minder uren betaald worden, blijft er geld over. Dat kan ook als hij een vacature vult, want dan hoef je niemand aan te nemen.",
         },
         {
           q: "Een bedrijf wil 8% rendement per jaar. Het rekent alle besparingen van een project met die 8% terug naar vandaag en trekt de investering eraf. De uitkomst is hoger dan nul. Wat weet het bedrijf nu?",
@@ -2214,7 +2214,7 @@ export default {
           why: "De eis van 8% zit al in het terugrekenen. Wat dan nog overblijft, is extra. De uitkomst heet de netto contante waarde (NCW). Ze rust wel op schattingen: valt de besparing tegen, dan kan ze alsnog onder nul zakken.",
         },
         {
-          q: "Welke van deze zijn valkuilen in een investeringsaanvraag? Selecteer alles wat past.",
+          q: "Een team vraagt geld voor een nieuwe machine en rekent voor wat die oplevert. Welke van deze dingen maken het voorstel mooier dan het is? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Vrijgespeelde uren als kasbesparing tellen",
@@ -2230,7 +2230,7 @@ export default {
             "Meteen starten op volle besparing, zonder aanloop",
             "Nieuwe lopende kosten uit de case laten",
           ],
-          why: "Vrijgespeelde uren als kasgeld, het volume van het beste jaar, geen aanloop en ontbrekende lopende kosten maken de case mooier. Lopende kosten opnemen en een gevoeligheidstabel tonen maken de case eerlijk.",
+          why: "Een nieuwe machine draait de eerste maanden zelden goed, en een topjaar komt niet elk jaar terug. Vrije uren zijn pas geld als er minder loon betaald wordt. Onderhoud opnemen en laten zien wat er bij tegenvallers gebeurt, maakt een voorstel juist eerlijker.",
         },
         {
           q: "Een investeringsvoorstel voor een machine noemt deze drie maten. Wat doet of meet elk?",
@@ -2854,7 +2854,7 @@ export default {
             "€300.000 kasgeld komt eenmalig vrij, doordat voorraad weer geld wordt",
           ],
           answer: "€300.000 kasgeld komt eenmalig vrij, doordat voorraad weer geld wordt",
-          why: "De daling van €300.000 in voorraadwaarde wordt eenmalig kasgeld. Het is geen lagere kostenpost, en het herhaalt zich niet in latere jaren.",
+          why: "Je koopt een tijd minder in dan je gebruikt, en dat geld houd je over. Volgend jaar kun je dezelfde voorraad niet nog eens verkleinen, dus het komt één keer. Winst is het niet: je hebt bezit geruild voor geld.",
         },
         {
           q: "Een fabriek heeft voor € 1 miljoen op voorraad liggen, genoeg voor 50 dagen verkoop. Dan verkoopt ze twee keer zoveel, en de voorraad blijft € 1 miljoen. Voor hoeveel dagen is die voorraad nu genoeg?",
@@ -2869,7 +2869,7 @@ export default {
         },
         {
           hint: 'Bedenk wat er met een onderdeel kan gebeuren terwijl het jaar na jaar op de plank ligt.',
-          q: "Welke hiervan hoort bij de voorraadkosten van een stuk op voorraad?",
+          q: "Een onderdeel ligt lang op de plank. Dat laten liggen kost elk jaar geld: de voorraadkosten. Welke van deze kosten hoort daarbij?",
           options: [
             "De inkoopprijs die aan de leverancier voor het stuk is betaald",
             "Incourantheid, als het stuk onverkoopbaar wordt",
@@ -2877,10 +2877,10 @@ export default {
             "De winstmarge op de verkoop van het stuk",
           ],
           answer: "Incourantheid, als het stuk onverkoopbaar wordt",
-          why: "Voorraadkosten zijn wat het aanhouden van het stuk per jaar kost: vastgezet geld, ruimte, handling, schade en incourantheid. Inkoopprijs, lonen en marge zijn geen kosten van aanhouden.",
+          why: "Vraag je af welke kosten er komen doordat het stuk blijft liggen. Dat is ruimte, geld dat vastzit, schade, en het risico dat niemand het nog wil. De inkoopprijs en de lonen had je ook betaald als het meteen verkocht was.",
         },
         {
-          q: "De voorraad halveert. Welke post van de voorraadkosten wordt het meest direct een harde besparing?",
+          q: "Een fabriek halveert haar voorraad. Bij welke van deze kosten gaat er daardoor het eerst echt minder geld de deur uit?",
           options: [
             "Vloerruimte in de eigen hal, die nu leeg staat",
             "De loonkosten van het magazijnpersoneel, dat nu minder voorraad hoeft te tellen",
@@ -2888,7 +2888,7 @@ export default {
             "De huur van een overloopmagazijn dat je opzegt",
           ],
           answer: "De huur van een overloopmagazijn dat je opzegt",
-          why: "Huur die je niet meer betaalt is geld dat niet meer uitgaat. Eigen vloerruimte en vrijgekomen personeelstijd zijn capaciteit tot je ze gebruikt of schrapt.",
+          why: "Zeg je de huur op, dan komt er een rekening minder. Lege ruimte in je eigen hal en minder telwerk zijn fijn, maar je betaalt hal en mensen evengoed. Die leveren pas iets op als je er iets anders mee doet.",
         },
         {
           q: "Een team heeft de voorraad verlaagd en rekent uit wat dat oplevert. Welke van deze dingen maken het bedrag te mooi? Kies alle juiste antwoorden.",
@@ -2925,7 +2925,7 @@ export default {
               "Voorraadwaarde gedeeld door de kostprijs van de omzet per dag",
             ],
           ],
-          why: "Werkkapitaal is geld dat vastzit in het draaien van het bedrijf, voorraadkosten zijn de jaarprijs van het aanhouden van voorraad, en voorraaddagen is hoe lang de voorraad meegaat.",
+          why: "Alle drie zeggen iets anders over dezelfde stapel. Werkkapitaal: hoeveel geld zit er vast? Voorraadkosten: wat kost het om die stapel te laten liggen? Voorraaddagen: hoe lang kun je er nog uit verkopen als er niets bij komt?",
         },
       ],
       situation: {
@@ -3137,7 +3137,7 @@ export default {
           why: "Spoedvracht, overwerk en afgekeurd materiaal laten geld uitgaan. Wachten, lopen en zoeken verspillen vooral tijd, en dat is capaciteit tot die wordt gebruikt of geschrapt.",
         },
         {
-          q: "Koppel elke kwaliteitskostenpost aan een voorbeeld.",
+          q: "Een fabriek zet op een rij wat ze uitgeeft aan kwaliteit: fouten voorkomen, controleren en fouten herstellen. Welk voorbeeld hoort bij elke soort kosten?",
           kind: "match",
           pairs: [
             [
@@ -3153,7 +3153,7 @@ export default {
               "Uitval, herbewerking en sorteren voor verzending",
             ],
           ],
-          why: "Preventie en keuring zijn de kosten van goede kwaliteit; interne faalkosten ontstaan vóór verzending en horen bij de faalkosten.",
+          why: "De eerste twee betaal je om fouten vóór te zijn of te vinden, de derde omdat het al misging. Intern betekent dat de klant er niets van merkt. Een euro meer voor training scheelt vaak meer dan een euro aan uitval.",
         },
         {
           q: "Eén machine bepaalt hoeveel de hele fabriek kan maken, en ze staat geen minuut stil. Daar wordt een stuk afgekeurd. Het materiaal en de stroom zijn weg. Wat kost deze afkeur nog meer?",
@@ -3549,7 +3549,7 @@ export default {
           why: "Een euro overwerk kun je maar één keer besparen. De gedeelde €15.000 telt één keer, dus claims van €40.000 en €25.000 geven €50.000 gezamenlijk.",
         },
         {
-          q: "Tijdens je uitvalproject daalt de materiaalprijs met 8%. Hoe behandel je dat in je besparing?",
+          q: "Door jouw project worden er minder stuks afgekeurd, dus gooi je minder materiaal weg. Intussen wordt dat materiaal 8% goedkoper. Wat doe je met die prijsdaling in je besparing?",
           options: [
             "Tel het bij je besparing op, want de totale kosten daalden",
             "Laat het weg: het is een prijsverschil van inkoop",
@@ -3557,7 +3557,7 @@ export default {
             "Verdeel het tussen je project en inkoop",
           ],
           answer: "Laat het weg: het is een prijsverschil van inkoop",
-          why: "Je waardeert je tariefverandering tegen de prijs van nu; de prijsbeweging zelf is het resultaat van inkoop.",
+          why: "Jouw project zorgt voor minder kilo’s, niet voor een lagere prijs per kilo. Reken de bespaarde kilo’s dus tegen de prijs van nu. Tel je de daling ook mee, dan staat ze twee keer in de boeken: bij jou en bij inkoop.",
         },
         {
           q: "Een project claimt een besparing op de kosten van de fabriek. Wat overtuigt een controller het meest dat zo’n besparing echt is?",
