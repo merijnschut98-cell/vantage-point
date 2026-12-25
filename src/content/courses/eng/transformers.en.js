@@ -486,7 +486,7 @@ export default {
       practice: [
         {
           q: 'A buyer compares transformers and puts a price on every kilowatt lost day and night, the A value. Energy is cheap for a while this year, so he wants to lower A. What is the best answer?',
-          options: ['Drop A and award on purchase price, because the energy price moves anyway', 'Lower A, because the losses cost less now and a lower A cuts the total cost', 'Take the expected lifetime price, and test the choice at a high and a low price', 'Set B equal to A, so the swing in the energy price averages out'],
+          options: ['Drop A and award on purchase price, because the energy price moves anyway', 'Lower A, because the losses cost less now and a lower A cuts the total cost', 'Take the expected lifetime price, and test the choice at a high and a low price', 'Give loss under load the same price as A, so the swing averages out'],
           answer: 'Take the expected lifetime price, and test the choice at a high and a low price',
           why: 'A is today’s value of a kilowatt lost for forty years, so one cheap year says little about it. Whoever moves A with this year’s price buys transformers that lose too much for decades. Test the ranking at a high and a low price.',
         },
@@ -616,15 +616,15 @@ export default {
         },
         {
           q: 'Inverters of solar panels can absorb reactive power: current that swings back and forth without delivering energy. On medium voltage that lowers the voltage well, on a cable in the street hardly at all. Why?',
-          options: ['Reactive current cannot run through a cable in the street', 'A cable in the street has mainly resistance, little reactance', 'Inverters cannot make reactive power at low voltage', 'The System Code forbids reactive power at low voltage'],
-          answer: 'A cable in the street has mainly resistance, little reactance',
-          why: 'Reactive power changes the voltage through reactance: the opposition from the cable’s magnetic field. A thin cable in the street has little of that and a lot of resistance. So you do get extra current and losses, but little effect.',
+          options: ['Reactive power cannot flow through a cable as thin as the one in the street', 'A cable in the street has mainly resistance, and reactive power does little with that', 'Inverters cannot absorb reactive power at the low voltage in the street', 'The System Code forbids inverters to absorb reactive power at low voltage'],
+          answer: 'A cable in the street has mainly resistance, and reactive power does little with that',
+          why: 'Reactive power changes the voltage through reactance: the opposition from the cable’s magnetic field. A thin cable in the street has relatively little of that and a lot of resistance. So you do get extra current and losses, but little effect.',
         },
         {
           q: 'A regulated transformer in a neighbourhood station adjusts the voltage by itself, for all street cables at once. Which problem can it NOT solve on its own?',
-          options: ['In summer the voltage in the whole neighbourhood is too high', 'In winter the voltage in the whole neighbourhood is too low', 'On one long cable the voltage is too high, on the others it is fine', 'In the afternoon the voltage is too high, in the evening too low'],
-          answer: 'On one long cable the voltage is too high, on the others it is fine',
-          why: 'It moves the voltage of all cables together, up or down. Help that one long cable and the voltage also drops on the cables that were fine. A difference between cables needs another cable or an extra station.',
+          options: ['In summer the voltage in the whole neighbourhood is too high', 'In winter the voltage in the whole neighbourhood is too low', 'On one long cable the voltage is too high, on another too low', 'In the afternoon the voltage is too high, in the evening too low'],
+          answer: 'On one long cable the voltage is too high, on another too low',
+          why: 'It moves the voltage of all cables together, up or down. Lower it for one cable and it drops even further on the other. A large difference between cables needs a heavier cable or an extra station.',
         },
         {
           q: 'Customers at the end of a long street cable get the wrong voltage. You put four remedies side by side. What does each remedy do?',
@@ -993,7 +993,7 @@ export default {
         {
           q: 'A 400 kVA transformer is loaded to 125% on cold evenings. A planner wants to replace it at once. What is the best first question?',
           kind: 'best',
-          options: ['How old is the transformer, and when was it last inspected?', 'Which 630 kVA transformer can be delivered fastest, and at what price?', 'Can the tap changer go one step up, so the current in the windings drops?', 'How long does the peak last, and how hot does the winding get, over a year?'],
+          options: ['How old is the transformer, and when was it last inspected?', 'Which 630 kVA transformer can be delivered fastest, and at what price?', 'Can the tap changer go one step up, so the current drops?', 'How long does the peak last, and how hot does the winding get, over a year?'],
           answer: 'How long does the peak last, and how hot does the winding get, over a year?',
           close: 'How old is the transformer, and when was it last inspected?',
           why: 'It can easily stand a short peak on a cold evening. Whether this peak does harm depends on how long it lasts and how hot the hottest point gets. Age is the right second question: if the peak does harm, an old unit goes first. A tap step changes the voltage, not the load.',
@@ -1324,7 +1324,7 @@ export default {
         },
         {
           q: 'A grid operator gives each transformer a score for its condition: the health index. The score has two decimals, but much of the data behind it is missing or wrong. What is the danger?',
-          options: ['False precision: the score looks more exact than the data are', 'The ranking puts the youngest units first, whatever the data say', 'The index can no longer be calibrated against real failures', 'The index is rejected by the Dutch asset management standard'],
+          options: ['False precision: the score looks more exact than the data are', 'The ranking puts the youngest transformers first', 'The index cannot be calibrated against real failures', 'The index is rejected by the Dutch asset management standard'],
           answer: 'False precision: the score looks more exact than the data are',
           why: 'Two decimals inspire trust, but for many transformers old load data are missing and failure causes were recorded inconsistently. Then you choose between 7.31 and 7.28 on noise. Rough classes are more honest here.',
         },
@@ -1819,7 +1819,7 @@ export default {
         },
         {
           q: 'A grid operator wants to test an old paper cable (PILC): out of service, at a higher voltage than normal. A colleague is not in favour. What argument does he have?',
-          options: ['The test can break a weak joint that still works now', 'The test drives out moisture, so you rate the cable too high', 'The test works on plastic cable, but not on paper', 'It needs a longer outage than the repair itself'],
+          options: ['The test can break a weak joint that still works now', 'The test drives out moisture, so you rate the cable too high', 'The test works on plastic cable, but not on paper', 'The test takes longer than repairing a fault itself'],
           answer: 'The test can break a weak joint that still works now',
           why: 'The higher voltage puts extra stress on the insulation. A joint that could have lasted for years may then break down during the test. Supporters say: better now, with a crew present, than later with customers without power.',
         },
@@ -2352,9 +2352,9 @@ export default {
           why: 'What you have worked out once, you need not do again on the next job: drawing, learning and stocking parts. Still, the type does not fit every place, so a process for exceptions is still needed.',
         },
         {
-          q: 'A designer starts on a new secondary substation. What does a standard change for that designer?',
-          options: ['They copy the nearest existing station on the map', 'They design the station but use a standard cable', 'They order the transformer first and design afterwards', 'They pick a type from a catalogue instead of designing'],
-          answer: 'They pick a type from a catalogue instead of designing',
+          q: 'A designer used to draw each new secondary substation himself. Now his company has a standard for them. How does he start on a new station from now on?',
+          options: ['He copies the nearest existing station on the map', 'He designs the station himself, but with a standard cable', 'He orders the transformer first and designs afterwards', 'He picks a type from the catalogue and adapts it to the site'],
+          answer: 'He picks a type from the catalogue and adapts it to the site',
           why: 'Drawing a station takes far more time than choosing one and adapting it to the site. The thinking is already in the catalogue. Copying an existing station looks the same, but then you also copy the quirks of that site.',
         },
       ],

@@ -109,8 +109,8 @@ export default {
         {
           q: 'What happens to a fuse after it interrupts a fault?',
           hint: 'Think about what physically happens inside it when too much current flows.',
-          options: ['It resets itself after a few seconds', 'A relay closes it again from the control room', 'It switches over to the other side of the ring', 'It must be replaced'],
-          answer: 'It must be replaced',
+          options: ['It resets itself after a few seconds', 'A relay closes it again from the control room', 'It switches over to the other side of the ring', 'It has melted and must be replaced'],
+          answer: 'It has melted and must be replaced',
           why: 'Inside the fuse is a thin wire or strip that melts when the current is too large. That interrupts the fault, but then it is gone. A circuit breaker can do it again and again.',
         },
         {
@@ -758,7 +758,7 @@ export default {
         {
           q: 'In a secondary substation in the neighbourhood stands a compact medium-voltage switching block, the RMU. The station hangs on a ring of cables. What is usually in such an RMU?',
           hint: 'Start from the name, ring main unit. What must such a unit do for the ring, and what for the street?',
-          options: ['A row of panels with a circuit breaker and relay per panel, as in a primary substation', 'A transformer with a load-break switch and LV fuses, with no panels for the ring', 'Two cable panels for the ring and one transformer panel', 'A transformer panel; the ring cables are switched separately'],
+          options: ['A row of panels with their own circuit breakers and relays', 'A transformer with a load-break switch and LV fuses', 'Two cable panels for the ring and one transformer panel', 'A transformer panel; the ring cables are switched separately'],
           answer: 'Two cable panels for the ring and one transformer panel',
           why: 'The ring comes in with one cable and leaves with another, so two panels. The third feeds the transformer, which makes 400 V for the street. That way you can switch off each of the three separately.',
         },
@@ -788,10 +788,10 @@ export default {
           why: 'A panel is one cabinet, an RMU the compact unit in the secondary substation, SF6 the gas disappearing from new switchgear, and the vacuum interrupter the alternative that extinguishes the arc.',
         },
         {
-          q: 'What is the biggest risk inside the cabinet of an MV installation, and what do manufacturers test good installations for?',
-          options: ['Overload of the busbar; tested with a long load test', 'Gas leakage; tested with a pressure test on the tank', 'An internal arc; tested so the blast is vented away from the operator', 'Moisture in the cable termination; tested with a rain test'],
-          answer: 'An internal arc; tested so the blast is vented away from the operator',
-          why: 'In an internal arc a spark jumps inside the cabinet and heats the air in one blast. With no way out, the door flies off. A tested cabinet leads the pressure and hot gas away from where you stand.',
+          q: 'Medium-voltage switches stand in a closed cabinet. What is the biggest danger in it for someone standing in front, and how does the manufacturer test the cabinet for that?',
+          options: ['Overload of the busbar; tested with a long load test', 'Gas leakage; tested with a pressure test on the tank', 'An arc inside; tested that the blast goes away from you', 'Moisture in the cable termination; tested with a rain test'],
+          answer: 'An arc inside; tested that the blast goes away from you',
+          why: 'If an arc strikes inside the cabinet (an internal arc), the air becomes scorching hot in one blast. With no way out, the door flies off. A tested cabinet leads the pressure and hot gas away from where you stand.',
         },
       ],
       practice: [
@@ -937,7 +937,7 @@ export default {
           lintOk: 'Relays and ring logic are easily confused: the logic acts after the protection and does not replace it.',
           q: 'A grid operator introduces a self-healing ring for its MV network. What does that ring do after a cable fault?',
           hint: 'Think of what a crew has to do before the lights are back on, long before the damaged cable is repaired.',
-          options: ['It cuts off the fault and gives the rest power, often within a minute', 'Repairs the faulty cable section itself, without a technician', 'Prevents faults by switching off cables that run too warm beforehand', 'Replaces the protection relays in the substation with software'],
+          options: ['It cuts off the fault and gives the rest power, often within a minute', 'It repairs the faulty cable section itself, without a technician', 'It prevents faults by switching off cables that run too warm beforehand', 'It replaces the protection relays in the substation with software'],
           answer: 'It cuts off the fault and gives the rest power, often within a minute',
           why: 'The system does the switching steps that an operator would otherwise do: find the fault, isolate that section, feed the rest from the other side. A technician still has to repair the broken cable itself.',
         },
@@ -1756,7 +1756,7 @@ export default {
           why: 'At the largest fault current the forces and the heat are highest, and even then nothing may give way. Whether a relay still sees a fault at the far end is checked with the smallest fault current instead.',
         },
         {
-          q: 'Which voltage factor c does IEC 60909 use for the maximum fault current in MV networks?',
+          q: 'Just before a short circuit the voltage in the grid can differ slightly from the value on paper. So the standard IEC 60909 multiplies that value by a factor c. Which c goes with the largest short-circuit current in a medium-voltage network?',
           options: ['0.9', '1.1', '1.0', '2.5'],
           answer: '1.1',
           why: 'The voltage before a fault can be somewhat higher than the network’s nominal value, and then the fault current is larger too. So for the worst case the standard adds 10%. For the minimum fault current c is 1.0 in MV networks.',
@@ -1787,11 +1787,11 @@ export default {
       ],
       practice: [
         {
-          q: 'In a short circuit, current flows to the fault from all sides. Which changes make that current on the busbar of a primary substation clearly larger? Select all that apply.',
+          q: 'In a short circuit, current flows to the fault from all sides. Which changes make that current on the busbar of a primary substation clearly larger, even if only in the first moment? Select all that apply.',
           kind: 'all',
           options: ['A transformer starts running beside the existing one', 'A cable feeder is made a kilometre longer', 'A large motor is connected nearby', 'Extra homes start drawing current', 'The switch between two busbar sections is closed'],
           answers: ['A transformer starts running beside the existing one', 'A large motor is connected nearby', 'The switch between two busbar sections is closed'],
-          why: 'Every extra source feeds the fault: a second transformer, or the transformer of the other busbar section. In a fault a large motor keeps turning for a moment and then acts as a generator. Homes do not, and a longer cable holds the current back.',
+          why: 'Every extra source feeds the fault: a second transformer, or the transformer of the other busbar section. In a fault a large motor keeps turning for a moment and then briefly acts as a generator. Homes do not, and a longer cable holds the current back.',
         },
       ],
       situation: {

@@ -109,8 +109,8 @@ export default {
         {
           q: 'Wat gebeurt er met een zekering nadat hij een fout heeft onderbroken?',
           hint: 'Bedenk wat er binnenin echt gebeurt als er te veel stroom loopt.',
-          options: ['Hij reset zichzelf na een paar seconden', 'Een relais sluit hem weer vanuit het bedrijfsvoeringscentrum', 'Hij schakelt over naar de andere kant van de ring', 'Hij moet vervangen worden'],
-          answer: 'Hij moet vervangen worden',
+          options: ['Hij reset zichzelf na een paar seconden', 'Een relais sluit hem weer vanuit het bedrijfsvoeringscentrum', 'Hij schakelt over naar de andere kant van de ring', 'Hij is doorgesmolten en moet vervangen worden'],
+          answer: 'Hij is doorgesmolten en moet vervangen worden',
           why: 'In de zekering zit een dun draadje of strookje dat bij een te grote stroom smelt. Dat onderbreekt de fout, maar het is dan weg. Een vermogensschakelaar kan het wel telkens opnieuw.',
         },
         {
@@ -758,7 +758,7 @@ export default {
         {
           q: 'In een netstation in de wijk staat een compact schakelblok voor middenspanning, de RMU. Het station hangt aan een ring van kabels. Wat zit er meestal in zo’n RMU?',
           hint: 'Begin bij de naam, ring main unit. Wat moet zo’n kast voor de ring doen, en wat voor de straat?',
-          options: ['Een rij velden met een vermogensschakelaar en relais per veld, zoals in een onderstation', 'Een transformator met een lastscheider en LS-zekeringen, zonder velden voor de ring', 'Twee kabelvelden voor de ring en één transformatorveld', 'Een transformatorveld; de ringkabels worden apart geschakeld'],
+          options: ['Een rij velden met eigen vermogensschakelaars en relais', 'Een transformator met een lastscheider en LS-zekeringen', 'Twee kabelvelden voor de ring en één transformatorveld', 'Een transformatorveld; de ringkabels worden apart geschakeld'],
           answer: 'Twee kabelvelden voor de ring en één transformatorveld',
           why: 'De ring komt met één kabel binnen en gaat met een andere weer weg, dus twee velden. Het derde voedt de transformator, die er 400 V van maakt voor de straat. Zo kun je elk van de drie apart uitschakelen.',
         },
@@ -788,10 +788,10 @@ export default {
           why: 'Een veld is één kast, een RMU het compacte blok in het netstation, SF6 het gas dat verdwijnt uit nieuwe installaties, en de vacuümschakelbuis het alternatief om de boog te doven.',
         },
         {
-          q: 'Wat is in een MS-installatie het grootste risico binnen in de kast, en waartegen beproeft de fabrikant goede installaties?',
-          options: ['Overbelasting van de rail; beproefd met een langdurige belastingstest', 'Gaslekkage; beproefd met een drukproef op de tank', 'Een interne boog; beproefd zodat de klap weg van de bediener wordt afgevoerd', 'Vocht in de kabelaansluiting; beproefd met een regentest'],
-          answer: 'Een interne boog; beproefd zodat de klap weg van de bediener wordt afgevoerd',
-          why: 'Bij een interne boog slaat binnen in de kast een vonk over die de lucht in één klap verhit. Zonder uitweg vliegt de deur eraf. Een beproefde kast leidt de druk en het hete gas weg van de plek waar je staat.',
+          q: 'Schakelaars voor middenspanning staan in een gesloten kast. Wat is daarin het grootste gevaar voor wie ervoor staat, en hoe beproeft de fabrikant de kast daarop?',
+          options: ['Overbelasting van de rail; beproefd met een langdurige belastingstest', 'Gaslekkage; beproefd met een drukproef op de tank', 'Een vlamboog in de kast; beproefd of de klap van je weg gaat', 'Vocht in de kabelaansluiting; beproefd met een regentest'],
+          answer: 'Een vlamboog in de kast; beproefd of de klap van je weg gaat',
+          why: 'Slaat er in de kast een vlamboog over (een interne boog), dan wordt de lucht in één klap gloeiend heet. Zonder uitweg vliegt de deur eraf. Een beproefde kast leidt de druk en het hete gas weg van de plek waar je staat.',
         },
       ],
       practice: [
@@ -1761,7 +1761,7 @@ export default {
           why: 'Bij de grootste foutstroom worden de krachten en de hitte het hoogst, en ook dan mag er niets bezwijken. Of een relais een fout aan het eind nog ziet, controleer je juist met de kleinste foutstroom.',
         },
         {
-          q: 'Welke spanningsfactor c gebruikt IEC 60909 voor de maximale foutstroom in MS-netten?',
+          q: 'Vlak voor een kortsluiting kan de spanning in het net iets afwijken van de waarde op papier. De norm IEC 60909 vermenigvuldigt die waarde daarom met een factor c. Welke c hoort in een middenspanningsnet bij de grootste kortsluitstroom?',
           options: ['0,9', '1,1', '1,0', '2,5'],
           answer: '1,1',
           why: 'De spanning vóór een fout kan wat hoger zijn dan de naam van het net zegt, en dan is de foutstroom ook groter. Daarom rekent de norm voor het zwaarste geval met 10% extra. Voor de minimale foutstroom is c in MS-netten 1,0.',
@@ -1792,11 +1792,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Bij een kortsluiting stroomt er van alle kanten stroom naar de fout. Welke veranderingen maken die stroom op de rail van een onderstation duidelijk groter? Kies alle juiste antwoorden.',
+          q: 'Bij een kortsluiting stroomt er van alle kanten stroom naar de fout. Welke veranderingen maken die stroom op de rail van een onderstation duidelijk groter, al is het maar in het eerste moment? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Er komt een transformator naast de bestaande te draaien', 'Een kabelstreng wordt een kilometer langer gemaakt', 'In de buurt wordt een grote motor aangesloten', 'Extra woningen gaan stroom afnemen', 'De schakelaar tussen twee railsecties gaat dicht'],
           answers: ['Er komt een transformator naast de bestaande te draaien', 'In de buurt wordt een grote motor aangesloten', 'De schakelaar tussen twee railsecties gaat dicht'],
-          why: 'Elke extra bron voedt de fout mee: een tweede transformator, of de transformator van de andere railsectie. Een grote motor draait bij een fout nog even door en werkt dan als generator. Woningen doen dat niet, en een langere kabel remt de stroom juist.',
+          why: 'Elke extra bron voedt de fout mee: een tweede transformator, of de transformator van de andere railsectie. Een grote motor draait bij een fout nog even door en werkt dan kort als generator. Woningen doen dat niet, en een langere kabel remt de stroom juist.',
         },
       ],
       situation: {

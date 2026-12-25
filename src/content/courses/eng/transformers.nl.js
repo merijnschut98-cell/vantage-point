@@ -487,7 +487,7 @@ export default {
       practice: [
         {
           q: 'Een inkoper vergelijkt transformatoren en geeft elke kilowatt die dag en nacht verloren gaat een prijs, de A-waarde. Energie is dit jaar even goedkoop, dus wil hij A verlagen. Wat is het beste antwoord?',
-          options: ['Laat A weg en gun op de aanschafprijs, want de energieprijs schommelt toch', 'Verlaag A, want de verliezen kosten nu minder en een lagere A drukt de totale kosten', 'Neem de verwachte prijs over de levensduur, en toets bij een hoge en een lage prijs', 'Zet B gelijk aan A, zodat de schommeling in de energieprijs uitmiddelt'],
+          options: ['Laat A weg en gun op de aanschafprijs, want de energieprijs schommelt toch', 'Verlaag A, want de verliezen kosten nu minder en een lagere A drukt de totale kosten', 'Neem de verwachte prijs over de levensduur, en toets bij een hoge en een lage prijs', 'Geef verlies onder belasting dezelfde prijs als A, zodat de schommeling uitmiddelt'],
           answer: 'Neem de verwachte prijs over de levensduur, en toets bij een hoge en een lage prijs',
           why: 'A is de waarde vandaag van een kilowatt die veertig jaar lang verloren gaat, dus één goedkoop jaar zegt er weinig over. Wie A meebeweegt met de prijs van dit jaar, koopt transformatoren die tientallen jaren te veel verliezen. Toets de rangorde bij een hoge en een lage prijs.',
         },
@@ -617,15 +617,15 @@ export default {
         },
         {
           q: 'Omvormers van zonnepanelen kunnen blindvermogen opnemen: stroom die heen en weer pendelt zonder energie te leveren. Op middenspanning verlaagt dat de spanning goed, op een kabel in de straat nauwelijks. Waarom?',
-          options: ['Door een kabel in de straat kan geen blindstroom lopen', 'Een kabel in de straat heeft vooral weerstand, weinig reactantie', 'Omvormers kunnen op laagspanning geen blindvermogen maken', 'De Systeemcode verbiedt blindvermogen op laagspanning'],
-          answer: 'Een kabel in de straat heeft vooral weerstand, weinig reactantie',
-          why: 'Blindvermogen verandert de spanning via de reactantie: de tegenwerking door het magnetische veld van de kabel. Een dunne kabel in de straat heeft daar weinig van en juist veel weerstand. Je krijgt dan wel extra stroom en verlies, maar weinig effect.',
+          options: ['Blindvermogen kan door zo’n dunne kabel in de straat helemaal niet lopen', 'Een kabel in de straat heeft vooral weerstand, en daar doet blindvermogen weinig mee', 'Omvormers kunnen op de lage spanning in de straat geen blindvermogen opnemen', 'De Systeemcode verbiedt omvormers om op laagspanning blindvermogen op te nemen'],
+          answer: 'Een kabel in de straat heeft vooral weerstand, en daar doet blindvermogen weinig mee',
+          why: 'Blindvermogen verandert de spanning via de reactantie: de tegenwerking door het magnetische veld van de kabel. Een dunne kabel in de straat heeft daar naar verhouding weinig van en juist veel weerstand. Je krijgt dan wel extra stroom en verlies, maar weinig effect.',
         },
         {
           q: 'Een regelbare transformator in een wijkstation past de spanning vanzelf aan, voor alle straatkabels tegelijk. Welk probleem kan hij NIET in zijn eentje oplossen?',
-          options: ['In de zomer is de spanning in de hele wijk te hoog', 'In de winter is de spanning in de hele wijk te laag', 'Op één lange kabel is de spanning te hoog, op de andere is ze goed', '’s Middags is de spanning in de wijk te hoog en ’s avonds te laag'],
-          answer: 'Op één lange kabel is de spanning te hoog, op de andere is ze goed',
-          why: 'Hij schuift de spanning van alle kabels samen omhoog of omlaag. Help je die ene lange kabel, dan zakt de spanning ook op de kabels die goed zaten. Een verschil tussen kabels vraagt een andere kabel of een extra station.',
+          options: ['In de zomer is de spanning in de hele wijk te hoog', 'In de winter is de spanning in de hele wijk te laag', 'Op één lange kabel is de spanning te hoog, op een andere te laag', '’s Middags is de spanning in de wijk te hoog en ’s avonds te laag'],
+          answer: 'Op één lange kabel is de spanning te hoog, op een andere te laag',
+          why: 'Hij schuift de spanning van alle kabels samen omhoog of omlaag. Verlaag je haar voor de ene kabel, dan zakt ze op de andere nog verder. Een groot verschil tussen kabels vraagt een zwaardere kabel of een extra station.',
         },
         {
           q: 'Klanten aan het eind van een lange straatkabel hebben een verkeerde spanning. Je zet vier oplossingen naast elkaar. Wat doet elke oplossing?',
@@ -996,7 +996,7 @@ export default {
         {
           q: 'Een transformator van 400 kVA wordt op koude avonden 125% belast. Een planner wil hem meteen vervangen. Wat is de beste eerste vraag?',
           kind: 'best',
-          options: ['Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?', 'Welke transformator van 630 kVA is het snelst leverbaar?', 'Mag de aftakschakelaar een stap hoger, zodat de stroom daalt?', 'Hoe lang duurt die piek, en hoe heet wordt de wikkeling dan, over een heel jaar?'],
+          options: ['Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?', 'Welke transformator van 630 kVA is het snelst leverbaar, en tegen welke prijs?', 'Mag de aftakschakelaar een stap hoger, zodat de stroom daalt?', 'Hoe lang duurt die piek, en hoe heet wordt de wikkeling dan, over een heel jaar?'],
           answer: 'Hoe lang duurt die piek, en hoe heet wordt de wikkeling dan, over een heel jaar?',
           close: 'Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?',
           why: 'Een korte piek op een koude avond kan hij prima doorstaan. Of deze piek kwaad doet, hangt af van hoe lang hij duurt en hoe heet het heetste punt wordt. De leeftijd is de goede tweede vraag: doet de piek kwaad, dan gaat een oude voor. Een aftakstap verandert de spanning, niet de belasting.',
@@ -1822,7 +1822,7 @@ export default {
         {
           lintOk: 'Verwart de twee kabelsoorten: de test werkt ook op papier, het bezwaar is de extra belasting.',
           q: 'Een netbeheerder wil een oude papierkabel (GPLK) testen: uit bedrijf, met een hogere spanning dan normaal. Een collega is daar geen voorstander van. Welk argument heeft hij?',
-          options: ['De test kan een zwakke mof slopen die nu nog werkt', 'De test verdrijft vocht, zodat je de kabel te goed inschat', 'De test werkt op kunststof kabel, maar niet op papier', 'Hij vraagt een langere onderbreking dan de reparatie zelf'],
+          options: ['De test kan een zwakke mof slopen die nu nog werkt', 'De test verdrijft vocht, zodat je de kabel te goed inschat', 'De test werkt op kunststof kabel, maar niet op papier', 'De test duurt langer dan de reparatie van een storing zelf'],
           answer: 'De test kan een zwakke mof slopen die nu nog werkt',
           why: 'De hogere spanning belast de isolatie extra. Een mof die nog jaren had kunnen meegaan, kan dan tijdens de test doorslaan. Voorstanders zeggen: liever nu, met een ploeg erbij, dan straks met klanten zonder stroom.',
         },
@@ -2358,9 +2358,9 @@ export default {
           why: 'Wat je één keer hebt uitgezocht, hoef je bij de volgende klus niet opnieuw te doen: tekenen, leren en onderdelen op voorraad leggen. Toch past het type niet op elke plek, dus een proces voor uitzonderingen blijft nodig.',
         },
         {
-          q: 'Een ontwerper begint aan een nieuw netstation. Wat verandert een standaard voor het ontwerpwerk?',
-          options: ['Het dichtstbijzijnde bestaande station op de kaart kopiëren', 'Het station ontwerpen maar een standaardkabel gebruiken', 'Eerst de transformator bestellen en daarna ontwerpen', 'Een type kiezen uit een catalogus in plaats van ontwerpen'],
-          answer: 'Een type kiezen uit een catalogus in plaats van ontwerpen',
+          q: 'Een ontwerper tekende elk nieuw netstation zelf. Nu heeft zijn bedrijf een standaard voor netstations. Hoe begint hij voortaan aan een nieuw station?',
+          options: ['Hij kopieert het dichtstbijzijnde bestaande station op de kaart', 'Hij ontwerpt het station zelf, maar met een standaardkabel', 'Hij bestelt eerst de transformator en ontwerpt daarna', 'Hij kiest een type uit de catalogus en past het aan de plek aan'],
+          answer: 'Hij kiest een type uit de catalogus en past het aan de plek aan',
           why: 'Een station tekenen kost veel meer tijd dan er een kiezen en aan de plek aanpassen. Het denkwerk zit al in de catalogus. Een bestaand station kopiëren lijkt hetzelfde, maar dan neem je ook de eigenaardigheden van die plek mee.',
         },
       ],
