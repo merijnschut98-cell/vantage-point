@@ -3804,7 +3804,7 @@ export default {
             '16 hours',
           ],
           answer: '32 hours',
-          why: '20% of 40 hours is 8 hours, so 40 − 8 = 32 hours are left for the two projects together. That is about 16 hours per project, and not 20. After each switch it takes a while to get back into the work, and no schedule shows that.',
+          why: '20% of 40 hours is 8 hours, so 40 − 8 = 32 hours are left for the two projects together. That is at most 16 hours per project, and not 20. After each switch it takes a while to get back into the work, and no schedule shows that.',
         },
         {
           q: 'You need a scarce PLC programmer for six weeks and they say yes straight away. With whom do you make the real agreement about their time?',

@@ -320,12 +320,12 @@ export default {
           hint: 'What do you know about their view right now?',
           options: [
             'You say: “Of course we could make the advice smaller”',
-            'You say: “What do you see as the main risk?”',
+            'You say: “What do you see as the main objection?”',
             'You calmly explain your advice again, at length',
             'You say nothing and wrap up the meeting quickly',
           ],
-          answer: 'You say: “What do you see as the main risk?”',
-          why: 'You don’t know yet that they mean no. One open question finds out. Explaining again sounds careful, but it answers an objection nobody named. Making it smaller gives something away for no reason.',
+          answer: 'You say: “What do you see as the main objection?”',
+          why: 'You don’t know yet whether they mean no. One open question finds out. Explaining again sounds careful, but it answers an objection nobody named. Making it smaller gives something away for no reason.',
         },
       ],
       practice: [

@@ -1184,7 +1184,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Week 6 at a food factory. Your data shows that most planning changes come from the sponsor’s own weekly production meeting: decisions there throw the schedule three days ahead. You presented it two weeks ago.\n\nSince then the sponsor has twice asked for more data, and last Friday he said: “Interesting, but not workable here. Our customers are different.” The team leaders no longer ask you about it.',
+            text: 'Week 6 at a food factory. Your data shows that most planning changes come from the sponsor’s own weekly production meeting: decisions taken there upend the schedule for the next three days. You presented it two weeks ago.\n\nSince then the sponsor has twice asked for more data, and last Friday he said: “Interesting, but not workable here. Our customers are different.” The team leaders no longer ask you about it.',
             ask: 'What would you do now?',
             reveal: 'Recognise the form: more detail, then impracticality. The finding touches his own meeting, so control and face are at stake.\n\nAsk for half an hour with him alone. Name it neutrally: “We have gone back to the data twice, and now it will not work here. My feeling is that the conclusion is uncomfortable, because it is about your meeting. Is that right?” Then be silent.\n\nIf he answers, give him the direction: “How would you like to test it? For example freeze the schedule two days ahead for four weeks, and you decide what counts as an exception.”',
           },

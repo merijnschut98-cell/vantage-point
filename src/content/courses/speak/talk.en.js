@@ -1179,7 +1179,7 @@ export default {
       "“Did the customer find it a pleasant visit too?”",
       "“Where did the conversation stick the longest?”",
       "“Was anything else agreed about the schedule?”",
-      "“Did you have everything with you that you needed?”"
+      "“Did you have the schedule with you on paper too?”"
      ],
      "answer": "“Where did the conversation stick the longest?”",
      "why": "After two yeses a third check doesn’t help. “Where did the conversation stick” makes him tell you something, and you hear what was going on."
@@ -1348,7 +1348,7 @@ export default {
      "why": "Three of them fill it in already: a risk, a backlog, a comparison. So repeating her word is not enough. Only she knows what is in it: waiting, explaining to the customer, or overtime."
     },
     {
-     "q": "Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’m not saying anything about it anymore.” Which words show there is more behind it, worth following up? Choose all that apply.",
+     "q": "Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’ve stopped saying anything about it.” Which words show there is more behind it, worth following up? Choose all that apply.",
      "kind": "all",
      "hint": "Which words make you want to know what came before?",
      "options": [

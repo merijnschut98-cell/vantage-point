@@ -1764,8 +1764,8 @@ export default {
         },
         {
           q: 'A planner has delivered the fault list. How do you make their contribution visible to the senior people?',
-          options: ['In private, so nobody feels left out', 'Out loud, including in the steering group', 'In the final report, where it is recorded for good', 'With a personal thank-you once the project is over'],
-          answer: 'Out loud, including in the steering group',
+          options: ['In private, so nobody feels left out', 'Out loud and by name, also in the steering group', 'In the final report, among the thank-yous', 'With a personal thank-you once the project is over'],
+          answer: 'Out loud and by name, also in the steering group',
           why: 'Visible recognition from senior people is one of the few rewards you can give. In private or at the end of the project it loses that effect.',
         },
       ],
@@ -2147,12 +2147,12 @@ export default {
           q: 'You lead a programme with a few subprojects. In the weekly meeting one of the subproject leads says: “We are on schedule.” You want to know whether the programme as a whole is doing well too. Which question do you ask?',
           kind: 'mc',
           options: [
-            'What does your subproject need from another this week?',
+            'Where is your subproject waiting on another this week?',
             'Can you show the detailed plan of your subproject?',
             'How many hours did your team work this week?',
             'How many tasks does your team have open?',
           ],
-          answer: 'What does your subproject need from another this week?',
+          answer: 'Where is your subproject waiting on another this week?',
           why: 'A subproject can be on schedule itself and still get stuck because it is waiting for another. You do not hear that when everyone reports their own status and nothing else. Hours, open tasks and a detailed plan are again about that one subproject.',
         },
         {
