@@ -183,3 +183,14 @@ test('stopped: the keys do nothing any more, and stopping twice is harmless', ()
   assert.ok(c.top().querySelector('.fc-back'));
   assert.ok(!c.main.classList.contains('reel-on'));
 });
+
+test('end(): with an intro and nothing to ask, the result is the next card and the way back skips the empty one', () => {
+  const c = make({ intro: { name: 'Begin', nodes: [h('p', {}, 'Uitleg')] } });
+  c.run.end();
+  assert.equal(c.next().hidden, false);
+  c.next().click();
+  assert.equal(c.log.at(-1), 'result');
+  c.prev().click();
+  assert.equal(c.top().getAttribute('aria-label'), 'Begin');
+  c.run.stop();
+});

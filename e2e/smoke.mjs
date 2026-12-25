@@ -3057,30 +3057,35 @@ await step('use it this week: plan at lesson end, check back two days later', as
   await p.locator('.start-tile-eng').click();
   await p.locator('.course-eng .course-today[data-reason="apply"] .strip-kicker', { hasText: 'Je wilde dit gebruiken' }).waitFor();
   await p.locator('.course-eng .today-go').click();
-  await p.locator('.screen.apply .plan-text', { hasText: 'Als de planner' }).waitFor();
-  if (await p.locator('.btn-primary:visible').count()) throw new Error('apply: filled button next to the choices');
+  await p.locator('.screen.apply .deck-top .plan-text', { hasText: 'Als de planner' }).waitFor();
+  await noPrimary(p, 'apply: three taps, nothing filled');
   await shotP('91-apply');
   await dark('91-apply-dark', async () => {
     await p.evaluate(() => { const s = window.__app.state; window.__app.go('apply', { subject: 'eng', planId: s.courses.eng.plans[0].id }); });
     await p.locator('.screen.apply .plan-text').waitFor();
   });
+  const stored = () => p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).courses.eng.plans[0]);
   // Leaving the check-back without an answer counts as "ask me later", so it can't come back daily.
-  const asked = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).courses.eng.plans[0].asked || 0);
-  if (asked < 1) throw new Error('leaving the check-back unanswered did not count as asked');
-  await p.locator('.screen.apply .opt', { hasText: 'Deels' }).click();
-  await p.locator('.screen.apply .opt[aria-pressed="true"]', { hasText: 'Deels' }).waitFor();
-  await onePrimary(p, 'apply after the choice');
+  if (((await stored()).asked || 0) < 1) throw new Error('leaving the check-back unanswered did not count as asked');
+  // The tap is the answer (a double tap is one answer) and the card turns; nothing on the front waits for a button.
+  await p.locator('.screen.apply .deck-top .opt', { hasText: 'Deels' }).dblclick();
+  if ((await stored()).outcome.used !== 'partly') throw new Error(`not stored at the tap: ${JSON.stringify(await stored())}`);
+  await p.locator('.screen.apply .deck-top .fc-back .fc-title', { hasText: 'Je koos: Deels' }).waitFor();
   await p.locator('.apply-note').fill('Gevraagd, bleek bruto tijd.');
-  await p.locator('.apply-save').click();
-  await p.locator('.screen.apply .quiz-card').waitFor();
-  await questionPrimary(p, 'apply quiz', '.screen.apply .quiz-card');
-  await answerRight(p, lesson, '.screen.apply .quiz-card');
-  await p.locator('.screen.apply .quiz-review').waitFor();
-  await onePrimary(p, 'apply review');
-  await p.locator('.screen.apply .quiz-review .btn-primary').click();
-  await p.locator('.apply-done').waitFor();
-  await onePrimary(p, 'apply done');
-  await p.locator('.screen.apply .btn-primary').click();
+  await noPrimary(p, 'apply after the choice');
+  await p.locator('.screen.apply .deck-top .reel-next').click();
+  await p.locator('.screen.apply .deck-top .quiz-card').waitFor();
+  if ((await stored()).outcome.note !== 'Gevraagd, bleek bruto tijd.') throw new Error('the line is not stored when he moves on');
+  await noPrimary(p, 'apply question');
+  await answerRight(p, lesson, '.screen.apply .deck-top .quiz-card');
+  await p.locator('.screen.apply .deck-top .fc-back').waitFor();
+  await p.locator('.screen.apply .deck-top .reel-next').click();
+  await p.locator('.screen.apply .deck-top.apply-done').waitFor();
+  await noPrimary(p, 'apply done');
+  await shotP('91-apply-done');
+  // The phone's back button leaves as the cross does.
+  await p.goBack();
+  await p.locator('.course-home').waitFor();
   st = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   const plan = st.courses.eng.plans[0];
   if (!plan.outcome || plan.outcome.used !== 'partly' || plan.outcome.note !== 'Gevraagd, bleek bruto tijd.') throw new Error(`outcome: ${JSON.stringify(plan.outcome)}`);

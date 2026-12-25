@@ -6,7 +6,8 @@
 //   const run = cardRun(app, { root, main, name, intro, result });
 //     root     the screen's root: a swipe may start anywhere on it.   main  the <main>; the stack replaces what is in it
 //     name     what a screen reader calls the question card
-//     intro    { name, nodes } or null: without it the first question is the first card
+//     intro    { name, nodes, hint } or null: without it the first question is the first card. hint: () => what a swipe on
+//              says while the way on is closed; '' or no hint: still loading, the swipe waits
 //     result   (el) => heading: fills the result card once, when he gets there; the heading takes the focus
 //   run.open({ questions, ...options of renderFlashQuiz, onStart })   the questions are there: the way on opens. onDone is
 //            called with the last answer, before the result is on screen, so whatever it stores is safe when he leaves then
@@ -18,6 +19,7 @@
 //     kept, onKeep  (in open, a test) onKeep(values) hears the answers whenever every question has one; kept: such values
 //              from an earlier run. It then opens on the hand-in card
 //     after    (in open) (given) => [{ name, fill(el) }]: the cards behind the result; nothing before the result comes back
+//   run.end()        with an intro, instead of open(): there is nothing to ask, the result is the card after the intro
 //   run.skip()       past the open question without an answer (a quiet button of the caller, see `quiet` in flashquiz.js)
 //   run.close(exit)  what the cross does: a result that waits behind the last card is shown first, else exit()
 //   run.stop()       the screen's cleanup.    run.cards  { intro, quiz, result }: the card elements
@@ -53,6 +55,7 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
   let sent = false; // handed in: the questions are behind him for good
   let changed = 0; // when a card of a test last made way for another
   let heading = null;
+  const introHint = () => (intro && intro.hint ? intro.hint() : '');
 
   // A test: every question has its answer and he is not at the hand-in card: the cross and back go there first.
   const toHandIn = () => !!handIn && !sent && !!quiz && quiz.complete() && pager.index() !== HAND;
@@ -119,9 +122,9 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
     surface: root,
     tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state), done: () => app.setState(markSwipeSeen(app.state)) },
     skip: (i) => (i === QUIZ && passed) || (sent && i < RESULT),
-    lockText: (i) => (i === HAND ? handIn.hint : ''),
+    lockText: (i) => (i === HAND ? handIn.hint : i < QUIZ ? introHint() : ''),
     // still loading: a swipe waits; on a turned card it brings the next question, as in a lesson
-    beforeNext: (i) => (i < QUIZ ? !opts : i === QUIZ && !!quiz && quiz.next()),
+    beforeNext: (i) => (i < QUIZ ? !opts && !introHint() : i === QUIZ && !!quiz && quiz.next()),
     beforePrev: (i) => i === QUIZ && !!quiz && (!!opts.lookBack || !!handIn) && quiz.prev(),
     onEnter(i) {
       if (i === QUIZ) build();
@@ -165,6 +168,13 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
       pager.go(HAND);
     },
     to(i) { if (!sent && pager.index() === HAND && quiz.to(i)) pager.go(QUIZ); },
+    end() {
+      if (opts || !cards.intro) return;
+      opts = {};
+      passed = true; // the question card is stepped over, both ways
+      toQuiz.hidden = false;
+      pager.lock(0, false);
+    },
     skip: () => !!quiz && quiz.skip(),
     handIn() {
       if (sent || !handIn || !quiz || !quiz.complete()) return;

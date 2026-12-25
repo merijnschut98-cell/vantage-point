@@ -193,3 +193,23 @@ test('a plan that expires after two skips is marked expired, unlike a real "no"'
   s = skipPlan(s, { subject: 'eng', id: 'p1' }, '2026-11-06');
   assert.equal(s.courses.eng.plans[0].outcome.expired, true);
 });
+
+test('the line about how it went is part of the answer: the last one wins the sync as a whole, also past a clock that is ahead', () => {
+  const base = add(defaultState(), 'eng.flow.a', 'a', MON, 'p1');
+  const at = (s, used, note, ts) => answerPlan(s, { subject: 'eng', id: 'p1', used, note }, ts);
+  const both = (x, y) => [mergeStates(x, y), mergeStates(y, x)].map((m) => plans(m)[0].outcome);
+  const chosen = at(base, 'yes', '', NOW);
+  const noted = at(chosen, 'yes', 'y'.repeat(300), NOW);
+  assert.equal(plans(noted)[0].outcome.note.length, 160);
+  assert.deepEqual(Object.keys(plans(noted)[0].outcome).sort(), ['note', 'ts', 'used'], 'no new field in what is synced');
+  for (const o of both(noted, chosen)) assert.deepEqual(o, plans(noted)[0].outcome, 'within the same millisecond too');
+  // The other device said "no", with its clock an hour ahead; that came in here before he moved on with his line.
+  const other = at(base, 'no', '', NOW + 3600e3);
+  const here = at(mergeStates(chosen, other), 'yes', 'went ok', NOW + 1000);
+  for (const o of both(here, other)) assert.deepEqual([o.used, o.note], ['yes', 'went ok'], 'never his line under the choice of the other device');
+  // Not synced in between: the later answer stands, whole.
+  const later = at(base, 'no', 'broke down', NOW + 9000);
+  for (const o of both(at(chosen, 'yes', 'went ok', NOW + 1000), later)) assert.deepEqual([o.used, o.note], ['no', 'broke down']);
+  // Nothing he sees counts by that time.
+  assert.deepEqual(planStats(here, 'eng', MON), planStats(chosen, 'eng', MON));
+});

@@ -940,9 +940,12 @@ export function commitPlanDraft(state, today, id) {
   return addPlan({ ...state, ui }, d, today, id);
 }
 
+// His answer: the choice, and later the same choice with his line. Answer and line are one thing with one time, never his
+// line under the choice of another device. The time only goes up, also past an answer from a device whose clock is ahead,
+// so what he did last wins the sync (mergePlans). Nothing on screen reads that time.
 export function answerPlan(state, { subject, id, used, note }, now) {
   if (!PLAN_USED.includes(used) || !plansOf(state, subject).some((p) => p.id === id)) return state;
-  return withPlans(state, subject, (list) => list.map((p) => (p.id === id ? { ...p, outcome: { used, note: collapse(note, PLAN_MAX), ts: now } } : p)));
+  return withPlans(state, subject, (list) => list.map((p) => (p.id === id ? { ...p, outcome: { used, note: collapse(note, PLAN_MAX), ts: Math.max(now, p.outcome ? p.outcome.ts + 1 : 0) } } : p)));
 }
 
 // "Ask me later": two days on; the second time it expires, so it never nags a third time.

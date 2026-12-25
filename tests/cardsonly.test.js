@@ -12,7 +12,6 @@ const files = fs.readdirSync(dir).filter((f) => f.endsWith('.js'));
 
 // Screens and parts of screens that ask something outside a card that turns.
 const TODO = {
-  'apply.js': 5,
   'round.js': 6,
   'feedback.js': 7,
   'done.js': 7,
@@ -29,7 +28,10 @@ const TODO = {
   'realweek.js': 12,
   'lesson.js': 13, // the micro lessons are cards; the old flow of the modules without them is not
 };
-const CARDS = ['levelcheck.js', 'due.js', 'practicetest.js'];
+const CARDS = ['levelcheck.js', 'due.js', 'practicetest.js', 'apply.js'];
+// Of those, the screens with a card of their own that turns on a tap and grades nothing. Only these exact pieces are let
+// through, each once; every other mark of a question still fails.
+const OWN_TURN = { 'apply.js': ["class: 'quiz-opts apply-opts'", "class: 'opt'"] }; // the plan card: did you use it?
 // Overviews, forms with his own data, a page for somebody else, moments after a deck (section 4 of the design).
 const NOT_QUESTIONS = ['home.js', 'progress.js', 'settings.js', 'welcome.js', 'tour.js', 'friendrate.js', 'glossary.js', 'modulescreen.js', 'badges.js', 'caseloader.js'];
 // What the questions themselves are drawn with. quiz.js holds the old list and goes in step 13.
@@ -67,12 +69,18 @@ test('the marks catch a question in a new dress, and leave a form or an overview
 test('a screen in cards uses the stack and draws no question of its own', () => {
   for (const f of CARDS) {
     assert.match(read(f), /from '\.\/(cardrun|reelpager)\.js'/, f);
-    assert.ok(!asks(f), `${f} draws a question outside the card run`);
+    let src = read(f);
+    for (const piece of OWN_TURN[f] || []) {
+      assert.equal(src.split(piece).length, 2, `${f}: ${piece} once`);
+      src = src.replace(piece, '');
+    }
+    if (OWN_TURN[f]) assert.match(src, /flipTo\(/, `${f}: its own card turns`);
+    assert.doesNotMatch(src, ASKS, `${f} draws a question outside the card run`);
   }
 });
 
 test('the list only shrinks: the old quiz has no new user, and what is gone leaves the list', () => {
-  assert.deepEqual(files.filter((f) => f !== 'quiz.js' && /renderQuiz\(/.test(read(f))), ['apply.js', 'lesson.js'], 'a converted screen goes out of this line, a new one never comes in');
+  assert.deepEqual(files.filter((f) => f !== 'quiz.js' && /renderQuiz\(/.test(read(f))), ['lesson.js'], 'a converted screen goes out of this line, a new one never comes in');
   assert.ok(Object.keys(TODO).length <= 16, 'TODO grew');
   for (const f of [...Object.keys(TODO), ...CARDS, ...NOT_QUESTIONS, ...PARTS]) assert.ok(files.includes(f), `${f} is gone: take it out of the list`);
 });
