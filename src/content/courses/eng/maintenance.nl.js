@@ -82,7 +82,7 @@ export default {
           why: '(1.200 − 300) / 1.200 = 75% gepland, tien punten onder de 85% die vaak voor goede fabrieken wordt genoemd.',
         },
         {
-          q: 'Welk onderdeel leent zich het best voor preventief vervangen op tijd?',
+          q: 'Een fabriek wil sommige onderdelen op vaste tijden vervangen, nog voordat ze stukgaan. Voor welk onderdeel werkt dat het best?',
           options: [
             'Een elektronisch onderdeel, zoals een ingangskaart van de PLC in de besturingskast',
             'Een V-snaar die gelijkmatig slijt en rekt',
@@ -90,7 +90,7 @@ export default {
             'Een lichtscherm (een rij lichtstralen die de machine stopt als iemand erin grijpt)',
           ],
           answer: 'Een V-snaar die gelijkmatig slijt en rekt',
-          why: 'Preventief vervangen werkt als een onderdeel duidelijk slijt door gebruik. Elektronica faalt meestal willekeurig, hoe oud ook.',
+          why: 'Een riem rekt en slijt elke dag een beetje, dus je weet ongeveer wanneer hij op is. Elektronica gaat meestal zomaar stuk. Een nieuw kastje kan morgen al uitvallen, dus op tijd vervangen helpt daar niet.',
         },
         {
           q: 'Wanneer is laten draaien tot het stuk gaat een verstandige keuze?',
@@ -321,7 +321,7 @@ export default {
           q: 'Welke van deze methoden ziet een beginnend defect in een kogellager meestal het eerst?',
           options: ['Het lagerhuis voelen of het warm is', 'Een nieuw geluid horen', 'Trillingsanalyse', 'Rook zien opstijgen'],
           answer: 'Trillingsanalyse',
-          why: 'Trillingen laten lagerschade weken tot maanden eerder zien dan warmte of hoorbaar geluid.',
+          why: 'Een klein putje in het lager geeft bij elke omwenteling een tikje. Een sensor voelt dat al weken tot maanden voordat jij het hoort. Warmte komt pas als er veel wrijving is, en rook als het te laat is.',
         },
       ],
       parts: [
@@ -553,7 +553,7 @@ export default {
           q: 'Een fabriek ruimt haar lijst met preventieve taken op. Welke taak blijft erin staan, ook als ze al jaren niets vindt?',
           options: ['De wettelijke keuring van de kraan', 'Een slijtagecheck uit de handleiding', 'Een jaarlijkse wissel van een ventilator', 'Een inspectie die na een storing is toegevoegd'],
           answer: 'De wettelijke keuring van de kraan',
-          why: 'De wet verplicht hem, dus zijn bevindingspercentage bepaalt niet of hij blijft. Een taak uit een handleiding of van na een storing moet zich bij de doorlichting gewoon bewijzen.',
+          why: 'De wet verplicht deze keuring, dus daar heb je niets over te kiezen. Bij de andere drie mag je vragen: heeft deze taak ooit iets gevonden of voorkomen? Zo niet, dan kan ze weg of minder vaak.',
         },
         {
           q: 'Per machine uitzoeken hoe ze kan falen en welke taak daarbij past (RCM) kost veel tijd. De lijst met bestaande taken nalopen gaat sneller. Wanneer is de grondige methode haar prijs waard?',
@@ -856,11 +856,11 @@ export default {
           why: 'Te veel vet is even slecht als te weinig, en vetspuiten verschillen. Weeg dus wat één slag van deze spuit geeft en reken de hoeveelheid om naar slagen. Dan geeft iedereen het lager evenveel.',
         },
         {
-          q: 'Waar dient een merkstreep over moer en bout voor?',
+          q: 'Over sommige moeren en bouten loopt een dun streepje verf, half op de moer en half op de bout. Waar dient dat voor?',
           hint: 'Denk aan de dagelijkse ronde van een operator: wat wil die zonder gereedschap aan een bout kunnen controleren?',
           options: ['Hij laat zien met welk moment de moer is aangedraaid', 'Hij geeft aan welke bouten bij welke machine horen', 'Hij laat zien welke monteur de bout monteerde', 'Je ziet in één oogopslag of de moer gedraaid is'],
           answer: 'Je ziet in één oogopslag of de moer gedraaid is',
-          why: 'Lopen de twee helften van de streep niet meer door, dan is de moer bewogen en raakt hij misschien los.',
+          why: 'Na het vastdraaien zet de monteur de streep in één keer over allebei. Lopen de twee helften niet meer door, dan is de moer gaan draaien en komt hij misschien los. Hoe hard hij is aangedraaid, zie je er niet aan.',
         },
         {
           q: 'Op de dagelijkse controlelijst van een lijn staat al vier maanden in elk vakje OK, maar monteurs vinden daar steeds olielekken. Wat is waarschijnlijk het probleem?',
@@ -1360,7 +1360,7 @@ export default {
           kind: 'all',
           options: ['Hoe de monteur de werkvoorbereider beoordeelt', 'Wat er op de machine gevonden is', 'De nieuwprijs van de machine', 'Wat er gedaan is om het te herstellen', 'De naam van de leverancier van het CMMS'],
           answers: ['Wat er op de machine gevonden is', 'Wat er gedaan is om het te herstellen'],
-          why: 'De terugkoppeling legt vast wat gevonden en wat gedaan is, zodat latere analyse terugkerende storingen en hun oorzaken kan vinden.',
+          why: 'Over een half jaar staat er misschien een andere monteur bij dezelfde machine. Die wil weten: wat was het toen, en wat heeft geholpen? Komt dezelfde storing vaker terug, dan zie je dat ook alleen als het is opgeschreven.',
         },
       ],
       situation: {
@@ -1813,7 +1813,7 @@ export default {
           q: 'Een plantmanager vraagt waarom een uur van een shutdown zo duur is. Wat is het beste antwoord?',
           options: ['De licentiekosten van de shutdown-planningssoftware', 'Gemiste output plus arbeid, aannemers en onderdelen', 'De extra bebording tijdens de shutdown', 'De jaarlijkse training van de shutdown-planner'],
           answer: 'Gemiste output plus arbeid, aannemers en onderdelen',
-          why: 'Output gaat verloren terwijl de lijn stilstaat, en arbeid, aannemers en onderdelen worden tegelijk betaald, dus elk uur telt.',
+          why: 'Je betaalt dubbel. De lijn maakt niets, dus er komt geen geld binnen. Tegelijk lopen er meer mensen rond dan anders, en die kosten elk uur geld. Daarom bereid je een stop maanden voor: elk uur korter telt aan twee kanten.',
         },
         {
           q: 'Een fabriek ligt elk jaar een week stil om machines te openen en na te kijken. Om geld te besparen wordt dat elke twee jaar. Niemand heeft uitgezocht of dat kan. Wat gebeurt er waarschijnlijk?',
@@ -2477,7 +2477,7 @@ export default {
           kind: 'all',
           options: ['Gemiste marge als de bottleneck stilstaat', 'De prijs van nieuwe machines', 'Spoedonderdelen en overwerk', 'De jaarlijkse verzekering van de fabriek', 'De jaarlijkse licentie van het onderhoudssysteem'],
           answers: ['Gemiste marge als de bottleneck stilstaat', 'Spoedonderdelen en overwerk'],
-          why: 'De kosten van onbetrouwbaarheid zijn wat storingen kosten naast de reparatie: gemiste marge op de bottleneck, spoedonderdelen, overwerk en afkeur.',
+          why: 'Vraag bij elke kostenpost: was die er ook geweest zonder storing? De verzekering en de licentie wel, die betaal je toch. Verloren verkoop, spoedvracht, extra uren en afkeur niet. Samen zijn die vaak veel duurder dan de reparatie zelf.',
         },
       ],
       situation: {

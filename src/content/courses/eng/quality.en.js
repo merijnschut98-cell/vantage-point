@@ -346,7 +346,7 @@ export default {
           why: "You choose the tool to fit the question. For a rough size a caliper is quick enough, for a fine size you need a micrometer. A go/no-go gauge is quickest, but you do not see whether you are slowly drifting. The measuring machine is for form and position.",
         },
         {
-          q: "A digital gauge shows four decimals, yet is 0.02 mm off. What is that?",
+          q: "A digital gauge shows four decimals. Yet each result is 0.02 mm off. How do you describe such a gauge?",
           options: [
             "Fine resolution, but poor accuracy",
             "Coarse resolution, but good accuracy",
@@ -354,7 +354,7 @@ export default {
             "A measuring error of the rule of ten",
           ],
           answer: "Fine resolution, but poor accuracy",
-          why: "Resolution is how finely you read, accuracy is how close you are to the true value. Many digits do not guarantee the second.",
+          why: "Resolution is how finely you can read, accuracy is how close you are to the true value. Many digits look reliable, but the gauge can still be off. You notice only when you measure a block whose size you know.",
         },
         {
           q: "At the yearly calibration a bore gauge turns out to read 0.008 mm wrong. What does ISO 9001 then require, besides adjusting it?",
@@ -404,7 +404,7 @@ export default {
             "Comparing with a reference, such as a gauge block",
             "A chain that traces back to a national or international standard",
           ],
-          why: "Calibration compares with a known reference, through a traceable chain. Adjusting to taste or never checking is not calibration.",
+          why: "You measure something whose size you know for sure and see how far off your gauge is. That certainty comes from a chain: the block itself was compared with a better one, up to the national standard. Adjusting by feel only makes it less certain.",
         },
       ],
       situation: {
@@ -580,7 +580,7 @@ export default {
             "They lie between two parallel planes 0.05 mm apart",
           ],
           answer: "They lie between two parallel planes 0.05 mm apart",
-          why: "Flatness is a form tolerance without a datum: how much the surface may undulate, not how it is oriented.",
+          why: "Think of two glass plates, 0.05 mm apart. All bumps and hollows have to fit between them. The whole surface may be tilted: you control that with another demand, which needs a datum.",
         },
         {
           q: "A hole may be 12.0 to 12.3 mm. At its smallest, the centre may be off by Ø0.1. If the hole is bigger, the bolt has more room and that difference is added. This hole is 12.2 mm. How far may the centre be off?",
@@ -999,7 +999,7 @@ export default {
       said: "What engineers say: “That’s just the normal spread, don’t touch it. But that jump on Monday morning, that’s something. What changed?”",
       recall: [
         {
-          q: "An operator says the process averages 10.00 mm with a σ of 0.01 mm. What does that σ tell you about the process?",
+          q: "An operator says his parts average 10.00 mm, with a standard deviation (σ, sigma) of 0.01 mm. What does that σ tell you about the process?",
           options: [
             "The typical distance of a part from the mean",
             "The number of parts that fall outside the spec limits",
@@ -1010,11 +1010,11 @@ export default {
           why: "σ says how widely the process spreads around the mean. The mean itself says where the process sits; σ says nothing about the limits on the drawing.",
         },
         {
-          q: "A process follows a normal distribution. About what share of the parts then falls within ±3σ of the mean?",
+          q: "The sizes of a part form a bell curve (a normal distribution). How many of the parts then lie at most three standard deviations (3σ) from the mean?",
           hint: 'Draw the bell curve and mark 1, 2 and 3 sigma. How much of the tails do you still see beyond the outermost mark?',
           options: ["About 68%", "About 95%", "About 99.7%", "About 50%"],
           answer: "About 99.7%",
-          why: "68% falls within 1σ, 95% within 2σ and 99.7% within 3σ. The wider the band, the more parts fall inside.",
+          why: "Within 1σ lies 68%, within 2σ 95% and within 3σ 99.7%. So only three in a thousand parts fall outside. If you do see such a part, something has probably changed.",
         },
         {
           q: "A process runs steadily, with small differences between the parts. An operator adjusts the machine after every part, based on the last measurement. What happens?",
@@ -1726,7 +1726,7 @@ export default {
             ["First pass yield", "Share of products that pass a step without repair"],
             ["Hidden factory", "Repair work that is visible in no final figure"],
           ],
-          why: "The sigma level measures the room, DPMO counts defects per opportunity, FPY looks at one step and the hidden factory is the repair the final figure does not show.",
+          why: "First-pass yield looks at one step: what comes out right straight away. What had to be repaired does not count. At the end of the line all looks good, but that repair did cost hours. That is why it is called a hidden factory.",
         },
       ],
       situation: {
@@ -1923,7 +1923,7 @@ export default {
             "Tighten the target for the whole plant",
           ],
           answer: "Ask for the figures per day or per shift",
-          why: "A monthly average hides whether it is in the system or in an event. Per day or shift you see that.",
+          why: "3% can be 3% each day, or almost nothing with one very bad day. That calls for a very different approach. Comparing with last month is useful if you want to know whether things improve, but it does not show where to look.",
         },
         {
           q: "The rejects per day stay low for days and jump up halfway through the week and stay there. Where do you look for the cause?",
@@ -1934,7 +1934,7 @@ export default {
             "In the median, which was calculated wrongly",
           ],
           answer: "In an event around that jump, such as a tool change",
-          why: "A jump at a certain moment points to an event, not to the usual noise of the system.",
+          why: "Usual variation goes up and down. Here it gets worse in one go and stays that way. So something has changed: another tool, a new roll of material, a setting. Ask the shift what happened that day.",
         },
       ],
       practice: [
@@ -2192,7 +2192,7 @@ export default {
             ["Range (R)", "Largest minus smallest in the subgroup"],
             ["Reaction plan", "What you do and who you call at a signal"],
           ],
-          why: "Control limits come from the process, spec limits from the customer, R from the subgroup and the reaction plan says what happens after a signal.",
+          why: "Do not mix up the first two. A process can run quietly within its own limits and still make parts the customer does not want. And the other way round: a point outside the control limit can still be a good part, but something has changed.",
         },
       ],
       situation: {
@@ -2582,7 +2582,7 @@ export default {
             "Use extra rules only where a small shift matters",
             "Fewer charts, for characteristics that affect the customer",
           ],
-          why: "Extra rules only where a small shift matters and fewer charts, chosen on importance, reduce false alarms. Stricter rules everywhere, widened limits and weekly recalculation raise false alarms or miss real signals.",
+          why: "Each extra rule sometimes goes off by chance too. If you have many, on many charts, nobody hears the real alarm any more. Wide limits also bring quiet, but then you miss what really changes. Limits that shift along weekly hide a slow decline.",
         },
         {
           q: "When starting up a machine you measure a few parts. You work with colours: at green you carry on, at yellow you watch out, at red you stop. Where is green?",
@@ -2779,7 +2779,7 @@ export default {
             "Set it aside and mark it clearly",
           ],
           answer: "Set it aside and mark it clearly",
-          why: "The part must stop moving: set aside and clearly marked, so nobody sends it on.",
+          why: "A bad part often looks like a good one. If it lies loose at the machine, someone easily takes it along. In a fixed place with a label that cannot happen. What becomes of it you decide afterwards, with a report.",
         },
         {
           q: "A defect has been found and nobody knows the cause. What is the aim of the containment you start at once?",
@@ -2791,7 +2791,7 @@ export default {
             "Fill in the nonconformance report neatly",
           ],
           answer: "Protect the customer while the cause is unknown",
-          why: "Containment is quick and temporary: secure and sort suspect parts. You look for the cause afterwards.",
+          why: "Looking for a cause can take weeks, and all that time bad parts can go to the customer. So first you hold suspect parts and sort them. That solves nothing, but it gives you time to search well.",
         },
         {
           q: "Which details belong in a nonconformance report? Select all that apply.",
@@ -3067,7 +3067,7 @@ export default {
             "AP gives the outcome high, medium or low",
             "AP looks at severity first",
           ],
-          why: "The RPN gives different risks the same number. AP gives high, medium or low from a table that looks at severity first. AP is not the same calculation and a low RPN does not make a serious risk safe.",
+          why: "The RPN is severity × occurrence × detection. Something deadly that rarely happens can then get the same number as a scratch that is common. AP reads the outcome from a table, and there severity weighs most. A deadly risk then does not vanish at the bottom of the list.",
         },
         {
           q: "A fault gets three scores from 1 to 10: severity 9, occurrence 3 and detection 8. A high detection score means the fault is easily missed. At present someone only checks it by eye. What is the best next step?",
@@ -3267,7 +3267,7 @@ export default {
             "The turnover and payment terms of the supplier",
           ],
           answer: "The gauge, the sample and the reaction plan",
-          why: "A control plan says what you check, with which gauge, how often, by whom, and what you do if it goes wrong.",
+          why: "An operator has to be able to work with that one line alone: what do I measure with, how many parts and how often, and what do I do if it is wrong? Prices and agreements with the supplier are kept elsewhere, as you cannot measure with those.",
         },
         {
           q: "Before a supplier may deliver in series, he submits a PPAP: drawing, risk analysis (FMEA), control plan and capability studies. What must that package mainly show?",
@@ -3304,7 +3304,7 @@ export default {
             "Accept the gauge, since it reads fine enough for this part",
           ],
           answer: "Choose a finer gauge, since the resolution is too coarse",
-          why: "A tenth of 0.10 mm is 0.01 mm. A gauge of 0.05 mm is far too coarse; averaging does not make the reading step finer.",
+          why: "The rule of thumb: read to a tenth of the tolerance, here 0.01 mm. With steps of 0.05 mm you see just two steps in the whole range. Repeating and averaging helps if readings vary by chance, but it does not make the steps smaller.",
         },
       ],
       practice: [
