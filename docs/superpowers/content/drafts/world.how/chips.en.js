@@ -75,7 +75,7 @@ export default {
           hint: 'What does your phone need to know before it can send anything to the site?',
           options: ['Splitting the page into small packets', 'Connecting the phone to the wifi box for the page', 'Putting the packets on the screen as a page', 'Looking up the server’s number for the name'],
           answer: 'Looking up the server’s number for the name',
-          why: 'Without a number the laptop does not know where the request should go. The wifi works, because other sites come in. First check whether the name was typed correctly.',
+          why: 'Without a number the device does not know where the request should go. The wifi works, because other sites come in. First check whether the name was typed correctly.',
         },
         {
           q: 'You are downloading a manual on your phone. Halfway your signal drops for a moment. Then it carries on and the file is complete. How can that be?',
@@ -119,7 +119,7 @@ export default {
           q: 'You open a website on your phone. Which part does what?',
           kind: 'match',
           hint: 'Think about who receives, who looks up, who stores and who shows.',
-          pairs: [['Phone mast or wifi box', 'Picks up your phone’s wireless signal'], ['DNS server', 'Looks up the number for the name'], ['Web server', 'Stores the site and sends the pages'], ['Browser', 'Shows the page on your screen']],
+          pairs: [['Phone mast or wifi box', 'Picks up your phone’s wireless signal'], ['Web address service (DNS)', 'Looks up the number for the name'], ['Web server', 'Stores the site and sends the pages'], ['Browser', 'Shows the page on your screen']],
           why: 'Four links, each with its own job. If one fails, you often only notice that the page does not come.',
         },
         {
@@ -419,7 +419,7 @@ export default {
           q: 'From idea to car, different companies each do part of the chip work. Who does what?',
           kind: 'match',
           hint: 'Keep apart drawing, making, supplying tools and using.',
-          pairs: [['Chip designer', 'Works out how the chip must function'], ['Foundry', 'Makes the chip to order'], ['ASML', 'Supplies machines that print patterns'], ['Car factory', 'Builds the chip into its product']],
+          pairs: [['Chip designer', 'Works out how the chip must function'], ['TSMC', 'Makes the chip to order'], ['ASML', 'Supplies machines that print patterns'], ['Car factory', 'Builds the chip into its product']],
           why: 'Design, manufacture, machines and use are often four different companies. A problem at one of them hits the rest.',
         },
         {

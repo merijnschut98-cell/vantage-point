@@ -75,7 +75,7 @@ export default {
           hint: 'Wat moet je telefoon weten voordat hij iets naar de site kan sturen?',
           options: ['De pagina van de server in kleine pakketjes versturen', 'Verbinding maken met het wifikastje', 'De pakketjes als pagina op het scherm zetten', 'Bij de naam het nummer van de server opzoeken'],
           answer: 'Bij de naam het nummer van de server opzoeken',
-          why: 'Zonder nummer weet de laptop niet waar het verzoek heen moet. Het wifi werkt, want andere sites komen binnen. Controleer eerst of de naam goed getypt is.',
+          why: 'Zonder nummer weet het apparaat niet waar het verzoek heen moet. Het wifi werkt, want andere sites komen binnen. Controleer eerst of de naam goed getypt is.',
         },
         {
           q: 'Je haalt een handleiding binnen op je telefoon. Halverwege valt je bereik even weg. Daarna loopt het door en het bestand is compleet. Hoe kan dat?',
@@ -119,7 +119,7 @@ export default {
           q: 'Je opent een website op je telefoon. Wat doet welk onderdeel daarbij?',
           kind: 'match',
           hint: 'Denk aan wie ontvangt, wie opzoekt, wie bewaart en wie laat zien.',
-          pairs: [['Zendmast of wifikastje', 'Vangt het draadloze signaal van je telefoon op'], ['DNS-server', 'Zoekt het nummer bij de naam op'], ['Webserver', 'Bewaart de site en verstuurt de pagina’s'], ['Browser', 'Toont de pagina op je scherm']],
+          pairs: [['Zendmast of wifikastje', 'Vangt het draadloze signaal van je telefoon op'], ['Dienst voor webadressen (DNS)', 'Zoekt het nummer bij de naam op'], ['Webserver', 'Bewaart de site en verstuurt de pagina’s'], ['Browser', 'Toont de pagina op je scherm']],
           why: 'Vier schakels met elk hun eigen werk. Valt er één uit, dan merk jij vaak alleen dat de pagina niet komt.',
         },
         {
@@ -419,7 +419,7 @@ export default {
           q: 'Van idee tot auto doen verschillende bedrijven elk een deel van het chipwerk. Wie doet wat?',
           kind: 'match',
           hint: 'Onderscheid tekenen, maken, gereedschap leveren en gebruiken.',
-          pairs: [['Chipontwerper', 'Bedenkt hoe de chip moet werken'], ['Foundry', 'Maakt de chip op bestelling'], ['ASML', 'Levert machines die patronen printen'], ['Autofabriek', 'Bouwt de chip in haar product in']],
+          pairs: [['Chipontwerper', 'Bedenkt hoe de chip moet werken'], ['TSMC', 'Maakt de chip op bestelling'], ['ASML', 'Levert machines die patronen printen'], ['Autofabriek', 'Bouwt de chip in haar product in']],
           why: 'Ontwerp, fabricage, machines en gebruik zijn vaak vier verschillende bedrijven. Een probleem bij één van hen raakt de rest.',
         },
         {
