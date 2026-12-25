@@ -1410,6 +1410,42 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* the progress line grows when a micro lesson is done (transform only) */
 .screen.lesson.reel-on .part-bar-wrap.grow .part-bar::after { transform-origin: left center; animation: deck-pg-grow 600ms cubic-bezier(.2,.8,.2,1); }
 
+/* The speaking round is one card (src/ui/round.js), and the end of the take turns it on the feedback screen
+   (src/ui/feedback.js): .round-stack puts it there in the very place and size it had in the reel. */
+.screen.round.reel-on { padding-bottom: 16px; }
+.round-card > .fc, .round-card > .fc > .fc-face { flex: 1 0 auto; }
+.round-card .fc-face { gap: 12px; min-width: 0; }
+.round-card p.fc-q, .round-card .transcript { overflow-wrap: anywhere; }
+.round-card .sticky-cta { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: auto -16px 0; padding: 8px 16px 12px; background: var(--card); }
+.round-card .round-leave { align-self: stretch; }
+/* speak or type, and harder: words, no block (a filled button is only for the microphone) */
+.round-card .segmented { justify-content: center; gap: 0 12px; padding: 0; background: none; }
+.round-card .segmented button { flex: none; min-width: 44px; padding: 8px 12px; background: none; box-shadow: none; color: var(--muted); font-weight: 400; }
+.round-card .segmented button.on { color: var(--accent-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+.round-card .harder { color: var(--muted); }
+.round-card .harder.on { color: var(--accent-dark); }
+.round-short { text-align: center; outline: none; }
+/* the back: the numbers in a quiet row, no boxes */
+.round-card .stats { margin-top: auto; padding-top: 12px; gap: 4px 8px; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
+.round-card .stat { padding: 0; border: 0; box-shadow: none; background: none; }
+.round-card .stat b { font-size: var(--text-md); }
+.round-card .round-more { align-self: center; margin-bottom: 4px; color: var(--muted); }
+.round-card .round-more:first-child:last-child { margin-top: auto; }
+.round-card .ken-hop { animation-delay: 420ms; } /* when the card lies still */
+.cross-gap { flex: none; width: 44px; height: 44px; }
+.round-stack { position: relative; overflow: hidden; flex: none; margin-bottom: -12px; }
+.round-stack .deck-sheet { bottom: auto; height: var(--front-h); box-sizing: border-box; }
+.reel-x.round-stack .reel-card { position: relative; inset: auto; margin: 12px 8px; min-height: var(--front-h, 0); overflow: visible; }
+.screen.feedback.from-round { animation: none; }
+.screen.feedback.from-round > .round-stack + * { scroll-margin-top: 72px; }
+.screen.feedback.turning > :not(.round-stack) { display: none; }
+.screen.feedback.turning .round-card { height: var(--front-h); overflow: hidden; }
+@media (max-width: 479px) {
+  .screen.round.reel-on .reel-x, .round-stack { margin-left: -16px; margin-right: -16px; }
+  .reel-x.round-stack .reel-card { margin-left: 24px; margin-right: 24px; }
+}
+@media (max-width: 349px) { .reel-x.round-stack .reel-card { margin-left: 16px; margin-right: 16px; } }
+
 /* ---- "Wereld nu" (src/ui/nowpack.js) ---- */
 .now-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .now-head h1 { margin: 0; }
