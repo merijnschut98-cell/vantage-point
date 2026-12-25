@@ -17,7 +17,7 @@ const { renderLesson } = await import('../src/ui/lesson.js');
 const { trailModel } = await import('../src/ui/lessontrail.js');
 const { FLIP_MS } = await import('../src/ui/flashcard.js');
 
-const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar'];
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three', 'pm.lead.listen.pies', 'pm.lead.kata.shape', 'pm.lead.kata.roles', 'pm.lead.situational.styles', 'pm.lead.situational.grow', 'pm.lead.stages.five', 'pm.lead.teams.pyramid', 'pm.lead.safety.zones'];
 const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
 const card = (after) => ({ id: 'x.y.z.a', after });
 const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });
@@ -75,7 +75,7 @@ test('the cards are each in one lesson, nl and en; every other lesson has the ca
 
 test('every card file is in the shell, and draws only safe attributes', async () => {
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js']) assert.ok(sw.includes(`'${f}'`), f);
+  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js', 'src/ui/modeldraw.js', 'src/ui/modelscenes.js']) assert.ok(sw.includes(`'${f}'`), f);
   for (const [mod, cards] of Object.entries(await allModels(fs))) {
     assert.ok(sw.includes(`'src/content/courses/models/${mod}.js'`), mod);
     for (const [id, m] of Object.entries(cards)) for (const lang of ['nl', 'en']) {

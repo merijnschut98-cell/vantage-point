@@ -22,6 +22,7 @@ export default {
         {
           id: 'sources',
           title: 'Vijf machtsbronnen',
+          model: { id: 'pm.lead.power.sources', after: 0 },
           teach: [
             'Macht is, gewoon gezegd, het vermogen om anderen iets te laten doen. De psychologen John French en Bertram Raven (1959) beschreven vijf machtsbronnen (sources of power); Raven voegde er later een zesde aan toe.\n\nPositiemacht (position power) hoort bij een rol: legitieme macht (het recht om te besluiten), beloningsmacht (bonussen, lof, fijne diensten) en dwangmacht (sancties). Persoonlijke macht komt uit jezelf: deskundigheidsmacht (expert power: wat je weet) en referentiemacht (referent power: mensen respecteren je en willen met je werken). De zesde is informatiemacht: feiten hebben die anderen nodig hebben.',
           ],
@@ -273,6 +274,7 @@ export default {
         {
           id: 'seven',
           title: 'Zeven principes',
+          model: { id: 'pm.lead.persuade.seven', after: 0 },
           teach: [
             'Robert Cialdini beschreef in Influence (1984) zes principes die mensen ja laten zeggen: wederkerigheid (reciprocity), commitment en consistentie, sociaal bewijs (social proof), gezag (authority), sympathie (liking) en schaarste (scarcity). In Pre-Suasion (2016) voegde hij een zevende toe, eenheid (unity): het gevoel van “wij”, van bij dezelfde groep horen.\n\nWederkerigheid is de sterke neiging om terug te geven wat je krijgt. Commitment en consistentie: wie iets in het openbaar heeft gezegd, handelt er meestal naar. Vraag een toezegging dus in het teamoverleg, waar anderen meeluisteren.',
           ],
@@ -579,6 +581,7 @@ export default {
         {
           id: 'map',
           title: 'Eerst in kaart brengen',
+          model: { id: 'pm.lead.influence.map', after: 0 },
           teach: [
             'Eerst in kaart brengen, dan bewegen. Een stakeholderkaart zet iedereen op twee assen: invloed op je project, van laag naar hoog, en houding, van tegen tot voor. Tien tot vijftien namen is normaal voor één project.\n\nWin eerst degene met veel invloed die nog neutraal is en naar wie anderen luisteren: vaak een gerespecteerde ploegleider, niet de hoogste in rang. Houd je sponsor, de senior manager die het project liet starten en erachter staat, achter de hand: elke keer dat je hem inzet, kost dat goodwill.',
           ],
@@ -797,6 +800,7 @@ export default {
         {
           id: 'rings',
           title: 'Een coalitie in ringen',
+          model: { id: 'pm.lead.coalition.rings', after: 0 },
           teach: [
             'Een coalitie is een groep mensen die samen achter de verandering staan, zodat die niet aan jou of aan één sponsor hangt. Bouw hem in ringen: eerst twee of drie gerespecteerde mensen die het plan mee vormgeven, dan hun netwerken.\n\nJohn Kotter noemt de versie aan de top een leidende coalitie (guiding coalition). Hier gaat het om het mensenwerk: wie doet mee, in welke volgorde, en wat levert het elk op.',
           ],
@@ -1034,6 +1038,7 @@ export default {
         {
           id: 'sbi',
           title: 'Situatie, gedrag, impact',
+          model: { id: 'pm.lead.feedback.sbi', after: 0 },
           teach: [
             'SBI is een opbouw voor feedback van het Center for Creative Leadership: Situatie, Gedrag (Behaviour), Impact.\n\nSituatie: wanneer en waar. Gedrag: waarneembaar gedrag, dus wat een camera had opgenomen, zonder interpretatie. Impact: het effect op jou, het team of het resultaat.\n\nDaarna een vraag. “In de workshop van gisteren (S) zat je het grootste deel van het tweede uur op je telefoon (G). Twee operators zeiden daarna niks meer, omdat ze dachten dat het al besloten was (I). Wat speelde er?”',
           ],
@@ -1297,6 +1302,7 @@ export default {
         {
           id: 'quadrants',
           title: 'De vier vakken',
+          model: { id: 'pm.lead.candor.quadrants', after: 0 },
           teach: [
             'De andere drie vakken. Botte agressie (obnoxious aggression): uitdagen zonder betrokkenheid, het brute “dit is waardeloos”. Ruïneuze empathie (ruinous empathy): betrokken zonder uit te dagen, zodat iemand nooit hoort wat hem tegenhoudt. Manipulatieve onoprechtheid (manipulative insincerity): geen van beide, zoals iemand in zijn gezicht prijzen en achter zijn rug bekritiseren.\n\nScott zegt dat de meeste mensen falen door ruïneuze empathie, niet door agressie. Junioren die aardig gevonden willen worden, en nieuwe teamcaptains, hebben er extra last van.',
           ],
@@ -1545,6 +1551,7 @@ export default {
         {
           id: 'three',
           title: 'Drie gesprekken in één',
+          model: { id: 'pm.lead.difficult.three', after: 0 },
           teach: [
             'Elk moeilijk gesprek is drie gesprekken tegelijk (Stone, Patton en Heen, Difficult Conversations, 1999).\n\nHet gesprek over wat er gebeurde: de feiten, wie gelijk heeft. Het gevoelsgesprek: boosheid, schaamte, gekwetstheid. Het identiteitsgesprek: wat zegt dit over mij? Ben ik competent? Word ik serieus genomen?\n\nOnder druk praat het identiteitsgesprek het hardst, zeker als je de jongste in de kamer bent. Je merkt het aan jezelf als de drang om gelijk te krijgen.',
           ],
@@ -1786,6 +1793,7 @@ export default {
         {
           id: 'three',
           title: 'Drie triggers',
+          model: { id: 'pm.lead.triggers.three', after: 0 },
           teach: [
             'Douglas Stone en Sheila Heen, twee van de auteurs van Difficult Conversations, schreven Thanks for the Feedback (2014) over de kant van de ontvanger. Hun stelling: de ontvanger, niet de gever, bepaalt of feedback tot verandering leidt.\n\nZe noemen drie triggers die het blokkeren. De waarheidstrigger (truth trigger): “dat klopt niet”. De relatietrigger (relationship trigger): “wie ben jij om mij dat te vertellen?” De identiteitstrigger (identity trigger): “dit betekent dat ik slecht ben in mijn werk”. Elk ervan laat je discussiëren in plaats van leren.',
           ],
@@ -2051,6 +2059,7 @@ export default {
         {
           id: 'pies',
           title: 'PIES: parafraseren en doorvragen',
+          model: { id: 'pm.lead.listen.pies', after: 0 },
           teach: [
             'Parafraseren: zeg de inhoud in je eigen woorden. Inquiry: vraag één laag dieper door. Experience: deel je eigen ervaring alleen als het de ander helpt. Silence: laat stilte werken.\n\nOnder druk schiet je meteen in verdedigen of oplossen. De regel: eerst reflecteren of parafraseren, dan vragen, dan pas antwoorden. Reflecteren: “Dat klinkt frustrerend.” Parafraseren: “Dus die formulieren kostten meer tijd dan de verandering opleverde.” Wie het project aanvalt, heeft er meestal een zorg onder: werkdruk, schuld, controle kwijtraken.',
           ],
@@ -2283,6 +2292,7 @@ export default {
         {
           id: 'shape',
           title: 'Een kata en vier stappen',
+          model: { id: 'pm.lead.kata.shape', after: 0 },
           teach: [
             'Toyota Kata is een manier om verbeteren een dagelijkse gewoonte te maken, beschreven door Mike Rother in Toyota Kata (2009) op basis van zijn onderzoek naar hoe managers bij Toyota mensen ontwikkelen. Een kata is een kleine routine die je oefent tot hij automatisch gaat, zoals in vechtsporten.\n\nDe verbeterkata (improvement kata) heeft vier stappen: begrijp de richting of uitdaging (challenge); breng de huidige toestand in beeld; stel de volgende doeltoestand; experimenteer ernaartoe, stap voor stap. De coachingskata (coaching kata) is hoe een coach iemand dat leert.',
           ],
@@ -2333,6 +2343,7 @@ export default {
         {
           id: 'roles',
           title: 'Terugblik en rollen',
+          model: { id: 'pm.lead.kata.roles', after: 0 },
           teach: [
             'Tussen vraag 2 en 3 laat de coach de leerling terugkijken op de vorige stap: wat was je plan, wat verwachtte je, wat gebeurde er echt, wat heb je geleerd?\n\nRollen. De leerling is eigenaar van het proces en het denken. De coach is eigenaar van de voortgang van de leerling, vraagt, en deelt geen antwoorden uit. Zit de leerling vast, dan stelt de coach een kleinere vraag of stelt voor te gaan kijken. De formulering van de vragen verschilt per bron een beetje; de opbouw is hetzelfde.',
           ],
@@ -2819,6 +2830,7 @@ export default {
         {
           id: 'styles',
           title: 'Vier stijlen',
+          model: { id: 'pm.lead.situational.styles', after: 0 },
           teach: [
             'Coachen is niet altijd de juiste stijl. Situationeel leiderschap (Situational Leadership), van Paul Hersey en Ken Blanchard (eind jaren zestig), zegt dat je stijl moet passen bij het ontwikkelniveau (development level) van de persoon voor deze taak: hoe bekwaam en hoe gemotiveerd hij is.\n\nVier stijlen: instrueren (directing: duidelijke opdrachten, dicht op de opvolging), coachen (nog steeds sturen, maar uitleggen en vragen), steunen (supporting: helpen besluiten, minder sturing) en delegeren (het overdragen). Blanchards latere versie, SLII, loopt van “enthousiaste beginner” tot “zelfstandige presteerder”.',
           ],
@@ -2852,6 +2864,7 @@ export default {
         {
           id: 'grow',
           title: 'GROW voor losse vragen',
+          model: { id: 'pm.lead.situational.grow', after: 0 },
           teach: [
             'GROW, bekend gemaakt door John Whitmore in Coaching for Performance (1992), is een algemeen coachingsgesprek: Goal (wat wil je?), Reality (wat gebeurt er nu?), Options (wat zou je kunnen doen?), Will of way forward (wat ga je doen, en wanneer?).\n\nGROW past bij losse vragen, zoals een collega die vastzit op een klantkwestie; Toyota Kata past bij dagelijks oefenen op één proces. Beide rusten op dezelfde gewoonte: de ander doet het denkwerk.',
           ],
@@ -3334,6 +3347,7 @@ export default {
         {
           id: 'five',
           title: 'De vijf fasen van Tuckman',
+          model: { id: 'pm.lead.stages.five', after: 0 },
           teach: [
             'Bruce Tuckman bekeek in 1965 onderzoek naar kleine groepen en stelde vier fasen voor: forming, storming, norming, performing. In 1977 voegde hij er met Mary Ann Jensen een vijfde aan toe: adjourning.\n\nForming: beleefd, onzeker, kijken naar de leider. Storming: onenigheid over doelen, rollen en aanpak. Norming: het team spreekt af hoe het werkt. Performing: het team doet het werk, grotendeels zelfstandig. Adjourning: het team stopt, en mensen hebben een goede afsluiting nodig.',
           ],
@@ -3587,6 +3601,7 @@ export default {
         {
           id: 'pyramid',
           title: 'De piramide van Lencioni',
+          model: { id: 'pm.lead.teams.pyramid', after: 0 },
           teach: [
             'Een veelgebruikt model komt uit The Five Dysfunctions of a Team (2002) van Patrick Lencioni. Vertrouwen maakt gezond conflict mogelijk; conflict maakt echt commitment mogelijk; commitment maakt aanspreken en resultaat mogelijk.\n\nVertrouwen betekent hier: “ik weet het niet” of “dat deed ik fout” kunnen zeggen zonder dat je ervoor betaalt. Commitment betekent achter een besluit gaan staan, ook als je ertegen was. Aanspreken (accountability) betekent dat teamleden elkaar op afspraken aanspreken, in plaats van dat aan de baas over te laten.',
           ],
@@ -3864,6 +3879,7 @@ export default {
         {
           id: 'zones',
           title: 'Veiligheid en normen',
+          model: { id: 'pm.lead.safety.zones', after: 0 },
           teach: [
             'Psychologische veiligheid, zoals Amy Edmondson het bedoelt, is niet aardig doen. Het is het vertrouwen dat je een vraag, een fout of een zorg kunt uitspreken zonder gestraft of vernederd te worden. In The Fearless Organization (2018) zet ze het naast normen (standards): hoe veeleisend de doelen zijn.\n\nWeinig veiligheid, lage normen: de apathiezone (apathy zone). Veel veiligheid, lage normen: de comfortzone (comfort zone). Weinig veiligheid, hoge normen: de angstzone (anxiety zone). Allebei hoog: de leerzone (learning zone), waar mensen hun grenzen opzoeken en zeggen wat ze zien.',
           ],

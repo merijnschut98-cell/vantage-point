@@ -22,6 +22,7 @@ export default {
         {
           id: 'sources',
           title: 'Five sources of power',
+          model: { id: 'pm.lead.power.sources', after: 0 },
           teach: [
             'Power, in plain words, is the ability to get others to do something. The psychologists John French and Bertram Raven (1959) described five sources of power; Raven later added a sixth.\n\nPosition power comes with a role: legitimate power (the right to decide), reward power (bonuses, praise, good shifts) and coercive power (sanctions). Personal power comes from you: expert power (what you know) and referent power (people respect you and want to work with you). The sixth is information power: having facts others need.',
           ],
@@ -273,6 +274,7 @@ export default {
         {
           id: 'seven',
           title: 'Seven principles',
+          model: { id: 'pm.lead.persuade.seven', after: 0 },
           teach: [
             'Robert Cialdini’s Influence (1984) described six principles that make people say yes: reciprocity, commitment and consistency, social proof, authority, liking and scarcity. In Pre-Suasion (2016) he added a seventh, unity: the sense of “we”, of belonging to the same group.\n\nReciprocity is the strong habit of repaying what we receive. Commitment and consistency: once people have said something in public, they tend to act in line with it. So ask for a commitment in the team meeting, where others are listening.',
           ],
@@ -579,6 +581,7 @@ export default {
         {
           id: 'map',
           title: 'Map first, then move',
+          model: { id: 'pm.lead.influence.map', after: 0 },
           teach: [
             'Map before you move. A stakeholder map puts each person on two axes: influence on your project, low to high, and current stance, against to for. Ten to fifteen names is normal for one project.\n\nWin first the person with high influence who is still neutral and whom others listen to: often a respected shift lead, not the most senior. Keep your sponsor, the senior manager who commissioned the project and backs it, in reserve: every time you send them in, you spend goodwill.',
           ],
@@ -798,6 +801,7 @@ export default {
         {
           id: 'rings',
           title: 'A coalition in rings',
+          model: { id: 'pm.lead.coalition.rings', after: 0 },
           teach: [
             'A coalition is a group of people who back the change together, so it doesn’t hang on you or on one sponsor. Build it in rings: first two or three respected people who help shape the plan, then their networks.\n\nJohn Kotter calls the top-level version a guiding coalition; here the focus is the people work: who joins, in what order, and what each gets out of it.',
           ],
@@ -1034,6 +1038,7 @@ export default {
         {
           id: 'sbi',
           title: 'Situation, behaviour, impact',
+          model: { id: 'pm.lead.feedback.sbi', after: 0 },
           teach: [
             'SBI is a feedback structure from the Center for Creative Leadership: Situation, Behaviour, Impact.\n\nSituation: when and where. Behaviour: observable behaviour, meaning what a camera would have recorded, without interpretation. Impact: the effect on you, the team or the result.\n\nThen a question. “In yesterday’s workshop (S), you were on your phone for most of the second hour (B). Two operators stopped talking because they thought it was already decided (I). What was going on?”',
           ],
@@ -1297,6 +1302,7 @@ export default {
         {
           id: 'quadrants',
           title: 'The four boxes',
+          model: { id: 'pm.lead.candor.quadrants', after: 0 },
           teach: [
             'The other three boxes. Obnoxious aggression: challenging without caring, the brutal “this is rubbish”. Ruinous empathy: caring without challenging, so the person never hears what holds them back. Manipulative insincerity: neither, such as praising someone to their face and criticising them behind their back.\n\nScott says most people fail through ruinous empathy, not aggression. Juniors who want to be liked, and new team captains, are especially prone to it.',
           ],
@@ -1545,6 +1551,7 @@ export default {
         {
           id: 'three',
           title: 'Three conversations in one',
+          model: { id: 'pm.lead.difficult.three', after: 0 },
           teach: [
             'Every difficult conversation is three conversations at once (Stone, Patton and Heen, Difficult Conversations, 1999).\n\nThe “what happened” conversation: the facts, who’s right. The feelings conversation: anger, embarrassment, hurt. The identity conversation: what this says about me. Am I competent? Am I taken seriously?\n\nUnder pressure the identity conversation runs loudest, especially when you’re the youngest in the room. You notice it in yourself as the urge to prove you’re right.',
           ],
@@ -1786,6 +1793,7 @@ export default {
         {
           id: 'three',
           title: 'Three triggers',
+          model: { id: 'pm.lead.triggers.three', after: 0 },
           teach: [
             'Douglas Stone and Sheila Heen, two of the authors of Difficult Conversations, wrote Thanks for the Feedback (2014) about the receiving side. Their argument: the receiver, not the giver, decides whether feedback leads to change.\n\nThey name three triggers that block it. The truth trigger: “that’s wrong”. The relationship trigger: “who are you to tell me?” The identity trigger: “this means I’m bad at my job”. Each one makes you argue instead of learn.',
           ],
@@ -2051,6 +2059,7 @@ export default {
         {
           id: 'pies',
           title: 'PIES: paraphrasing and probing',
+          model: { id: 'pm.lead.listen.pies', after: 0 },
           teach: [
             'Paraphrasing: restate the content in your own words. Inquiry: dig one level deeper. Experience: share your own only when it helps them. Silence: let it work.\n\nUnder pressure you skip straight to defending or solving. The rule: reflect or paraphrase first, then ask, then answer. Reflecting: “That sounds frustrating.” Paraphrasing: “So the forms took more time than the change saved.” When someone attacks the project, there’s usually a worry underneath: workload, blame, losing control.',
           ],
@@ -2284,6 +2293,7 @@ export default {
         {
           id: 'shape',
           title: 'A kata and four steps',
+          model: { id: 'pm.lead.kata.shape', after: 0 },
           teach: [
             'Toyota Kata is a way of making improvement a daily habit, described by Mike Rother in Toyota Kata (2009) from his research into how Toyota managers develop people. A kata is a small routine you practise until it becomes automatic, as in martial arts.\n\nThe improvement kata has four steps: understand the direction or challenge; grasp the current condition; set the next target condition; experiment towards it, step by step. The coaching kata is how a coach teaches someone to do that.',
           ],
@@ -2334,6 +2344,7 @@ export default {
         {
           id: 'roles',
           title: 'Looking back and roles',
+          model: { id: 'pm.lead.kata.roles', after: 0 },
           teach: [
             'Between questions 2 and 3, the coach has the learner reflect on the last step: what did you plan, what did you expect, what actually happened, what did you learn?\n\nRoles. The learner owns the process and the thinking. The coach owns the learner’s progress, asks, and doesn’t hand out answers. If the learner is stuck, the coach asks a smaller question or suggests going to look. The wording of the questions varies slightly between sources; the structure is the same.',
           ],
@@ -2819,6 +2830,7 @@ export default {
         {
           id: 'styles',
           title: 'Four styles',
+          model: { id: 'pm.lead.situational.styles', after: 0 },
           teach: [
             'Coaching is not always the right style. Situational Leadership, from Paul Hersey and Ken Blanchard (late 1960s), says your style should fit the person’s development level for this task: how competent and how committed they are.\n\nFour styles: directing (clear instructions, close follow-up), coaching (still directing, but explaining and asking), supporting (helping them decide, less direction) and delegating (handing it over). Blanchard’s later version, SLII, uses levels from “enthusiastic beginner” to “self-reliant achiever”.',
           ],
@@ -2852,6 +2864,7 @@ export default {
         {
           id: 'grow',
           title: 'GROW for loose questions',
+          model: { id: 'pm.lead.situational.grow', after: 0 },
           teach: [
             'GROW, popularised by John Whitmore in Coaching for Performance (1992), is a general coaching conversation: Goal (what do you want?), Reality (what is happening now?), Options (what could you do?), Will or way forward (what will you do, and by when?).\n\nGROW fits one-off questions, such as a colleague stuck on a client issue; Toyota Kata fits daily practice on one process. Both rest on the same habit: the other person does the thinking.',
           ],
@@ -3334,6 +3347,7 @@ export default {
         {
           id: 'five',
           title: 'Tuckman’s five stages',
+          model: { id: 'pm.lead.stages.five', after: 0 },
           teach: [
             'Bruce Tuckman reviewed studies of small groups in 1965 and proposed four stages: forming, storming, norming, performing. In 1977, with Mary Ann Jensen, he added a fifth: adjourning.\n\nForming: polite, unsure, looking to the leader. Storming: disagreement about goals, roles and methods. Norming: the team agrees how it works. Performing: the team gets on with the work, largely on its own. Adjourning: the team ends, and people need a proper close.',
           ],
@@ -3588,6 +3602,7 @@ export default {
         {
           id: 'pyramid',
           title: 'Lencioni’s pyramid',
+          model: { id: 'pm.lead.teams.pyramid', after: 0 },
           teach: [
             'A widely used model comes from Patrick Lencioni’s The Five Dysfunctions of a Team (2002). Trust makes healthy conflict possible; conflict makes real commitment possible; commitment makes accountability and results possible.\n\nTrust here means saying “I don’t know” or “I got that wrong” without paying for it. Commitment means backing a decision, even one you argued against. Accountability means team members hold each other to what was agreed, instead of leaving that to the boss.',
           ],
@@ -3866,6 +3881,7 @@ export default {
         {
           id: 'zones',
           title: 'Safety and standards',
+          model: { id: 'pm.lead.safety.zones', after: 0 },
           teach: [
             'Psychological safety, as Amy Edmondson uses it, is not being nice. It is the belief that you can speak up with a question, a mistake or a concern without being punished or humiliated. In The Fearless Organization (2018) she pairs it with standards: how demanding the goals are.\n\nLow safety, low standards: the apathy zone. High safety, low standards: the comfort zone. Low safety, high standards: the anxiety zone. Both high: the learning zone, where people stretch and say what they see.',
           ],
