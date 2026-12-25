@@ -16,7 +16,7 @@ export default {
             'The number of people who attended the session',
           ],
           answer: 'How people do the task on the job a week later',
-          why: 'What people do on the job counts. Satisfaction, a test straight after the session and attendance say little about it.',
+          why: 'Training is there to change how the work is done. You only see that when people do the task themselves again, without a trainer beside them. A test shows that they know it, a smiley that it was a nice day.',
         },
       ],
       parts: [
@@ -104,7 +104,7 @@ export default {
             'On the job: show, do together, let them do it, check',
           ],
           answer: 'On the job: show, do together, let them do it, check',
-          why: 'A skill needs practice on the real equipment, with feedback. The classroom is good for the why, not for the doing.',
+          why: 'You learn a changeover with your hands. The operator first sees it, then does it himself, and you correct him at once if it goes wrong. From slides or an email he knows how it is done, but he can’t do it yet.',
         },
         {
           q: 'A week after the training you watch the changeover: eight of the twelve operators skip the same step. What does that point to most?',
@@ -557,7 +557,7 @@ export default {
           why: 'Between L and U lie the pace and the solving of problems. Between U and O lies the explaining: someone can work fast and well and still not be able to teach it to another. So the board shows you who can train a new colleague.',
         },
         {
-          q: 'A cell keeps a board showing who can do which station (the skills matrix). Only Kees can do station 4 on his own, and he is on holiday. You want this never to happen again. Select all that apply.',
+          q: 'A cell keeps a board showing who can do which station (the skills matrix). Only Kees can do station 4 on his own, and he is on holiday. You want this never to happen again. What helps? Select all that apply.',
           kind: 'all',
           options: [
             'Kees teaches two other operators the work step by step',
@@ -614,7 +614,7 @@ export default {
       title: 'Keeping the standard alive',
       pre: [
         {
-          q: 'An operator has found a faster way to set up a mould and already does it that way in their own shift. What is the best reaction?',
+          q: 'An instruction sheet says how all shifts set up a mould. An operator has found a faster way and already does it that way in their own shift. What is the best reaction?',
           options: [
             'The shift lead asks them to go back to the sheet until management decides',
             'Test it with a measurement, adapt the sheet if it works and train the shifts',
@@ -1144,7 +1144,7 @@ export default {
           why: 'Open resistance is the quickest to work with: you know what someone thinks and can talk about it. With the other two it looks as if people agree. Passive is doing nothing, hidden is quietly keeping to the old way. You notice that once you go and look at the work.',
         },
         {
-          q: 'A setter really loses their Saturday overtime pay because of the new planning board and is angry. Select all the good reactions.',
+          q: 'A setter really loses their Saturday overtime pay because of the new planning board and is angry. You want to keep their trust. What do you do? Select all that apply.',
           kind: 'all',
           options: [
             'Say it is true and why you still think it is right',
@@ -1303,7 +1303,7 @@ export default {
             'Let them decide for themselves what to say; they know their planners better',
           ],
           answer: 'Answer their own questions and give three key messages and expected questions',
-          why: 'They can only explain what they understand and support themselves. A thick plan or a steering group visit gives background, but no words for Monday.',
+          why: 'On Monday the planners won’t ask about the project plan, but whether they have to work longer. If the team leader knows the answer to that, he stands firm. If you let him make something up, every shift hears a different story.',
         },
         {
           q: 'Three weeks ago planners heard about a new rule from their team leaders. You want to know whether the message reached the planners. How do you check?',
@@ -1679,7 +1679,7 @@ export default {
             'Short weekly checks by the supervisor and a monthly KPI review',
           ],
           answer: 'Short weekly checks by the supervisor and a monthly KPI review',
-          why: 'Often a little attention catches drift before it becomes a habit. One big audit a year comes too late; a report or poster keeps nothing moving.',
+          why: 'If the manager asks about it every week, he notices when someone goes back to the old way, and then it is still small. A yearly audit only sees it after months. A report or poster asks nobody anything.',
         },
       ],
       practice: [
@@ -2575,7 +2575,7 @@ export default {
             'So that the controller can include the saving in their own budget',
           ],
           answer: 'So that the figure is credible when someone in the steering group probes',
-          why: 'A figure that the finance side has approved survives critical questions; a figure from your own spreadsheet becomes a discussion about assumptions.',
+          why: 'If someone asks where the amount comes from, the controller can say that it is right. If it is only in your own spreadsheet, the whole meeting is about your assumptions.',
         },
         {
           q: 'Thanks to an improvement (a kaizen) two operators are no longer needed on a line. The controller wants the saving to become real money. What do you do with the two if you work the Lean way?',

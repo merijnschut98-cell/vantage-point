@@ -919,10 +919,10 @@ export default {
           why: 'Met alleen de orderinvoer is het doel niet haalbaar, dus is een wijziging terecht: de kredietcontrole moet in de scope. Dat vraag je vooraf aan de stuurgroep, met een nieuwe planning. Meer weken voor de invoer veranderen niets aan het wachten. Het ernaast doen, of ruilen met iemand die niet beslist, laat de scope ongemerkt schuiven.',
         },
         {
-          q: 'Een afdelingshoofd bij de klant vraagt om een flinke uitbreiding van het project. Wie neemt het besluit?',
+          q: 'Een afdelingshoofd bij de klant wil je project flink uitbreiden. Dat kost extra tijd en geld. Wie neemt het besluit?',
           options: ['De consultant, want hij kent de planning het best', 'Het afdelingshoofd, want hij weet wat zijn afdeling nodig heeft', 'De sponsor, die tijd, kosten en doel tegen elkaar afweegt', 'Het team, want het team moet het extra werk doen'],
           answer: 'De sponsor, die tijd, kosten en doel tegen elkaar afweegt',
-          why: 'Scope moet je afwegen tegen tijd, kosten en doel, en dat is aan de sponsor. Niet aan jou, en niet aan wie het vraagt.',
+          why: 'De sponsor betaalt en weet waar het project voor bedoeld is. Hij kan zeggen of het extra werk een latere einddatum waard is. Het afdelingshoofd kijkt vooral naar zijn eigen afdeling, en jij rekent uit wat het kost.',
         },
         {
           q: 'Een klant vraagt of je ook lijn 4 aanpakt. Dat hoort niet bij het project. Je antwoordt: “Dat kan, en dit kost het aan tijd en geld.” Wat bereik je daarmee?',
@@ -1595,13 +1595,13 @@ export default {
           hint: 'Stel dat je de notulen een maand later leest. Welk deel zoek je dan op?',
           options: ['Wie wat zei, zodat later te herleiden is hoe het besluit viel', 'De slides en de cijfers die in het overleg zijn getoond', 'De besluiten en de acties, met een eigenaar en een datum erbij', 'De agenda van het volgende overleg met de voorbereiding per persoon'],
           answer: 'De besluiten en de acties, met een eigenaar en een datum erbij',
-          why: 'Een kort verslag met besluiten en acties met eigenaar en datum wordt gelezen en uitgevoerd. Een volledig verslag van wie wat zei is te lang om te lezen.',
+          why: 'Morgen wil iedereen maar één ding weten: wat is er besloten en wat moet ik doen? Staat dat in vijf regels, dan leest men het. In een verslag van wie wat zei, zoekt niemand dat terug.',
         },
         {
           q: 'Je hebt voor de stuurgroep drie informatiepunten en één besluit. Waar horen de informatiepunten thuis?',
           options: ['Als warming-up aan het begin van de stuurgroep, zodat iedereen is bijgepraat', 'In een schriftelijke update, zodat de vergadertijd naar het besluit gaat', 'In de rondvraag aan het eind, als er nog tijd is', 'In de stand-up van het team, waar ze het snelst gehoord worden'],
           answer: 'In een schriftelijke update, zodat de vergadertijd naar het besluit gaat',
-          why: 'Overlegtijd is voor bespreken en besluiten; lezen kan iedereen alleen. De rondvraag of een stand-up geeft de punten geen plek waar ze iets opleveren.',
+          why: 'Lezen kan iedereen vooraf, op zijn eigen moment. Samen aan tafel zitten heb je nodig voor het besluit, want daar moet je over praten. Bewaar je de punten voor het eind, dan is de tijd vaak op.',
         },
         {
           q: 'De sponsor zegt de stuurgroep voor de tweede keer af. Wat doe je?',
@@ -1614,7 +1614,7 @@ export default {
           hint: 'Stel je het team voor, staand bij het bord. Wat kunnen ze daar even snel regelen?',
           options: ['Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert', 'De planning voor de komende maanden uitgebreid bespreken met het hele projectteam', 'De sponsor informeren over de status en de gevraagde besluiten', 'De prioriteiten van het team herzien en de taken opnieuw verdelen'],
           answer: 'Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert',
-          why: 'Kort en vaak, zodat blokkades binnen dagen boven komen in plaats van binnen weken. Planning en besluiten horen in het weekoverleg en de stuurgroep.',
+          why: 'Zegt iemand maandag dat hij op een sleutel wacht, dan heeft hij die dinsdag. Hoor je het pas in de stuurgroep, dan ligt het werk al weken stil. Plannen en besluiten kost meer tijd en hoort in een ander overleg.',
         },
       ],
       practice: [
@@ -1681,7 +1681,7 @@ export default {
           q: 'Een onderhoudsengineer bij de klant mist voor de tweede keer een deadline in jouw project. Waar denk je eerst aan?',
           options: ['Aan zijn motivatie, want de eerste keer was al een waarschuwing', 'Aan zijn capaciteit: zijn gewone werk krijgt waarschijnlijk voorrang', 'Aan zijn vaardigheden, want hij snapt de taak misschien niet', 'Aan een gesprek met zijn leidinggevende, voordat je hem iets vraagt'],
           answer: 'Aan zijn capaciteit: zijn gewone werk krijgt waarschijnlijk voorrang',
-          why: 'Mensen bij de klant doen projecten naast hun baan; als het druk wordt, verliest het project. Ga eerst uit van capaciteit, niet van houding.',
+          why: 'Het project komt boven op zijn gewone werk. Valt er een machine uit, dan gaat die voor. Vraag dus eerst hoe vol zijn week zit. Denk je meteen aan motivatie, dan doe je hem misschien onrecht.',
         },
       ],
       parts: [
@@ -1754,13 +1754,13 @@ export default {
           hint: 'Denk aan wanneer je zelf een belofte het moeilijkst kunt laten vallen.',
           options: ['Een kleine, concrete taak die hij zelf hardop in het overleg noemt', 'Een mail met de afspraak, met zijn leidinggevende in de cc', 'Een grote taak met een ruime deadline, zodat hij tijd genoeg heeft', 'Een toezegging per telefoon, die je later in het verslag opneemt'],
           answer: 'Een kleine, concrete taak die hij zelf hardop in het overleg noemt',
-          why: 'Mensen houden zich aan concrete beloftes die ze zelf in het openbaar deden. Een mail van jou of een grote taak met een verre deadline maakt de belofte niet van hem.',
+          why: 'Wat je zelf hardop zegt waar collega’s bij zijn, wil je ook waarmaken. En aan iets kleins begin je makkelijker. Bij een grote taak met veel tijd denkt hij: dat komt nog wel.',
         },
         {
           q: 'Een teamlid komt drie weken niet aan het project toe omdat zijn gewone werk voorgaat. Je wilt zijn leidinggevende om vier uur per week vragen. Wat doe je eerst?',
           options: ['Meteen naar de leidinggevende, de uren waren tenslotte afgesproken', 'Een mail naar de leidinggevende sturen met het teamlid in de cc', 'Wachten tot de volgende stuurgroep en het daar aankaarten', 'Het teamlid vertellen dat je dit gaat doen, en waarom'],
           answer: 'Het teamlid vertellen dat je dit gaat doen, en waarom',
-          why: 'Om iemand heen gaan sloopt vertrouwen; het hem eerst vertellen houdt het heel. De mail met cc of de stuurgroep komen daarna.',
+          why: 'Hoort hij via zijn baas dat jij uren hebt gevraagd, dan lijkt het alsof je over hem klaagt. Vertel je het hem eerst, dan kan hij zelf zeggen hoe druk het is, en staan jullie aan dezelfde kant.',
         },
         {
           q: 'Een planner heeft de storingslijst opgeleverd. Hoe zorg je dat zijn bijdrage zichtbaar wordt voor de senior mensen?',
@@ -1927,7 +1927,7 @@ export default {
           q: 'Twee teamleden botsen in het weekoverleg over wie voorrang krijgt op lijn 1; allebei hebben goede argumenten. Wat doe je als eerste?',
           options: ['Het overleg voortzetten en beide kanten laten uitpraten tot ze een lijn vinden', 'De kant kiezen met de sterkste argumenten, anders blijft het bij praten', 'Het overleg stoppen en met ieder van hen apart praten over wat hij nodig heeft', 'De sponsor vragen om de voorrang voor beide teamleden te bepalen'],
           answer: 'Het overleg stoppen en met ieder van hen apart praten over wat hij nodig heeft',
-          why: 'Eerst luister je apart naar beide kanten en kies je geen kant, ook niet als een van de twee gelijk heeft. Daarna breng je de belangen samen op tafel.',
+          why: 'In de groep wil geen van beiden als eerste toegeven. Apart vertellen ze wat er echt achter zit, zoals een klant die vrijdag komt. Daarna breng je ze weer bij elkaar. Kies je nu een kant, dan ben je de ander kwijt.',
         },
         {
           kind: 'best',
@@ -2002,7 +2002,7 @@ export default {
           q: 'Een projectteam groeit van 4 naar 8 mensen. Hoeveel groter wordt het aantal mogelijke communicatielijnen tussen twee mensen?',
           options: ['Het verdubbelt, net als het aantal mensen in het team', 'Het wordt bijna drie keer zo groot', 'Het wordt bijna vijf keer zo groot', 'Het blijft ongeveer gelijk, de mensen werken immers samen'],
           answer: 'Het wordt bijna vijf keer zo groot',
-          why: 'Bij 4 mensen zijn er 6 paren, bij 8 mensen 28. Het aantal lijnen groeit veel sneller dan het team.',
+          why: 'Bij 4 mensen zijn er 6 tweetallen, bij 8 mensen 28. Ieder nieuw teamlid kan met alle anderen praten, dus het aantal lijnen groeit veel sneller dan het team.',
         },
       ],
       parts: [
@@ -2086,7 +2086,7 @@ export default {
           options: ['6 persoonsuren', '18 persoonsuren', '192 persoonsuren', '144 persoonsuren'],
           answer: '144 persoonsuren',
           hint: 'Tel de mensen, de duur in uren en het aantal weken mee.',
-          why: '8 × 0,75 = 6 persoonsuren per week; 6 × 24 = 144 persoonsuren.',
+          why: '8 mensen maal 0,75 uur is 6 persoonsuren per week. Maal 24 weken is dat 144: bijna vier werkweken van één persoon. Vraag je dus af of iedereen er elke week bij moet zijn.',
         },
         {
           q: 'Je programma heeft drie werkstromen en het leidersoverleg duurt 90 minuten met de details van elke stroom. Waar moet het wekelijkse overleg van de werkstroomleiders vooral over gaan?',
@@ -2125,7 +2125,7 @@ export default {
             ['Stuurgroep', 'De sponsor en de senior managers'],
             ['Schriftelijke update', 'De overige betrokkenen, per mail'],
           ],
-          why: 'Elk niveau krijgt een eigen overleg, zodat niet iedereen bij alles zit.',
+          why: 'Zo zit iedereen alleen bij het overleg waar hij iets aan heeft. De leiders van de werkstromen geven door wat de anderen moeten weten. Wie alleen op de hoogte wil blijven, leest de update.',
         },
         {
           q: 'In een programma wachten de werkstromen (deelprojecten) op elkaars werk. Die afhankelijkheden houd je bij op één bord. Wat hoort erop? Kies alle juiste antwoorden.',
@@ -2219,7 +2219,7 @@ export default {
           q: 'De leverancier van de sensoren laat weten dat de levering twee weken later komt. Is dat een risico of een issue?',
           options: ['Een risico, want de planning kan het misschien nog opvangen', 'Een issue, want het gebeurt nu en vraagt actie', 'Een wijzigingsverzoek, want de planning moet nu veranderen', 'Een risico, zolang de leverancier de vertraging nog kan terugdraaien'],
           answer: 'Een issue, want het gebeurt nu en vraagt actie',
-          why: 'Een risico kan gebeuren; een issue is al gebeurd of gebeurt nu. Deze vertraging is een feit.',
+          why: 'De vertraging staat vast, dus je hoeft niet meer na te denken over de kans. Nu moet iemand bedenken hoe het project twee weken zonder sensoren verder kan. Misschien volgt daar later een wijzigingsverzoek uit.',
         },
       ],
       parts: [
@@ -2305,7 +2305,7 @@ export default {
           q: 'Een issue over verkeerde cijfers van een vulmachine moet een eigenaar krijgen. Wie wordt dat?',
           options: ['Het projectteam, want iedereen in het team heeft er last van', 'De afdeling IT, want zij beheert de systemen', 'De consultant, want hij houdt de log bij', 'Eén persoon met naam, zoals de chef technische dienst'],
           answer: 'Eén persoon met naam, zoals de chef technische dienst',
-          why: 'Een issue heeft één eigenaar met een naam; als het hele team eigenaar is, is niemand het. Wie de log bijhoudt is niet automatisch eigenaar.',
+          why: 'Vraag je volgende week hoe het ervoor staat, dan moet er één iemand antwoord geven. Bij “het team” of “IT” denkt ieder dat een ander het doet. De eigenaar hoeft het niet zelf op te lossen, maar zorgt wel dat het gebeurt.',
         },
         {
           q: 'De issuelog heeft 50 regels: 20 zijn gesloten en 30 staan open. Van de open issues zijn er 18 over hun datum. Welk percentage van de open issues is over de datum?',
@@ -2483,7 +2483,7 @@ export default {
           q: 'Je zet in een besluitnotitie: “Als er op de 15e geen besluit is, gaan we door met optie A.” Waarvoor dient dit?',
           options: ['Het maakt zichtbaar wat er gebeurt als niemand voor de deadline beslist', 'Het vervangt een besluit van de sponsor, zodat die niets meer hoeft te doen', 'Het houdt de notitie korter, omdat de andere opties dan wegvallen', 'Het legt vast wie verantwoordelijk is als optie A verkeerd uitpakt'],
           answer: 'Het maakt zichtbaar wat er gebeurt als niemand voor de deadline beslist',
-          why: 'Een standaardoptie houdt het project in beweging en maakt uitstel zichtbaar. Ze vervangt het besluit niet en wijst geen schuldige aan.',
+          why: 'Zegt niemand iets, dan staat het project niet stil. En wie optie A niet wil, weet dat hij vóór de 15e moet reageren. De sponsor kan nog steeds iets anders kiezen.',
         },
         {
           q: 'Welk besluit neem je het best snel en zo laag mogelijk in de organisatie?',
@@ -2494,7 +2494,7 @@ export default {
             'Een besluit met grote gevolgen voor de planning van het project',
           ],
           answer: 'Een tweerichtingsdeur: een besluit dat je makkelijk ongedaan kunt maken',
-          why: 'Bij een omkeerbaar besluit kost een vergissing weinig, dus snelheid wint. Moeilijk terug te draaien besluiten verdienen meer zorg.',
+          why: 'Een andere indeling van het bord draai je morgen weer terug. Daar hoeft geen directeur voor na te denken. Neem de tijd voor besluiten waar je niet meer van terugkomt, zoals een machine bestellen.',
         },
       ],
       practice: [
