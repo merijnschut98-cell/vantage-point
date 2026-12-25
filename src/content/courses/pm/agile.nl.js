@@ -327,14 +327,14 @@ export default {
       said: 'Wat engineers zeggen: “Die velden kunnen we er altijd nog bij bouwen. Laten we eerst kijken wat ze echt gebruiken.”',
       recall: [
         {
-          q: 'Wat is volgens het Agile Manifesto de belangrijkste maat voor voortgang?',
+          q: '“We zijn op 80%”, zegt een softwareteam al twee maanden. Jij wilt weten hoe ver het echt is. Waar let je volgens het Agile Manifesto vooral op?',
           options: [
             'Het aantal uren dat het team werkt',
             'Het percentage gereed in het statusrapport',
-            'Werkende software',
+            'Software die je al kunt gebruiken en die werkt',
             'Het aantal geschreven regels code',
           ],
-          answer: 'Werkende software',
+          answer: 'Software die je al kunt gebruiken en die werkt',
           why: '“80% klaar” kun je maanden blijven zeggen. Laat je een scherm zien dat werkt, dan ziet iedereen hoe ver je bent, en hoor je meteen wat er nog niet klopt. Dit is het zevende van de twaalf principes.',
         },
         {
@@ -350,15 +350,15 @@ export default {
         },
         {
           lintOk: 'Schuld letterlijk als geld lezen dat doorschuift is de fout die deze begripsvraag test.',
-          q: 'Wat is technische schuld?',
+          q: 'Een programmeur zegt: “Dit scherm werkt, maar er zit veel technische schuld in.” Wat bedoelt hij?',
           hint: 'Wat zou in deze vergelijking de lening zijn en wat de rente?',
           options: [
-            'Geld dat IT een leverancier nog schuldig is voor software',
-            'Overuren die het team nog moet opnemen',
-            'Budgetoverschrijding die naar volgend jaar doorschuift',
-            'Snelle, rommelige oplossingen die later extra werk kosten',
+            'Er staat nog een rekening open bij de softwareleverancier',
+            'Het team maakte overuren die het nog moet opnemen',
+            'Het scherm werd duurder, en dat schuift door naar volgend jaar',
+            'Het is snel en rommelig gebouwd, en dat kost later extra werk',
           ],
-          answer: 'Snelle, rommelige oplossingen die later extra werk kosten',
+          answer: 'Het is snel en rommelig gebouwd, en dat kost later extra werk',
           why: 'Je bent nu snel klaar, maar bij elke volgende wijziging moet iemand eerst om de rommel heen werken. Dat lijkt op rente: hoe langer je wacht met opruimen, hoe meer je betaalt. Met echt geld van een leverancier heeft het niets te maken.',
         },
         {
@@ -3155,16 +3155,16 @@ export default {
           why: 'Van de 30 uur gaat 60% verloren, dus er blijft 40% over: 0,4 × 30 = 12 uur. Verdeeld over 4 projecten is dat 3 uur elk.',
         },
         {
-          q: 'Wat is een WIP-limiet?',
+          q: 'Boven de kolom Testen op een takenbord staat een 3: de WIP-limiet. Er hangen nu drie kaarten in. Wat betekent dat voor het team?',
           hint: 'Kijk wat elke optie telt, en over welke daarvan de afkorting gaat.',
           options: [
-            'Een afgesproken maximum aan items tegelijk in een stap',
-            'Een maximum aan werkuren per week',
-            'Een deadline waaraan een werkitem moet voldoen',
-            'Het aantal mensen dat in het team mag',
+            'Er mag pas een kaart bij als er een klaar is',
+            'Aan een kaart mag drie uur gewerkt worden',
+            'Een kaart moet binnen drie dagen klaar zijn',
+            'Er mogen drie mensen aan het testen zijn',
           ],
-          answer: 'Een afgesproken maximum aan items tegelijk in een stap',
-          why: 'Staat de stap vol, dan begin je niets nieuws. Dat maakt het bord een pullsysteem. Een limiet kan ook op het hele systeem staan in plaats van per stap.',
+          answer: 'Er mag pas een kaart bij als er een klaar is',
+          why: 'WIP is work in progress: werk dat loopt. De 3 telt kaarten, geen uren, dagen of mensen. Is de stap vol, dan help je eerst iets afmaken, en blijft er minder half werk liggen. Een limiet kan ook op het hele bord staan in plaats van per stap.',
         },
         {
           q: 'Een team spreekt af hoeveel kaarten er tegelijk in elke kolom van zijn bord mogen liggen (een WIP-limiet). De kolom “controle” zit vol. Jij bent net klaar met een ontwerp. Wat doe je?',

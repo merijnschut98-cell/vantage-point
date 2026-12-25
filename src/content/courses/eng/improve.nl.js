@@ -745,13 +745,13 @@ export default {
           why: "Machines van hetzelfde type kunnen dezelfde fout krijgen, dus die loop je na. Wat in de plannen en instructies staat, geldt ook voor nieuwe collega’s en nieuwe machines; wat je vertelt, is over een jaar vergeten. Zo’n risicolijst heet in fabrieken vaak een PFMEA.",
         },
         {
-          q: "Je controleert of een defect echt is opgelost. Welk begrip past bij elke situatie?",
+          q: "Je hebt een fout aangepakt en gaat na of hij echt weg is. Welk begrip past bij elke situatie?",
           kind: "match",
           pairs: [
-            ["Als je de oude situatie terugzet, komt het defect terug", "Aan/uit-verificatie"],
-            ["Geen defecten na een heel kleine serie", "Te weinig volume om te oordelen"],
-            ["De controle het dichtst bij de oorzaak ving het niet", "Weglekpunt"],
-            ["Dezelfde oorzaak kan op zustermachines zitten", "Read-across"],
+            ["Je zet de oude instelling terug en de fout komt weer terug", "Aan/uit-verificatie"],
+            ["Na de aanpassing zijn er tien stuks gemaakt, allemaal goed", "Te weinig stuks om te oordelen"],
+            ["De controle vlak na de machine had de fout moeten zien, maar liet hem door", "Weglekpunt"],
+            ["De machine ernaast kan dezelfde oorzaak hebben, dus daar kijk je ook", "Read-across"],
           ],
           why: "Kun je de fout laten terugkomen, dan heb je de oorzaak vrijwel zeker te pakken. Een kleine serie zonder fouten kan toeval zijn. Het weglekpunt is de controle die de fout had moeten zien. En read-across betekent: nagaan of andere machines hetzelfde risico hebben.",
         },

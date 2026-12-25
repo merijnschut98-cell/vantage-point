@@ -190,7 +190,7 @@ export default {
           why: 'Ieder overleg beantwoordt een andere vraag: wat gaan we doen, wat doe jij vandaag, mag dit, en hoe werken we samen? Stop je alles in één overleg, dan wint het dagelijkse werk en komt de samenwerking nooit aan bod.',
         },
         {
-          q: 'Welke kenmerken horen bij een werksessie? Kies alle juiste antwoorden.',
+          q: 'Je wilt met een team het nieuwe planproces op papier zetten en plant daarvoor een werksessie. Hoe ziet een goede werksessie eruit? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Ze draait vooral om voortgang melden aan de sponsor',
@@ -1243,7 +1243,7 @@ export default {
           why: 'Eerst zorg je dat iedereen weet waarom hij er zit, dan verzamel je breed, dan kies je en tot slot spreek je af wie wat doet. Elk deel heeft een eigen taak.',
         },
         {
-          q: 'Welke drie kenmerken horen bij een werksessie? Kies alle juiste antwoorden.',
+          q: 'Een collega noemt zijn weekoverleg een “workshop”. Welke drie dingen moeten kloppen voordat het echt een werksessie is? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Ze draait om het delen van de voortgang van de week',
@@ -2489,7 +2489,7 @@ export default {
           why: '1-2-4-All laat mensen eerst alleen en in kleine groepjes denken voordat de hele groep praat, in ongeveer twaalf minuten. De open ronde brengt de productieblokkade terug; een stemming verzamelt geen ideeën.',
         },
         {
-          q: 'Koppel elk onderdeel van het digitale bord aan wat het doet.',
+          q: 'Je begeleidt een groep op afstand, met een digitaal bord vol geeltjes. Wat doet elke functie van zo’n bord?',
           kind: 'match',
           pairs: [
             [
@@ -3259,7 +3259,7 @@ export default {
           why: 'Kies je de verkeerde vorm, dan mis je wat je zoekt. In een gesprek zie je niet hoe het werk loopt, en van kijken hoor je niet wat mensen dwarszit. Verander pas iets als je beide kent.',
         },
         {
-          q: 'Welke dingen horen bij een kaizen-event? Kies alle juiste antwoorden.',
+          q: 'Een plantmanager hoort dat er een kaizen-event komt en vraagt wat hij dan te zien krijgt. Wat hoort erbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Een team verbetert een paar dagen één gebied',

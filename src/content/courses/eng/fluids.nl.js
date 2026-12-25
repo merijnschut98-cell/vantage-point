@@ -113,17 +113,17 @@ export default {
           why: 'Een centrifugaalpomp geeft voor elke dunne vloeistof dezelfde opvoerhoogte; druk = dichtheid × g × opvoerhoogte, dus die stijgt mee met de dichtheid: 1.200 / 1.000 = 20% meer.',
         },
         {
-          q: 'Waarom warmt een dikke saus traag op in een buizenwarmtewisselaar?',
-          options: ['Hij stroomt rustig in laagjes en mengt weinig bij de wand', 'Een dikke saus heeft een lagere soortelijke warmte, dus hij warmt trager op', 'De stroming is te snel, waardoor de saus te kort in de buis blijft', 'De buiswand geleidt de warmte te slecht naar de saus'],
-          answer: 'Hij stroomt rustig in laagjes en mengt weinig bij de wand',
-          why: 'De saus bij de wand wordt warm, maar blijft daar hangen. De koude saus in het midden komt nauwelijks bij de wand, dus de warmte moet er langzaam doorheen kruipen. Stromen in laagjes heet laminair. Mengen helpt daarom veel meer dan een betere buiswand.',
+          q: 'Een fabriek verwarmt een dikke saus door hem door een hete buis te pompen. De saus bij de wand is al heet, die in het midden nog koud. Waarom?',
+          options: ['Hij stroomt rustig in laagjes, die nauwelijks met elkaar mengen', 'Dikke saus kan minder warmte opnemen dan dunne saus', 'De saus gaat te snel door de buis om warmte op te nemen', 'De wand van de buis laat te weinig warmte door'],
+          answer: 'Hij stroomt rustig in laagjes, die nauwelijks met elkaar mengen',
+          why: 'De hete saus blijft langs de wand hangen. De koude saus in het midden komt daar nauwelijks, dus de warmte moet er langzaam doorheen kruipen. Stromen in laagjes heet laminair. Mengen helpt daarom veel meer dan een betere wand.',
         },
         {
-          q: 'Welke uitspraken over leidingmaat en snelheid kloppen? Kies alles wat past.',
+          q: 'Een ontwerper kiest hoe dik een waterleiding wordt. Hoe dunner de leiding, hoe sneller het water moet stromen. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Voor waterachtige vloeistoffen mikken ontwerpers vaak op 1 tot 3 m/s', 'DN50 betekent een binnenmaat van 50 mm, welke wanddikte ook', 'Een te hoge snelheid geeft meer erosie, geluid en drukval', 'Bij een te lage snelheid kunnen vaste deeltjes bezinken', 'Hoe sneller de stroming, hoe minder wrijving er is'],
-          answers: ['Voor waterachtige vloeistoffen mikken ontwerpers vaak op 1 tot 3 m/s', 'Een te hoge snelheid geeft meer erosie, geluid en drukval', 'Bij een te lage snelheid kunnen vaste deeltjes bezinken'],
-          why: 'Zowel te snel als te langzaam heeft een prijs, en daarom is 1 tot 3 m/s de gangbare ontwerpsnelheid. DN is een nominale maat: de echte binnenmaat hangt af van de wanddikte. Meer snelheid geeft juist meer wrijving.',
+          options: ['Voor water kiest hij vaak een snelheid van 1 tot 3 meter per seconde', 'De maat “DN50” betekent dat de leiding vanbinnen 50,0 mm is', 'Stroomt het te snel, dan maakt de leiding lawaai en slijt ze', 'Stroomt het te langzaam, dan zakt vuil naar de bodem', 'Hoe sneller het stroomt, hoe minder wrijving de pomp moet overwinnen'],
+          answers: ['Voor water kiest hij vaak een snelheid van 1 tot 3 meter per seconde', 'Stroomt het te snel, dan maakt de leiding lawaai en slijt ze', 'Stroomt het te langzaam, dan zakt vuil naar de bodem'],
+          why: 'Te snel en te langzaam hebben allebei een prijs, en daarom is 1 tot 3 meter per seconde gangbaar. Sneller stromen geeft juist meer wrijving. DN is een ronde naam: de echte binnenmaat hangt af van hoe dik de wand is.',
         },
         {
           q: 'Een leiding levert niet het verwachte debiet. Zet de stappen van de aanpak in de goede volgorde.',
@@ -281,11 +281,11 @@ export default {
           why: 'Wat remt is de weg die het water aflegt, niet of de kraan open staat. Door een schuifafsluiter loopt het bijna rechtdoor. In een klepafsluiter gaat het omhoog en weer omlaag, en dat kost al snel 25 keer zoveel druk. Daar staat tegenover dat je met een klepafsluiter veel beter kunt regelen.',
         },
         {
-          q: 'Welke uitspraken over wandruwheid en oude leidingen kloppen? Kies alles wat past.',
+          q: 'Een oude stalen waterleiding vraagt steeds meer druk van de pomp, terwijl er evenveel water doorheen gaat. Hoe kan dat? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Nieuw rvs is ruwer dan nieuw koolstofstaal', 'Roest en aanslag maken de wand ruwer', 'Bij hetzelfde debiet heeft een oude leiding dezelfde drukval als een nieuwe', 'Aanslag maakt de leiding ook nauwer', 'Ruwheid telt vooral als een vloeistof rustig in laagjes stroomt'],
-          answers: ['Roest en aanslag maken de wand ruwer', 'Aanslag maakt de leiding ook nauwer'],
-          why: 'Roest en aanslag maken de wand korrelig en de opening kleiner; allebei kosten ze druk. Nieuw rvs is juist gladder dan nieuw koolstofstaal. En ruwheid telt vooral als water wervelt (turbulent): dan steken de korrels in de stroming. Bij rustige laagjes dekt de stilstaande vloeistof aan de wand ze af.',
+          options: ['Staal wordt met de jaren gladder, en dat kost druk', 'Door roest en aanslag wordt de wand ruwer', 'Water wordt zwaarder als het lang in dezelfde leiding stroomt', 'Door aanslag wordt de opening kleiner', 'Water dat rustig in laagjes stroomt, heeft het meeste last van een ruwe wand'],
+          answers: ['Door roest en aanslag wordt de wand ruwer', 'Door aanslag wordt de opening kleiner'],
+          why: 'Een ruwe wand en een kleinere opening remmen het water allebei af, dus de pomp moet harder duwen. Een ruwe wand telt vooral als het water wervelt. Stroomt het in rustige laagjes, dan dekt het stille water langs de wand de oneffenheden af.',
         },
         {
           q: 'Een berekening geeft 0,5 bar drukval voor een leiding; een meting bij hetzelfde debiet geeft 0,9 bar. Wat is de beste reactie?',
@@ -618,12 +618,12 @@ export default {
           why: 'Twee gelijke leidingen dragen elk de helft van het debiet, dus de drukval zakt naar zo’n een kwart. Een dikkere leiding doet hetzelfde, maar vraagt stilstand. Een dunnere leiding kost juist meer pompenergie.',
         },
         {
-          q: 'Een project kiest tussen een goedkopere dunne en een duurdere dikke leiding. Wat is de beste vraag?',
+          q: 'Voor een nieuwe koelwaterleiding zijn er twee plannen. De dunne leiding is goedkoper, maar de pomp moet er harder voor werken. De dikke is duurder. Wat is de beste vraag om te kiezen?',
           kind: 'best',
-          options: ['Wat kost elke variant over de levensduur, pompenergie meegerekend?', 'Welke variant is het goedkoopst in aanschaf?', 'Welke variant houdt de snelheid tussen 1 en 3 m/s?', 'Welke variant vraagt de minste ondersteuning?'],
-          answer: 'Wat kost elke variant over de levensduur, pompenergie meegerekend?',
-          close: 'Welke variant houdt de snelheid tussen 1 en 3 m/s?',
-          why: 'Hier staan aanschaf en pompenergie tegenover elkaar, en alleen de kosten over de levensduur tellen die op. Een snelheid tussen 1 en 3 m/s is een vuistregel: goed voor een snelle eerste maat, maar beide leidingen kunnen eraan voldoen. Wie alleen naar de aanschaf kijkt, geeft de productie een pomprekening mee.',
+          options: ['Wat kost elke leiding in alle jaren samen, met de stroom voor de pomp erbij?', 'Welke leiding is het goedkoopst om te kopen en te plaatsen?', 'Bij welke leiding stroomt het water met een gewone snelheid van 1 tot 3 meter per seconde?', 'Welke leiding is het lichtst en heeft de minste ophangpunten nodig?'],
+          answer: 'Wat kost elke leiding in alle jaren samen, met de stroom voor de pomp erbij?',
+          close: 'Bij welke leiding stroomt het water met een gewone snelheid van 1 tot 3 meter per seconde?',
+          why: 'De dunne wint bij aanschaf, de dikke bij stroom. Alleen de kosten over alle jaren tellen die twee op. De snelheid van 1 tot 3 meter per seconde is een goede vuistregel voor een eerste maat, maar beide leidingen kunnen eraan voldoen.',
         },
       ],
       practice: [
@@ -776,11 +776,11 @@ export default {
           why: 'De pomp is gevormd voor veel meer water. Bij 40% botst en kolkt het binnenin, en dat duwt de as steeds opzij. Lagers en afdichtingen slijten daardoor. Ook wordt een groter deel van de energie warmte in plaats van stroming. Minder water betekent hier dus niet minder slijtage.',
         },
         {
-          q: 'Welke uitspraken over een centrifugaalpomp kloppen? Kies alles wat past.',
+          q: 'De meeste waterpompen zijn centrifugaalpompen: een draaiend schoepenwiel slingert het water naar buiten. Wat klopt er over zo’n pomp? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Zijn debiet zakt als de tegendruk stijgt', 'Hij slingert de vloeistof met een draaiende waaier naar buiten', 'Zijn debiet verandert nauwelijks met de druk', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten', 'Tegen een dichte afsluiter heeft hij een overdrukventiel nodig'],
-          answers: ['Zijn debiet zakt als de tegendruk stijgt', 'Hij slingert de vloeistof met een draaiende waaier naar buiten', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten'],
-          why: 'Een centrifugaalpomp slingert de vloeistof naar buiten, dus het debiet zakt als de tegendruk stijgt, en tegen een dichte afsluiter loopt de druk niet verder op. Een vast debiet en een overdrukventiel horen bij de verdringerpomp.',
+          options: ['Moet hij tegen meer druk in pompen, dan levert hij minder water', 'Hij heeft een draaiend wiel, geen zuiger die heen en weer gaat', 'Hij levert evenveel water, hoe hoog de druk ook is', 'Hij past goed bij veel dunne vloeistof, zoals water', 'Hij past goed bij kleine beetjes van iets heel dikks, zoals pasta'],
+          answers: ['Moet hij tegen meer druk in pompen, dan levert hij minder water', 'Hij heeft een draaiend wiel, geen zuiger die heen en weer gaat', 'Hij past goed bij veel dunne vloeistof, zoals water'],
+          why: 'Het wiel slingert, maar sluit het water niet op. Bij meer tegendruk glipt er dus water terug en komt er minder uit. Een pomp die steeds een vast hapje opsluit en doorduwt, een verdringerpomp, levert wel vast en past beter bij dikke producten.',
         },
         {
           q: 'Je wilt weten hoeveel water een pomp gaat leveren in jouw leiding. Zet de stappen in de goede volgorde.',
@@ -926,10 +926,10 @@ export default {
           why: 'Het debiet volgt het toerental, de opvoerhoogte het kwadraat en het vermogen de derde macht. Een klein lager toerental haalt de druk dus ongeveer twee keer zoveel naar beneden, in procenten, als het debiet, en de sproeiers komen als eerste tekort.',
         },
         {
-          q: 'Waar bespaart een frequentieregelaar op een pomp meestal het minst?',
-          options: ['Op een gesloten circulatiecircuit zonder hoogteverschil', 'Op een pomp die vooral water tegen een groot vast hoogteverschil oppompt', 'Op een ventilator die het grootste deel van de dag op deellast blijft draaien', 'Op een circulatiepomp met veel wrijving en een regelklep die bijna dicht staat'],
-          answer: 'Op een pomp die vooral water tegen een groot vast hoogteverschil oppompt',
-          why: 'Het water moet hoe dan ook omhoog, en dat kost per liter evenveel. Draait de pomp veel langzamer, dan haalt hij die hoogte niet meer en stopt de stroming. Hij kan dus maar een beetje terug. Gaat de druk op aan wrijving, dan is dat anders: die zakt snel mee met het toerental.',
+          q: 'Een frequentieregelaar laat een pomp of ventilator langzamer draaien als er minder nodig is. Een fabriek heeft geld voor drie regelaars en vier machines. Bij welke levert de regelaar het minst op?',
+          options: ['Een pomp die water rondpompt in een gesloten kring', 'Een pomp die water naar een hoge tank op het dak brengt', 'Een ventilator die de meeste uren minder lucht hoeft te geven', 'Een pomp met een klep die bijna helemaal dicht staat'],
+          answer: 'Een pomp die water naar een hoge tank op het dak brengt',
+          why: 'Het water moet hoe dan ook omhoog, en draait de pomp veel langzamer, dan haalt hij het dak niet meer. Hij kan dus maar een beetje terug. Bij de andere drie gaat de kracht op aan wrijving, en die zakt snel als je langzamer draait.',
         },
         {
           q: 'Een frequentieregelaar laat een pomp langzamer draaien als er minder water nodig is. Je wilt schatten hoeveel stroom dat per jaar bespaart. Wat moet je vooral weten?',
@@ -959,10 +959,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen om de besparing van een toerenregeling te onderbouwen in de goede volgorde.',
+          q: 'Een pomp draait altijd voluit, en een klep knijpt het water af. Je wilt aantonen wat een regelaar bespaart die de pomp langzamer laat draaien. Zet de stappen op volgorde.',
           kind: 'order',
-          items: ['Leg vast hoeveel uur per jaar de pomp op welk debiet draait', 'Bepaal bij elk debiet het vermogen met afsluiter en met toerenregeling', 'Reken het verschil om naar kWh en euro’s per jaar', 'Controleer na de installatie toerental en klepstand over een normale week'],
-          why: 'Een pomp die het hele jaar voluit moet draaien, levert met een regelaar niets op. Daarom begin je met de uren per debiet. Dan vergelijk je per debiet wat hij nu gebruikt en straks, en pas dan heb je kWh en euro’s. Na de inbouw kijk je of de oude afsluiter nu open staat; anders knijpt die nog steeds.',
+          items: ['Meet hoeveel uur per jaar er veel of weinig water nodig is', 'Bepaal voor die situaties het vermogen: nu met de klep, straks met de regelaar', 'Reken dat verschil om naar euro’s per jaar', 'Kijk na de inbouw of de pomp echt langzamer draait en de klep open staat'],
+          why: 'Een pomp die het hele jaar voluit nodig is, levert met een regelaar niets op. Daarom begin je met de uren. Dan vergelijk je per situatie nu en straks, en pas dan heb je euro’s. Na de inbouw kijk je of de oude klep niet nog steeds knijpt.',
         },
       ],
       situation: {
@@ -1573,9 +1573,9 @@ export default {
           why: 'De warmtelast is massadebiet × soortelijke warmte × temperatuurstijging. Bij dezelfde warmtelast en een drie keer zo grote stijging is een derde van het water genoeg.',
         },
         {
-          q: 'Bij welke stromingsrichting draagt een wisselaar de meeste warmte over per m² oppervlak?',
-          options: ['Meestroom, beide stromen in dezelfde richting', 'Tegenstroom, de stromen in tegengestelde richting', 'Kruisstroom, de stromen haaks op elkaar', 'Dat maakt niet uit: bij gelijk oppervlak dragen ze evenveel over'],
-          answer: 'Tegenstroom, de stromen in tegengestelde richting',
+          q: 'Heet water moet koud water opwarmen. Ze stromen langs elkaar, met een dunne wand ertussen. De wand kan niet groter. Hoe laat je ze stromen om de meeste warmte over te brengen?',
+          options: ['Allebei dezelfde kant op', 'Tegen elkaar in, van twee kanten', 'Haaks op elkaar, als een kruis', 'Maakt niet uit, de wand is even groot'],
+          answer: 'Tegen elkaar in, van twee kanten',
           why: 'Warmte gaat over zolang er verschil is. Stromen ze dezelfde kant op, dan is het verschil eerst groot en daarna bijna weg: het laatste stuk doet weinig. Stromen ze tegen elkaar in, dan komt het koude water steeds warmere vloeistof tegen. Zo werkt het hele oppervlak mee.',
         },
         {
@@ -1585,11 +1585,11 @@ export default {
           why: 'Alles wat erin gaat is gelijk, dus de koeler zelf geeft minder warmte door. Aanslag op de platen werkt als een dekentje; engineers zeggen dat de U-waarde zakt. Kouder water of een grotere koeler zou het product juist kouder maken.',
         },
         {
-          q: 'Welke uitspraken over een platenwarmtewisselaar en een pijpenbundelwarmtewisselaar kloppen? Kies alles wat past.',
+          q: 'Een fabriek kiest een apparaat dat warmte van de ene vloeistof aan de andere geeft. Het kan een pakket dunne platen zijn, of een bundel buizen in een dikke mantel. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een platenwisselaar is compact en makkelijk te openen en te reinigen', 'Een platenwisselaar heeft een bundel buizen in een grote mantel', 'Een pijpenbundelwisselaar kan hoge druk en vuile stromen aan', 'Een platenwisselaar is beperkt in druk en gevoelig voor deeltjes', 'Een pijpenbundelwisselaar is compact en makkelijk te reinigen'],
-          answers: ['Een platenwisselaar is compact en makkelijk te openen en te reinigen', 'Een pijpenbundelwisselaar kan hoge druk en vuile stromen aan', 'Een platenwisselaar is beperkt in druk en gevoelig voor deeltjes'],
-          why: 'Een platenwisselaar is een pakket dunne platen dat je uit elkaar kunt halen: klein en goed schoon te maken. Maar de pakkingen ertussen kunnen niet tegen hoge druk, en deeltjes blijven in de smalle spleten steken. Een pijpenbundel, buizen in een grote mantel, is groter en sterker en kan daar juist wel tegen.',
+          options: ['Het pakket platen is klein en makkelijk open te maken om te reinigen', 'Het pakket platen kan de hoogste druk aan', 'De bundel buizen kan hoge druk en vuile vloeistof aan', 'Tussen de platen blijven vaste deeltjes makkelijk steken', 'De bundel buizen neemt de minste ruimte in'],
+          answers: ['Het pakket platen is klein en makkelijk open te maken om te reinigen', 'De bundel buizen kan hoge druk en vuile vloeistof aan', 'Tussen de platen blijven vaste deeltjes makkelijk steken'],
+          why: 'Een pakket platen haal je zo uit elkaar, maar het rubber ertussen kan niet tegen hoge druk en de spleten zijn smal. Buizen in een mantel zijn groter en sterker, en vuil loopt er makkelijker doorheen.',
         },
         {
           q: 'Een warmtewisselaar warmt product op. Dat lukt niet meer tot de gewenste temperatuur. Wat wil je als eerste weten?',
@@ -1961,10 +1961,10 @@ export default {
       title: 'Stoom en condensaat',
       pre: [
         {
-          q: 'Waarom verwarmen veel fabrieken met stoom in plaats van met heet water?',
-          options: ['Stoom kost helemaal niks meer zodra de ketel zelf is afbetaald', 'Stoom is zwaarder dan water en draagt daardoor meer warmte per m³ leiding', 'Heet water stroomt traag door leidingen, dus de warmte komt later aan', 'Condenserende stoom geeft veel warmte op vaste temperatuur'],
-          answer: 'Condenserende stoom geeft veel warmte op vaste temperatuur',
-          why: 'Als stoom weer water wordt, komt er in één keer veel warmte vrij: de latente warmte. De temperatuur blijft daarbij gelijk. Heet water kan alleen warmte geven door zelf af te koelen. Het wordt dus onderweg steeds lauwer, en je moet er veel meer van rondpompen.',
+          q: 'Een fabriek kan haar vaten verwarmen met heet water of met stoom uit een ketel. Veel fabrieken kiezen stoom. Wat is het grote voordeel?',
+          options: ['Stoom is gratis zodra de ketel is afbetaald', 'Stoom is zwaarder dan water en neemt daardoor meer warmte mee', 'Stoom hoeft niet door leidingen, water wel', 'Stoom die weer water wordt, geeft ineens veel warmte af'],
+          answer: 'Stoom die weer water wordt, geeft ineens veel warmte af',
+          why: 'Daarbij blijft de temperatuur ook nog gelijk. Heet water kan alleen warmte geven door zelf af te koelen. Het wordt onderweg steeds lauwer, en je moet er veel meer van rondpompen.',
         },
       ],
       parts: [
@@ -2078,9 +2078,9 @@ export default {
           why: 'Van 7 bar(g) naar de buitenlucht kookt zo’n 13% van het condensaat op. Experts zien het verschil aan de vorm: verse stoom uit een kapotte pot is eerst helder, flashstoom is meteen wit, lui en nat.',
         },
         {
-          q: 'Zet de stappen van een aanpak voor kapotte condenspotten in de goede volgorde.',
+          q: 'In stoomleidingen zitten condenspotten: kleppen die water doorlaten en stoom tegenhouden. Sommige zijn kapot en lekken dure stoom. Je pakt dat aan. Zet de stappen op volgorde.',
           kind: 'order',
-          items: ['Test elke pot met een ultrasoon apparaat of door de temperatuur aan beide kanten te meten', 'Schat het verlies van elke openstaande pot in kg stoom per uur', 'Reken het om naar ton stoom en euro’s per jaar', 'Vervang de kapotte potten met de leiding afgesloten, drukloos en afgekoeld', 'Zet een vaste test op, zodat het niet terugsluipt'],
+          items: ['Test elke pot, met geluid of met een temperatuurmeting aan beide kanten', 'Schat van de kapotte potten hoeveel stoom ze per uur doorlaten', 'Reken die stoom om naar euro’s per jaar en vraag geld voor de reparatie', 'Vervang ze, met de leiding afgesloten, zonder druk en afgekoeld', 'Laat de potten daarna elk jaar opnieuw testen'],
           why: 'Eerst moet je weten welke potten lekken en hoeveel stoom dat kost. Met een bedrag in euro’s krijg je de reparatie geregeld. Er zit hete stoom onder druk in de leiding, dus werk je er pas aan als hij is afgesloten, drukloos en afgekoeld. Zonder vaste test gaan er ongemerkt weer nieuwe stuk.',
         },
       ],
@@ -2243,11 +2243,11 @@ export default {
           why: 'Elke manier heeft zijn prijs. Water één keer gebruiken kost veel water. Een open toren verdampt een klein deel en koelt daardoor dieper dan lucht alleen. Een droge koeler spaart dat water, maar haalt op een warme dag niet genoeg. Een koelmachine komt lager, maar kost de meeste stroom.',
         },
         {
-          q: 'Welke uitspraken over koelmachines, koeltorens en legionella kloppen? Kies alles wat past.',
+          q: 'Een fabriek koelt haar proces met een koelmachine en een koeltoren op het dak, waarin water verdampt. Wat moet je daarover weten? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Legionella groeit vooral in koud water', 'De COP van een koelmachine is de geleverde koude per eenheid elektriciteit', 'Een graad warmer ijswater bespaart meestal een paar procent', 'Een koelmachine maakt koude zonder elektriciteit te gebruiken', 'Een natte koeltoren vraagt een legionella-risicoanalyse, een beheersplan en een logboek', 'Een droge koeler koelt niet onder de luchttemperatuur'],
-          answers: ['De COP van een koelmachine is de geleverde koude per eenheid elektriciteit', 'Een graad warmer ijswater bespaart meestal een paar procent', 'Een natte koeltoren vraagt een legionella-risicoanalyse, een beheersplan en een logboek', 'Een droge koeler koelt niet onder de luchttemperatuur'],
-          why: 'De COP zegt hoeveel koude je per kWh krijgt; hoeft het water minder koud te zijn, dan werkt de machine lichter. Een droge koeler blaast alleen lucht en kan dus niet kouder worden dan die lucht. Een natte toren heeft lauw water en nevel: daarin kan legionella groeien en zich verspreiden. Vandaar plan en logboek.',
+          options: ['De bacterie legionella groeit vooral in ijskoud water', 'Een koelmachine met een hogere COP geeft meer koude per kWh stroom', 'Hoeft het koelwater minder koud te zijn, dan gebruikt de machine minder stroom', 'Een koelmachine maakt koude zonder stroom te gebruiken', 'Voor de koeltoren zijn een legionellaplan en een logboek nodig', 'Een koeler die alleen lucht blaast, koelt nooit verder dan de temperatuur van die lucht'],
+          answers: ['Een koelmachine met een hogere COP geeft meer koude per kWh stroom', 'Hoeft het koelwater minder koud te zijn, dan gebruikt de machine minder stroom', 'Voor de koeltoren zijn een legionellaplan en een logboek nodig', 'Een koeler die alleen lucht blaast, koelt nooit verder dan de temperatuur van die lucht'],
+          why: 'Een koelmachine is een soort koelkast: hoe kouder het moet, hoe harder hij werkt. In de koeltoren zit lauw water dat vernevelt. Daarin kan legionella groeien en zich verspreiden, en dat maakt mensen ziek. Vandaar het plan en het logboek.',
         },
       ],
       practice: [

@@ -185,27 +185,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "Data quality has several dimensions. Which question goes with each?",
+          "q": "You check whether the stop records of a line can be trusted. You do that on four points. Which question goes with each point?",
           "kind": "match",
           "pairs": [
             [
               "Completeness",
-              "Are all required values there?"
+              "Is everything filled in for each stop?"
             ],
             [
               "Uniqueness",
-              "Is each real event recorded only once?"
+              "Is each stop in there just once?"
             ],
             [
               "Timeliness",
-              "Are the data there when the decision is made?"
+              "Are the data there in time for the morning meeting?"
             ],
             [
               "Consistency",
-              "Do two systems agree about the same fact?"
+              "Do two systems say the same about the same stop?"
             ]
           ],
-          "why": "Each dimension asks its own question. Accuracy and validity are the other two: does the value match what happened, and does it fit the agreed format?"
+          "why": "Data can be good on one point and not on another. A list without empty fields can still contain double stops, or arrive after the meeting. That is why you ask the questions separately. There are two more: is the value right, and is it in the agreed form?"
         }
       ],
       "situation": {
@@ -418,23 +418,23 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each signal to the way it is best captured.",
+          "q": "You connect a machine to get data out of it. How often do you record each signal?",
           "kind": "match",
           "pairs": [
             [
-              "Machine state: running or stopped",
-              "As an event, the moment it changes"
+              "Whether the machine runs or stands still",
+              "At the moment it changes"
             ],
             [
-              "Temperature of an oven",
-              "A value every few seconds"
+              "The temperature of an oven",
+              "One value every few seconds"
             ],
             [
-              "Vibration of a gearbox",
-              "Thousands of samples per second"
+              "The vibration of a gearbox",
+              "Thousands of times per second"
             ]
           ],
-          "why": "A state is best caught the moment it changes. A slow temperature needs a look every few seconds. Vibration moves so fast that you need more than twice its highest frequency."
+          "why": "An oven warms up slowly, so measuring more often mostly fills your disks. Vibration goes back and forth hundreds of times a second; measure too little and you miss it. And running or standing still changes only now and then: there you want the exact moment."
         }
       ],
       "situation": {
@@ -3189,12 +3189,12 @@ export default {
           "why": "The model may well be right, but it is of little use to you: in three days the new bearing will be nowhere near. The warning has to come earlier than the delivery time plus the time to plan the job. If that cannot be done, keep a spare bearing in stock. Then three days is enough."
         },
         {
-          "q": "Which maintenance strategy acts when vibration passes a set limit?",
+          "q": "A sensor measures the vibration of a bearing. If it goes over a set limit, the technician schedules a new bearing. What kind of maintenance is this?",
           "options": [
             "Condition-based maintenance",
-            "Preventive maintenance at fixed intervals",
-            "Reactive maintenance after a breakdown",
-            "Run-to-failure maintenance"
+            "Maintenance at fixed times",
+            "Maintenance after a failure",
+            "Running the bearing until it breaks"
           ],
           "answer": "Condition-based maintenance",
           "why": "Nothing has broken yet, so it is not maintenance after a failure. The calendar plays no part either: the reading says it is time. That way you do not replace a bearing too early, and usually not too late, as long as the limit is well chosen."

@@ -376,7 +376,7 @@ export default {
       source: {"lesson":"speak.voice.volume","quote":"Laat je kaak los zakken, zodat de klinkers ruimte krijgen"},
       kind: "gap",
       q: "Vul het ontbrekende woord in.",
-      text: "Laat je kaak los zakken, zodat de ___ ruimte krijgen.",
+      text: 'Je praat met je mond bijna dicht. Van “maandag” hoort je collega vooral gemompel, geen heldere a. Laat je kaak los zakken, dan krijgen de ___ meer ruimte.',
       accept: ["klinkers"],
       choices: ["klinkers","medeklinkers","pauzes","lettergrepen"],
       why: "Een stijve kaak en een bijna gesloten mond dempen je klank en maken woorden onduidelijk. Met een losse kaak krijgen de klinkers ruimte, en kunnen je lippen en tong actief aan de medeklinkers werken.",

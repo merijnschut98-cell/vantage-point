@@ -78,7 +78,7 @@ export default {
           why: 'If you follow one real item, you see where it lies waiting and where it comes back. The manual says how it should go, and an average does not show at which step it waits. A new design comes later: first you want to know what goes wrong now.',
         },
         {
-          q: 'Ohno listed seven wastes at Toyota. Which one was added later as the eighth?',
+          q: 'You walk through a factory looking for waste. Ohno of Toyota listed seven kinds, such as waiting and inventory. Later an eighth was added. Which one?',
           options: ['Unevenness: workload that swings between rush and idle time', 'Unused talent: ideas and skills of people that nobody asks for', 'Overburden: asking people or machines for more than they can sustain', 'Overproduction: making more or earlier than the next step needs'],
           answer: 'Unused talent: ideas and skills of people that nobody asks for',
           why: 'If you never ask an operator what he would change, his best idea stays in his head. That is unused talent. Fluctuating work (mura) and overburden (muri) belong to Lean too, but not to this list. Overproduction was already on it.',
@@ -1221,13 +1221,13 @@ export default {
       ],
       practice: [
         {
-          q: 'You explain Little’s law to a team leader. Match each term to its description.',
+          q: 'Requests are under way for weeks. With Little’s law you show a team leader why. What does each term you use mean?',
           kind: 'match',
           pairs: [
             ['Little’s law', 'Lead time is work in progress divided by throughput'],
-            ['Work in progress', 'Items that have started and are not finished'],
-            ['Throughput', 'Items finished per period'],
-            ['Stable process', 'Condition: averages over the same period, the same items'],
+            ['Work in progress', 'Requests that were started and are not finished yet'],
+            ['Throughput', 'How many requests get finished per week'],
+            ['Stable process', 'About as much work comes in as gets finished'],
           ],
           why: 'An example: 40 requests are under way and 10 are finished per week. Then a request takes 4 weeks on average. If you have fewer running at once, that gets shorter. The sum works when about as many come in as get finished.',
         },

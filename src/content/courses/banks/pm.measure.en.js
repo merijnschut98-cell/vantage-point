@@ -11,7 +11,7 @@ export default {
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
-      "text": "In Lean, ___ is work that takes time or money and adds nothing the customer pays for.",
+      "text": 'A pallet goes to the warehouse, back to the packing hall and then to the lorry. The customer gains nothing from those trips and would not pay for them. In Lean such work is called ___.',
       "accept": [
         "waste",
         "muda"
@@ -23,7 +23,7 @@ export default {
         "scope",
         "baseline"
       ],
-      "why": "Waste, in Lean called muda, is work that takes time or money and adds nothing the customer pays for. Lead time and throughput are measures of flow, not kinds of waste."
+      "why": 'The Japanese word is muda. Ask at every step: would the customer pay for this separately? That is how you find work that takes time or money and gives him nothing. Lead time and throughput are measures, not a kind of work.'
     },
     {
       "id": "b2",
@@ -768,14 +768,14 @@ export default {
         "quote": "Sharpen the definition with an example per code and a rule for border cases, drop codes nobody uses and add “other” with a note."
       },
       "kind": "order",
-      "q": "Put the steps of checking whether people use the same codes in the right order.",
+      "q": 'Planners give every late request a code for the cause. You want to know whether they use the codes in the same way. Put the steps in order.',
       "items": [
-        "Let two or three people classify the same 20 items without talking",
+        "Let two or three people classify the same 20 requests without talking",
         "Count how often they give the same code",
-        "Look at the items where they differ and sharpen the definitions",
-        "Test again with new items"
+        "Look at the requests where they differ and sharpen the descriptions",
+        "Test again with new requests"
       ],
-      "why": "First the classification, then the count, then the items where they differ and the sharper definitions. The new test with new items shows whether it helped."
+      "why": 'You can only count once each has given codes separately. The count points out the requests where they differ, and those show which description is vague. Whether the sharper description helps, you test with new requests, because they already know the old ones.'
     },
     {
       "id": "b36",

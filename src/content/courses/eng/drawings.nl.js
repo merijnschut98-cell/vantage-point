@@ -99,15 +99,15 @@ export default {
           why: 'Een print is een kopie die kan krimpen of rekken, dus een liniaalmeting is niet beter dan het papier. Lees de maat af, en als die ontbreekt, vraag je de ontwerper.',
         },
         {
-          q: 'Wat betekent arcering (dunne schuine lijntjes) in een aanzicht?',
+          q: 'Op een tekening is een deel van het onderdeel gevuld met dunne schuine lijntjes. Wat betekent dat?',
           options: [
-            'Een deel van het materiaal dat nog nabewerkt moet worden',
-            'Materiaal dat in een doorsnede is doorgesneden',
-            'Een gebied dat aan beide kanten van de naad gelast is',
-            'Een rand die achter het zichtbare materiaal ligt',
+            'Daar moet nog materiaal af',
+            'Daar is het materiaal doorgesneden getekend',
+            'Daar is het aan beide kanten gelast',
+            'Dat deel zit verstopt achter iets anders',
           ],
-          answer: 'Materiaal dat in een doorsnede is doorgesneden',
-          why: 'De tekenaar doet alsof het onderdeel is doorgezaagd, zodat je erin kunt kijken. Waar de zaag door materiaal gaat, komen schuine lijntjes. Een holte blijft wit, want daar is niets om door te zagen.',
+          answer: 'Daar is het materiaal doorgesneden getekend',
+          why: 'De tekenaar doet alsof het onderdeel is doorgezaagd, zodat je erin kunt kijken. Waar de zaag door materiaal gaat, komen schuine lijntjes: de arcering. Een holte blijft wit, want daar is niets om door te zagen. Een verstopte rand teken je met streepjes.',
         },
         {
           q: 'Een tekening toont een onderdeel in drie aanzichten: van voren, van boven en van opzij. In Europa liggen die anders op het blad dan in Amerika. Waaraan zie je welke indeling is gebruikt?',
@@ -270,14 +270,14 @@ export default {
           why: 'Een samenstellingstekening toont hoe delen in elkaar gaan en heeft weinig maten. Een onderdeeltekening heeft elke maat die je nodig hebt om het deel te maken.',
         },
         {
-          q: 'Wat laat een dunne streeplijn in een aanzicht zien?',
+          q: 'Op een tekening zie je binnen een onderdeel een dunne lijn van losse streepjes. Wat laat die lijn zien?',
           options: [
-            'De hartlijn van een gat of as',
-            'Een rand achter materiaal',
-            'Een naastgelegen onderdeel ter oriëntatie',
+            'Het hart van een gat of as',
+            'Een rand die achter materiaal zit',
+            'De omtrek van het deel ernaast',
             'Een lijn waar een maat op staat',
           ],
-          answer: 'Een rand achter materiaal',
+          answer: 'Een rand die achter materiaal zit',
           why: 'De streepjes betekenen: deze rand is er wel, maar er zit materiaal voor. Voor een hartlijn wisselen streepjes en puntjes elkaar af. Een lijn met telkens twee puntjes toont een onderdeel dat ernaast zit.',
         },
         {
@@ -367,14 +367,14 @@ export default {
       title: 'Aanduidingen: schroefdraad, gaten, ruwheid en lassen',
       pre: [
         {
-          q: 'Bij een gat staat “M10”, zonder iets erachter. Wat is de spoed, de afstand tussen twee draadtoppen?',
+          q: 'Op een tekening staat bij een gat “M10”, meer niet. Je zoekt een bout die past. Wat is de spoed, de afstand tussen twee draadtoppen?',
           options: [
-            'De grove spoed voor M10: 1,5 mm',
-            '1,0 mm, want zonder spoed is het fijne draad',
-            'Dat zie je niet zonder de tolerantieklasse erbij',
+            '1,5 mm, de gewone grove draad',
+            '1,0 mm, de fijne draad',
+            'De spoed ontbreekt, dus je vraagt het de tekenaar',
             'Dat hangt af van het materiaal van het deel',
           ],
-          answer: 'De grove spoed voor M10: 1,5 mm',
+          answer: '1,5 mm, de gewone grove draad',
           why: 'Bij metrische draad is grof de gewone keuze, dus die schrijft niemand erbij. Wijkt de tekenaar daarvan af, dan staat de spoed achter de maat: M10×1,25 is fijne draad. Een bout met fijne draad past niet in een gat met grove draad.',
         },
       ],
@@ -459,15 +459,15 @@ export default {
       said: 'Wat lassers zeggen: “Is dat een z of een a? Want een z-zes is eigenlijk een a-vier, en ik leg de hele ochtend al zessen.”',
       recall: [
         {
-          q: 'Een platkopschroef moet vlak met het oppervlak komen te zitten. Welk gat vraagt de tekening?',
+          q: 'Een platkopschroef heeft een kop die naar onderen schuin toeloopt. De kop mag niet boven de plaat uitsteken. Welk gat vraagt de tekening?',
           options: [
-            'Een kamerboring: een verwijding met een vlakke bodem',
-            'Een verzinking: een kegelvormige verwijding',
-            'Een tapgat met een kernboring van Ø6,8',
-            'Een doorgaand gat met draad over de hele diepte',
+            'Een kamerboring, met een vlakke bodem',
+            'Een verzinking, die naar boven breder wordt',
+            'Een tapgat, met schroefdraad tot bovenaan',
+            'Een gewoon gat in de plaat, net zo wijd als de kop',
           ],
-          answer: 'Een verzinking: een kegelvormige verwijding',
-          why: 'Een platkopschroef heeft een kegelvormige kop, dus past hij in een verzinking. Een kamerboring is voor een kop met rechte zijkanten, zoals van een inbusbout.',
+          answer: 'Een verzinking, die naar boven breder wordt',
+          why: 'De schuine kop moet overal steunen, en dat kan in een gat met dezelfde schuine wand. In een kamerboring rust hij op een rand: die is voor een kop met rechte zijkanten, zoals van een inbusbout. Is het hele gat zo wijd als de kop, dan valt de schroef erdoor.',
         },
         {
           q: 'Een las in een hoek heeft een driehoekige doorsnede. De tekening zegt a6: het dunste stuk is 6 mm. De lasser maakt in plaats daarvan de zijkanten van de driehoek 6 mm lang. Wat is het gevolg?',
@@ -1041,12 +1041,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke tolerantie aan wat hij begrenst.',
+          q: 'Op de tekening van een draaiend deel staan vier eisen. Wat begrenst elke eis?',
           kind: 'match',
           pairs: [
-            ['Vlakheid', 'Het vlak ligt tussen twee vlakken'],
-            ['Haaksheid', 'Haaks op een referentie'],
-            ['Positie', 'Het hart van een gat binnen een ronde zone'],
+            ['Vlakheid', 'Hoe groot de bulten en kuilen in een vlak zijn'],
+            ['Haaksheid', 'Of een vlak recht op een ander vlak staat'],
+            ['Positie', 'Waar het hart van een gat zit'],
             ['Slag', 'Hoeveel een vlak slingert als het deel draait'],
           ],
           why: 'Een vlak kan mooi vlak zijn en toch scheef staan: daarom zijn vlakheid en haaksheid twee eisen. De positie gaat over waar een gat zit. Slag zie je pas als je het deel ronddraait met een meetklok ertegen.',
@@ -2380,12 +2380,12 @@ export default {
           why: 'Harder sturen dan helemaal open kan niet, dus anders instellen helpt niet. Kijk waarom de warmte tekortschiet: een klep die blijft hangen, te weinig stoom, of een klep die te klein is voor deze tank.',
         },
         {
-          q: 'Bij open sturing wordt niet gemeten wat het resultaat is. Welke hiervan is open sturing?',
+          q: 'Open sturing betekent: iets doen zonder te meten of het gelukt is. Welk apparaat werkt zo?',
           hint: 'Vraag bij elk voorbeeld: kijkt het ergens naar wat het resultaat is?',
           options: [
-            'Een thermostaat die de temperatuur meet en de verwarming schakelt',
-            'Cruise control in een auto',
-            'Een regelaar die het niveau in een buffertank op 60% houdt',
+            'Een thermostaat die de verwarming schakelt op temperatuur',
+            'De cruisecontrol van een auto op de snelweg',
+            'Een regelaar die een tank op 60% gevuld houdt',
             'Een timer die een pomp 10 minuten laat draaien',
           ],
           answer: 'Een timer die een pomp 10 minuten laat draaien',

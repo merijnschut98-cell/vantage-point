@@ -451,9 +451,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul in: productie terughalen naar het eigen land heet ___.',
+          q: 'Een fietsenmaker liet zijn frames jaren in Azië maken. Na een crisis in het transport haalt hij dat werk terug naar Nederland. Hoe heet dat?',
           kind: 'gap',
-          text: 'Terug naar eigen land: ___.',
+          text: 'Productie terughalen naar je eigen land heet ___.',
           accept: ['reshoring', 're-shoring', 'herlokalisatie'],
           hint: 'Een Engels woord met het voorvoegsel voor terug.',
           why: 'Reshoring is terug naar eigen land; nearshoring is dichtbij, friendshoring bij bondgenoten.',

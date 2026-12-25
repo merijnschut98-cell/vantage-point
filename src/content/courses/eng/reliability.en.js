@@ -556,8 +556,8 @@ export default {
         {
           q: 'A bearing has failed and you are going to find out why. In what order do you work?',
           kind: 'order',
-          items: ['Keep the broken part and the data of the failure', 'Read from that kept part what damage it shows', 'Name the physical, human and latent causes from that damage', 'Agree an action per cause, with an owner and a date'],
-          why: 'If someone throws the bearing away there is nothing left to read, so keeping it comes first. Without looking at the damage a cause is a guess. And an action without a cause may tackle the wrong thing.',
+          items: ['Keep the broken part and the data of the failure', 'Read from that kept part what damage it shows', 'Look from that damage for the cause: in the part, the action and the organisation', 'Agree an action per cause, with an owner and a date'],
+          why: 'If someone throws the bearing away there is nothing left to read. Without looking at the damage a cause is a guess. Keep looking behind the action: why could someone fit the bearing wrongly? An action without that cause may tackle the wrong thing.',
         },
       ],
       practice: [
@@ -756,15 +756,15 @@ export default {
       ],
       practice: [
         {
-          q: 'You meet these terms when analysing failure data. What does each one mean?',
+          q: 'A plant records after how many hours its pumps fail, to predict how the rest will do. What does each word from that analysis mean?',
           kind: 'match',
           pairs: [
-            ['Median rank', 'The estimated share of units that had failed at that age'],
-            ['Suspension', 'A unit still running or removed without a failure'],
-            ['Confidence interval', 'The range in which the true beta probably lies'],
-            ['Crow-AMSAA plot', 'The trend of failures of a repairable system'],
+            ['Median rank', 'The estimated share of the pumps that has failed by a given age'],
+            ['Suspension', 'A pump that is still running or was removed without a failure'],
+            ['Confidence interval', 'The range in which the true value probably lies'],
+            ['Crow-AMSAA plot', 'A graph that shows whether failures come more or less often'],
           ],
-          why: 'The median rank puts each failure at the right height in the graph. Suspensions belong there, because survivors tell you something too. A wide interval warns you of too little data. The Crow-AMSAA plot shows whether things get better or worse.',
+          why: 'The median rank says how high you plot each failure in the graph. Pumps that still run count too: leave them out and your pumps look worse than they are. A wide interval warns of too little data. You use the last graph for machines that you repair and that fail again.',
         },
       ],
       situation: {
@@ -1382,10 +1382,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put these set-ups in order from least to most available, if every machine is 95% available.',
+          q: 'A machine is available 95% of the time. You can use it in three ways. Put them in order, from most often down to least often down.',
           kind: 'order',
-          items: ['Three machines in a row', 'One machine', 'Two machines in parallel, one of which is enough'],
-          why: 'In series the downtime adds up, so three machines together manage about 86%. One machine manages 95%, and in parallel with a standby it reaches 99.75%.',
+          items: ['Three of those machines in a row, all three of which must run', 'One machine on its own', 'Two machines side by side, one of which is enough'],
+          why: 'In a row the line stops as soon as one of the three fails, so you are only available about 86% of the time. Side by side you stand still only when both are down at once, and that is rare: 99.75% available.',
         },
         {
           q: 'A plant has a standby pump next to the duty pump. Still, both can fail together. Which measure reduces which problem?',
@@ -1528,16 +1528,16 @@ export default {
       said: 'What engineers say: “Don’t show me the health index colour. Show me the euros per year it removes, and which number in there is a guess.”',
       recall: [
         {
-          q: 'Which two numbers do you multiply for the risk in euros per year of an asset?',
+          q: 'A plant wants to compare the risk of its machines, in euros per year. Which two numbers does it multiply for each machine?',
           hint: 'The result is in euros per year. Look for the two units that together give exactly that.',
           options: [
-            'Yearly failure probability and consequence in euros',
-            'The age of the asset and the price of a new one',
-            'The number of failures and the cost of the intervention',
-            'The annual cost of the intervention and the life',
+            'The chance of failure per year and the damage in euros',
+            'The age in years and the price of a new one',
+            'The number of failures and the cost of the maintenance',
+            'The maintenance cost per year and the service life',
           ],
-          answer: 'Yearly failure probability and consequence in euros',
-          why: 'A machine with a 1% chance a year and €2 million of damage costs €20,000 a year on average. That way you can compare a rare disaster with a small problem that keeps coming back. What the intervention costs, you compare after that.',
+          answer: 'The chance of failure per year and the damage in euros',
+          why: 'A machine with a 1% chance a year and €2 million of damage costs €20,000 a year on average. That way you can compare a rare disaster with a small problem that keeps coming back. What the maintenance costs, you set beside it after that.',
         },
         {
           q: 'A grid operator weighs whether to tackle a cable section, working out the risk in euros. Which two numbers does it compare?',
@@ -1599,13 +1599,13 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator works out the risk of an asset in euros. What does each term mean?',
+          q: 'A grid operator works out how much risk its cables and transformers carry, in euros. What does each term it uses mean?',
           kind: 'match',
           pairs: [
-            ['Health index', 'A condition score used to estimate the probability of failure'],
-            ['Value framework', 'Agreed euro amounts per consequence, such as a customer minute'],
-            ['ALARP', 'Lower the risk until the cost grossly outweighs the gain'],
-            ['Consequence of failure', 'What a failure does to safety, environment, customers and money'],
+            ['Health index', 'A score for the condition, used to estimate the chance of failure'],
+            ['Value framework', 'Agreed euro amounts per kind of damage, such as a minute without power'],
+            ['ALARP', 'Lowering the risk until a next step costs far too much for what it gains'],
+            ['Consequence of failure', 'What a failure does: injuries, environment, customers and money'],
           ],
           why: 'Likelihood times consequence gives the risk. The health index helps to estimate the likelihood, the valuation framework turns each consequence into euros. With safety you do not simply go by profit: ALARP asks you to carry on until the cost is truly out of proportion.',
         },
@@ -2646,15 +2646,15 @@ export default {
           why: 'The R stands for reliability: the chance that one unit gets through the year without a failure. So with a thousand units, about 950 are still running after a year. This number does not say how long a unit lasts on average.',
         },
         {
-          q: 'A maker quotes an MTBF of 100 years for a type of cable. What does that figure say?',
+          q: 'A maker quotes an MTBF (mean time between failures) of 100 years for a type of cable. Your company has 100 of those cables. What can you expect?',
           options: [
-            'A cable lasts about 100 years',
-            'Half of the cables have failed after 100 years',
-            'After 100 years a cable is written off',
-            'About one in 100 cables fails per year',
+            'That a cable lasts about 100 years',
+            'That half have failed after 100 years',
+            'That you must replace them after 100 years',
+            'That about one cable fails per year',
           ],
-          answer: 'About one in 100 cables fails per year',
-          why: 'The MTBF follows from the fleet’s failures and says nothing about wear-out. One divided by 100 years is a failure rate of 1% a year. So your one cable does not come with a hundred-year warranty.',
+          answer: 'That about one cable fails per year',
+          why: 'The MTBF comes from the failures of a large group of cables: one failure per 100 cable-years. With 100 cables you run up 100 cable-years every year. How old one cable gets, the figure does not say, because wear is not in it.',
         },
       ],
       practice: [

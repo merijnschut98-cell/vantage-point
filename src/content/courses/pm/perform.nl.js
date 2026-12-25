@@ -33,9 +33,9 @@ export default {
           why: 'Ontbreekt er materiaal bij de start, dan komt de order later waarschijnlijk te laat. Je ziet het dus terwijl je nog iets kunt doen. Zo’n cijfer heet een voorlopende indicator. De andere vertellen pas achteraf wat er is misgegaan.',
         },
         {
-          q: 'Wat maakt van een cijfer een KPI?',
-          options: ['Het staat al jaren op het dashboard van de directie', 'Iemand handelt erop als het beweegt', 'Het wordt dagelijks als cijfer gemeten en vastgelegd', 'Het komt rechtstreeks uit het ERP-systeem (het centrale systeem voor orders en voorraad)'],
-          answer: 'Iemand handelt erop als het beweegt',
+          q: 'Op een dashboard staan twintig cijfers. De manager wil weten welke daarvan echt KPI’s zijn. Waaraan herken je een KPI?',
+          options: ['Het staat al jaren op het dashboard van de directie', 'Iemand doet iets als het cijfer verandert', 'Het cijfer wordt dagelijks gemeten en vastgelegd', 'Het komt rechtstreeks uit het systeem voor orders'],
+          answer: 'Iemand doet iets als het cijfer verandert',
           why: 'Stel dat een cijfer iedere dag netjes op het dashboard komt, maar niemand doet iets als het zakt. Dan heb je er alleen werk aan. Vraag dus bij ieder cijfer: wie doet wat als dit verandert? Is er geen antwoord, dan is het informatie en geen KPI.',
         },
         {
@@ -384,10 +384,10 @@ export default {
           why: '4,0% − 3,0% = 1 procentpunt; 1% × 50.000 = 500 uitvalstuks per maand minder.',
         },
         {
-          q: 'Welke toevoeging maakt van een SMART-streefwaarde een plan?',
-          options: ['Een tweede deadline halverwege de periode', 'Een strengere regel over wie eigenaar is', 'De eerste acties die het cijfer gaan bewegen', 'Een hoger getal, zodat het team echt wordt opgerekt'],
+          q: 'Een team heeft een SMART-streefwaarde: de afkeur van 4% naar 2% voor 1 juli. Iedereen knikt, maar er verandert niets. Wat ontbreekt er nog?',
+          options: ['Een tweede deadline halverwege de periode', 'Een strengere regel over wie eigenaar is', 'De eerste acties die het cijfer gaan bewegen', 'Een scherper getal, zodat het team echt wordt opgerekt'],
           answer: 'De eerste acties die het cijfer gaan bewegen',
-          why: 'In een streefwaarde staat waar je wilt uitkomen, maar niet wat er maandag anders gaat. Zonder acties werkt iedereen gewoon door en komt hetzelfde cijfer eruit. Een hoger getal of een extra deadline maakt de druk groter, maar vertelt nog steeds niet hoe het moet.',
+          why: 'In een streefwaarde staat waar je wilt uitkomen, maar niet wat er maandag anders gaat. Zonder acties werkt iedereen gewoon door en komt hetzelfde cijfer eruit. Een scherper getal of een extra deadline maakt de druk groter, maar vertelt nog steeds niet hoe het moet.',
         },
       ],
       situation: {
@@ -635,10 +635,10 @@ export default {
           why: 'Met alleen een getal voor ogen letten mensen minder op de rest, en soms sjoemelen ze om het te halen. De schrijvers zeiden niet dat een duidelijk doel slechter werkt dan “doe je best”: het aantal orders kan best stijgen. De schade zit in wat je niet telt.',
         },
         {
-          q: 'Wanneer helpen specifieke, lastige doelen het meest waarschijnlijk in plaats van dat ze schaden?',
-          options: ['Als de hoogste manager ze persoonlijk aankondigt', 'Als het resultaat vooral door het systeem om mensen heen wordt bepaald', 'Als ieders bonus aan het doel is gekoppeld', 'Als mensen de middelen in de hand hebben en de methode bekend is'],
-          answer: 'Als mensen de middelen in de hand hebben en de methode bekend is',
-          why: 'Weten mensen hoe het moet en hebben ze alles wat nodig is, dan helpt een lastig doel: harder werken levert dan echt iets op. Ligt het vooral aan oude machines of te laat materiaal, dan kunnen ze er weinig aan doen. Druk leidt dan tot smoezen en geschoven cijfers.',
+          q: 'Een directeur wil vier teams een lastig, precies doel geven. Bij welk team helpt dat waarschijnlijk het meest?',
+          options: ['Een team dat het doel van de directeur zelf te horen krijgt', 'Een team dat vooral last heeft van oude machines en laat materiaal', 'Een team waarvan de bonus aan het doel hangt', 'Een team dat weet hoe het moet en de middelen zelf in de hand heeft'],
+          answer: 'Een team dat weet hoe het moet en de middelen zelf in de hand heeft',
+          why: 'Weten mensen hoe het moet en hebben ze wat nodig is, dan levert harder werken echt iets op. Ligt het aan oude machines of laat materiaal, dan kunnen ze er weinig aan doen. Druk, bijvoorbeeld door een bonus, leidt dan tot smoezen en geschoven cijfers.',
         },
       ],
       situation: {
@@ -697,7 +697,7 @@ export default {
       said: 'Wat je hoort in projecten: “Voordat we het over het waarom hebben: zijn we het eens over wat de cijfers zeggen?”',
       recall: [
         {
-          q: 'Wat is de volgorde van de drie stappen in een prestatiegesprek?',
+          q: 'Een teamleider heeft zijn doel niet gehaald. In het gesprek bespreken jullie de feiten, de oorzaak en een afspraak. Welke volgorde werkt het best?',
           options: ['Oorzaak, feiten, afspraak', 'Feiten, oorzaak, afspraak', 'Afspraak, feiten, oorzaak', 'Feiten, afspraak, oorzaak'],
           answer: 'Feiten, oorzaak, afspraak',
           why: 'Je wordt het eens over wat er gebeurde, dan waarom, dan wat je gaat doen. Sla je de oorzaak over, dan krijg je acties die niks oplossen.',

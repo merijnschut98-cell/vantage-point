@@ -1291,9 +1291,9 @@ export default {
           why: 'Blanchard waarschuwde er zelf voor: lenen kan weer duur worden, en dan weegt de schuld zwaar. In het werk van Reinhart en Rogoff zaten een rekenfout en weggelaten jaren; wie het narekende, vond geen scherpe grens. En bij lage inflatie is het verband tussen geld en prijzen bijna weg.',
         },
         {
-          q: 'Vul in: het omzetten van oude pensioenaanspraken naar het nieuwe stelsel heet ___.',
+          q: 'Je bouwde jaren pensioen op. Nu stapt je fonds over op het nieuwe stelsel, en dat oude pensioen verhuist mee. Welk woord hoort daarbij?',
           kind: 'gap',
-          text: 'Oude aanspraken omzetten: ___.',
+          text: 'Je oude pensioen omzetten naar het nieuwe stelsel heet ___.',
           accept: ['invaren', 'ingevaren'],
           hint: 'Het woord gebruik je normaal voor schepen, niet voor geld.',
           why: 'Bij invaren gaat het pensioen dat je al opbouwde mee naar je eigen deel in het nieuwe stelsel. Gebeurt dat niet, dan blijft dat oude pensioen onder de oude regels staan. Werkgevers en vakbonden beslissen erover.',
@@ -2406,9 +2406,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul in: productie terughalen naar het eigen land heet ___.',
+          q: 'Een fietsenmaker liet zijn frames jaren in Azië maken. Na een crisis in het transport haalt hij dat werk terug naar Nederland. Hoe heet dat?',
           kind: 'gap',
-          text: 'Terug naar eigen land: ___.',
+          text: 'Productie terughalen naar je eigen land heet ___.',
           accept: ['reshoring', 're-shoring', 'herlokalisatie'],
           hint: 'Een Engels woord met het voorvoegsel voor terug.',
           why: 'Reshoring is terug naar eigen land; nearshoring is dichtbij, friendshoring bij bondgenoten.',

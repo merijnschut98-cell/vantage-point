@@ -122,10 +122,10 @@ export default {
           why: 'Op een motor staat wat hij kan leveren aan de as, bij volle belasting. Uit het net haalt hij dan iets meer, want een deel wordt warmte. Draait hij op halve kracht, dan gebruikt hij juist veel minder. Aan het plaatje kun je dus niet aflezen wat een motor nu verbruikt.',
         },
         {
-          q: 'Welke uitspraken over de arbeidsfactor kloppen? Kies alle juiste antwoorden.',
+          q: 'Een motor trekt stroom die werk doet, en stroom die alleen heen en weer gaat voor zijn magneetveld. De arbeidsfactor zegt hoe groot het nuttige deel is. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een hogere arbeidsfactor betekent dat de motor zelf minder energie verliest', 'Hij zegt welk deel van de stroom nuttig werk doet', 'Een licht belaste motor heeft meestal een lagere arbeidsfactor dan een vol belaste', 'Een lage arbeidsfactor verlaagt het toerental van de motor', 'Een lage arbeidsfactor betekent meer stroom voor hetzelfde nuttige werk'],
-          answers: ['Hij zegt welk deel van de stroom nuttig werk doet', 'Een licht belaste motor heeft meestal een lagere arbeidsfactor dan een vol belaste', 'Een lage arbeidsfactor betekent meer stroom voor hetzelfde nuttige werk'],
+          options: ['Met een hogere arbeidsfactor wordt de motor zelf zuiniger', 'Bij een arbeidsfactor van 1 doet alle stroom nuttig werk', 'Een motor die bijna niets hoeft te doen, heeft een lage arbeidsfactor', 'Door een lage arbeidsfactor gaat de motor langzamer draaien', 'Bij een lage arbeidsfactor loopt er meer stroom door de kabels'],
+          answers: ['Bij een arbeidsfactor van 1 doet alle stroom nuttig werk', 'Een motor die bijna niets hoeft te doen, heeft een lage arbeidsfactor', 'Bij een lage arbeidsfactor loopt er meer stroom door de kabels'],
           why: 'Een deel van de stroom gaat heen en weer voor het magneetveld en doet geen werk. Bij een lichte last is dat deel groot, en dan is de arbeidsfactor laag. De motor zelf wordt er niet langzamer of slechter van, maar de kabels en de transformator moeten wel al die stroom aankunnen.',
         },
       ],
@@ -628,10 +628,10 @@ export default {
       title: 'Asynchrone motoren',
       pre: [
         {
-          q: 'Een 4-polige motor draait op het 50 Hz-net. Op het typeplaatje staat 1.460 toeren, niet 1.500. Waarom?',
-          options: ['Slip: de rotor blijft achter bij het veld', 'De motor is defect en moet worden nagekeken', 'De netfrequentie is net iets te laag', 'Het typeplaatje is verkeerd afgerond'],
-          answer: 'Slip: de rotor blijft achter bij het veld',
-          why: 'Het magneetveld in de motor draait hier 1.500 keer per minuut rond. De as loopt daar 40 toeren op achter, en dat moet ook: draaiden ze even snel, dan liep er geen stroom in de rotor en was er niets dat hem meetrekt. Bij een lichtere last wordt het verschil kleiner.',
+          q: 'In een elektromotor draait een magneetveld rond dat de as meetrekt. Het veld draait 1.500 keer per minuut rond, de as maar 1.460 keer. Hoe komt dat?',
+          options: ['De as moet achterlopen, anders trekt het veld hem niet mee', 'De motor is versleten en moet een keer worden nagekeken', 'Het stroomnet levert de motor net iets te weinig spanning', 'De as is eigenlijk te zwaar gemaakt voor deze motor'],
+          answer: 'De as moet achterlopen, anders trekt het veld hem niet mee',
+          why: 'Draaiden ze even snel, dan zou er geen stroom in het draaiende deel lopen en was er niets dat het meetrekt. Dat verschil heet slip en hoort bij zo’n motor. Bij een lichtere last wordt het kleiner.',
         },
       ],
       parts: [
@@ -742,10 +742,10 @@ export default {
           why: 'Warmte maakt de isolatie rond de koperdraden sneller oud en bros. De motor valt niet meteen uit, maar gaat wel veel eerder stuk. Is hij 20 °C te warm, dan blijft er nog maar een kwart over. Zoek dus de oorzaak: overbelasting, vuil op de koeling of een te warme ruimte.',
         },
         {
-          q: 'Welke uitspraken over rendementsklassen kloppen? Kies alle juiste antwoorden.',
+          q: 'Elektromotoren hebben een klasse van IE1 tot IE5, die zegt hoe zuinig ze zijn. Je helpt een fabriek nieuwe motoren kiezen. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['IE1 is de zuinigste klasse en IE5 de minst zuinige', 'De IE-klasse staat op het typeplaatje van de motor', 'De IE-klasse bepaalt het toerental van de motor', 'Een hogere klasse levert het meest op bij motoren die veel uren draaien', 'Sinds 2021 mogen de meeste nieuwe motoren in de EU nog IE1 zijn'],
-          answers: ['De IE-klasse staat op het typeplaatje van de motor', 'Een hogere klasse levert het meest op bij motoren die veel uren draaien'],
+          options: ['IE1 is het zuinigst en IE5 het minst zuinig', 'De klasse staat op het plaatje op de motor', 'Een motor met een hogere klasse draait sneller', 'Een hogere klasse loont vooral bij motoren die veel uren draaien', 'In de EU mag je de meeste nieuwe motoren nog in IE1 kopen'],
+          answers: ['De klasse staat op het plaatje op de motor', 'Een hogere klasse loont vooral bij motoren die veel uren draaien'],
           why: 'Hoe hoger het getal na IE, hoe minder stroom er als warmte verdwijnt: IE5 is dus de zuinigste. Dat verschil telt per draaiuur, dus een motor die dag en nacht draait verdient een hogere klasse sneller terug. In de EU moeten de meeste nieuwe motoren minstens IE3 zijn. Over het toerental zegt de klasse niets.',
         },
       ],
@@ -1343,10 +1343,10 @@ export default {
           why: 'Een motor die direct op het net start, zet zijn hele aanloopkoppel in één keer op de aandrijving, dus iedere start is een klap. De motor schiet niet door: de rotor blijft net onder het toerental van het veld. Slip is een toerentalverschil in de motor, en het aanloopkoppel is hoog, niet laag.',
         },
         {
-          q: 'Welk apparaat gebruik je om een motor langdurig op een zelfgekozen, ander toerental te laten draaien?',
-          options: ['Een magneetschakelaar met thermisch relais', 'Een softstarter met een lange aanloop', 'Een frequentieregelaar tussen net en motor', 'Een ster-driehoekschakeling met tijdrelais'],
-          answer: 'Een frequentieregelaar tussen net en motor',
-          why: 'Het toerental van zo’n motor volgt de frequentie van het net, en die is altijd 50 Hz. Een frequentieregelaar maakt zelf een andere frequentie, dus kun je elk toerental kiezen. Een softstarter en een ster-driehoekschakeling helpen alleen bij het starten; daarna draait de motor gewoon op volle snelheid.',
+          q: 'Een motor drijft een menger aan. Voor het ene recept moet hij urenlang langzaam draaien, voor het andere snel. Welk apparaat zet je tussen het stroomnet en de motor?',
+          options: ['Een schakelaar die de motor uitzet als hij te heet wordt', 'Een softstarter, die de motor rustig op gang brengt', 'Een frequentieregelaar, die elk toerental kan instellen', 'Een ster-driehoekschakeling, die de stroom bij de start beperkt'],
+          answer: 'Een frequentieregelaar, die elk toerental kan instellen',
+          why: 'Een gewone motor volgt het stroomnet en draait dus altijd ongeveer even snel. Een frequentieregelaar maakt zelf een andere frequentie. Een softstarter en een ster-driehoekschakeling helpen alleen bij het starten; daarna draait de motor op volle snelheid.',
         },
         {
           q: 'Een verpakkingsmachine moet een product vele keren per minuut op een exacte positie stoppen, tot op een tiende millimeter. Welke aandrijving past?',
@@ -1370,13 +1370,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke startmethode aan wat typisch voor haar is.',
+          q: 'Een elektromotor kun je op vier manieren aansluiten, van simpel tot duur. Wat krijg je bij elke manier?',
           kind: 'match',
           pairs: [
-            ['Direct inschakelen', 'Simpel en goedkoop, maar 6 à 8 keer de nominale stroom'],
-            ['Softstarter', 'Spanning loopt op, met minder aanloopkoppel'],
-            ['Frequentieregelaar', 'Traploos toerental en vol koppel vanaf laag toerental'],
-            ['Servo', 'Precieze positie met een encoder'],
+            ['Direct op het stroomnet', 'Goedkoop, maar bij de start een klap van 6 tot 8 keer de normale stroom'],
+            ['Met een softstarter', 'Een rustige start, daarna gewoon volle snelheid'],
+            ['Met een frequentieregelaar', 'Elke snelheid die je wilt, ook uren achter elkaar'],
+            ['Als servomotor', 'Stoppen op precies de goede plek, door een sensor op de as'],
           ],
           why: 'Kies niet zwaarder dan nodig. Een kleine pomp kan zo het net op. Geeft de start een klap of een spanningsdip, dan is een softstarter genoeg. Moet het toerental tijdens het werk veranderen, dan heb je een regelaar nodig. En alleen als de positie op de millimeter telt, loont een dure servo.',
         },
@@ -1499,15 +1499,15 @@ export default {
           why: 'Het vermogen van een ventilator daalt met de derde macht van het toerental: bij 60% toerental blijft ruim een vijfde over.',
         },
         {
-          q: 'Bij welke machine bespaart een frequentieregelaar meestal de meeste energie?',
-          options: ['Een transportband die continu vol belast draait', 'Een verdringerpomp die vast doseert', 'Een ventilator met een wisselende luchtvraag', 'Een menger die op één vast toerental draait'],
-          answer: 'Een ventilator met een wisselende luchtvraag',
-          why: 'Een ventilator vraagt bij een lager toerental veel minder: op 80% nog maar ongeveer de helft van het vermogen. Wisselt de vraag, dan kan hij veel uren langzamer. De andere drie draaien op een vast tempo of vol belast, dus daar valt met een regelaar weinig te winnen.',
+          q: 'Een frequentieregelaar laat een motor langzamer draaien als er minder nodig is. Een fabriek kan er één kopen. Bij welke van deze machines bespaart hij meestal de meeste stroom?',
+          options: ['Een transportband die dag en nacht vol ligt', 'Een pomp die doorlopend evenveel moet geven', 'Een ventilator die vaak minder lucht hoeft te geven', 'Een menger die op één vaste snelheid moet draaien'],
+          answer: 'Een ventilator die vaak minder lucht hoeft te geven',
+          why: 'Een ventilator vraagt bij een lagere snelheid veel minder: op 80% nog maar ongeveer de helft van het vermogen. De andere drie moeten steeds hetzelfde doen. Ze kunnen dus niet langzamer, en dan valt er met een regelaar weinig te winnen.',
         },
         {
-          q: 'Twee jaar geleden kreeg een pomp een frequentieregelaar, maar de energierekening veranderde niet. Wat check je eerst?',
-          options: ['Of hij de hele tijd op vol toerental draait', 'Of de motor de goede IE-klasse heeft', 'Of de waaier van de pomp versleten is', 'Of de kabel naar de regelaar afgeschermd is'],
-          answer: 'Of hij de hele tijd op vol toerental draait',
+          q: 'Een pomp kreeg twee jaar geleden een regelaar die hem langzamer kan laten draaien als er minder water nodig is. Toch is de stroomrekening niet gedaald. Wat controleer je het eerst?',
+          options: ['Of de pomp nog de hele dag op volle snelheid draait', 'Of de motor van de pomp wel van een zuinige klasse is', 'Of de binnenkant van de pomp is versleten', 'Of de kabel naar de regelaar goed is afgeschermd'],
+          answer: 'Of de pomp nog de hele dag op volle snelheid draait',
           why: 'Een regelaar bespaart alleen als hij de pomp langzamer laat draaien. Soms blijft hij na de inbouw op vol toerental staan en regelt de oude klep gewoon door. Dan gebruikt de pomp evenveel, en het verlies van de regelaar komt erbij. Kijk naar het toerental van de laatste weken.',
         },
         {
@@ -1527,9 +1527,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van een besparingsschatting voor een frequentieregelaar op volgorde.',
+          q: 'Een ventilator draait altijd voluit, terwijl er vaak minder lucht nodig is. Je schat of een regelaar die hem langzamer laat draaien zich terugverdient. Zet de stappen op volgorde.',
           kind: 'order',
-          items: ['Het belastingprofiel meten: uren per debiet', 'Het vermogen per debiet bepalen, met klep en met regelaar', 'Het regelaarverlies van zo’n 3% meetellen', 'De terugverdientijd van de regelaar vaststellen'],
+          items: ['Meet hoeveel uur per jaar er veel, gemiddeld en weinig lucht nodig is', 'Zoek voor die drie situaties het vermogen op, met en zonder regelaar', 'Trek van dat verschil af wat de regelaar zelf verbruikt, zo’n 3%', 'Deel de aanschafprijs door de besparing per jaar die overblijft'],
           why: 'Een regelaar bespaart alleen in de uren dat er minder water of lucht nodig is, dus die uren moet je eerst kennen. Daarna vergelijk je wat een klep en een regelaar op die momenten kosten. De regelaar verbruikt zelf ook iets; laat je dat weg, dan lijkt de terugverdientijd te mooi.',
         },
       ],
@@ -2131,15 +2131,15 @@ export default {
       said: 'Wat engineers zeggen: “De cilinder is traag en de olie is heet. Dat debiet gaat ergens heen: versleten pomp of een overdrukventiel dat doorlaat.”',
       recall: [
         {
-          q: 'Waar hangt de kracht af die een hydraulische cilinder kan leveren?',
-          options: ['Het debiet van de pomp en de viscositeit van de olie', 'De inhoud van de tank en het toerental van de pomp', 'De slaglengte van de cilinder en de olietemperatuur', 'De druk van de olie en het oppervlak van de zuiger'],
-          answer: 'De druk van de olie en het oppervlak van de zuiger',
+          q: 'Een graafmachine tilt met cilinders waar olie in wordt geperst. De machine moet zwaardere stenen kunnen tillen. Wat maakt een cilinder sterker?',
+          options: ['Een pomp die meer liters olie per minuut levert', 'Een grotere tank, zodat er meer olie beschikbaar is', 'Een langere cilinder, die verder kan uitschuiven', 'Meer druk in de olie, of een bredere zuiger'],
+          answer: 'Meer druk in de olie, of een bredere zuiger',
           why: 'De olie duwt op elk stukje van de zuiger. Meer druk is harder duwen, een grotere zuiger is meer plek om op te duwen. Zo tilt een kleine krik een auto op. Hoeveel olie de pomp per minuut levert, bepaalt alleen hoe snel de cilinder beweegt, niet hoe sterk hij is.',
         },
         {
-          q: 'Waar hangt de snelheid van de zuiger van een hydraulische cilinder vooral van af?',
-          options: ['Het debiet dat erin gaat, gedeeld door het zuigeroppervlak', 'De druk waarop het drukbegrenzingsventiel is afgesteld', 'De viscositeit van de olie in de tank', 'Het gewicht van de last op de zuiger'],
-          answer: 'Het debiet dat erin gaat, gedeeld door het zuigeroppervlak',
+          q: 'Een pers wordt omlaag geduwd door een cilinder waar olie in stroomt. De pers beweegt te langzaam. Waarvan hangt die snelheid vooral af?',
+          options: ['Hoeveel olie er per minuut in gaat, en hoe breed de cilinder is', 'Hoe hoog de druk van de olie in de cilinder hoogstens mag zijn', 'Hoe dik en stroperig de olie in de tank van de machine is', 'Hoe zwaar het deel is dat de cilinder moet bewegen'],
+          answer: 'Hoeveel olie er per minuut in gaat, en hoe breed de cilinder is',
           why: 'Zie de cilinder als een emmer die je vult: hoe verder de kraan open, hoe sneller het peil stijgt, en in een brede emmer gaat het langzamer. Zo schuift de zuiger ook. Een zwaardere last vraagt meer druk, maar de olie heeft evenveel ruimte nodig, dus de snelheid blijft bijna gelijk.',
         },
         {
@@ -2156,11 +2156,11 @@ export default {
           why: 'Een accumulator houdt olie onder druk als de pomp stilstaat en kan delen laten bewegen of olie laten spuiten. Opgeheven lasten moet je ook ondersteunen of laten zakken.',
         },
         {
-          q: 'Welke uitspraken over olievervuiling en de reinheidscode ISO 4406 kloppen? Kies alle juiste antwoorden.',
+          q: 'Een lab meet hoe schoon de olie in een machine is. Het geeft een code, bijvoorbeeld 18/16/13. Wat moet je daarover weten? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een hoger getal in de code betekent schonere olie', 'De code bestaat uit drie getallen, zoals 18/16/13', 'Eén stap lager halveert het aantal deeltjes ruwweg', 'De code geeft de viscositeitsklasse van de olie', 'De meeste storingen komen van vuil, water of lucht in de olie'],
-          answers: ['De code bestaat uit drie getallen, zoals 18/16/13', 'Eén stap lager halveert het aantal deeltjes ruwweg', 'De meeste storingen komen van vuil, water of lucht in de olie'],
-          why: 'Vuile olie werkt als schuurpapier: de deeltjes slijten de pomp en laten ventielen haken. De code telt hoeveel deeltjes er in de olie zitten, in drie groottes: groter dan 4, 6 en 14 micrometer. Lager is dus schoner. Hoe dik de olie is, de viscositeit, staat er niet in.',
+          options: ['Hoe hoger de getallen, hoe schoner de olie', 'De drie getallen gaan over grove, middelgrote en fijne deeltjes', 'Eén punt lager betekent ongeveer half zoveel deeltjes', 'Aan de code zie je ook hoe dik en stroperig de olie is', 'Vuil in de olie is een van de grootste oorzaken van storingen'],
+          answers: ['De drie getallen gaan over grove, middelgrote en fijne deeltjes', 'Eén punt lager betekent ongeveer half zoveel deeltjes', 'Vuil in de olie is een van de grootste oorzaken van storingen'],
+          why: 'Vuile olie werkt als schuurpapier: de deeltjes slijten de pomp en laten kleppen haken. De code telt ze in drie groottes: groter dan 4, 6 en 14 micrometer. Lager is dus schoner. Hoe dik de olie is, staat er niet in.',
         },
         {
           q: 'De olie in een hydraulische machine wordt te warm: van 60 naar 80 °C. Een vuistregel zegt dat olie bij elke 10 °C erbij nog maar half zo lang meegaat. Wat blijft er ongeveer over van de levensduur?',
@@ -2314,11 +2314,11 @@ export default {
           why: 'Dit getal, kW per m³ lucht per minuut, is een soort verbruik per kilometer. Systeem B heeft 3 kW meer nodig boven op 6, en dat is de helft erbij. Bij dezelfde stroomprijs kost dezelfde lucht dus ook de helft meer. Daarom kun je systemen hiermee eerlijk vergelijken, ook als ze niet even groot zijn.',
         },
         {
-          q: 'Welke uitspraken over een persluchtvat na de compressoren kloppen? Kies alle juiste antwoorden.',
+          q: 'Een fabriek zet een groot vat achter haar compressoren, waarin perslucht wordt bewaard. Wat heeft ze daaraan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het maakt de lucht droog genoeg voor ISO-waterklasse 2', 'Het vangt korte pieken in de vraag op', 'Het vervangt de compressor als die uitvalt', 'Het laat de compressoren langere, rustigere cycli draaien', 'Het houdt de druk stabiel'],
-          answers: ['Het vangt korte pieken in de vraag op', 'Het laat de compressoren langere, rustigere cycli draaien', 'Het houdt de druk stabiel'],
-          why: 'Zie het vat als een voorraadje. Vraagt een machine even veel lucht, dan komt die uit het vat en hoeft er geen extra compressor te starten. De druk blijft rustiger. Maar het vat maakt zelf geen lucht: valt de compressor uit, dan is het snel leeg. En drogen doet de droger.',
+          options: ['De lucht komt helemaal droog uit het vat', 'Vraagt een machine kort veel lucht, dan levert het vat die', 'Als de compressor uitvalt, kan de fabriek uren doordraaien', 'De compressoren hoeven minder vaak aan en uit te gaan', 'De druk in de leidingen schommelt minder'],
+          answers: ['Vraagt een machine kort veel lucht, dan levert het vat die', 'De compressoren hoeven minder vaak aan en uit te gaan', 'De druk in de leidingen schommelt minder'],
+          why: 'Zie het vat als een voorraadje. Vraagt een machine kort veel lucht, dan komt die uit het vat en hoeft er geen extra compressor te starten. De druk blijft rustiger. Maar het vat maakt zelf geen lucht: valt de compressor uit, dan is het snel leeg. En drogen doet de droger.',
         },
         {
           q: 'Een compressor maakt vooral warmte. Blaas je die warme lucht een hal in, dan gebruik je zo’n 80 tot 90% ervan. Een fabriek wil er liever water mee verwarmen, via een warmtewisselaar. Hoeveel is dan gewoonlijk bruikbaar?',
@@ -2471,14 +2471,14 @@ export default {
           why: 'De lucht in de cilinder is samengeperst. Op 6 bar zit er zo’n zeven keer zoveel gewone buitenlucht in als er zonder druk in zou passen. Al die lucht moet de compressor eerst aanzuigen en samenpersen, en na de slag blaas je haar gewoon weg. Daarom is een kleine cilinder die vaak beweegt toch een grote verbruiker.',
         },
         {
-          q: 'Koppel elke norm of regel aan waar hij over gaat.',
+          q: 'Een bouwer maakt een machine die beweegt met olie en met perslucht. Voor de veiligheid heeft hij drie documenten nodig. Waar gaat elk over?',
           kind: 'match',
           pairs: [
-            ['ISO 4413', 'Veiligheidseisen voor hydrauliek'],
-            ['ISO 4414', 'Veiligheidseisen voor pneumatiek'],
-            ['Verordening (EU) 2023/1230', 'Vervangt de Machinerichtlijn vanaf 20 januari 2027'],
+            ['ISO 4413', 'Veilig werken met olie onder druk'],
+            ['ISO 4414', 'Veilig werken met perslucht'],
+            ['Verordening (EU) 2023/1230', 'De wet voor hele machines, die vanaf 20 januari 2027 geldt'],
           ],
-          why: 'De twee normen lijken op elkaar, maar het gevaar verschilt. Olie onder hoge druk kan door de huid spuiten. Samengeperste lucht zet uit en kan delen onverwacht laten schieten. De verordening is de wet voor de hele machine; een bouwer gebruikt de normen om te laten zien dat hij eraan voldoet.',
+          why: 'Olie onder hoge druk kan door de huid spuiten. Perslucht zet uit en kan delen onverwacht laten schieten. Daarom hebben ze elk een eigen norm. De verordening is de wet; met de normen laat de bouwer zien dat hij eraan voldoet. Ze vervangt de oude Machinerichtlijn.',
         },
         {
           q: 'Op de luchttoevoer van een pneumatische machine zitten een afsluit- en ontluchtingsventiel en een softstartventiel. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',

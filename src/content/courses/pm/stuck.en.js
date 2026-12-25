@@ -3124,16 +3124,16 @@ export default {
           "why": "This says what he says, where and when. On Monday you know whether it happened. To “can you support us more?” he easily says yes, but then he doesn’t know what he is supposed to do."
         },
         {
-          "q": "What is air cover from the sponsor?",
+          "q": "In the management team a director calls your project a waste of time. Your sponsor gives you air cover. What does he do?",
           "hint": "The term comes from the army. Think about what the team cannot do for itself.",
           "options": [
-            "Increasing the project’s budget",
-            "Checking the team’s schedule weekly",
-            "Protecting the project and showing it matters",
-            "Formally appraising the project manager on results"
+            "Increase the project’s budget",
+            "Check your team’s schedule weekly",
+            "Say that the project matters and goes on",
+            "Appraise you as project lead on results"
           ],
-          "answer": "Protecting the project and showing it matters",
-          "why": "When others attack the project or take people away, the sponsor says that it matters and that it goes on. They have the authority for that, and as project lead you often do not. You can watch the schedule yourself."
+          "answer": "Say that the project matters and goes on",
+          "why": "When others attack the project or take people away, the sponsor stands up for it. He has the authority for that, and as project lead you often do not. You can watch the schedule yourself."
         },
         {
           "q": "The consulting firm Prosci has asked companies for years how their changes went. The outcome is the same each time: with an active sponsor it succeeds more often. How strong is that evidence?",

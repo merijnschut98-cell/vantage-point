@@ -288,21 +288,21 @@ export default {
         quote: 'On systems that are mostly friction, such as circulation loops, ventilation and cooling circuits, speed control usually saves far more.'
       },
       kind: 'all',
-      q: 'A site considers speed drives for six machines. Which are good candidates? Tick all that apply.',
+      q: 'A variable speed drive lets a pump or fan run slower. That pays if less is often needed and the water does not have to go up. For which machines does it pay? Tick all that apply.',
       options: [
-        'A 75 kW chilled water pump in a closed loop with no height difference, 8,000 hours a year, flow between 40 and 100%',
-        'A 30 kW boiler feed pump that pushes into a drum at 25 bar at an almost constant flow',
-        'A 45 kW cooling water pump in a friction-dominated circuit, throttled to about 60% flow most of the year',
-        'A 90 kW fire water pump that is run for a test of 20 hours a year',
-        'A 37 kW ventilation fan in a duct system, at 50% airflow at night and 100% by day',
-        'A 22 kW pump that lifts water 50 m to a header tank, at a flow between 80 and 100%'
+        'Cooling pump in a closed loop, 8,000 hours a year, often needed at less than full',
+        'Boiler pump that pushes the same amount of water against high pressure day and night',
+        'Cooling pump with a valve that throttles the water almost all year',
+        'Fire pump that runs 20 hours a year for testing',
+        'Fan that needs to give just half the air at night',
+        'Pump that brings water to a tank 50 metres up, usually flat out'
       ],
       answers: [
-        'A 75 kW chilled water pump in a closed loop with no height difference, 8,000 hours a year, flow between 40 and 100%',
-        'A 45 kW cooling water pump in a friction-dominated circuit, throttled to about 60% flow most of the year',
-        'A 37 kW ventilation fan in a duct system, at 50% airflow at night and 100% by day'
+        'Cooling pump in a closed loop, 8,000 hours a year, often needed at less than full',
+        'Cooling pump with a valve that throttles the water almost all year',
+        'Fan that needs to give just half the air at night'
       ],
-      why: 'A drive pays when the system is mostly friction and the machine runs many hours at a lower flow: the chilled water pump, the cooling water pump and the fan. The boiler pump delivers a constant flow against a high pressure. The fire pump hardly runs. The pump to the high tank mainly has to reach the height.'
+      why: 'Two cooling pumps and the fan run many hours at less than full. The boiler pump delivers the same amount against a high pressure. The fire pump hardly runs. The last pump mainly has to reach the height, and it cannot if it runs slowly.'
     },
     {
       id: 'b16',

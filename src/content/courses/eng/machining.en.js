@@ -282,9 +282,9 @@ export default {
           why: 'Without knowing who chose the values and when they were last tested, you cannot compare them with the catalogue. The other questions say nothing about the values themselves.',
         },
         {
-          q: 'Why do shops often take a separate finishing pass after the roughing passes?',
-          options: ['One pass cannot reach the right size, because the tool has to cool down in between', 'Roughing takes off most of the metal quickly; a gentler pass then gives the size and surface', 'A finishing pass at a higher feed gives a smoother surface than roughing does', 'The first pass cuts to the right size, and the second cleans the chips off'],
-          answer: 'Roughing takes off most of the metal quickly; a gentler pass then gives the size and surface',
+          q: 'A turning shop first cuts a shaft fast and rough. Then it goes over it once more, gently. Why does it do that in two passes?',
+          options: ['The tool has to cool down in between, or the size is off', 'Rough work removes metal fast, gentle work gives the size and a smooth surface', 'The faster the second pass goes, the smoother the surface becomes', 'The first pass gives the right size, the second takes the chips away'],
+          answer: 'Rough work removes metal fast, gentle work gives the size and a smooth surface',
           why: 'Roughing runs hard to remove metal fast and leaves a rough surface. A separate gentler pass at a low feed then gives the final size and surface without that load on the part.',
         },
       ],
@@ -335,10 +335,10 @@ export default {
       title: 'Finish turning: roughness, chips and slender parts',
       pre: [
         {
-          lintOk: 'Cutting speed is what most people expect to decide surface finish; the why points to feed and tip radius.', q: 'You are finish turning a shaft: the last, fine cut. What mainly decides how rough the surface gets?',
-          options: ['The cutting speed', 'The feed and the rounding of the insert’s tip', 'The depth of cut', 'The hardness of the workpiece'],
-          answer: 'The feed and the rounding of the insert’s tip',
-          why: 'In finish turning the tip of the insert leaves a fine spiral track. The distance between the tracks is the feed; the rounding of the tip decides how deep the grooves are.',
+          lintOk: 'Cutting speed is what most people expect to decide surface finish; the why points to feed and tip radius.', q: 'A shaft spins, and in the last, fine cut a small cutting insert takes off a thin layer. What mainly decides how rough the surface gets?',
+          options: ['How fast the shaft spins during that last cut', 'How far the insert moves on per turn and how round its tip is', 'How thick the layer is that the insert takes off in that cut', 'How hard the metal is at the surface of the shaft'],
+          answer: 'How far the insert moves on per turn and how round its tip is',
+          why: 'The tip of the insert leaves a fine spiral track. How far it moves on per turn (the feed) is the distance between the grooves. The rounder the tip, the less deep they are.',
         },
       ],
       parts: [
@@ -421,10 +421,10 @@ export default {
           why: '160 / 20 = 8 times the thickness, so above 6. Without support the shaft bends away from the tool, vibrates and ends up thicker in the middle. You support the end with the tailstock and the middle with a steady rest.',
         },
         {
-          q: 'While finish turning, long chip strings wrap around the part. What do you try first?',
-          options: ['Lower the cutting speed a lot, so the chips get shorter', 'Flood the cut with much more coolant to wash the strings away', 'A finishing chip breaker, or a bit more depth of cut or feed', 'A larger nose radius, so the chip curls more'],
-          answer: 'A finishing chip breaker, or a bit more depth of cut or feed',
-          why: 'A thin, limp chip bends along and does not break. If you make it a little thicker, with more feed or depth, it does snap. A chipbreaker for finishing does the same for thin chips. A larger nose radius makes the chip thinner instead.',
+          q: 'In the last, fine cut of a shaft the metal chips do not break off. They become long strings that wrap around the shaft. What helps?',
+          options: ['Let the shaft turn a lot slower, so the chips get shorter', 'Use much more coolant to wash the strings away', 'Let the insert move further per turn, for a thicker chip', 'Use an insert with a rounder tip, so the chip curls more'],
+          answer: 'Let the insert move further per turn, for a thicker chip',
+          why: 'A thin, limp chip bends along and does not break. If the insert moves further per turn, or you cut a little deeper, the chip gets thicker and snaps. An insert with a chipbreaker does that for thin chips too. A rounder tip makes the chip thinner instead.',
         },
         {
           lintOk: 'Blaming the formula when the measured Ra is higher is the realistic reaction this question tests.', q: 'By the formula a turned surface should have a roughness of 1.0 µm. On the part you measure 1.8 µm. What is the most sensible reaction?',
@@ -571,10 +571,10 @@ export default {
           why: 'While turning, the spindle spins fast, and then you cannot drill a hole in the side. The C-axis stops the spindle at the right angle. For a second hole it turns the shaft a little further.',
         },
         {
-          q: 'A shop wants to run a lathe unmanned at night. What does it need?',
-          options: ['A shorter cycle time, so the batch finishes sooner', 'A higher cutting speed', 'An extra operator on the night shift', 'A bar feeder, short chips and monitored tool life'],
-          answer: 'A bar feeder, short chips and monitored tool life',
-          why: 'The bar feeder supplies the material; short chips prevent jams; monitored tool life with sister tools prevents a broken edge in the middle of the night.',
+          q: 'A workshop wants a lathe to keep working at night with nobody there. What must be arranged for that?',
+          options: ['The parts must be done faster, so that the night yields enough', 'The machine must cut faster than during the day, so the batch is ready in time', 'The program must be the same for the products of that night', 'New material feeds itself, and blunt tools are replaced in time'],
+          answer: 'New material feeds itself, and blunt tools are replaced in time',
+          why: 'At night nobody can feed in a bar or notice a blunt edge. The machine has to do that itself. The metal chips must stay short too, or they jam. Cutting faster makes tools go blunt sooner.',
         },
         {
           q: 'A company turns a part on one machine and then mills it on another. One machine that can do both costs much more per hour. Which question helps most in deciding?',
@@ -591,13 +591,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Some lathes can also mill. What does each of these parts do?',
+          q: 'On a lathe the workpiece spins. Some lathes can also mill and drill into it. They have four extras for that. What does each one do?',
           kind: 'match',
           pairs: [
-            ['C axis', 'Stops the main spindle at a controlled angle'],
-            ['Y axis', 'Moves the tool above or below the centre line'],
-            ['Sub-spindle', 'Takes over the part for the back side'],
-            ['Driven tools', 'Milling and drilling with their own motor in the turret'],
+            ['C axis', 'Stops the workpiece at exactly the angle you want'],
+            ['Y axis', 'Lets the tool also work beside the middle of the workpiece'],
+            ['Sub-spindle', 'Takes over the workpiece, so that its back can be machined'],
+            ['Driven tools', 'Spins by itself with its own motor, like a cutter or drill'],
           ],
           why: 'Driven tools can only mill or drill at a fixed place if the spindle stands still, and the C-axis takes care of that. With the Y-axis you can also work beside the centre. The sub-spindle gives you the back without re-clamping.',
         },
@@ -636,10 +636,10 @@ export default {
       title: 'Milling: the machining centre',
       pre: [
         {
-          q: 'What makes a machining centre different from a plain milling machine?',
+          q: 'A block of steel has to be milled, drilled and tapped. On the plain milling machine the operator changes the tool every time. A machining centre does it all in one go. How is that possible?',
           hint: 'A centre does in one clamping what otherwise takes more work by hand. What makes that possible?',
-          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and swaps its own tools from a magazine', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
-          answer: 'It is CNC-controlled and swaps its own tools from a magazine',
+          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and changes its own tools', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
+          answer: 'It is CNC-controlled and changes its own tools',
           why: 'A machining centre is a CNC milling machine with an automatic tool changer. So one program can face, mill pockets, drill and tap without anyone stepping in.',
         },
       ],
@@ -859,9 +859,9 @@ export default {
           why: 'Each tooth takes one bite per revolution. Bite times teeth is the distance per revolution, and times the spindle speed is the distance per minute. That is called the table feed. Depth and width set how much metal you remove meanwhile.',
         },
         {
-          q: 'What do you use to find how much metal a cutter removes per minute?',
-          options: ['With the spindle speed and the number of teeth of the cutter', 'With the depth of cut, the width of cut and the table feed', 'With the diameter and the length of the cutter', 'With the number of tools in the magazine'],
-          answer: 'With the depth of cut, the width of cut and the table feed',
+          q: 'A milling cutter cuts a slot in a block of metal. You want to know how much metal comes off per minute. What do you need for that?',
+          options: ['How fast the cutter spins and how many teeth it has', 'How deep and how wide it cuts, and how fast it moves forward', 'How thick and how long the cutter is, and its material', 'How hard the metal is and how long the job takes'],
+          answer: 'How deep and how wide it cuts, and how fast it moves forward',
           why: 'The volume per minute is the volume of the slot: how deep, how wide and how far the cutter advances per minute. Those three together decide the metal removal rate.',
         },
         {
@@ -1190,11 +1190,11 @@ export default {
           why: 'The table provides the two extra movements. In 3+2 they stand still during milling, and that is enough for angled holes and faces. Only for a curved face must all five move at once, and that is harder to program.',
         },
         {
-          q: 'A five-axis machine saves clampings. What are the drawbacks on the other side? Select all that apply.',
+          q: 'A five-axis milling machine can tilt the tool or the workpiece. So you need to unclamp and turn the workpiece less often. What are the drawbacks of such a machine? Select all that apply.',
           kind: 'all',
-          options: ['More re-clamping time per piece', 'A more expensive machine', 'More expensive programming work', 'A bigger chance of position errors', 'Often a smaller working envelope'],
-          answers: ['A more expensive machine', 'More expensive programming work', 'Often a smaller working envelope'],
-          why: 'Two extra axes make the machine dearer and the program more complicated. And a table that tilts takes up room. Re-clamping and position errors become fewer instead, because you no longer turn the part over by hand.',
+          options: ['You spend more time per part on turning and clamping', 'The machine is more expensive', 'Making the program costs more', 'The sides of the part line up less well', 'Often a less large workpiece fits in it'],
+          answers: ['The machine is more expensive', 'Making the program costs more', 'Often a less large workpiece fits in it'],
+          why: 'Two extra axes make the machine dearer and the program more complicated. And a table that tilts takes up room. Turning the part takes less time instead. The sides line up better too, because the part stays clamped.',
         },
       ],
       situation: {
@@ -1222,10 +1222,10 @@ export default {
       title: 'Drilling: the basics',
       pre: [
         {
-          lintOk: '"Both equally fast" is the central mistake here: equal cutting speed taken for equal spindle speed.', q: 'A Ø6 drill and a Ø24 drill run at the same cutting speed. Which one spins faster?',
-          options: ['The Ø24, four times as fast', 'Both equally fast', 'The Ø6, four times as fast', 'The Ø6, twice as fast'],
-          answer: 'The Ø6, four times as fast',
-          why: 'Spindle speed is inversely proportional to diameter: a drill four times thinner must spin four times as fast to reach the same cutting speed at its outside.',
+          lintOk: '"Both equally fast" is the central mistake here: equal cutting speed taken for equal spindle speed.', q: 'A 6 mm drill and a 24 mm drill must move past the metal equally fast at their outer edge. How fast do you let them spin?',
+          options: ['The thick one four times as fast as the thin one', 'Both equally fast', 'The thin one four times as fast as the thick one', 'The thin one twice as fast as the thick one'],
+          answer: 'The thin one four times as fast as the thick one',
+          why: 'The edge of the thick drill travels four times as far per turn. So the thin one must go round four times as often to reach the same speed. That speed past the metal is called the cutting speed.',
         },
       ],
       parts: [
@@ -1620,10 +1620,10 @@ export default {
           why: '30 mm is three times the diameter, so the chips come out by themselves. Pulling back in between (pecking) costs time here and brings nothing. Only in deeper holes do the flutes fill up and do you need pecking or coolant through the drill.',
         },
         {
-          q: 'What is the main job of through-spindle coolant in deep drilling?',
+          q: 'For a very deep hole you use a drill with coolant flowing right through it. Coolant from outside is not enough. What does the liquid mainly do at the bottom of the hole?',
           hint: 'Think of the bottom of the hole. What makes drilling harder there than just below the surface?',
-          options: ['Keeping the machine table clean after the cut', 'Letting the drill run at a higher cutting speed', 'Cooling the tip and flushing the chips out', 'Keeping the workpiece cool so it does not expand'],
-          answer: 'Cooling the tip and flushing the chips out',
+          options: ['Make the hole smoother, so that no finishing is needed', 'Lubricate the drill, so that it can spin much faster', 'Cool the tip and flush the metal chips out of the hole', 'Keep the workpiece cool, so that the hole does not expand'],
+          answer: 'Cool the tip and flush the metal chips out of the hole',
           why: 'From outside, coolant does not reach the bottom of a deep hole. Through the drill it does: it comes out right at the tip, where the heat arises. On its way back it takes the chips along through the grooves, so they do not jam.',
         },
         {
@@ -1652,11 +1652,11 @@ export default {
           why: 'The deeper the hole, the harder it is to get the chips out. Pecking solves that by going up and down, which costs time. Flushing through the spindle is faster. A gun drill is for the deepest work, and so long and limp that it needs a pilot hole.',
         },
         {
-          q: 'What tells you in the chip bin that chip clearing or cooling falls short? Choose all that apply.',
+          q: 'You drill deep holes in steel and look in the bin of metal chips. Which chips warn you that they do not break well or that the hole gets too hot? Select all that apply.',
           kind: 'all',
           options: ['Small, loose chips', 'Long strings', 'Shiny, clean chips', 'Blue-coloured chips', 'A large pile of chips'],
           answers: ['Long strings', 'Blue-coloured chips'],
-          why: 'Long strings show that the chips do not break and blue chips that the hole ran too hot. Small loose chips and a pile are normal.',
+          why: 'Long strings show that the chips do not break and blue chips that the hole ran too hot. Small loose chips and a large pile are normal.',
         },
       ],
       situation: {
@@ -1807,9 +1807,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps for determining the position of a hole in the right order.',
+          q: 'A hole is not exactly in its place. The drawing says: the centre may lie anywhere in a small circle around the right spot. How do you check that? Put the steps in the right order.',
           kind: 'order',
-          items: ['Measure the deviation in X and in Y', 'Calculate the distance to the exact spot', 'Double the distance to a diameter', 'Compare with the position tolerance'],
+          items: ['Measure how far the hole is off sideways and upwards', 'Turn those two into one distance to the right spot', 'Double that distance, because the drawing gives the width of the circle', 'Compare the result with the drawing'],
           why: 'The distance follows from the deviation sideways and upwards together, so measure first. That distance is a radius, but the tolerance on the drawing is a diameter. That is why you double it, or you accept too much.',
         },
         {
@@ -1944,10 +1944,10 @@ export default {
           why: 'X brings the tool closer to the centre or further from it. The closer, the thinner the part gets. With Z you set how far along the part you cut, so the length.',
         },
         {
-          q: 'What is the most common cause of a scrapped first part after a setup?',
-          options: ['A wrong work or tool offset', 'A bug in the CAM software itself', 'Wrong material', 'A worn spindle bearing'],
-          answer: 'A wrong work or tool offset',
-          why: 'Zero points and tool lengths are measured and typed in anew at each changeover, and a slip is easily made. The program has often run well before. So with a wrong first part, look first at what was entered today.',
+          q: 'A computer-controlled milling machine has been changed over to another product, with a program that ran well before. The first part is rejected. Where is the mistake most often?',
+          options: ['In the starting point or the tool length that was entered', 'In the software with which the program was once made', 'In the material, which is of a wrong kind', 'In the bearings of the machine, which have worn over time'],
+          answer: 'In the starting point or the tool length that was entered',
+          why: 'The starting point and tool lengths are measured and typed in anew at each changeover, and a slip is easily made. The program ran well before. So look first at what was entered today.',
         },
         {
           q: 'A manager asks how you judge the risk of a crash before a program runs on the machine. Which question tells you most?',
@@ -2296,11 +2296,11 @@ export default {
           why: 'That way the program only has to describe the shape of the part. The setter measures place, length and radius, and the machine shifts by itself. Switch the radius offset off after the contour, or the next move stays shifted.',
         },
         {
-          q: 'Which of these errors can cause a crash when turning or milling? Choose all that apply.',
+          q: 'A milling machine moves blind: it works with what the setter has entered. Which mistakes can make the tool crash into something? Select all that apply.',
           kind: 'all',
-          options: ['A wrongly typed tool length', 'The number of another tool in the length code', 'A program with short line numbers', 'A tool with a sharp cutting edge', 'The wrong zero point active'],
-          answers: ['A wrongly typed tool length', 'The number of another tool in the length code', 'The wrong zero point active'],
-          why: 'The control works with what was entered. If a length, its number or the zero point is wrong, the tool goes to another place than you think, perhaps right through a clamp. Line numbers and sharpness move nothing.',
+          options: ['The length of the tool was typed in wrong', 'The machine uses the length of another tool', 'The lines of the program have short numbers', 'The tool is new and very sharp', 'The machine counts from the wrong starting point'],
+          answers: ['The length of the tool was typed in wrong', 'The machine uses the length of another tool', 'The machine counts from the wrong starting point'],
+          why: 'If a length or the starting point is wrong, the tool goes to another place than you think, perhaps right through a clamp. Line numbers and sharpness move nothing.',
         },
       ],
       situation: {
@@ -2740,10 +2740,10 @@ export default {
           why: 'The limit is set on purpose a little before the moment the edge usually gives out. So you change in time, and not only when a part is scrapped or a tool has broken. If a spare tool is ready, the machine simply runs on.',
         },
         {
-          q: 'Which signs point to a worn tool?',
-          options: ['Spindle load rising and sizes drifting', 'Spindle load dropping at the same cut and speed', 'A longer cycle time with the same program', 'Chips that become shinier'],
-          answer: 'Spindle load rising and sizes drifting',
-          why: 'A dull edge needs more force and cuts slightly differently as it wears. The cycle time does not change: the feed is fixed in the program.',
+          q: 'A milling machine has run the same program with the same cutter for hours. What tells you the cutter is getting dull?',
+          options: ['The motor has to work harder and the sizes drift', 'The motor has to work less hard at the same cut', 'The program takes longer than at the start', 'Chips that become shinier'],
+          answer: 'The motor has to work harder and the sizes drift',
+          why: 'A dull edge needs more force, so the spindle load rises: that is how hard the motor has to work. It also cuts slightly differently as it wears, so the sizes drift. The program takes just as long, because it fixes how fast the cutter moves.',
         },
         {
           q: 'Many companies measure the length and radius of tools beforehand on a separate device (presetting). Why?',

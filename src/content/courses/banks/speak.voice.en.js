@@ -376,7 +376,7 @@ export default {
       source: {"lesson":"speak.voice.volume","quote":"Let your jaw drop loose so the vowels get room"},
       kind: "gap",
       q: "Fill in the missing word.",
-      text: "Let your jaw drop loose, so the ___ get room.",
+      text: 'You talk with your mouth almost closed. Of “start” your colleague mostly hears mumbling, no clear a. Let your jaw drop loose, and the ___ get more room.',
       accept: ["vowels"],
       choices: ["vowels","consonants","pauses","syllables"],
       why: "A stiff jaw and an almost closed mouth dampen your resonance and make words unclear. With a loose jaw the vowels get room, and your lips and tongue can work actively on the consonants.",

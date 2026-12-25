@@ -3658,7 +3658,7 @@ export default {
    "said": "Wat je hoort bij de klant: “Sinds juli gebruiken we de mediaan, en kijk hoe goed het gaat.”",
    "recall": [
     {
-     "q": "Waarom kan een rapport dat klopt toch een zeldzaam ernstig geval volledig uit beeld houden?",
+     "q": "Eén klant zat negen dagen zonder stroom. In het maandrapport staat: 97% van de storingen binnen een dag hersteld. Dat klopt. Waarom zie je die klant er niet in?",
      "options": [
       "Omdat zeldzame gevallen niet in het systeem worden vastgelegd",
       "Omdat één zwaar geval weinig doet met een samenvatting van velen",

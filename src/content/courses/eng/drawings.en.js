@@ -99,15 +99,15 @@ export default {
           why: 'A print is a copy that can shrink or stretch, so a ruler reading is only as good as the paper. Read the dimension, and when it is missing, ask the designer.',
         },
         {
-          q: 'What does hatching (thin diagonal lines) in a view mean?',
+          q: 'On a drawing, part of the component is filled with thin diagonal lines. What does that mean?',
           options: [
-            'Part of the material that still needs finishing work',
-            'Material that has been cut through in a section',
-            'An area that is welded on both sides of the joint',
-            'An edge hidden behind the visible material',
+            'Material still has to come off there',
+            'The material is drawn as cut through there',
+            'It is welded on both sides there',
+            'That part is hidden behind something else',
           ],
-          answer: 'Material that has been cut through in a section',
-          why: 'The drafter pretends the part has been sawn through, so you can look inside. Where the saw goes through material, there are slanted lines. A cavity stays white, as there is nothing to saw through.',
+          answer: 'The material is drawn as cut through there',
+          why: 'The drafter pretends the part has been sawn through, so you can look inside. Where the saw goes through material, there are slanted lines: the hatching. A cavity stays white, as there is nothing to saw through. A hidden edge you draw with dashes.',
         },
         {
           q: 'A drawing shows a part in three views: from the front, from above and from the side. In Europe these are placed differently on the sheet than in America. How do you see which layout was used?',
@@ -269,14 +269,14 @@ export default {
           why: 'An assembly drawing shows how parts go together and has few dimensions. A part drawing has every dimension you need to make the part.',
         },
         {
-          q: 'What does a thin dashed line in a view show?',
+          q: 'On a drawing you see a thin line of loose dashes inside a part. What does that line show?',
           options: [
-            'The centre line of a hole or shaft',
-            'An edge hidden behind material',
-            'A neighbouring part shown for context',
+            'The centre of a hole or shaft',
+            'An edge that sits behind material',
+            'The outline of the part next to it',
             'A line that carries a dimension',
           ],
-          answer: 'An edge hidden behind material',
+          answer: 'An edge that sits behind material',
           why: 'The dashes mean: this edge is there, but material is in front of it. For a centre line, dashes and dots take turns. A line with two dots each time shows a part that sits next to it.',
         },
         {
@@ -366,14 +366,14 @@ export default {
       title: 'Callouts: threads, holes, surface finish and welds',
       pre: [
         {
-          q: 'A hole callout reads “M10”, with nothing after it. What is the thread pitch, the distance between two thread crests?',
+          q: 'On a drawing a hole says “M10”, nothing more. You are looking for a bolt that fits. What is the pitch, the distance between two thread crests?',
           options: [
-            'The coarse pitch for M10: 1.5 mm',
-            '1.0 mm, because a missing pitch means fine thread',
-            'You cannot tell without the tolerance class added',
-            'It depends on the material of the part',
+            '1.5 mm, the ordinary coarse thread',
+            '1.0 mm, the fine thread',
+            'The pitch is missing, so you ask the drafter',
+            'That depends on the material of the part',
           ],
-          answer: 'The coarse pitch for M10: 1.5 mm',
+          answer: '1.5 mm, the ordinary coarse thread',
           why: 'With metric thread, coarse is the normal choice, so nobody writes it down. If the designer wants something else, the pitch comes after the size: M10×1.25 is fine thread. A bolt with fine thread does not fit in a hole with coarse thread.',
         },
       ],
@@ -458,15 +458,15 @@ export default {
       said: 'What welders say: “Is that a z or an a? Because a z-six is basically an a-four, and I’ve been laying sixes all morning.”',
       recall: [
         {
-          q: 'A flat-head screw has to sit flush with the surface. Which hole does the drawing ask for?',
+          q: 'A flat-head screw has a head that tapers towards the bottom. The head may not stick out above the plate. Which hole does the drawing ask for?',
           options: [
-            'A counterbore: a widening with a flat bottom',
-            'A countersink: a cone-shaped widening',
-            'A tapped hole with a Ø6.8 tap drill',
-            'A through hole with thread over its full depth',
+            'A counterbore, with a flat bottom',
+            'A countersink, which widens towards the top',
+            'A tapped hole, with thread up to the top',
+            'A plain hole in the plate, as wide as the head',
           ],
-          answer: 'A countersink: a cone-shaped widening',
-          why: 'A flat-head screw has a conical head, so it fits in a countersink. A counterbore is for a head with straight sides, like a socket head cap screw.',
+          answer: 'A countersink, which widens towards the top',
+          why: 'The tapered head needs support all round, and it gets that in a hole with the same sloping wall. In a counterbore it rests on an edge: that is for a head with straight sides, like a socket head cap screw. If the whole hole is as wide as the head, the screw falls through.',
         },
         {
           q: 'A weld in a corner has a triangular cross-section. The drawing says a6: the thinnest part is 6 mm. Instead, the welder makes the sides of the triangle 6 mm long. What is the result?',
@@ -1040,12 +1040,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each tolerance to what it limits.',
+          q: 'The drawing of a rotating part lists four demands. What does each demand limit?',
           kind: 'match',
           pairs: [
-            ['Flatness', 'The surface lies between two planes'],
-            ['Perpendicularity', 'Square to a datum'],
-            ['Position', 'The centre of a hole within a round zone'],
+            ['Flatness', 'How big the bumps and hollows in a surface are'],
+            ['Perpendicularity', 'Whether a face stands square on another face'],
+            ['Position', 'Where the centre of a hole sits'],
             ['Runout', 'How much a surface wobbles as the part turns'],
           ],
           why: 'A face can be nicely flat and still be tilted: that is why flatness and squareness are two demands. Position is about where a hole sits. You only see runout when you turn the part with a dial gauge against it.',
@@ -2379,15 +2379,15 @@ export default {
           why: 'Steering harder than fully open is impossible, so other settings do not help. Look at why the heat falls short: a valve that sticks, too little steam, or a valve that is too small for this tank.',
         },
         {
-          q: 'With open-loop control the result is not measured. Which of these is open loop?',
+          q: 'Open-loop control means: doing something without measuring whether it worked. Which device works like that?',
           hint: 'Ask of each example: does it look anywhere at what the result is?',
           options: [
-            'A thermostat measuring the temperature and switching the heating',
-            'A cruise control in a car',
-            'A level controller holding a tank at 60%',
-            'A timer running a pump for 10 minutes',
+            'A thermostat that switches the heating on temperature',
+            'The cruise control of a car on the motorway',
+            'A controller that keeps a tank 60% full',
+            'A timer that runs a pump for 10 minutes',
           ],
-          answer: 'A timer running a pump for 10 minutes',
+          answer: 'A timer that runs a pump for 10 minutes',
           why: 'The pump stops after 10 minutes, even if the tank is still empty or has long been overflowing. The other three measure something (temperature, level, speed) and correct when it is off.',
         },
         {

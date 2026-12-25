@@ -372,7 +372,7 @@ export default {
       },
       kind: 'gap',
       q: 'Vul het ontbrekende woord in.',
-      text: 'Een ziekenhuislab moet 97% van de spoedbloedonderzoeken binnen 60 minuten klaar hebben en haalt al jaren 93%. Na het nieuwe doel start de nachtdienst de klok pas bij het sorteren, niet bij binnenkomst, en het cijfer springt naar 97%. Volgens Joiner vervormt het lab hier de ___.',
+      text: 'Een lab moet 97% van de spoedonderzoeken binnen 60 minuten klaar hebben en haalt al jaren 93%. De nachtdienst start de klok voortaan pas bij het sorteren, niet bij binnenkomst. Nu staat er 97%. Het lab vervormt hier de ___.',
       accept: [
         'data',
       ],
@@ -380,9 +380,9 @@ export default {
         'data',
         'systeem',
         'doelen',
-        'methode',
+        'planning',
       ],
-      why: 'Het werk veranderde niet, alleen het moment waarop de tijd wordt geteld. Veranderen hoe het cijfer wordt geteld of vastgelegd is de data vervormen. Het systeem verbeteren had het werk veranderd, bijvoorbeeld sneller sorteren, en het systeem vervormen verandert wat er binnenkomt, bijvoorbeeld door de moeilijkste monsters elders te laten doen.',
+      why: 'Er werd niets sneller; alleen het tellen veranderde. Sneller sorteren zou het systeem verbeteren. De moeilijkste monsters naar een ander lab sturen zou het systeem vervormen, want dan verandert wat er binnenkomt. Deze drie manieren om een doel te halen komen van Brian Joiner.',
     },
     {
       id: 'b20',

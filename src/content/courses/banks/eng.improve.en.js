@@ -325,7 +325,7 @@ export default {
       source: { lesson: "eng.improve.pdca", quote: "Toyota people call spreading a standard to other lines yokoten" },
       kind: "gap",
       q: "Fill in the missing word.",
-      text: "A trial has worked on one line and is now the standard there. Spreading that standard to similar lines is what Toyota people call ___.",
+      text: 'A new way of working proved better on line 1 and is now the standard there. You help lines 2 and 3 to take it over. At Toyota that is called ___.',
       accept: ["yokoten"],
       choices: ["yokoten", "nemawashi", "andon", "kanban"],
       why: "Yokoten means passing a proven way of working on to other places with the same work. That way not just the one line learns from it. The other words are Toyota’s too: nemawashi is discussing a plan beforehand with those involved, andon is the signal that something is wrong, and kanban is a card that asks for new parts.",
