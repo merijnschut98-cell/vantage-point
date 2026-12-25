@@ -1294,7 +1294,7 @@ export default {
           teach: ['Voeg tegenmaten toe. Er zijn drie soorten maten: de uitkomstmaat is wat de klant voelt, zoals het aandeel offertes dat binnen 10 werkdagen is verstuurd. Een procesmaat laat zien of de stappen lopen zoals gepland, bijvoorbeeld % compleet en juist bij de controle. Een tegenmaat is wat slechter kan worden door de verandering, zoals het aandeel offertes dat na verzending is herzien. Kies er een of twee en geef ze een nulmeting in hetzelfde plan.'],
           why: ['Een verbetering op de ene plek kan elders iets kosten: sneller een offerte maken kan betekenen dat je minder controleert. Een tegenmaat meet dat mogelijke verlies, zodat winst en verlies samen zichtbaar zijn.'],
           simpler: ['Denk aan een auto die zuiniger wordt gemaakt met lichtere onderdelen. Het verbruik is je doel, maar je let ook op de veiligheid, want die kan eronder lijden. De veiligheidsmeting is de tegenmaat.'],
-          model: { id: 'pm.measure.metrics.set', after: 0 },
+          model: { id: 'pm.measure.metrics.balancing', after: 0 },
           ask: ['r2', 'c0'],
         },
         {

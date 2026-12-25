@@ -17,7 +17,7 @@ const { renderLesson } = await import('../src/ui/lesson.js');
 const { trailModel } = await import('../src/ui/lessontrail.js');
 const { FLIP_MS } = await import('../src/ui/flashcard.js');
 
-const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three', 'pm.lead.listen.pies', 'pm.lead.kata.shape', 'pm.lead.kata.roles', 'pm.lead.situational.styles', 'pm.lead.situational.grow', 'pm.lead.stages.five', 'pm.lead.teams.pyramid', 'pm.lead.safety.zones', 'pm.measure.flowbasics.times', 'pm.measure.little.law', 'pm.measure.metrics.set', 'pm.measure.metrics.percentile', 'pm.analyse.funnel.layers', 'pm.analyse.constraint.queue', 'pm.analyse.valueadd.classes'];
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three', 'pm.lead.listen.pies', 'pm.lead.kata.shape', 'pm.lead.kata.roles', 'pm.lead.situational.styles', 'pm.lead.situational.grow', 'pm.lead.stages.five', 'pm.lead.teams.pyramid', 'pm.lead.safety.zones', 'pm.measure.flowbasics.times', 'pm.measure.little.law', 'pm.measure.metrics.balancing', 'pm.measure.metrics.percentile', 'pm.analyse.funnel.funnel', 'pm.analyse.constraint.kingman', 'pm.analyse.valueadd.classes'];
 const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
 const card = (after) => ({ id: 'x.y.z.a', after });
 const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });
@@ -147,6 +147,34 @@ test('the cards in the app pass', async () => {
   const models = await allModels(fs);
   const known = new Set(Object.values(models).flatMap(Object.keys));
   for (const m of MODULES.filter((x) => models[x.id])) assert.deepEqual(checkModuleModels(await loadModule(m.subject, m.id, 'en'), await loadModule(m.subject, m.id, 'nl'), models[m.id], m.id, known), []);
+});
+
+// ---- what a drawing has to get right
+const live = async (id) => (await allModels(fs))[id.split('.').slice(0, 2).join('.')][id];
+const drawn = (m, lang = 'nl') => drawing(m, lang)[0];
+const ofClass = (nodes, c, tag) => nodes.filter((n) => (n.attrs.class || '').split(' ').includes(c) && (!tag || n.tag === tag));
+const texts = (nodes) => nodes.map((n) => n.text).filter(Boolean);
+
+test('strip: the work is on the scale of the bar, twice: in its place and pushed together', async () => {
+  const m = await live('pm.measure.flowbasics.times');
+  const [bar] = ofClass(drawn(m), 'mc-cell', 'rect');
+  const wide = ofClass(drawn(m), 'mc-head', 'rect').reduce((n, r) => n + r.attrs.width, 0);
+  assert.equal(m.draw.pieces.length, 4);
+  assert.ok(Math.abs(wide / 2 / bar.attrs.width - 8 / 160) < 0.001);
+});
+
+test('pipe: as many blocks as weeks', async () => {
+  const m = await live('pm.measure.little.law');
+  assert.equal(ofClass(drawn(m), 'mc-cell', 'rect').length, 4 + 2);
+  for (const p of m.draw.pipes) assert.equal(parseInt(p.time.nl, 10), p.open / m.draw.rate);
+});
+
+test('curve: the points of the queue are on utilisation / (1 - utilisation)', async () => {
+  for (const { x, y, tick, value } of (await live('pm.analyse.constraint.kingman')).draw.marks) {
+    const u = parseInt(tick, 10);
+    assert.equal(Math.round((u / (100 - u)) * 100) / 100, Number(value));
+    assert.deepEqual([x, y], [(u - 50) * 2, value * 5]);
+  }
 });
 
 // ---- in the lesson

@@ -1294,7 +1294,7 @@ export default {
           teach: ['Add balancing measures. There are three kinds of measure: the outcome measure is what the customer feels, such as the share of quotes sent within 10 working days. A process measure shows whether the steps run as planned, for example % complete and accurate at the check. A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending. Choose one or two and give them a baseline in the same plan.'],
           why: ['An improvement in one place can cost something elsewhere: making a quote faster may mean checking less. A balancing measure captures that possible loss, so gain and loss are visible together.'],
           simpler: ['Think of a car made more economical with lighter parts. Fuel use is your goal, but you also watch safety, because it may suffer. The safety check is the balancing measure.'],
-          model: { id: 'pm.measure.metrics.set', after: 0 },
+          model: { id: 'pm.measure.metrics.balancing', after: 0 },
           ask: ['r2', 'c0'],
         },
         {

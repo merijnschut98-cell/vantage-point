@@ -185,3 +185,44 @@ export function kata(m, L) {
   out.push(...no(4, 184, 240), ...text(202, 240, L(m.way), { width: 96, anchor: 'start', cls: 'mc-b' }));
   return [out, 330];
 }
+
+// One long bar with the few moments of real work in it, and those moments pushed together below, on the same scale.
+// whole and work: the two times ({ label, value }); total and pieces ({ at, size }) in the same unit; wait: the name of the rest.
+export function strip(m, L) {
+  const X = (v) => 2 + (296 * v) / m.total;
+  const sum = m.pieces.reduce((n, p) => n + p.size, 0);
+  const [y0, h, y1] = [52, 72, 200];
+  const out = [...text(150, 10, `${L(m.whole.label)}: ${L(m.whole.value)}`, { width: 290, cls: 'mc-b' })];
+  out.push(line(12, 34, 288, 34, 'mc-axis'), arrow(2, 34, -1, 0, 'mc-head-m'), arrow(298, 34, 1, 0, 'mc-head-m'), rect(2, y0, 296, h, 'mc-cell', 3));
+  // the name of the waiting stands in the widest gap
+  const gaps = [...m.pieces, { at: m.total }].map((p, i) => { const from = i ? m.pieces[i - 1].at + m.pieces[i - 1].size : 0; return [p.at - from, (p.at + from) / 2]; });
+  out.push(...text(X(gaps.sort((a, b) => b[0] - a[0])[0][1]), y0 + h / 2, L(m.wait), { width: 90, cls: 'mc-m' }));
+  let at = (m.total - sum) / 2;
+  for (const p of m.pieces) {
+    const w = X(p.size) - 2;
+    out.push(line(X(p.at) + w / 2, y0 + h + 3, X(at) + w / 2, y1 - 3, 'mc-thin'), rect(X(p.at), y0, w, h, 'mc-head', 0), rect(X(at), y1, w, h, 'mc-head', 0));
+    at += p.size;
+  }
+  out.push(...text(150, y1 + h + 18, `${L(m.work.label)}: ${L(m.work.value)}`, { width: 290, cls: 'mc-b' }));
+  return [out, y1 + h + 32];
+}
+
+// Little's law as a pipe: every block is what leaves in one period, so the number of blocks is the time it takes.
+export function pipe(m, L) {
+  const [bw, bh, len] = [46, 50, 4];
+  const out = [...text(150, 9, `${L(m.time)} =`, { width: 292, cls: 'mc-b' }), ...text(150, 27, L(m.sum), { width: 292, cls: 'mc-b' })];
+  m.pipes.forEach((p, i) => {
+    const y = 86 + i * 142;
+    const n = p.open / m.rate;
+    const end = 4 + len * bw;
+    out.push(...text(2, y - 14, L(p.label), { width: 180, anchor: 'start', cls: 'mc-b' }));
+    out.push(line(2, y - 2, end + 4, y - 2, 'mc-spine'), line(2, y + bh + 2, end + 4, y + bh + 2, 'mc-spine'));
+    for (let b = 0; b < n; b++) out.push(rect(end - (b + 1) * bw + 1, y + 3, bw - 2, bh - 6, 'mc-cell'), ...text(end - (b + 0.5) * bw, y + bh / 2, String(m.rate), { width: 40 }));
+    out.push(line(end + 10, y + bh / 2, end + 22, y + bh / 2, 'mc-arc'), arrow(end + 32, y + bh / 2, 1, 0));
+    out.push(rect(end + 38, y + 3, bw - 2, bh - 6, 'mc-node-on'), ...text(end + 37 + bw / 2, y + bh / 2, String(m.rate), { width: 40, cls: 'mc-b mc-on' }));
+    out.push(...text(end + 37 + bw / 2, y - 14, L(m.out), { width: 90, cls: 'mc-m' }));
+    const [a, c] = [end - n * bw, y + bh + 18];
+    out.push(line(a + 9, c, end - 9, c, 'mc-axis'), arrow(a + 1, c, -1, 0, 'mc-head-m'), arrow(end - 1, c, 1, 0, 'mc-head-m'), ...text((a + end) / 2, c + 17, L(p.time), { width: 120, cls: 'mc-b' }));
+  });
+  return [out, 86 + (m.pipes.length - 1) * 142 + bh + 46];
+}

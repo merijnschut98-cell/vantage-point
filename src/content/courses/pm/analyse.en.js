@@ -54,7 +54,7 @@ export default {
             "Think of a fire fighter who sees smoke from one house. That house is suspect, but only when they find the fire there do they know for sure. Only then do they choose what to put it out with."
           ],
           "model": {
-            "id": "pm.analyse.funnel.layers",
+            "id": "pm.analyse.funnel.funnel",
             "after": 1
           },
           "ask": [
@@ -3199,7 +3199,7 @@ export default {
             "Think of a diary. With a few empty hours a day, an unexpected appointment fits. If it is filled to the brim, every extra thing pushes everything on, and catching up takes long."
           ],
           "model": {
-            "id": "pm.analyse.constraint.queue",
+            "id": "pm.analyse.constraint.kingman",
             "after": 1
           },
           "ask": [

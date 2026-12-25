@@ -54,7 +54,7 @@ export default {
             "Denk aan een brandweerman die rook uit één huis ziet komen. Dat huis is verdacht, maar pas als hij daar het vuur vindt, weet hij het zeker. Pas daarna kiest hij het blusmiddel."
           ],
           "model": {
-            "id": "pm.analyse.funnel.layers",
+            "id": "pm.analyse.funnel.funnel",
             "after": 1
           },
           "ask": [
@@ -3199,7 +3199,7 @@ export default {
             "Denk aan een agenda. Met een paar lege uren per dag past een onverwachte afspraak. Is hij tot de rand gevuld, dan schuift elk extra ding alles door, en het inhalen duurt lang."
           ],
           "model": {
-            "id": "pm.analyse.constraint.queue",
+            "id": "pm.analyse.constraint.kingman",
             "after": 1
           },
           "ask": [
