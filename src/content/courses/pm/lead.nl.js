@@ -2135,14 +2135,14 @@ export default {
           why: 'Dat hij het zat is, zei hij niet letterlijk; je hoort het aan hoe hij praat. Benoem je dat, dan voelt hij zich begrepen en wordt hij rustiger. Daarna kun je teruggeven wat hij zei, om te controleren of je het goed hebt.',
         },
         {
-          q: 'Een collega is boos en vertelt wat er misging. Je vraagt door, maar begint je vragen niet met “waarom”. Wat is de reden?',
+          q: 'Een collega is boos en vertelt wat er misging. Je vraagt door, maar je vermijdt vragen die met “waarom” beginnen. Wat is er mis met zulke vragen?',
           options: [
             'Ze zijn te vaag; mensen weten niet wat je wilt horen',
-            'Ze klinken als een verwijt',
+            'Ze klinken als een verwijt, ook als je dat niet bedoelt',
             'Het zijn gesloten vragen met ja of nee als antwoord',
             'Ze leiden af van waar het gesprek over gaat',
           ],
-          answer: 'Ze klinken als een verwijt',
+          answer: 'Ze klinken als een verwijt, ook als je dat niet bedoelt',
           why: '“Waarom deed je dat?” klinkt alsof hij fout zat, en dan gaat hij zich verdedigen. Vraag liever: “Wat maakte dat je dat deed?” Dat is dezelfde vraag, maar dan vertelt hij gewoon wat er speelde.',
         },
         {

@@ -115,11 +115,11 @@ export default {
           q: 'You write the first paragraph of a proposal for a grid operator with many cancelled jobs. Which opening fits best?',
           options: [
             '“Vantage has been helping organisations improve their performance for years.”',
-            '“14% of your planned jobs are cancelled and every cancellation costs a crew day.”',
+            '“14% of your jobs are cancelled, and each one costs you a crew day.”',
             '“We work with a proven model in five phases.”',
             '“Our references are three grid operators and two manufacturers.”',
           ],
-          answer: '“14% of your planned jobs are cancelled and every cancellation costs a crew day.”',
+          answer: '“14% of your jobs are cancelled, and each one costs you a crew day.”',
           why: 'The client reads his own problem, with his own number, and wants to know how it goes on. The other three sentences are about you. Who you are and how you work only interests him once he sees that you understand his problem.',
         },
         {
@@ -1664,7 +1664,7 @@ export default {
           q: 'A factory gives you a list of stop times. Next to each time is the operator’s name. What kind of data is this?',
           options: [
             'Machine data of the operator, so not sensitive under the GDPR',
-            'Confidential once he asks for it',
+            'Confidential once the operator asks for it',
             'Owned by the operator, who may release them himself',
             'Personal data, protected under the GDPR',
           ],
@@ -2478,11 +2478,11 @@ export default {
           q: 'A colleague says he bills 200 days a year, because that is how much he works. What does he miss in his sum?',
           options: [
             'Public holidays and holidays do not count as working days',
-            'Acquisition and administration cost days that are not billable',
+            'He cannot bill for finding clients and doing paperwork',
             'A freelancer puts in more days than an employee',
             'His day rate is too low for 200 days',
           ],
-          answer: 'Acquisition and administration cost days that are not billable',
+          answer: 'He cannot bill for finding clients and doing paperwork',
           why: 'A talk with a new client, a proposal, the bookkeeping and learning take working days too, but you can’t send a bill for them. Together that is easily 30 to 40%. If he counts on 200 paid days, he sets his rate too low.',
         },
         {

@@ -1675,7 +1675,7 @@ export default {
             'By stressing how valuable the conversation was and thanking them',
           ],
           answer: 'With a concrete agreement said out loud: who does what by when',
-          why: 'If you say nothing out loud, he may think you will talk to the team leader, and you think he will. “You talk to him on Thursday, I will call you on Friday” leaves no doubt about that.',
+          why: 'If you say nothing out loud, he may think you will talk to the shift lead, and you think he will. “You talk to him on Thursday, I will call you on Friday” leaves no doubt about that.',
         },
         {
           kind: 'all',
@@ -2136,14 +2136,14 @@ export default {
         },
         {
           lintOk: 'A believable other reason against \'why\' questions; the lesson\'s reason is that they sound like blame.',
-          q: 'A colleague is angry and tells you what went wrong. You ask on, but you don’t start your questions with “why”. What is the reason?',
+          q: 'A colleague is angry and tells you what went wrong. You ask on, but you avoid questions that start with “why”. What is wrong with such questions?',
           options: [
             'They are too vague; people don’t know what you want to hear',
-            'They sound like an accusation',
+            'They sound like an accusation, even if you don’t mean it',
             'They are closed questions with a yes or no answer',
             'They distract from what the conversation is about',
           ],
-          answer: 'They sound like an accusation',
+          answer: 'They sound like an accusation, even if you don’t mean it',
           why: '“Why did you do that?” sounds as if he was wrong, and then he starts defending himself. Better to ask: “What made you do that?” It is the same question, but then he simply tells you what was going on.',
         },
         {

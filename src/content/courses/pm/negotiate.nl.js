@@ -1524,10 +1524,10 @@ export default {
           "options": [
             "De klant ziet je als minder professioneel zodra je voorkeuren hardop noemt",
             "De deal duurt er een stuk langer door voordat hij rond is",
-            "Een harde tegenpartij kan ze gebruiken om meer te claimen",
+            "Een harde tegenpartij kan dat gebruiken om meer te eisen",
             "Je kunt daarna geen pakketten meer aanbieden aan de ander"
           ],
-          "answer": "Een harde tegenpartij kan ze gebruiken om meer te claimen",
+          "answer": "Een harde tegenpartij kan dat gebruiken om meer te eisen",
           "why": "Weet hij dat je heel graag snel wilt starten, dan kan hij daar een korting voor vragen. Vertel genoeg om te kunnen ruilen, maar niet hoe hard je iets nodig hebt."
         }
       ],

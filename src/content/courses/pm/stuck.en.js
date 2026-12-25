@@ -3422,12 +3422,12 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which steps are good small wins for a tired team? Tick all that apply.",
+          "q": "A project team has been stuck for weeks and is tired. It needs small wins: something that shows the people themselves that their work is moving forward. What is such a win? Select all that apply.",
           "kind": "all",
           "options": [
             "A week in which not a single job was cancelled",
             "Removing an obstacle that bothered people every day",
-            "A fine presentation for the steering group",
+            "A steering group that is pleased with your presentation",
             "A step the team itself found important"
           ],
           "answers": [
@@ -3435,7 +3435,7 @@ export default {
             "Removing an obstacle that bothered people every day",
             "A step the team itself found important"
           ],
-          "why": "Here the people themselves notice that their work is going better. A fine presentation is nice for the steering group, but it doesn’t make the team’s day any easier."
+          "why": "Here the people themselves notice that their work is going better. A pleased steering group is nice for you, but it doesn’t make the team’s day any easier."
         },
         {
           "q": "Your team is tired of a project that makes no progress. Every morning you stand at the board with the team for a moment. You want to show that something is changing. Put the steps in order.",

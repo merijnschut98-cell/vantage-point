@@ -1524,10 +1524,10 @@ export default {
           "options": [
             "The client sees you as less professional once you name your preferences aloud",
             "The deal takes a lot longer to close because of it",
-            "A hard counterpart can use them to claim more",
+            "A hard counterpart can use that to demand more from you",
             "You can no longer offer packages to the other side afterwards"
           ],
-          "answer": "A hard counterpart can use them to claim more",
+          "answer": "A hard counterpart can use that to demand more from you",
           "why": "If he knows that you badly want to start soon, he can ask for a discount in return. Tell enough to be able to trade, but not how badly you need something."
         }
       ],

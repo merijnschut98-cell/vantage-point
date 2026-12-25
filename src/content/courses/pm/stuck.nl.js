@@ -3428,12 +3428,12 @@ export default {
       ],
       "practice": [
         {
-          "q": "Welke stappen zijn goede kleine successen voor een moe team? Kies alle juiste antwoorden.",
+          "q": "Een projectteam zit al weken vast en is moe. Het heeft kleine successen nodig: iets waaraan de mensen zelf merken dat hun werk vooruitgaat. Wat is zo’n succes? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een week waarin geen enkele klus werd afgezegd",
             "Een obstakel weghalen waar mensen elke dag last van hadden",
-            "Een mooie presentatie voor de stuurgroep",
+            "Een stuurgroep die tevreden is over je presentatie",
             "Een stap die het team zelf belangrijk vond"
           ],
           "answers": [
@@ -3441,7 +3441,7 @@ export default {
             "Een obstakel weghalen waar mensen elke dag last van hadden",
             "Een stap die het team zelf belangrijk vond"
           ],
-          "why": "Hier merken de mensen zelf dat hun werk beter gaat. Een mooie presentatie is prettig voor de stuurgroep, maar maakt de dag van het team niet makkelijker."
+          "why": "Hier merken de mensen zelf dat hun werk beter gaat. Een tevreden stuurgroep is prettig voor jou, maar maakt de dag van het team niet makkelijker."
         },
         {
           "q": "Je team is moe van een project dat niet opschiet. Elke ochtend sta je kort met het team bij het bord. Je wilt laten zien dat er iets verandert. Zet de stappen in volgorde.",

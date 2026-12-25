@@ -115,11 +115,11 @@ export default {
           q: 'Je schrijft de eerste alinea van een offerte voor een netbeheerder met veel afgezegde klussen. Welke opening past het best?',
           options: [
             '“Vantage helpt al jaren organisaties hun prestaties te verbeteren.”',
-            '“14% van jullie geplande klussen wordt afgezegd en elke afzegging kost een ploegdag.”',
+            '“14% van jullie klussen wordt afgezegd, en dat kost elke keer een ploegdag.”',
             '“Wij werken met een beproefd model in vijf fases.”',
             '“Onze referenties zijn drie netbeheerders en twee fabrikanten.”',
           ],
-          answer: '“14% van jullie geplande klussen wordt afgezegd en elke afzegging kost een ploegdag.”',
+          answer: '“14% van jullie klussen wordt afgezegd, en dat kost elke keer een ploegdag.”',
           why: 'De klant leest zijn eigen probleem, met zijn eigen getal, en wil weten hoe het verdergaat. De andere drie zinnen gaan over jou. Wie je bent en hoe je werkt, wil hij pas weten als hij merkt dat je zijn probleem snapt.',
         },
         {
@@ -1696,7 +1696,7 @@ export default {
       pre: [
         {
           q: 'Je krijgt van een fabriek een lijst met stoptijden. Bij elke tijd staat de naam van de operator. Wat voor gegevens zijn dit?',
-          options: ['Machinedata van de operator, dus niet gevoelig voor de AVG', 'Vertrouwelijk zodra hij erom vraagt', 'Eigendom van de operator, die ze zelf mag vrijgeven', 'Persoonsgegevens, die onder de AVG vallen'],
+          options: ['Machinedata van de operator, dus niet gevoelig voor de AVG', 'Vertrouwelijk zodra de operator erom vraagt', 'Eigendom van de operator, die ze zelf mag vrijgeven', 'Persoonsgegevens, die onder de AVG vallen'],
           answer: 'Persoonsgegevens, die onder de AVG vallen',
           why: 'Je kunt zien om wie het gaat, dus het is een persoonsgegeven, ook al komt het uit een machine. Een cijfer over iemands werk kan hem schade doen, bijvoorbeeld in een ranglijst van de traagste mensen. Daarom geldt de privacywet (AVG), of hij er nu om vraagt of niet.',
         },
@@ -2557,11 +2557,11 @@ export default {
           q: 'Een collega zegt dat hij 200 dagen per jaar factureert, want zo veel werkt hij. Wat mist hij in zijn rekensom?',
           options: [
             'Feestdagen en vakantie tellen niet als werkdagen',
-            'Acquisitie en administratie kosten dagen die niet declarabel zijn',
+            'Klanten zoeken en administratie kan hij niet factureren',
             'Een zelfstandige maakt meer dagen dan een werknemer',
             'Zijn dagtarief is te laag voor 200 dagen',
           ],
-          answer: 'Acquisitie en administratie kosten dagen die niet declarabel zijn',
+          answer: 'Klanten zoeken en administratie kan hij niet factureren',
           why: 'Ook een gesprek met een nieuwe klant, een offerte, de boekhouding en bijleren kosten werkdagen, maar daar stuur je geen rekening voor. Samen is dat al gauw 30 tot 40%. Rekent hij met 200 betaalde dagen, dan kiest hij zijn tarief te laag.',
         },
         {
