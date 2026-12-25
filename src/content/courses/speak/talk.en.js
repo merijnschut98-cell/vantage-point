@@ -1348,19 +1348,19 @@ export default {
      "why": "Three of them fill it in already: a risk, a backlog, a comparison. So repeating her word is not enough. Only she knows what is in it: waiting, explaining to the customer, or overtime."
     },
     {
-     "q": "Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’m not saying anything about it anymore.” Which words show there is more behind it, worth following up? Choose all that apply.",
+     "q": "Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’ve stopped saying anything about it.” Which words show there is more behind it, worth following up? Choose all that apply.",
      "kind": "all",
      "hint": "Which words make you want to know what came before?",
      "options": [
       "still",
       "yesterday",
-      "not saying anything about it anymore",
+      "stopped saying anything",
       "six",
       "the customer"
      ],
      "answers": [
       "still",
-      "not saying anything about it anymore"
+      "stopped saying anything"
      ],
      "why": "“Still” points to a history, and if she has stopped, she did say something before. “Yesterday”, “six” and “the customer” are facts you can ask later."
     },

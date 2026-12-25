@@ -112,7 +112,7 @@ export default {
      "hint": "What did you really see, and what is he filling in himself?",
      "options": [
       "“I saw a patch on your neck. The rest only you could feel.”",
-      "“Not at all, you looked as if you’d done this for years.”",
+      "“Not at all, you gave that presentation like an old hand.”",
       "“We could, but no one minds that sort of thing.”",
       "“A bit. Have a drink of water before you start next time.”"
      ],
