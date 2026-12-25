@@ -174,5 +174,239 @@ export default {
         { term: 'Anafylaxie', def: 'Ernstige allergische reactie die snel het ademen en de bloedsomloop kan treffen.' },
       ],
     },
+    {
+      id: 'world.how.recover',
+      gist: 'Je lichaam vult zijn voorraden en herstelt vooral in de rust, en een klap op het hoofd is geen gewone blessure.',
+      title: 'Energie, slaap en herstel',
+      pre: [
+        {
+          q: 'Raad eens: je drinkt om drie uur een kop koffie omdat je inkakt. Wat doet de cafeïne dan vooral?',
+          hint: 'Koffie zonder suiker of melk levert bijna niets om te verbranden.',
+          options: [
+            'Ze vult de brandstofvoorraad in je spieren',
+            'Ze dekt een tijdje je signaal voor moeheid af',
+            'Ze geeft je hersenen direct meer zuurstof',
+            'Ze haalt de slaapschuld van vannacht weg',
+          ],
+          answer: 'Ze dekt een tijdje je signaal voor moeheid af',
+          why: 'Cafeïne levert geen energie. Ze blokkeert een tijd lang de stof die je slaperig maakt. De slaapschuld blijft staan en komt later terug.',
+        },
+      ],
+      parts: [
+        {
+          id: 'fuel',
+          title: 'Brandstof en voorraad',
+          teach: [
+            'Je lichaam haalt energie vooral uit koolhydraten en vetten, en ook uit eiwitten. Koolhydraten worden glucose. Een deel ligt opgeslagen als glycogeen in je lever en spieren.\n\nDie glycogeenvoorraad is beperkt. Bij lang inspannen raakt ze op en moet je lichaam meer vet gaan gebruiken.',
+          ],
+          why: ['Een voorraad dicht bij de werkplek levert snel. Een groot magazijn verderop levert lang, maar trager.'],
+          simpler: [
+            'Zie glycogeen als de voorraad naast de productielijn: handig en snel, maar klein. Vet is het grote magazijn achterin: er ligt veel, alleen duurt ophalen langer.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'sleep',
+          title: 'Slaapdruk en klok',
+          teach: [
+            'Twee dingen bepalen wanneer je slaperig wordt. Zolang je wakker bent, hoopt zich in je hersenen de stof adenosine op: de slaapdruk. Slaap haalt die weg.\n\nDaarnaast loopt er een inwendige klok van iets meer dan 24 uur, die vooral door licht en donker gelijk wordt gezet. Volwassenen hebben 7 tot 9 uur slaap nodig.',
+          ],
+          why: ['In de slaap dalen je hartslag en bloeddruk, werken hormonen aan herstel en zet je geheugen dingen vast.'],
+          simpler: [
+            'Stel je twee meters voor: een teller die oploopt zolang je wakker bent, en een wekker die de tijd van de dag kent. Slaap komt het makkelijkst als beide het eens zijn.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'night',
+          title: 'Nachtdienst',
+          teach: [
+            'Wie ’s nachts werkt, werkt tegen de klok in. Dat geeft op korte termijn slaapproblemen. Op lange termijn is de kans op diabetes type 2 en hart- en vaatziekten hoger. Ook gebeuren er ’s nachts iets vaker ongelukken.\n\nVolgens het RIVM is van geen maatregel bewezen dat hij die effecten voorkomt. Wel verstoort de volgorde ochtend, avond, nacht het ritme meestal het minst.',
+          ],
+          why: ['De klok verschuift maar een klein beetje per dag, en ochtendlicht zet hem terug. Daarom went een lichaam moeilijk aan een paar nachten.'],
+          simpler: ['Stel dat je naar de fabriek moet terwijl je hele lijf denkt dat het nacht is. Je kunt het wel doen, maar je draait trager en maakt eerder een fout.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'dip',
+          title: 'De middagdip en koffie',
+          teach: [
+            'Halverwege de middag zakt bij veel mensen de alertheid. Die dip komt ook als je niet luncht: je klok speelt mee. Een lunch met veel koolhydraten kan hem sterker maken.',
+            'Cafeïne blokkeert adenosine en helpt je dan even. Het werkt binnen een half uur tot twee uur en kan je slaap storen. Alcohol laat je soms sneller inslapen, maar je slaapt minder diep.',
+          ],
+          why: [
+            'Een dip is dus niet altijd een teken dat je lunch fout was. Een vergadering op dat uur is niet ideaal voor lastige beslissingen.',
+            'Wie zijn slaapschuld met koffie verbergt, lost hem niet op. Alleen slaap doet dat.',
+          ],
+          simpler: [
+            'Je klok zakt even in, ongeveer zoals een machine die na de middag langzamer draait. Het komt door de tijd van de dag, niet alleen door wat je at.',
+            'Koffie is een sticker over het benzinemetertje: je ziet de lage stand even niet, maar de tank is niet voller geworden.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'stress',
+          title: 'Stress: kort en lang',
+          teach: [
+            'Bij spanning maakt je lichaam adrenaline: hart en ademhaling gaan sneller, je spieren spannen en er komt extra glucose vrij. Dat helpt je presteren en zakt daarna weer.\n\nHoudt stress lang aan, dan blijft het hormoon cortisol verhoogd. Dat remt onder meer je afweer. Dan is de kans op hartziekte en depressie groter.',
+          ],
+          why: ['Kort is stress een turbo, en een turbo die weken aanstaat slijt de motor. Heb je al lang klachten, ga dan naar de huisarts.'],
+          simpler: [
+            'Een spannende wedstrijd geeft een piek die je helpt en daarna zakt. Zakt hij nooit meer, dan krijgt de rest van je lichaam geen rustmoment om te herstellen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'match',
+          title: 'Herstel na de wedstrijd',
+          teach: [
+            'Na een zware wedstrijd moet er drie dingen terug. Het glycogeen in je spieren wordt aangevuld met eten met koolhydraten, vooral in de eerste uren. Spiereiwit wordt voortdurend afgebroken en opnieuw opgebouwd, met bouwstenen uit je eten. En slaap geeft je lichaam de tijd om dat werk te doen.',
+          ],
+          why: ['De training of wedstrijd is de prikkel, het herstel is de opbouw. Zonder herstel stapelt vermoeidheid zich op.'],
+          simpler: [
+            'Denk aan een lijn na een piekweek: je vult de voorraad aan, repareert wat versleten is en plant onderhoud in. Anders begint de volgende week al achter.',
+          ],
+          ask: ['r5', 'c1'],
+        },
+        {
+          id: 'head',
+          title: 'Klap op het hoofd',
+          teach: [
+            'Een hersenschudding kan ook zonder bewusteloosheid. Signalen zijn onder meer verwardheid, hoofdpijn, duizelig, slecht zien, misselijk of trage antwoorden.\n\nDe richtlijn van onder meer KNHB en NOC*NSF: ook bij twijfel van het veld, en niet dezelfde dag terug. Meld het aan de staf. Een tweede klap kort daarna kan levensgevaarlijk zijn.',
+            'Bel 112 bij bewusteloosheid of een toeval (epileptische aanval). Ga direct naar huisarts of spoedpost bij kort buiten westen, herhaald braken, steeds ergere hoofdpijn, dubbelzien, moeite met praten of geheugengat. Iemand blijft de eerste 24 uur in de buurt. Sporten waarbij je je hoofd kunt raken doe je pas weer als alle klachten weg zijn.',
+          ],
+          why: [
+            'Je hersenen zijn dan kwetsbaar. Een speler voelt zich vaak al snel goed genoeg, maar dat zegt weinig.',
+            'Deze klachten kunnen wijzen op een bloeding in het hoofd. Die wordt erger als je wacht.',
+          ],
+          simpler: [
+            'Na een klap is de vraag niet of iemand stoer genoeg is om door te spelen. De vraag is of het brein een tweede klap kan hebben. Dat weet niemand langs de lijn zeker, dus eraf.',
+            'Kort gezegd: bellen bij bewusteloos of toeval, dezelfde dag nog een arts bij de andere alarmtekenen, en niemand alleen thuis op de eerste nacht.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een teamgenoot krijgt een elleboog tegen zijn hoofd. Hij staat op, lacht en wil door. Op de vraag wie jullie vandaag tegenspelen, noemt hij de club van vorige week.\n\nStap 1: het verkeerde antwoord is een signaal, dus hij gaat van het veld.\nStap 2: je meldt het aan de staf en aan thuis en laat hem niet alleen.\nStap 3: bij alarmtekenen bel je 112 of de huisarts.',
+          },
+          ask: ['r6'],
+        },
+      ],
+      said: 'Wat je hoort: “Ik slaap het weekend wel bij.”',
+      recall: [
+        {
+          q: 'Halverwege een lange wedstrijd merk je dat je benen zwaar worden en je sprint niet meer komt. Welke voorraad in je spieren is dan vooral klein geworden?',
+          hint: 'Deze voorraad is de snelle brandstof dicht bij de spier.',
+          options: ['De voorraad vet rond je spieren', 'De voorraad eiwit in je spieren', 'De voorraad glycogeen in je spieren', 'De voorraad zuurstof in je longen'],
+          answer: 'De voorraad glycogeen in je spieren',
+          why: 'Glycogeen is de snel bruikbare voorraad en die is klein. Vet ligt er nog genoeg, maar het levert trager. Eiwit is vooral bouwmateriaal, en zuurstof wordt met elke ademhaling ververst.',
+        },
+        {
+          q: 'Een collega die 17 uur wakker is, merkt dat hij steeds slaperiger wordt. Waardoor loopt die slaperigheid op naarmate je langer wakker bent?',
+          hint: 'Er hoopt zich iets op dat slaap weer weghaalt.',
+          options: [
+            'In je hersenen hoopt zich adenosine op',
+            'Je bloed bevat minder en minder zuurstof',
+            'Je spieren maken meer en meer cortisol aan',
+            'Je inwendige klok gaat sneller en sneller lopen',
+          ],
+          answer: 'In je hersenen hoopt zich adenosine op',
+          why: 'Adenosine hoopt zich op zolang je wakker bent en slaap haalt het weg. De klok loopt niet sneller, hij bepaalt alleen op welk moment van de dag je slaperig bent.',
+        },
+        {
+          q: 'Je collega eindigt een nachtdienst, gaapt de hele tijd en stapt in zijn auto voor een half uur rijden. Wat is het veiligst?',
+          hint: 'Gapen en zware ogen zijn waarschuwingen dat slaap dichtbij is.',
+          options: [
+            'Raam open en harde muziek aanzetten tot hij thuis is',
+            'Eerst een paar minuten rondlopen en dan vertrekken',
+            'Niet rijden: eerst slapen, of vervoer regelen',
+            'Snel doorrijden, dan is hij eerder thuis en in bed',
+          ],
+          answer: 'Niet rijden: eerst slapen, of vervoer regelen',
+          why: 'Raam en muziek stellen slaap hooguit even uit. Een korte wandeling lost de slaapschuld niet op en hard rijden maakt een fout gevaarlijker. Een dutje van zo’n 20 minuten of laten ophalen is veiliger.',
+        },
+        {
+          q: 'Om half drie ’s middags zakt iedereen in je team weg. Kies alle dingen die de middagdip kunnen verklaren of verergeren.',
+          kind: 'all',
+          hint: 'Denk aan de klok, de lunch en de slaap van vannacht.',
+          options: [
+            'De inwendige klok heeft dan een dipje',
+            'Een lunch met veel koolhydraten',
+            'De longen nemen dan geen zuurstof meer op',
+            'Te weinig geslapen de vorige nacht',
+            'Spierweefsel gaat na de lunch in de rust',
+          ],
+          answers: ['De inwendige klok heeft dan een dipje', 'Een lunch met veel koolhydraten', 'Te weinig geslapen de vorige nacht'],
+          why: 'De dip hangt samen met je klok, kan door een zware lunch sterker worden en is erger als je moe bent. Je longen en spieren schakelen niet uit op dit uur.',
+        },
+        {
+          q: 'Een teamleider draait al maanden in piekdrukte en slaapt slecht. Hij zegt: stress maakt me juist scherp. Wat klopt er aan lange stress?',
+          hint: 'Het gaat om het verschil tussen een korte piek en een piek die blijft.',
+          options: [
+            'Het traint de afweer, die daardoor sterker wordt',
+            'Het kan de afweer remmen en klachten geven',
+            'Het is onschadelijk zolang je het nog aankunt',
+            'Het houdt het hart juist in een goede conditie',
+          ],
+          answer: 'Het kan de afweer remmen en klachten geven',
+          why: 'Korte stress helpt even, maar langdurige spanning houdt cortisol hoog, remt de afweer en hangt samen met meer hart- en depressieklachten. Zich nog redden is geen bewijs dat het onschadelijk is.',
+        },
+        {
+          q: 'Na een wedstrijd vraagt een speler wat waarvoor dient. Koppel elk stuk herstel aan wat het doet.',
+          kind: 'match',
+          hint: 'Vraag je af: vult het aan, bouwt het op of geeft het tijd?',
+          pairs: [['Brood, rijst of pasta', 'Vult de glycogeenvoorraad aan'], ['Eiwit uit je eten', 'Levert bouwstenen voor spieren'], ['Een goede nacht', 'Geeft tijd om te herstellen'], ['Water drinken', 'Vervangt vocht dat je zweette']],
+          why: 'Herstel is meer dan één ding: aanvullen, opbouwen, tijd en vocht. Ontbreekt er een, dan begin je de volgende training met een achterstand.',
+        },
+        {
+          q: 'Bij een hockeyduel krijgt een speelster een bal tegen haar hoofd. Ze zegt dat het wel gaat, maar kijkt wazig en antwoordt traag. Wat is juist?',
+          hint: 'Traag antwoorden is een signaal, ook als iemand zegt dat het goed gaat.',
+          options: [
+            'Vijf minuten aan de kant en daarna weer invallen',
+            'Doorspelen, want ze is niet buiten westen geweest',
+            'Na de rust kijken of de hoofdpijn gezakt is',
+            'Van het veld, staf waarschuwen en niet terug',
+          ],
+          answer: 'Van het veld, staf waarschuwen en niet terug',
+          why: 'Bij een vermoedelijke hersenschudding gaat een speler van het veld en komt ze die dag niet terug. Bewusteloosheid is niet nodig. Een tweede klap kan levensgevaarlijk zijn, dus vijf minuten is te kort.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een operator wisselt van nachtdienst naar ochtenddienst met één dag ertussen en is steeds moe. Jij maakt het rooster. Wat is de beste eerste stap?',
+          hint: 'Kijk in welke volgorde de diensten het ritme het minst storen.',
+          options: [
+            'De volgorde ochtend, avond, nacht gebruiken',
+            'Het team om de dag van dienst laten wisselen',
+            'Sterke koffie regelen aan het begin van de dienst',
+            'De moeste operators de nachten laten draaien',
+          ],
+          answer: 'De volgorde ochtend, avond, nacht gebruiken',
+          why: 'Volgens het RIVM verstoort die volgorde het ritme meestal het minst. Snel wisselen geeft de klok geen kans, koffie verbergt alleen de moeheid en vermoeide mensen in de nacht vergroot het risico.',
+        },
+        {
+          q: 'Een teamgenoot krijgt een klap op zijn hoofd in een training. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          hint: 'Eerst veiligheid, dan beoordelen, dan de nazorg.',
+          items: [
+            'Stop het spel en haal hem van het veld',
+            'Kijk naar alarmtekenen en bel zo nodig 112',
+            'Zorg dat iemand bij hem blijft en meld het',
+            'Laat hem pas terug als alle klachten weg zijn',
+          ],
+          why: 'Eerst voorkom je een tweede klap. Dan kijk je of er spoed is. Daarna is toezicht nodig, en pas veel later komt de opbouw.',
+        },
+      ],
+      situation: {
+        scene: 'Een nieuwe collega vraagt waarom hij na een week nachtdiensten niet meer helder is, terwijl hij toch koffie drinkt.',
+        ask: 'Hoe leg je het in vier zinnen uit?',
+        model: 'Je lichaam heeft een klok en een teller voor slaap. ’s Nachts werk je tegen de klok in, en overdag slaap je slechter. Koffie blokkeert alleen even het signaal van moeheid. De slaap moet je dus echt halen, niet verbergen.',
+        rubric: ['Noemt de klok en de slaapdruk', 'Zegt dat koffie het signaal maar even blokkeert', 'Zegt dat slaap niet te vervangen is'],
+      },
+      sayIt: 'Koffie verbergt de rekening, slaap betaalt hem.',
+      terms: [
+        { term: 'Glycogeen', def: 'Opgeslagen suiker in lever en spieren, een snelle maar kleine voorraad.' },
+        { term: 'Adenosine', def: 'Stof die zich ophoopt zolang je wakker bent en slaperig maakt.' },
+        { term: 'Cortisol', def: 'Stresshormoon dat bij langdurige spanning lang verhoogd blijft.' },
+      ],
+    },
   ],
 };

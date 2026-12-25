@@ -174,5 +174,235 @@ export default {
         { term: 'Anaphylaxis', def: 'A severe allergic reaction that can quickly hit breathing and circulation.' },
       ],
     },
+    {
+      id: 'world.how.recover',
+      gist: 'Your body refills its stores and recovers mainly at rest, and a blow to the head is no ordinary injury.',
+      title: 'Energy, sleep and recovery',
+      pre: [
+        {
+          q: 'Have a guess: you drink a cup of coffee at three because you are flagging. What does the caffeine mainly do?',
+          hint: 'Coffee without sugar or milk gives almost nothing to burn.',
+          options: [
+            'It fills the fuel store in your muscles',
+            'It covers your tiredness signal for a while',
+            'It gives your brain more oxygen straight away',
+            'It wipes out the sleep debt from last night',
+          ],
+          answer: 'It covers your tiredness signal for a while',
+          why: 'Caffeine gives no energy. For a while it blocks the substance that makes you sleepy. The sleep debt stays and comes back later.',
+        },
+      ],
+      parts: [
+        {
+          id: 'fuel',
+          title: 'Fuel and stores',
+          teach: [
+            'Your body gets energy mainly from carbohydrates and fats, and also from protein. Carbohydrates become glucose. Some of it is stored as glycogen in your liver and muscles.\n\nThat glycogen store is limited. During long exertion it runs out and your body has to use more fat.',
+          ],
+          why: ['A stock close to the workplace delivers fast. A big warehouse further away delivers for long, but more slowly.'],
+          simpler: [
+            'Think of glycogen as the stock beside the production line: handy and fast, but small. Fat is the big warehouse at the back: there is plenty, only fetching it takes longer.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'sleep',
+          title: 'Sleep pressure and clock',
+          teach: [
+            'Two things decide when you get sleepy. While you are awake a substance called adenosine builds up in your brain: sleep pressure. Sleep clears it.\n\nBesides that an internal clock of slightly more than 24 hours is running, set mainly by light and dark. Adults need 7 to 9 hours of sleep.',
+          ],
+          why: ['In sleep your heart rate and blood pressure fall, hormones work on repair and your memory fixes things in place.'],
+          simpler: [
+            'Picture two meters: a counter that goes up as long as you are awake, and an alarm clock that knows the time of day. Sleep comes most easily when both agree.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'night',
+          title: 'Night shift',
+          teach: [
+            'Whoever works at night works against the clock. In the short term this gives sleep problems. In the long term the risk of type 2 diabetes and heart and vascular disease is higher. Accidents also happen a little more often at night.\n\nAccording to RIVM no measure has been proven to prevent these effects. The order early, late, night shift does usually disturb the rhythm least.',
+          ],
+          why: ['The clock only shifts a little each day, and morning light sets it back. That is why a body hardly gets used to a few nights.'],
+          simpler: ['Say you have to go to the factory while your whole body thinks it is night. You can do it, but you run slower and make a mistake more easily.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'dip',
+          title: 'The afternoon dip and coffee',
+          teach: [
+            'In mid-afternoon many people become less alert. That dip also comes if you skip lunch: your clock plays a part. A lunch heavy in carbohydrates can make it stronger.',
+            'Caffeine blocks adenosine and helps for a while. It acts within half an hour to two hours and can disturb your sleep. Alcohol may make you fall asleep faster, but you sleep less deeply.',
+          ],
+          why: [
+            'So a dip is not always a sign that your lunch was wrong. A meeting at that hour is not ideal for hard decisions.',
+            'Hiding your sleep debt with coffee does not pay it off. Only sleep does that.',
+          ],
+          simpler: [
+            'Your clock sags for a while, a bit like a machine that runs slower after noon. It comes from the time of day, not just from what you ate.',
+            'Coffee is a sticker over the fuel gauge: for a while you do not see the low level, but the tank is no fuller.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'stress',
+          title: 'Stress: short and long',
+          teach: [
+            'Under pressure your body makes adrenaline: heart and breathing speed up, muscles tense and extra glucose is released. That helps you perform and then it falls again.\n\nIf stress goes on for long, the hormone cortisol stays high. Among other things it holds back your immune system. The risk of heart disease and depression is then higher.',
+          ],
+          why: ['Short stress is a turbo, and a turbo that runs for weeks wears out the engine. If complaints last long, see your GP.'],
+          simpler: ['A tense match gives a peak that helps you and then falls. If it never falls again, the rest of your body gets no quiet moment to repair.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'match',
+          title: 'Recovery after the match',
+          teach: [
+            'After a hard match three things need to return. The glycogen in your muscles is topped up by food with carbohydrates, especially in the first hours. Muscle protein is constantly broken down and rebuilt, with building blocks from your food. And sleep gives your body time to do that work.',
+          ],
+          why: ['The training or match is the trigger, recovery is the building. Without recovery tiredness piles up.'],
+          simpler: ['Think of a line after a peak week: you restock, repair what is worn and plan maintenance. Otherwise the next week starts behind.'],
+          ask: ['r5', 'c1'],
+        },
+        {
+          id: 'head',
+          title: 'A blow to the head',
+          teach: [
+            'A concussion can happen without losing consciousness. Signs include confusion, headache, dizziness, poor vision, nausea or slow answers.\n\nThe guidance of among others the Dutch hockey federation and NOC*NSF: off the pitch even in doubt, and not back the same day. Tell the staff. A second blow soon after can be life-threatening.',
+            'Call 112 for unconsciousness or a seizure. Go straight to the GP or out-of-hours post for a brief blackout, repeated vomiting, worsening headache, double vision, trouble talking or a memory gap. Someone stays nearby for the first 24 hours. Sports where you can hit your head wait until all complaints are gone.',
+          ],
+          why: [
+            'Your brain is then vulnerable. A player often feels good enough quite soon, but that says little.',
+            'These signs can point to bleeding inside the head. It gets worse if you wait.',
+          ],
+          simpler: [
+            'After a blow the question is not whether someone is tough enough to play on. The question is whether the brain can take a second blow. Nobody on the sideline knows that for sure, so off.',
+            'In short: call for unconsciousness or a seizure, see a doctor the same day for the other warning signs, and nobody home alone the first night.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A teammate takes an elbow to the head. He gets up, laughs and wants to play on. Asked who you are playing today, he names last week’s club.\n\nStep 1: the wrong answer is a sign, so he comes off.\nStep 2: you tell the staff and his household and do not leave him alone.\nStep 3: at warning signs you call 112 or the GP.',
+          },
+          ask: ['r6'],
+        },
+      ],
+      said: 'What you hear: “I will catch up on sleep at the weekend.”',
+      recall: [
+        {
+          q: 'Halfway through a long match your legs feel heavy and your sprint is gone. Which store in your muscles has mainly run low?',
+          hint: 'This store is the fast fuel close to the muscle.',
+          options: ['The store of fat around your muscles', 'The store of protein in your muscles', 'The store of glycogen in your muscles', 'The store of oxygen in your lungs'],
+          answer: 'The store of glycogen in your muscles',
+          why: 'Glycogen is the quickly usable store and it is small. There is still plenty of fat, but it delivers more slowly. Protein is mainly building material, and oxygen is refreshed with every breath.',
+        },
+        {
+          q: 'A colleague who has been awake for 17 hours notices he is getting sleepier. Why does that sleepiness grow the longer you are awake?',
+          hint: 'Something builds up that sleep clears again.',
+          options: [
+            'Adenosine builds up in your brain',
+            'Your blood holds less and less oxygen',
+            'Your muscles make more and more cortisol',
+            'Your internal clock runs faster and faster',
+          ],
+          answer: 'Adenosine builds up in your brain',
+          why: 'Adenosine builds up as long as you are awake and sleep clears it. The clock does not run faster, it only sets at which time of day you feel sleepy.',
+        },
+        {
+          q: 'Your colleague finishes a night shift, keeps yawning and gets into his car for a half-hour drive. What is safest?',
+          hint: 'Yawning and heavy eyes warn that sleep is close.',
+          options: [
+            'Open the window and play loud music until he is home',
+            'Walk around for a few minutes and then set off',
+            'Do not drive: sleep first, or arrange a ride',
+            'Drive on quickly so he is home and in bed sooner',
+          ],
+          answer: 'Do not drive: sleep first, or arrange a ride',
+          why: 'A window and music only delay sleep briefly. A short walk does not pay off the sleep debt and speeding makes a mistake more dangerous. A nap of about 20 minutes or a lift is safer.',
+        },
+        {
+          q: 'At half past two in the afternoon everyone in your team is flagging. Select all the things that can explain or worsen the afternoon dip.',
+          kind: 'all',
+          hint: 'Think of the clock, lunch and last night’s sleep.',
+          options: [
+            'The internal clock has a small dip then',
+            'A lunch heavy in carbohydrates',
+            'The lungs stop taking in oxygen then',
+            'Too little sleep the night before',
+            'Muscle tissue goes to rest after lunch',
+          ],
+          answers: ['The internal clock has a small dip then', 'A lunch heavy in carbohydrates', 'Too little sleep the night before'],
+          why: 'The dip goes with your clock, can get stronger after a heavy lunch and is worse when you are tired. Your lungs and muscles do not switch off at this hour.',
+        },
+        {
+          q: 'A team leader has been in peak load for months and sleeps badly. He says stress keeps him sharp. What is true about long-term stress?',
+          hint: 'It is about the difference between a short peak and one that stays.',
+          options: [
+            'It trains the immune system, which gets stronger',
+            'It can hold back the immune system and cause complaints',
+            'It is harmless as long as you can still cope',
+            'It keeps the heart in good condition instead',
+          ],
+          answer: 'It can hold back the immune system and cause complaints',
+          why: 'Short stress helps for a while, but long pressure keeps cortisol high, holds back the immune system and goes with more heart problems and depression. Still coping is no proof that it is harmless.',
+        },
+        {
+          q: 'After a match a player asks what serves what. Match each part of recovery to what it does.',
+          kind: 'match',
+          hint: 'Ask yourself: does it refill, build or give time?',
+          pairs: [['Bread, rice or pasta', 'Refills the glycogen store'], ['Protein from your food', 'Supplies building blocks for muscles'], ['A good night', 'Gives time to repair'], ['Drinking water', 'Replaces fluid you sweated out']],
+          why: 'Recovery is more than one thing: refilling, building, time and fluid. If one is missing, you start the next training behind.',
+        },
+        {
+          q: 'In a hockey duel a player gets the ball against her head. She says she is fine, but looks vague and answers slowly. What is right?',
+          hint: 'Slow answers are a sign, even when someone says they are fine.',
+          options: [
+            'Five minutes on the bench and then back on',
+            'Play on, as she did not black out',
+            'Check after half time whether the headache has eased',
+            'Off the pitch, tell the staff and no return',
+          ],
+          answer: 'Off the pitch, tell the staff and no return',
+          why: 'With a suspected concussion a player leaves the pitch and does not return that day. Losing consciousness is not required. A second blow can be life-threatening, so five minutes is too short.',
+        },
+      ],
+      practice: [
+        {
+          q: 'An operator switches from night shift to early shift with one day between and is always tired. You make the roster. What is the best first step?',
+          hint: 'Look at which order of shifts disturbs the rhythm least.',
+          options: [
+            'Roster them early, then late, then night',
+            'Let the team switch shifts on alternate days',
+            'Arrange strong coffee at the start of a shift',
+            'Put the most tired operators on the nights',
+          ],
+          answer: 'Roster them early, then late, then night',
+          why: 'According to RIVM that order usually disturbs the rhythm least. Quick switching gives the clock no chance, coffee only hides tiredness and tired people on nights raise the risk.',
+        },
+        {
+          q: 'A teammate takes a blow to the head in training. Put the steps in the right order.',
+          kind: 'order',
+          hint: 'Safety first, then assessment, then aftercare.',
+          items: [
+            'Stop play and take him off the pitch',
+            'Look for warning signs and call 112 if needed',
+            'Make sure someone stays with him and report it',
+            'Let him back only when all complaints are gone',
+          ],
+          why: 'First you prevent a second blow. Then you check whether it is urgent. After that someone watches him, and only much later comes the build-up.',
+        },
+      ],
+      situation: {
+        scene: 'A new colleague asks why he is no longer sharp after a week of night shifts, even though he drinks coffee.',
+        ask: 'How do you explain it in four sentences?',
+        model: 'Your body has a clock and a sleep counter. At night you work against the clock, and by day you sleep worse. Coffee only blocks the tiredness signal for a while. So you have to get the sleep, not hide the need.',
+        rubric: ['Names the clock and sleep pressure', 'Says coffee only blocks the signal briefly', 'Says sleep cannot be replaced'],
+      },
+      sayIt: 'Coffee hides the bill, sleep pays it.',
+      terms: [
+        { term: 'Glycogen', def: 'Stored sugar in liver and muscles, a fast but small store.' },
+        { term: 'Adenosine', def: 'Substance that builds up while you are awake and makes you sleepy.' },
+        { term: 'Cortisol', def: 'Stress hormone that stays high for long when pressure lasts.' },
+      ],
+    },
   ],
 };
