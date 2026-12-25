@@ -533,14 +533,14 @@ export default {
       "said": "What engineers say: “Before we touch the paint process, those three inspectors need to agree on what orange peel is.”",
       "recall": [
         {
-          "q": "An inspector passes parts that the expert standard says are bad. Whose risk is that error?",
+          "q": "An inspector approves parts that the experts say are bad. Who suffers from that error?",
           "options": [
-            "The supplier’s cost, since good parts are scrapped",
-            "The customer’s risk, since the defect escapes",
-            "Nobody’s, since the errors average out over time",
-            "The inspector’s, for the paperwork it causes"
+            "The supplier itself, since it scraps good parts",
+            "The customer, since bad parts end up there",
+            "Nobody, since the errors average out over time",
+            "The inspector, because of the extra paperwork"
           ],
-          "answer": "The customer’s risk, since the defect escapes",
+          "answer": "The customer, since bad parts end up there",
           "why": "A bad part that gets through inspection is called an escape. The customer builds it in and only notices later. The opposite error, rejecting a good part, costs you money instead. Lowering one of the two often raises the other, so always look at both."
         },
         {
@@ -805,7 +805,7 @@ export default {
           "why": "If you read 9.962, the real size may be 9.957, and that is too small. So you take 0.005 mm off the tolerance on both sides. That free strip is called the guard band; the standard ISO 14253-1 gives rules for it."
         },
         {
-          "q": "Because every reading is uncertain, you keep a strip free just inside the tolerance limit: the guard band. A part reads right in that strip. Which options are legitimate? Select all that apply.",
+          "q": "Because every reading is uncertain, you keep a strip free just inside the tolerance limit: the guard band. A part reads right in that strip. What may you do with it? Select all that apply.",
           "kind": "all",
           "options": [
             "Re-measure it on a better gauge",
@@ -819,7 +819,7 @@ export default {
             "Scrap the part",
             "Agree a rule for such parts with the customer"
           ],
-          "why": "Inside the guard band the part is undecided: scrap it, measure it better, or follow a rule agreed with the customer. Shipping silently or moving the limit settles nothing."
+          "why": "In that strip the part may be good, but because of the measurement error also just bad. A better gauge gives more certainty, scrapping rules out the risk, and with an agreement the customer knows. Shipping silently shifts the risk to the customer."
         }
       ],
       "practice": [
@@ -1024,7 +1024,7 @@ export default {
           "why": "Readings always swing a little. If you adjust the machine when nothing has changed, you make the process less steady. That is mistake 1. Someone who never reacts makes mistake 2. Control limits tell you when reacting makes sense, and balance the two."
         },
         {
-          "q": "Which of these count as a signal on a control chart? Select all that apply.",
+          "q": "On a control chart you keep plotting new readings as points, to see whether the process changes. What on the chart is a signal that something has changed? Select all that apply.",
           "kind": "all",
           "options": [
             "A point near the spec limit but inside the control limits",
@@ -1705,7 +1705,7 @@ export default {
             "Same machine, material and operation",
             "Similar size and spread"
           ],
-          "why": "Parts may share a chart when they are made on the same machine, material and operation, with similar size and spread. Customer, week or numbering say nothing about how they scatter."
+          "why": "The chart has one set of limits for all part numbers. That is only right if they vary about equally, and they do when machine, material, operation and size are alike. Customer, week and drawing number say nothing about how much a size varies."
         }
       ],
       "practice": [
@@ -1878,7 +1878,7 @@ export default {
             "The parts were made on different days"
           ],
           "answer": "The gauge rounds to coarse steps",
-          "why": "Gaps at regular steps come from the resolution of the gauge, not from the process."
+          "why": "The parts themselves also have sizes in between, such as 10.004 mm. But the gauge only shows whole hundredths, so each reading jumps to the nearest step. With two mixed streams you would sooner see two humps."
         },
         {
           "q": "A capability report draws two curves: the within curve, for the short term, and the overall curve, for all the data. The overall one is much wider. What do you look for?",

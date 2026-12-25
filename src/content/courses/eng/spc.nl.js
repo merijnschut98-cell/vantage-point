@@ -533,14 +533,14 @@ export default {
       "said": "Wat engineers zeggen: “Voordat we aan het lakproces zitten, moeten die drie inspecteurs het eerst eens worden over wat sinaasappelhuid is.”",
       "recall": [
         {
-          "q": "Een inspecteur laat onderdelen door die volgens de expertstandaard fout zijn. Wiens risico is die fout?",
+          "q": "Een inspecteur keurt onderdelen goed die volgens de experts fout zijn. Wie heeft er last van die fout?",
           "options": [
-            "De kosten van de leverancier, want goede stuks worden afgekeurd",
-            "Het risico van de klant, want het defect ontsnapt",
-            "Van niemand, want de fouten middelen in de tijd uit",
-            "Van de inspecteur, vanwege het papierwerk"
+            "De leverancier zelf, want hij gooit goede stuks weg",
+            "De klant, want foute stuks komen bij hem terecht",
+            "Niemand, want de fouten middelen in de tijd uit",
+            "De inspecteur, vanwege het extra papierwerk"
           ],
-          "answer": "Het risico van de klant, want het defect ontsnapt",
+          "answer": "De klant, want foute stuks komen bij hem terecht",
           "why": "Een fout stuk dat door de controle komt, heet een ontsnapping. De klant bouwt het in en merkt het pas later. De omgekeerde fout, een goed stuk afkeuren, kost juist jou geld. Eén van de twee verlagen verhoogt vaak de andere, dus kijk altijd naar beide."
         },
         {
@@ -805,7 +805,7 @@ export default {
           "why": "Meet je 9,962, dan kan de echte maat 9,957 zijn, en dat is te klein. Daarom haal je aan beide kanten 0,005 mm van de tolerantie af. Die vrije strook heet de veiligheidsband; de norm ISO 14253-1 geeft er regels voor."
         },
         {
-          "q": "Omdat elke meting onzeker is, houd je net binnen de tolerantiegrens een strook vrij: de veiligheidsband. Een onderdeel meet precies in die strook. Welke opties zijn legitiem? Selecteer alles wat past.",
+          "q": "Omdat elke meting onzeker is, houd je net binnen de tolerantiegrens een strook vrij: de veiligheidsband. Een onderdeel meet precies in die strook. Wat mag je ermee doen? Selecteer alles wat past.",
           "kind": "all",
           "options": [
             "Opnieuw meten op een beter meetmiddel",
@@ -819,7 +819,7 @@ export default {
             "Het onderdeel afkeuren",
             "Met de klant een regel voor zulke stuks afspreken"
           ],
-          "why": "Binnen de veiligheidsband is het onderdeel onbeslist: afkeuren, beter meten of een met de klant afgesproken regel volgen. Stilzwijgend leveren of de grens verschuiven beslist niets."
+          "why": "In die strook kan het onderdeel goed zijn, maar door de meetfout ook net fout. Een beter meetmiddel geeft meer zekerheid, afkeuren sluit het risico uit, en met een afspraak weet de klant ervan. Stil leveren schuift het risico naar de klant."
         }
       ],
       "practice": [
@@ -1024,7 +1024,7 @@ export default {
           "why": "Metingen schommelen altijd een beetje. Stel je de machine bij terwijl er niets veranderd is, dan maak je het proces onrustiger. Dat is fout 1. Wie nooit reageert maakt fout 2. Regelgrenzen zeggen wanneer reageren zin heeft, en houden de twee in evenwicht."
         },
         {
-          "q": "Welke hiervan tellen als signaal op een regelkaart? Selecteer alles wat past.",
+          "q": "Op een regelkaart zet je steeds een nieuwe meting als punt, om te zien of het proces verandert. Wat op de kaart is een signaal dat er iets veranderd is? Selecteer alles wat past.",
           "kind": "all",
           "options": [
             "Een punt dicht bij de specgrens maar binnen de regelgrenzen",
@@ -1705,7 +1705,7 @@ export default {
             "Zelfde machine, materiaal en bewerking",
             "Vergelijkbare maat en spreiding"
           ],
-          "why": "Artikelen mogen een kaart delen als ze op dezelfde machine, in hetzelfde materiaal en met dezelfde bewerking worden gemaakt, met vergelijkbare maat en spreiding. Klant, week of nummering zeggen niets over hoe ze spreiden."
+          "why": "De kaart heeft één stel grenzen voor alle artikelen. Dat klopt alleen als ze ongeveer evenveel schommelen, en dat doen ze als machine, materiaal, bewerking en maat op elkaar lijken. Klant, week en tekeningnummer zeggen niets over hoeveel een maat schommelt."
         }
       ],
       "practice": [
@@ -1878,7 +1878,7 @@ export default {
             "De onderdelen zijn op verschillende dagen gemaakt"
           ],
           "answer": "Het meetmiddel rondt grof af",
-          "why": "Gaten op regelmatige stappen komen van de resolutie van het meetmiddel, niet van het proces."
+          "why": "De onderdelen zelf hebben ook maten ertussenin, zoals 10,004 mm. Maar het meetmiddel toont alleen hele honderdsten, dus elke meting springt naar de dichtstbijzijnde stap. Bij twee gemengde stromen zie je eerder twee bulten."
         },
         {
           "q": "Een capability-rapport tekent twee krommes: de kromme binnen, voor de korte termijn, en de kromme totaal, voor alle data. De totale is veel breder. Waar zoek je naar?",
