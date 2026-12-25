@@ -11,7 +11,7 @@ export default {
           q: 'A pump draws 25 kW of electrical power, steadily, for 6 hours. How much energy has it used?',
           options: ['25 kWh', '4.2 kWh', '150 kW', '150 kWh'],
           answer: '150 kWh',
-          why: 'Energy = power × time = 25 kW × 6 h = 150 kWh.',
+          why: 'kW is how fast the pump uses energy, kWh is how much it used in total. Each hour adds 25 kWh, so after 6 hours that is 6 × 25 = 150 kWh. 150 kW cannot be right: that is a speed, and it stayed at 25 the whole time.',
         },
       ],
       parts: [
@@ -116,16 +116,16 @@ export default {
         },
         {
           q: 'A motor nameplate says 30 kW. What does that number mean?',
-          options: ['The electrical input it draws', 'The rated mechanical output at the shaft', 'The peak power at start-up', 'Its yearly energy use in kWh'],
+          options: ['The electrical power it draws from the grid', 'The rated mechanical output at the shaft', 'The peak power it needs at start-up', 'Its yearly energy use in kWh'],
           answer: 'The rated mechanical output at the shaft',
-          why: 'Motor ratings are shaft output; the electrical input is higher by the losses.',
+          why: 'A motor states what it can deliver at the shaft, at full load. It then takes a little more from the grid, because part of it becomes heat. If it runs at half load, it uses much less. So you cannot read from the plate what a motor is using now.',
         },
         {
           q: 'Which statements about the power factor are right? Choose all that apply.',
           kind: 'all',
           options: ['A higher power factor means the motor itself loses less energy', 'It says how much of the current does useful work', 'A lightly loaded motor usually has a lower power factor than a fully loaded one', 'A low power factor lowers the speed of the motor', 'A low power factor means more current for the same useful work'],
           answers: ['It says how much of the current does useful work', 'A lightly loaded motor usually has a lower power factor than a fully loaded one', 'A low power factor means more current for the same useful work'],
-          why: 'The power factor is about the current, not about efficiency or speed. A low factor means more current, so thicker cables and bigger transformers.',
+          why: 'Part of the current goes back and forth for the magnetic field and does no work. With a light load that part is large, and the power factor is low. The motor itself does not get slower or worse, but the cables and the transformer do have to cope with all that current.',
         },
       ],
       practice: [
@@ -281,7 +281,7 @@ export default {
           kind: 'all',
           options: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'Solar panels on the roof lower the contracted transport capacity by themselves', 'One careless quarter-hour with many machines at once can set the charge for the whole month', 'The grid operator bills kWh, and the power in kW plays no part in it', 'The contracted transport capacity adjusts itself to the month’s use'],
           answers: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'One careless quarter-hour with many machines at once can set the charge for the whole month'],
-          why: 'Energy in kWh and peak power in kW are paid separately. The highest quarter-hour sets the peak charge, and staggered start-ups bring that peak down.',
+          why: 'Compare it with water: you pay for the litres (kWh) and separately for how far the tap was open at the busiest moment (kW). If everything starts at seven o’clock, that one quarter of an hour counts all month. So starting machines one by one helps, even with the same kWh. The contract itself does not change along.',
         },
       ],
       practice: [
@@ -588,7 +588,7 @@ export default {
           kind: 'all',
           options: ['An energy review that finds the significant energy uses', 'A guarantee that energy use falls once the certificate is on the wall', 'For the big users indicators, a baseline and targets', 'Action plans and a plan-do-check-act loop'],
           answers: ['An energy review that finds the significant energy uses', 'For the big users indicators, a baseline and targets', 'Action plans and a plan-do-check-act loop'],
-          why: 'ISO 50001 sets up the loop: review, measure, set targets and act. The certificate does not prove that energy use went down.',
+          why: 'ISO 50001 is a way of working: find the large users, agree for each how you measure and what the target is, do something and see whether it helped. Then you start again. The certificate says that you work this way. Whether use really falls, you only see in the measurements.',
         },
       ],
       practice: [
@@ -731,7 +731,7 @@ export default {
           q: 'A 10 : 1 gearbox sits behind a motor that delivers 11 kW at its shaft. What happens at the output shaft of the gearbox?',
           options: ['The speed falls to about a tenth and the torque rises about ten times', 'The speed falls to a tenth and the torque stays the same', 'Both the speed and the torque fall to about a tenth', 'The speed falls to a tenth and the power rises about ten times'],
           answer: 'The speed falls to about a tenth and the torque rises about ten times',
-          why: 'Power is torque times speed. At the same power, minus the losses of the gearbox, a ten times lower speed gives about ten times the torque.',
+          why: 'Think of a bicycle in its lowest gear: your wheel turns more slowly, but you do get up the hill. A gearbox swaps speed for torque, the turning force. It makes no extra power; a little is even lost as heat. So ten times slower gives almost ten times more torque.',
         },
         {
           q: 'A motor runs 10 °C hotter than its insulation rating allows, continuously. Using the common rule of thumb, what happens to the life of its winding insulation?',
@@ -744,7 +744,7 @@ export default {
           kind: 'all',
           options: ['IE1 is the most efficient class and IE5 the least efficient', 'The IE class is on the nameplate of the motor', 'The IE class sets the speed of the motor', 'A higher class pays most on motors that run many hours', 'Since 2021 most new motors in the EU may still be IE1'],
           answers: ['The IE class is on the nameplate of the motor', 'A higher class pays most on motors that run many hours'],
-          why: 'The class is on the nameplate; the higher the number, the more efficient. The EU requires at least IE3 for most new motors, and a higher class pays at many running hours.',
+          why: 'The higher the number after IE, the less electricity is lost as heat: so IE5 is the most efficient. That difference counts for every running hour, so a motor that runs day and night pays back a higher class sooner. In the EU most new motors must be at least IE3. The class says nothing about speed.',
         },
       ],
       practice: [
@@ -789,7 +789,7 @@ export default {
           q: 'A 55 kW motor is measured delivering 22 kW at its shaft. At what share of its rating, its load, is it running?',
           options: ['22%', '55%', '33%', '40%'],
           answer: '40%',
-          why: 'Load = actual shaft output / rated output = 22 / 55 = 40%.',
+          why: 'You compare what it does with what it can do: 22 out of 55 is 40%. So it uses less than half of its strength. When it is replaced you can then often choose a smaller one. Do first check whether it has to deliver more at other moments, for example when starting.',
         },
       ],
       parts: [
@@ -880,13 +880,13 @@ export default {
           q: 'An IE4 motor saves a little over one kW on paper against an IE3 motor. What does the yearly saving then still mainly depend on?',
           options: ['On the speed on the nameplate and the grid frequency', 'On the running hours and the load the motor runs at', 'On the length of the cable to the motor', 'On the voltage the motor is connected to'],
           answer: 'On the running hours and the load the motor runs at',
-          why: 'The saved kW times the running hours gives the kWh. A motor that runs little, or at a low load, does not earn back the extra price of a higher class.',
+          why: 'One kW less saves one kWh for each hour it runs. At 500 hours a year you hardly notice, at 8,000 hours it is sixteen times as much. If it runs at low load, the gain in kW is smaller too. So first ask about the hours and the load, and only then about the price.',
         },
         {
           q: 'A new premium motor on a fan saved less than the efficiency gain promised. What is the most likely reason?',
           options: ['Its higher IE class lowers the power factor', 'It needs a bigger cable and a bigger fuse', 'It turns faster, so the fan draws more', 'It runs on a lower supply voltage than before'],
           answer: 'It turns faster, so the fan draws more',
-          why: 'Fan power rises with the cube of speed, so a few rpm more can cancel part of the efficiency gain.',
+          why: 'A more efficient motor lags less behind its magnetic field and so often turns a few rpm faster. A fan is sensitive to that: turning slightly faster costs much more power at once. So the motor is more efficient, but the fan asks for more. A different pulley or a drive brings the speed back down.',
         },
         {
           q: 'A pump delivers too much water, and a valve holds part of it back. The department wants to replace the working motor by a more efficient one (IE4). What is the best question?',
@@ -942,7 +942,7 @@ export default {
           q: 'The overload relay of a motor is set to 30 A, but its nameplate rated current is 22 A. What is the risk?',
           options: ['The motor will trip as soon as it starts', 'The relay contacts will burn out soon', 'It can overheat, and the relay won’t trip', 'The motor will run more slowly than rated'],
           answer: 'It can overheat, and the relay won’t trip',
-          why: 'The relay is set to the nameplate current; set 36% higher, it lets a damaging overload run on.',
+          why: 'The relay watches the current, like a guard who only steps in at 30 A. But the motor already gets too hot if more than 22 A flows for long. The relay simply lets everything in between go on. The insulation of the winding then slowly burns. So set the relay to the current on the nameplate.',
         },
       ],
       parts: [
@@ -1094,7 +1094,7 @@ export default {
           q: 'A motor runs most of the year for 15 years. Which cost is usually the biggest over its life?',
           options: ['The electricity it uses', 'Its purchase price', 'Repairs and rewinds', 'Installation and cabling'],
           answer: 'The electricity it uses',
-          why: 'For a motor that runs most hours, energy is often quoted at 90% or more of its life-cycle cost.',
+          why: 'You buy a motor once, but you pay for electricity every hour it runs. Over 15 years, with many running hours, that is often 90% or more of everything it costs. So when buying, do not just look at the price: a slightly dearer, more efficient motor can turn out much cheaper.',
         },
       ],
       parts: [
@@ -1181,7 +1181,7 @@ export default {
           q: 'All four motors have just failed. Which one deserves an IE4 replacement first?',
           options: ['A 4 kW motor running 1,000 hours a year', 'A 110 kW motor running 6,500 hours a year', 'A 90 kW standby motor that runs 200 hours a year', 'A 15 kW motor running 2,000 hours a year'],
           answer: 'A 110 kW motor running 6,500 hours a year',
-          why: 'Savings scale with kWh: high power and many hours. The standby motor is big but barely runs.',
+          why: 'An efficient motor saves a few percent of what it uses. So that is most with the motor that uses most: large and almost always on. The spare motor is large too, but runs only 200 hours. With the small one of 4 kW there is little to save.',
         },
         {
           q: 'A plant only decides whether to repair or replace when a motor fails. Why does a list of all motors with that choice made in advance work better?',
@@ -1206,7 +1206,7 @@ export default {
           kind: 'all',
           options: ['Standardise sizes and mountings so that one spare motor covers several', 'Sell the spares for critical motors to save stock costs', 'Hold spares for the critical motors', 'Go mainly by the lowest price when buying', 'Allow for lead times of weeks or months on large motors'],
           answers: ['Standardise sizes and mountings so that one spare motor covers several', 'Hold spares for the critical motors', 'Allow for lead times of weeks or months on large motors'],
-          why: 'Standardising, spares for the critical motors and attention to lead times shorten the downtime. Buying on price alone and selling spares do the opposite.',
+          why: 'Downtime is long mainly when the new motor still has to arrive, and with large motors that can take months. If there is a spare, it is a job of hours. If motors have the same size and mounting, one spare covers several. Selling spares saves a little and costs a lot when something fails.',
         },
       ],
       practice: [
@@ -1344,7 +1344,7 @@ export default {
           q: 'Which device do you use to keep a motor running for long periods at a different speed that you choose?',
           options: ['A contactor with an overload relay', 'A soft starter with a long ramp', 'A frequency drive before the motor', 'A star-delta starter with a timer'],
           answer: 'A frequency drive before the motor',
-          why: 'Only a variable frequency drive changes the supply frequency, which sets the running speed.',
+          why: 'The speed of such a motor follows the frequency of the grid, and that is always 50 Hz. A variable speed drive makes a different frequency itself, so you can choose any speed. A soft starter and a star-delta starter only help with starting; after that the motor simply runs at full speed.',
         },
         {
           q: 'A packaging machine must stop a product at an exact position, to a tenth of a millimetre, many times a minute. Which kind of drive fits?',
@@ -1409,7 +1409,7 @@ export default {
           q: 'A pump runs at half its speed, set by a variable frequency drive. Roughly what happens to its flow?',
           options: ['It stays the same', 'It drops to about half', 'It drops to about a quarter', 'It drops to about an eighth'],
           answer: 'It drops to about half',
-          why: 'Flow follows speed: half the speed gives half the flow. Pressure falls with the square and power with the cube.',
+          why: 'With each turn the impeller moves about the same amount of water. So if it runs half as fast, about half as much comes out. A quarter and an eighth belong here too, but for something else: the pressure drops to a quarter and the power to an eighth. That is why running slower saves so much.',
         },
       ],
       parts: [
@@ -1812,7 +1812,7 @@ export default {
           q: 'A hoist motor of 22 kW often feeds back a lot of power while lowering. What is the logical choice for that energy?',
           options: ['A braking resistor that turns the energy into heat', 'A regenerative drive that returns the energy', 'A bigger motor that takes over the braking', 'A soft starter that cushions the load while lowering'],
           answer: 'A regenerative drive that returns the energy',
-          why: 'Where braking is frequent and large, as with hoists and cranes, regeneration pays. A resistor is fine for a fan that coasts down once a day.',
+          why: 'A load that is lowered pushes the motor round, like a bicycle rolling down a hill. That produces electricity. If it happens often, it is a waste to burn it off: the drive sends it back to the plant grid. If braking happens only once a day, a resistor is cheaper and good enough.',
         },
         {
           q: 'A machine builder chooses heavy-duty drives everywhere, which can take 150% current for a while. Also for cooling water pumps, which start light and are rarely overloaded. What do you ask him?',
@@ -1982,7 +1982,7 @@ export default {
           q: 'A compressed air system runs at 8 bar. One machine needs 7.5 bar, everything else 6 bar. What is the best approach?',
           options: ['Keep the whole network at 8 bar, to be safe', 'Boost the pressure at that machine, lower the rest', 'Set the network to 7.5 bar, as that machine needs', 'Add a second compressor so 8 bar holds'],
           answer: 'Boost the pressure at that machine, lower the rest',
-          why: 'A booster or a bigger supply line for that one machine lets the network drop; one demanding user shouldn’t set the pressure, and the energy cost, for the whole plant.',
+          why: 'The higher the pressure, the more electricity the compressor needs, and the more blows away through leaks. Now the whole plant pays that for one machine. A small booster at that machine, or a thicker pipe to it, solves it on the spot. Then the rest can go to about 6 bar.',
         },
         {
           q: 'Compressed air is clean and handy. Why does an energy specialist still look at it critically?',
@@ -2131,13 +2131,13 @@ export default {
           q: 'What does the force a hydraulic cylinder can deliver depend on?',
           options: ['The pump flow and the viscosity of the oil', 'The tank volume and the speed of the pump', 'The stroke length of the cylinder and the oil temperature', 'The oil pressure and the piston area'],
           answer: 'The oil pressure and the piston area',
-          why: 'Force is pressure times area: 150 bar on 2,000 mm² gives 30 kN. The flow sets the speed, not the force.',
+          why: 'The oil pushes on every bit of the piston. More pressure is pushing harder, a larger piston is more room to push on. That is how a small jack lifts a car. How much oil the pump delivers per minute only decides how fast the cylinder moves, not how strong it is.',
         },
         {
           q: 'What does the speed of the piston of a hydraulic cylinder mainly depend on?',
-          options: ['The flow going in, divided by the piston area', 'The pressure the relief valve is set to', 'The viscosity of the oil in the tank', 'The weight of the load on the piston'],
+          options: ['The flow going in, divided by the piston area', 'The pressure at which the relief valve is set', 'The viscosity of the oil in the tank', 'The weight of the load on the piston'],
           answer: 'The flow going in, divided by the piston area',
-          why: 'Speed is flow divided by area: 0.0005 m³/s on 0.01 m² gives 50 mm/s. The load sets the pressure, not the speed.',
+          why: 'See the cylinder as a bucket you fill: the further the tap is open, the faster the level rises, and in a wide bucket it goes more slowly. The piston moves the same way. A heavier load asks for more pressure, but the oil needs just as much room, so the speed stays almost the same.',
         },
         {
           lintOk: 'Thick oil and high pressure are often linked in people’s minds; the load sets the pressure.',
@@ -2158,7 +2158,7 @@ export default {
           kind: 'all',
           options: ['A higher number in the code means cleaner oil', 'The code consists of three numbers, such as 18/16/13', 'One step lower roughly halves the particle count', 'The code gives the viscosity grade of the oil', 'Most failures come from dirt, water or air in the oil'],
           answers: ['The code consists of three numbers, such as 18/16/13', 'One step lower roughly halves the particle count', 'Most failures come from dirt, water or air in the oil'],
-          why: 'The three numbers count particles larger than 4, 6 and 14 micrometres; lower is cleaner. Contamination is the biggest enemy of a hydraulic system.',
+          why: 'Dirty oil works like sandpaper: the particles wear the pump and make valves stick. The code counts how many particles are in the oil, in three sizes: larger than 4, 6 and 14 micrometres. So lower is cleaner. How thick the oil is, the viscosity, is not in it.',
         },
         {
           q: 'The oil in a hydraulic machine is getting too warm: from 60 to 80 °C. A rule of thumb says that oil lasts only half as long for each 10 °C extra. Roughly what is left of its life?',
@@ -2172,7 +2172,7 @@ export default {
           q: 'Put the steps for safe maintenance on a hydraulic machine in the right order.',
           kind: 'order',
           items: ['Switch off the pump and lock it out', 'Bleed off the accumulator and support raised loads', 'Verify that the pressure gauge reads zero', 'Start the work'],
-          why: 'An accumulator and a raised load hold energy after the pump has stopped. Only when everything is released and supported is it safe.',
+          why: 'With the pump off the machine is not yet safe. The accumulator, a vessel with oil under pressure, still holds energy, and a raised load can come down. You drain the vessel and support the load. Then you check the gauge: it must read zero before you loosen a line.',
         },
       ],
       situation: {
@@ -2309,14 +2309,14 @@ export default {
           q: 'System A needs 6 kW to make 1 m³ of compressed air per minute, system B 9 kW. The electricity price is the same. What is right?',
           options: ['System B costs about 9% more per m³ of air', 'System B costs about half as much again per m³ of air', 'Both cost the same, they deliver the same air', 'System A costs more, because it is built more efficiently'],
           answer: 'System B costs about half as much again per m³ of air',
-          why: 'The cost per m³ follows the specific power: 9 / 6 = 1.5, so half as much again for the same air.',
+          why: 'This figure, kW per m³ of air per minute, is a kind of fuel use per kilometre. System B needs 3 kW more on top of 6: half as much again. So at the same electricity price the same air costs half as much more too. That lets you compare systems fairly, even if they differ in size.',
         },
         {
           q: 'Which statements about an air receiver are right? Choose all that apply.',
           kind: 'all',
           options: ['It dries the air enough for ISO water class 2', 'It absorbs short peaks in demand', 'It replaces the compressor when it fails', 'It lets the compressors run longer, calmer cycles', 'It keeps the pressure stable'],
           answers: ['It absorbs short peaks in demand', 'It lets the compressors run longer, calmer cycles', 'It keeps the pressure stable'],
-          why: 'An air receiver is a storage tank after the compressors. It does not dry the air or make more of it; it smooths peaks and keeps the pressure stable.',
+          why: 'See the receiver as a small stock. If a machine briefly asks for a lot of air, it comes from the receiver and no extra compressor has to start. The pressure stays calmer. But the receiver makes no air itself: if the compressor fails, it is soon empty. And drying is the dryer’s job.',
         },
         {
           q: 'A compressor mainly makes heat. If you blow that warm air into a hall, you use about 80 to 90% of it. A plant would rather heat water with it, through a heat exchanger. How much is then usually usable?',
@@ -2361,7 +2361,7 @@ export default {
           q: 'A pneumatic machine is switched off and its main air valve closed. One cylinder still holds a clamp shut. Why?',
           options: ['The PLC still holds the valve output on', 'The compressor keeps running in the background', 'Air trapped behind a valve keeps the pressure', 'The cylinder is spring-loaded to open'],
           answer: 'Air trapped behind a valve keeps the pressure',
-          why: 'Closing the supply does not empty the lines and cylinders; trapped air can hold, or suddenly move, a load.',
+          why: 'The valve stops new air, but the air that is already in the cylinder cannot get out. It keeps pushing, just as in a pumped-up tyre. If you loosen a hose, the clamp can move suddenly. So first secure what can move, vent, and check that the pressure is really gone.',
         },
       ],
       parts: [
@@ -2448,7 +2448,7 @@ export default {
           q: 'The ram of a hydraulic press is raised, and the pump is locked out. What makes it safe to reach under the ram?',
           options: ['Switching off the pump motor at the panel', 'Blocking the ram, proving zero pressure', 'Closing the directional valve by hand', 'Pressing and latching the emergency stop'],
           answer: 'Blocking the ram, proving zero pressure',
-          why: 'A raised ram is stored energy: it must be mechanically blocked and the pressure proven released before anyone reaches under.',
+          why: 'The ram hangs on oil. If a valve leaks or a hose bursts, it comes down, even with the pump off. A sturdy block or a pin holds it, whatever the oil does. And zero on the gauge proves there is no pressure left. An emergency stop does neither.',
         },
         {
           q: 'A packaging line does thousands of fast, precise strokes a day with pneumatic cylinders and small loads. What is most worth looking at?',
@@ -2463,10 +2463,10 @@ export default {
           why: 'The valve sits on the cylinder itself, so before the hose that bursts. Without a control signal it stays shut and the oil cannot get out. This is called a load-holding valve. A valve in the hose only slows things down. Even with such a valve, never go under a load that is not blocked.',
         },
         {
-          q: 'Why does a pneumatic cylinder use more energy than its own volume suggests?',
+          q: 'Only a little air fits in a pneumatic cylinder. Yet each stroke costs the compressor much more air than that. Why is that?',
           options: ['The piston has to move the rod itself on each stroke too', 'The cylinder leaks more by nature than a hydraulic cylinder', 'Each filling is air at several bar, so a multiple of the volume', 'The air has to be dried again on every stroke'],
           answer: 'Each filling is air at several bar, so a multiple of the volume',
-          why: 'A filling at 6 bar gauge is about 7 times the cylinder volume in free air, and the compressor has to make that air first.',
+          why: 'The air in the cylinder is compressed. At 6 bar it holds about seven times as much ordinary outside air as would fit without pressure. The compressor first has to draw in and compress all that air, and after the stroke you simply blow it away. That is why a small cylinder that moves often is still a big user.',
         },
         {
           q: 'Match each standard or rule with what it covers.',

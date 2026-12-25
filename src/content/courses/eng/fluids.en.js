@@ -962,7 +962,7 @@ export default {
           q: 'Put the steps for proving the saving of a speed drive in the right order.',
           kind: 'order',
           items: ['Record how many hours a year the pump runs at which flow', 'Work out the power at each flow with a valve and with speed control', 'Turn the difference into kWh and euros a year', 'After installation, check the speed and valve position over a normal week'],
-          why: 'Without a load profile there is no saving to calculate, and without a check afterwards the valve may simply keep throttling.',
+          why: 'A pump that has to run flat out all year gains nothing from a drive. So you start with the hours at each flow. Then you compare its power use now and later, and only then do you have kWh and euros. After installation you check that the old valve is now open; otherwise it is still throttling.',
         },
       ],
       situation: {
@@ -1415,7 +1415,7 @@ export default {
           q: 'Which of these materials conducts heat worst?',
           options: ['Carbon steel', 'Stainless steel', 'Water', 'Mineral wool'],
           answer: 'Mineral wool',
-          why: 'Mineral wool, about 0.04 W per m per °C, traps still air; water is 0.6, stainless steel about 16, carbon steel about 50.',
+          why: 'Mineral wool is full of small pockets of still air, and that passes on heat very badly: about 0.04 W per m per °C. Water is at 0.6, stainless steel at about 16 and carbon steel at about 50. That is why you wrap a hot pipe in wool, and why a bare steel pipe burns your hand.',
         },
         {
           q: 'A thick, slow sauce flows through tubes. Hot water around the tubes warms it, but too slowly. Where can you best make the heat pass through faster?',
@@ -1439,7 +1439,7 @@ export default {
           kind: 'all',
           options: ['The DOE advises insulating surfaces above about 50 °C', 'Insulation works by reflecting radiation, not by trapping air', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Insulation is meant to save heat, not to protect people from burns', 'Valves and flanges are often stripped in maintenance and not covered up again'],
           answers: ['The DOE advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again'],
-          why: 'Insulation works by trapping still air in fibres or foam, and it also protects people from burns. The other three are what you meet on a walk through a plant.',
+          why: 'Insulation works like a thick jumper: it holds air that cannot move. If it gets wet, there is water instead of air and it stops working; the metal under it starts to rust. It also protects your hands. And valves often stay bare, because nobody wraps them again after a repair.',
         },
       ],
       practice: [
@@ -1589,7 +1589,7 @@ export default {
           kind: 'all',
           options: ['A plate exchanger is compact and easy to open and clean', 'A plate exchanger has a bundle of tubes inside a large shell', 'A shell-and-tube exchanger handles high pressure and dirty streams', 'A plate exchanger is limited in pressure and sensitive to particles', 'A shell-and-tube exchanger is compact and easy to clean'],
           answers: ['A plate exchanger is compact and easy to open and clean', 'A shell-and-tube exchanger handles high pressure and dirty streams', 'A plate exchanger is limited in pressure and sensitive to particles'],
-          why: 'The plate exchanger is a stack of thin plates with gaskets: compact, but limited in pressure. The shell-and-tube exchanger, with its tubes in a shell, is sturdier and common in chemicals and refineries.',
+          why: 'A plate exchanger is a stack of thin plates you can take apart: small and easy to clean. But the gaskets between them cannot take high pressure, and particles get stuck in the narrow gaps. A shell-and-tube exchanger, tubes in a large shell, is bigger and stronger and can take exactly that.',
         },
         {
           q: 'A heat exchanger heats product. It no longer reaches the temperature you want. What do you want to know first?',
@@ -2126,7 +2126,7 @@ export default {
           hint: 'The air in the tower takes up only a little heat by getting warmer. What else can it take up?',
           options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that makes cold with electricity', 'By cold outside air that cools the water without any water evaporating'],
           answer: 'By evaporating a small part of the water into the air',
-          why: 'Evaporating water takes a lot of heat, so a small share that evaporates cools the rest.',
+          why: 'It is the same as with sweat: when water evaporates, it takes heat with it. In the tower the warm water falls through a stream of air. A small part evaporates, which cools the rest. That is why you have to keep topping up water, and why such a tower can make colder water than a dry cooler.',
         },
       ],
       parts: [
@@ -2211,7 +2211,7 @@ export default {
           q: 'A cooling tower cools its circulating water by 12 °C instead of 6 °C, at the same flow. What happens to the evaporation?',
           options: ['It stays the same: it follows the flow, not the cooling', 'It doubles: twice the cooling, twice the heat to evaporate', 'It halves: a bigger range needs less water', 'It rises a little: most of the heat leaves with the air'],
           answer: 'It doubles: twice the cooling, twice the heat to evaporate',
-          why: 'Evaporating 1 kg takes about 2,400 kJ, and a tower loses roughly 1% of its water per 6 °C of cooling. Twice the range removes twice the heat, so twice the water evaporates.',
+          why: 'Twice as many degrees colder means taking away twice as much heat. In a cooling tower evaporation does most of that work, so twice as much evaporates too. As a rule of thumb about 1% of the water disappears per 6 °C, so here about 2%. You have to keep topping that up.',
         },
         {
           q: 'A cooling tower drains water (blowdown), or it gets too salty. The cycles of concentration say how many times saltier the tower water is than fresh water. Blowdown = evaporation divided by (cycles − 1). The cycles go from 2 to 4. What happens to the blowdown?',
@@ -2229,7 +2229,7 @@ export default {
           q: 'A process needs cooling water at about 30 °C but is cooled with 6 °C chilled water. Where is the waste?',
           options: ['Nowhere: colder is the safer choice for the process', 'The pump energy needed for the extra flow of chilled water', 'Chiller power for cold a cooling tower makes far cheaper', 'The insulation that the chilled water pipes need'],
           answer: 'Chiller power for cold a cooling tower makes far cheaper',
-          why: 'A chiller makes cold with electricity; tower water at 30 °C costs only fan and pump energy.',
+          why: 'A chiller works like a fridge: the colder, the more electricity. A cooling tower can also supply water at 30 °C, and it only uses electricity for a fan and a pump. So you pay for cold the process does not need. Ask of every user of chilled water what temperature is really needed.',
         },
         {
           q: 'Match each cooling method with what it does.',
@@ -2287,9 +2287,9 @@ export default {
       pre: [
         {
           q: 'Where does a typical gas-fired steam boiler lose most of its heat?',
-          options: ['With the hot flue gas up the stack', 'Through the boiler’s outer casing and its doors', 'In the water treatment plant for the feed water', 'Through the blowdown, the draining of concentrated boiler water'],
-          answer: 'With the hot flue gas up the stack',
-          why: 'The flue gas loss, heat leaving with the exhaust gases, is usually the largest boiler loss; casing and blowdown losses are smaller.',
+          options: ['With the hot flue gas, up through the stack', 'Through the boiler’s outer casing and its doors', 'In the water treatment plant for the feed water', 'Through the blowdown, the draining of concentrated boiler water'],
+          answer: 'With the hot flue gas, up through the stack',
+          why: 'A boiler is like a big kettle on the gas: the flame heats the water, but the hot air goes up past it. The hotter the smoke, the more gas you burn for nothing. The casing is insulated, and blowdown takes away only a little water. So look at the flue gas temperature first.',
         },
       ],
       parts: [
@@ -2376,7 +2376,7 @@ export default {
           q: 'Which three numbers decide the gas cost of a tonne of steam from a gas-fired boiler?',
           options: ['Steam pressure, pipe length and the number of traps', 'Heat added per kg, boiler efficiency and fuel price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
           answer: 'Heat added per kg, boiler efficiency and fuel price',
-          why: 'The cost follows from the heat the water must gain (heat in the steam minus heat in the feed water), the boiler efficiency and the fuel price: about 2,445 MJ per tonne, or 2,780 MJ of gas at 88%.',
+          why: 'Follow the euro. First: how much heat has to go into each kilo of water? Then: how much is lost in the boiler, because you have to burn extra gas for that. That is the efficiency. And then: what does that gas cost? Steam traps and running hours decide how much steam you need, not what a tonne costs.',
         },
         {
           q: 'A plant has 400 steam traps that nobody has tested for four years. Roughly how many failed traps do you expect?',
