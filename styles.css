@@ -854,7 +854,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 .reel-card.can-turn { cursor: pointer; }
 .answer-turn, .answer-turn + .quiz-flag { min-height: 44px; }
 /* no arrow to show (an open question on the first card): no empty band over the answers */
-.card-run .quiz-pane > .reel-row:not(:has(.btn:not([hidden]))) { position: static; height: 16px; }
+.card-run .quiz-pane > .reel-row:not(:has(.btn:not([hidden]))), .apply .reel-card > .reel-row:not(:has(.btn:not([hidden]))) { position: static; height: 16px; }
 .known-row:has(.known-item:not(:empty)) { margin-top: -8px; }
 .known-row .known-item:empty { display: none; }
 .known-missed { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -1056,7 +1056,10 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 .apply .fc-q { overflow-wrap: anywhere; }
 .apply-note-label { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-weight: 600; color: var(--heading); }
 .apply-note-label .text-input { margin: 0; font-weight: 400; }
-.apply-note[readonly] { color: var(--muted); }
+/* the one-time swipe hint never lies over what he types */
+.apply .reel:has(.apply-note:focus) .swipe-tip { display: none; }
+/* he typed his line and swiped on: the browser takes a phone for a keyboard and would put its ring round the next card */
+@media (hover: none) and (pointer: coarse) { .apply .reel-card:focus-visible { outline: none; } }
 .opt.chosen { border-color: var(--accent); background: var(--tint); font-weight: 600; }
 .apply .said { margin-top: 8px; }
 /* Before the meeting: link a course topic to a real event. */

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { installFakeDom } from './fixtures/fakedom.js';
 import { defaultState } from '../src/core/storage.js';
 import { translator } from '../src/i18n.js';
-import { addPlan } from '../src/core/course.js';
+import { addPlan, answerPlan } from '../src/core/course.js';
 import { loadModule } from '../src/content/courses/index.js';
 
 installFakeDom();
@@ -67,7 +67,44 @@ test('the choice is stored at the tap and the card turns; a second tap changes n
   assert.equal(c.top().querySelector('.apply-later'), null);
   await settle();
   assert.equal(c.next().hidden, false);
+  assert.ok(c.top().querySelector('.apply-next'));
   c.stop();
+});
+
+test('the way on waits for the turn; back during the turn leaves with the choice stored', async () => {
+  const media = window.matchMedia;
+  window.matchMedia = () => ({ matches: false });
+  try {
+    const c = make();
+    c.choice(0).click();
+    await settle();
+    assert.equal(c.next().hidden, true, 'a quick swipe would take the back away unseen');
+    await new Promise((done) => setTimeout(done, 700));
+    assert.ok(c.top().querySelector('.fc-back'));
+    assert.equal(c.next().hidden, false);
+    c.stop();
+    const d = make();
+    d.choice(0).click();
+    d.close();
+    d.app.navSeq += 1;
+    d.stop();
+    await new Promise((done) => setTimeout(done, 700));
+    assert.deepEqual(d.calls, ['home']);
+    assert.deepEqual([d.plan().outcome.used, d.plan().asked], ['yes', 0]);
+  } finally { window.matchMedia = media; }
+});
+
+test('a swipe on before the choice stays there and says why; after it nothing says so', () => {
+  const c = make();
+  document.dispatchEvent('keydown', { key: 'ArrowRight' });
+  assert.ok(c.top().querySelector('.apply-opts'));
+  assert.equal(c.root.querySelector('.reel-hint').textContent, 'Beantwoord eerst de vraag');
+  c.stop();
+  const d = make({ open: () => new Promise(() => {}) }); // still loading
+  d.choice(0).click();
+  document.dispatchEvent('keydown', { key: 'ArrowRight' });
+  assert.equal(d.root.querySelector('.reel-hint').textContent, '');
+  d.stop();
 });
 
 test('"Vraag het later" stores no answer and asks again later, as leaving does', () => {
@@ -79,7 +116,7 @@ test('"Vraag het later" stores no answer and asks again later, as leaving does',
   assert.equal(c.plan().asked, 1);
 });
 
-test('the note is added once, when he moves on; then the question card, then done', async () => {
+test('the note is added when he moves on; then the question card, then done', async () => {
   const c = make();
   c.choice(0).click();
   await settle();
@@ -87,8 +124,12 @@ test('the note is added once, when he moves on; then the question card, then don
   assert.equal(c.plan().outcome.note, '', 'not while he types');
   c.next().click();
   assert.equal(c.plan().outcome.note, 'Ging goed');
-  assert.equal(c.note().readOnly, true);
   assert.ok(c.top().querySelector('.quiz-q'));
+  c.top().querySelector('.reel-prev').click();
+  c.type('Ging heel goed');
+  c.note().dispatch('change');
+  c.next().click();
+  assert.equal(c.plan().outcome.note, 'Ging heel goed', 'back to correct it');
   const writes = c.app.writes;
   c.top().querySelector('.reel-prev').click();
   c.next().click();
@@ -101,7 +142,7 @@ test('the note is added once, when he moves on; then the question card, then don
   assert.equal(c.root.querySelector('.btn-primary'), null);
   c.top().querySelector('.due-back').click();
   c.stop();
-  assert.equal(c.plan().outcome.note, 'Ging goed');
+  assert.equal(c.plan().outcome.note, 'Ging heel goed');
   assert.equal(c.plan().outcome.used, 'yes');
 });
 
@@ -115,6 +156,21 @@ test('leaving on the back keeps the choice and the typed line', async () => {
   assert.equal(c.plan().outcome.used, 'no');
   assert.equal(c.plan().outcome.note, 'Morgen');
   assert.equal(c.plan().asked, 0);
+});
+
+test('an answer from his other device that came in meanwhile stays, unless he writes something here', async () => {
+  const c = make();
+  c.choice(0).click();
+  await settle();
+  const other = (s) => answerPlan(s, { subject: 'eng', id: 'p1', used: 'no', note: 'Machine stond stil' }, Date.now() + 5000);
+  c.app.state = other(c.app.state);
+  c.next().click();
+  assert.equal(c.plan().outcome.note, 'Machine stond stil');
+  c.top().querySelector('.reel-prev').click();
+  c.type('Ging goed');
+  c.note().dispatch('change');
+  assert.deepEqual([c.plan().outcome.used, c.plan().outcome.note], ['yes', 'Ging goed'], 'choice and line stay together');
+  c.stop();
 });
 
 test('after the answer the cross shows the done card first', async () => {
@@ -135,6 +191,7 @@ test('no question to ask (the module does not load): the done card is the next c
   const c = make({ open: () => Promise.reject(new Error('offline')) });
   c.choice(0).click();
   await settle();
+  assert.equal(c.root.querySelector('.apply-next'), null, 'it promises no question');
   c.type('Toch gedaan');
   c.next().click();
   assert.ok(c.top().classList.contains('apply-done'));

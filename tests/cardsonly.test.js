@@ -29,8 +29,9 @@ const TODO = {
   'lesson.js': 13, // the micro lessons are cards; the old flow of the modules without them is not
 };
 const CARDS = ['levelcheck.js', 'due.js', 'practicetest.js', 'apply.js'];
-// Of those, the screens with a card of their own that turns on a tap: nothing is graded there, so it is no quiz question.
-const OWN_TURN = ['apply.js']; // the plan card: did you use it?
+// Of those, the screens with a card of their own that turns on a tap and grades nothing. Only these exact pieces are let
+// through, each once; every other mark of a question still fails.
+const OWN_TURN = { 'apply.js': ["class: 'quiz-opts apply-opts'", "class: 'opt'"] }; // the plan card: did you use it?
 // Overviews, forms with his own data, a page for somebody else, moments after a deck (section 4 of the design).
 const NOT_QUESTIONS = ['home.js', 'progress.js', 'settings.js', 'welcome.js', 'tour.js', 'friendrate.js', 'glossary.js', 'modulescreen.js', 'badges.js', 'caseloader.js'];
 // What the questions themselves are drawn with. quiz.js holds the old list and goes in step 13.
@@ -68,8 +69,13 @@ test('the marks catch a question in a new dress, and leave a form or an overview
 test('a screen in cards uses the stack and draws no question of its own', () => {
   for (const f of CARDS) {
     assert.match(read(f), /from '\.\/(cardrun|reelpager)\.js'/, f);
-    if (OWN_TURN.includes(f)) { assert.match(read(f), /flipTo\(/, f); assert.doesNotMatch(read(f), /renderQuiz\(|kindBody\(/, f); continue; }
-    assert.ok(!asks(f), `${f} draws a question outside the card run`);
+    let src = read(f);
+    for (const piece of OWN_TURN[f] || []) {
+      assert.equal(src.split(piece).length, 2, `${f}: ${piece} once`);
+      src = src.replace(piece, '');
+    }
+    if (OWN_TURN[f]) assert.match(src, /flipTo\(/, `${f}: its own card turns`);
+    assert.doesNotMatch(src, ASKS, `${f} draws a question outside the card run`);
   }
 });
 

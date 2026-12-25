@@ -940,19 +940,12 @@ export function commitPlanDraft(state, today, id) {
   return addPlan({ ...state, ui }, d, today, id);
 }
 
+// His answer: the choice, and later the same choice with his line. Answer and line are one thing with one time, never his
+// line under the choice of another device. The time only goes up, also past an answer from a device whose clock is ahead,
+// so what he did last wins the sync (mergePlans). Nothing on screen reads that time.
 export function answerPlan(state, { subject, id, used, note }, now) {
   if (!PLAN_USED.includes(used) || !plansOf(state, subject).some((p) => p.id === id)) return state;
-  return withPlans(state, subject, (list) => list.map((p) => (p.id === id ? { ...p, outcome: { used, note: collapse(note, PLAN_MAX), ts: now } } : p)));
-}
-
-// The one line about how it went, added after the choice and once: `over` is what the screen itself stored before (it may
-// finish its own line). The answer's time moves on with it, so that the line also wins a sync (mergePlans).
-export function addPlanNote(state, { subject, id, note, over = '' }, now) {
-  const clean = collapse(note, PLAN_MAX);
-  const plan = plansOf(state, subject).find((p) => p.id === id);
-  if (!clean || !plan || !plan.outcome || plan.outcome.expired || plan.outcome.note !== over || clean === over) return state;
-  const outcome = { ...plan.outcome, note: clean, ts: Math.max(now, plan.outcome.ts + 1) };
-  return withPlans(state, subject, (list) => list.map((p) => (p.id === id ? { ...p, outcome } : p)));
+  return withPlans(state, subject, (list) => list.map((p) => (p.id === id ? { ...p, outcome: { used, note: collapse(note, PLAN_MAX), ts: Math.max(now, p.outcome ? p.outcome.ts + 1 : 0) } } : p)));
 }
 
 // "Ask me later": two days on; the second time it expires, so it never nags a third time.
